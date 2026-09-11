@@ -65,11 +65,6 @@ public final class Checks {
     private Checks() {
     }
 
-    public static int lengthSafe(short @Nullable [] array)            { return array == null ? 0 : array.length; }
-    public static int lengthSafe(int @Nullable [] array)              { return array == null ? 0 : array.length; }
-    public static int lengthSafe(long @Nullable [] array)             { return array == null ? 0 : array.length; }
-    public static int lengthSafe(float @Nullable [] array)            { return array == null ? 0 : array.length; }
-    public static int lengthSafe(double @Nullable [] array)           { return array == null ? 0 : array.length; }
     public static int remainingSafe(@Nullable Buffer buffer)          { return buffer == null ? 0 : buffer.remaining(); }
     public static int remainingSafe(@Nullable CustomBuffer<?> buffer) { return buffer == null ? 0 : buffer.remaining(); }
 
@@ -197,30 +192,6 @@ public final class Checks {
         }
     }
 
-    /** Ensures that the specified array is null-terminated. */
-    public static void checkNT(int[] buf) {
-        checkBuffer(buf.length, 1);
-        assertNT(buf[buf.length - 1] == 0);
-    }
-
-    /** Ensures that the specified array is terminated with the specified terminator. */
-    public static void checkNT(int[] buf, int terminator) {
-        checkBuffer(buf.length, 1);
-        assertNT(buf[buf.length - 1] == terminator);
-    }
-
-    /** Ensures that the specified array is null-terminated. */
-    public static void checkNT(long[] buf) {
-        checkBuffer(buf.length, 1);
-        assertNT(buf[buf.length - 1] == NULL);
-    }
-
-    /** Ensures that the specified array is null-terminated. */
-    public static void checkNT(float[] buf) {
-        checkBuffer(buf.length, 1);
-        assertNT(buf[buf.length - 1] == 0.0f);
-    }
-
     /** Ensures that the specified ByteBuffer is null-terminated (last byte equal to 0). */
     public static void checkNT1(ByteBuffer buf) {
         checkBuffer(buf.remaining(), 1);
@@ -269,30 +240,6 @@ public final class Checks {
         assertNT(buf.get(buf.limit() - 1) == terminator);
     }
 
-    public static void checkNTSafe(int @Nullable [] buf) {
-        if (buf != null) {
-            checkBuffer(buf.length, 1);
-            assertNT(buf[buf.length - 1] == 0);
-        }
-    }
-    public static void checkNTSafe(int @Nullable [] buf, int terminator) {
-        if (buf != null) {
-            checkBuffer(buf.length, 1);
-            assertNT(buf[buf.length - 1] == terminator);
-        }
-    }
-    public static void checkNTSafe(long @Nullable [] buf) {
-        if (buf != null) {
-            checkBuffer(buf.length, 1);
-            assertNT(buf[buf.length - 1] == NULL);
-        }
-    }
-    public static void checkNTSafe(float @Nullable [] buf) {
-        if (buf != null) {
-            checkBuffer(buf.length, 1);
-            assertNT(buf[buf.length - 1] == 0.0f);
-        }
-    }
     public static void checkNT1Safe(@Nullable ByteBuffer buf) {
         if (buf != null) {
             checkBuffer(buf.remaining(), 1);
@@ -349,90 +296,6 @@ public final class Checks {
     }
 
     /**
-     * Helper method to ensure a array has enough capacity.
-     *
-     * @param buf  the array to check
-     * @param size the minimum array capacity
-     *
-     * @throws IllegalArgumentException if {@code buf.length < size}
-     */
-    public static void check(byte[] buf, int size) {
-        checkBuffer(buf.length, size);
-    }
-
-    /**
-     * Helper method to ensure a array has enough capacity.
-     *
-     * @param buf  the array to check
-     * @param size the minimum array capacity
-     *
-     * @throws IllegalArgumentException if {@code buf.length < size}
-     */
-    public static void check(char[] buf, int size) {
-        checkBuffer(buf.length, size);
-    }
-
-    /**
-     * Helper method to ensure a array has enough capacity.
-     *
-     * @param buf  the array to check
-     * @param size the minimum array capacity
-     *
-     * @throws IllegalArgumentException if {@code buf.length < size}
-     */
-    public static void check(short[] buf, int size) {
-        checkBuffer(buf.length, size);
-    }
-
-    /**
-     * Helper method to ensure a array has enough capacity.
-     *
-     * @param buf  the array to check
-     * @param size the minimum array capacity
-     *
-     * @throws IllegalArgumentException if {@code buf.length < size}
-     */
-    public static void check(int[] buf, int size) {
-        checkBuffer(buf.length, size);
-    }
-
-    /**
-     * Helper method to ensure a array has enough capacity.
-     *
-     * @param buf  the array to check
-     * @param size the minimum array capacity
-     *
-     * @throws IllegalArgumentException if {@code buf.length < size}
-     */
-    public static void check(long[] buf, int size) {
-        checkBuffer(buf.length, size);
-    }
-
-    /**
-     * Helper method to ensure a array has enough capacity.
-     *
-     * @param buf  the array to check
-     * @param size the minimum array capacity
-     *
-     * @throws IllegalArgumentException if {@code buf.length < size}
-     */
-    public static void check(float[] buf, int size) {
-        checkBuffer(buf.length, size);
-    }
-
-    /**
-     * Helper method to ensure a array has enough capacity.
-     *
-     * @param buf  the array to check
-     * @param size the minimum array capacity
-     *
-     * @throws IllegalArgumentException if {@code buf.length < size}
-     */
-    public static void check(double[] buf, int size) {
-        checkBuffer(buf.length, size);
-    }
-
-    /**
      * Helper method to ensure a CharSequence has enough characters.
      *
      * @param text the text to check
@@ -478,31 +341,6 @@ public final class Checks {
         checkBuffer(buf.remaining(), (int)size);
     }
 
-    public static void checkSafe(short @Nullable [] buf, int size) {
-        if (buf != null) {
-            checkBuffer(buf.length, size);
-        }
-    }
-    public static void checkSafe(int @Nullable [] buf, int size) {
-        if (buf != null) {
-            checkBuffer(buf.length, size);
-        }
-    }
-    public static void checkSafe(long @Nullable [] buf, int size) {
-        if (buf != null) {
-            checkBuffer(buf.length, size);
-        }
-    }
-    public static void checkSafe(float @Nullable [] buf, int size) {
-        if (buf != null) {
-            checkBuffer(buf.length, size);
-        }
-    }
-    public static void checkSafe(double @Nullable [] buf, int size) {
-        if (buf != null) {
-            checkBuffer(buf.length, size);
-        }
-    }
     public static void checkSafe(@Nullable Buffer buf, int size) {
         if (buf != null) {
             checkBuffer(buf.remaining(), size);

@@ -37,17 +37,10 @@ internal open class AutoSizeTransform(
 ) : FunctionTransform<Parameter> {
     override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
     override fun transformCall(param: Parameter, original: String): String {
-        var expression = if (bufferParam.nativeType is ArrayType<*>) {
-            if (bufferParam has nullable)
-                "lengthSafe(${bufferParam.name})"
-            else
-                "${bufferParam.name}.length"
-        } else {
-            if (bufferParam has nullable)
-                "remainingSafe(${bufferParam.name})"
-            else
-                "${bufferParam.name}.remaining()"
-        }
+        var expression = if (bufferParam has nullable)
+            "remainingSafe(${bufferParam.name})"
+        else
+            "${bufferParam.name}.remaining()"
 
         val type = param.nativeType
 

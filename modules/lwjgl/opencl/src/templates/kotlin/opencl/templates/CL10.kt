@@ -493,12 +493,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         ERROR_RET
     )
 
-    Code(
-        javaInit = statement(
-            "\t\tif (!blocking_read) { throw new IllegalArgumentException(\"Non blocking reads cannot be used when the ptr parameter is a Java array.\"); }",
-            ApplyTo.ARRAY_ONLY
-        )
-    )..cl_int(
+    cl_int(
         "EnqueueReadBuffer",
 
         cl_command_queue("command_queue"),
@@ -514,12 +509,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         EVENT
     )
 
-    Code(
-        javaInit = statement(
-            "\t\tif (!blocking_write) { throw new IllegalArgumentException(\"Non blocking writes cannot be used when the ptr parameter is a Java array.\"); }",
-            ApplyTo.ARRAY_ONLY
-        )
-    )..cl_int(
+    cl_int(
         "EnqueueWriteBuffer",
 
         cl_command_queue("command_queue"),
@@ -614,12 +604,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         Check(1)..nullable..cl_uint.p("num_image_formats")
     )
 
-    Code(
-        javaInit = statement(
-            "\t\tif (!blocking_read) { throw new IllegalArgumentException(\"Non blocking reads cannot be used when the ptr parameter is a Java array.\"); }",
-            ApplyTo.ARRAY_ONLY
-        )
-    )..cl_int(
+    cl_int(
         "EnqueueReadImage",
 
         cl_command_queue("command_queue"),
@@ -640,12 +625,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         EVENT
     )
 
-    Code(
-        javaInit = statement(
-            "\t\tif (!blocking_write) { throw new IllegalArgumentException(\"Non blocking writes cannot be used when the ptr parameter is a Java array.\"); }",
-            ApplyTo.ARRAY_ONLY
-        )
-    )..cl_int(
+    cl_int(
         "EnqueueWriteImage",
 
         cl_command_queue("command_queue"),

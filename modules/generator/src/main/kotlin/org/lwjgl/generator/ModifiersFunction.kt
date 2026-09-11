@@ -28,21 +28,15 @@ class Capabilities(
 }
 
 enum class ApplyTo(
-    private val alternative: Boolean?,
-    private val array: Boolean?
+    private val alternative: Boolean?
 ) {
-    NORMAL(false, null),
-    ALTERNATIVE(true, null),
-    ARRAY_ONLY(null, true),
-    BOTH(null, null);
+    NORMAL(false),
+    ALTERNATIVE(true),
+    BOTH(null);
 
-    fun filter(alternative: Boolean, arrays: Boolean): Boolean {
+    fun filter(alternative: Boolean): Boolean {
         if (this.alternative != null) {
             if (this.alternative != alternative)
-                return false
-        }
-        if (this.array != null) {
-            if (this.array != arrays)
                 return false
         }
         return true
@@ -78,11 +72,11 @@ class Code(
             NO_STATEMENTS !== javaAfterNative ||
             NO_STATEMENTS !== javaFinally
 
-    internal fun hasStatements(statements: List<Statement>, alternative: Boolean, arrays: Boolean) =
-        if (statements === NO_STATEMENTS) false else statements.any { (_, applyTo) -> applyTo.filter(alternative, arrays) }
+    internal fun hasStatements(statements: List<Statement>, alternative: Boolean) =
+        statements !== NO_STATEMENTS && statements.any { (_, applyTo) -> applyTo.filter(alternative) }
 
-    internal fun getStatements(statements: List<Statement>, alternative: Boolean, arrays: Boolean) =
-        if (statements === NO_STATEMENTS) statements else statements.filter { (_, applyTo) -> applyTo.filter(alternative, arrays) }
+    internal fun getStatements(statements: List<Statement>, alternative: Boolean) =
+        if (statements === NO_STATEMENTS) statements else statements.filter { (_, applyTo) -> applyTo.filter(alternative) }
 
     private fun List<Statement>.append(other: List<Statement>) =
         if (this === NO_STATEMENTS && other === NO_STATEMENTS) NO_STATEMENTS else this + other
@@ -192,11 +186,6 @@ class NativeName(val nativeName: String) : FunctionModifier, StructMemberModifie
 
 /** Marks reused functions. */
 class Reuse(val source: NativeClass) : FunctionModifier {
-    override val isSpecial = false
-}
-
-/** Disables creation of Java array overloads. */
-object OffHeapOnly : FunctionModifier {
     override val isSpecial = false
 }
 

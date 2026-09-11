@@ -111,7 +111,7 @@ val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefi
             Check(1)..nullable..jboolean.p("isCopy")
         )
 
-        OffHeapOnly..void(
+        void(
             "Release${name}ArrayElements",
 
             JNI_ENV,
@@ -131,7 +131,7 @@ val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefi
     ArrayElementsRoutines("Double", jdouble, jdoubleArray)
 
     fun ArrayRegionRoutines(name: String, elementType: PrimitiveType, arrayType: JObjectType) {
-        OffHeapOnly..void(
+        void(
             "Get${name}ArrayRegion",
 
             JNI_ENV,
@@ -141,7 +141,7 @@ val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefi
             elementType.p("buf")
         )
 
-        OffHeapOnly..void(
+        void(
             "Set${name}ArrayRegion",
 
             JNI_ENV,

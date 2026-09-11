@@ -142,7 +142,7 @@ class Func(
     }
 
     private val hasFunctionAddressParam: Boolean by lazy(LazyThreadSafetyMode.NONE) {
-        nativeClass.binding != null && (nativeClass.binding.apiCapabilities !== APICapabilities.JNI_CAPABILITIES || hasParam { it.nativeType is ArrayType<*> })
+        nativeClass.binding != null && (nativeClass.binding.apiCapabilities !== APICapabilities.JNI_CAPABILITIES)
     }
 
     internal val hasExplicitFunctionAddress
@@ -173,14 +173,8 @@ class Func(
         && !(hasExplicitFunctionAddress && hasNativeCode)
         && (this.returns.hasUnsafe || hasParam { it.hasUnsafe || it has MapToInt })
         && !has<Address>()
-        && !hasParam { it.nativeType is ArrayType<*> }
         && (!has<Macro> { expression != null })
     }
-
-    internal val hasArrayOverloads
-        get() = !has<OffHeapOnly>() && this.parameters
-            .count { it.isAutoSizeResultOut }
-            .let { autoSizeResultOutParams -> this.parameters.asSequence().any { (it.has<MultiType>() || it.isArrayParameter(autoSizeResultOutParams)) && !(it === this.parameters[0] && CaptureCallState.matches(it)) } }
 
     private val ReturnValue.javaMethodType
         get() = this.nativeType.let {
@@ -226,8 +220,6 @@ class Func(
         (
             if (nativeType is PointerType<*> && nativeType.elementType is StructType && (has<Check>() || has<Unsafe>() || getReferenceParam<AutoSize>(name) != null))
                 "$javaMethodType.Buffer"
-            else if (nativeType is ArrayType<*>)
-                "${nativeType.mapping.primitive}[]"
             else if (has<MapToInt>())
                 "int"
             else
@@ -247,11 +239,7 @@ class Func(
         }
 
     private fun Parameter.asNativeMethodParam(nativeOnly: Boolean) =
-        (if (nativeType is ArrayType<*>)
-            "${nativeType.mapping.primitive}[]"
-        else
-            nativeType.nativeMethodType
-        ).let {
+        nativeType.nativeMethodType.let {
             if (nativeOnly) {
                 "${nativeType.annotate(it)} $name"
             } else {
@@ -269,9 +257,7 @@ class Func(
             else
                 "$name.$ADDRESS"
         nativeType.isPointerData             ->
-            if (nativeType is ArrayType<*>)
-                name
-            else if (!isAutoSizeResultOut && (has(nullable) || (has(optional) && mode === NORMAL)))
+            if (!isAutoSizeResultOut && (has(nullable) || (has(optional) && mode === NORMAL)))
                 "memAddressSafe($name)"
             else
                 "memAddress($name)"
@@ -501,10 +487,7 @@ class Func(
                 if (mode === NORMAL || !it.isInput) {
                     var expression = it.name
                     if (!it.isInput) {
-                        expression += if (it.nativeType is ArrayType<*>)
-                            "[0]"
-                        else
-                            ".get($expression.position())"
+                        expression += ".get($expression.position())"
                     } else if (autoSize.factor != null)
                         expression = autoSize.factor.scaleInv(expression)
 
@@ -529,7 +512,7 @@ class Func(
                     val expression =
                         if (referenceTransform is SingleValueTransform || referenceTransform === PointerArrayTransformSingle) {
                             "1"
-                        } else if (referenceTransform is PointerArrayTransform || reference.nativeType is ArrayType<*>) {
+                        } else if (referenceTransform is PointerArrayTransform) {
                             if (reference has nullable)
                                 "lengthSafe(${autoSize.reference})"
                             else
@@ -943,7 +926,6 @@ class Func(
             return
         }
 
-        val hasArrays = hasParam { it.nativeType is ArrayType<*> }
         val code = if (has<Code>()) get() else Code.NO_CODE
 
         // Get function address
@@ -952,7 +934,7 @@ class Func(
             nativeClass.binding!!.generateFunctionAddress(this, this@Func)
 
         // Generate checks
-        printCode(code.javaInit, false, hasArrays)
+        printCode(code.javaInit, false)
         if (Module.CHECKS && !has<Macro>())
             generateChecks(NORMAL)
 
@@ -967,16 +949,16 @@ class Func(
             println("$t$t${autoSizeType}Buffer ${autoSizeParam.name} = stack.calloc$autoSizeType(1);")
         }
 
-        val hasFinally = hasStack || code.hasStatements(code.javaFinally, false, hasArrays)
+        val hasFinally = hasStack || code.hasStatements(code.javaFinally, false)
 
         // Call the native method
-        generateCodeBeforeNative(code, false, hasArrays, hasFinally)
+        generateCodeBeforeNative(code, false, hasFinally)
 
         if (hasCustomJNI || !has<Address>()) {
             generateNativeMethodCall(
                 code,
-                code.hasStatements(code.javaAfterNative, false, hasArrays),
-                hasStack || code.hasStatements(code.javaFinally, false, hasArrays)
+                code.hasStatements(code.javaAfterNative, false),
+                hasStack || code.hasStatements(code.javaFinally, false)
             ) {
                 printList(getNativeParams()) {
                     it.asNativeMethodArgument(NORMAL)
@@ -984,7 +966,7 @@ class Func(
             }
         }
 
-        generateCodeAfterNative(code, false, hasArrays, hasFinally)
+        generateCodeAfterNative(code, false, hasFinally)
 
         if (returns.isStructValue) {
             println("${if (hasFinally) "$t$t$t" else "$t$t"}return ${getParams { it has ReturnParam }.map { it.name }.singleOrNull() ?: RESULT};")
@@ -1019,7 +1001,7 @@ class Func(
                             paramMap[expression].run { this != null && nativeType.mapping !== PrimitiveMapping.INT }
                             ||
                             expression.indexOf('(').run {
-                                if (this == -1) false else expression.substring(0, this).run {
+                                this != -1 && expression.substring(0, this).run {
                                     nativeClass.functions
                                         .singleOrNull { it.nativeName == this }?.let { it.returns.nativeType.mapping !== PrimitiveMapping.INT } == true
                                 }
@@ -1044,24 +1026,24 @@ class Func(
                     }
                 }
                 println(");")
-            } else if (code.hasStatements(code.javaAfterNative, false, hasArrays)) {
+            } else if (code.hasStatements(code.javaAfterNative, false)) {
                 if (hasFinally)
                     print(t)
                 println("$t${t}return $RESULT;")
             }
         }
 
-        generateCodeFinally(code, false, hasArrays, hasStack)
+        generateCodeFinally(code, false, hasStack)
 
         println("$t}")
     }
 
-    private fun PrintWriter.printCode(statements: List<Code.Statement>, alternative: Boolean, arrays: Boolean, indent: String = "") {
+    private fun PrintWriter.printCode(statements: List<Code.Statement>, alternative: Boolean, indent: String = "") {
         if (statements.isEmpty())
             return
 
         statements
-            .filter { (_, applyTo) -> applyTo.filter(alternative, arrays) }
+            .filter { (_, applyTo) -> applyTo.filter(alternative) }
             .forEach { (code) ->
                 print(indent)
                 println(code)
@@ -1076,16 +1058,15 @@ class Func(
             }
         else
             when {
-                single                           -> "${param.name}.get(0)"
-                param.nativeType is ArrayType<*> -> "${param.name}[0]"
-                else                             -> "${param.name}.get(${param.name}.position())"
+                single -> "${param.name}.get(0)"
+                else   -> "${param.name}.get(${param.name}.position())"
             }.let {
                 val custom = param.get<AutoSizeResultParam>().expression
                 custom?.replace("\$original", it) ?: it.let { expression -> if (param.nativeType.mapping === PointerMapping.DATA_INT) expression else "(int)$expression" }
             }
 
-    private fun PrintWriter.generateCodeBeforeNative(code: Code, alternative: Boolean, arrays: Boolean, hasFinally: Boolean) {
-        printCode(code.javaBeforeNative, alternative, arrays , "")
+    private fun PrintWriter.generateCodeBeforeNative(code: Code, alternative: Boolean, hasFinally: Boolean) {
+        printCode(code.javaBeforeNative, alternative)
 
         if (hasFinally) {
             if (code.javaFinally.any { (statement) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
@@ -1098,12 +1079,12 @@ class Func(
         }
     }
 
-    private fun PrintWriter.generateCodeAfterNative(code: Code, alternative: Boolean, arrays: Boolean, hasFinally: Boolean) {
-        printCode(code.javaAfterNative, alternative, arrays, if (hasFinally) t else "")
+    private fun PrintWriter.generateCodeAfterNative(code: Code, alternative: Boolean, hasFinally: Boolean) {
+        printCode(code.javaAfterNative, alternative, if (hasFinally) t else "")
     }
 
-    private fun PrintWriter.generateCodeFinally(code: Code, alternative: Boolean, arrays: Boolean, hasStack: Boolean) {
-        val finally = code.getStatements(code.javaFinally, alternative, arrays)
+    private fun PrintWriter.generateCodeFinally(code: Code, alternative: Boolean, hasStack: Boolean) {
+        val finally = code.getStatements(code.javaFinally, alternative)
         if (hasStack || finally.isNotEmpty()) {
             println("$t$t} finally {")
             finally.forEach { (statement) ->
@@ -1194,7 +1175,7 @@ class Func(
         nativeClass.binding?.generateAlternativeMethods(this, this@Func, transforms)
 
         // Apply RawPointer transformations.
-        parameters.filter { it.has<RawPointer>() && it.nativeType !is ArrayType<*> }.let { params ->
+        parameters.filter { it.has<RawPointer>() }.let { params ->
             if (params.isEmpty())
                 return@let
 
@@ -1653,7 +1634,6 @@ class Func(
 
         // Append CodeFunctionTransform statements to Code
 
-        val hasArrays = hasParam { it.nativeType is ArrayType<*> }
         val code = transforms
             .asSequence()
             .filter { (_, value) -> value is CodeFunctionTransform<*> }
@@ -1679,7 +1659,7 @@ class Func(
                 println("$t$t${param.asJavaMethodParam(false)} = ${transform.transformCall(param, param.name)};")
             }
 
-        printCode(code.javaInit, true, hasArrays)
+        printCode(code.javaInit, true)
         if (Module.CHECKS && !macro)
             generateChecks(ALTERNATIVE, transforms)
 
@@ -1692,11 +1672,11 @@ class Func(
         if (hasStack)
             println("$t${t}MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();")
 
-        val hasFinally = hasStack || code.hasStatements(code.javaFinally, true, hasArrays)
+        val hasFinally = hasStack || code.hasStatements(code.javaFinally, true)
 
         // Call the native method
 
-        generateCodeBeforeNative(code, true, hasArrays, hasFinally)
+        generateCodeBeforeNative(code, true, hasFinally)
 
         if (hideAutoSizeResultParam) {
             val autoSizeParam = getParam { it.has<AutoSizeResultParam>() }
@@ -1712,14 +1692,14 @@ class Func(
             }
         }
 
-        val returnLater = code.hasStatements(code.javaAfterNative, true, hasArrays) || transforms[returns] is ReturnLaterTransform
+        val returnLater = code.hasStatements(code.javaAfterNative, true) || transforms[returns] is ReturnLaterTransform
         generateNativeMethodCall(code, returnLater, hasFinally) {
             printList(getNativeParams()) {
                 it.transformCallOrElse(transforms, it.asNativeMethodArgument(ALTERNATIVE))
             }
         }
 
-        generateCodeAfterNative(code, true, hasArrays, hasFinally)
+        generateCodeAfterNative(code, true, hasFinally)
 
         // Return
 
@@ -1786,7 +1766,7 @@ class Func(
             }
         }
 
-        generateCodeFinally(code, true, hasArrays, hasStack)
+        generateCodeFinally(code, true, hasStack)
 
         println("$t}")
     }
@@ -1835,30 +1815,17 @@ class Func(
     }
 
     internal fun generateFunction(writer: PrintWriter) {
-        val hasArrays = hasParam { it.nativeType is ArrayType<*> }
-        val hasCritical = false/* && nativeClass.binding?.apiCapabilities != APICapabilities.JNI_CAPABILITIES && !parameters.contains(JNI_ENV)*/
-        if (hasCritical) {
-            writer.generateFunctionImpl(hasArrays, hasCritical, critical = true)
-        }
-        writer.generateFunctionImpl(hasArrays, hasCritical, critical = false)
+        writer.generateFunctionImpl()
     }
 
-    private fun PrintWriter.generateFunctionImpl(hasArrays: Boolean, hasCritical: Boolean, critical: Boolean) {
+    private fun PrintWriter.generateFunctionImpl() {
         if (ifDirective != null) {
             println("#if${ifDirective}")
         }
         val params = ArrayList<String>(4 + parameters.size)
-        if (!critical)
-            params.add("JNIEnv *$JNIENV, jclass clazz")
+        params.add("JNIEnv *$JNIENV, jclass clazz")
         getNativeParams(withExplicitFunctionAddress = false).map {
-            if (it.nativeType is ArrayType<*>) {
-                if (critical)
-                    "jint ${it.name}__length, j${it.nativeType.mapping.primitive}* ${it.name}"
-                else
-                    "j${it.nativeType.mapping.primitive}Array ${it.name}$POINTER_POSTFIX"
-            } else {
-                "${it.nativeType.jniFunctionType} ${it.name}${if (it.nativeType is PointerType<*> || it.nativeType is StructType) POINTER_POSTFIX else ""}"
-            }
+            "${it.nativeType.jniFunctionType} ${it.name}${if (it.nativeType is PointerType<*> || it.nativeType is StructType) POINTER_POSTFIX else ""}"
         }.toCollection(params)
         if (hasFunctionAddressParam)
             params.add("jlong $FUNCTION_ADDRESS")
@@ -1867,33 +1834,8 @@ class Func(
 
         // Function signature
 
-        print("JNIEXPORT${if (critical && workaroundJDK8167409()) "_CRITICAL" else ""} ${returns.jniFunctionType} JNICALL ${JNI_NAME(hasArrays, critical)}")
+        print("JNIEXPORT ${returns.jniFunctionType} JNICALL ${JNI_NAME()}")
         println("(${if (params.isEmpty()) "void" else params.joinToString(", ")}) {")
-
-        if (hasCritical && !(critical || hasArrays)) {
-            // Unused parameter macro
-            printUnusedParameters(false)
-
-            print(t)
-            if (!returns.isVoid && !returns.isStructValue)
-                print("return ")
-
-            print(JNI_NAME(hasArrays, critical = true, ignoreArrayType = true))
-            print('(')
-
-            params.clear()
-            getNativeParams(withExplicitFunctionAddress = true, withJNIEnv = false)
-                .mapTo(params) { "${it.name}${if (it.nativeType is PointerType<*> || it.nativeType is StructType) POINTER_POSTFIX else ""}" }
-            if (hasFunctionAddressParam)
-                params.add(FUNCTION_ADDRESS)
-            if (returns.isStructValue && !hasParam { it has ReturnParam })
-                params.add(RESULT)
-            print(params.joinToString(", "))
-
-            println(");")
-            println("}")
-            return
-        }
 
         // Cast function address to pointer
 
@@ -1906,77 +1848,29 @@ class Func(
 
         // Cast addresses to pointers
 
-        if (!hasCritical || !hasArrays) {
-            getNativeParams(withExplicitFunctionAddress = false)
-                .filter { it.nativeType.castAddressToPointer }
-                .forEach {
-                    val variableType = it.toNativeType(if (nativeClass.binding == null || (it === parameters[0] && CaptureCallState.matches(it))) null else nativeClass.binding, pointerMode = true)
+        getNativeParams(withExplicitFunctionAddress = false)
+            .filter { it.nativeType.castAddressToPointer }
+            .forEach {
+                val variableType = it.toNativeType(if (nativeClass.binding == null || (it === parameters[0] && CaptureCallState.matches(it))) null else nativeClass.binding, pointerMode = true)
 
-                    print(t)
-                    if (it.nativeType is FunctionType && variableType.contains("(*)")) {
-                        print(variableType.replace("(*)", "(*${it.name})"))
-                    } else {
-                        print(variableType)
-                        if (!variableType.endsWith('*')) {
-                            print(' ')
-                        }
-                        print(it.name)
+                print(t)
+                if (it.nativeType is FunctionType && variableType.contains("(*)")) {
+                    print(variableType.replace("(*)", "(*${it.name})"))
+                } else {
+                    print(variableType)
+                    if (!variableType.endsWith('*')) {
+                        print(' ')
                     }
-                    println(
-                        " = (${variableType})${if (variableType != "uintptr_t") "(uintptr_t)" else ""}${it.name}$POINTER_POSTFIX;"
-                    )
+                    print(it.name)
                 }
-        }
+                println(
+                    " = (${variableType})${if (variableType != "uintptr_t") "(uintptr_t)" else ""}${it.name}$POINTER_POSTFIX;"
+                )
+            }
 
         // Custom code
 
-        var code = if (has<Code>()) get() else Code.NO_CODE
-        if (hasArrays) {
-            if (!critical) {
-                code = code.append(
-                    nativeBeforeCall = getParams { it.nativeType is ArrayType<*> }.joinToString("\n$t", prefix = t) {
-                        "j${(it.nativeType.mapping as PointerMapping).primitive} *${it.name} = ${
-                            "(*$JNIENV)->Get${(it.nativeType as PointerType<*>).mapping.box}ArrayElements($JNIENV, ${it.name}$POINTER_POSTFIX, NULL)".let { expression ->
-                                if (it.has<Nullable>())
-                                    "${it.name}$POINTER_POSTFIX == NULL ? NULL : $expression"
-                                else
-                                    expression
-                            }
-                        };"
-                    },
-                    nativeAfterCall = getParams { it.nativeType is ArrayType<*> }
-                        .withIndex()
-                        .sortedByDescending { (index) -> index }
-                        .map { (_, value) -> value }
-                        .joinToString("\n$t", prefix = t) {
-                            "(*$JNIENV)->Release${(it.nativeType as PointerType<*>).mapping.box}ArrayElements($JNIENV, ${it.name}$POINTER_POSTFIX, ${it.name}, 0);".let { expression ->
-                                if (it.has<Nullable>())
-                                    "if (${it.name} != NULL) { $expression }"
-                                else
-                                    expression
-                            }
-                        }
-                )
-            }
-            if (hasCritical) {
-                val callPrefix = if (!returns.isVoid && !returns.isStructValue) {
-                    if (critical) "return " else "$RESULT = "
-                } else {
-                    ""
-                }
-                code = code.append(
-                    nativeCall = "$t$callPrefix${JNI_NAME(hasArrays = true, critical = true, ignoreArrayType = true)}(${getNativeParams()
-                        .joinToString(", ") {
-                            if (it.nativeType is ArrayType<*>)
-                                "(uintptr_t)${it.name}"
-                            else
-                                "${it.name}${if (it.nativeType is PointerType<*> || it.nativeType is StructType) POINTER_POSTFIX else ""}"
-                        }
-                    }${if (returns.isStructValue) ", $RESULT" else ""});"
-                )
-            }
-        }
-
+        val code = if (has<Code>()) get() else Code.NO_CODE
         if (code.nativeAfterCall != null && !returns.isVoid && !returns.isStructValue)
             println("$t${returns.jniFunctionType} $RESULT;")
 
@@ -1984,7 +1878,7 @@ class Func(
 
         // Unused parameter macro
 
-        printUnusedParameters(critical)
+        printUnusedParameters()
 
         // Call native function
 
@@ -2051,51 +1945,17 @@ class Func(
         }
     }
 
-    private fun workaroundJDK8167409(ignoreArrayType: Boolean = false): Boolean = parameters.size.let {
-        6 <= it || (5 <= it && returns.isStructValue && !hasParam { param -> param has ReturnParam })
-    } && parameters[0].nativeType.let { type ->
-        (type is PointerType<*> && (ignoreArrayType || type !is ArrayType<*>)) || type.mapping.let { it is PrimitiveMapping && 4 < it.bytes }
+    private fun JNI_NAME(): String {
+        return "Java_${nativeClass.nativeFileNameJNI}_${if (isNativeOnly) "" else "n"}${name.asJNIName}"
     }
 
-    private fun JNI_NAME(hasArrays: Boolean, critical: Boolean, ignoreArrayType: Boolean = false): String {
-        return "${nativeClass.nativeFileNameJNI}_${if (isNativeOnly) "" else "n"}${name.asJNIName}${if (nativeClass.module.arrayOverloads && (hasArrays || hasArrayOverloads))
-            getNativeParams(withExplicitFunctionAddress = false)
-                .joinToString(
-                    "",
-                    prefix = "__",
-                    postfix = "J".repeat((if (returns.isStructValue) 1 else 0) + (if (hasFunctionAddressParam) 1 else 0))
-                ) {
-                    if (it.nativeType is ArrayType<*> && !(critical && ignoreArrayType))
-                        it.nativeType.jniSignatureArray
-                    else
-                        it.nativeType.jniSignatureStrict
-                }
+    private fun PrintWriter.printUnusedParameters() {
+        println(
+            if (parameters.contains(JNI_ENV) || (nativeClass.binding != null && !hasFunctionAddressParam))
+                "${t}UNUSED_PARAM(clazz)"
             else
-                ""
-        }".let {
-            if (critical) {
-                if (workaroundJDK8167409(ignoreArrayType))
-                    "CRITICAL($it)"
-                else
-                    "JavaCritical_$it"
-            } else {
-                "Java_$it"
-            }
-        }
-    }
-
-    private fun PrintWriter.printUnusedParameters(critical: Boolean) {
-        if (!critical)
-            println(
-                if (parameters.contains(JNI_ENV) || (nativeClass.binding != null && !hasFunctionAddressParam))
-                    "${t}UNUSED_PARAM(clazz)"
-                else
-                    "${t}UNUSED_PARAMS($JNIENV, clazz)"
-            )
-        else
-            getParams { it.nativeType is ArrayType<*> }.forEach {
-                println("${t}UNUSED_PARAM(${it.name}__length)")
-            }
+                "${t}UNUSED_PARAMS($JNIENV, clazz)"
+        )
     }
 
 }

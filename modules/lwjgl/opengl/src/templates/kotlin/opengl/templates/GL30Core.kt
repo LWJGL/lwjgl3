@@ -136,7 +136,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
     void("VertexAttribI4ubv", GLuint("index"), Check(4)..GLbyte.const.p("v"))
     void("VertexAttribI4usv", GLuint("index"), Check(4)..GLshort.const.p("v"))
 
-    OffHeapOnly..void(
+    void(
         "VertexAttribIPointer",
 
         GLuint("index"),

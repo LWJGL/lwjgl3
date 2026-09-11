@@ -47,7 +47,7 @@ val stdlib = "LibCStdlib".nativeClass(Module.CORE_LIBC) {
         AutoSizeResult..size_t("size")
     )
 
-    OffHeapOnly..void(
+    void(
         "free",
 
         MultiTypeAll..Unsafe..nullable..void.p("ptr")
@@ -64,7 +64,7 @@ val stdlib = "LibCStdlib".nativeClass(Module.CORE_LIBC) {
 
     Code(
         nativeCall = "${t}__aligned_free(ptr);"
-    )..OffHeapOnly..void(
+    )..void(
         "aligned_free",
 
         Unsafe..MultiTypeAll..nullable..void.p("ptr")

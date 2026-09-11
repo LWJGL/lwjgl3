@@ -7,8 +7,6 @@ package opencl.templates
 import org.lwjgl.generator.*
 import opencl.*
 
-const val INVALID_PROPERTY = "#INVALID_PROPERTY"
-
 val CL11 = "CL11".nativeClassCL("CL11") {
     extends = CL10
     IntConstant(
@@ -103,12 +101,7 @@ val CL11 = "CL11".nativeClassCL("CL11") {
     val BufferRectHostRowPitch = size_t("host_row_pitch")
     val BufferRectHostSlicePitch = size_t("host_slice_pitch")
 
-    Code(
-        javaInit = statement(
-            "\t\tif (!blocking_read) { throw new IllegalArgumentException(\"Non blocking reads cannot be used when the ptr parameter is a Java array.\"); }",
-            ApplyTo.ARRAY_ONLY
-        )
-    )..cl_int(
+    cl_int(
         "EnqueueReadBufferRect",
 
         cl_command_queue("command_queue"),
@@ -132,12 +125,7 @@ val CL11 = "CL11".nativeClassCL("CL11") {
         EVENT
     )
 
-    Code(
-        javaInit = statement(
-            "\t\tif (!blocking_write) { throw new IllegalArgumentException(\"Non blocking writes cannot be used when the ptr parameter is a Java array.\"); }",
-            ApplyTo.ARRAY_ONLY
-        )
-    )..cl_int(
+    cl_int(
         "EnqueueWriteBufferRect",
 
         cl_command_queue("command_queue"),

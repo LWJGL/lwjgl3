@@ -132,7 +132,7 @@ val GL14 = "GL14".nativeClassGL("GL14") {
         Check(1)..GLdouble.const.p("coord")
     )
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "FogCoordPointer",
 
         GLenum("type"),
@@ -206,7 +206,7 @@ val GL14 = "GL14".nativeClassGL("GL14") {
     DeprecatedGL..void("SecondaryColor3usv", Check(3)..GLushort.const.p("v"))
     DeprecatedGL..void("SecondaryColor3uiv", Check(3)..GLuint.const.p("v"))
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "SecondaryColorPointer",
 
         GLint("size"),

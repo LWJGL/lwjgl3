@@ -170,11 +170,11 @@ open class IntegerType(name: String, mapping: PrimitiveMapping, val unsigned: Bo
             // Most ABIs pass 8-bit & 16-bit parameters as 32-bit values.
             // An explicit cast is required to zero-extend the jbyte/jshort arguments.
             PrimitiveMapping.BYTE    -> if (unsigned) "U" else "B"
-            PrimitiveMapping.SHORT   -> if (unsigned) "C" else "S"
+            PrimitiveMapping.SHORT   -> if (unsigned) "C" else "S" // jshort/jchar for signed/unsigned
             PrimitiveMapping.INT     -> ""
-            PrimitiveMapping.LONG    -> "J"
-            PrimitiveMapping.CLONG   -> "N"
-            PrimitiveMapping.POINTER -> "P"
+            PrimitiveMapping.LONG    -> "J" // int64_t
+            PrimitiveMapping.CLONG   -> "N" // long
+            PrimitiveMapping.POINTER -> "P" // uintptr_t
             else                     -> throw IllegalStateException(this.toString())
         }
 }
@@ -323,27 +323,6 @@ class CharSequenceType internal constructor(
     override val const by lazy { CharSequenceType(this.name.const, this.mapping, true, elementType) }
 }
 
-// Java arrays (automatically used for array overloads)
-class ArrayType<T : NativeType>(
-    type: PointerType<T>,
-    mapping: PointerMapping = type.mapping
-) : PointerType<T>(
-    type.name,
-    mapping,
-    true,
-    type.elementType
-) {
-    internal val jniSignatureArray get() = when (this.mapping.primitive) {
-        "byte"   -> "_3B"
-        "double" -> "_3D"
-        "float"  -> "_3F"
-        "int"    -> "_3I"
-        "long"   -> "_3J"
-        "short"  -> "_3S"
-        else     -> throw IllegalStateException(this.toString())
-    }
-}
-
 // Pointers wrapped in Java classes
 open class WrappedPointerType(
     /** The Java wrapper class. */
@@ -479,11 +458,10 @@ class CharMapping(
 
 open class PointerMapping private constructor(
     javaMethodType: KClass<*>,
-    val byteShift: String,
-    val supportsArrayOverload: Boolean = false
+    val byteShift: String
 ) : TypeMapping("jlong", Long::class, javaMethodType) {
 
-    private constructor(javaMethodType: KClass<*>, byteShift: Int) : this(javaMethodType, byteShift.toString(), byteShift != 0)
+    private constructor(javaMethodType: KClass<*>, byteShift: Int) : this(javaMethodType, byteShift.toString())
 
     companion object {
         internal val OPAQUE_POINTER = PointerMapping(Long::class, "POINTER_SHIFT")
@@ -591,7 +569,7 @@ internal fun NativeType.annotate(type: String, text: String = type) = annotation
 }
 
 internal val NativeType.castAddressToPointer
-    get() = (this is PointerType<*> && this !is ArrayType<*> && this !== va_list) || this is StructType
+    get() = (this is PointerType<*> && this !== va_list) || this is StructType
 
 internal val NativeType.isPointer
     get() = this is PointerType<*> || this.mapping === PrimitiveMapping.POINTER
@@ -604,6 +582,3 @@ internal val NativeType.isReference
 
 internal val NativeType.isPointerSize
     get() = this.mapping === PointerMapping.DATA_INT || this.mapping === PointerMapping.DATA_POINTER || this.mapping === PointerMapping.DATA_CLONG
-
-internal val NativeType.isArray
-    get() = this is PointerType<*> && this.mapping.supportsArrayOverload

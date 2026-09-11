@@ -81,8 +81,6 @@ class Parameter(
     internal val isAutoSizeResultOut
         get() = has<AutoSizeResultParam>() && !isInput
 
-    internal fun isArrayParameter(autoSizeResultOutParams: Int) = nativeType.isArray && (!isAutoSizeResultOut || autoSizeResultOutParams != 1)
-
     internal fun toNativeType(binding: APIBinding?, pointerMode: Boolean = false) =
         if (binding == null || this === JNI_ENV || nativeType is StructType)
             nativeType.name.let {
@@ -103,32 +101,6 @@ class Parameter(
     private fun copyModifiers(other: Parameter): Parameter {
         if (other.hasModifiers())
             this._modifiers = HashMap(other.modifiers)
-        return this
-    }
-
-    internal fun removeArrayModifiers(): Parameter {
-        if (has(optional) && has<MultiType>())
-            _modifiers.remove(Nullable::class)
-
-        _modifiers.remove(PointerArray::class)
-        _modifiers.remove(Return::class)
-        _modifiers.remove(SingleValue::class)
-        _modifiers.remove(MultiType::class)
-
-        return this
-    }
-
-    /**
-     * If this parameter has a modifier of the specified type, it replaces it with the result of the specified function.
-     *
-     * @param replaceWith a function that takes the current modifier and returns the new one
-     *
-     * @return this parameter
-     */
-    internal inline fun <reified T : ParameterModifier> replaceModifier(replaceWith: (T) -> T): Parameter {
-        if (this.has<T>())
-            _modifiers[T::class] = replaceWith(this.get())
-
         return this
     }
 

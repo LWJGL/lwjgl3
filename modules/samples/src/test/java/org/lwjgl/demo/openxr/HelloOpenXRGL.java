@@ -522,32 +522,40 @@ public class HelloOpenXRGL {
         colorShader = ShadersGL.createShaderProgram(ShadersGL.colVertShader, ShadersGL.colFragShader);
         screenShader = ShadersGL.createShaderProgram(ShadersGL.screenVertShader, ShadersGL.texFragShader);
 
-        {
-            cubeVertexBuffer = glGenBuffers();
-            glBindBuffer(GL_ARRAY_BUFFER, cubeVertexBuffer);
-            glBufferData(GL_ARRAY_BUFFER, Geometry.cubeVertices, GL_STATIC_DRAW);
+        try (MemoryStack stack = stackPush()) {
+            {
+                cubeVertexBuffer = glGenBuffers();
+                glBindBuffer(GL_ARRAY_BUFFER, cubeVertexBuffer);
+                FloatBuffer fp = stack.mallocFloat(Geometry.cubeVertices.length);
+                fp.put(Geometry.cubeVertices).flip();
+                glBufferData(GL_ARRAY_BUFFER, fp, GL_STATIC_DRAW);
 
-            cubeIndexBuffer = glGenBuffers();
-            glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, cubeIndexBuffer);
-            glBufferData(GL_ELEMENT_ARRAY_BUFFER, Geometry.cubeIndices, GL_STATIC_DRAW);
+                cubeIndexBuffer = glGenBuffers();
+                glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, cubeIndexBuffer);
+                ShortBuffer sp = stack.mallocShort(Geometry.cubeIndices.length);
+                sp.put(Geometry.cubeIndices).flip();
+                glBufferData(GL_ELEMENT_ARRAY_BUFFER, sp, GL_STATIC_DRAW);
 
-            cubeVAO = glGenVertexArrays();
-            glBindVertexArray(cubeVAO);
-            glEnableVertexAttribArray(0);
-            glEnableVertexAttribArray(1);
-            glVertexAttribPointer(0, 3, GL_FLOAT, false, 4 * 3 * 2, 0);
-            glVertexAttribPointer(1, 3, GL_FLOAT, false, 24, 12);
-        }
-        {
-            quadVAO = glGenVertexArrays();
-            quadVertexBuffer = glGenBuffers();
-            glBindVertexArray(quadVAO);
-            glBindBuffer(GL_ARRAY_BUFFER, quadVertexBuffer);
-            glBufferData(GL_ARRAY_BUFFER, Geometry.quadVertices, GL_STATIC_DRAW);
-            glEnableVertexAttribArray(0);
-            glVertexAttribPointer(0, 2, GL_FLOAT, false, 4 * 4, 0);
-            glEnableVertexAttribArray(1);
-            glVertexAttribPointer(1, 2, GL_FLOAT, false, 4 * 4, 2 * 4);
+                cubeVAO = glGenVertexArrays();
+                glBindVertexArray(cubeVAO);
+                glEnableVertexAttribArray(0);
+                glEnableVertexAttribArray(1);
+                glVertexAttribPointer(0, 3, GL_FLOAT, false, 4 * 3 * 2, 0);
+                glVertexAttribPointer(1, 3, GL_FLOAT, false, 24, 12);
+            }
+            {
+                quadVAO = glGenVertexArrays();
+                quadVertexBuffer = glGenBuffers();
+                glBindVertexArray(quadVAO);
+                glBindBuffer(GL_ARRAY_BUFFER, quadVertexBuffer);
+                FloatBuffer fp = stack.mallocFloat(Geometry.quadVertices.length);
+                fp.put(Geometry.quadVertices).flip();
+                glBufferData(GL_ARRAY_BUFFER, fp, GL_STATIC_DRAW);
+                glEnableVertexAttribArray(0);
+                glVertexAttribPointer(0, 2, GL_FLOAT, false, 4 * 4, 0);
+                glEnableVertexAttribArray(1);
+                glVertexAttribPointer(1, 2, GL_FLOAT, false, 4 * 4, 2 * 4);
+            }
         }
 
         glBindBuffer(GL_ARRAY_BUFFER, 0);

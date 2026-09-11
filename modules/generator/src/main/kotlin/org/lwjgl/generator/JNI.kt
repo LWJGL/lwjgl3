@@ -14,7 +14,6 @@ object JNI : GeneratorTargetNative(Module.CORE, "JNI") {
     // TODO: ignore the cached signatures with a build flag
 
     private val signatures = ConcurrentHashMap<Signature, Unit>()
-    private val signaturesArray = ConcurrentHashMap<SignatureArray, Unit>()
 
     init {
         // Force generation of signatures that are not used by any binding, but are required for
@@ -25,11 +24,8 @@ object JNI : GeneratorTargetNative(Module.CORE, "JNI") {
     }
 
     private val sortedSignatures by lazy(LazyThreadSafetyMode.NONE) { signatures.keys.sorted() }
-    private val sortedSignaturesArray by lazy(LazyThreadSafetyMode.NONE) { signaturesArray.keys.sorted() }
 
     internal fun register(function: Func) = signatures.put(Signature(function), Unit)
-    internal fun registerArray(function: Func) = signaturesArray.put(SignatureArray(function), Unit)
-
     internal fun register(function: CallbackFunction) = signatures.put(Signature(function), Unit)
 
     init {
@@ -84,17 +80,6 @@ object JNI : GeneratorTargetNative(Module.CORE, "JNI") {
             if (it.arguments.isNotEmpty())
                 print(it.arguments.asSequence()
                     .mapIndexed { i, param -> "${param.nativeMethodType} param$i" }
-                    .joinToString(", ", postfix = ", "))
-            println("long $FUNCTION_ADDRESS);")
-        }
-
-        println("\n$t// Array API\n")
-
-        sortedSignaturesArray.forEach {
-            print("${t}public static native ${it.returnType.nativeMethodType} ${it.signature}(")
-            if (it.arguments.isNotEmpty())
-                print(it.arguments.asSequence()
-                    .mapIndexed { i, param -> if (param is ArrayType<*>) "${param.mapping.primitive} @Nullable [] param$i" else "${param.nativeMethodType} param$i" }
                     .joinToString(", ", postfix = ", "))
             println("long $FUNCTION_ADDRESS);")
         }
@@ -200,29 +185,8 @@ object JNI : GeneratorTargetNative(Module.CORE, "JNI") {
             }
             println("); }")
         }
-
-        println("\n$t// Array API\n")
-
-        sortedSignaturesArray.forEach {
-            print("${t}public static native ${it.returnType.nativeMethodType} ${it.signature}(")
-            if (it.arguments.isNotEmpty())
-                print(it.arguments.asSequence()
-                    .mapIndexed { i, param -> if (param is ArrayType<*>) "${param.mapping.primitive} @Nullable [] param$i" else "${param.nativeMethodType} param$i" }
-                    .joinToString(", ", postfix = ", "))
-            println("long $FUNCTION_ADDRESS);")
-        }
         println("\n}")
     }
-
-    private val NativeType.nativeType
-        get() = if (this.isPointer)
-            "uintptr_t"
-        else if (this.mapping == PrimitiveMapping.CLONG)
-            "long"
-        else
-            this.jniFunctionType
-
-    private val NativeType.jniFunctionTypeArray get() = if (this is ArrayType<*>) "j${this.mapping.primitive}Array" else this.jniFunctionType
 
     override fun PrintWriter.generateNative() {
         nativeDirective("""
@@ -272,57 +236,6 @@ object JNI : GeneratorTargetNative(Module.CORE, "JNI") {
 }
 """)
         }
-
-        println()
-
-        sortedSignaturesArray.forEach {
-            print(
-                """JNIEXPORT ${it.returnType.jniFunctionType} JNICALL Java_org_lwjgl_system_JNI_${it.signatureArray}(JNIEnv *$JNIENV, jclass clazz, ${
-                if (it.arguments.isEmpty()) "" else it.arguments
-                    .mapIndexed { i, param -> "${param.jniFunctionTypeArray} param$i" }
-                    .joinToString(", ")
-                }, jlong $FUNCTION_ADDRESS) {
-    UNUSED_PARAMS($JNIENV, clazz)
-    ${it.arguments.asSequence()
-        .mapIndexedNotNull { i, type -> if (type !is ArrayType<*>) null else "void *paramArray$i = param$i == NULL ? NULL : (*$JNIENV)->Get${type.mapping.box}ArrayElements($JNIENV, param$i, NULL);" }
-        .joinToString("\n$t")}
-    """)
-            if (it.returnType.mapping !== TypeMapping.VOID) {
-                val resultType = it.returnType.jniFunctionType
-                print("$resultType $RESULT = ")
-                if (it.returnType.abiType != resultType)
-                    print("($resultType)")
-            }
-            print("((${it.returnType.abiType} (${if (it.callingConvention === CallingConvention.STDCALL) "APIENTRY " else ""}*) ")
-            print(it.arguments.asSequence()
-                .joinToString(", ", prefix = "(", postfix = ")") { arg -> arg.nativeType })
-            print(")(uintptr_t)$FUNCTION_ADDRESS)(")
-            print(it.arguments.asSequence()
-                .mapIndexed { i, param -> if (param is ArrayType<*>)
-                    "(uintptr_t)paramArray$i"
-                else if (param.isPointer)
-                    "(uintptr_t)param$i"
-                else if (param.mapping === PrimitiveMapping.CLONG)
-                    "(long)param$i"
-                else
-                    "param$i" }
-                .joinToString(", "))
-
-            println(""");
-    ${it.arguments.asSequence()
-        .withIndex()
-        .sortedByDescending { (index) -> index }
-        .mapNotNull { (index, type) ->
-            if (type !is ArrayType<*>)
-                null
-            else
-                "if (param$index != NULL) { (*$JNIENV)->Release${type.mapping.box}ArrayElements($JNIENV, param$index, paramArray$index, 0); }"
-        }
-        .joinToString("\n$t")}${if (it.returnType.mapping === TypeMapping.VOID) "" else """
-    return $RESULT;"""}
-}""")
-        }
-
         println("\nEXTERN_C_EXIT")
     }
 }
@@ -371,43 +284,6 @@ private open class Signature constructor(
         javaSignature0.compareTo(javaSignature1).let { if (it != 0) return it }
 
         return this.signatureNative.compareTo(other.signatureNative)
-    }
-
-}
-
-private class SignatureArray constructor(
-    callingConvention: CallingConvention,
-    returnType: NativeType,
-    arguments: List<NativeType>
-) : Signature(callingConvention, returnType, arguments) {
-
-    val signatureArray = "${signature}__${arguments.asSequence().joinToString("") { if (it is ArrayType<*>) it.jniSignatureArray else it.jniSignatureStrict }}J"
-
-    constructor(function: Func) : this(
-        function.nativeClass.callingConvention,
-        function.returns.nativeType,
-        function.parameters.asSequence()
-            .filter { it !== EXPLICIT_FUNCTION_ADDRESS }
-            .map { it.nativeType }
-            .toList()
-    )
-
-    override fun equals(other: Any?) = other is SignatureArray && this.signatureArray == other.signatureArray
-
-    override fun hashCode(): Int = signatureArray.hashCode()
-
-    override fun compareTo(other: Signature): Int {
-        this.callingConvention.ordinal.compareTo(other.callingConvention.ordinal).let { if (it != 0) return it }
-        this.returnType.jniSignature.compareTo(other.returnType.jniSignature).let { if (it != 0) return it }
-
-        val javaSignature0 = this.arguments.asSequence().joinToString("") { it.jniSignatureJava }
-        val javaSignature1 = other.arguments.asSequence().joinToString("") { it.jniSignatureJava }
-
-        javaSignature0.length.compareTo(javaSignature1.length).let { if (it != 0) return it }
-        this.arguments.size.compareTo(other.arguments.size).let { if (it != 0) return it }
-        javaSignature0.compareTo(javaSignature1).let { if (it != 0) return it }
-
-        return this.signatureArray.compareTo((other as SignatureArray).signatureArray)
     }
 
 }

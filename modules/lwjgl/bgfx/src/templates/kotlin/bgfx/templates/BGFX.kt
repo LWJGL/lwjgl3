@@ -1050,14 +1050,14 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         AutoSize("_data")..uint32_t("_size")
     )
 
-    OffHeapOnly..bgfx_memory_t.const.p(
+    bgfx_memory_t.const.p(
         "make_ref",
 
         MultiTypeAll..void.const.p("_data"),
         AutoSize("_data")..uint32_t("_size")
     )
 
-    OffHeapOnly..bgfx_memory_t.const.p(
+    bgfx_memory_t.const.p(
         "make_ref_release",
 
         MultiTypeAll..void.const.p("_data"),

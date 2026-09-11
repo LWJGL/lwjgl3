@@ -61,7 +61,6 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
-    OffHeapOnly..
     unsigned_char.p(
         "resize_uint8_srgb",
 
@@ -81,7 +80,6 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
-    OffHeapOnly..
     unsigned_char.p(
         "resize_uint8_linear",
 
@@ -101,7 +99,6 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
-    OffHeapOnly..
     float.p(
         "resize_float_linear",
 
@@ -155,7 +152,6 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
-    OffHeapOnly..
     void.p(
         "resize",
 

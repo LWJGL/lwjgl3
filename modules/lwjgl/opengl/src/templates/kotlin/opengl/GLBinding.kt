@@ -66,7 +66,7 @@ val GLBinding = Generator.register(object : APIBinding(
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "GL11" || function has DeprecatedGL
 
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}long $FUNCTION_ADDRESS = GL.getICD().${function.name};")
+        throw UnsupportedOperationException("OpenGL functions are not called with an explicit function address: ${function.name}")
     }
 
     private val EXTENSION_NAME = "[A-Za-z0-9_]+".toRegex()

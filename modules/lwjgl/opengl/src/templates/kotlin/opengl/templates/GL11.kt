@@ -877,7 +877,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         GLenum("mode")
     )
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "ColorPointer",
 
         GLint("size"),
@@ -945,7 +945,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         Check(1)..GLboolean.const.p("flag")
     )
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "EdgeFlagPointer",
 
         GLsizei("stride"),
@@ -1263,7 +1263,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         GLuint("mask")
     )
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "IndexPointer",
 
         AutoType("pointer", GL_UNSIGNED_BYTE, GL_SHORT, GL_INT)..GLenum("type"),
@@ -1565,7 +1565,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
     DeprecatedGL..void("Normal3iv", Check(3)..GLint.const.p("v"))
     DeprecatedGL..void("Normal3dv", Check(3)..GLdouble.const.p("v"))
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "NormalPointer",
 
         GLenum("type"),
@@ -1884,7 +1884,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
     DeprecatedGL..void("TexCoord4iv", Check(4)..GLint.const.p("v"))
     DeprecatedGL..void("TexCoord4dv", Check(4)..GLdouble.const.p("v"))
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "TexCoordPointer",
 
         GLint("size"),
@@ -2056,7 +2056,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
     DeprecatedGL..void("Vertex4iv", Check(4)..GLint.const.p("coords"))
     DeprecatedGL..void("Vertex4dv", Check(4)..GLdouble.const.p("coords"))
 
-    OffHeapOnly..DeprecatedGL..void(
+    DeprecatedGL..void(
         "VertexPointer",
 
         GLint("size"),

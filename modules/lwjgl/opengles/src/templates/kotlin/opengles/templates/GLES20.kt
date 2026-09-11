@@ -1415,7 +1415,7 @@ val GLES20 = "GLES20".nativeClassGLES("GLES20", postfix = "") {
         Check(4)..GLfloat.const.p("v")
     )
 
-    OffHeapOnly..void(
+    void(
         "VertexAttribPointer",
 
         GLuint("index"),

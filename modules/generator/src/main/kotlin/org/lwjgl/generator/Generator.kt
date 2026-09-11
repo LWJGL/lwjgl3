@@ -279,7 +279,7 @@ class Generator(private val moduleRoot: String) {
 
         // Generate the template code
         classes.forEach {
-            it.registerFunctions(module.arrayOverloads)
+            it.registerFunctions()
             generate(it, max(moduleLastModified, GENERATOR_LAST_MODIFIED))
         }
     }

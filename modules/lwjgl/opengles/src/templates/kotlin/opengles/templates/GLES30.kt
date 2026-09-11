@@ -693,7 +693,7 @@ val GLES30 = "GLES30".nativeClassGLES("GLES30", postfix = "") {
         )..GLcharASCII.p("name")
     )
 
-    OffHeapOnly..void(
+    void(
         "VertexAttribIPointer",
 
         GLuint("index"),

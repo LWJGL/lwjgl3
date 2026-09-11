@@ -63,8 +63,6 @@ public final class GL {
 
     private static final ThreadLocal<@Nullable GLCapabilities> capabilitiesTLS = new ThreadLocal<>();
 
-    private static ICD icd = new ICDStatic();
-
     private static @Nullable WGLCapabilities capabilitiesWGL;
 
     private static @Nullable GLXCapabilities capabilitiesGLXClient;
@@ -261,7 +259,6 @@ public final class GL {
     public static void setCapabilities(@Nullable GLCapabilities caps) {
         capabilitiesTLS.set(caps);
         ThreadLocalUtil.setCapabilities(caps == null ? NULL : memAddress(caps.addresses));
-        icd.set(caps);
     }
 
     /**
@@ -737,58 +734,6 @@ public final class GL {
         apiFilterExtensions(supportedExtensions, Configuration.OPENGL_EXTENSION_FILTER);
 
         return new GLXCapabilities(functionProvider, supportedExtensions);
-    }
-
-    // Only used by array overloads
-    static GLCapabilities getICD() {
-        return checkCapabilities(icd.get());
-    }
-
-    /** Function pointer provider. */
-    private interface ICD {
-        default void set(@Nullable GLCapabilities caps) {}
-        @Nullable GLCapabilities get();
-    }
-
-    /**
-     * Write-once {@link ICD}.
-     *
-     * <p>This is the default implementation that skips the thread-local lookup. When a new GLCapabilities is set, we compare it to the write-once capabilities.
-     * If different function pointers are found, we fall back to the expensive lookup.</p>
-     */
-    private static class ICDStatic implements ICD {
-
-        private static @Nullable GLCapabilities tempCaps;
-
-        @SuppressWarnings("AssignmentToStaticFieldFromInstanceMethod")
-        @Override
-        public void set(@Nullable GLCapabilities caps) {
-            if (tempCaps == null) {
-                tempCaps = caps;
-            } else if (caps != null && caps != tempCaps && ThreadLocalUtil.areCapabilitiesDifferent(tempCaps.addresses, caps.addresses)) {
-                apiLog("[WARNING] Incompatible context detected. Falling back to thread-local lookup for GL contexts.");
-                icd = GL::getCapabilities; // fall back to thread/process lookup
-            }
-        }
-
-        @Override
-        public GLCapabilities get() {
-            return WriteOnce.caps;
-        }
-
-        private static final class WriteOnce {
-            // This will be initialized the first time get() above is called
-            static final GLCapabilities caps;
-
-            static {
-                GLCapabilities tempCaps = ICDStatic.tempCaps;
-                if (tempCaps == null) {
-                    throw new IllegalStateException("No GLCapabilities instance has been set");
-                }
-                caps = tempCaps;
-            }
-        }
-
     }
 
 }

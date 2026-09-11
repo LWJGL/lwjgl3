@@ -55,8 +55,6 @@ public final class GLES {
 
     private static final ThreadLocal<@Nullable GLESCapabilities> capabilitiesTLS = new ThreadLocal<>();
 
-    private static ICD icd = new ICDStatic();
-
     static {
         Library.loadSystem(System::load, System::loadLibrary, GLES.class, "org.lwjgl.opengles", Platform.mapLibraryNameBundled("lwjgl_opengles"));
 
@@ -253,7 +251,6 @@ public final class GLES {
     public static void setCapabilities(@Nullable GLESCapabilities caps) {
         capabilitiesTLS.set(caps);
         ThreadLocalUtil.setCapabilities(caps == null ? NULL : memAddress(caps.addresses));
-        icd.set(caps);
     }
 
     /**
@@ -412,58 +409,6 @@ public final class GLES {
         setCapabilities(caps);
 
         return caps;
-    }
-
-    // Only used by array overloads
-    static GLESCapabilities getICD() {
-        return checkCapabilities(icd.get());
-    }
-
-    /** Function pointer provider. */
-    private interface ICD {
-        default void set(@Nullable GLESCapabilities caps) {}
-        @Nullable GLESCapabilities get();
-    }
-
-    /**
-     * Write-once {@link ICD}.
-     *
-     * <p>This is the default implementation that skips the thread-local lookup. When a new GLESCapabilities is set, we compare it to the write-once
-     * capabilities. If different function pointers are found, we fall back to the expensive lookup.</p>
-     */
-    private static class ICDStatic implements ICD {
-
-        private static @Nullable GLESCapabilities tempCaps;
-
-        @SuppressWarnings("AssignmentToStaticFieldFromInstanceMethod")
-        @Override
-        public void set(@Nullable GLESCapabilities caps) {
-            if (tempCaps == null) {
-                tempCaps = caps;
-            } else if (caps != null && caps != tempCaps && ThreadLocalUtil.areCapabilitiesDifferent(tempCaps.addresses, caps.addresses)) {
-                apiLog("[WARNING] Incompatible context detected. Falling back to thread-local lookup for GLES contexts.");
-                icd = GLES::getCapabilities; // fall back to thread/process lookup
-            }
-        }
-
-        @Override
-        public GLESCapabilities get() {
-            return WriteOnce.caps;
-        }
-
-        private static final class WriteOnce {
-            // This will be initialized the first time get() above is called
-            static final GLESCapabilities caps;
-
-            static {
-                GLESCapabilities tempCaps = ICDStatic.tempCaps;
-                if (tempCaps == null) {
-                    throw new IllegalStateException("No GLESCapabilities instance has been set");
-                }
-                caps = tempCaps;
-            }
-        }
-
     }
 
 }

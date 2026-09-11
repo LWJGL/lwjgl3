@@ -43,7 +43,7 @@ private val GLESBinding = register(object : APIBinding(
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "GLES20"
 
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}long $FUNCTION_ADDRESS = GLES.getICD().${function.name};")
+        throw UnsupportedOperationException("OpenGL ES functions are not called with an explicit function address: ${function.name}")
     }
 
     private val EXTENSION_NAME = "[A-Za-z0-9_]+".toRegex()

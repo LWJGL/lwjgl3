@@ -247,7 +247,7 @@ class NativeClass internal constructor(
             "$className#${it.name}()"
     }
 
-    internal fun registerFunctions(generateArrayOverloads: Boolean) {
+    internal fun registerFunctions() {
         if (binding != null) {
             functions.asSequence()
                 // This will generate additional signatures that cover the entire
@@ -258,119 +258,6 @@ class NativeClass internal constructor(
         }
 
         genFunctions
-        if (!generateArrayOverloads)
-            return
-
-        functions.asSequence()
-            .filter(Func::hasArrayOverloads)
-            .forEach { func ->
-                val multiTypeParams = func.parameters.filter { it.has<MultiType>() }
-                val autoSizeResultOutParams = func.parameters.count { it.isAutoSizeResultOut }
-
-                if (multiTypeParams.isEmpty() || func.parameters.any { it.isArrayParameter(autoSizeResultOutParams) }) {
-                    val overload = Func(
-                        returns = func.returns,
-                        simpleName = func.simpleName,
-                        name = func.name,
-                        nativeClass = this@NativeClass,
-                        parameters = func.parameters.asSequence().map {
-                            if (it.isArrayParameter(autoSizeResultOutParams))
-                                it
-                                    .copy(ArrayType(it.nativeType as PointerType<*>))
-                                    .removeArrayModifiers()
-                            else
-                                func[it.name].removeArrayModifiers()
-                        }.toList().toTypedArray()
-                    ).copyModifiers(func)
-
-                    if (!overload.hasCustomJNI)
-                        JNI.registerArray(overload)
-
-                    genFunctions.add(overload)
-                }
-
-                if (multiTypeParams.isEmpty())
-                    return@forEach
-
-                val multiType = multiTypeParams.first().get<MultiType>()
-                multiType.types.asSequence()
-                    .filter { it !== PointerMapping.DATA_POINTER }
-                    .let {
-                        if (multiType.byteArray)
-                            sequenceOf(PointerMapping.DATA_BYTE) + it
-                        else
-                            it
-                    }
-                    .forEach { autoType ->
-                        val overload = Func(
-                            returns = func.returns,
-                            simpleName = func.simpleName,
-                            name = func.name,
-                            nativeClass = this@NativeClass,
-                            parameters = func.parameters.asSequence().map {
-                                if (it.isArrayParameter(autoSizeResultOutParams))
-                                    it
-                                        .copy(ArrayType(it.nativeType as PointerType<*>))
-                                        .removeArrayModifiers()
-                                else if (it.has<MultiType>())
-                                    it
-                                        .copy(ArrayType(it.nativeType as PointerType<*>, autoType))
-                                        .removeArrayModifiers()
-                                        .replaceModifier<Check> { check ->
-                                            Check("${check.expression.let { expression ->
-                                                if (expression.contains(' ')) "($expression)" else expression
-                                            }} >> ${autoType.byteShift}")
-                                        }
-                                else
-                                    func[it.name].removeArrayModifiers()
-                            }.toList().toTypedArray()
-                        ).copyModifiers(func)
-
-                        overload.parameters.asSequence().filter { param ->
-                            param.has<AutoSize>() && multiTypeParams.any { param.get<AutoSize>().hasReference(it.name) }
-                        }.forEach {
-                            // TODO: This is correct for now, but we may want to add a flag to AutoSize for better control
-                            fun getAutoSizeFactor(factor: AutoSizeFactor, byteShift: Int): AutoSizeFactor? {
-                                if (factor.operator == "/")
-                                    return null
-
-                                try {
-                                    val value = factor.expression.toInt() * (if (factor.operator == "<<") -1 else 1) - byteShift
-                                    if (value == 0)
-                                        return null
-
-                                    return if (value < 0)
-                                        AutoSizeFactor.shl("${-value}")
-                                    else
-                                        AutoSizeFactor.shr("$value")
-                                } catch (_: NumberFormatException) {
-                                    return null
-                                }
-                            }
-
-                            val autoSize = it.get<AutoSize>()
-                            it.replaceModifier(
-                                if (autoSize.factor == null)
-                                    AutoSizeShl(
-                                        autoType.byteShift,
-                                        autoSize.reference,
-                                        *autoSize.dependent
-                                    )
-                                else
-                                    AutoSize(
-                                        autoSize.reference,
-                                        *autoSize.dependent,
-                                        factor = getAutoSizeFactor(autoSize.factor, autoType.byteShift.toInt())
-                                    )
-                            )
-                        }
-
-                        if (!overload.hasCustomJNI)
-                            JNI.registerArray(overload)
-
-                        genFunctions.add(overload)
-                    }
-            }
     }
 
     private fun registerLink(
@@ -476,15 +363,15 @@ class NativeClass internal constructor(
                         func.hasParam { param ->
                             param.nativeType is PointerType<*> && (param.has<Check>() || func.getReferenceParam<AutoSize>(param.name).let {
                                 if (it == null)
-                                    (!param.has<Nullable>() || param.nativeType is CharSequenceType) && param.nativeType.elementType !is StructType
+                                    (!param.has<Nullable>() || param.nativeType is CharSequenceType || param.has<Terminated>()) && param.nativeType.elementType !is StructType
                                 else
-                                    it.get<AutoSize>().reference != param.name // dependent auto-size
+                                    it.get<AutoSize>().reference != param.name || (param.has<Nullable>() && !param.get<Nullable>().optional) // dependent auto-size
                             })
-                        } || (module.arrayOverloads && func.hasArrayOverloads) || (func.has<IgnoreMissing>() && binding?.apiCapabilities != APICapabilities.JNI_CAPABILITIES)
+                        } || (func.has<IgnoreMissing>() && binding?.apiCapabilities != APICapabilities.JNI_CAPABILITIES)
                     })
                     staticImports.add("org.lwjgl.system.Checks.*")
             }
-            if (binding != null && functions.any { !it.hasCustomJNI || it.hasArrayOverloads })
+            if (binding != null && functions.any { !it.hasCustomJNI })
                 staticImports.add("org.lwjgl.system.JNI.*")
             if (hasLibFFI) {
                 println("import org.lwjgl.system.libffi.*;")
@@ -562,8 +449,7 @@ class NativeClass internal constructor(
         }
 
         genFunctions.forEach { func ->
-            if (!func.hasParam { it.nativeType is ArrayType<*> })
-                println("\n$t// --- [ ${func.name} ] ---")
+            println("\n$t// --- [ ${func.name} ] ---")
             try {
                 func.generateMethods(this)
             } catch (e: Exception) {

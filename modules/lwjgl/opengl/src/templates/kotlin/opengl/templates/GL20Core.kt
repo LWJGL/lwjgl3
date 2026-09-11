@@ -510,7 +510,7 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
     void("VertexAttrib4Nusv", GLuint("index"), Check(4)..GLushort.const.p("v"))
     void("VertexAttrib4Nuiv", GLuint("index"), Check(4)..GLuint.const.p("v"))
 
-    OffHeapOnly..void(
+    void(
         "VertexAttribPointer",
 
         GLuint("index"),

@@ -11,8 +11,7 @@ enum class Module(
     val packageName: String,
     packageInfo: String,
     internal val callingConvention: CallingConvention = CallingConvention.DEFAULT,
-    internal val library: JNILibrary? = null,
-    internal val arrayOverloads: Boolean = true
+    internal val library: JNILibrary? = null
 ) {
     CORE("core", "org.lwjgl.system", ""),
     CORE_JNI(
@@ -46,8 +45,7 @@ enum class Module(
     CORE_LINUX_LIBURING(
         "core.linux.liburing",
         "org.lwjgl.system.linux.liburing",
-        "Contains bindings to liburing.", // TODO:
-        arrayOverloads = false
+        "Contains bindings to liburing." // TODO:
     ),
     CORE_MACOS(
         "core.macos",
@@ -142,8 +140,7 @@ enum class Module(
         options. For example, setting {@link org.lwjgl.system.Configuration\#FMOD_LIBRARY_NAME FMOD_LIBRARY_NAME} to "fmodL" will load the logging version of
         the FMOD core library.
         """,
-        CallingConvention.STDCALL,
-        arrayOverloads = false
+        CallingConvention.STDCALL
     ),
     FREETYPE(
         "freetype",
@@ -159,8 +156,7 @@ enum class Module(
             url("https://freetype.org/freetype2/docs/documentation.html", "Documentation"),
             url("https://github.com/freetype/freetype", "Source Repository")
         )}
-        """,
-        arrayOverloads = false
+        """
     ),
     GLFW(
         "glfw",
@@ -202,8 +198,7 @@ enum class Module(
             url("https://harfbuzz.github.io/user-manual.html", "Documentation"),
             url("https://github.com/harfbuzz/harfbuzz", "Source Repository")
         )}
-        """,
-        arrayOverloads = false
+        """
     ),
     HWLOC(
         "hwloc",
@@ -227,8 +222,7 @@ enum class Module(
             url("https://www.open-mpi.org/projects/hwloc/doc/", "Documentation"),
             url("https://github.com/open-mpi/hwloc", "Source Repository")
         )}
-        """,
-        arrayOverloads = false
+        """
     ),
     JAWT(
         "jawt",
@@ -264,8 +258,7 @@ enum class Module(
             url("https://jemalloc.net/jemalloc.3.html", "Documentation"),
             url("https://github.com/jemalloc/jemalloc", "Source Repository")
         )}
-        """,
-        arrayOverloads = false
+        """
     ),
     KTX(
         "ktx",
@@ -285,8 +278,7 @@ enum class Module(
             url("https://github.com/KhronosGroup/KTX-Software", "Source Repository")
         )}
         """,
-        CallingConvention.STDCALL,
-        arrayOverloads = false
+        CallingConvention.STDCALL
     ),
     LLVM(
         "llvm",
@@ -305,8 +297,7 @@ enum class Module(
             url("https://github.com/llvm/llvm-project", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLLVM"),
-        arrayOverloads = false
+        library = JNILibrary.create("LibLLVM")
     ),
     LMDB(
         "lmdb",
@@ -341,15 +332,13 @@ enum class Module(
             url("https://github.com/lz4/lz4", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLZ4", setupAllocator = true),
-        arrayOverloads = false
+        library = JNILibrary.create("LibLZ4", setupAllocator = true)
     ),
     MESHOPTIMIZER(
         "meshoptimizer",
         "org.lwjgl.util.meshoptimizer",
         "Contains bindings to ${url("https://github.com/zeux/meshoptimizer", "meshoptimizer")}, a library that provides algorithms to help optimize meshes.",
-        library = JNILibrary.create("LibMeshOptimizer"),
-        arrayOverloads = false
+        library = JNILibrary.create("LibMeshOptimizer")
     ),
     MIMALLOC(
         "mimalloc",
@@ -372,15 +361,13 @@ enum class Module(
             url("https://microsoft.github.io/mimalloc/topics.html", "Documentation"),
             url("https://github.com/microsoft/mimalloc", "Source Repository")
         )}
-        """,
-        arrayOverloads = false
+        """
     ),
     MSDFGEN(
         "msdfgen",
         "org.lwjgl.util.msdfgen",
         "Contains bindings to ${url("https://github.com/Chlumsky/msdfgen", "msdfgen")}, a multi-channel signed distance field generator library.",
-        library = JNILibrary.create("LibMsdfGen"),
-        arrayOverloads = false
+        library = JNILibrary.create("LibMsdfGen")
     ),
     NANOVG(
         "nanovg",
@@ -441,8 +428,7 @@ enum class Module(
             url("https://learn.microsoft.com/en-us/sql/odbc/reference/odbc-programmer-s-reference", "Documentation")
         )}
         """,
-        CallingConvention.STDCALL,
-        arrayOverloads = false
+        CallingConvention.STDCALL
     ),
     OPENAL(
         "openal",
@@ -562,8 +548,7 @@ enum class Module(
             url("https://github.com/KhronosGroup/OpenXR-SDK", "Source Repository (loader)"),
         )}
         """,
-        CallingConvention.STDCALL,
-        arrayOverloads = false
+        CallingConvention.STDCALL
     ),
     OPUS(
         "opus",
@@ -576,8 +561,7 @@ enum class Module(
             url("https://opus-codec.org/docs/", "Documentation"),
             url("https://github.com/xiph/opus", "Source Repository")
         )}
-        """,
-        arrayOverloads = false
+        """
     ),
     PAR(
         "par",
@@ -607,8 +591,7 @@ git branch -D @{-1}""")}"""}()}
 
         Now open {@code vis/index.html} in your favorite browser to view the profiler.
         """,
-        library = JNILibrary.create("LibRemotery"),
-        arrayOverloads = false
+        library = JNILibrary.create("LibRemotery")
     ),
     RENDERDOC(
         "renderdoc",
@@ -625,8 +608,7 @@ git branch -D @{-1}""")}"""}()}
                 url("https://github.com/baldurk/renderdoc/", "Source Repository"),
             )
         }
-        """,
-        arrayOverloads = false
+        """
     ),
     RPMALLOC(
         "rpmalloc",
@@ -635,8 +617,7 @@ git branch -D @{-1}""")}"""}()}
         Contains bindings to the ${url("https://github.com/mjansson/rpmalloc", "rpmalloc")} library. rpmalloc is a public domain cross platform lock free
         thread caching 16-byte aligned memory allocator implemented in C.
         """,
-        library = JNILibrary.create("LibRPmalloc"),
-        arrayOverloads = false
+        library = JNILibrary.create("LibRPmalloc")
     ),
     SDL(
         "sdl",
@@ -709,8 +690,7 @@ git branch -D @{-1}""")}"""}()}
             .joinToString(separator = "\n")
         }
         </table>
-        """,
-        arrayOverloads = false
+        """
     ),
     SHADERC(
         "shaderc",
@@ -729,8 +709,7 @@ git branch -D @{-1}""")}"""}()}
             "an API supporting standard concurrency patterns across multiple operating systems",
             "increased functionality such as file \\#include support"
         )}
-        """,
-        arrayOverloads = false
+        """
     ),
     SPNG(
         "spng",
@@ -745,8 +724,7 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/randy408/libspng/", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibSPNG", setupAllocator = true),
-        arrayOverloads = false
+        library = JNILibrary.create("LibSPNG", setupAllocator = true)
     ),
     SPVC(
         "spvc",
@@ -754,8 +732,7 @@ git branch -D @{-1}""")}"""}()}
         """
         Contains bindings to ${url("https://github.com/KhronosGroup/SPIRV-Cross", "SPIRV-Cross")}, a library for performing reflection on SPIR-V and
         disassembling SPIR-V back to high level languages.
-        """,
-        arrayOverloads = false
+        """
     ),
     STB(
         "stb",
@@ -784,8 +761,7 @@ git branch -D @{-1}""")}"""}()}
 
         tinyexr is a small, single header-only library to load and save OpenEXR(.exr) images.
         """,
-        library = JNILibrary.create("LibTinyEXR", setupAllocator = true, cpp = true),
-        arrayOverloads = false
+        library = JNILibrary.create("LibTinyEXR", setupAllocator = true, cpp = true)
     ),
     TINYFD(
         "tinyfd",
@@ -811,8 +787,7 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibVma", setupAllocator = true, cpp = true),
-        arrayOverloads = false
+        library = JNILibrary.create("LibVma", setupAllocator = true, cpp = true)
     ),
     VULKAN(
         "vulkan",
@@ -880,8 +855,7 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/facebook/yoga", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibYoga"),
-        arrayOverloads = false
+        library = JNILibrary.create("LibYoga")
     ),
     ZSTD(
         "zstd",
@@ -900,8 +874,7 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/facebook/zstd", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibZstd", setupAllocator = true),
-        arrayOverloads = false
+        library = JNILibrary.create("LibZstd", setupAllocator = true)
     );
 
     companion object {

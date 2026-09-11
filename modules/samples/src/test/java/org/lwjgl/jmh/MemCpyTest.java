@@ -56,9 +56,4 @@ public class MemCpyTest {
         System.arraycopy(a, 0, b, 0, length);
     }
 
-    @Benchmark
-    public void array_libc() {
-        nmemcpy(b, a, length);
-    }
-
 }

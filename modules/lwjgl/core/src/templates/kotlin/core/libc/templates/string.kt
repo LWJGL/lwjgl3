@@ -21,8 +21,7 @@ val string = "LibCString".nativeClass(Module.CORE_LIBC) {
             PointerMapping.DATA_INT,
             PointerMapping.DATA_LONG,
             PointerMapping.DATA_FLOAT,
-            PointerMapping.DATA_DOUBLE,
-            byteArray = true
+            PointerMapping.DATA_DOUBLE
         )..void.p("dest"),
         int("c"),
         AutoSize("dest")..size_t("count")
@@ -50,16 +49,14 @@ val string = "LibCString".nativeClass(Module.CORE_LIBC) {
             PointerMapping.DATA_INT,
             PointerMapping.DATA_LONG,
             PointerMapping.DATA_FLOAT,
-            PointerMapping.DATA_DOUBLE,
-            byteArray = true
+            PointerMapping.DATA_DOUBLE
         )..void.p("dest"),
         MultiType(
             PointerMapping.DATA_SHORT,
             PointerMapping.DATA_INT,
             PointerMapping.DATA_LONG,
             PointerMapping.DATA_FLOAT,
-            PointerMapping.DATA_DOUBLE,
-            byteArray = true
+            PointerMapping.DATA_DOUBLE
         )..void.const.p("src"),
         AutoSize("src", "dest")..size_t("count")
     )
@@ -89,16 +86,14 @@ val string = "LibCString".nativeClass(Module.CORE_LIBC) {
             PointerMapping.DATA_INT,
             PointerMapping.DATA_LONG,
             PointerMapping.DATA_FLOAT,
-            PointerMapping.DATA_DOUBLE,
-            byteArray = true
+            PointerMapping.DATA_DOUBLE
         )..void.p("dest"),
         MultiType(
             PointerMapping.DATA_SHORT,
             PointerMapping.DATA_INT,
             PointerMapping.DATA_LONG,
             PointerMapping.DATA_FLOAT,
-            PointerMapping.DATA_DOUBLE,
-            byteArray = true
+            PointerMapping.DATA_DOUBLE
         )..void.const.p("src"),
         AutoSize("src", "dest")..size_t("count")
     )

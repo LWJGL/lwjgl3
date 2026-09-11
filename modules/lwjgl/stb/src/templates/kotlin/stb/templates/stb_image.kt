@@ -185,7 +185,7 @@ val stb_image = "STBImage".nativeClass(Module.STB, prefix = "STBI_") {
 
     charASCII.const.p("failure_reason", void())
 
-    OffHeapOnly..void(
+    void(
         "image_free",
 
         MultiType(PointerMapping.DATA_SHORT, PointerMapping.DATA_FLOAT)..Unsafe..void.p("retval_from_stbi_load")

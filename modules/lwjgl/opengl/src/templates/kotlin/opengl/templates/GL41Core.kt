@@ -733,7 +733,7 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
     void("VertexAttribL3dv", GLuint("index"), Check(3)..GLdouble.const.p("v"))
     void("VertexAttribL4dv", GLuint("index"), Check(4)..GLdouble.const.p("v"))
 
-    OffHeapOnly..void(
+    void(
         "VertexAttribLPointer",
 
         GLuint("index"),
