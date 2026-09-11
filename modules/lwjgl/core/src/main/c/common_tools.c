@@ -237,4 +237,25 @@ JNIEXPORT void noop_params3(void *param0, void *param1, void *param2) { UNUSED_P
 JNIEXPORT void noop_params4(void *param0, void *param1, void *param2, void *param3) { UNUSED_PARAMS(param0, param1); UNUSED_PARAMS(param2, param3); }
 JNIEXPORT void noop_params5(int param0, int param1, void *param2, void *param3, void *param4) { UNUSED_PARAMS(param0, param1); UNUSED_PARAMS(param2, param3); UNUSED_PARAM(param4); }
 
+// Unsigned 32-bit argument extension probes. On PPC64LE ELFv2, param0 is in r3 and param8 is on the stack.
+// Widen to 64 bits so that incorrect upper bits are observable. Optimized PPC64LE code may rely on the caller to zero-extend uint32_t.
+JNIEXPORT void org_lwjgl_system_uint32_args(
+    uint32_t param0, jint param1, jint param2, jint param3, jint param4, jint param5, jint param6, jint param7, uint32_t param8, uintptr_t result
+) {
+    UNUSED_PARAMS(param1, param2)
+    UNUSED_PARAMS(param3, param4)
+    UNUSED_PARAMS(param5, param6)
+    UNUSED_PARAM(param7)
+
+    ((jlong *)result)[0] = (jlong)param0;
+    ((jlong *)result)[1] = (jlong)param8;
+}
+
+// This signature matches JNI.invokePV. The C compiler sees the unsigned conversions and supplies the correct argument extension.
+JNIEXPORT void org_lwjgl_system_uint32_args_control(
+    jint param0, jint param1, jint param2, jint param3, jint param4, jint param5, jint param6, jint param7, jint param8, uintptr_t result
+) {
+    org_lwjgl_system_uint32_args((uint32_t)param0, param1, param2, param3, param4, param5, param6, param7, (uint32_t)param8, result);
+}
+
 EXTERN_C_EXIT

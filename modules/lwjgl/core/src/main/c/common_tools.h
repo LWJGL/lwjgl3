@@ -21,6 +21,7 @@ DISABLE_WARNINGS()
 #include <jni.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <stdint.h>
 ENABLE_WARNINGS()
 
 // Per-thread data, stored in a platform-specific thread-local.
