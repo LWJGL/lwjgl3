@@ -10,95 +10,90 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMOrc {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            OrcExecutionSessionSetErrorReporter                   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcExecutionSessionSetErrorReporter"),
-            OrcExecutionSessionGetSymbolStringPool                = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcExecutionSessionGetSymbolStringPool"),
-            OrcSymbolStringPoolClearDeadEntries                   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcSymbolStringPoolClearDeadEntries"),
-            OrcExecutionSessionIntern                             = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcExecutionSessionIntern"),
-            OrcRetainSymbolStringPoolEntry                        = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcRetainSymbolStringPoolEntry"),
-            OrcExecutionSessionLookup                             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcExecutionSessionLookup"),
-            OrcReleaseSymbolStringPoolEntry                       = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcReleaseSymbolStringPoolEntry"),
-            OrcSymbolStringPoolEntryStr                           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcSymbolStringPoolEntryStr"),
-            OrcReleaseResourceTracker                             = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcReleaseResourceTracker"),
-            OrcResourceTrackerTransferTo                          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcResourceTrackerTransferTo"),
-            OrcResourceTrackerRemove                              = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcResourceTrackerRemove"),
-            OrcDisposeDefinitionGenerator                         = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcDisposeDefinitionGenerator"),
-            OrcDisposeMaterializationUnit                         = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcDisposeMaterializationUnit"),
-            OrcCreateCustomMaterializationUnit                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcCreateCustomMaterializationUnit"),
-            OrcAbsoluteSymbols                                    = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcAbsoluteSymbols"),
-            OrcLazyReexports                                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcLazyReexports"),
-            OrcDisposeMaterializationResponsibility               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcDisposeMaterializationResponsibility"),
-            OrcMaterializationResponsibilityGetTargetDylib        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityGetTargetDylib"),
-            OrcMaterializationResponsibilityGetExecutionSession   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityGetExecutionSession"),
-            OrcMaterializationResponsibilityGetSymbols            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityGetSymbols"),
-            OrcDisposeCSymbolFlagsMap                             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcDisposeCSymbolFlagsMap"),
-            OrcMaterializationResponsibilityGetInitializerSymbol  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityGetInitializerSymbol"),
-            OrcMaterializationResponsibilityGetRequestedSymbols   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityGetRequestedSymbols"),
-            OrcDisposeSymbols                                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcDisposeSymbols"),
-            OrcMaterializationResponsibilityNotifyResolved        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityNotifyResolved"),
-            OrcMaterializationResponsibilityNotifyEmitted         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityNotifyEmitted"),
-            OrcMaterializationResponsibilityDefineMaterializing   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityDefineMaterializing"),
-            OrcMaterializationResponsibilityFailMaterialization   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityFailMaterialization"),
-            OrcMaterializationResponsibilityReplace               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityReplace"),
-            OrcMaterializationResponsibilityDelegate              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityDelegate"),
-            OrcMaterializationResponsibilityAddDependencies       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityAddDependencies"),
-            OrcMaterializationResponsibilityAddDependenciesForAll = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcMaterializationResponsibilityAddDependenciesForAll"),
-            OrcExecutionSessionCreateBareJITDylib                 = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcExecutionSessionCreateBareJITDylib"),
-            OrcExecutionSessionCreateJITDylib                     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcExecutionSessionCreateJITDylib"),
-            OrcExecutionSessionGetJITDylibByName                  = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcExecutionSessionGetJITDylibByName"),
-            OrcJITDylibCreateResourceTracker                      = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcJITDylibCreateResourceTracker"),
-            OrcJITDylibGetDefaultResourceTracker                  = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcJITDylibGetDefaultResourceTracker"),
-            OrcJITDylibDefine                                     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcJITDylibDefine"),
-            OrcJITDylibClear                                      = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcJITDylibClear"),
-            OrcJITDylibAddGenerator                               = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcJITDylibAddGenerator"),
-            OrcCreateCustomCAPIDefinitionGenerator                = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcCreateCustomCAPIDefinitionGenerator"),
-            OrcLookupStateContinueLookup                          = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcLookupStateContinueLookup"),
-            OrcCreateDynamicLibrarySearchGeneratorForProcess      = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcCreateDynamicLibrarySearchGeneratorForProcess"),
-            OrcCreateDynamicLibrarySearchGeneratorForPath         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcCreateDynamicLibrarySearchGeneratorForPath"),
-            OrcCreateStaticLibrarySearchGeneratorForPath          = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcCreateStaticLibrarySearchGeneratorForPath"),
-            OrcCreateNewThreadSafeContext                         = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcCreateNewThreadSafeContext"),
-            OrcCreateNewThreadSafeContextFromLLVMContext          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcCreateNewThreadSafeContextFromLLVMContext"),
-            OrcDisposeThreadSafeContext                           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcDisposeThreadSafeContext"),
-            OrcCreateNewThreadSafeModule                          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcCreateNewThreadSafeModule"),
-            OrcDisposeThreadSafeModule                            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcDisposeThreadSafeModule"),
-            OrcThreadSafeModuleWithModuleDo                       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcThreadSafeModuleWithModuleDo"),
-            OrcJITTargetMachineBuilderDetectHost                  = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcJITTargetMachineBuilderDetectHost"),
-            OrcJITTargetMachineBuilderCreateFromTargetMachine     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcJITTargetMachineBuilderCreateFromTargetMachine"),
-            OrcDisposeJITTargetMachineBuilder                     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcDisposeJITTargetMachineBuilder"),
-            OrcJITTargetMachineBuilderGetTargetTriple             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcJITTargetMachineBuilderGetTargetTriple"),
-            OrcJITTargetMachineBuilderSetTargetTriple             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcJITTargetMachineBuilderSetTargetTriple"),
-            OrcObjectLayerAddObjectFile                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcObjectLayerAddObjectFile"),
-            OrcObjectLayerAddObjectFileWithRT                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcObjectLayerAddObjectFileWithRT"),
-            OrcObjectLayerEmit                                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcObjectLayerEmit"),
-            OrcDisposeObjectLayer                                 = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcDisposeObjectLayer"),
-            OrcIRTransformLayerEmit                               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcIRTransformLayerEmit"),
-            OrcIRTransformLayerSetTransform                       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcIRTransformLayerSetTransform"),
-            OrcObjectTransformLayerSetTransform                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcObjectTransformLayerSetTransform"),
-            OrcCreateLocalIndirectStubsManager                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcCreateLocalIndirectStubsManager"),
-            OrcDisposeIndirectStubsManager                        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcDisposeIndirectStubsManager"),
-            OrcCreateLocalLazyCallThroughManager                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcCreateLocalLazyCallThroughManager"),
-            OrcDisposeLazyCallThroughManager                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcDisposeLazyCallThroughManager"),
-            OrcCreateDumpObjects                                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcCreateDumpObjects"),
-            OrcDisposeDumpObjects                                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcDisposeDumpObjects"),
-            OrcDumpObjects_CallOperator                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMOrcDumpObjects_CallOperator");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        void OrcExecutionSessionSetErrorReporter(@FFMPointer long ES, @FFMPointer long ReportError, @FFMPointer long Ctx);
+        @FFMPointer long OrcExecutionSessionGetSymbolStringPool(@FFMPointer long ES);
+        void OrcSymbolStringPoolClearDeadEntries(@FFMPointer long SSP);
+        @FFMPointer long OrcExecutionSessionIntern(@FFMPointer long ES, @FFMPointer long Name);
+        void OrcRetainSymbolStringPoolEntry(@FFMPointer long S);
+        void OrcExecutionSessionLookup(@FFMPointer long ES, @FFMUnsigned int K, @FFMNullable @FFMPointer long SearchOrder, long SearchOrderSize, @FFMNullable @FFMPointer long Symbols, long SymbolsSize, @FFMPointer long HandleResult, @FFMNullable @FFMPointer long Ctx);
+        void OrcReleaseSymbolStringPoolEntry(@FFMPointer long S);
+        @FFMPointer long OrcSymbolStringPoolEntryStr(@FFMPointer long S);
+        void OrcReleaseResourceTracker(@FFMPointer long RT);
+        void OrcResourceTrackerTransferTo(@FFMPointer long SrcRT, @FFMPointer long DstRT);
+        @FFMPointer long OrcResourceTrackerRemove(@FFMPointer long RT);
+        void OrcDisposeDefinitionGenerator(@FFMPointer long DG);
+        void OrcDisposeMaterializationUnit(@FFMPointer long MU);
+        @FFMPointer long OrcCreateCustomMaterializationUnit(@FFMPointer long Name, @FFMPointer long Ctx, @FFMPointer long Syms, long NumSyms, @FFMNullable @FFMPointer long InitSym, @FFMPointer long Materialize, @FFMPointer long Discard, @FFMPointer long Destroy);
+        @FFMPointer long OrcAbsoluteSymbols(@FFMPointer long Syms, long NumPairs);
+        @FFMPointer long OrcLazyReexports(@FFMPointer long LCTM, @FFMPointer long ISM, @FFMPointer long SourceRef, @FFMPointer long CallableAliases, long NumPairs);
+        void OrcDisposeMaterializationResponsibility(@FFMPointer long MR);
+        @FFMPointer long OrcMaterializationResponsibilityGetTargetDylib(@FFMPointer long MR);
+        @FFMPointer long OrcMaterializationResponsibilityGetExecutionSession(@FFMPointer long MR);
+        @FFMPointer long OrcMaterializationResponsibilityGetSymbols(@FFMPointer long MR, @FFMPointer long NumPairs);
+        void OrcDisposeCSymbolFlagsMap(@FFMPointer long Pairs);
+        @FFMPointer long OrcMaterializationResponsibilityGetInitializerSymbol(@FFMPointer long MR);
+        @FFMPointer long OrcMaterializationResponsibilityGetRequestedSymbols(@FFMPointer long MR, @FFMPointer long NumSymbols);
+        void OrcDisposeSymbols(@FFMPointer long Symbols);
+        @FFMPointer long OrcMaterializationResponsibilityNotifyResolved(@FFMPointer long MR, @FFMPointer long Symbols, long NumPairs);
+        @FFMPointer long OrcMaterializationResponsibilityNotifyEmitted(@FFMPointer long MR, @FFMPointer long SymbolDepGroups, long NumSymbolDepGroups);
+        @FFMPointer long OrcMaterializationResponsibilityDefineMaterializing(@FFMPointer long MR, @FFMPointer long Pairs, long NumPairs);
+        void OrcMaterializationResponsibilityFailMaterialization(@FFMPointer long MR);
+        @FFMPointer long OrcMaterializationResponsibilityReplace(@FFMPointer long MR, @FFMPointer long MU);
+        @FFMPointer long OrcMaterializationResponsibilityDelegate(@FFMPointer long MR, @FFMPointer long Symbols, long NumSymbols, @FFMPointer long Result);
+        void OrcMaterializationResponsibilityAddDependencies(@FFMPointer long MR, @FFMPointer long Name, @FFMPointer long Dependencies, long NumPairs);
+        void OrcMaterializationResponsibilityAddDependenciesForAll(@FFMPointer long MR, @FFMPointer long Dependencies, long NumPairs);
+        @FFMPointer long OrcExecutionSessionCreateBareJITDylib(@FFMPointer long ES, @FFMPointer long Name);
+        @FFMPointer long OrcExecutionSessionCreateJITDylib(@FFMPointer long ES, @FFMPointer long Result, @FFMPointer long Name);
+        @FFMPointer long OrcExecutionSessionGetJITDylibByName(@FFMPointer long ES, @FFMPointer long Name);
+        @FFMPointer long OrcJITDylibCreateResourceTracker(@FFMPointer long JD);
+        @FFMPointer long OrcJITDylibGetDefaultResourceTracker(@FFMPointer long JD);
+        @FFMPointer long OrcJITDylibDefine(@FFMPointer long JD, @FFMPointer long MU);
+        @FFMPointer long OrcJITDylibClear(@FFMPointer long JD);
+        void OrcJITDylibAddGenerator(@FFMPointer long JD, @FFMPointer long DG);
+        @FFMPointer long OrcCreateCustomCAPIDefinitionGenerator(@FFMPointer long F, @FFMNullable @FFMPointer long Ctx, @FFMNullable @FFMPointer long Dispose);
+        void OrcLookupStateContinueLookup(@FFMPointer long S, @FFMPointer long Err);
+        @FFMPointer long OrcCreateDynamicLibrarySearchGeneratorForProcess(@FFMPointer long Result, @FFMCChar byte GlobalPrefx, @FFMNullable @FFMPointer long Filter, @FFMNullable @FFMPointer long FilterCtx);
+        @FFMPointer long OrcCreateDynamicLibrarySearchGeneratorForPath(@FFMPointer long Result, @FFMPointer long FileName, @FFMCChar byte GlobalPrefix, @FFMNullable @FFMPointer long Filter, @FFMNullable @FFMPointer long FilterCtx);
+        @FFMPointer long OrcCreateStaticLibrarySearchGeneratorForPath(@FFMPointer long Result, @FFMPointer long ObjLayer, @FFMPointer long FileName);
+        @FFMPointer long OrcCreateNewThreadSafeContext();
+        @FFMPointer long OrcCreateNewThreadSafeContextFromLLVMContext(@FFMPointer long Ctx);
+        void OrcDisposeThreadSafeContext(@FFMPointer long TSCtx);
+        @FFMPointer long OrcCreateNewThreadSafeModule(@FFMPointer long M, @FFMPointer long TSCtx);
+        void OrcDisposeThreadSafeModule(@FFMPointer long TSM);
+        @FFMPointer long OrcThreadSafeModuleWithModuleDo(@FFMPointer long TSM, @FFMPointer long F, @FFMPointer long Ctx);
+        @FFMPointer long OrcJITTargetMachineBuilderDetectHost(@FFMPointer long Result);
+        @FFMPointer long OrcJITTargetMachineBuilderCreateFromTargetMachine(@FFMPointer long TM);
+        void OrcDisposeJITTargetMachineBuilder(@FFMPointer long JTMB);
+        @FFMPointer long OrcJITTargetMachineBuilderGetTargetTriple(@FFMPointer long JTMB);
+        void OrcJITTargetMachineBuilderSetTargetTriple(@FFMPointer long JTMB, @FFMPointer long TargetTriple);
+        @FFMPointer long OrcObjectLayerAddObjectFile(@FFMPointer long ObjLayer, @FFMPointer long JD, @FFMPointer long ObjBuffer);
+        @FFMPointer long OrcObjectLayerAddObjectFileWithRT(@FFMPointer long ObjLayer, @FFMPointer long RT, @FFMPointer long ObjBuffer);
+        void OrcObjectLayerEmit(@FFMPointer long ObjLayer, @FFMPointer long R, @FFMPointer long ObjBuffer);
+        void OrcDisposeObjectLayer(@FFMPointer long ObjLayer);
+        void OrcIRTransformLayerEmit(@FFMPointer long IRTransformLayer, @FFMPointer long MR, @FFMPointer long TSM);
+        void OrcIRTransformLayerSetTransform(@FFMPointer long IRTransformLayer, @FFMPointer long TransformFunction, @FFMPointer long Ctx);
+        void OrcObjectTransformLayerSetTransform(@FFMPointer long ObjTransformLayer, @FFMPointer long TransformFunction, @FFMPointer long Ctx);
+        @FFMPointer long OrcCreateLocalIndirectStubsManager(@FFMPointer long TargetTriple);
+        void OrcDisposeIndirectStubsManager(@FFMPointer long ISM);
+        @FFMPointer long OrcCreateLocalLazyCallThroughManager(@FFMPointer long TargetTriple, @FFMPointer long ES, long ErrorHandlerAddr, @FFMPointer long LCTM);
+        void OrcDisposeLazyCallThroughManager(@FFMPointer long LCTM);
+        @FFMPointer long OrcCreateDumpObjects(@FFMPointer long DumpDir, @FFMPointer long IdentifierOverride);
+        void OrcDisposeDumpObjects(@FFMPointer long DumpObjects);
+        @FFMPointer long OrcDumpObjects_CallOperator(@FFMPointer long DumpObjects, @FFMPointer long ObjBuffer);
     }
 
     public static final int
@@ -127,71 +122,42 @@ public class LLVMOrc {
     // --- [ LLVMOrcExecutionSessionSetErrorReporter ] ---
 
     /** {@code void LLVMOrcExecutionSessionSetErrorReporter(LLVMOrcExecutionSessionRef ES, LLVMOrcErrorReporterFunction ReportError, void * Ctx)} */
-    public static void nLLVMOrcExecutionSessionSetErrorReporter(long ES, long ReportError, long Ctx) {
-        long __functionAddress = Functions.OrcExecutionSessionSetErrorReporter;
-        if (CHECKS) {
-            check(ES);
-            check(Ctx);
-        }
-        invokePPPV(ES, ReportError, Ctx, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcExecutionSessionSetErrorReporter(LLVMOrcExecutionSessionRef ES, LLVMOrcErrorReporterFunction ReportError, void * Ctx)} */
-    public static void LLVMOrcExecutionSessionSetErrorReporter(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcErrorReporterFunction") LLVMOrcErrorReporterFunctionI ReportError, @NativeType("void *") long Ctx) {
-        nLLVMOrcExecutionSessionSetErrorReporter(ES, ReportError.address(), Ctx);
+    public static void LLVMOrcExecutionSessionSetErrorReporter(@NativeType("LLVMOrcExecutionSessionRef") long ES, LLVMOrcErrorReporterFunction ReportError, @NativeType("void *") long Ctx) {
+        $.OrcExecutionSessionSetErrorReporter(ES, ReportError.address(), Ctx);
     }
 
     // --- [ LLVMOrcExecutionSessionGetSymbolStringPool ] ---
 
     /** {@code LLVMOrcSymbolStringPoolRef LLVMOrcExecutionSessionGetSymbolStringPool(LLVMOrcExecutionSessionRef ES)} */
-    @NativeType("LLVMOrcSymbolStringPoolRef")
-    public static long LLVMOrcExecutionSessionGetSymbolStringPool(@NativeType("LLVMOrcExecutionSessionRef") long ES) {
-        long __functionAddress = Functions.OrcExecutionSessionGetSymbolStringPool;
-        if (CHECKS) {
-            check(ES);
-        }
-        return invokePP(ES, __functionAddress);
+    public static @NativeType("LLVMOrcSymbolStringPoolRef") long LLVMOrcExecutionSessionGetSymbolStringPool(@NativeType("LLVMOrcExecutionSessionRef") long ES) {
+        return $.OrcExecutionSessionGetSymbolStringPool(ES);
     }
 
     // --- [ LLVMOrcSymbolStringPoolClearDeadEntries ] ---
 
     /** {@code void LLVMOrcSymbolStringPoolClearDeadEntries(LLVMOrcSymbolStringPoolRef SSP)} */
     public static void LLVMOrcSymbolStringPoolClearDeadEntries(@NativeType("LLVMOrcSymbolStringPoolRef") long SSP) {
-        long __functionAddress = Functions.OrcSymbolStringPoolClearDeadEntries;
-        if (CHECKS) {
-            check(SSP);
-        }
-        invokePV(SSP, __functionAddress);
+        $.OrcSymbolStringPoolClearDeadEntries(SSP);
     }
 
     // --- [ LLVMOrcExecutionSessionIntern ] ---
 
     /** {@code LLVMOrcSymbolStringPoolEntryRef LLVMOrcExecutionSessionIntern(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    public static long nLLVMOrcExecutionSessionIntern(long ES, long Name) {
-        long __functionAddress = Functions.OrcExecutionSessionIntern;
-        if (CHECKS) {
-            check(ES);
-        }
-        return invokePPP(ES, Name, __functionAddress);
-    }
-
-    /** {@code LLVMOrcSymbolStringPoolEntryRef LLVMOrcExecutionSessionIntern(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-    public static long LLVMOrcExecutionSessionIntern(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") ByteBuffer Name) {
+    public static @NativeType("LLVMOrcSymbolStringPoolEntryRef") long LLVMOrcExecutionSessionIntern(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") ByteBuffer Name) {
         if (CHECKS) {
             checkNT1(Name);
         }
-        return nLLVMOrcExecutionSessionIntern(ES, memAddress(Name));
+        return $.OrcExecutionSessionIntern(ES, memAddress(Name));
     }
 
     /** {@code LLVMOrcSymbolStringPoolEntryRef LLVMOrcExecutionSessionIntern(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-    public static long LLVMOrcExecutionSessionIntern(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") CharSequence Name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMOrcSymbolStringPoolEntryRef") long LLVMOrcExecutionSessionIntern(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") CharSequence Name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Name, true);
-            long NameEncoded = stack.getPointerAddress();
-            return nLLVMOrcExecutionSessionIntern(ES, NameEncoded);
+            var NameEncoded = stack.getPointerAddress();
+            return $.OrcExecutionSessionIntern(ES, NameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -201,56 +167,28 @@ public class LLVMOrc {
 
     /** {@code void LLVMOrcRetainSymbolStringPoolEntry(LLVMOrcSymbolStringPoolEntryRef S)} */
     public static void LLVMOrcRetainSymbolStringPoolEntry(@NativeType("LLVMOrcSymbolStringPoolEntryRef") long S) {
-        long __functionAddress = Functions.OrcRetainSymbolStringPoolEntry;
-        if (CHECKS) {
-            check(S);
-        }
-        invokePV(S, __functionAddress);
+        $.OrcRetainSymbolStringPoolEntry(S);
     }
 
     // --- [ LLVMOrcExecutionSessionLookup ] ---
 
     /** {@code void LLVMOrcExecutionSessionLookup(LLVMOrcExecutionSessionRef ES, LLVMOrcLookupKind K, LLVMOrcCJITDylibSearchOrder SearchOrder, size_t SearchOrderSize, LLVMOrcCLookupSet Symbols, size_t SymbolsSize, LLVMOrcExecutionSessionLookupHandleResultFunction HandleResult, void * Ctx)} */
-    public static void nLLVMOrcExecutionSessionLookup(long ES, int K, long SearchOrder, long SearchOrderSize, long Symbols, long SymbolsSize, long HandleResult, long Ctx) {
-        long __functionAddress = Functions.OrcExecutionSessionLookup;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ES);
-        }
-        invokePPPPPPPV(ES, K, SearchOrder, SearchOrderSize, Symbols, SymbolsSize, HandleResult, Ctx, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcExecutionSessionLookup(LLVMOrcExecutionSessionRef ES, LLVMOrcLookupKind K, LLVMOrcCJITDylibSearchOrder SearchOrder, size_t SearchOrderSize, LLVMOrcCLookupSet Symbols, size_t SymbolsSize, LLVMOrcExecutionSessionLookupHandleResultFunction HandleResult, void * Ctx)} */
-    public static void LLVMOrcExecutionSessionLookup(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcLookupKind") int K, @NativeType("LLVMOrcCJITDylibSearchOrder") LLVMOrcCJITDylibSearchOrderElement.@Nullable Buffer SearchOrder, @NativeType("LLVMOrcCLookupSet") LLVMOrcCLookupSetElement.@Nullable Buffer Symbols, @NativeType("LLVMOrcExecutionSessionLookupHandleResultFunction") LLVMOrcExecutionSessionLookupHandleResultFunctionI HandleResult, @NativeType("void *") long Ctx) {
-        nLLVMOrcExecutionSessionLookup(ES, K, memAddressSafe(SearchOrder), remainingSafe(SearchOrder), memAddressSafe(Symbols), remainingSafe(Symbols), HandleResult.address(), Ctx);
+    public static void LLVMOrcExecutionSessionLookup(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcLookupKind") int K, @NativeType("LLVMOrcCJITDylibSearchOrder") LLVMOrcCJITDylibSearchOrderElement.@Nullable Buffer SearchOrder, @NativeType("LLVMOrcCLookupSet") LLVMOrcCLookupSetElement.@Nullable Buffer Symbols, LLVMOrcExecutionSessionLookupHandleResultFunction HandleResult, @NativeType("void *") long Ctx) {
+        $.OrcExecutionSessionLookup(ES, K, memAddressSafe(SearchOrder), (long)remainingSafe(SearchOrder), memAddressSafe(Symbols), (long)remainingSafe(Symbols), HandleResult.address(), Ctx);
     }
 
     // --- [ LLVMOrcReleaseSymbolStringPoolEntry ] ---
 
     /** {@code void LLVMOrcReleaseSymbolStringPoolEntry(LLVMOrcSymbolStringPoolEntryRef S)} */
     public static void LLVMOrcReleaseSymbolStringPoolEntry(@NativeType("LLVMOrcSymbolStringPoolEntryRef") long S) {
-        long __functionAddress = Functions.OrcReleaseSymbolStringPoolEntry;
-        if (CHECKS) {
-            check(S);
-        }
-        invokePV(S, __functionAddress);
+        $.OrcReleaseSymbolStringPoolEntry(S);
     }
 
     // --- [ LLVMOrcSymbolStringPoolEntryStr ] ---
 
     /** {@code char const * LLVMOrcSymbolStringPoolEntryStr(LLVMOrcSymbolStringPoolEntryRef S)} */
-    public static long nLLVMOrcSymbolStringPoolEntryStr(long S) {
-        long __functionAddress = Functions.OrcSymbolStringPoolEntryStr;
-        if (CHECKS) {
-            check(S);
-        }
-        return invokePP(S, __functionAddress);
-    }
-
-    /** {@code char const * LLVMOrcSymbolStringPoolEntryStr(LLVMOrcSymbolStringPoolEntryRef S)} */
-    @NativeType("char const *")
-    public static @Nullable String LLVMOrcSymbolStringPoolEntryStr(@NativeType("LLVMOrcSymbolStringPoolEntryRef") long S) {
-        long __result = nLLVMOrcSymbolStringPoolEntryStr(S);
+    public static @Nullable @NativeType("char const *") String LLVMOrcSymbolStringPoolEntryStr(@NativeType("LLVMOrcSymbolStringPoolEntryRef") long S) {
+        var __result = $.OrcSymbolStringPoolEntryStr(S);
         return memUTF8Safe(__result);
     }
 
@@ -258,88 +196,55 @@ public class LLVMOrc {
 
     /** {@code void LLVMOrcReleaseResourceTracker(LLVMOrcResourceTrackerRef RT)} */
     public static void LLVMOrcReleaseResourceTracker(@NativeType("LLVMOrcResourceTrackerRef") long RT) {
-        long __functionAddress = Functions.OrcReleaseResourceTracker;
-        if (CHECKS) {
-            check(RT);
-        }
-        invokePV(RT, __functionAddress);
+        $.OrcReleaseResourceTracker(RT);
     }
 
     // --- [ LLVMOrcResourceTrackerTransferTo ] ---
 
     /** {@code void LLVMOrcResourceTrackerTransferTo(LLVMOrcResourceTrackerRef SrcRT, LLVMOrcResourceTrackerRef DstRT)} */
     public static void LLVMOrcResourceTrackerTransferTo(@NativeType("LLVMOrcResourceTrackerRef") long SrcRT, @NativeType("LLVMOrcResourceTrackerRef") long DstRT) {
-        long __functionAddress = Functions.OrcResourceTrackerTransferTo;
-        if (CHECKS) {
-            check(SrcRT);
-            check(DstRT);
-        }
-        invokePPV(SrcRT, DstRT, __functionAddress);
+        $.OrcResourceTrackerTransferTo(SrcRT, DstRT);
     }
 
     // --- [ LLVMOrcResourceTrackerRemove ] ---
 
     /** {@code LLVMErrorRef LLVMOrcResourceTrackerRemove(LLVMOrcResourceTrackerRef RT)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcResourceTrackerRemove(@NativeType("LLVMOrcResourceTrackerRef") long RT) {
-        long __functionAddress = Functions.OrcResourceTrackerRemove;
-        if (CHECKS) {
-            check(RT);
-        }
-        return invokePP(RT, __functionAddress);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcResourceTrackerRemove(@NativeType("LLVMOrcResourceTrackerRef") long RT) {
+        return $.OrcResourceTrackerRemove(RT);
     }
 
     // --- [ LLVMOrcDisposeDefinitionGenerator ] ---
 
     /** {@code void LLVMOrcDisposeDefinitionGenerator(LLVMOrcDefinitionGeneratorRef DG)} */
     public static void LLVMOrcDisposeDefinitionGenerator(@NativeType("LLVMOrcDefinitionGeneratorRef") long DG) {
-        long __functionAddress = Functions.OrcDisposeDefinitionGenerator;
-        if (CHECKS) {
-            check(DG);
-        }
-        invokePV(DG, __functionAddress);
+        $.OrcDisposeDefinitionGenerator(DG);
     }
 
     // --- [ LLVMOrcDisposeMaterializationUnit ] ---
 
     /** {@code void LLVMOrcDisposeMaterializationUnit(LLVMOrcMaterializationUnitRef MU)} */
     public static void LLVMOrcDisposeMaterializationUnit(@NativeType("LLVMOrcMaterializationUnitRef") long MU) {
-        long __functionAddress = Functions.OrcDisposeMaterializationUnit;
-        if (CHECKS) {
-            check(MU);
-        }
-        invokePV(MU, __functionAddress);
+        $.OrcDisposeMaterializationUnit(MU);
     }
 
     // --- [ LLVMOrcCreateCustomMaterializationUnit ] ---
 
     /** {@code LLVMOrcMaterializationUnitRef LLVMOrcCreateCustomMaterializationUnit(char const * Name, void * Ctx, LLVMOrcCSymbolFlagsMapPairs Syms, size_t NumSyms, LLVMOrcSymbolStringPoolEntryRef InitSym, LLVMOrcMaterializationUnitMaterializeFunction Materialize, LLVMOrcMaterializationUnitDiscardFunction Discard, LLVMOrcMaterializationUnitDestroyFunction Destroy)} */
-    public static long nLLVMOrcCreateCustomMaterializationUnit(long Name, long Ctx, long Syms, long NumSyms, long InitSym, long Materialize, long Discard, long Destroy) {
-        long __functionAddress = Functions.OrcCreateCustomMaterializationUnit;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Ctx);
-        }
-        return invokePPPPPPPPP(Name, Ctx, Syms, NumSyms, InitSym, Materialize, Discard, Destroy, __functionAddress);
-    }
-
-    /** {@code LLVMOrcMaterializationUnitRef LLVMOrcCreateCustomMaterializationUnit(char const * Name, void * Ctx, LLVMOrcCSymbolFlagsMapPairs Syms, size_t NumSyms, LLVMOrcSymbolStringPoolEntryRef InitSym, LLVMOrcMaterializationUnitMaterializeFunction Materialize, LLVMOrcMaterializationUnitDiscardFunction Discard, LLVMOrcMaterializationUnitDestroyFunction Destroy)} */
-    @NativeType("LLVMOrcMaterializationUnitRef")
-    public static long LLVMOrcCreateCustomMaterializationUnit(@NativeType("char const *") ByteBuffer Name, @NativeType("void *") long Ctx, @NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair.Buffer Syms, @NativeType("LLVMOrcSymbolStringPoolEntryRef") long InitSym, @NativeType("LLVMOrcMaterializationUnitMaterializeFunction") LLVMOrcMaterializationUnitMaterializeFunctionI Materialize, @NativeType("LLVMOrcMaterializationUnitDiscardFunction") LLVMOrcMaterializationUnitDiscardFunctionI Discard, @NativeType("LLVMOrcMaterializationUnitDestroyFunction") LLVMOrcMaterializationUnitDestroyFunctionI Destroy) {
+    public static @NativeType("LLVMOrcMaterializationUnitRef") long LLVMOrcCreateCustomMaterializationUnit(@NativeType("char const *") ByteBuffer Name, @NativeType("void *") long Ctx, @NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair.Buffer Syms, @NativeType("LLVMOrcSymbolStringPoolEntryRef") long InitSym, LLVMOrcMaterializationUnitMaterializeFunction Materialize, LLVMOrcMaterializationUnitDiscardFunction Discard, LLVMOrcMaterializationUnitDestroyFunction Destroy) {
         if (CHECKS) {
             checkNT1(Name);
         }
-        return nLLVMOrcCreateCustomMaterializationUnit(memAddress(Name), Ctx, Syms.address(), Syms.remaining(), InitSym, Materialize.address(), Discard.address(), Destroy.address());
+        return $.OrcCreateCustomMaterializationUnit(memAddress(Name), Ctx, Syms.address(), (long)Syms.remaining(), InitSym, Materialize.address(), Discard.address(), Destroy.address());
     }
 
     /** {@code LLVMOrcMaterializationUnitRef LLVMOrcCreateCustomMaterializationUnit(char const * Name, void * Ctx, LLVMOrcCSymbolFlagsMapPairs Syms, size_t NumSyms, LLVMOrcSymbolStringPoolEntryRef InitSym, LLVMOrcMaterializationUnitMaterializeFunction Materialize, LLVMOrcMaterializationUnitDiscardFunction Discard, LLVMOrcMaterializationUnitDestroyFunction Destroy)} */
-    @NativeType("LLVMOrcMaterializationUnitRef")
-    public static long LLVMOrcCreateCustomMaterializationUnit(@NativeType("char const *") CharSequence Name, @NativeType("void *") long Ctx, @NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair.Buffer Syms, @NativeType("LLVMOrcSymbolStringPoolEntryRef") long InitSym, @NativeType("LLVMOrcMaterializationUnitMaterializeFunction") LLVMOrcMaterializationUnitMaterializeFunctionI Materialize, @NativeType("LLVMOrcMaterializationUnitDiscardFunction") LLVMOrcMaterializationUnitDiscardFunctionI Discard, @NativeType("LLVMOrcMaterializationUnitDestroyFunction") LLVMOrcMaterializationUnitDestroyFunctionI Destroy) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMOrcMaterializationUnitRef") long LLVMOrcCreateCustomMaterializationUnit(@NativeType("char const *") CharSequence Name, @NativeType("void *") long Ctx, @NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair.Buffer Syms, @NativeType("LLVMOrcSymbolStringPoolEntryRef") long InitSym, LLVMOrcMaterializationUnitMaterializeFunction Materialize, LLVMOrcMaterializationUnitDiscardFunction Discard, LLVMOrcMaterializationUnitDestroyFunction Destroy) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Name, true);
-            long NameEncoded = stack.getPointerAddress();
-            return nLLVMOrcCreateCustomMaterializationUnit(NameEncoded, Ctx, Syms.address(), Syms.remaining(), InitSym, Materialize.address(), Discard.address(), Destroy.address());
+            var NameEncoded = stack.getPointerAddress();
+            return $.OrcCreateCustomMaterializationUnit(NameEncoded, Ctx, Syms.address(), (long)Syms.remaining(), InitSym, Materialize.address(), Discard.address(), Destroy.address());
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -348,94 +253,47 @@ public class LLVMOrc {
     // --- [ LLVMOrcAbsoluteSymbols ] ---
 
     /** {@code LLVMOrcMaterializationUnitRef LLVMOrcAbsoluteSymbols(LLVMOrcCSymbolMapPairs Syms, size_t NumPairs)} */
-    public static long nLLVMOrcAbsoluteSymbols(long Syms, long NumPairs) {
-        long __functionAddress = Functions.OrcAbsoluteSymbols;
-        return invokePPP(Syms, NumPairs, __functionAddress);
-    }
-
-    /** {@code LLVMOrcMaterializationUnitRef LLVMOrcAbsoluteSymbols(LLVMOrcCSymbolMapPairs Syms, size_t NumPairs)} */
-    @NativeType("LLVMOrcMaterializationUnitRef")
-    public static long LLVMOrcAbsoluteSymbols(@NativeType("LLVMOrcCSymbolMapPairs") LLVMOrcCSymbolMapPair.Buffer Syms) {
-        return nLLVMOrcAbsoluteSymbols(Syms.address(), Syms.remaining());
+    public static @NativeType("LLVMOrcMaterializationUnitRef") long LLVMOrcAbsoluteSymbols(@NativeType("LLVMOrcCSymbolMapPairs") LLVMOrcCSymbolMapPair.Buffer Syms) {
+        return $.OrcAbsoluteSymbols(Syms.address(), (long)Syms.remaining());
     }
 
     // --- [ LLVMOrcLazyReexports ] ---
 
     /** {@code LLVMOrcMaterializationUnitRef LLVMOrcLazyReexports(LLVMOrcLazyCallThroughManagerRef LCTM, LLVMOrcIndirectStubsManagerRef ISM, LLVMOrcJITDylibRef SourceRef, LLVMOrcCSymbolAliasMapPairs CallableAliases, size_t NumPairs)} */
-    public static long nLLVMOrcLazyReexports(long LCTM, long ISM, long SourceRef, long CallableAliases, long NumPairs) {
-        long __functionAddress = Functions.OrcLazyReexports;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(LCTM);
-            check(ISM);
-            check(SourceRef);
-        }
-        return invokePPPPPP(LCTM, ISM, SourceRef, CallableAliases, NumPairs, __functionAddress);
-    }
-
-    /** {@code LLVMOrcMaterializationUnitRef LLVMOrcLazyReexports(LLVMOrcLazyCallThroughManagerRef LCTM, LLVMOrcIndirectStubsManagerRef ISM, LLVMOrcJITDylibRef SourceRef, LLVMOrcCSymbolAliasMapPairs CallableAliases, size_t NumPairs)} */
-    @NativeType("LLVMOrcMaterializationUnitRef")
-    public static long LLVMOrcLazyReexports(@NativeType("LLVMOrcLazyCallThroughManagerRef") long LCTM, @NativeType("LLVMOrcIndirectStubsManagerRef") long ISM, @NativeType("LLVMOrcJITDylibRef") long SourceRef, @NativeType("LLVMOrcCSymbolAliasMapPairs") LLVMOrcCSymbolAliasMapPair.Buffer CallableAliases) {
-        return nLLVMOrcLazyReexports(LCTM, ISM, SourceRef, CallableAliases.address(), CallableAliases.remaining());
+    public static @NativeType("LLVMOrcMaterializationUnitRef") long LLVMOrcLazyReexports(@NativeType("LLVMOrcLazyCallThroughManagerRef") long LCTM, @NativeType("LLVMOrcIndirectStubsManagerRef") long ISM, @NativeType("LLVMOrcJITDylibRef") long SourceRef, @NativeType("LLVMOrcCSymbolAliasMapPairs") LLVMOrcCSymbolAliasMapPair.Buffer CallableAliases) {
+        return $.OrcLazyReexports(LCTM, ISM, SourceRef, CallableAliases.address(), (long)CallableAliases.remaining());
     }
 
     // --- [ LLVMOrcDisposeMaterializationResponsibility ] ---
 
     /** {@code void LLVMOrcDisposeMaterializationResponsibility(LLVMOrcMaterializationResponsibilityRef MR)} */
     public static void LLVMOrcDisposeMaterializationResponsibility(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
-        long __functionAddress = Functions.OrcDisposeMaterializationResponsibility;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        invokePV(MR, __functionAddress);
+        $.OrcDisposeMaterializationResponsibility(MR);
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityGetTargetDylib ] ---
 
     /** {@code LLVMOrcJITDylibRef LLVMOrcMaterializationResponsibilityGetTargetDylib(LLVMOrcMaterializationResponsibilityRef MR)} */
-    @NativeType("LLVMOrcJITDylibRef")
-    public static long LLVMOrcMaterializationResponsibilityGetTargetDylib(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityGetTargetDylib;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePP(MR, __functionAddress);
+    public static @NativeType("LLVMOrcJITDylibRef") long LLVMOrcMaterializationResponsibilityGetTargetDylib(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
+        return $.OrcMaterializationResponsibilityGetTargetDylib(MR);
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityGetExecutionSession ] ---
 
     /** {@code LLVMOrcExecutionSessionRef LLVMOrcMaterializationResponsibilityGetExecutionSession(LLVMOrcMaterializationResponsibilityRef MR)} */
-    @NativeType("LLVMOrcExecutionSessionRef")
-    public static long LLVMOrcMaterializationResponsibilityGetExecutionSession(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityGetExecutionSession;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePP(MR, __functionAddress);
+    public static @NativeType("LLVMOrcExecutionSessionRef") long LLVMOrcMaterializationResponsibilityGetExecutionSession(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
+        return $.OrcMaterializationResponsibilityGetExecutionSession(MR);
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityGetSymbols ] ---
 
     /** {@code LLVMOrcCSymbolFlagsMapPairs LLVMOrcMaterializationResponsibilityGetSymbols(LLVMOrcMaterializationResponsibilityRef MR, size_t * NumPairs)} */
-    public static long nLLVMOrcMaterializationResponsibilityGetSymbols(long MR, long NumPairs) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityGetSymbols;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePPP(MR, NumPairs, __functionAddress);
-    }
-
-    /** {@code LLVMOrcCSymbolFlagsMapPairs LLVMOrcMaterializationResponsibilityGetSymbols(LLVMOrcMaterializationResponsibilityRef MR, size_t * NumPairs)} */
-    @NativeType("LLVMOrcCSymbolFlagsMapPairs")
-    public static LLVMOrcCSymbolFlagsMapPair.@Nullable Buffer LLVMOrcMaterializationResponsibilityGetSymbols(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        PointerBuffer NumPairs = stack.callocPointer(1);
+    public static @NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair.@Nullable Buffer LLVMOrcMaterializationResponsibilityGetSymbols(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var NumPairs = stack.callocPointer(1);
         try {
-            long __result = nLLVMOrcMaterializationResponsibilityGetSymbols(MR, memAddress(NumPairs));
+            var __result = $.OrcMaterializationResponsibilityGetSymbols(MR, memAddress(NumPairs));
             return LLVMOrcCSymbolFlagsMapPair.createSafe(__result, (int)NumPairs.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -445,51 +303,26 @@ public class LLVMOrc {
     // --- [ LLVMOrcDisposeCSymbolFlagsMap ] ---
 
     /** {@code void LLVMOrcDisposeCSymbolFlagsMap(LLVMOrcCSymbolFlagsMapPairs Pairs)} */
-    public static void nLLVMOrcDisposeCSymbolFlagsMap(long Pairs) {
-        long __functionAddress = Functions.OrcDisposeCSymbolFlagsMap;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(Pairs, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcDisposeCSymbolFlagsMap(LLVMOrcCSymbolFlagsMapPairs Pairs)} */
     public static void LLVMOrcDisposeCSymbolFlagsMap(@NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair Pairs) {
-        nLLVMOrcDisposeCSymbolFlagsMap(Pairs.address());
+        $.OrcDisposeCSymbolFlagsMap(Pairs.address());
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityGetInitializerSymbol ] ---
 
     /** {@code LLVMOrcSymbolStringPoolEntryRef LLVMOrcMaterializationResponsibilityGetInitializerSymbol(LLVMOrcMaterializationResponsibilityRef MR)} */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-    public static long LLVMOrcMaterializationResponsibilityGetInitializerSymbol(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityGetInitializerSymbol;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePP(MR, __functionAddress);
+    public static @NativeType("LLVMOrcSymbolStringPoolEntryRef") long LLVMOrcMaterializationResponsibilityGetInitializerSymbol(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
+        return $.OrcMaterializationResponsibilityGetInitializerSymbol(MR);
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityGetRequestedSymbols ] ---
 
     /** {@code LLVMOrcSymbolStringPoolEntryRef * LLVMOrcMaterializationResponsibilityGetRequestedSymbols(LLVMOrcMaterializationResponsibilityRef MR, size_t * NumSymbols)} */
-    public static long nLLVMOrcMaterializationResponsibilityGetRequestedSymbols(long MR, long NumSymbols) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityGetRequestedSymbols;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePPP(MR, NumSymbols, __functionAddress);
-    }
-
-    /** {@code LLVMOrcSymbolStringPoolEntryRef * LLVMOrcMaterializationResponsibilityGetRequestedSymbols(LLVMOrcMaterializationResponsibilityRef MR, size_t * NumSymbols)} */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef *")
-    public static @Nullable PointerBuffer LLVMOrcMaterializationResponsibilityGetRequestedSymbols(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        PointerBuffer NumSymbols = stack.callocPointer(1);
+    public static @Nullable @NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer LLVMOrcMaterializationResponsibilityGetRequestedSymbols(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var NumSymbols = stack.callocPointer(1);
         try {
-            long __result = nLLVMOrcMaterializationResponsibilityGetRequestedSymbols(MR, memAddress(NumSymbols));
+            var __result = $.OrcMaterializationResponsibilityGetRequestedSymbols(MR, memAddress(NumSymbols));
             return memPointerBufferSafe(__result, (int)NumSymbols.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -499,183 +332,89 @@ public class LLVMOrc {
     // --- [ LLVMOrcDisposeSymbols ] ---
 
     /** {@code void LLVMOrcDisposeSymbols(LLVMOrcSymbolStringPoolEntryRef * Symbols)} */
-    public static void nLLVMOrcDisposeSymbols(long Symbols) {
-        long __functionAddress = Functions.OrcDisposeSymbols;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(Symbols, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcDisposeSymbols(LLVMOrcSymbolStringPoolEntryRef * Symbols)} */
     public static void LLVMOrcDisposeSymbols(@NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer Symbols) {
-        nLLVMOrcDisposeSymbols(memAddress(Symbols));
+        $.OrcDisposeSymbols(memAddress(Symbols));
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityNotifyResolved ] ---
 
     /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityNotifyResolved(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCSymbolMapPairs Symbols, size_t NumPairs)} */
-    public static long nLLVMOrcMaterializationResponsibilityNotifyResolved(long MR, long Symbols, long NumPairs) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityNotifyResolved;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePPPP(MR, Symbols, NumPairs, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityNotifyResolved(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCSymbolMapPairs Symbols, size_t NumPairs)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcMaterializationResponsibilityNotifyResolved(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcCSymbolMapPairs") LLVMOrcCSymbolMapPair.Buffer Symbols) {
-        return nLLVMOrcMaterializationResponsibilityNotifyResolved(MR, Symbols.address(), Symbols.remaining());
+    public static @NativeType("LLVMErrorRef") long LLVMOrcMaterializationResponsibilityNotifyResolved(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcCSymbolMapPairs") LLVMOrcCSymbolMapPair.Buffer Symbols) {
+        return $.OrcMaterializationResponsibilityNotifyResolved(MR, Symbols.address(), (long)Symbols.remaining());
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityNotifyEmitted ] ---
 
     /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityNotifyEmitted(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCSymbolDependenceGroup * SymbolDepGroups, size_t NumSymbolDepGroups)} */
-    public static long nLLVMOrcMaterializationResponsibilityNotifyEmitted(long MR, long SymbolDepGroups, long NumSymbolDepGroups) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityNotifyEmitted;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePPPP(MR, SymbolDepGroups, NumSymbolDepGroups, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityNotifyEmitted(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCSymbolDependenceGroup * SymbolDepGroups, size_t NumSymbolDepGroups)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcMaterializationResponsibilityNotifyEmitted(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcCSymbolDependenceGroup *") LLVMOrcCSymbolDependenceGroup.Buffer SymbolDepGroups) {
-        return nLLVMOrcMaterializationResponsibilityNotifyEmitted(MR, SymbolDepGroups.address(), SymbolDepGroups.remaining());
+    public static @NativeType("LLVMErrorRef") long LLVMOrcMaterializationResponsibilityNotifyEmitted(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcCSymbolDependenceGroup *") LLVMOrcCSymbolDependenceGroup.Buffer SymbolDepGroups) {
+        return $.OrcMaterializationResponsibilityNotifyEmitted(MR, SymbolDepGroups.address(), (long)SymbolDepGroups.remaining());
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityDefineMaterializing ] ---
 
     /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityDefineMaterializing(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCSymbolFlagsMapPairs Pairs, size_t NumPairs)} */
-    public static long nLLVMOrcMaterializationResponsibilityDefineMaterializing(long MR, long Pairs, long NumPairs) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityDefineMaterializing;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePPPP(MR, Pairs, NumPairs, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityDefineMaterializing(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCSymbolFlagsMapPairs Pairs, size_t NumPairs)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcMaterializationResponsibilityDefineMaterializing(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair.Buffer Pairs) {
-        return nLLVMOrcMaterializationResponsibilityDefineMaterializing(MR, Pairs.address(), Pairs.remaining());
+    public static @NativeType("LLVMErrorRef") long LLVMOrcMaterializationResponsibilityDefineMaterializing(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcCSymbolFlagsMapPairs") LLVMOrcCSymbolFlagsMapPair.Buffer Pairs) {
+        return $.OrcMaterializationResponsibilityDefineMaterializing(MR, Pairs.address(), (long)Pairs.remaining());
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityFailMaterialization ] ---
 
     /** {@code void LLVMOrcMaterializationResponsibilityFailMaterialization(LLVMOrcMaterializationResponsibilityRef MR)} */
     public static void LLVMOrcMaterializationResponsibilityFailMaterialization(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityFailMaterialization;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        invokePV(MR, __functionAddress);
+        $.OrcMaterializationResponsibilityFailMaterialization(MR);
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityReplace ] ---
 
     /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityReplace(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcMaterializationUnitRef MU)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcMaterializationResponsibilityReplace(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcMaterializationUnitRef") long MU) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityReplace;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-            check(MU);
-        }
-        return invokePPP(MR, MU, __functionAddress);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcMaterializationResponsibilityReplace(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcMaterializationUnitRef") long MU) {
+        return $.OrcMaterializationResponsibilityReplace(MR, MU);
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityDelegate ] ---
 
     /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityDelegate(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcSymbolStringPoolEntryRef * Symbols, size_t NumSymbols, LLVMOrcMaterializationResponsibilityRef * Result)} */
-    public static long nLLVMOrcMaterializationResponsibilityDelegate(long MR, long Symbols, long NumSymbols, long Result) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityDelegate;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        return invokePPPPP(MR, Symbols, NumSymbols, Result, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcMaterializationResponsibilityDelegate(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcSymbolStringPoolEntryRef * Symbols, size_t NumSymbols, LLVMOrcMaterializationResponsibilityRef * Result)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcMaterializationResponsibilityDelegate(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer Symbols, @NativeType("LLVMOrcMaterializationResponsibilityRef *") PointerBuffer Result) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcMaterializationResponsibilityDelegate(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer Symbols, @NativeType("LLVMOrcMaterializationResponsibilityRef *") PointerBuffer Result) {
         if (CHECKS) {
             check(Result, 1);
         }
-        return nLLVMOrcMaterializationResponsibilityDelegate(MR, memAddress(Symbols), Symbols.remaining(), memAddress(Result));
+        return $.OrcMaterializationResponsibilityDelegate(MR, memAddress(Symbols), (long)Symbols.remaining(), memAddress(Result));
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityAddDependencies ] ---
 
     /** {@code void LLVMOrcMaterializationResponsibilityAddDependencies(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcSymbolStringPoolEntryRef Name, LLVMOrcCDependenceMapPairs Dependencies, size_t NumPairs)} */
-    public static void nLLVMOrcMaterializationResponsibilityAddDependencies(long MR, long Name, long Dependencies, long NumPairs) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityAddDependencies;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-            check(Name);
-        }
-        invokePPPPV(MR, Name, Dependencies, NumPairs, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcMaterializationResponsibilityAddDependencies(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcSymbolStringPoolEntryRef Name, LLVMOrcCDependenceMapPairs Dependencies, size_t NumPairs)} */
+    @Deprecated
     public static void LLVMOrcMaterializationResponsibilityAddDependencies(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Name, @NativeType("LLVMOrcCDependenceMapPairs") LLVMOrcCDependenceMapPair.Buffer Dependencies) {
-        nLLVMOrcMaterializationResponsibilityAddDependencies(MR, Name, Dependencies.address(), Dependencies.remaining());
+        $.OrcMaterializationResponsibilityAddDependencies(MR, Name, Dependencies.address(), (long)Dependencies.remaining());
     }
 
     // --- [ LLVMOrcMaterializationResponsibilityAddDependenciesForAll ] ---
 
     /** {@code void LLVMOrcMaterializationResponsibilityAddDependenciesForAll(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCDependenceMapPairs Dependencies, size_t NumPairs)} */
-    public static void nLLVMOrcMaterializationResponsibilityAddDependenciesForAll(long MR, long Dependencies, long NumPairs) {
-        long __functionAddress = Functions.OrcMaterializationResponsibilityAddDependenciesForAll;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(MR);
-        }
-        invokePPPV(MR, Dependencies, NumPairs, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcMaterializationResponsibilityAddDependenciesForAll(LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcCDependenceMapPairs Dependencies, size_t NumPairs)} */
+    @Deprecated
     public static void LLVMOrcMaterializationResponsibilityAddDependenciesForAll(@NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcCDependenceMapPairs") LLVMOrcCDependenceMapPair.Buffer Dependencies) {
-        nLLVMOrcMaterializationResponsibilityAddDependenciesForAll(MR, Dependencies.address(), Dependencies.remaining());
+        $.OrcMaterializationResponsibilityAddDependenciesForAll(MR, Dependencies.address(), (long)Dependencies.remaining());
     }
 
     // --- [ LLVMOrcExecutionSessionCreateBareJITDylib ] ---
 
     /** {@code LLVMOrcJITDylibRef LLVMOrcExecutionSessionCreateBareJITDylib(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    public static long nLLVMOrcExecutionSessionCreateBareJITDylib(long ES, long Name) {
-        long __functionAddress = Functions.OrcExecutionSessionCreateBareJITDylib;
-        if (CHECKS) {
-            check(ES);
-        }
-        return invokePPP(ES, Name, __functionAddress);
-    }
-
-    /** {@code LLVMOrcJITDylibRef LLVMOrcExecutionSessionCreateBareJITDylib(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    @NativeType("LLVMOrcJITDylibRef")
-    public static long LLVMOrcExecutionSessionCreateBareJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") ByteBuffer Name) {
+    public static @NativeType("LLVMOrcJITDylibRef") long LLVMOrcExecutionSessionCreateBareJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") ByteBuffer Name) {
         if (CHECKS) {
             checkNT1(Name);
         }
-        return nLLVMOrcExecutionSessionCreateBareJITDylib(ES, memAddress(Name));
+        return $.OrcExecutionSessionCreateBareJITDylib(ES, memAddress(Name));
     }
 
     /** {@code LLVMOrcJITDylibRef LLVMOrcExecutionSessionCreateBareJITDylib(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    @NativeType("LLVMOrcJITDylibRef")
-    public static long LLVMOrcExecutionSessionCreateBareJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") CharSequence Name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMOrcJITDylibRef") long LLVMOrcExecutionSessionCreateBareJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") CharSequence Name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Name, true);
-            long NameEncoded = stack.getPointerAddress();
-            return nLLVMOrcExecutionSessionCreateBareJITDylib(ES, NameEncoded);
+            var NameEncoded = stack.getPointerAddress();
+            return $.OrcExecutionSessionCreateBareJITDylib(ES, NameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -684,35 +423,25 @@ public class LLVMOrc {
     // --- [ LLVMOrcExecutionSessionCreateJITDylib ] ---
 
     /** {@code LLVMErrorRef LLVMOrcExecutionSessionCreateJITDylib(LLVMOrcExecutionSessionRef ES, LLVMOrcJITDylibRef * Result, char const * Name)} */
-    public static long nLLVMOrcExecutionSessionCreateJITDylib(long ES, long Result, long Name) {
-        long __functionAddress = Functions.OrcExecutionSessionCreateJITDylib;
-        if (CHECKS) {
-            check(ES);
-        }
-        return invokePPPP(ES, Result, Name, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcExecutionSessionCreateJITDylib(LLVMOrcExecutionSessionRef ES, LLVMOrcJITDylibRef * Result, char const * Name)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcExecutionSessionCreateJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITDylibRef *") PointerBuffer Result, @NativeType("char const *") ByteBuffer Name) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcExecutionSessionCreateJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITDylibRef *") PointerBuffer Result, @NativeType("char const *") ByteBuffer Name) {
         if (CHECKS) {
             check(Result, 1);
             checkNT1(Name);
         }
-        return nLLVMOrcExecutionSessionCreateJITDylib(ES, memAddress(Result), memAddress(Name));
+        return $.OrcExecutionSessionCreateJITDylib(ES, memAddress(Result), memAddress(Name));
     }
 
     /** {@code LLVMErrorRef LLVMOrcExecutionSessionCreateJITDylib(LLVMOrcExecutionSessionRef ES, LLVMOrcJITDylibRef * Result, char const * Name)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcExecutionSessionCreateJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITDylibRef *") PointerBuffer Result, @NativeType("char const *") CharSequence Name) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcExecutionSessionCreateJITDylib(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITDylibRef *") PointerBuffer Result, @NativeType("char const *") CharSequence Name) {
         if (CHECKS) {
             check(Result, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Name, true);
-            long NameEncoded = stack.getPointerAddress();
-            return nLLVMOrcExecutionSessionCreateJITDylib(ES, memAddress(Result), NameEncoded);
+            var NameEncoded = stack.getPointerAddress();
+            return $.OrcExecutionSessionCreateJITDylib(ES, memAddress(Result), NameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -721,31 +450,21 @@ public class LLVMOrc {
     // --- [ LLVMOrcExecutionSessionGetJITDylibByName ] ---
 
     /** {@code LLVMOrcJITDylibRef LLVMOrcExecutionSessionGetJITDylibByName(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    public static long nLLVMOrcExecutionSessionGetJITDylibByName(long ES, long Name) {
-        long __functionAddress = Functions.OrcExecutionSessionGetJITDylibByName;
-        if (CHECKS) {
-            check(ES);
-        }
-        return invokePPP(ES, Name, __functionAddress);
-    }
-
-    /** {@code LLVMOrcJITDylibRef LLVMOrcExecutionSessionGetJITDylibByName(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    @NativeType("LLVMOrcJITDylibRef")
-    public static long LLVMOrcExecutionSessionGetJITDylibByName(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") ByteBuffer Name) {
+    public static @NativeType("LLVMOrcJITDylibRef") long LLVMOrcExecutionSessionGetJITDylibByName(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") ByteBuffer Name) {
         if (CHECKS) {
             checkNT1(Name);
         }
-        return nLLVMOrcExecutionSessionGetJITDylibByName(ES, memAddress(Name));
+        return $.OrcExecutionSessionGetJITDylibByName(ES, memAddress(Name));
     }
 
     /** {@code LLVMOrcJITDylibRef LLVMOrcExecutionSessionGetJITDylibByName(LLVMOrcExecutionSessionRef ES, char const * Name)} */
-    @NativeType("LLVMOrcJITDylibRef")
-    public static long LLVMOrcExecutionSessionGetJITDylibByName(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") CharSequence Name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMOrcJITDylibRef") long LLVMOrcExecutionSessionGetJITDylibByName(@NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("char const *") CharSequence Name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Name, true);
-            long NameEncoded = stack.getPointerAddress();
-            return nLLVMOrcExecutionSessionGetJITDylibByName(ES, NameEncoded);
+            var NameEncoded = stack.getPointerAddress();
+            return $.OrcExecutionSessionGetJITDylibByName(ES, NameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -754,140 +473,84 @@ public class LLVMOrc {
     // --- [ LLVMOrcJITDylibCreateResourceTracker ] ---
 
     /** {@code LLVMOrcResourceTrackerRef LLVMOrcJITDylibCreateResourceTracker(LLVMOrcJITDylibRef JD)} */
-    @NativeType("LLVMOrcResourceTrackerRef")
-    public static long LLVMOrcJITDylibCreateResourceTracker(@NativeType("LLVMOrcJITDylibRef") long JD) {
-        long __functionAddress = Functions.OrcJITDylibCreateResourceTracker;
-        if (CHECKS) {
-            check(JD);
-        }
-        return invokePP(JD, __functionAddress);
+    public static @NativeType("LLVMOrcResourceTrackerRef") long LLVMOrcJITDylibCreateResourceTracker(@NativeType("LLVMOrcJITDylibRef") long JD) {
+        return $.OrcJITDylibCreateResourceTracker(JD);
     }
 
     // --- [ LLVMOrcJITDylibGetDefaultResourceTracker ] ---
 
     /** {@code LLVMOrcResourceTrackerRef LLVMOrcJITDylibGetDefaultResourceTracker(LLVMOrcJITDylibRef JD)} */
-    @NativeType("LLVMOrcResourceTrackerRef")
-    public static long LLVMOrcJITDylibGetDefaultResourceTracker(@NativeType("LLVMOrcJITDylibRef") long JD) {
-        long __functionAddress = Functions.OrcJITDylibGetDefaultResourceTracker;
-        if (CHECKS) {
-            check(JD);
-        }
-        return invokePP(JD, __functionAddress);
+    public static @NativeType("LLVMOrcResourceTrackerRef") long LLVMOrcJITDylibGetDefaultResourceTracker(@NativeType("LLVMOrcJITDylibRef") long JD) {
+        return $.OrcJITDylibGetDefaultResourceTracker(JD);
     }
 
     // --- [ LLVMOrcJITDylibDefine ] ---
 
     /** {@code LLVMErrorRef LLVMOrcJITDylibDefine(LLVMOrcJITDylibRef JD, LLVMOrcMaterializationUnitRef MU)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcJITDylibDefine(@NativeType("LLVMOrcJITDylibRef") long JD, @NativeType("LLVMOrcMaterializationUnitRef") long MU) {
-        long __functionAddress = Functions.OrcJITDylibDefine;
-        if (CHECKS) {
-            check(JD);
-            check(MU);
-        }
-        return invokePPP(JD, MU, __functionAddress);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcJITDylibDefine(@NativeType("LLVMOrcJITDylibRef") long JD, @NativeType("LLVMOrcMaterializationUnitRef") long MU) {
+        return $.OrcJITDylibDefine(JD, MU);
     }
 
     // --- [ LLVMOrcJITDylibClear ] ---
 
     /** {@code LLVMErrorRef LLVMOrcJITDylibClear(LLVMOrcJITDylibRef JD)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcJITDylibClear(@NativeType("LLVMOrcJITDylibRef") long JD) {
-        long __functionAddress = Functions.OrcJITDylibClear;
-        if (CHECKS) {
-            check(JD);
-        }
-        return invokePP(JD, __functionAddress);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcJITDylibClear(@NativeType("LLVMOrcJITDylibRef") long JD) {
+        return $.OrcJITDylibClear(JD);
     }
 
     // --- [ LLVMOrcJITDylibAddGenerator ] ---
 
     /** {@code void LLVMOrcJITDylibAddGenerator(LLVMOrcJITDylibRef JD, LLVMOrcDefinitionGeneratorRef DG)} */
     public static void LLVMOrcJITDylibAddGenerator(@NativeType("LLVMOrcJITDylibRef") long JD, @NativeType("LLVMOrcDefinitionGeneratorRef") long DG) {
-        long __functionAddress = Functions.OrcJITDylibAddGenerator;
-        if (CHECKS) {
-            check(JD);
-            check(DG);
-        }
-        invokePPV(JD, DG, __functionAddress);
+        $.OrcJITDylibAddGenerator(JD, DG);
     }
 
     // --- [ LLVMOrcCreateCustomCAPIDefinitionGenerator ] ---
 
     /** {@code LLVMOrcDefinitionGeneratorRef LLVMOrcCreateCustomCAPIDefinitionGenerator(LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction F, void * Ctx, LLVMOrcDisposeCAPIDefinitionGeneratorFunction Dispose)} */
-    public static long nLLVMOrcCreateCustomCAPIDefinitionGenerator(long F, long Ctx, long Dispose) {
-        long __functionAddress = Functions.OrcCreateCustomCAPIDefinitionGenerator;
-        return invokePPPP(F, Ctx, Dispose, __functionAddress);
-    }
-
-    /** {@code LLVMOrcDefinitionGeneratorRef LLVMOrcCreateCustomCAPIDefinitionGenerator(LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction F, void * Ctx, LLVMOrcDisposeCAPIDefinitionGeneratorFunction Dispose)} */
-    @NativeType("LLVMOrcDefinitionGeneratorRef")
-    public static long LLVMOrcCreateCustomCAPIDefinitionGenerator(@NativeType("LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction") LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunctionI F, @NativeType("void *") long Ctx, @NativeType("LLVMOrcDisposeCAPIDefinitionGeneratorFunction") @Nullable LLVMOrcDisposeCAPIDefinitionGeneratorFunctionI Dispose) {
-        return nLLVMOrcCreateCustomCAPIDefinitionGenerator(F.address(), Ctx, memAddressSafe(Dispose));
+    public static @NativeType("LLVMOrcDefinitionGeneratorRef") long LLVMOrcCreateCustomCAPIDefinitionGenerator(LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction F, @NativeType("void *") long Ctx, @Nullable LLVMOrcDisposeCAPIDefinitionGeneratorFunction Dispose) {
+        return $.OrcCreateCustomCAPIDefinitionGenerator(F.address(), Ctx, memAddressSafe(Dispose));
     }
 
     // --- [ LLVMOrcLookupStateContinueLookup ] ---
 
     /** {@code void LLVMOrcLookupStateContinueLookup(LLVMOrcLookupStateRef S, LLVMErrorRef Err)} */
     public static void LLVMOrcLookupStateContinueLookup(@NativeType("LLVMOrcLookupStateRef") long S, @NativeType("LLVMErrorRef") long Err) {
-        long __functionAddress = Functions.OrcLookupStateContinueLookup;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(S);
-            check(Err);
-        }
-        invokePPV(S, Err, __functionAddress);
+        $.OrcLookupStateContinueLookup(S, Err);
     }
 
     // --- [ LLVMOrcCreateDynamicLibrarySearchGeneratorForProcess ] ---
 
     /** {@code LLVMErrorRef LLVMOrcCreateDynamicLibrarySearchGeneratorForProcess(LLVMOrcDefinitionGeneratorRef * Result, char GlobalPrefx, LLVMOrcSymbolPredicate Filter, void * FilterCtx)} */
-    public static long nLLVMOrcCreateDynamicLibrarySearchGeneratorForProcess(long Result, byte GlobalPrefx, long Filter, long FilterCtx) {
-        long __functionAddress = Functions.OrcCreateDynamicLibrarySearchGeneratorForProcess;
-        return invokePBPPP(Result, GlobalPrefx, Filter, FilterCtx, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcCreateDynamicLibrarySearchGeneratorForProcess(LLVMOrcDefinitionGeneratorRef * Result, char GlobalPrefx, LLVMOrcSymbolPredicate Filter, void * FilterCtx)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcCreateDynamicLibrarySearchGeneratorForProcess(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("char") byte GlobalPrefx, @NativeType("LLVMOrcSymbolPredicate") @Nullable LLVMOrcSymbolPredicateI Filter, @NativeType("void *") long FilterCtx) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcCreateDynamicLibrarySearchGeneratorForProcess(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("char") byte GlobalPrefx, @Nullable LLVMOrcSymbolPredicate Filter, @NativeType("void *") long FilterCtx) {
         if (CHECKS) {
             check(Result, 1);
         }
-        return nLLVMOrcCreateDynamicLibrarySearchGeneratorForProcess(memAddress(Result), GlobalPrefx, memAddressSafe(Filter), FilterCtx);
+        return $.OrcCreateDynamicLibrarySearchGeneratorForProcess(memAddress(Result), GlobalPrefx, memAddressSafe(Filter), FilterCtx);
     }
 
     // --- [ LLVMOrcCreateDynamicLibrarySearchGeneratorForPath ] ---
 
     /** {@code LLVMErrorRef LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(LLVMOrcDefinitionGeneratorRef * Result, char const * FileName, char GlobalPrefix, LLVMOrcSymbolPredicate Filter, void * FilterCtx)} */
-    public static long nLLVMOrcCreateDynamicLibrarySearchGeneratorForPath(long Result, long FileName, byte GlobalPrefix, long Filter, long FilterCtx) {
-        long __functionAddress = Functions.OrcCreateDynamicLibrarySearchGeneratorForPath;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPBPPP(Result, FileName, GlobalPrefix, Filter, FilterCtx, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(LLVMOrcDefinitionGeneratorRef * Result, char const * FileName, char GlobalPrefix, LLVMOrcSymbolPredicate Filter, void * FilterCtx)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("char const *") ByteBuffer FileName, @NativeType("char") byte GlobalPrefix, @NativeType("LLVMOrcSymbolPredicate") @Nullable LLVMOrcSymbolPredicateI Filter, @NativeType("void *") long FilterCtx) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("char const *") ByteBuffer FileName, @NativeType("char") byte GlobalPrefix, @Nullable LLVMOrcSymbolPredicate Filter, @NativeType("void *") long FilterCtx) {
         if (CHECKS) {
             check(Result, 1);
             checkNT1(FileName);
         }
-        return nLLVMOrcCreateDynamicLibrarySearchGeneratorForPath(memAddress(Result), memAddress(FileName), GlobalPrefix, memAddressSafe(Filter), FilterCtx);
+        return $.OrcCreateDynamicLibrarySearchGeneratorForPath(memAddress(Result), memAddress(FileName), GlobalPrefix, memAddressSafe(Filter), FilterCtx);
     }
 
     /** {@code LLVMErrorRef LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(LLVMOrcDefinitionGeneratorRef * Result, char const * FileName, char GlobalPrefix, LLVMOrcSymbolPredicate Filter, void * FilterCtx)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("char const *") CharSequence FileName, @NativeType("char") byte GlobalPrefix, @NativeType("LLVMOrcSymbolPredicate") @Nullable LLVMOrcSymbolPredicateI Filter, @NativeType("void *") long FilterCtx) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcCreateDynamicLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("char const *") CharSequence FileName, @NativeType("char") byte GlobalPrefix, @Nullable LLVMOrcSymbolPredicate Filter, @NativeType("void *") long FilterCtx) {
         if (CHECKS) {
             check(Result, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(FileName, true);
-            long FileNameEncoded = stack.getPointerAddress();
-            return nLLVMOrcCreateDynamicLibrarySearchGeneratorForPath(memAddress(Result), FileNameEncoded, GlobalPrefix, memAddressSafe(Filter), FilterCtx);
+            var FileNameEncoded = stack.getPointerAddress();
+            return $.OrcCreateDynamicLibrarySearchGeneratorForPath(memAddress(Result), FileNameEncoded, GlobalPrefix, memAddressSafe(Filter), FilterCtx);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -896,36 +559,25 @@ public class LLVMOrc {
     // --- [ LLVMOrcCreateStaticLibrarySearchGeneratorForPath ] ---
 
     /** {@code LLVMErrorRef LLVMOrcCreateStaticLibrarySearchGeneratorForPath(LLVMOrcDefinitionGeneratorRef * Result, LLVMOrcObjectLayerRef ObjLayer, char const * FileName)} */
-    public static long nLLVMOrcCreateStaticLibrarySearchGeneratorForPath(long Result, long ObjLayer, long FileName) {
-        long __functionAddress = Functions.OrcCreateStaticLibrarySearchGeneratorForPath;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ObjLayer);
-        }
-        return invokePPPP(Result, ObjLayer, FileName, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcCreateStaticLibrarySearchGeneratorForPath(LLVMOrcDefinitionGeneratorRef * Result, LLVMOrcObjectLayerRef ObjLayer, char const * FileName)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcCreateStaticLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("char const *") ByteBuffer FileName) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcCreateStaticLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("char const *") ByteBuffer FileName) {
         if (CHECKS) {
             check(Result, 1);
             checkNT1(FileName);
         }
-        return nLLVMOrcCreateStaticLibrarySearchGeneratorForPath(memAddress(Result), ObjLayer, memAddress(FileName));
+        return $.OrcCreateStaticLibrarySearchGeneratorForPath(memAddress(Result), ObjLayer, memAddress(FileName));
     }
 
     /** {@code LLVMErrorRef LLVMOrcCreateStaticLibrarySearchGeneratorForPath(LLVMOrcDefinitionGeneratorRef * Result, LLVMOrcObjectLayerRef ObjLayer, char const * FileName)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcCreateStaticLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("char const *") CharSequence FileName) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcCreateStaticLibrarySearchGeneratorForPath(@NativeType("LLVMOrcDefinitionGeneratorRef *") PointerBuffer Result, @NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("char const *") CharSequence FileName) {
         if (CHECKS) {
             check(Result, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(FileName, true);
-            long FileNameEncoded = stack.getPointerAddress();
-            return nLLVMOrcCreateStaticLibrarySearchGeneratorForPath(memAddress(Result), ObjLayer, FileNameEncoded);
+            var FileNameEncoded = stack.getPointerAddress();
+            return $.OrcCreateStaticLibrarySearchGeneratorForPath(memAddress(Result), ObjLayer, FileNameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -934,164 +586,95 @@ public class LLVMOrc {
     // --- [ LLVMOrcCreateNewThreadSafeContext ] ---
 
     /** {@code LLVMOrcThreadSafeContextRef LLVMOrcCreateNewThreadSafeContext(void)} */
-    @NativeType("LLVMOrcThreadSafeContextRef")
-    public static long LLVMOrcCreateNewThreadSafeContext() {
-        long __functionAddress = Functions.OrcCreateNewThreadSafeContext;
-        return invokeP(__functionAddress);
+    public static @NativeType("LLVMOrcThreadSafeContextRef") long LLVMOrcCreateNewThreadSafeContext() {
+        return $.OrcCreateNewThreadSafeContext();
     }
 
     // --- [ LLVMOrcCreateNewThreadSafeContextFromLLVMContext ] ---
 
     /** {@code LLVMOrcThreadSafeContextRef LLVMOrcCreateNewThreadSafeContextFromLLVMContext(LLVMContextRef Ctx)} */
-    @NativeType("LLVMOrcThreadSafeContextRef")
-    public static long LLVMOrcCreateNewThreadSafeContextFromLLVMContext(@NativeType("LLVMContextRef") long Ctx) {
-        long __functionAddress = Functions.OrcCreateNewThreadSafeContextFromLLVMContext;
-        if (CHECKS) {
-            check(Ctx);
-        }
-        return invokePP(Ctx, __functionAddress);
+    public static @NativeType("LLVMOrcThreadSafeContextRef") long LLVMOrcCreateNewThreadSafeContextFromLLVMContext(@NativeType("LLVMContextRef") long Ctx) {
+        return $.OrcCreateNewThreadSafeContextFromLLVMContext(Ctx);
     }
 
     // --- [ LLVMOrcDisposeThreadSafeContext ] ---
 
     /** {@code void LLVMOrcDisposeThreadSafeContext(LLVMOrcThreadSafeContextRef TSCtx)} */
     public static void LLVMOrcDisposeThreadSafeContext(@NativeType("LLVMOrcThreadSafeContextRef") long TSCtx) {
-        long __functionAddress = Functions.OrcDisposeThreadSafeContext;
-        if (CHECKS) {
-            check(TSCtx);
-        }
-        invokePV(TSCtx, __functionAddress);
+        $.OrcDisposeThreadSafeContext(TSCtx);
     }
 
     // --- [ LLVMOrcCreateNewThreadSafeModule ] ---
 
     /** {@code LLVMOrcThreadSafeModuleRef LLVMOrcCreateNewThreadSafeModule(LLVMModuleRef M, LLVMOrcThreadSafeContextRef TSCtx)} */
-    @NativeType("LLVMOrcThreadSafeModuleRef")
-    public static long LLVMOrcCreateNewThreadSafeModule(@NativeType("LLVMModuleRef") long M, @NativeType("LLVMOrcThreadSafeContextRef") long TSCtx) {
-        long __functionAddress = Functions.OrcCreateNewThreadSafeModule;
-        if (CHECKS) {
-            check(M);
-            check(TSCtx);
-        }
-        return invokePPP(M, TSCtx, __functionAddress);
+    public static @NativeType("LLVMOrcThreadSafeModuleRef") long LLVMOrcCreateNewThreadSafeModule(@NativeType("LLVMModuleRef") long M, @NativeType("LLVMOrcThreadSafeContextRef") long TSCtx) {
+        return $.OrcCreateNewThreadSafeModule(M, TSCtx);
     }
 
     // --- [ LLVMOrcDisposeThreadSafeModule ] ---
 
     /** {@code void LLVMOrcDisposeThreadSafeModule(LLVMOrcThreadSafeModuleRef TSM)} */
     public static void LLVMOrcDisposeThreadSafeModule(@NativeType("LLVMOrcThreadSafeModuleRef") long TSM) {
-        long __functionAddress = Functions.OrcDisposeThreadSafeModule;
-        if (CHECKS) {
-            check(TSM);
-        }
-        invokePV(TSM, __functionAddress);
+        $.OrcDisposeThreadSafeModule(TSM);
     }
 
     // --- [ LLVMOrcThreadSafeModuleWithModuleDo ] ---
 
     /** {@code LLVMErrorRef LLVMOrcThreadSafeModuleWithModuleDo(LLVMOrcThreadSafeModuleRef TSM, LLVMOrcGenericIRModuleOperationFunction F, void * Ctx)} */
-    public static long nLLVMOrcThreadSafeModuleWithModuleDo(long TSM, long F, long Ctx) {
-        long __functionAddress = Functions.OrcThreadSafeModuleWithModuleDo;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(TSM);
-            check(Ctx);
-        }
-        return invokePPPP(TSM, F, Ctx, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcThreadSafeModuleWithModuleDo(LLVMOrcThreadSafeModuleRef TSM, LLVMOrcGenericIRModuleOperationFunction F, void * Ctx)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcThreadSafeModuleWithModuleDo(@NativeType("LLVMOrcThreadSafeModuleRef") long TSM, @NativeType("LLVMOrcGenericIRModuleOperationFunction") LLVMOrcGenericIRModuleOperationFunctionI F, @NativeType("void *") long Ctx) {
-        return nLLVMOrcThreadSafeModuleWithModuleDo(TSM, F.address(), Ctx);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcThreadSafeModuleWithModuleDo(@NativeType("LLVMOrcThreadSafeModuleRef") long TSM, LLVMOrcGenericIRModuleOperationFunction F, @NativeType("void *") long Ctx) {
+        return $.OrcThreadSafeModuleWithModuleDo(TSM, F.address(), Ctx);
     }
 
     // --- [ LLVMOrcJITTargetMachineBuilderDetectHost ] ---
 
     /** {@code LLVMErrorRef LLVMOrcJITTargetMachineBuilderDetectHost(LLVMOrcJITTargetMachineBuilderRef * Result)} */
-    public static long nLLVMOrcJITTargetMachineBuilderDetectHost(long Result) {
-        long __functionAddress = Functions.OrcJITTargetMachineBuilderDetectHost;
-        return invokePP(Result, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcJITTargetMachineBuilderDetectHost(LLVMOrcJITTargetMachineBuilderRef * Result)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcJITTargetMachineBuilderDetectHost(@NativeType("LLVMOrcJITTargetMachineBuilderRef *") PointerBuffer Result) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcJITTargetMachineBuilderDetectHost(@NativeType("LLVMOrcJITTargetMachineBuilderRef *") PointerBuffer Result) {
         if (CHECKS) {
             check(Result, 1);
         }
-        return nLLVMOrcJITTargetMachineBuilderDetectHost(memAddress(Result));
+        return $.OrcJITTargetMachineBuilderDetectHost(memAddress(Result));
     }
 
     // --- [ LLVMOrcJITTargetMachineBuilderCreateFromTargetMachine ] ---
 
     /** {@code LLVMOrcJITTargetMachineBuilderRef LLVMOrcJITTargetMachineBuilderCreateFromTargetMachine(LLVMTargetMachineRef TM)} */
-    @NativeType("LLVMOrcJITTargetMachineBuilderRef")
-    public static long LLVMOrcJITTargetMachineBuilderCreateFromTargetMachine(@NativeType("LLVMTargetMachineRef") long TM) {
-        long __functionAddress = Functions.OrcJITTargetMachineBuilderCreateFromTargetMachine;
-        if (CHECKS) {
-            check(TM);
-        }
-        return invokePP(TM, __functionAddress);
+    public static @NativeType("LLVMOrcJITTargetMachineBuilderRef") long LLVMOrcJITTargetMachineBuilderCreateFromTargetMachine(@NativeType("LLVMTargetMachineRef") long TM) {
+        return $.OrcJITTargetMachineBuilderCreateFromTargetMachine(TM);
     }
 
     // --- [ LLVMOrcDisposeJITTargetMachineBuilder ] ---
 
     /** {@code void LLVMOrcDisposeJITTargetMachineBuilder(LLVMOrcJITTargetMachineBuilderRef JTMB)} */
     public static void LLVMOrcDisposeJITTargetMachineBuilder(@NativeType("LLVMOrcJITTargetMachineBuilderRef") long JTMB) {
-        long __functionAddress = Functions.OrcDisposeJITTargetMachineBuilder;
-        if (CHECKS) {
-            check(JTMB);
-        }
-        invokePV(JTMB, __functionAddress);
+        $.OrcDisposeJITTargetMachineBuilder(JTMB);
     }
 
     // --- [ LLVMOrcJITTargetMachineBuilderGetTargetTriple ] ---
 
     /** {@code char * LLVMOrcJITTargetMachineBuilderGetTargetTriple(LLVMOrcJITTargetMachineBuilderRef JTMB)} */
-    public static long nLLVMOrcJITTargetMachineBuilderGetTargetTriple(long JTMB) {
-        long __functionAddress = Functions.OrcJITTargetMachineBuilderGetTargetTriple;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(JTMB);
-        }
-        return invokePP(JTMB, __functionAddress);
-    }
-
-    /** {@code char * LLVMOrcJITTargetMachineBuilderGetTargetTriple(LLVMOrcJITTargetMachineBuilderRef JTMB)} */
-    @NativeType("char *")
-    public static @Nullable String LLVMOrcJITTargetMachineBuilderGetTargetTriple(@NativeType("LLVMOrcJITTargetMachineBuilderRef") long JTMB) {
-        long __result = nLLVMOrcJITTargetMachineBuilderGetTargetTriple(JTMB);
+    public static @Nullable @NativeType("char *") String LLVMOrcJITTargetMachineBuilderGetTargetTriple(@NativeType("LLVMOrcJITTargetMachineBuilderRef") long JTMB) {
+        var __result = $.OrcJITTargetMachineBuilderGetTargetTriple(JTMB);
         return memUTF8Safe(__result);
     }
 
     // --- [ LLVMOrcJITTargetMachineBuilderSetTargetTriple ] ---
 
     /** {@code void LLVMOrcJITTargetMachineBuilderSetTargetTriple(LLVMOrcJITTargetMachineBuilderRef JTMB, char const * TargetTriple)} */
-    public static void nLLVMOrcJITTargetMachineBuilderSetTargetTriple(long JTMB, long TargetTriple) {
-        long __functionAddress = Functions.OrcJITTargetMachineBuilderSetTargetTriple;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(JTMB);
-        }
-        invokePPV(JTMB, TargetTriple, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcJITTargetMachineBuilderSetTargetTriple(LLVMOrcJITTargetMachineBuilderRef JTMB, char const * TargetTriple)} */
     public static void LLVMOrcJITTargetMachineBuilderSetTargetTriple(@NativeType("LLVMOrcJITTargetMachineBuilderRef") long JTMB, @NativeType("char const *") ByteBuffer TargetTriple) {
         if (CHECKS) {
             checkNT1(TargetTriple);
         }
-        nLLVMOrcJITTargetMachineBuilderSetTargetTriple(JTMB, memAddress(TargetTriple));
+        $.OrcJITTargetMachineBuilderSetTargetTriple(JTMB, memAddress(TargetTriple));
     }
 
     /** {@code void LLVMOrcJITTargetMachineBuilderSetTargetTriple(LLVMOrcJITTargetMachineBuilderRef JTMB, char const * TargetTriple)} */
     public static void LLVMOrcJITTargetMachineBuilderSetTargetTriple(@NativeType("LLVMOrcJITTargetMachineBuilderRef") long JTMB, @NativeType("char const *") CharSequence TargetTriple) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(TargetTriple, true);
-            long TargetTripleEncoded = stack.getPointerAddress();
-            nLLVMOrcJITTargetMachineBuilderSetTargetTriple(JTMB, TargetTripleEncoded);
+            var TargetTripleEncoded = stack.getPointerAddress();
+            $.OrcJITTargetMachineBuilderSetTargetTriple(JTMB, TargetTripleEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1100,136 +683,70 @@ public class LLVMOrc {
     // --- [ LLVMOrcObjectLayerAddObjectFile ] ---
 
     /** {@code LLVMErrorRef LLVMOrcObjectLayerAddObjectFile(LLVMOrcObjectLayerRef ObjLayer, LLVMOrcJITDylibRef JD, LLVMMemoryBufferRef ObjBuffer)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcObjectLayerAddObjectFile(@NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("LLVMOrcJITDylibRef") long JD, @NativeType("LLVMMemoryBufferRef") long ObjBuffer) {
-        long __functionAddress = Functions.OrcObjectLayerAddObjectFile;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ObjLayer);
-            check(JD);
-            check(ObjBuffer);
-        }
-        return invokePPPP(ObjLayer, JD, ObjBuffer, __functionAddress);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcObjectLayerAddObjectFile(@NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("LLVMOrcJITDylibRef") long JD, @NativeType("LLVMMemoryBufferRef") long ObjBuffer) {
+        return $.OrcObjectLayerAddObjectFile(ObjLayer, JD, ObjBuffer);
     }
 
     // --- [ LLVMOrcObjectLayerAddObjectFileWithRT ] ---
 
     /** {@code LLVMErrorRef LLVMOrcObjectLayerAddObjectFileWithRT(LLVMOrcObjectLayerRef ObjLayer, LLVMOrcResourceTrackerRef RT, LLVMMemoryBufferRef ObjBuffer)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcObjectLayerAddObjectFileWithRT(@NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("LLVMOrcResourceTrackerRef") long RT, @NativeType("LLVMMemoryBufferRef") long ObjBuffer) {
-        long __functionAddress = Functions.OrcObjectLayerAddObjectFileWithRT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ObjLayer);
-            check(RT);
-            check(ObjBuffer);
-        }
-        return invokePPPP(ObjLayer, RT, ObjBuffer, __functionAddress);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcObjectLayerAddObjectFileWithRT(@NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("LLVMOrcResourceTrackerRef") long RT, @NativeType("LLVMMemoryBufferRef") long ObjBuffer) {
+        return $.OrcObjectLayerAddObjectFileWithRT(ObjLayer, RT, ObjBuffer);
     }
 
     // --- [ LLVMOrcObjectLayerEmit ] ---
 
     /** {@code void LLVMOrcObjectLayerEmit(LLVMOrcObjectLayerRef ObjLayer, LLVMOrcMaterializationResponsibilityRef R, LLVMMemoryBufferRef ObjBuffer)} */
     public static void LLVMOrcObjectLayerEmit(@NativeType("LLVMOrcObjectLayerRef") long ObjLayer, @NativeType("LLVMOrcMaterializationResponsibilityRef") long R, @NativeType("LLVMMemoryBufferRef") long ObjBuffer) {
-        long __functionAddress = Functions.OrcObjectLayerEmit;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ObjLayer);
-            check(R);
-            check(ObjBuffer);
-        }
-        invokePPPV(ObjLayer, R, ObjBuffer, __functionAddress);
+        $.OrcObjectLayerEmit(ObjLayer, R, ObjBuffer);
     }
 
     // --- [ LLVMOrcDisposeObjectLayer ] ---
 
     /** {@code void LLVMOrcDisposeObjectLayer(LLVMOrcObjectLayerRef ObjLayer)} */
     public static void LLVMOrcDisposeObjectLayer(@NativeType("LLVMOrcObjectLayerRef") long ObjLayer) {
-        long __functionAddress = Functions.OrcDisposeObjectLayer;
-        if (CHECKS) {
-            check(ObjLayer);
-        }
-        invokePV(ObjLayer, __functionAddress);
+        $.OrcDisposeObjectLayer(ObjLayer);
     }
 
     // --- [ LLVMOrcIRTransformLayerEmit ] ---
 
     /** {@code void LLVMOrcIRTransformLayerEmit(LLVMOrcIRTransformLayerRef IRTransformLayer, LLVMOrcMaterializationResponsibilityRef MR, LLVMOrcThreadSafeModuleRef TSM)} */
     public static void LLVMOrcIRTransformLayerEmit(@NativeType("LLVMOrcIRTransformLayerRef") long IRTransformLayer, @NativeType("LLVMOrcMaterializationResponsibilityRef") long MR, @NativeType("LLVMOrcThreadSafeModuleRef") long TSM) {
-        long __functionAddress = Functions.OrcIRTransformLayerEmit;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(IRTransformLayer);
-            check(MR);
-            check(TSM);
-        }
-        invokePPPV(IRTransformLayer, MR, TSM, __functionAddress);
+        $.OrcIRTransformLayerEmit(IRTransformLayer, MR, TSM);
     }
 
     // --- [ LLVMOrcIRTransformLayerSetTransform ] ---
 
     /** {@code void LLVMOrcIRTransformLayerSetTransform(LLVMOrcIRTransformLayerRef IRTransformLayer, LLVMOrcIRTransformLayerTransformFunction TransformFunction, void * Ctx)} */
-    public static void nLLVMOrcIRTransformLayerSetTransform(long IRTransformLayer, long TransformFunction, long Ctx) {
-        long __functionAddress = Functions.OrcIRTransformLayerSetTransform;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(IRTransformLayer);
-            check(Ctx);
-        }
-        invokePPPV(IRTransformLayer, TransformFunction, Ctx, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcIRTransformLayerSetTransform(LLVMOrcIRTransformLayerRef IRTransformLayer, LLVMOrcIRTransformLayerTransformFunction TransformFunction, void * Ctx)} */
-    public static void LLVMOrcIRTransformLayerSetTransform(@NativeType("LLVMOrcIRTransformLayerRef") long IRTransformLayer, @NativeType("LLVMOrcIRTransformLayerTransformFunction") LLVMOrcIRTransformLayerTransformFunctionI TransformFunction, @NativeType("void *") long Ctx) {
-        nLLVMOrcIRTransformLayerSetTransform(IRTransformLayer, TransformFunction.address(), Ctx);
+    public static void LLVMOrcIRTransformLayerSetTransform(@NativeType("LLVMOrcIRTransformLayerRef") long IRTransformLayer, LLVMOrcIRTransformLayerTransformFunction TransformFunction, @NativeType("void *") long Ctx) {
+        $.OrcIRTransformLayerSetTransform(IRTransformLayer, TransformFunction.address(), Ctx);
     }
 
     // --- [ LLVMOrcObjectTransformLayerSetTransform ] ---
 
     /** {@code void LLVMOrcObjectTransformLayerSetTransform(LLVMOrcObjectTransformLayerRef ObjTransformLayer, LLVMOrcObjectTransformLayerTransformFunction TransformFunction, void * Ctx)} */
-    public static void nLLVMOrcObjectTransformLayerSetTransform(long ObjTransformLayer, long TransformFunction, long Ctx) {
-        long __functionAddress = Functions.OrcObjectTransformLayerSetTransform;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ObjTransformLayer);
-            check(Ctx);
-        }
-        invokePPPV(ObjTransformLayer, TransformFunction, Ctx, __functionAddress);
-    }
-
-    /** {@code void LLVMOrcObjectTransformLayerSetTransform(LLVMOrcObjectTransformLayerRef ObjTransformLayer, LLVMOrcObjectTransformLayerTransformFunction TransformFunction, void * Ctx)} */
-    public static void LLVMOrcObjectTransformLayerSetTransform(@NativeType("LLVMOrcObjectTransformLayerRef") long ObjTransformLayer, @NativeType("LLVMOrcObjectTransformLayerTransformFunction") LLVMOrcObjectTransformLayerTransformFunctionI TransformFunction, @NativeType("void *") long Ctx) {
-        nLLVMOrcObjectTransformLayerSetTransform(ObjTransformLayer, TransformFunction.address(), Ctx);
+    public static void LLVMOrcObjectTransformLayerSetTransform(@NativeType("LLVMOrcObjectTransformLayerRef") long ObjTransformLayer, LLVMOrcObjectTransformLayerTransformFunction TransformFunction, @NativeType("void *") long Ctx) {
+        $.OrcObjectTransformLayerSetTransform(ObjTransformLayer, TransformFunction.address(), Ctx);
     }
 
     // --- [ LLVMOrcCreateLocalIndirectStubsManager ] ---
 
     /** {@code LLVMOrcIndirectStubsManagerRef LLVMOrcCreateLocalIndirectStubsManager(char const * TargetTriple)} */
-    public static long nLLVMOrcCreateLocalIndirectStubsManager(long TargetTriple) {
-        long __functionAddress = Functions.OrcCreateLocalIndirectStubsManager;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePP(TargetTriple, __functionAddress);
-    }
-
-    /** {@code LLVMOrcIndirectStubsManagerRef LLVMOrcCreateLocalIndirectStubsManager(char const * TargetTriple)} */
-    @NativeType("LLVMOrcIndirectStubsManagerRef")
-    public static long LLVMOrcCreateLocalIndirectStubsManager(@NativeType("char const *") ByteBuffer TargetTriple) {
+    public static @NativeType("LLVMOrcIndirectStubsManagerRef") long LLVMOrcCreateLocalIndirectStubsManager(@NativeType("char const *") ByteBuffer TargetTriple) {
         if (CHECKS) {
             checkNT1(TargetTriple);
         }
-        return nLLVMOrcCreateLocalIndirectStubsManager(memAddress(TargetTriple));
+        return $.OrcCreateLocalIndirectStubsManager(memAddress(TargetTriple));
     }
 
     /** {@code LLVMOrcIndirectStubsManagerRef LLVMOrcCreateLocalIndirectStubsManager(char const * TargetTriple)} */
-    @NativeType("LLVMOrcIndirectStubsManagerRef")
-    public static long LLVMOrcCreateLocalIndirectStubsManager(@NativeType("char const *") CharSequence TargetTriple) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMOrcIndirectStubsManagerRef") long LLVMOrcCreateLocalIndirectStubsManager(@NativeType("char const *") CharSequence TargetTriple) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(TargetTriple, true);
-            long TargetTripleEncoded = stack.getPointerAddress();
-            return nLLVMOrcCreateLocalIndirectStubsManager(TargetTripleEncoded);
+            var TargetTripleEncoded = stack.getPointerAddress();
+            return $.OrcCreateLocalIndirectStubsManager(TargetTripleEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1239,47 +756,31 @@ public class LLVMOrc {
 
     /** {@code void LLVMOrcDisposeIndirectStubsManager(LLVMOrcIndirectStubsManagerRef ISM)} */
     public static void LLVMOrcDisposeIndirectStubsManager(@NativeType("LLVMOrcIndirectStubsManagerRef") long ISM) {
-        long __functionAddress = Functions.OrcDisposeIndirectStubsManager;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ISM);
-        }
-        invokePV(ISM, __functionAddress);
+        $.OrcDisposeIndirectStubsManager(ISM);
     }
 
     // --- [ LLVMOrcCreateLocalLazyCallThroughManager ] ---
 
     /** {@code LLVMErrorRef LLVMOrcCreateLocalLazyCallThroughManager(char const * TargetTriple, LLVMOrcExecutionSessionRef ES, LLVMOrcJITTargetAddress ErrorHandlerAddr, LLVMOrcLazyCallThroughManagerRef * LCTM)} */
-    public static long nLLVMOrcCreateLocalLazyCallThroughManager(long TargetTriple, long ES, long ErrorHandlerAddr, long LCTM) {
-        long __functionAddress = Functions.OrcCreateLocalLazyCallThroughManager;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ES);
-        }
-        return invokePPJPP(TargetTriple, ES, ErrorHandlerAddr, LCTM, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcCreateLocalLazyCallThroughManager(char const * TargetTriple, LLVMOrcExecutionSessionRef ES, LLVMOrcJITTargetAddress ErrorHandlerAddr, LLVMOrcLazyCallThroughManagerRef * LCTM)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcCreateLocalLazyCallThroughManager(@NativeType("char const *") ByteBuffer TargetTriple, @NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITTargetAddress") long ErrorHandlerAddr, @NativeType("LLVMOrcLazyCallThroughManagerRef *") PointerBuffer LCTM) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcCreateLocalLazyCallThroughManager(@NativeType("char const *") ByteBuffer TargetTriple, @NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITTargetAddress") long ErrorHandlerAddr, @NativeType("LLVMOrcLazyCallThroughManagerRef *") PointerBuffer LCTM) {
         if (CHECKS) {
             checkNT1(TargetTriple);
             check(LCTM, 1);
         }
-        return nLLVMOrcCreateLocalLazyCallThroughManager(memAddress(TargetTriple), ES, ErrorHandlerAddr, memAddress(LCTM));
+        return $.OrcCreateLocalLazyCallThroughManager(memAddress(TargetTriple), ES, ErrorHandlerAddr, memAddress(LCTM));
     }
 
     /** {@code LLVMErrorRef LLVMOrcCreateLocalLazyCallThroughManager(char const * TargetTriple, LLVMOrcExecutionSessionRef ES, LLVMOrcJITTargetAddress ErrorHandlerAddr, LLVMOrcLazyCallThroughManagerRef * LCTM)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcCreateLocalLazyCallThroughManager(@NativeType("char const *") CharSequence TargetTriple, @NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITTargetAddress") long ErrorHandlerAddr, @NativeType("LLVMOrcLazyCallThroughManagerRef *") PointerBuffer LCTM) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcCreateLocalLazyCallThroughManager(@NativeType("char const *") CharSequence TargetTriple, @NativeType("LLVMOrcExecutionSessionRef") long ES, @NativeType("LLVMOrcJITTargetAddress") long ErrorHandlerAddr, @NativeType("LLVMOrcLazyCallThroughManagerRef *") PointerBuffer LCTM) {
         if (CHECKS) {
             check(LCTM, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(TargetTriple, true);
-            long TargetTripleEncoded = stack.getPointerAddress();
-            return nLLVMOrcCreateLocalLazyCallThroughManager(TargetTripleEncoded, ES, ErrorHandlerAddr, memAddress(LCTM));
+            var TargetTripleEncoded = stack.getPointerAddress();
+            return $.OrcCreateLocalLazyCallThroughManager(TargetTripleEncoded, ES, ErrorHandlerAddr, memAddress(LCTM));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1289,45 +790,30 @@ public class LLVMOrc {
 
     /** {@code void LLVMOrcDisposeLazyCallThroughManager(LLVMOrcLazyCallThroughManagerRef LCTM)} */
     public static void LLVMOrcDisposeLazyCallThroughManager(@NativeType("LLVMOrcLazyCallThroughManagerRef") long LCTM) {
-        long __functionAddress = Functions.OrcDisposeLazyCallThroughManager;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(LCTM);
-        }
-        invokePV(LCTM, __functionAddress);
+        $.OrcDisposeLazyCallThroughManager(LCTM);
     }
 
     // --- [ LLVMOrcCreateDumpObjects ] ---
 
     /** {@code LLVMOrcDumpObjectsRef LLVMOrcCreateDumpObjects(char const * DumpDir, char const * IdentifierOverride)} */
-    public static long nLLVMOrcCreateDumpObjects(long DumpDir, long IdentifierOverride) {
-        long __functionAddress = Functions.OrcCreateDumpObjects;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPP(DumpDir, IdentifierOverride, __functionAddress);
-    }
-
-    /** {@code LLVMOrcDumpObjectsRef LLVMOrcCreateDumpObjects(char const * DumpDir, char const * IdentifierOverride)} */
-    @NativeType("LLVMOrcDumpObjectsRef")
-    public static long LLVMOrcCreateDumpObjects(@NativeType("char const *") ByteBuffer DumpDir, @NativeType("char const *") ByteBuffer IdentifierOverride) {
+    public static @NativeType("LLVMOrcDumpObjectsRef") long LLVMOrcCreateDumpObjects(@NativeType("char const *") ByteBuffer DumpDir, @NativeType("char const *") ByteBuffer IdentifierOverride) {
         if (CHECKS) {
             checkNT1(DumpDir);
             checkNT1(IdentifierOverride);
         }
-        return nLLVMOrcCreateDumpObjects(memAddress(DumpDir), memAddress(IdentifierOverride));
+        return $.OrcCreateDumpObjects(memAddress(DumpDir), memAddress(IdentifierOverride));
     }
 
     /** {@code LLVMOrcDumpObjectsRef LLVMOrcCreateDumpObjects(char const * DumpDir, char const * IdentifierOverride)} */
-    @NativeType("LLVMOrcDumpObjectsRef")
-    public static long LLVMOrcCreateDumpObjects(@NativeType("char const *") CharSequence DumpDir, @NativeType("char const *") CharSequence IdentifierOverride) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMOrcDumpObjectsRef") long LLVMOrcCreateDumpObjects(@NativeType("char const *") CharSequence DumpDir, @NativeType("char const *") CharSequence IdentifierOverride) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(DumpDir, true);
-            long DumpDirEncoded = stack.getPointerAddress();
+            var DumpDirEncoded = stack.getPointerAddress();
             stack.nUTF8(IdentifierOverride, true);
-            long IdentifierOverrideEncoded = stack.getPointerAddress();
-            return nLLVMOrcCreateDumpObjects(DumpDirEncoded, IdentifierOverrideEncoded);
+            var IdentifierOverrideEncoded = stack.getPointerAddress();
+            return $.OrcCreateDumpObjects(DumpDirEncoded, IdentifierOverrideEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1337,33 +823,17 @@ public class LLVMOrc {
 
     /** {@code void LLVMOrcDisposeDumpObjects(LLVMOrcDumpObjectsRef DumpObjects)} */
     public static void LLVMOrcDisposeDumpObjects(@NativeType("LLVMOrcDumpObjectsRef") long DumpObjects) {
-        long __functionAddress = Functions.OrcDisposeDumpObjects;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(DumpObjects);
-        }
-        invokePV(DumpObjects, __functionAddress);
+        $.OrcDisposeDumpObjects(DumpObjects);
     }
 
     // --- [ LLVMOrcDumpObjects_CallOperator ] ---
 
     /** {@code LLVMErrorRef LLVMOrcDumpObjects_CallOperator(LLVMOrcDumpObjectsRef DumpObjects, LLVMMemoryBufferRef * ObjBuffer)} */
-    public static long nLLVMOrcDumpObjects_CallOperator(long DumpObjects, long ObjBuffer) {
-        long __functionAddress = Functions.OrcDumpObjects_CallOperator;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(DumpObjects);
-        }
-        return invokePPP(DumpObjects, ObjBuffer, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMOrcDumpObjects_CallOperator(LLVMOrcDumpObjectsRef DumpObjects, LLVMMemoryBufferRef * ObjBuffer)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcDumpObjects_CallOperator(@NativeType("LLVMOrcDumpObjectsRef") long DumpObjects, @NativeType("LLVMMemoryBufferRef *") PointerBuffer ObjBuffer) {
+    public static @NativeType("LLVMErrorRef") long LLVMOrcDumpObjects_CallOperator(@NativeType("LLVMOrcDumpObjectsRef") long DumpObjects, @NativeType("LLVMMemoryBufferRef *") PointerBuffer ObjBuffer) {
         if (CHECKS) {
             check(ObjBuffer, 1);
         }
-        return nLLVMOrcDumpObjects_CallOperator(DumpObjects, memAddress(ObjBuffer));
+        return $.OrcDumpObjects_CallOperator(DumpObjects, memAddress(ObjBuffer));
     }
 
 }

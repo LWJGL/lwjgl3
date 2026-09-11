@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -110,7 +108,6 @@ public class VkImageBlit2KHR extends VkImageBlit2 {
         srcOffsets(srcOffsets);
         dstSubresource(dstSubresource);
         dstOffsets(dstOffsets);
-
         return this;
     }
 
@@ -140,7 +137,7 @@ public class VkImageBlit2KHR extends VkImageBlit2 {
 
     /** Returns a new {@code VkImageBlit2KHR} instance allocated with {@link BufferUtils}. */
     public static VkImageBlit2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageBlit2KHR(memAddress(container), container);
     }
 
@@ -178,7 +175,7 @@ public class VkImageBlit2KHR extends VkImageBlit2 {
      * @param capacity the buffer capacity
      */
     public static VkImageBlit2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

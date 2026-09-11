@@ -11,10 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.FBHandTrackingCapsules.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.openxr.FBHandTrackingCapsules.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrHandCapsuleFB extends Struct<XrHandCapsuleFB> {
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(XrVector3f.SIZEOF, XrVector3f.ALIGNOF, XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB),
             __member(4),
             __member(4)
@@ -71,22 +70,21 @@ public class XrHandCapsuleFB extends Struct<XrHandCapsuleFB> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandCapsuleFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link XrVector3f}.Buffer view of the {@code points} field. */
-    @NativeType("XrVector3f[XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB]")
-    public XrVector3f.Buffer points() { return npoints(address()); }
+    public @NativeType("XrVector3f[XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB]") XrVector3f.Buffer points() { return npoints(address()); }
     /** @return a {@link XrVector3f} view of the struct at the specified index of the {@code points} field. */
     public XrVector3f points(int index) { return npoints(address(), index); }
     /** @return the value of the {@code radius} field. */
     public float radius() { return nradius(address()); }
     /** @return the value of the {@code joint} field. */
-    @NativeType("XrHandJointEXT")
-    public int joint() { return njoint(address()); }
+    public @NativeType("XrHandJointEXT") int joint() { return njoint(address()); }
 
     // -----------------------------------
 
@@ -117,15 +115,13 @@ public class XrHandCapsuleFB extends Struct<XrHandCapsuleFB> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #points}. */
+    /** Unsafe version of {@link #points() points}. */
     public static XrVector3f.Buffer npoints(long struct) { return XrVector3f.create(struct + XrHandCapsuleFB.POINTS, XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB); }
     /** Unsafe version of {@link #points(int) points}. */
-    public static XrVector3f npoints(long struct, int index) {
-        return XrVector3f.create(struct + XrHandCapsuleFB.POINTS + check(index, XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB) * XrVector3f.SIZEOF);
-    }
-    /** Unsafe version of {@link #radius}. */
+    public static XrVector3f npoints(long struct, int index) { return XrVector3f.create(struct + XrHandCapsuleFB.POINTS + check(index, XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB) * XrVector3f.SIZEOF); }
+    /** Unsafe version of {@link #radius() radius}. */
     public static float nradius(long struct) { return memGetFloat(struct + XrHandCapsuleFB.RADIUS); }
-    /** Unsafe version of {@link #joint}. */
+    /** Unsafe version of {@link #joint() joint}. */
     public static int njoint(long struct) { return memGetInt(struct + XrHandCapsuleFB.JOINT); }
 
     // -----------------------------------
@@ -172,15 +168,13 @@ public class XrHandCapsuleFB extends Struct<XrHandCapsuleFB> {
         }
 
         /** @return a {@link XrVector3f}.Buffer view of the {@code points} field. */
-        @NativeType("XrVector3f[XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB]")
-        public XrVector3f.Buffer points() { return XrHandCapsuleFB.npoints(address()); }
+        public @NativeType("XrVector3f[XR_HAND_TRACKING_CAPSULE_POINT_COUNT_FB]") XrVector3f.Buffer points() { return XrHandCapsuleFB.npoints(address()); }
         /** @return a {@link XrVector3f} view of the struct at the specified index of the {@code points} field. */
         public XrVector3f points(int index) { return XrHandCapsuleFB.npoints(address(), index); }
         /** @return the value of the {@code radius} field. */
         public float radius() { return XrHandCapsuleFB.nradius(address()); }
         /** @return the value of the {@code joint} field. */
-        @NativeType("XrHandJointEXT")
-        public int joint() { return XrHandCapsuleFB.njoint(address()); }
+        public @NativeType("XrHandJointEXT") int joint() { return XrHandCapsuleFB.njoint(address()); }
 
     }
 

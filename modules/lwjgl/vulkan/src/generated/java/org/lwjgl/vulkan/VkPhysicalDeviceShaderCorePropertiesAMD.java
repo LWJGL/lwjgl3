@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class VkPhysicalDeviceShaderCorePropertiesAMD extends Struct<VkPhysicalDe
         VGPRALLOCATIONGRANULARITY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -120,60 +119,45 @@ public class VkPhysicalDeviceShaderCorePropertiesAMD extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderCorePropertiesAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderEngineCount} field. */
-    @NativeType("uint32_t")
-    public int shaderEngineCount() { return nshaderEngineCount(address()); }
+    public @NativeType("uint32_t") int shaderEngineCount() { return nshaderEngineCount(address()); }
     /** @return the value of the {@code shaderArraysPerEngineCount} field. */
-    @NativeType("uint32_t")
-    public int shaderArraysPerEngineCount() { return nshaderArraysPerEngineCount(address()); }
+    public @NativeType("uint32_t") int shaderArraysPerEngineCount() { return nshaderArraysPerEngineCount(address()); }
     /** @return the value of the {@code computeUnitsPerShaderArray} field. */
-    @NativeType("uint32_t")
-    public int computeUnitsPerShaderArray() { return ncomputeUnitsPerShaderArray(address()); }
+    public @NativeType("uint32_t") int computeUnitsPerShaderArray() { return ncomputeUnitsPerShaderArray(address()); }
     /** @return the value of the {@code simdPerComputeUnit} field. */
-    @NativeType("uint32_t")
-    public int simdPerComputeUnit() { return nsimdPerComputeUnit(address()); }
+    public @NativeType("uint32_t") int simdPerComputeUnit() { return nsimdPerComputeUnit(address()); }
     /** @return the value of the {@code wavefrontsPerSimd} field. */
-    @NativeType("uint32_t")
-    public int wavefrontsPerSimd() { return nwavefrontsPerSimd(address()); }
+    public @NativeType("uint32_t") int wavefrontsPerSimd() { return nwavefrontsPerSimd(address()); }
     /** @return the value of the {@code wavefrontSize} field. */
-    @NativeType("uint32_t")
-    public int wavefrontSize() { return nwavefrontSize(address()); }
+    public @NativeType("uint32_t") int wavefrontSize() { return nwavefrontSize(address()); }
     /** @return the value of the {@code sgprsPerSimd} field. */
-    @NativeType("uint32_t")
-    public int sgprsPerSimd() { return nsgprsPerSimd(address()); }
+    public @NativeType("uint32_t") int sgprsPerSimd() { return nsgprsPerSimd(address()); }
     /** @return the value of the {@code minSgprAllocation} field. */
-    @NativeType("uint32_t")
-    public int minSgprAllocation() { return nminSgprAllocation(address()); }
+    public @NativeType("uint32_t") int minSgprAllocation() { return nminSgprAllocation(address()); }
     /** @return the value of the {@code maxSgprAllocation} field. */
-    @NativeType("uint32_t")
-    public int maxSgprAllocation() { return nmaxSgprAllocation(address()); }
+    public @NativeType("uint32_t") int maxSgprAllocation() { return nmaxSgprAllocation(address()); }
     /** @return the value of the {@code sgprAllocationGranularity} field. */
-    @NativeType("uint32_t")
-    public int sgprAllocationGranularity() { return nsgprAllocationGranularity(address()); }
+    public @NativeType("uint32_t") int sgprAllocationGranularity() { return nsgprAllocationGranularity(address()); }
     /** @return the value of the {@code vgprsPerSimd} field. */
-    @NativeType("uint32_t")
-    public int vgprsPerSimd() { return nvgprsPerSimd(address()); }
+    public @NativeType("uint32_t") int vgprsPerSimd() { return nvgprsPerSimd(address()); }
     /** @return the value of the {@code minVgprAllocation} field. */
-    @NativeType("uint32_t")
-    public int minVgprAllocation() { return nminVgprAllocation(address()); }
+    public @NativeType("uint32_t") int minVgprAllocation() { return nminVgprAllocation(address()); }
     /** @return the value of the {@code maxVgprAllocation} field. */
-    @NativeType("uint32_t")
-    public int maxVgprAllocation() { return nmaxVgprAllocation(address()); }
+    public @NativeType("uint32_t") int maxVgprAllocation() { return nmaxVgprAllocation(address()); }
     /** @return the value of the {@code vgprAllocationGranularity} field. */
-    @NativeType("uint32_t")
-    public int vgprAllocationGranularity() { return nvgprAllocationGranularity(address()); }
+    public @NativeType("uint32_t") int vgprAllocationGranularity() { return nvgprAllocationGranularity(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderCorePropertiesAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -189,7 +173,6 @@ public class VkPhysicalDeviceShaderCorePropertiesAMD extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -219,7 +202,7 @@ public class VkPhysicalDeviceShaderCorePropertiesAMD extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceShaderCorePropertiesAMD} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderCorePropertiesAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderCorePropertiesAMD(memAddress(container), container);
     }
 
@@ -257,7 +240,7 @@ public class VkPhysicalDeviceShaderCorePropertiesAMD extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderCorePropertiesAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -316,37 +299,37 @@ public class VkPhysicalDeviceShaderCorePropertiesAMD extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderCorePropertiesAMD.PNEXT); }
-    /** Unsafe version of {@link #shaderEngineCount}. */
+    /** Unsafe version of {@link #shaderEngineCount() shaderEngineCount}. */
     public static int nshaderEngineCount(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.SHADERENGINECOUNT); }
-    /** Unsafe version of {@link #shaderArraysPerEngineCount}. */
+    /** Unsafe version of {@link #shaderArraysPerEngineCount() shaderArraysPerEngineCount}. */
     public static int nshaderArraysPerEngineCount(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.SHADERARRAYSPERENGINECOUNT); }
-    /** Unsafe version of {@link #computeUnitsPerShaderArray}. */
+    /** Unsafe version of {@link #computeUnitsPerShaderArray() computeUnitsPerShaderArray}. */
     public static int ncomputeUnitsPerShaderArray(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.COMPUTEUNITSPERSHADERARRAY); }
-    /** Unsafe version of {@link #simdPerComputeUnit}. */
+    /** Unsafe version of {@link #simdPerComputeUnit() simdPerComputeUnit}. */
     public static int nsimdPerComputeUnit(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.SIMDPERCOMPUTEUNIT); }
-    /** Unsafe version of {@link #wavefrontsPerSimd}. */
+    /** Unsafe version of {@link #wavefrontsPerSimd() wavefrontsPerSimd}. */
     public static int nwavefrontsPerSimd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.WAVEFRONTSPERSIMD); }
-    /** Unsafe version of {@link #wavefrontSize}. */
+    /** Unsafe version of {@link #wavefrontSize() wavefrontSize}. */
     public static int nwavefrontSize(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.WAVEFRONTSIZE); }
-    /** Unsafe version of {@link #sgprsPerSimd}. */
+    /** Unsafe version of {@link #sgprsPerSimd() sgprsPerSimd}. */
     public static int nsgprsPerSimd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.SGPRSPERSIMD); }
-    /** Unsafe version of {@link #minSgprAllocation}. */
+    /** Unsafe version of {@link #minSgprAllocation() minSgprAllocation}. */
     public static int nminSgprAllocation(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.MINSGPRALLOCATION); }
-    /** Unsafe version of {@link #maxSgprAllocation}. */
+    /** Unsafe version of {@link #maxSgprAllocation() maxSgprAllocation}. */
     public static int nmaxSgprAllocation(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.MAXSGPRALLOCATION); }
-    /** Unsafe version of {@link #sgprAllocationGranularity}. */
+    /** Unsafe version of {@link #sgprAllocationGranularity() sgprAllocationGranularity}. */
     public static int nsgprAllocationGranularity(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.SGPRALLOCATIONGRANULARITY); }
-    /** Unsafe version of {@link #vgprsPerSimd}. */
+    /** Unsafe version of {@link #vgprsPerSimd() vgprsPerSimd}. */
     public static int nvgprsPerSimd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.VGPRSPERSIMD); }
-    /** Unsafe version of {@link #minVgprAllocation}. */
+    /** Unsafe version of {@link #minVgprAllocation() minVgprAllocation}. */
     public static int nminVgprAllocation(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.MINVGPRALLOCATION); }
-    /** Unsafe version of {@link #maxVgprAllocation}. */
+    /** Unsafe version of {@link #maxVgprAllocation() maxVgprAllocation}. */
     public static int nmaxVgprAllocation(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.MAXVGPRALLOCATION); }
-    /** Unsafe version of {@link #vgprAllocationGranularity}. */
+    /** Unsafe version of {@link #vgprAllocationGranularity() vgprAllocationGranularity}. */
     public static int nvgprAllocationGranularity(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesAMD.VGPRALLOCATIONGRANULARITY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -398,53 +381,37 @@ public class VkPhysicalDeviceShaderCorePropertiesAMD extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderCorePropertiesAMD.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderCorePropertiesAMD.npNext(address()); }
         /** @return the value of the {@code shaderEngineCount} field. */
-        @NativeType("uint32_t")
-        public int shaderEngineCount() { return VkPhysicalDeviceShaderCorePropertiesAMD.nshaderEngineCount(address()); }
+        public @NativeType("uint32_t") int shaderEngineCount() { return VkPhysicalDeviceShaderCorePropertiesAMD.nshaderEngineCount(address()); }
         /** @return the value of the {@code shaderArraysPerEngineCount} field. */
-        @NativeType("uint32_t")
-        public int shaderArraysPerEngineCount() { return VkPhysicalDeviceShaderCorePropertiesAMD.nshaderArraysPerEngineCount(address()); }
+        public @NativeType("uint32_t") int shaderArraysPerEngineCount() { return VkPhysicalDeviceShaderCorePropertiesAMD.nshaderArraysPerEngineCount(address()); }
         /** @return the value of the {@code computeUnitsPerShaderArray} field. */
-        @NativeType("uint32_t")
-        public int computeUnitsPerShaderArray() { return VkPhysicalDeviceShaderCorePropertiesAMD.ncomputeUnitsPerShaderArray(address()); }
+        public @NativeType("uint32_t") int computeUnitsPerShaderArray() { return VkPhysicalDeviceShaderCorePropertiesAMD.ncomputeUnitsPerShaderArray(address()); }
         /** @return the value of the {@code simdPerComputeUnit} field. */
-        @NativeType("uint32_t")
-        public int simdPerComputeUnit() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsimdPerComputeUnit(address()); }
+        public @NativeType("uint32_t") int simdPerComputeUnit() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsimdPerComputeUnit(address()); }
         /** @return the value of the {@code wavefrontsPerSimd} field. */
-        @NativeType("uint32_t")
-        public int wavefrontsPerSimd() { return VkPhysicalDeviceShaderCorePropertiesAMD.nwavefrontsPerSimd(address()); }
+        public @NativeType("uint32_t") int wavefrontsPerSimd() { return VkPhysicalDeviceShaderCorePropertiesAMD.nwavefrontsPerSimd(address()); }
         /** @return the value of the {@code wavefrontSize} field. */
-        @NativeType("uint32_t")
-        public int wavefrontSize() { return VkPhysicalDeviceShaderCorePropertiesAMD.nwavefrontSize(address()); }
+        public @NativeType("uint32_t") int wavefrontSize() { return VkPhysicalDeviceShaderCorePropertiesAMD.nwavefrontSize(address()); }
         /** @return the value of the {@code sgprsPerSimd} field. */
-        @NativeType("uint32_t")
-        public int sgprsPerSimd() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsgprsPerSimd(address()); }
+        public @NativeType("uint32_t") int sgprsPerSimd() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsgprsPerSimd(address()); }
         /** @return the value of the {@code minSgprAllocation} field. */
-        @NativeType("uint32_t")
-        public int minSgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nminSgprAllocation(address()); }
+        public @NativeType("uint32_t") int minSgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nminSgprAllocation(address()); }
         /** @return the value of the {@code maxSgprAllocation} field. */
-        @NativeType("uint32_t")
-        public int maxSgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nmaxSgprAllocation(address()); }
+        public @NativeType("uint32_t") int maxSgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nmaxSgprAllocation(address()); }
         /** @return the value of the {@code sgprAllocationGranularity} field. */
-        @NativeType("uint32_t")
-        public int sgprAllocationGranularity() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsgprAllocationGranularity(address()); }
+        public @NativeType("uint32_t") int sgprAllocationGranularity() { return VkPhysicalDeviceShaderCorePropertiesAMD.nsgprAllocationGranularity(address()); }
         /** @return the value of the {@code vgprsPerSimd} field. */
-        @NativeType("uint32_t")
-        public int vgprsPerSimd() { return VkPhysicalDeviceShaderCorePropertiesAMD.nvgprsPerSimd(address()); }
+        public @NativeType("uint32_t") int vgprsPerSimd() { return VkPhysicalDeviceShaderCorePropertiesAMD.nvgprsPerSimd(address()); }
         /** @return the value of the {@code minVgprAllocation} field. */
-        @NativeType("uint32_t")
-        public int minVgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nminVgprAllocation(address()); }
+        public @NativeType("uint32_t") int minVgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nminVgprAllocation(address()); }
         /** @return the value of the {@code maxVgprAllocation} field. */
-        @NativeType("uint32_t")
-        public int maxVgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nmaxVgprAllocation(address()); }
+        public @NativeType("uint32_t") int maxVgprAllocation() { return VkPhysicalDeviceShaderCorePropertiesAMD.nmaxVgprAllocation(address()); }
         /** @return the value of the {@code vgprAllocationGranularity} field. */
-        @NativeType("uint32_t")
-        public int vgprAllocationGranularity() { return VkPhysicalDeviceShaderCorePropertiesAMD.nvgprAllocationGranularity(address()); }
+        public @NativeType("uint32_t") int vgprAllocationGranularity() { return VkPhysicalDeviceShaderCorePropertiesAMD.nvgprAllocationGranularity(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderCorePropertiesAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderCorePropertiesAMD.nsType(address(), value); return this; }

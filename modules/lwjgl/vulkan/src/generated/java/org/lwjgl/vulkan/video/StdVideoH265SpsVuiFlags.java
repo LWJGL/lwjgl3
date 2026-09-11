@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class StdVideoH265SpsVuiFlags extends Struct<StdVideoH265SpsVuiFlags> imp
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -77,66 +76,49 @@ public class StdVideoH265SpsVuiFlags extends Struct<StdVideoH265SpsVuiFlags> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265SpsVuiFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code aspect_ratio_info_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean aspect_ratio_info_present_flag() { return naspect_ratio_info_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean aspect_ratio_info_present_flag() { return naspect_ratio_info_present_flag(address()) != 0; }
     /** @return the value of the {@code overscan_info_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean overscan_info_present_flag() { return noverscan_info_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean overscan_info_present_flag() { return noverscan_info_present_flag(address()) != 0; }
     /** @return the value of the {@code overscan_appropriate_flag} field. */
-    @NativeType("uint32_t")
-    public boolean overscan_appropriate_flag() { return noverscan_appropriate_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean overscan_appropriate_flag() { return noverscan_appropriate_flag(address()) != 0; }
     /** @return the value of the {@code video_signal_type_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean video_signal_type_present_flag() { return nvideo_signal_type_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean video_signal_type_present_flag() { return nvideo_signal_type_present_flag(address()) != 0; }
     /** @return the value of the {@code video_full_range_flag} field. */
-    @NativeType("uint32_t")
-    public boolean video_full_range_flag() { return nvideo_full_range_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean video_full_range_flag() { return nvideo_full_range_flag(address()) != 0; }
     /** @return the value of the {@code colour_description_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean colour_description_present_flag() { return ncolour_description_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean colour_description_present_flag() { return ncolour_description_present_flag(address()) != 0; }
     /** @return the value of the {@code chroma_loc_info_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean chroma_loc_info_present_flag() { return nchroma_loc_info_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean chroma_loc_info_present_flag() { return nchroma_loc_info_present_flag(address()) != 0; }
     /** @return the value of the {@code neutral_chroma_indication_flag} field. */
-    @NativeType("uint32_t")
-    public boolean neutral_chroma_indication_flag() { return nneutral_chroma_indication_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean neutral_chroma_indication_flag() { return nneutral_chroma_indication_flag(address()) != 0; }
     /** @return the value of the {@code field_seq_flag} field. */
-    @NativeType("uint32_t")
-    public boolean field_seq_flag() { return nfield_seq_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean field_seq_flag() { return nfield_seq_flag(address()) != 0; }
     /** @return the value of the {@code frame_field_info_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean frame_field_info_present_flag() { return nframe_field_info_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean frame_field_info_present_flag() { return nframe_field_info_present_flag(address()) != 0; }
     /** @return the value of the {@code default_display_window_flag} field. */
-    @NativeType("uint32_t")
-    public boolean default_display_window_flag() { return ndefault_display_window_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean default_display_window_flag() { return ndefault_display_window_flag(address()) != 0; }
     /** @return the value of the {@code vui_timing_info_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean vui_timing_info_present_flag() { return nvui_timing_info_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean vui_timing_info_present_flag() { return nvui_timing_info_present_flag(address()) != 0; }
     /** @return the value of the {@code vui_poc_proportional_to_timing_flag} field. */
-    @NativeType("uint32_t")
-    public boolean vui_poc_proportional_to_timing_flag() { return nvui_poc_proportional_to_timing_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean vui_poc_proportional_to_timing_flag() { return nvui_poc_proportional_to_timing_flag(address()) != 0; }
     /** @return the value of the {@code vui_hrd_parameters_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean vui_hrd_parameters_present_flag() { return nvui_hrd_parameters_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean vui_hrd_parameters_present_flag() { return nvui_hrd_parameters_present_flag(address()) != 0; }
     /** @return the value of the {@code bitstream_restriction_flag} field. */
-    @NativeType("uint32_t")
-    public boolean bitstream_restriction_flag() { return nbitstream_restriction_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean bitstream_restriction_flag() { return nbitstream_restriction_flag(address()) != 0; }
     /** @return the value of the {@code tiles_fixed_structure_flag} field. */
-    @NativeType("uint32_t")
-    public boolean tiles_fixed_structure_flag() { return ntiles_fixed_structure_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean tiles_fixed_structure_flag() { return ntiles_fixed_structure_flag(address()) != 0; }
     /** @return the value of the {@code motion_vectors_over_pic_boundaries_flag} field. */
-    @NativeType("uint32_t")
-    public boolean motion_vectors_over_pic_boundaries_flag() { return nmotion_vectors_over_pic_boundaries_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean motion_vectors_over_pic_boundaries_flag() { return nmotion_vectors_over_pic_boundaries_flag(address()) != 0; }
     /** @return the value of the {@code restricted_ref_pic_lists_flag} field. */
-    @NativeType("uint32_t")
-    public boolean restricted_ref_pic_lists_flag() { return nrestricted_ref_pic_lists_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean restricted_ref_pic_lists_flag() { return nrestricted_ref_pic_lists_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code aspect_ratio_info_present_flag} field. */
     public StdVideoH265SpsVuiFlags aspect_ratio_info_present_flag(@NativeType("uint32_t") boolean value) { naspect_ratio_info_present_flag(address(), value ? 1 : 0); return this; }
@@ -214,7 +196,6 @@ public class StdVideoH265SpsVuiFlags extends Struct<StdVideoH265SpsVuiFlags> imp
         tiles_fixed_structure_flag(tiles_fixed_structure_flag);
         motion_vectors_over_pic_boundaries_flag(motion_vectors_over_pic_boundaries_flag);
         restricted_ref_pic_lists_flag(restricted_ref_pic_lists_flag);
-
         return this;
     }
 
@@ -244,7 +225,7 @@ public class StdVideoH265SpsVuiFlags extends Struct<StdVideoH265SpsVuiFlags> imp
 
     /** Returns a new {@code StdVideoH265SpsVuiFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265SpsVuiFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265SpsVuiFlags(memAddress(container), container);
     }
 
@@ -282,7 +263,7 @@ public class StdVideoH265SpsVuiFlags extends Struct<StdVideoH265SpsVuiFlags> imp
      * @param capacity the buffer capacity
      */
     public static StdVideoH265SpsVuiFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -342,41 +323,41 @@ public class StdVideoH265SpsVuiFlags extends Struct<StdVideoH265SpsVuiFlags> imp
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoH265SpsVuiFlags.BITFIELD0); }
-    /** Unsafe version of {@link #aspect_ratio_info_present_flag}. */
+    /** Unsafe version of {@link #aspect_ratio_info_present_flag() aspect_ratio_info_present_flag}. */
     public static int naspect_ratio_info_present_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #overscan_info_present_flag}. */
+    /** Unsafe version of {@link #overscan_info_present_flag() overscan_info_present_flag}. */
     public static int noverscan_info_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #overscan_appropriate_flag}. */
+    /** Unsafe version of {@link #overscan_appropriate_flag() overscan_appropriate_flag}. */
     public static int noverscan_appropriate_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #video_signal_type_present_flag}. */
+    /** Unsafe version of {@link #video_signal_type_present_flag() video_signal_type_present_flag}. */
     public static int nvideo_signal_type_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #video_full_range_flag}. */
+    /** Unsafe version of {@link #video_full_range_flag() video_full_range_flag}. */
     public static int nvideo_full_range_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #colour_description_present_flag}. */
+    /** Unsafe version of {@link #colour_description_present_flag() colour_description_present_flag}. */
     public static int ncolour_description_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #chroma_loc_info_present_flag}. */
+    /** Unsafe version of {@link #chroma_loc_info_present_flag() chroma_loc_info_present_flag}. */
     public static int nchroma_loc_info_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #neutral_chroma_indication_flag}. */
+    /** Unsafe version of {@link #neutral_chroma_indication_flag() neutral_chroma_indication_flag}. */
     public static int nneutral_chroma_indication_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
-    /** Unsafe version of {@link #field_seq_flag}. */
+    /** Unsafe version of {@link #field_seq_flag() field_seq_flag}. */
     public static int nfield_seq_flag(long struct) { return (nbitfield0(struct) & 0x00_00_01_00) >>> 8; }
-    /** Unsafe version of {@link #frame_field_info_present_flag}. */
+    /** Unsafe version of {@link #frame_field_info_present_flag() frame_field_info_present_flag}. */
     public static int nframe_field_info_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_02_00) >>> 9; }
-    /** Unsafe version of {@link #default_display_window_flag}. */
+    /** Unsafe version of {@link #default_display_window_flag() default_display_window_flag}. */
     public static int ndefault_display_window_flag(long struct) { return (nbitfield0(struct) & 0x00_00_04_00) >>> 10; }
-    /** Unsafe version of {@link #vui_timing_info_present_flag}. */
+    /** Unsafe version of {@link #vui_timing_info_present_flag() vui_timing_info_present_flag}. */
     public static int nvui_timing_info_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_08_00) >>> 11; }
-    /** Unsafe version of {@link #vui_poc_proportional_to_timing_flag}. */
+    /** Unsafe version of {@link #vui_poc_proportional_to_timing_flag() vui_poc_proportional_to_timing_flag}. */
     public static int nvui_poc_proportional_to_timing_flag(long struct) { return (nbitfield0(struct) & 0x00_00_10_00) >>> 12; }
-    /** Unsafe version of {@link #vui_hrd_parameters_present_flag}. */
+    /** Unsafe version of {@link #vui_hrd_parameters_present_flag() vui_hrd_parameters_present_flag}. */
     public static int nvui_hrd_parameters_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_20_00) >>> 13; }
-    /** Unsafe version of {@link #bitstream_restriction_flag}. */
+    /** Unsafe version of {@link #bitstream_restriction_flag() bitstream_restriction_flag}. */
     public static int nbitstream_restriction_flag(long struct) { return (nbitfield0(struct) & 0x00_00_40_00) >>> 14; }
-    /** Unsafe version of {@link #tiles_fixed_structure_flag}. */
+    /** Unsafe version of {@link #tiles_fixed_structure_flag() tiles_fixed_structure_flag}. */
     public static int ntiles_fixed_structure_flag(long struct) { return (nbitfield0(struct) & 0x00_00_80_00) >>> 15; }
-    /** Unsafe version of {@link #motion_vectors_over_pic_boundaries_flag}. */
+    /** Unsafe version of {@link #motion_vectors_over_pic_boundaries_flag() motion_vectors_over_pic_boundaries_flag}. */
     public static int nmotion_vectors_over_pic_boundaries_flag(long struct) { return (nbitfield0(struct) & 0x00_01_00_00) >>> 16; }
-    /** Unsafe version of {@link #restricted_ref_pic_lists_flag}. */
+    /** Unsafe version of {@link #restricted_ref_pic_lists_flag() restricted_ref_pic_lists_flag}. */
     public static int nrestricted_ref_pic_lists_flag(long struct) { return (nbitfield0(struct) & 0x00_02_00_00) >>> 17; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoH265SpsVuiFlags.BITFIELD0, value); }
@@ -461,59 +442,41 @@ public class StdVideoH265SpsVuiFlags extends Struct<StdVideoH265SpsVuiFlags> imp
         }
 
         /** @return the value of the {@code aspect_ratio_info_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean aspect_ratio_info_present_flag() { return StdVideoH265SpsVuiFlags.naspect_ratio_info_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean aspect_ratio_info_present_flag() { return StdVideoH265SpsVuiFlags.naspect_ratio_info_present_flag(address()) != 0; }
         /** @return the value of the {@code overscan_info_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean overscan_info_present_flag() { return StdVideoH265SpsVuiFlags.noverscan_info_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean overscan_info_present_flag() { return StdVideoH265SpsVuiFlags.noverscan_info_present_flag(address()) != 0; }
         /** @return the value of the {@code overscan_appropriate_flag} field. */
-        @NativeType("uint32_t")
-        public boolean overscan_appropriate_flag() { return StdVideoH265SpsVuiFlags.noverscan_appropriate_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean overscan_appropriate_flag() { return StdVideoH265SpsVuiFlags.noverscan_appropriate_flag(address()) != 0; }
         /** @return the value of the {@code video_signal_type_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean video_signal_type_present_flag() { return StdVideoH265SpsVuiFlags.nvideo_signal_type_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean video_signal_type_present_flag() { return StdVideoH265SpsVuiFlags.nvideo_signal_type_present_flag(address()) != 0; }
         /** @return the value of the {@code video_full_range_flag} field. */
-        @NativeType("uint32_t")
-        public boolean video_full_range_flag() { return StdVideoH265SpsVuiFlags.nvideo_full_range_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean video_full_range_flag() { return StdVideoH265SpsVuiFlags.nvideo_full_range_flag(address()) != 0; }
         /** @return the value of the {@code colour_description_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean colour_description_present_flag() { return StdVideoH265SpsVuiFlags.ncolour_description_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean colour_description_present_flag() { return StdVideoH265SpsVuiFlags.ncolour_description_present_flag(address()) != 0; }
         /** @return the value of the {@code chroma_loc_info_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean chroma_loc_info_present_flag() { return StdVideoH265SpsVuiFlags.nchroma_loc_info_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean chroma_loc_info_present_flag() { return StdVideoH265SpsVuiFlags.nchroma_loc_info_present_flag(address()) != 0; }
         /** @return the value of the {@code neutral_chroma_indication_flag} field. */
-        @NativeType("uint32_t")
-        public boolean neutral_chroma_indication_flag() { return StdVideoH265SpsVuiFlags.nneutral_chroma_indication_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean neutral_chroma_indication_flag() { return StdVideoH265SpsVuiFlags.nneutral_chroma_indication_flag(address()) != 0; }
         /** @return the value of the {@code field_seq_flag} field. */
-        @NativeType("uint32_t")
-        public boolean field_seq_flag() { return StdVideoH265SpsVuiFlags.nfield_seq_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean field_seq_flag() { return StdVideoH265SpsVuiFlags.nfield_seq_flag(address()) != 0; }
         /** @return the value of the {@code frame_field_info_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean frame_field_info_present_flag() { return StdVideoH265SpsVuiFlags.nframe_field_info_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean frame_field_info_present_flag() { return StdVideoH265SpsVuiFlags.nframe_field_info_present_flag(address()) != 0; }
         /** @return the value of the {@code default_display_window_flag} field. */
-        @NativeType("uint32_t")
-        public boolean default_display_window_flag() { return StdVideoH265SpsVuiFlags.ndefault_display_window_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean default_display_window_flag() { return StdVideoH265SpsVuiFlags.ndefault_display_window_flag(address()) != 0; }
         /** @return the value of the {@code vui_timing_info_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean vui_timing_info_present_flag() { return StdVideoH265SpsVuiFlags.nvui_timing_info_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean vui_timing_info_present_flag() { return StdVideoH265SpsVuiFlags.nvui_timing_info_present_flag(address()) != 0; }
         /** @return the value of the {@code vui_poc_proportional_to_timing_flag} field. */
-        @NativeType("uint32_t")
-        public boolean vui_poc_proportional_to_timing_flag() { return StdVideoH265SpsVuiFlags.nvui_poc_proportional_to_timing_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean vui_poc_proportional_to_timing_flag() { return StdVideoH265SpsVuiFlags.nvui_poc_proportional_to_timing_flag(address()) != 0; }
         /** @return the value of the {@code vui_hrd_parameters_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean vui_hrd_parameters_present_flag() { return StdVideoH265SpsVuiFlags.nvui_hrd_parameters_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean vui_hrd_parameters_present_flag() { return StdVideoH265SpsVuiFlags.nvui_hrd_parameters_present_flag(address()) != 0; }
         /** @return the value of the {@code bitstream_restriction_flag} field. */
-        @NativeType("uint32_t")
-        public boolean bitstream_restriction_flag() { return StdVideoH265SpsVuiFlags.nbitstream_restriction_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean bitstream_restriction_flag() { return StdVideoH265SpsVuiFlags.nbitstream_restriction_flag(address()) != 0; }
         /** @return the value of the {@code tiles_fixed_structure_flag} field. */
-        @NativeType("uint32_t")
-        public boolean tiles_fixed_structure_flag() { return StdVideoH265SpsVuiFlags.ntiles_fixed_structure_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean tiles_fixed_structure_flag() { return StdVideoH265SpsVuiFlags.ntiles_fixed_structure_flag(address()) != 0; }
         /** @return the value of the {@code motion_vectors_over_pic_boundaries_flag} field. */
-        @NativeType("uint32_t")
-        public boolean motion_vectors_over_pic_boundaries_flag() { return StdVideoH265SpsVuiFlags.nmotion_vectors_over_pic_boundaries_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean motion_vectors_over_pic_boundaries_flag() { return StdVideoH265SpsVuiFlags.nmotion_vectors_over_pic_boundaries_flag(address()) != 0; }
         /** @return the value of the {@code restricted_ref_pic_lists_flag} field. */
-        @NativeType("uint32_t")
-        public boolean restricted_ref_pic_lists_flag() { return StdVideoH265SpsVuiFlags.nrestricted_ref_pic_lists_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean restricted_ref_pic_lists_flag() { return StdVideoH265SpsVuiFlags.nrestricted_ref_pic_lists_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code aspect_ratio_info_present_flag} field. */
         public StdVideoH265SpsVuiFlags.Buffer aspect_ratio_info_present_flag(@NativeType("uint32_t") boolean value) { StdVideoH265SpsVuiFlags.naspect_ratio_info_present_flag(address(), value ? 1 : 0); return this; }

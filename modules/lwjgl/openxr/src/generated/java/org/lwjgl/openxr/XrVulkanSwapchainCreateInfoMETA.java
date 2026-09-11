@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre>{@code
@@ -42,7 +39,7 @@ public class XrVulkanSwapchainCreateInfoMETA extends Struct<XrVulkanSwapchainCre
         ADDITIONALUSAGEFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,24 +71,21 @@ public class XrVulkanSwapchainCreateInfoMETA extends Struct<XrVulkanSwapchainCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVulkanSwapchainCreateInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code additionalCreateFlags} field. */
-    @NativeType("VkImageCreateFlags")
-    public int additionalCreateFlags() { return nadditionalCreateFlags(address()); }
+    public @NativeType("VkImageCreateFlags") int additionalCreateFlags() { return nadditionalCreateFlags(address()); }
     /** @return the value of the {@code additionalUsageFlags} field. */
-    @NativeType("VkImageUsageFlags")
-    public int additionalUsageFlags() { return nadditionalUsageFlags(address()); }
+    public @NativeType("VkImageUsageFlags") int additionalUsageFlags() { return nadditionalUsageFlags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVulkanSwapchainCreateInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -115,7 +109,6 @@ public class XrVulkanSwapchainCreateInfoMETA extends Struct<XrVulkanSwapchainCre
         next(next);
         additionalCreateFlags(additionalCreateFlags);
         additionalUsageFlags(additionalUsageFlags);
-
         return this;
     }
 
@@ -145,7 +138,7 @@ public class XrVulkanSwapchainCreateInfoMETA extends Struct<XrVulkanSwapchainCre
 
     /** Returns a new {@code XrVulkanSwapchainCreateInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrVulkanSwapchainCreateInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVulkanSwapchainCreateInfoMETA(memAddress(container), container);
     }
 
@@ -183,7 +176,7 @@ public class XrVulkanSwapchainCreateInfoMETA extends Struct<XrVulkanSwapchainCre
      * @param capacity the buffer capacity
      */
     public static XrVulkanSwapchainCreateInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +235,13 @@ public class XrVulkanSwapchainCreateInfoMETA extends Struct<XrVulkanSwapchainCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVulkanSwapchainCreateInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVulkanSwapchainCreateInfoMETA.NEXT); }
-    /** Unsafe version of {@link #additionalCreateFlags}. */
+    /** Unsafe version of {@link #additionalCreateFlags() additionalCreateFlags}. */
     public static int nadditionalCreateFlags(long struct) { return memGetInt(struct + XrVulkanSwapchainCreateInfoMETA.ADDITIONALCREATEFLAGS); }
-    /** Unsafe version of {@link #additionalUsageFlags}. */
+    /** Unsafe version of {@link #additionalUsageFlags() additionalUsageFlags}. */
     public static int nadditionalUsageFlags(long struct) { return memGetInt(struct + XrVulkanSwapchainCreateInfoMETA.ADDITIONALUSAGEFLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -304,17 +297,13 @@ public class XrVulkanSwapchainCreateInfoMETA extends Struct<XrVulkanSwapchainCre
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVulkanSwapchainCreateInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVulkanSwapchainCreateInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVulkanSwapchainCreateInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVulkanSwapchainCreateInfoMETA.nnext(address()); }
         /** @return the value of the {@code additionalCreateFlags} field. */
-        @NativeType("VkImageCreateFlags")
-        public int additionalCreateFlags() { return XrVulkanSwapchainCreateInfoMETA.nadditionalCreateFlags(address()); }
+        public @NativeType("VkImageCreateFlags") int additionalCreateFlags() { return XrVulkanSwapchainCreateInfoMETA.nadditionalCreateFlags(address()); }
         /** @return the value of the {@code additionalUsageFlags} field. */
-        @NativeType("VkImageUsageFlags")
-        public int additionalUsageFlags() { return XrVulkanSwapchainCreateInfoMETA.nadditionalUsageFlags(address()); }
+        public @NativeType("VkImageUsageFlags") int additionalUsageFlags() { return XrVulkanSwapchainCreateInfoMETA.nadditionalUsageFlags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVulkanSwapchainCreateInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrVulkanSwapchainCreateInfoMETA.ntype(address(), value); return this; }

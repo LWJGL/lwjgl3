@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
         SPECTRUM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(POINTER_SIZE, 32)
@@ -69,7 +68,8 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_FFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -80,11 +80,9 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
     /** @return the value of the {@code numchannels} field. */
     public int numchannels() { return nnumchannels(address()); }
     /** @return a {@link PointerBuffer} view of the {@code spectrum} field. */
-    @NativeType("float *[32]")
-    public PointerBuffer spectrum() { return nspectrum(address()); }
+    public @NativeType("float *[32]") PointerBuffer spectrum() { return nspectrum(address()); }
     /** @return the value at the specified index of the {@code spectrum} field. */
-    @NativeType("float *")
-    public long spectrum(int index) { return nspectrum(address(), index); }
+    public @NativeType("float *") long spectrum(int index) { return nspectrum(address(), index); }
 
     /** Sets the specified value to the {@code length} field. */
     public FMOD_DSP_PARAMETER_FFT length(int value) { nlength(address(), value); return this; }
@@ -104,7 +102,6 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
         length(length);
         numchannels(numchannels);
         spectrum(spectrum);
-
         return this;
     }
 
@@ -134,7 +131,7 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_FFT} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_FFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_FFT(memAddress(container), container);
     }
 
@@ -172,7 +169,7 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_FFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,16 +228,14 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_FFT.LENGTH); }
-    /** Unsafe version of {@link #numchannels}. */
+    /** Unsafe version of {@link #numchannels() numchannels}. */
     public static int nnumchannels(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_FFT.NUMCHANNELS); }
-    /** Unsafe version of {@link #spectrum}. */
+    /** Unsafe version of {@link #spectrum() spectrum}. */
     public static PointerBuffer nspectrum(long struct) { return memPointerBuffer(struct + FMOD_DSP_PARAMETER_FFT.SPECTRUM, 32); }
     /** Unsafe version of {@link #spectrum(int) spectrum}. */
-    public static long nspectrum(long struct, int index) {
-        return memGetAddress(struct + FMOD_DSP_PARAMETER_FFT.SPECTRUM + check(index, 32) * POINTER_SIZE);
-    }
+    public static long nspectrum(long struct, int index) { return memGetAddress(struct + FMOD_DSP_PARAMETER_FFT.SPECTRUM + check(index, 32) * POINTER_SIZE); }
 
     /** Unsafe version of {@link #length(int) length}. */
     public static void nlength(long struct, int value) { memPutInt(struct + FMOD_DSP_PARAMETER_FFT.LENGTH, value); }
@@ -248,13 +243,13 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
     public static void nnumchannels(long struct, int value) { memPutInt(struct + FMOD_DSP_PARAMETER_FFT.NUMCHANNELS, value); }
     /** Unsafe version of {@link #spectrum(PointerBuffer) spectrum}. */
     public static void nspectrum(long struct, PointerBuffer value) {
-        if (CHECKS) { checkGT(value, 32); }
+        if (CHECKS) {
+            checkGT(value, 32);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_PARAMETER_FFT.SPECTRUM, value.remaining() * POINTER_SIZE);
     }
     /** Unsafe version of {@link #spectrum(int, FloatBuffer) spectrum}. */
-    public static void nspectrum(long struct, int index, long value) {
-        memPutAddress(struct + FMOD_DSP_PARAMETER_FFT.SPECTRUM + check(index, 32) * POINTER_SIZE, value);
-    }
+    public static void nspectrum(long struct, int index, long value) { memPutAddress(struct + FMOD_DSP_PARAMETER_FFT.SPECTRUM + check(index, 32) * POINTER_SIZE, value); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -313,11 +308,9 @@ public class FMOD_DSP_PARAMETER_FFT extends Struct<FMOD_DSP_PARAMETER_FFT> imple
         /** @return the value of the {@code numchannels} field. */
         public int numchannels() { return FMOD_DSP_PARAMETER_FFT.nnumchannels(address()); }
         /** @return a {@link PointerBuffer} view of the {@code spectrum} field. */
-        @NativeType("float *[32]")
-        public PointerBuffer spectrum() { return FMOD_DSP_PARAMETER_FFT.nspectrum(address()); }
+        public @NativeType("float *[32]") PointerBuffer spectrum() { return FMOD_DSP_PARAMETER_FFT.nspectrum(address()); }
         /** @return the value at the specified index of the {@code spectrum} field. */
-        @NativeType("float *")
-        public long spectrum(int index) { return FMOD_DSP_PARAMETER_FFT.nspectrum(address(), index); }
+        public @NativeType("float *") long spectrum(int index) { return FMOD_DSP_PARAMETER_FFT.nspectrum(address(), index); }
 
         /** Sets the specified value to the {@code length} field. */
         public FMOD_DSP_PARAMETER_FFT.Buffer length(int value) { FMOD_DSP_PARAMETER_FFT.nlength(address(), value); return this; }

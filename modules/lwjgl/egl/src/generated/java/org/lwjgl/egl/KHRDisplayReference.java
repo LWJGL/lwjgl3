@@ -5,15 +5,25 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRDisplayReference {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean QueryDisplayAttribKHR(MemorySegment __functionAddress, @FFMPointer long dpy, int name, @FFMPointer long value);
+    }
 
     public static final int EGL_TRACK_REFERENCES_KHR = 0x3352;
 
@@ -25,17 +35,12 @@ public class KHRDisplayReference {
 
     /** {@code EGLBoolean eglQueryDisplayAttribKHR(EGLDisplay dpy, EGLint name, EGLAttrib * value)} */
     public static int neglQueryDisplayAttribKHR(long dpy, int name, long value) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDisplayAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPI(dpy, name, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDisplayAttribKHR;
+        return $.QueryDisplayAttribKHR(__functionAddress, dpy, name, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryDisplayAttribKHR(EGLDisplay dpy, EGLint name, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDisplayAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int name, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDisplayAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int name, @NativeType("EGLAttrib *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }

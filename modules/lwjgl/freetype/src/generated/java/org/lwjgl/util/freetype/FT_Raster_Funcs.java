@@ -13,17 +13,16 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FT_Raster_Funcs {
  *     FT_Glyph_Format glyph_format;
- *     {@link FT_Raster_NewFuncI FT_Raster_NewFunc} raster_new;
- *     {@link FT_Raster_ResetFuncI FT_Raster_ResetFunc} raster_reset;
- *     {@link FT_Raster_SetModeFuncI FT_Raster_SetModeFunc} raster_set_mode;
- *     {@link FT_Raster_RenderFuncI FT_Raster_RenderFunc} raster_render;
- *     {@link FT_Raster_DoneFuncI FT_Raster_DoneFunc} raster_done;
+ *     {@link FT_Raster_NewFunc FT_Raster_NewFunc} raster_new;
+ *     {@link FT_Raster_ResetFunc FT_Raster_ResetFunc} raster_reset;
+ *     {@link FT_Raster_SetModeFunc FT_Raster_SetModeFunc} raster_set_mode;
+ *     {@link FT_Raster_RenderFunc FT_Raster_RenderFunc} raster_render;
+ *     {@link FT_Raster_DoneFunc FT_Raster_DoneFunc} raster_done;
  * }</code></pre>
  */
 public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeResource {
@@ -44,13 +43,13 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
         RASTER_DONE;
 
     static {
-        java.util.Objects.requireNonNull(FT_Raster_NewFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Raster_ResetFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Raster_SetModeFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Raster_RenderFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Raster_DoneFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_Raster_NewFunc.$);
+        java.util.Objects.requireNonNull(FT_Raster_ResetFunc.$);
+        java.util.Objects.requireNonNull(FT_Raster_SetModeFunc.$);
+        java.util.Objects.requireNonNull(FT_Raster_RenderFunc.$);
+        java.util.Objects.requireNonNull(FT_Raster_DoneFunc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -86,15 +85,15 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Raster_Funcs(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code glyph_format} field. */
-    @NativeType("FT_Glyph_Format")
-    public int glyph_format() { return nglyph_format(address()); }
+    public @NativeType("FT_Glyph_Format") int glyph_format() { return nglyph_format(address()); }
     /** @return the value of the {@code raster_new} field. */
     public @Nullable FT_Raster_NewFunc raster_new() { return nraster_new(address()); }
     /** @return the value of the {@code raster_reset} field. */
@@ -109,24 +108,24 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
     /** Sets the specified value to the {@code glyph_format} field. */
     public FT_Raster_Funcs glyph_format(@NativeType("FT_Glyph_Format") int value) { nglyph_format(address(), value); return this; }
     /** Sets the specified value to the {@code raster_new} field. */
-    public FT_Raster_Funcs raster_new(@Nullable @NativeType("FT_Raster_NewFunc") FT_Raster_NewFuncI value) { nraster_new(address(), value); return this; }
+    public FT_Raster_Funcs raster_new(@Nullable FT_Raster_NewFunc value) { nraster_new(address(), value); return this; }
     /** Sets the specified value to the {@code raster_reset} field. */
-    public FT_Raster_Funcs raster_reset(@Nullable @NativeType("FT_Raster_ResetFunc") FT_Raster_ResetFuncI value) { nraster_reset(address(), value); return this; }
+    public FT_Raster_Funcs raster_reset(@Nullable FT_Raster_ResetFunc value) { nraster_reset(address(), value); return this; }
     /** Sets the specified value to the {@code raster_set_mode} field. */
-    public FT_Raster_Funcs raster_set_mode(@Nullable @NativeType("FT_Raster_SetModeFunc") FT_Raster_SetModeFuncI value) { nraster_set_mode(address(), value); return this; }
+    public FT_Raster_Funcs raster_set_mode(@Nullable FT_Raster_SetModeFunc value) { nraster_set_mode(address(), value); return this; }
     /** Sets the specified value to the {@code raster_render} field. */
-    public FT_Raster_Funcs raster_render(@Nullable @NativeType("FT_Raster_RenderFunc") FT_Raster_RenderFuncI value) { nraster_render(address(), value); return this; }
+    public FT_Raster_Funcs raster_render(@Nullable FT_Raster_RenderFunc value) { nraster_render(address(), value); return this; }
     /** Sets the specified value to the {@code raster_done} field. */
-    public FT_Raster_Funcs raster_done(@Nullable @NativeType("FT_Raster_DoneFunc") FT_Raster_DoneFuncI value) { nraster_done(address(), value); return this; }
+    public FT_Raster_Funcs raster_done(@Nullable FT_Raster_DoneFunc value) { nraster_done(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FT_Raster_Funcs set(
         int glyph_format,
-        FT_Raster_NewFuncI raster_new,
-        FT_Raster_ResetFuncI raster_reset,
-        FT_Raster_SetModeFuncI raster_set_mode,
-        FT_Raster_RenderFuncI raster_render,
-        FT_Raster_DoneFuncI raster_done
+        @Nullable FT_Raster_NewFunc raster_new,
+        @Nullable FT_Raster_ResetFunc raster_reset,
+        @Nullable FT_Raster_SetModeFunc raster_set_mode,
+        @Nullable FT_Raster_RenderFunc raster_render,
+        @Nullable FT_Raster_DoneFunc raster_done
     ) {
         glyph_format(glyph_format);
         raster_new(raster_new);
@@ -134,7 +133,6 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
         raster_set_mode(raster_set_mode);
         raster_render(raster_render);
         raster_done(raster_done);
-
         return this;
     }
 
@@ -164,7 +162,7 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
 
     /** Returns a new {@code FT_Raster_Funcs} instance allocated with {@link BufferUtils}. */
     public static FT_Raster_Funcs create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Raster_Funcs(memAddress(container), container);
     }
 
@@ -202,7 +200,7 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static FT_Raster_Funcs.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,31 +259,31 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #glyph_format}. */
+    /** Unsafe version of {@link #glyph_format() glyph_format}. */
     public static int nglyph_format(long struct) { return memGetInt(struct + FT_Raster_Funcs.GLYPH_FORMAT); }
-    /** Unsafe version of {@link #raster_new}. */
+    /** Unsafe version of {@link #raster_new() raster_new}. */
     public static @Nullable FT_Raster_NewFunc nraster_new(long struct) { return FT_Raster_NewFunc.createSafe(memGetAddress(struct + FT_Raster_Funcs.RASTER_NEW)); }
-    /** Unsafe version of {@link #raster_reset}. */
+    /** Unsafe version of {@link #raster_reset() raster_reset}. */
     public static @Nullable FT_Raster_ResetFunc nraster_reset(long struct) { return FT_Raster_ResetFunc.createSafe(memGetAddress(struct + FT_Raster_Funcs.RASTER_RESET)); }
-    /** Unsafe version of {@link #raster_set_mode}. */
+    /** Unsafe version of {@link #raster_set_mode() raster_set_mode}. */
     public static @Nullable FT_Raster_SetModeFunc nraster_set_mode(long struct) { return FT_Raster_SetModeFunc.createSafe(memGetAddress(struct + FT_Raster_Funcs.RASTER_SET_MODE)); }
-    /** Unsafe version of {@link #raster_render}. */
+    /** Unsafe version of {@link #raster_render() raster_render}. */
     public static @Nullable FT_Raster_RenderFunc nraster_render(long struct) { return FT_Raster_RenderFunc.createSafe(memGetAddress(struct + FT_Raster_Funcs.RASTER_RENDER)); }
-    /** Unsafe version of {@link #raster_done}. */
+    /** Unsafe version of {@link #raster_done() raster_done}. */
     public static @Nullable FT_Raster_DoneFunc nraster_done(long struct) { return FT_Raster_DoneFunc.createSafe(memGetAddress(struct + FT_Raster_Funcs.RASTER_DONE)); }
 
     /** Unsafe version of {@link #glyph_format(int) glyph_format}. */
     public static void nglyph_format(long struct, int value) { memPutInt(struct + FT_Raster_Funcs.GLYPH_FORMAT, value); }
-    /** Unsafe version of {@link #raster_new(FT_Raster_NewFuncI) raster_new}. */
-    public static void nraster_new(long struct, @Nullable FT_Raster_NewFuncI value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_NEW, memAddressSafe(value)); }
-    /** Unsafe version of {@link #raster_reset(FT_Raster_ResetFuncI) raster_reset}. */
-    public static void nraster_reset(long struct, @Nullable FT_Raster_ResetFuncI value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_RESET, memAddressSafe(value)); }
-    /** Unsafe version of {@link #raster_set_mode(FT_Raster_SetModeFuncI) raster_set_mode}. */
-    public static void nraster_set_mode(long struct, @Nullable FT_Raster_SetModeFuncI value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_SET_MODE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #raster_render(FT_Raster_RenderFuncI) raster_render}. */
-    public static void nraster_render(long struct, @Nullable FT_Raster_RenderFuncI value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_RENDER, memAddressSafe(value)); }
-    /** Unsafe version of {@link #raster_done(FT_Raster_DoneFuncI) raster_done}. */
-    public static void nraster_done(long struct, @Nullable FT_Raster_DoneFuncI value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_DONE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #raster_new(FT_Raster_NewFunc) raster_new}. */
+    public static void nraster_new(long struct, @Nullable FT_Raster_NewFunc value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_NEW, memAddressSafe(value)); }
+    /** Unsafe version of {@link #raster_reset(FT_Raster_ResetFunc) raster_reset}. */
+    public static void nraster_reset(long struct, @Nullable FT_Raster_ResetFunc value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_RESET, memAddressSafe(value)); }
+    /** Unsafe version of {@link #raster_set_mode(FT_Raster_SetModeFunc) raster_set_mode}. */
+    public static void nraster_set_mode(long struct, @Nullable FT_Raster_SetModeFunc value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_SET_MODE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #raster_render(FT_Raster_RenderFunc) raster_render}. */
+    public static void nraster_render(long struct, @Nullable FT_Raster_RenderFunc value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_RENDER, memAddressSafe(value)); }
+    /** Unsafe version of {@link #raster_done(FT_Raster_DoneFunc) raster_done}. */
+    public static void nraster_done(long struct, @Nullable FT_Raster_DoneFunc value) { memPutAddress(struct + FT_Raster_Funcs.RASTER_DONE, memAddressSafe(value)); }
 
     // -----------------------------------
 
@@ -331,8 +329,7 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
         }
 
         /** @return the value of the {@code glyph_format} field. */
-        @NativeType("FT_Glyph_Format")
-        public int glyph_format() { return FT_Raster_Funcs.nglyph_format(address()); }
+        public @NativeType("FT_Glyph_Format") int glyph_format() { return FT_Raster_Funcs.nglyph_format(address()); }
         /** @return the value of the {@code raster_new} field. */
         public @Nullable FT_Raster_NewFunc raster_new() { return FT_Raster_Funcs.nraster_new(address()); }
         /** @return the value of the {@code raster_reset} field. */
@@ -347,15 +344,15 @@ public class FT_Raster_Funcs extends Struct<FT_Raster_Funcs> implements NativeRe
         /** Sets the specified value to the {@code glyph_format} field. */
         public FT_Raster_Funcs.Buffer glyph_format(@NativeType("FT_Glyph_Format") int value) { FT_Raster_Funcs.nglyph_format(address(), value); return this; }
         /** Sets the specified value to the {@code raster_new} field. */
-        public FT_Raster_Funcs.Buffer raster_new(@Nullable @NativeType("FT_Raster_NewFunc") FT_Raster_NewFuncI value) { FT_Raster_Funcs.nraster_new(address(), value); return this; }
+        public FT_Raster_Funcs.Buffer raster_new(@Nullable FT_Raster_NewFunc value) { FT_Raster_Funcs.nraster_new(address(), value); return this; }
         /** Sets the specified value to the {@code raster_reset} field. */
-        public FT_Raster_Funcs.Buffer raster_reset(@Nullable @NativeType("FT_Raster_ResetFunc") FT_Raster_ResetFuncI value) { FT_Raster_Funcs.nraster_reset(address(), value); return this; }
+        public FT_Raster_Funcs.Buffer raster_reset(@Nullable FT_Raster_ResetFunc value) { FT_Raster_Funcs.nraster_reset(address(), value); return this; }
         /** Sets the specified value to the {@code raster_set_mode} field. */
-        public FT_Raster_Funcs.Buffer raster_set_mode(@Nullable @NativeType("FT_Raster_SetModeFunc") FT_Raster_SetModeFuncI value) { FT_Raster_Funcs.nraster_set_mode(address(), value); return this; }
+        public FT_Raster_Funcs.Buffer raster_set_mode(@Nullable FT_Raster_SetModeFunc value) { FT_Raster_Funcs.nraster_set_mode(address(), value); return this; }
         /** Sets the specified value to the {@code raster_render} field. */
-        public FT_Raster_Funcs.Buffer raster_render(@Nullable @NativeType("FT_Raster_RenderFunc") FT_Raster_RenderFuncI value) { FT_Raster_Funcs.nraster_render(address(), value); return this; }
+        public FT_Raster_Funcs.Buffer raster_render(@Nullable FT_Raster_RenderFunc value) { FT_Raster_Funcs.nraster_render(address(), value); return this; }
         /** Sets the specified value to the {@code raster_done} field. */
-        public FT_Raster_Funcs.Buffer raster_done(@Nullable @NativeType("FT_Raster_DoneFunc") FT_Raster_DoneFuncI value) { FT_Raster_Funcs.nraster_done(address(), value); return this; }
+        public FT_Raster_Funcs.Buffer raster_done(@Nullable FT_Raster_DoneFunc value) { FT_Raster_Funcs.nraster_done(address(), value); return this; }
 
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES extends Struct<FMOD_STUDIO_P
         DSP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,21 +64,19 @@ public class FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES extends Struct<FMOD_STUDIO_P
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code dsp} field. */
-    @NativeType("FMOD_DSP *")
-    public long dsp() { return ndsp(address()); }
+    public @NativeType("FMOD_DSP *") long dsp() { return ndsp(address()); }
 
     /** Sets the address of the specified encoded string to the {@code name} field. */
     public FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES name(@NativeType("char const *") ByteBuffer value) { nname(address(), value); return this; }
@@ -93,7 +90,6 @@ public class FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES extends Struct<FMOD_STUDIO_P
     ) {
         name(name);
         dsp(dsp);
-
         return this;
     }
 
@@ -123,7 +119,7 @@ public class FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES extends Struct<FMOD_STUDIO_P
 
     /** Returns a new {@code FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES(memAddress(container), container);
     }
 
@@ -161,7 +157,7 @@ public class FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES extends Struct<FMOD_STUDIO_P
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,16 +216,18 @@ public class FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES extends Struct<FMOD_STUDIO_P
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.NAME)); }
-    /** Unsafe version of {@link #dsp}. */
+    /** Unsafe version of {@link #dsp() dsp}. */
     public static long ndsp(long struct) { return memGetAddress(struct + FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.DSP); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #dsp(long) dsp}. */
@@ -289,14 +287,11 @@ public class FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES extends Struct<FMOD_STUDIO_P
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.nnameString(address()); }
         /** @return the value of the {@code dsp} field. */
-        @NativeType("FMOD_DSP *")
-        public long dsp() { return FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.ndsp(address()); }
+        public @NativeType("FMOD_DSP *") long dsp() { return FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.ndsp(address()); }
 
         /** Sets the address of the specified encoded string to the {@code name} field. */
         public FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.Buffer name(@NativeType("char const *") ByteBuffer value) { FMOD_STUDIO_PLUGIN_INSTANCE_PROPERTIES.nname(address(), value); return this; }

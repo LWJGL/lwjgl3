@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDescriptorPoolInlineUniformBlockCreateInfo extends Struct<VkDescr
         MAXINLINEUNIFORMBLOCKBINDINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDescriptorPoolInlineUniformBlockCreateInfo extends Struct<VkDescr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorPoolInlineUniformBlockCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxInlineUniformBlockBindings} field. */
-    @NativeType("uint32_t")
-    public int maxInlineUniformBlockBindings() { return nmaxInlineUniformBlockBindings(address()); }
+    public @NativeType("uint32_t") int maxInlineUniformBlockBindings() { return nmaxInlineUniformBlockBindings(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDescriptorPoolInlineUniformBlockCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkDescriptorPoolInlineUniformBlockCreateInfo extends Struct<VkDescr
         sType(sType);
         pNext(pNext);
         maxInlineUniformBlockBindings(maxInlineUniformBlockBindings);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkDescriptorPoolInlineUniformBlockCreateInfo extends Struct<VkDescr
 
     /** Returns a new {@code VkDescriptorPoolInlineUniformBlockCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorPoolInlineUniformBlockCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorPoolInlineUniformBlockCreateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkDescriptorPoolInlineUniformBlockCreateInfo extends Struct<VkDescr
      * @param capacity the buffer capacity
      */
     public static VkDescriptorPoolInlineUniformBlockCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkDescriptorPoolInlineUniformBlockCreateInfo extends Struct<VkDescr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorPoolInlineUniformBlockCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorPoolInlineUniformBlockCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #maxInlineUniformBlockBindings}. */
+    /** Unsafe version of {@link #maxInlineUniformBlockBindings() maxInlineUniformBlockBindings}. */
     public static int nmaxInlineUniformBlockBindings(long struct) { return memGetInt(struct + VkDescriptorPoolInlineUniformBlockCreateInfo.MAXINLINEUNIFORMBLOCKBINDINGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkDescriptorPoolInlineUniformBlockCreateInfo extends Struct<VkDescr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorPoolInlineUniformBlockCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorPoolInlineUniformBlockCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDescriptorPoolInlineUniformBlockCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDescriptorPoolInlineUniformBlockCreateInfo.npNext(address()); }
         /** @return the value of the {@code maxInlineUniformBlockBindings} field. */
-        @NativeType("uint32_t")
-        public int maxInlineUniformBlockBindings() { return VkDescriptorPoolInlineUniformBlockCreateInfo.nmaxInlineUniformBlockBindings(address()); }
+        public @NativeType("uint32_t") int maxInlineUniformBlockBindings() { return VkDescriptorPoolInlineUniformBlockCreateInfo.nmaxInlineUniformBlockBindings(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDescriptorPoolInlineUniformBlockCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDescriptorPoolInlineUniformBlockCreateInfo.nsType(address(), value); return this; }

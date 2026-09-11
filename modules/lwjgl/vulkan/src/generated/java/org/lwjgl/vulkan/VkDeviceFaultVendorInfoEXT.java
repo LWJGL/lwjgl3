@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.vulkan.VK10.*;
 
 /**
  * <pre>{@code
@@ -60,7 +57,7 @@ public class VkDeviceFaultVendorInfoEXT extends VkDeviceFaultVendorInfoKHR {
 
     /** Returns a new {@code VkDeviceFaultVendorInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultVendorInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultVendorInfoEXT(memAddress(container), container);
     }
 
@@ -98,7 +95,7 @@ public class VkDeviceFaultVendorInfoEXT extends VkDeviceFaultVendorInfoKHR {
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultVendorInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

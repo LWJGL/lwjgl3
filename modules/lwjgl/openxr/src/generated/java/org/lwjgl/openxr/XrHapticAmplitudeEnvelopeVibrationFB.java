@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
         AMPLITUDES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticAmplitudeEnvelopeVibrationFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code duration} field. */
-    @NativeType("XrDuration")
-    public long duration() { return nduration(address()); }
+    public @NativeType("XrDuration") long duration() { return nduration(address()); }
     /** @return the value of the {@code amplitudeCount} field. */
-    @NativeType("uint32_t")
-    public int amplitudeCount() { return namplitudeCount(address()); }
+    public @NativeType("uint32_t") int amplitudeCount() { return namplitudeCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code amplitudes} field. */
-    @NativeType("float const *")
-    public FloatBuffer amplitudes() { return namplitudes(address()); }
+    public @NativeType("float const *") FloatBuffer amplitudes() { return namplitudes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHapticAmplitudeEnvelopeVibrationFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
         next(next);
         duration(duration);
         amplitudes(amplitudes);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
 
     /** Returns a new {@code XrHapticAmplitudeEnvelopeVibrationFB} instance allocated with {@link BufferUtils}. */
     public static XrHapticAmplitudeEnvelopeVibrationFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticAmplitudeEnvelopeVibrationFB(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
      * @param capacity the buffer capacity
      */
     public static XrHapticAmplitudeEnvelopeVibrationFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,13 +252,13 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHapticAmplitudeEnvelopeVibrationFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHapticAmplitudeEnvelopeVibrationFB.NEXT); }
-    /** Unsafe version of {@link #duration}. */
+    /** Unsafe version of {@link #duration() duration}. */
     public static long nduration(long struct) { return memGetLong(struct + XrHapticAmplitudeEnvelopeVibrationFB.DURATION); }
-    /** Unsafe version of {@link #amplitudeCount}. */
+    /** Unsafe version of {@link #amplitudeCount() amplitudeCount}. */
     public static int namplitudeCount(long struct) { return memGetInt(struct + XrHapticAmplitudeEnvelopeVibrationFB.AMPLITUDECOUNT); }
     /** Unsafe version of {@link #amplitudes() amplitudes}. */
     public static FloatBuffer namplitudes(long struct) { return memFloatBuffer(memGetAddress(struct + XrHapticAmplitudeEnvelopeVibrationFB.AMPLITUDES), namplitudeCount(struct)); }
@@ -278,7 +272,10 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
     /** Sets the specified value to the {@code amplitudeCount} field of the specified {@code struct}. */
     public static void namplitudeCount(long struct, int value) { memPutInt(struct + XrHapticAmplitudeEnvelopeVibrationFB.AMPLITUDECOUNT, value); }
     /** Unsafe version of {@link #amplitudes(FloatBuffer) amplitudes}. */
-    public static void namplitudes(long struct, FloatBuffer value) { memPutAddress(struct + XrHapticAmplitudeEnvelopeVibrationFB.AMPLITUDES, memAddress(value)); namplitudeCount(struct, value.remaining()); }
+    public static void namplitudes(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrHapticAmplitudeEnvelopeVibrationFB.AMPLITUDES, memAddress(value));
+        namplitudeCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -333,20 +330,15 @@ public class XrHapticAmplitudeEnvelopeVibrationFB extends Struct<XrHapticAmplitu
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHapticAmplitudeEnvelopeVibrationFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHapticAmplitudeEnvelopeVibrationFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHapticAmplitudeEnvelopeVibrationFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHapticAmplitudeEnvelopeVibrationFB.nnext(address()); }
         /** @return the value of the {@code duration} field. */
-        @NativeType("XrDuration")
-        public long duration() { return XrHapticAmplitudeEnvelopeVibrationFB.nduration(address()); }
+        public @NativeType("XrDuration") long duration() { return XrHapticAmplitudeEnvelopeVibrationFB.nduration(address()); }
         /** @return the value of the {@code amplitudeCount} field. */
-        @NativeType("uint32_t")
-        public int amplitudeCount() { return XrHapticAmplitudeEnvelopeVibrationFB.namplitudeCount(address()); }
+        public @NativeType("uint32_t") int amplitudeCount() { return XrHapticAmplitudeEnvelopeVibrationFB.namplitudeCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code amplitudes} field. */
-        @NativeType("float const *")
-        public FloatBuffer amplitudes() { return XrHapticAmplitudeEnvelopeVibrationFB.namplitudes(address()); }
+        public @NativeType("float const *") FloatBuffer amplitudes() { return XrHapticAmplitudeEnvelopeVibrationFB.namplitudes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHapticAmplitudeEnvelopeVibrationFB.Buffer type(@NativeType("XrStructureType") int value) { XrHapticAmplitudeEnvelopeVibrationFB.ntype(address(), value); return this; }

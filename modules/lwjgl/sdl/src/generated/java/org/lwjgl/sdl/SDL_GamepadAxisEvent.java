@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class SDL_GamepadAxisEvent extends Struct<SDL_GamepadAxisEvent> implement
         PADDING4;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -96,27 +95,23 @@ public class SDL_GamepadAxisEvent extends Struct<SDL_GamepadAxisEvent> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GamepadAxisEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_JoystickID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_JoystickID") int which() { return nwhich(address()); }
     /** @return the value of the {@code axis} field. */
-    @NativeType("Uint8")
-    public byte axis() { return naxis(address()); }
+    public @NativeType("Uint8") byte axis() { return naxis(address()); }
     /** @return the value of the {@code value} field. */
-    @NativeType("Sint16")
-    public short value() { return nvalue(address()); }
+    public @NativeType("Sint16") short value() { return nvalue(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_GamepadAxisEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -142,7 +137,6 @@ public class SDL_GamepadAxisEvent extends Struct<SDL_GamepadAxisEvent> implement
         which(which);
         axis(axis);
         value(value);
-
         return this;
     }
 
@@ -172,7 +166,7 @@ public class SDL_GamepadAxisEvent extends Struct<SDL_GamepadAxisEvent> implement
 
     /** Returns a new {@code SDL_GamepadAxisEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_GamepadAxisEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GamepadAxisEvent(memAddress(container), container);
     }
 
@@ -210,7 +204,7 @@ public class SDL_GamepadAxisEvent extends Struct<SDL_GamepadAxisEvent> implement
      * @param capacity the buffer capacity
      */
     public static SDL_GamepadAxisEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,19 +263,19 @@ public class SDL_GamepadAxisEvent extends Struct<SDL_GamepadAxisEvent> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_GamepadAxisEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_GamepadAxisEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_GamepadAxisEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_GamepadAxisEvent.WHICH); }
-    /** Unsafe version of {@link #axis}. */
+    /** Unsafe version of {@link #axis() axis}. */
     public static byte naxis(long struct) { return memGetByte(struct + SDL_GamepadAxisEvent.AXIS); }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GamepadAxisEvent.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GamepadAxisEvent.PADDING2); }
     static byte npadding3(long struct) { return memGetByte(struct + SDL_GamepadAxisEvent.PADDING3); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static short nvalue(long struct) { return memGetShort(struct + SDL_GamepadAxisEvent.VALUE); }
     static short npadding4(long struct) { return memGetShort(struct + SDL_GamepadAxisEvent.PADDING4); }
 
@@ -345,20 +339,15 @@ public class SDL_GamepadAxisEvent extends Struct<SDL_GamepadAxisEvent> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_GamepadAxisEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_GamepadAxisEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_GamepadAxisEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_GamepadAxisEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_JoystickID")
-        public int which() { return SDL_GamepadAxisEvent.nwhich(address()); }
+        public @NativeType("SDL_JoystickID") int which() { return SDL_GamepadAxisEvent.nwhich(address()); }
         /** @return the value of the {@code axis} field. */
-        @NativeType("Uint8")
-        public byte axis() { return SDL_GamepadAxisEvent.naxis(address()); }
+        public @NativeType("Uint8") byte axis() { return SDL_GamepadAxisEvent.naxis(address()); }
         /** @return the value of the {@code value} field. */
-        @NativeType("Sint16")
-        public short value() { return SDL_GamepadAxisEvent.nvalue(address()); }
+        public @NativeType("Sint16") short value() { return SDL_GamepadAxisEvent.nvalue(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_GamepadAxisEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_GamepadAxisEvent.ntype(address(), value); return this; }

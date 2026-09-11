@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -68,7 +67,7 @@ public class VkSamplerCreateInfo extends Struct<VkSamplerCreateInfo> implements 
         UNNORMALIZEDCOORDINATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -128,62 +127,49 @@ public class VkSamplerCreateInfo extends Struct<VkSamplerCreateInfo> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSamplerCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSamplerCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSamplerCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code magFilter} field. */
-    @NativeType("VkFilter")
-    public int magFilter() { return nmagFilter(address()); }
+    public @NativeType("VkFilter") int magFilter() { return nmagFilter(address()); }
     /** @return the value of the {@code minFilter} field. */
-    @NativeType("VkFilter")
-    public int minFilter() { return nminFilter(address()); }
+    public @NativeType("VkFilter") int minFilter() { return nminFilter(address()); }
     /** @return the value of the {@code mipmapMode} field. */
-    @NativeType("VkSamplerMipmapMode")
-    public int mipmapMode() { return nmipmapMode(address()); }
+    public @NativeType("VkSamplerMipmapMode") int mipmapMode() { return nmipmapMode(address()); }
     /** @return the value of the {@code addressModeU} field. */
-    @NativeType("VkSamplerAddressMode")
-    public int addressModeU() { return naddressModeU(address()); }
+    public @NativeType("VkSamplerAddressMode") int addressModeU() { return naddressModeU(address()); }
     /** @return the value of the {@code addressModeV} field. */
-    @NativeType("VkSamplerAddressMode")
-    public int addressModeV() { return naddressModeV(address()); }
+    public @NativeType("VkSamplerAddressMode") int addressModeV() { return naddressModeV(address()); }
     /** @return the value of the {@code addressModeW} field. */
-    @NativeType("VkSamplerAddressMode")
-    public int addressModeW() { return naddressModeW(address()); }
+    public @NativeType("VkSamplerAddressMode") int addressModeW() { return naddressModeW(address()); }
     /** @return the value of the {@code mipLodBias} field. */
     public float mipLodBias() { return nmipLodBias(address()); }
     /** @return the value of the {@code anisotropyEnable} field. */
-    @NativeType("VkBool32")
-    public boolean anisotropyEnable() { return nanisotropyEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean anisotropyEnable() { return nanisotropyEnable(address()) != 0; }
     /** @return the value of the {@code maxAnisotropy} field. */
     public float maxAnisotropy() { return nmaxAnisotropy(address()); }
     /** @return the value of the {@code compareEnable} field. */
-    @NativeType("VkBool32")
-    public boolean compareEnable() { return ncompareEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean compareEnable() { return ncompareEnable(address()) != 0; }
     /** @return the value of the {@code compareOp} field. */
-    @NativeType("VkCompareOp")
-    public int compareOp() { return ncompareOp(address()); }
+    public @NativeType("VkCompareOp") int compareOp() { return ncompareOp(address()); }
     /** @return the value of the {@code minLod} field. */
     public float minLod() { return nminLod(address()); }
     /** @return the value of the {@code maxLod} field. */
     public float maxLod() { return nmaxLod(address()); }
     /** @return the value of the {@code borderColor} field. */
-    @NativeType("VkBorderColor")
-    public int borderColor() { return nborderColor(address()); }
+    public @NativeType("VkBorderColor") int borderColor() { return nborderColor(address()); }
     /** @return the value of the {@code unnormalizedCoordinates} field. */
-    @NativeType("VkBool32")
-    public boolean unnormalizedCoordinates() { return nunnormalizedCoordinates(address()) != 0; }
+    public @NativeType("VkBool32") boolean unnormalizedCoordinates() { return nunnormalizedCoordinates(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSamplerCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -285,7 +271,6 @@ public class VkSamplerCreateInfo extends Struct<VkSamplerCreateInfo> implements 
         maxLod(maxLod);
         borderColor(borderColor);
         unnormalizedCoordinates(unnormalizedCoordinates);
-
         return this;
     }
 
@@ -315,7 +300,7 @@ public class VkSamplerCreateInfo extends Struct<VkSamplerCreateInfo> implements 
 
     /** Returns a new {@code VkSamplerCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkSamplerCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSamplerCreateInfo(memAddress(container), container);
     }
 
@@ -353,7 +338,7 @@ public class VkSamplerCreateInfo extends Struct<VkSamplerCreateInfo> implements 
      * @param capacity the buffer capacity
      */
     public static VkSamplerCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -412,41 +397,41 @@ public class VkSamplerCreateInfo extends Struct<VkSamplerCreateInfo> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSamplerCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSamplerCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSamplerCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #magFilter}. */
+    /** Unsafe version of {@link #magFilter() magFilter}. */
     public static int nmagFilter(long struct) { return memGetInt(struct + VkSamplerCreateInfo.MAGFILTER); }
-    /** Unsafe version of {@link #minFilter}. */
+    /** Unsafe version of {@link #minFilter() minFilter}. */
     public static int nminFilter(long struct) { return memGetInt(struct + VkSamplerCreateInfo.MINFILTER); }
-    /** Unsafe version of {@link #mipmapMode}. */
+    /** Unsafe version of {@link #mipmapMode() mipmapMode}. */
     public static int nmipmapMode(long struct) { return memGetInt(struct + VkSamplerCreateInfo.MIPMAPMODE); }
-    /** Unsafe version of {@link #addressModeU}. */
+    /** Unsafe version of {@link #addressModeU() addressModeU}. */
     public static int naddressModeU(long struct) { return memGetInt(struct + VkSamplerCreateInfo.ADDRESSMODEU); }
-    /** Unsafe version of {@link #addressModeV}. */
+    /** Unsafe version of {@link #addressModeV() addressModeV}. */
     public static int naddressModeV(long struct) { return memGetInt(struct + VkSamplerCreateInfo.ADDRESSMODEV); }
-    /** Unsafe version of {@link #addressModeW}. */
+    /** Unsafe version of {@link #addressModeW() addressModeW}. */
     public static int naddressModeW(long struct) { return memGetInt(struct + VkSamplerCreateInfo.ADDRESSMODEW); }
-    /** Unsafe version of {@link #mipLodBias}. */
+    /** Unsafe version of {@link #mipLodBias() mipLodBias}. */
     public static float nmipLodBias(long struct) { return memGetFloat(struct + VkSamplerCreateInfo.MIPLODBIAS); }
-    /** Unsafe version of {@link #anisotropyEnable}. */
+    /** Unsafe version of {@link #anisotropyEnable() anisotropyEnable}. */
     public static int nanisotropyEnable(long struct) { return memGetInt(struct + VkSamplerCreateInfo.ANISOTROPYENABLE); }
-    /** Unsafe version of {@link #maxAnisotropy}. */
+    /** Unsafe version of {@link #maxAnisotropy() maxAnisotropy}. */
     public static float nmaxAnisotropy(long struct) { return memGetFloat(struct + VkSamplerCreateInfo.MAXANISOTROPY); }
-    /** Unsafe version of {@link #compareEnable}. */
+    /** Unsafe version of {@link #compareEnable() compareEnable}. */
     public static int ncompareEnable(long struct) { return memGetInt(struct + VkSamplerCreateInfo.COMPAREENABLE); }
-    /** Unsafe version of {@link #compareOp}. */
+    /** Unsafe version of {@link #compareOp() compareOp}. */
     public static int ncompareOp(long struct) { return memGetInt(struct + VkSamplerCreateInfo.COMPAREOP); }
-    /** Unsafe version of {@link #minLod}. */
+    /** Unsafe version of {@link #minLod() minLod}. */
     public static float nminLod(long struct) { return memGetFloat(struct + VkSamplerCreateInfo.MINLOD); }
-    /** Unsafe version of {@link #maxLod}. */
+    /** Unsafe version of {@link #maxLod() maxLod}. */
     public static float nmaxLod(long struct) { return memGetFloat(struct + VkSamplerCreateInfo.MAXLOD); }
-    /** Unsafe version of {@link #borderColor}. */
+    /** Unsafe version of {@link #borderColor() borderColor}. */
     public static int nborderColor(long struct) { return memGetInt(struct + VkSamplerCreateInfo.BORDERCOLOR); }
-    /** Unsafe version of {@link #unnormalizedCoordinates}. */
+    /** Unsafe version of {@link #unnormalizedCoordinates() unnormalizedCoordinates}. */
     public static int nunnormalizedCoordinates(long struct) { return memGetInt(struct + VkSamplerCreateInfo.UNNORMALIZEDCOORDINATES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -530,55 +515,41 @@ public class VkSamplerCreateInfo extends Struct<VkSamplerCreateInfo> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSamplerCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSamplerCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSamplerCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSamplerCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSamplerCreateFlags")
-        public int flags() { return VkSamplerCreateInfo.nflags(address()); }
+        public @NativeType("VkSamplerCreateFlags") int flags() { return VkSamplerCreateInfo.nflags(address()); }
         /** @return the value of the {@code magFilter} field. */
-        @NativeType("VkFilter")
-        public int magFilter() { return VkSamplerCreateInfo.nmagFilter(address()); }
+        public @NativeType("VkFilter") int magFilter() { return VkSamplerCreateInfo.nmagFilter(address()); }
         /** @return the value of the {@code minFilter} field. */
-        @NativeType("VkFilter")
-        public int minFilter() { return VkSamplerCreateInfo.nminFilter(address()); }
+        public @NativeType("VkFilter") int minFilter() { return VkSamplerCreateInfo.nminFilter(address()); }
         /** @return the value of the {@code mipmapMode} field. */
-        @NativeType("VkSamplerMipmapMode")
-        public int mipmapMode() { return VkSamplerCreateInfo.nmipmapMode(address()); }
+        public @NativeType("VkSamplerMipmapMode") int mipmapMode() { return VkSamplerCreateInfo.nmipmapMode(address()); }
         /** @return the value of the {@code addressModeU} field. */
-        @NativeType("VkSamplerAddressMode")
-        public int addressModeU() { return VkSamplerCreateInfo.naddressModeU(address()); }
+        public @NativeType("VkSamplerAddressMode") int addressModeU() { return VkSamplerCreateInfo.naddressModeU(address()); }
         /** @return the value of the {@code addressModeV} field. */
-        @NativeType("VkSamplerAddressMode")
-        public int addressModeV() { return VkSamplerCreateInfo.naddressModeV(address()); }
+        public @NativeType("VkSamplerAddressMode") int addressModeV() { return VkSamplerCreateInfo.naddressModeV(address()); }
         /** @return the value of the {@code addressModeW} field. */
-        @NativeType("VkSamplerAddressMode")
-        public int addressModeW() { return VkSamplerCreateInfo.naddressModeW(address()); }
+        public @NativeType("VkSamplerAddressMode") int addressModeW() { return VkSamplerCreateInfo.naddressModeW(address()); }
         /** @return the value of the {@code mipLodBias} field. */
         public float mipLodBias() { return VkSamplerCreateInfo.nmipLodBias(address()); }
         /** @return the value of the {@code anisotropyEnable} field. */
-        @NativeType("VkBool32")
-        public boolean anisotropyEnable() { return VkSamplerCreateInfo.nanisotropyEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean anisotropyEnable() { return VkSamplerCreateInfo.nanisotropyEnable(address()) != 0; }
         /** @return the value of the {@code maxAnisotropy} field. */
         public float maxAnisotropy() { return VkSamplerCreateInfo.nmaxAnisotropy(address()); }
         /** @return the value of the {@code compareEnable} field. */
-        @NativeType("VkBool32")
-        public boolean compareEnable() { return VkSamplerCreateInfo.ncompareEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean compareEnable() { return VkSamplerCreateInfo.ncompareEnable(address()) != 0; }
         /** @return the value of the {@code compareOp} field. */
-        @NativeType("VkCompareOp")
-        public int compareOp() { return VkSamplerCreateInfo.ncompareOp(address()); }
+        public @NativeType("VkCompareOp") int compareOp() { return VkSamplerCreateInfo.ncompareOp(address()); }
         /** @return the value of the {@code minLod} field. */
         public float minLod() { return VkSamplerCreateInfo.nminLod(address()); }
         /** @return the value of the {@code maxLod} field. */
         public float maxLod() { return VkSamplerCreateInfo.nmaxLod(address()); }
         /** @return the value of the {@code borderColor} field. */
-        @NativeType("VkBorderColor")
-        public int borderColor() { return VkSamplerCreateInfo.nborderColor(address()); }
+        public @NativeType("VkBorderColor") int borderColor() { return VkSamplerCreateInfo.nborderColor(address()); }
         /** @return the value of the {@code unnormalizedCoordinates} field. */
-        @NativeType("VkBool32")
-        public boolean unnormalizedCoordinates() { return VkSamplerCreateInfo.nunnormalizedCoordinates(address()) != 0; }
+        public @NativeType("VkBool32") boolean unnormalizedCoordinates() { return VkSamplerCreateInfo.nunnormalizedCoordinates(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSamplerCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkSamplerCreateInfo.nsType(address(), value); return this; }

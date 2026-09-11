@@ -6,19 +6,19 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glBufferParameteriAPPLEPROC) (jint, jint, jint);
-typedef void (APIENTRY *glFlushMappedBufferRangeAPPLEPROC) (jint, uintptr_t, uintptr_t);
+typedef void (*glBufferParameteriAPPLEPROC) (jint, jint, jint);
+typedef void (*glFlushMappedBufferRangeAPPLEPROC) (jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_APPLEFlushBufferRange_glBufferParameteriAPPLE(JNIEnv *__env, jclass clazz, jint target, jint pname, jint param) {
-    glBufferParameteriAPPLEPROC glBufferParameteriAPPLE = (glBufferParameteriAPPLEPROC)tlsGetFunction(1124);
+    glBufferParameteriAPPLEPROC glBufferParameteriAPPLE = (glBufferParameteriAPPLEPROC)tlsGetFunction(1128);
     UNUSED_PARAM(clazz)
     glBufferParameteriAPPLE(target, pname, param);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_APPLEFlushBufferRange_glFlushMappedBufferRangeAPPLE(JNIEnv *__env, jclass clazz, jint target, jlong offset, jlong size) {
-    glFlushMappedBufferRangeAPPLEPROC glFlushMappedBufferRangeAPPLE = (glFlushMappedBufferRangeAPPLEPROC)tlsGetFunction(1125);
+    glFlushMappedBufferRangeAPPLEPROC glFlushMappedBufferRangeAPPLE = (glFlushMappedBufferRangeAPPLEPROC)tlsGetFunction(1129);
     UNUSED_PARAM(clazz)
     glFlushMappedBufferRangeAPPLE(target, (uintptr_t)offset, (uintptr_t)size);
 }

@@ -5,15 +5,27 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRTimelineSemaphore {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetSemaphoreCounterValueKHR(MemorySegment __functionAddress, @FFMPointer long device, long semaphore, @FFMPointer long pValue);
+        int WaitSemaphoresKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pWaitInfo, long timeout);
+        int SignalSemaphoreKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pSignalInfo);
+    }
 
     public static final int VK_KHR_TIMELINE_SEMAPHORE_SPEC_VERSION = 2;
 
@@ -41,16 +53,12 @@ public class KHRTimelineSemaphore {
 
     /** {@code VkResult vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore semaphore, uint64_t * pValue)} */
     public static int nvkGetSemaphoreCounterValueKHR(VkDevice device, long semaphore, long pValue) {
-        long __functionAddress = device.getCapabilities().vkGetSemaphoreCounterValueKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), semaphore, pValue, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetSemaphoreCounterValueKHR;
+        return $.GetSemaphoreCounterValueKHR(__functionAddress, device.address(), semaphore, pValue);
     }
 
     /** {@code VkResult vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore semaphore, uint64_t * pValue)} */
-    @NativeType("VkResult")
-    public static int vkGetSemaphoreCounterValueKHR(VkDevice device, @NativeType("VkSemaphore") long semaphore, @NativeType("uint64_t *") LongBuffer pValue) {
+    public static @NativeType("VkResult") int vkGetSemaphoreCounterValueKHR(VkDevice device, @NativeType("VkSemaphore") long semaphore, @NativeType("uint64_t *") LongBuffer pValue) {
         if (CHECKS) {
             check(pValue, 1);
         }
@@ -61,17 +69,15 @@ public class KHRTimelineSemaphore {
 
     /** {@code VkResult vkWaitSemaphoresKHR(VkDevice device, VkSemaphoreWaitInfo const * pWaitInfo, uint64_t timeout)} */
     public static int nvkWaitSemaphoresKHR(VkDevice device, long pWaitInfo, long timeout) {
-        long __functionAddress = device.getCapabilities().vkWaitSemaphoresKHR;
+        var __functionAddress = device.capabilities().vkWaitSemaphoresKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkSemaphoreWaitInfo.validate(pWaitInfo);
         }
-        return callPPJI(device.address(), pWaitInfo, timeout, __functionAddress);
+        return $.WaitSemaphoresKHR(__functionAddress, device.address(), pWaitInfo, timeout);
     }
 
     /** {@code VkResult vkWaitSemaphoresKHR(VkDevice device, VkSemaphoreWaitInfo const * pWaitInfo, uint64_t timeout)} */
-    @NativeType("VkResult")
-    public static int vkWaitSemaphoresKHR(VkDevice device, @NativeType("VkSemaphoreWaitInfo const *") VkSemaphoreWaitInfo pWaitInfo, @NativeType("uint64_t") long timeout) {
+    public static @NativeType("VkResult") int vkWaitSemaphoresKHR(VkDevice device, @NativeType("VkSemaphoreWaitInfo const *") VkSemaphoreWaitInfo pWaitInfo, @NativeType("uint64_t") long timeout) {
         return nvkWaitSemaphoresKHR(device, pWaitInfo.address(), timeout);
     }
 
@@ -79,28 +85,13 @@ public class KHRTimelineSemaphore {
 
     /** {@code VkResult vkSignalSemaphoreKHR(VkDevice device, VkSemaphoreSignalInfo const * pSignalInfo)} */
     public static int nvkSignalSemaphoreKHR(VkDevice device, long pSignalInfo) {
-        long __functionAddress = device.getCapabilities().vkSignalSemaphoreKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pSignalInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkSignalSemaphoreKHR;
+        return $.SignalSemaphoreKHR(__functionAddress, device.address(), pSignalInfo);
     }
 
     /** {@code VkResult vkSignalSemaphoreKHR(VkDevice device, VkSemaphoreSignalInfo const * pSignalInfo)} */
-    @NativeType("VkResult")
-    public static int vkSignalSemaphoreKHR(VkDevice device, @NativeType("VkSemaphoreSignalInfo const *") VkSemaphoreSignalInfo pSignalInfo) {
+    public static @NativeType("VkResult") int vkSignalSemaphoreKHR(VkDevice device, @NativeType("VkSemaphoreSignalInfo const *") VkSemaphoreSignalInfo pSignalInfo) {
         return nvkSignalSemaphoreKHR(device, pSignalInfo.address());
-    }
-
-    /** {@code VkResult vkGetSemaphoreCounterValueKHR(VkDevice device, VkSemaphore semaphore, uint64_t * pValue)} */
-    @NativeType("VkResult")
-    public static int vkGetSemaphoreCounterValueKHR(VkDevice device, @NativeType("VkSemaphore") long semaphore, @NativeType("uint64_t *") long[] pValue) {
-        long __functionAddress = device.getCapabilities().vkGetSemaphoreCounterValueKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pValue, 1);
-        }
-        return callPJPI(device.address(), semaphore, pValue, __functionAddress);
     }
 
 }

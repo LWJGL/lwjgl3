@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWimestatusfun} */
-public abstract class GLFWIMEStatusCallback extends Callback implements GLFWIMEStatusCallbackI {
+@FunctionalInterface
+@NativeType("GLFWimestatusfun")
+public interface GLFWIMEStatusCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWIMEStatusCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWIMEStatusCallback}
-     */
-    public static GLFWIMEStatusCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWIMEStatusCallback> $ = ffmUpcall(GLFWIMEStatusCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWIMEStatusCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWIMEStatusCallback} instance from the specified function pointer. */
+    static GLFWIMEStatusCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWIMEStatusCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWIMEStatusCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWIMEStatusCallback} instance that delegates to the specified {@code GLFWIMEStatusCallbackI} instance. */
-    public static GLFWIMEStatusCallback create(GLFWIMEStatusCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWIMEStatusCallback} instance that delegates to the specified callback. */
+    static GLFWIMEStatusCallback create(GLFWIMEStatusCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWIMEStatusCallback create(GLFWIMEStatusCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWIMEStatusCallback
-            ? (GLFWIMEStatusCallback)instance
-            : new GLFWIMEStatusCallback(functionPointer) {
-                @Override public void invoke(long window) {
-                    instance.invoke(window);
-                }
-            };
-    }
-
-    protected GLFWIMEStatusCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWIMEStatusCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWimestatusfun) (GLFWwindow * window)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window);
 
     /** See {@link GLFW#glfwSetIMEStatusCallback SetIMEStatusCallback}. */
-    public GLFWIMEStatusCallback set(long window) {
+    default GLFWIMEStatusCallback set(long window) {
         glfwSetIMEStatusCallback(window, this);
         return this;
     }

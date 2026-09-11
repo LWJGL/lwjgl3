@@ -41,7 +41,7 @@ public class JAWTX11DrawingSurfaceInfo extends Struct<JAWTX11DrawingSurfaceInfo>
         DEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
@@ -75,24 +75,21 @@ public class JAWTX11DrawingSurfaceInfo extends Struct<JAWTX11DrawingSurfaceInfo>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public JAWTX11DrawingSurfaceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code drawable} field. */
-    @NativeType("Drawable")
-    public long drawable() { return ndrawable(address()); }
+    public @NativeType("Drawable") long drawable() { return ndrawable(address()); }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code visualID} field. */
-    @NativeType("VisualID")
-    public long visualID() { return nvisualID(address()); }
+    public @NativeType("VisualID") long visualID() { return nvisualID(address()); }
     /** @return the value of the {@code colormapID} field. */
-    @NativeType("Colormap")
-    public long colormapID() { return ncolormapID(address()); }
+    public @NativeType("Colormap") long colormapID() { return ncolormapID(address()); }
     /** @return the value of the {@code depth} field. */
     public int depth() { return ndepth(address()); }
 
@@ -125,15 +122,15 @@ public class JAWTX11DrawingSurfaceInfo extends Struct<JAWTX11DrawingSurfaceInfo>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #drawable}. */
-    public static long ndrawable(long struct) { return memGetCLong(struct + JAWTX11DrawingSurfaceInfo.DRAWABLE); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #drawable() drawable}. */
+    public static long ndrawable(long struct) { return memGetCULong(struct + JAWTX11DrawingSurfaceInfo.DRAWABLE); }
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + JAWTX11DrawingSurfaceInfo.DISPLAY); }
-    /** Unsafe version of {@link #visualID}. */
-    public static long nvisualID(long struct) { return memGetCLong(struct + JAWTX11DrawingSurfaceInfo.VISUALID); }
-    /** Unsafe version of {@link #colormapID}. */
-    public static long ncolormapID(long struct) { return memGetCLong(struct + JAWTX11DrawingSurfaceInfo.COLORMAPID); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #visualID() visualID}. */
+    public static long nvisualID(long struct) { return memGetCULong(struct + JAWTX11DrawingSurfaceInfo.VISUALID); }
+    /** Unsafe version of {@link #colormapID() colormapID}. */
+    public static long ncolormapID(long struct) { return memGetCULong(struct + JAWTX11DrawingSurfaceInfo.COLORMAPID); }
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + JAWTX11DrawingSurfaceInfo.DEPTH); }
 
     // -----------------------------------
@@ -180,17 +177,13 @@ public class JAWTX11DrawingSurfaceInfo extends Struct<JAWTX11DrawingSurfaceInfo>
         }
 
         /** @return the value of the {@code drawable} field. */
-        @NativeType("Drawable")
-        public long drawable() { return JAWTX11DrawingSurfaceInfo.ndrawable(address()); }
+        public @NativeType("Drawable") long drawable() { return JAWTX11DrawingSurfaceInfo.ndrawable(address()); }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return JAWTX11DrawingSurfaceInfo.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return JAWTX11DrawingSurfaceInfo.ndisplay(address()); }
         /** @return the value of the {@code visualID} field. */
-        @NativeType("VisualID")
-        public long visualID() { return JAWTX11DrawingSurfaceInfo.nvisualID(address()); }
+        public @NativeType("VisualID") long visualID() { return JAWTX11DrawingSurfaceInfo.nvisualID(address()); }
         /** @return the value of the {@code colormapID} field. */
-        @NativeType("Colormap")
-        public long colormapID() { return JAWTX11DrawingSurfaceInfo.ncolormapID(address()); }
+        public @NativeType("Colormap") long colormapID() { return JAWTX11DrawingSurfaceInfo.ncolormapID(address()); }
         /** @return the value of the {@code depth} field. */
         public int depth() { return JAWTX11DrawingSurfaceInfo.ndepth(address()); }
 

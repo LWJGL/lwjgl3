@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -36,7 +38,7 @@ public class CXComment extends Struct<CXComment> implements NativeResource {
         TRANSLATIONUNIT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -47,6 +49,15 @@ public class CXComment extends Struct<CXComment> implements NativeResource {
         ASTNODE = layout.offsetof(0);
         TRANSLATIONUNIT = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("ASTNode", opaque.p())
+        .m("TranslationUnit", opaque.p())
+        .build();
 
     protected CXComment(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -64,18 +75,17 @@ public class CXComment extends Struct<CXComment> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXComment(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ASTNode} field. */
-    @NativeType("void const *")
-    public long ASTNode() { return nASTNode(address()); }
+    public @NativeType("void const *") long ASTNode() { return nASTNode(address()); }
     /** @return the value of the {@code TranslationUnit} field. */
-    @NativeType("CXTranslationUnit")
-    public long TranslationUnit() { return nTranslationUnit(address()); }
+    public @NativeType("CXTranslationUnit") long TranslationUnit() { return nTranslationUnit(address()); }
 
     // -----------------------------------
 
@@ -91,7 +101,7 @@ public class CXComment extends Struct<CXComment> implements NativeResource {
 
     /** Returns a new {@code CXComment} instance allocated with {@link BufferUtils}. */
     public static CXComment create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXComment(memAddress(container), container);
     }
 
@@ -129,7 +139,7 @@ public class CXComment extends Struct<CXComment> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static CXComment.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -188,9 +198,9 @@ public class CXComment extends Struct<CXComment> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ASTNode}. */
+    /** Unsafe version of {@link #ASTNode() ASTNode}. */
     public static long nASTNode(long struct) { return memGetAddress(struct + CXComment.ASTNODE); }
-    /** Unsafe version of {@link #TranslationUnit}. */
+    /** Unsafe version of {@link #TranslationUnit() TranslationUnit}. */
     public static long nTranslationUnit(long struct) { return memGetAddress(struct + CXComment.TRANSLATIONUNIT); }
 
     // -----------------------------------
@@ -237,11 +247,9 @@ public class CXComment extends Struct<CXComment> implements NativeResource {
         }
 
         /** @return the value of the {@code ASTNode} field. */
-        @NativeType("void const *")
-        public long ASTNode() { return CXComment.nASTNode(address()); }
+        public @NativeType("void const *") long ASTNode() { return CXComment.nASTNode(address()); }
         /** @return the value of the {@code TranslationUnit} field. */
-        @NativeType("CXTranslationUnit")
-        public long TranslationUnit() { return CXComment.nTranslationUnit(address()); }
+        public @NativeType("CXTranslationUnit") long TranslationUnit() { return CXComment.nTranslationUnit(address()); }
 
     }
 

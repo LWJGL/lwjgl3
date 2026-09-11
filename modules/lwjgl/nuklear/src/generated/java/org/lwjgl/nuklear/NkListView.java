@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class NkListView extends Struct<NkListView> implements NativeResource {
         SCROLL_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -85,7 +84,8 @@ public class NkListView extends Struct<NkListView> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkListView(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -112,7 +112,7 @@ public class NkListView extends Struct<NkListView> implements NativeResource {
 
     /** Returns a new {@code NkListView} instance allocated with {@link BufferUtils}. */
     public static NkListView create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkListView(memAddress(container), container);
     }
 
@@ -150,7 +150,7 @@ public class NkListView extends Struct<NkListView> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkListView.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -209,11 +209,11 @@ public class NkListView extends Struct<NkListView> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #begin}. */
+    /** Unsafe version of {@link #begin() begin}. */
     public static int nbegin(long struct) { return memGetInt(struct + NkListView.BEGIN); }
-    /** Unsafe version of {@link #end}. */
+    /** Unsafe version of {@link #end() end}. */
     public static int nend(long struct) { return memGetInt(struct + NkListView.END); }
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + NkListView.COUNT); }
     static int ntotal_height(long struct) { return memGetInt(struct + NkListView.TOTAL_HEIGHT); }
     static NkContext nctx(long struct) { return NkContext.create(memGetAddress(struct + NkListView.CTX)); }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceGpaPropertiesAMD extends Struct<VkPhysicalDeviceGpa
         PPERFBLOCKS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPhysicalDeviceGpaPropertiesAMD extends Struct<VkPhysicalDeviceGpa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceGpaPropertiesAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPhysicalDeviceGpaPropertiesFlagsAMD")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPhysicalDeviceGpaPropertiesFlagsAMD") int flags() { return nflags(address()); }
     /** @return the value of the {@code maxSqttSeBufferSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxSqttSeBufferSize() { return nmaxSqttSeBufferSize(address()); }
+    public @NativeType("VkDeviceSize") long maxSqttSeBufferSize() { return nmaxSqttSeBufferSize(address()); }
     /** @return the value of the {@code shaderEngineCount} field. */
-    @NativeType("uint32_t")
-    public int shaderEngineCount() { return nshaderEngineCount(address()); }
+    public @NativeType("uint32_t") int shaderEngineCount() { return nshaderEngineCount(address()); }
     /** @return the value of the {@code perfBlockCount} field. */
-    @NativeType("uint32_t")
-    public int perfBlockCount() { return nperfBlockCount(address()); }
+    public @NativeType("uint32_t") int perfBlockCount() { return nperfBlockCount(address()); }
     /** @return a {@link VkGpaPerfBlockPropertiesAMD.Buffer} view of the struct array pointed to by the {@code pPerfBlocks} field. */
-    @NativeType("VkGpaPerfBlockPropertiesAMD *")
-    public VkGpaPerfBlockPropertiesAMD.Buffer pPerfBlocks() { return npPerfBlocks(address()); }
+    public @NativeType("VkGpaPerfBlockPropertiesAMD *") VkGpaPerfBlockPropertiesAMD.Buffer pPerfBlocks() { return npPerfBlocks(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceGpaPropertiesAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +119,6 @@ public class VkPhysicalDeviceGpaPropertiesAMD extends Struct<VkPhysicalDeviceGpa
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -156,7 +148,7 @@ public class VkPhysicalDeviceGpaPropertiesAMD extends Struct<VkPhysicalDeviceGpa
 
     /** Returns a new {@code VkPhysicalDeviceGpaPropertiesAMD} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceGpaPropertiesAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceGpaPropertiesAMD(memAddress(container), container);
     }
 
@@ -194,7 +186,7 @@ public class VkPhysicalDeviceGpaPropertiesAMD extends Struct<VkPhysicalDeviceGpa
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceGpaPropertiesAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,19 +245,19 @@ public class VkPhysicalDeviceGpaPropertiesAMD extends Struct<VkPhysicalDeviceGpa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaPropertiesAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceGpaPropertiesAMD.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaPropertiesAMD.FLAGS); }
-    /** Unsafe version of {@link #maxSqttSeBufferSize}. */
+    /** Unsafe version of {@link #maxSqttSeBufferSize() maxSqttSeBufferSize}. */
     public static long nmaxSqttSeBufferSize(long struct) { return memGetLong(struct + VkPhysicalDeviceGpaPropertiesAMD.MAXSQTTSEBUFFERSIZE); }
-    /** Unsafe version of {@link #shaderEngineCount}. */
+    /** Unsafe version of {@link #shaderEngineCount() shaderEngineCount}. */
     public static int nshaderEngineCount(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaPropertiesAMD.SHADERENGINECOUNT); }
-    /** Unsafe version of {@link #perfBlockCount}. */
+    /** Unsafe version of {@link #perfBlockCount() perfBlockCount}. */
     public static int nperfBlockCount(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaPropertiesAMD.PERFBLOCKCOUNT); }
-    /** Unsafe version of {@link #pPerfBlocks}. */
+    /** Unsafe version of {@link #pPerfBlocks() pPerfBlocks}. */
     public static VkGpaPerfBlockPropertiesAMD.Buffer npPerfBlocks(long struct) { return VkGpaPerfBlockPropertiesAMD.create(memGetAddress(struct + VkPhysicalDeviceGpaPropertiesAMD.PPERFBLOCKS), nperfBlockCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,26 +309,19 @@ public class VkPhysicalDeviceGpaPropertiesAMD extends Struct<VkPhysicalDeviceGpa
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceGpaPropertiesAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceGpaPropertiesAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceGpaPropertiesAMD.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceGpaPropertiesAMD.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPhysicalDeviceGpaPropertiesFlagsAMD")
-        public int flags() { return VkPhysicalDeviceGpaPropertiesAMD.nflags(address()); }
+        public @NativeType("VkPhysicalDeviceGpaPropertiesFlagsAMD") int flags() { return VkPhysicalDeviceGpaPropertiesAMD.nflags(address()); }
         /** @return the value of the {@code maxSqttSeBufferSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxSqttSeBufferSize() { return VkPhysicalDeviceGpaPropertiesAMD.nmaxSqttSeBufferSize(address()); }
+        public @NativeType("VkDeviceSize") long maxSqttSeBufferSize() { return VkPhysicalDeviceGpaPropertiesAMD.nmaxSqttSeBufferSize(address()); }
         /** @return the value of the {@code shaderEngineCount} field. */
-        @NativeType("uint32_t")
-        public int shaderEngineCount() { return VkPhysicalDeviceGpaPropertiesAMD.nshaderEngineCount(address()); }
+        public @NativeType("uint32_t") int shaderEngineCount() { return VkPhysicalDeviceGpaPropertiesAMD.nshaderEngineCount(address()); }
         /** @return the value of the {@code perfBlockCount} field. */
-        @NativeType("uint32_t")
-        public int perfBlockCount() { return VkPhysicalDeviceGpaPropertiesAMD.nperfBlockCount(address()); }
+        public @NativeType("uint32_t") int perfBlockCount() { return VkPhysicalDeviceGpaPropertiesAMD.nperfBlockCount(address()); }
         /** @return a {@link VkGpaPerfBlockPropertiesAMD.Buffer} view of the struct array pointed to by the {@code pPerfBlocks} field. */
-        @NativeType("VkGpaPerfBlockPropertiesAMD *")
-        public VkGpaPerfBlockPropertiesAMD.Buffer pPerfBlocks() { return VkPhysicalDeviceGpaPropertiesAMD.npPerfBlocks(address()); }
+        public @NativeType("VkGpaPerfBlockPropertiesAMD *") VkGpaPerfBlockPropertiesAMD.Buffer pPerfBlocks() { return VkPhysicalDeviceGpaPropertiesAMD.npPerfBlocks(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceGpaPropertiesAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceGpaPropertiesAMD.nsType(address(), value); return this; }

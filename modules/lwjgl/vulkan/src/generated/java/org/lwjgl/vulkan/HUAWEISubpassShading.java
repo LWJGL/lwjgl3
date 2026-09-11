@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HUAWEISubpassShading {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(MemorySegment __functionAddress, @FFMPointer long device, long renderpass, @FFMPointer long pMaxWorkgroupSize);
+        void CmdSubpassShadingHUAWEI(MemorySegment __functionAddress, @FFMPointer long commandBuffer);
+    }
 
     public static final int VK_HUAWEI_SUBPASS_SHADING_SPEC_VERSION = 3;
 
@@ -37,16 +48,12 @@ public class HUAWEISubpassShading {
 
     /** {@code VkResult vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice device, VkRenderPass renderpass, VkExtent2D * pMaxWorkgroupSize)} */
     public static int nvkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice device, long renderpass, long pMaxWorkgroupSize) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), renderpass, pMaxWorkgroupSize, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI;
+        return $.GetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(__functionAddress, device.address(), renderpass, pMaxWorkgroupSize);
     }
 
     /** {@code VkResult vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice device, VkRenderPass renderpass, VkExtent2D * pMaxWorkgroupSize)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice device, @NativeType("VkRenderPass") long renderpass, @NativeType("VkExtent2D *") VkExtent2D pMaxWorkgroupSize) {
+    public static @NativeType("VkResult") int vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(VkDevice device, @NativeType("VkRenderPass") long renderpass, @NativeType("VkExtent2D *") VkExtent2D pMaxWorkgroupSize) {
         return nvkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI(device, renderpass, pMaxWorkgroupSize.address());
     }
 
@@ -54,11 +61,8 @@ public class HUAWEISubpassShading {
 
     /** {@code void vkCmdSubpassShadingHUAWEI(VkCommandBuffer commandBuffer)} */
     public static void vkCmdSubpassShadingHUAWEI(VkCommandBuffer commandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSubpassShadingHUAWEI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSubpassShadingHUAWEI;
+        $.CmdSubpassShadingHUAWEI(__functionAddress, commandBuffer.address());
     }
 
 }

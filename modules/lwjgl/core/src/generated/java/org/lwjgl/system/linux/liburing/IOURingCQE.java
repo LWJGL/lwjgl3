@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
         BIG_CQE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4),
@@ -74,27 +73,23 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingCQE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code user_data} field. */
-    @NativeType("__u64")
-    public long user_data() { return nuser_data(address()); }
+    public @NativeType("__u64") long user_data() { return nuser_data(address()); }
     /** @return the value of the {@code res} field. */
-    @NativeType("__s32")
-    public int res() { return nres(address()); }
+    public @NativeType("__s32") int res() { return nres(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return a {@link LongBuffer} view of the {@code big_cqe} field. */
-    @NativeType("__u64[0]")
-    public LongBuffer big_cqe() { return nbig_cqe(address()); }
+    public @NativeType("__u64[0]") LongBuffer big_cqe() { return nbig_cqe(address()); }
     /** @return the value at the specified index of the {@code big_cqe} field. */
-    @NativeType("__u64")
-    public long big_cqe(int index) { return nbig_cqe(address(), index); }
+    public @NativeType("__u64") long big_cqe(int index) { return nbig_cqe(address(), index); }
 
     /** Sets the specified value to the {@code user_data} field. */
     public IOURingCQE user_data(@NativeType("__u64") long value) { nuser_data(address(), value); return this; }
@@ -118,7 +113,6 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
         res(res);
         flags(flags);
         big_cqe(big_cqe);
-
         return this;
     }
 
@@ -148,7 +142,7 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
 
     /** Returns a new {@code IOURingCQE} instance allocated with {@link BufferUtils}. */
     public static IOURingCQE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingCQE(memAddress(container), container);
     }
 
@@ -186,7 +180,7 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static IOURingCQE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,18 +239,16 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #user_data}. */
+    /** Unsafe version of {@link #user_data() user_data}. */
     public static long nuser_data(long struct) { return memGetLong(struct + IOURingCQE.USER_DATA); }
-    /** Unsafe version of {@link #res}. */
+    /** Unsafe version of {@link #res() res}. */
     public static int nres(long struct) { return memGetInt(struct + IOURingCQE.RES); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingCQE.FLAGS); }
-    /** Unsafe version of {@link #big_cqe}. */
+    /** Unsafe version of {@link #big_cqe() big_cqe}. */
     public static LongBuffer nbig_cqe(long struct) { return memLongBuffer(struct + IOURingCQE.BIG_CQE, 0); }
     /** Unsafe version of {@link #big_cqe(int) big_cqe}. */
-    public static long nbig_cqe(long struct, int index) {
-        return memGetLong(struct + IOURingCQE.BIG_CQE + check(index, 0) * 8);
-    }
+    public static long nbig_cqe(long struct, int index) { return memGetLong(struct + IOURingCQE.BIG_CQE + check(index, 0) * 8); }
 
     /** Unsafe version of {@link #user_data(long) user_data}. */
     public static void nuser_data(long struct, long value) { memPutLong(struct + IOURingCQE.USER_DATA, value); }
@@ -266,13 +258,13 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
     public static void nflags(long struct, int value) { memPutInt(struct + IOURingCQE.FLAGS, value); }
     /** Unsafe version of {@link #big_cqe(LongBuffer) big_cqe}. */
     public static void nbig_cqe(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 0); }
+        if (CHECKS) {
+            checkGT(value, 0);
+        }
         memCopy(memAddress(value), struct + IOURingCQE.BIG_CQE, value.remaining() * 8);
     }
     /** Unsafe version of {@link #big_cqe(int, long) big_cqe}. */
-    public static void nbig_cqe(long struct, int index, long value) {
-        memPutLong(struct + IOURingCQE.BIG_CQE + check(index, 0) * 8, value);
-    }
+    public static void nbig_cqe(long struct, int index, long value) { memPutLong(struct + IOURingCQE.BIG_CQE + check(index, 0) * 8, value); }
 
     // -----------------------------------
 
@@ -318,20 +310,15 @@ public class IOURingCQE extends Struct<IOURingCQE> implements NativeResource {
         }
 
         /** @return the value of the {@code user_data} field. */
-        @NativeType("__u64")
-        public long user_data() { return IOURingCQE.nuser_data(address()); }
+        public @NativeType("__u64") long user_data() { return IOURingCQE.nuser_data(address()); }
         /** @return the value of the {@code res} field. */
-        @NativeType("__s32")
-        public int res() { return IOURingCQE.nres(address()); }
+        public @NativeType("__s32") int res() { return IOURingCQE.nres(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingCQE.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingCQE.nflags(address()); }
         /** @return a {@link LongBuffer} view of the {@code big_cqe} field. */
-        @NativeType("__u64[0]")
-        public LongBuffer big_cqe() { return IOURingCQE.nbig_cqe(address()); }
+        public @NativeType("__u64[0]") LongBuffer big_cqe() { return IOURingCQE.nbig_cqe(address()); }
         /** @return the value at the specified index of the {@code big_cqe} field. */
-        @NativeType("__u64")
-        public long big_cqe(int index) { return IOURingCQE.nbig_cqe(address(), index); }
+        public @NativeType("__u64") long big_cqe(int index) { return IOURingCQE.nbig_cqe(address(), index); }
 
         /** Sets the specified value to the {@code user_data} field. */
         public IOURingCQE.Buffer user_data(@NativeType("__u64") long value) { IOURingCQE.nuser_data(address(), value); return this; }

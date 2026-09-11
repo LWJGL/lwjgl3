@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoEncodeQualityLevelInfoKHR extends Struct<VkVideoEncodeQualit
         QUALITYLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoEncodeQualityLevelInfoKHR extends Struct<VkVideoEncodeQualit
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeQualityLevelInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code qualityLevel} field. */
-    @NativeType("uint32_t")
-    public int qualityLevel() { return nqualityLevel(address()); }
+    public @NativeType("uint32_t") int qualityLevel() { return nqualityLevel(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeQualityLevelInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkVideoEncodeQualityLevelInfoKHR extends Struct<VkVideoEncodeQualit
         sType(sType);
         pNext(pNext);
         qualityLevel(qualityLevel);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkVideoEncodeQualityLevelInfoKHR extends Struct<VkVideoEncodeQualit
 
     /** Returns a new {@code VkVideoEncodeQualityLevelInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeQualityLevelInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeQualityLevelInfoKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkVideoEncodeQualityLevelInfoKHR extends Struct<VkVideoEncodeQualit
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeQualityLevelInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkVideoEncodeQualityLevelInfoKHR extends Struct<VkVideoEncodeQualit
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeQualityLevelInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeQualityLevelInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #qualityLevel}. */
+    /** Unsafe version of {@link #qualityLevel() qualityLevel}. */
     public static int nqualityLevel(long struct) { return memGetInt(struct + VkVideoEncodeQualityLevelInfoKHR.QUALITYLEVEL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkVideoEncodeQualityLevelInfoKHR extends Struct<VkVideoEncodeQualit
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeQualityLevelInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeQualityLevelInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeQualityLevelInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeQualityLevelInfoKHR.npNext(address()); }
         /** @return the value of the {@code qualityLevel} field. */
-        @NativeType("uint32_t")
-        public int qualityLevel() { return VkVideoEncodeQualityLevelInfoKHR.nqualityLevel(address()); }
+        public @NativeType("uint32_t") int qualityLevel() { return VkVideoEncodeQualityLevelInfoKHR.nqualityLevel(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeQualityLevelInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeQualityLevelInfoKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSystemMarkerTrackingPropertiesANDROID extends Struct<XrSystemMark
         MAXMARKERCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSystemMarkerTrackingPropertiesANDROID extends Struct<XrSystemMark
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemMarkerTrackingPropertiesANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsMarkerTracking} field. */
-    @NativeType("XrBool32")
-    public boolean supportsMarkerTracking() { return nsupportsMarkerTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsMarkerTracking() { return nsupportsMarkerTracking(address()) != 0; }
     /** @return the value of the {@code supportsMarkerSizeEstimation} field. */
-    @NativeType("XrBool32")
-    public boolean supportsMarkerSizeEstimation() { return nsupportsMarkerSizeEstimation(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsMarkerSizeEstimation() { return nsupportsMarkerSizeEstimation(address()) != 0; }
     /** @return the value of the {@code maxMarkerCount} field. */
-    @NativeType("uint16_t")
-    public short maxMarkerCount() { return nmaxMarkerCount(address()); }
+    public @NativeType("uint16_t") short maxMarkerCount() { return nmaxMarkerCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemMarkerTrackingPropertiesANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrSystemMarkerTrackingPropertiesANDROID extends Struct<XrSystemMark
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrSystemMarkerTrackingPropertiesANDROID extends Struct<XrSystemMark
 
     /** Returns a new {@code XrSystemMarkerTrackingPropertiesANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSystemMarkerTrackingPropertiesANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemMarkerTrackingPropertiesANDROID(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class XrSystemMarkerTrackingPropertiesANDROID extends Struct<XrSystemMark
      * @param capacity the buffer capacity
      */
     public static XrSystemMarkerTrackingPropertiesANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class XrSystemMarkerTrackingPropertiesANDROID extends Struct<XrSystemMark
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemMarkerTrackingPropertiesANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemMarkerTrackingPropertiesANDROID.NEXT); }
-    /** Unsafe version of {@link #supportsMarkerTracking}. */
+    /** Unsafe version of {@link #supportsMarkerTracking() supportsMarkerTracking}. */
     public static int nsupportsMarkerTracking(long struct) { return memGetInt(struct + XrSystemMarkerTrackingPropertiesANDROID.SUPPORTSMARKERTRACKING); }
-    /** Unsafe version of {@link #supportsMarkerSizeEstimation}. */
+    /** Unsafe version of {@link #supportsMarkerSizeEstimation() supportsMarkerSizeEstimation}. */
     public static int nsupportsMarkerSizeEstimation(long struct) { return memGetInt(struct + XrSystemMarkerTrackingPropertiesANDROID.SUPPORTSMARKERSIZEESTIMATION); }
-    /** Unsafe version of {@link #maxMarkerCount}. */
+    /** Unsafe version of {@link #maxMarkerCount() maxMarkerCount}. */
     public static short nmaxMarkerCount(long struct) { return memGetShort(struct + XrSystemMarkerTrackingPropertiesANDROID.MAXMARKERCOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -299,20 +293,15 @@ public class XrSystemMarkerTrackingPropertiesANDROID extends Struct<XrSystemMark
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemMarkerTrackingPropertiesANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemMarkerTrackingPropertiesANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemMarkerTrackingPropertiesANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemMarkerTrackingPropertiesANDROID.nnext(address()); }
         /** @return the value of the {@code supportsMarkerTracking} field. */
-        @NativeType("XrBool32")
-        public boolean supportsMarkerTracking() { return XrSystemMarkerTrackingPropertiesANDROID.nsupportsMarkerTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsMarkerTracking() { return XrSystemMarkerTrackingPropertiesANDROID.nsupportsMarkerTracking(address()) != 0; }
         /** @return the value of the {@code supportsMarkerSizeEstimation} field. */
-        @NativeType("XrBool32")
-        public boolean supportsMarkerSizeEstimation() { return XrSystemMarkerTrackingPropertiesANDROID.nsupportsMarkerSizeEstimation(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsMarkerSizeEstimation() { return XrSystemMarkerTrackingPropertiesANDROID.nsupportsMarkerSizeEstimation(address()) != 0; }
         /** @return the value of the {@code maxMarkerCount} field. */
-        @NativeType("uint16_t")
-        public short maxMarkerCount() { return XrSystemMarkerTrackingPropertiesANDROID.nmaxMarkerCount(address()); }
+        public @NativeType("uint16_t") short maxMarkerCount() { return XrSystemMarkerTrackingPropertiesANDROID.nmaxMarkerCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemMarkerTrackingPropertiesANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSystemMarkerTrackingPropertiesANDROID.ntype(address(), value); return this; }

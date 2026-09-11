@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
         INDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataTriangleMeshBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
     /** @return the value of the {@code indexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int indexCapacityInput() { return nindexCapacityInput(address()); }
+    public @NativeType("uint32_t") int indexCapacityInput() { return nindexCapacityInput(address()); }
     /** @return the value of the {@code indexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int indexCountOutput() { return nindexCountOutput(address()); }
+    public @NativeType("uint32_t") int indexCountOutput() { return nindexCountOutput(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint16_t *")
-    public @Nullable ShortBuffer indices() { return nindices(address()); }
+    public @Nullable @NativeType("uint16_t *") ShortBuffer indices() { return nindices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialEntityComponentDataTriangleMeshBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -157,7 +149,6 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
         indexCapacityInput(indexCapacityInput);
         indexCountOutput(indexCountOutput);
         indices(indices);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
 
     /** Returns a new {@code XrSpatialEntityComponentDataTriangleMeshBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataTriangleMeshBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataTriangleMeshBD(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataTriangleMeshBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,19 +275,19 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataTriangleMeshBD.NEXT); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector3f.@Nullable Buffer nvertices(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrSpatialEntityComponentDataTriangleMeshBD.VERTICES), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #indexCapacityInput}. */
+    /** Unsafe version of {@link #indexCapacityInput() indexCapacityInput}. */
     public static int nindexCapacityInput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.INDEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #indexCountOutput}. */
+    /** Unsafe version of {@link #indexCountOutput() indexCountOutput}. */
     public static int nindexCountOutput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.INDEXCOUNTOUTPUT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static @Nullable ShortBuffer nindices(long struct) { return memShortBufferSafe(memGetAddress(struct + XrSpatialEntityComponentDataTriangleMeshBD.INDICES), nindexCapacityInput(struct)); }
@@ -310,13 +301,23 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
     /** Unsafe version of {@link #vertexCountOutput(int) vertexCountOutput}. */
     public static void nvertexCountOutput(long struct, int value) { memPutInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.VERTEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #vertices(XrVector3f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) { memPutAddress(struct + XrSpatialEntityComponentDataTriangleMeshBD.VERTICES, memAddressSafe(value)); if (value != null) { nvertexCapacityInput(struct, value.remaining()); } }
+    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) {
+        memPutAddress(struct + XrSpatialEntityComponentDataTriangleMeshBD.VERTICES, memAddressSafe(value));
+        if (value != null) {
+            nvertexCapacityInput(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code indexCapacityInput} field of the specified {@code struct}. */
     public static void nindexCapacityInput(long struct, int value) { memPutInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.INDEXCAPACITYINPUT, value); }
     /** Unsafe version of {@link #indexCountOutput(int) indexCountOutput}. */
     public static void nindexCountOutput(long struct, int value) { memPutInt(struct + XrSpatialEntityComponentDataTriangleMeshBD.INDEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #indices(ShortBuffer) indices}. */
-    public static void nindices(long struct, @Nullable ShortBuffer value) { memPutAddress(struct + XrSpatialEntityComponentDataTriangleMeshBD.INDICES, memAddressSafe(value)); if (value != null) { nindexCapacityInput(struct, value.remaining()); } }
+    public static void nindices(long struct, @Nullable ShortBuffer value) {
+        memPutAddress(struct + XrSpatialEntityComponentDataTriangleMeshBD.INDICES, memAddressSafe(value));
+        if (value != null) {
+            nindexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -362,29 +363,21 @@ public class XrSpatialEntityComponentDataTriangleMeshBD extends Struct<XrSpatial
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataTriangleMeshBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataTriangleMeshBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataTriangleMeshBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataTriangleMeshBD.nnext(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrSpatialEntityComponentDataTriangleMeshBD.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrSpatialEntityComponentDataTriangleMeshBD.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrSpatialEntityComponentDataTriangleMeshBD.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrSpatialEntityComponentDataTriangleMeshBD.nvertexCountOutput(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.@Nullable Buffer vertices() { return XrSpatialEntityComponentDataTriangleMeshBD.nvertices(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertices() { return XrSpatialEntityComponentDataTriangleMeshBD.nvertices(address()); }
         /** @return the value of the {@code indexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int indexCapacityInput() { return XrSpatialEntityComponentDataTriangleMeshBD.nindexCapacityInput(address()); }
+        public @NativeType("uint32_t") int indexCapacityInput() { return XrSpatialEntityComponentDataTriangleMeshBD.nindexCapacityInput(address()); }
         /** @return the value of the {@code indexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int indexCountOutput() { return XrSpatialEntityComponentDataTriangleMeshBD.nindexCountOutput(address()); }
+        public @NativeType("uint32_t") int indexCountOutput() { return XrSpatialEntityComponentDataTriangleMeshBD.nindexCountOutput(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint16_t *")
-        public @Nullable ShortBuffer indices() { return XrSpatialEntityComponentDataTriangleMeshBD.nindices(address()); }
+        public @Nullable @NativeType("uint16_t *") ShortBuffer indices() { return XrSpatialEntityComponentDataTriangleMeshBD.nindices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialEntityComponentDataTriangleMeshBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialEntityComponentDataTriangleMeshBD.ntype(address(), value); return this; }

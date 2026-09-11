@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkPresentTimeGOOGLE extends Struct<VkPresentTimeGOOGLE> implements 
         DESIREDPRESENTTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8)
         );
@@ -64,18 +63,17 @@ public class VkPresentTimeGOOGLE extends Struct<VkPresentTimeGOOGLE> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentTimeGOOGLE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code presentID} field. */
-    @NativeType("uint32_t")
-    public int presentID() { return npresentID(address()); }
+    public @NativeType("uint32_t") int presentID() { return npresentID(address()); }
     /** @return the value of the {@code desiredPresentTime} field. */
-    @NativeType("uint64_t")
-    public long desiredPresentTime() { return ndesiredPresentTime(address()); }
+    public @NativeType("uint64_t") long desiredPresentTime() { return ndesiredPresentTime(address()); }
 
     /** Sets the specified value to the {@code presentID} field. */
     public VkPresentTimeGOOGLE presentID(@NativeType("uint32_t") int value) { npresentID(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkPresentTimeGOOGLE extends Struct<VkPresentTimeGOOGLE> implements 
     ) {
         presentID(presentID);
         desiredPresentTime(desiredPresentTime);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkPresentTimeGOOGLE extends Struct<VkPresentTimeGOOGLE> implements 
 
     /** Returns a new {@code VkPresentTimeGOOGLE} instance allocated with {@link BufferUtils}. */
     public static VkPresentTimeGOOGLE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentTimeGOOGLE(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkPresentTimeGOOGLE extends Struct<VkPresentTimeGOOGLE> implements 
      * @param capacity the buffer capacity
      */
     public static VkPresentTimeGOOGLE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkPresentTimeGOOGLE extends Struct<VkPresentTimeGOOGLE> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #presentID}. */
+    /** Unsafe version of {@link #presentID() presentID}. */
     public static int npresentID(long struct) { return memGetInt(struct + VkPresentTimeGOOGLE.PRESENTID); }
-    /** Unsafe version of {@link #desiredPresentTime}. */
+    /** Unsafe version of {@link #desiredPresentTime() desiredPresentTime}. */
     public static long ndesiredPresentTime(long struct) { return memGetLong(struct + VkPresentTimeGOOGLE.DESIREDPRESENTTIME); }
 
     /** Unsafe version of {@link #presentID(int) presentID}. */
@@ -270,11 +267,9 @@ public class VkPresentTimeGOOGLE extends Struct<VkPresentTimeGOOGLE> implements 
         }
 
         /** @return the value of the {@code presentID} field. */
-        @NativeType("uint32_t")
-        public int presentID() { return VkPresentTimeGOOGLE.npresentID(address()); }
+        public @NativeType("uint32_t") int presentID() { return VkPresentTimeGOOGLE.npresentID(address()); }
         /** @return the value of the {@code desiredPresentTime} field. */
-        @NativeType("uint64_t")
-        public long desiredPresentTime() { return VkPresentTimeGOOGLE.ndesiredPresentTime(address()); }
+        public @NativeType("uint64_t") long desiredPresentTime() { return VkPresentTimeGOOGLE.ndesiredPresentTime(address()); }
 
         /** Sets the specified value to the {@code presentID} field. */
         public VkPresentTimeGOOGLE.Buffer presentID(@NativeType("uint32_t") int value) { VkPresentTimeGOOGLE.npresentID(address(), value); return this; }

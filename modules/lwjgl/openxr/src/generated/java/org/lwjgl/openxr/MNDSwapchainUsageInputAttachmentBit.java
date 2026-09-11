@@ -11,7 +11,7 @@ public final class MNDSwapchainUsageInputAttachmentBit {
 
     public static final String XR_MND_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_EXTENSION_NAME = "XR_MND_swapchain_usage_input_attachment_bit";
 
-    public static final int XR_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_MND = 0x80;
+    public static final long XR_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_MND = 0x80L;
 
     private MNDSwapchainUsageInputAttachmentBit() {}
 

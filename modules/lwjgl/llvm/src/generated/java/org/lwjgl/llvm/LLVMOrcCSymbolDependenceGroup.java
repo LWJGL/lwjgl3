@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
     static {
         LLVMOrcCSymbolsList.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(LLVMOrcCSymbolsList.SIZEOF, LLVMOrcCSymbolsList.ALIGNOF),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -71,7 +70,8 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOrcCSymbolDependenceGroup(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -80,11 +80,9 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
     /** @return a {@link LLVMOrcCSymbolsList} view of the {@code Symbols} field. */
     public LLVMOrcCSymbolsList Symbols() { return nSymbols(address()); }
     /** @return a {@link LLVMOrcCDependenceMapPair.Buffer} view of the struct array pointed to by the {@code Dependencies} field. */
-    @NativeType("LLVMOrcCDependenceMapPairs")
-    public LLVMOrcCDependenceMapPair.Buffer Dependencies() { return nDependencies(address()); }
+    public @NativeType("LLVMOrcCDependenceMapPairs") LLVMOrcCDependenceMapPair.Buffer Dependencies() { return nDependencies(address()); }
     /** @return the value of the {@code NumDependencies} field. */
-    @NativeType("size_t")
-    public long NumDependencies() { return nNumDependencies(address()); }
+    public @NativeType("size_t") long NumDependencies() { return nNumDependencies(address()); }
 
     /** Copies the specified {@link LLVMOrcCSymbolsList} to the {@code Symbols} field. */
     public LLVMOrcCSymbolDependenceGroup Symbols(LLVMOrcCSymbolsList value) { nSymbols(address(), value); return this; }
@@ -100,7 +98,6 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
     ) {
         Symbols(Symbols);
         Dependencies(Dependencies);
-
         return this;
     }
 
@@ -130,7 +127,7 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
 
     /** Returns a new {@code LLVMOrcCSymbolDependenceGroup} instance allocated with {@link BufferUtils}. */
     public static LLVMOrcCSymbolDependenceGroup create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOrcCSymbolDependenceGroup(memAddress(container), container);
     }
 
@@ -168,7 +165,7 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
      * @param capacity the buffer capacity
      */
     public static LLVMOrcCSymbolDependenceGroup.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,17 +224,20 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Symbols}. */
+    /** Unsafe version of {@link #Symbols() Symbols}. */
     public static LLVMOrcCSymbolsList nSymbols(long struct) { return LLVMOrcCSymbolsList.create(struct + LLVMOrcCSymbolDependenceGroup.SYMBOLS); }
-    /** Unsafe version of {@link #Dependencies}. */
+    /** Unsafe version of {@link #Dependencies() Dependencies}. */
     public static LLVMOrcCDependenceMapPair.Buffer nDependencies(long struct) { return LLVMOrcCDependenceMapPair.create(memGetAddress(struct + LLVMOrcCSymbolDependenceGroup.DEPENDENCIES), (int)nNumDependencies(struct)); }
-    /** Unsafe version of {@link #NumDependencies}. */
+    /** Unsafe version of {@link #NumDependencies() NumDependencies}. */
     public static long nNumDependencies(long struct) { return memGetAddress(struct + LLVMOrcCSymbolDependenceGroup.NUMDEPENDENCIES); }
 
     /** Unsafe version of {@link #Symbols(LLVMOrcCSymbolsList) Symbols}. */
     public static void nSymbols(long struct, LLVMOrcCSymbolsList value) { memCopy(value.address(), struct + LLVMOrcCSymbolDependenceGroup.SYMBOLS, LLVMOrcCSymbolsList.SIZEOF); }
     /** Unsafe version of {@link #Dependencies(LLVMOrcCDependenceMapPair.Buffer) Dependencies}. */
-    public static void nDependencies(long struct, LLVMOrcCDependenceMapPair.Buffer value) { memPutAddress(struct + LLVMOrcCSymbolDependenceGroup.DEPENDENCIES, value.address()); nNumDependencies(struct, value.remaining()); }
+    public static void nDependencies(long struct, LLVMOrcCDependenceMapPair.Buffer value) {
+        memPutAddress(struct + LLVMOrcCSymbolDependenceGroup.DEPENDENCIES, value.address());
+        nNumDependencies(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code NumDependencies} field of the specified {@code struct}. */
     public static void nNumDependencies(long struct, long value) { memPutAddress(struct + LLVMOrcCSymbolDependenceGroup.NUMDEPENDENCIES, value); }
 
@@ -249,7 +249,7 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
     public static void validate(long struct) {
         LLVMOrcCSymbolsList.validate(struct + LLVMOrcCSymbolDependenceGroup.SYMBOLS);
         long NumDependencies = nNumDependencies(struct);
-        long Dependencies = memGetAddress(struct + LLVMOrcCSymbolDependenceGroup.DEPENDENCIES);
+        var Dependencies = memGetAddress(struct + LLVMOrcCSymbolDependenceGroup.DEPENDENCIES);
         check(Dependencies);
         validate(Dependencies, NumDependencies, LLVMOrcCDependenceMapPair.SIZEOF, LLVMOrcCDependenceMapPair::validate);
     }
@@ -300,11 +300,9 @@ public class LLVMOrcCSymbolDependenceGroup extends Struct<LLVMOrcCSymbolDependen
         /** @return a {@link LLVMOrcCSymbolsList} view of the {@code Symbols} field. */
         public LLVMOrcCSymbolsList Symbols() { return LLVMOrcCSymbolDependenceGroup.nSymbols(address()); }
         /** @return a {@link LLVMOrcCDependenceMapPair.Buffer} view of the struct array pointed to by the {@code Dependencies} field. */
-        @NativeType("LLVMOrcCDependenceMapPairs")
-        public LLVMOrcCDependenceMapPair.Buffer Dependencies() { return LLVMOrcCSymbolDependenceGroup.nDependencies(address()); }
+        public @NativeType("LLVMOrcCDependenceMapPairs") LLVMOrcCDependenceMapPair.Buffer Dependencies() { return LLVMOrcCSymbolDependenceGroup.nDependencies(address()); }
         /** @return the value of the {@code NumDependencies} field. */
-        @NativeType("size_t")
-        public long NumDependencies() { return LLVMOrcCSymbolDependenceGroup.nNumDependencies(address()); }
+        public @NativeType("size_t") long NumDependencies() { return LLVMOrcCSymbolDependenceGroup.nNumDependencies(address()); }
 
         /** Copies the specified {@link LLVMOrcCSymbolsList} to the {@code Symbols} field. */
         public LLVMOrcCSymbolDependenceGroup.Buffer Symbols(LLVMOrcCSymbolsList value) { LLVMOrcCSymbolDependenceGroup.nSymbols(address(), value); return this; }

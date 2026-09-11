@@ -11,11 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre><code>
@@ -40,7 +38,7 @@ public class VmaVirtualBlockCreateInfo extends Struct<VmaVirtualBlockCreateInfo>
         PALLOCATIONCALLBACKS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(POINTER_SIZE)
@@ -70,21 +68,19 @@ public class VmaVirtualBlockCreateInfo extends Struct<VmaVirtualBlockCreateInfo>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaVirtualBlockCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VmaVirtualBlockCreateFlagBits")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VmaVirtualBlockCreateFlagBits") int flags() { return nflags(address()); }
     /** @return a {@link VkAllocationCallbacks} view of the struct pointed to by the {@code pAllocationCallbacks} field. */
-    @NativeType("VkAllocationCallbacks const *")
-    public @Nullable VkAllocationCallbacks pAllocationCallbacks() { return npAllocationCallbacks(address()); }
+    public @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocationCallbacks() { return npAllocationCallbacks(address()); }
 
     /** Sets the specified value to the {@code size} field. */
     public VmaVirtualBlockCreateInfo size(@NativeType("VkDeviceSize") long value) { nsize(address(), value); return this; }
@@ -102,7 +98,6 @@ public class VmaVirtualBlockCreateInfo extends Struct<VmaVirtualBlockCreateInfo>
         size(size);
         flags(flags);
         pAllocationCallbacks(pAllocationCallbacks);
-
         return this;
     }
 
@@ -132,7 +127,7 @@ public class VmaVirtualBlockCreateInfo extends Struct<VmaVirtualBlockCreateInfo>
 
     /** Returns a new {@code VmaVirtualBlockCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VmaVirtualBlockCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaVirtualBlockCreateInfo(memAddress(container), container);
     }
 
@@ -170,7 +165,7 @@ public class VmaVirtualBlockCreateInfo extends Struct<VmaVirtualBlockCreateInfo>
      * @param capacity the buffer capacity
      */
     public static VmaVirtualBlockCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +224,11 @@ public class VmaVirtualBlockCreateInfo extends Struct<VmaVirtualBlockCreateInfo>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VmaVirtualBlockCreateInfo.SIZE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VmaVirtualBlockCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #pAllocationCallbacks}. */
+    /** Unsafe version of {@link #pAllocationCallbacks() pAllocationCallbacks}. */
     public static @Nullable VkAllocationCallbacks npAllocationCallbacks(long struct) { return VkAllocationCallbacks.createSafe(memGetAddress(struct + VmaVirtualBlockCreateInfo.PALLOCATIONCALLBACKS)); }
 
     /** Unsafe version of {@link #size(long) size}. */
@@ -287,14 +282,11 @@ public class VmaVirtualBlockCreateInfo extends Struct<VmaVirtualBlockCreateInfo>
         }
 
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VmaVirtualBlockCreateInfo.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VmaVirtualBlockCreateInfo.nsize(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VmaVirtualBlockCreateFlagBits")
-        public int flags() { return VmaVirtualBlockCreateInfo.nflags(address()); }
+        public @NativeType("VmaVirtualBlockCreateFlagBits") int flags() { return VmaVirtualBlockCreateInfo.nflags(address()); }
         /** @return a {@link VkAllocationCallbacks} view of the struct pointed to by the {@code pAllocationCallbacks} field. */
-        @NativeType("VkAllocationCallbacks const *")
-        public @Nullable VkAllocationCallbacks pAllocationCallbacks() { return VmaVirtualBlockCreateInfo.npAllocationCallbacks(address()); }
+        public @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocationCallbacks() { return VmaVirtualBlockCreateInfo.npAllocationCallbacks(address()); }
 
         /** Sets the specified value to the {@code size} field. */
         public VmaVirtualBlockCreateInfo.Buffer size(@NativeType("VkDeviceSize") long value) { VmaVirtualBlockCreateInfo.nsize(address(), value); return this; }

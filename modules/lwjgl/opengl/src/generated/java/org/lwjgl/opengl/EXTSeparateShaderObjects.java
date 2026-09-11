@@ -39,8 +39,7 @@ public class EXTSeparateShaderObjects {
     public static native int nglCreateShaderProgramEXT(int type, long string);
 
     /** {@code GLuint glCreateShaderProgramEXT(GLenum type, GLchar const * string)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramEXT(@NativeType("GLenum") int type, @NativeType("GLchar const *") ByteBuffer string) {
+    public static @NativeType("GLuint") int glCreateShaderProgramEXT(@NativeType("GLenum") int type, @NativeType("GLchar const *") ByteBuffer string) {
         if (CHECKS) {
             checkNT1(string);
         }
@@ -48,12 +47,12 @@ public class EXTSeparateShaderObjects {
     }
 
     /** {@code GLuint glCreateShaderProgramEXT(GLenum type, GLchar const * string)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramEXT(@NativeType("GLenum") int type, @NativeType("GLchar const *") CharSequence string) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLuint") int glCreateShaderProgramEXT(@NativeType("GLenum") int type, @NativeType("GLchar const *") CharSequence string) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(string, true);
-            long stringEncoded = stack.getPointerAddress();
+            var stringEncoded = stack.getPointerAddress();
             return nglCreateShaderProgramEXT(type, stringEncoded);
         } finally {
             stack.setPointer(stackPointer);

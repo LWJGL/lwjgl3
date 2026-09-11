@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class StdVideoDecodeVP9PictureInfoFlags extends Struct<StdVideoDecodeVP9P
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -71,36 +70,29 @@ public class StdVideoDecodeVP9PictureInfoFlags extends Struct<StdVideoDecodeVP9P
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeVP9PictureInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code error_resilient_mode} field. */
-    @NativeType("uint32_t")
-    public boolean error_resilient_mode() { return nerror_resilient_mode(address()) != 0; }
+    public @NativeType("uint32_t") boolean error_resilient_mode() { return nerror_resilient_mode(address()) != 0; }
     /** @return the value of the {@code intra_only} field. */
-    @NativeType("uint32_t")
-    public boolean intra_only() { return nintra_only(address()) != 0; }
+    public @NativeType("uint32_t") boolean intra_only() { return nintra_only(address()) != 0; }
     /** @return the value of the {@code allow_high_precision_mv} field. */
-    @NativeType("uint32_t")
-    public boolean allow_high_precision_mv() { return nallow_high_precision_mv(address()) != 0; }
+    public @NativeType("uint32_t") boolean allow_high_precision_mv() { return nallow_high_precision_mv(address()) != 0; }
     /** @return the value of the {@code refresh_frame_context} field. */
-    @NativeType("uint32_t")
-    public boolean refresh_frame_context() { return nrefresh_frame_context(address()) != 0; }
+    public @NativeType("uint32_t") boolean refresh_frame_context() { return nrefresh_frame_context(address()) != 0; }
     /** @return the value of the {@code frame_parallel_decoding_mode} field. */
-    @NativeType("uint32_t")
-    public boolean frame_parallel_decoding_mode() { return nframe_parallel_decoding_mode(address()) != 0; }
+    public @NativeType("uint32_t") boolean frame_parallel_decoding_mode() { return nframe_parallel_decoding_mode(address()) != 0; }
     /** @return the value of the {@code segmentation_enabled} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_enabled() { return nsegmentation_enabled(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_enabled() { return nsegmentation_enabled(address()) != 0; }
     /** @return the value of the {@code show_frame} field. */
-    @NativeType("uint32_t")
-    public boolean show_frame() { return nshow_frame(address()) != 0; }
+    public @NativeType("uint32_t") boolean show_frame() { return nshow_frame(address()) != 0; }
     /** @return the value of the {@code UsePrevFrameMvs} field. */
-    @NativeType("uint32_t")
-    public boolean UsePrevFrameMvs() { return nUsePrevFrameMvs(address()) != 0; }
+    public @NativeType("uint32_t") boolean UsePrevFrameMvs() { return nUsePrevFrameMvs(address()) != 0; }
 
     /** Sets the specified value to the {@code error_resilient_mode} field. */
     public StdVideoDecodeVP9PictureInfoFlags error_resilient_mode(@NativeType("uint32_t") boolean value) { nerror_resilient_mode(address(), value ? 1 : 0); return this; }
@@ -138,7 +130,6 @@ public class StdVideoDecodeVP9PictureInfoFlags extends Struct<StdVideoDecodeVP9P
         segmentation_enabled(segmentation_enabled);
         show_frame(show_frame);
         UsePrevFrameMvs(UsePrevFrameMvs);
-
         return this;
     }
 
@@ -168,7 +159,7 @@ public class StdVideoDecodeVP9PictureInfoFlags extends Struct<StdVideoDecodeVP9P
 
     /** Returns a new {@code StdVideoDecodeVP9PictureInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeVP9PictureInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeVP9PictureInfoFlags(memAddress(container), container);
     }
 
@@ -206,7 +197,7 @@ public class StdVideoDecodeVP9PictureInfoFlags extends Struct<StdVideoDecodeVP9P
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeVP9PictureInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,21 +257,21 @@ public class StdVideoDecodeVP9PictureInfoFlags extends Struct<StdVideoDecodeVP9P
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoDecodeVP9PictureInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #error_resilient_mode}. */
+    /** Unsafe version of {@link #error_resilient_mode() error_resilient_mode}. */
     public static int nerror_resilient_mode(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #intra_only}. */
+    /** Unsafe version of {@link #intra_only() intra_only}. */
     public static int nintra_only(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #allow_high_precision_mv}. */
+    /** Unsafe version of {@link #allow_high_precision_mv() allow_high_precision_mv}. */
     public static int nallow_high_precision_mv(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #refresh_frame_context}. */
+    /** Unsafe version of {@link #refresh_frame_context() refresh_frame_context}. */
     public static int nrefresh_frame_context(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #frame_parallel_decoding_mode}. */
+    /** Unsafe version of {@link #frame_parallel_decoding_mode() frame_parallel_decoding_mode}. */
     public static int nframe_parallel_decoding_mode(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #segmentation_enabled}. */
+    /** Unsafe version of {@link #segmentation_enabled() segmentation_enabled}. */
     public static int nsegmentation_enabled(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #show_frame}. */
+    /** Unsafe version of {@link #show_frame() show_frame}. */
     public static int nshow_frame(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #UsePrevFrameMvs}. */
+    /** Unsafe version of {@link #UsePrevFrameMvs() UsePrevFrameMvs}. */
     public static int nUsePrevFrameMvs(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoDecodeVP9PictureInfoFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x00_FF_FF_FF; }
@@ -349,29 +340,21 @@ public class StdVideoDecodeVP9PictureInfoFlags extends Struct<StdVideoDecodeVP9P
         }
 
         /** @return the value of the {@code error_resilient_mode} field. */
-        @NativeType("uint32_t")
-        public boolean error_resilient_mode() { return StdVideoDecodeVP9PictureInfoFlags.nerror_resilient_mode(address()) != 0; }
+        public @NativeType("uint32_t") boolean error_resilient_mode() { return StdVideoDecodeVP9PictureInfoFlags.nerror_resilient_mode(address()) != 0; }
         /** @return the value of the {@code intra_only} field. */
-        @NativeType("uint32_t")
-        public boolean intra_only() { return StdVideoDecodeVP9PictureInfoFlags.nintra_only(address()) != 0; }
+        public @NativeType("uint32_t") boolean intra_only() { return StdVideoDecodeVP9PictureInfoFlags.nintra_only(address()) != 0; }
         /** @return the value of the {@code allow_high_precision_mv} field. */
-        @NativeType("uint32_t")
-        public boolean allow_high_precision_mv() { return StdVideoDecodeVP9PictureInfoFlags.nallow_high_precision_mv(address()) != 0; }
+        public @NativeType("uint32_t") boolean allow_high_precision_mv() { return StdVideoDecodeVP9PictureInfoFlags.nallow_high_precision_mv(address()) != 0; }
         /** @return the value of the {@code refresh_frame_context} field. */
-        @NativeType("uint32_t")
-        public boolean refresh_frame_context() { return StdVideoDecodeVP9PictureInfoFlags.nrefresh_frame_context(address()) != 0; }
+        public @NativeType("uint32_t") boolean refresh_frame_context() { return StdVideoDecodeVP9PictureInfoFlags.nrefresh_frame_context(address()) != 0; }
         /** @return the value of the {@code frame_parallel_decoding_mode} field. */
-        @NativeType("uint32_t")
-        public boolean frame_parallel_decoding_mode() { return StdVideoDecodeVP9PictureInfoFlags.nframe_parallel_decoding_mode(address()) != 0; }
+        public @NativeType("uint32_t") boolean frame_parallel_decoding_mode() { return StdVideoDecodeVP9PictureInfoFlags.nframe_parallel_decoding_mode(address()) != 0; }
         /** @return the value of the {@code segmentation_enabled} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_enabled() { return StdVideoDecodeVP9PictureInfoFlags.nsegmentation_enabled(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_enabled() { return StdVideoDecodeVP9PictureInfoFlags.nsegmentation_enabled(address()) != 0; }
         /** @return the value of the {@code show_frame} field. */
-        @NativeType("uint32_t")
-        public boolean show_frame() { return StdVideoDecodeVP9PictureInfoFlags.nshow_frame(address()) != 0; }
+        public @NativeType("uint32_t") boolean show_frame() { return StdVideoDecodeVP9PictureInfoFlags.nshow_frame(address()) != 0; }
         /** @return the value of the {@code UsePrevFrameMvs} field. */
-        @NativeType("uint32_t")
-        public boolean UsePrevFrameMvs() { return StdVideoDecodeVP9PictureInfoFlags.nUsePrevFrameMvs(address()) != 0; }
+        public @NativeType("uint32_t") boolean UsePrevFrameMvs() { return StdVideoDecodeVP9PictureInfoFlags.nUsePrevFrameMvs(address()) != 0; }
 
         /** Sets the specified value to the {@code error_resilient_mode} field. */
         public StdVideoDecodeVP9PictureInfoFlags.Buffer error_resilient_mode(@NativeType("uint32_t") boolean value) { StdVideoDecodeVP9PictureInfoFlags.nerror_resilient_mode(address(), value ? 1 : 0); return this; }

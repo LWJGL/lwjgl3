@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -93,7 +92,7 @@ public class VkPhysicalDeviceMeshShaderPropertiesEXT extends Struct<VkPhysicalDe
         PREFERSCOMPACTPRIMITIVEOUTPUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -177,114 +176,81 @@ public class VkPhysicalDeviceMeshShaderPropertiesEXT extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMeshShaderPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxTaskWorkGroupTotalCount} field. */
-    @NativeType("uint32_t")
-    public int maxTaskWorkGroupTotalCount() { return nmaxTaskWorkGroupTotalCount(address()); }
+    public @NativeType("uint32_t") int maxTaskWorkGroupTotalCount() { return nmaxTaskWorkGroupTotalCount(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxTaskWorkGroupCount} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxTaskWorkGroupCount() { return nmaxTaskWorkGroupCount(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxTaskWorkGroupCount() { return nmaxTaskWorkGroupCount(address()); }
     /** @return the value at the specified index of the {@code maxTaskWorkGroupCount} field. */
-    @NativeType("uint32_t")
-    public int maxTaskWorkGroupCount(int index) { return nmaxTaskWorkGroupCount(address(), index); }
+    public @NativeType("uint32_t") int maxTaskWorkGroupCount(int index) { return nmaxTaskWorkGroupCount(address(), index); }
     /** @return the value of the {@code maxTaskWorkGroupInvocations} field. */
-    @NativeType("uint32_t")
-    public int maxTaskWorkGroupInvocations() { return nmaxTaskWorkGroupInvocations(address()); }
+    public @NativeType("uint32_t") int maxTaskWorkGroupInvocations() { return nmaxTaskWorkGroupInvocations(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxTaskWorkGroupSize} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxTaskWorkGroupSize() { return nmaxTaskWorkGroupSize(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxTaskWorkGroupSize() { return nmaxTaskWorkGroupSize(address()); }
     /** @return the value at the specified index of the {@code maxTaskWorkGroupSize} field. */
-    @NativeType("uint32_t")
-    public int maxTaskWorkGroupSize(int index) { return nmaxTaskWorkGroupSize(address(), index); }
+    public @NativeType("uint32_t") int maxTaskWorkGroupSize(int index) { return nmaxTaskWorkGroupSize(address(), index); }
     /** @return the value of the {@code maxTaskPayloadSize} field. */
-    @NativeType("uint32_t")
-    public int maxTaskPayloadSize() { return nmaxTaskPayloadSize(address()); }
+    public @NativeType("uint32_t") int maxTaskPayloadSize() { return nmaxTaskPayloadSize(address()); }
     /** @return the value of the {@code maxTaskSharedMemorySize} field. */
-    @NativeType("uint32_t")
-    public int maxTaskSharedMemorySize() { return nmaxTaskSharedMemorySize(address()); }
+    public @NativeType("uint32_t") int maxTaskSharedMemorySize() { return nmaxTaskSharedMemorySize(address()); }
     /** @return the value of the {@code maxTaskPayloadAndSharedMemorySize} field. */
-    @NativeType("uint32_t")
-    public int maxTaskPayloadAndSharedMemorySize() { return nmaxTaskPayloadAndSharedMemorySize(address()); }
+    public @NativeType("uint32_t") int maxTaskPayloadAndSharedMemorySize() { return nmaxTaskPayloadAndSharedMemorySize(address()); }
     /** @return the value of the {@code maxMeshWorkGroupTotalCount} field. */
-    @NativeType("uint32_t")
-    public int maxMeshWorkGroupTotalCount() { return nmaxMeshWorkGroupTotalCount(address()); }
+    public @NativeType("uint32_t") int maxMeshWorkGroupTotalCount() { return nmaxMeshWorkGroupTotalCount(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxMeshWorkGroupCount} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxMeshWorkGroupCount() { return nmaxMeshWorkGroupCount(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxMeshWorkGroupCount() { return nmaxMeshWorkGroupCount(address()); }
     /** @return the value at the specified index of the {@code maxMeshWorkGroupCount} field. */
-    @NativeType("uint32_t")
-    public int maxMeshWorkGroupCount(int index) { return nmaxMeshWorkGroupCount(address(), index); }
+    public @NativeType("uint32_t") int maxMeshWorkGroupCount(int index) { return nmaxMeshWorkGroupCount(address(), index); }
     /** @return the value of the {@code maxMeshWorkGroupInvocations} field. */
-    @NativeType("uint32_t")
-    public int maxMeshWorkGroupInvocations() { return nmaxMeshWorkGroupInvocations(address()); }
+    public @NativeType("uint32_t") int maxMeshWorkGroupInvocations() { return nmaxMeshWorkGroupInvocations(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxMeshWorkGroupSize} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxMeshWorkGroupSize() { return nmaxMeshWorkGroupSize(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxMeshWorkGroupSize() { return nmaxMeshWorkGroupSize(address()); }
     /** @return the value at the specified index of the {@code maxMeshWorkGroupSize} field. */
-    @NativeType("uint32_t")
-    public int maxMeshWorkGroupSize(int index) { return nmaxMeshWorkGroupSize(address(), index); }
+    public @NativeType("uint32_t") int maxMeshWorkGroupSize(int index) { return nmaxMeshWorkGroupSize(address(), index); }
     /** @return the value of the {@code maxMeshSharedMemorySize} field. */
-    @NativeType("uint32_t")
-    public int maxMeshSharedMemorySize() { return nmaxMeshSharedMemorySize(address()); }
+    public @NativeType("uint32_t") int maxMeshSharedMemorySize() { return nmaxMeshSharedMemorySize(address()); }
     /** @return the value of the {@code maxMeshPayloadAndSharedMemorySize} field. */
-    @NativeType("uint32_t")
-    public int maxMeshPayloadAndSharedMemorySize() { return nmaxMeshPayloadAndSharedMemorySize(address()); }
+    public @NativeType("uint32_t") int maxMeshPayloadAndSharedMemorySize() { return nmaxMeshPayloadAndSharedMemorySize(address()); }
     /** @return the value of the {@code maxMeshOutputMemorySize} field. */
-    @NativeType("uint32_t")
-    public int maxMeshOutputMemorySize() { return nmaxMeshOutputMemorySize(address()); }
+    public @NativeType("uint32_t") int maxMeshOutputMemorySize() { return nmaxMeshOutputMemorySize(address()); }
     /** @return the value of the {@code maxMeshPayloadAndOutputMemorySize} field. */
-    @NativeType("uint32_t")
-    public int maxMeshPayloadAndOutputMemorySize() { return nmaxMeshPayloadAndOutputMemorySize(address()); }
+    public @NativeType("uint32_t") int maxMeshPayloadAndOutputMemorySize() { return nmaxMeshPayloadAndOutputMemorySize(address()); }
     /** @return the value of the {@code maxMeshOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxMeshOutputComponents() { return nmaxMeshOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxMeshOutputComponents() { return nmaxMeshOutputComponents(address()); }
     /** @return the value of the {@code maxMeshOutputVertices} field. */
-    @NativeType("uint32_t")
-    public int maxMeshOutputVertices() { return nmaxMeshOutputVertices(address()); }
+    public @NativeType("uint32_t") int maxMeshOutputVertices() { return nmaxMeshOutputVertices(address()); }
     /** @return the value of the {@code maxMeshOutputPrimitives} field. */
-    @NativeType("uint32_t")
-    public int maxMeshOutputPrimitives() { return nmaxMeshOutputPrimitives(address()); }
+    public @NativeType("uint32_t") int maxMeshOutputPrimitives() { return nmaxMeshOutputPrimitives(address()); }
     /** @return the value of the {@code maxMeshOutputLayers} field. */
-    @NativeType("uint32_t")
-    public int maxMeshOutputLayers() { return nmaxMeshOutputLayers(address()); }
+    public @NativeType("uint32_t") int maxMeshOutputLayers() { return nmaxMeshOutputLayers(address()); }
     /** @return the value of the {@code maxMeshMultiviewViewCount} field. */
-    @NativeType("uint32_t")
-    public int maxMeshMultiviewViewCount() { return nmaxMeshMultiviewViewCount(address()); }
+    public @NativeType("uint32_t") int maxMeshMultiviewViewCount() { return nmaxMeshMultiviewViewCount(address()); }
     /** @return the value of the {@code meshOutputPerVertexGranularity} field. */
-    @NativeType("uint32_t")
-    public int meshOutputPerVertexGranularity() { return nmeshOutputPerVertexGranularity(address()); }
+    public @NativeType("uint32_t") int meshOutputPerVertexGranularity() { return nmeshOutputPerVertexGranularity(address()); }
     /** @return the value of the {@code meshOutputPerPrimitiveGranularity} field. */
-    @NativeType("uint32_t")
-    public int meshOutputPerPrimitiveGranularity() { return nmeshOutputPerPrimitiveGranularity(address()); }
+    public @NativeType("uint32_t") int meshOutputPerPrimitiveGranularity() { return nmeshOutputPerPrimitiveGranularity(address()); }
     /** @return the value of the {@code maxPreferredTaskWorkGroupInvocations} field. */
-    @NativeType("uint32_t")
-    public int maxPreferredTaskWorkGroupInvocations() { return nmaxPreferredTaskWorkGroupInvocations(address()); }
+    public @NativeType("uint32_t") int maxPreferredTaskWorkGroupInvocations() { return nmaxPreferredTaskWorkGroupInvocations(address()); }
     /** @return the value of the {@code maxPreferredMeshWorkGroupInvocations} field. */
-    @NativeType("uint32_t")
-    public int maxPreferredMeshWorkGroupInvocations() { return nmaxPreferredMeshWorkGroupInvocations(address()); }
+    public @NativeType("uint32_t") int maxPreferredMeshWorkGroupInvocations() { return nmaxPreferredMeshWorkGroupInvocations(address()); }
     /** @return the value of the {@code prefersLocalInvocationVertexOutput} field. */
-    @NativeType("VkBool32")
-    public boolean prefersLocalInvocationVertexOutput() { return nprefersLocalInvocationVertexOutput(address()) != 0; }
+    public @NativeType("VkBool32") boolean prefersLocalInvocationVertexOutput() { return nprefersLocalInvocationVertexOutput(address()) != 0; }
     /** @return the value of the {@code prefersLocalInvocationPrimitiveOutput} field. */
-    @NativeType("VkBool32")
-    public boolean prefersLocalInvocationPrimitiveOutput() { return nprefersLocalInvocationPrimitiveOutput(address()) != 0; }
+    public @NativeType("VkBool32") boolean prefersLocalInvocationPrimitiveOutput() { return nprefersLocalInvocationPrimitiveOutput(address()) != 0; }
     /** @return the value of the {@code prefersCompactVertexOutput} field. */
-    @NativeType("VkBool32")
-    public boolean prefersCompactVertexOutput() { return nprefersCompactVertexOutput(address()) != 0; }
+    public @NativeType("VkBool32") boolean prefersCompactVertexOutput() { return nprefersCompactVertexOutput(address()) != 0; }
     /** @return the value of the {@code prefersCompactPrimitiveOutput} field. */
-    @NativeType("VkBool32")
-    public boolean prefersCompactPrimitiveOutput() { return nprefersCompactPrimitiveOutput(address()) != 0; }
+    public @NativeType("VkBool32") boolean prefersCompactPrimitiveOutput() { return nprefersCompactPrimitiveOutput(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMeshShaderPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -300,7 +266,6 @@ public class VkPhysicalDeviceMeshShaderPropertiesEXT extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -330,7 +295,7 @@ public class VkPhysicalDeviceMeshShaderPropertiesEXT extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceMeshShaderPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMeshShaderPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMeshShaderPropertiesEXT(memAddress(container), container);
     }
 
@@ -368,7 +333,7 @@ public class VkPhysicalDeviceMeshShaderPropertiesEXT extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMeshShaderPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -427,81 +392,73 @@ public class VkPhysicalDeviceMeshShaderPropertiesEXT extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #maxTaskWorkGroupTotalCount}. */
+    /** Unsafe version of {@link #maxTaskWorkGroupTotalCount() maxTaskWorkGroupTotalCount}. */
     public static int nmaxTaskWorkGroupTotalCount(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPTOTALCOUNT); }
-    /** Unsafe version of {@link #maxTaskWorkGroupCount}. */
+    /** Unsafe version of {@link #maxTaskWorkGroupCount() maxTaskWorkGroupCount}. */
     public static IntBuffer nmaxTaskWorkGroupCount(long struct) { return memIntBuffer(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPCOUNT, 3); }
     /** Unsafe version of {@link #maxTaskWorkGroupCount(int) maxTaskWorkGroupCount}. */
-    public static int nmaxTaskWorkGroupCount(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPCOUNT + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxTaskWorkGroupInvocations}. */
+    public static int nmaxTaskWorkGroupCount(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPCOUNT + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxTaskWorkGroupInvocations() maxTaskWorkGroupInvocations}. */
     public static int nmaxTaskWorkGroupInvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPINVOCATIONS); }
-    /** Unsafe version of {@link #maxTaskWorkGroupSize}. */
+    /** Unsafe version of {@link #maxTaskWorkGroupSize() maxTaskWorkGroupSize}. */
     public static IntBuffer nmaxTaskWorkGroupSize(long struct) { return memIntBuffer(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPSIZE, 3); }
     /** Unsafe version of {@link #maxTaskWorkGroupSize(int) maxTaskWorkGroupSize}. */
-    public static int nmaxTaskWorkGroupSize(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPSIZE + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxTaskPayloadSize}. */
+    public static int nmaxTaskWorkGroupSize(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKWORKGROUPSIZE + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxTaskPayloadSize() maxTaskPayloadSize}. */
     public static int nmaxTaskPayloadSize(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKPAYLOADSIZE); }
-    /** Unsafe version of {@link #maxTaskSharedMemorySize}. */
+    /** Unsafe version of {@link #maxTaskSharedMemorySize() maxTaskSharedMemorySize}. */
     public static int nmaxTaskSharedMemorySize(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKSHAREDMEMORYSIZE); }
-    /** Unsafe version of {@link #maxTaskPayloadAndSharedMemorySize}. */
+    /** Unsafe version of {@link #maxTaskPayloadAndSharedMemorySize() maxTaskPayloadAndSharedMemorySize}. */
     public static int nmaxTaskPayloadAndSharedMemorySize(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXTASKPAYLOADANDSHAREDMEMORYSIZE); }
-    /** Unsafe version of {@link #maxMeshWorkGroupTotalCount}. */
+    /** Unsafe version of {@link #maxMeshWorkGroupTotalCount() maxMeshWorkGroupTotalCount}. */
     public static int nmaxMeshWorkGroupTotalCount(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPTOTALCOUNT); }
-    /** Unsafe version of {@link #maxMeshWorkGroupCount}. */
+    /** Unsafe version of {@link #maxMeshWorkGroupCount() maxMeshWorkGroupCount}. */
     public static IntBuffer nmaxMeshWorkGroupCount(long struct) { return memIntBuffer(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPCOUNT, 3); }
     /** Unsafe version of {@link #maxMeshWorkGroupCount(int) maxMeshWorkGroupCount}. */
-    public static int nmaxMeshWorkGroupCount(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPCOUNT + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxMeshWorkGroupInvocations}. */
+    public static int nmaxMeshWorkGroupCount(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPCOUNT + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxMeshWorkGroupInvocations() maxMeshWorkGroupInvocations}. */
     public static int nmaxMeshWorkGroupInvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPINVOCATIONS); }
-    /** Unsafe version of {@link #maxMeshWorkGroupSize}. */
+    /** Unsafe version of {@link #maxMeshWorkGroupSize() maxMeshWorkGroupSize}. */
     public static IntBuffer nmaxMeshWorkGroupSize(long struct) { return memIntBuffer(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPSIZE, 3); }
     /** Unsafe version of {@link #maxMeshWorkGroupSize(int) maxMeshWorkGroupSize}. */
-    public static int nmaxMeshWorkGroupSize(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPSIZE + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxMeshSharedMemorySize}. */
+    public static int nmaxMeshWorkGroupSize(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHWORKGROUPSIZE + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxMeshSharedMemorySize() maxMeshSharedMemorySize}. */
     public static int nmaxMeshSharedMemorySize(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHSHAREDMEMORYSIZE); }
-    /** Unsafe version of {@link #maxMeshPayloadAndSharedMemorySize}. */
+    /** Unsafe version of {@link #maxMeshPayloadAndSharedMemorySize() maxMeshPayloadAndSharedMemorySize}. */
     public static int nmaxMeshPayloadAndSharedMemorySize(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHPAYLOADANDSHAREDMEMORYSIZE); }
-    /** Unsafe version of {@link #maxMeshOutputMemorySize}. */
+    /** Unsafe version of {@link #maxMeshOutputMemorySize() maxMeshOutputMemorySize}. */
     public static int nmaxMeshOutputMemorySize(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHOUTPUTMEMORYSIZE); }
-    /** Unsafe version of {@link #maxMeshPayloadAndOutputMemorySize}. */
+    /** Unsafe version of {@link #maxMeshPayloadAndOutputMemorySize() maxMeshPayloadAndOutputMemorySize}. */
     public static int nmaxMeshPayloadAndOutputMemorySize(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHPAYLOADANDOUTPUTMEMORYSIZE); }
-    /** Unsafe version of {@link #maxMeshOutputComponents}. */
+    /** Unsafe version of {@link #maxMeshOutputComponents() maxMeshOutputComponents}. */
     public static int nmaxMeshOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxMeshOutputVertices}. */
+    /** Unsafe version of {@link #maxMeshOutputVertices() maxMeshOutputVertices}. */
     public static int nmaxMeshOutputVertices(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHOUTPUTVERTICES); }
-    /** Unsafe version of {@link #maxMeshOutputPrimitives}. */
+    /** Unsafe version of {@link #maxMeshOutputPrimitives() maxMeshOutputPrimitives}. */
     public static int nmaxMeshOutputPrimitives(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHOUTPUTPRIMITIVES); }
-    /** Unsafe version of {@link #maxMeshOutputLayers}. */
+    /** Unsafe version of {@link #maxMeshOutputLayers() maxMeshOutputLayers}. */
     public static int nmaxMeshOutputLayers(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHOUTPUTLAYERS); }
-    /** Unsafe version of {@link #maxMeshMultiviewViewCount}. */
+    /** Unsafe version of {@link #maxMeshMultiviewViewCount() maxMeshMultiviewViewCount}. */
     public static int nmaxMeshMultiviewViewCount(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXMESHMULTIVIEWVIEWCOUNT); }
-    /** Unsafe version of {@link #meshOutputPerVertexGranularity}. */
+    /** Unsafe version of {@link #meshOutputPerVertexGranularity() meshOutputPerVertexGranularity}. */
     public static int nmeshOutputPerVertexGranularity(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MESHOUTPUTPERVERTEXGRANULARITY); }
-    /** Unsafe version of {@link #meshOutputPerPrimitiveGranularity}. */
+    /** Unsafe version of {@link #meshOutputPerPrimitiveGranularity() meshOutputPerPrimitiveGranularity}. */
     public static int nmeshOutputPerPrimitiveGranularity(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MESHOUTPUTPERPRIMITIVEGRANULARITY); }
-    /** Unsafe version of {@link #maxPreferredTaskWorkGroupInvocations}. */
+    /** Unsafe version of {@link #maxPreferredTaskWorkGroupInvocations() maxPreferredTaskWorkGroupInvocations}. */
     public static int nmaxPreferredTaskWorkGroupInvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXPREFERREDTASKWORKGROUPINVOCATIONS); }
-    /** Unsafe version of {@link #maxPreferredMeshWorkGroupInvocations}. */
+    /** Unsafe version of {@link #maxPreferredMeshWorkGroupInvocations() maxPreferredMeshWorkGroupInvocations}. */
     public static int nmaxPreferredMeshWorkGroupInvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.MAXPREFERREDMESHWORKGROUPINVOCATIONS); }
-    /** Unsafe version of {@link #prefersLocalInvocationVertexOutput}. */
+    /** Unsafe version of {@link #prefersLocalInvocationVertexOutput() prefersLocalInvocationVertexOutput}. */
     public static int nprefersLocalInvocationVertexOutput(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.PREFERSLOCALINVOCATIONVERTEXOUTPUT); }
-    /** Unsafe version of {@link #prefersLocalInvocationPrimitiveOutput}. */
+    /** Unsafe version of {@link #prefersLocalInvocationPrimitiveOutput() prefersLocalInvocationPrimitiveOutput}. */
     public static int nprefersLocalInvocationPrimitiveOutput(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.PREFERSLOCALINVOCATIONPRIMITIVEOUTPUT); }
-    /** Unsafe version of {@link #prefersCompactVertexOutput}. */
+    /** Unsafe version of {@link #prefersCompactVertexOutput() prefersCompactVertexOutput}. */
     public static int nprefersCompactVertexOutput(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.PREFERSCOMPACTVERTEXOUTPUT); }
-    /** Unsafe version of {@link #prefersCompactPrimitiveOutput}. */
+    /** Unsafe version of {@link #prefersCompactPrimitiveOutput() prefersCompactPrimitiveOutput}. */
     public static int nprefersCompactPrimitiveOutput(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderPropertiesEXT.PREFERSCOMPACTPRIMITIVEOUTPUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -553,107 +510,73 @@ public class VkPhysicalDeviceMeshShaderPropertiesEXT extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMeshShaderPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMeshShaderPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code maxTaskWorkGroupTotalCount} field. */
-        @NativeType("uint32_t")
-        public int maxTaskWorkGroupTotalCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupTotalCount(address()); }
+        public @NativeType("uint32_t") int maxTaskWorkGroupTotalCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupTotalCount(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxTaskWorkGroupCount} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxTaskWorkGroupCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupCount(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxTaskWorkGroupCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupCount(address()); }
         /** @return the value at the specified index of the {@code maxTaskWorkGroupCount} field. */
-        @NativeType("uint32_t")
-        public int maxTaskWorkGroupCount(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupCount(address(), index); }
+        public @NativeType("uint32_t") int maxTaskWorkGroupCount(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupCount(address(), index); }
         /** @return the value of the {@code maxTaskWorkGroupInvocations} field. */
-        @NativeType("uint32_t")
-        public int maxTaskWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupInvocations(address()); }
+        public @NativeType("uint32_t") int maxTaskWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupInvocations(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxTaskWorkGroupSize} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxTaskWorkGroupSize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupSize(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxTaskWorkGroupSize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupSize(address()); }
         /** @return the value at the specified index of the {@code maxTaskWorkGroupSize} field. */
-        @NativeType("uint32_t")
-        public int maxTaskWorkGroupSize(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupSize(address(), index); }
+        public @NativeType("uint32_t") int maxTaskWorkGroupSize(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskWorkGroupSize(address(), index); }
         /** @return the value of the {@code maxTaskPayloadSize} field. */
-        @NativeType("uint32_t")
-        public int maxTaskPayloadSize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskPayloadSize(address()); }
+        public @NativeType("uint32_t") int maxTaskPayloadSize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskPayloadSize(address()); }
         /** @return the value of the {@code maxTaskSharedMemorySize} field. */
-        @NativeType("uint32_t")
-        public int maxTaskSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskSharedMemorySize(address()); }
+        public @NativeType("uint32_t") int maxTaskSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskSharedMemorySize(address()); }
         /** @return the value of the {@code maxTaskPayloadAndSharedMemorySize} field. */
-        @NativeType("uint32_t")
-        public int maxTaskPayloadAndSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskPayloadAndSharedMemorySize(address()); }
+        public @NativeType("uint32_t") int maxTaskPayloadAndSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxTaskPayloadAndSharedMemorySize(address()); }
         /** @return the value of the {@code maxMeshWorkGroupTotalCount} field. */
-        @NativeType("uint32_t")
-        public int maxMeshWorkGroupTotalCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupTotalCount(address()); }
+        public @NativeType("uint32_t") int maxMeshWorkGroupTotalCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupTotalCount(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxMeshWorkGroupCount} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxMeshWorkGroupCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupCount(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxMeshWorkGroupCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupCount(address()); }
         /** @return the value at the specified index of the {@code maxMeshWorkGroupCount} field. */
-        @NativeType("uint32_t")
-        public int maxMeshWorkGroupCount(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupCount(address(), index); }
+        public @NativeType("uint32_t") int maxMeshWorkGroupCount(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupCount(address(), index); }
         /** @return the value of the {@code maxMeshWorkGroupInvocations} field. */
-        @NativeType("uint32_t")
-        public int maxMeshWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupInvocations(address()); }
+        public @NativeType("uint32_t") int maxMeshWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupInvocations(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxMeshWorkGroupSize} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxMeshWorkGroupSize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupSize(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxMeshWorkGroupSize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupSize(address()); }
         /** @return the value at the specified index of the {@code maxMeshWorkGroupSize} field. */
-        @NativeType("uint32_t")
-        public int maxMeshWorkGroupSize(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupSize(address(), index); }
+        public @NativeType("uint32_t") int maxMeshWorkGroupSize(int index) { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshWorkGroupSize(address(), index); }
         /** @return the value of the {@code maxMeshSharedMemorySize} field. */
-        @NativeType("uint32_t")
-        public int maxMeshSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshSharedMemorySize(address()); }
+        public @NativeType("uint32_t") int maxMeshSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshSharedMemorySize(address()); }
         /** @return the value of the {@code maxMeshPayloadAndSharedMemorySize} field. */
-        @NativeType("uint32_t")
-        public int maxMeshPayloadAndSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshPayloadAndSharedMemorySize(address()); }
+        public @NativeType("uint32_t") int maxMeshPayloadAndSharedMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshPayloadAndSharedMemorySize(address()); }
         /** @return the value of the {@code maxMeshOutputMemorySize} field. */
-        @NativeType("uint32_t")
-        public int maxMeshOutputMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputMemorySize(address()); }
+        public @NativeType("uint32_t") int maxMeshOutputMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputMemorySize(address()); }
         /** @return the value of the {@code maxMeshPayloadAndOutputMemorySize} field. */
-        @NativeType("uint32_t")
-        public int maxMeshPayloadAndOutputMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshPayloadAndOutputMemorySize(address()); }
+        public @NativeType("uint32_t") int maxMeshPayloadAndOutputMemorySize() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshPayloadAndOutputMemorySize(address()); }
         /** @return the value of the {@code maxMeshOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxMeshOutputComponents() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxMeshOutputComponents() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputComponents(address()); }
         /** @return the value of the {@code maxMeshOutputVertices} field. */
-        @NativeType("uint32_t")
-        public int maxMeshOutputVertices() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputVertices(address()); }
+        public @NativeType("uint32_t") int maxMeshOutputVertices() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputVertices(address()); }
         /** @return the value of the {@code maxMeshOutputPrimitives} field. */
-        @NativeType("uint32_t")
-        public int maxMeshOutputPrimitives() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputPrimitives(address()); }
+        public @NativeType("uint32_t") int maxMeshOutputPrimitives() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputPrimitives(address()); }
         /** @return the value of the {@code maxMeshOutputLayers} field. */
-        @NativeType("uint32_t")
-        public int maxMeshOutputLayers() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputLayers(address()); }
+        public @NativeType("uint32_t") int maxMeshOutputLayers() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshOutputLayers(address()); }
         /** @return the value of the {@code maxMeshMultiviewViewCount} field. */
-        @NativeType("uint32_t")
-        public int maxMeshMultiviewViewCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshMultiviewViewCount(address()); }
+        public @NativeType("uint32_t") int maxMeshMultiviewViewCount() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxMeshMultiviewViewCount(address()); }
         /** @return the value of the {@code meshOutputPerVertexGranularity} field. */
-        @NativeType("uint32_t")
-        public int meshOutputPerVertexGranularity() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmeshOutputPerVertexGranularity(address()); }
+        public @NativeType("uint32_t") int meshOutputPerVertexGranularity() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmeshOutputPerVertexGranularity(address()); }
         /** @return the value of the {@code meshOutputPerPrimitiveGranularity} field. */
-        @NativeType("uint32_t")
-        public int meshOutputPerPrimitiveGranularity() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmeshOutputPerPrimitiveGranularity(address()); }
+        public @NativeType("uint32_t") int meshOutputPerPrimitiveGranularity() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmeshOutputPerPrimitiveGranularity(address()); }
         /** @return the value of the {@code maxPreferredTaskWorkGroupInvocations} field. */
-        @NativeType("uint32_t")
-        public int maxPreferredTaskWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxPreferredTaskWorkGroupInvocations(address()); }
+        public @NativeType("uint32_t") int maxPreferredTaskWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxPreferredTaskWorkGroupInvocations(address()); }
         /** @return the value of the {@code maxPreferredMeshWorkGroupInvocations} field. */
-        @NativeType("uint32_t")
-        public int maxPreferredMeshWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxPreferredMeshWorkGroupInvocations(address()); }
+        public @NativeType("uint32_t") int maxPreferredMeshWorkGroupInvocations() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nmaxPreferredMeshWorkGroupInvocations(address()); }
         /** @return the value of the {@code prefersLocalInvocationVertexOutput} field. */
-        @NativeType("VkBool32")
-        public boolean prefersLocalInvocationVertexOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersLocalInvocationVertexOutput(address()) != 0; }
+        public @NativeType("VkBool32") boolean prefersLocalInvocationVertexOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersLocalInvocationVertexOutput(address()) != 0; }
         /** @return the value of the {@code prefersLocalInvocationPrimitiveOutput} field. */
-        @NativeType("VkBool32")
-        public boolean prefersLocalInvocationPrimitiveOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersLocalInvocationPrimitiveOutput(address()) != 0; }
+        public @NativeType("VkBool32") boolean prefersLocalInvocationPrimitiveOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersLocalInvocationPrimitiveOutput(address()) != 0; }
         /** @return the value of the {@code prefersCompactVertexOutput} field. */
-        @NativeType("VkBool32")
-        public boolean prefersCompactVertexOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersCompactVertexOutput(address()) != 0; }
+        public @NativeType("VkBool32") boolean prefersCompactVertexOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersCompactVertexOutput(address()) != 0; }
         /** @return the value of the {@code prefersCompactPrimitiveOutput} field. */
-        @NativeType("VkBool32")
-        public boolean prefersCompactPrimitiveOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersCompactPrimitiveOutput(address()) != 0; }
+        public @NativeType("VkBool32") boolean prefersCompactPrimitiveOutput() { return VkPhysicalDeviceMeshShaderPropertiesEXT.nprefersCompactPrimitiveOutput(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMeshShaderPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMeshShaderPropertiesEXT.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class XrActionStateVector2f extends Struct<XrActionStateVector2f> impleme
     static {
         XrVector2f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrVector2f.SIZEOF, XrVector2f.ALIGNOF),
@@ -82,29 +81,25 @@ public class XrActionStateVector2f extends Struct<XrActionStateVector2f> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActionStateVector2f(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrVector2f} view of the {@code currentState} field. */
     public XrVector2f currentState() { return ncurrentState(address()); }
     /** @return the value of the {@code changedSinceLastSync} field. */
-    @NativeType("XrBool32")
-    public boolean changedSinceLastSync() { return nchangedSinceLastSync(address()) != 0; }
+    public @NativeType("XrBool32") boolean changedSinceLastSync() { return nchangedSinceLastSync(address()) != 0; }
     /** @return the value of the {@code lastChangeTime} field. */
-    @NativeType("XrTime")
-    public long lastChangeTime() { return nlastChangeTime(address()); }
+    public @NativeType("XrTime") long lastChangeTime() { return nlastChangeTime(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrActionStateVector2f type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -138,7 +133,6 @@ public class XrActionStateVector2f extends Struct<XrActionStateVector2f> impleme
         changedSinceLastSync(changedSinceLastSync);
         lastChangeTime(lastChangeTime);
         isActive(isActive);
-
         return this;
     }
 
@@ -168,7 +162,7 @@ public class XrActionStateVector2f extends Struct<XrActionStateVector2f> impleme
 
     /** Returns a new {@code XrActionStateVector2f} instance allocated with {@link BufferUtils}. */
     public static XrActionStateVector2f create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActionStateVector2f(memAddress(container), container);
     }
 
@@ -206,7 +200,7 @@ public class XrActionStateVector2f extends Struct<XrActionStateVector2f> impleme
      * @param capacity the buffer capacity
      */
     public static XrActionStateVector2f.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +259,17 @@ public class XrActionStateVector2f extends Struct<XrActionStateVector2f> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrActionStateVector2f.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrActionStateVector2f.NEXT); }
-    /** Unsafe version of {@link #currentState}. */
+    /** Unsafe version of {@link #currentState() currentState}. */
     public static XrVector2f ncurrentState(long struct) { return XrVector2f.create(struct + XrActionStateVector2f.CURRENTSTATE); }
-    /** Unsafe version of {@link #changedSinceLastSync}. */
+    /** Unsafe version of {@link #changedSinceLastSync() changedSinceLastSync}. */
     public static int nchangedSinceLastSync(long struct) { return memGetInt(struct + XrActionStateVector2f.CHANGEDSINCELASTSYNC); }
-    /** Unsafe version of {@link #lastChangeTime}. */
+    /** Unsafe version of {@link #lastChangeTime() lastChangeTime}. */
     public static long nlastChangeTime(long struct) { return memGetLong(struct + XrActionStateVector2f.LASTCHANGETIME); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrActionStateVector2f.ISACTIVE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -335,22 +329,17 @@ public class XrActionStateVector2f extends Struct<XrActionStateVector2f> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrActionStateVector2f.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrActionStateVector2f.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrActionStateVector2f.nnext(address()); }
+        public @NativeType("void *") long next() { return XrActionStateVector2f.nnext(address()); }
         /** @return a {@link XrVector2f} view of the {@code currentState} field. */
         public XrVector2f currentState() { return XrActionStateVector2f.ncurrentState(address()); }
         /** @return the value of the {@code changedSinceLastSync} field. */
-        @NativeType("XrBool32")
-        public boolean changedSinceLastSync() { return XrActionStateVector2f.nchangedSinceLastSync(address()) != 0; }
+        public @NativeType("XrBool32") boolean changedSinceLastSync() { return XrActionStateVector2f.nchangedSinceLastSync(address()) != 0; }
         /** @return the value of the {@code lastChangeTime} field. */
-        @NativeType("XrTime")
-        public long lastChangeTime() { return XrActionStateVector2f.nlastChangeTime(address()); }
+        public @NativeType("XrTime") long lastChangeTime() { return XrActionStateVector2f.nlastChangeTime(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrActionStateVector2f.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrActionStateVector2f.nisActive(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrActionStateVector2f.Buffer type(@NativeType("XrStructureType") int value) { XrActionStateVector2f.ntype(address(), value); return this; }

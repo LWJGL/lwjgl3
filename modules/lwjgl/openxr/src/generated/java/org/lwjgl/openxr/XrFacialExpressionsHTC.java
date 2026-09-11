@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XrFacialExpressionsHTC extends Struct<XrFacialExpressionsHTC> imple
         EXPRESSIONWEIGHTINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class XrFacialExpressionsHTC extends Struct<XrFacialExpressionsHTC> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFacialExpressionsHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
     /** @return the value of the {@code sampleTime} field. */
-    @NativeType("XrTime")
-    public long sampleTime() { return nsampleTime(address()); }
+    public @NativeType("XrTime") long sampleTime() { return nsampleTime(address()); }
     /** @return the value of the {@code expressionCount} field. */
-    @NativeType("uint32_t")
-    public int expressionCount() { return nexpressionCount(address()); }
+    public @NativeType("uint32_t") int expressionCount() { return nexpressionCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code expressionWeightings} field. */
-    @NativeType("float *")
-    public FloatBuffer expressionWeightings(int capacity) { return nexpressionWeightings(address(), capacity); }
+    public @NativeType("float *") FloatBuffer expressionWeightings(int capacity) { return nexpressionWeightings(address(), capacity); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFacialExpressionsHTC type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -136,7 +130,6 @@ public class XrFacialExpressionsHTC extends Struct<XrFacialExpressionsHTC> imple
         sampleTime(sampleTime);
         expressionCount(expressionCount);
         expressionWeightings(expressionWeightings);
-
         return this;
     }
 
@@ -166,7 +159,7 @@ public class XrFacialExpressionsHTC extends Struct<XrFacialExpressionsHTC> imple
 
     /** Returns a new {@code XrFacialExpressionsHTC} instance allocated with {@link BufferUtils}. */
     public static XrFacialExpressionsHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFacialExpressionsHTC(memAddress(container), container);
     }
 
@@ -204,7 +197,7 @@ public class XrFacialExpressionsHTC extends Struct<XrFacialExpressionsHTC> imple
      * @param capacity the buffer capacity
      */
     public static XrFacialExpressionsHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -263,15 +256,15 @@ public class XrFacialExpressionsHTC extends Struct<XrFacialExpressionsHTC> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFacialExpressionsHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFacialExpressionsHTC.NEXT); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrFacialExpressionsHTC.ISACTIVE); }
-    /** Unsafe version of {@link #sampleTime}. */
+    /** Unsafe version of {@link #sampleTime() sampleTime}. */
     public static long nsampleTime(long struct) { return memGetLong(struct + XrFacialExpressionsHTC.SAMPLETIME); }
-    /** Unsafe version of {@link #expressionCount}. */
+    /** Unsafe version of {@link #expressionCount() expressionCount}. */
     public static int nexpressionCount(long struct) { return memGetInt(struct + XrFacialExpressionsHTC.EXPRESSIONCOUNT); }
     /** Unsafe version of {@link #expressionWeightings(int) expressionWeightings}. */
     public static FloatBuffer nexpressionWeightings(long struct, int capacity) { return memFloatBuffer(memGetAddress(struct + XrFacialExpressionsHTC.EXPRESSIONWEIGHTINGS), capacity); }
@@ -342,23 +335,17 @@ public class XrFacialExpressionsHTC extends Struct<XrFacialExpressionsHTC> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFacialExpressionsHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFacialExpressionsHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFacialExpressionsHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFacialExpressionsHTC.nnext(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrFacialExpressionsHTC.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrFacialExpressionsHTC.nisActive(address()) != 0; }
         /** @return the value of the {@code sampleTime} field. */
-        @NativeType("XrTime")
-        public long sampleTime() { return XrFacialExpressionsHTC.nsampleTime(address()); }
+        public @NativeType("XrTime") long sampleTime() { return XrFacialExpressionsHTC.nsampleTime(address()); }
         /** @return the value of the {@code expressionCount} field. */
-        @NativeType("uint32_t")
-        public int expressionCount() { return XrFacialExpressionsHTC.nexpressionCount(address()); }
+        public @NativeType("uint32_t") int expressionCount() { return XrFacialExpressionsHTC.nexpressionCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code expressionWeightings} field. */
-        @NativeType("float *")
-        public FloatBuffer expressionWeightings(int capacity) { return XrFacialExpressionsHTC.nexpressionWeightings(address(), capacity); }
+        public @NativeType("float *") FloatBuffer expressionWeightings(int capacity) { return XrFacialExpressionsHTC.nexpressionWeightings(address(), capacity); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFacialExpressionsHTC.Buffer type(@NativeType("XrStructureType") int value) { XrFacialExpressionsHTC.ntype(address(), value); return this; }

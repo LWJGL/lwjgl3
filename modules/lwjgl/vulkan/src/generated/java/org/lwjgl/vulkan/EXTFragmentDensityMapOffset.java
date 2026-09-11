@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTFragmentDensityMapOffset {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdEndRendering2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pRenderingEndInfo);
+    }
 
     public static final int VK_EXT_FRAGMENT_DENSITY_MAP_OFFSET_SPEC_VERSION = 1;
 
@@ -35,15 +45,12 @@ public class EXTFragmentDensityMapOffset {
 
     /** {@code void vkCmdEndRendering2EXT(VkCommandBuffer commandBuffer, VkRenderingEndInfoKHR const * pRenderingEndInfo)} */
     public static void nvkCmdEndRendering2EXT(VkCommandBuffer commandBuffer, long pRenderingEndInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndRendering2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pRenderingEndInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndRendering2EXT;
+        $.CmdEndRendering2EXT(__functionAddress, commandBuffer.address(), pRenderingEndInfo);
     }
 
     /** {@code void vkCmdEndRendering2EXT(VkCommandBuffer commandBuffer, VkRenderingEndInfoKHR const * pRenderingEndInfo)} */
-    public static void vkCmdEndRendering2EXT(VkCommandBuffer commandBuffer, @NativeType("VkRenderingEndInfoKHR const *") @Nullable VkRenderingEndInfoKHR pRenderingEndInfo) {
+    public static void vkCmdEndRendering2EXT(VkCommandBuffer commandBuffer, @Nullable @NativeType("VkRenderingEndInfoKHR const *") VkRenderingEndInfoKHR pRenderingEndInfo) {
         nvkCmdEndRendering2EXT(commandBuffer, memAddressSafe(pRenderingEndInfo));
     }
 

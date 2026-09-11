@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
         COEFFICIENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSphericalHarmonicsANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("XrLightEstimateStateANDROID")
-    public int state() { return nstate(address()); }
+    public @NativeType("XrLightEstimateStateANDROID") int state() { return nstate(address()); }
     /** @return the value of the {@code kind} field. */
-    @NativeType("XrSphericalHarmonicsKindANDROID")
-    public int kind() { return nkind(address()); }
+    public @NativeType("XrSphericalHarmonicsKindANDROID") int kind() { return nkind(address()); }
     /** @return a {@link FloatBuffer} view of the {@code coefficients} field. */
-    @NativeType("float[9][3]")
-    public FloatBuffer coefficients() { return ncoefficients(address()); }
+    public @NativeType("float[9][3]") FloatBuffer coefficients() { return ncoefficients(address()); }
     /** @return the value at the specified index of the {@code coefficients} field. */
     public float coefficients(int index) { return ncoefficients(address(), index); }
 
@@ -129,7 +124,6 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
         state(state);
         kind(kind);
         coefficients(coefficients);
-
         return this;
     }
 
@@ -159,7 +153,7 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
 
     /** Returns a new {@code XrSphericalHarmonicsANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSphericalHarmonicsANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSphericalHarmonicsANDROID(memAddress(container), container);
     }
 
@@ -197,7 +191,7 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
      * @param capacity the buffer capacity
      */
     public static XrSphericalHarmonicsANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,20 +250,18 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSphericalHarmonicsANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSphericalHarmonicsANDROID.NEXT); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XrSphericalHarmonicsANDROID.STATE); }
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + XrSphericalHarmonicsANDROID.KIND); }
-    /** Unsafe version of {@link #coefficients}. */
+    /** Unsafe version of {@link #coefficients() coefficients}. */
     public static FloatBuffer ncoefficients(long struct) { return memFloatBuffer(struct + XrSphericalHarmonicsANDROID.COEFFICIENTS, 9 * 3); }
     /** Unsafe version of {@link #coefficients(int) coefficients}. */
-    public static float ncoefficients(long struct, int index) {
-        return memGetFloat(struct + XrSphericalHarmonicsANDROID.COEFFICIENTS + check(index, 9 * 3) * 4);
-    }
+    public static float ncoefficients(long struct, int index) { return memGetFloat(struct + XrSphericalHarmonicsANDROID.COEFFICIENTS + check(index, 9 * 3) * 4); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XrSphericalHarmonicsANDROID.TYPE, value); }
@@ -281,13 +273,13 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
     public static void nkind(long struct, int value) { memPutInt(struct + XrSphericalHarmonicsANDROID.KIND, value); }
     /** Unsafe version of {@link #coefficients(FloatBuffer) coefficients}. */
     public static void ncoefficients(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 9 * 3); }
+        if (CHECKS) {
+            checkGT(value, 9 * 3);
+        }
         memCopy(memAddress(value), struct + XrSphericalHarmonicsANDROID.COEFFICIENTS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #coefficients(int, float) coefficients}. */
-    public static void ncoefficients(long struct, int index, float value) {
-        memPutFloat(struct + XrSphericalHarmonicsANDROID.COEFFICIENTS + check(index, 9 * 3) * 4, value);
-    }
+    public static void ncoefficients(long struct, int index, float value) { memPutFloat(struct + XrSphericalHarmonicsANDROID.COEFFICIENTS + check(index, 9 * 3) * 4, value); }
 
     // -----------------------------------
 
@@ -333,20 +325,15 @@ public class XrSphericalHarmonicsANDROID extends Struct<XrSphericalHarmonicsANDR
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSphericalHarmonicsANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSphericalHarmonicsANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSphericalHarmonicsANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSphericalHarmonicsANDROID.nnext(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("XrLightEstimateStateANDROID")
-        public int state() { return XrSphericalHarmonicsANDROID.nstate(address()); }
+        public @NativeType("XrLightEstimateStateANDROID") int state() { return XrSphericalHarmonicsANDROID.nstate(address()); }
         /** @return the value of the {@code kind} field. */
-        @NativeType("XrSphericalHarmonicsKindANDROID")
-        public int kind() { return XrSphericalHarmonicsANDROID.nkind(address()); }
+        public @NativeType("XrSphericalHarmonicsKindANDROID") int kind() { return XrSphericalHarmonicsANDROID.nkind(address()); }
         /** @return a {@link FloatBuffer} view of the {@code coefficients} field. */
-        @NativeType("float[9][3]")
-        public FloatBuffer coefficients() { return XrSphericalHarmonicsANDROID.ncoefficients(address()); }
+        public @NativeType("float[9][3]") FloatBuffer coefficients() { return XrSphericalHarmonicsANDROID.ncoefficients(address()); }
         /** @return the value at the specified index of the {@code coefficients} field. */
         public float coefficients(int index) { return XrSphericalHarmonicsANDROID.ncoefficients(address(), index); }
 

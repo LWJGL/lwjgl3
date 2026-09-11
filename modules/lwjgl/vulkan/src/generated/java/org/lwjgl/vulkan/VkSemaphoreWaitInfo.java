@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class VkSemaphoreWaitInfo extends Struct<VkSemaphoreWaitInfo> implements 
         PVALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkSemaphoreWaitInfo extends Struct<VkSemaphoreWaitInfo> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSemaphoreWaitInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSemaphoreWaitFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSemaphoreWaitFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code semaphoreCount} field. */
-    @NativeType("uint32_t")
-    public int semaphoreCount() { return nsemaphoreCount(address()); }
+    public @NativeType("uint32_t") int semaphoreCount() { return nsemaphoreCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSemaphores} field. */
-    @NativeType("VkSemaphore const *")
-    public LongBuffer pSemaphores() { return npSemaphores(address()); }
+    public @NativeType("VkSemaphore const *") LongBuffer pSemaphores() { return npSemaphores(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pValues} field. */
-    @NativeType("uint64_t const *")
-    public LongBuffer pValues() { return npValues(address()); }
+    public @NativeType("uint64_t const *") LongBuffer pValues() { return npValues(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSemaphoreWaitInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -136,7 +130,6 @@ public class VkSemaphoreWaitInfo extends Struct<VkSemaphoreWaitInfo> implements 
         semaphoreCount(semaphoreCount);
         pSemaphores(pSemaphores);
         pValues(pValues);
-
         return this;
     }
 
@@ -166,7 +159,7 @@ public class VkSemaphoreWaitInfo extends Struct<VkSemaphoreWaitInfo> implements 
 
     /** Returns a new {@code VkSemaphoreWaitInfo} instance allocated with {@link BufferUtils}. */
     public static VkSemaphoreWaitInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSemaphoreWaitInfo(memAddress(container), container);
     }
 
@@ -204,7 +197,7 @@ public class VkSemaphoreWaitInfo extends Struct<VkSemaphoreWaitInfo> implements 
      * @param capacity the buffer capacity
      */
     public static VkSemaphoreWaitInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -263,13 +256,13 @@ public class VkSemaphoreWaitInfo extends Struct<VkSemaphoreWaitInfo> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSemaphoreWaitInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSemaphoreWaitInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSemaphoreWaitInfo.FLAGS); }
-    /** Unsafe version of {@link #semaphoreCount}. */
+    /** Unsafe version of {@link #semaphoreCount() semaphoreCount}. */
     public static int nsemaphoreCount(long struct) { return memGetInt(struct + VkSemaphoreWaitInfo.SEMAPHORECOUNT); }
     /** Unsafe version of {@link #pSemaphores() pSemaphores}. */
     public static LongBuffer npSemaphores(long struct) { return memLongBuffer(memGetAddress(struct + VkSemaphoreWaitInfo.PSEMAPHORES), nsemaphoreCount(struct)); }
@@ -343,23 +336,17 @@ public class VkSemaphoreWaitInfo extends Struct<VkSemaphoreWaitInfo> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSemaphoreWaitInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSemaphoreWaitInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSemaphoreWaitInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSemaphoreWaitInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSemaphoreWaitFlags")
-        public int flags() { return VkSemaphoreWaitInfo.nflags(address()); }
+        public @NativeType("VkSemaphoreWaitFlags") int flags() { return VkSemaphoreWaitInfo.nflags(address()); }
         /** @return the value of the {@code semaphoreCount} field. */
-        @NativeType("uint32_t")
-        public int semaphoreCount() { return VkSemaphoreWaitInfo.nsemaphoreCount(address()); }
+        public @NativeType("uint32_t") int semaphoreCount() { return VkSemaphoreWaitInfo.nsemaphoreCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSemaphores} field. */
-        @NativeType("VkSemaphore const *")
-        public LongBuffer pSemaphores() { return VkSemaphoreWaitInfo.npSemaphores(address()); }
+        public @NativeType("VkSemaphore const *") LongBuffer pSemaphores() { return VkSemaphoreWaitInfo.npSemaphores(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pValues} field. */
-        @NativeType("uint64_t const *")
-        public LongBuffer pValues() { return VkSemaphoreWaitInfo.npValues(address()); }
+        public @NativeType("uint64_t const *") LongBuffer pValues() { return VkSemaphoreWaitInfo.npValues(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSemaphoreWaitInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkSemaphoreWaitInfo.nsType(address(), value); return this; }

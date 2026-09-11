@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrMapLocalizationRequestInfoML extends Struct<XrMapLocalizationRequ
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrMapLocalizationRequestInfoML extends Struct<XrMapLocalizationRequ
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrMapLocalizationRequestInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code mapUuid} field. */
     public XrUuidEXT mapUuid() { return nmapUuid(address()); }
 
@@ -105,7 +103,6 @@ public class XrMapLocalizationRequestInfoML extends Struct<XrMapLocalizationRequ
         type(type);
         next(next);
         mapUuid(mapUuid);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrMapLocalizationRequestInfoML extends Struct<XrMapLocalizationRequ
 
     /** Returns a new {@code XrMapLocalizationRequestInfoML} instance allocated with {@link BufferUtils}. */
     public static XrMapLocalizationRequestInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrMapLocalizationRequestInfoML(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrMapLocalizationRequestInfoML extends Struct<XrMapLocalizationRequ
      * @param capacity the buffer capacity
      */
     public static XrMapLocalizationRequestInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrMapLocalizationRequestInfoML extends Struct<XrMapLocalizationRequ
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrMapLocalizationRequestInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrMapLocalizationRequestInfoML.NEXT); }
-    /** Unsafe version of {@link #mapUuid}. */
+    /** Unsafe version of {@link #mapUuid() mapUuid}. */
     public static XrUuidEXT nmapUuid(long struct) { return XrUuidEXT.create(struct + XrMapLocalizationRequestInfoML.MAPUUID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrMapLocalizationRequestInfoML extends Struct<XrMapLocalizationRequ
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrMapLocalizationRequestInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrMapLocalizationRequestInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrMapLocalizationRequestInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrMapLocalizationRequestInfoML.nnext(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code mapUuid} field. */
         public XrUuidEXT mapUuid() { return XrMapLocalizationRequestInfoML.nmapUuid(address()); }
 

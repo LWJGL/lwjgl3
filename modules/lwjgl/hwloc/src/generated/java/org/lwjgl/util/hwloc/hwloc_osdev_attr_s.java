@@ -32,7 +32,7 @@ public class hwloc_osdev_attr_s extends Struct<hwloc_osdev_attr_s> {
         TYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE)
         );
 
@@ -58,15 +58,15 @@ public class hwloc_osdev_attr_s extends Struct<hwloc_osdev_attr_s> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_osdev_attr_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code types} field. */
-    @NativeType("hwloc_obj_osdev_types_t")
-    public long types() { return ntypes(address()); }
+    public @NativeType("hwloc_obj_osdev_types_t") long types() { return ntypes(address()); }
 
     // -----------------------------------
 
@@ -97,8 +97,8 @@ public class hwloc_osdev_attr_s extends Struct<hwloc_osdev_attr_s> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #types}. */
-    public static long ntypes(long struct) { return memGetCLong(struct + hwloc_osdev_attr_s.TYPES); }
+    /** Unsafe version of {@link #types() types}. */
+    public static long ntypes(long struct) { return memGetCULong(struct + hwloc_osdev_attr_s.TYPES); }
 
     // -----------------------------------
 
@@ -144,8 +144,7 @@ public class hwloc_osdev_attr_s extends Struct<hwloc_osdev_attr_s> {
         }
 
         /** @return the value of the {@code types} field. */
-        @NativeType("hwloc_obj_osdev_types_t")
-        public long types() { return hwloc_osdev_attr_s.ntypes(address()); }
+        public @NativeType("hwloc_obj_osdev_types_t") long types() { return hwloc_osdev_attr_s.ntypes(address()); }
 
     }
 

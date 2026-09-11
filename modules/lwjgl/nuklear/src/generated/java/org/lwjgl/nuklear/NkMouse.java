@@ -11,10 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.nuklear.Nuklear.NK_BUTTON_MAX;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.nuklear.Nuklear.NK_BUTTON_MAX;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class NkMouse extends Struct<NkMouse> {
         NkMouseButton.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(NkMouseButton.SIZEOF, NkMouseButton.ALIGNOF, NK_BUTTON_MAX),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
@@ -97,42 +96,33 @@ public class NkMouse extends Struct<NkMouse> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkMouse(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkMouseButton}.Buffer view of the {@code buttons} field. */
-    @NativeType("struct nk_mouse_button[NK_BUTTON_MAX]")
-    public NkMouseButton.Buffer buttons() { return nbuttons(address()); }
+    public @NativeType("struct nk_mouse_button[NK_BUTTON_MAX]") NkMouseButton.Buffer buttons() { return nbuttons(address()); }
     /** @return a {@link NkMouseButton} view of the struct at the specified index of the {@code buttons} field. */
-    @NativeType("struct nk_mouse_button")
-    public NkMouseButton buttons(int index) { return nbuttons(address(), index); }
+    public @NativeType("struct nk_mouse_button") NkMouseButton buttons(int index) { return nbuttons(address(), index); }
     /** @return a {@link NkVec2} view of the {@code pos} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 pos() { return npos(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 pos() { return npos(address()); }
     /** @return a {@link NkVec2} view of the {@code down_pos} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 down_pos() { return ndown_pos(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 down_pos() { return ndown_pos(address()); }
     /** @return a {@link NkVec2} view of the {@code prev} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 prev() { return nprev(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 prev() { return nprev(address()); }
     /** @return a {@link NkVec2} view of the {@code delta} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 delta() { return ndelta(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 delta() { return ndelta(address()); }
     /** @return a {@link NkVec2} view of the {@code scroll_delta} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 scroll_delta() { return nscroll_delta(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 scroll_delta() { return nscroll_delta(address()); }
     /** @return the value of the {@code grab} field. */
-    @NativeType("bool")
-    public boolean grab() { return ngrab(address()); }
+    public @NativeType("bool") boolean grab() { return ngrab(address()); }
     /** @return the value of the {@code grabbed} field. */
-    @NativeType("bool")
-    public boolean grabbed() { return ngrabbed(address()); }
+    public @NativeType("bool") boolean grabbed() { return ngrabbed(address()); }
     /** @return the value of the {@code ungrab} field. */
-    @NativeType("bool")
-    public boolean ungrab() { return nungrab(address()); }
+    public @NativeType("bool") boolean ungrab() { return nungrab(address()); }
 
     // -----------------------------------
 
@@ -163,27 +153,25 @@ public class NkMouse extends Struct<NkMouse> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buttons}. */
+    /** Unsafe version of {@link #buttons() buttons}. */
     public static NkMouseButton.Buffer nbuttons(long struct) { return NkMouseButton.create(struct + NkMouse.BUTTONS, NK_BUTTON_MAX); }
     /** Unsafe version of {@link #buttons(int) buttons}. */
-    public static NkMouseButton nbuttons(long struct, int index) {
-        return NkMouseButton.create(struct + NkMouse.BUTTONS + check(index, NK_BUTTON_MAX) * NkMouseButton.SIZEOF);
-    }
-    /** Unsafe version of {@link #pos}. */
+    public static NkMouseButton nbuttons(long struct, int index) { return NkMouseButton.create(struct + NkMouse.BUTTONS + check(index, NK_BUTTON_MAX) * NkMouseButton.SIZEOF); }
+    /** Unsafe version of {@link #pos() pos}. */
     public static NkVec2 npos(long struct) { return NkVec2.create(struct + NkMouse.POS); }
-    /** Unsafe version of {@link #down_pos}. */
+    /** Unsafe version of {@link #down_pos() down_pos}. */
     public static NkVec2 ndown_pos(long struct) { return NkVec2.create(struct + NkMouse.DOWN_POS); }
-    /** Unsafe version of {@link #prev}. */
+    /** Unsafe version of {@link #prev() prev}. */
     public static NkVec2 nprev(long struct) { return NkVec2.create(struct + NkMouse.PREV); }
-    /** Unsafe version of {@link #delta}. */
+    /** Unsafe version of {@link #delta() delta}. */
     public static NkVec2 ndelta(long struct) { return NkVec2.create(struct + NkMouse.DELTA); }
-    /** Unsafe version of {@link #scroll_delta}. */
+    /** Unsafe version of {@link #scroll_delta() scroll_delta}. */
     public static NkVec2 nscroll_delta(long struct) { return NkVec2.create(struct + NkMouse.SCROLL_DELTA); }
-    /** Unsafe version of {@link #grab}. */
+    /** Unsafe version of {@link #grab() grab}. */
     public static boolean ngrab(long struct) { return memGetByte(struct + NkMouse.GRAB) != 0; }
-    /** Unsafe version of {@link #grabbed}. */
+    /** Unsafe version of {@link #grabbed() grabbed}. */
     public static boolean ngrabbed(long struct) { return memGetByte(struct + NkMouse.GRABBED) != 0; }
-    /** Unsafe version of {@link #ungrab}. */
+    /** Unsafe version of {@link #ungrab() ungrab}. */
     public static boolean nungrab(long struct) { return memGetByte(struct + NkMouse.UNGRAB) != 0; }
 
     // -----------------------------------
@@ -230,35 +218,25 @@ public class NkMouse extends Struct<NkMouse> {
         }
 
         /** @return a {@link NkMouseButton}.Buffer view of the {@code buttons} field. */
-        @NativeType("struct nk_mouse_button[NK_BUTTON_MAX]")
-        public NkMouseButton.Buffer buttons() { return NkMouse.nbuttons(address()); }
+        public @NativeType("struct nk_mouse_button[NK_BUTTON_MAX]") NkMouseButton.Buffer buttons() { return NkMouse.nbuttons(address()); }
         /** @return a {@link NkMouseButton} view of the struct at the specified index of the {@code buttons} field. */
-        @NativeType("struct nk_mouse_button")
-        public NkMouseButton buttons(int index) { return NkMouse.nbuttons(address(), index); }
+        public @NativeType("struct nk_mouse_button") NkMouseButton buttons(int index) { return NkMouse.nbuttons(address(), index); }
         /** @return a {@link NkVec2} view of the {@code pos} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 pos() { return NkMouse.npos(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 pos() { return NkMouse.npos(address()); }
         /** @return a {@link NkVec2} view of the {@code down_pos} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 down_pos() { return NkMouse.ndown_pos(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 down_pos() { return NkMouse.ndown_pos(address()); }
         /** @return a {@link NkVec2} view of the {@code prev} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 prev() { return NkMouse.nprev(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 prev() { return NkMouse.nprev(address()); }
         /** @return a {@link NkVec2} view of the {@code delta} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 delta() { return NkMouse.ndelta(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 delta() { return NkMouse.ndelta(address()); }
         /** @return a {@link NkVec2} view of the {@code scroll_delta} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 scroll_delta() { return NkMouse.nscroll_delta(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 scroll_delta() { return NkMouse.nscroll_delta(address()); }
         /** @return the value of the {@code grab} field. */
-        @NativeType("bool")
-        public boolean grab() { return NkMouse.ngrab(address()); }
+        public @NativeType("bool") boolean grab() { return NkMouse.ngrab(address()); }
         /** @return the value of the {@code grabbed} field. */
-        @NativeType("bool")
-        public boolean grabbed() { return NkMouse.ngrabbed(address()); }
+        public @NativeType("bool") boolean grabbed() { return NkMouse.ngrabbed(address()); }
         /** @return the value of the {@code ungrab} field. */
-        @NativeType("bool")
-        public boolean ungrab() { return NkMouse.nungrab(address()); }
+        public @NativeType("bool") boolean ungrab() { return NkMouse.nungrab(address()); }
 
     }
 

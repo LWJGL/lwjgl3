@@ -11,10 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.bgfx.BGFX.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.bgfx.BGFX.*;
 
 /**
  * <pre><code>
@@ -59,7 +58,7 @@ public class BGFXCaps extends Struct<BGFXCaps> {
         BGFXCapsGPU.createSafe(NULL);
         BGFXCapsLimits.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8),
             __member(2),
@@ -105,54 +104,41 @@ public class BGFXCaps extends Struct<BGFXCaps> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXCaps(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code rendererType} field. */
-    @NativeType("bgfx_renderer_type_t")
-    public int rendererType() { return nrendererType(address()); }
+    public @NativeType("bgfx_renderer_type_t") int rendererType() { return nrendererType(address()); }
     /** @return the value of the {@code supported} field. */
-    @NativeType("uint64_t")
-    public long supported() { return nsupported(address()); }
+    public @NativeType("uint64_t") long supported() { return nsupported(address()); }
     /** @return the value of the {@code vendorId} field. */
-    @NativeType("uint16_t")
-    public short vendorId() { return nvendorId(address()); }
+    public @NativeType("uint16_t") short vendorId() { return nvendorId(address()); }
     /** @return the value of the {@code deviceId} field. */
-    @NativeType("uint16_t")
-    public short deviceId() { return ndeviceId(address()); }
+    public @NativeType("uint16_t") short deviceId() { return ndeviceId(address()); }
     /** @return the value of the {@code homogeneousDepth} field. */
-    @NativeType("bool")
-    public boolean homogeneousDepth() { return nhomogeneousDepth(address()); }
+    public @NativeType("bool") boolean homogeneousDepth() { return nhomogeneousDepth(address()); }
     /** @return the value of the {@code originBottomLeft} field. */
-    @NativeType("bool")
-    public boolean originBottomLeft() { return noriginBottomLeft(address()); }
+    public @NativeType("bool") boolean originBottomLeft() { return noriginBottomLeft(address()); }
     /** @return the value of the {@code numGPUs} field. */
-    @NativeType("uint8_t")
-    public byte numGPUs() { return nnumGPUs(address()); }
+    public @NativeType("uint8_t") byte numGPUs() { return nnumGPUs(address()); }
     /** @return a {@link BGFXCapsGPU}.Buffer view of the {@code gpu} field. */
-    @NativeType("bgfx_caps_gpu_t[4]")
-    public BGFXCapsGPU.Buffer gpu() { return ngpu(address()); }
+    public @NativeType("bgfx_caps_gpu_t[4]") BGFXCapsGPU.Buffer gpu() { return ngpu(address()); }
     /** @return a {@link BGFXCapsGPU} view of the struct at the specified index of the {@code gpu} field. */
-    @NativeType("bgfx_caps_gpu_t")
-    public BGFXCapsGPU gpu(int index) { return ngpu(address(), index); }
+    public @NativeType("bgfx_caps_gpu_t") BGFXCapsGPU gpu(int index) { return ngpu(address(), index); }
     /** @return a {@link BGFXCapsLimits} view of the {@code limits} field. */
-    @NativeType("bgfx_caps_limits_t")
-    public BGFXCapsLimits limits() { return nlimits(address()); }
+    public @NativeType("bgfx_caps_limits_t") BGFXCapsLimits limits() { return nlimits(address()); }
     /** @return a {@link IntBuffer} view of the {@code formats} field. */
-    @NativeType("uint32_t[BGFX_TEXTURE_FORMAT_COUNT]")
-    public IntBuffer formats() { return nformats(address()); }
+    public @NativeType("uint32_t[BGFX_TEXTURE_FORMAT_COUNT]") IntBuffer formats() { return nformats(address()); }
     /** @return the value at the specified index of the {@code formats} field. */
-    @NativeType("uint32_t")
-    public int formats(int index) { return nformats(address(), index); }
+    public @NativeType("uint32_t") int formats(int index) { return nformats(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code codecs} field. */
-    @NativeType("uint32_t[BGFX_VIDEO_CODEC_COUNT]")
-    public IntBuffer codecs() { return ncodecs(address()); }
+    public @NativeType("uint32_t[BGFX_VIDEO_CODEC_COUNT]") IntBuffer codecs() { return ncodecs(address()); }
     /** @return the value at the specified index of the {@code codecs} field. */
-    @NativeType("uint32_t")
-    public int codecs(int index) { return ncodecs(address(), index); }
+    public @NativeType("uint32_t") int codecs(int index) { return ncodecs(address(), index); }
 
     // -----------------------------------
 
@@ -168,39 +154,33 @@ public class BGFXCaps extends Struct<BGFXCaps> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #rendererType}. */
+    /** Unsafe version of {@link #rendererType() rendererType}. */
     public static int nrendererType(long struct) { return memGetInt(struct + BGFXCaps.RENDERERTYPE); }
-    /** Unsafe version of {@link #supported}. */
+    /** Unsafe version of {@link #supported() supported}. */
     public static long nsupported(long struct) { return memGetLong(struct + BGFXCaps.SUPPORTED); }
-    /** Unsafe version of {@link #vendorId}. */
+    /** Unsafe version of {@link #vendorId() vendorId}. */
     public static short nvendorId(long struct) { return memGetShort(struct + BGFXCaps.VENDORID); }
-    /** Unsafe version of {@link #deviceId}. */
+    /** Unsafe version of {@link #deviceId() deviceId}. */
     public static short ndeviceId(long struct) { return memGetShort(struct + BGFXCaps.DEVICEID); }
-    /** Unsafe version of {@link #homogeneousDepth}. */
+    /** Unsafe version of {@link #homogeneousDepth() homogeneousDepth}. */
     public static boolean nhomogeneousDepth(long struct) { return memGetByte(struct + BGFXCaps.HOMOGENEOUSDEPTH) != 0; }
-    /** Unsafe version of {@link #originBottomLeft}. */
+    /** Unsafe version of {@link #originBottomLeft() originBottomLeft}. */
     public static boolean noriginBottomLeft(long struct) { return memGetByte(struct + BGFXCaps.ORIGINBOTTOMLEFT) != 0; }
-    /** Unsafe version of {@link #numGPUs}. */
+    /** Unsafe version of {@link #numGPUs() numGPUs}. */
     public static byte nnumGPUs(long struct) { return memGetByte(struct + BGFXCaps.NUMGPUS); }
-    /** Unsafe version of {@link #gpu}. */
+    /** Unsafe version of {@link #gpu() gpu}. */
     public static BGFXCapsGPU.Buffer ngpu(long struct) { return BGFXCapsGPU.create(struct + BGFXCaps.GPU, Byte.toUnsignedInt(nnumGPUs(struct))); }
     /** Unsafe version of {@link #gpu(int) gpu}. */
-    public static BGFXCapsGPU ngpu(long struct, int index) {
-        return BGFXCapsGPU.create(struct + BGFXCaps.GPU + check(index, Byte.toUnsignedInt(nnumGPUs(struct))) * BGFXCapsGPU.SIZEOF);
-    }
-    /** Unsafe version of {@link #limits}. */
+    public static BGFXCapsGPU ngpu(long struct, int index) { return BGFXCapsGPU.create(struct + BGFXCaps.GPU + check(index, Byte.toUnsignedInt(nnumGPUs(struct))) * BGFXCapsGPU.SIZEOF); }
+    /** Unsafe version of {@link #limits() limits}. */
     public static BGFXCapsLimits nlimits(long struct) { return BGFXCapsLimits.create(struct + BGFXCaps.LIMITS); }
-    /** Unsafe version of {@link #formats}. */
+    /** Unsafe version of {@link #formats() formats}. */
     public static IntBuffer nformats(long struct) { return memIntBuffer(struct + BGFXCaps.FORMATS, BGFX_TEXTURE_FORMAT_COUNT); }
     /** Unsafe version of {@link #formats(int) formats}. */
-    public static int nformats(long struct, int index) {
-        return memGetInt(struct + BGFXCaps.FORMATS + check(index, BGFX_TEXTURE_FORMAT_COUNT) * 4);
-    }
-    /** Unsafe version of {@link #codecs}. */
+    public static int nformats(long struct, int index) { return memGetInt(struct + BGFXCaps.FORMATS + check(index, BGFX_TEXTURE_FORMAT_COUNT) * 4); }
+    /** Unsafe version of {@link #codecs() codecs}. */
     public static IntBuffer ncodecs(long struct) { return memIntBuffer(struct + BGFXCaps.CODECS, BGFX_VIDEO_CODEC_COUNT); }
     /** Unsafe version of {@link #codecs(int) codecs}. */
-    public static int ncodecs(long struct, int index) {
-        return memGetInt(struct + BGFXCaps.CODECS + check(index, BGFX_VIDEO_CODEC_COUNT) * 4);
-    }
+    public static int ncodecs(long struct, int index) { return memGetInt(struct + BGFXCaps.CODECS + check(index, BGFX_VIDEO_CODEC_COUNT) * 4); }
 
 }

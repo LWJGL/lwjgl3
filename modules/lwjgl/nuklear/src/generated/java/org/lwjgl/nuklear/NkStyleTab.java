@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -70,7 +69,7 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
         NkStyleButton.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
@@ -126,39 +125,31 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleTab(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleItem} view of the {@code background} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem background() { return nbackground(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem background() { return nbackground(address()); }
     /** @return a {@link NkColor} view of the {@code border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor border_color() { return nborder_color(address()); }
+    public @NativeType("struct nk_color") NkColor border_color() { return nborder_color(address()); }
     /** @return a {@link NkColor} view of the {@code text} field. */
-    @NativeType("struct nk_color")
-    public NkColor text() { return ntext(address()); }
+    public @NativeType("struct nk_color") NkColor text() { return ntext(address()); }
     /** @return a {@link NkStyleButton} view of the {@code tab_maximize_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton tab_maximize_button() { return ntab_maximize_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton tab_maximize_button() { return ntab_maximize_button(address()); }
     /** @return a {@link NkStyleButton} view of the {@code tab_minimize_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton tab_minimize_button() { return ntab_minimize_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton tab_minimize_button() { return ntab_minimize_button(address()); }
     /** @return a {@link NkStyleButton} view of the {@code node_maximize_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton node_maximize_button() { return nnode_maximize_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton node_maximize_button() { return nnode_maximize_button(address()); }
     /** @return a {@link NkStyleButton} view of the {@code node_minimize_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton node_minimize_button() { return nnode_minimize_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton node_minimize_button() { return nnode_minimize_button(address()); }
     /** @return the value of the {@code sym_minimize} field. */
-    @NativeType("enum nk_symbol_type")
-    public int sym_minimize() { return nsym_minimize(address()); }
+    public @NativeType("enum nk_symbol_type") int sym_minimize() { return nsym_minimize(address()); }
     /** @return the value of the {@code sym_maximize} field. */
-    @NativeType("enum nk_symbol_type")
-    public int sym_maximize() { return nsym_maximize(address()); }
+    public @NativeType("enum nk_symbol_type") int sym_maximize() { return nsym_maximize(address()); }
     /** @return the value of the {@code border} field. */
     public float border() { return nborder(address()); }
     /** @return the value of the {@code rounding} field. */
@@ -166,11 +157,9 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
     /** @return the value of the {@code indent} field. */
     public float indent() { return nindent(address()); }
     /** @return a {@link NkVec2} view of the {@code padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 padding() { return npadding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 padding() { return npadding(address()); }
     /** @return a {@link NkVec2} view of the {@code spacing} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 spacing() { return nspacing(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 spacing() { return nspacing(address()); }
     /** @return the value of the {@code color_factor} field. */
     public float color_factor() { return ncolor_factor(address()); }
     /** @return the value of the {@code disabled_factor} field. */
@@ -262,7 +251,6 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
         spacing(spacing);
         color_factor(color_factor);
         disabled_factor(disabled_factor);
-
         return this;
     }
 
@@ -292,7 +280,7 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
 
     /** Returns a new {@code NkStyleTab} instance allocated with {@link BufferUtils}. */
     public static NkStyleTab create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleTab(memAddress(container), container);
     }
 
@@ -330,7 +318,7 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkStyleTab.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -389,37 +377,37 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #background}. */
+    /** Unsafe version of {@link #background() background}. */
     public static NkStyleItem nbackground(long struct) { return NkStyleItem.create(struct + NkStyleTab.BACKGROUND); }
-    /** Unsafe version of {@link #border_color}. */
+    /** Unsafe version of {@link #border_color() border_color}. */
     public static NkColor nborder_color(long struct) { return NkColor.create(struct + NkStyleTab.BORDER_COLOR); }
-    /** Unsafe version of {@link #text}. */
+    /** Unsafe version of {@link #text() text}. */
     public static NkColor ntext(long struct) { return NkColor.create(struct + NkStyleTab.TEXT); }
-    /** Unsafe version of {@link #tab_maximize_button}. */
+    /** Unsafe version of {@link #tab_maximize_button() tab_maximize_button}. */
     public static NkStyleButton ntab_maximize_button(long struct) { return NkStyleButton.create(struct + NkStyleTab.TAB_MAXIMIZE_BUTTON); }
-    /** Unsafe version of {@link #tab_minimize_button}. */
+    /** Unsafe version of {@link #tab_minimize_button() tab_minimize_button}. */
     public static NkStyleButton ntab_minimize_button(long struct) { return NkStyleButton.create(struct + NkStyleTab.TAB_MINIMIZE_BUTTON); }
-    /** Unsafe version of {@link #node_maximize_button}. */
+    /** Unsafe version of {@link #node_maximize_button() node_maximize_button}. */
     public static NkStyleButton nnode_maximize_button(long struct) { return NkStyleButton.create(struct + NkStyleTab.NODE_MAXIMIZE_BUTTON); }
-    /** Unsafe version of {@link #node_minimize_button}. */
+    /** Unsafe version of {@link #node_minimize_button() node_minimize_button}. */
     public static NkStyleButton nnode_minimize_button(long struct) { return NkStyleButton.create(struct + NkStyleTab.NODE_MINIMIZE_BUTTON); }
-    /** Unsafe version of {@link #sym_minimize}. */
+    /** Unsafe version of {@link #sym_minimize() sym_minimize}. */
     public static int nsym_minimize(long struct) { return memGetInt(struct + NkStyleTab.SYM_MINIMIZE); }
-    /** Unsafe version of {@link #sym_maximize}. */
+    /** Unsafe version of {@link #sym_maximize() sym_maximize}. */
     public static int nsym_maximize(long struct) { return memGetInt(struct + NkStyleTab.SYM_MAXIMIZE); }
-    /** Unsafe version of {@link #border}. */
+    /** Unsafe version of {@link #border() border}. */
     public static float nborder(long struct) { return memGetFloat(struct + NkStyleTab.BORDER); }
-    /** Unsafe version of {@link #rounding}. */
+    /** Unsafe version of {@link #rounding() rounding}. */
     public static float nrounding(long struct) { return memGetFloat(struct + NkStyleTab.ROUNDING); }
-    /** Unsafe version of {@link #indent}. */
+    /** Unsafe version of {@link #indent() indent}. */
     public static float nindent(long struct) { return memGetFloat(struct + NkStyleTab.INDENT); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static NkVec2 npadding(long struct) { return NkVec2.create(struct + NkStyleTab.PADDING); }
-    /** Unsafe version of {@link #spacing}. */
+    /** Unsafe version of {@link #spacing() spacing}. */
     public static NkVec2 nspacing(long struct) { return NkVec2.create(struct + NkStyleTab.SPACING); }
-    /** Unsafe version of {@link #color_factor}. */
+    /** Unsafe version of {@link #color_factor() color_factor}. */
     public static float ncolor_factor(long struct) { return memGetFloat(struct + NkStyleTab.COLOR_FACTOR); }
-    /** Unsafe version of {@link #disabled_factor}. */
+    /** Unsafe version of {@link #disabled_factor() disabled_factor}. */
     public static float ndisabled_factor(long struct) { return memGetFloat(struct + NkStyleTab.DISABLED_FACTOR); }
 
     /** Unsafe version of {@link #background(NkStyleItem) background}. */
@@ -499,32 +487,23 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
         }
 
         /** @return a {@link NkStyleItem} view of the {@code background} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem background() { return NkStyleTab.nbackground(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem background() { return NkStyleTab.nbackground(address()); }
         /** @return a {@link NkColor} view of the {@code border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor border_color() { return NkStyleTab.nborder_color(address()); }
+        public @NativeType("struct nk_color") NkColor border_color() { return NkStyleTab.nborder_color(address()); }
         /** @return a {@link NkColor} view of the {@code text} field. */
-        @NativeType("struct nk_color")
-        public NkColor text() { return NkStyleTab.ntext(address()); }
+        public @NativeType("struct nk_color") NkColor text() { return NkStyleTab.ntext(address()); }
         /** @return a {@link NkStyleButton} view of the {@code tab_maximize_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton tab_maximize_button() { return NkStyleTab.ntab_maximize_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton tab_maximize_button() { return NkStyleTab.ntab_maximize_button(address()); }
         /** @return a {@link NkStyleButton} view of the {@code tab_minimize_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton tab_minimize_button() { return NkStyleTab.ntab_minimize_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton tab_minimize_button() { return NkStyleTab.ntab_minimize_button(address()); }
         /** @return a {@link NkStyleButton} view of the {@code node_maximize_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton node_maximize_button() { return NkStyleTab.nnode_maximize_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton node_maximize_button() { return NkStyleTab.nnode_maximize_button(address()); }
         /** @return a {@link NkStyleButton} view of the {@code node_minimize_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton node_minimize_button() { return NkStyleTab.nnode_minimize_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton node_minimize_button() { return NkStyleTab.nnode_minimize_button(address()); }
         /** @return the value of the {@code sym_minimize} field. */
-        @NativeType("enum nk_symbol_type")
-        public int sym_minimize() { return NkStyleTab.nsym_minimize(address()); }
+        public @NativeType("enum nk_symbol_type") int sym_minimize() { return NkStyleTab.nsym_minimize(address()); }
         /** @return the value of the {@code sym_maximize} field. */
-        @NativeType("enum nk_symbol_type")
-        public int sym_maximize() { return NkStyleTab.nsym_maximize(address()); }
+        public @NativeType("enum nk_symbol_type") int sym_maximize() { return NkStyleTab.nsym_maximize(address()); }
         /** @return the value of the {@code border} field. */
         public float border() { return NkStyleTab.nborder(address()); }
         /** @return the value of the {@code rounding} field. */
@@ -532,11 +511,9 @@ public class NkStyleTab extends Struct<NkStyleTab> implements NativeResource {
         /** @return the value of the {@code indent} field. */
         public float indent() { return NkStyleTab.nindent(address()); }
         /** @return a {@link NkVec2} view of the {@code padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 padding() { return NkStyleTab.npadding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 padding() { return NkStyleTab.npadding(address()); }
         /** @return a {@link NkVec2} view of the {@code spacing} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 spacing() { return NkStyleTab.nspacing(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 spacing() { return NkStyleTab.nspacing(address()); }
         /** @return the value of the {@code color_factor} field. */
         public float color_factor() { return NkStyleTab.ncolor_factor(address()); }
         /** @return the value of the {@code disabled_factor} field. */

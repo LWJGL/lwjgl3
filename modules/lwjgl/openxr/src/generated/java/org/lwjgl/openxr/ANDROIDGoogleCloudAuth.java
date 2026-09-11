@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDGoogleCloudAuth {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetGoogleCloudAuthAsyncANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long authInfo, @FFMPointer long future);
+        int SetGoogleCloudAuthCompleteANDROID(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+    }
 
     public static final int XR_ANDROID_google_cloud_auth_SPEC_VERSION = 1;
 
@@ -43,16 +54,12 @@ public class ANDROIDGoogleCloudAuth {
 
     /** {@code XrResult xrSetGoogleCloudAuthAsyncANDROID(XrSession session, XrGoogleCloudAuthInfoBaseHeaderANDROID const * authInfo, XrFutureEXT * future)} */
     public static int nxrSetGoogleCloudAuthAsyncANDROID(XrSession session, long authInfo, long future) {
-        long __functionAddress = session.getCapabilities().xrSetGoogleCloudAuthAsyncANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), authInfo, future, __functionAddress);
+        var __functionAddress = session.capabilities().xrSetGoogleCloudAuthAsyncANDROID;
+        return $.SetGoogleCloudAuthAsyncANDROID(__functionAddress, session.address(), authInfo, future);
     }
 
     /** {@code XrResult xrSetGoogleCloudAuthAsyncANDROID(XrSession session, XrGoogleCloudAuthInfoBaseHeaderANDROID const * authInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrSetGoogleCloudAuthAsyncANDROID(XrSession session, @NativeType("XrGoogleCloudAuthInfoBaseHeaderANDROID const *") XrGoogleCloudAuthInfoBaseHeaderANDROID authInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrSetGoogleCloudAuthAsyncANDROID(XrSession session, @NativeType("XrGoogleCloudAuthInfoBaseHeaderANDROID const *") XrGoogleCloudAuthInfoBaseHeaderANDROID authInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -63,16 +70,12 @@ public class ANDROIDGoogleCloudAuth {
 
     /** {@code XrResult xrSetGoogleCloudAuthCompleteANDROID(XrSession session, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
     public static int nxrSetGoogleCloudAuthCompleteANDROID(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrSetGoogleCloudAuthCompleteANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrSetGoogleCloudAuthCompleteANDROID;
+        return $.SetGoogleCloudAuthCompleteANDROID(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrSetGoogleCloudAuthCompleteANDROID(XrSession session, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrSetGoogleCloudAuthCompleteANDROID(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrSetGoogleCloudAuthCompleteANDROID(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
         return nxrSetGoogleCloudAuthCompleteANDROID(session, future, completion.address());
     }
 

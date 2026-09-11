@@ -6,10 +6,10 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glBindVertexArrayOESPROC) (jint);
-typedef void (APIENTRY *glDeleteVertexArraysOESPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGenVertexArraysOESPROC) (jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsVertexArrayOESPROC) (jint);
+typedef void (*glBindVertexArrayOESPROC) (jint);
+typedef void (*glDeleteVertexArraysOESPROC) (jint, uintptr_t);
+typedef void (*glGenVertexArraysOESPROC) (jint, uintptr_t);
+typedef jboolean (*glIsVertexArrayOESPROC) (jint);
 
 EXTERN_C_ENTER
 
@@ -19,14 +19,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESVertexArrayObject_glBindVertex
     glBindVertexArrayOES(array);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESVertexArrayObject_nglDeleteVertexArraysOES__IJ(JNIEnv *__env, jclass clazz, jint n, jlong arraysAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESVertexArrayObject_nglDeleteVertexArraysOES(JNIEnv *__env, jclass clazz, jint n, jlong arraysAddress) {
     glDeleteVertexArraysOESPROC glDeleteVertexArraysOES = (glDeleteVertexArraysOESPROC)tlsGetFunction(836);
     uintptr_t arrays = (uintptr_t)arraysAddress;
     UNUSED_PARAM(clazz)
     glDeleteVertexArraysOES(n, arrays);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESVertexArrayObject_nglGenVertexArraysOES__IJ(JNIEnv *__env, jclass clazz, jint n, jlong arraysAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESVertexArrayObject_nglGenVertexArraysOES(JNIEnv *__env, jclass clazz, jint n, jlong arraysAddress) {
     glGenVertexArraysOESPROC glGenVertexArraysOES = (glGenVertexArraysOESPROC)tlsGetFunction(837);
     uintptr_t arrays = (uintptr_t)arraysAddress;
     UNUSED_PARAM(clazz)

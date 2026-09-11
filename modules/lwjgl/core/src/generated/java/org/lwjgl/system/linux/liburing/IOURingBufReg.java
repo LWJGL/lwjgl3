@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
         RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(2),
@@ -82,27 +81,23 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingBufReg(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ring_addr} field. */
-    @NativeType("__u64")
-    public long ring_addr() { return nring_addr(address()); }
+    public @NativeType("__u64") long ring_addr() { return nring_addr(address()); }
     /** @return the value of the {@code ring_entries} field. */
-    @NativeType("__u32")
-    public int ring_entries() { return nring_entries(address()); }
+    public @NativeType("__u32") int ring_entries() { return nring_entries(address()); }
     /** @return the value of the {@code bgid} field. */
-    @NativeType("__u16")
-    public short bgid() { return nbgid(address()); }
+    public @NativeType("__u16") short bgid() { return nbgid(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u16")
-    public short flags() { return nflags(address()); }
+    public @NativeType("__u16") short flags() { return nflags(address()); }
     /** @return the value of the {@code min_left} field. */
-    @NativeType("__u32")
-    public int min_left() { return nmin_left(address()); }
+    public @NativeType("__u32") int min_left() { return nmin_left(address()); }
 
     /** Sets the specified value to the {@code ring_addr} field. */
     public IOURingBufReg ring_addr(@NativeType("__u64") long value) { nring_addr(address(), value); return this; }
@@ -128,7 +123,6 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
         bgid(bgid);
         flags(flags);
         min_left(min_left);
-
         return this;
     }
 
@@ -158,7 +152,7 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
 
     /** Returns a new {@code IOURingBufReg} instance allocated with {@link BufferUtils}. */
     public static IOURingBufReg create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingBufReg(memAddress(container), container);
     }
 
@@ -196,7 +190,7 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static IOURingBufReg.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,20 +249,18 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ring_addr}. */
+    /** Unsafe version of {@link #ring_addr() ring_addr}. */
     public static long nring_addr(long struct) { return memGetLong(struct + IOURingBufReg.RING_ADDR); }
-    /** Unsafe version of {@link #ring_entries}. */
+    /** Unsafe version of {@link #ring_entries() ring_entries}. */
     public static int nring_entries(long struct) { return memGetInt(struct + IOURingBufReg.RING_ENTRIES); }
-    /** Unsafe version of {@link #bgid}. */
+    /** Unsafe version of {@link #bgid() bgid}. */
     public static short nbgid(long struct) { return memGetShort(struct + IOURingBufReg.BGID); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static short nflags(long struct) { return memGetShort(struct + IOURingBufReg.FLAGS); }
-    /** Unsafe version of {@link #min_left}. */
+    /** Unsafe version of {@link #min_left() min_left}. */
     public static int nmin_left(long struct) { return memGetInt(struct + IOURingBufReg.MIN_LEFT); }
     static IntBuffer nresv(long struct) { return memIntBuffer(struct + IOURingBufReg.RESV, 5); }
-    static int nresv(long struct, int index) {
-        return memGetInt(struct + IOURingBufReg.RESV + check(index, 5) * 4);
-    }
+    static int nresv(long struct, int index) { return memGetInt(struct + IOURingBufReg.RESV + check(index, 5) * 4); }
 
     /** Unsafe version of {@link #ring_addr(long) ring_addr}. */
     public static void nring_addr(long struct, long value) { memPutLong(struct + IOURingBufReg.RING_ADDR, value); }
@@ -281,12 +273,12 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
     /** Unsafe version of {@link #min_left(int) min_left}. */
     public static void nmin_left(long struct, int value) { memPutInt(struct + IOURingBufReg.MIN_LEFT, value); }
     static void nresv(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 5); }
+        if (CHECKS) {
+            checkGT(value, 5);
+        }
         memCopy(memAddress(value), struct + IOURingBufReg.RESV, value.remaining() * 4);
     }
-    static void nresv(long struct, int index, int value) {
-        memPutInt(struct + IOURingBufReg.RESV + check(index, 5) * 4, value);
-    }
+    static void nresv(long struct, int index, int value) { memPutInt(struct + IOURingBufReg.RESV + check(index, 5) * 4, value); }
 
     // -----------------------------------
 
@@ -332,20 +324,15 @@ public class IOURingBufReg extends Struct<IOURingBufReg> implements NativeResour
         }
 
         /** @return the value of the {@code ring_addr} field. */
-        @NativeType("__u64")
-        public long ring_addr() { return IOURingBufReg.nring_addr(address()); }
+        public @NativeType("__u64") long ring_addr() { return IOURingBufReg.nring_addr(address()); }
         /** @return the value of the {@code ring_entries} field. */
-        @NativeType("__u32")
-        public int ring_entries() { return IOURingBufReg.nring_entries(address()); }
+        public @NativeType("__u32") int ring_entries() { return IOURingBufReg.nring_entries(address()); }
         /** @return the value of the {@code bgid} field. */
-        @NativeType("__u16")
-        public short bgid() { return IOURingBufReg.nbgid(address()); }
+        public @NativeType("__u16") short bgid() { return IOURingBufReg.nbgid(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u16")
-        public short flags() { return IOURingBufReg.nflags(address()); }
+        public @NativeType("__u16") short flags() { return IOURingBufReg.nflags(address()); }
         /** @return the value of the {@code min_left} field. */
-        @NativeType("__u32")
-        public int min_left() { return IOURingBufReg.nmin_left(address()); }
+        public @NativeType("__u32") int min_left() { return IOURingBufReg.nmin_left(address()); }
 
         /** Sets the specified value to the {@code ring_addr} field. */
         public IOURingBufReg.Buffer ring_addr(@NativeType("__u64") long value) { IOURingBufReg.nring_addr(address(), value); return this; }

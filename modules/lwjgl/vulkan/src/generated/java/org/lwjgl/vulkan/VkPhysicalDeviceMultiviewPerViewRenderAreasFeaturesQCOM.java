@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM extends Str
         MULTIVIEWPERVIEWRENDERAREAS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM extends Str
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code multiviewPerViewRenderAreas} field. */
-    @NativeType("VkBool32")
-    public boolean multiviewPerViewRenderAreas() { return nmultiviewPerViewRenderAreas(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiviewPerViewRenderAreas() { return nmultiviewPerViewRenderAreas(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM extends Str
         sType(sType);
         pNext(pNext);
         multiviewPerViewRenderAreas(multiviewPerViewRenderAreas);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM extends Str
 
     /** Returns a new {@code VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM extends Str
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM extends Str
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.PNEXT); }
-    /** Unsafe version of {@link #multiviewPerViewRenderAreas}. */
+    /** Unsafe version of {@link #multiviewPerViewRenderAreas() multiviewPerViewRenderAreas}. */
     public static int nmultiviewPerViewRenderAreas(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.MULTIVIEWPERVIEWRENDERAREAS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM extends Str
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.npNext(address()); }
         /** @return the value of the {@code multiviewPerViewRenderAreas} field. */
-        @NativeType("VkBool32")
-        public boolean multiviewPerViewRenderAreas() { return VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.nmultiviewPerViewRenderAreas(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiviewPerViewRenderAreas() { return VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.nmultiviewPerViewRenderAreas(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM.nsType(address(), value); return this; }

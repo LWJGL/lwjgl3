@@ -7,105 +7,97 @@ package org.lwjgl.sdl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
-import org.lwjgl.system.libffi.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.libffi.LibFFI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.sdl.SDLStdinc.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLGamepad {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            AddGamepadMapping                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_AddGamepadMapping"),
-            AddGamepadMappingsFromIO              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_AddGamepadMappingsFromIO"),
-            AddGamepadMappingsFromFile            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_AddGamepadMappingsFromFile"),
-            ReloadGamepadMappings                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReloadGamepadMappings"),
-            GetGamepadMappings                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadMappings"),
-            GetGamepadMappingForGUID              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadMappingForGUID"),
-            GetGamepadMapping                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadMapping"),
-            SetGamepadMapping                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGamepadMapping"),
-            HasGamepad                            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HasGamepad"),
-            GetGamepads                           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepads"),
-            IsGamepad                             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_IsGamepad"),
-            GetGamepadNameForID                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadNameForID"),
-            GetGamepadPathForID                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadPathForID"),
-            GetGamepadPlayerIndexForID            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadPlayerIndexForID"),
-            GetGamepadGUIDForID                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadGUIDForID"),
-            GetGamepadVendorForID                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadVendorForID"),
-            GetGamepadProductForID                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadProductForID"),
-            GetGamepadProductVersionForID         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadProductVersionForID"),
-            GetGamepadTypeForID                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadTypeForID"),
-            GetRealGamepadTypeForID               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetRealGamepadTypeForID"),
-            GetGamepadMappingForID                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadMappingForID"),
-            OpenGamepad                           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_OpenGamepad"),
-            GetGamepadFromID                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadFromID"),
-            GetGamepadFromPlayerIndex             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadFromPlayerIndex"),
-            GetGamepadProperties                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadProperties"),
-            GetGamepadID                          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadID"),
-            GetGamepadName                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadName"),
-            GetGamepadPath                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadPath"),
-            GetGamepadType                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadType"),
-            GetRealGamepadType                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetRealGamepadType"),
-            GetGamepadPlayerIndex                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadPlayerIndex"),
-            SetGamepadPlayerIndex                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGamepadPlayerIndex"),
-            GetGamepadVendor                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadVendor"),
-            GetGamepadProduct                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadProduct"),
-            GetGamepadProductVersion              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadProductVersion"),
-            GetGamepadFirmwareVersion             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadFirmwareVersion"),
-            GetGamepadSerial                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadSerial"),
-            GetGamepadSteamHandle                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadSteamHandle"),
-            GetGamepadConnectionState             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadConnectionState"),
-            GetGamepadPowerInfo                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadPowerInfo"),
-            GamepadConnected                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GamepadConnected"),
-            GetGamepadJoystick                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadJoystick"),
-            SetGamepadEventsEnabled               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGamepadEventsEnabled"),
-            GamepadEventsEnabled                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GamepadEventsEnabled"),
-            GetGamepadBindings                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadBindings"),
-            UpdateGamepads                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_UpdateGamepads"),
-            GetGamepadTypeFromString              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadTypeFromString"),
-            GetGamepadStringForType               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadStringForType"),
-            GetGamepadAxisFromString              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadAxisFromString"),
-            GetGamepadStringForAxis               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadStringForAxis"),
-            GamepadHasAxis                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GamepadHasAxis"),
-            GetGamepadAxis                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadAxis"),
-            GetGamepadButtonFromString            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadButtonFromString"),
-            GetGamepadStringForButton             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadStringForButton"),
-            GamepadHasButton                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GamepadHasButton"),
-            GetGamepadButton                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadButton"),
-            GetGamepadButtonLabelForType          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadButtonLabelForType"),
-            GetGamepadButtonLabel                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadButtonLabel"),
-            GetNumGamepadTouchpads                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetNumGamepadTouchpads"),
-            GetNumGamepadTouchpadFingers          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetNumGamepadTouchpadFingers"),
-            GetGamepadTouchpadFinger              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadTouchpadFinger"),
-            GamepadHasSensor                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GamepadHasSensor"),
-            SetGamepadSensorEnabled               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGamepadSensorEnabled"),
-            GamepadSensorEnabled                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GamepadSensorEnabled"),
-            GetGamepadSensorDataRate              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadSensorDataRate"),
-            GetGamepadSensorData                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadSensorData"),
-            RumbleGamepad                         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RumbleGamepad"),
-            RumbleGamepadTriggers                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RumbleGamepadTriggers"),
-            SetGamepadLED                         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGamepadLED"),
-            SendGamepadEffect                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SendGamepadEffect"),
-            CloseGamepad                          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CloseGamepad"),
-            GetGamepadAppleSFSymbolsNameForButton = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadAppleSFSymbolsNameForButton"),
-            GetGamepadAppleSFSymbolsNameForAxis   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGamepadAppleSFSymbolsNameForAxis");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        int AddGamepadMapping(@FFMPointer long mapping);
+        int AddGamepadMappingsFromIO(@FFMPointer long src, boolean closeio);
+        int AddGamepadMappingsFromFile(@FFMPointer long file);
+        boolean ReloadGamepadMappings();
+        @FFMPointer long GetGamepadMappings(@FFMPointer long count);
+        @FFMPointer long GetGamepadMappingForGUID(@FFMByValue SDL_GUID.FFM guid);
+        @FFMPointer long GetGamepadMapping(@FFMPointer long gamepad);
+        boolean SetGamepadMapping(@FFMUnsigned int instance_id, @FFMPointer long mapping);
+        boolean HasGamepad();
+        @FFMPointer long GetGamepads(@FFMPointer long count);
+        boolean IsGamepad(@FFMUnsigned int instance_id);
+        @FFMPointer long GetGamepadNameForID(@FFMUnsigned int instance_id);
+        @FFMPointer long GetGamepadPathForID(@FFMUnsigned int instance_id);
+        int GetGamepadPlayerIndexForID(@FFMUnsigned int instance_id);
+        @FFMByValue SDL_GUID.FFM GetGamepadGUIDForID(SegmentAllocator __allocator, @FFMUnsigned int instance_id);
+        short GetGamepadVendorForID(@FFMUnsigned int instance_id);
+        short GetGamepadProductForID(@FFMUnsigned int instance_id);
+        short GetGamepadProductVersionForID(@FFMUnsigned int instance_id);
+        int GetGamepadTypeForID(@FFMUnsigned int instance_id);
+        int GetRealGamepadTypeForID(@FFMUnsigned int instance_id);
+        @FFMPointer long GetGamepadMappingForID(@FFMUnsigned int instance_id);
+        @FFMPointer long OpenGamepad(@FFMUnsigned int instance_id);
+        @FFMPointer long GetGamepadFromID(@FFMUnsigned int instance_id);
+        @FFMPointer long GetGamepadFromPlayerIndex(int player_index);
+        int GetGamepadProperties(@FFMPointer long gamepad);
+        int GetGamepadID(@FFMPointer long gamepad);
+        @FFMPointer long GetGamepadName(@FFMPointer long gamepad);
+        @FFMPointer long GetGamepadPath(@FFMPointer long gamepad);
+        int GetGamepadType(@FFMPointer long gamepad);
+        int GetRealGamepadType(@FFMPointer long gamepad);
+        int GetGamepadPlayerIndex(@FFMPointer long gamepad);
+        boolean SetGamepadPlayerIndex(@FFMPointer long gamepad, int player_index);
+        short GetGamepadVendor(@FFMPointer long gamepad);
+        short GetGamepadProduct(@FFMPointer long gamepad);
+        short GetGamepadProductVersion(@FFMPointer long gamepad);
+        short GetGamepadFirmwareVersion(@FFMPointer long gamepad);
+        @FFMPointer long GetGamepadSerial(@FFMPointer long gamepad);
+        long GetGamepadSteamHandle(@FFMPointer long gamepad);
+        int GetGamepadConnectionState(@FFMPointer long gamepad);
+        int GetGamepadPowerInfo(@FFMPointer long gamepad, @FFMNullable @FFMPointer long percent);
+        boolean GamepadConnected(@FFMPointer long gamepad);
+        @FFMPointer long GetGamepadJoystick(@FFMPointer long gamepad);
+        void SetGamepadEventsEnabled(boolean enabled);
+        boolean GamepadEventsEnabled();
+        @FFMPointer long GetGamepadBindings(@FFMPointer long gamepad, @FFMPointer long count);
+        void UpdateGamepads();
+        int GetGamepadTypeFromString(@FFMPointer long str);
+        @FFMPointer long GetGamepadStringForType(@FFMUnsigned int type);
+        int GetGamepadAxisFromString(@FFMPointer long str);
+        @FFMPointer long GetGamepadStringForAxis(int axis);
+        boolean GamepadHasAxis(@FFMPointer long gamepad, int axis);
+        short GetGamepadAxis(@FFMPointer long gamepad, int axis);
+        int GetGamepadButtonFromString(@FFMPointer long str);
+        @FFMPointer long GetGamepadStringForButton(int button);
+        boolean GamepadHasButton(@FFMPointer long gamepad, int button);
+        boolean GetGamepadButton(@FFMPointer long gamepad, int button);
+        int GetGamepadButtonLabelForType(@FFMUnsigned int type, int button);
+        int GetGamepadButtonLabel(@FFMPointer long gamepad, int button);
+        int GetNumGamepadTouchpads(@FFMPointer long gamepad);
+        int GetNumGamepadTouchpadFingers(@FFMPointer long gamepad, int touchpad);
+        boolean GetGamepadTouchpadFinger(@FFMPointer long gamepad, int touchpad, int finger, @FFMNullable @FFMPointer long down, @FFMNullable @FFMPointer long x, @FFMNullable @FFMPointer long y, @FFMNullable @FFMPointer long pressure);
+        boolean GamepadHasSensor(@FFMPointer long gamepad, int type);
+        boolean SetGamepadSensorEnabled(@FFMPointer long gamepad, int type, boolean enabled);
+        boolean GamepadSensorEnabled(@FFMPointer long gamepad, int type);
+        float GetGamepadSensorDataRate(@FFMPointer long gamepad, int type);
+        boolean GetGamepadSensorData(@FFMPointer long gamepad, int type, @FFMPointer long data, int num_values);
+        boolean RumbleGamepad(@FFMPointer long gamepad, @FFMUnsigned short low_frequency_rumble, @FFMUnsigned short high_frequency_rumble, @FFMUnsigned int duration_ms);
+        boolean RumbleGamepadTriggers(@FFMPointer long gamepad, @FFMUnsigned short left_rumble, @FFMUnsigned short right_rumble, @FFMUnsigned int duration_ms);
+        boolean SetGamepadLED(@FFMPointer long gamepad, @FFMUnsigned byte red, @FFMUnsigned byte green, @FFMUnsigned byte blue);
+        boolean SendGamepadEffect(@FFMPointer long gamepad, @FFMPointer long data, int size);
+        void CloseGamepad(@FFMPointer long gamepad);
+        @FFMPointer long GetGamepadAppleSFSymbolsNameForButton(@FFMPointer long gamepad, int button);
+        @FFMPointer long GetGamepadAppleSFSymbolsNameForAxis(@FFMPointer long gamepad, int axis);
     }
 
     public static final String
@@ -194,26 +186,21 @@ public class SDLGamepad {
     // --- [ SDL_AddGamepadMapping ] ---
 
     /** {@code int SDL_AddGamepadMapping(char const * mapping)} */
-    public static int nSDL_AddGamepadMapping(long mapping) {
-        long __functionAddress = Functions.AddGamepadMapping;
-        return invokePI(mapping, __functionAddress);
-    }
-
-    /** {@code int SDL_AddGamepadMapping(char const * mapping)} */
     public static int SDL_AddGamepadMapping(@NativeType("char const *") ByteBuffer mapping) {
         if (CHECKS) {
             checkNT1(mapping);
         }
-        return nSDL_AddGamepadMapping(memAddress(mapping));
+        return $.AddGamepadMapping(memAddress(mapping));
     }
 
     /** {@code int SDL_AddGamepadMapping(char const * mapping)} */
     public static int SDL_AddGamepadMapping(@NativeType("char const *") CharSequence mapping) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(mapping, true);
-            long mappingEncoded = stack.getPointerAddress();
-            return nSDL_AddGamepadMapping(mappingEncoded);
+            var mappingEncoded = stack.getPointerAddress();
+            return $.AddGamepadMapping(mappingEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -223,36 +210,27 @@ public class SDLGamepad {
 
     /** {@code int SDL_AddGamepadMappingsFromIO(SDL_IOStream * src, bool closeio)} */
     public static int SDL_AddGamepadMappingsFromIO(@NativeType("SDL_IOStream *") long src, @NativeType("bool") boolean closeio) {
-        long __functionAddress = Functions.AddGamepadMappingsFromIO;
-        if (CHECKS) {
-            check(src);
-        }
-        return invokePI(src, closeio, __functionAddress);
+        return $.AddGamepadMappingsFromIO(src, closeio);
     }
 
     // --- [ SDL_AddGamepadMappingsFromFile ] ---
-
-    /** {@code int SDL_AddGamepadMappingsFromFile(char const * file)} */
-    public static int nSDL_AddGamepadMappingsFromFile(long file) {
-        long __functionAddress = Functions.AddGamepadMappingsFromFile;
-        return invokePI(file, __functionAddress);
-    }
 
     /** {@code int SDL_AddGamepadMappingsFromFile(char const * file)} */
     public static int SDL_AddGamepadMappingsFromFile(@NativeType("char const *") ByteBuffer file) {
         if (CHECKS) {
             checkNT1(file);
         }
-        return nSDL_AddGamepadMappingsFromFile(memAddress(file));
+        return $.AddGamepadMappingsFromFile(memAddress(file));
     }
 
     /** {@code int SDL_AddGamepadMappingsFromFile(char const * file)} */
     public static int SDL_AddGamepadMappingsFromFile(@NativeType("char const *") CharSequence file) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(file, true);
-            long fileEncoded = stack.getPointerAddress();
-            return nSDL_AddGamepadMappingsFromFile(fileEncoded);
+            var fileEncoded = stack.getPointerAddress();
+            return $.AddGamepadMappingsFromFile(fileEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -261,27 +239,19 @@ public class SDLGamepad {
     // --- [ SDL_ReloadGamepadMappings ] ---
 
     /** {@code bool SDL_ReloadGamepadMappings(void)} */
-    @NativeType("bool")
-    public static boolean SDL_ReloadGamepadMappings() {
-        long __functionAddress = Functions.ReloadGamepadMappings;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_ReloadGamepadMappings() {
+        return $.ReloadGamepadMappings();
     }
 
     // --- [ SDL_GetGamepadMappings ] ---
 
     /** {@code char ** SDL_GetGamepadMappings(int * count)} */
-    public static long nSDL_GetGamepadMappings(long count) {
-        long __functionAddress = Functions.GetGamepadMappings;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code char ** SDL_GetGamepadMappings(int * count)} */
-    @NativeType("char **")
-    public static @Nullable PointerBuffer SDL_GetGamepadMappings() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("char **") PointerBuffer SDL_GetGamepadMappings() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetGamepadMappings(memAddress(count));
+            var __result = $.GetGamepadMappings(memAddress(count));
             return memPointerBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -290,90 +260,53 @@ public class SDLGamepad {
 
     // --- [ SDL_GetGamepadMappingForGUID ] ---
 
-    private static final class SDL_GetGamepadMappingForGUID {
-        static final FFICIF CIF = apiCreateCIF(
-            ffi_type_pointer,
-            apiCreateStruct(apiCreateArray(ffi_type_uint8, 16))
-        );
-    }
-
     /** {@code char * SDL_GetGamepadMappingForGUID(SDL_GUID guid)} */
     public static long nSDL_GetGamepadMappingForGUID(long guid) {
-        long __functionAddress = Functions.GetGamepadMappingForGUID;
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            long __result = stack.npointer(0);
-            long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * 1);
-            memPutAddress(arguments, guid);
-
-            nffi_call(SDL_GetGamepadMappingForGUID.CIF.address(), __functionAddress, __result, arguments);
-
-            return memGetAddress(__result);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        return $.GetGamepadMappingForGUID(SDL_GUID.$.ofAddress(guid));
     }
 
     /** {@code char * SDL_GetGamepadMappingForGUID(SDL_GUID guid)} */
-    @NativeType("char *")
-    public static @Nullable String SDL_GetGamepadMappingForGUID(SDL_GUID guid) {
-        long __result = NULL;
+    public static @Nullable @NativeType("char *") String SDL_GetGamepadMappingForGUID(SDL_GUID guid) {
+        var __result = NULL;
         try {
             __result = nSDL_GetGamepadMappingForGUID(guid.address());
             return memUTF8Safe(__result);
         } finally {
-            nSDL_free(__result);
+            SDLStdinc.$.free(__result);
         }
     }
 
     // --- [ SDL_GetGamepadMapping ] ---
 
     /** {@code char * SDL_GetGamepadMapping(SDL_Gamepad * gamepad)} */
-    public static long nSDL_GetGamepadMapping(long gamepad) {
-        long __functionAddress = Functions.GetGamepadMapping;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePP(gamepad, __functionAddress);
-    }
-
-    /** {@code char * SDL_GetGamepadMapping(SDL_Gamepad * gamepad)} */
-    @NativeType("char *")
-    public static @Nullable String SDL_GetGamepadMapping(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __result = NULL;
+    public static @Nullable @NativeType("char *") String SDL_GetGamepadMapping(@NativeType("SDL_Gamepad *") long gamepad) {
+        var __result = NULL;
         try {
-            __result = nSDL_GetGamepadMapping(gamepad);
+            __result = $.GetGamepadMapping(gamepad);
             return memUTF8Safe(__result);
         } finally {
-            nSDL_free(__result);
+            SDLStdinc.$.free(__result);
         }
     }
 
     // --- [ SDL_SetGamepadMapping ] ---
 
     /** {@code bool SDL_SetGamepadMapping(SDL_JoystickID instance_id, char const * mapping)} */
-    public static boolean nSDL_SetGamepadMapping(int instance_id, long mapping) {
-        long __functionAddress = Functions.SetGamepadMapping;
-        return invokePZ(instance_id, mapping, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetGamepadMapping(SDL_JoystickID instance_id, char const * mapping)} */
-    @NativeType("bool")
-    public static boolean SDL_SetGamepadMapping(@NativeType("SDL_JoystickID") int instance_id, @NativeType("char const *") ByteBuffer mapping) {
+    public static @NativeType("bool") boolean SDL_SetGamepadMapping(@NativeType("SDL_JoystickID") int instance_id, @NativeType("char const *") ByteBuffer mapping) {
         if (CHECKS) {
             checkNT1(mapping);
         }
-        return nSDL_SetGamepadMapping(instance_id, memAddress(mapping));
+        return $.SetGamepadMapping(instance_id, memAddress(mapping));
     }
 
     /** {@code bool SDL_SetGamepadMapping(SDL_JoystickID instance_id, char const * mapping)} */
-    @NativeType("bool")
-    public static boolean SDL_SetGamepadMapping(@NativeType("SDL_JoystickID") int instance_id, @NativeType("char const *") CharSequence mapping) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_SetGamepadMapping(@NativeType("SDL_JoystickID") int instance_id, @NativeType("char const *") CharSequence mapping) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(mapping, true);
-            long mappingEncoded = stack.getPointerAddress();
-            return nSDL_SetGamepadMapping(instance_id, mappingEncoded);
+            var mappingEncoded = stack.getPointerAddress();
+            return $.SetGamepadMapping(instance_id, mappingEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -382,27 +315,19 @@ public class SDLGamepad {
     // --- [ SDL_HasGamepad ] ---
 
     /** {@code bool SDL_HasGamepad(void)} */
-    @NativeType("bool")
-    public static boolean SDL_HasGamepad() {
-        long __functionAddress = Functions.HasGamepad;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_HasGamepad() {
+        return $.HasGamepad();
     }
 
     // --- [ SDL_GetGamepads ] ---
 
     /** {@code SDL_JoystickID * SDL_GetGamepads(int * count)} */
-    public static long nSDL_GetGamepads(long count) {
-        long __functionAddress = Functions.GetGamepads;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code SDL_JoystickID * SDL_GetGamepads(int * count)} */
-    @NativeType("SDL_JoystickID *")
-    public static @Nullable IntBuffer SDL_GetGamepads() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_JoystickID *") IntBuffer SDL_GetGamepads() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetGamepads(memAddress(count));
+            var __result = $.GetGamepads(memAddress(count));
             return memIntBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -412,39 +337,23 @@ public class SDLGamepad {
     // --- [ SDL_IsGamepad ] ---
 
     /** {@code bool SDL_IsGamepad(SDL_JoystickID instance_id)} */
-    @NativeType("bool")
-    public static boolean SDL_IsGamepad(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.IsGamepad;
-        return invokeZ(instance_id, __functionAddress);
+    public static @NativeType("bool") boolean SDL_IsGamepad(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.IsGamepad(instance_id);
     }
 
     // --- [ SDL_GetGamepadNameForID ] ---
 
     /** {@code char const * SDL_GetGamepadNameForID(SDL_JoystickID instance_id)} */
-    public static long nSDL_GetGamepadNameForID(int instance_id) {
-        long __functionAddress = Functions.GetGamepadNameForID;
-        return invokeP(instance_id, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadNameForID(SDL_JoystickID instance_id)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadNameForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __result = nSDL_GetGamepadNameForID(instance_id);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadNameForID(@NativeType("SDL_JoystickID") int instance_id) {
+        var __result = $.GetGamepadNameForID(instance_id);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGamepadPathForID ] ---
 
     /** {@code char const * SDL_GetGamepadPathForID(SDL_JoystickID instance_id)} */
-    public static long nSDL_GetGamepadPathForID(int instance_id) {
-        long __functionAddress = Functions.GetGamepadPathForID;
-        return invokeP(instance_id, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadPathForID(SDL_JoystickID instance_id)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadPathForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __result = nSDL_GetGamepadPathForID(instance_id);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadPathForID(@NativeType("SDL_JoystickID") int instance_id) {
+        var __result = $.GetGamepadPathForID(instance_id);
         return memUTF8Safe(__result);
     }
 
@@ -452,31 +361,14 @@ public class SDLGamepad {
 
     /** {@code int SDL_GetGamepadPlayerIndexForID(SDL_JoystickID instance_id)} */
     public static int SDL_GetGamepadPlayerIndexForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.GetGamepadPlayerIndexForID;
-        return invokeI(instance_id, __functionAddress);
+        return $.GetGamepadPlayerIndexForID(instance_id);
     }
 
     // --- [ SDL_GetGamepadGUIDForID ] ---
 
-    private static final class SDL_GetGamepadGUIDForID {
-        static final FFICIF CIF = apiCreateCIF(
-            apiCreateStruct(apiCreateArray(ffi_type_uint8, 16)),
-            ffi_type_uint32
-        );
-    }
-
     /** {@code SDL_GUID SDL_GetGamepadGUIDForID(SDL_JoystickID instance_id)} */
     public static void nSDL_GetGamepadGUIDForID(int instance_id, long __result) {
-        long __functionAddress = Functions.GetGamepadGUIDForID;
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * 1);
-            memPutAddress(arguments, stack.nint(instance_id));
-
-            nffi_call(SDL_GetGamepadGUIDForID.CIF.address(), __functionAddress, __result, arguments);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        $.GetGamepadGUIDForID((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), instance_id);
     }
 
     /** {@code SDL_GUID SDL_GetGamepadGUIDForID(SDL_JoystickID instance_id)} */
@@ -488,371 +380,227 @@ public class SDLGamepad {
     // --- [ SDL_GetGamepadVendorForID ] ---
 
     /** {@code Uint16 SDL_GetGamepadVendorForID(SDL_JoystickID instance_id)} */
-    @NativeType("Uint16")
-    public static short SDL_GetGamepadVendorForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.GetGamepadVendorForID;
-        return invokeC(instance_id, __functionAddress);
+    public static @NativeType("Uint16") short SDL_GetGamepadVendorForID(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.GetGamepadVendorForID(instance_id);
     }
 
     // --- [ SDL_GetGamepadProductForID ] ---
 
     /** {@code Uint16 SDL_GetGamepadProductForID(SDL_JoystickID instance_id)} */
-    @NativeType("Uint16")
-    public static short SDL_GetGamepadProductForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.GetGamepadProductForID;
-        return invokeC(instance_id, __functionAddress);
+    public static @NativeType("Uint16") short SDL_GetGamepadProductForID(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.GetGamepadProductForID(instance_id);
     }
 
     // --- [ SDL_GetGamepadProductVersionForID ] ---
 
     /** {@code Uint16 SDL_GetGamepadProductVersionForID(SDL_JoystickID instance_id)} */
-    @NativeType("Uint16")
-    public static short SDL_GetGamepadProductVersionForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.GetGamepadProductVersionForID;
-        return invokeC(instance_id, __functionAddress);
+    public static @NativeType("Uint16") short SDL_GetGamepadProductVersionForID(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.GetGamepadProductVersionForID(instance_id);
     }
 
     // --- [ SDL_GetGamepadTypeForID ] ---
 
     /** {@code SDL_GamepadType SDL_GetGamepadTypeForID(SDL_JoystickID instance_id)} */
-    @NativeType("SDL_GamepadType")
-    public static int SDL_GetGamepadTypeForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.GetGamepadTypeForID;
-        return invokeI(instance_id, __functionAddress);
+    public static @NativeType("SDL_GamepadType") int SDL_GetGamepadTypeForID(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.GetGamepadTypeForID(instance_id);
     }
 
     // --- [ SDL_GetRealGamepadTypeForID ] ---
 
     /** {@code SDL_GamepadType SDL_GetRealGamepadTypeForID(SDL_JoystickID instance_id)} */
-    @NativeType("SDL_GamepadType")
-    public static int SDL_GetRealGamepadTypeForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.GetRealGamepadTypeForID;
-        return invokeI(instance_id, __functionAddress);
+    public static @NativeType("SDL_GamepadType") int SDL_GetRealGamepadTypeForID(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.GetRealGamepadTypeForID(instance_id);
     }
 
     // --- [ SDL_GetGamepadMappingForID ] ---
 
     /** {@code char * SDL_GetGamepadMappingForID(SDL_JoystickID instance_id)} */
-    public static long nSDL_GetGamepadMappingForID(int instance_id) {
-        long __functionAddress = Functions.GetGamepadMappingForID;
-        return invokeP(instance_id, __functionAddress);
-    }
-
-    /** {@code char * SDL_GetGamepadMappingForID(SDL_JoystickID instance_id)} */
-    @NativeType("char *")
-    public static @Nullable String SDL_GetGamepadMappingForID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __result = NULL;
+    public static @Nullable @NativeType("char *") String SDL_GetGamepadMappingForID(@NativeType("SDL_JoystickID") int instance_id) {
+        var __result = NULL;
         try {
-            __result = nSDL_GetGamepadMappingForID(instance_id);
+            __result = $.GetGamepadMappingForID(instance_id);
             return memUTF8Safe(__result);
         } finally {
-            nSDL_free(__result);
+            SDLStdinc.$.free(__result);
         }
     }
 
     // --- [ SDL_OpenGamepad ] ---
 
     /** {@code SDL_Gamepad * SDL_OpenGamepad(SDL_JoystickID instance_id)} */
-    @NativeType("SDL_Gamepad *")
-    public static long SDL_OpenGamepad(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.OpenGamepad;
-        return invokeP(instance_id, __functionAddress);
+    public static @NativeType("SDL_Gamepad *") long SDL_OpenGamepad(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.OpenGamepad(instance_id);
     }
 
     // --- [ SDL_GetGamepadFromID ] ---
 
     /** {@code SDL_Gamepad * SDL_GetGamepadFromID(SDL_JoystickID instance_id)} */
-    @NativeType("SDL_Gamepad *")
-    public static long SDL_GetGamepadFromID(@NativeType("SDL_JoystickID") int instance_id) {
-        long __functionAddress = Functions.GetGamepadFromID;
-        return invokeP(instance_id, __functionAddress);
+    public static @NativeType("SDL_Gamepad *") long SDL_GetGamepadFromID(@NativeType("SDL_JoystickID") int instance_id) {
+        return $.GetGamepadFromID(instance_id);
     }
 
     // --- [ SDL_GetGamepadFromPlayerIndex ] ---
 
     /** {@code SDL_Gamepad * SDL_GetGamepadFromPlayerIndex(int player_index)} */
-    @NativeType("SDL_Gamepad *")
-    public static long SDL_GetGamepadFromPlayerIndex(int player_index) {
-        long __functionAddress = Functions.GetGamepadFromPlayerIndex;
-        return invokeP(player_index, __functionAddress);
+    public static @NativeType("SDL_Gamepad *") long SDL_GetGamepadFromPlayerIndex(int player_index) {
+        return $.GetGamepadFromPlayerIndex(player_index);
     }
 
     // --- [ SDL_GetGamepadProperties ] ---
 
     /** {@code SDL_PropertiesID SDL_GetGamepadProperties(SDL_Gamepad * gamepad)} */
-    @NativeType("SDL_PropertiesID")
-    public static int SDL_GetGamepadProperties(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadProperties;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, __functionAddress);
+    public static @NativeType("SDL_PropertiesID") int SDL_GetGamepadProperties(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadProperties(gamepad);
     }
 
     // --- [ SDL_GetGamepadID ] ---
 
     /** {@code SDL_JoystickID SDL_GetGamepadID(SDL_Gamepad * gamepad)} */
-    @NativeType("SDL_JoystickID")
-    public static int SDL_GetGamepadID(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadID;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, __functionAddress);
+    public static @NativeType("SDL_JoystickID") int SDL_GetGamepadID(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadID(gamepad);
     }
 
     // --- [ SDL_GetGamepadName ] ---
 
     /** {@code char const * SDL_GetGamepadName(SDL_Gamepad * gamepad)} */
-    public static long nSDL_GetGamepadName(long gamepad) {
-        long __functionAddress = Functions.GetGamepadName;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePP(gamepad, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadName(SDL_Gamepad * gamepad)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadName(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __result = nSDL_GetGamepadName(gamepad);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadName(@NativeType("SDL_Gamepad *") long gamepad) {
+        var __result = $.GetGamepadName(gamepad);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGamepadPath ] ---
 
     /** {@code char const * SDL_GetGamepadPath(SDL_Gamepad * gamepad)} */
-    public static long nSDL_GetGamepadPath(long gamepad) {
-        long __functionAddress = Functions.GetGamepadPath;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePP(gamepad, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadPath(SDL_Gamepad * gamepad)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadPath(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __result = nSDL_GetGamepadPath(gamepad);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadPath(@NativeType("SDL_Gamepad *") long gamepad) {
+        var __result = $.GetGamepadPath(gamepad);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGamepadType ] ---
 
     /** {@code SDL_GamepadType SDL_GetGamepadType(SDL_Gamepad * gamepad)} */
-    @NativeType("SDL_GamepadType")
-    public static int SDL_GetGamepadType(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadType;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, __functionAddress);
+    public static @NativeType("SDL_GamepadType") int SDL_GetGamepadType(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadType(gamepad);
     }
 
     // --- [ SDL_GetRealGamepadType ] ---
 
     /** {@code SDL_GamepadType SDL_GetRealGamepadType(SDL_Gamepad * gamepad)} */
-    @NativeType("SDL_GamepadType")
-    public static int SDL_GetRealGamepadType(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetRealGamepadType;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, __functionAddress);
+    public static @NativeType("SDL_GamepadType") int SDL_GetRealGamepadType(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetRealGamepadType(gamepad);
     }
 
     // --- [ SDL_GetGamepadPlayerIndex ] ---
 
     /** {@code int SDL_GetGamepadPlayerIndex(SDL_Gamepad * gamepad)} */
     public static int SDL_GetGamepadPlayerIndex(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadPlayerIndex;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, __functionAddress);
+        return $.GetGamepadPlayerIndex(gamepad);
     }
 
     // --- [ SDL_SetGamepadPlayerIndex ] ---
 
     /** {@code bool SDL_SetGamepadPlayerIndex(SDL_Gamepad * gamepad, int player_index)} */
-    @NativeType("bool")
-    public static boolean SDL_SetGamepadPlayerIndex(@NativeType("SDL_Gamepad *") long gamepad, int player_index) {
-        long __functionAddress = Functions.SetGamepadPlayerIndex;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, player_index, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetGamepadPlayerIndex(@NativeType("SDL_Gamepad *") long gamepad, int player_index) {
+        return $.SetGamepadPlayerIndex(gamepad, player_index);
     }
 
     // --- [ SDL_GetGamepadVendor ] ---
 
     /** {@code Uint16 SDL_GetGamepadVendor(SDL_Gamepad * gamepad)} */
-    @NativeType("Uint16")
-    public static short SDL_GetGamepadVendor(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadVendor;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePC(gamepad, __functionAddress);
+    public static @NativeType("Uint16") short SDL_GetGamepadVendor(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadVendor(gamepad);
     }
 
     // --- [ SDL_GetGamepadProduct ] ---
 
     /** {@code Uint16 SDL_GetGamepadProduct(SDL_Gamepad * gamepad)} */
-    @NativeType("Uint16")
-    public static short SDL_GetGamepadProduct(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadProduct;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePC(gamepad, __functionAddress);
+    public static @NativeType("Uint16") short SDL_GetGamepadProduct(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadProduct(gamepad);
     }
 
     // --- [ SDL_GetGamepadProductVersion ] ---
 
     /** {@code Uint16 SDL_GetGamepadProductVersion(SDL_Gamepad * gamepad)} */
-    @NativeType("Uint16")
-    public static short SDL_GetGamepadProductVersion(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadProductVersion;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePC(gamepad, __functionAddress);
+    public static @NativeType("Uint16") short SDL_GetGamepadProductVersion(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadProductVersion(gamepad);
     }
 
     // --- [ SDL_GetGamepadFirmwareVersion ] ---
 
     /** {@code Uint16 SDL_GetGamepadFirmwareVersion(SDL_Gamepad * gamepad)} */
-    @NativeType("Uint16")
-    public static short SDL_GetGamepadFirmwareVersion(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadFirmwareVersion;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePC(gamepad, __functionAddress);
+    public static @NativeType("Uint16") short SDL_GetGamepadFirmwareVersion(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadFirmwareVersion(gamepad);
     }
 
     // --- [ SDL_GetGamepadSerial ] ---
 
     /** {@code char const * SDL_GetGamepadSerial(SDL_Gamepad * gamepad)} */
-    public static long nSDL_GetGamepadSerial(long gamepad) {
-        long __functionAddress = Functions.GetGamepadSerial;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePP(gamepad, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadSerial(SDL_Gamepad * gamepad)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadSerial(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __result = nSDL_GetGamepadSerial(gamepad);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadSerial(@NativeType("SDL_Gamepad *") long gamepad) {
+        var __result = $.GetGamepadSerial(gamepad);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGamepadSteamHandle ] ---
 
     /** {@code Uint64 SDL_GetGamepadSteamHandle(SDL_Gamepad * gamepad)} */
-    @NativeType("Uint64")
-    public static long SDL_GetGamepadSteamHandle(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadSteamHandle;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePJ(gamepad, __functionAddress);
+    public static @NativeType("Uint64") long SDL_GetGamepadSteamHandle(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadSteamHandle(gamepad);
     }
 
     // --- [ SDL_GetGamepadConnectionState ] ---
 
     /** {@code SDL_JoystickConnectionState SDL_GetGamepadConnectionState(SDL_Gamepad * gamepad)} */
-    @NativeType("SDL_JoystickConnectionState")
-    public static int SDL_GetGamepadConnectionState(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadConnectionState;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, __functionAddress);
+    public static @NativeType("SDL_JoystickConnectionState") int SDL_GetGamepadConnectionState(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadConnectionState(gamepad);
     }
 
     // --- [ SDL_GetGamepadPowerInfo ] ---
 
     /** {@code SDL_PowerState SDL_GetGamepadPowerInfo(SDL_Gamepad * gamepad, int * percent)} */
-    public static int nSDL_GetGamepadPowerInfo(long gamepad, long percent) {
-        long __functionAddress = Functions.GetGamepadPowerInfo;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePPI(gamepad, percent, __functionAddress);
-    }
-
-    /** {@code SDL_PowerState SDL_GetGamepadPowerInfo(SDL_Gamepad * gamepad, int * percent)} */
-    @NativeType("SDL_PowerState")
-    public static int SDL_GetGamepadPowerInfo(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("int *") @Nullable IntBuffer percent) {
+    public static @NativeType("SDL_PowerState") int SDL_GetGamepadPowerInfo(@NativeType("SDL_Gamepad *") long gamepad, @Nullable @NativeType("int *") IntBuffer percent) {
         if (CHECKS) {
             checkSafe(percent, 1);
         }
-        return nSDL_GetGamepadPowerInfo(gamepad, memAddressSafe(percent));
+        return $.GetGamepadPowerInfo(gamepad, memAddressSafe(percent));
     }
 
     // --- [ SDL_GamepadConnected ] ---
 
     /** {@code bool SDL_GamepadConnected(SDL_Gamepad * gamepad)} */
-    @NativeType("bool")
-    public static boolean SDL_GamepadConnected(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GamepadConnected;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GamepadConnected(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GamepadConnected(gamepad);
     }
 
     // --- [ SDL_GetGamepadJoystick ] ---
 
     /** {@code SDL_Joystick * SDL_GetGamepadJoystick(SDL_Gamepad * gamepad)} */
-    @NativeType("SDL_Joystick *")
-    public static long SDL_GetGamepadJoystick(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetGamepadJoystick;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePP(gamepad, __functionAddress);
+    public static @NativeType("SDL_Joystick *") long SDL_GetGamepadJoystick(@NativeType("SDL_Gamepad *") long gamepad) {
+        return $.GetGamepadJoystick(gamepad);
     }
 
     // --- [ SDL_SetGamepadEventsEnabled ] ---
 
     /** {@code void SDL_SetGamepadEventsEnabled(bool enabled)} */
     public static void SDL_SetGamepadEventsEnabled(@NativeType("bool") boolean enabled) {
-        long __functionAddress = Functions.SetGamepadEventsEnabled;
-        invokeV(enabled, __functionAddress);
+        $.SetGamepadEventsEnabled(enabled);
     }
 
     // --- [ SDL_GamepadEventsEnabled ] ---
 
     /** {@code bool SDL_GamepadEventsEnabled(void)} */
-    @NativeType("bool")
-    public static boolean SDL_GamepadEventsEnabled() {
-        long __functionAddress = Functions.GamepadEventsEnabled;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_GamepadEventsEnabled() {
+        return $.GamepadEventsEnabled();
     }
 
     // --- [ SDL_GetGamepadBindings ] ---
 
     /** {@code SDL_GamepadBinding ** SDL_GetGamepadBindings(SDL_Gamepad * gamepad, int * count)} */
-    public static long nSDL_GetGamepadBindings(long gamepad, long count) {
-        long __functionAddress = Functions.GetGamepadBindings;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePPP(gamepad, count, __functionAddress);
-    }
-
-    /** {@code SDL_GamepadBinding ** SDL_GetGamepadBindings(SDL_Gamepad * gamepad, int * count)} */
-    @NativeType("SDL_GamepadBinding **")
-    public static @Nullable PointerBuffer SDL_GetGamepadBindings(@NativeType("SDL_Gamepad *") long gamepad) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_GamepadBinding **") PointerBuffer SDL_GetGamepadBindings(@NativeType("SDL_Gamepad *") long gamepad) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetGamepadBindings(gamepad, memAddress(count));
+            var __result = $.GetGamepadBindings(gamepad, memAddress(count));
             return memPointerBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -863,35 +611,27 @@ public class SDLGamepad {
 
     /** {@code void SDL_UpdateGamepads(void)} */
     public static void SDL_UpdateGamepads() {
-        long __functionAddress = Functions.UpdateGamepads;
-        invokeV(__functionAddress);
+        $.UpdateGamepads();
     }
 
     // --- [ SDL_GetGamepadTypeFromString ] ---
 
     /** {@code SDL_GamepadType SDL_GetGamepadTypeFromString(char const * str)} */
-    public static int nSDL_GetGamepadTypeFromString(long str) {
-        long __functionAddress = Functions.GetGamepadTypeFromString;
-        return invokePI(str, __functionAddress);
-    }
-
-    /** {@code SDL_GamepadType SDL_GetGamepadTypeFromString(char const * str)} */
-    @NativeType("SDL_GamepadType")
-    public static int SDL_GetGamepadTypeFromString(@NativeType("char const *") ByteBuffer str) {
+    public static @NativeType("SDL_GamepadType") int SDL_GetGamepadTypeFromString(@NativeType("char const *") ByteBuffer str) {
         if (CHECKS) {
             checkNT1(str);
         }
-        return nSDL_GetGamepadTypeFromString(memAddress(str));
+        return $.GetGamepadTypeFromString(memAddress(str));
     }
 
     /** {@code SDL_GamepadType SDL_GetGamepadTypeFromString(char const * str)} */
-    @NativeType("SDL_GamepadType")
-    public static int SDL_GetGamepadTypeFromString(@NativeType("char const *") CharSequence str) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_GamepadType") int SDL_GetGamepadTypeFromString(@NativeType("char const *") CharSequence str) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(str, true);
-            long strEncoded = stack.getPointerAddress();
-            return nSDL_GetGamepadTypeFromString(strEncoded);
+            var strEncoded = stack.getPointerAddress();
+            return $.GetGamepadTypeFromString(strEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -900,43 +640,29 @@ public class SDLGamepad {
     // --- [ SDL_GetGamepadStringForType ] ---
 
     /** {@code char const * SDL_GetGamepadStringForType(SDL_GamepadType type)} */
-    public static long nSDL_GetGamepadStringForType(int type) {
-        long __functionAddress = Functions.GetGamepadStringForType;
-        return invokeP(type, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadStringForType(SDL_GamepadType type)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadStringForType(@NativeType("SDL_GamepadType") int type) {
-        long __result = nSDL_GetGamepadStringForType(type);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadStringForType(@NativeType("SDL_GamepadType") int type) {
+        var __result = $.GetGamepadStringForType(type);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGamepadAxisFromString ] ---
 
     /** {@code SDL_GamepadAxis SDL_GetGamepadAxisFromString(char const * str)} */
-    public static int nSDL_GetGamepadAxisFromString(long str) {
-        long __functionAddress = Functions.GetGamepadAxisFromString;
-        return invokePI(str, __functionAddress);
-    }
-
-    /** {@code SDL_GamepadAxis SDL_GetGamepadAxisFromString(char const * str)} */
-    @NativeType("SDL_GamepadAxis")
-    public static int SDL_GetGamepadAxisFromString(@NativeType("char const *") ByteBuffer str) {
+    public static @NativeType("SDL_GamepadAxis") int SDL_GetGamepadAxisFromString(@NativeType("char const *") ByteBuffer str) {
         if (CHECKS) {
             checkNT1(str);
         }
-        return nSDL_GetGamepadAxisFromString(memAddress(str));
+        return $.GetGamepadAxisFromString(memAddress(str));
     }
 
     /** {@code SDL_GamepadAxis SDL_GetGamepadAxisFromString(char const * str)} */
-    @NativeType("SDL_GamepadAxis")
-    public static int SDL_GetGamepadAxisFromString(@NativeType("char const *") CharSequence str) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_GamepadAxis") int SDL_GetGamepadAxisFromString(@NativeType("char const *") CharSequence str) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(str, true);
-            long strEncoded = stack.getPointerAddress();
-            return nSDL_GetGamepadAxisFromString(strEncoded);
+            var strEncoded = stack.getPointerAddress();
+            return $.GetGamepadAxisFromString(strEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -945,67 +671,43 @@ public class SDLGamepad {
     // --- [ SDL_GetGamepadStringForAxis ] ---
 
     /** {@code char const * SDL_GetGamepadStringForAxis(SDL_GamepadAxis axis)} */
-    public static long nSDL_GetGamepadStringForAxis(int axis) {
-        long __functionAddress = Functions.GetGamepadStringForAxis;
-        return invokeP(axis, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadStringForAxis(SDL_GamepadAxis axis)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadStringForAxis(@NativeType("SDL_GamepadAxis") int axis) {
-        long __result = nSDL_GetGamepadStringForAxis(axis);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadStringForAxis(@NativeType("SDL_GamepadAxis") int axis) {
+        var __result = $.GetGamepadStringForAxis(axis);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GamepadHasAxis ] ---
 
     /** {@code bool SDL_GamepadHasAxis(SDL_Gamepad * gamepad, SDL_GamepadAxis axis)} */
-    @NativeType("bool")
-    public static boolean SDL_GamepadHasAxis(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadAxis") int axis) {
-        long __functionAddress = Functions.GamepadHasAxis;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, axis, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GamepadHasAxis(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadAxis") int axis) {
+        return $.GamepadHasAxis(gamepad, axis);
     }
 
     // --- [ SDL_GetGamepadAxis ] ---
 
     /** {@code Sint16 SDL_GetGamepadAxis(SDL_Gamepad * gamepad, SDL_GamepadAxis axis)} */
-    @NativeType("Sint16")
-    public static short SDL_GetGamepadAxis(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadAxis") int axis) {
-        long __functionAddress = Functions.GetGamepadAxis;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePS(gamepad, axis, __functionAddress);
+    public static @NativeType("Sint16") short SDL_GetGamepadAxis(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadAxis") int axis) {
+        return $.GetGamepadAxis(gamepad, axis);
     }
 
     // --- [ SDL_GetGamepadButtonFromString ] ---
 
     /** {@code SDL_GamepadButton SDL_GetGamepadButtonFromString(char const * str)} */
-    public static int nSDL_GetGamepadButtonFromString(long str) {
-        long __functionAddress = Functions.GetGamepadButtonFromString;
-        return invokePI(str, __functionAddress);
-    }
-
-    /** {@code SDL_GamepadButton SDL_GetGamepadButtonFromString(char const * str)} */
-    @NativeType("SDL_GamepadButton")
-    public static int SDL_GetGamepadButtonFromString(@NativeType("char const *") ByteBuffer str) {
+    public static @NativeType("SDL_GamepadButton") int SDL_GetGamepadButtonFromString(@NativeType("char const *") ByteBuffer str) {
         if (CHECKS) {
             checkNT1(str);
         }
-        return nSDL_GetGamepadButtonFromString(memAddress(str));
+        return $.GetGamepadButtonFromString(memAddress(str));
     }
 
     /** {@code SDL_GamepadButton SDL_GetGamepadButtonFromString(char const * str)} */
-    @NativeType("SDL_GamepadButton")
-    public static int SDL_GetGamepadButtonFromString(@NativeType("char const *") CharSequence str) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_GamepadButton") int SDL_GetGamepadButtonFromString(@NativeType("char const *") CharSequence str) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(str, true);
-            long strEncoded = stack.getPointerAddress();
-            return nSDL_GetGamepadButtonFromString(strEncoded);
+            var strEncoded = stack.getPointerAddress();
+            return $.GetGamepadButtonFromString(strEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1014,269 +716,149 @@ public class SDLGamepad {
     // --- [ SDL_GetGamepadStringForButton ] ---
 
     /** {@code char const * SDL_GetGamepadStringForButton(SDL_GamepadButton button)} */
-    public static long nSDL_GetGamepadStringForButton(int button) {
-        long __functionAddress = Functions.GetGamepadStringForButton;
-        return invokeP(button, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadStringForButton(SDL_GamepadButton button)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadStringForButton(@NativeType("SDL_GamepadButton") int button) {
-        long __result = nSDL_GetGamepadStringForButton(button);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadStringForButton(@NativeType("SDL_GamepadButton") int button) {
+        var __result = $.GetGamepadStringForButton(button);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GamepadHasButton ] ---
 
     /** {@code bool SDL_GamepadHasButton(SDL_Gamepad * gamepad, SDL_GamepadButton button)} */
-    @NativeType("bool")
-    public static boolean SDL_GamepadHasButton(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
-        long __functionAddress = Functions.GamepadHasButton;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, button, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GamepadHasButton(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
+        return $.GamepadHasButton(gamepad, button);
     }
 
     // --- [ SDL_GetGamepadButton ] ---
 
     /** {@code bool SDL_GetGamepadButton(SDL_Gamepad * gamepad, SDL_GamepadButton button)} */
-    @NativeType("bool")
-    public static boolean SDL_GetGamepadButton(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
-        long __functionAddress = Functions.GetGamepadButton;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, button, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GetGamepadButton(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
+        return $.GetGamepadButton(gamepad, button);
     }
 
     // --- [ SDL_GetGamepadButtonLabelForType ] ---
 
     /** {@code SDL_GamepadButtonLabel SDL_GetGamepadButtonLabelForType(SDL_GamepadType type, SDL_GamepadButton button)} */
-    @NativeType("SDL_GamepadButtonLabel")
-    public static int SDL_GetGamepadButtonLabelForType(@NativeType("SDL_GamepadType") int type, @NativeType("SDL_GamepadButton") int button) {
-        long __functionAddress = Functions.GetGamepadButtonLabelForType;
-        return invokeI(type, button, __functionAddress);
+    public static @NativeType("SDL_GamepadButtonLabel") int SDL_GetGamepadButtonLabelForType(@NativeType("SDL_GamepadType") int type, @NativeType("SDL_GamepadButton") int button) {
+        return $.GetGamepadButtonLabelForType(type, button);
     }
 
     // --- [ SDL_GetGamepadButtonLabel ] ---
 
     /** {@code SDL_GamepadButtonLabel SDL_GetGamepadButtonLabel(SDL_Gamepad * gamepad, SDL_GamepadButton button)} */
-    @NativeType("SDL_GamepadButtonLabel")
-    public static int SDL_GetGamepadButtonLabel(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
-        long __functionAddress = Functions.GetGamepadButtonLabel;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, button, __functionAddress);
+    public static @NativeType("SDL_GamepadButtonLabel") int SDL_GetGamepadButtonLabel(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
+        return $.GetGamepadButtonLabel(gamepad, button);
     }
 
     // --- [ SDL_GetNumGamepadTouchpads ] ---
 
     /** {@code int SDL_GetNumGamepadTouchpads(SDL_Gamepad * gamepad)} */
     public static int SDL_GetNumGamepadTouchpads(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.GetNumGamepadTouchpads;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, __functionAddress);
+        return $.GetNumGamepadTouchpads(gamepad);
     }
 
     // --- [ SDL_GetNumGamepadTouchpadFingers ] ---
 
     /** {@code int SDL_GetNumGamepadTouchpadFingers(SDL_Gamepad * gamepad, int touchpad)} */
     public static int SDL_GetNumGamepadTouchpadFingers(@NativeType("SDL_Gamepad *") long gamepad, int touchpad) {
-        long __functionAddress = Functions.GetNumGamepadTouchpadFingers;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePI(gamepad, touchpad, __functionAddress);
+        return $.GetNumGamepadTouchpadFingers(gamepad, touchpad);
     }
 
     // --- [ SDL_GetGamepadTouchpadFinger ] ---
 
     /** {@code bool SDL_GetGamepadTouchpadFinger(SDL_Gamepad * gamepad, int touchpad, int finger, bool * down, float * x, float * y, float * pressure)} */
-    public static boolean nSDL_GetGamepadTouchpadFinger(long gamepad, int touchpad, int finger, long down, long x, long y, long pressure) {
-        long __functionAddress = Functions.GetGamepadTouchpadFinger;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePPPPPZ(gamepad, touchpad, finger, down, x, y, pressure, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetGamepadTouchpadFinger(SDL_Gamepad * gamepad, int touchpad, int finger, bool * down, float * x, float * y, float * pressure)} */
-    @NativeType("bool")
-    public static boolean SDL_GetGamepadTouchpadFinger(@NativeType("SDL_Gamepad *") long gamepad, int touchpad, int finger, @NativeType("bool *") @Nullable ByteBuffer down, @NativeType("float *") @Nullable FloatBuffer x, @NativeType("float *") @Nullable FloatBuffer y, @NativeType("float *") @Nullable FloatBuffer pressure) {
+    public static @NativeType("bool") boolean SDL_GetGamepadTouchpadFinger(@NativeType("SDL_Gamepad *") long gamepad, int touchpad, int finger, @Nullable @NativeType("bool *") ByteBuffer down, @Nullable @NativeType("float *") FloatBuffer x, @Nullable @NativeType("float *") FloatBuffer y, @Nullable @NativeType("float *") FloatBuffer pressure) {
         if (CHECKS) {
             checkSafe(down, 1);
             checkSafe(x, 1);
             checkSafe(y, 1);
             checkSafe(pressure, 1);
         }
-        return nSDL_GetGamepadTouchpadFinger(gamepad, touchpad, finger, memAddressSafe(down), memAddressSafe(x), memAddressSafe(y), memAddressSafe(pressure));
+        return $.GetGamepadTouchpadFinger(gamepad, touchpad, finger, memAddressSafe(down), memAddressSafe(x), memAddressSafe(y), memAddressSafe(pressure));
     }
 
     // --- [ SDL_GamepadHasSensor ] ---
 
     /** {@code bool SDL_GamepadHasSensor(SDL_Gamepad * gamepad, SDL_SensorType type)} */
-    @NativeType("bool")
-    public static boolean SDL_GamepadHasSensor(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type) {
-        long __functionAddress = Functions.GamepadHasSensor;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, type, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GamepadHasSensor(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type) {
+        return $.GamepadHasSensor(gamepad, type);
     }
 
     // --- [ SDL_SetGamepadSensorEnabled ] ---
 
     /** {@code bool SDL_SetGamepadSensorEnabled(SDL_Gamepad * gamepad, SDL_SensorType type, bool enabled)} */
-    @NativeType("bool")
-    public static boolean SDL_SetGamepadSensorEnabled(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type, @NativeType("bool") boolean enabled) {
-        long __functionAddress = Functions.SetGamepadSensorEnabled;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, type, enabled, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetGamepadSensorEnabled(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type, @NativeType("bool") boolean enabled) {
+        return $.SetGamepadSensorEnabled(gamepad, type, enabled);
     }
 
     // --- [ SDL_GamepadSensorEnabled ] ---
 
     /** {@code bool SDL_GamepadSensorEnabled(SDL_Gamepad * gamepad, SDL_SensorType type)} */
-    @NativeType("bool")
-    public static boolean SDL_GamepadSensorEnabled(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type) {
-        long __functionAddress = Functions.GamepadSensorEnabled;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePZ(gamepad, type, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GamepadSensorEnabled(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type) {
+        return $.GamepadSensorEnabled(gamepad, type);
     }
 
     // --- [ SDL_GetGamepadSensorDataRate ] ---
 
     /** {@code float SDL_GetGamepadSensorDataRate(SDL_Gamepad * gamepad, SDL_SensorType type)} */
     public static float SDL_GetGamepadSensorDataRate(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type) {
-        long __functionAddress = Functions.GetGamepadSensorDataRate;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePF(gamepad, type, __functionAddress);
+        return $.GetGamepadSensorDataRate(gamepad, type);
     }
 
     // --- [ SDL_GetGamepadSensorData ] ---
 
     /** {@code bool SDL_GetGamepadSensorData(SDL_Gamepad * gamepad, SDL_SensorType type, float * data, int num_values)} */
-    public static boolean nSDL_GetGamepadSensorData(long gamepad, int type, long data, int num_values) {
-        long __functionAddress = Functions.GetGamepadSensorData;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePPZ(gamepad, type, data, num_values, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetGamepadSensorData(SDL_Gamepad * gamepad, SDL_SensorType type, float * data, int num_values)} */
-    @NativeType("bool")
-    public static boolean SDL_GetGamepadSensorData(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type, @NativeType("float *") FloatBuffer data) {
-        return nSDL_GetGamepadSensorData(gamepad, type, memAddress(data), data.remaining());
+    public static @NativeType("bool") boolean SDL_GetGamepadSensorData(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_SensorType") int type, @NativeType("float *") FloatBuffer data) {
+        return $.GetGamepadSensorData(gamepad, type, memAddress(data), data.remaining());
     }
 
     // --- [ SDL_RumbleGamepad ] ---
 
     /** {@code bool SDL_RumbleGamepad(SDL_Gamepad * gamepad, Uint16 low_frequency_rumble, Uint16 high_frequency_rumble, Uint32 duration_ms)} */
-    @NativeType("bool")
-    public static boolean SDL_RumbleGamepad(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("Uint16") short low_frequency_rumble, @NativeType("Uint16") short high_frequency_rumble, @NativeType("Uint32") int duration_ms) {
-        long __functionAddress = Functions.RumbleGamepad;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePCCZ(gamepad, low_frequency_rumble, high_frequency_rumble, duration_ms, __functionAddress);
+    public static @NativeType("bool") boolean SDL_RumbleGamepad(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("Uint16") short low_frequency_rumble, @NativeType("Uint16") short high_frequency_rumble, @NativeType("Uint32") int duration_ms) {
+        return $.RumbleGamepad(gamepad, low_frequency_rumble, high_frequency_rumble, duration_ms);
     }
 
     // --- [ SDL_RumbleGamepadTriggers ] ---
 
     /** {@code bool SDL_RumbleGamepadTriggers(SDL_Gamepad * gamepad, Uint16 left_rumble, Uint16 right_rumble, Uint32 duration_ms)} */
-    @NativeType("bool")
-    public static boolean SDL_RumbleGamepadTriggers(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("Uint16") short left_rumble, @NativeType("Uint16") short right_rumble, @NativeType("Uint32") int duration_ms) {
-        long __functionAddress = Functions.RumbleGamepadTriggers;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePCCZ(gamepad, left_rumble, right_rumble, duration_ms, __functionAddress);
+    public static @NativeType("bool") boolean SDL_RumbleGamepadTriggers(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("Uint16") short left_rumble, @NativeType("Uint16") short right_rumble, @NativeType("Uint32") int duration_ms) {
+        return $.RumbleGamepadTriggers(gamepad, left_rumble, right_rumble, duration_ms);
     }
 
     // --- [ SDL_SetGamepadLED ] ---
 
     /** {@code bool SDL_SetGamepadLED(SDL_Gamepad * gamepad, Uint8 red, Uint8 green, Uint8 blue)} */
-    @NativeType("bool")
-    public static boolean SDL_SetGamepadLED(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("Uint8") byte red, @NativeType("Uint8") byte green, @NativeType("Uint8") byte blue) {
-        long __functionAddress = Functions.SetGamepadLED;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePUUUZ(gamepad, red, green, blue, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetGamepadLED(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("Uint8") byte red, @NativeType("Uint8") byte green, @NativeType("Uint8") byte blue) {
+        return $.SetGamepadLED(gamepad, red, green, blue);
     }
 
     // --- [ SDL_SendGamepadEffect ] ---
 
     /** {@code bool SDL_SendGamepadEffect(SDL_Gamepad * gamepad, void const * data, int size)} */
-    public static boolean nSDL_SendGamepadEffect(long gamepad, long data, int size) {
-        long __functionAddress = Functions.SendGamepadEffect;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePPZ(gamepad, data, size, __functionAddress);
-    }
-
-    /** {@code bool SDL_SendGamepadEffect(SDL_Gamepad * gamepad, void const * data, int size)} */
-    @NativeType("bool")
-    public static boolean SDL_SendGamepadEffect(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("void const *") ByteBuffer data) {
-        return nSDL_SendGamepadEffect(gamepad, memAddress(data), data.remaining());
+    public static @NativeType("bool") boolean SDL_SendGamepadEffect(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("void const *") ByteBuffer data) {
+        return $.SendGamepadEffect(gamepad, memAddress(data), data.remaining());
     }
 
     // --- [ SDL_CloseGamepad ] ---
 
     /** {@code void SDL_CloseGamepad(SDL_Gamepad * gamepad)} */
     public static void SDL_CloseGamepad(@NativeType("SDL_Gamepad *") long gamepad) {
-        long __functionAddress = Functions.CloseGamepad;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        invokePV(gamepad, __functionAddress);
+        $.CloseGamepad(gamepad);
     }
 
     // --- [ SDL_GetGamepadAppleSFSymbolsNameForButton ] ---
 
     /** {@code char const * SDL_GetGamepadAppleSFSymbolsNameForButton(SDL_Gamepad * gamepad, SDL_GamepadButton button)} */
-    public static long nSDL_GetGamepadAppleSFSymbolsNameForButton(long gamepad, int button) {
-        long __functionAddress = Functions.GetGamepadAppleSFSymbolsNameForButton;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePP(gamepad, button, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadAppleSFSymbolsNameForButton(SDL_Gamepad * gamepad, SDL_GamepadButton button)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadAppleSFSymbolsNameForButton(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
-        long __result = nSDL_GetGamepadAppleSFSymbolsNameForButton(gamepad, button);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadAppleSFSymbolsNameForButton(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadButton") int button) {
+        var __result = $.GetGamepadAppleSFSymbolsNameForButton(gamepad, button);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGamepadAppleSFSymbolsNameForAxis ] ---
 
     /** {@code char const * SDL_GetGamepadAppleSFSymbolsNameForAxis(SDL_Gamepad * gamepad, SDL_GamepadAxis axis)} */
-    public static long nSDL_GetGamepadAppleSFSymbolsNameForAxis(long gamepad, int axis) {
-        long __functionAddress = Functions.GetGamepadAppleSFSymbolsNameForAxis;
-        if (CHECKS) {
-            check(gamepad);
-        }
-        return invokePP(gamepad, axis, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGamepadAppleSFSymbolsNameForAxis(SDL_Gamepad * gamepad, SDL_GamepadAxis axis)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGamepadAppleSFSymbolsNameForAxis(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadAxis") int axis) {
-        long __result = nSDL_GetGamepadAppleSFSymbolsNameForAxis(gamepad, axis);
+    public static @Nullable @NativeType("char const *") String SDL_GetGamepadAppleSFSymbolsNameForAxis(@NativeType("SDL_Gamepad *") long gamepad, @NativeType("SDL_GamepadAxis") int axis) {
+        var __result = $.GetGamepadAppleSFSymbolsNameForAxis(gamepad, axis);
         return memUTF8Safe(__result);
     }
 

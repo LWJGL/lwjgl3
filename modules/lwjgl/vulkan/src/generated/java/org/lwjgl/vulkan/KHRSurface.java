@@ -7,15 +7,29 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRSurface {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void DestroySurfaceKHR(MemorySegment __functionAddress, @FFMPointer long instance, long surface, @FFMNullable @FFMPointer long pAllocator);
+        int GetPhysicalDeviceSurfaceSupportKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, long surface, @FFMPointer long pSupported);
+        int GetPhysicalDeviceSurfaceCapabilitiesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, long surface, @FFMPointer long pSurfaceCapabilities);
+        int GetPhysicalDeviceSurfaceFormatsKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, long surface, @FFMPointer long pSurfaceFormatCount, @FFMNullable @FFMPointer long pSurfaceFormats);
+        int GetPhysicalDeviceSurfacePresentModesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, long surface, @FFMPointer long pPresentModeCount, @FFMNullable @FFMPointer long pPresentModes);
+    }
 
     public static final int VK_KHR_SURFACE_SPEC_VERSION = 25;
 
@@ -62,15 +76,12 @@ public class KHRSurface {
 
     /** {@code void vkDestroySurfaceKHR(VkInstance instance, VkSurfaceKHR surface, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroySurfaceKHR(VkInstance instance, long surface, long pAllocator) {
-        long __functionAddress = instance.getCapabilities().vkDestroySurfaceKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(instance.address(), surface, pAllocator, __functionAddress);
+        var __functionAddress = instance.capabilities().vkDestroySurfaceKHR;
+        $.DestroySurfaceKHR(__functionAddress, instance.address(), surface, pAllocator);
     }
 
     /** {@code void vkDestroySurfaceKHR(VkInstance instance, VkSurfaceKHR surface, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroySurfaceKHR(VkInstance instance, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroySurfaceKHR(VkInstance instance, @NativeType("VkSurfaceKHR") long surface, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroySurfaceKHR(instance, surface, memAddressSafe(pAllocator));
     }
 
@@ -78,16 +89,12 @@ public class KHRSurface {
 
     /** {@code VkResult vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkSurfaceKHR surface, VkBool32 * pSupported)} */
     public static int nvkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physicalDevice, int queueFamilyIndex, long surface, long pSupported) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfaceSupportKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(physicalDevice.address(), queueFamilyIndex, surface, pSupported, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSurfaceSupportKHR;
+        return $.GetPhysicalDeviceSurfaceSupportKHR(__functionAddress, physicalDevice.address(), queueFamilyIndex, surface, pSupported);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkSurfaceKHR surface, VkBool32 * pSupported)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkBool32 *") IntBuffer pSupported) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkBool32 *") IntBuffer pSupported) {
         if (CHECKS) {
             check(pSupported, 1);
         }
@@ -98,16 +105,12 @@ public class KHRSurface {
 
     /** {@code VkResult vkGetPhysicalDeviceSurfaceCapabilitiesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, VkSurfaceCapabilitiesKHR * pSurfaceCapabilities)} */
     public static int nvkGetPhysicalDeviceSurfaceCapabilitiesKHR(VkPhysicalDevice physicalDevice, long surface, long pSurfaceCapabilities) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfaceCapabilitiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(physicalDevice.address(), surface, pSurfaceCapabilities, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSurfaceCapabilitiesKHR;
+        return $.GetPhysicalDeviceSurfaceCapabilitiesKHR(__functionAddress, physicalDevice.address(), surface, pSurfaceCapabilities);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceSurfaceCapabilitiesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, VkSurfaceCapabilitiesKHR * pSurfaceCapabilities)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfaceCapabilitiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkSurfaceCapabilitiesKHR *") VkSurfaceCapabilitiesKHR pSurfaceCapabilities) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceSurfaceCapabilitiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkSurfaceCapabilitiesKHR *") VkSurfaceCapabilitiesKHR pSurfaceCapabilities) {
         return nvkGetPhysicalDeviceSurfaceCapabilitiesKHR(physicalDevice, surface, pSurfaceCapabilities.address());
     }
 
@@ -115,16 +118,12 @@ public class KHRSurface {
 
     /** {@code VkResult vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pSurfaceFormatCount, VkSurfaceFormatKHR * pSurfaceFormats)} */
     public static int nvkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physicalDevice, long surface, long pSurfaceFormatCount, long pSurfaceFormats) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfaceFormatsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(physicalDevice.address(), surface, pSurfaceFormatCount, pSurfaceFormats, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSurfaceFormatsKHR;
+        return $.GetPhysicalDeviceSurfaceFormatsKHR(__functionAddress, physicalDevice.address(), surface, pSurfaceFormatCount, pSurfaceFormats);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pSurfaceFormatCount, VkSurfaceFormatKHR * pSurfaceFormats)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") IntBuffer pSurfaceFormatCount, @NativeType("VkSurfaceFormatKHR *") VkSurfaceFormatKHR.@Nullable Buffer pSurfaceFormats) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") IntBuffer pSurfaceFormatCount, @NativeType("VkSurfaceFormatKHR *") VkSurfaceFormatKHR.@Nullable Buffer pSurfaceFormats) {
         if (CHECKS) {
             check(pSurfaceFormatCount, 1);
             checkSafe(pSurfaceFormats, pSurfaceFormatCount.get(pSurfaceFormatCount.position()));
@@ -136,56 +135,17 @@ public class KHRSurface {
 
     /** {@code VkResult vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pPresentModeCount, VkPresentModeKHR * pPresentModes)} */
     public static int nvkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice physicalDevice, long surface, long pPresentModeCount, long pPresentModes) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfacePresentModesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(physicalDevice.address(), surface, pPresentModeCount, pPresentModes, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSurfacePresentModesKHR;
+        return $.GetPhysicalDeviceSurfacePresentModesKHR(__functionAddress, physicalDevice.address(), surface, pPresentModeCount, pPresentModes);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pPresentModeCount, VkPresentModeKHR * pPresentModes)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") IntBuffer pPresentModeCount, @NativeType("VkPresentModeKHR *") @Nullable IntBuffer pPresentModes) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") IntBuffer pPresentModeCount, @Nullable @NativeType("VkPresentModeKHR *") IntBuffer pPresentModes) {
         if (CHECKS) {
             check(pPresentModeCount, 1);
             checkSafe(pPresentModes, pPresentModeCount.get(pPresentModeCount.position()));
         }
         return nvkGetPhysicalDeviceSurfacePresentModesKHR(physicalDevice, surface, memAddress(pPresentModeCount), memAddressSafe(pPresentModes));
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkSurfaceKHR surface, VkBool32 * pSupported)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfaceSupportKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkBool32 *") int[] pSupported) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfaceSupportKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSupported, 1);
-        }
-        return callPJPI(physicalDevice.address(), queueFamilyIndex, surface, pSupported, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pSurfaceFormatCount, VkSurfaceFormatKHR * pSurfaceFormats)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfaceFormatsKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") int[] pSurfaceFormatCount, @NativeType("VkSurfaceFormatKHR *") VkSurfaceFormatKHR.@Nullable Buffer pSurfaceFormats) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfaceFormatsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSurfaceFormatCount, 1);
-            checkSafe(pSurfaceFormats, pSurfaceFormatCount[0]);
-        }
-        return callPJPPI(physicalDevice.address(), surface, pSurfaceFormatCount, memAddressSafe(pSurfaceFormats), __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pPresentModeCount, VkPresentModeKHR * pPresentModes)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfacePresentModesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") int[] pPresentModeCount, @NativeType("VkPresentModeKHR *") int @Nullable [] pPresentModes) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfacePresentModesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPresentModeCount, 1);
-            checkSafe(pPresentModes, pPresentModeCount[0]);
-        }
-        return callPJPPI(physicalDevice.address(), surface, pPresentModeCount, pPresentModes, __functionAddress);
     }
 
 }

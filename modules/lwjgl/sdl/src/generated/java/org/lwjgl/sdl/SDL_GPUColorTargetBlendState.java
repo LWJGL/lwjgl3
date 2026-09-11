@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class SDL_GPUColorTargetBlendState extends Struct<SDL_GPUColorTargetBlend
         PADDING2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -100,39 +99,31 @@ public class SDL_GPUColorTargetBlendState extends Struct<SDL_GPUColorTargetBlend
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUColorTargetBlendState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code src_color_blendfactor} field. */
-    @NativeType("SDL_GPUBlendFactor")
-    public int src_color_blendfactor() { return nsrc_color_blendfactor(address()); }
+    public @NativeType("SDL_GPUBlendFactor") int src_color_blendfactor() { return nsrc_color_blendfactor(address()); }
     /** @return the value of the {@code dst_color_blendfactor} field. */
-    @NativeType("SDL_GPUBlendFactor")
-    public int dst_color_blendfactor() { return ndst_color_blendfactor(address()); }
+    public @NativeType("SDL_GPUBlendFactor") int dst_color_blendfactor() { return ndst_color_blendfactor(address()); }
     /** @return the value of the {@code color_blend_op} field. */
-    @NativeType("SDL_GPUBlendOp")
-    public int color_blend_op() { return ncolor_blend_op(address()); }
+    public @NativeType("SDL_GPUBlendOp") int color_blend_op() { return ncolor_blend_op(address()); }
     /** @return the value of the {@code src_alpha_blendfactor} field. */
-    @NativeType("SDL_GPUBlendFactor")
-    public int src_alpha_blendfactor() { return nsrc_alpha_blendfactor(address()); }
+    public @NativeType("SDL_GPUBlendFactor") int src_alpha_blendfactor() { return nsrc_alpha_blendfactor(address()); }
     /** @return the value of the {@code dst_alpha_blendfactor} field. */
-    @NativeType("SDL_GPUBlendFactor")
-    public int dst_alpha_blendfactor() { return ndst_alpha_blendfactor(address()); }
+    public @NativeType("SDL_GPUBlendFactor") int dst_alpha_blendfactor() { return ndst_alpha_blendfactor(address()); }
     /** @return the value of the {@code alpha_blend_op} field. */
-    @NativeType("SDL_GPUBlendOp")
-    public int alpha_blend_op() { return nalpha_blend_op(address()); }
+    public @NativeType("SDL_GPUBlendOp") int alpha_blend_op() { return nalpha_blend_op(address()); }
     /** @return the value of the {@code color_write_mask} field. */
-    @NativeType("SDL_GPUColorComponentFlags")
-    public byte color_write_mask() { return ncolor_write_mask(address()); }
+    public @NativeType("SDL_GPUColorComponentFlags") byte color_write_mask() { return ncolor_write_mask(address()); }
     /** @return the value of the {@code enable_blend} field. */
-    @NativeType("bool")
-    public boolean enable_blend() { return nenable_blend(address()); }
+    public @NativeType("bool") boolean enable_blend() { return nenable_blend(address()); }
     /** @return the value of the {@code enable_color_write_mask} field. */
-    @NativeType("bool")
-    public boolean enable_color_write_mask() { return nenable_color_write_mask(address()); }
+    public @NativeType("bool") boolean enable_color_write_mask() { return nenable_color_write_mask(address()); }
 
     /** Sets the specified value to the {@code src_color_blendfactor} field. */
     public SDL_GPUColorTargetBlendState src_color_blendfactor(@NativeType("SDL_GPUBlendFactor") int value) { nsrc_color_blendfactor(address(), value); return this; }
@@ -174,7 +165,6 @@ public class SDL_GPUColorTargetBlendState extends Struct<SDL_GPUColorTargetBlend
         color_write_mask(color_write_mask);
         enable_blend(enable_blend);
         enable_color_write_mask(enable_color_write_mask);
-
         return this;
     }
 
@@ -204,7 +194,7 @@ public class SDL_GPUColorTargetBlendState extends Struct<SDL_GPUColorTargetBlend
 
     /** Returns a new {@code SDL_GPUColorTargetBlendState} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUColorTargetBlendState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUColorTargetBlendState(memAddress(container), container);
     }
 
@@ -242,7 +232,7 @@ public class SDL_GPUColorTargetBlendState extends Struct<SDL_GPUColorTargetBlend
      * @param capacity the buffer capacity
      */
     public static SDL_GPUColorTargetBlendState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,23 +291,23 @@ public class SDL_GPUColorTargetBlendState extends Struct<SDL_GPUColorTargetBlend
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #src_color_blendfactor}. */
+    /** Unsafe version of {@link #src_color_blendfactor() src_color_blendfactor}. */
     public static int nsrc_color_blendfactor(long struct) { return memGetInt(struct + SDL_GPUColorTargetBlendState.SRC_COLOR_BLENDFACTOR); }
-    /** Unsafe version of {@link #dst_color_blendfactor}. */
+    /** Unsafe version of {@link #dst_color_blendfactor() dst_color_blendfactor}. */
     public static int ndst_color_blendfactor(long struct) { return memGetInt(struct + SDL_GPUColorTargetBlendState.DST_COLOR_BLENDFACTOR); }
-    /** Unsafe version of {@link #color_blend_op}. */
+    /** Unsafe version of {@link #color_blend_op() color_blend_op}. */
     public static int ncolor_blend_op(long struct) { return memGetInt(struct + SDL_GPUColorTargetBlendState.COLOR_BLEND_OP); }
-    /** Unsafe version of {@link #src_alpha_blendfactor}. */
+    /** Unsafe version of {@link #src_alpha_blendfactor() src_alpha_blendfactor}. */
     public static int nsrc_alpha_blendfactor(long struct) { return memGetInt(struct + SDL_GPUColorTargetBlendState.SRC_ALPHA_BLENDFACTOR); }
-    /** Unsafe version of {@link #dst_alpha_blendfactor}. */
+    /** Unsafe version of {@link #dst_alpha_blendfactor() dst_alpha_blendfactor}. */
     public static int ndst_alpha_blendfactor(long struct) { return memGetInt(struct + SDL_GPUColorTargetBlendState.DST_ALPHA_BLENDFACTOR); }
-    /** Unsafe version of {@link #alpha_blend_op}. */
+    /** Unsafe version of {@link #alpha_blend_op() alpha_blend_op}. */
     public static int nalpha_blend_op(long struct) { return memGetInt(struct + SDL_GPUColorTargetBlendState.ALPHA_BLEND_OP); }
-    /** Unsafe version of {@link #color_write_mask}. */
+    /** Unsafe version of {@link #color_write_mask() color_write_mask}. */
     public static byte ncolor_write_mask(long struct) { return memGetByte(struct + SDL_GPUColorTargetBlendState.COLOR_WRITE_MASK); }
-    /** Unsafe version of {@link #enable_blend}. */
+    /** Unsafe version of {@link #enable_blend() enable_blend}. */
     public static boolean nenable_blend(long struct) { return memGetByte(struct + SDL_GPUColorTargetBlendState.ENABLE_BLEND) != 0; }
-    /** Unsafe version of {@link #enable_color_write_mask}. */
+    /** Unsafe version of {@link #enable_color_write_mask() enable_color_write_mask}. */
     public static boolean nenable_color_write_mask(long struct) { return memGetByte(struct + SDL_GPUColorTargetBlendState.ENABLE_COLOR_WRITE_MASK) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GPUColorTargetBlendState.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPUColorTargetBlendState.PADDING2); }
@@ -387,32 +377,23 @@ public class SDL_GPUColorTargetBlendState extends Struct<SDL_GPUColorTargetBlend
         }
 
         /** @return the value of the {@code src_color_blendfactor} field. */
-        @NativeType("SDL_GPUBlendFactor")
-        public int src_color_blendfactor() { return SDL_GPUColorTargetBlendState.nsrc_color_blendfactor(address()); }
+        public @NativeType("SDL_GPUBlendFactor") int src_color_blendfactor() { return SDL_GPUColorTargetBlendState.nsrc_color_blendfactor(address()); }
         /** @return the value of the {@code dst_color_blendfactor} field. */
-        @NativeType("SDL_GPUBlendFactor")
-        public int dst_color_blendfactor() { return SDL_GPUColorTargetBlendState.ndst_color_blendfactor(address()); }
+        public @NativeType("SDL_GPUBlendFactor") int dst_color_blendfactor() { return SDL_GPUColorTargetBlendState.ndst_color_blendfactor(address()); }
         /** @return the value of the {@code color_blend_op} field. */
-        @NativeType("SDL_GPUBlendOp")
-        public int color_blend_op() { return SDL_GPUColorTargetBlendState.ncolor_blend_op(address()); }
+        public @NativeType("SDL_GPUBlendOp") int color_blend_op() { return SDL_GPUColorTargetBlendState.ncolor_blend_op(address()); }
         /** @return the value of the {@code src_alpha_blendfactor} field. */
-        @NativeType("SDL_GPUBlendFactor")
-        public int src_alpha_blendfactor() { return SDL_GPUColorTargetBlendState.nsrc_alpha_blendfactor(address()); }
+        public @NativeType("SDL_GPUBlendFactor") int src_alpha_blendfactor() { return SDL_GPUColorTargetBlendState.nsrc_alpha_blendfactor(address()); }
         /** @return the value of the {@code dst_alpha_blendfactor} field. */
-        @NativeType("SDL_GPUBlendFactor")
-        public int dst_alpha_blendfactor() { return SDL_GPUColorTargetBlendState.ndst_alpha_blendfactor(address()); }
+        public @NativeType("SDL_GPUBlendFactor") int dst_alpha_blendfactor() { return SDL_GPUColorTargetBlendState.ndst_alpha_blendfactor(address()); }
         /** @return the value of the {@code alpha_blend_op} field. */
-        @NativeType("SDL_GPUBlendOp")
-        public int alpha_blend_op() { return SDL_GPUColorTargetBlendState.nalpha_blend_op(address()); }
+        public @NativeType("SDL_GPUBlendOp") int alpha_blend_op() { return SDL_GPUColorTargetBlendState.nalpha_blend_op(address()); }
         /** @return the value of the {@code color_write_mask} field. */
-        @NativeType("SDL_GPUColorComponentFlags")
-        public byte color_write_mask() { return SDL_GPUColorTargetBlendState.ncolor_write_mask(address()); }
+        public @NativeType("SDL_GPUColorComponentFlags") byte color_write_mask() { return SDL_GPUColorTargetBlendState.ncolor_write_mask(address()); }
         /** @return the value of the {@code enable_blend} field. */
-        @NativeType("bool")
-        public boolean enable_blend() { return SDL_GPUColorTargetBlendState.nenable_blend(address()); }
+        public @NativeType("bool") boolean enable_blend() { return SDL_GPUColorTargetBlendState.nenable_blend(address()); }
         /** @return the value of the {@code enable_color_write_mask} field. */
-        @NativeType("bool")
-        public boolean enable_color_write_mask() { return SDL_GPUColorTargetBlendState.nenable_color_write_mask(address()); }
+        public @NativeType("bool") boolean enable_color_write_mask() { return SDL_GPUColorTargetBlendState.nenable_color_write_mask(address()); }
 
         /** Sets the specified value to the {@code src_color_blendfactor} field. */
         public SDL_GPUColorTargetBlendState.Buffer src_color_blendfactor(@NativeType("SDL_GPUBlendFactor") int value) { SDL_GPUColorTargetBlendState.nsrc_color_blendfactor(address(), value); return this; }

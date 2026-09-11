@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrEventDataGeospatialTrackerStateChangedANDROID extends Struct<XrEv
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -80,30 +79,25 @@ public class XrEventDataGeospatialTrackerStateChangedANDROID extends Struct<XrEv
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataGeospatialTrackerStateChangedANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code geospatialTracker} field. */
-    @NativeType("XrGeospatialTrackerANDROID")
-    public long geospatialTracker() { return ngeospatialTracker(address()); }
+    public @NativeType("XrGeospatialTrackerANDROID") long geospatialTracker() { return ngeospatialTracker(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("XrGeospatialTrackerStateANDROID")
-    public int state() { return nstate(address()); }
+    public @NativeType("XrGeospatialTrackerStateANDROID") int state() { return nstate(address()); }
     /** @return the value of the {@code initializationResult} field. */
-    @NativeType("XrResult")
-    public int initializationResult() { return ninitializationResult(address()); }
+    public @NativeType("XrResult") int initializationResult() { return ninitializationResult(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataGeospatialTrackerStateChangedANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -119,7 +113,6 @@ public class XrEventDataGeospatialTrackerStateChangedANDROID extends Struct<XrEv
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class XrEventDataGeospatialTrackerStateChangedANDROID extends Struct<XrEv
 
     /** Returns a new {@code XrEventDataGeospatialTrackerStateChangedANDROID} instance allocated with {@link BufferUtils}. */
     public static XrEventDataGeospatialTrackerStateChangedANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataGeospatialTrackerStateChangedANDROID(memAddress(container), container);
     }
 
@@ -192,7 +185,7 @@ public class XrEventDataGeospatialTrackerStateChangedANDROID extends Struct<XrEv
      * @param capacity the buffer capacity
      */
     public static XrEventDataGeospatialTrackerStateChangedANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,17 +249,17 @@ public class XrEventDataGeospatialTrackerStateChangedANDROID extends Struct<XrEv
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataGeospatialTrackerStateChangedANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataGeospatialTrackerStateChangedANDROID.NEXT); }
-    /** Unsafe version of {@link #geospatialTracker}. */
+    /** Unsafe version of {@link #geospatialTracker() geospatialTracker}. */
     public static long ngeospatialTracker(long struct) { return memGetAddress(struct + XrEventDataGeospatialTrackerStateChangedANDROID.GEOSPATIALTRACKER); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XrEventDataGeospatialTrackerStateChangedANDROID.STATE); }
-    /** Unsafe version of {@link #initializationResult}. */
+    /** Unsafe version of {@link #initializationResult() initializationResult}. */
     public static int ninitializationResult(long struct) { return memGetInt(struct + XrEventDataGeospatialTrackerStateChangedANDROID.INITIALIZATIONRESULT); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrEventDataGeospatialTrackerStateChangedANDROID.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -318,23 +311,17 @@ public class XrEventDataGeospatialTrackerStateChangedANDROID extends Struct<XrEv
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataGeospatialTrackerStateChangedANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataGeospatialTrackerStateChangedANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataGeospatialTrackerStateChangedANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataGeospatialTrackerStateChangedANDROID.nnext(address()); }
         /** @return the value of the {@code geospatialTracker} field. */
-        @NativeType("XrGeospatialTrackerANDROID")
-        public long geospatialTracker() { return XrEventDataGeospatialTrackerStateChangedANDROID.ngeospatialTracker(address()); }
+        public @NativeType("XrGeospatialTrackerANDROID") long geospatialTracker() { return XrEventDataGeospatialTrackerStateChangedANDROID.ngeospatialTracker(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("XrGeospatialTrackerStateANDROID")
-        public int state() { return XrEventDataGeospatialTrackerStateChangedANDROID.nstate(address()); }
+        public @NativeType("XrGeospatialTrackerStateANDROID") int state() { return XrEventDataGeospatialTrackerStateChangedANDROID.nstate(address()); }
         /** @return the value of the {@code initializationResult} field. */
-        @NativeType("XrResult")
-        public int initializationResult() { return XrEventDataGeospatialTrackerStateChangedANDROID.ninitializationResult(address()); }
+        public @NativeType("XrResult") int initializationResult() { return XrEventDataGeospatialTrackerStateChangedANDROID.ninitializationResult(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrEventDataGeospatialTrackerStateChangedANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrEventDataGeospatialTrackerStateChangedANDROID.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataGeospatialTrackerStateChangedANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataGeospatialTrackerStateChangedANDROID.ntype(address(), value); return this; }

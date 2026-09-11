@@ -7,17 +7,30 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRPipelineBinary {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreatePipelineBinariesKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pBinaries);
+        void DestroyPipelineBinaryKHR(MemorySegment __functionAddress, @FFMPointer long device, long pipelineBinary, @FFMNullable @FFMPointer long pAllocator);
+        int GetPipelineKeyKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMNullable @FFMPointer long pPipelineCreateInfo, @FFMPointer long pPipelineKey);
+        int GetPipelineBinaryDataKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pPipelineBinaryKey, @FFMPointer long pPipelineBinaryDataSize, @FFMNullable @FFMPointer long pPipelineBinaryData);
+        int ReleaseCapturedPipelineDataKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMNullable @FFMPointer long pAllocator);
+    }
 
     public static final int VK_KHR_PIPELINE_BINARY_SPEC_VERSION = 1;
 
@@ -53,17 +66,15 @@ public class KHRPipelineBinary {
 
     /** {@code VkResult vkCreatePipelineBinariesKHR(VkDevice device, VkPipelineBinaryCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkPipelineBinaryHandlesInfoKHR * pBinaries)} */
     public static int nvkCreatePipelineBinariesKHR(VkDevice device, long pCreateInfo, long pAllocator, long pBinaries) {
-        long __functionAddress = device.getCapabilities().vkCreatePipelineBinariesKHR;
+        var __functionAddress = device.capabilities().vkCreatePipelineBinariesKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkPipelineBinaryCreateInfoKHR.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pBinaries, __functionAddress);
+        return $.CreatePipelineBinariesKHR(__functionAddress, device.address(), pCreateInfo, pAllocator, pBinaries);
     }
 
     /** {@code VkResult vkCreatePipelineBinariesKHR(VkDevice device, VkPipelineBinaryCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkPipelineBinaryHandlesInfoKHR * pBinaries)} */
-    @NativeType("VkResult")
-    public static int vkCreatePipelineBinariesKHR(VkDevice device, @NativeType("VkPipelineBinaryCreateInfoKHR const *") VkPipelineBinaryCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipelineBinaryHandlesInfoKHR *") VkPipelineBinaryHandlesInfoKHR pBinaries) {
+    public static @NativeType("VkResult") int vkCreatePipelineBinariesKHR(VkDevice device, @NativeType("VkPipelineBinaryCreateInfoKHR const *") VkPipelineBinaryCreateInfoKHR pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkPipelineBinaryHandlesInfoKHR *") VkPipelineBinaryHandlesInfoKHR pBinaries) {
         return nvkCreatePipelineBinariesKHR(device, pCreateInfo.address(), memAddressSafe(pAllocator), pBinaries.address());
     }
 
@@ -71,15 +82,12 @@ public class KHRPipelineBinary {
 
     /** {@code void vkDestroyPipelineBinaryKHR(VkDevice device, VkPipelineBinaryKHR pipelineBinary, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyPipelineBinaryKHR(VkDevice device, long pipelineBinary, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyPipelineBinaryKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), pipelineBinary, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyPipelineBinaryKHR;
+        $.DestroyPipelineBinaryKHR(__functionAddress, device.address(), pipelineBinary, pAllocator);
     }
 
     /** {@code void vkDestroyPipelineBinaryKHR(VkDevice device, VkPipelineBinaryKHR pipelineBinary, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyPipelineBinaryKHR(VkDevice device, @NativeType("VkPipelineBinaryKHR") long pipelineBinary, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyPipelineBinaryKHR(VkDevice device, @NativeType("VkPipelineBinaryKHR") long pipelineBinary, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyPipelineBinaryKHR(device, pipelineBinary, memAddressSafe(pAllocator));
     }
 
@@ -87,16 +95,12 @@ public class KHRPipelineBinary {
 
     /** {@code VkResult vkGetPipelineKeyKHR(VkDevice device, VkPipelineCreateInfoKHR const * pPipelineCreateInfo, VkPipelineBinaryKeyKHR * pPipelineKey)} */
     public static int nvkGetPipelineKeyKHR(VkDevice device, long pPipelineCreateInfo, long pPipelineKey) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineKeyKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pPipelineCreateInfo, pPipelineKey, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPipelineKeyKHR;
+        return $.GetPipelineKeyKHR(__functionAddress, device.address(), pPipelineCreateInfo, pPipelineKey);
     }
 
     /** {@code VkResult vkGetPipelineKeyKHR(VkDevice device, VkPipelineCreateInfoKHR const * pPipelineCreateInfo, VkPipelineBinaryKeyKHR * pPipelineKey)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineKeyKHR(VkDevice device, @NativeType("VkPipelineCreateInfoKHR const *") @Nullable VkPipelineCreateInfoKHR pPipelineCreateInfo, @NativeType("VkPipelineBinaryKeyKHR *") VkPipelineBinaryKeyKHR pPipelineKey) {
+    public static @NativeType("VkResult") int vkGetPipelineKeyKHR(VkDevice device, @Nullable @NativeType("VkPipelineCreateInfoKHR const *") VkPipelineCreateInfoKHR pPipelineCreateInfo, @NativeType("VkPipelineBinaryKeyKHR *") VkPipelineBinaryKeyKHR pPipelineKey) {
         return nvkGetPipelineKeyKHR(device, memAddressSafe(pPipelineCreateInfo), pPipelineKey.address());
     }
 
@@ -104,16 +108,12 @@ public class KHRPipelineBinary {
 
     /** {@code VkResult vkGetPipelineBinaryDataKHR(VkDevice device, VkPipelineBinaryDataInfoKHR const * pInfo, VkPipelineBinaryKeyKHR * pPipelineBinaryKey, size_t * pPipelineBinaryDataSize, void * pPipelineBinaryData)} */
     public static int nvkGetPipelineBinaryDataKHR(VkDevice device, long pInfo, long pPipelineBinaryKey, long pPipelineBinaryDataSize, long pPipelineBinaryData) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineBinaryDataKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPPI(device.address(), pInfo, pPipelineBinaryKey, pPipelineBinaryDataSize, pPipelineBinaryData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPipelineBinaryDataKHR;
+        return $.GetPipelineBinaryDataKHR(__functionAddress, device.address(), pInfo, pPipelineBinaryKey, pPipelineBinaryDataSize, pPipelineBinaryData);
     }
 
     /** {@code VkResult vkGetPipelineBinaryDataKHR(VkDevice device, VkPipelineBinaryDataInfoKHR const * pInfo, VkPipelineBinaryKeyKHR * pPipelineBinaryKey, size_t * pPipelineBinaryDataSize, void * pPipelineBinaryData)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineBinaryDataKHR(VkDevice device, @NativeType("VkPipelineBinaryDataInfoKHR const *") VkPipelineBinaryDataInfoKHR pInfo, @NativeType("VkPipelineBinaryKeyKHR *") VkPipelineBinaryKeyKHR pPipelineBinaryKey, @NativeType("size_t *") PointerBuffer pPipelineBinaryDataSize, @NativeType("void *") @Nullable ByteBuffer pPipelineBinaryData) {
+    public static @NativeType("VkResult") int vkGetPipelineBinaryDataKHR(VkDevice device, @NativeType("VkPipelineBinaryDataInfoKHR const *") VkPipelineBinaryDataInfoKHR pInfo, @NativeType("VkPipelineBinaryKeyKHR *") VkPipelineBinaryKeyKHR pPipelineBinaryKey, @NativeType("size_t *") PointerBuffer pPipelineBinaryDataSize, @Nullable @NativeType("void *") ByteBuffer pPipelineBinaryData) {
         if (CHECKS) {
             check(pPipelineBinaryDataSize, 1);
             checkSafe(pPipelineBinaryData, pPipelineBinaryDataSize.get(pPipelineBinaryDataSize.position()));
@@ -125,16 +125,12 @@ public class KHRPipelineBinary {
 
     /** {@code VkResult vkReleaseCapturedPipelineDataKHR(VkDevice device, VkReleaseCapturedPipelineDataInfoKHR const * pInfo, VkAllocationCallbacks const * pAllocator)} */
     public static int nvkReleaseCapturedPipelineDataKHR(VkDevice device, long pInfo, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkReleaseCapturedPipelineDataKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkReleaseCapturedPipelineDataKHR;
+        return $.ReleaseCapturedPipelineDataKHR(__functionAddress, device.address(), pInfo, pAllocator);
     }
 
     /** {@code VkResult vkReleaseCapturedPipelineDataKHR(VkDevice device, VkReleaseCapturedPipelineDataInfoKHR const * pInfo, VkAllocationCallbacks const * pAllocator)} */
-    @NativeType("VkResult")
-    public static int vkReleaseCapturedPipelineDataKHR(VkDevice device, @NativeType("VkReleaseCapturedPipelineDataInfoKHR const *") VkReleaseCapturedPipelineDataInfoKHR pInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static @NativeType("VkResult") int vkReleaseCapturedPipelineDataKHR(VkDevice device, @NativeType("VkReleaseCapturedPipelineDataInfoKHR const *") VkReleaseCapturedPipelineDataInfoKHR pInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         return nvkReleaseCapturedPipelineDataKHR(device, pInfo.address(), memAddressSafe(pAllocator));
     }
 

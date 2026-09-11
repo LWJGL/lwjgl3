@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class SDL_JoyBallEvent extends Struct<SDL_JoyBallEvent> implements Native
         YREL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -96,30 +95,25 @@ public class SDL_JoyBallEvent extends Struct<SDL_JoyBallEvent> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_JoyBallEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_JoystickID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_JoystickID") int which() { return nwhich(address()); }
     /** @return the value of the {@code ball} field. */
-    @NativeType("Uint8")
-    public byte ball() { return nball(address()); }
+    public @NativeType("Uint8") byte ball() { return nball(address()); }
     /** @return the value of the {@code xrel} field. */
-    @NativeType("Sint16")
-    public short xrel() { return nxrel(address()); }
+    public @NativeType("Sint16") short xrel() { return nxrel(address()); }
     /** @return the value of the {@code yrel} field. */
-    @NativeType("Sint16")
-    public short yrel() { return nyrel(address()); }
+    public @NativeType("Sint16") short yrel() { return nyrel(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_JoyBallEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -149,7 +143,6 @@ public class SDL_JoyBallEvent extends Struct<SDL_JoyBallEvent> implements Native
         ball(ball);
         xrel(xrel);
         yrel(yrel);
-
         return this;
     }
 
@@ -179,7 +172,7 @@ public class SDL_JoyBallEvent extends Struct<SDL_JoyBallEvent> implements Native
 
     /** Returns a new {@code SDL_JoyBallEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_JoyBallEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_JoyBallEvent(memAddress(container), container);
     }
 
@@ -217,7 +210,7 @@ public class SDL_JoyBallEvent extends Struct<SDL_JoyBallEvent> implements Native
      * @param capacity the buffer capacity
      */
     public static SDL_JoyBallEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -276,21 +269,21 @@ public class SDL_JoyBallEvent extends Struct<SDL_JoyBallEvent> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_JoyBallEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_JoyBallEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_JoyBallEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_JoyBallEvent.WHICH); }
-    /** Unsafe version of {@link #ball}. */
+    /** Unsafe version of {@link #ball() ball}. */
     public static byte nball(long struct) { return memGetByte(struct + SDL_JoyBallEvent.BALL); }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_JoyBallEvent.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_JoyBallEvent.PADDING2); }
     static byte npadding3(long struct) { return memGetByte(struct + SDL_JoyBallEvent.PADDING3); }
-    /** Unsafe version of {@link #xrel}. */
+    /** Unsafe version of {@link #xrel() xrel}. */
     public static short nxrel(long struct) { return memGetShort(struct + SDL_JoyBallEvent.XREL); }
-    /** Unsafe version of {@link #yrel}. */
+    /** Unsafe version of {@link #yrel() yrel}. */
     public static short nyrel(long struct) { return memGetShort(struct + SDL_JoyBallEvent.YREL); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -354,23 +347,17 @@ public class SDL_JoyBallEvent extends Struct<SDL_JoyBallEvent> implements Native
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_JoyBallEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_JoyBallEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_JoyBallEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_JoyBallEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_JoystickID")
-        public int which() { return SDL_JoyBallEvent.nwhich(address()); }
+        public @NativeType("SDL_JoystickID") int which() { return SDL_JoyBallEvent.nwhich(address()); }
         /** @return the value of the {@code ball} field. */
-        @NativeType("Uint8")
-        public byte ball() { return SDL_JoyBallEvent.nball(address()); }
+        public @NativeType("Uint8") byte ball() { return SDL_JoyBallEvent.nball(address()); }
         /** @return the value of the {@code xrel} field. */
-        @NativeType("Sint16")
-        public short xrel() { return SDL_JoyBallEvent.nxrel(address()); }
+        public @NativeType("Sint16") short xrel() { return SDL_JoyBallEvent.nxrel(address()); }
         /** @return the value of the {@code yrel} field. */
-        @NativeType("Sint16")
-        public short yrel() { return SDL_JoyBallEvent.nyrel(address()); }
+        public @NativeType("Sint16") short yrel() { return SDL_JoyBallEvent.nyrel(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_JoyBallEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_JoyBallEvent.ntype(address(), value); return this; }

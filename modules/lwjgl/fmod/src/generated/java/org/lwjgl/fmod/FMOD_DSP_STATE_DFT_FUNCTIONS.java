@@ -14,13 +14,12 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FMOD_DSP_STATE_DFT_FUNCTIONS {
- *     {@link FMOD_DSP_DFT_FFTREAL_FUNCI FMOD_DSP_DFT_FFTREAL_FUNC} fftreal;
- *     {@link FMOD_DSP_DFT_IFFTREAL_FUNCI FMOD_DSP_DFT_IFFTREAL_FUNC} inversefftreal;
+ *     {@link FMOD_DSP_DFT_FFTREAL_FUNC FMOD_DSP_DFT_FFTREAL_FUNC} fftreal;
+ *     {@link FMOD_DSP_DFT_IFFTREAL_FUNC FMOD_DSP_DFT_IFFTREAL_FUNC} inversefftreal;
  * }</code></pre>
  */
 public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNCTIONS> implements NativeResource {
@@ -37,10 +36,10 @@ public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNC
         INVERSEFFTREAL;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_DSP_DFT_FFTREAL_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_DSP_DFT_IFFTREAL_FUNCI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_DSP_DFT_FFTREAL_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_DSP_DFT_IFFTREAL_FUNC.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -68,7 +67,8 @@ public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_STATE_DFT_FUNCTIONS(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -80,18 +80,17 @@ public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNC
     public FMOD_DSP_DFT_IFFTREAL_FUNC inversefftreal() { return ninversefftreal(address()); }
 
     /** Sets the specified value to the {@code fftreal} field. */
-    public FMOD_DSP_STATE_DFT_FUNCTIONS fftreal(@NativeType("FMOD_DSP_DFT_FFTREAL_FUNC") FMOD_DSP_DFT_FFTREAL_FUNCI value) { nfftreal(address(), value); return this; }
+    public FMOD_DSP_STATE_DFT_FUNCTIONS fftreal(FMOD_DSP_DFT_FFTREAL_FUNC value) { nfftreal(address(), value); return this; }
     /** Sets the specified value to the {@code inversefftreal} field. */
-    public FMOD_DSP_STATE_DFT_FUNCTIONS inversefftreal(@NativeType("FMOD_DSP_DFT_IFFTREAL_FUNC") FMOD_DSP_DFT_IFFTREAL_FUNCI value) { ninversefftreal(address(), value); return this; }
+    public FMOD_DSP_STATE_DFT_FUNCTIONS inversefftreal(FMOD_DSP_DFT_IFFTREAL_FUNC value) { ninversefftreal(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_DSP_STATE_DFT_FUNCTIONS set(
-        FMOD_DSP_DFT_FFTREAL_FUNCI fftreal,
-        FMOD_DSP_DFT_IFFTREAL_FUNCI inversefftreal
+        FMOD_DSP_DFT_FFTREAL_FUNC fftreal,
+        FMOD_DSP_DFT_IFFTREAL_FUNC inversefftreal
     ) {
         fftreal(fftreal);
         inversefftreal(inversefftreal);
-
         return this;
     }
 
@@ -121,7 +120,7 @@ public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNC
 
     /** Returns a new {@code FMOD_DSP_STATE_DFT_FUNCTIONS} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_STATE_DFT_FUNCTIONS create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_STATE_DFT_FUNCTIONS(memAddress(container), container);
     }
 
@@ -159,7 +158,7 @@ public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNC
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_STATE_DFT_FUNCTIONS.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,15 +217,15 @@ public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #fftreal}. */
+    /** Unsafe version of {@link #fftreal() fftreal}. */
     public static FMOD_DSP_DFT_FFTREAL_FUNC nfftreal(long struct) { return FMOD_DSP_DFT_FFTREAL_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_DFT_FUNCTIONS.FFTREAL)); }
-    /** Unsafe version of {@link #inversefftreal}. */
+    /** Unsafe version of {@link #inversefftreal() inversefftreal}. */
     public static FMOD_DSP_DFT_IFFTREAL_FUNC ninversefftreal(long struct) { return FMOD_DSP_DFT_IFFTREAL_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_DFT_FUNCTIONS.INVERSEFFTREAL)); }
 
-    /** Unsafe version of {@link #fftreal(FMOD_DSP_DFT_FFTREAL_FUNCI) fftreal}. */
-    public static void nfftreal(long struct, FMOD_DSP_DFT_FFTREAL_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_DFT_FUNCTIONS.FFTREAL, value.address()); }
-    /** Unsafe version of {@link #inversefftreal(FMOD_DSP_DFT_IFFTREAL_FUNCI) inversefftreal}. */
-    public static void ninversefftreal(long struct, FMOD_DSP_DFT_IFFTREAL_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_DFT_FUNCTIONS.INVERSEFFTREAL, value.address()); }
+    /** Unsafe version of {@link #fftreal(FMOD_DSP_DFT_FFTREAL_FUNC) fftreal}. */
+    public static void nfftreal(long struct, FMOD_DSP_DFT_FFTREAL_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_DFT_FUNCTIONS.FFTREAL, value.address()); }
+    /** Unsafe version of {@link #inversefftreal(FMOD_DSP_DFT_IFFTREAL_FUNC) inversefftreal}. */
+    public static void ninversefftreal(long struct, FMOD_DSP_DFT_IFFTREAL_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_DFT_FUNCTIONS.INVERSEFFTREAL, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -287,9 +286,9 @@ public class FMOD_DSP_STATE_DFT_FUNCTIONS extends Struct<FMOD_DSP_STATE_DFT_FUNC
         public FMOD_DSP_DFT_IFFTREAL_FUNC inversefftreal() { return FMOD_DSP_STATE_DFT_FUNCTIONS.ninversefftreal(address()); }
 
         /** Sets the specified value to the {@code fftreal} field. */
-        public FMOD_DSP_STATE_DFT_FUNCTIONS.Buffer fftreal(@NativeType("FMOD_DSP_DFT_FFTREAL_FUNC") FMOD_DSP_DFT_FFTREAL_FUNCI value) { FMOD_DSP_STATE_DFT_FUNCTIONS.nfftreal(address(), value); return this; }
+        public FMOD_DSP_STATE_DFT_FUNCTIONS.Buffer fftreal(FMOD_DSP_DFT_FFTREAL_FUNC value) { FMOD_DSP_STATE_DFT_FUNCTIONS.nfftreal(address(), value); return this; }
         /** Sets the specified value to the {@code inversefftreal} field. */
-        public FMOD_DSP_STATE_DFT_FUNCTIONS.Buffer inversefftreal(@NativeType("FMOD_DSP_DFT_IFFTREAL_FUNC") FMOD_DSP_DFT_IFFTREAL_FUNCI value) { FMOD_DSP_STATE_DFT_FUNCTIONS.ninversefftreal(address(), value); return this; }
+        public FMOD_DSP_STATE_DFT_FUNCTIONS.Buffer inversefftreal(FMOD_DSP_DFT_IFFTREAL_FUNC value) { FMOD_DSP_STATE_DFT_FUNCTIONS.ninversefftreal(address(), value); return this; }
 
     }
 

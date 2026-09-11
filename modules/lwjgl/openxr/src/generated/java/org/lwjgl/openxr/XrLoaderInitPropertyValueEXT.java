@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class XrLoaderInitPropertyValueEXT extends Struct<XrLoaderInitPropertyVal
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,24 +64,21 @@ public class XrLoaderInitPropertyValueEXT extends Struct<XrLoaderInitPropertyVal
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLoaderInitPropertyValueEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code value} field. */
-    @NativeType("char const *")
-    public ByteBuffer value() { return nvalue(address()); }
+    public @NativeType("char const *") ByteBuffer value() { return nvalue(address()); }
     /** @return the null-terminated string pointed to by the {@code value} field. */
-    @NativeType("char const *")
-    public String valueString() { return nvalueString(address()); }
+    public @NativeType("char const *") String valueString() { return nvalueString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code name} field. */
     public XrLoaderInitPropertyValueEXT name(@NativeType("char const *") ByteBuffer value) { nname(address(), value); return this; }
@@ -96,7 +92,6 @@ public class XrLoaderInitPropertyValueEXT extends Struct<XrLoaderInitPropertyVal
     ) {
         name(name);
         value(value);
-
         return this;
     }
 
@@ -126,7 +121,7 @@ public class XrLoaderInitPropertyValueEXT extends Struct<XrLoaderInitPropertyVal
 
     /** Returns a new {@code XrLoaderInitPropertyValueEXT} instance allocated with {@link BufferUtils}. */
     public static XrLoaderInitPropertyValueEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLoaderInitPropertyValueEXT(memAddress(container), container);
     }
 
@@ -164,7 +159,7 @@ public class XrLoaderInitPropertyValueEXT extends Struct<XrLoaderInitPropertyVal
      * @param capacity the buffer capacity
      */
     public static XrLoaderInitPropertyValueEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,23 +218,27 @@ public class XrLoaderInitPropertyValueEXT extends Struct<XrLoaderInitPropertyVal
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + XrLoaderInitPropertyValueEXT.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + XrLoaderInitPropertyValueEXT.NAME)); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static ByteBuffer nvalue(long struct) { return memByteBufferNT1(memGetAddress(struct + XrLoaderInitPropertyValueEXT.VALUE)); }
-    /** Unsafe version of {@link #valueString}. */
+    /** Unsafe version of {@link #valueString() valueString}. */
     public static String nvalueString(long struct) { return memUTF8(memGetAddress(struct + XrLoaderInitPropertyValueEXT.VALUE)); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrLoaderInitPropertyValueEXT.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #value(ByteBuffer) value}. */
     public static void nvalue(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrLoaderInitPropertyValueEXT.VALUE, memAddress(value));
     }
 
@@ -297,17 +296,13 @@ public class XrLoaderInitPropertyValueEXT extends Struct<XrLoaderInitPropertyVal
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return XrLoaderInitPropertyValueEXT.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return XrLoaderInitPropertyValueEXT.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return XrLoaderInitPropertyValueEXT.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return XrLoaderInitPropertyValueEXT.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code value} field. */
-        @NativeType("char const *")
-        public ByteBuffer value() { return XrLoaderInitPropertyValueEXT.nvalue(address()); }
+        public @NativeType("char const *") ByteBuffer value() { return XrLoaderInitPropertyValueEXT.nvalue(address()); }
         /** @return the null-terminated string pointed to by the {@code value} field. */
-        @NativeType("char const *")
-        public String valueString() { return XrLoaderInitPropertyValueEXT.nvalueString(address()); }
+        public @NativeType("char const *") String valueString() { return XrLoaderInitPropertyValueEXT.nvalueString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code name} field. */
         public XrLoaderInitPropertyValueEXT.Buffer name(@NativeType("char const *") ByteBuffer value) { XrLoaderInitPropertyValueEXT.nname(address(), value); return this; }

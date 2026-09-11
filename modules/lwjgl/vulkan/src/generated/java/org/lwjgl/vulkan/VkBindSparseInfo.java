@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
         PSIGNALSEMAPHORES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -105,48 +104,37 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindSparseInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code waitSemaphoreCount} field. */
-    @NativeType("uint32_t")
-    public int waitSemaphoreCount() { return nwaitSemaphoreCount(address()); }
+    public @NativeType("uint32_t") int waitSemaphoreCount() { return nwaitSemaphoreCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pWaitSemaphores} field. */
-    @NativeType("VkSemaphore const *")
-    public @Nullable LongBuffer pWaitSemaphores() { return npWaitSemaphores(address()); }
+    public @Nullable @NativeType("VkSemaphore const *") LongBuffer pWaitSemaphores() { return npWaitSemaphores(address()); }
     /** @return the value of the {@code bufferBindCount} field. */
-    @NativeType("uint32_t")
-    public int bufferBindCount() { return nbufferBindCount(address()); }
+    public @NativeType("uint32_t") int bufferBindCount() { return nbufferBindCount(address()); }
     /** @return a {@link VkSparseBufferMemoryBindInfo.Buffer} view of the struct array pointed to by the {@code pBufferBinds} field. */
-    @NativeType("VkSparseBufferMemoryBindInfo const *")
-    public VkSparseBufferMemoryBindInfo.@Nullable Buffer pBufferBinds() { return npBufferBinds(address()); }
+    public @NativeType("VkSparseBufferMemoryBindInfo const *") VkSparseBufferMemoryBindInfo.@Nullable Buffer pBufferBinds() { return npBufferBinds(address()); }
     /** @return the value of the {@code imageOpaqueBindCount} field. */
-    @NativeType("uint32_t")
-    public int imageOpaqueBindCount() { return nimageOpaqueBindCount(address()); }
+    public @NativeType("uint32_t") int imageOpaqueBindCount() { return nimageOpaqueBindCount(address()); }
     /** @return a {@link VkSparseImageOpaqueMemoryBindInfo.Buffer} view of the struct array pointed to by the {@code pImageOpaqueBinds} field. */
-    @NativeType("VkSparseImageOpaqueMemoryBindInfo const *")
-    public VkSparseImageOpaqueMemoryBindInfo.@Nullable Buffer pImageOpaqueBinds() { return npImageOpaqueBinds(address()); }
+    public @NativeType("VkSparseImageOpaqueMemoryBindInfo const *") VkSparseImageOpaqueMemoryBindInfo.@Nullable Buffer pImageOpaqueBinds() { return npImageOpaqueBinds(address()); }
     /** @return the value of the {@code imageBindCount} field. */
-    @NativeType("uint32_t")
-    public int imageBindCount() { return nimageBindCount(address()); }
+    public @NativeType("uint32_t") int imageBindCount() { return nimageBindCount(address()); }
     /** @return a {@link VkSparseImageMemoryBindInfo.Buffer} view of the struct array pointed to by the {@code pImageBinds} field. */
-    @NativeType("VkSparseImageMemoryBindInfo const *")
-    public VkSparseImageMemoryBindInfo.@Nullable Buffer pImageBinds() { return npImageBinds(address()); }
+    public @NativeType("VkSparseImageMemoryBindInfo const *") VkSparseImageMemoryBindInfo.@Nullable Buffer pImageBinds() { return npImageBinds(address()); }
     /** @return the value of the {@code signalSemaphoreCount} field. */
-    @NativeType("uint32_t")
-    public int signalSemaphoreCount() { return nsignalSemaphoreCount(address()); }
+    public @NativeType("uint32_t") int signalSemaphoreCount() { return nsignalSemaphoreCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSignalSemaphores} field. */
-    @NativeType("VkSemaphore const *")
-    public @Nullable LongBuffer pSignalSemaphores() { return npSignalSemaphores(address()); }
+    public @Nullable @NativeType("VkSemaphore const *") LongBuffer pSignalSemaphores() { return npSignalSemaphores(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindSparseInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -194,7 +182,6 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
         pImageOpaqueBinds(pImageOpaqueBinds);
         pImageBinds(pImageBinds);
         pSignalSemaphores(pSignalSemaphores);
-
         return this;
     }
 
@@ -224,7 +211,7 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
 
     /** Returns a new {@code VkBindSparseInfo} instance allocated with {@link BufferUtils}. */
     public static VkBindSparseInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindSparseInfo(memAddress(container), container);
     }
 
@@ -262,7 +249,7 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
      * @param capacity the buffer capacity
      */
     public static VkBindSparseInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -321,27 +308,27 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindSparseInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindSparseInfo.PNEXT); }
-    /** Unsafe version of {@link #waitSemaphoreCount}. */
+    /** Unsafe version of {@link #waitSemaphoreCount() waitSemaphoreCount}. */
     public static int nwaitSemaphoreCount(long struct) { return memGetInt(struct + VkBindSparseInfo.WAITSEMAPHORECOUNT); }
     /** Unsafe version of {@link #pWaitSemaphores() pWaitSemaphores}. */
     public static @Nullable LongBuffer npWaitSemaphores(long struct) { return memLongBufferSafe(memGetAddress(struct + VkBindSparseInfo.PWAITSEMAPHORES), nwaitSemaphoreCount(struct)); }
-    /** Unsafe version of {@link #bufferBindCount}. */
+    /** Unsafe version of {@link #bufferBindCount() bufferBindCount}. */
     public static int nbufferBindCount(long struct) { return memGetInt(struct + VkBindSparseInfo.BUFFERBINDCOUNT); }
-    /** Unsafe version of {@link #pBufferBinds}. */
+    /** Unsafe version of {@link #pBufferBinds() pBufferBinds}. */
     public static VkSparseBufferMemoryBindInfo.@Nullable Buffer npBufferBinds(long struct) { return VkSparseBufferMemoryBindInfo.createSafe(memGetAddress(struct + VkBindSparseInfo.PBUFFERBINDS), nbufferBindCount(struct)); }
-    /** Unsafe version of {@link #imageOpaqueBindCount}. */
+    /** Unsafe version of {@link #imageOpaqueBindCount() imageOpaqueBindCount}. */
     public static int nimageOpaqueBindCount(long struct) { return memGetInt(struct + VkBindSparseInfo.IMAGEOPAQUEBINDCOUNT); }
-    /** Unsafe version of {@link #pImageOpaqueBinds}. */
+    /** Unsafe version of {@link #pImageOpaqueBinds() pImageOpaqueBinds}. */
     public static VkSparseImageOpaqueMemoryBindInfo.@Nullable Buffer npImageOpaqueBinds(long struct) { return VkSparseImageOpaqueMemoryBindInfo.createSafe(memGetAddress(struct + VkBindSparseInfo.PIMAGEOPAQUEBINDS), nimageOpaqueBindCount(struct)); }
-    /** Unsafe version of {@link #imageBindCount}. */
+    /** Unsafe version of {@link #imageBindCount() imageBindCount}. */
     public static int nimageBindCount(long struct) { return memGetInt(struct + VkBindSparseInfo.IMAGEBINDCOUNT); }
-    /** Unsafe version of {@link #pImageBinds}. */
+    /** Unsafe version of {@link #pImageBinds() pImageBinds}. */
     public static VkSparseImageMemoryBindInfo.@Nullable Buffer npImageBinds(long struct) { return VkSparseImageMemoryBindInfo.createSafe(memGetAddress(struct + VkBindSparseInfo.PIMAGEBINDS), nimageBindCount(struct)); }
-    /** Unsafe version of {@link #signalSemaphoreCount}. */
+    /** Unsafe version of {@link #signalSemaphoreCount() signalSemaphoreCount}. */
     public static int nsignalSemaphoreCount(long struct) { return memGetInt(struct + VkBindSparseInfo.SIGNALSEMAPHORECOUNT); }
     /** Unsafe version of {@link #pSignalSemaphores() pSignalSemaphores}. */
     public static @Nullable LongBuffer npSignalSemaphores(long struct) { return memLongBufferSafe(memGetAddress(struct + VkBindSparseInfo.PSIGNALSEMAPHORES), nsignalSemaphoreCount(struct)); }
@@ -353,23 +340,38 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
     /** Sets the specified value to the {@code waitSemaphoreCount} field of the specified {@code struct}. */
     public static void nwaitSemaphoreCount(long struct, int value) { memPutInt(struct + VkBindSparseInfo.WAITSEMAPHORECOUNT, value); }
     /** Unsafe version of {@link #pWaitSemaphores(LongBuffer) pWaitSemaphores}. */
-    public static void npWaitSemaphores(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkBindSparseInfo.PWAITSEMAPHORES, memAddressSafe(value)); nwaitSemaphoreCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npWaitSemaphores(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkBindSparseInfo.PWAITSEMAPHORES, memAddressSafe(value));
+        nwaitSemaphoreCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code bufferBindCount} field of the specified {@code struct}. */
     public static void nbufferBindCount(long struct, int value) { memPutInt(struct + VkBindSparseInfo.BUFFERBINDCOUNT, value); }
     /** Unsafe version of {@link #pBufferBinds(VkSparseBufferMemoryBindInfo.Buffer) pBufferBinds}. */
-    public static void npBufferBinds(long struct, VkSparseBufferMemoryBindInfo.@Nullable Buffer value) { memPutAddress(struct + VkBindSparseInfo.PBUFFERBINDS, memAddressSafe(value)); nbufferBindCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npBufferBinds(long struct, VkSparseBufferMemoryBindInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkBindSparseInfo.PBUFFERBINDS, memAddressSafe(value));
+        nbufferBindCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code imageOpaqueBindCount} field of the specified {@code struct}. */
     public static void nimageOpaqueBindCount(long struct, int value) { memPutInt(struct + VkBindSparseInfo.IMAGEOPAQUEBINDCOUNT, value); }
     /** Unsafe version of {@link #pImageOpaqueBinds(VkSparseImageOpaqueMemoryBindInfo.Buffer) pImageOpaqueBinds}. */
-    public static void npImageOpaqueBinds(long struct, VkSparseImageOpaqueMemoryBindInfo.@Nullable Buffer value) { memPutAddress(struct + VkBindSparseInfo.PIMAGEOPAQUEBINDS, memAddressSafe(value)); nimageOpaqueBindCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npImageOpaqueBinds(long struct, VkSparseImageOpaqueMemoryBindInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkBindSparseInfo.PIMAGEOPAQUEBINDS, memAddressSafe(value));
+        nimageOpaqueBindCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code imageBindCount} field of the specified {@code struct}. */
     public static void nimageBindCount(long struct, int value) { memPutInt(struct + VkBindSparseInfo.IMAGEBINDCOUNT, value); }
     /** Unsafe version of {@link #pImageBinds(VkSparseImageMemoryBindInfo.Buffer) pImageBinds}. */
-    public static void npImageBinds(long struct, VkSparseImageMemoryBindInfo.@Nullable Buffer value) { memPutAddress(struct + VkBindSparseInfo.PIMAGEBINDS, memAddressSafe(value)); nimageBindCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npImageBinds(long struct, VkSparseImageMemoryBindInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkBindSparseInfo.PIMAGEBINDS, memAddressSafe(value));
+        nimageBindCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code signalSemaphoreCount} field of the specified {@code struct}. */
     public static void nsignalSemaphoreCount(long struct, int value) { memPutInt(struct + VkBindSparseInfo.SIGNALSEMAPHORECOUNT, value); }
     /** Unsafe version of {@link #pSignalSemaphores(LongBuffer) pSignalSemaphores}. */
-    public static void npSignalSemaphores(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkBindSparseInfo.PSIGNALSEMAPHORES, memAddressSafe(value)); nsignalSemaphoreCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npSignalSemaphores(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkBindSparseInfo.PSIGNALSEMAPHORES, memAddressSafe(value));
+        nsignalSemaphoreCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -382,19 +384,19 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
         }
         int bufferBindCount = nbufferBindCount(struct);
         if (bufferBindCount != 0) {
-            long pBufferBinds = memGetAddress(struct + VkBindSparseInfo.PBUFFERBINDS);
+            var pBufferBinds = memGetAddress(struct + VkBindSparseInfo.PBUFFERBINDS);
             check(pBufferBinds);
             validate(pBufferBinds, bufferBindCount, VkSparseBufferMemoryBindInfo.SIZEOF, VkSparseBufferMemoryBindInfo::validate);
         }
         int imageOpaqueBindCount = nimageOpaqueBindCount(struct);
         if (imageOpaqueBindCount != 0) {
-            long pImageOpaqueBinds = memGetAddress(struct + VkBindSparseInfo.PIMAGEOPAQUEBINDS);
+            var pImageOpaqueBinds = memGetAddress(struct + VkBindSparseInfo.PIMAGEOPAQUEBINDS);
             check(pImageOpaqueBinds);
             validate(pImageOpaqueBinds, imageOpaqueBindCount, VkSparseImageOpaqueMemoryBindInfo.SIZEOF, VkSparseImageOpaqueMemoryBindInfo::validate);
         }
         int imageBindCount = nimageBindCount(struct);
         if (imageBindCount != 0) {
-            long pImageBinds = memGetAddress(struct + VkBindSparseInfo.PIMAGEBINDS);
+            var pImageBinds = memGetAddress(struct + VkBindSparseInfo.PIMAGEBINDS);
             check(pImageBinds);
             validate(pImageBinds, imageBindCount, VkSparseImageMemoryBindInfo.SIZEOF, VkSparseImageMemoryBindInfo::validate);
         }
@@ -447,41 +449,29 @@ public class VkBindSparseInfo extends Struct<VkBindSparseInfo> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindSparseInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindSparseInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindSparseInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindSparseInfo.npNext(address()); }
         /** @return the value of the {@code waitSemaphoreCount} field. */
-        @NativeType("uint32_t")
-        public int waitSemaphoreCount() { return VkBindSparseInfo.nwaitSemaphoreCount(address()); }
+        public @NativeType("uint32_t") int waitSemaphoreCount() { return VkBindSparseInfo.nwaitSemaphoreCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pWaitSemaphores} field. */
-        @NativeType("VkSemaphore const *")
-        public @Nullable LongBuffer pWaitSemaphores() { return VkBindSparseInfo.npWaitSemaphores(address()); }
+        public @Nullable @NativeType("VkSemaphore const *") LongBuffer pWaitSemaphores() { return VkBindSparseInfo.npWaitSemaphores(address()); }
         /** @return the value of the {@code bufferBindCount} field. */
-        @NativeType("uint32_t")
-        public int bufferBindCount() { return VkBindSparseInfo.nbufferBindCount(address()); }
+        public @NativeType("uint32_t") int bufferBindCount() { return VkBindSparseInfo.nbufferBindCount(address()); }
         /** @return a {@link VkSparseBufferMemoryBindInfo.Buffer} view of the struct array pointed to by the {@code pBufferBinds} field. */
-        @NativeType("VkSparseBufferMemoryBindInfo const *")
-        public VkSparseBufferMemoryBindInfo.@Nullable Buffer pBufferBinds() { return VkBindSparseInfo.npBufferBinds(address()); }
+        public @NativeType("VkSparseBufferMemoryBindInfo const *") VkSparseBufferMemoryBindInfo.@Nullable Buffer pBufferBinds() { return VkBindSparseInfo.npBufferBinds(address()); }
         /** @return the value of the {@code imageOpaqueBindCount} field. */
-        @NativeType("uint32_t")
-        public int imageOpaqueBindCount() { return VkBindSparseInfo.nimageOpaqueBindCount(address()); }
+        public @NativeType("uint32_t") int imageOpaqueBindCount() { return VkBindSparseInfo.nimageOpaqueBindCount(address()); }
         /** @return a {@link VkSparseImageOpaqueMemoryBindInfo.Buffer} view of the struct array pointed to by the {@code pImageOpaqueBinds} field. */
-        @NativeType("VkSparseImageOpaqueMemoryBindInfo const *")
-        public VkSparseImageOpaqueMemoryBindInfo.@Nullable Buffer pImageOpaqueBinds() { return VkBindSparseInfo.npImageOpaqueBinds(address()); }
+        public @NativeType("VkSparseImageOpaqueMemoryBindInfo const *") VkSparseImageOpaqueMemoryBindInfo.@Nullable Buffer pImageOpaqueBinds() { return VkBindSparseInfo.npImageOpaqueBinds(address()); }
         /** @return the value of the {@code imageBindCount} field. */
-        @NativeType("uint32_t")
-        public int imageBindCount() { return VkBindSparseInfo.nimageBindCount(address()); }
+        public @NativeType("uint32_t") int imageBindCount() { return VkBindSparseInfo.nimageBindCount(address()); }
         /** @return a {@link VkSparseImageMemoryBindInfo.Buffer} view of the struct array pointed to by the {@code pImageBinds} field. */
-        @NativeType("VkSparseImageMemoryBindInfo const *")
-        public VkSparseImageMemoryBindInfo.@Nullable Buffer pImageBinds() { return VkBindSparseInfo.npImageBinds(address()); }
+        public @NativeType("VkSparseImageMemoryBindInfo const *") VkSparseImageMemoryBindInfo.@Nullable Buffer pImageBinds() { return VkBindSparseInfo.npImageBinds(address()); }
         /** @return the value of the {@code signalSemaphoreCount} field. */
-        @NativeType("uint32_t")
-        public int signalSemaphoreCount() { return VkBindSparseInfo.nsignalSemaphoreCount(address()); }
+        public @NativeType("uint32_t") int signalSemaphoreCount() { return VkBindSparseInfo.nsignalSemaphoreCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSignalSemaphores} field. */
-        @NativeType("VkSemaphore const *")
-        public @Nullable LongBuffer pSignalSemaphores() { return VkBindSparseInfo.npSignalSemaphores(address()); }
+        public @Nullable @NativeType("VkSemaphore const *") LongBuffer pSignalSemaphores() { return VkBindSparseInfo.npSignalSemaphores(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindSparseInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkBindSparseInfo.nsType(address(), value); return this; }

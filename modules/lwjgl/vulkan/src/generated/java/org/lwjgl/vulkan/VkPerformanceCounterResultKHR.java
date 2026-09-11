@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPerformanceCounterResultKHR extends Struct<VkPerformanceCounterRe
         FLOAT64;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(4),
             __member(8),
             __member(4),
@@ -80,24 +79,21 @@ public class VkPerformanceCounterResultKHR extends Struct<VkPerformanceCounterRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceCounterResultKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code int32} field. */
-    @NativeType("int32_t")
-    public int int32() { return nint32(address()); }
+    public @NativeType("int32_t") int int32() { return nint32(address()); }
     /** @return the value of the {@code int64} field. */
-    @NativeType("int64_t")
-    public long int64() { return nint64(address()); }
+    public @NativeType("int64_t") long int64() { return nint64(address()); }
     /** @return the value of the {@code uint32} field. */
-    @NativeType("uint32_t")
-    public int uint32() { return nuint32(address()); }
+    public @NativeType("uint32_t") int uint32() { return nuint32(address()); }
     /** @return the value of the {@code uint64} field. */
-    @NativeType("uint64_t")
-    public long uint64() { return nuint64(address()); }
+    public @NativeType("uint64_t") long uint64() { return nuint64(address()); }
     /** @return the value of the {@code float32} field. */
     public float float32() { return nfloat32(address()); }
     /** @return the value of the {@code float64} field. */
@@ -142,7 +138,7 @@ public class VkPerformanceCounterResultKHR extends Struct<VkPerformanceCounterRe
 
     /** Returns a new {@code VkPerformanceCounterResultKHR} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceCounterResultKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceCounterResultKHR(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class VkPerformanceCounterResultKHR extends Struct<VkPerformanceCounterRe
      * @param capacity the buffer capacity
      */
     public static VkPerformanceCounterResultKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,17 +235,17 @@ public class VkPerformanceCounterResultKHR extends Struct<VkPerformanceCounterRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #int32}. */
+    /** Unsafe version of {@link #int32() int32}. */
     public static int nint32(long struct) { return memGetInt(struct + VkPerformanceCounterResultKHR.INT32); }
-    /** Unsafe version of {@link #int64}. */
+    /** Unsafe version of {@link #int64() int64}. */
     public static long nint64(long struct) { return memGetLong(struct + VkPerformanceCounterResultKHR.INT64); }
-    /** Unsafe version of {@link #uint32}. */
+    /** Unsafe version of {@link #uint32() uint32}. */
     public static int nuint32(long struct) { return memGetInt(struct + VkPerformanceCounterResultKHR.UINT32); }
-    /** Unsafe version of {@link #uint64}. */
+    /** Unsafe version of {@link #uint64() uint64}. */
     public static long nuint64(long struct) { return memGetLong(struct + VkPerformanceCounterResultKHR.UINT64); }
-    /** Unsafe version of {@link #float32}. */
+    /** Unsafe version of {@link #float32() float32}. */
     public static float nfloat32(long struct) { return memGetFloat(struct + VkPerformanceCounterResultKHR.FLOAT32); }
-    /** Unsafe version of {@link #float64}. */
+    /** Unsafe version of {@link #float64() float64}. */
     public static double nfloat64(long struct) { return memGetDouble(struct + VkPerformanceCounterResultKHR.FLOAT64); }
 
     /** Unsafe version of {@link #int32(int) int32}. */
@@ -309,17 +305,13 @@ public class VkPerformanceCounterResultKHR extends Struct<VkPerformanceCounterRe
         }
 
         /** @return the value of the {@code int32} field. */
-        @NativeType("int32_t")
-        public int int32() { return VkPerformanceCounterResultKHR.nint32(address()); }
+        public @NativeType("int32_t") int int32() { return VkPerformanceCounterResultKHR.nint32(address()); }
         /** @return the value of the {@code int64} field. */
-        @NativeType("int64_t")
-        public long int64() { return VkPerformanceCounterResultKHR.nint64(address()); }
+        public @NativeType("int64_t") long int64() { return VkPerformanceCounterResultKHR.nint64(address()); }
         /** @return the value of the {@code uint32} field. */
-        @NativeType("uint32_t")
-        public int uint32() { return VkPerformanceCounterResultKHR.nuint32(address()); }
+        public @NativeType("uint32_t") int uint32() { return VkPerformanceCounterResultKHR.nuint32(address()); }
         /** @return the value of the {@code uint64} field. */
-        @NativeType("uint64_t")
-        public long uint64() { return VkPerformanceCounterResultKHR.nuint64(address()); }
+        public @NativeType("uint64_t") long uint64() { return VkPerformanceCounterResultKHR.nuint64(address()); }
         /** @return the value of the {@code float32} field. */
         public float float32() { return VkPerformanceCounterResultKHR.nfloat32(address()); }
         /** @return the value of the {@code float64} field. */

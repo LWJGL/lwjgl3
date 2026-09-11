@@ -5,7 +5,11 @@
  */
 package org.lwjgl.opengles;
 
-public final class QCOMShadingRate {
+import org.lwjgl.system.*;
+
+public class QCOMShadingRate {
+
+    static { GLES.initialize(); }
 
     public static final int GL_SHADING_RATE_QCOM = 0x96A4;
 
@@ -19,6 +23,13 @@ public final class QCOMShadingRate {
         GL_SHADING_RATE_4X2_PIXELS_QCOM = 0x96AC,
         GL_SHADING_RATE_4X4_PIXELS_QCOM = 0x96AE;
 
-    private QCOMShadingRate() {}
+    protected QCOMShadingRate() {
+        throw new UnsupportedOperationException();
+    }
+
+    // --- [ glShadingRateQCOM ] ---
+
+    /** {@code void glShadingRateQCOM(GLenum rate)} */
+    public static native void glShadingRateQCOM(@NativeType("GLenum") int rate);
 
 }

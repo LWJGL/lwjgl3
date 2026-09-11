@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class SDL_StorageInterfaceRenameCallback extends Callback implements SDL_StorageInterfaceRenameCallbackI {
+@FunctionalInterface
+@NativeType("bool (*) (void *, char const *, char const *)")
+public interface SDL_StorageInterfaceRenameCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_StorageInterfaceRenameCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_StorageInterfaceRenameCallback}
-     */
-    public static SDL_StorageInterfaceRenameCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_StorageInterfaceRenameCallback> $ = ffmUpcall(SDL_StorageInterfaceRenameCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_StorageInterfaceRenameCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_StorageInterfaceRenameCallback} instance from the specified function pointer. */
+    static SDL_StorageInterfaceRenameCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_StorageInterfaceRenameCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_StorageInterfaceRenameCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_StorageInterfaceRenameCallback} instance that delegates to the specified {@code SDL_StorageInterfaceRenameCallbackI} instance. */
-    public static SDL_StorageInterfaceRenameCallback create(SDL_StorageInterfaceRenameCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_StorageInterfaceRenameCallback} instance that delegates to the specified callback. */
+    static SDL_StorageInterfaceRenameCallback create(SDL_StorageInterfaceRenameCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_StorageInterfaceRenameCallback create(SDL_StorageInterfaceRenameCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_StorageInterfaceRenameCallback
-            ? (SDL_StorageInterfaceRenameCallback)instance
-            : new SDL_StorageInterfaceRenameCallback(functionPointer) {
-                @Override public boolean invoke(long userdata, long oldpath, long newpath) {
-                    return instance.invoke(userdata, oldpath, newpath);
-                }
-            };
-    }
-
-    protected SDL_StorageInterfaceRenameCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_StorageInterfaceRenameCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code bool (*) (void * userdata, char const * oldpath, char const * newpath)} */
+    @NativeType("bool") boolean invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("char const *") long oldpath, @FFMPointer @NativeType("char const *") long newpath);
 
 }

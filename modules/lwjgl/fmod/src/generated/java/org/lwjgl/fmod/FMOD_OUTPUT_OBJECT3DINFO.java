@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class FMOD_OUTPUT_OBJECT3DINFO extends Struct<FMOD_OUTPUT_OBJECT3DINFO> i
     static {
         FMOD_VECTOR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(FMOD_VECTOR.SIZEOF, FMOD_VECTOR.ALIGNOF),
@@ -84,18 +83,17 @@ public class FMOD_OUTPUT_OBJECT3DINFO extends Struct<FMOD_OUTPUT_OBJECT3DINFO> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_OUTPUT_OBJECT3DINFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("float *")
-    public FloatBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("float *") FloatBuffer buffer() { return nbuffer(address()); }
     /** @return the value of the {@code bufferlength} field. */
-    @NativeType("unsigned int")
-    public int bufferlength() { return nbufferlength(address()); }
+    public @NativeType("unsigned int") int bufferlength() { return nbufferlength(address()); }
     /** @return a {@link FMOD_VECTOR} view of the {@code position} field. */
     public FMOD_VECTOR position$() { return nposition$(address()); }
     /** @return the value of the {@code gain} field. */
@@ -131,7 +129,6 @@ public class FMOD_OUTPUT_OBJECT3DINFO extends Struct<FMOD_OUTPUT_OBJECT3DINFO> i
         gain(gain);
         spread(spread);
         priority(priority);
-
         return this;
     }
 
@@ -161,7 +158,7 @@ public class FMOD_OUTPUT_OBJECT3DINFO extends Struct<FMOD_OUTPUT_OBJECT3DINFO> i
 
     /** Returns a new {@code FMOD_OUTPUT_OBJECT3DINFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_OUTPUT_OBJECT3DINFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_OUTPUT_OBJECT3DINFO(memAddress(container), container);
     }
 
@@ -199,7 +196,7 @@ public class FMOD_OUTPUT_OBJECT3DINFO extends Struct<FMOD_OUTPUT_OBJECT3DINFO> i
      * @param capacity the buffer capacity
      */
     public static FMOD_OUTPUT_OBJECT3DINFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,19 +257,22 @@ public class FMOD_OUTPUT_OBJECT3DINFO extends Struct<FMOD_OUTPUT_OBJECT3DINFO> i
 
     /** Unsafe version of {@link #buffer() buffer}. */
     public static FloatBuffer nbuffer(long struct) { return memFloatBuffer(memGetAddress(struct + FMOD_OUTPUT_OBJECT3DINFO.BUFFER), nbufferlength(struct)); }
-    /** Unsafe version of {@link #bufferlength}. */
+    /** Unsafe version of {@link #bufferlength() bufferlength}. */
     public static int nbufferlength(long struct) { return memGetInt(struct + FMOD_OUTPUT_OBJECT3DINFO.BUFFERLENGTH); }
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static FMOD_VECTOR nposition$(long struct) { return FMOD_VECTOR.create(struct + FMOD_OUTPUT_OBJECT3DINFO.POSITION); }
-    /** Unsafe version of {@link #gain}. */
+    /** Unsafe version of {@link #gain() gain}. */
     public static float ngain(long struct) { return memGetFloat(struct + FMOD_OUTPUT_OBJECT3DINFO.GAIN); }
-    /** Unsafe version of {@link #spread}. */
+    /** Unsafe version of {@link #spread() spread}. */
     public static float nspread(long struct) { return memGetFloat(struct + FMOD_OUTPUT_OBJECT3DINFO.SPREAD); }
-    /** Unsafe version of {@link #priority}. */
+    /** Unsafe version of {@link #priority() priority}. */
     public static float npriority(long struct) { return memGetFloat(struct + FMOD_OUTPUT_OBJECT3DINFO.PRIORITY); }
 
     /** Unsafe version of {@link #buffer(FloatBuffer) buffer}. */
-    public static void nbuffer(long struct, FloatBuffer value) { memPutAddress(struct + FMOD_OUTPUT_OBJECT3DINFO.BUFFER, memAddress(value)); nbufferlength(struct, value.remaining()); }
+    public static void nbuffer(long struct, FloatBuffer value) {
+        memPutAddress(struct + FMOD_OUTPUT_OBJECT3DINFO.BUFFER, memAddress(value));
+        nbufferlength(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code bufferlength} field of the specified {@code struct}. */
     public static void nbufferlength(long struct, int value) { memPutInt(struct + FMOD_OUTPUT_OBJECT3DINFO.BUFFERLENGTH, value); }
     /** Unsafe version of {@link #position$(FMOD_VECTOR) position$}. */
@@ -337,11 +337,9 @@ public class FMOD_OUTPUT_OBJECT3DINFO extends Struct<FMOD_OUTPUT_OBJECT3DINFO> i
         }
 
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("float *")
-        public FloatBuffer buffer() { return FMOD_OUTPUT_OBJECT3DINFO.nbuffer(address()); }
+        public @NativeType("float *") FloatBuffer buffer() { return FMOD_OUTPUT_OBJECT3DINFO.nbuffer(address()); }
         /** @return the value of the {@code bufferlength} field. */
-        @NativeType("unsigned int")
-        public int bufferlength() { return FMOD_OUTPUT_OBJECT3DINFO.nbufferlength(address()); }
+        public @NativeType("unsigned int") int bufferlength() { return FMOD_OUTPUT_OBJECT3DINFO.nbufferlength(address()); }
         /** @return a {@link FMOD_VECTOR} view of the {@code position} field. */
         public FMOD_VECTOR position$() { return FMOD_OUTPUT_OBJECT3DINFO.nposition$(address()); }
         /** @return the value of the {@code gain} field. */

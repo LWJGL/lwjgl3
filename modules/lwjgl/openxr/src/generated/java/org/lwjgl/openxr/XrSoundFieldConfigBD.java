@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class XrSoundFieldConfigBD extends Struct<XrSoundFieldConfigBD> implement
     static {
         XrQuaternionf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -87,26 +86,23 @@ public class XrSoundFieldConfigBD extends Struct<XrSoundFieldConfigBD> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundFieldConfigBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code enabled} field. */
-    @NativeType("XrBool32")
-    public boolean enabled() { return nenabled(address()) != 0; }
+    public @NativeType("XrBool32") boolean enabled() { return nenabled(address()) != 0; }
     /** @return a {@link XrQuaternionf} view of the {@code orientation} field. */
     public XrQuaternionf orientation() { return norientation(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code mainVolume} field. */
     public float mainVolume() { return nmainVolume(address()); }
     /** @return the value of the {@code lfeGain} field. */
@@ -154,7 +150,6 @@ public class XrSoundFieldConfigBD extends Struct<XrSoundFieldConfigBD> implement
         baseSpace(baseSpace);
         mainVolume(mainVolume);
         lfeGain(lfeGain);
-
         return this;
     }
 
@@ -184,7 +179,7 @@ public class XrSoundFieldConfigBD extends Struct<XrSoundFieldConfigBD> implement
 
     /** Returns a new {@code XrSoundFieldConfigBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundFieldConfigBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundFieldConfigBD(memAddress(container), container);
     }
 
@@ -222,7 +217,7 @@ public class XrSoundFieldConfigBD extends Struct<XrSoundFieldConfigBD> implement
      * @param capacity the buffer capacity
      */
     public static XrSoundFieldConfigBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,19 +276,19 @@ public class XrSoundFieldConfigBD extends Struct<XrSoundFieldConfigBD> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundFieldConfigBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundFieldConfigBD.NEXT); }
-    /** Unsafe version of {@link #enabled}. */
+    /** Unsafe version of {@link #enabled() enabled}. */
     public static int nenabled(long struct) { return memGetInt(struct + XrSoundFieldConfigBD.ENABLED); }
-    /** Unsafe version of {@link #orientation}. */
+    /** Unsafe version of {@link #orientation() orientation}. */
     public static XrQuaternionf norientation(long struct) { return XrQuaternionf.create(struct + XrSoundFieldConfigBD.ORIENTATION); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSoundFieldConfigBD.BASESPACE); }
-    /** Unsafe version of {@link #mainVolume}. */
+    /** Unsafe version of {@link #mainVolume() mainVolume}. */
     public static float nmainVolume(long struct) { return memGetFloat(struct + XrSoundFieldConfigBD.MAINVOLUME); }
-    /** Unsafe version of {@link #lfeGain}. */
+    /** Unsafe version of {@link #lfeGain() lfeGain}. */
     public static float nlfeGain(long struct) { return memGetFloat(struct + XrSoundFieldConfigBD.LFEGAIN); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -364,19 +359,15 @@ public class XrSoundFieldConfigBD extends Struct<XrSoundFieldConfigBD> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundFieldConfigBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundFieldConfigBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundFieldConfigBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundFieldConfigBD.nnext(address()); }
         /** @return the value of the {@code enabled} field. */
-        @NativeType("XrBool32")
-        public boolean enabled() { return XrSoundFieldConfigBD.nenabled(address()) != 0; }
+        public @NativeType("XrBool32") boolean enabled() { return XrSoundFieldConfigBD.nenabled(address()) != 0; }
         /** @return a {@link XrQuaternionf} view of the {@code orientation} field. */
         public XrQuaternionf orientation() { return XrSoundFieldConfigBD.norientation(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSoundFieldConfigBD.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSoundFieldConfigBD.nbaseSpace(address()); }
         /** @return the value of the {@code mainVolume} field. */
         public float mainVolume() { return XrSoundFieldConfigBD.nmainVolume(address()); }
         /** @return the value of the {@code lfeGain} field. */

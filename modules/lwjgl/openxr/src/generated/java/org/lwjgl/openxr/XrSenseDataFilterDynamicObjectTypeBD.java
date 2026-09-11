@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
         TYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSenseDataFilterDynamicObjectTypeBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code typeCount} field. */
-    @NativeType("uint32_t")
-    public int typeCount() { return ntypeCount(address()); }
+    public @NativeType("uint32_t") int typeCount() { return ntypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code types} field. */
-    @NativeType("XrDynamicObjectTypeBD const *")
-    public IntBuffer types() { return ntypes(address()); }
+    public @NativeType("XrDynamicObjectTypeBD const *") IntBuffer types() { return ntypes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSenseDataFilterDynamicObjectTypeBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
         type(type);
         next(next);
         types(types);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
 
     /** Returns a new {@code XrSenseDataFilterDynamicObjectTypeBD} instance allocated with {@link BufferUtils}. */
     public static XrSenseDataFilterDynamicObjectTypeBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSenseDataFilterDynamicObjectTypeBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
      * @param capacity the buffer capacity
      */
     public static XrSenseDataFilterDynamicObjectTypeBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSenseDataFilterDynamicObjectTypeBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSenseDataFilterDynamicObjectTypeBD.NEXT); }
-    /** Unsafe version of {@link #typeCount}. */
+    /** Unsafe version of {@link #typeCount() typeCount}. */
     public static int ntypeCount(long struct) { return memGetInt(struct + XrSenseDataFilterDynamicObjectTypeBD.TYPECOUNT); }
     /** Unsafe version of {@link #types() types}. */
     public static IntBuffer ntypes(long struct) { return memIntBuffer(memGetAddress(struct + XrSenseDataFilterDynamicObjectTypeBD.TYPES), ntypeCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
     /** Sets the specified value to the {@code typeCount} field of the specified {@code struct}. */
     public static void ntypeCount(long struct, int value) { memPutInt(struct + XrSenseDataFilterDynamicObjectTypeBD.TYPECOUNT, value); }
     /** Unsafe version of {@link #types(IntBuffer) types}. */
-    public static void ntypes(long struct, IntBuffer value) { memPutAddress(struct + XrSenseDataFilterDynamicObjectTypeBD.TYPES, memAddress(value)); ntypeCount(struct, value.remaining()); }
+    public static void ntypes(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSenseDataFilterDynamicObjectTypeBD.TYPES, memAddress(value));
+        ntypeCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSenseDataFilterDynamicObjectTypeBD extends Struct<XrSenseDataFilt
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSenseDataFilterDynamicObjectTypeBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSenseDataFilterDynamicObjectTypeBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSenseDataFilterDynamicObjectTypeBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSenseDataFilterDynamicObjectTypeBD.nnext(address()); }
         /** @return the value of the {@code typeCount} field. */
-        @NativeType("uint32_t")
-        public int typeCount() { return XrSenseDataFilterDynamicObjectTypeBD.ntypeCount(address()); }
+        public @NativeType("uint32_t") int typeCount() { return XrSenseDataFilterDynamicObjectTypeBD.ntypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code types} field. */
-        @NativeType("XrDynamicObjectTypeBD const *")
-        public IntBuffer types() { return XrSenseDataFilterDynamicObjectTypeBD.ntypes(address()); }
+        public @NativeType("XrDynamicObjectTypeBD const *") IntBuffer types() { return XrSenseDataFilterDynamicObjectTypeBD.ntypes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSenseDataFilterDynamicObjectTypeBD.Buffer type(@NativeType("XrStructureType") int value) { XrSenseDataFilterDynamicObjectTypeBD.ntype(address(), value); return this; }

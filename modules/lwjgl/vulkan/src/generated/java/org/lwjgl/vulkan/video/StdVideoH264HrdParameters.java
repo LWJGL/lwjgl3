@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH264.*;
 
 /**
@@ -57,7 +55,7 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
         TIME_OFFSET_LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -103,51 +101,39 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH264HrdParameters(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code cpb_cnt_minus1} field. */
-    @NativeType("uint8_t")
-    public byte cpb_cnt_minus1() { return ncpb_cnt_minus1(address()); }
+    public @NativeType("uint8_t") byte cpb_cnt_minus1() { return ncpb_cnt_minus1(address()); }
     /** @return the value of the {@code bit_rate_scale} field. */
-    @NativeType("uint8_t")
-    public byte bit_rate_scale() { return nbit_rate_scale(address()); }
+    public @NativeType("uint8_t") byte bit_rate_scale() { return nbit_rate_scale(address()); }
     /** @return the value of the {@code cpb_size_scale} field. */
-    @NativeType("uint8_t")
-    public byte cpb_size_scale() { return ncpb_size_scale(address()); }
+    public @NativeType("uint8_t") byte cpb_size_scale() { return ncpb_size_scale(address()); }
     /** @return a {@link IntBuffer} view of the {@code bit_rate_value_minus1} field. */
-    @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]")
-    public IntBuffer bit_rate_value_minus1() { return nbit_rate_value_minus1(address()); }
+    public @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]") IntBuffer bit_rate_value_minus1() { return nbit_rate_value_minus1(address()); }
     /** @return the value at the specified index of the {@code bit_rate_value_minus1} field. */
-    @NativeType("uint32_t")
-    public int bit_rate_value_minus1(int index) { return nbit_rate_value_minus1(address(), index); }
+    public @NativeType("uint32_t") int bit_rate_value_minus1(int index) { return nbit_rate_value_minus1(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code cpb_size_value_minus1} field. */
-    @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]")
-    public IntBuffer cpb_size_value_minus1() { return ncpb_size_value_minus1(address()); }
+    public @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]") IntBuffer cpb_size_value_minus1() { return ncpb_size_value_minus1(address()); }
     /** @return the value at the specified index of the {@code cpb_size_value_minus1} field. */
-    @NativeType("uint32_t")
-    public int cpb_size_value_minus1(int index) { return ncpb_size_value_minus1(address(), index); }
+    public @NativeType("uint32_t") int cpb_size_value_minus1(int index) { return ncpb_size_value_minus1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code cbr_flag} field. */
-    @NativeType("uint8_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]")
-    public ByteBuffer cbr_flag() { return ncbr_flag(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]") ByteBuffer cbr_flag() { return ncbr_flag(address()); }
     /** @return the value at the specified index of the {@code cbr_flag} field. */
-    @NativeType("uint8_t")
-    public byte cbr_flag(int index) { return ncbr_flag(address(), index); }
+    public @NativeType("uint8_t") byte cbr_flag(int index) { return ncbr_flag(address(), index); }
     /** @return the value of the {@code initial_cpb_removal_delay_length_minus1} field. */
-    @NativeType("uint32_t")
-    public int initial_cpb_removal_delay_length_minus1() { return ninitial_cpb_removal_delay_length_minus1(address()); }
+    public @NativeType("uint32_t") int initial_cpb_removal_delay_length_minus1() { return ninitial_cpb_removal_delay_length_minus1(address()); }
     /** @return the value of the {@code cpb_removal_delay_length_minus1} field. */
-    @NativeType("uint32_t")
-    public int cpb_removal_delay_length_minus1() { return ncpb_removal_delay_length_minus1(address()); }
+    public @NativeType("uint32_t") int cpb_removal_delay_length_minus1() { return ncpb_removal_delay_length_minus1(address()); }
     /** @return the value of the {@code dpb_output_delay_length_minus1} field. */
-    @NativeType("uint32_t")
-    public int dpb_output_delay_length_minus1() { return ndpb_output_delay_length_minus1(address()); }
+    public @NativeType("uint32_t") int dpb_output_delay_length_minus1() { return ndpb_output_delay_length_minus1(address()); }
     /** @return the value of the {@code time_offset_length} field. */
-    @NativeType("uint32_t")
-    public int time_offset_length() { return ntime_offset_length(address()); }
+    public @NativeType("uint32_t") int time_offset_length() { return ntime_offset_length(address()); }
 
     /** Sets the specified value to the {@code cpb_cnt_minus1} field. */
     public StdVideoH264HrdParameters cpb_cnt_minus1(@NativeType("uint8_t") byte value) { ncpb_cnt_minus1(address(), value); return this; }
@@ -199,7 +185,6 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
         cpb_removal_delay_length_minus1(cpb_removal_delay_length_minus1);
         dpb_output_delay_length_minus1(dpb_output_delay_length_minus1);
         time_offset_length(time_offset_length);
-
         return this;
     }
 
@@ -229,7 +214,7 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
 
     /** Returns a new {@code StdVideoH264HrdParameters} instance allocated with {@link BufferUtils}. */
     public static StdVideoH264HrdParameters create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH264HrdParameters(memAddress(container), container);
     }
 
@@ -267,7 +252,7 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
      * @param capacity the buffer capacity
      */
     public static StdVideoH264HrdParameters.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -326,38 +311,32 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cpb_cnt_minus1}. */
+    /** Unsafe version of {@link #cpb_cnt_minus1() cpb_cnt_minus1}. */
     public static byte ncpb_cnt_minus1(long struct) { return memGetByte(struct + StdVideoH264HrdParameters.CPB_CNT_MINUS1); }
-    /** Unsafe version of {@link #bit_rate_scale}. */
+    /** Unsafe version of {@link #bit_rate_scale() bit_rate_scale}. */
     public static byte nbit_rate_scale(long struct) { return memGetByte(struct + StdVideoH264HrdParameters.BIT_RATE_SCALE); }
-    /** Unsafe version of {@link #cpb_size_scale}. */
+    /** Unsafe version of {@link #cpb_size_scale() cpb_size_scale}. */
     public static byte ncpb_size_scale(long struct) { return memGetByte(struct + StdVideoH264HrdParameters.CPB_SIZE_SCALE); }
     static byte nreserved1(long struct) { return memGetByte(struct + StdVideoH264HrdParameters.RESERVED1); }
-    /** Unsafe version of {@link #bit_rate_value_minus1}. */
+    /** Unsafe version of {@link #bit_rate_value_minus1() bit_rate_value_minus1}. */
     public static IntBuffer nbit_rate_value_minus1(long struct) { return memIntBuffer(struct + StdVideoH264HrdParameters.BIT_RATE_VALUE_MINUS1, STD_VIDEO_H264_CPB_CNT_LIST_SIZE); }
     /** Unsafe version of {@link #bit_rate_value_minus1(int) bit_rate_value_minus1}. */
-    public static int nbit_rate_value_minus1(long struct, int index) {
-        return memGetInt(struct + StdVideoH264HrdParameters.BIT_RATE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4);
-    }
-    /** Unsafe version of {@link #cpb_size_value_minus1}. */
+    public static int nbit_rate_value_minus1(long struct, int index) { return memGetInt(struct + StdVideoH264HrdParameters.BIT_RATE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4); }
+    /** Unsafe version of {@link #cpb_size_value_minus1() cpb_size_value_minus1}. */
     public static IntBuffer ncpb_size_value_minus1(long struct) { return memIntBuffer(struct + StdVideoH264HrdParameters.CPB_SIZE_VALUE_MINUS1, STD_VIDEO_H264_CPB_CNT_LIST_SIZE); }
     /** Unsafe version of {@link #cpb_size_value_minus1(int) cpb_size_value_minus1}. */
-    public static int ncpb_size_value_minus1(long struct, int index) {
-        return memGetInt(struct + StdVideoH264HrdParameters.CPB_SIZE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4);
-    }
-    /** Unsafe version of {@link #cbr_flag}. */
+    public static int ncpb_size_value_minus1(long struct, int index) { return memGetInt(struct + StdVideoH264HrdParameters.CPB_SIZE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4); }
+    /** Unsafe version of {@link #cbr_flag() cbr_flag}. */
     public static ByteBuffer ncbr_flag(long struct) { return memByteBuffer(struct + StdVideoH264HrdParameters.CBR_FLAG, STD_VIDEO_H264_CPB_CNT_LIST_SIZE); }
     /** Unsafe version of {@link #cbr_flag(int) cbr_flag}. */
-    public static byte ncbr_flag(long struct, int index) {
-        return memGetByte(struct + StdVideoH264HrdParameters.CBR_FLAG + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #initial_cpb_removal_delay_length_minus1}. */
+    public static byte ncbr_flag(long struct, int index) { return memGetByte(struct + StdVideoH264HrdParameters.CBR_FLAG + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 1); }
+    /** Unsafe version of {@link #initial_cpb_removal_delay_length_minus1() initial_cpb_removal_delay_length_minus1}. */
     public static int ninitial_cpb_removal_delay_length_minus1(long struct) { return memGetInt(struct + StdVideoH264HrdParameters.INITIAL_CPB_REMOVAL_DELAY_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #cpb_removal_delay_length_minus1}. */
+    /** Unsafe version of {@link #cpb_removal_delay_length_minus1() cpb_removal_delay_length_minus1}. */
     public static int ncpb_removal_delay_length_minus1(long struct) { return memGetInt(struct + StdVideoH264HrdParameters.CPB_REMOVAL_DELAY_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #dpb_output_delay_length_minus1}. */
+    /** Unsafe version of {@link #dpb_output_delay_length_minus1() dpb_output_delay_length_minus1}. */
     public static int ndpb_output_delay_length_minus1(long struct) { return memGetInt(struct + StdVideoH264HrdParameters.DPB_OUTPUT_DELAY_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #time_offset_length}. */
+    /** Unsafe version of {@link #time_offset_length() time_offset_length}. */
     public static int ntime_offset_length(long struct) { return memGetInt(struct + StdVideoH264HrdParameters.TIME_OFFSET_LENGTH); }
 
     /** Unsafe version of {@link #cpb_cnt_minus1(byte) cpb_cnt_minus1}. */
@@ -369,31 +348,31 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
     static void nreserved1(long struct, byte value) { memPutByte(struct + StdVideoH264HrdParameters.RESERVED1, value); }
     /** Unsafe version of {@link #bit_rate_value_minus1(IntBuffer) bit_rate_value_minus1}. */
     public static void nbit_rate_value_minus1(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_CPB_CNT_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_CPB_CNT_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH264HrdParameters.BIT_RATE_VALUE_MINUS1, value.remaining() * 4);
     }
     /** Unsafe version of {@link #bit_rate_value_minus1(int, int) bit_rate_value_minus1}. */
-    public static void nbit_rate_value_minus1(long struct, int index, int value) {
-        memPutInt(struct + StdVideoH264HrdParameters.BIT_RATE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4, value);
-    }
+    public static void nbit_rate_value_minus1(long struct, int index, int value) { memPutInt(struct + StdVideoH264HrdParameters.BIT_RATE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4, value); }
     /** Unsafe version of {@link #cpb_size_value_minus1(IntBuffer) cpb_size_value_minus1}. */
     public static void ncpb_size_value_minus1(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_CPB_CNT_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_CPB_CNT_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH264HrdParameters.CPB_SIZE_VALUE_MINUS1, value.remaining() * 4);
     }
     /** Unsafe version of {@link #cpb_size_value_minus1(int, int) cpb_size_value_minus1}. */
-    public static void ncpb_size_value_minus1(long struct, int index, int value) {
-        memPutInt(struct + StdVideoH264HrdParameters.CPB_SIZE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4, value);
-    }
+    public static void ncpb_size_value_minus1(long struct, int index, int value) { memPutInt(struct + StdVideoH264HrdParameters.CPB_SIZE_VALUE_MINUS1 + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 4, value); }
     /** Unsafe version of {@link #cbr_flag(ByteBuffer) cbr_flag}. */
     public static void ncbr_flag(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_CPB_CNT_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_CPB_CNT_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH264HrdParameters.CBR_FLAG, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cbr_flag(int, byte) cbr_flag}. */
-    public static void ncbr_flag(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoH264HrdParameters.CBR_FLAG + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 1, value);
-    }
+    public static void ncbr_flag(long struct, int index, byte value) { memPutByte(struct + StdVideoH264HrdParameters.CBR_FLAG + check(index, STD_VIDEO_H264_CPB_CNT_LIST_SIZE) * 1, value); }
     /** Unsafe version of {@link #initial_cpb_removal_delay_length_minus1(int) initial_cpb_removal_delay_length_minus1}. */
     public static void ninitial_cpb_removal_delay_length_minus1(long struct, int value) { memPutInt(struct + StdVideoH264HrdParameters.INITIAL_CPB_REMOVAL_DELAY_LENGTH_MINUS1, value); }
     /** Unsafe version of {@link #cpb_removal_delay_length_minus1(int) cpb_removal_delay_length_minus1}. */
@@ -447,44 +426,31 @@ public class StdVideoH264HrdParameters extends Struct<StdVideoH264HrdParameters>
         }
 
         /** @return the value of the {@code cpb_cnt_minus1} field. */
-        @NativeType("uint8_t")
-        public byte cpb_cnt_minus1() { return StdVideoH264HrdParameters.ncpb_cnt_minus1(address()); }
+        public @NativeType("uint8_t") byte cpb_cnt_minus1() { return StdVideoH264HrdParameters.ncpb_cnt_minus1(address()); }
         /** @return the value of the {@code bit_rate_scale} field. */
-        @NativeType("uint8_t")
-        public byte bit_rate_scale() { return StdVideoH264HrdParameters.nbit_rate_scale(address()); }
+        public @NativeType("uint8_t") byte bit_rate_scale() { return StdVideoH264HrdParameters.nbit_rate_scale(address()); }
         /** @return the value of the {@code cpb_size_scale} field. */
-        @NativeType("uint8_t")
-        public byte cpb_size_scale() { return StdVideoH264HrdParameters.ncpb_size_scale(address()); }
+        public @NativeType("uint8_t") byte cpb_size_scale() { return StdVideoH264HrdParameters.ncpb_size_scale(address()); }
         /** @return a {@link IntBuffer} view of the {@code bit_rate_value_minus1} field. */
-        @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]")
-        public IntBuffer bit_rate_value_minus1() { return StdVideoH264HrdParameters.nbit_rate_value_minus1(address()); }
+        public @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]") IntBuffer bit_rate_value_minus1() { return StdVideoH264HrdParameters.nbit_rate_value_minus1(address()); }
         /** @return the value at the specified index of the {@code bit_rate_value_minus1} field. */
-        @NativeType("uint32_t")
-        public int bit_rate_value_minus1(int index) { return StdVideoH264HrdParameters.nbit_rate_value_minus1(address(), index); }
+        public @NativeType("uint32_t") int bit_rate_value_minus1(int index) { return StdVideoH264HrdParameters.nbit_rate_value_minus1(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code cpb_size_value_minus1} field. */
-        @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]")
-        public IntBuffer cpb_size_value_minus1() { return StdVideoH264HrdParameters.ncpb_size_value_minus1(address()); }
+        public @NativeType("uint32_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]") IntBuffer cpb_size_value_minus1() { return StdVideoH264HrdParameters.ncpb_size_value_minus1(address()); }
         /** @return the value at the specified index of the {@code cpb_size_value_minus1} field. */
-        @NativeType("uint32_t")
-        public int cpb_size_value_minus1(int index) { return StdVideoH264HrdParameters.ncpb_size_value_minus1(address(), index); }
+        public @NativeType("uint32_t") int cpb_size_value_minus1(int index) { return StdVideoH264HrdParameters.ncpb_size_value_minus1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code cbr_flag} field. */
-        @NativeType("uint8_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]")
-        public ByteBuffer cbr_flag() { return StdVideoH264HrdParameters.ncbr_flag(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H264_CPB_CNT_LIST_SIZE]") ByteBuffer cbr_flag() { return StdVideoH264HrdParameters.ncbr_flag(address()); }
         /** @return the value at the specified index of the {@code cbr_flag} field. */
-        @NativeType("uint8_t")
-        public byte cbr_flag(int index) { return StdVideoH264HrdParameters.ncbr_flag(address(), index); }
+        public @NativeType("uint8_t") byte cbr_flag(int index) { return StdVideoH264HrdParameters.ncbr_flag(address(), index); }
         /** @return the value of the {@code initial_cpb_removal_delay_length_minus1} field. */
-        @NativeType("uint32_t")
-        public int initial_cpb_removal_delay_length_minus1() { return StdVideoH264HrdParameters.ninitial_cpb_removal_delay_length_minus1(address()); }
+        public @NativeType("uint32_t") int initial_cpb_removal_delay_length_minus1() { return StdVideoH264HrdParameters.ninitial_cpb_removal_delay_length_minus1(address()); }
         /** @return the value of the {@code cpb_removal_delay_length_minus1} field. */
-        @NativeType("uint32_t")
-        public int cpb_removal_delay_length_minus1() { return StdVideoH264HrdParameters.ncpb_removal_delay_length_minus1(address()); }
+        public @NativeType("uint32_t") int cpb_removal_delay_length_minus1() { return StdVideoH264HrdParameters.ncpb_removal_delay_length_minus1(address()); }
         /** @return the value of the {@code dpb_output_delay_length_minus1} field. */
-        @NativeType("uint32_t")
-        public int dpb_output_delay_length_minus1() { return StdVideoH264HrdParameters.ndpb_output_delay_length_minus1(address()); }
+        public @NativeType("uint32_t") int dpb_output_delay_length_minus1() { return StdVideoH264HrdParameters.ndpb_output_delay_length_minus1(address()); }
         /** @return the value of the {@code time_offset_length} field. */
-        @NativeType("uint32_t")
-        public int time_offset_length() { return StdVideoH264HrdParameters.ntime_offset_length(address()); }
+        public @NativeType("uint32_t") int time_offset_length() { return StdVideoH264HrdParameters.ntime_offset_length(address()); }
 
         /** Sets the specified value to the {@code cpb_cnt_minus1} field. */
         public StdVideoH264HrdParameters.Buffer cpb_cnt_minus1(@NativeType("uint8_t") byte value) { StdVideoH264HrdParameters.ncpb_cnt_minus1(address(), value); return this; }

@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.video.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre><code>
@@ -41,7 +39,7 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
         PSTDREFERENCEINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -71,21 +69,19 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1DpbSlotInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link StdVideoEncodeAV1ReferenceInfo} view of the struct pointed to by the {@code pStdReferenceInfo} field. */
-    @NativeType("StdVideoEncodeAV1ReferenceInfo const *")
-    public StdVideoEncodeAV1ReferenceInfo pStdReferenceInfo() { return npStdReferenceInfo(address()); }
+    public @NativeType("StdVideoEncodeAV1ReferenceInfo const *") StdVideoEncodeAV1ReferenceInfo pStdReferenceInfo() { return npStdReferenceInfo(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeAV1DpbSlotInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
         sType(sType);
         pNext(pNext);
         pStdReferenceInfo(pStdReferenceInfo);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
 
     /** Returns a new {@code VkVideoEncodeAV1DpbSlotInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1DpbSlotInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1DpbSlotInfoKHR(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1DpbSlotInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +227,11 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeAV1DpbSlotInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeAV1DpbSlotInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pStdReferenceInfo}. */
+    /** Unsafe version of {@link #pStdReferenceInfo() pStdReferenceInfo}. */
     public static StdVideoEncodeAV1ReferenceInfo npStdReferenceInfo(long struct) { return StdVideoEncodeAV1ReferenceInfo.create(memGetAddress(struct + VkVideoEncodeAV1DpbSlotInfoKHR.PSTDREFERENCEINFO)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -252,7 +247,7 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pStdReferenceInfo = memGetAddress(struct + VkVideoEncodeAV1DpbSlotInfoKHR.PSTDREFERENCEINFO);
+        var pStdReferenceInfo = memGetAddress(struct + VkVideoEncodeAV1DpbSlotInfoKHR.PSTDREFERENCEINFO);
         check(pStdReferenceInfo);
         StdVideoEncodeAV1ReferenceInfo.validate(pStdReferenceInfo);
     }
@@ -301,14 +296,11 @@ public class VkVideoEncodeAV1DpbSlotInfoKHR extends Struct<VkVideoEncodeAV1DpbSl
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeAV1DpbSlotInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeAV1DpbSlotInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeAV1DpbSlotInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeAV1DpbSlotInfoKHR.npNext(address()); }
         /** @return a {@link StdVideoEncodeAV1ReferenceInfo} view of the struct pointed to by the {@code pStdReferenceInfo} field. */
-        @NativeType("StdVideoEncodeAV1ReferenceInfo const *")
-        public StdVideoEncodeAV1ReferenceInfo pStdReferenceInfo() { return VkVideoEncodeAV1DpbSlotInfoKHR.npStdReferenceInfo(address()); }
+        public @NativeType("StdVideoEncodeAV1ReferenceInfo const *") StdVideoEncodeAV1ReferenceInfo pStdReferenceInfo() { return VkVideoEncodeAV1DpbSlotInfoKHR.npStdReferenceInfo(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeAV1DpbSlotInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeAV1DpbSlotInfoKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR extends Struct<Vk
         RAYTRACINGPIPELINETRACERAYSINDIRECT2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR extends Struct<Vk
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code rayTracingMaintenance1} field. */
-    @NativeType("VkBool32")
-    public boolean rayTracingMaintenance1() { return nrayTracingMaintenance1(address()) != 0; }
+    public @NativeType("VkBool32") boolean rayTracingMaintenance1() { return nrayTracingMaintenance1(address()) != 0; }
     /** @return the value of the {@code rayTracingPipelineTraceRaysIndirect2} field. */
-    @NativeType("VkBool32")
-    public boolean rayTracingPipelineTraceRaysIndirect2() { return nrayTracingPipelineTraceRaysIndirect2(address()) != 0; }
+    public @NativeType("VkBool32") boolean rayTracingPipelineTraceRaysIndirect2() { return nrayTracingPipelineTraceRaysIndirect2(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR extends Struct<Vk
         pNext(pNext);
         rayTracingMaintenance1(rayTracingMaintenance1);
         rayTracingPipelineTraceRaysIndirect2(rayTracingPipelineTraceRaysIndirect2);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR extends Struct<Vk
 
     /** Returns a new {@code VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR extends Struct<Vk
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR extends Struct<Vk
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #rayTracingMaintenance1}. */
+    /** Unsafe version of {@link #rayTracingMaintenance1() rayTracingMaintenance1}. */
     public static int nrayTracingMaintenance1(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.RAYTRACINGMAINTENANCE1); }
-    /** Unsafe version of {@link #rayTracingPipelineTraceRaysIndirect2}. */
+    /** Unsafe version of {@link #rayTracingPipelineTraceRaysIndirect2() rayTracingPipelineTraceRaysIndirect2}. */
     public static int nrayTracingPipelineTraceRaysIndirect2(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.RAYTRACINGPIPELINETRACERAYSINDIRECT2); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR extends Struct<Vk
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.npNext(address()); }
         /** @return the value of the {@code rayTracingMaintenance1} field. */
-        @NativeType("VkBool32")
-        public boolean rayTracingMaintenance1() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.nrayTracingMaintenance1(address()) != 0; }
+        public @NativeType("VkBool32") boolean rayTracingMaintenance1() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.nrayTracingMaintenance1(address()) != 0; }
         /** @return the value of the {@code rayTracingPipelineTraceRaysIndirect2} field. */
-        @NativeType("VkBool32")
-        public boolean rayTracingPipelineTraceRaysIndirect2() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.nrayTracingPipelineTraceRaysIndirect2(address()) != 0; }
+        public @NativeType("VkBool32") boolean rayTracingPipelineTraceRaysIndirect2() { return VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.nrayTracingPipelineTraceRaysIndirect2(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceRayTracingMaintenance1FeaturesKHR.nsType(address(), value); return this; }

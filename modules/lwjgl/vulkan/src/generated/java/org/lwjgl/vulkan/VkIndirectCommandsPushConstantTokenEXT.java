@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,7 +35,7 @@ public class VkIndirectCommandsPushConstantTokenEXT extends Struct<VkIndirectCom
     static {
         VkPushConstantRange.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkPushConstantRange.SIZEOF, VkPushConstantRange.ALIGNOF)
         );
 
@@ -62,7 +61,8 @@ public class VkIndirectCommandsPushConstantTokenEXT extends Struct<VkIndirectCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsPushConstantTokenEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -102,7 +102,7 @@ public class VkIndirectCommandsPushConstantTokenEXT extends Struct<VkIndirectCom
 
     /** Returns a new {@code VkIndirectCommandsPushConstantTokenEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsPushConstantTokenEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsPushConstantTokenEXT(memAddress(container), container);
     }
 
@@ -140,7 +140,7 @@ public class VkIndirectCommandsPushConstantTokenEXT extends Struct<VkIndirectCom
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsPushConstantTokenEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -199,7 +199,7 @@ public class VkIndirectCommandsPushConstantTokenEXT extends Struct<VkIndirectCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #updateRange}. */
+    /** Unsafe version of {@link #updateRange() updateRange}. */
     public static VkPushConstantRange nupdateRange(long struct) { return VkPushConstantRange.create(struct + VkIndirectCommandsPushConstantTokenEXT.UPDATERANGE); }
 
     /** Unsafe version of {@link #updateRange(VkPushConstantRange) updateRange}. */

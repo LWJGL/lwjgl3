@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSwapchainCounterCreateInfoEXT extends Struct<VkSwapchainCounterCr
         SURFACECOUNTERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSwapchainCounterCreateInfoEXT extends Struct<VkSwapchainCounterCr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainCounterCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code surfaceCounters} field. */
-    @NativeType("VkSurfaceCounterFlagsEXT")
-    public int surfaceCounters() { return nsurfaceCounters(address()); }
+    public @NativeType("VkSurfaceCounterFlagsEXT") int surfaceCounters() { return nsurfaceCounters(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainCounterCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSwapchainCounterCreateInfoEXT extends Struct<VkSwapchainCounterCr
         sType(sType);
         pNext(pNext);
         surfaceCounters(surfaceCounters);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSwapchainCounterCreateInfoEXT extends Struct<VkSwapchainCounterCr
 
     /** Returns a new {@code VkSwapchainCounterCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainCounterCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainCounterCreateInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSwapchainCounterCreateInfoEXT extends Struct<VkSwapchainCounterCr
      * @param capacity the buffer capacity
      */
     public static VkSwapchainCounterCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSwapchainCounterCreateInfoEXT extends Struct<VkSwapchainCounterCr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainCounterCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainCounterCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #surfaceCounters}. */
+    /** Unsafe version of {@link #surfaceCounters() surfaceCounters}. */
     public static int nsurfaceCounters(long struct) { return memGetInt(struct + VkSwapchainCounterCreateInfoEXT.SURFACECOUNTERS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSwapchainCounterCreateInfoEXT extends Struct<VkSwapchainCounterCr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainCounterCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainCounterCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainCounterCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainCounterCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code surfaceCounters} field. */
-        @NativeType("VkSurfaceCounterFlagsEXT")
-        public int surfaceCounters() { return VkSwapchainCounterCreateInfoEXT.nsurfaceCounters(address()); }
+        public @NativeType("VkSurfaceCounterFlagsEXT") int surfaceCounters() { return VkSwapchainCounterCreateInfoEXT.nsurfaceCounters(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainCounterCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainCounterCreateInfoEXT.nsType(address(), value); return this; }

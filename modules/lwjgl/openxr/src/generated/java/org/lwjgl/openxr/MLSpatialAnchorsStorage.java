@@ -5,17 +5,35 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MLSpatialAnchorsStorage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorsStorageML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long storage);
+        int DestroySpatialAnchorsStorageML(MemorySegment __functionAddress, @FFMPointer long storage);
+        int QuerySpatialAnchorsAsyncML(MemorySegment __functionAddress, @FFMPointer long storage, @FFMPointer long queryInfo, @FFMPointer long future);
+        int QuerySpatialAnchorsCompleteML(MemorySegment __functionAddress, @FFMPointer long storage, long future, @FFMPointer long completion);
+        int PublishSpatialAnchorsAsyncML(MemorySegment __functionAddress, @FFMPointer long storage, @FFMPointer long publishInfo, @FFMPointer long future);
+        int PublishSpatialAnchorsCompleteML(MemorySegment __functionAddress, @FFMPointer long storage, long future, @FFMPointer long completion);
+        int DeleteSpatialAnchorsAsyncML(MemorySegment __functionAddress, @FFMPointer long storage, @FFMPointer long deleteInfo, @FFMPointer long future);
+        int DeleteSpatialAnchorsCompleteML(MemorySegment __functionAddress, @FFMPointer long storage, long future, @FFMPointer long completion);
+        int UpdateSpatialAnchorsExpirationAsyncML(MemorySegment __functionAddress, @FFMPointer long storage, @FFMPointer long updateInfo, @FFMPointer long future);
+        int UpdateSpatialAnchorsExpirationCompleteML(MemorySegment __functionAddress, @FFMPointer long storage, long future, @FFMPointer long completion);
+    }
 
     public static final int XR_ML_spatial_anchors_storage_SPEC_VERSION = 1;
 
@@ -48,16 +66,12 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrCreateSpatialAnchorsStorageML(XrSession session, XrSpatialAnchorsCreateStorageInfoML const * createInfo, XrSpatialAnchorsStorageML * storage)} */
     public static int nxrCreateSpatialAnchorsStorageML(XrSession session, long createInfo, long storage) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorsStorageML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, storage, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorsStorageML;
+        return $.CreateSpatialAnchorsStorageML(__functionAddress, session.address(), createInfo, storage);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorsStorageML(XrSession session, XrSpatialAnchorsCreateStorageInfoML const * createInfo, XrSpatialAnchorsStorageML * storage)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorsStorageML(XrSession session, @NativeType("XrSpatialAnchorsCreateStorageInfoML const *") XrSpatialAnchorsCreateStorageInfoML createInfo, @NativeType("XrSpatialAnchorsStorageML *") PointerBuffer storage) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorsStorageML(XrSession session, @NativeType("XrSpatialAnchorsCreateStorageInfoML const *") XrSpatialAnchorsCreateStorageInfoML createInfo, @NativeType("XrSpatialAnchorsStorageML *") PointerBuffer storage) {
         if (CHECKS) {
             check(storage, 1);
         }
@@ -67,29 +81,21 @@ public class MLSpatialAnchorsStorage {
     // --- [ xrDestroySpatialAnchorsStorageML ] ---
 
     /** {@code XrResult xrDestroySpatialAnchorsStorageML(XrSpatialAnchorsStorageML storage)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpatialAnchorsStorageML(XrSpatialAnchorsStorageML storage) {
-        long __functionAddress = storage.getCapabilities().xrDestroySpatialAnchorsStorageML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(storage.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpatialAnchorsStorageML(XrSpatialAnchorsStorageML storage) {
+        var __functionAddress = storage.capabilities().xrDestroySpatialAnchorsStorageML;
+        return $.DestroySpatialAnchorsStorageML(__functionAddress, storage.address());
     }
 
     // --- [ xrQuerySpatialAnchorsAsyncML ] ---
 
     /** {@code XrResult xrQuerySpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsQueryInfoBaseHeaderML const * queryInfo, XrFutureEXT * future)} */
     public static int nxrQuerySpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, long queryInfo, long future) {
-        long __functionAddress = storage.getCapabilities().xrQuerySpatialAnchorsAsyncML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(storage.address(), queryInfo, future, __functionAddress);
+        var __functionAddress = storage.capabilities().xrQuerySpatialAnchorsAsyncML;
+        return $.QuerySpatialAnchorsAsyncML(__functionAddress, storage.address(), queryInfo, future);
     }
 
     /** {@code XrResult xrQuerySpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsQueryInfoBaseHeaderML const * queryInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrQuerySpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsQueryInfoBaseHeaderML const *") XrSpatialAnchorsQueryInfoBaseHeaderML queryInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrQuerySpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsQueryInfoBaseHeaderML const *") XrSpatialAnchorsQueryInfoBaseHeaderML queryInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -100,16 +106,12 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrQuerySpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsQueryCompletionML * completion)} */
     public static int nxrQuerySpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, long future, long completion) {
-        long __functionAddress = storage.getCapabilities().xrQuerySpatialAnchorsCompleteML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(storage.address(), future, completion, __functionAddress);
+        var __functionAddress = storage.capabilities().xrQuerySpatialAnchorsCompleteML;
+        return $.QuerySpatialAnchorsCompleteML(__functionAddress, storage.address(), future, completion);
     }
 
     /** {@code XrResult xrQuerySpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsQueryCompletionML * completion)} */
-    @NativeType("XrResult")
-    public static int xrQuerySpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsQueryCompletionML *") XrSpatialAnchorsQueryCompletionML completion) {
+    public static @NativeType("XrResult") int xrQuerySpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsQueryCompletionML *") XrSpatialAnchorsQueryCompletionML completion) {
         return nxrQuerySpatialAnchorsCompleteML(storage, future, completion.address());
     }
 
@@ -117,17 +119,15 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrPublishSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsPublishInfoML const * publishInfo, XrFutureEXT * future)} */
     public static int nxrPublishSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, long publishInfo, long future) {
-        long __functionAddress = storage.getCapabilities().xrPublishSpatialAnchorsAsyncML;
+        var __functionAddress = storage.capabilities().xrPublishSpatialAnchorsAsyncML;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorsPublishInfoML.validate(publishInfo);
         }
-        return callPPPI(storage.address(), publishInfo, future, __functionAddress);
+        return $.PublishSpatialAnchorsAsyncML(__functionAddress, storage.address(), publishInfo, future);
     }
 
     /** {@code XrResult xrPublishSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsPublishInfoML const * publishInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrPublishSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsPublishInfoML const *") XrSpatialAnchorsPublishInfoML publishInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrPublishSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsPublishInfoML const *") XrSpatialAnchorsPublishInfoML publishInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -138,16 +138,12 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrPublishSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsPublishCompletionML * completion)} */
     public static int nxrPublishSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, long future, long completion) {
-        long __functionAddress = storage.getCapabilities().xrPublishSpatialAnchorsCompleteML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(storage.address(), future, completion, __functionAddress);
+        var __functionAddress = storage.capabilities().xrPublishSpatialAnchorsCompleteML;
+        return $.PublishSpatialAnchorsCompleteML(__functionAddress, storage.address(), future, completion);
     }
 
     /** {@code XrResult xrPublishSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsPublishCompletionML * completion)} */
-    @NativeType("XrResult")
-    public static int xrPublishSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsPublishCompletionML *") XrSpatialAnchorsPublishCompletionML completion) {
+    public static @NativeType("XrResult") int xrPublishSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsPublishCompletionML *") XrSpatialAnchorsPublishCompletionML completion) {
         return nxrPublishSpatialAnchorsCompleteML(storage, future, completion.address());
     }
 
@@ -155,17 +151,15 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrDeleteSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsDeleteInfoML const * deleteInfo, XrFutureEXT * future)} */
     public static int nxrDeleteSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, long deleteInfo, long future) {
-        long __functionAddress = storage.getCapabilities().xrDeleteSpatialAnchorsAsyncML;
+        var __functionAddress = storage.capabilities().xrDeleteSpatialAnchorsAsyncML;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorsDeleteInfoML.validate(deleteInfo);
         }
-        return callPPPI(storage.address(), deleteInfo, future, __functionAddress);
+        return $.DeleteSpatialAnchorsAsyncML(__functionAddress, storage.address(), deleteInfo, future);
     }
 
     /** {@code XrResult xrDeleteSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsDeleteInfoML const * deleteInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrDeleteSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsDeleteInfoML const *") XrSpatialAnchorsDeleteInfoML deleteInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrDeleteSpatialAnchorsAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsDeleteInfoML const *") XrSpatialAnchorsDeleteInfoML deleteInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -176,16 +170,12 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrDeleteSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsDeleteCompletionML * completion)} */
     public static int nxrDeleteSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, long future, long completion) {
-        long __functionAddress = storage.getCapabilities().xrDeleteSpatialAnchorsCompleteML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(storage.address(), future, completion, __functionAddress);
+        var __functionAddress = storage.capabilities().xrDeleteSpatialAnchorsCompleteML;
+        return $.DeleteSpatialAnchorsCompleteML(__functionAddress, storage.address(), future, completion);
     }
 
     /** {@code XrResult xrDeleteSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsDeleteCompletionML * completion)} */
-    @NativeType("XrResult")
-    public static int xrDeleteSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsDeleteCompletionML *") XrSpatialAnchorsDeleteCompletionML completion) {
+    public static @NativeType("XrResult") int xrDeleteSpatialAnchorsCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsDeleteCompletionML *") XrSpatialAnchorsDeleteCompletionML completion) {
         return nxrDeleteSpatialAnchorsCompleteML(storage, future, completion.address());
     }
 
@@ -193,17 +183,15 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrUpdateSpatialAnchorsExpirationAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsUpdateExpirationInfoML const * updateInfo, XrFutureEXT * future)} */
     public static int nxrUpdateSpatialAnchorsExpirationAsyncML(XrSpatialAnchorsStorageML storage, long updateInfo, long future) {
-        long __functionAddress = storage.getCapabilities().xrUpdateSpatialAnchorsExpirationAsyncML;
+        var __functionAddress = storage.capabilities().xrUpdateSpatialAnchorsExpirationAsyncML;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorsUpdateExpirationInfoML.validate(updateInfo);
         }
-        return callPPPI(storage.address(), updateInfo, future, __functionAddress);
+        return $.UpdateSpatialAnchorsExpirationAsyncML(__functionAddress, storage.address(), updateInfo, future);
     }
 
     /** {@code XrResult xrUpdateSpatialAnchorsExpirationAsyncML(XrSpatialAnchorsStorageML storage, XrSpatialAnchorsUpdateExpirationInfoML const * updateInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrUpdateSpatialAnchorsExpirationAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsUpdateExpirationInfoML const *") XrSpatialAnchorsUpdateExpirationInfoML updateInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrUpdateSpatialAnchorsExpirationAsyncML(XrSpatialAnchorsStorageML storage, @NativeType("XrSpatialAnchorsUpdateExpirationInfoML const *") XrSpatialAnchorsUpdateExpirationInfoML updateInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -214,16 +202,12 @@ public class MLSpatialAnchorsStorage {
 
     /** {@code XrResult xrUpdateSpatialAnchorsExpirationCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsUpdateExpirationCompletionML * completion)} */
     public static int nxrUpdateSpatialAnchorsExpirationCompleteML(XrSpatialAnchorsStorageML storage, long future, long completion) {
-        long __functionAddress = storage.getCapabilities().xrUpdateSpatialAnchorsExpirationCompleteML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(storage.address(), future, completion, __functionAddress);
+        var __functionAddress = storage.capabilities().xrUpdateSpatialAnchorsExpirationCompleteML;
+        return $.UpdateSpatialAnchorsExpirationCompleteML(__functionAddress, storage.address(), future, completion);
     }
 
     /** {@code XrResult xrUpdateSpatialAnchorsExpirationCompleteML(XrSpatialAnchorsStorageML storage, XrFutureEXT future, XrSpatialAnchorsUpdateExpirationCompletionML * completion)} */
-    @NativeType("XrResult")
-    public static int xrUpdateSpatialAnchorsExpirationCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsUpdateExpirationCompletionML *") XrSpatialAnchorsUpdateExpirationCompletionML completion) {
+    public static @NativeType("XrResult") int xrUpdateSpatialAnchorsExpirationCompleteML(XrSpatialAnchorsStorageML storage, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorsUpdateExpirationCompletionML *") XrSpatialAnchorsUpdateExpirationCompletionML completion) {
         return nxrUpdateSpatialAnchorsExpirationCompleteML(storage, future, completion.address());
     }
 

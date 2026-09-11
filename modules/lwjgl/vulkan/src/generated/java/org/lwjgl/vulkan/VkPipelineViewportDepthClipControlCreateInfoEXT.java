@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPipelineViewportDepthClipControlCreateInfoEXT extends Struct<VkPi
         NEGATIVEONETOONE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPipelineViewportDepthClipControlCreateInfoEXT extends Struct<VkPi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportDepthClipControlCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code negativeOneToOne} field. */
-    @NativeType("VkBool32")
-    public boolean negativeOneToOne() { return nnegativeOneToOne(address()) != 0; }
+    public @NativeType("VkBool32") boolean negativeOneToOne() { return nnegativeOneToOne(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportDepthClipControlCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPipelineViewportDepthClipControlCreateInfoEXT extends Struct<VkPi
         sType(sType);
         pNext(pNext);
         negativeOneToOne(negativeOneToOne);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPipelineViewportDepthClipControlCreateInfoEXT extends Struct<VkPi
 
     /** Returns a new {@code VkPipelineViewportDepthClipControlCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportDepthClipControlCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportDepthClipControlCreateInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPipelineViewportDepthClipControlCreateInfoEXT extends Struct<VkPi
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportDepthClipControlCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPipelineViewportDepthClipControlCreateInfoEXT extends Struct<VkPi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportDepthClipControlCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportDepthClipControlCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #negativeOneToOne}. */
+    /** Unsafe version of {@link #negativeOneToOne() negativeOneToOne}. */
     public static int nnegativeOneToOne(long struct) { return memGetInt(struct + VkPipelineViewportDepthClipControlCreateInfoEXT.NEGATIVEONETOONE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPipelineViewportDepthClipControlCreateInfoEXT extends Struct<VkPi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportDepthClipControlCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportDepthClipControlCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportDepthClipControlCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportDepthClipControlCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code negativeOneToOne} field. */
-        @NativeType("VkBool32")
-        public boolean negativeOneToOne() { return VkPipelineViewportDepthClipControlCreateInfoEXT.nnegativeOneToOne(address()) != 0; }
+        public @NativeType("VkBool32") boolean negativeOneToOne() { return VkPipelineViewportDepthClipControlCreateInfoEXT.nnegativeOneToOne(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportDepthClipControlCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportDepthClipControlCreateInfoEXT.nsType(address(), value); return this; }

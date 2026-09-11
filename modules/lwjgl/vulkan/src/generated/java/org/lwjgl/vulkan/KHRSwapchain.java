@@ -7,15 +7,33 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRSwapchain {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateSwapchainKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pSwapchain);
+        void DestroySwapchainKHR(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMNullable @FFMPointer long pAllocator);
+        int GetSwapchainImagesKHR(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pSwapchainImageCount, @FFMNullable @FFMPointer long pSwapchainImages);
+        int AcquireNextImageKHR(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, long timeout, long semaphore, long fence, @FFMPointer long pImageIndex);
+        int QueuePresentKHR(MemorySegment __functionAddress, @FFMPointer long queue, @FFMPointer long pPresentInfo);
+        int GetDeviceGroupPresentCapabilitiesKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pDeviceGroupPresentCapabilities);
+        int GetDeviceGroupSurfacePresentModesKHR(MemorySegment __functionAddress, @FFMPointer long device, long surface, @FFMPointer long pModes);
+        int GetPhysicalDevicePresentRectanglesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, long surface, @FFMPointer long pRectCount, @FFMNullable @FFMPointer long pRects);
+        int AcquireNextImage2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pAcquireInfo, @FFMPointer long pImageIndex);
+    }
 
     public static final int VK_KHR_SWAPCHAIN_SPEC_VERSION = 70;
 
@@ -57,16 +75,12 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkCreateSwapchainKHR(VkDevice device, VkSwapchainCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSwapchainKHR * pSwapchain)} */
     public static int nvkCreateSwapchainKHR(VkDevice device, long pCreateInfo, long pAllocator, long pSwapchain) {
-        long __functionAddress = device.getCapabilities().vkCreateSwapchainKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pSwapchain, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateSwapchainKHR;
+        return $.CreateSwapchainKHR(__functionAddress, device.address(), pCreateInfo, pAllocator, pSwapchain);
     }
 
     /** {@code VkResult vkCreateSwapchainKHR(VkDevice device, VkSwapchainCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSwapchainKHR * pSwapchain)} */
-    @NativeType("VkResult")
-    public static int vkCreateSwapchainKHR(VkDevice device, @NativeType("VkSwapchainCreateInfoKHR const *") VkSwapchainCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSwapchainKHR *") LongBuffer pSwapchain) {
+    public static @NativeType("VkResult") int vkCreateSwapchainKHR(VkDevice device, @NativeType("VkSwapchainCreateInfoKHR const *") VkSwapchainCreateInfoKHR pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkSwapchainKHR *") LongBuffer pSwapchain) {
         if (CHECKS) {
             check(pSwapchain, 1);
         }
@@ -77,15 +91,12 @@ public class KHRSwapchain {
 
     /** {@code void vkDestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroySwapchainKHR(VkDevice device, long swapchain, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroySwapchainKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), swapchain, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroySwapchainKHR;
+        $.DestroySwapchainKHR(__functionAddress, device.address(), swapchain, pAllocator);
     }
 
     /** {@code void vkDestroySwapchainKHR(VkDevice device, VkSwapchainKHR swapchain, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroySwapchainKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroySwapchainKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroySwapchainKHR(device, swapchain, memAddressSafe(pAllocator));
     }
 
@@ -93,16 +104,12 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swapchain, uint32_t * pSwapchainImageCount, VkImage * pSwapchainImages)} */
     public static int nvkGetSwapchainImagesKHR(VkDevice device, long swapchain, long pSwapchainImageCount, long pSwapchainImages) {
-        long __functionAddress = device.getCapabilities().vkGetSwapchainImagesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), swapchain, pSwapchainImageCount, pSwapchainImages, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetSwapchainImagesKHR;
+        return $.GetSwapchainImagesKHR(__functionAddress, device.address(), swapchain, pSwapchainImageCount, pSwapchainImages);
     }
 
     /** {@code VkResult vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swapchain, uint32_t * pSwapchainImageCount, VkImage * pSwapchainImages)} */
-    @NativeType("VkResult")
-    public static int vkGetSwapchainImagesKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t *") IntBuffer pSwapchainImageCount, @NativeType("VkImage *") @Nullable LongBuffer pSwapchainImages) {
+    public static @NativeType("VkResult") int vkGetSwapchainImagesKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t *") IntBuffer pSwapchainImageCount, @Nullable @NativeType("VkImage *") LongBuffer pSwapchainImages) {
         if (CHECKS) {
             check(pSwapchainImageCount, 1);
             checkSafe(pSwapchainImages, pSwapchainImageCount.get(pSwapchainImageCount.position()));
@@ -114,16 +121,12 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapchain, uint64_t timeout, VkSemaphore semaphore, VkFence fence, uint32_t * pImageIndex)} */
     public static int nvkAcquireNextImageKHR(VkDevice device, long swapchain, long timeout, long semaphore, long fence, long pImageIndex) {
-        long __functionAddress = device.getCapabilities().vkAcquireNextImageKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJJJJPI(device.address(), swapchain, timeout, semaphore, fence, pImageIndex, __functionAddress);
+        var __functionAddress = device.capabilities().vkAcquireNextImageKHR;
+        return $.AcquireNextImageKHR(__functionAddress, device.address(), swapchain, timeout, semaphore, fence, pImageIndex);
     }
 
     /** {@code VkResult vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapchain, uint64_t timeout, VkSemaphore semaphore, VkFence fence, uint32_t * pImageIndex)} */
-    @NativeType("VkResult")
-    public static int vkAcquireNextImageKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint64_t") long timeout, @NativeType("VkSemaphore") long semaphore, @NativeType("VkFence") long fence, @NativeType("uint32_t *") IntBuffer pImageIndex) {
+    public static @NativeType("VkResult") int vkAcquireNextImageKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint64_t") long timeout, @NativeType("VkSemaphore") long semaphore, @NativeType("VkFence") long fence, @NativeType("uint32_t *") IntBuffer pImageIndex) {
         if (CHECKS) {
             check(pImageIndex, 1);
         }
@@ -134,17 +137,15 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkQueuePresentKHR(VkQueue queue, VkPresentInfoKHR const * pPresentInfo)} */
     public static int nvkQueuePresentKHR(VkQueue queue, long pPresentInfo) {
-        long __functionAddress = queue.getCapabilities().vkQueuePresentKHR;
+        var __functionAddress = queue.capabilities().vkQueuePresentKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkPresentInfoKHR.validate(pPresentInfo);
         }
-        return callPPI(queue.address(), pPresentInfo, __functionAddress);
+        return $.QueuePresentKHR(__functionAddress, queue.address(), pPresentInfo);
     }
 
     /** {@code VkResult vkQueuePresentKHR(VkQueue queue, VkPresentInfoKHR const * pPresentInfo)} */
-    @NativeType("VkResult")
-    public static int vkQueuePresentKHR(VkQueue queue, @NativeType("VkPresentInfoKHR const *") VkPresentInfoKHR pPresentInfo) {
+    public static @NativeType("VkResult") int vkQueuePresentKHR(VkQueue queue, @NativeType("VkPresentInfoKHR const *") VkPresentInfoKHR pPresentInfo) {
         return nvkQueuePresentKHR(queue, pPresentInfo.address());
     }
 
@@ -152,16 +153,12 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkGetDeviceGroupPresentCapabilitiesKHR(VkDevice device, VkDeviceGroupPresentCapabilitiesKHR * pDeviceGroupPresentCapabilities)} */
     public static int nvkGetDeviceGroupPresentCapabilitiesKHR(VkDevice device, long pDeviceGroupPresentCapabilities) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceGroupPresentCapabilitiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pDeviceGroupPresentCapabilities, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceGroupPresentCapabilitiesKHR;
+        return $.GetDeviceGroupPresentCapabilitiesKHR(__functionAddress, device.address(), pDeviceGroupPresentCapabilities);
     }
 
     /** {@code VkResult vkGetDeviceGroupPresentCapabilitiesKHR(VkDevice device, VkDeviceGroupPresentCapabilitiesKHR * pDeviceGroupPresentCapabilities)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceGroupPresentCapabilitiesKHR(VkDevice device, @NativeType("VkDeviceGroupPresentCapabilitiesKHR *") VkDeviceGroupPresentCapabilitiesKHR pDeviceGroupPresentCapabilities) {
+    public static @NativeType("VkResult") int vkGetDeviceGroupPresentCapabilitiesKHR(VkDevice device, @NativeType("VkDeviceGroupPresentCapabilitiesKHR *") VkDeviceGroupPresentCapabilitiesKHR pDeviceGroupPresentCapabilities) {
         return nvkGetDeviceGroupPresentCapabilitiesKHR(device, pDeviceGroupPresentCapabilities.address());
     }
 
@@ -169,16 +166,12 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, VkSurfaceKHR surface, VkDeviceGroupPresentModeFlagsKHR * pModes)} */
     public static int nvkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, long surface, long pModes) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceGroupSurfacePresentModesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), surface, pModes, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceGroupSurfacePresentModesKHR;
+        return $.GetDeviceGroupSurfacePresentModesKHR(__functionAddress, device.address(), surface, pModes);
     }
 
     /** {@code VkResult vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, VkSurfaceKHR surface, VkDeviceGroupPresentModeFlagsKHR * pModes)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkDeviceGroupPresentModeFlagsKHR *") IntBuffer pModes) {
+    public static @NativeType("VkResult") int vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkDeviceGroupPresentModeFlagsKHR *") IntBuffer pModes) {
         if (CHECKS) {
             check(pModes, 1);
         }
@@ -189,16 +182,12 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pRectCount, VkRect2D * pRects)} */
     public static int nvkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice, long surface, long pRectCount, long pRects) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDevicePresentRectanglesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(physicalDevice.address(), surface, pRectCount, pRects, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDevicePresentRectanglesKHR;
+        return $.GetPhysicalDevicePresentRectanglesKHR(__functionAddress, physicalDevice.address(), surface, pRectCount, pRects);
     }
 
     /** {@code VkResult vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pRectCount, VkRect2D * pRects)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") IntBuffer pRectCount, @NativeType("VkRect2D *") VkRect2D.@Nullable Buffer pRects) {
+    public static @NativeType("VkResult") int vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") IntBuffer pRectCount, @NativeType("VkRect2D *") VkRect2D.@Nullable Buffer pRects) {
         if (CHECKS) {
             check(pRectCount, 1);
             checkSafe(pRects, pRectCount.get(pRectCount.position()));
@@ -210,88 +199,16 @@ public class KHRSwapchain {
 
     /** {@code VkResult vkAcquireNextImage2KHR(VkDevice device, VkAcquireNextImageInfoKHR const * pAcquireInfo, uint32_t * pImageIndex)} */
     public static int nvkAcquireNextImage2KHR(VkDevice device, long pAcquireInfo, long pImageIndex) {
-        long __functionAddress = device.getCapabilities().vkAcquireNextImage2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pAcquireInfo, pImageIndex, __functionAddress);
+        var __functionAddress = device.capabilities().vkAcquireNextImage2KHR;
+        return $.AcquireNextImage2KHR(__functionAddress, device.address(), pAcquireInfo, pImageIndex);
     }
 
     /** {@code VkResult vkAcquireNextImage2KHR(VkDevice device, VkAcquireNextImageInfoKHR const * pAcquireInfo, uint32_t * pImageIndex)} */
-    @NativeType("VkResult")
-    public static int vkAcquireNextImage2KHR(VkDevice device, @NativeType("VkAcquireNextImageInfoKHR const *") VkAcquireNextImageInfoKHR pAcquireInfo, @NativeType("uint32_t *") IntBuffer pImageIndex) {
+    public static @NativeType("VkResult") int vkAcquireNextImage2KHR(VkDevice device, @NativeType("VkAcquireNextImageInfoKHR const *") VkAcquireNextImageInfoKHR pAcquireInfo, @NativeType("uint32_t *") IntBuffer pImageIndex) {
         if (CHECKS) {
             check(pImageIndex, 1);
         }
         return nvkAcquireNextImage2KHR(device, pAcquireInfo.address(), memAddress(pImageIndex));
-    }
-
-    /** {@code VkResult vkCreateSwapchainKHR(VkDevice device, VkSwapchainCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSwapchainKHR * pSwapchain)} */
-    @NativeType("VkResult")
-    public static int vkCreateSwapchainKHR(VkDevice device, @NativeType("VkSwapchainCreateInfoKHR const *") VkSwapchainCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSwapchainKHR *") long[] pSwapchain) {
-        long __functionAddress = device.getCapabilities().vkCreateSwapchainKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSwapchain, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pSwapchain, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetSwapchainImagesKHR(VkDevice device, VkSwapchainKHR swapchain, uint32_t * pSwapchainImageCount, VkImage * pSwapchainImages)} */
-    @NativeType("VkResult")
-    public static int vkGetSwapchainImagesKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t *") int[] pSwapchainImageCount, @NativeType("VkImage *") long @Nullable [] pSwapchainImages) {
-        long __functionAddress = device.getCapabilities().vkGetSwapchainImagesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSwapchainImageCount, 1);
-            checkSafe(pSwapchainImages, pSwapchainImageCount[0]);
-        }
-        return callPJPPI(device.address(), swapchain, pSwapchainImageCount, pSwapchainImages, __functionAddress);
-    }
-
-    /** {@code VkResult vkAcquireNextImageKHR(VkDevice device, VkSwapchainKHR swapchain, uint64_t timeout, VkSemaphore semaphore, VkFence fence, uint32_t * pImageIndex)} */
-    @NativeType("VkResult")
-    public static int vkAcquireNextImageKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint64_t") long timeout, @NativeType("VkSemaphore") long semaphore, @NativeType("VkFence") long fence, @NativeType("uint32_t *") int[] pImageIndex) {
-        long __functionAddress = device.getCapabilities().vkAcquireNextImageKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pImageIndex, 1);
-        }
-        return callPJJJJPI(device.address(), swapchain, timeout, semaphore, fence, pImageIndex, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, VkSurfaceKHR surface, VkDeviceGroupPresentModeFlagsKHR * pModes)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceGroupSurfacePresentModesKHR(VkDevice device, @NativeType("VkSurfaceKHR") long surface, @NativeType("VkDeviceGroupPresentModeFlagsKHR *") int[] pModes) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceGroupSurfacePresentModesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pModes, 1);
-        }
-        return callPJPI(device.address(), surface, pModes, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice, VkSurfaceKHR surface, uint32_t * pRectCount, VkRect2D * pRects)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDevicePresentRectanglesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkSurfaceKHR") long surface, @NativeType("uint32_t *") int[] pRectCount, @NativeType("VkRect2D *") VkRect2D.@Nullable Buffer pRects) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDevicePresentRectanglesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pRectCount, 1);
-            checkSafe(pRects, pRectCount[0]);
-        }
-        return callPJPPI(physicalDevice.address(), surface, pRectCount, memAddressSafe(pRects), __functionAddress);
-    }
-
-    /** {@code VkResult vkAcquireNextImage2KHR(VkDevice device, VkAcquireNextImageInfoKHR const * pAcquireInfo, uint32_t * pImageIndex)} */
-    @NativeType("VkResult")
-    public static int vkAcquireNextImage2KHR(VkDevice device, @NativeType("VkAcquireNextImageInfoKHR const *") VkAcquireNextImageInfoKHR pAcquireInfo, @NativeType("uint32_t *") int[] pImageIndex) {
-        long __functionAddress = device.getCapabilities().vkAcquireNextImage2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pImageIndex, 1);
-        }
-        return callPPPI(device.address(), pAcquireInfo.address(), pImageIndex, __functionAddress);
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
         PVIEWFORMATS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFramebufferAttachmentImageInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkImageCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkImageCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VkImageUsageFlags")
-    public int usage() { return nusage(address()); }
+    public @NativeType("VkImageUsageFlags") int usage() { return nusage(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
     /** @return the value of the {@code viewFormatCount} field. */
-    @NativeType("uint32_t")
-    public int viewFormatCount() { return nviewFormatCount(address()); }
+    public @NativeType("uint32_t") int viewFormatCount() { return nviewFormatCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pViewFormats} field. */
-    @NativeType("VkFormat const *")
-    public @Nullable IntBuffer pViewFormats() { return npViewFormats(address()); }
+    public @Nullable @NativeType("VkFormat const *") IntBuffer pViewFormats() { return npViewFormats(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkFramebufferAttachmentImageInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -169,7 +160,6 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
         height(height);
         layerCount(layerCount);
         pViewFormats(pViewFormats);
-
         return this;
     }
 
@@ -199,7 +189,7 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
 
     /** Returns a new {@code VkFramebufferAttachmentImageInfo} instance allocated with {@link BufferUtils}. */
     public static VkFramebufferAttachmentImageInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFramebufferAttachmentImageInfo(memAddress(container), container);
     }
 
@@ -237,7 +227,7 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
      * @param capacity the buffer capacity
      */
     public static VkFramebufferAttachmentImageInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -296,21 +286,21 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFramebufferAttachmentImageInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFramebufferAttachmentImageInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkFramebufferAttachmentImageInfo.FLAGS); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + VkFramebufferAttachmentImageInfo.USAGE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + VkFramebufferAttachmentImageInfo.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + VkFramebufferAttachmentImageInfo.HEIGHT); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + VkFramebufferAttachmentImageInfo.LAYERCOUNT); }
-    /** Unsafe version of {@link #viewFormatCount}. */
+    /** Unsafe version of {@link #viewFormatCount() viewFormatCount}. */
     public static int nviewFormatCount(long struct) { return memGetInt(struct + VkFramebufferAttachmentImageInfo.VIEWFORMATCOUNT); }
     /** Unsafe version of {@link #pViewFormats() pViewFormats}. */
     public static @Nullable IntBuffer npViewFormats(long struct) { return memIntBufferSafe(memGetAddress(struct + VkFramebufferAttachmentImageInfo.PVIEWFORMATS), nviewFormatCount(struct)); }
@@ -332,7 +322,10 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
     /** Sets the specified value to the {@code viewFormatCount} field of the specified {@code struct}. */
     public static void nviewFormatCount(long struct, int value) { memPutInt(struct + VkFramebufferAttachmentImageInfo.VIEWFORMATCOUNT, value); }
     /** Unsafe version of {@link #pViewFormats(IntBuffer) pViewFormats}. */
-    public static void npViewFormats(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkFramebufferAttachmentImageInfo.PVIEWFORMATS, memAddressSafe(value)); nviewFormatCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npViewFormats(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkFramebufferAttachmentImageInfo.PVIEWFORMATS, memAddressSafe(value));
+        nviewFormatCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -389,32 +382,23 @@ public class VkFramebufferAttachmentImageInfo extends Struct<VkFramebufferAttach
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFramebufferAttachmentImageInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFramebufferAttachmentImageInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkFramebufferAttachmentImageInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkFramebufferAttachmentImageInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkImageCreateFlags")
-        public int flags() { return VkFramebufferAttachmentImageInfo.nflags(address()); }
+        public @NativeType("VkImageCreateFlags") int flags() { return VkFramebufferAttachmentImageInfo.nflags(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VkImageUsageFlags")
-        public int usage() { return VkFramebufferAttachmentImageInfo.nusage(address()); }
+        public @NativeType("VkImageUsageFlags") int usage() { return VkFramebufferAttachmentImageInfo.nusage(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return VkFramebufferAttachmentImageInfo.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return VkFramebufferAttachmentImageInfo.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return VkFramebufferAttachmentImageInfo.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return VkFramebufferAttachmentImageInfo.nheight(address()); }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return VkFramebufferAttachmentImageInfo.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return VkFramebufferAttachmentImageInfo.nlayerCount(address()); }
         /** @return the value of the {@code viewFormatCount} field. */
-        @NativeType("uint32_t")
-        public int viewFormatCount() { return VkFramebufferAttachmentImageInfo.nviewFormatCount(address()); }
+        public @NativeType("uint32_t") int viewFormatCount() { return VkFramebufferAttachmentImageInfo.nviewFormatCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pViewFormats} field. */
-        @NativeType("VkFormat const *")
-        public @Nullable IntBuffer pViewFormats() { return VkFramebufferAttachmentImageInfo.npViewFormats(address()); }
+        public @Nullable @NativeType("VkFormat const *") IntBuffer pViewFormats() { return VkFramebufferAttachmentImageInfo.npViewFormats(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkFramebufferAttachmentImageInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkFramebufferAttachmentImageInfo.nsType(address(), value); return this; }

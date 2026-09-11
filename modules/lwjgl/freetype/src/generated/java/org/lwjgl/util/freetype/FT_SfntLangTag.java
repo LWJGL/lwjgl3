@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class FT_SfntLangTag extends Struct<FT_SfntLangTag> implements NativeReso
         STRING_LEN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class FT_SfntLangTag extends Struct<FT_SfntLangTag> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_SfntLangTag(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code string} field. */
-    @NativeType("FT_Byte *")
-    public ByteBuffer string() { return nstring(address()); }
+    public @NativeType("FT_Byte *") ByteBuffer string() { return nstring(address()); }
     /** @return the value of the {@code string_len} field. */
-    @NativeType("FT_UInt")
-    public int string_len() { return nstring_len(address()); }
+    public @NativeType("FT_UInt") int string_len() { return nstring_len(address()); }
 
     // -----------------------------------
 
@@ -91,7 +89,7 @@ public class FT_SfntLangTag extends Struct<FT_SfntLangTag> implements NativeReso
 
     /** Returns a new {@code FT_SfntLangTag} instance allocated with {@link BufferUtils}. */
     public static FT_SfntLangTag create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_SfntLangTag(memAddress(container), container);
     }
 
@@ -129,7 +127,7 @@ public class FT_SfntLangTag extends Struct<FT_SfntLangTag> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static FT_SfntLangTag.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -190,7 +188,7 @@ public class FT_SfntLangTag extends Struct<FT_SfntLangTag> implements NativeReso
 
     /** Unsafe version of {@link #string() string}. */
     public static ByteBuffer nstring(long struct) { return memByteBuffer(memGetAddress(struct + FT_SfntLangTag.STRING), nstring_len(struct)); }
-    /** Unsafe version of {@link #string_len}. */
+    /** Unsafe version of {@link #string_len() string_len}. */
     public static int nstring_len(long struct) { return memGetInt(struct + FT_SfntLangTag.STRING_LEN); }
 
     // -----------------------------------
@@ -237,11 +235,9 @@ public class FT_SfntLangTag extends Struct<FT_SfntLangTag> implements NativeReso
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code string} field. */
-        @NativeType("FT_Byte *")
-        public ByteBuffer string() { return FT_SfntLangTag.nstring(address()); }
+        public @NativeType("FT_Byte *") ByteBuffer string() { return FT_SfntLangTag.nstring(address()); }
         /** @return the value of the {@code string_len} field. */
-        @NativeType("FT_UInt")
-        public int string_len() { return FT_SfntLangTag.nstring_len(address()); }
+        public @NativeType("FT_UInt") int string_len() { return FT_SfntLangTag.nstring_len(address()); }
 
     }
 

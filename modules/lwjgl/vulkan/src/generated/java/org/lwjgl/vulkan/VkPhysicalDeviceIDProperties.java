@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 import static org.lwjgl.vulkan.VK11.*;
 
@@ -50,7 +48,7 @@ public class VkPhysicalDeviceIDProperties extends Struct<VkPhysicalDeviceIDPrope
         DEVICELUIDVALID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_UUID_SIZE),
@@ -88,42 +86,33 @@ public class VkPhysicalDeviceIDProperties extends Struct<VkPhysicalDeviceIDPrope
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceIDProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code deviceUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer deviceUUID() { return ndeviceUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer deviceUUID() { return ndeviceUUID(address()); }
     /** @return the value at the specified index of the {@code deviceUUID} field. */
-    @NativeType("uint8_t")
-    public byte deviceUUID(int index) { return ndeviceUUID(address(), index); }
+    public @NativeType("uint8_t") byte deviceUUID(int index) { return ndeviceUUID(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code driverUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer driverUUID() { return ndriverUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer driverUUID() { return ndriverUUID(address()); }
     /** @return the value at the specified index of the {@code driverUUID} field. */
-    @NativeType("uint8_t")
-    public byte driverUUID(int index) { return ndriverUUID(address(), index); }
+    public @NativeType("uint8_t") byte driverUUID(int index) { return ndriverUUID(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code deviceLUID} field. */
-    @NativeType("uint8_t[VK_LUID_SIZE]")
-    public ByteBuffer deviceLUID() { return ndeviceLUID(address()); }
+    public @NativeType("uint8_t[VK_LUID_SIZE]") ByteBuffer deviceLUID() { return ndeviceLUID(address()); }
     /** @return the value at the specified index of the {@code deviceLUID} field. */
-    @NativeType("uint8_t")
-    public byte deviceLUID(int index) { return ndeviceLUID(address(), index); }
+    public @NativeType("uint8_t") byte deviceLUID(int index) { return ndeviceLUID(address(), index); }
     /** @return the value of the {@code deviceNodeMask} field. */
-    @NativeType("uint32_t")
-    public int deviceNodeMask() { return ndeviceNodeMask(address()); }
+    public @NativeType("uint32_t") int deviceNodeMask() { return ndeviceNodeMask(address()); }
     /** @return the value of the {@code deviceLUIDValid} field. */
-    @NativeType("VkBool32")
-    public boolean deviceLUIDValid() { return ndeviceLUIDValid(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceLUIDValid() { return ndeviceLUIDValid(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceIDProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -139,7 +128,6 @@ public class VkPhysicalDeviceIDProperties extends Struct<VkPhysicalDeviceIDPrope
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -169,7 +157,7 @@ public class VkPhysicalDeviceIDProperties extends Struct<VkPhysicalDeviceIDPrope
 
     /** Returns a new {@code VkPhysicalDeviceIDProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceIDProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceIDProperties(memAddress(container), container);
     }
 
@@ -207,7 +195,7 @@ public class VkPhysicalDeviceIDProperties extends Struct<VkPhysicalDeviceIDPrope
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceIDProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,31 +254,25 @@ public class VkPhysicalDeviceIDProperties extends Struct<VkPhysicalDeviceIDPrope
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceIDProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceIDProperties.PNEXT); }
-    /** Unsafe version of {@link #deviceUUID}. */
+    /** Unsafe version of {@link #deviceUUID() deviceUUID}. */
     public static ByteBuffer ndeviceUUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceIDProperties.DEVICEUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #deviceUUID(int) deviceUUID}. */
-    public static byte ndeviceUUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceIDProperties.DEVICEUUID + check(index, VK_UUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #driverUUID}. */
+    public static byte ndeviceUUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceIDProperties.DEVICEUUID + check(index, VK_UUID_SIZE) * 1); }
+    /** Unsafe version of {@link #driverUUID() driverUUID}. */
     public static ByteBuffer ndriverUUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceIDProperties.DRIVERUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #driverUUID(int) driverUUID}. */
-    public static byte ndriverUUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceIDProperties.DRIVERUUID + check(index, VK_UUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #deviceLUID}. */
+    public static byte ndriverUUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceIDProperties.DRIVERUUID + check(index, VK_UUID_SIZE) * 1); }
+    /** Unsafe version of {@link #deviceLUID() deviceLUID}. */
     public static ByteBuffer ndeviceLUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceIDProperties.DEVICELUID, VK_LUID_SIZE); }
     /** Unsafe version of {@link #deviceLUID(int) deviceLUID}. */
-    public static byte ndeviceLUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceIDProperties.DEVICELUID + check(index, VK_LUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #deviceNodeMask}. */
+    public static byte ndeviceLUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceIDProperties.DEVICELUID + check(index, VK_LUID_SIZE) * 1); }
+    /** Unsafe version of {@link #deviceNodeMask() deviceNodeMask}. */
     public static int ndeviceNodeMask(long struct) { return memGetInt(struct + VkPhysicalDeviceIDProperties.DEVICENODEMASK); }
-    /** Unsafe version of {@link #deviceLUIDValid}. */
+    /** Unsafe version of {@link #deviceLUIDValid() deviceLUIDValid}. */
     public static int ndeviceLUIDValid(long struct) { return memGetInt(struct + VkPhysicalDeviceIDProperties.DEVICELUIDVALID); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -342,35 +324,25 @@ public class VkPhysicalDeviceIDProperties extends Struct<VkPhysicalDeviceIDPrope
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceIDProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceIDProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceIDProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceIDProperties.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code deviceUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer deviceUUID() { return VkPhysicalDeviceIDProperties.ndeviceUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer deviceUUID() { return VkPhysicalDeviceIDProperties.ndeviceUUID(address()); }
         /** @return the value at the specified index of the {@code deviceUUID} field. */
-        @NativeType("uint8_t")
-        public byte deviceUUID(int index) { return VkPhysicalDeviceIDProperties.ndeviceUUID(address(), index); }
+        public @NativeType("uint8_t") byte deviceUUID(int index) { return VkPhysicalDeviceIDProperties.ndeviceUUID(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code driverUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer driverUUID() { return VkPhysicalDeviceIDProperties.ndriverUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer driverUUID() { return VkPhysicalDeviceIDProperties.ndriverUUID(address()); }
         /** @return the value at the specified index of the {@code driverUUID} field. */
-        @NativeType("uint8_t")
-        public byte driverUUID(int index) { return VkPhysicalDeviceIDProperties.ndriverUUID(address(), index); }
+        public @NativeType("uint8_t") byte driverUUID(int index) { return VkPhysicalDeviceIDProperties.ndriverUUID(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code deviceLUID} field. */
-        @NativeType("uint8_t[VK_LUID_SIZE]")
-        public ByteBuffer deviceLUID() { return VkPhysicalDeviceIDProperties.ndeviceLUID(address()); }
+        public @NativeType("uint8_t[VK_LUID_SIZE]") ByteBuffer deviceLUID() { return VkPhysicalDeviceIDProperties.ndeviceLUID(address()); }
         /** @return the value at the specified index of the {@code deviceLUID} field. */
-        @NativeType("uint8_t")
-        public byte deviceLUID(int index) { return VkPhysicalDeviceIDProperties.ndeviceLUID(address(), index); }
+        public @NativeType("uint8_t") byte deviceLUID(int index) { return VkPhysicalDeviceIDProperties.ndeviceLUID(address(), index); }
         /** @return the value of the {@code deviceNodeMask} field. */
-        @NativeType("uint32_t")
-        public int deviceNodeMask() { return VkPhysicalDeviceIDProperties.ndeviceNodeMask(address()); }
+        public @NativeType("uint32_t") int deviceNodeMask() { return VkPhysicalDeviceIDProperties.ndeviceNodeMask(address()); }
         /** @return the value of the {@code deviceLUIDValid} field. */
-        @NativeType("VkBool32")
-        public boolean deviceLUIDValid() { return VkPhysicalDeviceIDProperties.ndeviceLUIDValid(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceLUIDValid() { return VkPhysicalDeviceIDProperties.ndeviceLUIDValid(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceIDProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceIDProperties.nsType(address(), value); return this; }

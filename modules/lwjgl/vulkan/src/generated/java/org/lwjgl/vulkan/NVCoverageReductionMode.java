@@ -7,15 +7,25 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVCoverageReductionMode {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pCombinationCount, @FFMNullable @FFMPointer long pCombinations);
+    }
 
     public static final int VK_NV_COVERAGE_REDUCTION_MODE_SPEC_VERSION = 1;
 
@@ -38,33 +48,17 @@ public class NVCoverageReductionMode {
 
     /** {@code VkResult vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(VkPhysicalDevice physicalDevice, uint32_t * pCombinationCount, VkFramebufferMixedSamplesCombinationNV * pCombinations)} */
     public static int nvkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(VkPhysicalDevice physicalDevice, long pCombinationCount, long pCombinations) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pCombinationCount, pCombinations, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
+        return $.GetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(__functionAddress, physicalDevice.address(), pCombinationCount, pCombinations);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(VkPhysicalDevice physicalDevice, uint32_t * pCombinationCount, VkFramebufferMixedSamplesCombinationNV * pCombinations)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pCombinationCount, @NativeType("VkFramebufferMixedSamplesCombinationNV *") VkFramebufferMixedSamplesCombinationNV.@Nullable Buffer pCombinations) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pCombinationCount, @NativeType("VkFramebufferMixedSamplesCombinationNV *") VkFramebufferMixedSamplesCombinationNV.@Nullable Buffer pCombinations) {
         if (CHECKS) {
             check(pCombinationCount, 1);
             checkSafe(pCombinations, pCombinationCount.get(pCombinationCount.position()));
         }
         return nvkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(physicalDevice, memAddress(pCombinationCount), memAddressSafe(pCombinations));
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(VkPhysicalDevice physicalDevice, uint32_t * pCombinationCount, VkFramebufferMixedSamplesCombinationNV * pCombinations)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pCombinationCount, @NativeType("VkFramebufferMixedSamplesCombinationNV *") VkFramebufferMixedSamplesCombinationNV.@Nullable Buffer pCombinations) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCombinationCount, 1);
-            checkSafe(pCombinations, pCombinationCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pCombinationCount, memAddressSafe(pCombinations), __functionAddress);
     }
 
 }

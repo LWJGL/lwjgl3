@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
         VIEWLOCATEINFOS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerViewsLocateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code displayTime} field. */
-    @NativeType("XrTime")
-    public long displayTime() { return ndisplayTime(address()); }
+    public @NativeType("XrTime") long displayTime() { return ndisplayTime(address()); }
     /** @return the value of the {@code viewLocateInfoCount} field. */
-    @NativeType("uint32_t")
-    public int viewLocateInfoCount() { return nviewLocateInfoCount(address()); }
+    public @NativeType("uint32_t") int viewLocateInfoCount() { return nviewLocateInfoCount(address()); }
     /** @return a {@link XrSpatialContainerViewLocateInfoEXT.Buffer} view of the struct array pointed to by the {@code viewLocateInfos} field. */
-    @NativeType("XrSpatialContainerViewLocateInfoEXT const *")
-    public XrSpatialContainerViewLocateInfoEXT.Buffer viewLocateInfos() { return nviewLocateInfos(address()); }
+    public @NativeType("XrSpatialContainerViewLocateInfoEXT const *") XrSpatialContainerViewLocateInfoEXT.Buffer viewLocateInfos() { return nviewLocateInfos(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerViewsLocateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
         next(next);
         displayTime(displayTime);
         viewLocateInfos(viewLocateInfos);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
 
     /** Returns a new {@code XrSpatialContainerViewsLocateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerViewsLocateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerViewsLocateInfoEXT(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerViewsLocateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerViewsLocateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerViewsLocateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #displayTime}. */
+    /** Unsafe version of {@link #displayTime() displayTime}. */
     public static long ndisplayTime(long struct) { return memGetLong(struct + XrSpatialContainerViewsLocateInfoEXT.DISPLAYTIME); }
-    /** Unsafe version of {@link #viewLocateInfoCount}. */
+    /** Unsafe version of {@link #viewLocateInfoCount() viewLocateInfoCount}. */
     public static int nviewLocateInfoCount(long struct) { return memGetInt(struct + XrSpatialContainerViewsLocateInfoEXT.VIEWLOCATEINFOCOUNT); }
-    /** Unsafe version of {@link #viewLocateInfos}. */
+    /** Unsafe version of {@link #viewLocateInfos() viewLocateInfos}. */
     public static XrSpatialContainerViewLocateInfoEXT.Buffer nviewLocateInfos(long struct) { return XrSpatialContainerViewLocateInfoEXT.create(memGetAddress(struct + XrSpatialContainerViewsLocateInfoEXT.VIEWLOCATEINFOS), nviewLocateInfoCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -268,7 +262,10 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
     /** Sets the specified value to the {@code viewLocateInfoCount} field of the specified {@code struct}. */
     public static void nviewLocateInfoCount(long struct, int value) { memPutInt(struct + XrSpatialContainerViewsLocateInfoEXT.VIEWLOCATEINFOCOUNT, value); }
     /** Unsafe version of {@link #viewLocateInfos(XrSpatialContainerViewLocateInfoEXT.Buffer) viewLocateInfos}. */
-    public static void nviewLocateInfos(long struct, XrSpatialContainerViewLocateInfoEXT.Buffer value) { memPutAddress(struct + XrSpatialContainerViewsLocateInfoEXT.VIEWLOCATEINFOS, value.address()); nviewLocateInfoCount(struct, value.remaining()); }
+    public static void nviewLocateInfos(long struct, XrSpatialContainerViewLocateInfoEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialContainerViewsLocateInfoEXT.VIEWLOCATEINFOS, value.address());
+        nviewLocateInfoCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -277,7 +274,7 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
      */
     public static void validate(long struct) {
         int viewLocateInfoCount = nviewLocateInfoCount(struct);
-        long viewLocateInfos = memGetAddress(struct + XrSpatialContainerViewsLocateInfoEXT.VIEWLOCATEINFOS);
+        var viewLocateInfos = memGetAddress(struct + XrSpatialContainerViewsLocateInfoEXT.VIEWLOCATEINFOS);
         check(viewLocateInfos);
         validate(viewLocateInfos, viewLocateInfoCount, XrSpatialContainerViewLocateInfoEXT.SIZEOF, XrSpatialContainerViewLocateInfoEXT::validate);
     }
@@ -326,20 +323,15 @@ public class XrSpatialContainerViewsLocateInfoEXT extends Struct<XrSpatialContai
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerViewsLocateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerViewsLocateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerViewsLocateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerViewsLocateInfoEXT.nnext(address()); }
         /** @return the value of the {@code displayTime} field. */
-        @NativeType("XrTime")
-        public long displayTime() { return XrSpatialContainerViewsLocateInfoEXT.ndisplayTime(address()); }
+        public @NativeType("XrTime") long displayTime() { return XrSpatialContainerViewsLocateInfoEXT.ndisplayTime(address()); }
         /** @return the value of the {@code viewLocateInfoCount} field. */
-        @NativeType("uint32_t")
-        public int viewLocateInfoCount() { return XrSpatialContainerViewsLocateInfoEXT.nviewLocateInfoCount(address()); }
+        public @NativeType("uint32_t") int viewLocateInfoCount() { return XrSpatialContainerViewsLocateInfoEXT.nviewLocateInfoCount(address()); }
         /** @return a {@link XrSpatialContainerViewLocateInfoEXT.Buffer} view of the struct array pointed to by the {@code viewLocateInfos} field. */
-        @NativeType("XrSpatialContainerViewLocateInfoEXT const *")
-        public XrSpatialContainerViewLocateInfoEXT.Buffer viewLocateInfos() { return XrSpatialContainerViewsLocateInfoEXT.nviewLocateInfos(address()); }
+        public @NativeType("XrSpatialContainerViewLocateInfoEXT const *") XrSpatialContainerViewLocateInfoEXT.Buffer viewLocateInfos() { return XrSpatialContainerViewsLocateInfoEXT.nviewLocateInfos(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerViewsLocateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerViewsLocateInfoEXT.ntype(address(), value); return this; }

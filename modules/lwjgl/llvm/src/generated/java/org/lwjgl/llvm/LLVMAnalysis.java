@@ -6,28 +6,23 @@
 package org.lwjgl.llvm;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMAnalysis {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            VerifyModule        = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMVerifyModule"),
-            VerifyFunction      = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMVerifyFunction"),
-            ViewFunctionCFG     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMViewFunctionCFG"),
-            ViewFunctionCFGOnly = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMViewFunctionCFGOnly");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        @FFMBooleanInt boolean VerifyModule(@FFMPointer long M, @FFMUnsigned int Action, @FFMPointer long OutMessage);
+        @FFMBooleanInt boolean VerifyFunction(@FFMPointer long Fn, @FFMUnsigned int Action);
+        void ViewFunctionCFG(@FFMPointer long Fn);
+        void ViewFunctionCFGOnly(@FFMPointer long Fn);
     }
 
     public static final int
@@ -42,55 +37,32 @@ public class LLVMAnalysis {
     // --- [ LLVMVerifyModule ] ---
 
     /** {@code LLVMBool LLVMVerifyModule(LLVMModuleRef M, LLVMVerifierFailureAction Action, char ** OutMessage)} */
-    public static int nLLVMVerifyModule(long M, int Action, long OutMessage) {
-        long __functionAddress = Functions.VerifyModule;
-        if (CHECKS) {
-            check(M);
-        }
-        return invokePPI(M, Action, OutMessage, __functionAddress);
-    }
-
-    /** {@code LLVMBool LLVMVerifyModule(LLVMModuleRef M, LLVMVerifierFailureAction Action, char ** OutMessage)} */
-    @NativeType("LLVMBool")
-    public static boolean LLVMVerifyModule(@NativeType("LLVMModuleRef") long M, @NativeType("LLVMVerifierFailureAction") int Action, @NativeType("char **") PointerBuffer OutMessage) {
+    public static @NativeType("LLVMBool") boolean LLVMVerifyModule(@NativeType("LLVMModuleRef") long M, @NativeType("LLVMVerifierFailureAction") int Action, @NativeType("char **") PointerBuffer OutMessage) {
         if (CHECKS) {
             check(OutMessage, 1);
         }
-        return nLLVMVerifyModule(M, Action, memAddress(OutMessage)) != 0;
+        return $.VerifyModule(M, Action, memAddress(OutMessage));
     }
 
     // --- [ LLVMVerifyFunction ] ---
 
     /** {@code LLVMBool LLVMVerifyFunction(LLVMValueRef Fn, LLVMVerifierFailureAction Action)} */
-    @NativeType("LLVMBool")
-    public static boolean LLVMVerifyFunction(@NativeType("LLVMValueRef") long Fn, @NativeType("LLVMVerifierFailureAction") int Action) {
-        long __functionAddress = Functions.VerifyFunction;
-        if (CHECKS) {
-            check(Fn);
-        }
-        return invokePI(Fn, Action, __functionAddress) != 0;
+    public static @NativeType("LLVMBool") boolean LLVMVerifyFunction(@NativeType("LLVMValueRef") long Fn, @NativeType("LLVMVerifierFailureAction") int Action) {
+        return $.VerifyFunction(Fn, Action);
     }
 
     // --- [ LLVMViewFunctionCFG ] ---
 
     /** {@code void LLVMViewFunctionCFG(LLVMValueRef Fn)} */
     public static void LLVMViewFunctionCFG(@NativeType("LLVMValueRef") long Fn) {
-        long __functionAddress = Functions.ViewFunctionCFG;
-        if (CHECKS) {
-            check(Fn);
-        }
-        invokePV(Fn, __functionAddress);
+        $.ViewFunctionCFG(Fn);
     }
 
     // --- [ LLVMViewFunctionCFGOnly ] ---
 
     /** {@code void LLVMViewFunctionCFGOnly(LLVMValueRef Fn)} */
     public static void LLVMViewFunctionCFGOnly(@NativeType("LLVMValueRef") long Fn) {
-        long __functionAddress = Functions.ViewFunctionCFGOnly;
-        if (CHECKS) {
-            check(Fn);
-        }
-        invokePV(Fn, __functionAddress);
+        $.ViewFunctionCFGOnly(Fn);
     }
 
 }

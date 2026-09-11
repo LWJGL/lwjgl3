@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -69,7 +68,7 @@ public class NkDrawList extends Struct<NkDrawList> implements NativeResource {
         NkConvertConfig.createSafe(NULL);
         NkHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkRect.SIZEOF, NkRect.ALIGNOF),
             __array(NkVec2.SIZEOF, NkVec2.ALIGNOF, 12),
             __member(NkConvertConfig.SIZEOF, NkConvertConfig.ALIGNOF),
@@ -123,60 +122,45 @@ public class NkDrawList extends Struct<NkDrawList> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkDrawList(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkRect} view of the {@code clip_rect} field. */
-    @NativeType("struct nk_rect")
-    public NkRect clip_rect() { return nclip_rect(address()); }
+    public @NativeType("struct nk_rect") NkRect clip_rect() { return nclip_rect(address()); }
     /** @return a {@link NkVec2}.Buffer view of the {@code circle_vtx} field. */
-    @NativeType("struct nk_vec2[12]")
-    public NkVec2.Buffer circle_vtx() { return ncircle_vtx(address()); }
+    public @NativeType("struct nk_vec2[12]") NkVec2.Buffer circle_vtx() { return ncircle_vtx(address()); }
     /** @return a {@link NkVec2} view of the struct at the specified index of the {@code circle_vtx} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 circle_vtx(int index) { return ncircle_vtx(address(), index); }
+    public @NativeType("struct nk_vec2") NkVec2 circle_vtx(int index) { return ncircle_vtx(address(), index); }
     /** @return a {@link NkConvertConfig} view of the {@code config} field. */
-    @NativeType("struct nk_convert_config")
-    public NkConvertConfig config() { return nconfig(address()); }
+    public @NativeType("struct nk_convert_config") NkConvertConfig config() { return nconfig(address()); }
     /** @return a {@link NkBuffer} view of the struct pointed to by the {@code buffer} field. */
-    @NativeType("struct nk_buffer *")
-    public @Nullable NkBuffer buffer() { return nbuffer(address()); }
+    public @Nullable @NativeType("struct nk_buffer *") NkBuffer buffer() { return nbuffer(address()); }
     /** @return a {@link NkBuffer} view of the struct pointed to by the {@code vertices} field. */
-    @NativeType("struct nk_buffer *")
-    public @Nullable NkBuffer vertices() { return nvertices(address()); }
+    public @Nullable @NativeType("struct nk_buffer *") NkBuffer vertices() { return nvertices(address()); }
     /** @return a {@link NkBuffer} view of the struct pointed to by the {@code elements} field. */
-    @NativeType("struct nk_buffer *")
-    public @Nullable NkBuffer elements() { return nelements(address()); }
+    public @Nullable @NativeType("struct nk_buffer *") NkBuffer elements() { return nelements(address()); }
     /** @return the value of the {@code element_count} field. */
-    @NativeType("unsigned int")
-    public int element_count() { return nelement_count(address()); }
+    public @NativeType("unsigned int") int element_count() { return nelement_count(address()); }
     /** @return the value of the {@code vertex_count} field. */
-    @NativeType("unsigned int")
-    public int vertex_count() { return nvertex_count(address()); }
+    public @NativeType("unsigned int") int vertex_count() { return nvertex_count(address()); }
     /** @return the value of the {@code cmd_count} field. */
-    @NativeType("unsigned int")
-    public int cmd_count() { return ncmd_count(address()); }
+    public @NativeType("unsigned int") int cmd_count() { return ncmd_count(address()); }
     /** @return the value of the {@code cmd_offset} field. */
-    @NativeType("nk_size")
-    public long cmd_offset() { return ncmd_offset(address()); }
+    public @NativeType("nk_size") long cmd_offset() { return ncmd_offset(address()); }
     /** @return the value of the {@code path_count} field. */
-    @NativeType("unsigned int")
-    public int path_count() { return npath_count(address()); }
+    public @NativeType("unsigned int") int path_count() { return npath_count(address()); }
     /** @return the value of the {@code path_offset} field. */
-    @NativeType("unsigned int")
-    public int path_offset() { return npath_offset(address()); }
+    public @NativeType("unsigned int") int path_offset() { return npath_offset(address()); }
     /** @return the value of the {@code line_AA} field. */
-    @NativeType("enum nk_anti_aliasing")
-    public int line_AA() { return nline_AA(address()); }
+    public @NativeType("enum nk_anti_aliasing") int line_AA() { return nline_AA(address()); }
     /** @return the value of the {@code shape_AA} field. */
-    @NativeType("enum nk_anti_aliasing")
-    public int shape_AA() { return nshape_AA(address()); }
+    public @NativeType("enum nk_anti_aliasing") int shape_AA() { return nshape_AA(address()); }
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
 
     // -----------------------------------
 
@@ -192,7 +176,7 @@ public class NkDrawList extends Struct<NkDrawList> implements NativeResource {
 
     /** Returns a new {@code NkDrawList} instance allocated with {@link BufferUtils}. */
     public static NkDrawList create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkDrawList(memAddress(container), container);
     }
 
@@ -230,7 +214,7 @@ public class NkDrawList extends Struct<NkDrawList> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkDrawList.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,39 +273,37 @@ public class NkDrawList extends Struct<NkDrawList> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #clip_rect}. */
+    /** Unsafe version of {@link #clip_rect() clip_rect}. */
     public static NkRect nclip_rect(long struct) { return NkRect.create(struct + NkDrawList.CLIP_RECT); }
-    /** Unsafe version of {@link #circle_vtx}. */
+    /** Unsafe version of {@link #circle_vtx() circle_vtx}. */
     public static NkVec2.Buffer ncircle_vtx(long struct) { return NkVec2.create(struct + NkDrawList.CIRCLE_VTX, 12); }
     /** Unsafe version of {@link #circle_vtx(int) circle_vtx}. */
-    public static NkVec2 ncircle_vtx(long struct, int index) {
-        return NkVec2.create(struct + NkDrawList.CIRCLE_VTX + check(index, 12) * NkVec2.SIZEOF);
-    }
-    /** Unsafe version of {@link #config}. */
+    public static NkVec2 ncircle_vtx(long struct, int index) { return NkVec2.create(struct + NkDrawList.CIRCLE_VTX + check(index, 12) * NkVec2.SIZEOF); }
+    /** Unsafe version of {@link #config() config}. */
     public static NkConvertConfig nconfig(long struct) { return NkConvertConfig.create(struct + NkDrawList.CONFIG); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static @Nullable NkBuffer nbuffer(long struct) { return NkBuffer.createSafe(memGetAddress(struct + NkDrawList.BUFFER)); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static @Nullable NkBuffer nvertices(long struct) { return NkBuffer.createSafe(memGetAddress(struct + NkDrawList.VERTICES)); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static @Nullable NkBuffer nelements(long struct) { return NkBuffer.createSafe(memGetAddress(struct + NkDrawList.ELEMENTS)); }
-    /** Unsafe version of {@link #element_count}. */
+    /** Unsafe version of {@link #element_count() element_count}. */
     public static int nelement_count(long struct) { return memGetInt(struct + NkDrawList.ELEMENT_COUNT); }
-    /** Unsafe version of {@link #vertex_count}. */
+    /** Unsafe version of {@link #vertex_count() vertex_count}. */
     public static int nvertex_count(long struct) { return memGetInt(struct + NkDrawList.VERTEX_COUNT); }
-    /** Unsafe version of {@link #cmd_count}. */
+    /** Unsafe version of {@link #cmd_count() cmd_count}. */
     public static int ncmd_count(long struct) { return memGetInt(struct + NkDrawList.CMD_COUNT); }
-    /** Unsafe version of {@link #cmd_offset}. */
+    /** Unsafe version of {@link #cmd_offset() cmd_offset}. */
     public static long ncmd_offset(long struct) { return memGetAddress(struct + NkDrawList.CMD_OFFSET); }
-    /** Unsafe version of {@link #path_count}. */
+    /** Unsafe version of {@link #path_count() path_count}. */
     public static int npath_count(long struct) { return memGetInt(struct + NkDrawList.PATH_COUNT); }
-    /** Unsafe version of {@link #path_offset}. */
+    /** Unsafe version of {@link #path_offset() path_offset}. */
     public static int npath_offset(long struct) { return memGetInt(struct + NkDrawList.PATH_OFFSET); }
-    /** Unsafe version of {@link #line_AA}. */
+    /** Unsafe version of {@link #line_AA() line_AA}. */
     public static int nline_AA(long struct) { return memGetInt(struct + NkDrawList.LINE_AA); }
-    /** Unsafe version of {@link #shape_AA}. */
+    /** Unsafe version of {@link #shape_AA() shape_AA}. */
     public static int nshape_AA(long struct) { return memGetInt(struct + NkDrawList.SHAPE_AA); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkDrawList.USERDATA); }
 
     // -----------------------------------
@@ -368,53 +350,37 @@ public class NkDrawList extends Struct<NkDrawList> implements NativeResource {
         }
 
         /** @return a {@link NkRect} view of the {@code clip_rect} field. */
-        @NativeType("struct nk_rect")
-        public NkRect clip_rect() { return NkDrawList.nclip_rect(address()); }
+        public @NativeType("struct nk_rect") NkRect clip_rect() { return NkDrawList.nclip_rect(address()); }
         /** @return a {@link NkVec2}.Buffer view of the {@code circle_vtx} field. */
-        @NativeType("struct nk_vec2[12]")
-        public NkVec2.Buffer circle_vtx() { return NkDrawList.ncircle_vtx(address()); }
+        public @NativeType("struct nk_vec2[12]") NkVec2.Buffer circle_vtx() { return NkDrawList.ncircle_vtx(address()); }
         /** @return a {@link NkVec2} view of the struct at the specified index of the {@code circle_vtx} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 circle_vtx(int index) { return NkDrawList.ncircle_vtx(address(), index); }
+        public @NativeType("struct nk_vec2") NkVec2 circle_vtx(int index) { return NkDrawList.ncircle_vtx(address(), index); }
         /** @return a {@link NkConvertConfig} view of the {@code config} field. */
-        @NativeType("struct nk_convert_config")
-        public NkConvertConfig config() { return NkDrawList.nconfig(address()); }
+        public @NativeType("struct nk_convert_config") NkConvertConfig config() { return NkDrawList.nconfig(address()); }
         /** @return a {@link NkBuffer} view of the struct pointed to by the {@code buffer} field. */
-        @NativeType("struct nk_buffer *")
-        public @Nullable NkBuffer buffer() { return NkDrawList.nbuffer(address()); }
+        public @Nullable @NativeType("struct nk_buffer *") NkBuffer buffer() { return NkDrawList.nbuffer(address()); }
         /** @return a {@link NkBuffer} view of the struct pointed to by the {@code vertices} field. */
-        @NativeType("struct nk_buffer *")
-        public @Nullable NkBuffer vertices() { return NkDrawList.nvertices(address()); }
+        public @Nullable @NativeType("struct nk_buffer *") NkBuffer vertices() { return NkDrawList.nvertices(address()); }
         /** @return a {@link NkBuffer} view of the struct pointed to by the {@code elements} field. */
-        @NativeType("struct nk_buffer *")
-        public @Nullable NkBuffer elements() { return NkDrawList.nelements(address()); }
+        public @Nullable @NativeType("struct nk_buffer *") NkBuffer elements() { return NkDrawList.nelements(address()); }
         /** @return the value of the {@code element_count} field. */
-        @NativeType("unsigned int")
-        public int element_count() { return NkDrawList.nelement_count(address()); }
+        public @NativeType("unsigned int") int element_count() { return NkDrawList.nelement_count(address()); }
         /** @return the value of the {@code vertex_count} field. */
-        @NativeType("unsigned int")
-        public int vertex_count() { return NkDrawList.nvertex_count(address()); }
+        public @NativeType("unsigned int") int vertex_count() { return NkDrawList.nvertex_count(address()); }
         /** @return the value of the {@code cmd_count} field. */
-        @NativeType("unsigned int")
-        public int cmd_count() { return NkDrawList.ncmd_count(address()); }
+        public @NativeType("unsigned int") int cmd_count() { return NkDrawList.ncmd_count(address()); }
         /** @return the value of the {@code cmd_offset} field. */
-        @NativeType("nk_size")
-        public long cmd_offset() { return NkDrawList.ncmd_offset(address()); }
+        public @NativeType("nk_size") long cmd_offset() { return NkDrawList.ncmd_offset(address()); }
         /** @return the value of the {@code path_count} field. */
-        @NativeType("unsigned int")
-        public int path_count() { return NkDrawList.npath_count(address()); }
+        public @NativeType("unsigned int") int path_count() { return NkDrawList.npath_count(address()); }
         /** @return the value of the {@code path_offset} field. */
-        @NativeType("unsigned int")
-        public int path_offset() { return NkDrawList.npath_offset(address()); }
+        public @NativeType("unsigned int") int path_offset() { return NkDrawList.npath_offset(address()); }
         /** @return the value of the {@code line_AA} field. */
-        @NativeType("enum nk_anti_aliasing")
-        public int line_AA() { return NkDrawList.nline_AA(address()); }
+        public @NativeType("enum nk_anti_aliasing") int line_AA() { return NkDrawList.nline_AA(address()); }
         /** @return the value of the {@code shape_AA} field. */
-        @NativeType("enum nk_anti_aliasing")
-        public int shape_AA() { return NkDrawList.nshape_AA(address()); }
+        public @NativeType("enum nk_anti_aliasing") int shape_AA() { return NkDrawList.nshape_AA(address()); }
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkDrawList.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkDrawList.nuserdata(address()); }
 
     }
 

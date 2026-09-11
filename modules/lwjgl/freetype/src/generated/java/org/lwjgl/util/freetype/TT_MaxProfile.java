@@ -60,7 +60,7 @@ public class TT_MaxProfile extends Struct<TT_MaxProfile> {
         MAXCOMPONENTDEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(2),
             __member(2),
@@ -114,57 +114,43 @@ public class TT_MaxProfile extends Struct<TT_MaxProfile> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public TT_MaxProfile(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code version} field. */
-    @NativeType("FT_Fixed")
-    public long version() { return nversion(address()); }
+    public @NativeType("FT_Fixed") long version() { return nversion(address()); }
     /** @return the value of the {@code numGlyphs} field. */
-    @NativeType("FT_UShort")
-    public short numGlyphs() { return nnumGlyphs(address()); }
+    public @NativeType("FT_UShort") short numGlyphs() { return nnumGlyphs(address()); }
     /** @return the value of the {@code maxPoints} field. */
-    @NativeType("FT_UShort")
-    public short maxPoints() { return nmaxPoints(address()); }
+    public @NativeType("FT_UShort") short maxPoints() { return nmaxPoints(address()); }
     /** @return the value of the {@code maxContours} field. */
-    @NativeType("FT_UShort")
-    public short maxContours() { return nmaxContours(address()); }
+    public @NativeType("FT_UShort") short maxContours() { return nmaxContours(address()); }
     /** @return the value of the {@code maxCompositePoints} field. */
-    @NativeType("FT_UShort")
-    public short maxCompositePoints() { return nmaxCompositePoints(address()); }
+    public @NativeType("FT_UShort") short maxCompositePoints() { return nmaxCompositePoints(address()); }
     /** @return the value of the {@code maxCompositeContours} field. */
-    @NativeType("FT_UShort")
-    public short maxCompositeContours() { return nmaxCompositeContours(address()); }
+    public @NativeType("FT_UShort") short maxCompositeContours() { return nmaxCompositeContours(address()); }
     /** @return the value of the {@code maxZones} field. */
-    @NativeType("FT_UShort")
-    public short maxZones() { return nmaxZones(address()); }
+    public @NativeType("FT_UShort") short maxZones() { return nmaxZones(address()); }
     /** @return the value of the {@code maxTwilightPoints} field. */
-    @NativeType("FT_UShort")
-    public short maxTwilightPoints() { return nmaxTwilightPoints(address()); }
+    public @NativeType("FT_UShort") short maxTwilightPoints() { return nmaxTwilightPoints(address()); }
     /** @return the value of the {@code maxStorage} field. */
-    @NativeType("FT_UShort")
-    public short maxStorage() { return nmaxStorage(address()); }
+    public @NativeType("FT_UShort") short maxStorage() { return nmaxStorage(address()); }
     /** @return the value of the {@code maxFunctionDefs} field. */
-    @NativeType("FT_UShort")
-    public short maxFunctionDefs() { return nmaxFunctionDefs(address()); }
+    public @NativeType("FT_UShort") short maxFunctionDefs() { return nmaxFunctionDefs(address()); }
     /** @return the value of the {@code maxInstructionDefs} field. */
-    @NativeType("FT_UShort")
-    public short maxInstructionDefs() { return nmaxInstructionDefs(address()); }
+    public @NativeType("FT_UShort") short maxInstructionDefs() { return nmaxInstructionDefs(address()); }
     /** @return the value of the {@code maxStackElements} field. */
-    @NativeType("FT_UShort")
-    public short maxStackElements() { return nmaxStackElements(address()); }
+    public @NativeType("FT_UShort") short maxStackElements() { return nmaxStackElements(address()); }
     /** @return the value of the {@code maxSizeOfInstructions} field. */
-    @NativeType("FT_UShort")
-    public short maxSizeOfInstructions() { return nmaxSizeOfInstructions(address()); }
+    public @NativeType("FT_UShort") short maxSizeOfInstructions() { return nmaxSizeOfInstructions(address()); }
     /** @return the value of the {@code maxComponentElements} field. */
-    @NativeType("FT_UShort")
-    public short maxComponentElements() { return nmaxComponentElements(address()); }
+    public @NativeType("FT_UShort") short maxComponentElements() { return nmaxComponentElements(address()); }
     /** @return the value of the {@code maxComponentDepth} field. */
-    @NativeType("FT_UShort")
-    public short maxComponentDepth() { return nmaxComponentDepth(address()); }
+    public @NativeType("FT_UShort") short maxComponentDepth() { return nmaxComponentDepth(address()); }
 
     // -----------------------------------
 
@@ -195,35 +181,35 @@ public class TT_MaxProfile extends Struct<TT_MaxProfile> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static long nversion(long struct) { return memGetCLong(struct + TT_MaxProfile.VERSION); }
-    /** Unsafe version of {@link #numGlyphs}. */
+    /** Unsafe version of {@link #numGlyphs() numGlyphs}. */
     public static short nnumGlyphs(long struct) { return memGetShort(struct + TT_MaxProfile.NUMGLYPHS); }
-    /** Unsafe version of {@link #maxPoints}. */
+    /** Unsafe version of {@link #maxPoints() maxPoints}. */
     public static short nmaxPoints(long struct) { return memGetShort(struct + TT_MaxProfile.MAXPOINTS); }
-    /** Unsafe version of {@link #maxContours}. */
+    /** Unsafe version of {@link #maxContours() maxContours}. */
     public static short nmaxContours(long struct) { return memGetShort(struct + TT_MaxProfile.MAXCONTOURS); }
-    /** Unsafe version of {@link #maxCompositePoints}. */
+    /** Unsafe version of {@link #maxCompositePoints() maxCompositePoints}. */
     public static short nmaxCompositePoints(long struct) { return memGetShort(struct + TT_MaxProfile.MAXCOMPOSITEPOINTS); }
-    /** Unsafe version of {@link #maxCompositeContours}. */
+    /** Unsafe version of {@link #maxCompositeContours() maxCompositeContours}. */
     public static short nmaxCompositeContours(long struct) { return memGetShort(struct + TT_MaxProfile.MAXCOMPOSITECONTOURS); }
-    /** Unsafe version of {@link #maxZones}. */
+    /** Unsafe version of {@link #maxZones() maxZones}. */
     public static short nmaxZones(long struct) { return memGetShort(struct + TT_MaxProfile.MAXZONES); }
-    /** Unsafe version of {@link #maxTwilightPoints}. */
+    /** Unsafe version of {@link #maxTwilightPoints() maxTwilightPoints}. */
     public static short nmaxTwilightPoints(long struct) { return memGetShort(struct + TT_MaxProfile.MAXTWILIGHTPOINTS); }
-    /** Unsafe version of {@link #maxStorage}. */
+    /** Unsafe version of {@link #maxStorage() maxStorage}. */
     public static short nmaxStorage(long struct) { return memGetShort(struct + TT_MaxProfile.MAXSTORAGE); }
-    /** Unsafe version of {@link #maxFunctionDefs}. */
+    /** Unsafe version of {@link #maxFunctionDefs() maxFunctionDefs}. */
     public static short nmaxFunctionDefs(long struct) { return memGetShort(struct + TT_MaxProfile.MAXFUNCTIONDEFS); }
-    /** Unsafe version of {@link #maxInstructionDefs}. */
+    /** Unsafe version of {@link #maxInstructionDefs() maxInstructionDefs}. */
     public static short nmaxInstructionDefs(long struct) { return memGetShort(struct + TT_MaxProfile.MAXINSTRUCTIONDEFS); }
-    /** Unsafe version of {@link #maxStackElements}. */
+    /** Unsafe version of {@link #maxStackElements() maxStackElements}. */
     public static short nmaxStackElements(long struct) { return memGetShort(struct + TT_MaxProfile.MAXSTACKELEMENTS); }
-    /** Unsafe version of {@link #maxSizeOfInstructions}. */
+    /** Unsafe version of {@link #maxSizeOfInstructions() maxSizeOfInstructions}. */
     public static short nmaxSizeOfInstructions(long struct) { return memGetShort(struct + TT_MaxProfile.MAXSIZEOFINSTRUCTIONS); }
-    /** Unsafe version of {@link #maxComponentElements}. */
+    /** Unsafe version of {@link #maxComponentElements() maxComponentElements}. */
     public static short nmaxComponentElements(long struct) { return memGetShort(struct + TT_MaxProfile.MAXCOMPONENTELEMENTS); }
-    /** Unsafe version of {@link #maxComponentDepth}. */
+    /** Unsafe version of {@link #maxComponentDepth() maxComponentDepth}. */
     public static short nmaxComponentDepth(long struct) { return memGetShort(struct + TT_MaxProfile.MAXCOMPONENTDEPTH); }
 
     // -----------------------------------
@@ -270,50 +256,35 @@ public class TT_MaxProfile extends Struct<TT_MaxProfile> {
         }
 
         /** @return the value of the {@code version} field. */
-        @NativeType("FT_Fixed")
-        public long version() { return TT_MaxProfile.nversion(address()); }
+        public @NativeType("FT_Fixed") long version() { return TT_MaxProfile.nversion(address()); }
         /** @return the value of the {@code numGlyphs} field. */
-        @NativeType("FT_UShort")
-        public short numGlyphs() { return TT_MaxProfile.nnumGlyphs(address()); }
+        public @NativeType("FT_UShort") short numGlyphs() { return TT_MaxProfile.nnumGlyphs(address()); }
         /** @return the value of the {@code maxPoints} field. */
-        @NativeType("FT_UShort")
-        public short maxPoints() { return TT_MaxProfile.nmaxPoints(address()); }
+        public @NativeType("FT_UShort") short maxPoints() { return TT_MaxProfile.nmaxPoints(address()); }
         /** @return the value of the {@code maxContours} field. */
-        @NativeType("FT_UShort")
-        public short maxContours() { return TT_MaxProfile.nmaxContours(address()); }
+        public @NativeType("FT_UShort") short maxContours() { return TT_MaxProfile.nmaxContours(address()); }
         /** @return the value of the {@code maxCompositePoints} field. */
-        @NativeType("FT_UShort")
-        public short maxCompositePoints() { return TT_MaxProfile.nmaxCompositePoints(address()); }
+        public @NativeType("FT_UShort") short maxCompositePoints() { return TT_MaxProfile.nmaxCompositePoints(address()); }
         /** @return the value of the {@code maxCompositeContours} field. */
-        @NativeType("FT_UShort")
-        public short maxCompositeContours() { return TT_MaxProfile.nmaxCompositeContours(address()); }
+        public @NativeType("FT_UShort") short maxCompositeContours() { return TT_MaxProfile.nmaxCompositeContours(address()); }
         /** @return the value of the {@code maxZones} field. */
-        @NativeType("FT_UShort")
-        public short maxZones() { return TT_MaxProfile.nmaxZones(address()); }
+        public @NativeType("FT_UShort") short maxZones() { return TT_MaxProfile.nmaxZones(address()); }
         /** @return the value of the {@code maxTwilightPoints} field. */
-        @NativeType("FT_UShort")
-        public short maxTwilightPoints() { return TT_MaxProfile.nmaxTwilightPoints(address()); }
+        public @NativeType("FT_UShort") short maxTwilightPoints() { return TT_MaxProfile.nmaxTwilightPoints(address()); }
         /** @return the value of the {@code maxStorage} field. */
-        @NativeType("FT_UShort")
-        public short maxStorage() { return TT_MaxProfile.nmaxStorage(address()); }
+        public @NativeType("FT_UShort") short maxStorage() { return TT_MaxProfile.nmaxStorage(address()); }
         /** @return the value of the {@code maxFunctionDefs} field. */
-        @NativeType("FT_UShort")
-        public short maxFunctionDefs() { return TT_MaxProfile.nmaxFunctionDefs(address()); }
+        public @NativeType("FT_UShort") short maxFunctionDefs() { return TT_MaxProfile.nmaxFunctionDefs(address()); }
         /** @return the value of the {@code maxInstructionDefs} field. */
-        @NativeType("FT_UShort")
-        public short maxInstructionDefs() { return TT_MaxProfile.nmaxInstructionDefs(address()); }
+        public @NativeType("FT_UShort") short maxInstructionDefs() { return TT_MaxProfile.nmaxInstructionDefs(address()); }
         /** @return the value of the {@code maxStackElements} field. */
-        @NativeType("FT_UShort")
-        public short maxStackElements() { return TT_MaxProfile.nmaxStackElements(address()); }
+        public @NativeType("FT_UShort") short maxStackElements() { return TT_MaxProfile.nmaxStackElements(address()); }
         /** @return the value of the {@code maxSizeOfInstructions} field. */
-        @NativeType("FT_UShort")
-        public short maxSizeOfInstructions() { return TT_MaxProfile.nmaxSizeOfInstructions(address()); }
+        public @NativeType("FT_UShort") short maxSizeOfInstructions() { return TT_MaxProfile.nmaxSizeOfInstructions(address()); }
         /** @return the value of the {@code maxComponentElements} field. */
-        @NativeType("FT_UShort")
-        public short maxComponentElements() { return TT_MaxProfile.nmaxComponentElements(address()); }
+        public @NativeType("FT_UShort") short maxComponentElements() { return TT_MaxProfile.nmaxComponentElements(address()); }
         /** @return the value of the {@code maxComponentDepth} field. */
-        @NativeType("FT_UShort")
-        public short maxComponentDepth() { return TT_MaxProfile.nmaxComponentDepth(address()); }
+        public @NativeType("FT_UShort") short maxComponentDepth() { return TT_MaxProfile.nmaxComponentDepth(address()); }
 
     }
 

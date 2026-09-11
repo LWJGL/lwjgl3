@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrHandJointsMotionRangeInfoEXT extends Struct<XrHandJointsMotionRan
         HANDJOINTSMOTIONRANGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrHandJointsMotionRangeInfoEXT extends Struct<XrHandJointsMotionRan
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandJointsMotionRangeInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code handJointsMotionRange} field. */
-    @NativeType("XrHandJointsMotionRangeEXT")
-    public int handJointsMotionRange() { return nhandJointsMotionRange(address()); }
+    public @NativeType("XrHandJointsMotionRangeEXT") int handJointsMotionRange() { return nhandJointsMotionRange(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandJointsMotionRangeInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrHandJointsMotionRangeInfoEXT extends Struct<XrHandJointsMotionRan
         type(type);
         next(next);
         handJointsMotionRange(handJointsMotionRange);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrHandJointsMotionRangeInfoEXT extends Struct<XrHandJointsMotionRan
 
     /** Returns a new {@code XrHandJointsMotionRangeInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrHandJointsMotionRangeInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandJointsMotionRangeInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrHandJointsMotionRangeInfoEXT extends Struct<XrHandJointsMotionRan
      * @param capacity the buffer capacity
      */
     public static XrHandJointsMotionRangeInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrHandJointsMotionRangeInfoEXT extends Struct<XrHandJointsMotionRan
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandJointsMotionRangeInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandJointsMotionRangeInfoEXT.NEXT); }
-    /** Unsafe version of {@link #handJointsMotionRange}. */
+    /** Unsafe version of {@link #handJointsMotionRange() handJointsMotionRange}. */
     public static int nhandJointsMotionRange(long struct) { return memGetInt(struct + XrHandJointsMotionRangeInfoEXT.HANDJOINTSMOTIONRANGE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrHandJointsMotionRangeInfoEXT extends Struct<XrHandJointsMotionRan
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandJointsMotionRangeInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandJointsMotionRangeInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHandJointsMotionRangeInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHandJointsMotionRangeInfoEXT.nnext(address()); }
         /** @return the value of the {@code handJointsMotionRange} field. */
-        @NativeType("XrHandJointsMotionRangeEXT")
-        public int handJointsMotionRange() { return XrHandJointsMotionRangeInfoEXT.nhandJointsMotionRange(address()); }
+        public @NativeType("XrHandJointsMotionRangeEXT") int handJointsMotionRange() { return XrHandJointsMotionRangeInfoEXT.nhandJointsMotionRange(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandJointsMotionRangeInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrHandJointsMotionRangeInfoEXT.ntype(address(), value); return this; }

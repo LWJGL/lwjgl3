@@ -14,13 +14,12 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct OpusEncCallbacks {
- *     {@link OPEWriteFuncI ope_write_func} write;
- *     {@link OPECloseFuncI ope_close_func} close;
+ *     {@link OPEWriteFunc ope_write_func} write;
+ *     {@link OPECloseFunc ope_close_func} close;
  * }</code></pre>
  */
 public class OpusEncCallbacks extends Struct<OpusEncCallbacks> implements NativeResource {
@@ -37,10 +36,10 @@ public class OpusEncCallbacks extends Struct<OpusEncCallbacks> implements Native
         CLOSE;
 
     static {
-        java.util.Objects.requireNonNull(OPEWriteFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(OPECloseFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(OPEWriteFunc.$);
+        java.util.Objects.requireNonNull(OPECloseFunc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -68,32 +67,30 @@ public class OpusEncCallbacks extends Struct<OpusEncCallbacks> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public OpusEncCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code write} field. */
-    @NativeType("ope_write_func")
-    public OPEWriteFunc write() { return nwrite(address()); }
+    public @NativeType("ope_write_func") OPEWriteFunc write() { return nwrite(address()); }
     /** @return the value of the {@code close} field. */
-    @NativeType("ope_close_func")
-    public OPECloseFunc close$() { return nclose$(address()); }
+    public @NativeType("ope_close_func") OPECloseFunc close$() { return nclose$(address()); }
 
     /** Sets the specified value to the {@code write} field. */
-    public OpusEncCallbacks write(@NativeType("ope_write_func") OPEWriteFuncI value) { nwrite(address(), value); return this; }
+    public OpusEncCallbacks write(@NativeType("ope_write_func") OPEWriteFunc value) { nwrite(address(), value); return this; }
     /** Sets the specified value to the {@code close} field. */
-    public OpusEncCallbacks close$(@NativeType("ope_close_func") OPECloseFuncI value) { nclose$(address(), value); return this; }
+    public OpusEncCallbacks close$(@NativeType("ope_close_func") OPECloseFunc value) { nclose$(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public OpusEncCallbacks set(
-        OPEWriteFuncI write,
-        OPECloseFuncI close$
+        OPEWriteFunc write,
+        OPECloseFunc close$
     ) {
         write(write);
         close$(close$);
-
         return this;
     }
 
@@ -123,7 +120,7 @@ public class OpusEncCallbacks extends Struct<OpusEncCallbacks> implements Native
 
     /** Returns a new {@code OpusEncCallbacks} instance allocated with {@link BufferUtils}. */
     public static OpusEncCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new OpusEncCallbacks(memAddress(container), container);
     }
 
@@ -161,7 +158,7 @@ public class OpusEncCallbacks extends Struct<OpusEncCallbacks> implements Native
      * @param capacity the buffer capacity
      */
     public static OpusEncCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,15 +217,15 @@ public class OpusEncCallbacks extends Struct<OpusEncCallbacks> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #write}. */
+    /** Unsafe version of {@link #write() write}. */
     public static OPEWriteFunc nwrite(long struct) { return OPEWriteFunc.create(memGetAddress(struct + OpusEncCallbacks.WRITE)); }
-    /** Unsafe version of {@link #close$}. */
+    /** Unsafe version of {@link #close$() close$}. */
     public static OPECloseFunc nclose$(long struct) { return OPECloseFunc.create(memGetAddress(struct + OpusEncCallbacks.CLOSE)); }
 
-    /** Unsafe version of {@link #write(OPEWriteFuncI) write}. */
-    public static void nwrite(long struct, OPEWriteFuncI value) { memPutAddress(struct + OpusEncCallbacks.WRITE, value.address()); }
-    /** Unsafe version of {@link #close$(OPECloseFuncI) close$}. */
-    public static void nclose$(long struct, OPECloseFuncI value) { memPutAddress(struct + OpusEncCallbacks.CLOSE, value.address()); }
+    /** Unsafe version of {@link #write(OPEWriteFunc) write}. */
+    public static void nwrite(long struct, OPEWriteFunc value) { memPutAddress(struct + OpusEncCallbacks.WRITE, value.address()); }
+    /** Unsafe version of {@link #close$(OPECloseFunc) close$}. */
+    public static void nclose$(long struct, OPECloseFunc value) { memPutAddress(struct + OpusEncCallbacks.CLOSE, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -284,16 +281,14 @@ public class OpusEncCallbacks extends Struct<OpusEncCallbacks> implements Native
         }
 
         /** @return the value of the {@code write} field. */
-        @NativeType("ope_write_func")
-        public OPEWriteFunc write() { return OpusEncCallbacks.nwrite(address()); }
+        public @NativeType("ope_write_func") OPEWriteFunc write() { return OpusEncCallbacks.nwrite(address()); }
         /** @return the value of the {@code close} field. */
-        @NativeType("ope_close_func")
-        public OPECloseFunc close$() { return OpusEncCallbacks.nclose$(address()); }
+        public @NativeType("ope_close_func") OPECloseFunc close$() { return OpusEncCallbacks.nclose$(address()); }
 
         /** Sets the specified value to the {@code write} field. */
-        public OpusEncCallbacks.Buffer write(@NativeType("ope_write_func") OPEWriteFuncI value) { OpusEncCallbacks.nwrite(address(), value); return this; }
+        public OpusEncCallbacks.Buffer write(@NativeType("ope_write_func") OPEWriteFunc value) { OpusEncCallbacks.nwrite(address(), value); return this; }
         /** Sets the specified value to the {@code close} field. */
-        public OpusEncCallbacks.Buffer close$(@NativeType("ope_close_func") OPECloseFuncI value) { OpusEncCallbacks.nclose$(address(), value); return this; }
+        public OpusEncCallbacks.Buffer close$(@NativeType("ope_close_func") OPECloseFunc value) { OpusEncCallbacks.nclose$(address(), value); return this; }
 
     }
 

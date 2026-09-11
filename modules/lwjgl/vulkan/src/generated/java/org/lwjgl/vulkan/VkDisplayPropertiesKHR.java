@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkDisplayPropertiesKHR extends Struct<VkDisplayPropertiesKHR> imple
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
@@ -86,34 +85,29 @@ public class VkDisplayPropertiesKHR extends Struct<VkDisplayPropertiesKHR> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code display} field. */
-    @NativeType("VkDisplayKHR")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("VkDisplayKHR") long display() { return ndisplay(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code displayName} field. */
-    @NativeType("char const *")
-    public ByteBuffer displayName() { return ndisplayName(address()); }
+    public @NativeType("char const *") ByteBuffer displayName() { return ndisplayName(address()); }
     /** @return the null-terminated string pointed to by the {@code displayName} field. */
-    @NativeType("char const *")
-    public String displayNameString() { return ndisplayNameString(address()); }
+    public @NativeType("char const *") String displayNameString() { return ndisplayNameString(address()); }
     /** @return a {@link VkExtent2D} view of the {@code physicalDimensions} field. */
     public VkExtent2D physicalDimensions() { return nphysicalDimensions(address()); }
     /** @return a {@link VkExtent2D} view of the {@code physicalResolution} field. */
     public VkExtent2D physicalResolution() { return nphysicalResolution(address()); }
     /** @return the value of the {@code supportedTransforms} field. */
-    @NativeType("VkSurfaceTransformFlagsKHR")
-    public int supportedTransforms() { return nsupportedTransforms(address()); }
+    public @NativeType("VkSurfaceTransformFlagsKHR") int supportedTransforms() { return nsupportedTransforms(address()); }
     /** @return the value of the {@code planeReorderPossible} field. */
-    @NativeType("VkBool32")
-    public boolean planeReorderPossible() { return nplaneReorderPossible(address()) != 0; }
+    public @NativeType("VkBool32") boolean planeReorderPossible() { return nplaneReorderPossible(address()) != 0; }
     /** @return the value of the {@code persistentContent} field. */
-    @NativeType("VkBool32")
-    public boolean persistentContent() { return npersistentContent(address()) != 0; }
+    public @NativeType("VkBool32") boolean persistentContent() { return npersistentContent(address()) != 0; }
 
     // -----------------------------------
 
@@ -129,7 +123,7 @@ public class VkDisplayPropertiesKHR extends Struct<VkDisplayPropertiesKHR> imple
 
     /** Returns a new {@code VkDisplayPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayPropertiesKHR(memAddress(container), container);
     }
 
@@ -167,7 +161,7 @@ public class VkDisplayPropertiesKHR extends Struct<VkDisplayPropertiesKHR> imple
      * @param capacity the buffer capacity
      */
     public static VkDisplayPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,21 +220,21 @@ public class VkDisplayPropertiesKHR extends Struct<VkDisplayPropertiesKHR> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetLong(struct + VkDisplayPropertiesKHR.DISPLAY); }
-    /** Unsafe version of {@link #displayName}. */
+    /** Unsafe version of {@link #displayName() displayName}. */
     public static ByteBuffer ndisplayName(long struct) { return memByteBufferNT1(memGetAddress(struct + VkDisplayPropertiesKHR.DISPLAYNAME)); }
-    /** Unsafe version of {@link #displayNameString}. */
+    /** Unsafe version of {@link #displayNameString() displayNameString}. */
     public static String ndisplayNameString(long struct) { return memUTF8(memGetAddress(struct + VkDisplayPropertiesKHR.DISPLAYNAME)); }
-    /** Unsafe version of {@link #physicalDimensions}. */
+    /** Unsafe version of {@link #physicalDimensions() physicalDimensions}. */
     public static VkExtent2D nphysicalDimensions(long struct) { return VkExtent2D.create(struct + VkDisplayPropertiesKHR.PHYSICALDIMENSIONS); }
-    /** Unsafe version of {@link #physicalResolution}. */
+    /** Unsafe version of {@link #physicalResolution() physicalResolution}. */
     public static VkExtent2D nphysicalResolution(long struct) { return VkExtent2D.create(struct + VkDisplayPropertiesKHR.PHYSICALRESOLUTION); }
-    /** Unsafe version of {@link #supportedTransforms}. */
+    /** Unsafe version of {@link #supportedTransforms() supportedTransforms}. */
     public static int nsupportedTransforms(long struct) { return memGetInt(struct + VkDisplayPropertiesKHR.SUPPORTEDTRANSFORMS); }
-    /** Unsafe version of {@link #planeReorderPossible}. */
+    /** Unsafe version of {@link #planeReorderPossible() planeReorderPossible}. */
     public static int nplaneReorderPossible(long struct) { return memGetInt(struct + VkDisplayPropertiesKHR.PLANEREORDERPOSSIBLE); }
-    /** Unsafe version of {@link #persistentContent}. */
+    /** Unsafe version of {@link #persistentContent() persistentContent}. */
     public static int npersistentContent(long struct) { return memGetInt(struct + VkDisplayPropertiesKHR.PERSISTENTCONTENT); }
 
     // -----------------------------------
@@ -287,27 +281,21 @@ public class VkDisplayPropertiesKHR extends Struct<VkDisplayPropertiesKHR> imple
         }
 
         /** @return the value of the {@code display} field. */
-        @NativeType("VkDisplayKHR")
-        public long display() { return VkDisplayPropertiesKHR.ndisplay(address()); }
+        public @NativeType("VkDisplayKHR") long display() { return VkDisplayPropertiesKHR.ndisplay(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code displayName} field. */
-        @NativeType("char const *")
-        public ByteBuffer displayName() { return VkDisplayPropertiesKHR.ndisplayName(address()); }
+        public @NativeType("char const *") ByteBuffer displayName() { return VkDisplayPropertiesKHR.ndisplayName(address()); }
         /** @return the null-terminated string pointed to by the {@code displayName} field. */
-        @NativeType("char const *")
-        public String displayNameString() { return VkDisplayPropertiesKHR.ndisplayNameString(address()); }
+        public @NativeType("char const *") String displayNameString() { return VkDisplayPropertiesKHR.ndisplayNameString(address()); }
         /** @return a {@link VkExtent2D} view of the {@code physicalDimensions} field. */
         public VkExtent2D physicalDimensions() { return VkDisplayPropertiesKHR.nphysicalDimensions(address()); }
         /** @return a {@link VkExtent2D} view of the {@code physicalResolution} field. */
         public VkExtent2D physicalResolution() { return VkDisplayPropertiesKHR.nphysicalResolution(address()); }
         /** @return the value of the {@code supportedTransforms} field. */
-        @NativeType("VkSurfaceTransformFlagsKHR")
-        public int supportedTransforms() { return VkDisplayPropertiesKHR.nsupportedTransforms(address()); }
+        public @NativeType("VkSurfaceTransformFlagsKHR") int supportedTransforms() { return VkDisplayPropertiesKHR.nsupportedTransforms(address()); }
         /** @return the value of the {@code planeReorderPossible} field. */
-        @NativeType("VkBool32")
-        public boolean planeReorderPossible() { return VkDisplayPropertiesKHR.nplaneReorderPossible(address()) != 0; }
+        public @NativeType("VkBool32") boolean planeReorderPossible() { return VkDisplayPropertiesKHR.nplaneReorderPossible(address()) != 0; }
         /** @return the value of the {@code persistentContent} field. */
-        @NativeType("VkBool32")
-        public boolean persistentContent() { return VkDisplayPropertiesKHR.npersistentContent(address()) != 0; }
+        public @NativeType("VkBool32") boolean persistentContent() { return VkDisplayPropertiesKHR.npersistentContent(address()) != 0; }
 
     }
 

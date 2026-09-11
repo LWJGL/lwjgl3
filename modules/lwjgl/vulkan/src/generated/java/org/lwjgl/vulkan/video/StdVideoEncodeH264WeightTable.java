@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH264.*;
 
 /**
@@ -59,7 +57,7 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
     static {
         StdVideoEncodeH264WeightTableFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH264WeightTableFlags.SIZEOF, StdVideoEncodeH264WeightTableFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -105,7 +103,8 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264WeightTable(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -114,59 +113,41 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
     /** @return a {@link StdVideoEncodeH264WeightTableFlags} view of the {@code flags} field. */
     public StdVideoEncodeH264WeightTableFlags flags() { return nflags(address()); }
     /** @return the value of the {@code luma_log2_weight_denom} field. */
-    @NativeType("uint8_t")
-    public byte luma_log2_weight_denom() { return nluma_log2_weight_denom(address()); }
+    public @NativeType("uint8_t") byte luma_log2_weight_denom() { return nluma_log2_weight_denom(address()); }
     /** @return the value of the {@code chroma_log2_weight_denom} field. */
-    @NativeType("uint8_t")
-    public byte chroma_log2_weight_denom() { return nchroma_log2_weight_denom(address()); }
+    public @NativeType("uint8_t") byte chroma_log2_weight_denom() { return nchroma_log2_weight_denom(address()); }
     /** @return a {@link ByteBuffer} view of the {@code luma_weight_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-    public ByteBuffer luma_weight_l0() { return nluma_weight_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_weight_l0() { return nluma_weight_l0(address()); }
     /** @return the value at the specified index of the {@code luma_weight_l0} field. */
-    @NativeType("int8_t")
-    public byte luma_weight_l0(int index) { return nluma_weight_l0(address(), index); }
+    public @NativeType("int8_t") byte luma_weight_l0(int index) { return nluma_weight_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code luma_offset_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-    public ByteBuffer luma_offset_l0() { return nluma_offset_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l0() { return nluma_offset_l0(address()); }
     /** @return the value at the specified index of the {@code luma_offset_l0} field. */
-    @NativeType("int8_t")
-    public byte luma_offset_l0(int index) { return nluma_offset_l0(address(), index); }
+    public @NativeType("int8_t") byte luma_offset_l0(int index) { return nluma_offset_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code chroma_weight_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-    public ByteBuffer chroma_weight_l0() { return nchroma_weight_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_weight_l0() { return nchroma_weight_l0(address()); }
     /** @return the value at the specified index of the {@code chroma_weight_l0} field. */
-    @NativeType("int8_t")
-    public byte chroma_weight_l0(int index) { return nchroma_weight_l0(address(), index); }
+    public @NativeType("int8_t") byte chroma_weight_l0(int index) { return nchroma_weight_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code chroma_offset_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-    public ByteBuffer chroma_offset_l0() { return nchroma_offset_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_offset_l0() { return nchroma_offset_l0(address()); }
     /** @return the value at the specified index of the {@code chroma_offset_l0} field. */
-    @NativeType("int8_t")
-    public byte chroma_offset_l0(int index) { return nchroma_offset_l0(address(), index); }
+    public @NativeType("int8_t") byte chroma_offset_l0(int index) { return nchroma_offset_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code luma_weight_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-    public ByteBuffer luma_weight_l1() { return nluma_weight_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_weight_l1() { return nluma_weight_l1(address()); }
     /** @return the value at the specified index of the {@code luma_weight_l1} field. */
-    @NativeType("int8_t")
-    public byte luma_weight_l1(int index) { return nluma_weight_l1(address(), index); }
+    public @NativeType("int8_t") byte luma_weight_l1(int index) { return nluma_weight_l1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code luma_offset_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-    public ByteBuffer luma_offset_l1() { return nluma_offset_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l1() { return nluma_offset_l1(address()); }
     /** @return the value at the specified index of the {@code luma_offset_l1} field. */
-    @NativeType("int8_t")
-    public byte luma_offset_l1(int index) { return nluma_offset_l1(address(), index); }
+    public @NativeType("int8_t") byte luma_offset_l1(int index) { return nluma_offset_l1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code chroma_weight_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-    public ByteBuffer chroma_weight_l1() { return nchroma_weight_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_weight_l1() { return nchroma_weight_l1(address()); }
     /** @return the value at the specified index of the {@code chroma_weight_l1} field. */
-    @NativeType("int8_t")
-    public byte chroma_weight_l1(int index) { return nchroma_weight_l1(address(), index); }
+    public @NativeType("int8_t") byte chroma_weight_l1(int index) { return nchroma_weight_l1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code chroma_offset_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-    public ByteBuffer chroma_offset_l1() { return nchroma_offset_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_offset_l1() { return nchroma_offset_l1(address()); }
     /** @return the value at the specified index of the {@code chroma_offset_l1} field. */
-    @NativeType("int8_t")
-    public byte chroma_offset_l1(int index) { return nchroma_offset_l1(address(), index); }
+    public @NativeType("int8_t") byte chroma_offset_l1(int index) { return nchroma_offset_l1(address(), index); }
 
     /** Copies the specified {@link StdVideoEncodeH264WeightTableFlags} to the {@code flags} field. */
     public StdVideoEncodeH264WeightTable flags(StdVideoEncodeH264WeightTableFlags value) { nflags(address(), value); return this; }
@@ -234,7 +215,6 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
         luma_offset_l1(luma_offset_l1);
         chroma_weight_l1(chroma_weight_l1);
         chroma_offset_l1(chroma_offset_l1);
-
         return this;
     }
 
@@ -264,7 +244,7 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
 
     /** Returns a new {@code StdVideoEncodeH264WeightTable} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264WeightTable create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264WeightTable(memAddress(container), container);
     }
 
@@ -302,7 +282,7 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264WeightTable.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -361,60 +341,44 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH264WeightTableFlags nflags(long struct) { return StdVideoEncodeH264WeightTableFlags.create(struct + StdVideoEncodeH264WeightTable.FLAGS); }
-    /** Unsafe version of {@link #luma_log2_weight_denom}. */
+    /** Unsafe version of {@link #luma_log2_weight_denom() luma_log2_weight_denom}. */
     public static byte nluma_log2_weight_denom(long struct) { return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_LOG2_WEIGHT_DENOM); }
-    /** Unsafe version of {@link #chroma_log2_weight_denom}. */
+    /** Unsafe version of {@link #chroma_log2_weight_denom() chroma_log2_weight_denom}. */
     public static byte nchroma_log2_weight_denom(long struct) { return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_LOG2_WEIGHT_DENOM); }
-    /** Unsafe version of {@link #luma_weight_l0}. */
+    /** Unsafe version of {@link #luma_weight_l0() luma_weight_l0}. */
     public static ByteBuffer nluma_weight_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L0, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #luma_weight_l0(int) luma_weight_l0}. */
-    public static byte nluma_weight_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #luma_offset_l0}. */
+    public static byte nluma_weight_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #luma_offset_l0() luma_offset_l0}. */
     public static ByteBuffer nluma_offset_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L0, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #luma_offset_l0(int) luma_offset_l0}. */
-    public static byte nluma_offset_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #chroma_weight_l0}. */
+    public static byte nluma_offset_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #chroma_weight_l0() chroma_weight_l0}. */
     public static ByteBuffer nchroma_weight_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L0, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #chroma_weight_l0(int) chroma_weight_l0}. */
-    public static byte nchroma_weight_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1);
-    }
-    /** Unsafe version of {@link #chroma_offset_l0}. */
+    public static byte nchroma_weight_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1); }
+    /** Unsafe version of {@link #chroma_offset_l0() chroma_offset_l0}. */
     public static ByteBuffer nchroma_offset_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L0, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #chroma_offset_l0(int) chroma_offset_l0}. */
-    public static byte nchroma_offset_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1);
-    }
-    /** Unsafe version of {@link #luma_weight_l1}. */
+    public static byte nchroma_offset_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1); }
+    /** Unsafe version of {@link #luma_weight_l1() luma_weight_l1}. */
     public static ByteBuffer nluma_weight_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L1, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #luma_weight_l1(int) luma_weight_l1}. */
-    public static byte nluma_weight_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #luma_offset_l1}. */
+    public static byte nluma_weight_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #luma_offset_l1() luma_offset_l1}. */
     public static ByteBuffer nluma_offset_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L1, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #luma_offset_l1(int) luma_offset_l1}. */
-    public static byte nluma_offset_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #chroma_weight_l1}. */
+    public static byte nluma_offset_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #chroma_weight_l1() chroma_weight_l1}. */
     public static ByteBuffer nchroma_weight_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L1, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #chroma_weight_l1(int) chroma_weight_l1}. */
-    public static byte nchroma_weight_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1);
-    }
-    /** Unsafe version of {@link #chroma_offset_l1}. */
+    public static byte nchroma_weight_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1); }
+    /** Unsafe version of {@link #chroma_offset_l1() chroma_offset_l1}. */
     public static ByteBuffer nchroma_offset_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L1, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #chroma_offset_l1(int) chroma_offset_l1}. */
-    public static byte nchroma_offset_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1);
-    }
+    public static byte nchroma_offset_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH264WeightTableFlags) flags}. */
     public static void nflags(long struct, StdVideoEncodeH264WeightTableFlags value) { memCopy(value.address(), struct + StdVideoEncodeH264WeightTable.FLAGS, StdVideoEncodeH264WeightTableFlags.SIZEOF); }
@@ -424,76 +388,76 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
     public static void nchroma_log2_weight_denom(long struct, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_LOG2_WEIGHT_DENOM, value); }
     /** Unsafe version of {@link #luma_weight_l0(ByteBuffer) luma_weight_l0}. */
     public static void nluma_weight_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #luma_weight_l0(int, byte) luma_weight_l0}. */
-    public static void nluma_weight_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nluma_weight_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #luma_offset_l0(ByteBuffer) luma_offset_l0}. */
     public static void nluma_offset_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #luma_offset_l0(int, byte) luma_offset_l0}. */
-    public static void nluma_offset_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nluma_offset_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #chroma_weight_l0(ByteBuffer) chroma_weight_l0}. */
     public static void nchroma_weight_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #chroma_weight_l0(int, byte) chroma_weight_l0}. */
-    public static void nchroma_weight_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void nchroma_weight_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value); }
     /** Unsafe version of {@link #chroma_offset_l0(ByteBuffer) chroma_offset_l0}. */
     public static void nchroma_offset_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #chroma_offset_l0(int, byte) chroma_offset_l0}. */
-    public static void nchroma_offset_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void nchroma_offset_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value); }
     /** Unsafe version of {@link #luma_weight_l1(ByteBuffer) luma_weight_l1}. */
     public static void nluma_weight_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #luma_weight_l1(int, byte) luma_weight_l1}. */
-    public static void nluma_weight_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nluma_weight_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #luma_offset_l1(ByteBuffer) luma_offset_l1}. */
     public static void nluma_offset_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #luma_offset_l1(int, byte) luma_offset_l1}. */
-    public static void nluma_offset_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nluma_offset_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #chroma_weight_l1(ByteBuffer) chroma_weight_l1}. */
     public static void nchroma_weight_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #chroma_weight_l1(int, byte) chroma_weight_l1}. */
-    public static void nchroma_weight_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void nchroma_weight_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value); }
     /** Unsafe version of {@link #chroma_offset_l1(ByteBuffer) chroma_offset_l1}. */
     public static void nchroma_offset_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #chroma_offset_l1(int, byte) chroma_offset_l1}. */
-    public static void nchroma_offset_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void nchroma_offset_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264WeightTable.CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H264_MAX_CHROMA_PLANES) * 1, value); }
 
     // -----------------------------------
 
@@ -541,59 +505,41 @@ public class StdVideoEncodeH264WeightTable extends Struct<StdVideoEncodeH264Weig
         /** @return a {@link StdVideoEncodeH264WeightTableFlags} view of the {@code flags} field. */
         public StdVideoEncodeH264WeightTableFlags flags() { return StdVideoEncodeH264WeightTable.nflags(address()); }
         /** @return the value of the {@code luma_log2_weight_denom} field. */
-        @NativeType("uint8_t")
-        public byte luma_log2_weight_denom() { return StdVideoEncodeH264WeightTable.nluma_log2_weight_denom(address()); }
+        public @NativeType("uint8_t") byte luma_log2_weight_denom() { return StdVideoEncodeH264WeightTable.nluma_log2_weight_denom(address()); }
         /** @return the value of the {@code chroma_log2_weight_denom} field. */
-        @NativeType("uint8_t")
-        public byte chroma_log2_weight_denom() { return StdVideoEncodeH264WeightTable.nchroma_log2_weight_denom(address()); }
+        public @NativeType("uint8_t") byte chroma_log2_weight_denom() { return StdVideoEncodeH264WeightTable.nchroma_log2_weight_denom(address()); }
         /** @return a {@link ByteBuffer} view of the {@code luma_weight_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-        public ByteBuffer luma_weight_l0() { return StdVideoEncodeH264WeightTable.nluma_weight_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_weight_l0() { return StdVideoEncodeH264WeightTable.nluma_weight_l0(address()); }
         /** @return the value at the specified index of the {@code luma_weight_l0} field. */
-        @NativeType("int8_t")
-        public byte luma_weight_l0(int index) { return StdVideoEncodeH264WeightTable.nluma_weight_l0(address(), index); }
+        public @NativeType("int8_t") byte luma_weight_l0(int index) { return StdVideoEncodeH264WeightTable.nluma_weight_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code luma_offset_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-        public ByteBuffer luma_offset_l0() { return StdVideoEncodeH264WeightTable.nluma_offset_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l0() { return StdVideoEncodeH264WeightTable.nluma_offset_l0(address()); }
         /** @return the value at the specified index of the {@code luma_offset_l0} field. */
-        @NativeType("int8_t")
-        public byte luma_offset_l0(int index) { return StdVideoEncodeH264WeightTable.nluma_offset_l0(address(), index); }
+        public @NativeType("int8_t") byte luma_offset_l0(int index) { return StdVideoEncodeH264WeightTable.nluma_offset_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code chroma_weight_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-        public ByteBuffer chroma_weight_l0() { return StdVideoEncodeH264WeightTable.nchroma_weight_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_weight_l0() { return StdVideoEncodeH264WeightTable.nchroma_weight_l0(address()); }
         /** @return the value at the specified index of the {@code chroma_weight_l0} field. */
-        @NativeType("int8_t")
-        public byte chroma_weight_l0(int index) { return StdVideoEncodeH264WeightTable.nchroma_weight_l0(address(), index); }
+        public @NativeType("int8_t") byte chroma_weight_l0(int index) { return StdVideoEncodeH264WeightTable.nchroma_weight_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code chroma_offset_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-        public ByteBuffer chroma_offset_l0() { return StdVideoEncodeH264WeightTable.nchroma_offset_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_offset_l0() { return StdVideoEncodeH264WeightTable.nchroma_offset_l0(address()); }
         /** @return the value at the specified index of the {@code chroma_offset_l0} field. */
-        @NativeType("int8_t")
-        public byte chroma_offset_l0(int index) { return StdVideoEncodeH264WeightTable.nchroma_offset_l0(address(), index); }
+        public @NativeType("int8_t") byte chroma_offset_l0(int index) { return StdVideoEncodeH264WeightTable.nchroma_offset_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code luma_weight_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-        public ByteBuffer luma_weight_l1() { return StdVideoEncodeH264WeightTable.nluma_weight_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_weight_l1() { return StdVideoEncodeH264WeightTable.nluma_weight_l1(address()); }
         /** @return the value at the specified index of the {@code luma_weight_l1} field. */
-        @NativeType("int8_t")
-        public byte luma_weight_l1(int index) { return StdVideoEncodeH264WeightTable.nluma_weight_l1(address(), index); }
+        public @NativeType("int8_t") byte luma_weight_l1(int index) { return StdVideoEncodeH264WeightTable.nluma_weight_l1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code luma_offset_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-        public ByteBuffer luma_offset_l1() { return StdVideoEncodeH264WeightTable.nluma_offset_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l1() { return StdVideoEncodeH264WeightTable.nluma_offset_l1(address()); }
         /** @return the value at the specified index of the {@code luma_offset_l1} field. */
-        @NativeType("int8_t")
-        public byte luma_offset_l1(int index) { return StdVideoEncodeH264WeightTable.nluma_offset_l1(address(), index); }
+        public @NativeType("int8_t") byte luma_offset_l1(int index) { return StdVideoEncodeH264WeightTable.nluma_offset_l1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code chroma_weight_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-        public ByteBuffer chroma_weight_l1() { return StdVideoEncodeH264WeightTable.nchroma_weight_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_weight_l1() { return StdVideoEncodeH264WeightTable.nchroma_weight_l1(address()); }
         /** @return the value at the specified index of the {@code chroma_weight_l1} field. */
-        @NativeType("int8_t")
-        public byte chroma_weight_l1(int index) { return StdVideoEncodeH264WeightTable.nchroma_weight_l1(address(), index); }
+        public @NativeType("int8_t") byte chroma_weight_l1(int index) { return StdVideoEncodeH264WeightTable.nchroma_weight_l1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code chroma_offset_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]")
-        public ByteBuffer chroma_offset_l1() { return StdVideoEncodeH264WeightTable.nchroma_offset_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H264_MAX_CHROMA_PLANES]") ByteBuffer chroma_offset_l1() { return StdVideoEncodeH264WeightTable.nchroma_offset_l1(address()); }
         /** @return the value at the specified index of the {@code chroma_offset_l1} field. */
-        @NativeType("int8_t")
-        public byte chroma_offset_l1(int index) { return StdVideoEncodeH264WeightTable.nchroma_offset_l1(address(), index); }
+        public @NativeType("int8_t") byte chroma_offset_l1(int index) { return StdVideoEncodeH264WeightTable.nchroma_offset_l1(address(), index); }
 
         /** Copies the specified {@link StdVideoEncodeH264WeightTableFlags} to the {@code flags} field. */
         public StdVideoEncodeH264WeightTable.Buffer flags(StdVideoEncodeH264WeightTableFlags value) { StdVideoEncodeH264WeightTable.nflags(address(), value); return this; }

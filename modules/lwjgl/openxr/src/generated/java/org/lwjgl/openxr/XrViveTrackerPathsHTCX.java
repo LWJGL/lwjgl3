@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrViveTrackerPathsHTCX extends Struct<XrViveTrackerPathsHTCX> imple
         ROLEPATH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrViveTrackerPathsHTCX extends Struct<XrViveTrackerPathsHTCX> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrViveTrackerPathsHTCX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code persistentPath} field. */
-    @NativeType("XrPath")
-    public long persistentPath() { return npersistentPath(address()); }
+    public @NativeType("XrPath") long persistentPath() { return npersistentPath(address()); }
     /** @return the value of the {@code rolePath} field. */
-    @NativeType("XrPath")
-    public long rolePath() { return nrolePath(address()); }
+    public @NativeType("XrPath") long rolePath() { return nrolePath(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrViveTrackerPathsHTCX type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrViveTrackerPathsHTCX extends Struct<XrViveTrackerPathsHTCX> imple
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrViveTrackerPathsHTCX extends Struct<XrViveTrackerPathsHTCX> imple
 
     /** Returns a new {@code XrViveTrackerPathsHTCX} instance allocated with {@link BufferUtils}. */
     public static XrViveTrackerPathsHTCX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrViveTrackerPathsHTCX(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class XrViveTrackerPathsHTCX extends Struct<XrViveTrackerPathsHTCX> imple
      * @param capacity the buffer capacity
      */
     public static XrViveTrackerPathsHTCX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class XrViveTrackerPathsHTCX extends Struct<XrViveTrackerPathsHTCX> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrViveTrackerPathsHTCX.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrViveTrackerPathsHTCX.NEXT); }
-    /** Unsafe version of {@link #persistentPath}. */
+    /** Unsafe version of {@link #persistentPath() persistentPath}. */
     public static long npersistentPath(long struct) { return memGetLong(struct + XrViveTrackerPathsHTCX.PERSISTENTPATH); }
-    /** Unsafe version of {@link #rolePath}. */
+    /** Unsafe version of {@link #rolePath() rolePath}. */
     public static long nrolePath(long struct) { return memGetLong(struct + XrViveTrackerPathsHTCX.ROLEPATH); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,17 +285,13 @@ public class XrViveTrackerPathsHTCX extends Struct<XrViveTrackerPathsHTCX> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrViveTrackerPathsHTCX.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrViveTrackerPathsHTCX.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrViveTrackerPathsHTCX.nnext(address()); }
+        public @NativeType("void *") long next() { return XrViveTrackerPathsHTCX.nnext(address()); }
         /** @return the value of the {@code persistentPath} field. */
-        @NativeType("XrPath")
-        public long persistentPath() { return XrViveTrackerPathsHTCX.npersistentPath(address()); }
+        public @NativeType("XrPath") long persistentPath() { return XrViveTrackerPathsHTCX.npersistentPath(address()); }
         /** @return the value of the {@code rolePath} field. */
-        @NativeType("XrPath")
-        public long rolePath() { return XrViveTrackerPathsHTCX.nrolePath(address()); }
+        public @NativeType("XrPath") long rolePath() { return XrViveTrackerPathsHTCX.nrolePath(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrViveTrackerPathsHTCX.Buffer type(@NativeType("XrStructureType") int value) { XrViveTrackerPathsHTCX.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPastPresentationTimingGOOGLE extends Struct<VkPastPresentationTim
         PRESENTMARGIN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8),
             __member(8),
@@ -76,27 +75,23 @@ public class VkPastPresentationTimingGOOGLE extends Struct<VkPastPresentationTim
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPastPresentationTimingGOOGLE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code presentID} field. */
-    @NativeType("uint32_t")
-    public int presentID() { return npresentID(address()); }
+    public @NativeType("uint32_t") int presentID() { return npresentID(address()); }
     /** @return the value of the {@code desiredPresentTime} field. */
-    @NativeType("uint64_t")
-    public long desiredPresentTime() { return ndesiredPresentTime(address()); }
+    public @NativeType("uint64_t") long desiredPresentTime() { return ndesiredPresentTime(address()); }
     /** @return the value of the {@code actualPresentTime} field. */
-    @NativeType("uint64_t")
-    public long actualPresentTime() { return nactualPresentTime(address()); }
+    public @NativeType("uint64_t") long actualPresentTime() { return nactualPresentTime(address()); }
     /** @return the value of the {@code earliestPresentTime} field. */
-    @NativeType("uint64_t")
-    public long earliestPresentTime() { return nearliestPresentTime(address()); }
+    public @NativeType("uint64_t") long earliestPresentTime() { return nearliestPresentTime(address()); }
     /** @return the value of the {@code presentMargin} field. */
-    @NativeType("uint64_t")
-    public long presentMargin() { return npresentMargin(address()); }
+    public @NativeType("uint64_t") long presentMargin() { return npresentMargin(address()); }
 
     // -----------------------------------
 
@@ -112,7 +107,7 @@ public class VkPastPresentationTimingGOOGLE extends Struct<VkPastPresentationTim
 
     /** Returns a new {@code VkPastPresentationTimingGOOGLE} instance allocated with {@link BufferUtils}. */
     public static VkPastPresentationTimingGOOGLE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPastPresentationTimingGOOGLE(memAddress(container), container);
     }
 
@@ -150,7 +145,7 @@ public class VkPastPresentationTimingGOOGLE extends Struct<VkPastPresentationTim
      * @param capacity the buffer capacity
      */
     public static VkPastPresentationTimingGOOGLE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -209,15 +204,15 @@ public class VkPastPresentationTimingGOOGLE extends Struct<VkPastPresentationTim
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #presentID}. */
+    /** Unsafe version of {@link #presentID() presentID}. */
     public static int npresentID(long struct) { return memGetInt(struct + VkPastPresentationTimingGOOGLE.PRESENTID); }
-    /** Unsafe version of {@link #desiredPresentTime}. */
+    /** Unsafe version of {@link #desiredPresentTime() desiredPresentTime}. */
     public static long ndesiredPresentTime(long struct) { return memGetLong(struct + VkPastPresentationTimingGOOGLE.DESIREDPRESENTTIME); }
-    /** Unsafe version of {@link #actualPresentTime}. */
+    /** Unsafe version of {@link #actualPresentTime() actualPresentTime}. */
     public static long nactualPresentTime(long struct) { return memGetLong(struct + VkPastPresentationTimingGOOGLE.ACTUALPRESENTTIME); }
-    /** Unsafe version of {@link #earliestPresentTime}. */
+    /** Unsafe version of {@link #earliestPresentTime() earliestPresentTime}. */
     public static long nearliestPresentTime(long struct) { return memGetLong(struct + VkPastPresentationTimingGOOGLE.EARLIESTPRESENTTIME); }
-    /** Unsafe version of {@link #presentMargin}. */
+    /** Unsafe version of {@link #presentMargin() presentMargin}. */
     public static long npresentMargin(long struct) { return memGetLong(struct + VkPastPresentationTimingGOOGLE.PRESENTMARGIN); }
 
     // -----------------------------------
@@ -264,20 +259,15 @@ public class VkPastPresentationTimingGOOGLE extends Struct<VkPastPresentationTim
         }
 
         /** @return the value of the {@code presentID} field. */
-        @NativeType("uint32_t")
-        public int presentID() { return VkPastPresentationTimingGOOGLE.npresentID(address()); }
+        public @NativeType("uint32_t") int presentID() { return VkPastPresentationTimingGOOGLE.npresentID(address()); }
         /** @return the value of the {@code desiredPresentTime} field. */
-        @NativeType("uint64_t")
-        public long desiredPresentTime() { return VkPastPresentationTimingGOOGLE.ndesiredPresentTime(address()); }
+        public @NativeType("uint64_t") long desiredPresentTime() { return VkPastPresentationTimingGOOGLE.ndesiredPresentTime(address()); }
         /** @return the value of the {@code actualPresentTime} field. */
-        @NativeType("uint64_t")
-        public long actualPresentTime() { return VkPastPresentationTimingGOOGLE.nactualPresentTime(address()); }
+        public @NativeType("uint64_t") long actualPresentTime() { return VkPastPresentationTimingGOOGLE.nactualPresentTime(address()); }
         /** @return the value of the {@code earliestPresentTime} field. */
-        @NativeType("uint64_t")
-        public long earliestPresentTime() { return VkPastPresentationTimingGOOGLE.nearliestPresentTime(address()); }
+        public @NativeType("uint64_t") long earliestPresentTime() { return VkPastPresentationTimingGOOGLE.nearliestPresentTime(address()); }
         /** @return the value of the {@code presentMargin} field. */
-        @NativeType("uint64_t")
-        public long presentMargin() { return VkPastPresentationTimingGOOGLE.npresentMargin(address()); }
+        public @NativeType("uint64_t") long presentMargin() { return VkPastPresentationTimingGOOGLE.npresentMargin(address()); }
 
     }
 

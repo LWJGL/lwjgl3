@@ -5,15 +5,25 @@
  */
 package org.lwjgl.opencl;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class CL22 extends CL21 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int SetProgramReleaseCallback(MemorySegment __functionAddress, @FFMPointer long program, @FFMPointer long pfn_notify, @FFMNullable @FFMPointer long user_data);
+        int SetProgramSpecializationConstant(MemorySegment __functionAddress, @FFMPointer long program, @FFMUnsigned int spec_id, long spec_size, @FFMPointer long spec_value);
+    }
 
     public static final int CL_VERSION_2_2 = 1;
 
@@ -33,17 +43,12 @@ public class CL22 extends CL21 {
 
     /** {@code cl_int clSetProgramReleaseCallback(cl_program program, void (*) (cl_program, void *) pfn_notify, void * user_data)} */
     public static int nclSetProgramReleaseCallback(long program, long pfn_notify, long user_data) {
-        long __functionAddress = CL.getICD().clSetProgramReleaseCallback;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(program);
-        }
-        return callPPPI(program, pfn_notify, user_data, __functionAddress);
+        var __functionAddress = CL.getICD().clSetProgramReleaseCallback;
+        return $.SetProgramReleaseCallback(__functionAddress, program, pfn_notify, user_data);
     }
 
     /** {@code cl_int clSetProgramReleaseCallback(cl_program program, void (*) (cl_program, void *) pfn_notify, void * user_data)} */
-    @NativeType("cl_int")
-    public static int clSetProgramReleaseCallback(@NativeType("cl_program") long program, @NativeType("void (*) (cl_program, void *)") CLProgramReleaseCallbackI pfn_notify, @NativeType("void *") long user_data) {
+    public static @NativeType("cl_int") int clSetProgramReleaseCallback(@NativeType("cl_program") long program, @NativeType("void (*) (cl_program, void *)") CLProgramReleaseCallback pfn_notify, @NativeType("void *") long user_data) {
         return nclSetProgramReleaseCallback(program, pfn_notify.address(), user_data);
     }
 
@@ -51,103 +56,38 @@ public class CL22 extends CL21 {
 
     /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
     public static int nclSetProgramSpecializationConstant(long program, int spec_id, long spec_size, long spec_value) {
-        long __functionAddress = CL.getICD().clSetProgramSpecializationConstant;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(program);
-        }
-        return callPPPI(program, spec_id, spec_size, spec_value, __functionAddress);
+        var __functionAddress = CL.getICD().clSetProgramSpecializationConstant;
+        return $.SetProgramSpecializationConstant(__functionAddress, program, spec_id, spec_size, spec_value);
     }
 
     /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") ByteBuffer spec_value) {
+    public static @NativeType("cl_int") int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") ByteBuffer spec_value) {
         return nclSetProgramSpecializationConstant(program, spec_id, spec_value.remaining(), memAddress(spec_value));
     }
 
     /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") ShortBuffer spec_value) {
+    public static @NativeType("cl_int") int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") ShortBuffer spec_value) {
         return nclSetProgramSpecializationConstant(program, spec_id, Integer.toUnsignedLong(spec_value.remaining()) << 1, memAddress(spec_value));
     }
 
     /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") IntBuffer spec_value) {
+    public static @NativeType("cl_int") int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") IntBuffer spec_value) {
         return nclSetProgramSpecializationConstant(program, spec_id, Integer.toUnsignedLong(spec_value.remaining()) << 2, memAddress(spec_value));
     }
 
     /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") LongBuffer spec_value) {
+    public static @NativeType("cl_int") int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") LongBuffer spec_value) {
         return nclSetProgramSpecializationConstant(program, spec_id, Integer.toUnsignedLong(spec_value.remaining()) << 3, memAddress(spec_value));
     }
 
     /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") FloatBuffer spec_value) {
+    public static @NativeType("cl_int") int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") FloatBuffer spec_value) {
         return nclSetProgramSpecializationConstant(program, spec_id, Integer.toUnsignedLong(spec_value.remaining()) << 2, memAddress(spec_value));
     }
 
     /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") DoubleBuffer spec_value) {
+    public static @NativeType("cl_int") int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") DoubleBuffer spec_value) {
         return nclSetProgramSpecializationConstant(program, spec_id, Integer.toUnsignedLong(spec_value.remaining()) << 3, memAddress(spec_value));
-    }
-
-    /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") short[] spec_value) {
-        long __functionAddress = CL.getICD().clSetProgramSpecializationConstant;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(program);
-        }
-        return callPPPI(program, spec_id, Integer.toUnsignedLong(spec_value.length) << 1, spec_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") int[] spec_value) {
-        long __functionAddress = CL.getICD().clSetProgramSpecializationConstant;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(program);
-        }
-        return callPPPI(program, spec_id, Integer.toUnsignedLong(spec_value.length) << 2, spec_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") long[] spec_value) {
-        long __functionAddress = CL.getICD().clSetProgramSpecializationConstant;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(program);
-        }
-        return callPPPI(program, spec_id, Integer.toUnsignedLong(spec_value.length) << 3, spec_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") float[] spec_value) {
-        long __functionAddress = CL.getICD().clSetProgramSpecializationConstant;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(program);
-        }
-        return callPPPI(program, spec_id, Integer.toUnsignedLong(spec_value.length) << 2, spec_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetProgramSpecializationConstant(cl_program program, cl_uint spec_id, size_t spec_size, void const * spec_value)} */
-    @NativeType("cl_int")
-    public static int clSetProgramSpecializationConstant(@NativeType("cl_program") long program, @NativeType("cl_uint") int spec_id, @NativeType("void const *") double[] spec_value) {
-        long __functionAddress = CL.getICD().clSetProgramSpecializationConstant;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(program);
-        }
-        return callPPPI(program, spec_id, Integer.toUnsignedLong(spec_value.length) << 3, spec_value, __functionAddress);
     }
 
 }

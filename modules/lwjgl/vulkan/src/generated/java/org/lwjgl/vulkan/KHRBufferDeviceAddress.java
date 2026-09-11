@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRBufferDeviceAddress {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        long GetBufferDeviceAddressKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        long GetBufferOpaqueCaptureAddressKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        long GetDeviceMemoryOpaqueCaptureAddressKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+    }
 
     public static final int VK_KHR_BUFFER_DEVICE_ADDRESS_SPEC_VERSION = 1;
 
@@ -41,16 +53,12 @@ public class KHRBufferDeviceAddress {
 
     /** {@code VkDeviceAddress vkGetBufferDeviceAddressKHR(VkDevice device, VkBufferDeviceAddressInfo const * pInfo)} */
     public static long nvkGetBufferDeviceAddressKHR(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetBufferDeviceAddressKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPJ(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetBufferDeviceAddressKHR;
+        return $.GetBufferDeviceAddressKHR(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkDeviceAddress vkGetBufferDeviceAddressKHR(VkDevice device, VkBufferDeviceAddressInfo const * pInfo)} */
-    @NativeType("VkDeviceAddress")
-    public static long vkGetBufferDeviceAddressKHR(VkDevice device, @NativeType("VkBufferDeviceAddressInfo const *") VkBufferDeviceAddressInfo pInfo) {
+    public static @NativeType("VkDeviceAddress") long vkGetBufferDeviceAddressKHR(VkDevice device, @NativeType("VkBufferDeviceAddressInfo const *") VkBufferDeviceAddressInfo pInfo) {
         return nvkGetBufferDeviceAddressKHR(device, pInfo.address());
     }
 
@@ -58,16 +66,12 @@ public class KHRBufferDeviceAddress {
 
     /** {@code uint64_t vkGetBufferOpaqueCaptureAddressKHR(VkDevice device, VkBufferDeviceAddressInfo const * pInfo)} */
     public static long nvkGetBufferOpaqueCaptureAddressKHR(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetBufferOpaqueCaptureAddressKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPJ(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetBufferOpaqueCaptureAddressKHR;
+        return $.GetBufferOpaqueCaptureAddressKHR(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code uint64_t vkGetBufferOpaqueCaptureAddressKHR(VkDevice device, VkBufferDeviceAddressInfo const * pInfo)} */
-    @NativeType("uint64_t")
-    public static long vkGetBufferOpaqueCaptureAddressKHR(VkDevice device, @NativeType("VkBufferDeviceAddressInfo const *") VkBufferDeviceAddressInfo pInfo) {
+    public static @NativeType("uint64_t") long vkGetBufferOpaqueCaptureAddressKHR(VkDevice device, @NativeType("VkBufferDeviceAddressInfo const *") VkBufferDeviceAddressInfo pInfo) {
         return nvkGetBufferOpaqueCaptureAddressKHR(device, pInfo.address());
     }
 
@@ -75,16 +79,12 @@ public class KHRBufferDeviceAddress {
 
     /** {@code uint64_t vkGetDeviceMemoryOpaqueCaptureAddressKHR(VkDevice device, VkDeviceMemoryOpaqueCaptureAddressInfo const * pInfo)} */
     public static long nvkGetDeviceMemoryOpaqueCaptureAddressKHR(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceMemoryOpaqueCaptureAddressKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPJ(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceMemoryOpaqueCaptureAddressKHR;
+        return $.GetDeviceMemoryOpaqueCaptureAddressKHR(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code uint64_t vkGetDeviceMemoryOpaqueCaptureAddressKHR(VkDevice device, VkDeviceMemoryOpaqueCaptureAddressInfo const * pInfo)} */
-    @NativeType("uint64_t")
-    public static long vkGetDeviceMemoryOpaqueCaptureAddressKHR(VkDevice device, @NativeType("VkDeviceMemoryOpaqueCaptureAddressInfo const *") VkDeviceMemoryOpaqueCaptureAddressInfo pInfo) {
+    public static @NativeType("uint64_t") long vkGetDeviceMemoryOpaqueCaptureAddressKHR(VkDevice device, @NativeType("VkDeviceMemoryOpaqueCaptureAddressInfo const *") VkDeviceMemoryOpaqueCaptureAddressInfo pInfo) {
         return nvkGetDeviceMemoryOpaqueCaptureAddressKHR(device, pInfo.address());
     }
 

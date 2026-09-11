@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class ZSTDBounds extends Struct<ZSTDBounds> implements NativeResource {
         UPPERBOUND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4)
@@ -52,6 +54,16 @@ public class ZSTDBounds extends Struct<ZSTDBounds> implements NativeResource {
         LOWERBOUND = layout.offsetof(1);
         UPPERBOUND = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("error", uint64_t)
+        .m("lowerBound", int32_t)
+        .m("upperBound", int32_t)
+        .build();
 
     protected ZSTDBounds(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,15 +81,15 @@ public class ZSTDBounds extends Struct<ZSTDBounds> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDBounds(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code error} field. */
-    @NativeType("size_t")
-    public long error() { return nerror(address()); }
+    public @NativeType("size_t") long error() { return nerror(address()); }
     /** @return the value of the {@code lowerBound} field. */
     public int lowerBound() { return nlowerBound(address()); }
     /** @return the value of the {@code upperBound} field. */
@@ -97,7 +109,7 @@ public class ZSTDBounds extends Struct<ZSTDBounds> implements NativeResource {
 
     /** Returns a new {@code ZSTDBounds} instance allocated with {@link BufferUtils}. */
     public static ZSTDBounds create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDBounds(memAddress(container), container);
     }
 
@@ -135,7 +147,7 @@ public class ZSTDBounds extends Struct<ZSTDBounds> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static ZSTDBounds.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -194,11 +206,11 @@ public class ZSTDBounds extends Struct<ZSTDBounds> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #error}. */
+    /** Unsafe version of {@link #error() error}. */
     public static long nerror(long struct) { return memGetAddress(struct + ZSTDBounds.ERROR); }
-    /** Unsafe version of {@link #lowerBound}. */
+    /** Unsafe version of {@link #lowerBound() lowerBound}. */
     public static int nlowerBound(long struct) { return memGetInt(struct + ZSTDBounds.LOWERBOUND); }
-    /** Unsafe version of {@link #upperBound}. */
+    /** Unsafe version of {@link #upperBound() upperBound}. */
     public static int nupperBound(long struct) { return memGetInt(struct + ZSTDBounds.UPPERBOUND); }
 
     // -----------------------------------
@@ -245,8 +257,7 @@ public class ZSTDBounds extends Struct<ZSTDBounds> implements NativeResource {
         }
 
         /** @return the value of the {@code error} field. */
-        @NativeType("size_t")
-        public long error() { return ZSTDBounds.nerror(address()); }
+        public @NativeType("size_t") long error() { return ZSTDBounds.nerror(address()); }
         /** @return the value of the {@code lowerBound} field. */
         public int lowerBound() { return ZSTDBounds.nlowerBound(address()); }
         /** @return the value of the {@code upperBound} field. */

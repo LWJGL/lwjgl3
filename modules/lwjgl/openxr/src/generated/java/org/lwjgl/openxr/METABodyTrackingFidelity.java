@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METABodyTrackingFidelity {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int RequestBodyTrackingFidelityMETA(MemorySegment __functionAddress, @FFMPointer long bodyTracker, @FFMUnsigned int fidelity);
+    }
 
     public static final int XR_META_body_tracking_fidelity_SPEC_VERSION = 1;
 
@@ -31,13 +41,9 @@ public class METABodyTrackingFidelity {
     // --- [ xrRequestBodyTrackingFidelityMETA ] ---
 
     /** {@code XrResult xrRequestBodyTrackingFidelityMETA(XrBodyTrackerFB bodyTracker, XrBodyTrackingFidelityMETA fidelity)} */
-    @NativeType("XrResult")
-    public static int xrRequestBodyTrackingFidelityMETA(XrBodyTrackerFB bodyTracker, @NativeType("XrBodyTrackingFidelityMETA") int fidelity) {
-        long __functionAddress = bodyTracker.getCapabilities().xrRequestBodyTrackingFidelityMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(bodyTracker.address(), fidelity, __functionAddress);
+    public static @NativeType("XrResult") int xrRequestBodyTrackingFidelityMETA(XrBodyTrackerFB bodyTracker, @NativeType("XrBodyTrackingFidelityMETA") int fidelity) {
+        var __functionAddress = bodyTracker.capabilities().xrRequestBodyTrackingFidelityMETA;
+        return $.RequestBodyTrackingFidelityMETA(__functionAddress, bodyTracker.address(), fidelity);
     }
 
 }

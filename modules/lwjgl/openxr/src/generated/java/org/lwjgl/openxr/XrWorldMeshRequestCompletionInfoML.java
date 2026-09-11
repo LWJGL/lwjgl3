@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrWorldMeshRequestCompletionInfoML extends Struct<XrWorldMeshReques
         MESHSPACELOCATETIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrWorldMeshRequestCompletionInfoML extends Struct<XrWorldMeshReques
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrWorldMeshRequestCompletionInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code meshSpace} field. */
-    @NativeType("XrSpace")
-    public long meshSpace() { return nmeshSpace(address()); }
+    public @NativeType("XrSpace") long meshSpace() { return nmeshSpace(address()); }
     /** @return the value of the {@code meshSpaceLocateTime} field. */
-    @NativeType("XrTime")
-    public long meshSpaceLocateTime() { return nmeshSpaceLocateTime(address()); }
+    public @NativeType("XrTime") long meshSpaceLocateTime() { return nmeshSpaceLocateTime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrWorldMeshRequestCompletionInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrWorldMeshRequestCompletionInfoML extends Struct<XrWorldMeshReques
         next(next);
         meshSpace(meshSpace);
         meshSpaceLocateTime(meshSpaceLocateTime);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrWorldMeshRequestCompletionInfoML extends Struct<XrWorldMeshReques
 
     /** Returns a new {@code XrWorldMeshRequestCompletionInfoML} instance allocated with {@link BufferUtils}. */
     public static XrWorldMeshRequestCompletionInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrWorldMeshRequestCompletionInfoML(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrWorldMeshRequestCompletionInfoML extends Struct<XrWorldMeshReques
      * @param capacity the buffer capacity
      */
     public static XrWorldMeshRequestCompletionInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrWorldMeshRequestCompletionInfoML extends Struct<XrWorldMeshReques
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrWorldMeshRequestCompletionInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrWorldMeshRequestCompletionInfoML.NEXT); }
-    /** Unsafe version of {@link #meshSpace}. */
+    /** Unsafe version of {@link #meshSpace() meshSpace}. */
     public static long nmeshSpace(long struct) { return memGetAddress(struct + XrWorldMeshRequestCompletionInfoML.MESHSPACE); }
-    /** Unsafe version of {@link #meshSpaceLocateTime}. */
+    /** Unsafe version of {@link #meshSpaceLocateTime() meshSpaceLocateTime}. */
     public static long nmeshSpaceLocateTime(long struct) { return memGetLong(struct + XrWorldMeshRequestCompletionInfoML.MESHSPACELOCATETIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrWorldMeshRequestCompletionInfoML extends Struct<XrWorldMeshReques
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrWorldMeshRequestCompletionInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrWorldMeshRequestCompletionInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrWorldMeshRequestCompletionInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrWorldMeshRequestCompletionInfoML.nnext(address()); }
         /** @return the value of the {@code meshSpace} field. */
-        @NativeType("XrSpace")
-        public long meshSpace() { return XrWorldMeshRequestCompletionInfoML.nmeshSpace(address()); }
+        public @NativeType("XrSpace") long meshSpace() { return XrWorldMeshRequestCompletionInfoML.nmeshSpace(address()); }
         /** @return the value of the {@code meshSpaceLocateTime} field. */
-        @NativeType("XrTime")
-        public long meshSpaceLocateTime() { return XrWorldMeshRequestCompletionInfoML.nmeshSpaceLocateTime(address()); }
+        public @NativeType("XrTime") long meshSpaceLocateTime() { return XrWorldMeshRequestCompletionInfoML.nmeshSpaceLocateTime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrWorldMeshRequestCompletionInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrWorldMeshRequestCompletionInfoML.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceTileMemoryHeapFeaturesQCOM extends Struct<VkPhysica
         TILEMEMORYHEAP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceTileMemoryHeapFeaturesQCOM extends Struct<VkPhysica
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceTileMemoryHeapFeaturesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tileMemoryHeap} field. */
-    @NativeType("VkBool32")
-    public boolean tileMemoryHeap() { return ntileMemoryHeap(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileMemoryHeap() { return ntileMemoryHeap(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceTileMemoryHeapFeaturesQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceTileMemoryHeapFeaturesQCOM extends Struct<VkPhysica
         sType(sType);
         pNext(pNext);
         tileMemoryHeap(tileMemoryHeap);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceTileMemoryHeapFeaturesQCOM extends Struct<VkPhysica
 
     /** Returns a new {@code VkPhysicalDeviceTileMemoryHeapFeaturesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceTileMemoryHeapFeaturesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceTileMemoryHeapFeaturesQCOM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceTileMemoryHeapFeaturesQCOM extends Struct<VkPhysica
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceTileMemoryHeapFeaturesQCOM extends Struct<VkPhysica
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.PNEXT); }
-    /** Unsafe version of {@link #tileMemoryHeap}. */
+    /** Unsafe version of {@link #tileMemoryHeap() tileMemoryHeap}. */
     public static int ntileMemoryHeap(long struct) { return memGetInt(struct + VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.TILEMEMORYHEAP); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceTileMemoryHeapFeaturesQCOM extends Struct<VkPhysica
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.npNext(address()); }
         /** @return the value of the {@code tileMemoryHeap} field. */
-        @NativeType("VkBool32")
-        public boolean tileMemoryHeap() { return VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.ntileMemoryHeap(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileMemoryHeap() { return VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.ntileMemoryHeap(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceTileMemoryHeapFeaturesQCOM.nsType(address(), value); return this; }

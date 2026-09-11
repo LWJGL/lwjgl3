@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -47,7 +45,7 @@ public class VkPerformanceCounterKHR extends Struct<VkPerformanceCounterKHR> imp
         UUID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -83,33 +81,27 @@ public class VkPerformanceCounterKHR extends Struct<VkPerformanceCounterKHR> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceCounterKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code unit} field. */
-    @NativeType("VkPerformanceCounterUnitKHR")
-    public int unit() { return nunit(address()); }
+    public @NativeType("VkPerformanceCounterUnitKHR") int unit() { return nunit(address()); }
     /** @return the value of the {@code scope} field. */
-    @NativeType("VkPerformanceCounterScopeKHR")
-    public int scope() { return nscope(address()); }
+    public @NativeType("VkPerformanceCounterScopeKHR") int scope() { return nscope(address()); }
     /** @return the value of the {@code storage} field. */
-    @NativeType("VkPerformanceCounterStorageKHR")
-    public int storage() { return nstorage(address()); }
+    public @NativeType("VkPerformanceCounterStorageKHR") int storage() { return nstorage(address()); }
     /** @return a {@link ByteBuffer} view of the {@code uuid} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer uuid() { return nuuid(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer uuid() { return nuuid(address()); }
     /** @return the value at the specified index of the {@code uuid} field. */
-    @NativeType("uint8_t")
-    public byte uuid(int index) { return nuuid(address(), index); }
+    public @NativeType("uint8_t") byte uuid(int index) { return nuuid(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPerformanceCounterKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -125,7 +117,6 @@ public class VkPerformanceCounterKHR extends Struct<VkPerformanceCounterKHR> imp
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -155,7 +146,7 @@ public class VkPerformanceCounterKHR extends Struct<VkPerformanceCounterKHR> imp
 
     /** Returns a new {@code VkPerformanceCounterKHR} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceCounterKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceCounterKHR(memAddress(container), container);
     }
 
@@ -193,7 +184,7 @@ public class VkPerformanceCounterKHR extends Struct<VkPerformanceCounterKHR> imp
      * @param capacity the buffer capacity
      */
     public static VkPerformanceCounterKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,22 +243,20 @@ public class VkPerformanceCounterKHR extends Struct<VkPerformanceCounterKHR> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPerformanceCounterKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPerformanceCounterKHR.PNEXT); }
-    /** Unsafe version of {@link #unit}. */
+    /** Unsafe version of {@link #unit() unit}. */
     public static int nunit(long struct) { return memGetInt(struct + VkPerformanceCounterKHR.UNIT); }
-    /** Unsafe version of {@link #scope}. */
+    /** Unsafe version of {@link #scope() scope}. */
     public static int nscope(long struct) { return memGetInt(struct + VkPerformanceCounterKHR.SCOPE); }
-    /** Unsafe version of {@link #storage}. */
+    /** Unsafe version of {@link #storage() storage}. */
     public static int nstorage(long struct) { return memGetInt(struct + VkPerformanceCounterKHR.STORAGE); }
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static ByteBuffer nuuid(long struct) { return memByteBuffer(struct + VkPerformanceCounterKHR.UUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #uuid(int) uuid}. */
-    public static byte nuuid(long struct, int index) {
-        return memGetByte(struct + VkPerformanceCounterKHR.UUID + check(index, VK_UUID_SIZE) * 1);
-    }
+    public static byte nuuid(long struct, int index) { return memGetByte(struct + VkPerformanceCounterKHR.UUID + check(index, VK_UUID_SIZE) * 1); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkPerformanceCounterKHR.STYPE, value); }
@@ -318,26 +307,19 @@ public class VkPerformanceCounterKHR extends Struct<VkPerformanceCounterKHR> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPerformanceCounterKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPerformanceCounterKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPerformanceCounterKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPerformanceCounterKHR.npNext(address()); }
         /** @return the value of the {@code unit} field. */
-        @NativeType("VkPerformanceCounterUnitKHR")
-        public int unit() { return VkPerformanceCounterKHR.nunit(address()); }
+        public @NativeType("VkPerformanceCounterUnitKHR") int unit() { return VkPerformanceCounterKHR.nunit(address()); }
         /** @return the value of the {@code scope} field. */
-        @NativeType("VkPerformanceCounterScopeKHR")
-        public int scope() { return VkPerformanceCounterKHR.nscope(address()); }
+        public @NativeType("VkPerformanceCounterScopeKHR") int scope() { return VkPerformanceCounterKHR.nscope(address()); }
         /** @return the value of the {@code storage} field. */
-        @NativeType("VkPerformanceCounterStorageKHR")
-        public int storage() { return VkPerformanceCounterKHR.nstorage(address()); }
+        public @NativeType("VkPerformanceCounterStorageKHR") int storage() { return VkPerformanceCounterKHR.nstorage(address()); }
         /** @return a {@link ByteBuffer} view of the {@code uuid} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer uuid() { return VkPerformanceCounterKHR.nuuid(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer uuid() { return VkPerformanceCounterKHR.nuuid(address()); }
         /** @return the value at the specified index of the {@code uuid} field. */
-        @NativeType("uint8_t")
-        public byte uuid(int index) { return VkPerformanceCounterKHR.nuuid(address(), index); }
+        public @NativeType("uint8_t") byte uuid(int index) { return VkPerformanceCounterKHR.nuuid(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPerformanceCounterKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPerformanceCounterKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class RMTSampleIterator extends Struct<RMTSampleIterator> implements Nati
         INITIAL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,15 +64,15 @@ public class RMTSampleIterator extends Struct<RMTSampleIterator> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RMTSampleIterator(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sample} field. */
-    @NativeType("rmtSample *")
-    public long sample() { return nsample(address()); }
+    public @NativeType("rmtSample *") long sample() { return nsample(address()); }
 
     // -----------------------------------
 
@@ -89,7 +88,7 @@ public class RMTSampleIterator extends Struct<RMTSampleIterator> implements Nati
 
     /** Returns a new {@code RMTSampleIterator} instance allocated with {@link BufferUtils}. */
     public static RMTSampleIterator create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RMTSampleIterator(memAddress(container), container);
     }
 
@@ -123,7 +122,7 @@ public class RMTSampleIterator extends Struct<RMTSampleIterator> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sample}. */
+    /** Unsafe version of {@link #sample() sample}. */
     public static long nsample(long struct) { return memGetAddress(struct + RMTSampleIterator.SAMPLE); }
     static long ninitial(long struct) { return memGetAddress(struct + RMTSampleIterator.INITIAL); }
 

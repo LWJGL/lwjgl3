@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceImageProcessing3FeaturesQCOM extends Struct<VkPhysi
         BLOCKMATCHEXTENDEDCLAMPTOEDGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceImageProcessing3FeaturesQCOM extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageProcessing3FeaturesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageGatherLinear} field. */
-    @NativeType("VkBool32")
-    public boolean imageGatherLinear() { return nimageGatherLinear(address()) != 0; }
+    public @NativeType("VkBool32") boolean imageGatherLinear() { return nimageGatherLinear(address()) != 0; }
     /** @return the value of the {@code imageGatherExtendedModes} field. */
-    @NativeType("VkBool32")
-    public boolean imageGatherExtendedModes() { return nimageGatherExtendedModes(address()) != 0; }
+    public @NativeType("VkBool32") boolean imageGatherExtendedModes() { return nimageGatherExtendedModes(address()) != 0; }
     /** @return the value of the {@code blockMatchExtendedClampToEdge} field. */
-    @NativeType("VkBool32")
-    public boolean blockMatchExtendedClampToEdge() { return nblockMatchExtendedClampToEdge(address()) != 0; }
+    public @NativeType("VkBool32") boolean blockMatchExtendedClampToEdge() { return nblockMatchExtendedClampToEdge(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceImageProcessing3FeaturesQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceImageProcessing3FeaturesQCOM extends Struct<VkPhysi
         imageGatherLinear(imageGatherLinear);
         imageGatherExtendedModes(imageGatherExtendedModes);
         blockMatchExtendedClampToEdge(blockMatchExtendedClampToEdge);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceImageProcessing3FeaturesQCOM extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceImageProcessing3FeaturesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageProcessing3FeaturesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageProcessing3FeaturesQCOM(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceImageProcessing3FeaturesQCOM extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageProcessing3FeaturesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceImageProcessing3FeaturesQCOM extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessing3FeaturesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageProcessing3FeaturesQCOM.PNEXT); }
-    /** Unsafe version of {@link #imageGatherLinear}. */
+    /** Unsafe version of {@link #imageGatherLinear() imageGatherLinear}. */
     public static int nimageGatherLinear(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessing3FeaturesQCOM.IMAGEGATHERLINEAR); }
-    /** Unsafe version of {@link #imageGatherExtendedModes}. */
+    /** Unsafe version of {@link #imageGatherExtendedModes() imageGatherExtendedModes}. */
     public static int nimageGatherExtendedModes(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessing3FeaturesQCOM.IMAGEGATHEREXTENDEDMODES); }
-    /** Unsafe version of {@link #blockMatchExtendedClampToEdge}. */
+    /** Unsafe version of {@link #blockMatchExtendedClampToEdge() blockMatchExtendedClampToEdge}. */
     public static int nblockMatchExtendedClampToEdge(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessing3FeaturesQCOM.BLOCKMATCHEXTENDEDCLAMPTOEDGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceImageProcessing3FeaturesQCOM extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.npNext(address()); }
         /** @return the value of the {@code imageGatherLinear} field. */
-        @NativeType("VkBool32")
-        public boolean imageGatherLinear() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nimageGatherLinear(address()) != 0; }
+        public @NativeType("VkBool32") boolean imageGatherLinear() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nimageGatherLinear(address()) != 0; }
         /** @return the value of the {@code imageGatherExtendedModes} field. */
-        @NativeType("VkBool32")
-        public boolean imageGatherExtendedModes() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nimageGatherExtendedModes(address()) != 0; }
+        public @NativeType("VkBool32") boolean imageGatherExtendedModes() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nimageGatherExtendedModes(address()) != 0; }
         /** @return the value of the {@code blockMatchExtendedClampToEdge} field. */
-        @NativeType("VkBool32")
-        public boolean blockMatchExtendedClampToEdge() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nblockMatchExtendedClampToEdge(address()) != 0; }
+        public @NativeType("VkBool32") boolean blockMatchExtendedClampToEdge() { return VkPhysicalDeviceImageProcessing3FeaturesQCOM.nblockMatchExtendedClampToEdge(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceImageProcessing3FeaturesQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceImageProcessing3FeaturesQCOM.nsType(address(), value); return this; }

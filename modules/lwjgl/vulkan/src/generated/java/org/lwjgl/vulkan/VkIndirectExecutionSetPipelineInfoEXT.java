@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkIndirectExecutionSetPipelineInfoEXT extends Struct<VkIndirectExec
         MAXPIPELINECOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkIndirectExecutionSetPipelineInfoEXT extends Struct<VkIndirectExec
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectExecutionSetPipelineInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code initialPipeline} field. */
-    @NativeType("VkPipeline")
-    public long initialPipeline() { return ninitialPipeline(address()); }
+    public @NativeType("VkPipeline") long initialPipeline() { return ninitialPipeline(address()); }
     /** @return the value of the {@code maxPipelineCount} field. */
-    @NativeType("uint32_t")
-    public int maxPipelineCount() { return nmaxPipelineCount(address()); }
+    public @NativeType("uint32_t") int maxPipelineCount() { return nmaxPipelineCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkIndirectExecutionSetPipelineInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkIndirectExecutionSetPipelineInfoEXT extends Struct<VkIndirectExec
         pNext(pNext);
         initialPipeline(initialPipeline);
         maxPipelineCount(maxPipelineCount);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkIndirectExecutionSetPipelineInfoEXT extends Struct<VkIndirectExec
 
     /** Returns a new {@code VkIndirectExecutionSetPipelineInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectExecutionSetPipelineInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectExecutionSetPipelineInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkIndirectExecutionSetPipelineInfoEXT extends Struct<VkIndirectExec
      * @param capacity the buffer capacity
      */
     public static VkIndirectExecutionSetPipelineInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkIndirectExecutionSetPipelineInfoEXT extends Struct<VkIndirectExec
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkIndirectExecutionSetPipelineInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkIndirectExecutionSetPipelineInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #initialPipeline}. */
+    /** Unsafe version of {@link #initialPipeline() initialPipeline}. */
     public static long ninitialPipeline(long struct) { return memGetLong(struct + VkIndirectExecutionSetPipelineInfoEXT.INITIALPIPELINE); }
-    /** Unsafe version of {@link #maxPipelineCount}. */
+    /** Unsafe version of {@link #maxPipelineCount() maxPipelineCount}. */
     public static int nmaxPipelineCount(long struct) { return memGetInt(struct + VkIndirectExecutionSetPipelineInfoEXT.MAXPIPELINECOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkIndirectExecutionSetPipelineInfoEXT extends Struct<VkIndirectExec
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkIndirectExecutionSetPipelineInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkIndirectExecutionSetPipelineInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkIndirectExecutionSetPipelineInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkIndirectExecutionSetPipelineInfoEXT.npNext(address()); }
         /** @return the value of the {@code initialPipeline} field. */
-        @NativeType("VkPipeline")
-        public long initialPipeline() { return VkIndirectExecutionSetPipelineInfoEXT.ninitialPipeline(address()); }
+        public @NativeType("VkPipeline") long initialPipeline() { return VkIndirectExecutionSetPipelineInfoEXT.ninitialPipeline(address()); }
         /** @return the value of the {@code maxPipelineCount} field. */
-        @NativeType("uint32_t")
-        public int maxPipelineCount() { return VkIndirectExecutionSetPipelineInfoEXT.nmaxPipelineCount(address()); }
+        public @NativeType("uint32_t") int maxPipelineCount() { return VkIndirectExecutionSetPipelineInfoEXT.nmaxPipelineCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkIndirectExecutionSetPipelineInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkIndirectExecutionSetPipelineInfoEXT.nsType(address(), value); return this; }

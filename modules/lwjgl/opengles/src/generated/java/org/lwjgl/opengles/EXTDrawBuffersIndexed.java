@@ -53,7 +53,6 @@ public class EXTDrawBuffersIndexed {
     // --- [ glIsEnablediEXT ] ---
 
     /** {@code GLboolean glIsEnablediEXT(GLenum target, GLuint index)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsEnablediEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
+    public static native @NativeType("GLboolean") boolean glIsEnablediEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
         PSETLAYOUTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorSetAllocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code descriptorPool} field. */
-    @NativeType("VkDescriptorPool")
-    public long descriptorPool() { return ndescriptorPool(address()); }
+    public @NativeType("VkDescriptorPool") long descriptorPool() { return ndescriptorPool(address()); }
     /** @return the value of the {@code descriptorSetCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorSetCount() { return ndescriptorSetCount(address()); }
+    public @NativeType("uint32_t") int descriptorSetCount() { return ndescriptorSetCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSetLayouts} field. */
-    @NativeType("VkDescriptorSetLayout const *")
-    public LongBuffer pSetLayouts() { return npSetLayouts(address()); }
+    public @NativeType("VkDescriptorSetLayout const *") LongBuffer pSetLayouts() { return npSetLayouts(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDescriptorSetAllocateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -125,7 +120,6 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
         pNext(pNext);
         descriptorPool(descriptorPool);
         pSetLayouts(pSetLayouts);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
 
     /** Returns a new {@code VkDescriptorSetAllocateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorSetAllocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorSetAllocateInfo(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
      * @param capacity the buffer capacity
      */
     public static VkDescriptorSetAllocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,13 +246,13 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorSetAllocateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorSetAllocateInfo.PNEXT); }
-    /** Unsafe version of {@link #descriptorPool}. */
+    /** Unsafe version of {@link #descriptorPool() descriptorPool}. */
     public static long ndescriptorPool(long struct) { return memGetLong(struct + VkDescriptorSetAllocateInfo.DESCRIPTORPOOL); }
-    /** Unsafe version of {@link #descriptorSetCount}. */
+    /** Unsafe version of {@link #descriptorSetCount() descriptorSetCount}. */
     public static int ndescriptorSetCount(long struct) { return memGetInt(struct + VkDescriptorSetAllocateInfo.DESCRIPTORSETCOUNT); }
     /** Unsafe version of {@link #pSetLayouts() pSetLayouts}. */
     public static LongBuffer npSetLayouts(long struct) { return memLongBuffer(memGetAddress(struct + VkDescriptorSetAllocateInfo.PSETLAYOUTS), ndescriptorSetCount(struct)); }
@@ -272,7 +266,10 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
     /** Sets the specified value to the {@code descriptorSetCount} field of the specified {@code struct}. */
     public static void ndescriptorSetCount(long struct, int value) { memPutInt(struct + VkDescriptorSetAllocateInfo.DESCRIPTORSETCOUNT, value); }
     /** Unsafe version of {@link #pSetLayouts(LongBuffer) pSetLayouts}. */
-    public static void npSetLayouts(long struct, LongBuffer value) { memPutAddress(struct + VkDescriptorSetAllocateInfo.PSETLAYOUTS, memAddress(value)); ndescriptorSetCount(struct, value.remaining()); }
+    public static void npSetLayouts(long struct, LongBuffer value) {
+        memPutAddress(struct + VkDescriptorSetAllocateInfo.PSETLAYOUTS, memAddress(value));
+        ndescriptorSetCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -327,20 +324,15 @@ public class VkDescriptorSetAllocateInfo extends Struct<VkDescriptorSetAllocateI
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorSetAllocateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorSetAllocateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDescriptorSetAllocateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDescriptorSetAllocateInfo.npNext(address()); }
         /** @return the value of the {@code descriptorPool} field. */
-        @NativeType("VkDescriptorPool")
-        public long descriptorPool() { return VkDescriptorSetAllocateInfo.ndescriptorPool(address()); }
+        public @NativeType("VkDescriptorPool") long descriptorPool() { return VkDescriptorSetAllocateInfo.ndescriptorPool(address()); }
         /** @return the value of the {@code descriptorSetCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorSetCount() { return VkDescriptorSetAllocateInfo.ndescriptorSetCount(address()); }
+        public @NativeType("uint32_t") int descriptorSetCount() { return VkDescriptorSetAllocateInfo.ndescriptorSetCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSetLayouts} field. */
-        @NativeType("VkDescriptorSetLayout const *")
-        public LongBuffer pSetLayouts() { return VkDescriptorSetAllocateInfo.npSetLayouts(address()); }
+        public @NativeType("VkDescriptorSetLayout const *") LongBuffer pSetLayouts() { return VkDescriptorSetAllocateInfo.npSetLayouts(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDescriptorSetAllocateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDescriptorSetAllocateInfo.nsType(address(), value); return this; }

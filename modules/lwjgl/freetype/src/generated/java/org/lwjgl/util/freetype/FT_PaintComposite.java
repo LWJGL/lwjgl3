@@ -38,7 +38,7 @@ public class FT_PaintComposite extends Struct<FT_PaintComposite> {
     static {
         FT_OpaquePaint.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF),
             __member(4),
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF)
@@ -68,21 +68,19 @@ public class FT_PaintComposite extends Struct<FT_PaintComposite> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintComposite(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_OpaquePaint} view of the {@code source_paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint source_paint() { return nsource_paint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint source_paint() { return nsource_paint(address()); }
     /** @return the value of the {@code composite_mode} field. */
-    @NativeType("FT_Composite_Mode")
-    public int composite_mode() { return ncomposite_mode(address()); }
+    public @NativeType("FT_Composite_Mode") int composite_mode() { return ncomposite_mode(address()); }
     /** @return a {@link FT_OpaquePaint} view of the {@code backdrop_paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint backdrop_paint() { return nbackdrop_paint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint backdrop_paint() { return nbackdrop_paint(address()); }
 
     // -----------------------------------
 
@@ -113,11 +111,11 @@ public class FT_PaintComposite extends Struct<FT_PaintComposite> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #source_paint}. */
+    /** Unsafe version of {@link #source_paint() source_paint}. */
     public static FT_OpaquePaint nsource_paint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintComposite.SOURCE_PAINT); }
-    /** Unsafe version of {@link #composite_mode}. */
+    /** Unsafe version of {@link #composite_mode() composite_mode}. */
     public static int ncomposite_mode(long struct) { return memGetInt(struct + FT_PaintComposite.COMPOSITE_MODE); }
-    /** Unsafe version of {@link #backdrop_paint}. */
+    /** Unsafe version of {@link #backdrop_paint() backdrop_paint}. */
     public static FT_OpaquePaint nbackdrop_paint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintComposite.BACKDROP_PAINT); }
 
     // -----------------------------------
@@ -164,14 +162,11 @@ public class FT_PaintComposite extends Struct<FT_PaintComposite> {
         }
 
         /** @return a {@link FT_OpaquePaint} view of the {@code source_paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint source_paint() { return FT_PaintComposite.nsource_paint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint source_paint() { return FT_PaintComposite.nsource_paint(address()); }
         /** @return the value of the {@code composite_mode} field. */
-        @NativeType("FT_Composite_Mode")
-        public int composite_mode() { return FT_PaintComposite.ncomposite_mode(address()); }
+        public @NativeType("FT_Composite_Mode") int composite_mode() { return FT_PaintComposite.ncomposite_mode(address()); }
         /** @return a {@link FT_OpaquePaint} view of the {@code backdrop_paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint backdrop_paint() { return FT_PaintComposite.nbackdrop_paint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint backdrop_paint() { return FT_PaintComposite.nbackdrop_paint(address()); }
 
     }
 

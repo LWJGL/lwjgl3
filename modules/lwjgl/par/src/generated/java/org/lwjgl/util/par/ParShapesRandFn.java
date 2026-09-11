@@ -8,41 +8,31 @@ package org.lwjgl.util.par;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke par_shapes_rand_fn} */
-public abstract class ParShapesRandFn extends Callback implements ParShapesRandFnI {
+@FunctionalInterface
+@NativeType("par_shapes_rand_fn")
+public interface ParShapesRandFn extends Callback {
 
-    /**
-     * Creates a {@code ParShapesRandFn} instance from the specified function pointer.
-     *
-     * @return the new {@code ParShapesRandFn}
-     */
-    public static ParShapesRandFn create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ParShapesRandFn> $ = ffmUpcall(ParShapesRandFn.class, ParShapes.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ParShapesRandFn> binder() { return $; }
+
+    /** Creates a {@code ParShapesRandFn} instance from the specified function pointer. */
+    static ParShapesRandFn create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ParShapesRandFn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ParShapesRandFn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ParShapesRandFn} instance that delegates to the specified {@code ParShapesRandFnI} instance. */
-    public static ParShapesRandFn create(ParShapesRandFnI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ParShapesRandFn} instance that delegates to the specified callback. */
+    static ParShapesRandFn create(ParShapesRandFn instance) { return $.container(instance, instance.address()); }
 
-    private static ParShapesRandFn create(ParShapesRandFnI instance, long functionPointer) {
-        return instance instanceof ParShapesRandFn
-            ? (ParShapesRandFn)instance
-            : new ParShapesRandFn(functionPointer) {
-                @Override public float invoke(long context) {
-                    return instance.invoke(context);
-                }
-            };
-    }
-
-    protected ParShapesRandFn() {
-        super(DESCRIPTOR);
-    }
-
-    ParShapesRandFn(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code float (* par_shapes_rand_fn) (void * context)} */
+    float invoke(@FFMPointer @NativeType("void *") long context);
 
 }

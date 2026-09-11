@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
         MESHES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentMesh2DListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code meshCount} field. */
-    @NativeType("uint32_t")
-    public int meshCount() { return nmeshCount(address()); }
+    public @NativeType("uint32_t") int meshCount() { return nmeshCount(address()); }
     /** @return a {@link XrSpatialMeshDataEXT.Buffer} view of the struct array pointed to by the {@code meshes} field. */
-    @NativeType("XrSpatialMeshDataEXT *")
-    public XrSpatialMeshDataEXT.Buffer meshes() { return nmeshes(address()); }
+    public @NativeType("XrSpatialMeshDataEXT *") XrSpatialMeshDataEXT.Buffer meshes() { return nmeshes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentMesh2DListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
         type(type);
         next(next);
         meshes(meshes);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
 
     /** Returns a new {@code XrSpatialComponentMesh2DListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentMesh2DListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentMesh2DListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentMesh2DListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentMesh2DListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentMesh2DListEXT.NEXT); }
-    /** Unsafe version of {@link #meshCount}. */
+    /** Unsafe version of {@link #meshCount() meshCount}. */
     public static int nmeshCount(long struct) { return memGetInt(struct + XrSpatialComponentMesh2DListEXT.MESHCOUNT); }
-    /** Unsafe version of {@link #meshes}. */
+    /** Unsafe version of {@link #meshes() meshes}. */
     public static XrSpatialMeshDataEXT.Buffer nmeshes(long struct) { return XrSpatialMeshDataEXT.create(memGetAddress(struct + XrSpatialComponentMesh2DListEXT.MESHES), nmeshCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
     /** Sets the specified value to the {@code meshCount} field of the specified {@code struct}. */
     public static void nmeshCount(long struct, int value) { memPutInt(struct + XrSpatialComponentMesh2DListEXT.MESHCOUNT, value); }
     /** Unsafe version of {@link #meshes(XrSpatialMeshDataEXT.Buffer) meshes}. */
-    public static void nmeshes(long struct, XrSpatialMeshDataEXT.Buffer value) { memPutAddress(struct + XrSpatialComponentMesh2DListEXT.MESHES, value.address()); nmeshCount(struct, value.remaining()); }
+    public static void nmeshes(long struct, XrSpatialMeshDataEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialComponentMesh2DListEXT.MESHES, value.address());
+        nmeshCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentMesh2DListEXT extends Struct<XrSpatialComponentMe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentMesh2DListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentMesh2DListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentMesh2DListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentMesh2DListEXT.nnext(address()); }
         /** @return the value of the {@code meshCount} field. */
-        @NativeType("uint32_t")
-        public int meshCount() { return XrSpatialComponentMesh2DListEXT.nmeshCount(address()); }
+        public @NativeType("uint32_t") int meshCount() { return XrSpatialComponentMesh2DListEXT.nmeshCount(address()); }
         /** @return a {@link XrSpatialMeshDataEXT.Buffer} view of the struct array pointed to by the {@code meshes} field. */
-        @NativeType("XrSpatialMeshDataEXT *")
-        public XrSpatialMeshDataEXT.Buffer meshes() { return XrSpatialComponentMesh2DListEXT.nmeshes(address()); }
+        public @NativeType("XrSpatialMeshDataEXT *") XrSpatialMeshDataEXT.Buffer meshes() { return XrSpatialComponentMesh2DListEXT.nmeshes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentMesh2DListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentMesh2DListEXT.ntype(address(), value); return this; }

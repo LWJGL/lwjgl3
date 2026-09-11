@@ -11,9 +11,8 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.nuklear.Nuklear.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre><code>
@@ -78,7 +77,7 @@ public class NkWindow extends Struct<NkWindow> {
         NkPopupState.createSafe(NULL);
         NkEditState.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(1, NK_WINDOW_MAX_NAME),
@@ -140,71 +139,53 @@ public class NkWindow extends Struct<NkWindow> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkWindow(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code seq} field. */
-    @NativeType("unsigned int")
-    public int seq() { return nseq(address()); }
+    public @NativeType("unsigned int") int seq() { return nseq(address()); }
     /** @return the value of the {@code name} field. */
-    @NativeType("nk_hash")
-    public int name() { return nname(address()); }
+    public @NativeType("nk_hash") int name() { return nname(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name_string} field. */
-    @NativeType("char[NK_WINDOW_MAX_NAME]")
-    public ByteBuffer name_string() { return nname_string(address()); }
+    public @NativeType("char[NK_WINDOW_MAX_NAME]") ByteBuffer name_string() { return nname_string(address()); }
     /** @return the null-terminated string stored in the {@code name_string} field. */
-    @NativeType("char[NK_WINDOW_MAX_NAME]")
-    public String name_stringString() { return nname_stringString(address()); }
+    public @NativeType("char[NK_WINDOW_MAX_NAME]") String name_stringString() { return nname_stringString(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("nk_flags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("nk_flags") int flags() { return nflags(address()); }
     /** @return a {@link NkRect} view of the {@code bounds} field. */
-    @NativeType("struct nk_rect")
-    public NkRect bounds() { return nbounds(address()); }
+    public @NativeType("struct nk_rect") NkRect bounds() { return nbounds(address()); }
     /** @return a {@link NkScroll} view of the {@code scrollbar} field. */
-    @NativeType("struct nk_scroll")
-    public NkScroll scrollbar() { return nscrollbar(address()); }
+    public @NativeType("struct nk_scroll") NkScroll scrollbar() { return nscrollbar(address()); }
     /** @return a {@link NkCommandBuffer} view of the {@code buffer} field. */
-    @NativeType("struct nk_command_buffer")
-    public NkCommandBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("struct nk_command_buffer") NkCommandBuffer buffer() { return nbuffer(address()); }
     /** @return a {@link NkPanel} view of the struct pointed to by the {@code layout} field. */
-    @NativeType("struct nk_panel *")
-    public NkPanel layout() { return nlayout(address()); }
+    public @NativeType("struct nk_panel *") NkPanel layout() { return nlayout(address()); }
     /** @return the value of the {@code scrollbar_hiding_timer} field. */
     public float scrollbar_hiding_timer() { return nscrollbar_hiding_timer(address()); }
     /** @return a {@link NkPropertyState} view of the {@code property} field. */
-    @NativeType("struct nk_property_state")
-    public NkPropertyState property() { return nproperty(address()); }
+    public @NativeType("struct nk_property_state") NkPropertyState property() { return nproperty(address()); }
     /** @return a {@link NkPopupState} view of the {@code popup} field. */
-    @NativeType("struct nk_popup_state")
-    public NkPopupState popup() { return npopup(address()); }
+    public @NativeType("struct nk_popup_state") NkPopupState popup() { return npopup(address()); }
     /** @return a {@link NkEditState} view of the {@code edit} field. */
-    @NativeType("struct nk_edit_state")
-    public NkEditState edit() { return nedit(address()); }
+    public @NativeType("struct nk_edit_state") NkEditState edit() { return nedit(address()); }
     /** @return the value of the {@code scrolled} field. */
-    @NativeType("unsigned int")
-    public int scrolled() { return nscrolled(address()); }
+    public @NativeType("unsigned int") int scrolled() { return nscrolled(address()); }
     /** @return the value of the {@code widgets_disabled} field. */
-    @NativeType("nk_bool")
-    public boolean widgets_disabled() { return nwidgets_disabled(address()); }
+    public @NativeType("nk_bool") boolean widgets_disabled() { return nwidgets_disabled(address()); }
     /** @return the value of the {@code tables} field. */
-    @NativeType("struct nk_table *")
-    public long tables() { return ntables(address()); }
+    public @NativeType("struct nk_table *") long tables() { return ntables(address()); }
     /** @return the value of the {@code table_count} field. */
-    @NativeType("unsigned int")
-    public int table_count() { return ntable_count(address()); }
+    public @NativeType("unsigned int") int table_count() { return ntable_count(address()); }
     /** @return a {@link NkWindow} view of the struct pointed to by the {@code next} field. */
-    @NativeType("struct nk_window *")
-    public NkWindow next() { return nnext(address()); }
+    public @NativeType("struct nk_window *") NkWindow next() { return nnext(address()); }
     /** @return a {@link NkWindow} view of the struct pointed to by the {@code prev} field. */
-    @NativeType("struct nk_window *")
-    public NkWindow prev() { return nprev(address()); }
+    public @NativeType("struct nk_window *") NkWindow prev() { return nprev(address()); }
     /** @return a {@link NkWindow} view of the struct pointed to by the {@code parent} field. */
-    @NativeType("struct nk_window *")
-    public NkWindow parent() { return nparent(address()); }
+    public @NativeType("struct nk_window *") NkWindow parent() { return nparent(address()); }
 
     // -----------------------------------
 
@@ -235,45 +216,45 @@ public class NkWindow extends Struct<NkWindow> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #seq}. */
+    /** Unsafe version of {@link #seq() seq}. */
     public static int nseq(long struct) { return memGetInt(struct + NkWindow.SEQ); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static int nname(long struct) { return memGetInt(struct + NkWindow.NAME); }
-    /** Unsafe version of {@link #name_string}. */
+    /** Unsafe version of {@link #name_string() name_string}. */
     public static ByteBuffer nname_string(long struct) { return memByteBuffer(struct + NkWindow.NAME_STRING, NK_WINDOW_MAX_NAME); }
-    /** Unsafe version of {@link #name_stringString}. */
+    /** Unsafe version of {@link #name_stringString() name_stringString}. */
     public static String nname_stringString(long struct) { return memUTF8(struct + NkWindow.NAME_STRING); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + NkWindow.FLAGS); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static NkRect nbounds(long struct) { return NkRect.create(struct + NkWindow.BOUNDS); }
-    /** Unsafe version of {@link #scrollbar}. */
+    /** Unsafe version of {@link #scrollbar() scrollbar}. */
     public static NkScroll nscrollbar(long struct) { return NkScroll.create(struct + NkWindow.SCROLLBAR); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static NkCommandBuffer nbuffer(long struct) { return NkCommandBuffer.create(struct + NkWindow.BUFFER); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static NkPanel nlayout(long struct) { return NkPanel.create(memGetAddress(struct + NkWindow.LAYOUT)); }
-    /** Unsafe version of {@link #scrollbar_hiding_timer}. */
+    /** Unsafe version of {@link #scrollbar_hiding_timer() scrollbar_hiding_timer}. */
     public static float nscrollbar_hiding_timer(long struct) { return memGetFloat(struct + NkWindow.SCROLLBAR_HIDING_TIMER); }
-    /** Unsafe version of {@link #property}. */
+    /** Unsafe version of {@link #property() property}. */
     public static NkPropertyState nproperty(long struct) { return NkPropertyState.create(struct + NkWindow.PROPERTY); }
-    /** Unsafe version of {@link #popup}. */
+    /** Unsafe version of {@link #popup() popup}. */
     public static NkPopupState npopup(long struct) { return NkPopupState.create(struct + NkWindow.POPUP); }
-    /** Unsafe version of {@link #edit}. */
+    /** Unsafe version of {@link #edit() edit}. */
     public static NkEditState nedit(long struct) { return NkEditState.create(struct + NkWindow.EDIT); }
-    /** Unsafe version of {@link #scrolled}. */
+    /** Unsafe version of {@link #scrolled() scrolled}. */
     public static int nscrolled(long struct) { return memGetInt(struct + NkWindow.SCROLLED); }
-    /** Unsafe version of {@link #widgets_disabled}. */
+    /** Unsafe version of {@link #widgets_disabled() widgets_disabled}. */
     public static boolean nwidgets_disabled(long struct) { return memGetByte(struct + NkWindow.WIDGETS_DISABLED) != 0; }
-    /** Unsafe version of {@link #tables}. */
+    /** Unsafe version of {@link #tables() tables}. */
     public static long ntables(long struct) { return memGetAddress(struct + NkWindow.TABLES); }
-    /** Unsafe version of {@link #table_count}. */
+    /** Unsafe version of {@link #table_count() table_count}. */
     public static int ntable_count(long struct) { return memGetInt(struct + NkWindow.TABLE_COUNT); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static NkWindow nnext(long struct) { return NkWindow.create(memGetAddress(struct + NkWindow.NEXT)); }
-    /** Unsafe version of {@link #prev}. */
+    /** Unsafe version of {@link #prev() prev}. */
     public static NkWindow nprev(long struct) { return NkWindow.create(memGetAddress(struct + NkWindow.PREV)); }
-    /** Unsafe version of {@link #parent}. */
+    /** Unsafe version of {@link #parent() parent}. */
     public static NkWindow nparent(long struct) { return NkWindow.create(memGetAddress(struct + NkWindow.PARENT)); }
 
     // -----------------------------------
@@ -320,64 +301,45 @@ public class NkWindow extends Struct<NkWindow> {
         }
 
         /** @return the value of the {@code seq} field. */
-        @NativeType("unsigned int")
-        public int seq() { return NkWindow.nseq(address()); }
+        public @NativeType("unsigned int") int seq() { return NkWindow.nseq(address()); }
         /** @return the value of the {@code name} field. */
-        @NativeType("nk_hash")
-        public int name() { return NkWindow.nname(address()); }
+        public @NativeType("nk_hash") int name() { return NkWindow.nname(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name_string} field. */
-        @NativeType("char[NK_WINDOW_MAX_NAME]")
-        public ByteBuffer name_string() { return NkWindow.nname_string(address()); }
+        public @NativeType("char[NK_WINDOW_MAX_NAME]") ByteBuffer name_string() { return NkWindow.nname_string(address()); }
         /** @return the null-terminated string stored in the {@code name_string} field. */
-        @NativeType("char[NK_WINDOW_MAX_NAME]")
-        public String name_stringString() { return NkWindow.nname_stringString(address()); }
+        public @NativeType("char[NK_WINDOW_MAX_NAME]") String name_stringString() { return NkWindow.nname_stringString(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("nk_flags")
-        public int flags() { return NkWindow.nflags(address()); }
+        public @NativeType("nk_flags") int flags() { return NkWindow.nflags(address()); }
         /** @return a {@link NkRect} view of the {@code bounds} field. */
-        @NativeType("struct nk_rect")
-        public NkRect bounds() { return NkWindow.nbounds(address()); }
+        public @NativeType("struct nk_rect") NkRect bounds() { return NkWindow.nbounds(address()); }
         /** @return a {@link NkScroll} view of the {@code scrollbar} field. */
-        @NativeType("struct nk_scroll")
-        public NkScroll scrollbar() { return NkWindow.nscrollbar(address()); }
+        public @NativeType("struct nk_scroll") NkScroll scrollbar() { return NkWindow.nscrollbar(address()); }
         /** @return a {@link NkCommandBuffer} view of the {@code buffer} field. */
-        @NativeType("struct nk_command_buffer")
-        public NkCommandBuffer buffer() { return NkWindow.nbuffer(address()); }
+        public @NativeType("struct nk_command_buffer") NkCommandBuffer buffer() { return NkWindow.nbuffer(address()); }
         /** @return a {@link NkPanel} view of the struct pointed to by the {@code layout} field. */
-        @NativeType("struct nk_panel *")
-        public NkPanel layout() { return NkWindow.nlayout(address()); }
+        public @NativeType("struct nk_panel *") NkPanel layout() { return NkWindow.nlayout(address()); }
         /** @return the value of the {@code scrollbar_hiding_timer} field. */
         public float scrollbar_hiding_timer() { return NkWindow.nscrollbar_hiding_timer(address()); }
         /** @return a {@link NkPropertyState} view of the {@code property} field. */
-        @NativeType("struct nk_property_state")
-        public NkPropertyState property() { return NkWindow.nproperty(address()); }
+        public @NativeType("struct nk_property_state") NkPropertyState property() { return NkWindow.nproperty(address()); }
         /** @return a {@link NkPopupState} view of the {@code popup} field. */
-        @NativeType("struct nk_popup_state")
-        public NkPopupState popup() { return NkWindow.npopup(address()); }
+        public @NativeType("struct nk_popup_state") NkPopupState popup() { return NkWindow.npopup(address()); }
         /** @return a {@link NkEditState} view of the {@code edit} field. */
-        @NativeType("struct nk_edit_state")
-        public NkEditState edit() { return NkWindow.nedit(address()); }
+        public @NativeType("struct nk_edit_state") NkEditState edit() { return NkWindow.nedit(address()); }
         /** @return the value of the {@code scrolled} field. */
-        @NativeType("unsigned int")
-        public int scrolled() { return NkWindow.nscrolled(address()); }
+        public @NativeType("unsigned int") int scrolled() { return NkWindow.nscrolled(address()); }
         /** @return the value of the {@code widgets_disabled} field. */
-        @NativeType("nk_bool")
-        public boolean widgets_disabled() { return NkWindow.nwidgets_disabled(address()); }
+        public @NativeType("nk_bool") boolean widgets_disabled() { return NkWindow.nwidgets_disabled(address()); }
         /** @return the value of the {@code tables} field. */
-        @NativeType("struct nk_table *")
-        public long tables() { return NkWindow.ntables(address()); }
+        public @NativeType("struct nk_table *") long tables() { return NkWindow.ntables(address()); }
         /** @return the value of the {@code table_count} field. */
-        @NativeType("unsigned int")
-        public int table_count() { return NkWindow.ntable_count(address()); }
+        public @NativeType("unsigned int") int table_count() { return NkWindow.ntable_count(address()); }
         /** @return a {@link NkWindow} view of the struct pointed to by the {@code next} field. */
-        @NativeType("struct nk_window *")
-        public NkWindow next() { return NkWindow.nnext(address()); }
+        public @NativeType("struct nk_window *") NkWindow next() { return NkWindow.nnext(address()); }
         /** @return a {@link NkWindow} view of the struct pointed to by the {@code prev} field. */
-        @NativeType("struct nk_window *")
-        public NkWindow prev() { return NkWindow.nprev(address()); }
+        public @NativeType("struct nk_window *") NkWindow prev() { return NkWindow.nprev(address()); }
         /** @return a {@link NkWindow} view of the struct pointed to by the {@code parent} field. */
-        @NativeType("struct nk_window *")
-        public NkWindow parent() { return NkWindow.nparent(address()); }
+        public @NativeType("struct nk_window *") NkWindow parent() { return NkWindow.nparent(address()); }
 
     }
 

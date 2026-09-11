@@ -36,8 +36,7 @@ public class KHRRobustness {
     // --- [ glGetGraphicsResetStatus ] ---
 
     /** {@code GLenum glGetGraphicsResetStatus(void)} */
-    @NativeType("GLenum")
-    public static int glGetGraphicsResetStatus() {
+    public static @NativeType("GLenum") int glGetGraphicsResetStatus() {
         return GL45C.glGetGraphicsResetStatus();
     }
 
@@ -86,8 +85,7 @@ public class KHRRobustness {
     }
 
     /** {@code void glGetnUniformfv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") float glGetnUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL45C.glGetnUniformf(program, location);
     }
 
@@ -104,8 +102,7 @@ public class KHRRobustness {
     }
 
     /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    @NativeType("void")
-    public static int glGetnUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") int glGetnUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL45C.glGetnUniformi(program, location);
     }
 
@@ -122,39 +119,8 @@ public class KHRRobustness {
     }
 
     /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetnUniformui(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") int glGetnUniformui(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL45C.glGetnUniformui(program, location);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        GL45C.glReadnPixels(x, y, width, height, format, type, pixels);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        GL45C.glReadnPixels(x, y, width, height, format, type, pixels);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        GL45C.glReadnPixels(x, y, width, height, format, type, pixels);
-    }
-
-    /** {@code void glGetnUniformfv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformfv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        GL45C.glGetnUniformfv(program, location, params);
-    }
-
-    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    public static void glGetnUniformiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") int[] params) {
-        GL45C.glGetnUniformiv(program, location, params);
-    }
-
-    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
-    public static void glGetnUniformuiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint *") int[] params) {
-        GL45C.glGetnUniformuiv(program, location, params);
     }
 
 }

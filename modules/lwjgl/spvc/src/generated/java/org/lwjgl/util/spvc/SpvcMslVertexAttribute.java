@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class SpvcMslVertexAttribute extends Struct<SpvcMslVertexAttribute> imple
         BUILTIN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -85,33 +84,27 @@ public class SpvcMslVertexAttribute extends Struct<SpvcMslVertexAttribute> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcMslVertexAttribute(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code location} field. */
-    @NativeType("unsigned int")
-    public int location() { return nlocation(address()); }
+    public @NativeType("unsigned int") int location() { return nlocation(address()); }
     /** @return the value of the {@code msl_buffer} field. */
-    @NativeType("unsigned int")
-    public int msl_buffer() { return nmsl_buffer(address()); }
+    public @NativeType("unsigned int") int msl_buffer() { return nmsl_buffer(address()); }
     /** @return the value of the {@code msl_offset} field. */
-    @NativeType("unsigned int")
-    public int msl_offset() { return nmsl_offset(address()); }
+    public @NativeType("unsigned int") int msl_offset() { return nmsl_offset(address()); }
     /** @return the value of the {@code msl_stride} field. */
-    @NativeType("unsigned int")
-    public int msl_stride() { return nmsl_stride(address()); }
+    public @NativeType("unsigned int") int msl_stride() { return nmsl_stride(address()); }
     /** @return the value of the {@code per_instance} field. */
-    @NativeType("spvc_bool")
-    public boolean per_instance() { return nper_instance(address()); }
+    public @NativeType("spvc_bool") boolean per_instance() { return nper_instance(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("spvc_msl_vertex_format")
-    public int format() { return nformat(address()); }
+    public @NativeType("spvc_msl_vertex_format") int format() { return nformat(address()); }
     /** @return the value of the {@code builtin} field. */
-    @NativeType("SpvBuiltIn")
-    public int builtin() { return nbuiltin(address()); }
+    public @NativeType("SpvBuiltIn") int builtin() { return nbuiltin(address()); }
 
     /** Sets the specified value to the {@code location} field. */
     public SpvcMslVertexAttribute location(@NativeType("unsigned int") int value) { nlocation(address(), value); return this; }
@@ -145,7 +138,6 @@ public class SpvcMslVertexAttribute extends Struct<SpvcMslVertexAttribute> imple
         per_instance(per_instance);
         format(format);
         builtin(builtin);
-
         return this;
     }
 
@@ -175,7 +167,7 @@ public class SpvcMslVertexAttribute extends Struct<SpvcMslVertexAttribute> imple
 
     /** Returns a new {@code SpvcMslVertexAttribute} instance allocated with {@link BufferUtils}. */
     public static SpvcMslVertexAttribute create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcMslVertexAttribute(memAddress(container), container);
     }
 
@@ -213,7 +205,7 @@ public class SpvcMslVertexAttribute extends Struct<SpvcMslVertexAttribute> imple
      * @param capacity the buffer capacity
      */
     public static SpvcMslVertexAttribute.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +264,19 @@ public class SpvcMslVertexAttribute extends Struct<SpvcMslVertexAttribute> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + SpvcMslVertexAttribute.LOCATION); }
-    /** Unsafe version of {@link #msl_buffer}. */
+    /** Unsafe version of {@link #msl_buffer() msl_buffer}. */
     public static int nmsl_buffer(long struct) { return memGetInt(struct + SpvcMslVertexAttribute.MSL_BUFFER); }
-    /** Unsafe version of {@link #msl_offset}. */
+    /** Unsafe version of {@link #msl_offset() msl_offset}. */
     public static int nmsl_offset(long struct) { return memGetInt(struct + SpvcMslVertexAttribute.MSL_OFFSET); }
-    /** Unsafe version of {@link #msl_stride}. */
+    /** Unsafe version of {@link #msl_stride() msl_stride}. */
     public static int nmsl_stride(long struct) { return memGetInt(struct + SpvcMslVertexAttribute.MSL_STRIDE); }
-    /** Unsafe version of {@link #per_instance}. */
+    /** Unsafe version of {@link #per_instance() per_instance}. */
     public static boolean nper_instance(long struct) { return memGetByte(struct + SpvcMslVertexAttribute.PER_INSTANCE) != 0; }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SpvcMslVertexAttribute.FORMAT); }
-    /** Unsafe version of {@link #builtin}. */
+    /** Unsafe version of {@link #builtin() builtin}. */
     public static int nbuiltin(long struct) { return memGetInt(struct + SpvcMslVertexAttribute.BUILTIN); }
 
     /** Unsafe version of {@link #location(int) location}. */
@@ -346,26 +338,19 @@ public class SpvcMslVertexAttribute extends Struct<SpvcMslVertexAttribute> imple
         }
 
         /** @return the value of the {@code location} field. */
-        @NativeType("unsigned int")
-        public int location() { return SpvcMslVertexAttribute.nlocation(address()); }
+        public @NativeType("unsigned int") int location() { return SpvcMslVertexAttribute.nlocation(address()); }
         /** @return the value of the {@code msl_buffer} field. */
-        @NativeType("unsigned int")
-        public int msl_buffer() { return SpvcMslVertexAttribute.nmsl_buffer(address()); }
+        public @NativeType("unsigned int") int msl_buffer() { return SpvcMslVertexAttribute.nmsl_buffer(address()); }
         /** @return the value of the {@code msl_offset} field. */
-        @NativeType("unsigned int")
-        public int msl_offset() { return SpvcMslVertexAttribute.nmsl_offset(address()); }
+        public @NativeType("unsigned int") int msl_offset() { return SpvcMslVertexAttribute.nmsl_offset(address()); }
         /** @return the value of the {@code msl_stride} field. */
-        @NativeType("unsigned int")
-        public int msl_stride() { return SpvcMslVertexAttribute.nmsl_stride(address()); }
+        public @NativeType("unsigned int") int msl_stride() { return SpvcMslVertexAttribute.nmsl_stride(address()); }
         /** @return the value of the {@code per_instance} field. */
-        @NativeType("spvc_bool")
-        public boolean per_instance() { return SpvcMslVertexAttribute.nper_instance(address()); }
+        public @NativeType("spvc_bool") boolean per_instance() { return SpvcMslVertexAttribute.nper_instance(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("spvc_msl_vertex_format")
-        public int format() { return SpvcMslVertexAttribute.nformat(address()); }
+        public @NativeType("spvc_msl_vertex_format") int format() { return SpvcMslVertexAttribute.nformat(address()); }
         /** @return the value of the {@code builtin} field. */
-        @NativeType("SpvBuiltIn")
-        public int builtin() { return SpvcMslVertexAttribute.nbuiltin(address()); }
+        public @NativeType("SpvBuiltIn") int builtin() { return SpvcMslVertexAttribute.nbuiltin(address()); }
 
         /** Sets the specified value to the {@code location} field. */
         public SpvcMslVertexAttribute.Buffer location(@NativeType("unsigned int") int value) { SpvcMslVertexAttribute.nlocation(address(), value); return this; }

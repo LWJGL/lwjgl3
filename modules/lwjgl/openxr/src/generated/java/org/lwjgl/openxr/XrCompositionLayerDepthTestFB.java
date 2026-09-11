@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrCompositionLayerDepthTestFB extends Struct<XrCompositionLayerDept
         COMPAREOP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrCompositionLayerDepthTestFB extends Struct<XrCompositionLayerDept
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerDepthTestFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code depthMask} field. */
-    @NativeType("XrBool32")
-    public boolean depthMask() { return ndepthMask(address()) != 0; }
+    public @NativeType("XrBool32") boolean depthMask() { return ndepthMask(address()) != 0; }
     /** @return the value of the {@code compareOp} field. */
-    @NativeType("XrCompareOpFB")
-    public int compareOp() { return ncompareOp(address()); }
+    public @NativeType("XrCompareOpFB") int compareOp() { return ncompareOp(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCompositionLayerDepthTestFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrCompositionLayerDepthTestFB extends Struct<XrCompositionLayerDept
         next(next);
         depthMask(depthMask);
         compareOp(compareOp);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrCompositionLayerDepthTestFB extends Struct<XrCompositionLayerDept
 
     /** Returns a new {@code XrCompositionLayerDepthTestFB} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerDepthTestFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerDepthTestFB(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrCompositionLayerDepthTestFB extends Struct<XrCompositionLayerDept
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerDepthTestFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrCompositionLayerDepthTestFB extends Struct<XrCompositionLayerDept
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerDepthTestFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerDepthTestFB.NEXT); }
-    /** Unsafe version of {@link #depthMask}. */
+    /** Unsafe version of {@link #depthMask() depthMask}. */
     public static int ndepthMask(long struct) { return memGetInt(struct + XrCompositionLayerDepthTestFB.DEPTHMASK); }
-    /** Unsafe version of {@link #compareOp}. */
+    /** Unsafe version of {@link #compareOp() compareOp}. */
     public static int ncompareOp(long struct) { return memGetInt(struct + XrCompositionLayerDepthTestFB.COMPAREOP); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrCompositionLayerDepthTestFB extends Struct<XrCompositionLayerDept
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerDepthTestFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerDepthTestFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerDepthTestFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerDepthTestFB.nnext(address()); }
         /** @return the value of the {@code depthMask} field. */
-        @NativeType("XrBool32")
-        public boolean depthMask() { return XrCompositionLayerDepthTestFB.ndepthMask(address()) != 0; }
+        public @NativeType("XrBool32") boolean depthMask() { return XrCompositionLayerDepthTestFB.ndepthMask(address()) != 0; }
         /** @return the value of the {@code compareOp} field. */
-        @NativeType("XrCompareOpFB")
-        public int compareOp() { return XrCompositionLayerDepthTestFB.ncompareOp(address()); }
+        public @NativeType("XrCompareOpFB") int compareOp() { return XrCompositionLayerDepthTestFB.ncompareOp(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCompositionLayerDepthTestFB.Buffer type(@NativeType("XrStructureType") int value) { XrCompositionLayerDepthTestFB.ntype(address(), value); return this; }

@@ -7,15 +7,35 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDebugUtils {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int SetDebugUtilsObjectNameEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pNameInfo);
+        int SetDebugUtilsObjectTagEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pTagInfo);
+        void QueueBeginDebugUtilsLabelEXT(MemorySegment __functionAddress, @FFMPointer long queue, @FFMPointer long pLabelInfo);
+        void QueueEndDebugUtilsLabelEXT(MemorySegment __functionAddress, @FFMPointer long queue);
+        void QueueInsertDebugUtilsLabelEXT(MemorySegment __functionAddress, @FFMPointer long queue, @FFMPointer long pLabelInfo);
+        void CmdBeginDebugUtilsLabelEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pLabelInfo);
+        void CmdEndDebugUtilsLabelEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer);
+        void CmdInsertDebugUtilsLabelEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pLabelInfo);
+        int CreateDebugUtilsMessengerEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pMessenger);
+        void DestroyDebugUtilsMessengerEXT(MemorySegment __functionAddress, @FFMPointer long instance, long messenger, @FFMNullable @FFMPointer long pAllocator);
+        void SubmitDebugUtilsMessageEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMUnsigned int messageSeverity, @FFMUnsigned int messageTypes, @FFMPointer long pCallbackData);
+    }
 
     public static final int VK_EXT_DEBUG_UTILS_SPEC_VERSION = 2;
 
@@ -49,16 +69,12 @@ public class EXTDebugUtils {
 
     /** {@code VkResult vkSetDebugUtilsObjectNameEXT(VkDevice device, VkDebugUtilsObjectNameInfoEXT const * pNameInfo)} */
     public static int nvkSetDebugUtilsObjectNameEXT(VkDevice device, long pNameInfo) {
-        long __functionAddress = device.getCapabilitiesInstance().vkSetDebugUtilsObjectNameEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pNameInfo, __functionAddress);
+        var __functionAddress = device.capabilitiesInstance().vkSetDebugUtilsObjectNameEXT;
+        return $.SetDebugUtilsObjectNameEXT(__functionAddress, device.address(), pNameInfo);
     }
 
     /** {@code VkResult vkSetDebugUtilsObjectNameEXT(VkDevice device, VkDebugUtilsObjectNameInfoEXT const * pNameInfo)} */
-    @NativeType("VkResult")
-    public static int vkSetDebugUtilsObjectNameEXT(VkDevice device, @NativeType("VkDebugUtilsObjectNameInfoEXT const *") VkDebugUtilsObjectNameInfoEXT pNameInfo) {
+    public static @NativeType("VkResult") int vkSetDebugUtilsObjectNameEXT(VkDevice device, @NativeType("VkDebugUtilsObjectNameInfoEXT const *") VkDebugUtilsObjectNameInfoEXT pNameInfo) {
         return nvkSetDebugUtilsObjectNameEXT(device, pNameInfo.address());
     }
 
@@ -66,17 +82,15 @@ public class EXTDebugUtils {
 
     /** {@code VkResult vkSetDebugUtilsObjectTagEXT(VkDevice device, VkDebugUtilsObjectTagInfoEXT const * pTagInfo)} */
     public static int nvkSetDebugUtilsObjectTagEXT(VkDevice device, long pTagInfo) {
-        long __functionAddress = device.getCapabilitiesInstance().vkSetDebugUtilsObjectTagEXT;
+        var __functionAddress = device.capabilitiesInstance().vkSetDebugUtilsObjectTagEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugUtilsObjectTagInfoEXT.validate(pTagInfo);
         }
-        return callPPI(device.address(), pTagInfo, __functionAddress);
+        return $.SetDebugUtilsObjectTagEXT(__functionAddress, device.address(), pTagInfo);
     }
 
     /** {@code VkResult vkSetDebugUtilsObjectTagEXT(VkDevice device, VkDebugUtilsObjectTagInfoEXT const * pTagInfo)} */
-    @NativeType("VkResult")
-    public static int vkSetDebugUtilsObjectTagEXT(VkDevice device, @NativeType("VkDebugUtilsObjectTagInfoEXT const *") VkDebugUtilsObjectTagInfoEXT pTagInfo) {
+    public static @NativeType("VkResult") int vkSetDebugUtilsObjectTagEXT(VkDevice device, @NativeType("VkDebugUtilsObjectTagInfoEXT const *") VkDebugUtilsObjectTagInfoEXT pTagInfo) {
         return nvkSetDebugUtilsObjectTagEXT(device, pTagInfo.address());
     }
 
@@ -84,12 +98,11 @@ public class EXTDebugUtils {
 
     /** {@code void vkQueueBeginDebugUtilsLabelEXT(VkQueue queue, VkDebugUtilsLabelEXT const * pLabelInfo)} */
     public static void nvkQueueBeginDebugUtilsLabelEXT(VkQueue queue, long pLabelInfo) {
-        long __functionAddress = queue.getCapabilitiesInstance().vkQueueBeginDebugUtilsLabelEXT;
+        var __functionAddress = queue.capabilitiesInstance().vkQueueBeginDebugUtilsLabelEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugUtilsLabelEXT.validate(pLabelInfo);
         }
-        callPPV(queue.address(), pLabelInfo, __functionAddress);
+        $.QueueBeginDebugUtilsLabelEXT(__functionAddress, queue.address(), pLabelInfo);
     }
 
     /** {@code void vkQueueBeginDebugUtilsLabelEXT(VkQueue queue, VkDebugUtilsLabelEXT const * pLabelInfo)} */
@@ -101,23 +114,19 @@ public class EXTDebugUtils {
 
     /** {@code void vkQueueEndDebugUtilsLabelEXT(VkQueue queue)} */
     public static void vkQueueEndDebugUtilsLabelEXT(VkQueue queue) {
-        long __functionAddress = queue.getCapabilitiesInstance().vkQueueEndDebugUtilsLabelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(queue.address(), __functionAddress);
+        var __functionAddress = queue.capabilitiesInstance().vkQueueEndDebugUtilsLabelEXT;
+        $.QueueEndDebugUtilsLabelEXT(__functionAddress, queue.address());
     }
 
     // --- [ vkQueueInsertDebugUtilsLabelEXT ] ---
 
     /** {@code void vkQueueInsertDebugUtilsLabelEXT(VkQueue queue, VkDebugUtilsLabelEXT const * pLabelInfo)} */
     public static void nvkQueueInsertDebugUtilsLabelEXT(VkQueue queue, long pLabelInfo) {
-        long __functionAddress = queue.getCapabilitiesInstance().vkQueueInsertDebugUtilsLabelEXT;
+        var __functionAddress = queue.capabilitiesInstance().vkQueueInsertDebugUtilsLabelEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugUtilsLabelEXT.validate(pLabelInfo);
         }
-        callPPV(queue.address(), pLabelInfo, __functionAddress);
+        $.QueueInsertDebugUtilsLabelEXT(__functionAddress, queue.address(), pLabelInfo);
     }
 
     /** {@code void vkQueueInsertDebugUtilsLabelEXT(VkQueue queue, VkDebugUtilsLabelEXT const * pLabelInfo)} */
@@ -129,12 +138,11 @@ public class EXTDebugUtils {
 
     /** {@code void vkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, VkDebugUtilsLabelEXT const * pLabelInfo)} */
     public static void nvkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, long pLabelInfo) {
-        long __functionAddress = commandBuffer.getCapabilitiesInstance().vkCmdBeginDebugUtilsLabelEXT;
+        var __functionAddress = commandBuffer.capabilitiesInstance().vkCmdBeginDebugUtilsLabelEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugUtilsLabelEXT.validate(pLabelInfo);
         }
-        callPPV(commandBuffer.address(), pLabelInfo, __functionAddress);
+        $.CmdBeginDebugUtilsLabelEXT(__functionAddress, commandBuffer.address(), pLabelInfo);
     }
 
     /** {@code void vkCmdBeginDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, VkDebugUtilsLabelEXT const * pLabelInfo)} */
@@ -146,23 +154,19 @@ public class EXTDebugUtils {
 
     /** {@code void vkCmdEndDebugUtilsLabelEXT(VkCommandBuffer commandBuffer)} */
     public static void vkCmdEndDebugUtilsLabelEXT(VkCommandBuffer commandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilitiesInstance().vkCmdEndDebugUtilsLabelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilitiesInstance().vkCmdEndDebugUtilsLabelEXT;
+        $.CmdEndDebugUtilsLabelEXT(__functionAddress, commandBuffer.address());
     }
 
     // --- [ vkCmdInsertDebugUtilsLabelEXT ] ---
 
     /** {@code void vkCmdInsertDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, VkDebugUtilsLabelEXT const * pLabelInfo)} */
     public static void nvkCmdInsertDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, long pLabelInfo) {
-        long __functionAddress = commandBuffer.getCapabilitiesInstance().vkCmdInsertDebugUtilsLabelEXT;
+        var __functionAddress = commandBuffer.capabilitiesInstance().vkCmdInsertDebugUtilsLabelEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugUtilsLabelEXT.validate(pLabelInfo);
         }
-        callPPV(commandBuffer.address(), pLabelInfo, __functionAddress);
+        $.CmdInsertDebugUtilsLabelEXT(__functionAddress, commandBuffer.address(), pLabelInfo);
     }
 
     /** {@code void vkCmdInsertDebugUtilsLabelEXT(VkCommandBuffer commandBuffer, VkDebugUtilsLabelEXT const * pLabelInfo)} */
@@ -174,17 +178,15 @@ public class EXTDebugUtils {
 
     /** {@code VkResult vkCreateDebugUtilsMessengerEXT(VkInstance instance, VkDebugUtilsMessengerCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDebugUtilsMessengerEXT * pMessenger)} */
     public static int nvkCreateDebugUtilsMessengerEXT(VkInstance instance, long pCreateInfo, long pAllocator, long pMessenger) {
-        long __functionAddress = instance.getCapabilities().vkCreateDebugUtilsMessengerEXT;
+        var __functionAddress = instance.capabilities().vkCreateDebugUtilsMessengerEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugUtilsMessengerCreateInfoEXT.validate(pCreateInfo);
         }
-        return callPPPPI(instance.address(), pCreateInfo, pAllocator, pMessenger, __functionAddress);
+        return $.CreateDebugUtilsMessengerEXT(__functionAddress, instance.address(), pCreateInfo, pAllocator, pMessenger);
     }
 
     /** {@code VkResult vkCreateDebugUtilsMessengerEXT(VkInstance instance, VkDebugUtilsMessengerCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDebugUtilsMessengerEXT * pMessenger)} */
-    @NativeType("VkResult")
-    public static int vkCreateDebugUtilsMessengerEXT(VkInstance instance, @NativeType("VkDebugUtilsMessengerCreateInfoEXT const *") VkDebugUtilsMessengerCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDebugUtilsMessengerEXT *") LongBuffer pMessenger) {
+    public static @NativeType("VkResult") int vkCreateDebugUtilsMessengerEXT(VkInstance instance, @NativeType("VkDebugUtilsMessengerCreateInfoEXT const *") VkDebugUtilsMessengerCreateInfoEXT pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkDebugUtilsMessengerEXT *") LongBuffer pMessenger) {
         if (CHECKS) {
             check(pMessenger, 1);
         }
@@ -195,15 +197,12 @@ public class EXTDebugUtils {
 
     /** {@code void vkDestroyDebugUtilsMessengerEXT(VkInstance instance, VkDebugUtilsMessengerEXT messenger, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyDebugUtilsMessengerEXT(VkInstance instance, long messenger, long pAllocator) {
-        long __functionAddress = instance.getCapabilities().vkDestroyDebugUtilsMessengerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(instance.address(), messenger, pAllocator, __functionAddress);
+        var __functionAddress = instance.capabilities().vkDestroyDebugUtilsMessengerEXT;
+        $.DestroyDebugUtilsMessengerEXT(__functionAddress, instance.address(), messenger, pAllocator);
     }
 
     /** {@code void vkDestroyDebugUtilsMessengerEXT(VkInstance instance, VkDebugUtilsMessengerEXT messenger, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyDebugUtilsMessengerEXT(VkInstance instance, @NativeType("VkDebugUtilsMessengerEXT") long messenger, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyDebugUtilsMessengerEXT(VkInstance instance, @NativeType("VkDebugUtilsMessengerEXT") long messenger, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyDebugUtilsMessengerEXT(instance, messenger, memAddressSafe(pAllocator));
     }
 
@@ -211,29 +210,16 @@ public class EXTDebugUtils {
 
     /** {@code void vkSubmitDebugUtilsMessageEXT(VkInstance instance, VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity, VkDebugUtilsMessageTypeFlagsEXT messageTypes, VkDebugUtilsMessengerCallbackDataEXT const * pCallbackData)} */
     public static void nvkSubmitDebugUtilsMessageEXT(VkInstance instance, int messageSeverity, int messageTypes, long pCallbackData) {
-        long __functionAddress = instance.getCapabilities().vkSubmitDebugUtilsMessageEXT;
+        var __functionAddress = instance.capabilities().vkSubmitDebugUtilsMessageEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugUtilsMessengerCallbackDataEXT.validate(pCallbackData);
         }
-        callPPV(instance.address(), messageSeverity, messageTypes, pCallbackData, __functionAddress);
+        $.SubmitDebugUtilsMessageEXT(__functionAddress, instance.address(), messageSeverity, messageTypes, pCallbackData);
     }
 
     /** {@code void vkSubmitDebugUtilsMessageEXT(VkInstance instance, VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity, VkDebugUtilsMessageTypeFlagsEXT messageTypes, VkDebugUtilsMessengerCallbackDataEXT const * pCallbackData)} */
     public static void vkSubmitDebugUtilsMessageEXT(VkInstance instance, @NativeType("VkDebugUtilsMessageSeverityFlagBitsEXT") int messageSeverity, @NativeType("VkDebugUtilsMessageTypeFlagsEXT") int messageTypes, @NativeType("VkDebugUtilsMessengerCallbackDataEXT const *") VkDebugUtilsMessengerCallbackDataEXT pCallbackData) {
         nvkSubmitDebugUtilsMessageEXT(instance, messageSeverity, messageTypes, pCallbackData.address());
-    }
-
-    /** {@code VkResult vkCreateDebugUtilsMessengerEXT(VkInstance instance, VkDebugUtilsMessengerCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDebugUtilsMessengerEXT * pMessenger)} */
-    @NativeType("VkResult")
-    public static int vkCreateDebugUtilsMessengerEXT(VkInstance instance, @NativeType("VkDebugUtilsMessengerCreateInfoEXT const *") VkDebugUtilsMessengerCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDebugUtilsMessengerEXT *") long[] pMessenger) {
-        long __functionAddress = instance.getCapabilities().vkCreateDebugUtilsMessengerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pMessenger, 1);
-            VkDebugUtilsMessengerCreateInfoEXT.validate(pCreateInfo.address());
-        }
-        return callPPPPI(instance.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pMessenger, __functionAddress);
     }
 
 }

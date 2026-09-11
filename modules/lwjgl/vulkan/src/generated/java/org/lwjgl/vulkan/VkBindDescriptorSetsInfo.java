@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
         PDYNAMICOFFSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindDescriptorSetsInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stageFlags() { return nstageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int stageFlags() { return nstageFlags(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code firstSet} field. */
-    @NativeType("uint32_t")
-    public int firstSet() { return nfirstSet(address()); }
+    public @NativeType("uint32_t") int firstSet() { return nfirstSet(address()); }
     /** @return the value of the {@code descriptorSetCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorSetCount() { return ndescriptorSetCount(address()); }
+    public @NativeType("uint32_t") int descriptorSetCount() { return ndescriptorSetCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pDescriptorSets} field. */
-    @NativeType("VkDescriptorSet const *")
-    public LongBuffer pDescriptorSets() { return npDescriptorSets(address()); }
+    public @NativeType("VkDescriptorSet const *") LongBuffer pDescriptorSets() { return npDescriptorSets(address()); }
     /** @return the value of the {@code dynamicOffsetCount} field. */
-    @NativeType("uint32_t")
-    public int dynamicOffsetCount() { return ndynamicOffsetCount(address()); }
+    public @NativeType("uint32_t") int dynamicOffsetCount() { return ndynamicOffsetCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDynamicOffsets} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pDynamicOffsets() { return npDynamicOffsets(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pDynamicOffsets() { return npDynamicOffsets(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindDescriptorSetsInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -167,7 +158,6 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
         pDescriptorSets(pDescriptorSets);
         dynamicOffsetCount(dynamicOffsetCount);
         pDynamicOffsets(pDynamicOffsets);
-
         return this;
     }
 
@@ -197,7 +187,7 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
 
     /** Returns a new {@code VkBindDescriptorSetsInfo} instance allocated with {@link BufferUtils}. */
     public static VkBindDescriptorSetsInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindDescriptorSetsInfo(memAddress(container), container);
     }
 
@@ -235,7 +225,7 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
      * @param capacity the buffer capacity
      */
     public static VkBindDescriptorSetsInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -294,21 +284,21 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindDescriptorSetsInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindDescriptorSetsInfo.PNEXT); }
-    /** Unsafe version of {@link #stageFlags}. */
+    /** Unsafe version of {@link #stageFlags() stageFlags}. */
     public static int nstageFlags(long struct) { return memGetInt(struct + VkBindDescriptorSetsInfo.STAGEFLAGS); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkBindDescriptorSetsInfo.LAYOUT); }
-    /** Unsafe version of {@link #firstSet}. */
+    /** Unsafe version of {@link #firstSet() firstSet}. */
     public static int nfirstSet(long struct) { return memGetInt(struct + VkBindDescriptorSetsInfo.FIRSTSET); }
-    /** Unsafe version of {@link #descriptorSetCount}. */
+    /** Unsafe version of {@link #descriptorSetCount() descriptorSetCount}. */
     public static int ndescriptorSetCount(long struct) { return memGetInt(struct + VkBindDescriptorSetsInfo.DESCRIPTORSETCOUNT); }
     /** Unsafe version of {@link #pDescriptorSets() pDescriptorSets}. */
     public static LongBuffer npDescriptorSets(long struct) { return memLongBuffer(memGetAddress(struct + VkBindDescriptorSetsInfo.PDESCRIPTORSETS), ndescriptorSetCount(struct)); }
-    /** Unsafe version of {@link #dynamicOffsetCount}. */
+    /** Unsafe version of {@link #dynamicOffsetCount() dynamicOffsetCount}. */
     public static int ndynamicOffsetCount(long struct) { return memGetInt(struct + VkBindDescriptorSetsInfo.DYNAMICOFFSETCOUNT); }
     /** Unsafe version of {@link #pDynamicOffsets() pDynamicOffsets}. */
     public static @Nullable IntBuffer npDynamicOffsets(long struct) { return memIntBufferSafe(memGetAddress(struct + VkBindDescriptorSetsInfo.PDYNAMICOFFSETS), ndynamicOffsetCount(struct)); }
@@ -326,11 +316,19 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
     /** Sets the specified value to the {@code descriptorSetCount} field of the specified {@code struct}. */
     public static void ndescriptorSetCount(long struct, int value) { memPutInt(struct + VkBindDescriptorSetsInfo.DESCRIPTORSETCOUNT, value); }
     /** Unsafe version of {@link #pDescriptorSets(LongBuffer) pDescriptorSets}. */
-    public static void npDescriptorSets(long struct, LongBuffer value) { memPutAddress(struct + VkBindDescriptorSetsInfo.PDESCRIPTORSETS, memAddress(value)); ndescriptorSetCount(struct, value.remaining()); }
+    public static void npDescriptorSets(long struct, LongBuffer value) {
+        memPutAddress(struct + VkBindDescriptorSetsInfo.PDESCRIPTORSETS, memAddress(value));
+        ndescriptorSetCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code dynamicOffsetCount} field of the specified {@code struct}. */
     public static void ndynamicOffsetCount(long struct, int value) { memPutInt(struct + VkBindDescriptorSetsInfo.DYNAMICOFFSETCOUNT, value); }
     /** Unsafe version of {@link #pDynamicOffsets(IntBuffer) pDynamicOffsets}. */
-    public static void npDynamicOffsets(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkBindDescriptorSetsInfo.PDYNAMICOFFSETS, memAddressSafe(value)); if (value != null) { ndynamicOffsetCount(struct, value.remaining()); } }
+    public static void npDynamicOffsets(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkBindDescriptorSetsInfo.PDYNAMICOFFSETS, memAddressSafe(value));
+        if (value != null) {
+            ndynamicOffsetCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -385,32 +383,23 @@ public class VkBindDescriptorSetsInfo extends Struct<VkBindDescriptorSetsInfo> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindDescriptorSetsInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindDescriptorSetsInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindDescriptorSetsInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindDescriptorSetsInfo.npNext(address()); }
         /** @return the value of the {@code stageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stageFlags() { return VkBindDescriptorSetsInfo.nstageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int stageFlags() { return VkBindDescriptorSetsInfo.nstageFlags(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkBindDescriptorSetsInfo.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkBindDescriptorSetsInfo.nlayout(address()); }
         /** @return the value of the {@code firstSet} field. */
-        @NativeType("uint32_t")
-        public int firstSet() { return VkBindDescriptorSetsInfo.nfirstSet(address()); }
+        public @NativeType("uint32_t") int firstSet() { return VkBindDescriptorSetsInfo.nfirstSet(address()); }
         /** @return the value of the {@code descriptorSetCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorSetCount() { return VkBindDescriptorSetsInfo.ndescriptorSetCount(address()); }
+        public @NativeType("uint32_t") int descriptorSetCount() { return VkBindDescriptorSetsInfo.ndescriptorSetCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pDescriptorSets} field. */
-        @NativeType("VkDescriptorSet const *")
-        public LongBuffer pDescriptorSets() { return VkBindDescriptorSetsInfo.npDescriptorSets(address()); }
+        public @NativeType("VkDescriptorSet const *") LongBuffer pDescriptorSets() { return VkBindDescriptorSetsInfo.npDescriptorSets(address()); }
         /** @return the value of the {@code dynamicOffsetCount} field. */
-        @NativeType("uint32_t")
-        public int dynamicOffsetCount() { return VkBindDescriptorSetsInfo.ndynamicOffsetCount(address()); }
+        public @NativeType("uint32_t") int dynamicOffsetCount() { return VkBindDescriptorSetsInfo.ndynamicOffsetCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDynamicOffsets} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pDynamicOffsets() { return VkBindDescriptorSetsInfo.npDynamicOffsets(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pDynamicOffsets() { return VkBindDescriptorSetsInfo.npDynamicOffsets(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindDescriptorSetsInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkBindDescriptorSetsInfo.nsType(address(), value); return this; }

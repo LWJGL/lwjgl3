@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
         WINDOWID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -100,24 +99,21 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_TouchFingerEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code touchID} field. */
-    @NativeType("SDL_TouchID")
-    public long touchID() { return ntouchID(address()); }
+    public @NativeType("SDL_TouchID") long touchID() { return ntouchID(address()); }
     /** @return the value of the {@code fingerID} field. */
-    @NativeType("SDL_FingerID")
-    public long fingerID() { return nfingerID(address()); }
+    public @NativeType("SDL_FingerID") long fingerID() { return nfingerID(address()); }
     /** @return the value of the {@code x} field. */
     public float x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -129,8 +125,7 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
     /** @return the value of the {@code pressure} field. */
     public float pressure() { return npressure(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_TouchFingerEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -176,7 +171,6 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
         dy(dy);
         pressure(pressure);
         windowID(windowID);
-
         return this;
     }
 
@@ -206,7 +200,7 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
 
     /** Returns a new {@code SDL_TouchFingerEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_TouchFingerEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_TouchFingerEvent(memAddress(container), container);
     }
 
@@ -244,7 +238,7 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
      * @param capacity the buffer capacity
      */
     public static SDL_TouchFingerEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -303,26 +297,26 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_TouchFingerEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_TouchFingerEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_TouchFingerEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #touchID}. */
+    /** Unsafe version of {@link #touchID() touchID}. */
     public static long ntouchID(long struct) { return memGetLong(struct + SDL_TouchFingerEvent.TOUCHID); }
-    /** Unsafe version of {@link #fingerID}. */
+    /** Unsafe version of {@link #fingerID() fingerID}. */
     public static long nfingerID(long struct) { return memGetLong(struct + SDL_TouchFingerEvent.FINGERID); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_TouchFingerEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_TouchFingerEvent.Y); }
-    /** Unsafe version of {@link #dx}. */
+    /** Unsafe version of {@link #dx() dx}. */
     public static float ndx(long struct) { return memGetFloat(struct + SDL_TouchFingerEvent.DX); }
-    /** Unsafe version of {@link #dy}. */
+    /** Unsafe version of {@link #dy() dy}. */
     public static float ndy(long struct) { return memGetFloat(struct + SDL_TouchFingerEvent.DY); }
-    /** Unsafe version of {@link #pressure}. */
+    /** Unsafe version of {@link #pressure() pressure}. */
     public static float npressure(long struct) { return memGetFloat(struct + SDL_TouchFingerEvent.PRESSURE); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_TouchFingerEvent.WINDOWID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -391,17 +385,13 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_TouchFingerEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_TouchFingerEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_TouchFingerEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_TouchFingerEvent.ntimestamp(address()); }
         /** @return the value of the {@code touchID} field. */
-        @NativeType("SDL_TouchID")
-        public long touchID() { return SDL_TouchFingerEvent.ntouchID(address()); }
+        public @NativeType("SDL_TouchID") long touchID() { return SDL_TouchFingerEvent.ntouchID(address()); }
         /** @return the value of the {@code fingerID} field. */
-        @NativeType("SDL_FingerID")
-        public long fingerID() { return SDL_TouchFingerEvent.nfingerID(address()); }
+        public @NativeType("SDL_FingerID") long fingerID() { return SDL_TouchFingerEvent.nfingerID(address()); }
         /** @return the value of the {@code x} field. */
         public float x() { return SDL_TouchFingerEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
@@ -413,8 +403,7 @@ public class SDL_TouchFingerEvent extends Struct<SDL_TouchFingerEvent> implement
         /** @return the value of the {@code pressure} field. */
         public float pressure() { return SDL_TouchFingerEvent.npressure(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_TouchFingerEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_TouchFingerEvent.nwindowID(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_TouchFingerEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_TouchFingerEvent.ntype(address(), value); return this; }

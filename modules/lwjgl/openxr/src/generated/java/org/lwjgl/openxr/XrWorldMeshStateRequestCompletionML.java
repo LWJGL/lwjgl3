@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
         MESHBLOCKSTATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrWorldMeshStateRequestCompletionML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("XrTime")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("XrTime") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code meshBlockStateCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int meshBlockStateCapacityInput() { return nmeshBlockStateCapacityInput(address()); }
+    public @NativeType("uint32_t") int meshBlockStateCapacityInput() { return nmeshBlockStateCapacityInput(address()); }
     /** @return the value of the {@code meshBlockStateCountOutput} field. */
-    @NativeType("uint32_t")
-    public int meshBlockStateCountOutput() { return nmeshBlockStateCountOutput(address()); }
+    public @NativeType("uint32_t") int meshBlockStateCountOutput() { return nmeshBlockStateCountOutput(address()); }
     /** @return a {@link XrWorldMeshBlockStateML.Buffer} view of the struct array pointed to by the {@code meshBlockStates} field. */
-    @NativeType("XrWorldMeshBlockStateML *")
-    public XrWorldMeshBlockStateML.@Nullable Buffer meshBlockStates() { return nmeshBlockStates(address()); }
+    public @NativeType("XrWorldMeshBlockStateML *") XrWorldMeshBlockStateML.@Nullable Buffer meshBlockStates() { return nmeshBlockStates(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrWorldMeshStateRequestCompletionML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -146,7 +139,6 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
         meshBlockStateCapacityInput(meshBlockStateCapacityInput);
         meshBlockStateCountOutput(meshBlockStateCountOutput);
         meshBlockStates(meshBlockStates);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
 
     /** Returns a new {@code XrWorldMeshStateRequestCompletionML} instance allocated with {@link BufferUtils}. */
     public static XrWorldMeshStateRequestCompletionML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrWorldMeshStateRequestCompletionML(memAddress(container), container);
     }
 
@@ -219,7 +211,7 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
      * @param capacity the buffer capacity
      */
     public static XrWorldMeshStateRequestCompletionML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,19 +275,19 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrWorldMeshStateRequestCompletionML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrWorldMeshStateRequestCompletionML.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrWorldMeshStateRequestCompletionML.FUTURERESULT); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + XrWorldMeshStateRequestCompletionML.TIMESTAMP); }
-    /** Unsafe version of {@link #meshBlockStateCapacityInput}. */
+    /** Unsafe version of {@link #meshBlockStateCapacityInput() meshBlockStateCapacityInput}. */
     public static int nmeshBlockStateCapacityInput(long struct) { return memGetInt(struct + XrWorldMeshStateRequestCompletionML.MESHBLOCKSTATECAPACITYINPUT); }
-    /** Unsafe version of {@link #meshBlockStateCountOutput}. */
+    /** Unsafe version of {@link #meshBlockStateCountOutput() meshBlockStateCountOutput}. */
     public static int nmeshBlockStateCountOutput(long struct) { return memGetInt(struct + XrWorldMeshStateRequestCompletionML.MESHBLOCKSTATECOUNTOUTPUT); }
-    /** Unsafe version of {@link #meshBlockStates}. */
+    /** Unsafe version of {@link #meshBlockStates() meshBlockStates}. */
     public static XrWorldMeshBlockStateML.@Nullable Buffer nmeshBlockStates(long struct) { return XrWorldMeshBlockStateML.createSafe(memGetAddress(struct + XrWorldMeshStateRequestCompletionML.MESHBLOCKSTATES), nmeshBlockStateCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -311,7 +303,12 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
     /** Unsafe version of {@link #meshBlockStateCountOutput(int) meshBlockStateCountOutput}. */
     public static void nmeshBlockStateCountOutput(long struct, int value) { memPutInt(struct + XrWorldMeshStateRequestCompletionML.MESHBLOCKSTATECOUNTOUTPUT, value); }
     /** Unsafe version of {@link #meshBlockStates(XrWorldMeshBlockStateML.Buffer) meshBlockStates}. */
-    public static void nmeshBlockStates(long struct, XrWorldMeshBlockStateML.@Nullable Buffer value) { memPutAddress(struct + XrWorldMeshStateRequestCompletionML.MESHBLOCKSTATES, memAddressSafe(value)); if (value != null) { nmeshBlockStateCapacityInput(struct, value.remaining()); } }
+    public static void nmeshBlockStates(long struct, XrWorldMeshBlockStateML.@Nullable Buffer value) {
+        memPutAddress(struct + XrWorldMeshStateRequestCompletionML.MESHBLOCKSTATES, memAddressSafe(value));
+        if (value != null) {
+            nmeshBlockStateCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -357,26 +354,19 @@ public class XrWorldMeshStateRequestCompletionML extends Struct<XrWorldMeshState
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrWorldMeshStateRequestCompletionML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrWorldMeshStateRequestCompletionML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrWorldMeshStateRequestCompletionML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrWorldMeshStateRequestCompletionML.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrWorldMeshStateRequestCompletionML.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrWorldMeshStateRequestCompletionML.nfutureResult(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("XrTime")
-        public long timestamp() { return XrWorldMeshStateRequestCompletionML.ntimestamp(address()); }
+        public @NativeType("XrTime") long timestamp() { return XrWorldMeshStateRequestCompletionML.ntimestamp(address()); }
         /** @return the value of the {@code meshBlockStateCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int meshBlockStateCapacityInput() { return XrWorldMeshStateRequestCompletionML.nmeshBlockStateCapacityInput(address()); }
+        public @NativeType("uint32_t") int meshBlockStateCapacityInput() { return XrWorldMeshStateRequestCompletionML.nmeshBlockStateCapacityInput(address()); }
         /** @return the value of the {@code meshBlockStateCountOutput} field. */
-        @NativeType("uint32_t")
-        public int meshBlockStateCountOutput() { return XrWorldMeshStateRequestCompletionML.nmeshBlockStateCountOutput(address()); }
+        public @NativeType("uint32_t") int meshBlockStateCountOutput() { return XrWorldMeshStateRequestCompletionML.nmeshBlockStateCountOutput(address()); }
         /** @return a {@link XrWorldMeshBlockStateML.Buffer} view of the struct array pointed to by the {@code meshBlockStates} field. */
-        @NativeType("XrWorldMeshBlockStateML *")
-        public XrWorldMeshBlockStateML.@Nullable Buffer meshBlockStates() { return XrWorldMeshStateRequestCompletionML.nmeshBlockStates(address()); }
+        public @NativeType("XrWorldMeshBlockStateML *") XrWorldMeshBlockStateML.@Nullable Buffer meshBlockStates() { return XrWorldMeshStateRequestCompletionML.nmeshBlockStates(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrWorldMeshStateRequestCompletionML.Buffer type(@NativeType("XrStructureType") int value) { XrWorldMeshStateRequestCompletionML.ntype(address(), value); return this; }

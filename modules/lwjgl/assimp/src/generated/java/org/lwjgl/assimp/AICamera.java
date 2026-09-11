@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class AICamera extends Struct<AICamera> implements NativeResource {
         AIString.createSafe(NULL);
         AIVector3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(AIVector3D.SIZEOF, AIVector3D.ALIGNOF),
             __member(AIVector3D.SIZEOF, AIVector3D.ALIGNOF),
@@ -96,24 +95,21 @@ public class AICamera extends Struct<AICamera> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AICamera(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return a {@link AIVector3D} view of the {@code mPosition} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mPosition() { return nmPosition(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mPosition() { return nmPosition(address()); }
     /** @return a {@link AIVector3D} view of the {@code mUp} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mUp() { return nmUp(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mUp() { return nmUp(address()); }
     /** @return a {@link AIVector3D} view of the {@code mLookAt} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mLookAt() { return nmLookAt(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mLookAt() { return nmLookAt(address()); }
     /** @return the value of the {@code mHorizontalFOV} field. */
     public float mHorizontalFOV() { return nmHorizontalFOV(address()); }
     /** @return the value of the {@code mClipPlaneNear} field. */
@@ -173,7 +169,6 @@ public class AICamera extends Struct<AICamera> implements NativeResource {
         mClipPlaneFar(mClipPlaneFar);
         mAspect(mAspect);
         mOrthographicWidth(mOrthographicWidth);
-
         return this;
     }
 
@@ -203,7 +198,7 @@ public class AICamera extends Struct<AICamera> implements NativeResource {
 
     /** Returns a new {@code AICamera} instance allocated with {@link BufferUtils}. */
     public static AICamera create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AICamera(memAddress(container), container);
     }
 
@@ -241,7 +236,7 @@ public class AICamera extends Struct<AICamera> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AICamera.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -300,23 +295,23 @@ public class AICamera extends Struct<AICamera> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AICamera.MNAME); }
-    /** Unsafe version of {@link #mPosition}. */
+    /** Unsafe version of {@link #mPosition() mPosition}. */
     public static AIVector3D nmPosition(long struct) { return AIVector3D.create(struct + AICamera.MPOSITION); }
-    /** Unsafe version of {@link #mUp}. */
+    /** Unsafe version of {@link #mUp() mUp}. */
     public static AIVector3D nmUp(long struct) { return AIVector3D.create(struct + AICamera.MUP); }
-    /** Unsafe version of {@link #mLookAt}. */
+    /** Unsafe version of {@link #mLookAt() mLookAt}. */
     public static AIVector3D nmLookAt(long struct) { return AIVector3D.create(struct + AICamera.MLOOKAT); }
-    /** Unsafe version of {@link #mHorizontalFOV}. */
+    /** Unsafe version of {@link #mHorizontalFOV() mHorizontalFOV}. */
     public static float nmHorizontalFOV(long struct) { return memGetFloat(struct + AICamera.MHORIZONTALFOV); }
-    /** Unsafe version of {@link #mClipPlaneNear}. */
+    /** Unsafe version of {@link #mClipPlaneNear() mClipPlaneNear}. */
     public static float nmClipPlaneNear(long struct) { return memGetFloat(struct + AICamera.MCLIPPLANENEAR); }
-    /** Unsafe version of {@link #mClipPlaneFar}. */
+    /** Unsafe version of {@link #mClipPlaneFar() mClipPlaneFar}. */
     public static float nmClipPlaneFar(long struct) { return memGetFloat(struct + AICamera.MCLIPPLANEFAR); }
-    /** Unsafe version of {@link #mAspect}. */
+    /** Unsafe version of {@link #mAspect() mAspect}. */
     public static float nmAspect(long struct) { return memGetFloat(struct + AICamera.MASPECT); }
-    /** Unsafe version of {@link #mOrthographicWidth}. */
+    /** Unsafe version of {@link #mOrthographicWidth() mOrthographicWidth}. */
     public static float nmOrthographicWidth(long struct) { return memGetFloat(struct + AICamera.MORTHOGRAPHICWIDTH); }
 
     /** Unsafe version of {@link #mName(AIString) mName}. */
@@ -382,17 +377,13 @@ public class AICamera extends Struct<AICamera> implements NativeResource {
         }
 
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AICamera.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AICamera.nmName(address()); }
         /** @return a {@link AIVector3D} view of the {@code mPosition} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mPosition() { return AICamera.nmPosition(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mPosition() { return AICamera.nmPosition(address()); }
         /** @return a {@link AIVector3D} view of the {@code mUp} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mUp() { return AICamera.nmUp(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mUp() { return AICamera.nmUp(address()); }
         /** @return a {@link AIVector3D} view of the {@code mLookAt} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mLookAt() { return AICamera.nmLookAt(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mLookAt() { return AICamera.nmLookAt(address()); }
         /** @return the value of the {@code mHorizontalFOV} field. */
         public float mHorizontalFOV() { return AICamera.nmHorizontalFOV(address()); }
         /** @return the value of the {@code mClipPlaneNear} field. */

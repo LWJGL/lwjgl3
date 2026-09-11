@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrCameraSupportedCapabilityImageResolutionAndFrameRateBD extends St
         RESOLUTIONANDFRAMERATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrCameraSupportedCapabilityImageResolutionAndFrameRateBD extends St
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraSupportedCapabilityImageResolutionAndFrameRateBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code resolutionAndFrameRateCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int resolutionAndFrameRateCapacityInput() { return nresolutionAndFrameRateCapacityInput(address()); }
+    public @NativeType("uint32_t") int resolutionAndFrameRateCapacityInput() { return nresolutionAndFrameRateCapacityInput(address()); }
     /** @return the value of the {@code resolutionAndFrameRateCountOutput} field. */
-    @NativeType("uint32_t")
-    public int resolutionAndFrameRateCountOutput() { return nresolutionAndFrameRateCountOutput(address()); }
+    public @NativeType("uint32_t") int resolutionAndFrameRateCountOutput() { return nresolutionAndFrameRateCountOutput(address()); }
     /** @return a {@link XrCameraImageResolutionAndFrameRateBD.Buffer} view of the struct array pointed to by the {@code resolutionAndFrameRates} field. */
-    @NativeType("XrCameraImageResolutionAndFrameRateBD *")
-    public XrCameraImageResolutionAndFrameRateBD.@Nullable Buffer resolutionAndFrameRates() { return nresolutionAndFrameRates(address()); }
+    public @NativeType("XrCameraImageResolutionAndFrameRateBD *") XrCameraImageResolutionAndFrameRateBD.@Nullable Buffer resolutionAndFrameRates() { return nresolutionAndFrameRates(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraSupportedCapabilityImageResolutionAndFrameRateBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrCameraSupportedCapabilityImageResolutionAndFrameRateBD extends St
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrCameraSupportedCapabilityImageResolutionAndFrameRateBD extends St
 
     /** Returns a new {@code XrCameraSupportedCapabilityImageResolutionAndFrameRateBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraSupportedCapabilityImageResolutionAndFrameRateBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraSupportedCapabilityImageResolutionAndFrameRateBD(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class XrCameraSupportedCapabilityImageResolutionAndFrameRateBD extends St
      * @param capacity the buffer capacity
      */
     public static XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class XrCameraSupportedCapabilityImageResolutionAndFrameRateBD extends St
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.NEXT); }
-    /** Unsafe version of {@link #resolutionAndFrameRateCapacityInput}. */
+    /** Unsafe version of {@link #resolutionAndFrameRateCapacityInput() resolutionAndFrameRateCapacityInput}. */
     public static int nresolutionAndFrameRateCapacityInput(long struct) { return memGetInt(struct + XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.RESOLUTIONANDFRAMERATECAPACITYINPUT); }
-    /** Unsafe version of {@link #resolutionAndFrameRateCountOutput}. */
+    /** Unsafe version of {@link #resolutionAndFrameRateCountOutput() resolutionAndFrameRateCountOutput}. */
     public static int nresolutionAndFrameRateCountOutput(long struct) { return memGetInt(struct + XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.RESOLUTIONANDFRAMERATECOUNTOUTPUT); }
-    /** Unsafe version of {@link #resolutionAndFrameRates}. */
+    /** Unsafe version of {@link #resolutionAndFrameRates() resolutionAndFrameRates}. */
     public static XrCameraImageResolutionAndFrameRateBD.@Nullable Buffer nresolutionAndFrameRates(long struct) { return XrCameraImageResolutionAndFrameRateBD.createSafe(memGetAddress(struct + XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.RESOLUTIONANDFRAMERATES), nresolutionAndFrameRateCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -309,20 +303,15 @@ public class XrCameraSupportedCapabilityImageResolutionAndFrameRateBD extends St
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nnext(address()); }
         /** @return the value of the {@code resolutionAndFrameRateCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int resolutionAndFrameRateCapacityInput() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nresolutionAndFrameRateCapacityInput(address()); }
+        public @NativeType("uint32_t") int resolutionAndFrameRateCapacityInput() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nresolutionAndFrameRateCapacityInput(address()); }
         /** @return the value of the {@code resolutionAndFrameRateCountOutput} field. */
-        @NativeType("uint32_t")
-        public int resolutionAndFrameRateCountOutput() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nresolutionAndFrameRateCountOutput(address()); }
+        public @NativeType("uint32_t") int resolutionAndFrameRateCountOutput() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nresolutionAndFrameRateCountOutput(address()); }
         /** @return a {@link XrCameraImageResolutionAndFrameRateBD.Buffer} view of the struct array pointed to by the {@code resolutionAndFrameRates} field. */
-        @NativeType("XrCameraImageResolutionAndFrameRateBD *")
-        public XrCameraImageResolutionAndFrameRateBD.@Nullable Buffer resolutionAndFrameRates() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nresolutionAndFrameRates(address()); }
+        public @NativeType("XrCameraImageResolutionAndFrameRateBD *") XrCameraImageResolutionAndFrameRateBD.@Nullable Buffer resolutionAndFrameRates() { return XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.nresolutionAndFrameRates(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraSupportedCapabilityImageResolutionAndFrameRateBD.ntype(address(), value); return this; }

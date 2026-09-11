@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPipelineRasterizationStateStreamCreateInfoEXT extends Struct<VkPi
         RASTERIZATIONSTREAM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPipelineRasterizationStateStreamCreateInfoEXT extends Struct<VkPi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineRasterizationStateStreamCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineRasterizationStateStreamCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineRasterizationStateStreamCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code rasterizationStream} field. */
-    @NativeType("uint32_t")
-    public int rasterizationStream() { return nrasterizationStream(address()); }
+    public @NativeType("uint32_t") int rasterizationStream() { return nrasterizationStream(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineRasterizationStateStreamCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPipelineRasterizationStateStreamCreateInfoEXT extends Struct<VkPi
         pNext(pNext);
         flags(flags);
         rasterizationStream(rasterizationStream);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPipelineRasterizationStateStreamCreateInfoEXT extends Struct<VkPi
 
     /** Returns a new {@code VkPipelineRasterizationStateStreamCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRasterizationStateStreamCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRasterizationStateStreamCreateInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPipelineRasterizationStateStreamCreateInfoEXT extends Struct<VkPi
      * @param capacity the buffer capacity
      */
     public static VkPipelineRasterizationStateStreamCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPipelineRasterizationStateStreamCreateInfoEXT extends Struct<VkPi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineRasterizationStateStreamCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineRasterizationStateStreamCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineRasterizationStateStreamCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #rasterizationStream}. */
+    /** Unsafe version of {@link #rasterizationStream() rasterizationStream}. */
     public static int nrasterizationStream(long struct) { return memGetInt(struct + VkPipelineRasterizationStateStreamCreateInfoEXT.RASTERIZATIONSTREAM); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPipelineRasterizationStateStreamCreateInfoEXT extends Struct<VkPi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineRasterizationStateStreamCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineRasterizationStateStreamCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineRasterizationStateStreamCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineRasterizationStateStreamCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineRasterizationStateStreamCreateFlagsEXT")
-        public int flags() { return VkPipelineRasterizationStateStreamCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkPipelineRasterizationStateStreamCreateFlagsEXT") int flags() { return VkPipelineRasterizationStateStreamCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code rasterizationStream} field. */
-        @NativeType("uint32_t")
-        public int rasterizationStream() { return VkPipelineRasterizationStateStreamCreateInfoEXT.nrasterizationStream(address()); }
+        public @NativeType("uint32_t") int rasterizationStream() { return VkPipelineRasterizationStateStreamCreateInfoEXT.nrasterizationStream(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineRasterizationStateStreamCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineRasterizationStateStreamCreateInfoEXT.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
         PIMAGEINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkReleaseSwapchainImagesInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchain} field. */
-    @NativeType("VkSwapchainKHR")
-    public long swapchain() { return nswapchain(address()); }
+    public @NativeType("VkSwapchainKHR") long swapchain() { return nswapchain(address()); }
     /** @return the value of the {@code imageIndexCount} field. */
-    @NativeType("uint32_t")
-    public int imageIndexCount() { return nimageIndexCount(address()); }
+    public @NativeType("uint32_t") int imageIndexCount() { return nimageIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pImageIndices} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer pImageIndices() { return npImageIndices(address()); }
+    public @NativeType("uint32_t const *") IntBuffer pImageIndices() { return npImageIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkReleaseSwapchainImagesInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
         pNext(pNext);
         swapchain(swapchain);
         pImageIndices(pImageIndices);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
 
     /** Returns a new {@code VkReleaseSwapchainImagesInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkReleaseSwapchainImagesInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkReleaseSwapchainImagesInfoKHR(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
      * @param capacity the buffer capacity
      */
     public static VkReleaseSwapchainImagesInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,13 +242,13 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkReleaseSwapchainImagesInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkReleaseSwapchainImagesInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #swapchain}. */
+    /** Unsafe version of {@link #swapchain() swapchain}. */
     public static long nswapchain(long struct) { return memGetLong(struct + VkReleaseSwapchainImagesInfoKHR.SWAPCHAIN); }
-    /** Unsafe version of {@link #imageIndexCount}. */
+    /** Unsafe version of {@link #imageIndexCount() imageIndexCount}. */
     public static int nimageIndexCount(long struct) { return memGetInt(struct + VkReleaseSwapchainImagesInfoKHR.IMAGEINDEXCOUNT); }
     /** Unsafe version of {@link #pImageIndices() pImageIndices}. */
     public static IntBuffer npImageIndices(long struct) { return memIntBuffer(memGetAddress(struct + VkReleaseSwapchainImagesInfoKHR.PIMAGEINDICES), nimageIndexCount(struct)); }
@@ -268,7 +262,10 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
     /** Sets the specified value to the {@code imageIndexCount} field of the specified {@code struct}. */
     public static void nimageIndexCount(long struct, int value) { memPutInt(struct + VkReleaseSwapchainImagesInfoKHR.IMAGEINDEXCOUNT, value); }
     /** Unsafe version of {@link #pImageIndices(IntBuffer) pImageIndices}. */
-    public static void npImageIndices(long struct, IntBuffer value) { memPutAddress(struct + VkReleaseSwapchainImagesInfoKHR.PIMAGEINDICES, memAddress(value)); nimageIndexCount(struct, value.remaining()); }
+    public static void npImageIndices(long struct, IntBuffer value) {
+        memPutAddress(struct + VkReleaseSwapchainImagesInfoKHR.PIMAGEINDICES, memAddress(value));
+        nimageIndexCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -323,20 +320,15 @@ public class VkReleaseSwapchainImagesInfoKHR extends Struct<VkReleaseSwapchainIm
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkReleaseSwapchainImagesInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkReleaseSwapchainImagesInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkReleaseSwapchainImagesInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkReleaseSwapchainImagesInfoKHR.npNext(address()); }
         /** @return the value of the {@code swapchain} field. */
-        @NativeType("VkSwapchainKHR")
-        public long swapchain() { return VkReleaseSwapchainImagesInfoKHR.nswapchain(address()); }
+        public @NativeType("VkSwapchainKHR") long swapchain() { return VkReleaseSwapchainImagesInfoKHR.nswapchain(address()); }
         /** @return the value of the {@code imageIndexCount} field. */
-        @NativeType("uint32_t")
-        public int imageIndexCount() { return VkReleaseSwapchainImagesInfoKHR.nimageIndexCount(address()); }
+        public @NativeType("uint32_t") int imageIndexCount() { return VkReleaseSwapchainImagesInfoKHR.nimageIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pImageIndices} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer pImageIndices() { return VkReleaseSwapchainImagesInfoKHR.npImageIndices(address()); }
+        public @NativeType("uint32_t const *") IntBuffer pImageIndices() { return VkReleaseSwapchainImagesInfoKHR.npImageIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkReleaseSwapchainImagesInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkReleaseSwapchainImagesInfoKHR.nsType(address(), value); return this; }

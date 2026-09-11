@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrCompositionLayerDepthTestVARJO extends Struct<XrCompositionLayerD
         DEPTHTESTRANGEFARZ;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,18 +71,17 @@ public class XrCompositionLayerDepthTestVARJO extends Struct<XrCompositionLayerD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerDepthTestVARJO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code depthTestRangeNearZ} field. */
     public float depthTestRangeNearZ() { return ndepthTestRangeNearZ(address()); }
     /** @return the value of the {@code depthTestRangeFarZ} field. */
@@ -111,7 +109,6 @@ public class XrCompositionLayerDepthTestVARJO extends Struct<XrCompositionLayerD
         next(next);
         depthTestRangeNearZ(depthTestRangeNearZ);
         depthTestRangeFarZ(depthTestRangeFarZ);
-
         return this;
     }
 
@@ -141,7 +138,7 @@ public class XrCompositionLayerDepthTestVARJO extends Struct<XrCompositionLayerD
 
     /** Returns a new {@code XrCompositionLayerDepthTestVARJO} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerDepthTestVARJO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerDepthTestVARJO(memAddress(container), container);
     }
 
@@ -179,7 +176,7 @@ public class XrCompositionLayerDepthTestVARJO extends Struct<XrCompositionLayerD
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerDepthTestVARJO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +235,13 @@ public class XrCompositionLayerDepthTestVARJO extends Struct<XrCompositionLayerD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerDepthTestVARJO.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerDepthTestVARJO.NEXT); }
-    /** Unsafe version of {@link #depthTestRangeNearZ}. */
+    /** Unsafe version of {@link #depthTestRangeNearZ() depthTestRangeNearZ}. */
     public static float ndepthTestRangeNearZ(long struct) { return memGetFloat(struct + XrCompositionLayerDepthTestVARJO.DEPTHTESTRANGENEARZ); }
-    /** Unsafe version of {@link #depthTestRangeFarZ}. */
+    /** Unsafe version of {@link #depthTestRangeFarZ() depthTestRangeFarZ}. */
     public static float ndepthTestRangeFarZ(long struct) { return memGetFloat(struct + XrCompositionLayerDepthTestVARJO.DEPTHTESTRANGEFARZ); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,11 +297,9 @@ public class XrCompositionLayerDepthTestVARJO extends Struct<XrCompositionLayerD
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerDepthTestVARJO.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerDepthTestVARJO.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerDepthTestVARJO.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerDepthTestVARJO.nnext(address()); }
         /** @return the value of the {@code depthTestRangeNearZ} field. */
         public float depthTestRangeNearZ() { return XrCompositionLayerDepthTestVARJO.ndepthTestRangeNearZ(address()); }
         /** @return the value of the {@code depthTestRangeFarZ} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
         PEXCLUSIVESCISSORS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportExclusiveScissorStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code exclusiveScissorCount} field. */
-    @NativeType("uint32_t")
-    public int exclusiveScissorCount() { return nexclusiveScissorCount(address()); }
+    public @NativeType("uint32_t") int exclusiveScissorCount() { return nexclusiveScissorCount(address()); }
     /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pExclusiveScissors} field. */
-    @NativeType("VkRect2D const *")
-    public VkRect2D.@Nullable Buffer pExclusiveScissors() { return npExclusiveScissors(address()); }
+    public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pExclusiveScissors() { return npExclusiveScissors(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportExclusiveScissorStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
         pNext(pNext);
         exclusiveScissorCount(exclusiveScissorCount);
         pExclusiveScissors(pExclusiveScissors);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
 
     /** Returns a new {@code VkPipelineViewportExclusiveScissorStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportExclusiveScissorStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportExclusiveScissorStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportExclusiveScissorStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportExclusiveScissorStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportExclusiveScissorStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #exclusiveScissorCount}. */
+    /** Unsafe version of {@link #exclusiveScissorCount() exclusiveScissorCount}. */
     public static int nexclusiveScissorCount(long struct) { return memGetInt(struct + VkPipelineViewportExclusiveScissorStateCreateInfoNV.EXCLUSIVESCISSORCOUNT); }
-    /** Unsafe version of {@link #pExclusiveScissors}. */
+    /** Unsafe version of {@link #pExclusiveScissors() pExclusiveScissors}. */
     public static VkRect2D.@Nullable Buffer npExclusiveScissors(long struct) { return VkRect2D.createSafe(memGetAddress(struct + VkPipelineViewportExclusiveScissorStateCreateInfoNV.PEXCLUSIVESCISSORS), nexclusiveScissorCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -256,7 +251,12 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
     /** Sets the specified value to the {@code exclusiveScissorCount} field of the specified {@code struct}. */
     public static void nexclusiveScissorCount(long struct, int value) { memPutInt(struct + VkPipelineViewportExclusiveScissorStateCreateInfoNV.EXCLUSIVESCISSORCOUNT, value); }
     /** Unsafe version of {@link #pExclusiveScissors(VkRect2D.Buffer) pExclusiveScissors}. */
-    public static void npExclusiveScissors(long struct, VkRect2D.@Nullable Buffer value) { memPutAddress(struct + VkPipelineViewportExclusiveScissorStateCreateInfoNV.PEXCLUSIVESCISSORS, memAddressSafe(value)); if (value != null) { nexclusiveScissorCount(struct, value.remaining()); } }
+    public static void npExclusiveScissors(long struct, VkRect2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineViewportExclusiveScissorStateCreateInfoNV.PEXCLUSIVESCISSORS, memAddressSafe(value));
+        if (value != null) {
+            nexclusiveScissorCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkPipelineViewportExclusiveScissorStateCreateInfoNV extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code exclusiveScissorCount} field. */
-        @NativeType("uint32_t")
-        public int exclusiveScissorCount() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.nexclusiveScissorCount(address()); }
+        public @NativeType("uint32_t") int exclusiveScissorCount() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.nexclusiveScissorCount(address()); }
         /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pExclusiveScissors} field. */
-        @NativeType("VkRect2D const *")
-        public VkRect2D.@Nullable Buffer pExclusiveScissors() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.npExclusiveScissors(address()); }
+        public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pExclusiveScissors() { return VkPipelineViewportExclusiveScissorStateCreateInfoNV.npExclusiveScissors(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportExclusiveScissorStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportExclusiveScissorStateCreateInfoNV.nsType(address(), value); return this; }

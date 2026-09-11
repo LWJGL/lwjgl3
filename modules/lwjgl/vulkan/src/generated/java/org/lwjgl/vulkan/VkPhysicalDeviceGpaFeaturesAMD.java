@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceGpaFeaturesAMD extends Struct<VkPhysicalDeviceGpaFe
         CLOCKMODES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceGpaFeaturesAMD extends Struct<VkPhysicalDeviceGpaFe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceGpaFeaturesAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code perfCounters} field. */
-    @NativeType("VkBool32")
-    public boolean perfCounters() { return nperfCounters(address()) != 0; }
+    public @NativeType("VkBool32") boolean perfCounters() { return nperfCounters(address()) != 0; }
     /** @return the value of the {@code streamingPerfCounters} field. */
-    @NativeType("VkBool32")
-    public boolean streamingPerfCounters() { return nstreamingPerfCounters(address()) != 0; }
+    public @NativeType("VkBool32") boolean streamingPerfCounters() { return nstreamingPerfCounters(address()) != 0; }
     /** @return the value of the {@code sqThreadTracing} field. */
-    @NativeType("VkBool32")
-    public boolean sqThreadTracing() { return nsqThreadTracing(address()) != 0; }
+    public @NativeType("VkBool32") boolean sqThreadTracing() { return nsqThreadTracing(address()) != 0; }
     /** @return the value of the {@code clockModes} field. */
-    @NativeType("VkBool32")
-    public boolean clockModes() { return nclockModes(address()) != 0; }
+    public @NativeType("VkBool32") boolean clockModes() { return nclockModes(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceGpaFeaturesAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDeviceGpaFeaturesAMD extends Struct<VkPhysicalDeviceGpaFe
         streamingPerfCounters(streamingPerfCounters);
         sqThreadTracing(sqThreadTracing);
         clockModes(clockModes);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDeviceGpaFeaturesAMD extends Struct<VkPhysicalDeviceGpaFe
 
     /** Returns a new {@code VkPhysicalDeviceGpaFeaturesAMD} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceGpaFeaturesAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceGpaFeaturesAMD(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDeviceGpaFeaturesAMD extends Struct<VkPhysicalDeviceGpaFe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceGpaFeaturesAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPhysicalDeviceGpaFeaturesAMD extends Struct<VkPhysicalDeviceGpaFe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaFeaturesAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceGpaFeaturesAMD.PNEXT); }
-    /** Unsafe version of {@link #perfCounters}. */
+    /** Unsafe version of {@link #perfCounters() perfCounters}. */
     public static int nperfCounters(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaFeaturesAMD.PERFCOUNTERS); }
-    /** Unsafe version of {@link #streamingPerfCounters}. */
+    /** Unsafe version of {@link #streamingPerfCounters() streamingPerfCounters}. */
     public static int nstreamingPerfCounters(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaFeaturesAMD.STREAMINGPERFCOUNTERS); }
-    /** Unsafe version of {@link #sqThreadTracing}. */
+    /** Unsafe version of {@link #sqThreadTracing() sqThreadTracing}. */
     public static int nsqThreadTracing(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaFeaturesAMD.SQTHREADTRACING); }
-    /** Unsafe version of {@link #clockModes}. */
+    /** Unsafe version of {@link #clockModes() clockModes}. */
     public static int nclockModes(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaFeaturesAMD.CLOCKMODES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPhysicalDeviceGpaFeaturesAMD extends Struct<VkPhysicalDeviceGpaFe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceGpaFeaturesAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceGpaFeaturesAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceGpaFeaturesAMD.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceGpaFeaturesAMD.npNext(address()); }
         /** @return the value of the {@code perfCounters} field. */
-        @NativeType("VkBool32")
-        public boolean perfCounters() { return VkPhysicalDeviceGpaFeaturesAMD.nperfCounters(address()) != 0; }
+        public @NativeType("VkBool32") boolean perfCounters() { return VkPhysicalDeviceGpaFeaturesAMD.nperfCounters(address()) != 0; }
         /** @return the value of the {@code streamingPerfCounters} field. */
-        @NativeType("VkBool32")
-        public boolean streamingPerfCounters() { return VkPhysicalDeviceGpaFeaturesAMD.nstreamingPerfCounters(address()) != 0; }
+        public @NativeType("VkBool32") boolean streamingPerfCounters() { return VkPhysicalDeviceGpaFeaturesAMD.nstreamingPerfCounters(address()) != 0; }
         /** @return the value of the {@code sqThreadTracing} field. */
-        @NativeType("VkBool32")
-        public boolean sqThreadTracing() { return VkPhysicalDeviceGpaFeaturesAMD.nsqThreadTracing(address()) != 0; }
+        public @NativeType("VkBool32") boolean sqThreadTracing() { return VkPhysicalDeviceGpaFeaturesAMD.nsqThreadTracing(address()) != 0; }
         /** @return the value of the {@code clockModes} field. */
-        @NativeType("VkBool32")
-        public boolean clockModes() { return VkPhysicalDeviceGpaFeaturesAMD.nclockModes(address()) != 0; }
+        public @NativeType("VkBool32") boolean clockModes() { return VkPhysicalDeviceGpaFeaturesAMD.nclockModes(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceGpaFeaturesAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceGpaFeaturesAMD.nsType(address(), value); return this; }

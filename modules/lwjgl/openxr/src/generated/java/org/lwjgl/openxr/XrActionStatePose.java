@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrActionStatePose extends Struct<XrActionStatePose> implements Nati
         ISACTIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrActionStatePose extends Struct<XrActionStatePose> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActionStatePose(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrActionStatePose type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrActionStatePose extends Struct<XrActionStatePose> implements Nati
         type(type);
         next(next);
         isActive(isActive);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrActionStatePose extends Struct<XrActionStatePose> implements Nati
 
     /** Returns a new {@code XrActionStatePose} instance allocated with {@link BufferUtils}. */
     public static XrActionStatePose create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActionStatePose(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrActionStatePose extends Struct<XrActionStatePose> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrActionStatePose.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrActionStatePose extends Struct<XrActionStatePose> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrActionStatePose.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrActionStatePose.NEXT); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrActionStatePose.ISACTIVE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrActionStatePose extends Struct<XrActionStatePose> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrActionStatePose.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrActionStatePose.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrActionStatePose.nnext(address()); }
+        public @NativeType("void *") long next() { return XrActionStatePose.nnext(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrActionStatePose.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrActionStatePose.nisActive(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrActionStatePose.Buffer type(@NativeType("XrStructureType") int value) { XrActionStatePose.ntype(address(), value); return this; }

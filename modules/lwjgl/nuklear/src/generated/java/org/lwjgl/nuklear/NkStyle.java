@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.nuklear.Nuklear.NK_CURSOR_COUNT;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.nuklear.Nuklear.NK_CURSOR_COUNT;
 
 /**
  * <pre><code>
@@ -97,7 +95,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         NkStyleCombo.createSafe(NULL);
         NkStyleWindow.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __array(POINTER_SIZE, NK_CURSOR_COUNT),
             __member(POINTER_SIZE),
@@ -167,84 +165,61 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyle(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkUserFont} view of the struct pointed to by the {@code font} field. */
-    @NativeType("struct nk_user_font *")
-    public @Nullable NkUserFont font() { return nfont(address()); }
+    public @Nullable @NativeType("struct nk_user_font *") NkUserFont font() { return nfont(address()); }
     /** @return a {@link PointerBuffer} view of the {@code cursors} field. */
-    @NativeType("struct nk_cursor *[NK_CURSOR_COUNT]")
-    public PointerBuffer cursors() { return ncursors(address()); }
+    public @NativeType("struct nk_cursor *[NK_CURSOR_COUNT]") PointerBuffer cursors() { return ncursors(address()); }
     /** @return a {@link NkCursor} view of the pointer at the specified index of the {@code cursors} field. */
-    @NativeType("struct nk_cursor *")
-    public @Nullable NkCursor cursors(int index) { return ncursors(address(), index); }
+    public @Nullable @NativeType("struct nk_cursor *") NkCursor cursors(int index) { return ncursors(address(), index); }
     /** @return a {@link NkCursor} view of the struct pointed to by the {@code cursor_active} field. */
-    @NativeType("struct nk_cursor *")
-    public @Nullable NkCursor cursor_active() { return ncursor_active(address()); }
+    public @Nullable @NativeType("struct nk_cursor *") NkCursor cursor_active() { return ncursor_active(address()); }
     /** @return a {@link NkCursor} view of the struct pointed to by the {@code cursor_last} field. */
-    @NativeType("struct nk_cursor *")
-    public @Nullable NkCursor cursor_last() { return ncursor_last(address()); }
+    public @Nullable @NativeType("struct nk_cursor *") NkCursor cursor_last() { return ncursor_last(address()); }
     /** @return the value of the {@code cursor_visible} field. */
-    @NativeType("int")
-    public boolean cursor_visible() { return ncursor_visible(address()) != 0; }
+    public @NativeType("int") boolean cursor_visible() { return ncursor_visible(address()) != 0; }
     /** @return a {@link NkStyleText} view of the {@code text} field. */
-    @NativeType("struct nk_style_text")
-    public NkStyleText text() { return ntext(address()); }
+    public @NativeType("struct nk_style_text") NkStyleText text() { return ntext(address()); }
     /** @return a {@link NkStyleButton} view of the {@code button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton button() { return nbutton(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton button() { return nbutton(address()); }
     /** @return a {@link NkStyleButton} view of the {@code contextual_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton contextual_button() { return ncontextual_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton contextual_button() { return ncontextual_button(address()); }
     /** @return a {@link NkStyleButton} view of the {@code menu_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton menu_button() { return nmenu_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton menu_button() { return nmenu_button(address()); }
     /** @return a {@link NkStyleToggle} view of the {@code option} field. */
-    @NativeType("struct nk_style_toggle")
-    public NkStyleToggle option() { return noption(address()); }
+    public @NativeType("struct nk_style_toggle") NkStyleToggle option() { return noption(address()); }
     /** @return a {@link NkStyleToggle} view of the {@code checkbox} field. */
-    @NativeType("struct nk_style_toggle")
-    public NkStyleToggle checkbox() { return ncheckbox(address()); }
+    public @NativeType("struct nk_style_toggle") NkStyleToggle checkbox() { return ncheckbox(address()); }
     /** @return a {@link NkStyleSelectable} view of the {@code selectable} field. */
-    @NativeType("struct nk_style_selectable")
-    public NkStyleSelectable selectable() { return nselectable(address()); }
+    public @NativeType("struct nk_style_selectable") NkStyleSelectable selectable() { return nselectable(address()); }
     /** @return a {@link NkStyleSlider} view of the {@code slider} field. */
-    @NativeType("struct nk_style_slider")
-    public NkStyleSlider slider() { return nslider(address()); }
+    public @NativeType("struct nk_style_slider") NkStyleSlider slider() { return nslider(address()); }
     /** @return a {@link NkStyleKnob} view of the {@code knob} field. */
-    @NativeType("struct nk_style_knob")
-    public NkStyleKnob knob() { return nknob(address()); }
+    public @NativeType("struct nk_style_knob") NkStyleKnob knob() { return nknob(address()); }
     /** @return a {@link NkStyleProgress} view of the {@code progress} field. */
-    @NativeType("struct nk_style_progress")
-    public NkStyleProgress progress() { return nprogress(address()); }
+    public @NativeType("struct nk_style_progress") NkStyleProgress progress() { return nprogress(address()); }
     /** @return a {@link NkStyleProperty} view of the {@code property} field. */
-    @NativeType("struct nk_style_property")
-    public NkStyleProperty property() { return nproperty(address()); }
+    public @NativeType("struct nk_style_property") NkStyleProperty property() { return nproperty(address()); }
     /** @return a {@link NkStyleEdit} view of the {@code edit} field. */
-    @NativeType("struct nk_style_edit")
-    public NkStyleEdit edit() { return nedit(address()); }
+    public @NativeType("struct nk_style_edit") NkStyleEdit edit() { return nedit(address()); }
     /** @return a {@link NkStyleChart} view of the {@code chart} field. */
-    @NativeType("struct nk_style_chart")
-    public NkStyleChart chart() { return nchart(address()); }
+    public @NativeType("struct nk_style_chart") NkStyleChart chart() { return nchart(address()); }
     /** @return a {@link NkStyleScrollbar} view of the {@code scrollh} field. */
-    @NativeType("struct nk_style_scrollbar")
-    public NkStyleScrollbar scrollh() { return nscrollh(address()); }
+    public @NativeType("struct nk_style_scrollbar") NkStyleScrollbar scrollh() { return nscrollh(address()); }
     /** @return a {@link NkStyleScrollbar} view of the {@code scrollv} field. */
-    @NativeType("struct nk_style_scrollbar")
-    public NkStyleScrollbar scrollv() { return nscrollv(address()); }
+    public @NativeType("struct nk_style_scrollbar") NkStyleScrollbar scrollv() { return nscrollv(address()); }
     /** @return a {@link NkStyleTab} view of the {@code tab} field. */
-    @NativeType("struct nk_style_tab")
-    public NkStyleTab tab() { return ntab(address()); }
+    public @NativeType("struct nk_style_tab") NkStyleTab tab() { return ntab(address()); }
     /** @return a {@link NkStyleCombo} view of the {@code combo} field. */
-    @NativeType("struct nk_style_combo")
-    public NkStyleCombo combo() { return ncombo(address()); }
+    public @NativeType("struct nk_style_combo") NkStyleCombo combo() { return ncombo(address()); }
     /** @return a {@link NkStyleWindow} view of the {@code window} field. */
-    @NativeType("struct nk_style_window")
-    public NkStyleWindow window() { return nwindow(address()); }
+    public @NativeType("struct nk_style_window") NkStyleWindow window() { return nwindow(address()); }
 
     /** Sets the address of the specified {@link NkUserFont} to the {@code font} field. */
     public NkStyle font(@Nullable @NativeType("struct nk_user_font *") NkUserFont value) { nfont(address(), value); return this; }
@@ -382,7 +357,6 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         tab(tab);
         combo(combo);
         window(window);
-
         return this;
     }
 
@@ -412,7 +386,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
 
     /** Returns a new {@code NkStyle} instance allocated with {@link BufferUtils}. */
     public static NkStyle create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyle(memAddress(container), container);
     }
 
@@ -450,7 +424,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkStyle.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -509,68 +483,66 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #font}. */
+    /** Unsafe version of {@link #font() font}. */
     public static @Nullable NkUserFont nfont(long struct) { return NkUserFont.createSafe(memGetAddress(struct + NkStyle.FONT)); }
-    /** Unsafe version of {@link #cursors}. */
+    /** Unsafe version of {@link #cursors() cursors}. */
     public static PointerBuffer ncursors(long struct) { return memPointerBuffer(struct + NkStyle.CURSORS, NK_CURSOR_COUNT); }
     /** Unsafe version of {@link #cursors(int) cursors}. */
-    public static @Nullable NkCursor ncursors(long struct, int index) {
-        return NkCursor.createSafe(memGetAddress(struct + NkStyle.CURSORS + check(index, NK_CURSOR_COUNT) * POINTER_SIZE));
-    }
-    /** Unsafe version of {@link #cursor_active}. */
+    public static @Nullable NkCursor ncursors(long struct, int index) { return NkCursor.createSafe(memGetAddress(struct + NkStyle.CURSORS + check(index, NK_CURSOR_COUNT) * POINTER_SIZE)); }
+    /** Unsafe version of {@link #cursor_active() cursor_active}. */
     public static @Nullable NkCursor ncursor_active(long struct) { return NkCursor.createSafe(memGetAddress(struct + NkStyle.CURSOR_ACTIVE)); }
-    /** Unsafe version of {@link #cursor_last}. */
+    /** Unsafe version of {@link #cursor_last() cursor_last}. */
     public static @Nullable NkCursor ncursor_last(long struct) { return NkCursor.createSafe(memGetAddress(struct + NkStyle.CURSOR_LAST)); }
-    /** Unsafe version of {@link #cursor_visible}. */
+    /** Unsafe version of {@link #cursor_visible() cursor_visible}. */
     public static int ncursor_visible(long struct) { return memGetInt(struct + NkStyle.CURSOR_VISIBLE); }
-    /** Unsafe version of {@link #text}. */
+    /** Unsafe version of {@link #text() text}. */
     public static NkStyleText ntext(long struct) { return NkStyleText.create(struct + NkStyle.TEXT); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static NkStyleButton nbutton(long struct) { return NkStyleButton.create(struct + NkStyle.BUTTON); }
-    /** Unsafe version of {@link #contextual_button}. */
+    /** Unsafe version of {@link #contextual_button() contextual_button}. */
     public static NkStyleButton ncontextual_button(long struct) { return NkStyleButton.create(struct + NkStyle.CONTEXTUAL_BUTTON); }
-    /** Unsafe version of {@link #menu_button}. */
+    /** Unsafe version of {@link #menu_button() menu_button}. */
     public static NkStyleButton nmenu_button(long struct) { return NkStyleButton.create(struct + NkStyle.MENU_BUTTON); }
-    /** Unsafe version of {@link #option}. */
+    /** Unsafe version of {@link #option() option}. */
     public static NkStyleToggle noption(long struct) { return NkStyleToggle.create(struct + NkStyle.OPTION); }
-    /** Unsafe version of {@link #checkbox}. */
+    /** Unsafe version of {@link #checkbox() checkbox}. */
     public static NkStyleToggle ncheckbox(long struct) { return NkStyleToggle.create(struct + NkStyle.CHECKBOX); }
-    /** Unsafe version of {@link #selectable}. */
+    /** Unsafe version of {@link #selectable() selectable}. */
     public static NkStyleSelectable nselectable(long struct) { return NkStyleSelectable.create(struct + NkStyle.SELECTABLE); }
-    /** Unsafe version of {@link #slider}. */
+    /** Unsafe version of {@link #slider() slider}. */
     public static NkStyleSlider nslider(long struct) { return NkStyleSlider.create(struct + NkStyle.SLIDER); }
-    /** Unsafe version of {@link #knob}. */
+    /** Unsafe version of {@link #knob() knob}. */
     public static NkStyleKnob nknob(long struct) { return NkStyleKnob.create(struct + NkStyle.KNOB); }
-    /** Unsafe version of {@link #progress}. */
+    /** Unsafe version of {@link #progress() progress}. */
     public static NkStyleProgress nprogress(long struct) { return NkStyleProgress.create(struct + NkStyle.PROGRESS); }
-    /** Unsafe version of {@link #property}. */
+    /** Unsafe version of {@link #property() property}. */
     public static NkStyleProperty nproperty(long struct) { return NkStyleProperty.create(struct + NkStyle.PROPERTY); }
-    /** Unsafe version of {@link #edit}. */
+    /** Unsafe version of {@link #edit() edit}. */
     public static NkStyleEdit nedit(long struct) { return NkStyleEdit.create(struct + NkStyle.EDIT); }
-    /** Unsafe version of {@link #chart}. */
+    /** Unsafe version of {@link #chart() chart}. */
     public static NkStyleChart nchart(long struct) { return NkStyleChart.create(struct + NkStyle.CHART); }
-    /** Unsafe version of {@link #scrollh}. */
+    /** Unsafe version of {@link #scrollh() scrollh}. */
     public static NkStyleScrollbar nscrollh(long struct) { return NkStyleScrollbar.create(struct + NkStyle.SCROLLH); }
-    /** Unsafe version of {@link #scrollv}. */
+    /** Unsafe version of {@link #scrollv() scrollv}. */
     public static NkStyleScrollbar nscrollv(long struct) { return NkStyleScrollbar.create(struct + NkStyle.SCROLLV); }
-    /** Unsafe version of {@link #tab}. */
+    /** Unsafe version of {@link #tab() tab}. */
     public static NkStyleTab ntab(long struct) { return NkStyleTab.create(struct + NkStyle.TAB); }
-    /** Unsafe version of {@link #combo}. */
+    /** Unsafe version of {@link #combo() combo}. */
     public static NkStyleCombo ncombo(long struct) { return NkStyleCombo.create(struct + NkStyle.COMBO); }
-    /** Unsafe version of {@link #window}. */
+    /** Unsafe version of {@link #window() window}. */
     public static NkStyleWindow nwindow(long struct) { return NkStyleWindow.create(struct + NkStyle.WINDOW); }
 
     /** Unsafe version of {@link #font(NkUserFont) font}. */
     public static void nfont(long struct, @Nullable NkUserFont value) { memPutAddress(struct + NkStyle.FONT, memAddressSafe(value)); }
     /** Unsafe version of {@link #cursors(PointerBuffer) cursors}. */
     public static void ncursors(long struct, PointerBuffer value) {
-        if (CHECKS) { checkGT(value, NK_CURSOR_COUNT); }
+        if (CHECKS) {
+            checkGT(value, NK_CURSOR_COUNT);
+        }
         memCopy(memAddress(value), struct + NkStyle.CURSORS, value.remaining() * POINTER_SIZE);
     }
     /** Unsafe version of {@link #cursors(int, NkCursor) cursors}. */
-    public static void ncursors(long struct, int index, @Nullable NkCursor value) {
-        memPutAddress(struct + NkStyle.CURSORS + check(index, NK_CURSOR_COUNT) * POINTER_SIZE, memAddressSafe(value));
-    }
+    public static void ncursors(long struct, int index, @Nullable NkCursor value) { memPutAddress(struct + NkStyle.CURSORS + check(index, NK_CURSOR_COUNT) * POINTER_SIZE, memAddressSafe(value)); }
     /** Unsafe version of {@link #cursor_active(NkCursor) cursor_active}. */
     public static void ncursor_active(long struct, @Nullable NkCursor value) { memPutAddress(struct + NkStyle.CURSOR_ACTIVE, memAddressSafe(value)); }
     /** Unsafe version of {@link #cursor_last(NkCursor) cursor_last}. */
@@ -658,77 +630,53 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         }
 
         /** @return a {@link NkUserFont} view of the struct pointed to by the {@code font} field. */
-        @NativeType("struct nk_user_font *")
-        public @Nullable NkUserFont font() { return NkStyle.nfont(address()); }
+        public @Nullable @NativeType("struct nk_user_font *") NkUserFont font() { return NkStyle.nfont(address()); }
         /** @return a {@link PointerBuffer} view of the {@code cursors} field. */
-        @NativeType("struct nk_cursor *[NK_CURSOR_COUNT]")
-        public PointerBuffer cursors() { return NkStyle.ncursors(address()); }
+        public @NativeType("struct nk_cursor *[NK_CURSOR_COUNT]") PointerBuffer cursors() { return NkStyle.ncursors(address()); }
         /** @return a {@link NkCursor} view of the pointer at the specified index of the {@code cursors} field. */
-        @NativeType("struct nk_cursor *")
-        public @Nullable NkCursor cursors(int index) { return NkStyle.ncursors(address(), index); }
+        public @Nullable @NativeType("struct nk_cursor *") NkCursor cursors(int index) { return NkStyle.ncursors(address(), index); }
         /** @return a {@link NkCursor} view of the struct pointed to by the {@code cursor_active} field. */
-        @NativeType("struct nk_cursor *")
-        public @Nullable NkCursor cursor_active() { return NkStyle.ncursor_active(address()); }
+        public @Nullable @NativeType("struct nk_cursor *") NkCursor cursor_active() { return NkStyle.ncursor_active(address()); }
         /** @return a {@link NkCursor} view of the struct pointed to by the {@code cursor_last} field. */
-        @NativeType("struct nk_cursor *")
-        public @Nullable NkCursor cursor_last() { return NkStyle.ncursor_last(address()); }
+        public @Nullable @NativeType("struct nk_cursor *") NkCursor cursor_last() { return NkStyle.ncursor_last(address()); }
         /** @return the value of the {@code cursor_visible} field. */
-        @NativeType("int")
-        public boolean cursor_visible() { return NkStyle.ncursor_visible(address()) != 0; }
+        public @NativeType("int") boolean cursor_visible() { return NkStyle.ncursor_visible(address()) != 0; }
         /** @return a {@link NkStyleText} view of the {@code text} field. */
-        @NativeType("struct nk_style_text")
-        public NkStyleText text() { return NkStyle.ntext(address()); }
+        public @NativeType("struct nk_style_text") NkStyleText text() { return NkStyle.ntext(address()); }
         /** @return a {@link NkStyleButton} view of the {@code button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton button() { return NkStyle.nbutton(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton button() { return NkStyle.nbutton(address()); }
         /** @return a {@link NkStyleButton} view of the {@code contextual_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton contextual_button() { return NkStyle.ncontextual_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton contextual_button() { return NkStyle.ncontextual_button(address()); }
         /** @return a {@link NkStyleButton} view of the {@code menu_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton menu_button() { return NkStyle.nmenu_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton menu_button() { return NkStyle.nmenu_button(address()); }
         /** @return a {@link NkStyleToggle} view of the {@code option} field. */
-        @NativeType("struct nk_style_toggle")
-        public NkStyleToggle option() { return NkStyle.noption(address()); }
+        public @NativeType("struct nk_style_toggle") NkStyleToggle option() { return NkStyle.noption(address()); }
         /** @return a {@link NkStyleToggle} view of the {@code checkbox} field. */
-        @NativeType("struct nk_style_toggle")
-        public NkStyleToggle checkbox() { return NkStyle.ncheckbox(address()); }
+        public @NativeType("struct nk_style_toggle") NkStyleToggle checkbox() { return NkStyle.ncheckbox(address()); }
         /** @return a {@link NkStyleSelectable} view of the {@code selectable} field. */
-        @NativeType("struct nk_style_selectable")
-        public NkStyleSelectable selectable() { return NkStyle.nselectable(address()); }
+        public @NativeType("struct nk_style_selectable") NkStyleSelectable selectable() { return NkStyle.nselectable(address()); }
         /** @return a {@link NkStyleSlider} view of the {@code slider} field. */
-        @NativeType("struct nk_style_slider")
-        public NkStyleSlider slider() { return NkStyle.nslider(address()); }
+        public @NativeType("struct nk_style_slider") NkStyleSlider slider() { return NkStyle.nslider(address()); }
         /** @return a {@link NkStyleKnob} view of the {@code knob} field. */
-        @NativeType("struct nk_style_knob")
-        public NkStyleKnob knob() { return NkStyle.nknob(address()); }
+        public @NativeType("struct nk_style_knob") NkStyleKnob knob() { return NkStyle.nknob(address()); }
         /** @return a {@link NkStyleProgress} view of the {@code progress} field. */
-        @NativeType("struct nk_style_progress")
-        public NkStyleProgress progress() { return NkStyle.nprogress(address()); }
+        public @NativeType("struct nk_style_progress") NkStyleProgress progress() { return NkStyle.nprogress(address()); }
         /** @return a {@link NkStyleProperty} view of the {@code property} field. */
-        @NativeType("struct nk_style_property")
-        public NkStyleProperty property() { return NkStyle.nproperty(address()); }
+        public @NativeType("struct nk_style_property") NkStyleProperty property() { return NkStyle.nproperty(address()); }
         /** @return a {@link NkStyleEdit} view of the {@code edit} field. */
-        @NativeType("struct nk_style_edit")
-        public NkStyleEdit edit() { return NkStyle.nedit(address()); }
+        public @NativeType("struct nk_style_edit") NkStyleEdit edit() { return NkStyle.nedit(address()); }
         /** @return a {@link NkStyleChart} view of the {@code chart} field. */
-        @NativeType("struct nk_style_chart")
-        public NkStyleChart chart() { return NkStyle.nchart(address()); }
+        public @NativeType("struct nk_style_chart") NkStyleChart chart() { return NkStyle.nchart(address()); }
         /** @return a {@link NkStyleScrollbar} view of the {@code scrollh} field. */
-        @NativeType("struct nk_style_scrollbar")
-        public NkStyleScrollbar scrollh() { return NkStyle.nscrollh(address()); }
+        public @NativeType("struct nk_style_scrollbar") NkStyleScrollbar scrollh() { return NkStyle.nscrollh(address()); }
         /** @return a {@link NkStyleScrollbar} view of the {@code scrollv} field. */
-        @NativeType("struct nk_style_scrollbar")
-        public NkStyleScrollbar scrollv() { return NkStyle.nscrollv(address()); }
+        public @NativeType("struct nk_style_scrollbar") NkStyleScrollbar scrollv() { return NkStyle.nscrollv(address()); }
         /** @return a {@link NkStyleTab} view of the {@code tab} field. */
-        @NativeType("struct nk_style_tab")
-        public NkStyleTab tab() { return NkStyle.ntab(address()); }
+        public @NativeType("struct nk_style_tab") NkStyleTab tab() { return NkStyle.ntab(address()); }
         /** @return a {@link NkStyleCombo} view of the {@code combo} field. */
-        @NativeType("struct nk_style_combo")
-        public NkStyleCombo combo() { return NkStyle.ncombo(address()); }
+        public @NativeType("struct nk_style_combo") NkStyleCombo combo() { return NkStyle.ncombo(address()); }
         /** @return a {@link NkStyleWindow} view of the {@code window} field. */
-        @NativeType("struct nk_style_window")
-        public NkStyleWindow window() { return NkStyle.nwindow(address()); }
+        public @NativeType("struct nk_style_window") NkStyleWindow window() { return NkStyle.nwindow(address()); }
 
         /** Sets the address of the specified {@link NkUserFont} to the {@code font} field. */
         public NkStyle.Buffer font(@Nullable @NativeType("struct nk_user_font *") NkUserFont value) { NkStyle.nfont(address(), value); return this; }

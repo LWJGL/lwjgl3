@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBPointParameters {
@@ -43,16 +42,6 @@ public class ARBPointParameters {
             check(params, 3);
         }
         nglPointParameterfvARB(pname, memAddress(params));
-    }
-
-    /** {@code void glPointParameterfvARB(GLenum pname, GLfloat const * params)} */
-    public static void glPointParameterfvARB(@NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glPointParameterfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 3);
-        }
-        callPV(pname, params, __functionAddress);
     }
 
 }

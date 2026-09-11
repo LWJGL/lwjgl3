@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkCopyMemoryToMicromapInfoEXT extends Struct<VkCopyMemoryToMicromap
     static {
         VkDeviceOrHostAddressConstKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceOrHostAddressConstKHR.SIZEOF, VkDeviceOrHostAddressConstKHR.ALIGNOF),
@@ -78,26 +77,23 @@ public class VkCopyMemoryToMicromapInfoEXT extends Struct<VkCopyMemoryToMicromap
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyMemoryToMicromapInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code src} field. */
     public VkDeviceOrHostAddressConstKHR src() { return nsrc(address()); }
     /** @return the value of the {@code dst} field. */
-    @NativeType("VkMicromapEXT")
-    public long dst() { return ndst(address()); }
+    public @NativeType("VkMicromapEXT") long dst() { return ndst(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkCopyMicromapModeEXT")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkCopyMicromapModeEXT") int mode() { return nmode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCopyMemoryToMicromapInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +123,6 @@ public class VkCopyMemoryToMicromapInfoEXT extends Struct<VkCopyMemoryToMicromap
         src(src);
         dst(dst);
         mode(mode);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class VkCopyMemoryToMicromapInfoEXT extends Struct<VkCopyMemoryToMicromap
 
     /** Returns a new {@code VkCopyMemoryToMicromapInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkCopyMemoryToMicromapInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyMemoryToMicromapInfoEXT(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class VkCopyMemoryToMicromapInfoEXT extends Struct<VkCopyMemoryToMicromap
      * @param capacity the buffer capacity
      */
     public static VkCopyMemoryToMicromapInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class VkCopyMemoryToMicromapInfoEXT extends Struct<VkCopyMemoryToMicromap
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCopyMemoryToMicromapInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCopyMemoryToMicromapInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #src}. */
+    /** Unsafe version of {@link #src() src}. */
     public static VkDeviceOrHostAddressConstKHR nsrc(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkCopyMemoryToMicromapInfoEXT.SRC); }
-    /** Unsafe version of {@link #dst}. */
+    /** Unsafe version of {@link #dst() dst}. */
     public static long ndst(long struct) { return memGetLong(struct + VkCopyMemoryToMicromapInfoEXT.DST); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkCopyMemoryToMicromapInfoEXT.MODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,19 +315,15 @@ public class VkCopyMemoryToMicromapInfoEXT extends Struct<VkCopyMemoryToMicromap
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCopyMemoryToMicromapInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCopyMemoryToMicromapInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCopyMemoryToMicromapInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCopyMemoryToMicromapInfoEXT.npNext(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code src} field. */
         public VkDeviceOrHostAddressConstKHR src() { return VkCopyMemoryToMicromapInfoEXT.nsrc(address()); }
         /** @return the value of the {@code dst} field. */
-        @NativeType("VkMicromapEXT")
-        public long dst() { return VkCopyMemoryToMicromapInfoEXT.ndst(address()); }
+        public @NativeType("VkMicromapEXT") long dst() { return VkCopyMemoryToMicromapInfoEXT.ndst(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkCopyMicromapModeEXT")
-        public int mode() { return VkCopyMemoryToMicromapInfoEXT.nmode(address()); }
+        public @NativeType("VkCopyMicromapModeEXT") int mode() { return VkCopyMemoryToMicromapInfoEXT.nmode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCopyMemoryToMicromapInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkCopyMemoryToMicromapInfoEXT.nsType(address(), value); return this; }

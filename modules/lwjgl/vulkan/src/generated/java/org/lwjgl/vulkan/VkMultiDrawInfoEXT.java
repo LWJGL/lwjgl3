@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkMultiDrawInfoEXT extends Struct<VkMultiDrawInfoEXT> implements Na
         VERTEXCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkMultiDrawInfoEXT extends Struct<VkMultiDrawInfoEXT> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMultiDrawInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code firstVertex} field. */
-    @NativeType("uint32_t")
-    public int firstVertex() { return nfirstVertex(address()); }
+    public @NativeType("uint32_t") int firstVertex() { return nfirstVertex(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
 
     /** Sets the specified value to the {@code firstVertex} field. */
     public VkMultiDrawInfoEXT firstVertex(@NativeType("uint32_t") int value) { nfirstVertex(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkMultiDrawInfoEXT extends Struct<VkMultiDrawInfoEXT> implements Na
     ) {
         firstVertex(firstVertex);
         vertexCount(vertexCount);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkMultiDrawInfoEXT extends Struct<VkMultiDrawInfoEXT> implements Na
 
     /** Returns a new {@code VkMultiDrawInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkMultiDrawInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMultiDrawInfoEXT(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkMultiDrawInfoEXT extends Struct<VkMultiDrawInfoEXT> implements Na
      * @param capacity the buffer capacity
      */
     public static VkMultiDrawInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkMultiDrawInfoEXT extends Struct<VkMultiDrawInfoEXT> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #firstVertex}. */
+    /** Unsafe version of {@link #firstVertex() firstVertex}. */
     public static int nfirstVertex(long struct) { return memGetInt(struct + VkMultiDrawInfoEXT.FIRSTVERTEX); }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + VkMultiDrawInfoEXT.VERTEXCOUNT); }
 
     /** Unsafe version of {@link #firstVertex(int) firstVertex}. */
@@ -270,11 +267,9 @@ public class VkMultiDrawInfoEXT extends Struct<VkMultiDrawInfoEXT> implements Na
         }
 
         /** @return the value of the {@code firstVertex} field. */
-        @NativeType("uint32_t")
-        public int firstVertex() { return VkMultiDrawInfoEXT.nfirstVertex(address()); }
+        public @NativeType("uint32_t") int firstVertex() { return VkMultiDrawInfoEXT.nfirstVertex(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return VkMultiDrawInfoEXT.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return VkMultiDrawInfoEXT.nvertexCount(address()); }
 
         /** Sets the specified value to the {@code firstVertex} field. */
         public VkMultiDrawInfoEXT.Buffer firstVertex(@NativeType("uint32_t") int value) { VkMultiDrawInfoEXT.nfirstVertex(address(), value); return this; }

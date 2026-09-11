@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_button_behavior")
-class NkConfigStackButtonBehavior extends Struct<NkConfigStackButtonBehavior> {
+public class NkConfigStackButtonBehavior extends Struct<NkConfigStackButtonBehavior> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -38,7 +38,7 @@ class NkConfigStackButtonBehavior extends Struct<NkConfigStackButtonBehavior> {
     static {
         NkConfigStackButtonBehaviorElement.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(NkConfigStackButtonBehaviorElement.SIZEOF, NkConfigStackButtonBehaviorElement.ALIGNOF, 8)
         );
@@ -65,8 +65,9 @@ class NkConfigStackButtonBehavior extends Struct<NkConfigStackButtonBehavior> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackButtonBehavior(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackButtonBehavior(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,11 +76,9 @@ class NkConfigStackButtonBehavior extends Struct<NkConfigStackButtonBehavior> {
     /** @return the value of the {@code head} field. */
     public int head() { return nhead(address()); }
     /** @return a {@link NkConfigStackButtonBehaviorElement}.Buffer view of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_button_behavior_element[8]")
-    public NkConfigStackButtonBehaviorElement.Buffer elements() { return nelements(address()); }
+    public @NativeType("struct nk_config_stack_button_behavior_element[8]") NkConfigStackButtonBehaviorElement.Buffer elements() { return nelements(address()); }
     /** @return a {@link NkConfigStackButtonBehaviorElement} view of the struct at the specified index of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_button_behavior_element")
-    public NkConfigStackButtonBehaviorElement elements(int index) { return nelements(address(), index); }
+    public @NativeType("struct nk_config_stack_button_behavior_element") NkConfigStackButtonBehaviorElement elements(int index) { return nelements(address(), index); }
 
     // -----------------------------------
 
@@ -110,14 +109,12 @@ class NkConfigStackButtonBehavior extends Struct<NkConfigStackButtonBehavior> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + NkConfigStackButtonBehavior.HEAD); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static NkConfigStackButtonBehaviorElement.Buffer nelements(long struct) { return NkConfigStackButtonBehaviorElement.create(struct + NkConfigStackButtonBehavior.ELEMENTS, 8); }
     /** Unsafe version of {@link #elements(int) elements}. */
-    public static NkConfigStackButtonBehaviorElement nelements(long struct, int index) {
-        return NkConfigStackButtonBehaviorElement.create(struct + NkConfigStackButtonBehavior.ELEMENTS + check(index, 8) * NkConfigStackButtonBehaviorElement.SIZEOF);
-    }
+    public static NkConfigStackButtonBehaviorElement nelements(long struct, int index) { return NkConfigStackButtonBehaviorElement.create(struct + NkConfigStackButtonBehavior.ELEMENTS + check(index, 8) * NkConfigStackButtonBehaviorElement.SIZEOF); }
 
     // -----------------------------------
 
@@ -165,11 +162,9 @@ class NkConfigStackButtonBehavior extends Struct<NkConfigStackButtonBehavior> {
         /** @return the value of the {@code head} field. */
         public int head() { return NkConfigStackButtonBehavior.nhead(address()); }
         /** @return a {@link NkConfigStackButtonBehaviorElement}.Buffer view of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_button_behavior_element[8]")
-        public NkConfigStackButtonBehaviorElement.Buffer elements() { return NkConfigStackButtonBehavior.nelements(address()); }
+        public @NativeType("struct nk_config_stack_button_behavior_element[8]") NkConfigStackButtonBehaviorElement.Buffer elements() { return NkConfigStackButtonBehavior.nelements(address()); }
         /** @return a {@link NkConfigStackButtonBehaviorElement} view of the struct at the specified index of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_button_behavior_element")
-        public NkConfigStackButtonBehaviorElement elements(int index) { return NkConfigStackButtonBehavior.nelements(address(), index); }
+        public @NativeType("struct nk_config_stack_button_behavior_element") NkConfigStackButtonBehaviorElement elements(int index) { return NkConfigStackButtonBehavior.nelements(address(), index); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePipelineCreationCacheControlFeatures extends Struct
         PIPELINECREATIONCACHECONTROL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePipelineCreationCacheControlFeatures extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePipelineCreationCacheControlFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pipelineCreationCacheControl} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineCreationCacheControl() { return npipelineCreationCacheControl(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineCreationCacheControl() { return npipelineCreationCacheControl(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePipelineCreationCacheControlFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDevicePipelineCreationCacheControlFeatures extends Struct
         sType(sType);
         pNext(pNext);
         pipelineCreationCacheControl(pipelineCreationCacheControl);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDevicePipelineCreationCacheControlFeatures extends Struct
 
     /** Returns a new {@code VkPhysicalDevicePipelineCreationCacheControlFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePipelineCreationCacheControlFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePipelineCreationCacheControlFeatures(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDevicePipelineCreationCacheControlFeatures extends Struct
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePipelineCreationCacheControlFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDevicePipelineCreationCacheControlFeatures extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineCreationCacheControlFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePipelineCreationCacheControlFeatures.PNEXT); }
-    /** Unsafe version of {@link #pipelineCreationCacheControl}. */
+    /** Unsafe version of {@link #pipelineCreationCacheControl() pipelineCreationCacheControl}. */
     public static int npipelineCreationCacheControl(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineCreationCacheControlFeatures.PIPELINECREATIONCACHECONTROL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDevicePipelineCreationCacheControlFeatures extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePipelineCreationCacheControlFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePipelineCreationCacheControlFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePipelineCreationCacheControlFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePipelineCreationCacheControlFeatures.npNext(address()); }
         /** @return the value of the {@code pipelineCreationCacheControl} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineCreationCacheControl() { return VkPhysicalDevicePipelineCreationCacheControlFeatures.npipelineCreationCacheControl(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineCreationCacheControl() { return VkPhysicalDevicePipelineCreationCacheControlFeatures.npipelineCreationCacheControl(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePipelineCreationCacheControlFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePipelineCreationCacheControlFeatures.nsType(address(), value); return this; }

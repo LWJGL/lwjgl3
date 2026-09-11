@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRDeviceFault {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetDeviceFaultReportsKHR(MemorySegment __functionAddress, @FFMPointer long device, long timeout, @FFMPointer long pFaultCounts, @FFMNullable @FFMPointer long pFaultInfo);
+        int GetDeviceFaultDebugInfoKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pDebugInfo);
+    }
 
     public static final int VK_KHR_DEVICE_FAULT_SPEC_VERSION = 1;
 
@@ -54,16 +65,12 @@ public class KHRDeviceFault {
 
     /** {@code VkResult vkGetDeviceFaultReportsKHR(VkDevice device, uint64_t timeout, uint32_t * pFaultCounts, VkDeviceFaultInfoKHR * pFaultInfo)} */
     public static int nvkGetDeviceFaultReportsKHR(VkDevice device, long timeout, long pFaultCounts, long pFaultInfo) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceFaultReportsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), timeout, pFaultCounts, pFaultInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceFaultReportsKHR;
+        return $.GetDeviceFaultReportsKHR(__functionAddress, device.address(), timeout, pFaultCounts, pFaultInfo);
     }
 
     /** {@code VkResult vkGetDeviceFaultReportsKHR(VkDevice device, uint64_t timeout, uint32_t * pFaultCounts, VkDeviceFaultInfoKHR * pFaultInfo)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceFaultReportsKHR(VkDevice device, @NativeType("uint64_t") long timeout, @NativeType("uint32_t *") IntBuffer pFaultCounts, @NativeType("VkDeviceFaultInfoKHR *") VkDeviceFaultInfoKHR.@Nullable Buffer pFaultInfo) {
+    public static @NativeType("VkResult") int vkGetDeviceFaultReportsKHR(VkDevice device, @NativeType("uint64_t") long timeout, @NativeType("uint32_t *") IntBuffer pFaultCounts, @NativeType("VkDeviceFaultInfoKHR *") VkDeviceFaultInfoKHR.@Nullable Buffer pFaultInfo) {
         if (CHECKS) {
             check(pFaultCounts, 1);
             checkSafe(pFaultInfo, pFaultCounts.get(pFaultCounts.position()));
@@ -75,29 +82,13 @@ public class KHRDeviceFault {
 
     /** {@code VkResult vkGetDeviceFaultDebugInfoKHR(VkDevice device, VkDeviceFaultDebugInfoKHR * pDebugInfo)} */
     public static int nvkGetDeviceFaultDebugInfoKHR(VkDevice device, long pDebugInfo) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceFaultDebugInfoKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pDebugInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceFaultDebugInfoKHR;
+        return $.GetDeviceFaultDebugInfoKHR(__functionAddress, device.address(), pDebugInfo);
     }
 
     /** {@code VkResult vkGetDeviceFaultDebugInfoKHR(VkDevice device, VkDeviceFaultDebugInfoKHR * pDebugInfo)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceFaultDebugInfoKHR(VkDevice device, @NativeType("VkDeviceFaultDebugInfoKHR *") VkDeviceFaultDebugInfoKHR pDebugInfo) {
+    public static @NativeType("VkResult") int vkGetDeviceFaultDebugInfoKHR(VkDevice device, @NativeType("VkDeviceFaultDebugInfoKHR *") VkDeviceFaultDebugInfoKHR pDebugInfo) {
         return nvkGetDeviceFaultDebugInfoKHR(device, pDebugInfo.address());
-    }
-
-    /** {@code VkResult vkGetDeviceFaultReportsKHR(VkDevice device, uint64_t timeout, uint32_t * pFaultCounts, VkDeviceFaultInfoKHR * pFaultInfo)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceFaultReportsKHR(VkDevice device, @NativeType("uint64_t") long timeout, @NativeType("uint32_t *") int[] pFaultCounts, @NativeType("VkDeviceFaultInfoKHR *") VkDeviceFaultInfoKHR.@Nullable Buffer pFaultInfo) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceFaultReportsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFaultCounts, 1);
-            checkSafe(pFaultInfo, pFaultCounts[0]);
-        }
-        return callPJPPI(device.address(), timeout, pFaultCounts, memAddressSafe(pFaultInfo), __functionAddress);
     }
 
 }

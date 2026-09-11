@@ -5,16 +5,49 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTSourceLatency {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void SourcedSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, double value);
+        void SourcedDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, double value);
+        void Source3dSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, double value1, double value2, double value3);
+        void Source3dDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, double value1, double value2, double value3);
+        void SourcedvSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long value);
+        void SourcedvDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long value);
+        void GetSourcedSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long value);
+        void GetSourcedDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long value);
+        void GetSource3dSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetSource3dDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetSourcedvSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long values);
+        void GetSourcedvDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long values);
+        void Sourcei64SOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, long value);
+        void Sourcei64DirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, long value);
+        void Source3i64SOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, long value1, long value2, long value3);
+        void Source3i64DirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, long value1, long value2, long value3);
+        void Sourcei64vSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long values);
+        void Sourcei64vDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long values);
+        void GetSourcei64SOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long value);
+        void GetSourcei64DirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long value);
+        void GetSource3i64SOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetSource3i64DirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetSourcei64vSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long values);
+        void GetSourcei64vDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long values);
+    }
 
     public static final int AL_SAMPLE_OFFSET_LATENCY_SOFT = 0x1200;
 
@@ -27,67 +60,45 @@ public class SOFTSourceLatency {
     // --- [ alSourcedSOFT ] ---
 
     /** {@code ALvoid alSourcedSOFT(ALuint source, ALenum param, ALdouble value)} */
-    @NativeType("ALvoid")
-    public static void alSourcedSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value) {
-        long __functionAddress = AL.getICD().alSourcedSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(source, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alSourcedSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value) {
+        var __functionAddress = AL.getICD().alSourcedSOFT;
+        $.SourcedSOFT(__functionAddress, source, param, value);
     }
 
     // --- [ alSourcedDirectSOFT ] ---
 
     /** {@code ALvoid alSourcedDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble value)} */
-    @NativeType("ALvoid")
-    public static void alSourcedDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value) {
-        long __functionAddress = AL.getICD().alSourcedDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, source, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alSourcedDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value) {
+        var __functionAddress = AL.getICD().alSourcedDirectSOFT;
+        $.SourcedDirectSOFT(__functionAddress, context, source, param, value);
     }
 
     // --- [ alSource3dSOFT ] ---
 
     /** {@code ALvoid alSource3dSOFT(ALuint source, ALenum param, ALdouble value1, ALdouble value2, ALdouble value3)} */
-    @NativeType("ALvoid")
-    public static void alSource3dSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value1, @NativeType("ALdouble") double value2, @NativeType("ALdouble") double value3) {
-        long __functionAddress = AL.getICD().alSource3dSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(source, param, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alSource3dSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value1, @NativeType("ALdouble") double value2, @NativeType("ALdouble") double value3) {
+        var __functionAddress = AL.getICD().alSource3dSOFT;
+        $.Source3dSOFT(__functionAddress, source, param, value1, value2, value3);
     }
 
     // --- [ alSource3dDirectSOFT ] ---
 
     /** {@code ALvoid alSource3dDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble value1, ALdouble value2, ALdouble value3)} */
-    @NativeType("ALvoid")
-    public static void alSource3dDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value1, @NativeType("ALdouble") double value2, @NativeType("ALdouble") double value3) {
-        long __functionAddress = AL.getICD().alSource3dDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, source, param, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alSource3dDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble") double value1, @NativeType("ALdouble") double value2, @NativeType("ALdouble") double value3) {
+        var __functionAddress = AL.getICD().alSource3dDirectSOFT;
+        $.Source3dDirectSOFT(__functionAddress, context, source, param, value1, value2, value3);
     }
 
     // --- [ alSourcedvSOFT ] ---
 
     /** {@code ALvoid alSourcedvSOFT(ALuint source, ALenum param, ALdouble const * value)} */
     public static void nalSourcedvSOFT(int source, int param, long value) {
-        long __functionAddress = AL.getICD().alSourcedvSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alSourcedvSOFT;
+        $.SourcedvSOFT(__functionAddress, source, param, value);
     }
 
     /** {@code ALvoid alSourcedvSOFT(ALuint source, ALenum param, ALdouble const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourcedvSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble const *") DoubleBuffer value) {
+    public static @NativeType("ALvoid") void alSourcedvSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble const *") DoubleBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -98,17 +109,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alSourcedvDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble const * value)} */
     public static void nalSourcedvDirectSOFT(long context, int source, int param, long value) {
-        long __functionAddress = AL.getICD().alSourcedvDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alSourcedvDirectSOFT;
+        $.SourcedvDirectSOFT(__functionAddress, context, source, param, value);
     }
 
     /** {@code ALvoid alSourcedvDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourcedvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble const *") DoubleBuffer value) {
+    public static @NativeType("ALvoid") void alSourcedvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble const *") DoubleBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -119,16 +125,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcedSOFT(ALuint source, ALenum param, ALdouble * value)} */
     public static void nalGetSourcedSOFT(int source, int param, long value) {
-        long __functionAddress = AL.getICD().alGetSourcedSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcedSOFT;
+        $.GetSourcedSOFT(__functionAddress, source, param, value);
     }
 
     /** {@code ALvoid alGetSourcedSOFT(ALuint source, ALenum param, ALdouble * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value) {
+    public static @NativeType("ALvoid") void alGetSourcedSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -136,11 +138,11 @@ public class SOFTSourceLatency {
     }
 
     /** {@code ALvoid alGetSourcedSOFT(ALuint source, ALenum param, ALdouble * value)} */
-    @NativeType("ALvoid")
-    public static double alGetSourcedSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") double alGetSourcedSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer value = stack.callocDouble(1);
+            var value = stack.callocDouble(1);
             nalGetSourcedSOFT(source, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -152,17 +154,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcedDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * value)} */
     public static void nalGetSourcedDirectSOFT(long context, int source, int param, long value) {
-        long __functionAddress = AL.getICD().alGetSourcedDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcedDirectSOFT;
+        $.GetSourcedDirectSOFT(__functionAddress, context, source, param, value);
     }
 
     /** {@code ALvoid alGetSourcedDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value) {
+    public static @NativeType("ALvoid") void alGetSourcedDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -170,11 +167,11 @@ public class SOFTSourceLatency {
     }
 
     /** {@code ALvoid alGetSourcedDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * value)} */
-    @NativeType("ALvoid")
-    public static double alGetSourcedDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") double alGetSourcedDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer value = stack.callocDouble(1);
+            var value = stack.callocDouble(1);
             nalGetSourcedDirectSOFT(context, source, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -186,16 +183,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSource3dSOFT(ALuint source, ALenum param, ALdouble * value1, ALdouble * value2, ALdouble * value3)} */
     public static void nalGetSource3dSOFT(int source, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetSource3dSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(source, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSource3dSOFT;
+        $.GetSource3dSOFT(__functionAddress, source, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetSource3dSOFT(ALuint source, ALenum param, ALdouble * value1, ALdouble * value2, ALdouble * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3dSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value1, @NativeType("ALdouble *") DoubleBuffer value2, @NativeType("ALdouble *") DoubleBuffer value3) {
+    public static @NativeType("ALvoid") void alGetSource3dSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value1, @NativeType("ALdouble *") DoubleBuffer value2, @NativeType("ALdouble *") DoubleBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -208,17 +201,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSource3dDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * value1, ALdouble * value2, ALdouble * value3)} */
     public static void nalGetSource3dDirectSOFT(long context, int source, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetSource3dDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPPV(context, source, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSource3dDirectSOFT;
+        $.GetSource3dDirectSOFT(__functionAddress, context, source, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetSource3dDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * value1, ALdouble * value2, ALdouble * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3dDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value1, @NativeType("ALdouble *") DoubleBuffer value2, @NativeType("ALdouble *") DoubleBuffer value3) {
+    public static @NativeType("ALvoid") void alGetSource3dDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer value1, @NativeType("ALdouble *") DoubleBuffer value2, @NativeType("ALdouble *") DoubleBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -231,16 +219,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcedvSOFT(ALuint source, ALenum param, ALdouble * values)} */
     public static void nalGetSourcedvSOFT(int source, int param, long values) {
-        long __functionAddress = AL.getICD().alGetSourcedvSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcedvSOFT;
+        $.GetSourcedvSOFT(__functionAddress, source, param, values);
     }
 
     /** {@code ALvoid alGetSourcedvSOFT(ALuint source, ALenum param, ALdouble * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedvSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer values) {
+    public static @NativeType("ALvoid") void alGetSourcedvSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -251,17 +235,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcedvDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * values)} */
     public static void nalGetSourcedvDirectSOFT(long context, int source, int param, long values) {
-        long __functionAddress = AL.getICD().alGetSourcedvDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcedvDirectSOFT;
+        $.GetSourcedvDirectSOFT(__functionAddress, context, source, param, values);
     }
 
     /** {@code ALvoid alGetSourcedvDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer values) {
+    public static @NativeType("ALvoid") void alGetSourcedvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") DoubleBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -271,67 +250,45 @@ public class SOFTSourceLatency {
     // --- [ alSourcei64SOFT ] ---
 
     /** {@code ALvoid alSourcei64SOFT(ALuint source, ALenum param, ALint64SOFT value)} */
-    @NativeType("ALvoid")
-    public static void alSourcei64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value) {
-        long __functionAddress = AL.getICD().alSourcei64SOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeJV(source, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alSourcei64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value) {
+        var __functionAddress = AL.getICD().alSourcei64SOFT;
+        $.Sourcei64SOFT(__functionAddress, source, param, value);
     }
 
     // --- [ alSourcei64DirectSOFT ] ---
 
     /** {@code ALvoid alSourcei64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT value)} */
-    @NativeType("ALvoid")
-    public static void alSourcei64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value) {
-        long __functionAddress = AL.getICD().alSourcei64DirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePJV(context, source, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alSourcei64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value) {
+        var __functionAddress = AL.getICD().alSourcei64DirectSOFT;
+        $.Sourcei64DirectSOFT(__functionAddress, context, source, param, value);
     }
 
     // --- [ alSource3i64SOFT ] ---
 
     /** {@code ALvoid alSource3i64SOFT(ALuint source, ALenum param, ALint64SOFT value1, ALint64SOFT value2, ALint64SOFT value3)} */
-    @NativeType("ALvoid")
-    public static void alSource3i64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value1, @NativeType("ALint64SOFT") long value2, @NativeType("ALint64SOFT") long value3) {
-        long __functionAddress = AL.getICD().alSource3i64SOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeJJJV(source, param, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alSource3i64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value1, @NativeType("ALint64SOFT") long value2, @NativeType("ALint64SOFT") long value3) {
+        var __functionAddress = AL.getICD().alSource3i64SOFT;
+        $.Source3i64SOFT(__functionAddress, source, param, value1, value2, value3);
     }
 
     // --- [ alSource3i64DirectSOFT ] ---
 
     /** {@code ALvoid alSource3i64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT value1, ALint64SOFT value2, ALint64SOFT value3)} */
-    @NativeType("ALvoid")
-    public static void alSource3i64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value1, @NativeType("ALint64SOFT") long value2, @NativeType("ALint64SOFT") long value3) {
-        long __functionAddress = AL.getICD().alSource3i64DirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePJJJV(context, source, param, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alSource3i64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT") long value1, @NativeType("ALint64SOFT") long value2, @NativeType("ALint64SOFT") long value3) {
+        var __functionAddress = AL.getICD().alSource3i64DirectSOFT;
+        $.Source3i64DirectSOFT(__functionAddress, context, source, param, value1, value2, value3);
     }
 
     // --- [ alSourcei64vSOFT ] ---
 
     /** {@code ALvoid alSourcei64vSOFT(ALuint source, ALenum param, ALint64SOFT const * values)} */
     public static void nalSourcei64vSOFT(int source, int param, long values) {
-        long __functionAddress = AL.getICD().alSourcei64vSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alSourcei64vSOFT;
+        $.Sourcei64vSOFT(__functionAddress, source, param, values);
     }
 
     /** {@code ALvoid alSourcei64vSOFT(ALuint source, ALenum param, ALint64SOFT const * values)} */
-    @NativeType("ALvoid")
-    public static void alSourcei64vSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT const *") LongBuffer values) {
+    public static @NativeType("ALvoid") void alSourcei64vSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT const *") LongBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -342,17 +299,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alSourcei64vDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT const * values)} */
     public static void nalSourcei64vDirectSOFT(long context, int source, int param, long values) {
-        long __functionAddress = AL.getICD().alSourcei64vDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alSourcei64vDirectSOFT;
+        $.Sourcei64vDirectSOFT(__functionAddress, context, source, param, values);
     }
 
     /** {@code ALvoid alSourcei64vDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT const * values)} */
-    @NativeType("ALvoid")
-    public static void alSourcei64vDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT const *") LongBuffer values) {
+    public static @NativeType("ALvoid") void alSourcei64vDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT const *") LongBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -363,16 +315,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcei64SOFT(ALuint source, ALenum param, ALint64SOFT * value)} */
     public static void nalGetSourcei64SOFT(int source, int param, long value) {
-        long __functionAddress = AL.getICD().alGetSourcei64SOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcei64SOFT;
+        $.GetSourcei64SOFT(__functionAddress, source, param, value);
     }
 
     /** {@code ALvoid alGetSourcei64SOFT(ALuint source, ALenum param, ALint64SOFT * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value) {
+    public static @NativeType("ALvoid") void alGetSourcei64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -380,11 +328,11 @@ public class SOFTSourceLatency {
     }
 
     /** {@code ALvoid alGetSourcei64SOFT(ALuint source, ALenum param, ALint64SOFT * value)} */
-    @NativeType("ALvoid")
-    public static long alGetSourcei64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") long alGetSourcei64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer value = stack.callocLong(1);
+            var value = stack.callocLong(1);
             nalGetSourcei64SOFT(source, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -396,17 +344,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcei64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * value)} */
     public static void nalGetSourcei64DirectSOFT(long context, int source, int param, long value) {
-        long __functionAddress = AL.getICD().alGetSourcei64DirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcei64DirectSOFT;
+        $.GetSourcei64DirectSOFT(__functionAddress, context, source, param, value);
     }
 
     /** {@code ALvoid alGetSourcei64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value) {
+    public static @NativeType("ALvoid") void alGetSourcei64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -414,11 +357,11 @@ public class SOFTSourceLatency {
     }
 
     /** {@code ALvoid alGetSourcei64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * value)} */
-    @NativeType("ALvoid")
-    public static long alGetSourcei64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") long alGetSourcei64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer value = stack.callocLong(1);
+            var value = stack.callocLong(1);
             nalGetSourcei64DirectSOFT(context, source, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -430,16 +373,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSource3i64SOFT(ALuint source, ALenum param, ALint64SOFT * value1, ALint64SOFT * value2, ALint64SOFT * value3)} */
     public static void nalGetSource3i64SOFT(int source, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetSource3i64SOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(source, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSource3i64SOFT;
+        $.GetSource3i64SOFT(__functionAddress, source, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetSource3i64SOFT(ALuint source, ALenum param, ALint64SOFT * value1, ALint64SOFT * value2, ALint64SOFT * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3i64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value1, @NativeType("ALint64SOFT *") LongBuffer value2, @NativeType("ALint64SOFT *") LongBuffer value3) {
+    public static @NativeType("ALvoid") void alGetSource3i64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value1, @NativeType("ALint64SOFT *") LongBuffer value2, @NativeType("ALint64SOFT *") LongBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -452,17 +391,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSource3i64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * value1, ALint64SOFT * value2, ALint64SOFT * value3)} */
     public static void nalGetSource3i64DirectSOFT(long context, int source, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetSource3i64DirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPPV(context, source, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSource3i64DirectSOFT;
+        $.GetSource3i64DirectSOFT(__functionAddress, context, source, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetSource3i64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * value1, ALint64SOFT * value2, ALint64SOFT * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3i64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value1, @NativeType("ALint64SOFT *") LongBuffer value2, @NativeType("ALint64SOFT *") LongBuffer value3) {
+    public static @NativeType("ALvoid") void alGetSource3i64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer value1, @NativeType("ALint64SOFT *") LongBuffer value2, @NativeType("ALint64SOFT *") LongBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -475,16 +409,12 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcei64vSOFT(ALuint source, ALenum param, ALint64SOFT * values)} */
     public static void nalGetSourcei64vSOFT(int source, int param, long values) {
-        long __functionAddress = AL.getICD().alGetSourcei64vSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcei64vSOFT;
+        $.GetSourcei64vSOFT(__functionAddress, source, param, values);
     }
 
     /** {@code ALvoid alGetSourcei64vSOFT(ALuint source, ALenum param, ALint64SOFT * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64vSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer values) {
+    public static @NativeType("ALvoid") void alGetSourcei64vSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -495,213 +425,16 @@ public class SOFTSourceLatency {
 
     /** {@code ALvoid alGetSourcei64vDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * values)} */
     public static void nalGetSourcei64vDirectSOFT(long context, int source, int param, long values) {
-        long __functionAddress = AL.getICD().alGetSourcei64vDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSourcei64vDirectSOFT;
+        $.GetSourcei64vDirectSOFT(__functionAddress, context, source, param, values);
     }
 
     /** {@code ALvoid alGetSourcei64vDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64vDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer values) {
+    public static @NativeType("ALvoid") void alGetSourcei64vDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") LongBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
         nalGetSourcei64vDirectSOFT(context, source, param, memAddress(values));
-    }
-
-    /** {@code ALvoid alSourcedvSOFT(ALuint source, ALenum param, ALdouble const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourcedvSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble const *") double[] value) {
-        long __functionAddress = AL.getICD().alSourcedvSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(source, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alSourcedvDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourcedvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble const *") double[] value) {
-        long __functionAddress = AL.getICD().alSourcedvDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, source, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcedSOFT(ALuint source, ALenum param, ALdouble * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") double[] value) {
-        long __functionAddress = AL.getICD().alGetSourcedSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(source, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcedDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") double[] value) {
-        long __functionAddress = AL.getICD().alGetSourcedDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, source, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSource3dSOFT(ALuint source, ALenum param, ALdouble * value1, ALdouble * value2, ALdouble * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3dSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") double[] value1, @NativeType("ALdouble *") double[] value2, @NativeType("ALdouble *") double[] value3) {
-        long __functionAddress = AL.getICD().alGetSource3dSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPV(source, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSource3dDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * value1, ALdouble * value2, ALdouble * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3dDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") double[] value1, @NativeType("ALdouble *") double[] value2, @NativeType("ALdouble *") double[] value3) {
-        long __functionAddress = AL.getICD().alGetSource3dDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPPV(context, source, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcedvSOFT(ALuint source, ALenum param, ALdouble * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedvSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") double[] values) {
-        long __functionAddress = AL.getICD().alGetSourcedvSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(source, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcedvDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALdouble * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcedvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALdouble *") double[] values) {
-        long __functionAddress = AL.getICD().alGetSourcedvDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, source, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alSourcei64vSOFT(ALuint source, ALenum param, ALint64SOFT const * values)} */
-    @NativeType("ALvoid")
-    public static void alSourcei64vSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT const *") long[] values) {
-        long __functionAddress = AL.getICD().alSourcei64vSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(source, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alSourcei64vDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT const * values)} */
-    @NativeType("ALvoid")
-    public static void alSourcei64vDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT const *") long[] values) {
-        long __functionAddress = AL.getICD().alSourcei64vDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, source, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcei64SOFT(ALuint source, ALenum param, ALint64SOFT * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") long[] value) {
-        long __functionAddress = AL.getICD().alGetSourcei64SOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(source, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcei64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * value)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") long[] value) {
-        long __functionAddress = AL.getICD().alGetSourcei64DirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, source, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSource3i64SOFT(ALuint source, ALenum param, ALint64SOFT * value1, ALint64SOFT * value2, ALint64SOFT * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3i64SOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") long[] value1, @NativeType("ALint64SOFT *") long[] value2, @NativeType("ALint64SOFT *") long[] value3) {
-        long __functionAddress = AL.getICD().alGetSource3i64SOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPV(source, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSource3i64DirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * value1, ALint64SOFT * value2, ALint64SOFT * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3i64DirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") long[] value1, @NativeType("ALint64SOFT *") long[] value2, @NativeType("ALint64SOFT *") long[] value3) {
-        long __functionAddress = AL.getICD().alGetSource3i64DirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPPV(context, source, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcei64vSOFT(ALuint source, ALenum param, ALint64SOFT * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64vSOFT(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") long[] values) {
-        long __functionAddress = AL.getICD().alGetSourcei64vSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(source, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSourcei64vDirectSOFT(ALCcontext * context, ALuint source, ALenum param, ALint64SOFT * values)} */
-    @NativeType("ALvoid")
-    public static void alGetSourcei64vDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint64SOFT *") long[] values) {
-        long __functionAddress = AL.getICD().alGetSourcei64vDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, source, param, values, __functionAddress);
     }
 
 }

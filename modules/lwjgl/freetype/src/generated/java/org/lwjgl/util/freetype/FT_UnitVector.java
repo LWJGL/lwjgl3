@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class FT_UnitVector extends Struct<FT_UnitVector> implements NativeResour
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2)
         );
@@ -64,18 +63,17 @@ public class FT_UnitVector extends Struct<FT_UnitVector> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_UnitVector(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("FT_F2Dot14")
-    public short x() { return nx(address()); }
+    public @NativeType("FT_F2Dot14") short x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("FT_F2Dot14")
-    public short y() { return ny(address()); }
+    public @NativeType("FT_F2Dot14") short y() { return ny(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public FT_UnitVector x(@NativeType("FT_F2Dot14") short value) { nx(address(), value); return this; }
@@ -89,7 +87,6 @@ public class FT_UnitVector extends Struct<FT_UnitVector> implements NativeResour
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class FT_UnitVector extends Struct<FT_UnitVector> implements NativeResour
 
     /** Returns a new {@code FT_UnitVector} instance allocated with {@link BufferUtils}. */
     public static FT_UnitVector create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_UnitVector(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class FT_UnitVector extends Struct<FT_UnitVector> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static FT_UnitVector.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class FT_UnitVector extends Struct<FT_UnitVector> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static short nx(long struct) { return memGetShort(struct + FT_UnitVector.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static short ny(long struct) { return memGetShort(struct + FT_UnitVector.Y); }
 
     /** Unsafe version of {@link #x(short) x}. */
@@ -270,11 +267,9 @@ public class FT_UnitVector extends Struct<FT_UnitVector> implements NativeResour
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("FT_F2Dot14")
-        public short x() { return FT_UnitVector.nx(address()); }
+        public @NativeType("FT_F2Dot14") short x() { return FT_UnitVector.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("FT_F2Dot14")
-        public short y() { return FT_UnitVector.ny(address()); }
+        public @NativeType("FT_F2Dot14") short y() { return FT_UnitVector.ny(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public FT_UnitVector.Buffer x(@NativeType("FT_F2Dot14") short value) { FT_UnitVector.nx(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkAccelerationStructureMotionInstanceDataNV extends Struct<VkAccele
         VkAccelerationStructureMatrixMotionInstanceNV.createSafe(NULL);
         VkAccelerationStructureSRTMotionInstanceNV.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(VkAccelerationStructureInstanceKHR.SIZEOF, VkAccelerationStructureInstanceKHR.ALIGNOF),
             __member(VkAccelerationStructureMatrixMotionInstanceNV.SIZEOF, VkAccelerationStructureMatrixMotionInstanceNV.ALIGNOF),
             __member(VkAccelerationStructureSRTMotionInstanceNV.SIZEOF, VkAccelerationStructureSRTMotionInstanceNV.ALIGNOF)
@@ -72,7 +71,8 @@ public class VkAccelerationStructureMotionInstanceDataNV extends Struct<VkAccele
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureMotionInstanceDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -124,7 +124,7 @@ public class VkAccelerationStructureMotionInstanceDataNV extends Struct<VkAccele
 
     /** Returns a new {@code VkAccelerationStructureMotionInstanceDataNV} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureMotionInstanceDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureMotionInstanceDataNV(memAddress(container), container);
     }
 
@@ -162,7 +162,7 @@ public class VkAccelerationStructureMotionInstanceDataNV extends Struct<VkAccele
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureMotionInstanceDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,11 +221,11 @@ public class VkAccelerationStructureMotionInstanceDataNV extends Struct<VkAccele
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #staticInstance}. */
+    /** Unsafe version of {@link #staticInstance() staticInstance}. */
     public static VkAccelerationStructureInstanceKHR nstaticInstance(long struct) { return VkAccelerationStructureInstanceKHR.create(struct + VkAccelerationStructureMotionInstanceDataNV.STATICINSTANCE); }
-    /** Unsafe version of {@link #matrixMotionInstance}. */
+    /** Unsafe version of {@link #matrixMotionInstance() matrixMotionInstance}. */
     public static VkAccelerationStructureMatrixMotionInstanceNV nmatrixMotionInstance(long struct) { return VkAccelerationStructureMatrixMotionInstanceNV.create(struct + VkAccelerationStructureMotionInstanceDataNV.MATRIXMOTIONINSTANCE); }
-    /** Unsafe version of {@link #srtMotionInstance}. */
+    /** Unsafe version of {@link #srtMotionInstance() srtMotionInstance}. */
     public static VkAccelerationStructureSRTMotionInstanceNV nsrtMotionInstance(long struct) { return VkAccelerationStructureSRTMotionInstanceNV.create(struct + VkAccelerationStructureMotionInstanceDataNV.SRTMOTIONINSTANCE); }
 
     /** Unsafe version of {@link #staticInstance(VkAccelerationStructureInstanceKHR) staticInstance}. */

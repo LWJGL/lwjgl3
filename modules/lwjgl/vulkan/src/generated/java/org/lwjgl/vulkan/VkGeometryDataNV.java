@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class VkGeometryDataNV extends Struct<VkGeometryDataNV> implements Native
         VkGeometryTrianglesNV.createSafe(NULL);
         VkGeometryAABBNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkGeometryTrianglesNV.SIZEOF, VkGeometryTrianglesNV.ALIGNOF),
             __member(VkGeometryAABBNV.SIZEOF, VkGeometryAABBNV.ALIGNOF)
         );
@@ -67,7 +66,8 @@ public class VkGeometryDataNV extends Struct<VkGeometryDataNV> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGeometryDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +94,6 @@ public class VkGeometryDataNV extends Struct<VkGeometryDataNV> implements Native
     ) {
         triangles(triangles);
         aabbs(aabbs);
-
         return this;
     }
 
@@ -124,7 +123,7 @@ public class VkGeometryDataNV extends Struct<VkGeometryDataNV> implements Native
 
     /** Returns a new {@code VkGeometryDataNV} instance allocated with {@link BufferUtils}. */
     public static VkGeometryDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGeometryDataNV(memAddress(container), container);
     }
 
@@ -162,7 +161,7 @@ public class VkGeometryDataNV extends Struct<VkGeometryDataNV> implements Native
      * @param capacity the buffer capacity
      */
     public static VkGeometryDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +220,9 @@ public class VkGeometryDataNV extends Struct<VkGeometryDataNV> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #triangles}. */
+    /** Unsafe version of {@link #triangles() triangles}. */
     public static VkGeometryTrianglesNV ntriangles(long struct) { return VkGeometryTrianglesNV.create(struct + VkGeometryDataNV.TRIANGLES); }
-    /** Unsafe version of {@link #aabbs}. */
+    /** Unsafe version of {@link #aabbs() aabbs}. */
     public static VkGeometryAABBNV naabbs(long struct) { return VkGeometryAABBNV.create(struct + VkGeometryDataNV.AABBS); }
 
     /** Unsafe version of {@link #triangles(VkGeometryTrianglesNV) triangles}. */

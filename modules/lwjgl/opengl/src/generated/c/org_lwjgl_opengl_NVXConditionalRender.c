@@ -6,19 +6,19 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glBeginConditionalRenderNVXPROC) (jint);
-typedef void (APIENTRY *glEndConditionalRenderNVXPROC) (void);
+typedef void (*glBeginConditionalRenderNVXPROC) (jint);
+typedef void (*glEndConditionalRenderNVXPROC) (void);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVXConditionalRender_glBeginConditionalRenderNVX(JNIEnv *__env, jclass clazz, jint id) {
-    glBeginConditionalRenderNVXPROC glBeginConditionalRenderNVX = (glBeginConditionalRenderNVXPROC)tlsGetFunction(2253);
+    glBeginConditionalRenderNVXPROC glBeginConditionalRenderNVX = (glBeginConditionalRenderNVXPROC)tlsGetFunction(2257);
     UNUSED_PARAM(clazz)
     glBeginConditionalRenderNVX(id);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVXConditionalRender_glEndConditionalRenderNVX(JNIEnv *__env, jclass clazz) {
-    glEndConditionalRenderNVXPROC glEndConditionalRenderNVX = (glEndConditionalRenderNVXPROC)tlsGetFunction(2254);
+    glEndConditionalRenderNVXPROC glEndConditionalRenderNVX = (glEndConditionalRenderNVXPROC)tlsGetFunction(2258);
     UNUSED_PARAM(clazz)
     glEndConditionalRenderNVX();
 }

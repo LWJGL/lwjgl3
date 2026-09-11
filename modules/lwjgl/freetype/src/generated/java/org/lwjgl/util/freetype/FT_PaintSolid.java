@@ -34,7 +34,7 @@ public class FT_PaintSolid extends Struct<FT_PaintSolid> {
     static {
         FT_ColorIndex.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_ColorIndex.SIZEOF, FT_ColorIndex.ALIGNOF)
         );
 
@@ -60,7 +60,8 @@ public class FT_PaintSolid extends Struct<FT_PaintSolid> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintSolid(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,7 +99,7 @@ public class FT_PaintSolid extends Struct<FT_PaintSolid> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static FT_ColorIndex ncolor(long struct) { return FT_ColorIndex.create(struct + FT_PaintSolid.COLOR); }
 
     // -----------------------------------

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class SDL_Palette extends Struct<SDL_Palette> implements NativeResource {
         REFCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,7 +71,8 @@ public class SDL_Palette extends Struct<SDL_Palette> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_Palette(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -81,8 +81,7 @@ public class SDL_Palette extends Struct<SDL_Palette> implements NativeResource {
     /** @return the value of the {@code ncolors} field. */
     public int ncolors() { return nncolors(address()); }
     /** @return a {@link SDL_Color.Buffer} view of the struct array pointed to by the {@code colors} field. */
-    @NativeType("SDL_Color *")
-    public SDL_Color.Buffer colors() { return ncolors(address()); }
+    public @NativeType("SDL_Color *") SDL_Color.Buffer colors() { return ncolors(address()); }
 
     // -----------------------------------
 
@@ -98,7 +97,7 @@ public class SDL_Palette extends Struct<SDL_Palette> implements NativeResource {
 
     /** Returns a new {@code SDL_Palette} instance allocated with {@link BufferUtils}. */
     public static SDL_Palette create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_Palette(memAddress(container), container);
     }
 
@@ -136,7 +135,7 @@ public class SDL_Palette extends Struct<SDL_Palette> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_Palette.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,9 +194,9 @@ public class SDL_Palette extends Struct<SDL_Palette> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ncolors}. */
+    /** Unsafe version of {@link #ncolors() ncolors}. */
     public static int nncolors(long struct) { return memGetInt(struct + SDL_Palette.NCOLORS); }
-    /** Unsafe version of {@link #colors}. */
+    /** Unsafe version of {@link #colors() colors}. */
     public static SDL_Color.Buffer ncolors(long struct) { return SDL_Color.create(memGetAddress(struct + SDL_Palette.COLORS), nncolors(struct)); }
     static int nversion(long struct) { return memGetInt(struct + SDL_Palette.VERSION); }
     static int nrefcount(long struct) { return memGetInt(struct + SDL_Palette.REFCOUNT); }
@@ -248,8 +247,7 @@ public class SDL_Palette extends Struct<SDL_Palette> implements NativeResource {
         /** @return the value of the {@code ncolors} field. */
         public int ncolors() { return SDL_Palette.nncolors(address()); }
         /** @return a {@link SDL_Color.Buffer} view of the struct array pointed to by the {@code colors} field. */
-        @NativeType("SDL_Color *")
-        public SDL_Color.Buffer colors() { return SDL_Palette.ncolors(address()); }
+        public @NativeType("SDL_Color *") SDL_Color.Buffer colors() { return SDL_Palette.ncolors(address()); }
 
     }
 

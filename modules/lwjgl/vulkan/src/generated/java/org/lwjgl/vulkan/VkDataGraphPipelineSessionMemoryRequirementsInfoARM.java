@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDataGraphPipelineSessionMemoryRequirementsInfoARM extends Struct<
         OBJECTINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkDataGraphPipelineSessionMemoryRequirementsInfoARM extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineSessionMemoryRequirementsInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code session} field. */
-    @NativeType("VkDataGraphPipelineSessionARM")
-    public long session() { return nsession(address()); }
+    public @NativeType("VkDataGraphPipelineSessionARM") long session() { return nsession(address()); }
     /** @return the value of the {@code bindPoint} field. */
-    @NativeType("VkDataGraphPipelineSessionBindPointARM")
-    public int bindPoint() { return nbindPoint(address()); }
+    public @NativeType("VkDataGraphPipelineSessionBindPointARM") int bindPoint() { return nbindPoint(address()); }
     /** @return the value of the {@code objectIndex} field. */
-    @NativeType("uint32_t")
-    public int objectIndex() { return nobjectIndex(address()); }
+    public @NativeType("uint32_t") int objectIndex() { return nobjectIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineSessionMemoryRequirementsInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkDataGraphPipelineSessionMemoryRequirementsInfoARM extends Struct<
         session(session);
         bindPoint(bindPoint);
         objectIndex(objectIndex);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkDataGraphPipelineSessionMemoryRequirementsInfoARM extends Struct<
 
     /** Returns a new {@code VkDataGraphPipelineSessionMemoryRequirementsInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineSessionMemoryRequirementsInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineSessionMemoryRequirementsInfoARM(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkDataGraphPipelineSessionMemoryRequirementsInfoARM extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineSessionMemoryRequirementsInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkDataGraphPipelineSessionMemoryRequirementsInfoARM extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineSessionMemoryRequirementsInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineSessionMemoryRequirementsInfoARM.PNEXT); }
-    /** Unsafe version of {@link #session}. */
+    /** Unsafe version of {@link #session() session}. */
     public static long nsession(long struct) { return memGetLong(struct + VkDataGraphPipelineSessionMemoryRequirementsInfoARM.SESSION); }
-    /** Unsafe version of {@link #bindPoint}. */
+    /** Unsafe version of {@link #bindPoint() bindPoint}. */
     public static int nbindPoint(long struct) { return memGetInt(struct + VkDataGraphPipelineSessionMemoryRequirementsInfoARM.BINDPOINT); }
-    /** Unsafe version of {@link #objectIndex}. */
+    /** Unsafe version of {@link #objectIndex() objectIndex}. */
     public static int nobjectIndex(long struct) { return memGetInt(struct + VkDataGraphPipelineSessionMemoryRequirementsInfoARM.OBJECTINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkDataGraphPipelineSessionMemoryRequirementsInfoARM extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.npNext(address()); }
         /** @return the value of the {@code session} field. */
-        @NativeType("VkDataGraphPipelineSessionARM")
-        public long session() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nsession(address()); }
+        public @NativeType("VkDataGraphPipelineSessionARM") long session() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nsession(address()); }
         /** @return the value of the {@code bindPoint} field. */
-        @NativeType("VkDataGraphPipelineSessionBindPointARM")
-        public int bindPoint() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nbindPoint(address()); }
+        public @NativeType("VkDataGraphPipelineSessionBindPointARM") int bindPoint() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nbindPoint(address()); }
         /** @return the value of the {@code objectIndex} field. */
-        @NativeType("uint32_t")
-        public int objectIndex() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nobjectIndex(address()); }
+        public @NativeType("uint32_t") int objectIndex() { return VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nobjectIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineSessionMemoryRequirementsInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineSessionMemoryRequirementsInfoARM.nsType(address(), value); return this; }

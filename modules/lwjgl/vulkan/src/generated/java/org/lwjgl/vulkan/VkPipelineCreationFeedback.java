@@ -34,7 +34,7 @@ public class VkPipelineCreationFeedback extends Struct<VkPipelineCreationFeedbac
         DURATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8)
         );
@@ -62,18 +62,17 @@ public class VkPipelineCreationFeedback extends Struct<VkPipelineCreationFeedbac
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineCreationFeedback(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCreationFeedbackFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCreationFeedbackFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code duration} field. */
-    @NativeType("uint64_t")
-    public long duration() { return nduration(address()); }
+    public @NativeType("uint64_t") long duration() { return nduration(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class VkPipelineCreationFeedback extends Struct<VkPipelineCreationFeedbac
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineCreationFeedback.FLAGS); }
-    /** Unsafe version of {@link #duration}. */
+    /** Unsafe version of {@link #duration() duration}. */
     public static long nduration(long struct) { return memGetLong(struct + VkPipelineCreationFeedback.DURATION); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class VkPipelineCreationFeedback extends Struct<VkPipelineCreationFeedbac
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCreationFeedbackFlags")
-        public int flags() { return VkPipelineCreationFeedback.nflags(address()); }
+        public @NativeType("VkPipelineCreationFeedbackFlags") int flags() { return VkPipelineCreationFeedback.nflags(address()); }
         /** @return the value of the {@code duration} field. */
-        @NativeType("uint64_t")
-        public long duration() { return VkPipelineCreationFeedback.nduration(address()); }
+        public @NativeType("uint64_t") long duration() { return VkPipelineCreationFeedback.nduration(address()); }
 
     }
 

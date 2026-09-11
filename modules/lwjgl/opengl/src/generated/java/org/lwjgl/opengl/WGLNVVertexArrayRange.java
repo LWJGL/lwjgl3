@@ -7,15 +7,25 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLNVVertexArrayRange {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMPointer long AllocateMemoryNV(MemorySegment __functionAddress, int size, float readfreq, float writefreq, float priority);
+        void FreeMemoryNV(MemorySegment __functionAddress, @FFMPointer long pointer);
+    }
 
     protected WGLNVVertexArrayRange() {
         throw new UnsupportedOperationException();
@@ -25,17 +35,13 @@ public class WGLNVVertexArrayRange {
 
     /** {@code void * wglAllocateMemoryNV(GLsizei size, GLfloat readfreq, GLfloat writefreq, GLfloat priority)} */
     public static long nwglAllocateMemoryNV(int size, float readfreq, float writefreq, float priority) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglAllocateMemoryNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(size, readfreq, writefreq, priority, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglAllocateMemoryNV;
+        return $.AllocateMemoryNV(__functionAddress, size, readfreq, writefreq, priority);
     }
 
     /** {@code void * wglAllocateMemoryNV(GLsizei size, GLfloat readfreq, GLfloat writefreq, GLfloat priority)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer wglAllocateMemoryNV(@NativeType("GLsizei") int size, @NativeType("GLfloat") float readfreq, @NativeType("GLfloat") float writefreq, @NativeType("GLfloat") float priority) {
-        long __result = nwglAllocateMemoryNV(size, readfreq, writefreq, priority);
+    public static @Nullable @NativeType("void *") ByteBuffer wglAllocateMemoryNV(@NativeType("GLsizei") int size, @NativeType("GLfloat") float readfreq, @NativeType("GLfloat") float writefreq, @NativeType("GLfloat") float priority) {
+        var __result = nwglAllocateMemoryNV(size, readfreq, writefreq, priority);
         return memByteBufferSafe(__result, size);
     }
 
@@ -43,11 +49,8 @@ public class WGLNVVertexArrayRange {
 
     /** {@code void wglFreeMemoryNV(void * pointer)} */
     public static void nwglFreeMemoryNV(long pointer) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglFreeMemoryNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(pointer, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglFreeMemoryNV;
+        $.FreeMemoryNV(__functionAddress, pointer);
     }
 
     /** {@code void wglFreeMemoryNV(void * pointer)} */

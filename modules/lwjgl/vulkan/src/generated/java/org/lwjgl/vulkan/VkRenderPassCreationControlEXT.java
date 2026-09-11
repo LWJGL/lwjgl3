@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkRenderPassCreationControlEXT extends Struct<VkRenderPassCreationC
         DISALLOWMERGING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkRenderPassCreationControlEXT extends Struct<VkRenderPassCreationC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassCreationControlEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code disallowMerging} field. */
-    @NativeType("VkBool32")
-    public boolean disallowMerging() { return ndisallowMerging(address()) != 0; }
+    public @NativeType("VkBool32") boolean disallowMerging() { return ndisallowMerging(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassCreationControlEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkRenderPassCreationControlEXT extends Struct<VkRenderPassCreationC
         sType(sType);
         pNext(pNext);
         disallowMerging(disallowMerging);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkRenderPassCreationControlEXT extends Struct<VkRenderPassCreationC
 
     /** Returns a new {@code VkRenderPassCreationControlEXT} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassCreationControlEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassCreationControlEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkRenderPassCreationControlEXT extends Struct<VkRenderPassCreationC
      * @param capacity the buffer capacity
      */
     public static VkRenderPassCreationControlEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkRenderPassCreationControlEXT extends Struct<VkRenderPassCreationC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassCreationControlEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassCreationControlEXT.PNEXT); }
-    /** Unsafe version of {@link #disallowMerging}. */
+    /** Unsafe version of {@link #disallowMerging() disallowMerging}. */
     public static int ndisallowMerging(long struct) { return memGetInt(struct + VkRenderPassCreationControlEXT.DISALLOWMERGING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkRenderPassCreationControlEXT extends Struct<VkRenderPassCreationC
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassCreationControlEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassCreationControlEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassCreationControlEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassCreationControlEXT.npNext(address()); }
         /** @return the value of the {@code disallowMerging} field. */
-        @NativeType("VkBool32")
-        public boolean disallowMerging() { return VkRenderPassCreationControlEXT.ndisallowMerging(address()) != 0; }
+        public @NativeType("VkBool32") boolean disallowMerging() { return VkRenderPassCreationControlEXT.ndisallowMerging(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassCreationControlEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassCreationControlEXT.nsType(address(), value); return this; }

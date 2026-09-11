@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVXProgressFence {
@@ -24,8 +23,7 @@ public class NVXProgressFence {
     // --- [ glCreateProgressFenceNVX ] ---
 
     /** {@code GLuint glCreateProgressFenceNVX(void)} */
-    @NativeType("GLuint")
-    public static native int glCreateProgressFenceNVX();
+    public static native @NativeType("GLuint") int glCreateProgressFenceNVX();
 
     // --- [ glSignalSemaphoreui64NVX ] ---
 
@@ -64,36 +62,6 @@ public class NVXProgressFence {
             check(fenceValueArray, semaphoreArray.remaining());
         }
         nglClientWaitSemaphoreui64NVX(semaphoreArray.remaining(), memAddress(semaphoreArray), memAddress(fenceValueArray));
-    }
-
-    /** {@code void glSignalSemaphoreui64NVX(GLuint signalGpu, GLsizei fenceObjectCount, GLuint const * semaphoreArray, GLuint64 const * fenceValueArray)} */
-    public static void glSignalSemaphoreui64NVX(@NativeType("GLuint") int signalGpu, @NativeType("GLuint const *") int[] semaphoreArray, @NativeType("GLuint64 const *") long[] fenceValueArray) {
-        long __functionAddress = GL.getICD().glSignalSemaphoreui64NVX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(fenceValueArray, semaphoreArray.length);
-        }
-        callPPV(signalGpu, semaphoreArray.length, semaphoreArray, fenceValueArray, __functionAddress);
-    }
-
-    /** {@code void glWaitSemaphoreui64NVX(GLuint waitGpu, GLsizei fenceObjectCount, GLuint const * semaphoreArray, GLuint64 const * fenceValueArray)} */
-    public static void glWaitSemaphoreui64NVX(@NativeType("GLuint") int waitGpu, @NativeType("GLuint const *") int[] semaphoreArray, @NativeType("GLuint64 const *") long[] fenceValueArray) {
-        long __functionAddress = GL.getICD().glWaitSemaphoreui64NVX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(fenceValueArray, semaphoreArray.length);
-        }
-        callPPV(waitGpu, semaphoreArray.length, semaphoreArray, fenceValueArray, __functionAddress);
-    }
-
-    /** {@code void glClientWaitSemaphoreui64NVX(GLsizei fenceObjectCount, GLuint const * semaphoreArray, GLuint64 const * fenceValueArray)} */
-    public static void glClientWaitSemaphoreui64NVX(@NativeType("GLuint const *") int[] semaphoreArray, @NativeType("GLuint64 const *") long[] fenceValueArray) {
-        long __functionAddress = GL.getICD().glClientWaitSemaphoreui64NVX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(fenceValueArray, semaphoreArray.length);
-        }
-        callPPV(semaphoreArray.length, semaphoreArray, fenceValueArray, __functionAddress);
     }
 
 }

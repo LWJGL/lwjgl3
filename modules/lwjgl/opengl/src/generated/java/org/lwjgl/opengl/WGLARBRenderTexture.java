@@ -7,15 +7,27 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLARBRenderTexture {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMBooleanInt boolean BindTexImageARB(MemorySegment __functionAddress, @FFMPointer long pbuffer, int buffer);
+        @FFMBooleanInt boolean ReleaseTexImageARB(MemorySegment __functionAddress, @FFMPointer long pbuffer, int buffer);
+        @FFMBooleanInt boolean SetPbufferAttribARB(MemorySegment __functionAddress, @FFMPointer long pbuffer, @FFMNullable @FFMPointer long attribList);
+    }
 
     public static final int
         WGL_BIND_TO_TEXTURE_RGB_ARB  = 0x2070,
@@ -71,60 +83,33 @@ public class WGLARBRenderTexture {
     // --- [ wglBindTexImageARB ] ---
 
     /** {@code BOOL wglBindTexImageARB(HPBUFFERARB pbuffer, int buffer)} */
-    @NativeType("BOOL")
-    public static boolean wglBindTexImageARB(@NativeType("HPBUFFERARB") long pbuffer, int buffer) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglBindTexImageARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-        }
-        return callPI(pbuffer, buffer, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglBindTexImageARB(@NativeType("HPBUFFERARB") long pbuffer, int buffer) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglBindTexImageARB;
+        return $.BindTexImageARB(__functionAddress, pbuffer, buffer);
     }
 
     // --- [ wglReleaseTexImageARB ] ---
 
     /** {@code BOOL wglReleaseTexImageARB(HPBUFFERARB pbuffer, int buffer)} */
-    @NativeType("BOOL")
-    public static boolean wglReleaseTexImageARB(@NativeType("HPBUFFERARB") long pbuffer, int buffer) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglReleaseTexImageARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-        }
-        return callPI(pbuffer, buffer, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglReleaseTexImageARB(@NativeType("HPBUFFERARB") long pbuffer, int buffer) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglReleaseTexImageARB;
+        return $.ReleaseTexImageARB(__functionAddress, pbuffer, buffer);
     }
 
     // --- [ wglSetPbufferAttribARB ] ---
 
     /** {@code BOOL wglSetPbufferAttribARB(HPBUFFERARB pbuffer, int const * attribList)} */
     public static int nwglSetPbufferAttribARB(long pbuffer, long attribList) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglSetPbufferAttribARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-        }
-        return callPPI(pbuffer, attribList, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglSetPbufferAttribARB;
+        return $.SetPbufferAttribARB(__functionAddress, pbuffer, attribList) ? 1 : 0;
     }
 
     /** {@code BOOL wglSetPbufferAttribARB(HPBUFFERARB pbuffer, int const * attribList)} */
-    @NativeType("BOOL")
-    public static boolean wglSetPbufferAttribARB(@NativeType("HPBUFFERARB") long pbuffer, @NativeType("int const *") @Nullable IntBuffer attribList) {
+    public static @NativeType("BOOL") boolean wglSetPbufferAttribARB(@NativeType("HPBUFFERARB") long pbuffer, @Nullable @NativeType("int const *") IntBuffer attribList) {
         if (CHECKS) {
             checkNTSafe(attribList);
         }
         return nwglSetPbufferAttribARB(pbuffer, memAddressSafe(attribList)) != 0;
-    }
-
-    /** {@code BOOL wglSetPbufferAttribARB(HPBUFFERARB pbuffer, int const * attribList)} */
-    @NativeType("BOOL")
-    public static boolean wglSetPbufferAttribARB(@NativeType("HPBUFFERARB") long pbuffer, @NativeType("int const *") int @Nullable [] attribList) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglSetPbufferAttribARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-            checkNTSafe(attribList);
-        }
-        return callPPI(pbuffer, attribList, __functionAddress) != 0;
     }
 
 }

@@ -7,15 +7,46 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRDeviceAddressCommands {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBindIndexBuffer3KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdBindVertexBuffers3KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstBinding, @FFMUnsigned int bindingCount, @FFMPointer long pBindingInfos);
+        void CmdDrawIndirect2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdDrawIndexedIndirect2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdDispatchIndirect2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdCopyMemoryKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pCopyMemoryInfo);
+        void CmdCopyMemoryToImageKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pCopyMemoryInfo);
+        void CmdCopyImageToMemoryKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pCopyMemoryInfo);
+        void CmdUpdateMemoryKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDstRange, @FFMUnsigned int dstFlags, long dataSize, @FFMPointer long pData);
+        void CmdFillMemoryKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDstRange, @FFMUnsigned int dstFlags, @FFMUnsigned int data);
+        void CmdCopyQueryPoolResultsToMemoryKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long queryPool, @FFMUnsigned int firstQuery, @FFMUnsigned int queryCount, @FFMPointer long pDstRange, @FFMUnsigned int dstFlags, @FFMUnsigned int queryResultFlags);
+        void CmdDrawIndirectCount2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdDrawIndexedIndirectCount2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdBeginConditionalRendering2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pConditionalRenderingBegin);
+        void CmdBindTransformFeedbackBuffers2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstBinding, @FFMUnsigned int bindingCount, @FFMNullable @FFMPointer long pBindingInfos);
+        void CmdBeginTransformFeedback2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstCounterRange, @FFMUnsigned int counterRangeCount, @FFMNullable @FFMPointer long pCounterInfos);
+        void CmdEndTransformFeedback2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstCounterRange, @FFMUnsigned int counterRangeCount, @FFMNullable @FFMPointer long pCounterInfos);
+        void CmdDrawIndirectByteCount2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int instanceCount, @FFMUnsigned int firstInstance, @FFMPointer long pCounterInfo, @FFMUnsigned int counterOffset, @FFMUnsigned int vertexStride);
+        void CmdDrawMeshTasksIndirect2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdDrawMeshTasksIndirectCount2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdWriteMarkerToMemoryAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        int CreateAccelerationStructure2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pAccelerationStructure);
+    }
 
     public static final int VK_KHR_DEVICE_ADDRESS_COMMANDS_SPEC_VERSION = 1;
 
@@ -55,11 +86,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdBindIndexBuffer3KHR(VkCommandBuffer commandBuffer, VkBindIndexBuffer3InfoKHR const * pInfo)} */
     public static void nvkCmdBindIndexBuffer3KHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindIndexBuffer3KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindIndexBuffer3KHR;
+        $.CmdBindIndexBuffer3KHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdBindIndexBuffer3KHR(VkCommandBuffer commandBuffer, VkBindIndexBuffer3InfoKHR const * pInfo)} */
@@ -71,11 +99,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdBindVertexBuffers3KHR(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBindVertexBuffer3InfoKHR const * pBindingInfos)} */
     public static void nvkCmdBindVertexBuffers3KHR(VkCommandBuffer commandBuffer, int firstBinding, int bindingCount, long pBindingInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindVertexBuffers3KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstBinding, bindingCount, pBindingInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindVertexBuffers3KHR;
+        $.CmdBindVertexBuffers3KHR(__functionAddress, commandBuffer.address(), firstBinding, bindingCount, pBindingInfos);
     }
 
     /** {@code void vkCmdBindVertexBuffers3KHR(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBindVertexBuffer3InfoKHR const * pBindingInfos)} */
@@ -87,11 +112,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDrawIndirect2KHR(VkCommandBuffer commandBuffer, VkDrawIndirect2InfoKHR const * pInfo)} */
     public static void nvkCmdDrawIndirect2KHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndirect2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndirect2KHR;
+        $.CmdDrawIndirect2KHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdDrawIndirect2KHR(VkCommandBuffer commandBuffer, VkDrawIndirect2InfoKHR const * pInfo)} */
@@ -103,11 +125,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDrawIndexedIndirect2KHR(VkCommandBuffer commandBuffer, VkDrawIndirect2InfoKHR const * pInfo)} */
     public static void nvkCmdDrawIndexedIndirect2KHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndexedIndirect2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndexedIndirect2KHR;
+        $.CmdDrawIndexedIndirect2KHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdDrawIndexedIndirect2KHR(VkCommandBuffer commandBuffer, VkDrawIndirect2InfoKHR const * pInfo)} */
@@ -119,11 +138,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDispatchIndirect2KHR(VkCommandBuffer commandBuffer, VkDispatchIndirect2InfoKHR const * pInfo)} */
     public static void nvkCmdDispatchIndirect2KHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDispatchIndirect2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDispatchIndirect2KHR;
+        $.CmdDispatchIndirect2KHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdDispatchIndirect2KHR(VkCommandBuffer commandBuffer, VkDispatchIndirect2InfoKHR const * pInfo)} */
@@ -135,16 +151,17 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdCopyMemoryKHR(VkCommandBuffer commandBuffer, VkCopyDeviceMemoryInfoKHR const * pCopyMemoryInfo)} */
     public static void nvkCmdCopyMemoryKHR(VkCommandBuffer commandBuffer, long pCopyMemoryInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryKHR;
         if (CHECKS) {
-            check(__functionAddress);
-            if (pCopyMemoryInfo != NULL) { VkCopyDeviceMemoryInfoKHR.validate(pCopyMemoryInfo); }
+            if (pCopyMemoryInfo != NULL) {
+                VkCopyDeviceMemoryInfoKHR.validate(pCopyMemoryInfo);
+            }
         }
-        callPPV(commandBuffer.address(), pCopyMemoryInfo, __functionAddress);
+        $.CmdCopyMemoryKHR(__functionAddress, commandBuffer.address(), pCopyMemoryInfo);
     }
 
     /** {@code void vkCmdCopyMemoryKHR(VkCommandBuffer commandBuffer, VkCopyDeviceMemoryInfoKHR const * pCopyMemoryInfo)} */
-    public static void vkCmdCopyMemoryKHR(VkCommandBuffer commandBuffer, @NativeType("VkCopyDeviceMemoryInfoKHR const *") @Nullable VkCopyDeviceMemoryInfoKHR pCopyMemoryInfo) {
+    public static void vkCmdCopyMemoryKHR(VkCommandBuffer commandBuffer, @Nullable @NativeType("VkCopyDeviceMemoryInfoKHR const *") VkCopyDeviceMemoryInfoKHR pCopyMemoryInfo) {
         nvkCmdCopyMemoryKHR(commandBuffer, memAddressSafe(pCopyMemoryInfo));
     }
 
@@ -152,16 +169,17 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdCopyMemoryToImageKHR(VkCommandBuffer commandBuffer, VkCopyDeviceMemoryImageInfoKHR const * pCopyMemoryInfo)} */
     public static void nvkCmdCopyMemoryToImageKHR(VkCommandBuffer commandBuffer, long pCopyMemoryInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryToImageKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryToImageKHR;
         if (CHECKS) {
-            check(__functionAddress);
-            if (pCopyMemoryInfo != NULL) { VkCopyDeviceMemoryImageInfoKHR.validate(pCopyMemoryInfo); }
+            if (pCopyMemoryInfo != NULL) {
+                VkCopyDeviceMemoryImageInfoKHR.validate(pCopyMemoryInfo);
+            }
         }
-        callPPV(commandBuffer.address(), pCopyMemoryInfo, __functionAddress);
+        $.CmdCopyMemoryToImageKHR(__functionAddress, commandBuffer.address(), pCopyMemoryInfo);
     }
 
     /** {@code void vkCmdCopyMemoryToImageKHR(VkCommandBuffer commandBuffer, VkCopyDeviceMemoryImageInfoKHR const * pCopyMemoryInfo)} */
-    public static void vkCmdCopyMemoryToImageKHR(VkCommandBuffer commandBuffer, @NativeType("VkCopyDeviceMemoryImageInfoKHR const *") @Nullable VkCopyDeviceMemoryImageInfoKHR pCopyMemoryInfo) {
+    public static void vkCmdCopyMemoryToImageKHR(VkCommandBuffer commandBuffer, @Nullable @NativeType("VkCopyDeviceMemoryImageInfoKHR const *") VkCopyDeviceMemoryImageInfoKHR pCopyMemoryInfo) {
         nvkCmdCopyMemoryToImageKHR(commandBuffer, memAddressSafe(pCopyMemoryInfo));
     }
 
@@ -169,16 +187,17 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdCopyImageToMemoryKHR(VkCommandBuffer commandBuffer, VkCopyDeviceMemoryImageInfoKHR const * pCopyMemoryInfo)} */
     public static void nvkCmdCopyImageToMemoryKHR(VkCommandBuffer commandBuffer, long pCopyMemoryInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyImageToMemoryKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyImageToMemoryKHR;
         if (CHECKS) {
-            check(__functionAddress);
-            if (pCopyMemoryInfo != NULL) { VkCopyDeviceMemoryImageInfoKHR.validate(pCopyMemoryInfo); }
+            if (pCopyMemoryInfo != NULL) {
+                VkCopyDeviceMemoryImageInfoKHR.validate(pCopyMemoryInfo);
+            }
         }
-        callPPV(commandBuffer.address(), pCopyMemoryInfo, __functionAddress);
+        $.CmdCopyImageToMemoryKHR(__functionAddress, commandBuffer.address(), pCopyMemoryInfo);
     }
 
     /** {@code void vkCmdCopyImageToMemoryKHR(VkCommandBuffer commandBuffer, VkCopyDeviceMemoryImageInfoKHR const * pCopyMemoryInfo)} */
-    public static void vkCmdCopyImageToMemoryKHR(VkCommandBuffer commandBuffer, @NativeType("VkCopyDeviceMemoryImageInfoKHR const *") @Nullable VkCopyDeviceMemoryImageInfoKHR pCopyMemoryInfo) {
+    public static void vkCmdCopyImageToMemoryKHR(VkCommandBuffer commandBuffer, @Nullable @NativeType("VkCopyDeviceMemoryImageInfoKHR const *") VkCopyDeviceMemoryImageInfoKHR pCopyMemoryInfo) {
         nvkCmdCopyImageToMemoryKHR(commandBuffer, memAddressSafe(pCopyMemoryInfo));
     }
 
@@ -186,11 +205,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdUpdateMemoryKHR(VkCommandBuffer commandBuffer, VkDeviceAddressRangeKHR const * pDstRange, VkAddressCommandFlagsKHR dstFlags, VkDeviceSize dataSize, void const * pData)} */
     public static void nvkCmdUpdateMemoryKHR(VkCommandBuffer commandBuffer, long pDstRange, int dstFlags, long dataSize, long pData) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdUpdateMemoryKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPJPV(commandBuffer.address(), pDstRange, dstFlags, dataSize, pData, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdUpdateMemoryKHR;
+        $.CmdUpdateMemoryKHR(__functionAddress, commandBuffer.address(), pDstRange, dstFlags, dataSize, pData);
     }
 
     /** {@code void vkCmdUpdateMemoryKHR(VkCommandBuffer commandBuffer, VkDeviceAddressRangeKHR const * pDstRange, VkAddressCommandFlagsKHR dstFlags, VkDeviceSize dataSize, void const * pData)} */
@@ -202,11 +218,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdFillMemoryKHR(VkCommandBuffer commandBuffer, VkDeviceAddressRangeKHR const * pDstRange, VkAddressCommandFlagsKHR dstFlags, uint32_t data)} */
     public static void nvkCmdFillMemoryKHR(VkCommandBuffer commandBuffer, long pDstRange, int dstFlags, int data) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdFillMemoryKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pDstRange, dstFlags, data, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdFillMemoryKHR;
+        $.CmdFillMemoryKHR(__functionAddress, commandBuffer.address(), pDstRange, dstFlags, data);
     }
 
     /** {@code void vkCmdFillMemoryKHR(VkCommandBuffer commandBuffer, VkDeviceAddressRangeKHR const * pDstRange, VkAddressCommandFlagsKHR dstFlags, uint32_t data)} */
@@ -218,11 +231,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdCopyQueryPoolResultsToMemoryKHR(VkCommandBuffer commandBuffer, VkQueryPool queryPool, uint32_t firstQuery, uint32_t queryCount, VkStridedDeviceAddressRangeKHR const * pDstRange, VkAddressCommandFlagsKHR dstFlags, VkQueryResultFlags queryResultFlags)} */
     public static void nvkCmdCopyQueryPoolResultsToMemoryKHR(VkCommandBuffer commandBuffer, long queryPool, int firstQuery, int queryCount, long pDstRange, int dstFlags, int queryResultFlags) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyQueryPoolResultsToMemoryKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(commandBuffer.address(), queryPool, firstQuery, queryCount, pDstRange, dstFlags, queryResultFlags, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyQueryPoolResultsToMemoryKHR;
+        $.CmdCopyQueryPoolResultsToMemoryKHR(__functionAddress, commandBuffer.address(), queryPool, firstQuery, queryCount, pDstRange, dstFlags, queryResultFlags);
     }
 
     /** {@code void vkCmdCopyQueryPoolResultsToMemoryKHR(VkCommandBuffer commandBuffer, VkQueryPool queryPool, uint32_t firstQuery, uint32_t queryCount, VkStridedDeviceAddressRangeKHR const * pDstRange, VkAddressCommandFlagsKHR dstFlags, VkQueryResultFlags queryResultFlags)} */
@@ -234,11 +244,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDrawIndirectCount2KHR(VkCommandBuffer commandBuffer, VkDrawIndirectCount2InfoKHR const * pInfo)} */
     public static void nvkCmdDrawIndirectCount2KHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndirectCount2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndirectCount2KHR;
+        $.CmdDrawIndirectCount2KHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdDrawIndirectCount2KHR(VkCommandBuffer commandBuffer, VkDrawIndirectCount2InfoKHR const * pInfo)} */
@@ -250,11 +257,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDrawIndexedIndirectCount2KHR(VkCommandBuffer commandBuffer, VkDrawIndirectCount2InfoKHR const * pInfo)} */
     public static void nvkCmdDrawIndexedIndirectCount2KHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndexedIndirectCount2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndexedIndirectCount2KHR;
+        $.CmdDrawIndexedIndirectCount2KHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdDrawIndexedIndirectCount2KHR(VkCommandBuffer commandBuffer, VkDrawIndirectCount2InfoKHR const * pInfo)} */
@@ -266,11 +270,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdBeginConditionalRendering2EXT(VkCommandBuffer commandBuffer, VkConditionalRenderingBeginInfo2EXT const * pConditionalRenderingBegin)} */
     public static void nvkCmdBeginConditionalRendering2EXT(VkCommandBuffer commandBuffer, long pConditionalRenderingBegin) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginConditionalRendering2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pConditionalRenderingBegin, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginConditionalRendering2EXT;
+        $.CmdBeginConditionalRendering2EXT(__functionAddress, commandBuffer.address(), pConditionalRenderingBegin);
     }
 
     /** {@code void vkCmdBeginConditionalRendering2EXT(VkCommandBuffer commandBuffer, VkConditionalRenderingBeginInfo2EXT const * pConditionalRenderingBegin)} */
@@ -282,11 +283,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdBindTransformFeedbackBuffers2EXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBindTransformFeedbackBuffer2InfoEXT const * pBindingInfos)} */
     public static void nvkCmdBindTransformFeedbackBuffers2EXT(VkCommandBuffer commandBuffer, int firstBinding, int bindingCount, long pBindingInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindTransformFeedbackBuffers2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstBinding, bindingCount, pBindingInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindTransformFeedbackBuffers2EXT;
+        $.CmdBindTransformFeedbackBuffers2EXT(__functionAddress, commandBuffer.address(), firstBinding, bindingCount, pBindingInfos);
     }
 
     /** {@code void vkCmdBindTransformFeedbackBuffers2EXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBindTransformFeedbackBuffer2InfoEXT const * pBindingInfos)} */
@@ -298,11 +296,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdBeginTransformFeedback2EXT(VkCommandBuffer commandBuffer, uint32_t firstCounterRange, uint32_t counterRangeCount, VkBindTransformFeedbackBuffer2InfoEXT const * pCounterInfos)} */
     public static void nvkCmdBeginTransformFeedback2EXT(VkCommandBuffer commandBuffer, int firstCounterRange, int counterRangeCount, long pCounterInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginTransformFeedback2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstCounterRange, counterRangeCount, pCounterInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginTransformFeedback2EXT;
+        $.CmdBeginTransformFeedback2EXT(__functionAddress, commandBuffer.address(), firstCounterRange, counterRangeCount, pCounterInfos);
     }
 
     /** {@code void vkCmdBeginTransformFeedback2EXT(VkCommandBuffer commandBuffer, uint32_t firstCounterRange, uint32_t counterRangeCount, VkBindTransformFeedbackBuffer2InfoEXT const * pCounterInfos)} */
@@ -314,11 +309,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdEndTransformFeedback2EXT(VkCommandBuffer commandBuffer, uint32_t firstCounterRange, uint32_t counterRangeCount, VkBindTransformFeedbackBuffer2InfoEXT const * pCounterInfos)} */
     public static void nvkCmdEndTransformFeedback2EXT(VkCommandBuffer commandBuffer, int firstCounterRange, int counterRangeCount, long pCounterInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndTransformFeedback2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstCounterRange, counterRangeCount, pCounterInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndTransformFeedback2EXT;
+        $.CmdEndTransformFeedback2EXT(__functionAddress, commandBuffer.address(), firstCounterRange, counterRangeCount, pCounterInfos);
     }
 
     /** {@code void vkCmdEndTransformFeedback2EXT(VkCommandBuffer commandBuffer, uint32_t firstCounterRange, uint32_t counterRangeCount, VkBindTransformFeedbackBuffer2InfoEXT const * pCounterInfos)} */
@@ -330,11 +322,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDrawIndirectByteCount2EXT(VkCommandBuffer commandBuffer, uint32_t instanceCount, uint32_t firstInstance, VkBindTransformFeedbackBuffer2InfoEXT const * pCounterInfo, uint32_t counterOffset, uint32_t vertexStride)} */
     public static void nvkCmdDrawIndirectByteCount2EXT(VkCommandBuffer commandBuffer, int instanceCount, int firstInstance, long pCounterInfo, int counterOffset, int vertexStride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndirectByteCount2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), instanceCount, firstInstance, pCounterInfo, counterOffset, vertexStride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndirectByteCount2EXT;
+        $.CmdDrawIndirectByteCount2EXT(__functionAddress, commandBuffer.address(), instanceCount, firstInstance, pCounterInfo, counterOffset, vertexStride);
     }
 
     /** {@code void vkCmdDrawIndirectByteCount2EXT(VkCommandBuffer commandBuffer, uint32_t instanceCount, uint32_t firstInstance, VkBindTransformFeedbackBuffer2InfoEXT const * pCounterInfo, uint32_t counterOffset, uint32_t vertexStride)} */
@@ -346,11 +335,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDrawMeshTasksIndirect2EXT(VkCommandBuffer commandBuffer, VkDrawIndirect2InfoKHR const * pInfo)} */
     public static void nvkCmdDrawMeshTasksIndirect2EXT(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksIndirect2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksIndirect2EXT;
+        $.CmdDrawMeshTasksIndirect2EXT(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdDrawMeshTasksIndirect2EXT(VkCommandBuffer commandBuffer, VkDrawIndirect2InfoKHR const * pInfo)} */
@@ -362,11 +348,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdDrawMeshTasksIndirectCount2EXT(VkCommandBuffer commandBuffer, VkDrawIndirectCount2InfoKHR const * pInfo)} */
     public static void nvkCmdDrawMeshTasksIndirectCount2EXT(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksIndirectCount2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksIndirectCount2EXT;
+        $.CmdDrawMeshTasksIndirectCount2EXT(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdDrawMeshTasksIndirectCount2EXT(VkCommandBuffer commandBuffer, VkDrawIndirectCount2InfoKHR const * pInfo)} */
@@ -378,11 +361,8 @@ public class KHRDeviceAddressCommands {
 
     /** {@code void vkCmdWriteMarkerToMemoryAMD(VkCommandBuffer commandBuffer, VkMemoryMarkerInfoAMD const * pInfo)} */
     public static void nvkCmdWriteMarkerToMemoryAMD(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteMarkerToMemoryAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdWriteMarkerToMemoryAMD;
+        $.CmdWriteMarkerToMemoryAMD(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdWriteMarkerToMemoryAMD(VkCommandBuffer commandBuffer, VkMemoryMarkerInfoAMD const * pInfo)} */
@@ -394,31 +374,16 @@ public class KHRDeviceAddressCommands {
 
     /** {@code VkResult vkCreateAccelerationStructure2KHR(VkDevice device, VkAccelerationStructureCreateInfo2KHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureKHR * pAccelerationStructure)} */
     public static int nvkCreateAccelerationStructure2KHR(VkDevice device, long pCreateInfo, long pAllocator, long pAccelerationStructure) {
-        long __functionAddress = device.getCapabilities().vkCreateAccelerationStructure2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pAccelerationStructure, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateAccelerationStructure2KHR;
+        return $.CreateAccelerationStructure2KHR(__functionAddress, device.address(), pCreateInfo, pAllocator, pAccelerationStructure);
     }
 
     /** {@code VkResult vkCreateAccelerationStructure2KHR(VkDevice device, VkAccelerationStructureCreateInfo2KHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureKHR * pAccelerationStructure)} */
-    @NativeType("VkResult")
-    public static int vkCreateAccelerationStructure2KHR(VkDevice device, @NativeType("VkAccelerationStructureCreateInfo2KHR const *") VkAccelerationStructureCreateInfo2KHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureKHR *") LongBuffer pAccelerationStructure) {
+    public static @NativeType("VkResult") int vkCreateAccelerationStructure2KHR(VkDevice device, @NativeType("VkAccelerationStructureCreateInfo2KHR const *") VkAccelerationStructureCreateInfo2KHR pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureKHR *") LongBuffer pAccelerationStructure) {
         if (CHECKS) {
             check(pAccelerationStructure, 1);
         }
         return nvkCreateAccelerationStructure2KHR(device, pCreateInfo.address(), memAddressSafe(pAllocator), memAddress(pAccelerationStructure));
-    }
-
-    /** {@code VkResult vkCreateAccelerationStructure2KHR(VkDevice device, VkAccelerationStructureCreateInfo2KHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureKHR * pAccelerationStructure)} */
-    @NativeType("VkResult")
-    public static int vkCreateAccelerationStructure2KHR(VkDevice device, @NativeType("VkAccelerationStructureCreateInfo2KHR const *") VkAccelerationStructureCreateInfo2KHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureKHR *") long[] pAccelerationStructure) {
-        long __functionAddress = device.getCapabilities().vkCreateAccelerationStructure2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pAccelerationStructure, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pAccelerationStructure, __functionAddress);
     }
 
 }

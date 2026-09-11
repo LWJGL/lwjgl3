@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDepthBiasControl {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetDepthBias2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDepthBiasInfo);
+    }
 
     public static final int VK_EXT_DEPTH_BIAS_CONTROL_SPEC_VERSION = 1;
 
@@ -34,11 +44,8 @@ public class EXTDepthBiasControl {
 
     /** {@code void vkCmdSetDepthBias2EXT(VkCommandBuffer commandBuffer, VkDepthBiasInfoEXT const * pDepthBiasInfo)} */
     public static void nvkCmdSetDepthBias2EXT(VkCommandBuffer commandBuffer, long pDepthBiasInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthBias2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pDepthBiasInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthBias2EXT;
+        $.CmdSetDepthBias2EXT(__functionAddress, commandBuffer.address(), pDepthBiasInfo);
     }
 
     /** {@code void vkCmdSetDepthBias2EXT(VkCommandBuffer commandBuffer, VkDepthBiasInfoEXT const * pDepthBiasInfo)} */

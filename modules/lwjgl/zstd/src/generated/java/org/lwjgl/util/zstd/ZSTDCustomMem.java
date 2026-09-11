@@ -11,16 +11,18 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
  * struct ZSTD_customMem {
- *     {@link ZSTDAllocFunctionI ZSTD_allocFunction} customAlloc;
- *     {@link ZSTDFreeFunctionI ZSTD_freeFunction} customFree;
+ *     {@link ZSTDAllocFunction ZSTD_allocFunction} customAlloc;
+ *     {@link ZSTDFreeFunction ZSTD_freeFunction} customFree;
  *     void * opaque;
  * }</code></pre>
  */
@@ -40,10 +42,10 @@ public class ZSTDCustomMem extends Struct<ZSTDCustomMem> implements NativeResour
         OPAQUE;
 
     static {
-        java.util.Objects.requireNonNull(ZSTDAllocFunctionI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ZSTDFreeFunctionI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(ZSTDAllocFunction.$);
+        java.util.Objects.requireNonNull(ZSTDFreeFunction.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -56,6 +58,16 @@ public class ZSTDCustomMem extends Struct<ZSTDCustomMem> implements NativeResour
         CUSTOMFREE = layout.offsetof(1);
         OPAQUE = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("customAlloc", opaque.p())
+        .m("customFree", opaque.p())
+        .m("opaque", opaque.p())
+        .build();
 
     protected ZSTDCustomMem(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -73,39 +85,36 @@ public class ZSTDCustomMem extends Struct<ZSTDCustomMem> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDCustomMem(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code customAlloc} field. */
-    @NativeType("ZSTD_allocFunction")
-    public ZSTDAllocFunction customAlloc() { return ncustomAlloc(address()); }
+    public @NativeType("ZSTD_allocFunction") ZSTDAllocFunction customAlloc() { return ncustomAlloc(address()); }
     /** @return the value of the {@code customFree} field. */
-    @NativeType("ZSTD_freeFunction")
-    public ZSTDFreeFunction customFree() { return ncustomFree(address()); }
+    public @NativeType("ZSTD_freeFunction") ZSTDFreeFunction customFree() { return ncustomFree(address()); }
     /** @return the value of the {@code opaque} field. */
-    @NativeType("void *")
-    public long opaque() { return nopaque(address()); }
+    public @NativeType("void *") long opaque() { return nopaque(address()); }
 
     /** Sets the specified value to the {@code customAlloc} field. */
-    public ZSTDCustomMem customAlloc(@NativeType("ZSTD_allocFunction") ZSTDAllocFunctionI value) { ncustomAlloc(address(), value); return this; }
+    public ZSTDCustomMem customAlloc(@NativeType("ZSTD_allocFunction") ZSTDAllocFunction value) { ncustomAlloc(address(), value); return this; }
     /** Sets the specified value to the {@code customFree} field. */
-    public ZSTDCustomMem customFree(@NativeType("ZSTD_freeFunction") ZSTDFreeFunctionI value) { ncustomFree(address(), value); return this; }
+    public ZSTDCustomMem customFree(@NativeType("ZSTD_freeFunction") ZSTDFreeFunction value) { ncustomFree(address(), value); return this; }
     /** Sets the specified value to the {@code opaque} field. */
     public ZSTDCustomMem opaque(@NativeType("void *") long value) { nopaque(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public ZSTDCustomMem set(
-        ZSTDAllocFunctionI customAlloc,
-        ZSTDFreeFunctionI customFree,
+        ZSTDAllocFunction customAlloc,
+        ZSTDFreeFunction customFree,
         long opaque
     ) {
         customAlloc(customAlloc);
         customFree(customFree);
         opaque(opaque);
-
         return this;
     }
 
@@ -135,7 +144,7 @@ public class ZSTDCustomMem extends Struct<ZSTDCustomMem> implements NativeResour
 
     /** Returns a new {@code ZSTDCustomMem} instance allocated with {@link BufferUtils}. */
     public static ZSTDCustomMem create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDCustomMem(memAddress(container), container);
     }
 
@@ -173,7 +182,7 @@ public class ZSTDCustomMem extends Struct<ZSTDCustomMem> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static ZSTDCustomMem.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,17 +241,17 @@ public class ZSTDCustomMem extends Struct<ZSTDCustomMem> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #customAlloc}. */
+    /** Unsafe version of {@link #customAlloc() customAlloc}. */
     public static ZSTDAllocFunction ncustomAlloc(long struct) { return ZSTDAllocFunction.create(memGetAddress(struct + ZSTDCustomMem.CUSTOMALLOC)); }
-    /** Unsafe version of {@link #customFree}. */
+    /** Unsafe version of {@link #customFree() customFree}. */
     public static ZSTDFreeFunction ncustomFree(long struct) { return ZSTDFreeFunction.create(memGetAddress(struct + ZSTDCustomMem.CUSTOMFREE)); }
-    /** Unsafe version of {@link #opaque}. */
+    /** Unsafe version of {@link #opaque() opaque}. */
     public static long nopaque(long struct) { return memGetAddress(struct + ZSTDCustomMem.OPAQUE); }
 
-    /** Unsafe version of {@link #customAlloc(ZSTDAllocFunctionI) customAlloc}. */
-    public static void ncustomAlloc(long struct, ZSTDAllocFunctionI value) { memPutAddress(struct + ZSTDCustomMem.CUSTOMALLOC, value.address()); }
-    /** Unsafe version of {@link #customFree(ZSTDFreeFunctionI) customFree}. */
-    public static void ncustomFree(long struct, ZSTDFreeFunctionI value) { memPutAddress(struct + ZSTDCustomMem.CUSTOMFREE, value.address()); }
+    /** Unsafe version of {@link #customAlloc(ZSTDAllocFunction) customAlloc}. */
+    public static void ncustomAlloc(long struct, ZSTDAllocFunction value) { memPutAddress(struct + ZSTDCustomMem.CUSTOMALLOC, value.address()); }
+    /** Unsafe version of {@link #customFree(ZSTDFreeFunction) customFree}. */
+    public static void ncustomFree(long struct, ZSTDFreeFunction value) { memPutAddress(struct + ZSTDCustomMem.CUSTOMFREE, value.address()); }
     /** Unsafe version of {@link #opaque(long) opaque}. */
     public static void nopaque(long struct, long value) { memPutAddress(struct + ZSTDCustomMem.OPAQUE, check(value)); }
 
@@ -301,19 +310,16 @@ public class ZSTDCustomMem extends Struct<ZSTDCustomMem> implements NativeResour
         }
 
         /** @return the value of the {@code customAlloc} field. */
-        @NativeType("ZSTD_allocFunction")
-        public ZSTDAllocFunction customAlloc() { return ZSTDCustomMem.ncustomAlloc(address()); }
+        public @NativeType("ZSTD_allocFunction") ZSTDAllocFunction customAlloc() { return ZSTDCustomMem.ncustomAlloc(address()); }
         /** @return the value of the {@code customFree} field. */
-        @NativeType("ZSTD_freeFunction")
-        public ZSTDFreeFunction customFree() { return ZSTDCustomMem.ncustomFree(address()); }
+        public @NativeType("ZSTD_freeFunction") ZSTDFreeFunction customFree() { return ZSTDCustomMem.ncustomFree(address()); }
         /** @return the value of the {@code opaque} field. */
-        @NativeType("void *")
-        public long opaque() { return ZSTDCustomMem.nopaque(address()); }
+        public @NativeType("void *") long opaque() { return ZSTDCustomMem.nopaque(address()); }
 
         /** Sets the specified value to the {@code customAlloc} field. */
-        public ZSTDCustomMem.Buffer customAlloc(@NativeType("ZSTD_allocFunction") ZSTDAllocFunctionI value) { ZSTDCustomMem.ncustomAlloc(address(), value); return this; }
+        public ZSTDCustomMem.Buffer customAlloc(@NativeType("ZSTD_allocFunction") ZSTDAllocFunction value) { ZSTDCustomMem.ncustomAlloc(address(), value); return this; }
         /** Sets the specified value to the {@code customFree} field. */
-        public ZSTDCustomMem.Buffer customFree(@NativeType("ZSTD_freeFunction") ZSTDFreeFunctionI value) { ZSTDCustomMem.ncustomFree(address(), value); return this; }
+        public ZSTDCustomMem.Buffer customFree(@NativeType("ZSTD_freeFunction") ZSTDFreeFunction value) { ZSTDCustomMem.ncustomFree(address(), value); return this; }
         /** Sets the specified value to the {@code opaque} field. */
         public ZSTDCustomMem.Buffer opaque(@NativeType("void *") long value) { ZSTDCustomMem.nopaque(address(), value); return this; }
 

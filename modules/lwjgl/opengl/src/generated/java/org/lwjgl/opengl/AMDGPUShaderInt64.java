@@ -212,8 +212,7 @@ public class AMDGPUShaderInt64 {
     }
 
     /** {@code void glGetUniformi64vNV(GLuint program, GLint location, GLint64EXT * params)} */
-    @NativeType("void")
-    public static long glGetUniformi64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") long glGetUniformi64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return NVGPUShader5.glGetUniformi64NV(program, location);
     }
 
@@ -230,8 +229,7 @@ public class AMDGPUShaderInt64 {
     }
 
     /** {@code void glGetUniformui64vNV(GLuint program, GLint location, GLuint64EXT * params)} */
-    @NativeType("void")
-    public static long glGetUniformui64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") long glGetUniformui64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return NVShaderBufferLoad.glGetUniformui64NV(program, location);
     }
 
@@ -384,96 +382,6 @@ public class AMDGPUShaderInt64 {
 
     /** {@code void glProgramUniform4ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64EXT const * value)} */
     public static void glProgramUniform4ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT const *") LongBuffer value) {
-        NVGPUShader5.glProgramUniform4ui64vNV(program, location, value);
-    }
-
-    /** {@code void glUniform1i64vNV(GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glUniform1i64vNV(@NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glUniform1i64vNV(location, value);
-    }
-
-    /** {@code void glUniform2i64vNV(GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glUniform2i64vNV(@NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glUniform2i64vNV(location, value);
-    }
-
-    /** {@code void glUniform3i64vNV(GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glUniform3i64vNV(@NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glUniform3i64vNV(location, value);
-    }
-
-    /** {@code void glUniform4i64vNV(GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glUniform4i64vNV(@NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glUniform4i64vNV(location, value);
-    }
-
-    /** {@code void glUniform1ui64vNV(GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glUniform1ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        NVGPUShader5.glUniform1ui64vNV(location, value);
-    }
-
-    /** {@code void glUniform2ui64vNV(GLint location, GLsizei count, GLuint64EXT * value)} */
-    public static void glUniform2ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64EXT *") long[] value) {
-        NVGPUShader5.glUniform2ui64vNV(location, value);
-    }
-
-    /** {@code void glUniform3ui64vNV(GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glUniform3ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        NVGPUShader5.glUniform3ui64vNV(location, value);
-    }
-
-    /** {@code void glUniform4ui64vNV(GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glUniform4ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        NVGPUShader5.glUniform4ui64vNV(location, value);
-    }
-
-    /** {@code void glGetUniformi64vNV(GLuint program, GLint location, GLint64EXT * params)} */
-    public static void glGetUniformi64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64EXT *") long[] params) {
-        NVGPUShader5.glGetUniformi64vNV(program, location, params);
-    }
-
-    /** {@code void glGetUniformui64vNV(GLuint program, GLint location, GLuint64EXT * params)} */
-    public static void glGetUniformui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT *") long[] params) {
-        NVShaderBufferLoad.glGetUniformui64vNV(program, location, params);
-    }
-
-    /** {@code void glProgramUniform1i64vNV(GLuint program, GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glProgramUniform1i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glProgramUniform1i64vNV(program, location, value);
-    }
-
-    /** {@code void glProgramUniform2i64vNV(GLuint program, GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glProgramUniform2i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glProgramUniform2i64vNV(program, location, value);
-    }
-
-    /** {@code void glProgramUniform3i64vNV(GLuint program, GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glProgramUniform3i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glProgramUniform3i64vNV(program, location, value);
-    }
-
-    /** {@code void glProgramUniform4i64vNV(GLuint program, GLint location, GLsizei count, GLint64EXT const * value)} */
-    public static void glProgramUniform4i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64EXT const *") long[] value) {
-        NVGPUShader5.glProgramUniform4i64vNV(program, location, value);
-    }
-
-    /** {@code void glProgramUniform1ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glProgramUniform1ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        NVGPUShader5.glProgramUniform1ui64vNV(program, location, value);
-    }
-
-    /** {@code void glProgramUniform2ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glProgramUniform2ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        NVGPUShader5.glProgramUniform2ui64vNV(program, location, value);
-    }
-
-    /** {@code void glProgramUniform3ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glProgramUniform3ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        NVGPUShader5.glProgramUniform3ui64vNV(program, location, value);
-    }
-
-    /** {@code void glProgramUniform4ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glProgramUniform4ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
         NVGPUShader5.glProgramUniform4ui64vNV(program, location, value);
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -91,34 +90,29 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentRaycastHitGetInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrVector3f} view of the {@code origin} field. */
     public XrVector3f origin() { return norigin(address()); }
     /** @return a {@link XrVector3f} view of the {@code direction} field. */
     public XrVector3f direction() { return ndirection(address()); }
     /** @return the value of the {@code filterCount} field. */
-    @NativeType("uint32_t")
-    public int filterCount() { return nfilterCount(address()); }
+    public @NativeType("uint32_t") int filterCount() { return nfilterCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code filters} field. */
-    @NativeType("XrEnvironmentRaycastFilterBaseHeaderMETA const * const *")
-    public @Nullable PointerBuffer filters() { return nfilters(address()); }
+    public @Nullable @NativeType("XrEnvironmentRaycastFilterBaseHeaderMETA const * const *") PointerBuffer filters() { return nfilters(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEnvironmentRaycastHitGetInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -162,7 +156,6 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
         direction(direction);
         filterCount(filterCount);
         filters(filters);
-
         return this;
     }
 
@@ -192,7 +185,7 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
 
     /** Returns a new {@code XrEnvironmentRaycastHitGetInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentRaycastHitGetInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentRaycastHitGetInfoMETA(memAddress(container), container);
     }
 
@@ -230,7 +223,7 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentRaycastHitGetInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,19 +282,19 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentRaycastHitGetInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentRaycastHitGetInfoMETA.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrEnvironmentRaycastHitGetInfoMETA.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrEnvironmentRaycastHitGetInfoMETA.TIME); }
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static XrVector3f norigin(long struct) { return XrVector3f.create(struct + XrEnvironmentRaycastHitGetInfoMETA.ORIGIN); }
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static XrVector3f ndirection(long struct) { return XrVector3f.create(struct + XrEnvironmentRaycastHitGetInfoMETA.DIRECTION); }
-    /** Unsafe version of {@link #filterCount}. */
+    /** Unsafe version of {@link #filterCount() filterCount}. */
     public static int nfilterCount(long struct) { return memGetInt(struct + XrEnvironmentRaycastHitGetInfoMETA.FILTERCOUNT); }
     /** Unsafe version of {@link #filters() filters}. */
     public static @Nullable PointerBuffer nfilters(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrEnvironmentRaycastHitGetInfoMETA.FILTERS), nfilterCount(struct)); }
@@ -321,7 +314,12 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
     /** Sets the specified value to the {@code filterCount} field of the specified {@code struct}. */
     public static void nfilterCount(long struct, int value) { memPutInt(struct + XrEnvironmentRaycastHitGetInfoMETA.FILTERCOUNT, value); }
     /** Unsafe version of {@link #filters(PointerBuffer) filters}. */
-    public static void nfilters(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrEnvironmentRaycastHitGetInfoMETA.FILTERS, memAddressSafe(value)); if (value != null) { nfilterCount(struct, value.remaining()); } }
+    public static void nfilters(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrEnvironmentRaycastHitGetInfoMETA.FILTERS, memAddressSafe(value));
+        if (value != null) {
+            nfilterCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -376,27 +374,21 @@ public class XrEnvironmentRaycastHitGetInfoMETA extends Struct<XrEnvironmentRayc
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentRaycastHitGetInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentRaycastHitGetInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEnvironmentRaycastHitGetInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEnvironmentRaycastHitGetInfoMETA.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrEnvironmentRaycastHitGetInfoMETA.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrEnvironmentRaycastHitGetInfoMETA.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrEnvironmentRaycastHitGetInfoMETA.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrEnvironmentRaycastHitGetInfoMETA.ntime(address()); }
         /** @return a {@link XrVector3f} view of the {@code origin} field. */
         public XrVector3f origin() { return XrEnvironmentRaycastHitGetInfoMETA.norigin(address()); }
         /** @return a {@link XrVector3f} view of the {@code direction} field. */
         public XrVector3f direction() { return XrEnvironmentRaycastHitGetInfoMETA.ndirection(address()); }
         /** @return the value of the {@code filterCount} field. */
-        @NativeType("uint32_t")
-        public int filterCount() { return XrEnvironmentRaycastHitGetInfoMETA.nfilterCount(address()); }
+        public @NativeType("uint32_t") int filterCount() { return XrEnvironmentRaycastHitGetInfoMETA.nfilterCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code filters} field. */
-        @NativeType("XrEnvironmentRaycastFilterBaseHeaderMETA const * const *")
-        public @Nullable PointerBuffer filters() { return XrEnvironmentRaycastHitGetInfoMETA.nfilters(address()); }
+        public @Nullable @NativeType("XrEnvironmentRaycastFilterBaseHeaderMETA const * const *") PointerBuffer filters() { return XrEnvironmentRaycastHitGetInfoMETA.nfilters(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEnvironmentRaycastHitGetInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEnvironmentRaycastHitGetInfoMETA.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkPipelineColorBlendAttachmentState extends Struct<VkPipelineColorB
         COLORWRITEMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -88,36 +87,29 @@ public class VkPipelineColorBlendAttachmentState extends Struct<VkPipelineColorB
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineColorBlendAttachmentState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code blendEnable} field. */
-    @NativeType("VkBool32")
-    public boolean blendEnable() { return nblendEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean blendEnable() { return nblendEnable(address()) != 0; }
     /** @return the value of the {@code srcColorBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int srcColorBlendFactor() { return nsrcColorBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int srcColorBlendFactor() { return nsrcColorBlendFactor(address()); }
     /** @return the value of the {@code dstColorBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int dstColorBlendFactor() { return ndstColorBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int dstColorBlendFactor() { return ndstColorBlendFactor(address()); }
     /** @return the value of the {@code colorBlendOp} field. */
-    @NativeType("VkBlendOp")
-    public int colorBlendOp() { return ncolorBlendOp(address()); }
+    public @NativeType("VkBlendOp") int colorBlendOp() { return ncolorBlendOp(address()); }
     /** @return the value of the {@code srcAlphaBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int srcAlphaBlendFactor() { return nsrcAlphaBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int srcAlphaBlendFactor() { return nsrcAlphaBlendFactor(address()); }
     /** @return the value of the {@code dstAlphaBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int dstAlphaBlendFactor() { return ndstAlphaBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int dstAlphaBlendFactor() { return ndstAlphaBlendFactor(address()); }
     /** @return the value of the {@code alphaBlendOp} field. */
-    @NativeType("VkBlendOp")
-    public int alphaBlendOp() { return nalphaBlendOp(address()); }
+    public @NativeType("VkBlendOp") int alphaBlendOp() { return nalphaBlendOp(address()); }
     /** @return the value of the {@code colorWriteMask} field. */
-    @NativeType("VkColorComponentFlags")
-    public int colorWriteMask() { return ncolorWriteMask(address()); }
+    public @NativeType("VkColorComponentFlags") int colorWriteMask() { return ncolorWriteMask(address()); }
 
     /** Sets the specified value to the {@code blendEnable} field. */
     public VkPipelineColorBlendAttachmentState blendEnable(@NativeType("VkBool32") boolean value) { nblendEnable(address(), value ? 1 : 0); return this; }
@@ -155,7 +147,6 @@ public class VkPipelineColorBlendAttachmentState extends Struct<VkPipelineColorB
         dstAlphaBlendFactor(dstAlphaBlendFactor);
         alphaBlendOp(alphaBlendOp);
         colorWriteMask(colorWriteMask);
-
         return this;
     }
 
@@ -185,7 +176,7 @@ public class VkPipelineColorBlendAttachmentState extends Struct<VkPipelineColorB
 
     /** Returns a new {@code VkPipelineColorBlendAttachmentState} instance allocated with {@link BufferUtils}. */
     public static VkPipelineColorBlendAttachmentState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineColorBlendAttachmentState(memAddress(container), container);
     }
 
@@ -223,7 +214,7 @@ public class VkPipelineColorBlendAttachmentState extends Struct<VkPipelineColorB
      * @param capacity the buffer capacity
      */
     public static VkPipelineColorBlendAttachmentState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -282,21 +273,21 @@ public class VkPipelineColorBlendAttachmentState extends Struct<VkPipelineColorB
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #blendEnable}. */
+    /** Unsafe version of {@link #blendEnable() blendEnable}. */
     public static int nblendEnable(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.BLENDENABLE); }
-    /** Unsafe version of {@link #srcColorBlendFactor}. */
+    /** Unsafe version of {@link #srcColorBlendFactor() srcColorBlendFactor}. */
     public static int nsrcColorBlendFactor(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.SRCCOLORBLENDFACTOR); }
-    /** Unsafe version of {@link #dstColorBlendFactor}. */
+    /** Unsafe version of {@link #dstColorBlendFactor() dstColorBlendFactor}. */
     public static int ndstColorBlendFactor(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.DSTCOLORBLENDFACTOR); }
-    /** Unsafe version of {@link #colorBlendOp}. */
+    /** Unsafe version of {@link #colorBlendOp() colorBlendOp}. */
     public static int ncolorBlendOp(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.COLORBLENDOP); }
-    /** Unsafe version of {@link #srcAlphaBlendFactor}. */
+    /** Unsafe version of {@link #srcAlphaBlendFactor() srcAlphaBlendFactor}. */
     public static int nsrcAlphaBlendFactor(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.SRCALPHABLENDFACTOR); }
-    /** Unsafe version of {@link #dstAlphaBlendFactor}. */
+    /** Unsafe version of {@link #dstAlphaBlendFactor() dstAlphaBlendFactor}. */
     public static int ndstAlphaBlendFactor(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.DSTALPHABLENDFACTOR); }
-    /** Unsafe version of {@link #alphaBlendOp}. */
+    /** Unsafe version of {@link #alphaBlendOp() alphaBlendOp}. */
     public static int nalphaBlendOp(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.ALPHABLENDOP); }
-    /** Unsafe version of {@link #colorWriteMask}. */
+    /** Unsafe version of {@link #colorWriteMask() colorWriteMask}. */
     public static int ncolorWriteMask(long struct) { return memGetInt(struct + VkPipelineColorBlendAttachmentState.COLORWRITEMASK); }
 
     /** Unsafe version of {@link #blendEnable(boolean) blendEnable}. */
@@ -360,29 +351,21 @@ public class VkPipelineColorBlendAttachmentState extends Struct<VkPipelineColorB
         }
 
         /** @return the value of the {@code blendEnable} field. */
-        @NativeType("VkBool32")
-        public boolean blendEnable() { return VkPipelineColorBlendAttachmentState.nblendEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean blendEnable() { return VkPipelineColorBlendAttachmentState.nblendEnable(address()) != 0; }
         /** @return the value of the {@code srcColorBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int srcColorBlendFactor() { return VkPipelineColorBlendAttachmentState.nsrcColorBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int srcColorBlendFactor() { return VkPipelineColorBlendAttachmentState.nsrcColorBlendFactor(address()); }
         /** @return the value of the {@code dstColorBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int dstColorBlendFactor() { return VkPipelineColorBlendAttachmentState.ndstColorBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int dstColorBlendFactor() { return VkPipelineColorBlendAttachmentState.ndstColorBlendFactor(address()); }
         /** @return the value of the {@code colorBlendOp} field. */
-        @NativeType("VkBlendOp")
-        public int colorBlendOp() { return VkPipelineColorBlendAttachmentState.ncolorBlendOp(address()); }
+        public @NativeType("VkBlendOp") int colorBlendOp() { return VkPipelineColorBlendAttachmentState.ncolorBlendOp(address()); }
         /** @return the value of the {@code srcAlphaBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int srcAlphaBlendFactor() { return VkPipelineColorBlendAttachmentState.nsrcAlphaBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int srcAlphaBlendFactor() { return VkPipelineColorBlendAttachmentState.nsrcAlphaBlendFactor(address()); }
         /** @return the value of the {@code dstAlphaBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int dstAlphaBlendFactor() { return VkPipelineColorBlendAttachmentState.ndstAlphaBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int dstAlphaBlendFactor() { return VkPipelineColorBlendAttachmentState.ndstAlphaBlendFactor(address()); }
         /** @return the value of the {@code alphaBlendOp} field. */
-        @NativeType("VkBlendOp")
-        public int alphaBlendOp() { return VkPipelineColorBlendAttachmentState.nalphaBlendOp(address()); }
+        public @NativeType("VkBlendOp") int alphaBlendOp() { return VkPipelineColorBlendAttachmentState.nalphaBlendOp(address()); }
         /** @return the value of the {@code colorWriteMask} field. */
-        @NativeType("VkColorComponentFlags")
-        public int colorWriteMask() { return VkPipelineColorBlendAttachmentState.ncolorWriteMask(address()); }
+        public @NativeType("VkColorComponentFlags") int colorWriteMask() { return VkPipelineColorBlendAttachmentState.ncolorWriteMask(address()); }
 
         /** Sets the specified value to the {@code blendEnable} field. */
         public VkPipelineColorBlendAttachmentState.Buffer blendEnable(@NativeType("VkBool32") boolean value) { VkPipelineColorBlendAttachmentState.nblendEnable(address(), value ? 1 : 0); return this; }

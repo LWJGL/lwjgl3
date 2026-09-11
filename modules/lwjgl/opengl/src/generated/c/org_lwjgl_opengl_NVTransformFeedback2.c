@@ -6,56 +6,56 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glBindTransformFeedbackNVPROC) (jint, jint);
-typedef void (APIENTRY *glDeleteTransformFeedbacksNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGenTransformFeedbacksNVPROC) (jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsTransformFeedbackNVPROC) (jint);
-typedef void (APIENTRY *glPauseTransformFeedbackNVPROC) (void);
-typedef void (APIENTRY *glResumeTransformFeedbackNVPROC) (void);
-typedef void (APIENTRY *glDrawTransformFeedbackNVPROC) (jint, jint);
+typedef void (*glBindTransformFeedbackNVPROC) (jint, jint);
+typedef void (*glDeleteTransformFeedbacksNVPROC) (jint, uintptr_t);
+typedef void (*glGenTransformFeedbacksNVPROC) (jint, uintptr_t);
+typedef jboolean (*glIsTransformFeedbackNVPROC) (jint);
+typedef void (*glPauseTransformFeedbackNVPROC) (void);
+typedef void (*glResumeTransformFeedbackNVPROC) (void);
+typedef void (*glDrawTransformFeedbackNVPROC) (jint, jint);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_glBindTransformFeedbackNV(JNIEnv *__env, jclass clazz, jint target, jint id) {
-    glBindTransformFeedbackNVPROC glBindTransformFeedbackNV = (glBindTransformFeedbackNVPROC)tlsGetFunction(2212);
+    glBindTransformFeedbackNVPROC glBindTransformFeedbackNV = (glBindTransformFeedbackNVPROC)tlsGetFunction(2216);
     UNUSED_PARAM(clazz)
     glBindTransformFeedbackNV(target, id);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_nglDeleteTransformFeedbacksNV__IJ(JNIEnv *__env, jclass clazz, jint n, jlong idsAddress) {
-    glDeleteTransformFeedbacksNVPROC glDeleteTransformFeedbacksNV = (glDeleteTransformFeedbacksNVPROC)tlsGetFunction(2213);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_nglDeleteTransformFeedbacksNV(JNIEnv *__env, jclass clazz, jint n, jlong idsAddress) {
+    glDeleteTransformFeedbacksNVPROC glDeleteTransformFeedbacksNV = (glDeleteTransformFeedbacksNVPROC)tlsGetFunction(2217);
     uintptr_t ids = (uintptr_t)idsAddress;
     UNUSED_PARAM(clazz)
     glDeleteTransformFeedbacksNV(n, ids);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_nglGenTransformFeedbacksNV__IJ(JNIEnv *__env, jclass clazz, jint n, jlong idsAddress) {
-    glGenTransformFeedbacksNVPROC glGenTransformFeedbacksNV = (glGenTransformFeedbacksNVPROC)tlsGetFunction(2214);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_nglGenTransformFeedbacksNV(JNIEnv *__env, jclass clazz, jint n, jlong idsAddress) {
+    glGenTransformFeedbacksNVPROC glGenTransformFeedbacksNV = (glGenTransformFeedbacksNVPROC)tlsGetFunction(2218);
     uintptr_t ids = (uintptr_t)idsAddress;
     UNUSED_PARAM(clazz)
     glGenTransformFeedbacksNV(n, ids);
 }
 
 JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_glIsTransformFeedbackNV(JNIEnv *__env, jclass clazz, jint id) {
-    glIsTransformFeedbackNVPROC glIsTransformFeedbackNV = (glIsTransformFeedbackNVPROC)tlsGetFunction(2215);
+    glIsTransformFeedbackNVPROC glIsTransformFeedbackNV = (glIsTransformFeedbackNVPROC)tlsGetFunction(2219);
     UNUSED_PARAM(clazz)
     return glIsTransformFeedbackNV(id);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_glPauseTransformFeedbackNV(JNIEnv *__env, jclass clazz) {
-    glPauseTransformFeedbackNVPROC glPauseTransformFeedbackNV = (glPauseTransformFeedbackNVPROC)tlsGetFunction(2216);
+    glPauseTransformFeedbackNVPROC glPauseTransformFeedbackNV = (glPauseTransformFeedbackNVPROC)tlsGetFunction(2220);
     UNUSED_PARAM(clazz)
     glPauseTransformFeedbackNV();
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_glResumeTransformFeedbackNV(JNIEnv *__env, jclass clazz) {
-    glResumeTransformFeedbackNVPROC glResumeTransformFeedbackNV = (glResumeTransformFeedbackNVPROC)tlsGetFunction(2217);
+    glResumeTransformFeedbackNVPROC glResumeTransformFeedbackNV = (glResumeTransformFeedbackNVPROC)tlsGetFunction(2221);
     UNUSED_PARAM(clazz)
     glResumeTransformFeedbackNV();
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVTransformFeedback2_glDrawTransformFeedbackNV(JNIEnv *__env, jclass clazz, jint mode, jint id) {
-    glDrawTransformFeedbackNVPROC glDrawTransformFeedbackNV = (glDrawTransformFeedbackNVPROC)tlsGetFunction(2218);
+    glDrawTransformFeedbackNVPROC glDrawTransformFeedbackNV = (glDrawTransformFeedbackNVPROC)tlsGetFunction(2222);
     UNUSED_PARAM(clazz)
     glDrawTransformFeedbackNV(mode, id);
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class SpvcHlslRootConstants extends Struct<SpvcHlslRootConstants> impleme
         SPACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class SpvcHlslRootConstants extends Struct<SpvcHlslRootConstants> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcHlslRootConstants(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code start} field. */
-    @NativeType("unsigned int")
-    public int start() { return nstart(address()); }
+    public @NativeType("unsigned int") int start() { return nstart(address()); }
     /** @return the value of the {@code end} field. */
-    @NativeType("unsigned int")
-    public int end() { return nend(address()); }
+    public @NativeType("unsigned int") int end() { return nend(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("unsigned int")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("unsigned int") int binding() { return nbinding(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("unsigned int")
-    public int space() { return nspace(address()); }
+    public @NativeType("unsigned int") int space() { return nspace(address()); }
 
     /** Sets the specified value to the {@code start} field. */
     public SpvcHlslRootConstants start(@NativeType("unsigned int") int value) { nstart(address(), value); return this; }
@@ -112,7 +108,6 @@ public class SpvcHlslRootConstants extends Struct<SpvcHlslRootConstants> impleme
         end(end);
         binding(binding);
         space(space);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class SpvcHlslRootConstants extends Struct<SpvcHlslRootConstants> impleme
 
     /** Returns a new {@code SpvcHlslRootConstants} instance allocated with {@link BufferUtils}. */
     public static SpvcHlslRootConstants create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcHlslRootConstants(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class SpvcHlslRootConstants extends Struct<SpvcHlslRootConstants> impleme
      * @param capacity the buffer capacity
      */
     public static SpvcHlslRootConstants.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class SpvcHlslRootConstants extends Struct<SpvcHlslRootConstants> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #start}. */
+    /** Unsafe version of {@link #start() start}. */
     public static int nstart(long struct) { return memGetInt(struct + SpvcHlslRootConstants.START); }
-    /** Unsafe version of {@link #end}. */
+    /** Unsafe version of {@link #end() end}. */
     public static int nend(long struct) { return memGetInt(struct + SpvcHlslRootConstants.END); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + SpvcHlslRootConstants.BINDING); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static int nspace(long struct) { return memGetInt(struct + SpvcHlslRootConstants.SPACE); }
 
     /** Unsafe version of {@link #start(int) start}. */
@@ -301,17 +296,13 @@ public class SpvcHlslRootConstants extends Struct<SpvcHlslRootConstants> impleme
         }
 
         /** @return the value of the {@code start} field. */
-        @NativeType("unsigned int")
-        public int start() { return SpvcHlslRootConstants.nstart(address()); }
+        public @NativeType("unsigned int") int start() { return SpvcHlslRootConstants.nstart(address()); }
         /** @return the value of the {@code end} field. */
-        @NativeType("unsigned int")
-        public int end() { return SpvcHlslRootConstants.nend(address()); }
+        public @NativeType("unsigned int") int end() { return SpvcHlslRootConstants.nend(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("unsigned int")
-        public int binding() { return SpvcHlslRootConstants.nbinding(address()); }
+        public @NativeType("unsigned int") int binding() { return SpvcHlslRootConstants.nbinding(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("unsigned int")
-        public int space() { return SpvcHlslRootConstants.nspace(address()); }
+        public @NativeType("unsigned int") int space() { return SpvcHlslRootConstants.nspace(address()); }
 
         /** Sets the specified value to the {@code start} field. */
         public SpvcHlslRootConstants.Buffer start(@NativeType("unsigned int") int value) { SpvcHlslRootConstants.nstart(address(), value); return this; }

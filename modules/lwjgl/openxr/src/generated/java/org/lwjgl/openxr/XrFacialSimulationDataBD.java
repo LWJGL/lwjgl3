@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFacialSimulationDataBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code faceExpressionWeightCount} field. */
-    @NativeType("uint32_t")
-    public int faceExpressionWeightCount() { return nfaceExpressionWeightCount(address()); }
+    public @NativeType("uint32_t") int faceExpressionWeightCount() { return nfaceExpressionWeightCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code faceExpressionWeights} field. */
-    @NativeType("float *")
-    public FloatBuffer faceExpressionWeights() { return nfaceExpressionWeights(address()); }
+    public @NativeType("float *") FloatBuffer faceExpressionWeights() { return nfaceExpressionWeights(address()); }
     /** @return the value of the {@code isUpperFaceDataValid} field. */
-    @NativeType("XrBool32")
-    public boolean isUpperFaceDataValid() { return nisUpperFaceDataValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isUpperFaceDataValid() { return nisUpperFaceDataValid(address()) != 0; }
     /** @return the value of the {@code isLowerFaceDataValid} field. */
-    @NativeType("XrBool32")
-    public boolean isLowerFaceDataValid() { return nisLowerFaceDataValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isLowerFaceDataValid() { return nisLowerFaceDataValid(address()) != 0; }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFacialSimulationDataBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -145,7 +138,6 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
         isUpperFaceDataValid(isUpperFaceDataValid);
         isLowerFaceDataValid(isLowerFaceDataValid);
         time(time);
-
         return this;
     }
 
@@ -175,7 +167,7 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
 
     /** Returns a new {@code XrFacialSimulationDataBD} instance allocated with {@link BufferUtils}. */
     public static XrFacialSimulationDataBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFacialSimulationDataBD(memAddress(container), container);
     }
 
@@ -213,7 +205,7 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
      * @param capacity the buffer capacity
      */
     public static XrFacialSimulationDataBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +264,19 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFacialSimulationDataBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFacialSimulationDataBD.NEXT); }
-    /** Unsafe version of {@link #faceExpressionWeightCount}. */
+    /** Unsafe version of {@link #faceExpressionWeightCount() faceExpressionWeightCount}. */
     public static int nfaceExpressionWeightCount(long struct) { return memGetInt(struct + XrFacialSimulationDataBD.FACEEXPRESSIONWEIGHTCOUNT); }
     /** Unsafe version of {@link #faceExpressionWeights() faceExpressionWeights}. */
     public static FloatBuffer nfaceExpressionWeights(long struct) { return memFloatBuffer(memGetAddress(struct + XrFacialSimulationDataBD.FACEEXPRESSIONWEIGHTS), nfaceExpressionWeightCount(struct)); }
-    /** Unsafe version of {@link #isUpperFaceDataValid}. */
+    /** Unsafe version of {@link #isUpperFaceDataValid() isUpperFaceDataValid}. */
     public static int nisUpperFaceDataValid(long struct) { return memGetInt(struct + XrFacialSimulationDataBD.ISUPPERFACEDATAVALID); }
-    /** Unsafe version of {@link #isLowerFaceDataValid}. */
+    /** Unsafe version of {@link #isLowerFaceDataValid() isLowerFaceDataValid}. */
     public static int nisLowerFaceDataValid(long struct) { return memGetInt(struct + XrFacialSimulationDataBD.ISLOWERFACEDATAVALID); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrFacialSimulationDataBD.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -294,7 +286,10 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
     /** Sets the specified value to the {@code faceExpressionWeightCount} field of the specified {@code struct}. */
     public static void nfaceExpressionWeightCount(long struct, int value) { memPutInt(struct + XrFacialSimulationDataBD.FACEEXPRESSIONWEIGHTCOUNT, value); }
     /** Unsafe version of {@link #faceExpressionWeights(FloatBuffer) faceExpressionWeights}. */
-    public static void nfaceExpressionWeights(long struct, FloatBuffer value) { memPutAddress(struct + XrFacialSimulationDataBD.FACEEXPRESSIONWEIGHTS, memAddress(value)); nfaceExpressionWeightCount(struct, value.remaining()); }
+    public static void nfaceExpressionWeights(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrFacialSimulationDataBD.FACEEXPRESSIONWEIGHTS, memAddress(value));
+        nfaceExpressionWeightCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #isUpperFaceDataValid(boolean) isUpperFaceDataValid}. */
     public static void nisUpperFaceDataValid(long struct, int value) { memPutInt(struct + XrFacialSimulationDataBD.ISUPPERFACEDATAVALID, value); }
     /** Unsafe version of {@link #isLowerFaceDataValid(boolean) isLowerFaceDataValid}. */
@@ -355,26 +350,19 @@ public class XrFacialSimulationDataBD extends Struct<XrFacialSimulationDataBD> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFacialSimulationDataBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFacialSimulationDataBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFacialSimulationDataBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFacialSimulationDataBD.nnext(address()); }
         /** @return the value of the {@code faceExpressionWeightCount} field. */
-        @NativeType("uint32_t")
-        public int faceExpressionWeightCount() { return XrFacialSimulationDataBD.nfaceExpressionWeightCount(address()); }
+        public @NativeType("uint32_t") int faceExpressionWeightCount() { return XrFacialSimulationDataBD.nfaceExpressionWeightCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code faceExpressionWeights} field. */
-        @NativeType("float *")
-        public FloatBuffer faceExpressionWeights() { return XrFacialSimulationDataBD.nfaceExpressionWeights(address()); }
+        public @NativeType("float *") FloatBuffer faceExpressionWeights() { return XrFacialSimulationDataBD.nfaceExpressionWeights(address()); }
         /** @return the value of the {@code isUpperFaceDataValid} field. */
-        @NativeType("XrBool32")
-        public boolean isUpperFaceDataValid() { return XrFacialSimulationDataBD.nisUpperFaceDataValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isUpperFaceDataValid() { return XrFacialSimulationDataBD.nisUpperFaceDataValid(address()) != 0; }
         /** @return the value of the {@code isLowerFaceDataValid} field. */
-        @NativeType("XrBool32")
-        public boolean isLowerFaceDataValid() { return XrFacialSimulationDataBD.nisLowerFaceDataValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isLowerFaceDataValid() { return XrFacialSimulationDataBD.nisLowerFaceDataValid(address()) != 0; }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrFacialSimulationDataBD.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrFacialSimulationDataBD.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFacialSimulationDataBD.Buffer type(@NativeType("XrStructureType") int value) { XrFacialSimulationDataBD.ntype(address(), value); return this; }

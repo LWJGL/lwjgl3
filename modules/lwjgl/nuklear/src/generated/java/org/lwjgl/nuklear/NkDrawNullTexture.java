@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class NkDrawNullTexture extends Struct<NkDrawNullTexture> implements Nati
         NkHandle.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkHandle.SIZEOF, NkHandle.ALIGNOF),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF)
         );
@@ -68,18 +67,17 @@ public class NkDrawNullTexture extends Struct<NkDrawNullTexture> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkDrawNullTexture(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkHandle} view of the {@code texture} field. */
-    @NativeType("nk_handle")
-    public NkHandle texture() { return ntexture(address()); }
+    public @NativeType("nk_handle") NkHandle texture() { return ntexture(address()); }
     /** @return a {@link NkVec2} view of the {@code uv} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 uv() { return nuv(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 uv() { return nuv(address()); }
 
     /** Copies the specified {@link NkHandle} to the {@code texture} field. */
     public NkDrawNullTexture texture(@NativeType("nk_handle") NkHandle value) { ntexture(address(), value); return this; }
@@ -97,7 +95,6 @@ public class NkDrawNullTexture extends Struct<NkDrawNullTexture> implements Nati
     ) {
         texture(texture);
         uv(uv);
-
         return this;
     }
 
@@ -127,7 +124,7 @@ public class NkDrawNullTexture extends Struct<NkDrawNullTexture> implements Nati
 
     /** Returns a new {@code NkDrawNullTexture} instance allocated with {@link BufferUtils}. */
     public static NkDrawNullTexture create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkDrawNullTexture(memAddress(container), container);
     }
 
@@ -165,7 +162,7 @@ public class NkDrawNullTexture extends Struct<NkDrawNullTexture> implements Nati
      * @param capacity the buffer capacity
      */
     public static NkDrawNullTexture.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,9 +221,9 @@ public class NkDrawNullTexture extends Struct<NkDrawNullTexture> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static NkHandle ntexture(long struct) { return NkHandle.create(struct + NkDrawNullTexture.TEXTURE); }
-    /** Unsafe version of {@link #uv}. */
+    /** Unsafe version of {@link #uv() uv}. */
     public static NkVec2 nuv(long struct) { return NkVec2.create(struct + NkDrawNullTexture.UV); }
 
     /** Unsafe version of {@link #texture(NkHandle) texture}. */
@@ -278,11 +275,9 @@ public class NkDrawNullTexture extends Struct<NkDrawNullTexture> implements Nati
         }
 
         /** @return a {@link NkHandle} view of the {@code texture} field. */
-        @NativeType("nk_handle")
-        public NkHandle texture() { return NkDrawNullTexture.ntexture(address()); }
+        public @NativeType("nk_handle") NkHandle texture() { return NkDrawNullTexture.ntexture(address()); }
         /** @return a {@link NkVec2} view of the {@code uv} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 uv() { return NkDrawNullTexture.nuv(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 uv() { return NkDrawNullTexture.nuv(address()); }
 
         /** Copies the specified {@link NkHandle} to the {@code texture} field. */
         public NkDrawNullTexture.Buffer texture(@NativeType("nk_handle") NkHandle value) { NkDrawNullTexture.ntexture(address(), value); return this; }

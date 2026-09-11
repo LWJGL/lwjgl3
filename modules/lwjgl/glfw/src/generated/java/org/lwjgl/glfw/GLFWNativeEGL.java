@@ -5,33 +5,27 @@
  */
 package org.lwjgl.glfw;
 
-import org.lwjgl.*;
+import org.jspecify.annotations.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.jspecify.annotations.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWNativeEGL {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetEGLDisplay = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetEGLDisplay"),
-            GetEGLContext = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetEGLContext"),
-            GetEGLSurface = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetEGLSurface"),
-            GetEGLConfig  = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetEGLConfig");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        @FFMPointer long GetEGLDisplay();
+        @FFMPointer long GetEGLContext(@FFMPointer long window);
+        @FFMPointer long GetEGLSurface(@FFMPointer long window);
+        @FFMBooleanInt boolean GetEGLConfig(@FFMPointer long window, @FFMPointer long config);
     }
 
     protected GLFWNativeEGL() {
@@ -41,54 +35,32 @@ public class GLFWNativeEGL {
     // --- [ glfwGetEGLDisplay ] ---
 
     /** {@code EGLDisplay glfwGetEGLDisplay(void)} */
-    @NativeType("EGLDisplay")
-    public static long glfwGetEGLDisplay() {
-        long __functionAddress = Functions.GetEGLDisplay;
-        return invokeP(__functionAddress);
+    public static @NativeType("EGLDisplay") long glfwGetEGLDisplay() {
+        return $.GetEGLDisplay();
     }
 
     // --- [ glfwGetEGLContext ] ---
 
     /** {@code EGLContext glfwGetEGLContext(GLFWwindow * window)} */
-    @NativeType("EGLContext")
-    public static long glfwGetEGLContext(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetEGLContext;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("EGLContext") long glfwGetEGLContext(@NativeType("GLFWwindow *") long window) {
+        return $.GetEGLContext(window);
     }
 
     // --- [ glfwGetEGLSurface ] ---
 
     /** {@code EGLSurface glfwGetEGLSurface(GLFWwindow * window)} */
-    @NativeType("EGLSurface")
-    public static long glfwGetEGLSurface(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetEGLSurface;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("EGLSurface") long glfwGetEGLSurface(@NativeType("GLFWwindow *") long window) {
+        return $.GetEGLSurface(window);
     }
 
     // --- [ glfwGetEGLConfig ] ---
 
     /** {@code int glfwGetEGLConfig(GLFWwindow * window, EGLConfig * config)} */
-    public static int nglfwGetEGLConfig(long window, long config) {
-        long __functionAddress = Functions.GetEGLConfig;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPI(window, config, __functionAddress);
-    }
-
-    /** {@code int glfwGetEGLConfig(GLFWwindow * window, EGLConfig * config)} */
-    @NativeType("int")
-    public static boolean glfwGetEGLConfig(@NativeType("GLFWwindow *") long window, @NativeType("EGLConfig *") PointerBuffer config) {
+    public static @NativeType("int") boolean glfwGetEGLConfig(@NativeType("GLFWwindow *") long window, @NativeType("EGLConfig *") PointerBuffer config) {
         if (CHECKS) {
             check(config, 1);
         }
-        return nglfwGetEGLConfig(window, memAddress(config)) != 0;
+        return $.GetEGLConfig(window, memAddress(config));
     }
 
     /**
@@ -99,12 +71,12 @@ public class GLFWNativeEGL {
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setEGLPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW EGL path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW EGL path override not set: Could not resolve the shared library path.");
             return;
@@ -138,12 +110,12 @@ public class GLFWNativeEGL {
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setGLESPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW OpenGL ES path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW OpenGL ES path override not set: Could not resolve the shared library path.");
             return;

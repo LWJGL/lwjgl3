@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class spng_row_info extends Struct<spng_row_info> implements NativeResour
         FILTER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,23 +72,21 @@ public class spng_row_info extends Struct<spng_row_info> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_row_info(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code scanline_idx} field. */
-    @NativeType("uint32_t")
-    public int scanline_idx() { return nscanline_idx(address()); }
+    public @NativeType("uint32_t") int scanline_idx() { return nscanline_idx(address()); }
     /** @return the value of the {@code row_num} field. */
-    @NativeType("uint32_t")
-    public int row_num() { return nrow_num(address()); }
+    public @NativeType("uint32_t") int row_num() { return nrow_num(address()); }
     /** @return the value of the {@code pass} field. */
     public int pass() { return npass(address()); }
     /** @return the value of the {@code filter} field. */
-    @NativeType("uint8_t")
-    public byte filter() { return nfilter(address()); }
+    public @NativeType("uint8_t") byte filter() { return nfilter(address()); }
 
     // -----------------------------------
 
@@ -105,7 +102,7 @@ public class spng_row_info extends Struct<spng_row_info> implements NativeResour
 
     /** Returns a new {@code spng_row_info} instance allocated with {@link BufferUtils}. */
     public static spng_row_info create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_row_info(memAddress(container), container);
     }
 
@@ -143,7 +140,7 @@ public class spng_row_info extends Struct<spng_row_info> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static spng_row_info.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,13 +199,13 @@ public class spng_row_info extends Struct<spng_row_info> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #scanline_idx}. */
+    /** Unsafe version of {@link #scanline_idx() scanline_idx}. */
     public static int nscanline_idx(long struct) { return memGetInt(struct + spng_row_info.SCANLINE_IDX); }
-    /** Unsafe version of {@link #row_num}. */
+    /** Unsafe version of {@link #row_num() row_num}. */
     public static int nrow_num(long struct) { return memGetInt(struct + spng_row_info.ROW_NUM); }
-    /** Unsafe version of {@link #pass}. */
+    /** Unsafe version of {@link #pass() pass}. */
     public static int npass(long struct) { return memGetInt(struct + spng_row_info.PASS); }
-    /** Unsafe version of {@link #filter}. */
+    /** Unsafe version of {@link #filter() filter}. */
     public static byte nfilter(long struct) { return memGetByte(struct + spng_row_info.FILTER); }
 
     // -----------------------------------
@@ -255,16 +252,13 @@ public class spng_row_info extends Struct<spng_row_info> implements NativeResour
         }
 
         /** @return the value of the {@code scanline_idx} field. */
-        @NativeType("uint32_t")
-        public int scanline_idx() { return spng_row_info.nscanline_idx(address()); }
+        public @NativeType("uint32_t") int scanline_idx() { return spng_row_info.nscanline_idx(address()); }
         /** @return the value of the {@code row_num} field. */
-        @NativeType("uint32_t")
-        public int row_num() { return spng_row_info.nrow_num(address()); }
+        public @NativeType("uint32_t") int row_num() { return spng_row_info.nrow_num(address()); }
         /** @return the value of the {@code pass} field. */
         public int pass() { return spng_row_info.npass(address()); }
         /** @return the value of the {@code filter} field. */
-        @NativeType("uint8_t")
-        public byte filter() { return spng_row_info.nfilter(address()); }
+        public @NativeType("uint8_t") byte filter() { return spng_row_info.nfilter(address()); }
 
     }
 

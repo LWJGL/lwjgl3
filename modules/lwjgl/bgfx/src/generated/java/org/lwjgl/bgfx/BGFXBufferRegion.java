@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class BGFXBufferRegion extends Struct<BGFXBufferRegion> implements Native
     static {
         BGFXBufferHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(BGFXBufferHandle.SIZEOF, BGFXBufferHandle.ALIGNOF),
             __member(4),
             __member(4),
@@ -79,27 +78,23 @@ public class BGFXBufferRegion extends Struct<BGFXBufferRegion> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXBufferRegion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link BGFXBufferHandle} view of the {@code handle} field. */
-    @NativeType("bgfx_buffer_handle_t")
-    public BGFXBufferHandle handle() { return nhandle(address()); }
+    public @NativeType("bgfx_buffer_handle_t") BGFXBufferHandle handle() { return nhandle(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code rowPitch} field. */
-    @NativeType("uint32_t")
-    public int rowPitch() { return nrowPitch(address()); }
+    public @NativeType("uint32_t") int rowPitch() { return nrowPitch(address()); }
     /** @return the value of the {@code slicePitch} field. */
-    @NativeType("uint32_t")
-    public int slicePitch() { return nslicePitch(address()); }
+    public @NativeType("uint32_t") int slicePitch() { return nslicePitch(address()); }
 
     /** Copies the specified {@link BGFXBufferHandle} to the {@code handle} field. */
     public BGFXBufferRegion handle(@NativeType("bgfx_buffer_handle_t") BGFXBufferHandle value) { nhandle(address(), value); return this; }
@@ -127,7 +122,6 @@ public class BGFXBufferRegion extends Struct<BGFXBufferRegion> implements Native
         size(size);
         rowPitch(rowPitch);
         slicePitch(slicePitch);
-
         return this;
     }
 
@@ -157,7 +151,7 @@ public class BGFXBufferRegion extends Struct<BGFXBufferRegion> implements Native
 
     /** Returns a new {@code BGFXBufferRegion} instance allocated with {@link BufferUtils}. */
     public static BGFXBufferRegion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXBufferRegion(memAddress(container), container);
     }
 
@@ -195,7 +189,7 @@ public class BGFXBufferRegion extends Struct<BGFXBufferRegion> implements Native
      * @param capacity the buffer capacity
      */
     public static BGFXBufferRegion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +248,15 @@ public class BGFXBufferRegion extends Struct<BGFXBufferRegion> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static BGFXBufferHandle nhandle(long struct) { return BGFXBufferHandle.create(struct + BGFXBufferRegion.HANDLE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + BGFXBufferRegion.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + BGFXBufferRegion.SIZE); }
-    /** Unsafe version of {@link #rowPitch}. */
+    /** Unsafe version of {@link #rowPitch() rowPitch}. */
     public static int nrowPitch(long struct) { return memGetInt(struct + BGFXBufferRegion.ROWPITCH); }
-    /** Unsafe version of {@link #slicePitch}. */
+    /** Unsafe version of {@link #slicePitch() slicePitch}. */
     public static int nslicePitch(long struct) { return memGetInt(struct + BGFXBufferRegion.SLICEPITCH); }
 
     /** Unsafe version of {@link #handle(BGFXBufferHandle) handle}. */
@@ -320,20 +314,15 @@ public class BGFXBufferRegion extends Struct<BGFXBufferRegion> implements Native
         }
 
         /** @return a {@link BGFXBufferHandle} view of the {@code handle} field. */
-        @NativeType("bgfx_buffer_handle_t")
-        public BGFXBufferHandle handle() { return BGFXBufferRegion.nhandle(address()); }
+        public @NativeType("bgfx_buffer_handle_t") BGFXBufferHandle handle() { return BGFXBufferRegion.nhandle(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return BGFXBufferRegion.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return BGFXBufferRegion.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return BGFXBufferRegion.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return BGFXBufferRegion.nsize(address()); }
         /** @return the value of the {@code rowPitch} field. */
-        @NativeType("uint32_t")
-        public int rowPitch() { return BGFXBufferRegion.nrowPitch(address()); }
+        public @NativeType("uint32_t") int rowPitch() { return BGFXBufferRegion.nrowPitch(address()); }
         /** @return the value of the {@code slicePitch} field. */
-        @NativeType("uint32_t")
-        public int slicePitch() { return BGFXBufferRegion.nslicePitch(address()); }
+        public @NativeType("uint32_t") int slicePitch() { return BGFXBufferRegion.nslicePitch(address()); }
 
         /** Copies the specified {@link BGFXBufferHandle} to the {@code handle} field. */
         public BGFXBufferRegion.Buffer handle(@NativeType("bgfx_buffer_handle_t") BGFXBufferHandle value) { BGFXBufferRegion.nhandle(address(), value); return this; }

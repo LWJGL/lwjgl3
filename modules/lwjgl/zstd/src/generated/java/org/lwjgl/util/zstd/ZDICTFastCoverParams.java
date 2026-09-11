@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -25,6 +27,8 @@ import static org.lwjgl.system.MemoryStack.*;
  *     unsigned nbThreads;
  *     double splitPoint;
  *     unsigned accel;
+ *     unsigned shrinkDict;
+ *     unsigned shrinkDictMaxRegression;
  *     {@link ZDICTParams ZDICT_params_t} zParams;
  * }</code></pre>
  */
@@ -46,18 +50,22 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
         NBTHREADS,
         SPLITPOINT,
         ACCEL,
+        SHRINKDICT,
+        SHRINKDICTMAXREGRESSION,
         ZPARAMS;
 
     static {
         ZDICTParams.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
             __member(4),
             __member(4),
             __member(8),
+            __member(4),
+            __member(4),
             __member(4),
             __member(ZDICTParams.SIZEOF, ZDICTParams.ALIGNOF)
         );
@@ -72,8 +80,27 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
         NBTHREADS = layout.offsetof(4);
         SPLITPOINT = layout.offsetof(5);
         ACCEL = layout.offsetof(6);
-        ZPARAMS = layout.offsetof(7);
+        SHRINKDICT = layout.offsetof(7);
+        SHRINKDICTMAXREGRESSION = layout.offsetof(8);
+        ZPARAMS = layout.offsetof(9);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("k", uint32_t)
+        .m("d", uint32_t)
+        .m("f", uint32_t)
+        .m("steps", uint32_t)
+        .m("nbThreads", uint32_t)
+        .m("splitPoint", float64)
+        .m("accel", uint32_t)
+        .m("shrinkDict", uint32_t)
+        .m("shrinkDictMaxRegression", uint32_t)
+        .m("zParams", ZDICTParams.$)
+        .build();
 
     protected ZDICTFastCoverParams(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -91,35 +118,33 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZDICTFastCoverParams(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code k} field. */
-    @NativeType("unsigned")
-    public int k() { return nk(address()); }
+    public @NativeType("unsigned") int k() { return nk(address()); }
     /** @return the value of the {@code d} field. */
-    @NativeType("unsigned")
-    public int d() { return nd(address()); }
+    public @NativeType("unsigned") int d() { return nd(address()); }
     /** @return the value of the {@code f} field. */
-    @NativeType("unsigned")
-    public int f() { return nf(address()); }
+    public @NativeType("unsigned") int f() { return nf(address()); }
     /** @return the value of the {@code steps} field. */
-    @NativeType("unsigned")
-    public int steps() { return nsteps(address()); }
+    public @NativeType("unsigned") int steps() { return nsteps(address()); }
     /** @return the value of the {@code nbThreads} field. */
-    @NativeType("unsigned")
-    public int nbThreads() { return nnbThreads(address()); }
+    public @NativeType("unsigned") int nbThreads() { return nnbThreads(address()); }
     /** @return the value of the {@code splitPoint} field. */
     public double splitPoint() { return nsplitPoint(address()); }
     /** @return the value of the {@code accel} field. */
-    @NativeType("unsigned")
-    public int accel() { return naccel(address()); }
+    public @NativeType("unsigned") int accel() { return naccel(address()); }
+    /** @return the value of the {@code shrinkDict} field. */
+    public @NativeType("unsigned") int shrinkDict() { return nshrinkDict(address()); }
+    /** @return the value of the {@code shrinkDictMaxRegression} field. */
+    public @NativeType("unsigned") int shrinkDictMaxRegression() { return nshrinkDictMaxRegression(address()); }
     /** @return a {@link ZDICTParams} view of the {@code zParams} field. */
-    @NativeType("ZDICT_params_t")
-    public ZDICTParams zParams() { return nzParams(address()); }
+    public @NativeType("ZDICT_params_t") ZDICTParams zParams() { return nzParams(address()); }
 
     /** Sets the specified value to the {@code k} field. */
     public ZDICTFastCoverParams k(@NativeType("unsigned") int value) { nk(address(), value); return this; }
@@ -135,6 +160,10 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
     public ZDICTFastCoverParams splitPoint(double value) { nsplitPoint(address(), value); return this; }
     /** Sets the specified value to the {@code accel} field. */
     public ZDICTFastCoverParams accel(@NativeType("unsigned") int value) { naccel(address(), value); return this; }
+    /** Sets the specified value to the {@code shrinkDict} field. */
+    public ZDICTFastCoverParams shrinkDict(@NativeType("unsigned") int value) { nshrinkDict(address(), value); return this; }
+    /** Sets the specified value to the {@code shrinkDictMaxRegression} field. */
+    public ZDICTFastCoverParams shrinkDictMaxRegression(@NativeType("unsigned") int value) { nshrinkDictMaxRegression(address(), value); return this; }
     /** Copies the specified {@link ZDICTParams} to the {@code zParams} field. */
     public ZDICTFastCoverParams zParams(@NativeType("ZDICT_params_t") ZDICTParams value) { nzParams(address(), value); return this; }
     /** Passes the {@code zParams} field to the specified {@link java.util.function.Consumer Consumer}. */
@@ -149,6 +178,8 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
         int nbThreads,
         double splitPoint,
         int accel,
+        int shrinkDict,
+        int shrinkDictMaxRegression,
         ZDICTParams zParams
     ) {
         k(k);
@@ -158,8 +189,9 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
         nbThreads(nbThreads);
         splitPoint(splitPoint);
         accel(accel);
+        shrinkDict(shrinkDict);
+        shrinkDictMaxRegression(shrinkDictMaxRegression);
         zParams(zParams);
-
         return this;
     }
 
@@ -189,7 +221,7 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
 
     /** Returns a new {@code ZDICTFastCoverParams} instance allocated with {@link BufferUtils}. */
     public static ZDICTFastCoverParams create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZDICTFastCoverParams(memAddress(container), container);
     }
 
@@ -227,7 +259,7 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
      * @param capacity the buffer capacity
      */
     public static ZDICTFastCoverParams.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -286,21 +318,25 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #k}. */
+    /** Unsafe version of {@link #k() k}. */
     public static int nk(long struct) { return memGetInt(struct + ZDICTFastCoverParams.K); }
-    /** Unsafe version of {@link #d}. */
+    /** Unsafe version of {@link #d() d}. */
     public static int nd(long struct) { return memGetInt(struct + ZDICTFastCoverParams.D); }
-    /** Unsafe version of {@link #f}. */
+    /** Unsafe version of {@link #f() f}. */
     public static int nf(long struct) { return memGetInt(struct + ZDICTFastCoverParams.F); }
-    /** Unsafe version of {@link #steps}. */
+    /** Unsafe version of {@link #steps() steps}. */
     public static int nsteps(long struct) { return memGetInt(struct + ZDICTFastCoverParams.STEPS); }
-    /** Unsafe version of {@link #nbThreads}. */
+    /** Unsafe version of {@link #nbThreads() nbThreads}. */
     public static int nnbThreads(long struct) { return memGetInt(struct + ZDICTFastCoverParams.NBTHREADS); }
-    /** Unsafe version of {@link #splitPoint}. */
+    /** Unsafe version of {@link #splitPoint() splitPoint}. */
     public static double nsplitPoint(long struct) { return memGetDouble(struct + ZDICTFastCoverParams.SPLITPOINT); }
-    /** Unsafe version of {@link #accel}. */
+    /** Unsafe version of {@link #accel() accel}. */
     public static int naccel(long struct) { return memGetInt(struct + ZDICTFastCoverParams.ACCEL); }
-    /** Unsafe version of {@link #zParams}. */
+    /** Unsafe version of {@link #shrinkDict() shrinkDict}. */
+    public static int nshrinkDict(long struct) { return memGetInt(struct + ZDICTFastCoverParams.SHRINKDICT); }
+    /** Unsafe version of {@link #shrinkDictMaxRegression() shrinkDictMaxRegression}. */
+    public static int nshrinkDictMaxRegression(long struct) { return memGetInt(struct + ZDICTFastCoverParams.SHRINKDICTMAXREGRESSION); }
+    /** Unsafe version of {@link #zParams() zParams}. */
     public static ZDICTParams nzParams(long struct) { return ZDICTParams.create(struct + ZDICTFastCoverParams.ZPARAMS); }
 
     /** Unsafe version of {@link #k(int) k}. */
@@ -317,6 +353,10 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
     public static void nsplitPoint(long struct, double value) { memPutDouble(struct + ZDICTFastCoverParams.SPLITPOINT, value); }
     /** Unsafe version of {@link #accel(int) accel}. */
     public static void naccel(long struct, int value) { memPutInt(struct + ZDICTFastCoverParams.ACCEL, value); }
+    /** Unsafe version of {@link #shrinkDict(int) shrinkDict}. */
+    public static void nshrinkDict(long struct, int value) { memPutInt(struct + ZDICTFastCoverParams.SHRINKDICT, value); }
+    /** Unsafe version of {@link #shrinkDictMaxRegression(int) shrinkDictMaxRegression}. */
+    public static void nshrinkDictMaxRegression(long struct, int value) { memPutInt(struct + ZDICTFastCoverParams.SHRINKDICTMAXREGRESSION, value); }
     /** Unsafe version of {@link #zParams(ZDICTParams) zParams}. */
     public static void nzParams(long struct, ZDICTParams value) { memCopy(value.address(), struct + ZDICTFastCoverParams.ZPARAMS, ZDICTParams.SIZEOF); }
 
@@ -364,28 +404,25 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
         }
 
         /** @return the value of the {@code k} field. */
-        @NativeType("unsigned")
-        public int k() { return ZDICTFastCoverParams.nk(address()); }
+        public @NativeType("unsigned") int k() { return ZDICTFastCoverParams.nk(address()); }
         /** @return the value of the {@code d} field. */
-        @NativeType("unsigned")
-        public int d() { return ZDICTFastCoverParams.nd(address()); }
+        public @NativeType("unsigned") int d() { return ZDICTFastCoverParams.nd(address()); }
         /** @return the value of the {@code f} field. */
-        @NativeType("unsigned")
-        public int f() { return ZDICTFastCoverParams.nf(address()); }
+        public @NativeType("unsigned") int f() { return ZDICTFastCoverParams.nf(address()); }
         /** @return the value of the {@code steps} field. */
-        @NativeType("unsigned")
-        public int steps() { return ZDICTFastCoverParams.nsteps(address()); }
+        public @NativeType("unsigned") int steps() { return ZDICTFastCoverParams.nsteps(address()); }
         /** @return the value of the {@code nbThreads} field. */
-        @NativeType("unsigned")
-        public int nbThreads() { return ZDICTFastCoverParams.nnbThreads(address()); }
+        public @NativeType("unsigned") int nbThreads() { return ZDICTFastCoverParams.nnbThreads(address()); }
         /** @return the value of the {@code splitPoint} field. */
         public double splitPoint() { return ZDICTFastCoverParams.nsplitPoint(address()); }
         /** @return the value of the {@code accel} field. */
-        @NativeType("unsigned")
-        public int accel() { return ZDICTFastCoverParams.naccel(address()); }
+        public @NativeType("unsigned") int accel() { return ZDICTFastCoverParams.naccel(address()); }
+        /** @return the value of the {@code shrinkDict} field. */
+        public @NativeType("unsigned") int shrinkDict() { return ZDICTFastCoverParams.nshrinkDict(address()); }
+        /** @return the value of the {@code shrinkDictMaxRegression} field. */
+        public @NativeType("unsigned") int shrinkDictMaxRegression() { return ZDICTFastCoverParams.nshrinkDictMaxRegression(address()); }
         /** @return a {@link ZDICTParams} view of the {@code zParams} field. */
-        @NativeType("ZDICT_params_t")
-        public ZDICTParams zParams() { return ZDICTFastCoverParams.nzParams(address()); }
+        public @NativeType("ZDICT_params_t") ZDICTParams zParams() { return ZDICTFastCoverParams.nzParams(address()); }
 
         /** Sets the specified value to the {@code k} field. */
         public ZDICTFastCoverParams.Buffer k(@NativeType("unsigned") int value) { ZDICTFastCoverParams.nk(address(), value); return this; }
@@ -401,6 +438,10 @@ public class ZDICTFastCoverParams extends Struct<ZDICTFastCoverParams> implement
         public ZDICTFastCoverParams.Buffer splitPoint(double value) { ZDICTFastCoverParams.nsplitPoint(address(), value); return this; }
         /** Sets the specified value to the {@code accel} field. */
         public ZDICTFastCoverParams.Buffer accel(@NativeType("unsigned") int value) { ZDICTFastCoverParams.naccel(address(), value); return this; }
+        /** Sets the specified value to the {@code shrinkDict} field. */
+        public ZDICTFastCoverParams.Buffer shrinkDict(@NativeType("unsigned") int value) { ZDICTFastCoverParams.nshrinkDict(address(), value); return this; }
+        /** Sets the specified value to the {@code shrinkDictMaxRegression} field. */
+        public ZDICTFastCoverParams.Buffer shrinkDictMaxRegression(@NativeType("unsigned") int value) { ZDICTFastCoverParams.nshrinkDictMaxRegression(address(), value); return this; }
         /** Copies the specified {@link ZDICTParams} to the {@code zParams} field. */
         public ZDICTFastCoverParams.Buffer zParams(@NativeType("ZDICT_params_t") ZDICTParams value) { ZDICTFastCoverParams.nzParams(address(), value); return this; }
         /** Passes the {@code zParams} field to the specified {@link java.util.function.Consumer Consumer}. */

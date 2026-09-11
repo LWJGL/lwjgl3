@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkSetLatencyMarkerInfoNV extends Struct<VkSetLatencyMarkerInfoNV> i
         MARKER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkSetLatencyMarkerInfoNV extends Struct<VkSetLatencyMarkerInfoNV> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSetLatencyMarkerInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentID} field. */
-    @NativeType("uint64_t")
-    public long presentID() { return npresentID(address()); }
+    public @NativeType("uint64_t") long presentID() { return npresentID(address()); }
     /** @return the value of the {@code marker} field. */
-    @NativeType("VkLatencyMarkerNV")
-    public int marker() { return nmarker(address()); }
+    public @NativeType("VkLatencyMarkerNV") int marker() { return nmarker(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSetLatencyMarkerInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkSetLatencyMarkerInfoNV extends Struct<VkSetLatencyMarkerInfoNV> i
         pNext(pNext);
         presentID(presentID);
         marker(marker);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkSetLatencyMarkerInfoNV extends Struct<VkSetLatencyMarkerInfoNV> i
 
     /** Returns a new {@code VkSetLatencyMarkerInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkSetLatencyMarkerInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSetLatencyMarkerInfoNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkSetLatencyMarkerInfoNV extends Struct<VkSetLatencyMarkerInfoNV> i
      * @param capacity the buffer capacity
      */
     public static VkSetLatencyMarkerInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkSetLatencyMarkerInfoNV extends Struct<VkSetLatencyMarkerInfoNV> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSetLatencyMarkerInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSetLatencyMarkerInfoNV.PNEXT); }
-    /** Unsafe version of {@link #presentID}. */
+    /** Unsafe version of {@link #presentID() presentID}. */
     public static long npresentID(long struct) { return memGetLong(struct + VkSetLatencyMarkerInfoNV.PRESENTID); }
-    /** Unsafe version of {@link #marker}. */
+    /** Unsafe version of {@link #marker() marker}. */
     public static int nmarker(long struct) { return memGetInt(struct + VkSetLatencyMarkerInfoNV.MARKER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkSetLatencyMarkerInfoNV extends Struct<VkSetLatencyMarkerInfoNV> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSetLatencyMarkerInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSetLatencyMarkerInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSetLatencyMarkerInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSetLatencyMarkerInfoNV.npNext(address()); }
         /** @return the value of the {@code presentID} field. */
-        @NativeType("uint64_t")
-        public long presentID() { return VkSetLatencyMarkerInfoNV.npresentID(address()); }
+        public @NativeType("uint64_t") long presentID() { return VkSetLatencyMarkerInfoNV.npresentID(address()); }
         /** @return the value of the {@code marker} field. */
-        @NativeType("VkLatencyMarkerNV")
-        public int marker() { return VkSetLatencyMarkerInfoNV.nmarker(address()); }
+        public @NativeType("VkLatencyMarkerNV") int marker() { return VkSetLatencyMarkerInfoNV.nmarker(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSetLatencyMarkerInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkSetLatencyMarkerInfoNV.nsType(address(), value); return this; }

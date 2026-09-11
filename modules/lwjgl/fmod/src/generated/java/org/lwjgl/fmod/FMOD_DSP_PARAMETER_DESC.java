@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class FMOD_DSP_PARAMETER_DESC extends Struct<FMOD_DSP_PARAMETER_DESC> imp
         DATADESC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, 16),
             __array(1, 16),
@@ -93,33 +92,27 @@ public class FMOD_DSP_PARAMETER_DESC extends Struct<FMOD_DSP_PARAMETER_DESC> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_DESC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("FMOD_DSP_PARAMETER_TYPE")
-    public int type() { return ntype(address()); }
+    public @NativeType("FMOD_DSP_PARAMETER_TYPE") int type() { return ntype(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[16]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[16]") ByteBuffer name() { return nname(address()); }
     /** @return the value at the specified index of the {@code name} field. */
-    @NativeType("char")
-    public byte name(int index) { return nname(address(), index); }
+    public @NativeType("char") byte name(int index) { return nname(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code label} field. */
-    @NativeType("char[16]")
-    public ByteBuffer label() { return nlabel(address()); }
+    public @NativeType("char[16]") ByteBuffer label() { return nlabel(address()); }
     /** @return the value at the specified index of the {@code label} field. */
-    @NativeType("char")
-    public byte label(int index) { return nlabel(address(), index); }
+    public @NativeType("char") byte label(int index) { return nlabel(address(), index); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char const *")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char const *") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char const *")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char const *") String descriptionString() { return ndescriptionString(address()); }
     /** @return a {@link FMOD_DSP_PARAMETER_DESC_FLOAT} view of the {@code floatdesc} field. */
     public FMOD_DSP_PARAMETER_DESC_FLOAT floatdesc() { return nfloatdesc(address()); }
     /** @return a {@link FMOD_DSP_PARAMETER_DESC_INT} view of the {@code intdesc} field. */
@@ -184,7 +177,7 @@ public class FMOD_DSP_PARAMETER_DESC extends Struct<FMOD_DSP_PARAMETER_DESC> imp
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_DESC} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_DESC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_DESC(memAddress(container), container);
     }
 
@@ -222,7 +215,7 @@ public class FMOD_DSP_PARAMETER_DESC extends Struct<FMOD_DSP_PARAMETER_DESC> imp
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_DESC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,56 +274,54 @@ public class FMOD_DSP_PARAMETER_DESC extends Struct<FMOD_DSP_PARAMETER_DESC> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_DESC.TYPE); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + FMOD_DSP_PARAMETER_DESC.NAME, 16); }
     /** Unsafe version of {@link #name(int) name}. */
-    public static byte nname(long struct, int index) {
-        return memGetByte(struct + FMOD_DSP_PARAMETER_DESC.NAME + check(index, 16) * 1);
-    }
-    /** Unsafe version of {@link #label}. */
+    public static byte nname(long struct, int index) { return memGetByte(struct + FMOD_DSP_PARAMETER_DESC.NAME + check(index, 16) * 1); }
+    /** Unsafe version of {@link #label() label}. */
     public static ByteBuffer nlabel(long struct) { return memByteBuffer(struct + FMOD_DSP_PARAMETER_DESC.LABEL, 16); }
     /** Unsafe version of {@link #label(int) label}. */
-    public static byte nlabel(long struct, int index) {
-        return memGetByte(struct + FMOD_DSP_PARAMETER_DESC.LABEL + check(index, 16) * 1);
-    }
-    /** Unsafe version of {@link #description}. */
+    public static byte nlabel(long struct, int index) { return memGetByte(struct + FMOD_DSP_PARAMETER_DESC.LABEL + check(index, 16) * 1); }
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_DSP_PARAMETER_DESC.DESCRIPTION)); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(memGetAddress(struct + FMOD_DSP_PARAMETER_DESC.DESCRIPTION)); }
-    /** Unsafe version of {@link #floatdesc}. */
+    /** Unsafe version of {@link #floatdesc() floatdesc}. */
     public static FMOD_DSP_PARAMETER_DESC_FLOAT nfloatdesc(long struct) { return FMOD_DSP_PARAMETER_DESC_FLOAT.create(struct + FMOD_DSP_PARAMETER_DESC.FLOATDESC); }
-    /** Unsafe version of {@link #intdesc}. */
+    /** Unsafe version of {@link #intdesc() intdesc}. */
     public static FMOD_DSP_PARAMETER_DESC_INT nintdesc(long struct) { return FMOD_DSP_PARAMETER_DESC_INT.create(struct + FMOD_DSP_PARAMETER_DESC.INTDESC); }
-    /** Unsafe version of {@link #booldesc}. */
+    /** Unsafe version of {@link #booldesc() booldesc}. */
     public static FMOD_DSP_PARAMETER_DESC_BOOL nbooldesc(long struct) { return FMOD_DSP_PARAMETER_DESC_BOOL.create(struct + FMOD_DSP_PARAMETER_DESC.BOOLDESC); }
-    /** Unsafe version of {@link #datadesc}. */
+    /** Unsafe version of {@link #datadesc() datadesc}. */
     public static FMOD_DSP_PARAMETER_DESC_DATA ndatadesc(long struct) { return FMOD_DSP_PARAMETER_DESC_DATA.create(struct + FMOD_DSP_PARAMETER_DESC.DATADESC); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + FMOD_DSP_PARAMETER_DESC.TYPE, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 16); }
+        if (CHECKS) {
+            checkGT(value, 16);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_PARAMETER_DESC.NAME, value.remaining() * 1);
     }
     /** Unsafe version of {@link #name(int, byte) name}. */
-    public static void nname(long struct, int index, byte value) {
-        memPutByte(struct + FMOD_DSP_PARAMETER_DESC.NAME + check(index, 16) * 1, value);
-    }
+    public static void nname(long struct, int index, byte value) { memPutByte(struct + FMOD_DSP_PARAMETER_DESC.NAME + check(index, 16) * 1, value); }
     /** Unsafe version of {@link #label(ByteBuffer) label}. */
     public static void nlabel(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 16); }
+        if (CHECKS) {
+            checkGT(value, 16);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_PARAMETER_DESC.LABEL, value.remaining() * 1);
     }
     /** Unsafe version of {@link #label(int, byte) label}. */
-    public static void nlabel(long struct, int index, byte value) {
-        memPutByte(struct + FMOD_DSP_PARAMETER_DESC.LABEL + check(index, 16) * 1, value);
-    }
+    public static void nlabel(long struct, int index, byte value) { memPutByte(struct + FMOD_DSP_PARAMETER_DESC.LABEL + check(index, 16) * 1, value); }
     /** Unsafe version of {@link #description(ByteBuffer) description}. */
     public static void ndescription(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_DSP_PARAMETER_DESC.DESCRIPTION, memAddress(value));
     }
     /** Unsafe version of {@link #floatdesc(FMOD_DSP_PARAMETER_DESC_FLOAT) floatdesc}. */
@@ -395,26 +386,19 @@ public class FMOD_DSP_PARAMETER_DESC extends Struct<FMOD_DSP_PARAMETER_DESC> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("FMOD_DSP_PARAMETER_TYPE")
-        public int type() { return FMOD_DSP_PARAMETER_DESC.ntype(address()); }
+        public @NativeType("FMOD_DSP_PARAMETER_TYPE") int type() { return FMOD_DSP_PARAMETER_DESC.ntype(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[16]")
-        public ByteBuffer name() { return FMOD_DSP_PARAMETER_DESC.nname(address()); }
+        public @NativeType("char[16]") ByteBuffer name() { return FMOD_DSP_PARAMETER_DESC.nname(address()); }
         /** @return the value at the specified index of the {@code name} field. */
-        @NativeType("char")
-        public byte name(int index) { return FMOD_DSP_PARAMETER_DESC.nname(address(), index); }
+        public @NativeType("char") byte name(int index) { return FMOD_DSP_PARAMETER_DESC.nname(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code label} field. */
-        @NativeType("char[16]")
-        public ByteBuffer label() { return FMOD_DSP_PARAMETER_DESC.nlabel(address()); }
+        public @NativeType("char[16]") ByteBuffer label() { return FMOD_DSP_PARAMETER_DESC.nlabel(address()); }
         /** @return the value at the specified index of the {@code label} field. */
-        @NativeType("char")
-        public byte label(int index) { return FMOD_DSP_PARAMETER_DESC.nlabel(address(), index); }
+        public @NativeType("char") byte label(int index) { return FMOD_DSP_PARAMETER_DESC.nlabel(address(), index); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char const *")
-        public ByteBuffer description() { return FMOD_DSP_PARAMETER_DESC.ndescription(address()); }
+        public @NativeType("char const *") ByteBuffer description() { return FMOD_DSP_PARAMETER_DESC.ndescription(address()); }
         /** @return the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char const *")
-        public String descriptionString() { return FMOD_DSP_PARAMETER_DESC.ndescriptionString(address()); }
+        public @NativeType("char const *") String descriptionString() { return FMOD_DSP_PARAMETER_DESC.ndescriptionString(address()); }
         /** @return a {@link FMOD_DSP_PARAMETER_DESC_FLOAT} view of the {@code floatdesc} field. */
         public FMOD_DSP_PARAMETER_DESC_FLOAT floatdesc() { return FMOD_DSP_PARAMETER_DESC.nfloatdesc(address()); }
         /** @return a {@link FMOD_DSP_PARAMETER_DESC_INT} view of the {@code intdesc} field. */

@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTBufferStorage {
@@ -61,33 +59,6 @@ public class EXTBufferStorage {
     /** {@code void glBufferStorageEXT(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
     public static void glBufferStorageEXT(@NativeType("GLenum") int target, @NativeType("void const *") FloatBuffer data, @NativeType("GLbitfield") int flags) {
         nglBufferStorageEXT(target, Integer.toUnsignedLong(data.remaining()) << 2, memAddress(data), flags);
-    }
-
-    /** {@code void glBufferStorageEXT(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glBufferStorageEXT(@NativeType("GLenum") int target, @NativeType("void const *") short[] data, @NativeType("GLbitfield") int flags) {
-        long __functionAddress = GLES.getICD().glBufferStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(target, Integer.toUnsignedLong(data.length) << 1, data, flags, __functionAddress);
-    }
-
-    /** {@code void glBufferStorageEXT(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glBufferStorageEXT(@NativeType("GLenum") int target, @NativeType("void const *") int[] data, @NativeType("GLbitfield") int flags) {
-        long __functionAddress = GLES.getICD().glBufferStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(target, Integer.toUnsignedLong(data.length) << 2, data, flags, __functionAddress);
-    }
-
-    /** {@code void glBufferStorageEXT(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glBufferStorageEXT(@NativeType("GLenum") int target, @NativeType("void const *") float[] data, @NativeType("GLbitfield") int flags) {
-        long __functionAddress = GLES.getICD().glBufferStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(target, Integer.toUnsignedLong(data.length) << 2, data, flags, __functionAddress);
     }
 
 }

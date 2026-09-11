@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTPerformanceSettings {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int PerfSettingsSetPerformanceLevelEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int domain, @FFMUnsigned int level);
+    }
 
     public static final int XR_EXT_performance_settings_SPEC_VERSION = 4;
 
@@ -45,13 +55,9 @@ public class EXTPerformanceSettings {
     // --- [ xrPerfSettingsSetPerformanceLevelEXT ] ---
 
     /** {@code XrResult xrPerfSettingsSetPerformanceLevelEXT(XrSession session, XrPerfSettingsDomainEXT domain, XrPerfSettingsLevelEXT level)} */
-    @NativeType("XrResult")
-    public static int xrPerfSettingsSetPerformanceLevelEXT(XrSession session, @NativeType("XrPerfSettingsDomainEXT") int domain, @NativeType("XrPerfSettingsLevelEXT") int level) {
-        long __functionAddress = session.getCapabilities().xrPerfSettingsSetPerformanceLevelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), domain, level, __functionAddress);
+    public static @NativeType("XrResult") int xrPerfSettingsSetPerformanceLevelEXT(XrSession session, @NativeType("XrPerfSettingsDomainEXT") int domain, @NativeType("XrPerfSettingsLevelEXT") int level) {
+        var __functionAddress = session.capabilities().xrPerfSettingsSetPerformanceLevelEXT;
+        return $.PerfSettingsSetPerformanceLevelEXT(__functionAddress, session.address(), domain, level);
     }
 
 }

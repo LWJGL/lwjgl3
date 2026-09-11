@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class XrSurfaceAnchorCreateInfoANDROID extends Struct<XrSurfaceAnchorCrea
     static {
         XrQuaternionf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -91,24 +90,21 @@ public class XrSurfaceAnchorCreateInfoANDROID extends Struct<XrSurfaceAnchorCrea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSurfaceAnchorCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code geospatialTracker} field. */
-    @NativeType("XrGeospatialTrackerANDROID")
-    public long geospatialTracker() { return ngeospatialTracker(address()); }
+    public @NativeType("XrGeospatialTrackerANDROID") long geospatialTracker() { return ngeospatialTracker(address()); }
     /** @return the value of the {@code surfaceAnchorType} field. */
-    @NativeType("XrSurfaceAnchorTypeANDROID")
-    public int surfaceAnchorType() { return nsurfaceAnchorType(address()); }
+    public @NativeType("XrSurfaceAnchorTypeANDROID") int surfaceAnchorType() { return nsurfaceAnchorType(address()); }
     /** @return a {@link XrQuaternionf} view of the {@code eastUpSouthOrientation} field. */
     public XrQuaternionf eastUpSouthOrientation() { return neastUpSouthOrientation(address()); }
     /** @return the value of the {@code latitude} field. */
@@ -158,7 +154,6 @@ public class XrSurfaceAnchorCreateInfoANDROID extends Struct<XrSurfaceAnchorCrea
         latitude(latitude);
         longitude(longitude);
         altitudeRelativeToSurface(altitudeRelativeToSurface);
-
         return this;
     }
 
@@ -188,7 +183,7 @@ public class XrSurfaceAnchorCreateInfoANDROID extends Struct<XrSurfaceAnchorCrea
 
     /** Returns a new {@code XrSurfaceAnchorCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSurfaceAnchorCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSurfaceAnchorCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -226,7 +221,7 @@ public class XrSurfaceAnchorCreateInfoANDROID extends Struct<XrSurfaceAnchorCrea
      * @param capacity the buffer capacity
      */
     public static XrSurfaceAnchorCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -285,21 +280,21 @@ public class XrSurfaceAnchorCreateInfoANDROID extends Struct<XrSurfaceAnchorCrea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSurfaceAnchorCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSurfaceAnchorCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #geospatialTracker}. */
+    /** Unsafe version of {@link #geospatialTracker() geospatialTracker}. */
     public static long ngeospatialTracker(long struct) { return memGetAddress(struct + XrSurfaceAnchorCreateInfoANDROID.GEOSPATIALTRACKER); }
-    /** Unsafe version of {@link #surfaceAnchorType}. */
+    /** Unsafe version of {@link #surfaceAnchorType() surfaceAnchorType}. */
     public static int nsurfaceAnchorType(long struct) { return memGetInt(struct + XrSurfaceAnchorCreateInfoANDROID.SURFACEANCHORTYPE); }
-    /** Unsafe version of {@link #eastUpSouthOrientation}. */
+    /** Unsafe version of {@link #eastUpSouthOrientation() eastUpSouthOrientation}. */
     public static XrQuaternionf neastUpSouthOrientation(long struct) { return XrQuaternionf.create(struct + XrSurfaceAnchorCreateInfoANDROID.EASTUPSOUTHORIENTATION); }
-    /** Unsafe version of {@link #latitude}. */
+    /** Unsafe version of {@link #latitude() latitude}. */
     public static double nlatitude(long struct) { return memGetDouble(struct + XrSurfaceAnchorCreateInfoANDROID.LATITUDE); }
-    /** Unsafe version of {@link #longitude}. */
+    /** Unsafe version of {@link #longitude() longitude}. */
     public static double nlongitude(long struct) { return memGetDouble(struct + XrSurfaceAnchorCreateInfoANDROID.LONGITUDE); }
-    /** Unsafe version of {@link #altitudeRelativeToSurface}. */
+    /** Unsafe version of {@link #altitudeRelativeToSurface() altitudeRelativeToSurface}. */
     public static double naltitudeRelativeToSurface(long struct) { return memGetDouble(struct + XrSurfaceAnchorCreateInfoANDROID.ALTITUDERELATIVETOSURFACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -372,17 +367,13 @@ public class XrSurfaceAnchorCreateInfoANDROID extends Struct<XrSurfaceAnchorCrea
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSurfaceAnchorCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSurfaceAnchorCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSurfaceAnchorCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSurfaceAnchorCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code geospatialTracker} field. */
-        @NativeType("XrGeospatialTrackerANDROID")
-        public long geospatialTracker() { return XrSurfaceAnchorCreateInfoANDROID.ngeospatialTracker(address()); }
+        public @NativeType("XrGeospatialTrackerANDROID") long geospatialTracker() { return XrSurfaceAnchorCreateInfoANDROID.ngeospatialTracker(address()); }
         /** @return the value of the {@code surfaceAnchorType} field. */
-        @NativeType("XrSurfaceAnchorTypeANDROID")
-        public int surfaceAnchorType() { return XrSurfaceAnchorCreateInfoANDROID.nsurfaceAnchorType(address()); }
+        public @NativeType("XrSurfaceAnchorTypeANDROID") int surfaceAnchorType() { return XrSurfaceAnchorCreateInfoANDROID.nsurfaceAnchorType(address()); }
         /** @return a {@link XrQuaternionf} view of the {@code eastUpSouthOrientation} field. */
         public XrQuaternionf eastUpSouthOrientation() { return XrSurfaceAnchorCreateInfoANDROID.neastUpSouthOrientation(address()); }
         /** @return the value of the {@code latitude} field. */

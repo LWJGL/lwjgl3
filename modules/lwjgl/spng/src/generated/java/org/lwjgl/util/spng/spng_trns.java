@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
         TYPE3_ALPHA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -82,33 +81,27 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_trns(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code gray} field. */
-    @NativeType("uint16_t")
-    public short gray() { return ngray(address()); }
+    public @NativeType("uint16_t") short gray() { return ngray(address()); }
     /** @return the value of the {@code red} field. */
-    @NativeType("uint16_t")
-    public short red() { return nred(address()); }
+    public @NativeType("uint16_t") short red() { return nred(address()); }
     /** @return the value of the {@code green} field. */
-    @NativeType("uint16_t")
-    public short green() { return ngreen(address()); }
+    public @NativeType("uint16_t") short green() { return ngreen(address()); }
     /** @return the value of the {@code blue} field. */
-    @NativeType("uint16_t")
-    public short blue() { return nblue(address()); }
+    public @NativeType("uint16_t") short blue() { return nblue(address()); }
     /** @return the value of the {@code n_type3_entries} field. */
-    @NativeType("uint32_t")
-    public int n_type3_entries() { return nn_type3_entries(address()); }
+    public @NativeType("uint32_t") int n_type3_entries() { return nn_type3_entries(address()); }
     /** @return a {@link ByteBuffer} view of the {@code type3_alpha} field. */
-    @NativeType("uint8_t[256]")
-    public ByteBuffer type3_alpha() { return ntype3_alpha(address()); }
+    public @NativeType("uint8_t[256]") ByteBuffer type3_alpha() { return ntype3_alpha(address()); }
     /** @return the value at the specified index of the {@code type3_alpha} field. */
-    @NativeType("uint8_t")
-    public byte type3_alpha(int index) { return ntype3_alpha(address(), index); }
+    public @NativeType("uint8_t") byte type3_alpha(int index) { return ntype3_alpha(address(), index); }
 
     /** Sets the specified value to the {@code gray} field. */
     public spng_trns gray(@NativeType("uint16_t") short value) { ngray(address(), value); return this; }
@@ -136,7 +129,6 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
         green(green);
         blue(blue);
         type3_alpha(type3_alpha);
-
         return this;
     }
 
@@ -166,7 +158,7 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
 
     /** Returns a new {@code spng_trns} instance allocated with {@link BufferUtils}. */
     public static spng_trns create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_trns(memAddress(container), container);
     }
 
@@ -204,7 +196,7 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_trns.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -263,22 +255,20 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #gray}. */
+    /** Unsafe version of {@link #gray() gray}. */
     public static short ngray(long struct) { return memGetShort(struct + spng_trns.GRAY); }
-    /** Unsafe version of {@link #red}. */
+    /** Unsafe version of {@link #red() red}. */
     public static short nred(long struct) { return memGetShort(struct + spng_trns.RED); }
-    /** Unsafe version of {@link #green}. */
+    /** Unsafe version of {@link #green() green}. */
     public static short ngreen(long struct) { return memGetShort(struct + spng_trns.GREEN); }
-    /** Unsafe version of {@link #blue}. */
+    /** Unsafe version of {@link #blue() blue}. */
     public static short nblue(long struct) { return memGetShort(struct + spng_trns.BLUE); }
-    /** Unsafe version of {@link #n_type3_entries}. */
+    /** Unsafe version of {@link #n_type3_entries() n_type3_entries}. */
     public static int nn_type3_entries(long struct) { return memGetInt(struct + spng_trns.N_TYPE3_ENTRIES); }
-    /** Unsafe version of {@link #type3_alpha}. */
+    /** Unsafe version of {@link #type3_alpha() type3_alpha}. */
     public static ByteBuffer ntype3_alpha(long struct) { return memByteBuffer(struct + spng_trns.TYPE3_ALPHA, nn_type3_entries(struct)); }
     /** Unsafe version of {@link #type3_alpha(int) type3_alpha}. */
-    public static byte ntype3_alpha(long struct, int index) {
-        return memGetByte(struct + spng_trns.TYPE3_ALPHA + check(index, 256) * 1);
-    }
+    public static byte ntype3_alpha(long struct, int index) { return memGetByte(struct + spng_trns.TYPE3_ALPHA + check(index, 256) * 1); }
 
     /** Unsafe version of {@link #gray(short) gray}. */
     public static void ngray(long struct, short value) { memPutShort(struct + spng_trns.GRAY, value); }
@@ -292,14 +282,14 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
     public static void nn_type3_entries(long struct, int value) { memPutInt(struct + spng_trns.N_TYPE3_ENTRIES, value); }
     /** Unsafe version of {@link #type3_alpha(ByteBuffer) type3_alpha}. */
     public static void ntype3_alpha(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 256); }
+        if (CHECKS) {
+            checkGT(value, 256);
+        }
         memCopy(memAddress(value), struct + spng_trns.TYPE3_ALPHA, value.remaining() * 1);
         nn_type3_entries(struct, value.remaining());
     }
     /** Unsafe version of {@link #type3_alpha(int, byte) type3_alpha}. */
-    public static void ntype3_alpha(long struct, int index, byte value) {
-        memPutByte(struct + spng_trns.TYPE3_ALPHA + check(index, 256) * 1, value);
-    }
+    public static void ntype3_alpha(long struct, int index, byte value) { memPutByte(struct + spng_trns.TYPE3_ALPHA + check(index, 256) * 1, value); }
 
     // -----------------------------------
 
@@ -345,26 +335,19 @@ public class spng_trns extends Struct<spng_trns> implements NativeResource {
         }
 
         /** @return the value of the {@code gray} field. */
-        @NativeType("uint16_t")
-        public short gray() { return spng_trns.ngray(address()); }
+        public @NativeType("uint16_t") short gray() { return spng_trns.ngray(address()); }
         /** @return the value of the {@code red} field. */
-        @NativeType("uint16_t")
-        public short red() { return spng_trns.nred(address()); }
+        public @NativeType("uint16_t") short red() { return spng_trns.nred(address()); }
         /** @return the value of the {@code green} field. */
-        @NativeType("uint16_t")
-        public short green() { return spng_trns.ngreen(address()); }
+        public @NativeType("uint16_t") short green() { return spng_trns.ngreen(address()); }
         /** @return the value of the {@code blue} field. */
-        @NativeType("uint16_t")
-        public short blue() { return spng_trns.nblue(address()); }
+        public @NativeType("uint16_t") short blue() { return spng_trns.nblue(address()); }
         /** @return the value of the {@code n_type3_entries} field. */
-        @NativeType("uint32_t")
-        public int n_type3_entries() { return spng_trns.nn_type3_entries(address()); }
+        public @NativeType("uint32_t") int n_type3_entries() { return spng_trns.nn_type3_entries(address()); }
         /** @return a {@link ByteBuffer} view of the {@code type3_alpha} field. */
-        @NativeType("uint8_t[256]")
-        public ByteBuffer type3_alpha() { return spng_trns.ntype3_alpha(address()); }
+        public @NativeType("uint8_t[256]") ByteBuffer type3_alpha() { return spng_trns.ntype3_alpha(address()); }
         /** @return the value at the specified index of the {@code type3_alpha} field. */
-        @NativeType("uint8_t")
-        public byte type3_alpha(int index) { return spng_trns.ntype3_alpha(address(), index); }
+        public @NativeType("uint8_t") byte type3_alpha(int index) { return spng_trns.ntype3_alpha(address(), index); }
 
         /** Sets the specified value to the {@code gray} field. */
         public spng_trns.Buffer gray(@NativeType("uint16_t") short value) { spng_trns.ngray(address(), value); return this; }

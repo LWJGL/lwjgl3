@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSystemFaceTrackingProperties2FB extends Struct<XrSystemFaceTracki
         SUPPORTSAUDIOFACETRACKING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSystemFaceTrackingProperties2FB extends Struct<XrSystemFaceTracki
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemFaceTrackingProperties2FB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsVisualFaceTracking} field. */
-    @NativeType("XrBool32")
-    public boolean supportsVisualFaceTracking() { return nsupportsVisualFaceTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsVisualFaceTracking() { return nsupportsVisualFaceTracking(address()) != 0; }
     /** @return the value of the {@code supportsAudioFaceTracking} field. */
-    @NativeType("XrBool32")
-    public boolean supportsAudioFaceTracking() { return nsupportsAudioFaceTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsAudioFaceTracking() { return nsupportsAudioFaceTracking(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemFaceTrackingProperties2FB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrSystemFaceTrackingProperties2FB extends Struct<XrSystemFaceTracki
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrSystemFaceTrackingProperties2FB extends Struct<XrSystemFaceTracki
 
     /** Returns a new {@code XrSystemFaceTrackingProperties2FB} instance allocated with {@link BufferUtils}. */
     public static XrSystemFaceTrackingProperties2FB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemFaceTrackingProperties2FB(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class XrSystemFaceTrackingProperties2FB extends Struct<XrSystemFaceTracki
      * @param capacity the buffer capacity
      */
     public static XrSystemFaceTrackingProperties2FB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class XrSystemFaceTrackingProperties2FB extends Struct<XrSystemFaceTracki
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemFaceTrackingProperties2FB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemFaceTrackingProperties2FB.NEXT); }
-    /** Unsafe version of {@link #supportsVisualFaceTracking}. */
+    /** Unsafe version of {@link #supportsVisualFaceTracking() supportsVisualFaceTracking}. */
     public static int nsupportsVisualFaceTracking(long struct) { return memGetInt(struct + XrSystemFaceTrackingProperties2FB.SUPPORTSVISUALFACETRACKING); }
-    /** Unsafe version of {@link #supportsAudioFaceTracking}. */
+    /** Unsafe version of {@link #supportsAudioFaceTracking() supportsAudioFaceTracking}. */
     public static int nsupportsAudioFaceTracking(long struct) { return memGetInt(struct + XrSystemFaceTrackingProperties2FB.SUPPORTSAUDIOFACETRACKING); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,17 +285,13 @@ public class XrSystemFaceTrackingProperties2FB extends Struct<XrSystemFaceTracki
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemFaceTrackingProperties2FB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemFaceTrackingProperties2FB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemFaceTrackingProperties2FB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemFaceTrackingProperties2FB.nnext(address()); }
         /** @return the value of the {@code supportsVisualFaceTracking} field. */
-        @NativeType("XrBool32")
-        public boolean supportsVisualFaceTracking() { return XrSystemFaceTrackingProperties2FB.nsupportsVisualFaceTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsVisualFaceTracking() { return XrSystemFaceTrackingProperties2FB.nsupportsVisualFaceTracking(address()) != 0; }
         /** @return the value of the {@code supportsAudioFaceTracking} field. */
-        @NativeType("XrBool32")
-        public boolean supportsAudioFaceTracking() { return XrSystemFaceTrackingProperties2FB.nsupportsAudioFaceTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsAudioFaceTracking() { return XrSystemFaceTrackingProperties2FB.nsupportsAudioFaceTracking(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemFaceTrackingProperties2FB.Buffer type(@NativeType("XrStructureType") int value) { XrSystemFaceTrackingProperties2FB.ntype(address(), value); return this; }

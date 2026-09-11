@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class FT_Palette_Data extends Struct<FT_Palette_Data> implements NativeRe
         PALETTE_ENTRY_NAME_IDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -76,27 +75,23 @@ public class FT_Palette_Data extends Struct<FT_Palette_Data> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Palette_Data(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_palettes} field. */
-    @NativeType("FT_UShort")
-    public short num_palettes() { return nnum_palettes(address()); }
+    public @NativeType("FT_UShort") short num_palettes() { return nnum_palettes(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code palette_name_ids} field. */
-    @NativeType("FT_UShort const *")
-    public @Nullable ShortBuffer palette_name_ids() { return npalette_name_ids(address()); }
+    public @Nullable @NativeType("FT_UShort const *") ShortBuffer palette_name_ids() { return npalette_name_ids(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code palette_flags} field. */
-    @NativeType("FT_UShort const *")
-    public @Nullable ShortBuffer palette_flags() { return npalette_flags(address()); }
+    public @Nullable @NativeType("FT_UShort const *") ShortBuffer palette_flags() { return npalette_flags(address()); }
     /** @return the value of the {@code num_palette_entries} field. */
-    @NativeType("FT_UShort")
-    public short num_palette_entries() { return nnum_palette_entries(address()); }
+    public @NativeType("FT_UShort") short num_palette_entries() { return nnum_palette_entries(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code palette_entry_name_ids} field. */
-    @NativeType("FT_UShort const *")
-    public @Nullable ShortBuffer palette_entry_name_ids() { return npalette_entry_name_ids(address()); }
+    public @Nullable @NativeType("FT_UShort const *") ShortBuffer palette_entry_name_ids() { return npalette_entry_name_ids(address()); }
 
     // -----------------------------------
 
@@ -112,7 +107,7 @@ public class FT_Palette_Data extends Struct<FT_Palette_Data> implements NativeRe
 
     /** Returns a new {@code FT_Palette_Data} instance allocated with {@link BufferUtils}. */
     public static FT_Palette_Data create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Palette_Data(memAddress(container), container);
     }
 
@@ -150,7 +145,7 @@ public class FT_Palette_Data extends Struct<FT_Palette_Data> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static FT_Palette_Data.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -209,13 +204,13 @@ public class FT_Palette_Data extends Struct<FT_Palette_Data> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_palettes}. */
+    /** Unsafe version of {@link #num_palettes() num_palettes}. */
     public static short nnum_palettes(long struct) { return memGetShort(struct + FT_Palette_Data.NUM_PALETTES); }
     /** Unsafe version of {@link #palette_name_ids() palette_name_ids}. */
     public static @Nullable ShortBuffer npalette_name_ids(long struct) { return memShortBufferSafe(memGetAddress(struct + FT_Palette_Data.PALETTE_NAME_IDS), Short.toUnsignedInt(nnum_palettes(struct))); }
     /** Unsafe version of {@link #palette_flags() palette_flags}. */
     public static @Nullable ShortBuffer npalette_flags(long struct) { return memShortBufferSafe(memGetAddress(struct + FT_Palette_Data.PALETTE_FLAGS), Short.toUnsignedInt(nnum_palettes(struct))); }
-    /** Unsafe version of {@link #num_palette_entries}. */
+    /** Unsafe version of {@link #num_palette_entries() num_palette_entries}. */
     public static short nnum_palette_entries(long struct) { return memGetShort(struct + FT_Palette_Data.NUM_PALETTE_ENTRIES); }
     /** Unsafe version of {@link #palette_entry_name_ids() palette_entry_name_ids}. */
     public static @Nullable ShortBuffer npalette_entry_name_ids(long struct) { return memShortBufferSafe(memGetAddress(struct + FT_Palette_Data.PALETTE_ENTRY_NAME_IDS), Short.toUnsignedInt(nnum_palette_entries(struct))); }
@@ -264,20 +259,15 @@ public class FT_Palette_Data extends Struct<FT_Palette_Data> implements NativeRe
         }
 
         /** @return the value of the {@code num_palettes} field. */
-        @NativeType("FT_UShort")
-        public short num_palettes() { return FT_Palette_Data.nnum_palettes(address()); }
+        public @NativeType("FT_UShort") short num_palettes() { return FT_Palette_Data.nnum_palettes(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code palette_name_ids} field. */
-        @NativeType("FT_UShort const *")
-        public @Nullable ShortBuffer palette_name_ids() { return FT_Palette_Data.npalette_name_ids(address()); }
+        public @Nullable @NativeType("FT_UShort const *") ShortBuffer palette_name_ids() { return FT_Palette_Data.npalette_name_ids(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code palette_flags} field. */
-        @NativeType("FT_UShort const *")
-        public @Nullable ShortBuffer palette_flags() { return FT_Palette_Data.npalette_flags(address()); }
+        public @Nullable @NativeType("FT_UShort const *") ShortBuffer palette_flags() { return FT_Palette_Data.npalette_flags(address()); }
         /** @return the value of the {@code num_palette_entries} field. */
-        @NativeType("FT_UShort")
-        public short num_palette_entries() { return FT_Palette_Data.nnum_palette_entries(address()); }
+        public @NativeType("FT_UShort") short num_palette_entries() { return FT_Palette_Data.nnum_palette_entries(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code palette_entry_name_ids} field. */
-        @NativeType("FT_UShort const *")
-        public @Nullable ShortBuffer palette_entry_name_ids() { return FT_Palette_Data.npalette_entry_name_ids(address()); }
+        public @Nullable @NativeType("FT_UShort const *") ShortBuffer palette_entry_name_ids() { return FT_Palette_Data.npalette_entry_name_ids(address()); }
 
     }
 

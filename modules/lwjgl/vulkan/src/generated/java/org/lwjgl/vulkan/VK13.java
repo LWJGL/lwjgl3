@@ -7,15 +7,62 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class VK13 extends VK12 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceToolProperties(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pToolCount, @FFMNullable @FFMPointer long pToolProperties);
+        int CreatePrivateDataSlot(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pPrivateDataSlot);
+        void DestroyPrivateDataSlot(MemorySegment __functionAddress, @FFMPointer long device, long privateDataSlot, @FFMNullable @FFMPointer long pAllocator);
+        int SetPrivateData(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int objectType, long objectHandle, long privateDataSlot, long data);
+        void GetPrivateData(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int objectType, long objectHandle, long privateDataSlot, @FFMPointer long pData);
+        void CmdPipelineBarrier2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDependencyInfo);
+        void CmdWriteTimestamp2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long stage, long queryPool, @FFMUnsigned int query);
+        int QueueSubmit2(MemorySegment __functionAddress, @FFMPointer long queue, @FFMUnsigned int submitCount, @FFMNullable @FFMPointer long pSubmits, long fence);
+        void CmdCopyBuffer2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyBufferInfo);
+        void CmdCopyImage2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyImageInfo);
+        void CmdCopyBufferToImage2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyBufferToImageInfo);
+        void CmdCopyImageToBuffer2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyImageToBufferInfo);
+        void GetDeviceBufferMemoryRequirements(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetDeviceImageMemoryRequirements(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetDeviceImageSparseMemoryRequirements(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pSparseMemoryRequirementCount, @FFMNullable @FFMPointer long pSparseMemoryRequirements);
+        void CmdSetEvent2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long event, @FFMPointer long pDependencyInfo);
+        void CmdResetEvent2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long event, long stageMask);
+        void CmdWaitEvents2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int eventCount, @FFMPointer long pEvents, @FFMPointer long pDependencyInfos);
+        void CmdBlitImage2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBlitImageInfo);
+        void CmdResolveImage2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pResolveImageInfo);
+        void CmdBeginRendering(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pRenderingInfo);
+        void CmdEndRendering(MemorySegment __functionAddress, @FFMPointer long commandBuffer);
+        void CmdSetCullMode(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int cullMode);
+        void CmdSetFrontFace(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int frontFace);
+        void CmdSetPrimitiveTopology(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int primitiveTopology);
+        void CmdSetViewportWithCount(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int viewportCount, @FFMPointer long pViewports);
+        void CmdSetScissorWithCount(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int scissorCount, @FFMPointer long pScissors);
+        void CmdBindVertexBuffers2(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstBinding, @FFMUnsigned int bindingCount, @FFMPointer long pBuffers, @FFMPointer long pOffsets, @FFMNullable @FFMPointer long pSizes, @FFMNullable @FFMPointer long pStrides);
+        void CmdSetDepthTestEnable(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthTestEnable);
+        void CmdSetDepthWriteEnable(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthWriteEnable);
+        void CmdSetDepthCompareOp(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int depthCompareOp);
+        void CmdSetDepthBoundsTestEnable(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthBoundsTestEnable);
+        void CmdSetStencilTestEnable(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean stencilTestEnable);
+        void CmdSetStencilOp(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int faceMask, @FFMUnsigned int failOp, @FFMUnsigned int passOp, @FFMUnsigned int depthFailOp, @FFMUnsigned int compareOp);
+        void CmdSetRasterizerDiscardEnable(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean rasterizerDiscardEnable);
+        void CmdSetDepthBiasEnable(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthBiasEnable);
+        void CmdSetPrimitiveRestartEnable(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean primitiveRestartEnable);
+    }
 
     public static final int
         VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES                         = 53,
@@ -249,16 +296,12 @@ public class VK13 extends VK12 {
 
     /** {@code VkResult vkGetPhysicalDeviceToolProperties(VkPhysicalDevice physicalDevice, uint32_t * pToolCount, VkPhysicalDeviceToolProperties * pToolProperties)} */
     public static int nvkGetPhysicalDeviceToolProperties(VkPhysicalDevice physicalDevice, long pToolCount, long pToolProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceToolProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pToolCount, pToolProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceToolProperties;
+        return $.GetPhysicalDeviceToolProperties(__functionAddress, physicalDevice.address(), pToolCount, pToolProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceToolProperties(VkPhysicalDevice physicalDevice, uint32_t * pToolCount, VkPhysicalDeviceToolProperties * pToolProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceToolProperties(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pToolCount, @NativeType("VkPhysicalDeviceToolProperties *") VkPhysicalDeviceToolProperties.@Nullable Buffer pToolProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceToolProperties(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pToolCount, @NativeType("VkPhysicalDeviceToolProperties *") VkPhysicalDeviceToolProperties.@Nullable Buffer pToolProperties) {
         if (CHECKS) {
             check(pToolCount, 1);
             checkSafe(pToolProperties, pToolCount.get(pToolCount.position()));
@@ -270,16 +313,12 @@ public class VK13 extends VK12 {
 
     /** {@code VkResult vkCreatePrivateDataSlot(VkDevice device, VkPrivateDataSlotCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkPrivateDataSlot * pPrivateDataSlot)} */
     public static int nvkCreatePrivateDataSlot(VkDevice device, long pCreateInfo, long pAllocator, long pPrivateDataSlot) {
-        long __functionAddress = device.getCapabilities().vkCreatePrivateDataSlot;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pPrivateDataSlot, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreatePrivateDataSlot;
+        return $.CreatePrivateDataSlot(__functionAddress, device.address(), pCreateInfo, pAllocator, pPrivateDataSlot);
     }
 
     /** {@code VkResult vkCreatePrivateDataSlot(VkDevice device, VkPrivateDataSlotCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkPrivateDataSlot * pPrivateDataSlot)} */
-    @NativeType("VkResult")
-    public static int vkCreatePrivateDataSlot(VkDevice device, @NativeType("VkPrivateDataSlotCreateInfo const *") VkPrivateDataSlotCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPrivateDataSlot *") LongBuffer pPrivateDataSlot) {
+    public static @NativeType("VkResult") int vkCreatePrivateDataSlot(VkDevice device, @NativeType("VkPrivateDataSlotCreateInfo const *") VkPrivateDataSlotCreateInfo pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkPrivateDataSlot *") LongBuffer pPrivateDataSlot) {
         if (CHECKS) {
             check(pPrivateDataSlot, 1);
         }
@@ -290,39 +329,29 @@ public class VK13 extends VK12 {
 
     /** {@code void vkDestroyPrivateDataSlot(VkDevice device, VkPrivateDataSlot privateDataSlot, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyPrivateDataSlot(VkDevice device, long privateDataSlot, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyPrivateDataSlot;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), privateDataSlot, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyPrivateDataSlot;
+        $.DestroyPrivateDataSlot(__functionAddress, device.address(), privateDataSlot, pAllocator);
     }
 
     /** {@code void vkDestroyPrivateDataSlot(VkDevice device, VkPrivateDataSlot privateDataSlot, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyPrivateDataSlot(VkDevice device, @NativeType("VkPrivateDataSlot") long privateDataSlot, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyPrivateDataSlot(VkDevice device, @NativeType("VkPrivateDataSlot") long privateDataSlot, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyPrivateDataSlot(device, privateDataSlot, memAddressSafe(pAllocator));
     }
 
     // --- [ vkSetPrivateData ] ---
 
     /** {@code VkResult vkSetPrivateData(VkDevice device, VkObjectType objectType, uint64_t objectHandle, VkPrivateDataSlot privateDataSlot, uint64_t data)} */
-    @NativeType("VkResult")
-    public static int vkSetPrivateData(VkDevice device, @NativeType("VkObjectType") int objectType, @NativeType("uint64_t") long objectHandle, @NativeType("VkPrivateDataSlot") long privateDataSlot, @NativeType("uint64_t") long data) {
-        long __functionAddress = device.getCapabilities().vkSetPrivateData;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJJJI(device.address(), objectType, objectHandle, privateDataSlot, data, __functionAddress);
+    public static @NativeType("VkResult") int vkSetPrivateData(VkDevice device, @NativeType("VkObjectType") int objectType, @NativeType("uint64_t") long objectHandle, @NativeType("VkPrivateDataSlot") long privateDataSlot, @NativeType("uint64_t") long data) {
+        var __functionAddress = device.capabilities().vkSetPrivateData;
+        return $.SetPrivateData(__functionAddress, device.address(), objectType, objectHandle, privateDataSlot, data);
     }
 
     // --- [ vkGetPrivateData ] ---
 
     /** {@code void vkGetPrivateData(VkDevice device, VkObjectType objectType, uint64_t objectHandle, VkPrivateDataSlot privateDataSlot, uint64_t * pData)} */
     public static void nvkGetPrivateData(VkDevice device, int objectType, long objectHandle, long privateDataSlot, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetPrivateData;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(device.address(), objectType, objectHandle, privateDataSlot, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPrivateData;
+        $.GetPrivateData(__functionAddress, device.address(), objectType, objectHandle, privateDataSlot, pData);
     }
 
     /** {@code void vkGetPrivateData(VkDevice device, VkObjectType objectType, uint64_t objectHandle, VkPrivateDataSlot privateDataSlot, uint64_t * pData)} */
@@ -337,12 +366,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdPipelineBarrier2(VkCommandBuffer commandBuffer, VkDependencyInfo const * pDependencyInfo)} */
     public static void nvkCmdPipelineBarrier2(VkCommandBuffer commandBuffer, long pDependencyInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPipelineBarrier2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdPipelineBarrier2;
         if (CHECKS) {
-            check(__functionAddress);
             VkDependencyInfo.validate(pDependencyInfo);
         }
-        callPPV(commandBuffer.address(), pDependencyInfo, __functionAddress);
+        $.CmdPipelineBarrier2(__functionAddress, commandBuffer.address(), pDependencyInfo);
     }
 
     /** {@code void vkCmdPipelineBarrier2(VkCommandBuffer commandBuffer, VkDependencyInfo const * pDependencyInfo)} */
@@ -354,28 +382,25 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdWriteTimestamp2(VkCommandBuffer commandBuffer, VkPipelineStageFlags2 stage, VkQueryPool queryPool, uint32_t query)} */
     public static void vkCmdWriteTimestamp2(VkCommandBuffer commandBuffer, @NativeType("VkPipelineStageFlags2") long stage, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int query) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteTimestamp2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), stage, queryPool, query, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdWriteTimestamp2;
+        $.CmdWriteTimestamp2(__functionAddress, commandBuffer.address(), stage, queryPool, query);
     }
 
     // --- [ vkQueueSubmit2 ] ---
 
     /** {@code VkResult vkQueueSubmit2(VkQueue queue, uint32_t submitCount, VkSubmitInfo2 const * pSubmits, VkFence fence)} */
     public static int nvkQueueSubmit2(VkQueue queue, int submitCount, long pSubmits, long fence) {
-        long __functionAddress = queue.getCapabilities().vkQueueSubmit2;
+        var __functionAddress = queue.capabilities().vkQueueSubmit2;
         if (CHECKS) {
-            check(__functionAddress);
-            if (pSubmits != NULL) { Struct.validate(pSubmits, submitCount, VkSubmitInfo2.SIZEOF, VkSubmitInfo2::validate); }
+            if (pSubmits != NULL) {
+                Struct.validate(pSubmits, submitCount, VkSubmitInfo2.SIZEOF, VkSubmitInfo2::validate);
+            }
         }
-        return callPPJI(queue.address(), submitCount, pSubmits, fence, __functionAddress);
+        return $.QueueSubmit2(__functionAddress, queue.address(), submitCount, pSubmits, fence);
     }
 
     /** {@code VkResult vkQueueSubmit2(VkQueue queue, uint32_t submitCount, VkSubmitInfo2 const * pSubmits, VkFence fence)} */
-    @NativeType("VkResult")
-    public static int vkQueueSubmit2(VkQueue queue, @NativeType("VkSubmitInfo2 const *") VkSubmitInfo2.@Nullable Buffer pSubmits, @NativeType("VkFence") long fence) {
+    public static @NativeType("VkResult") int vkQueueSubmit2(VkQueue queue, @NativeType("VkSubmitInfo2 const *") VkSubmitInfo2.@Nullable Buffer pSubmits, @NativeType("VkFence") long fence) {
         return nvkQueueSubmit2(queue, remainingSafe(pSubmits), memAddressSafe(pSubmits), fence);
     }
 
@@ -383,12 +408,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdCopyBuffer2(VkCommandBuffer commandBuffer, VkCopyBufferInfo2 const * pCopyBufferInfo)} */
     public static void nvkCmdCopyBuffer2(VkCommandBuffer commandBuffer, long pCopyBufferInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyBuffer2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyBuffer2;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyBufferInfo2.validate(pCopyBufferInfo);
         }
-        callPPV(commandBuffer.address(), pCopyBufferInfo, __functionAddress);
+        $.CmdCopyBuffer2(__functionAddress, commandBuffer.address(), pCopyBufferInfo);
     }
 
     /** {@code void vkCmdCopyBuffer2(VkCommandBuffer commandBuffer, VkCopyBufferInfo2 const * pCopyBufferInfo)} */
@@ -400,12 +424,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdCopyImage2(VkCommandBuffer commandBuffer, VkCopyImageInfo2 const * pCopyImageInfo)} */
     public static void nvkCmdCopyImage2(VkCommandBuffer commandBuffer, long pCopyImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyImage2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyImage2;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyImageInfo2.validate(pCopyImageInfo);
         }
-        callPPV(commandBuffer.address(), pCopyImageInfo, __functionAddress);
+        $.CmdCopyImage2(__functionAddress, commandBuffer.address(), pCopyImageInfo);
     }
 
     /** {@code void vkCmdCopyImage2(VkCommandBuffer commandBuffer, VkCopyImageInfo2 const * pCopyImageInfo)} */
@@ -417,12 +440,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdCopyBufferToImage2(VkCommandBuffer commandBuffer, VkCopyBufferToImageInfo2 const * pCopyBufferToImageInfo)} */
     public static void nvkCmdCopyBufferToImage2(VkCommandBuffer commandBuffer, long pCopyBufferToImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyBufferToImage2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyBufferToImage2;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyBufferToImageInfo2.validate(pCopyBufferToImageInfo);
         }
-        callPPV(commandBuffer.address(), pCopyBufferToImageInfo, __functionAddress);
+        $.CmdCopyBufferToImage2(__functionAddress, commandBuffer.address(), pCopyBufferToImageInfo);
     }
 
     /** {@code void vkCmdCopyBufferToImage2(VkCommandBuffer commandBuffer, VkCopyBufferToImageInfo2 const * pCopyBufferToImageInfo)} */
@@ -434,12 +456,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdCopyImageToBuffer2(VkCommandBuffer commandBuffer, VkCopyImageToBufferInfo2 const * pCopyImageToBufferInfo)} */
     public static void nvkCmdCopyImageToBuffer2(VkCommandBuffer commandBuffer, long pCopyImageToBufferInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyImageToBuffer2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyImageToBuffer2;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyImageToBufferInfo2.validate(pCopyImageToBufferInfo);
         }
-        callPPV(commandBuffer.address(), pCopyImageToBufferInfo, __functionAddress);
+        $.CmdCopyImageToBuffer2(__functionAddress, commandBuffer.address(), pCopyImageToBufferInfo);
     }
 
     /** {@code void vkCmdCopyImageToBuffer2(VkCommandBuffer commandBuffer, VkCopyImageToBufferInfo2 const * pCopyImageToBufferInfo)} */
@@ -451,12 +472,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkGetDeviceBufferMemoryRequirements(VkDevice device, VkDeviceBufferMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetDeviceBufferMemoryRequirements(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceBufferMemoryRequirements;
+        var __functionAddress = device.capabilities().vkGetDeviceBufferMemoryRequirements;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceBufferMemoryRequirements.validate(pInfo);
         }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        $.GetDeviceBufferMemoryRequirements(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetDeviceBufferMemoryRequirements(VkDevice device, VkDeviceBufferMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -468,12 +488,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkGetDeviceImageMemoryRequirements(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetDeviceImageMemoryRequirements(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceImageMemoryRequirements;
+        var __functionAddress = device.capabilities().vkGetDeviceImageMemoryRequirements;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceImageMemoryRequirements.validate(pInfo);
         }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        $.GetDeviceImageMemoryRequirements(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetDeviceImageMemoryRequirements(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -485,12 +504,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkGetDeviceImageSparseMemoryRequirements(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
     public static void nvkGetDeviceImageSparseMemoryRequirements(VkDevice device, long pInfo, long pSparseMemoryRequirementCount, long pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceImageSparseMemoryRequirements;
+        var __functionAddress = device.capabilities().vkGetDeviceImageSparseMemoryRequirements;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceImageMemoryRequirements.validate(pInfo);
         }
-        callPPPPV(device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements, __functionAddress);
+        $.GetDeviceImageSparseMemoryRequirements(__functionAddress, device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements);
     }
 
     /** {@code void vkGetDeviceImageSparseMemoryRequirements(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
@@ -506,12 +524,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdSetEvent2(VkCommandBuffer commandBuffer, VkEvent event, VkDependencyInfo const * pDependencyInfo)} */
     public static void nvkCmdSetEvent2(VkCommandBuffer commandBuffer, long event, long pDependencyInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetEvent2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetEvent2;
         if (CHECKS) {
-            check(__functionAddress);
             VkDependencyInfo.validate(pDependencyInfo);
         }
-        callPJPV(commandBuffer.address(), event, pDependencyInfo, __functionAddress);
+        $.CmdSetEvent2(__functionAddress, commandBuffer.address(), event, pDependencyInfo);
     }
 
     /** {@code void vkCmdSetEvent2(VkCommandBuffer commandBuffer, VkEvent event, VkDependencyInfo const * pDependencyInfo)} */
@@ -523,23 +540,19 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdResetEvent2(VkCommandBuffer commandBuffer, VkEvent event, VkPipelineStageFlags2 stageMask)} */
     public static void vkCmdResetEvent2(VkCommandBuffer commandBuffer, @NativeType("VkEvent") long event, @NativeType("VkPipelineStageFlags2") long stageMask) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdResetEvent2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), event, stageMask, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdResetEvent2;
+        $.CmdResetEvent2(__functionAddress, commandBuffer.address(), event, stageMask);
     }
 
     // --- [ vkCmdWaitEvents2 ] ---
 
     /** {@code void vkCmdWaitEvents2(VkCommandBuffer commandBuffer, uint32_t eventCount, VkEvent const * pEvents, VkDependencyInfo const * pDependencyInfos)} */
     public static void nvkCmdWaitEvents2(VkCommandBuffer commandBuffer, int eventCount, long pEvents, long pDependencyInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWaitEvents2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdWaitEvents2;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pDependencyInfos, eventCount, VkDependencyInfo.SIZEOF, VkDependencyInfo::validate);
         }
-        callPPPV(commandBuffer.address(), eventCount, pEvents, pDependencyInfos, __functionAddress);
+        $.CmdWaitEvents2(__functionAddress, commandBuffer.address(), eventCount, pEvents, pDependencyInfos);
     }
 
     /** {@code void vkCmdWaitEvents2(VkCommandBuffer commandBuffer, uint32_t eventCount, VkEvent const * pEvents, VkDependencyInfo const * pDependencyInfos)} */
@@ -554,12 +567,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdBlitImage2(VkCommandBuffer commandBuffer, VkBlitImageInfo2 const * pBlitImageInfo)} */
     public static void nvkCmdBlitImage2(VkCommandBuffer commandBuffer, long pBlitImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBlitImage2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBlitImage2;
         if (CHECKS) {
-            check(__functionAddress);
             VkBlitImageInfo2.validate(pBlitImageInfo);
         }
-        callPPV(commandBuffer.address(), pBlitImageInfo, __functionAddress);
+        $.CmdBlitImage2(__functionAddress, commandBuffer.address(), pBlitImageInfo);
     }
 
     /** {@code void vkCmdBlitImage2(VkCommandBuffer commandBuffer, VkBlitImageInfo2 const * pBlitImageInfo)} */
@@ -571,12 +583,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdResolveImage2(VkCommandBuffer commandBuffer, VkResolveImageInfo2 const * pResolveImageInfo)} */
     public static void nvkCmdResolveImage2(VkCommandBuffer commandBuffer, long pResolveImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdResolveImage2;
+        var __functionAddress = commandBuffer.capabilities().vkCmdResolveImage2;
         if (CHECKS) {
-            check(__functionAddress);
             VkResolveImageInfo2.validate(pResolveImageInfo);
         }
-        callPPV(commandBuffer.address(), pResolveImageInfo, __functionAddress);
+        $.CmdResolveImage2(__functionAddress, commandBuffer.address(), pResolveImageInfo);
     }
 
     /** {@code void vkCmdResolveImage2(VkCommandBuffer commandBuffer, VkResolveImageInfo2 const * pResolveImageInfo)} */
@@ -588,12 +599,11 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdBeginRendering(VkCommandBuffer commandBuffer, VkRenderingInfo const * pRenderingInfo)} */
     public static void nvkCmdBeginRendering(VkCommandBuffer commandBuffer, long pRenderingInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginRendering;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginRendering;
         if (CHECKS) {
-            check(__functionAddress);
             VkRenderingInfo.validate(pRenderingInfo);
         }
-        callPPV(commandBuffer.address(), pRenderingInfo, __functionAddress);
+        $.CmdBeginRendering(__functionAddress, commandBuffer.address(), pRenderingInfo);
     }
 
     /** {@code void vkCmdBeginRendering(VkCommandBuffer commandBuffer, VkRenderingInfo const * pRenderingInfo)} */
@@ -605,55 +615,40 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdEndRendering(VkCommandBuffer commandBuffer)} */
     public static void vkCmdEndRendering(VkCommandBuffer commandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndRendering;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndRendering;
+        $.CmdEndRendering(__functionAddress, commandBuffer.address());
     }
 
     // --- [ vkCmdSetCullMode ] ---
 
     /** {@code void vkCmdSetCullMode(VkCommandBuffer commandBuffer, VkCullModeFlags cullMode)} */
     public static void vkCmdSetCullMode(VkCommandBuffer commandBuffer, @NativeType("VkCullModeFlags") int cullMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCullMode;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), cullMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCullMode;
+        $.CmdSetCullMode(__functionAddress, commandBuffer.address(), cullMode);
     }
 
     // --- [ vkCmdSetFrontFace ] ---
 
     /** {@code void vkCmdSetFrontFace(VkCommandBuffer commandBuffer, VkFrontFace frontFace)} */
     public static void vkCmdSetFrontFace(VkCommandBuffer commandBuffer, @NativeType("VkFrontFace") int frontFace) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetFrontFace;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), frontFace, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetFrontFace;
+        $.CmdSetFrontFace(__functionAddress, commandBuffer.address(), frontFace);
     }
 
     // --- [ vkCmdSetPrimitiveTopology ] ---
 
     /** {@code void vkCmdSetPrimitiveTopology(VkCommandBuffer commandBuffer, VkPrimitiveTopology primitiveTopology)} */
     public static void vkCmdSetPrimitiveTopology(VkCommandBuffer commandBuffer, @NativeType("VkPrimitiveTopology") int primitiveTopology) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPrimitiveTopology;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), primitiveTopology, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPrimitiveTopology;
+        $.CmdSetPrimitiveTopology(__functionAddress, commandBuffer.address(), primitiveTopology);
     }
 
     // --- [ vkCmdSetViewportWithCount ] ---
 
     /** {@code void vkCmdSetViewportWithCount(VkCommandBuffer commandBuffer, uint32_t viewportCount, VkViewport const * pViewports)} */
     public static void nvkCmdSetViewportWithCount(VkCommandBuffer commandBuffer, int viewportCount, long pViewports) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetViewportWithCount;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), viewportCount, pViewports, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetViewportWithCount;
+        $.CmdSetViewportWithCount(__functionAddress, commandBuffer.address(), viewportCount, pViewports);
     }
 
     /** {@code void vkCmdSetViewportWithCount(VkCommandBuffer commandBuffer, uint32_t viewportCount, VkViewport const * pViewports)} */
@@ -665,11 +660,8 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdSetScissorWithCount(VkCommandBuffer commandBuffer, uint32_t scissorCount, VkRect2D const * pScissors)} */
     public static void nvkCmdSetScissorWithCount(VkCommandBuffer commandBuffer, int scissorCount, long pScissors) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetScissorWithCount;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), scissorCount, pScissors, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetScissorWithCount;
+        $.CmdSetScissorWithCount(__functionAddress, commandBuffer.address(), scissorCount, pScissors);
     }
 
     /** {@code void vkCmdSetScissorWithCount(VkCommandBuffer commandBuffer, uint32_t scissorCount, VkRect2D const * pScissors)} */
@@ -681,15 +673,12 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdBindVertexBuffers2(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes, VkDeviceSize const * pStrides)} */
     public static void nvkCmdBindVertexBuffers2(VkCommandBuffer commandBuffer, int firstBinding, int bindingCount, long pBuffers, long pOffsets, long pSizes, long pStrides) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindVertexBuffers2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPPV(commandBuffer.address(), firstBinding, bindingCount, pBuffers, pOffsets, pSizes, pStrides, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindVertexBuffers2;
+        $.CmdBindVertexBuffers2(__functionAddress, commandBuffer.address(), firstBinding, bindingCount, pBuffers, pOffsets, pSizes, pStrides);
     }
 
     /** {@code void vkCmdBindVertexBuffers2(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes, VkDeviceSize const * pStrides)} */
-    public static void vkCmdBindVertexBuffers2(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") LongBuffer pBuffers, @NativeType("VkDeviceSize const *") LongBuffer pOffsets, @NativeType("VkDeviceSize const *") @Nullable LongBuffer pSizes, @NativeType("VkDeviceSize const *") @Nullable LongBuffer pStrides) {
+    public static void vkCmdBindVertexBuffers2(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") LongBuffer pBuffers, @NativeType("VkDeviceSize const *") LongBuffer pOffsets, @Nullable @NativeType("VkDeviceSize const *") LongBuffer pSizes, @Nullable @NativeType("VkDeviceSize const *") LongBuffer pStrides) {
         if (CHECKS) {
             check(pOffsets, pBuffers.remaining());
             checkSafe(pSizes, pBuffers.remaining());
@@ -702,167 +691,72 @@ public class VK13 extends VK12 {
 
     /** {@code void vkCmdSetDepthTestEnable(VkCommandBuffer commandBuffer, VkBool32 depthTestEnable)} */
     public static void vkCmdSetDepthTestEnable(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthTestEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthTestEnable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthTestEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthTestEnable;
+        $.CmdSetDepthTestEnable(__functionAddress, commandBuffer.address(), depthTestEnable);
     }
 
     // --- [ vkCmdSetDepthWriteEnable ] ---
 
     /** {@code void vkCmdSetDepthWriteEnable(VkCommandBuffer commandBuffer, VkBool32 depthWriteEnable)} */
     public static void vkCmdSetDepthWriteEnable(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthWriteEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthWriteEnable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthWriteEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthWriteEnable;
+        $.CmdSetDepthWriteEnable(__functionAddress, commandBuffer.address(), depthWriteEnable);
     }
 
     // --- [ vkCmdSetDepthCompareOp ] ---
 
     /** {@code void vkCmdSetDepthCompareOp(VkCommandBuffer commandBuffer, VkCompareOp depthCompareOp)} */
     public static void vkCmdSetDepthCompareOp(VkCommandBuffer commandBuffer, @NativeType("VkCompareOp") int depthCompareOp) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthCompareOp;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthCompareOp, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthCompareOp;
+        $.CmdSetDepthCompareOp(__functionAddress, commandBuffer.address(), depthCompareOp);
     }
 
     // --- [ vkCmdSetDepthBoundsTestEnable ] ---
 
     /** {@code void vkCmdSetDepthBoundsTestEnable(VkCommandBuffer commandBuffer, VkBool32 depthBoundsTestEnable)} */
     public static void vkCmdSetDepthBoundsTestEnable(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthBoundsTestEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthBoundsTestEnable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthBoundsTestEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthBoundsTestEnable;
+        $.CmdSetDepthBoundsTestEnable(__functionAddress, commandBuffer.address(), depthBoundsTestEnable);
     }
 
     // --- [ vkCmdSetStencilTestEnable ] ---
 
     /** {@code void vkCmdSetStencilTestEnable(VkCommandBuffer commandBuffer, VkBool32 stencilTestEnable)} */
     public static void vkCmdSetStencilTestEnable(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean stencilTestEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetStencilTestEnable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), stencilTestEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetStencilTestEnable;
+        $.CmdSetStencilTestEnable(__functionAddress, commandBuffer.address(), stencilTestEnable);
     }
 
     // --- [ vkCmdSetStencilOp ] ---
 
     /** {@code void vkCmdSetStencilOp(VkCommandBuffer commandBuffer, VkStencilFaceFlags faceMask, VkStencilOp failOp, VkStencilOp passOp, VkStencilOp depthFailOp, VkCompareOp compareOp)} */
     public static void vkCmdSetStencilOp(VkCommandBuffer commandBuffer, @NativeType("VkStencilFaceFlags") int faceMask, @NativeType("VkStencilOp") int failOp, @NativeType("VkStencilOp") int passOp, @NativeType("VkStencilOp") int depthFailOp, @NativeType("VkCompareOp") int compareOp) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetStencilOp;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), faceMask, failOp, passOp, depthFailOp, compareOp, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetStencilOp;
+        $.CmdSetStencilOp(__functionAddress, commandBuffer.address(), faceMask, failOp, passOp, depthFailOp, compareOp);
     }
 
     // --- [ vkCmdSetRasterizerDiscardEnable ] ---
 
     /** {@code void vkCmdSetRasterizerDiscardEnable(VkCommandBuffer commandBuffer, VkBool32 rasterizerDiscardEnable)} */
     public static void vkCmdSetRasterizerDiscardEnable(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean rasterizerDiscardEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRasterizerDiscardEnable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), rasterizerDiscardEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRasterizerDiscardEnable;
+        $.CmdSetRasterizerDiscardEnable(__functionAddress, commandBuffer.address(), rasterizerDiscardEnable);
     }
 
     // --- [ vkCmdSetDepthBiasEnable ] ---
 
     /** {@code void vkCmdSetDepthBiasEnable(VkCommandBuffer commandBuffer, VkBool32 depthBiasEnable)} */
     public static void vkCmdSetDepthBiasEnable(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthBiasEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthBiasEnable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthBiasEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthBiasEnable;
+        $.CmdSetDepthBiasEnable(__functionAddress, commandBuffer.address(), depthBiasEnable);
     }
 
     // --- [ vkCmdSetPrimitiveRestartEnable ] ---
 
     /** {@code void vkCmdSetPrimitiveRestartEnable(VkCommandBuffer commandBuffer, VkBool32 primitiveRestartEnable)} */
     public static void vkCmdSetPrimitiveRestartEnable(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean primitiveRestartEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPrimitiveRestartEnable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), primitiveRestartEnable ? 1 : 0, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceToolProperties(VkPhysicalDevice physicalDevice, uint32_t * pToolCount, VkPhysicalDeviceToolProperties * pToolProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceToolProperties(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pToolCount, @NativeType("VkPhysicalDeviceToolProperties *") VkPhysicalDeviceToolProperties.@Nullable Buffer pToolProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceToolProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pToolCount, 1);
-            checkSafe(pToolProperties, pToolCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pToolCount, memAddressSafe(pToolProperties), __functionAddress);
-    }
-
-    /** {@code VkResult vkCreatePrivateDataSlot(VkDevice device, VkPrivateDataSlotCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkPrivateDataSlot * pPrivateDataSlot)} */
-    @NativeType("VkResult")
-    public static int vkCreatePrivateDataSlot(VkDevice device, @NativeType("VkPrivateDataSlotCreateInfo const *") VkPrivateDataSlotCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPrivateDataSlot *") long[] pPrivateDataSlot) {
-        long __functionAddress = device.getCapabilities().vkCreatePrivateDataSlot;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPrivateDataSlot, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pPrivateDataSlot, __functionAddress);
-    }
-
-    /** {@code void vkGetPrivateData(VkDevice device, VkObjectType objectType, uint64_t objectHandle, VkPrivateDataSlot privateDataSlot, uint64_t * pData)} */
-    public static void vkGetPrivateData(VkDevice device, @NativeType("VkObjectType") int objectType, @NativeType("uint64_t") long objectHandle, @NativeType("VkPrivateDataSlot") long privateDataSlot, @NativeType("uint64_t *") long[] pData) {
-        long __functionAddress = device.getCapabilities().vkGetPrivateData;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pData, 1);
-        }
-        callPJJPV(device.address(), objectType, objectHandle, privateDataSlot, pData, __functionAddress);
-    }
-
-    /** {@code void vkGetDeviceImageSparseMemoryRequirements(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
-    public static void vkGetDeviceImageSparseMemoryRequirements(VkDevice device, @NativeType("VkDeviceImageMemoryRequirements const *") VkDeviceImageMemoryRequirements pInfo, @NativeType("uint32_t *") int[] pSparseMemoryRequirementCount, @NativeType("VkSparseImageMemoryRequirements2 *") VkSparseImageMemoryRequirements2.@Nullable Buffer pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceImageSparseMemoryRequirements;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSparseMemoryRequirementCount, 1);
-            checkSafe(pSparseMemoryRequirements, pSparseMemoryRequirementCount[0]);
-            VkDeviceImageMemoryRequirements.validate(pInfo.address());
-        }
-        callPPPPV(device.address(), pInfo.address(), pSparseMemoryRequirementCount, memAddressSafe(pSparseMemoryRequirements), __functionAddress);
-    }
-
-    /** {@code void vkCmdWaitEvents2(VkCommandBuffer commandBuffer, uint32_t eventCount, VkEvent const * pEvents, VkDependencyInfo const * pDependencyInfos)} */
-    public static void vkCmdWaitEvents2(VkCommandBuffer commandBuffer, @NativeType("VkEvent const *") long[] pEvents, @NativeType("VkDependencyInfo const *") VkDependencyInfo.Buffer pDependencyInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWaitEvents2;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pDependencyInfos, pEvents.length);
-            Struct.validate(pDependencyInfos.address(), pEvents.length, VkDependencyInfo.SIZEOF, VkDependencyInfo::validate);
-        }
-        callPPPV(commandBuffer.address(), pEvents.length, pEvents, pDependencyInfos.address(), __functionAddress);
-    }
-
-    /** {@code void vkCmdBindVertexBuffers2(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes, VkDeviceSize const * pStrides)} */
-    public static void vkCmdBindVertexBuffers2(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") long[] pBuffers, @NativeType("VkDeviceSize const *") long[] pOffsets, @NativeType("VkDeviceSize const *") long @Nullable [] pSizes, @NativeType("VkDeviceSize const *") long @Nullable [] pStrides) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindVertexBuffers2;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pOffsets, pBuffers.length);
-            checkSafe(pSizes, pBuffers.length);
-            checkSafe(pStrides, pBuffers.length);
-        }
-        callPPPPPV(commandBuffer.address(), firstBinding, pBuffers.length, pBuffers, pOffsets, pSizes, pStrides, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPrimitiveRestartEnable;
+        $.CmdSetPrimitiveRestartEnable(__functionAddress, commandBuffer.address(), primitiveRestartEnable);
     }
 
 }

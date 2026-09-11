@@ -7,15 +7,28 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSpatialImageTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateSpatialReferenceImageFormatsEXT(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int capability, @FFMUnsigned int formatCapacityInput, @FFMPointer long formatCountOutput, @FFMNullable @FFMPointer long formats);
+        int CreateSpatialImageTrackingDatabaseAsyncEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long future);
+        int CreateSpatialImageTrackingDatabaseCompleteEXT(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+        int DestroySpatialImageTrackingDatabaseEXT(MemorySegment __functionAddress, @FFMPointer long database);
+    }
 
     public static final int XR_EXT_spatial_image_tracking_SPEC_VERSION = 1;
 
@@ -59,16 +72,12 @@ public class EXTSpatialImageTracking {
 
     /** {@code XrResult xrEnumerateSpatialReferenceImageFormatsEXT(XrInstance instance, XrSystemId systemId, XrSpatialCapabilityEXT capability, uint32_t formatCapacityInput, uint32_t * formatCountOutput, XrSpatialReferenceImageFormatEXT * formats)} */
     public static int nxrEnumerateSpatialReferenceImageFormatsEXT(XrInstance instance, long systemId, int capability, int formatCapacityInput, long formatCountOutput, long formats) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateSpatialReferenceImageFormatsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, capability, formatCapacityInput, formatCountOutput, formats, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateSpatialReferenceImageFormatsEXT;
+        return $.EnumerateSpatialReferenceImageFormatsEXT(__functionAddress, instance.address(), systemId, capability, formatCapacityInput, formatCountOutput, formats);
     }
 
     /** {@code XrResult xrEnumerateSpatialReferenceImageFormatsEXT(XrInstance instance, XrSystemId systemId, XrSpatialCapabilityEXT capability, uint32_t formatCapacityInput, uint32_t * formatCountOutput, XrSpatialReferenceImageFormatEXT * formats)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSpatialReferenceImageFormatsEXT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrSpatialCapabilityEXT") int capability, @NativeType("uint32_t *") IntBuffer formatCountOutput, @NativeType("XrSpatialReferenceImageFormatEXT *") @Nullable IntBuffer formats) {
+    public static @NativeType("XrResult") int xrEnumerateSpatialReferenceImageFormatsEXT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrSpatialCapabilityEXT") int capability, @NativeType("uint32_t *") IntBuffer formatCountOutput, @Nullable @NativeType("XrSpatialReferenceImageFormatEXT *") IntBuffer formats) {
         if (CHECKS) {
             check(formatCountOutput, 1);
         }
@@ -79,17 +88,15 @@ public class EXTSpatialImageTracking {
 
     /** {@code XrResult xrCreateSpatialImageTrackingDatabaseAsyncEXT(XrSession session, XrSpatialImageTrackingDatabaseCreateInfoEXT const * createInfo, XrFutureEXT * future)} */
     public static int nxrCreateSpatialImageTrackingDatabaseAsyncEXT(XrSession session, long createInfo, long future) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialImageTrackingDatabaseAsyncEXT;
+        var __functionAddress = session.capabilities().xrCreateSpatialImageTrackingDatabaseAsyncEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialImageTrackingDatabaseCreateInfoEXT.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, future, __functionAddress);
+        return $.CreateSpatialImageTrackingDatabaseAsyncEXT(__functionAddress, session.address(), createInfo, future);
     }
 
     /** {@code XrResult xrCreateSpatialImageTrackingDatabaseAsyncEXT(XrSession session, XrSpatialImageTrackingDatabaseCreateInfoEXT const * createInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialImageTrackingDatabaseAsyncEXT(XrSession session, @NativeType("XrSpatialImageTrackingDatabaseCreateInfoEXT const *") XrSpatialImageTrackingDatabaseCreateInfoEXT createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateSpatialImageTrackingDatabaseAsyncEXT(XrSession session, @NativeType("XrSpatialImageTrackingDatabaseCreateInfoEXT const *") XrSpatialImageTrackingDatabaseCreateInfoEXT createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -100,29 +107,21 @@ public class EXTSpatialImageTracking {
 
     /** {@code XrResult xrCreateSpatialImageTrackingDatabaseCompleteEXT(XrSession session, XrFutureEXT future, XrCreateSpatialImageTrackingDatabaseCompletionEXT * completion)} */
     public static int nxrCreateSpatialImageTrackingDatabaseCompleteEXT(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialImageTrackingDatabaseCompleteEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialImageTrackingDatabaseCompleteEXT;
+        return $.CreateSpatialImageTrackingDatabaseCompleteEXT(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateSpatialImageTrackingDatabaseCompleteEXT(XrSession session, XrFutureEXT future, XrCreateSpatialImageTrackingDatabaseCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialImageTrackingDatabaseCompleteEXT(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateSpatialImageTrackingDatabaseCompletionEXT *") XrCreateSpatialImageTrackingDatabaseCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrCreateSpatialImageTrackingDatabaseCompleteEXT(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateSpatialImageTrackingDatabaseCompletionEXT *") XrCreateSpatialImageTrackingDatabaseCompletionEXT completion) {
         return nxrCreateSpatialImageTrackingDatabaseCompleteEXT(session, future, completion.address());
     }
 
     // --- [ xrDestroySpatialImageTrackingDatabaseEXT ] ---
 
     /** {@code XrResult xrDestroySpatialImageTrackingDatabaseEXT(XrSpatialImageTrackingDatabaseEXT database)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpatialImageTrackingDatabaseEXT(XrSpatialImageTrackingDatabaseEXT database) {
-        long __functionAddress = database.getCapabilities().xrDestroySpatialImageTrackingDatabaseEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(database.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpatialImageTrackingDatabaseEXT(XrSpatialImageTrackingDatabaseEXT database) {
+        var __functionAddress = database.capabilities().xrDestroySpatialImageTrackingDatabaseEXT;
+        return $.DestroySpatialImageTrackingDatabaseEXT(__functionAddress, database.address());
     }
 
 }

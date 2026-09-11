@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBBufferStorage {
@@ -103,62 +101,6 @@ public class ARBBufferStorage {
     /** {@code void glNamedBufferStorageEXT(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
     public static void glNamedBufferStorageEXT(@NativeType("GLuint") int buffer, @NativeType("void const *") DoubleBuffer data, @NativeType("GLbitfield") int flags) {
         nglNamedBufferStorageEXT(buffer, Integer.toUnsignedLong(data.remaining()) << 3, memAddress(data), flags);
-    }
-
-    /** {@code void glBufferStorage(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glBufferStorage(@NativeType("GLenum") int target, @NativeType("void const *") short[] data, @NativeType("GLbitfield") int flags) {
-        GL44C.glBufferStorage(target, data, flags);
-    }
-
-    /** {@code void glBufferStorage(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glBufferStorage(@NativeType("GLenum") int target, @NativeType("void const *") int[] data, @NativeType("GLbitfield") int flags) {
-        GL44C.glBufferStorage(target, data, flags);
-    }
-
-    /** {@code void glBufferStorage(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glBufferStorage(@NativeType("GLenum") int target, @NativeType("void const *") float[] data, @NativeType("GLbitfield") int flags) {
-        GL44C.glBufferStorage(target, data, flags);
-    }
-
-    /** {@code void glBufferStorage(GLenum target, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glBufferStorage(@NativeType("GLenum") int target, @NativeType("void const *") double[] data, @NativeType("GLbitfield") int flags) {
-        GL44C.glBufferStorage(target, data, flags);
-    }
-
-    /** {@code void glNamedBufferStorageEXT(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorageEXT(@NativeType("GLuint") int buffer, @NativeType("void const *") short[] data, @NativeType("GLbitfield") int flags) {
-        long __functionAddress = GL.getICD().glNamedBufferStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(buffer, Integer.toUnsignedLong(data.length) << 1, data, flags, __functionAddress);
-    }
-
-    /** {@code void glNamedBufferStorageEXT(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorageEXT(@NativeType("GLuint") int buffer, @NativeType("void const *") int[] data, @NativeType("GLbitfield") int flags) {
-        long __functionAddress = GL.getICD().glNamedBufferStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(buffer, Integer.toUnsignedLong(data.length) << 2, data, flags, __functionAddress);
-    }
-
-    /** {@code void glNamedBufferStorageEXT(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorageEXT(@NativeType("GLuint") int buffer, @NativeType("void const *") float[] data, @NativeType("GLbitfield") int flags) {
-        long __functionAddress = GL.getICD().glNamedBufferStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(buffer, Integer.toUnsignedLong(data.length) << 2, data, flags, __functionAddress);
-    }
-
-    /** {@code void glNamedBufferStorageEXT(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorageEXT(@NativeType("GLuint") int buffer, @NativeType("void const *") double[] data, @NativeType("GLbitfield") int flags) {
-        long __functionAddress = GL.getICD().glNamedBufferStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(buffer, Integer.toUnsignedLong(data.length) << 3, data, flags, __functionAddress);
     }
 
 }

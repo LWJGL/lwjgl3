@@ -10,28 +10,24 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class AAT {
 
-    /** Contains the function pointers loaded from {@code HarfBuzz.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, HarfBuzz.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            layout_get_feature_types               = apiGetFunctionAddress(HarfBuzz.getLibrary(), "hb_aat_layout_get_feature_types"),
-            layout_feature_type_get_name_id        = apiGetFunctionAddress(HarfBuzz.getLibrary(), "hb_aat_layout_feature_type_get_name_id"),
-            layout_feature_type_get_selector_infos = apiGetFunctionAddress(HarfBuzz.getLibrary(), "hb_aat_layout_feature_type_get_selector_infos"),
-            layout_has_substitution                = apiGetFunctionAddress(HarfBuzz.getLibrary(), "hb_aat_layout_has_substitution"),
-            layout_has_positioning                 = apiGetFunctionAddress(HarfBuzz.getLibrary(), "hb_aat_layout_has_positioning"),
-            layout_has_tracking                    = apiGetFunctionAddress(HarfBuzz.getLibrary(), "hb_aat_layout_has_tracking");
-
+    @FFMPrefix("hb_aat_")
+    public interface Binding {
+        int layout_get_feature_types(@FFMPointer long face, @FFMUnsigned int start_offset, @FFMNullable @FFMPointer long feature_count, @FFMNullable @FFMPointer long features);
+        int layout_feature_type_get_name_id(@FFMPointer long face, @FFMUnsigned int feature_type);
+        int layout_feature_type_get_selector_infos(@FFMPointer long face, @FFMUnsigned int feature_type, @FFMUnsigned int start_offset, @FFMNullable @FFMPointer long selector_count, @FFMNullable @FFMPointer long selectors, @FFMNullable @FFMPointer long default_index);
+        @FFMBooleanInt boolean layout_has_substitution(@FFMPointer long face);
+        @FFMBooleanInt boolean layout_has_positioning(@FFMPointer long face);
+        @FFMBooleanInt boolean layout_has_tracking(@FFMPointer long face);
     }
 
     public static final int
@@ -338,92 +334,56 @@ public class AAT {
     // --- [ hb_aat_layout_get_feature_types ] ---
 
     /** {@code unsigned int hb_aat_layout_get_feature_types(hb_face_t * face, unsigned int start_offset, unsigned int * feature_count, hb_aat_layout_feature_type_t * features)} */
-    public static int nhb_aat_layout_get_feature_types(long face, int start_offset, long feature_count, long features) {
-        long __functionAddress = Functions.layout_get_feature_types;
-        if (CHECKS) {
-            check(face);
-        }
-        return invokePPPI(face, start_offset, feature_count, features, __functionAddress);
-    }
-
-    /** {@code unsigned int hb_aat_layout_get_feature_types(hb_face_t * face, unsigned int start_offset, unsigned int * feature_count, hb_aat_layout_feature_type_t * features)} */
-    @NativeType("unsigned int")
-    public static int hb_aat_layout_get_feature_types(@NativeType("hb_face_t *") long face, @NativeType("unsigned int") int start_offset, @NativeType("unsigned int *") @Nullable IntBuffer feature_count, @NativeType("hb_aat_layout_feature_type_t *") @Nullable IntBuffer features) {
+    public static @NativeType("unsigned int") int hb_aat_layout_get_feature_types(@NativeType("hb_face_t *") long face, @NativeType("unsigned int") int start_offset, @Nullable @NativeType("unsigned int *") IntBuffer feature_count, @Nullable @NativeType("hb_aat_layout_feature_type_t *") IntBuffer features) {
         if (CHECKS) {
             checkSafe(feature_count, 1);
-            if (feature_count != null) { checkSafe(features, feature_count.get(feature_count.position())); }
+            if (feature_count != null) {
+                checkSafe(features, feature_count.get(feature_count.position()));
+            }
         }
-        return nhb_aat_layout_get_feature_types(face, start_offset, memAddressSafe(feature_count), memAddressSafe(features));
+        return $.layout_get_feature_types(face, start_offset, memAddressSafe(feature_count), memAddressSafe(features));
     }
 
     // --- [ hb_aat_layout_feature_type_get_name_id ] ---
 
     /** {@code hb_ot_name_id_t hb_aat_layout_feature_type_get_name_id(hb_face_t * face, hb_aat_layout_feature_type_t feature_type)} */
-    @NativeType("hb_ot_name_id_t")
-    public static int hb_aat_layout_feature_type_get_name_id(@NativeType("hb_face_t *") long face, @NativeType("hb_aat_layout_feature_type_t") int feature_type) {
-        long __functionAddress = Functions.layout_feature_type_get_name_id;
-        if (CHECKS) {
-            check(face);
-        }
-        return invokePI(face, feature_type, __functionAddress);
+    public static @NativeType("hb_ot_name_id_t") int hb_aat_layout_feature_type_get_name_id(@NativeType("hb_face_t *") long face, @NativeType("hb_aat_layout_feature_type_t") int feature_type) {
+        return $.layout_feature_type_get_name_id(face, feature_type);
     }
 
     // --- [ hb_aat_layout_feature_type_get_selector_infos ] ---
 
     /** {@code unsigned int hb_aat_layout_feature_type_get_selector_infos(hb_face_t * face, hb_aat_layout_feature_type_t feature_type, unsigned int start_offset, unsigned int * selector_count, hb_aat_layout_feature_selector_info_t * selectors, unsigned int * default_index)} */
-    public static int nhb_aat_layout_feature_type_get_selector_infos(long face, int feature_type, int start_offset, long selector_count, long selectors, long default_index) {
-        long __functionAddress = Functions.layout_feature_type_get_selector_infos;
-        if (CHECKS) {
-            check(face);
-        }
-        return invokePPPPI(face, feature_type, start_offset, selector_count, selectors, default_index, __functionAddress);
-    }
-
-    /** {@code unsigned int hb_aat_layout_feature_type_get_selector_infos(hb_face_t * face, hb_aat_layout_feature_type_t feature_type, unsigned int start_offset, unsigned int * selector_count, hb_aat_layout_feature_selector_info_t * selectors, unsigned int * default_index)} */
-    @NativeType("unsigned int")
-    public static int hb_aat_layout_feature_type_get_selector_infos(@NativeType("hb_face_t *") long face, @NativeType("hb_aat_layout_feature_type_t") int feature_type, @NativeType("unsigned int") int start_offset, @NativeType("unsigned int *") @Nullable IntBuffer selector_count, @NativeType("hb_aat_layout_feature_selector_info_t *") hb_aat_layout_feature_selector_info_t.@Nullable Buffer selectors, @NativeType("unsigned int *") @Nullable IntBuffer default_index) {
+    public static @NativeType("unsigned int") int hb_aat_layout_feature_type_get_selector_infos(@NativeType("hb_face_t *") long face, @NativeType("hb_aat_layout_feature_type_t") int feature_type, @NativeType("unsigned int") int start_offset, @Nullable @NativeType("unsigned int *") IntBuffer selector_count, @NativeType("hb_aat_layout_feature_selector_info_t *") hb_aat_layout_feature_selector_info_t.@Nullable Buffer selectors, @Nullable @NativeType("unsigned int *") IntBuffer default_index) {
         if (CHECKS) {
             checkSafe(selector_count, 1);
-            if (selector_count != null) { checkSafe(selectors, selector_count.get(selector_count.position())); }
+            if (selector_count != null) {
+                checkSafe(selectors, selector_count.get(selector_count.position()));
+            }
             checkSafe(default_index, 1);
         }
-        return nhb_aat_layout_feature_type_get_selector_infos(face, feature_type, start_offset, memAddressSafe(selector_count), memAddressSafe(selectors), memAddressSafe(default_index));
+        return $.layout_feature_type_get_selector_infos(face, feature_type, start_offset, memAddressSafe(selector_count), memAddressSafe(selectors), memAddressSafe(default_index));
     }
 
     // --- [ hb_aat_layout_has_substitution ] ---
 
     /** {@code hb_bool_t hb_aat_layout_has_substitution(hb_face_t * face)} */
-    @NativeType("hb_bool_t")
-    public static boolean hb_aat_layout_has_substitution(@NativeType("hb_face_t *") long face) {
-        long __functionAddress = Functions.layout_has_substitution;
-        if (CHECKS) {
-            check(face);
-        }
-        return invokePI(face, __functionAddress) != 0;
+    public static @NativeType("hb_bool_t") boolean hb_aat_layout_has_substitution(@NativeType("hb_face_t *") long face) {
+        return $.layout_has_substitution(face);
     }
 
     // --- [ hb_aat_layout_has_positioning ] ---
 
     /** {@code hb_bool_t hb_aat_layout_has_positioning(hb_face_t * face)} */
-    @NativeType("hb_bool_t")
-    public static boolean hb_aat_layout_has_positioning(@NativeType("hb_face_t *") long face) {
-        long __functionAddress = Functions.layout_has_positioning;
-        if (CHECKS) {
-            check(face);
-        }
-        return invokePI(face, __functionAddress) != 0;
+    public static @NativeType("hb_bool_t") boolean hb_aat_layout_has_positioning(@NativeType("hb_face_t *") long face) {
+        return $.layout_has_positioning(face);
     }
 
     // --- [ hb_aat_layout_has_tracking ] ---
 
     /** {@code hb_bool_t hb_aat_layout_has_tracking(hb_face_t * face)} */
-    @NativeType("hb_bool_t")
-    public static boolean hb_aat_layout_has_tracking(@NativeType("hb_face_t *") long face) {
-        long __functionAddress = Functions.layout_has_tracking;
-        if (CHECKS) {
-            check(face);
-        }
-        return invokePI(face, __functionAddress) != 0;
+    public static @NativeType("hb_bool_t") boolean hb_aat_layout_has_tracking(@NativeType("hb_face_t *") long face) {
+        return $.layout_has_tracking(face);
     }
 
 }

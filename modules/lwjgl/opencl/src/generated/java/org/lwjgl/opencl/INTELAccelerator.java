@@ -7,18 +7,30 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.Pointer.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class INTELAccelerator {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        @FFMPointer long CreateAcceleratorINTEL(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int accelerator_type, long descriptor_size, @FFMPointer long descriptor, @FFMNullable @FFMPointer long errcode_ret);
+        int RetainAcceleratorINTEL(MemorySegment __functionAddress, @FFMPointer long accelerator);
+        int ReleaseAcceleratorINTEL(MemorySegment __functionAddress, @FFMPointer long accelerator);
+        int GetAcceleratorInfoINTEL(MemorySegment __functionAddress, @FFMPointer long accelerator, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+    }
 
     public static final int
         CL_ACCELERATOR_DESCRIPTOR_INTEL      = 0x4090,
@@ -40,17 +52,12 @@ public class INTELAccelerator {
 
     /** {@code cl_accelerator_intel clCreateAcceleratorINTEL(cl_context context, cl_accelerator_type_intel accelerator_type, size_t descriptor_size, void const * descriptor, cl_int * errcode_ret)} */
     public static long nclCreateAcceleratorINTEL(long context, int accelerator_type, long descriptor_size, long descriptor, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateAcceleratorINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPPPP(context, accelerator_type, descriptor_size, descriptor, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateAcceleratorINTEL;
+        return $.CreateAcceleratorINTEL(__functionAddress, context, accelerator_type, descriptor_size, descriptor, errcode_ret);
     }
 
     /** {@code cl_accelerator_intel clCreateAcceleratorINTEL(cl_context context, cl_accelerator_type_intel accelerator_type, size_t descriptor_size, void const * descriptor, cl_int * errcode_ret)} */
-    @NativeType("cl_accelerator_intel")
-    public static long clCreateAcceleratorINTEL(@NativeType("cl_context") long context, @NativeType("cl_accelerator_type_intel") int accelerator_type, @NativeType("void const *") ByteBuffer descriptor, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_accelerator_intel") long clCreateAcceleratorINTEL(@NativeType("cl_context") long context, @NativeType("cl_accelerator_type_intel") int accelerator_type, @NativeType("void const *") ByteBuffer descriptor, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -60,44 +67,29 @@ public class INTELAccelerator {
     // --- [ clRetainAcceleratorINTEL ] ---
 
     /** {@code cl_int clRetainAcceleratorINTEL(cl_accelerator_intel accelerator)} */
-    @NativeType("cl_int")
-    public static int clRetainAcceleratorINTEL(@NativeType("cl_accelerator_intel") long accelerator) {
-        long __functionAddress = CL.getICD().clRetainAcceleratorINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(accelerator);
-        }
-        return callPI(accelerator, __functionAddress);
+    public static @NativeType("cl_int") int clRetainAcceleratorINTEL(@NativeType("cl_accelerator_intel") long accelerator) {
+        var __functionAddress = CL.getICD().clRetainAcceleratorINTEL;
+        return $.RetainAcceleratorINTEL(__functionAddress, accelerator);
     }
 
     // --- [ clReleaseAcceleratorINTEL ] ---
 
     /** {@code cl_int clReleaseAcceleratorINTEL(cl_accelerator_intel accelerator)} */
-    @NativeType("cl_int")
-    public static int clReleaseAcceleratorINTEL(@NativeType("cl_accelerator_intel") long accelerator) {
-        long __functionAddress = CL.getICD().clReleaseAcceleratorINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(accelerator);
-        }
-        return callPI(accelerator, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseAcceleratorINTEL(@NativeType("cl_accelerator_intel") long accelerator) {
+        var __functionAddress = CL.getICD().clReleaseAcceleratorINTEL;
+        return $.ReleaseAcceleratorINTEL(__functionAddress, accelerator);
     }
 
     // --- [ clGetAcceleratorInfoINTEL ] ---
 
     /** {@code cl_int clGetAcceleratorInfoINTEL(cl_accelerator_intel accelerator, cl_accelerator_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetAcceleratorInfoINTEL(long accelerator, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetAcceleratorInfoINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(accelerator);
-        }
-        return callPPPPI(accelerator, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetAcceleratorInfoINTEL;
+        return $.GetAcceleratorInfoINTEL(__functionAddress, accelerator, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetAcceleratorInfoINTEL(cl_accelerator_intel accelerator, cl_accelerator_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetAcceleratorInfoINTEL(@NativeType("cl_accelerator_intel") long accelerator, @NativeType("cl_accelerator_info_intel") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetAcceleratorInfoINTEL(@NativeType("cl_accelerator_intel") long accelerator, @NativeType("cl_accelerator_info_intel") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -105,8 +97,7 @@ public class INTELAccelerator {
     }
 
     /** {@code cl_int clGetAcceleratorInfoINTEL(cl_accelerator_intel accelerator, cl_accelerator_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetAcceleratorInfoINTEL(@NativeType("cl_accelerator_intel") long accelerator, @NativeType("cl_accelerator_info_intel") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetAcceleratorInfoINTEL(@NativeType("cl_accelerator_intel") long accelerator, @NativeType("cl_accelerator_info_intel") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -114,36 +105,11 @@ public class INTELAccelerator {
     }
 
     /** {@code cl_int clGetAcceleratorInfoINTEL(cl_accelerator_intel accelerator, cl_accelerator_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetAcceleratorInfoINTEL(@NativeType("cl_accelerator_intel") long accelerator, @NativeType("cl_accelerator_info_intel") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetAcceleratorInfoINTEL(@NativeType("cl_accelerator_intel") long accelerator, @NativeType("cl_accelerator_info_intel") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
         return nclGetAcceleratorInfoINTEL(accelerator, param_name, Integer.toUnsignedLong(remainingSafe(param_value)) << POINTER_SHIFT, memAddressSafe(param_value), memAddressSafe(param_value_size_ret));
-    }
-
-    /** {@code cl_accelerator_intel clCreateAcceleratorINTEL(cl_context context, cl_accelerator_type_intel accelerator_type, size_t descriptor_size, void const * descriptor, cl_int * errcode_ret)} */
-    @NativeType("cl_accelerator_intel")
-    public static long clCreateAcceleratorINTEL(@NativeType("cl_context") long context, @NativeType("cl_accelerator_type_intel") int accelerator_type, @NativeType("void const *") ByteBuffer descriptor, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateAcceleratorINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPPP(context, accelerator_type, (long)descriptor.remaining(), memAddress(descriptor), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clGetAcceleratorInfoINTEL(cl_accelerator_intel accelerator, cl_accelerator_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetAcceleratorInfoINTEL(@NativeType("cl_accelerator_intel") long accelerator, @NativeType("cl_accelerator_info_intel") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetAcceleratorInfoINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(accelerator);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(accelerator, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
     }
 
 }

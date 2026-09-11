@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrPassthroughBrightnessContrastSaturationFB extends Struct<XrPassth
         SATURATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,18 +75,17 @@ public class XrPassthroughBrightnessContrastSaturationFB extends Struct<XrPassth
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughBrightnessContrastSaturationFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code brightness} field. */
     public float brightness() { return nbrightness(address()); }
     /** @return the value of the {@code contrast} field. */
@@ -121,7 +119,6 @@ public class XrPassthroughBrightnessContrastSaturationFB extends Struct<XrPassth
         brightness(brightness);
         contrast(contrast);
         saturation(saturation);
-
         return this;
     }
 
@@ -151,7 +148,7 @@ public class XrPassthroughBrightnessContrastSaturationFB extends Struct<XrPassth
 
     /** Returns a new {@code XrPassthroughBrightnessContrastSaturationFB} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughBrightnessContrastSaturationFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughBrightnessContrastSaturationFB(memAddress(container), container);
     }
 
@@ -189,7 +186,7 @@ public class XrPassthroughBrightnessContrastSaturationFB extends Struct<XrPassth
      * @param capacity the buffer capacity
      */
     public static XrPassthroughBrightnessContrastSaturationFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +245,15 @@ public class XrPassthroughBrightnessContrastSaturationFB extends Struct<XrPassth
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughBrightnessContrastSaturationFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughBrightnessContrastSaturationFB.NEXT); }
-    /** Unsafe version of {@link #brightness}. */
+    /** Unsafe version of {@link #brightness() brightness}. */
     public static float nbrightness(long struct) { return memGetFloat(struct + XrPassthroughBrightnessContrastSaturationFB.BRIGHTNESS); }
-    /** Unsafe version of {@link #contrast}. */
+    /** Unsafe version of {@link #contrast() contrast}. */
     public static float ncontrast(long struct) { return memGetFloat(struct + XrPassthroughBrightnessContrastSaturationFB.CONTRAST); }
-    /** Unsafe version of {@link #saturation}. */
+    /** Unsafe version of {@link #saturation() saturation}. */
     public static float nsaturation(long struct) { return memGetFloat(struct + XrPassthroughBrightnessContrastSaturationFB.SATURATION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -314,11 +311,9 @@ public class XrPassthroughBrightnessContrastSaturationFB extends Struct<XrPassth
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughBrightnessContrastSaturationFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughBrightnessContrastSaturationFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughBrightnessContrastSaturationFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughBrightnessContrastSaturationFB.nnext(address()); }
         /** @return the value of the {@code brightness} field. */
         public float brightness() { return XrPassthroughBrightnessContrastSaturationFB.nbrightness(address()); }
         /** @return the value of the {@code contrast} field. */

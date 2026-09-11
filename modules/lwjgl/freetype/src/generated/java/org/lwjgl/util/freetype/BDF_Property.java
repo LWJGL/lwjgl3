@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class BDF_Property extends Struct<BDF_Property> implements NativeResource
             U_CARDINAL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __union(
                 __member(POINTER_SIZE),
@@ -79,27 +78,23 @@ public class BDF_Property extends Struct<BDF_Property> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BDF_Property(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("BDF_PropertyType")
-    public int type() { return ntype(address()); }
+    public @NativeType("BDF_PropertyType") int type() { return ntype(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code u.atom} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer u_atom() { return nu_atom(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer u_atom() { return nu_atom(address()); }
     /** @return the null-terminated string pointed to by the {@code u.atom} field. */
-    @NativeType("char const *")
-    public @Nullable String u_atomString() { return nu_atomString(address()); }
+    public @Nullable @NativeType("char const *") String u_atomString() { return nu_atomString(address()); }
     /** @return the value of the {@code u.integer} field. */
-    @NativeType("FT_Int32")
-    public int u_integer() { return nu_integer(address()); }
+    public @NativeType("FT_Int32") int u_integer() { return nu_integer(address()); }
     /** @return the value of the {@code u.cardinal} field. */
-    @NativeType("FT_UInt32")
-    public int u_cardinal() { return nu_cardinal(address()); }
+    public @NativeType("FT_UInt32") int u_cardinal() { return nu_cardinal(address()); }
 
     // -----------------------------------
 
@@ -115,7 +110,7 @@ public class BDF_Property extends Struct<BDF_Property> implements NativeResource
 
     /** Returns a new {@code BDF_Property} instance allocated with {@link BufferUtils}. */
     public static BDF_Property create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BDF_Property(memAddress(container), container);
     }
 
@@ -153,7 +148,7 @@ public class BDF_Property extends Struct<BDF_Property> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static BDF_Property.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -212,15 +207,15 @@ public class BDF_Property extends Struct<BDF_Property> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + BDF_Property.TYPE); }
-    /** Unsafe version of {@link #u_atom}. */
+    /** Unsafe version of {@link #u_atom() u_atom}. */
     public static @Nullable ByteBuffer nu_atom(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + BDF_Property.U_ATOM)); }
-    /** Unsafe version of {@link #u_atomString}. */
+    /** Unsafe version of {@link #u_atomString() u_atomString}. */
     public static @Nullable String nu_atomString(long struct) { return memASCIISafe(memGetAddress(struct + BDF_Property.U_ATOM)); }
-    /** Unsafe version of {@link #u_integer}. */
+    /** Unsafe version of {@link #u_integer() u_integer}. */
     public static int nu_integer(long struct) { return memGetInt(struct + BDF_Property.U_INTEGER); }
-    /** Unsafe version of {@link #u_cardinal}. */
+    /** Unsafe version of {@link #u_cardinal() u_cardinal}. */
     public static int nu_cardinal(long struct) { return memGetInt(struct + BDF_Property.U_CARDINAL); }
 
     // -----------------------------------
@@ -267,20 +262,15 @@ public class BDF_Property extends Struct<BDF_Property> implements NativeResource
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("BDF_PropertyType")
-        public int type() { return BDF_Property.ntype(address()); }
+        public @NativeType("BDF_PropertyType") int type() { return BDF_Property.ntype(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code u.atom} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer u_atom() { return BDF_Property.nu_atom(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer u_atom() { return BDF_Property.nu_atom(address()); }
         /** @return the null-terminated string pointed to by the {@code u.atom} field. */
-        @NativeType("char const *")
-        public @Nullable String u_atomString() { return BDF_Property.nu_atomString(address()); }
+        public @Nullable @NativeType("char const *") String u_atomString() { return BDF_Property.nu_atomString(address()); }
         /** @return the value of the {@code u.integer} field. */
-        @NativeType("FT_Int32")
-        public int u_integer() { return BDF_Property.nu_integer(address()); }
+        public @NativeType("FT_Int32") int u_integer() { return BDF_Property.nu_integer(address()); }
         /** @return the value of the {@code u.cardinal} field. */
-        @NativeType("FT_UInt32")
-        public int u_cardinal() { return BDF_Property.nu_cardinal(address()); }
+        public @NativeType("FT_UInt32") int u_cardinal() { return BDF_Property.nu_cardinal(address()); }
 
     }
 

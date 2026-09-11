@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
         __RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -78,21 +77,19 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXOffsets(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code head} field. */
-    @NativeType("__u32")
-    public int head() { return nhead(address()); }
+    public @NativeType("__u32") int head() { return nhead(address()); }
     /** @return the value of the {@code tail} field. */
-    @NativeType("__u32")
-    public int tail() { return ntail(address()); }
+    public @NativeType("__u32") int tail() { return ntail(address()); }
     /** @return the value of the {@code rqes} field. */
-    @NativeType("__u32")
-    public int rqes() { return nrqes(address()); }
+    public @NativeType("__u32") int rqes() { return nrqes(address()); }
 
     /** Sets the specified value to the {@code head} field. */
     public IOURingZCRXOffsets head(@NativeType("__u32") int value) { nhead(address(), value); return this; }
@@ -110,7 +107,6 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
         head(head);
         tail(tail);
         rqes(rqes);
-
         return this;
     }
 
@@ -140,7 +136,7 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
 
     /** Returns a new {@code IOURingZCRXOffsets} instance allocated with {@link BufferUtils}. */
     public static IOURingZCRXOffsets create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingZCRXOffsets(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
      * @param capacity the buffer capacity
      */
     public static IOURingZCRXOffsets.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,17 +233,15 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + IOURingZCRXOffsets.HEAD); }
-    /** Unsafe version of {@link #tail}. */
+    /** Unsafe version of {@link #tail() tail}. */
     public static int ntail(long struct) { return memGetInt(struct + IOURingZCRXOffsets.TAIL); }
-    /** Unsafe version of {@link #rqes}. */
+    /** Unsafe version of {@link #rqes() rqes}. */
     public static int nrqes(long struct) { return memGetInt(struct + IOURingZCRXOffsets.RQES); }
     static int n__resv2(long struct) { return memGetInt(struct + IOURingZCRXOffsets.__RESV2); }
     static LongBuffer n__resv(long struct) { return memLongBuffer(struct + IOURingZCRXOffsets.__RESV, 2); }
-    static long n__resv(long struct, int index) {
-        return memGetLong(struct + IOURingZCRXOffsets.__RESV + check(index, 2) * 8);
-    }
+    static long n__resv(long struct, int index) { return memGetLong(struct + IOURingZCRXOffsets.__RESV + check(index, 2) * 8); }
 
     /** Unsafe version of {@link #head(int) head}. */
     public static void nhead(long struct, int value) { memPutInt(struct + IOURingZCRXOffsets.HEAD, value); }
@@ -257,12 +251,12 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
     public static void nrqes(long struct, int value) { memPutInt(struct + IOURingZCRXOffsets.RQES, value); }
     static void n__resv2(long struct, int value) { memPutInt(struct + IOURingZCRXOffsets.__RESV2, value); }
     static void n__resv(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + IOURingZCRXOffsets.__RESV, value.remaining() * 8);
     }
-    static void n__resv(long struct, int index, long value) {
-        memPutLong(struct + IOURingZCRXOffsets.__RESV + check(index, 2) * 8, value);
-    }
+    static void n__resv(long struct, int index, long value) { memPutLong(struct + IOURingZCRXOffsets.__RESV + check(index, 2) * 8, value); }
 
     // -----------------------------------
 
@@ -308,14 +302,11 @@ public class IOURingZCRXOffsets extends Struct<IOURingZCRXOffsets> implements Na
         }
 
         /** @return the value of the {@code head} field. */
-        @NativeType("__u32")
-        public int head() { return IOURingZCRXOffsets.nhead(address()); }
+        public @NativeType("__u32") int head() { return IOURingZCRXOffsets.nhead(address()); }
         /** @return the value of the {@code tail} field. */
-        @NativeType("__u32")
-        public int tail() { return IOURingZCRXOffsets.ntail(address()); }
+        public @NativeType("__u32") int tail() { return IOURingZCRXOffsets.ntail(address()); }
         /** @return the value of the {@code rqes} field. */
-        @NativeType("__u32")
-        public int rqes() { return IOURingZCRXOffsets.nrqes(address()); }
+        public @NativeType("__u32") int rqes() { return IOURingZCRXOffsets.nrqes(address()); }
 
         /** Sets the specified value to the {@code head} field. */
         public IOURingZCRXOffsets.Buffer head(@NativeType("__u32") int value) { IOURingZCRXOffsets.nhead(address(), value); return this; }

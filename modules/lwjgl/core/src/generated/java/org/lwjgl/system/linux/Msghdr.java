@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class Msghdr extends Struct<Msghdr> implements NativeResource {
         MSG_FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE),
@@ -86,30 +85,25 @@ public class Msghdr extends Struct<Msghdr> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public Msghdr(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code msg_name} field. */
-    @NativeType("void *")
-    public ByteBuffer msg_name() { return nmsg_name(address()); }
+    public @NativeType("void *") ByteBuffer msg_name() { return nmsg_name(address()); }
     /** @return the value of the {@code msg_namelen} field. */
-    @NativeType("socklen_t")
-    public int msg_namelen() { return nmsg_namelen(address()); }
+    public @NativeType("socklen_t") int msg_namelen() { return nmsg_namelen(address()); }
     /** @return a {@link IOVec.Buffer} view of the struct array pointed to by the {@code msg_iov} field. */
-    @NativeType("struct iovec *")
-    public IOVec.Buffer msg_iov() { return nmsg_iov(address()); }
+    public @NativeType("struct iovec *") IOVec.Buffer msg_iov() { return nmsg_iov(address()); }
     /** @return the value of the {@code msg_iovlen} field. */
-    @NativeType("size_t")
-    public long msg_iovlen() { return nmsg_iovlen(address()); }
+    public @NativeType("size_t") long msg_iovlen() { return nmsg_iovlen(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code msg_control} field. */
-    @NativeType("void *")
-    public ByteBuffer msg_control() { return nmsg_control(address()); }
+    public @NativeType("void *") ByteBuffer msg_control() { return nmsg_control(address()); }
     /** @return the value of the {@code msg_controllen} field. */
-    @NativeType("size_t")
-    public long msg_controllen() { return nmsg_controllen(address()); }
+    public @NativeType("size_t") long msg_controllen() { return nmsg_controllen(address()); }
     /** @return the value of the {@code msg_flags} field. */
     public int msg_flags() { return nmsg_flags(address()); }
 
@@ -133,7 +127,6 @@ public class Msghdr extends Struct<Msghdr> implements NativeResource {
         msg_iov(msg_iov);
         msg_control(msg_control);
         msg_flags(msg_flags);
-
         return this;
     }
 
@@ -163,7 +156,7 @@ public class Msghdr extends Struct<Msghdr> implements NativeResource {
 
     /** Returns a new {@code Msghdr} instance allocated with {@link BufferUtils}. */
     public static Msghdr create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new Msghdr(memAddress(container), container);
     }
 
@@ -201,7 +194,7 @@ public class Msghdr extends Struct<Msghdr> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static Msghdr.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,29 +255,38 @@ public class Msghdr extends Struct<Msghdr> implements NativeResource {
 
     /** Unsafe version of {@link #msg_name() msg_name}. */
     public static ByteBuffer nmsg_name(long struct) { return memByteBuffer(memGetAddress(struct + Msghdr.MSG_NAME), nmsg_namelen(struct)); }
-    /** Unsafe version of {@link #msg_namelen}. */
+    /** Unsafe version of {@link #msg_namelen() msg_namelen}. */
     public static int nmsg_namelen(long struct) { return memGetInt(struct + Msghdr.MSG_NAMELEN); }
-    /** Unsafe version of {@link #msg_iov}. */
+    /** Unsafe version of {@link #msg_iov() msg_iov}. */
     public static IOVec.Buffer nmsg_iov(long struct) { return IOVec.create(memGetAddress(struct + Msghdr.MSG_IOV), (int)nmsg_iovlen(struct)); }
-    /** Unsafe version of {@link #msg_iovlen}. */
+    /** Unsafe version of {@link #msg_iovlen() msg_iovlen}. */
     public static long nmsg_iovlen(long struct) { return memGetAddress(struct + Msghdr.MSG_IOVLEN); }
     /** Unsafe version of {@link #msg_control() msg_control}. */
     public static ByteBuffer nmsg_control(long struct) { return memByteBuffer(memGetAddress(struct + Msghdr.MSG_CONTROL), (int)nmsg_controllen(struct)); }
-    /** Unsafe version of {@link #msg_controllen}. */
+    /** Unsafe version of {@link #msg_controllen() msg_controllen}. */
     public static long nmsg_controllen(long struct) { return memGetAddress(struct + Msghdr.MSG_CONTROLLEN); }
-    /** Unsafe version of {@link #msg_flags}. */
+    /** Unsafe version of {@link #msg_flags() msg_flags}. */
     public static int nmsg_flags(long struct) { return memGetInt(struct + Msghdr.MSG_FLAGS); }
 
     /** Unsafe version of {@link #msg_name(ByteBuffer) msg_name}. */
-    public static void nmsg_name(long struct, ByteBuffer value) { memPutAddress(struct + Msghdr.MSG_NAME, memAddress(value)); nmsg_namelen(struct, value.remaining()); }
+    public static void nmsg_name(long struct, ByteBuffer value) {
+        memPutAddress(struct + Msghdr.MSG_NAME, memAddress(value));
+        nmsg_namelen(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code msg_namelen} field of the specified {@code struct}. */
     public static void nmsg_namelen(long struct, int value) { memPutInt(struct + Msghdr.MSG_NAMELEN, value); }
     /** Unsafe version of {@link #msg_iov(IOVec.Buffer) msg_iov}. */
-    public static void nmsg_iov(long struct, IOVec.Buffer value) { memPutAddress(struct + Msghdr.MSG_IOV, value.address()); nmsg_iovlen(struct, value.remaining()); }
+    public static void nmsg_iov(long struct, IOVec.Buffer value) {
+        memPutAddress(struct + Msghdr.MSG_IOV, value.address());
+        nmsg_iovlen(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code msg_iovlen} field of the specified {@code struct}. */
     public static void nmsg_iovlen(long struct, long value) { memPutAddress(struct + Msghdr.MSG_IOVLEN, value); }
     /** Unsafe version of {@link #msg_control(ByteBuffer) msg_control}. */
-    public static void nmsg_control(long struct, ByteBuffer value) { memPutAddress(struct + Msghdr.MSG_CONTROL, memAddress(value)); nmsg_controllen(struct, value.remaining()); }
+    public static void nmsg_control(long struct, ByteBuffer value) {
+        memPutAddress(struct + Msghdr.MSG_CONTROL, memAddress(value));
+        nmsg_controllen(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code msg_controllen} field of the specified {@code struct}. */
     public static void nmsg_controllen(long struct, long value) { memPutAddress(struct + Msghdr.MSG_CONTROLLEN, value); }
     /** Unsafe version of {@link #msg_flags(int) msg_flags}. */
@@ -345,23 +347,17 @@ public class Msghdr extends Struct<Msghdr> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code msg_name} field. */
-        @NativeType("void *")
-        public ByteBuffer msg_name() { return Msghdr.nmsg_name(address()); }
+        public @NativeType("void *") ByteBuffer msg_name() { return Msghdr.nmsg_name(address()); }
         /** @return the value of the {@code msg_namelen} field. */
-        @NativeType("socklen_t")
-        public int msg_namelen() { return Msghdr.nmsg_namelen(address()); }
+        public @NativeType("socklen_t") int msg_namelen() { return Msghdr.nmsg_namelen(address()); }
         /** @return a {@link IOVec.Buffer} view of the struct array pointed to by the {@code msg_iov} field. */
-        @NativeType("struct iovec *")
-        public IOVec.Buffer msg_iov() { return Msghdr.nmsg_iov(address()); }
+        public @NativeType("struct iovec *") IOVec.Buffer msg_iov() { return Msghdr.nmsg_iov(address()); }
         /** @return the value of the {@code msg_iovlen} field. */
-        @NativeType("size_t")
-        public long msg_iovlen() { return Msghdr.nmsg_iovlen(address()); }
+        public @NativeType("size_t") long msg_iovlen() { return Msghdr.nmsg_iovlen(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code msg_control} field. */
-        @NativeType("void *")
-        public ByteBuffer msg_control() { return Msghdr.nmsg_control(address()); }
+        public @NativeType("void *") ByteBuffer msg_control() { return Msghdr.nmsg_control(address()); }
         /** @return the value of the {@code msg_controllen} field. */
-        @NativeType("size_t")
-        public long msg_controllen() { return Msghdr.nmsg_controllen(address()); }
+        public @NativeType("size_t") long msg_controllen() { return Msghdr.nmsg_controllen(address()); }
         /** @return the value of the {@code msg_flags} field. */
         public int msg_flags() { return Msghdr.nmsg_flags(address()); }
 

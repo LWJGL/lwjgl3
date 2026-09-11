@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemGetInfo extends Struct<XrSystemGetInfo> implements NativeRe
         FORMFACTOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemGetInfo extends Struct<XrSystemGetInfo> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemGetInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code formFactor} field. */
-    @NativeType("XrFormFactor")
-    public int formFactor() { return nformFactor(address()); }
+    public @NativeType("XrFormFactor") int formFactor() { return nformFactor(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemGetInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSystemGetInfo extends Struct<XrSystemGetInfo> implements NativeRe
         type(type);
         next(next);
         formFactor(formFactor);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSystemGetInfo extends Struct<XrSystemGetInfo> implements NativeRe
 
     /** Returns a new {@code XrSystemGetInfo} instance allocated with {@link BufferUtils}. */
     public static XrSystemGetInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemGetInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSystemGetInfo extends Struct<XrSystemGetInfo> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XrSystemGetInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSystemGetInfo extends Struct<XrSystemGetInfo> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemGetInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemGetInfo.NEXT); }
-    /** Unsafe version of {@link #formFactor}. */
+    /** Unsafe version of {@link #formFactor() formFactor}. */
     public static int nformFactor(long struct) { return memGetInt(struct + XrSystemGetInfo.FORMFACTOR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSystemGetInfo extends Struct<XrSystemGetInfo> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemGetInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemGetInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSystemGetInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSystemGetInfo.nnext(address()); }
         /** @return the value of the {@code formFactor} field. */
-        @NativeType("XrFormFactor")
-        public int formFactor() { return XrSystemGetInfo.nformFactor(address()); }
+        public @NativeType("XrFormFactor") int formFactor() { return XrSystemGetInfo.nformFactor(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemGetInfo.Buffer type(@NativeType("XrStructureType") int value) { XrSystemGetInfo.ntype(address(), value); return this; }

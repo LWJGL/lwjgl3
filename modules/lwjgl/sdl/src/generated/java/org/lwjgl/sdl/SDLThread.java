@@ -10,25 +10,21 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLThread {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetTLS     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetTLS"),
-            SetTLS     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetTLS"),
-            CleanupTLS = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CleanupTLS");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        @FFMPointer long GetTLS(@FFMPointer long id);
+        boolean SetTLS(@FFMPointer long id, @FFMNullable @FFMPointer long value, @FFMNullable @FFMPointer long destructor);
+        void CleanupTLS();
     }
 
     protected SDLThread() {
@@ -38,43 +34,28 @@ public class SDLThread {
     // --- [ SDL_GetTLS ] ---
 
     /** {@code void * SDL_GetTLS(SDL_TLSID * id)} */
-    public static long nSDL_GetTLS(long id) {
-        long __functionAddress = Functions.GetTLS;
-        return invokePP(id, __functionAddress);
-    }
-
-    /** {@code void * SDL_GetTLS(SDL_TLSID * id)} */
-    @NativeType("void *")
-    public static long SDL_GetTLS(@NativeType("SDL_TLSID *") IntBuffer id) {
+    public static @NativeType("void *") long SDL_GetTLS(@NativeType("SDL_TLSID *") IntBuffer id) {
         if (CHECKS) {
             check(id, 1);
         }
-        return nSDL_GetTLS(memAddress(id));
+        return $.GetTLS(memAddress(id));
     }
 
     // --- [ SDL_SetTLS ] ---
 
     /** {@code bool SDL_SetTLS(SDL_TLSID * id, void * value, SDL_TLSDestructorCallback destructor)} */
-    public static boolean nSDL_SetTLS(long id, long value, long destructor) {
-        long __functionAddress = Functions.SetTLS;
-        return invokePPPZ(id, value, destructor, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetTLS(SDL_TLSID * id, void * value, SDL_TLSDestructorCallback destructor)} */
-    @NativeType("bool")
-    public static boolean SDL_SetTLS(@NativeType("SDL_TLSID *") IntBuffer id, @NativeType("void *") long value, @NativeType("SDL_TLSDestructorCallback") @Nullable SDL_TLSDestructorCallbackI destructor) {
+    public static @NativeType("bool") boolean SDL_SetTLS(@NativeType("SDL_TLSID *") IntBuffer id, @NativeType("void *") long value, @Nullable SDL_TLSDestructorCallback destructor) {
         if (CHECKS) {
             check(id, 1);
         }
-        return nSDL_SetTLS(memAddress(id), value, memAddressSafe(destructor));
+        return $.SetTLS(memAddress(id), value, memAddressSafe(destructor));
     }
 
     // --- [ SDL_CleanupTLS ] ---
 
     /** {@code void SDL_CleanupTLS(void)} */
     public static void SDL_CleanupTLS() {
-        long __functionAddress = Functions.CleanupTLS;
-        invokeV(__functionAddress);
+        $.CleanupTLS();
     }
 
 }

@@ -8,42 +8,32 @@ package org.lwjgl.util.spvc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spvc_error_callback} */
-public abstract class SpvcErrorCallback extends Callback implements SpvcErrorCallbackI {
+@FunctionalInterface
+@NativeType("spvc_error_callback")
+public interface SpvcErrorCallback extends Callback {
 
-    /**
-     * Creates a {@code SpvcErrorCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SpvcErrorCallback}
-     */
-    public static SpvcErrorCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SpvcErrorCallback> $ = ffmUpcall(SpvcErrorCallback.class, Spvc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SpvcErrorCallback> binder() { return $; }
+
+    /** Creates a {@code SpvcErrorCallback} instance from the specified function pointer. */
+    static SpvcErrorCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SpvcErrorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SpvcErrorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SpvcErrorCallback} instance that delegates to the specified {@code SpvcErrorCallbackI} instance. */
-    public static SpvcErrorCallback create(SpvcErrorCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SpvcErrorCallback} instance that delegates to the specified callback. */
+    static SpvcErrorCallback create(SpvcErrorCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SpvcErrorCallback create(SpvcErrorCallbackI instance, long functionPointer) {
-        return instance instanceof SpvcErrorCallback
-            ? (SpvcErrorCallback)instance
-            : new SpvcErrorCallback(functionPointer) {
-                @Override public void invoke(long userdata, long error) {
-                    instance.invoke(userdata, error);
-                }
-            };
-    }
-
-    protected SpvcErrorCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SpvcErrorCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* spvc_error_callback) (void * userdata, char const * error)} */
+    void invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("char const *") long error);
 
     /**
      * Converts the specified {@code spvc_error_callback} argument to a String.

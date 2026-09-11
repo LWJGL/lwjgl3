@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDevicePrivateDataCreateInfo extends Struct<VkDevicePrivateDataCre
         PRIVATEDATASLOTREQUESTCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDevicePrivateDataCreateInfo extends Struct<VkDevicePrivateDataCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDevicePrivateDataCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code privateDataSlotRequestCount} field. */
-    @NativeType("uint32_t")
-    public int privateDataSlotRequestCount() { return nprivateDataSlotRequestCount(address()); }
+    public @NativeType("uint32_t") int privateDataSlotRequestCount() { return nprivateDataSlotRequestCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDevicePrivateDataCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkDevicePrivateDataCreateInfo extends Struct<VkDevicePrivateDataCre
         sType(sType);
         pNext(pNext);
         privateDataSlotRequestCount(privateDataSlotRequestCount);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkDevicePrivateDataCreateInfo extends Struct<VkDevicePrivateDataCre
 
     /** Returns a new {@code VkDevicePrivateDataCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDevicePrivateDataCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDevicePrivateDataCreateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkDevicePrivateDataCreateInfo extends Struct<VkDevicePrivateDataCre
      * @param capacity the buffer capacity
      */
     public static VkDevicePrivateDataCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkDevicePrivateDataCreateInfo extends Struct<VkDevicePrivateDataCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDevicePrivateDataCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDevicePrivateDataCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #privateDataSlotRequestCount}. */
+    /** Unsafe version of {@link #privateDataSlotRequestCount() privateDataSlotRequestCount}. */
     public static int nprivateDataSlotRequestCount(long struct) { return memGetInt(struct + VkDevicePrivateDataCreateInfo.PRIVATEDATASLOTREQUESTCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkDevicePrivateDataCreateInfo extends Struct<VkDevicePrivateDataCre
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDevicePrivateDataCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDevicePrivateDataCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDevicePrivateDataCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDevicePrivateDataCreateInfo.npNext(address()); }
         /** @return the value of the {@code privateDataSlotRequestCount} field. */
-        @NativeType("uint32_t")
-        public int privateDataSlotRequestCount() { return VkDevicePrivateDataCreateInfo.nprivateDataSlotRequestCount(address()); }
+        public @NativeType("uint32_t") int privateDataSlotRequestCount() { return VkDevicePrivateDataCreateInfo.nprivateDataSlotRequestCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDevicePrivateDataCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDevicePrivateDataCreateInfo.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
         PPERVIEWRENDERAREAS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code perViewRenderAreaCount} field. */
-    @NativeType("uint32_t")
-    public int perViewRenderAreaCount() { return nperViewRenderAreaCount(address()); }
+    public @NativeType("uint32_t") int perViewRenderAreaCount() { return nperViewRenderAreaCount(address()); }
     /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pPerViewRenderAreas} field. */
-    @NativeType("VkRect2D const *")
-    public VkRect2D.@Nullable Buffer pPerViewRenderAreas() { return npPerViewRenderAreas(address()); }
+    public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pPerViewRenderAreas() { return npPerViewRenderAreas(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
         sType(sType);
         pNext(pNext);
         pPerViewRenderAreas(pPerViewRenderAreas);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
 
     /** Returns a new {@code VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
      * @param capacity the buffer capacity
      */
     public static VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.PNEXT); }
-    /** Unsafe version of {@link #perViewRenderAreaCount}. */
+    /** Unsafe version of {@link #perViewRenderAreaCount() perViewRenderAreaCount}. */
     public static int nperViewRenderAreaCount(long struct) { return memGetInt(struct + VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.PERVIEWRENDERAREACOUNT); }
-    /** Unsafe version of {@link #pPerViewRenderAreas}. */
+    /** Unsafe version of {@link #pPerViewRenderAreas() pPerViewRenderAreas}. */
     public static VkRect2D.@Nullable Buffer npPerViewRenderAreas(long struct) { return VkRect2D.createSafe(memGetAddress(struct + VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.PPERVIEWRENDERAREAS), nperViewRenderAreaCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
     /** Sets the specified value to the {@code perViewRenderAreaCount} field of the specified {@code struct}. */
     public static void nperViewRenderAreaCount(long struct, int value) { memPutInt(struct + VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.PERVIEWRENDERAREACOUNT, value); }
     /** Unsafe version of {@link #pPerViewRenderAreas(VkRect2D.Buffer) pPerViewRenderAreas}. */
-    public static void npPerViewRenderAreas(long struct, VkRect2D.@Nullable Buffer value) { memPutAddress(struct + VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.PPERVIEWRENDERAREAS, memAddressSafe(value)); nperViewRenderAreaCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPerViewRenderAreas(long struct, VkRect2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.PPERVIEWRENDERAREAS, memAddressSafe(value));
+        nperViewRenderAreaCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.npNext(address()); }
         /** @return the value of the {@code perViewRenderAreaCount} field. */
-        @NativeType("uint32_t")
-        public int perViewRenderAreaCount() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.nperViewRenderAreaCount(address()); }
+        public @NativeType("uint32_t") int perViewRenderAreaCount() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.nperViewRenderAreaCount(address()); }
         /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pPerViewRenderAreas} field. */
-        @NativeType("VkRect2D const *")
-        public VkRect2D.@Nullable Buffer pPerViewRenderAreas() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.npPerViewRenderAreas(address()); }
+        public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pPerViewRenderAreas() { return VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.npPerViewRenderAreas(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM.nsType(address(), value); return this; }

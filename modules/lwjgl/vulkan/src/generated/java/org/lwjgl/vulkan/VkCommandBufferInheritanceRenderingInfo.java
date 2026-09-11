@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
         RASTERIZATIONSAMPLES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandBufferInheritanceRenderingInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkRenderingFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkRenderingFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code viewMask} field. */
-    @NativeType("uint32_t")
-    public int viewMask() { return nviewMask(address()); }
+    public @NativeType("uint32_t") int viewMask() { return nviewMask(address()); }
     /** @return the value of the {@code colorAttachmentCount} field. */
-    @NativeType("uint32_t")
-    public int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
+    public @NativeType("uint32_t") int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorAttachmentFormats} field. */
-    @NativeType("VkFormat const *")
-    public @Nullable IntBuffer pColorAttachmentFormats() { return npColorAttachmentFormats(address()); }
+    public @Nullable @NativeType("VkFormat const *") IntBuffer pColorAttachmentFormats() { return npColorAttachmentFormats(address()); }
     /** @return the value of the {@code depthAttachmentFormat} field. */
-    @NativeType("VkFormat")
-    public int depthAttachmentFormat() { return ndepthAttachmentFormat(address()); }
+    public @NativeType("VkFormat") int depthAttachmentFormat() { return ndepthAttachmentFormat(address()); }
     /** @return the value of the {@code stencilAttachmentFormat} field. */
-    @NativeType("VkFormat")
-    public int stencilAttachmentFormat() { return nstencilAttachmentFormat(address()); }
+    public @NativeType("VkFormat") int stencilAttachmentFormat() { return nstencilAttachmentFormat(address()); }
     /** @return the value of the {@code rasterizationSamples} field. */
-    @NativeType("VkSampleCountFlagBits")
-    public int rasterizationSamples() { return nrasterizationSamples(address()); }
+    public @NativeType("VkSampleCountFlagBits") int rasterizationSamples() { return nrasterizationSamples(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCommandBufferInheritanceRenderingInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -165,7 +156,6 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
         depthAttachmentFormat(depthAttachmentFormat);
         stencilAttachmentFormat(stencilAttachmentFormat);
         rasterizationSamples(rasterizationSamples);
-
         return this;
     }
 
@@ -195,7 +185,7 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
 
     /** Returns a new {@code VkCommandBufferInheritanceRenderingInfo} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferInheritanceRenderingInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferInheritanceRenderingInfo(memAddress(container), container);
     }
 
@@ -233,7 +223,7 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferInheritanceRenderingInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -292,23 +282,23 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderingInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandBufferInheritanceRenderingInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderingInfo.FLAGS); }
-    /** Unsafe version of {@link #viewMask}. */
+    /** Unsafe version of {@link #viewMask() viewMask}. */
     public static int nviewMask(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderingInfo.VIEWMASK); }
-    /** Unsafe version of {@link #colorAttachmentCount}. */
+    /** Unsafe version of {@link #colorAttachmentCount() colorAttachmentCount}. */
     public static int ncolorAttachmentCount(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderingInfo.COLORATTACHMENTCOUNT); }
     /** Unsafe version of {@link #pColorAttachmentFormats() pColorAttachmentFormats}. */
     public static @Nullable IntBuffer npColorAttachmentFormats(long struct) { return memIntBufferSafe(memGetAddress(struct + VkCommandBufferInheritanceRenderingInfo.PCOLORATTACHMENTFORMATS), ncolorAttachmentCount(struct)); }
-    /** Unsafe version of {@link #depthAttachmentFormat}. */
+    /** Unsafe version of {@link #depthAttachmentFormat() depthAttachmentFormat}. */
     public static int ndepthAttachmentFormat(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderingInfo.DEPTHATTACHMENTFORMAT); }
-    /** Unsafe version of {@link #stencilAttachmentFormat}. */
+    /** Unsafe version of {@link #stencilAttachmentFormat() stencilAttachmentFormat}. */
     public static int nstencilAttachmentFormat(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderingInfo.STENCILATTACHMENTFORMAT); }
-    /** Unsafe version of {@link #rasterizationSamples}. */
+    /** Unsafe version of {@link #rasterizationSamples() rasterizationSamples}. */
     public static int nrasterizationSamples(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderingInfo.RASTERIZATIONSAMPLES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -322,7 +312,10 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
     /** Sets the specified value to the {@code colorAttachmentCount} field of the specified {@code struct}. */
     public static void ncolorAttachmentCount(long struct, int value) { memPutInt(struct + VkCommandBufferInheritanceRenderingInfo.COLORATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pColorAttachmentFormats(IntBuffer) pColorAttachmentFormats}. */
-    public static void npColorAttachmentFormats(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkCommandBufferInheritanceRenderingInfo.PCOLORATTACHMENTFORMATS, memAddressSafe(value)); ncolorAttachmentCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npColorAttachmentFormats(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkCommandBufferInheritanceRenderingInfo.PCOLORATTACHMENTFORMATS, memAddressSafe(value));
+        ncolorAttachmentCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #depthAttachmentFormat(int) depthAttachmentFormat}. */
     public static void ndepthAttachmentFormat(long struct, int value) { memPutInt(struct + VkCommandBufferInheritanceRenderingInfo.DEPTHATTACHMENTFORMAT, value); }
     /** Unsafe version of {@link #stencilAttachmentFormat(int) stencilAttachmentFormat}. */
@@ -385,32 +378,23 @@ public class VkCommandBufferInheritanceRenderingInfo extends Struct<VkCommandBuf
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandBufferInheritanceRenderingInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandBufferInheritanceRenderingInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandBufferInheritanceRenderingInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandBufferInheritanceRenderingInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkRenderingFlags")
-        public int flags() { return VkCommandBufferInheritanceRenderingInfo.nflags(address()); }
+        public @NativeType("VkRenderingFlags") int flags() { return VkCommandBufferInheritanceRenderingInfo.nflags(address()); }
         /** @return the value of the {@code viewMask} field. */
-        @NativeType("uint32_t")
-        public int viewMask() { return VkCommandBufferInheritanceRenderingInfo.nviewMask(address()); }
+        public @NativeType("uint32_t") int viewMask() { return VkCommandBufferInheritanceRenderingInfo.nviewMask(address()); }
         /** @return the value of the {@code colorAttachmentCount} field. */
-        @NativeType("uint32_t")
-        public int colorAttachmentCount() { return VkCommandBufferInheritanceRenderingInfo.ncolorAttachmentCount(address()); }
+        public @NativeType("uint32_t") int colorAttachmentCount() { return VkCommandBufferInheritanceRenderingInfo.ncolorAttachmentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorAttachmentFormats} field. */
-        @NativeType("VkFormat const *")
-        public @Nullable IntBuffer pColorAttachmentFormats() { return VkCommandBufferInheritanceRenderingInfo.npColorAttachmentFormats(address()); }
+        public @Nullable @NativeType("VkFormat const *") IntBuffer pColorAttachmentFormats() { return VkCommandBufferInheritanceRenderingInfo.npColorAttachmentFormats(address()); }
         /** @return the value of the {@code depthAttachmentFormat} field. */
-        @NativeType("VkFormat")
-        public int depthAttachmentFormat() { return VkCommandBufferInheritanceRenderingInfo.ndepthAttachmentFormat(address()); }
+        public @NativeType("VkFormat") int depthAttachmentFormat() { return VkCommandBufferInheritanceRenderingInfo.ndepthAttachmentFormat(address()); }
         /** @return the value of the {@code stencilAttachmentFormat} field. */
-        @NativeType("VkFormat")
-        public int stencilAttachmentFormat() { return VkCommandBufferInheritanceRenderingInfo.nstencilAttachmentFormat(address()); }
+        public @NativeType("VkFormat") int stencilAttachmentFormat() { return VkCommandBufferInheritanceRenderingInfo.nstencilAttachmentFormat(address()); }
         /** @return the value of the {@code rasterizationSamples} field. */
-        @NativeType("VkSampleCountFlagBits")
-        public int rasterizationSamples() { return VkCommandBufferInheritanceRenderingInfo.nrasterizationSamples(address()); }
+        public @NativeType("VkSampleCountFlagBits") int rasterizationSamples() { return VkCommandBufferInheritanceRenderingInfo.nrasterizationSamples(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCommandBufferInheritanceRenderingInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkCommandBufferInheritanceRenderingInfo.nsType(address(), value); return this; }

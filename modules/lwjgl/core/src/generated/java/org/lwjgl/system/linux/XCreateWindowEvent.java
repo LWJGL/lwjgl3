@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -57,7 +56,7 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
         OVERRIDE_REDIRECT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -105,7 +104,8 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XCreateWindowEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -114,20 +114,15 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code parent} field. */
-    @NativeType("Window")
-    public long parent() { return nparent(address()); }
+    public @NativeType("Window") long parent() { return nparent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -193,7 +188,6 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
         height(height);
         border_width(border_width);
         override_redirect(override_redirect);
-
         return this;
     }
 
@@ -223,7 +217,7 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
 
     /** Returns a new {@code XCreateWindowEvent} instance allocated with {@link BufferUtils}. */
     public static XCreateWindowEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XCreateWindowEvent(memAddress(container), container);
     }
 
@@ -261,7 +255,7 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
      * @param capacity the buffer capacity
      */
     public static XCreateWindowEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -320,29 +314,29 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XCreateWindowEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XCreateWindowEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XCreateWindowEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XCreateWindowEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XCreateWindowEvent.DISPLAY); }
-    /** Unsafe version of {@link #parent}. */
-    public static long nparent(long struct) { return memGetCLong(struct + XCreateWindowEvent.PARENT); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XCreateWindowEvent.WINDOW); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #parent() parent}. */
+    public static long nparent(long struct) { return memGetCULong(struct + XCreateWindowEvent.PARENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XCreateWindowEvent.WINDOW); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XCreateWindowEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XCreateWindowEvent.Y); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XCreateWindowEvent.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XCreateWindowEvent.HEIGHT); }
-    /** Unsafe version of {@link #border_width}. */
+    /** Unsafe version of {@link #border_width() border_width}. */
     public static int nborder_width(long struct) { return memGetInt(struct + XCreateWindowEvent.BORDER_WIDTH); }
-    /** Unsafe version of {@link #override_redirect}. */
+    /** Unsafe version of {@link #override_redirect() override_redirect}. */
     public static int noverride_redirect(long struct) { return memGetInt(struct + XCreateWindowEvent.OVERRIDE_REDIRECT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -425,20 +419,15 @@ public class XCreateWindowEvent extends Struct<XCreateWindowEvent> implements Na
         /** @return the value of the {@code type} field. */
         public int type() { return XCreateWindowEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XCreateWindowEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XCreateWindowEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XCreateWindowEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XCreateWindowEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XCreateWindowEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XCreateWindowEvent.ndisplay(address()); }
         /** @return the value of the {@code parent} field. */
-        @NativeType("Window")
-        public long parent() { return XCreateWindowEvent.nparent(address()); }
+        public @NativeType("Window") long parent() { return XCreateWindowEvent.nparent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XCreateWindowEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XCreateWindowEvent.nwindow(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XCreateWindowEvent.nx(address()); }
         /** @return the value of the {@code y} field. */

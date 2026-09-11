@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
         PPHYSICALDEVICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceGroupDeviceCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code physicalDeviceCount} field. */
-    @NativeType("uint32_t")
-    public int physicalDeviceCount() { return nphysicalDeviceCount(address()); }
+    public @NativeType("uint32_t") int physicalDeviceCount() { return nphysicalDeviceCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pPhysicalDevices} field. */
-    @NativeType("VkPhysicalDevice const *")
-    public @Nullable PointerBuffer pPhysicalDevices() { return npPhysicalDevices(address()); }
+    public @Nullable @NativeType("VkPhysicalDevice const *") PointerBuffer pPhysicalDevices() { return npPhysicalDevices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceGroupDeviceCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
         sType(sType);
         pNext(pNext);
         pPhysicalDevices(pPhysicalDevices);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
 
     /** Returns a new {@code VkDeviceGroupDeviceCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceGroupDeviceCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceGroupDeviceCreateInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
      * @param capacity the buffer capacity
      */
     public static VkDeviceGroupDeviceCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceGroupDeviceCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceGroupDeviceCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #physicalDeviceCount}. */
+    /** Unsafe version of {@link #physicalDeviceCount() physicalDeviceCount}. */
     public static int nphysicalDeviceCount(long struct) { return memGetInt(struct + VkDeviceGroupDeviceCreateInfo.PHYSICALDEVICECOUNT); }
     /** Unsafe version of {@link #pPhysicalDevices() pPhysicalDevices}. */
     public static @Nullable PointerBuffer npPhysicalDevices(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkDeviceGroupDeviceCreateInfo.PPHYSICALDEVICES), nphysicalDeviceCount(struct)); }
@@ -253,7 +248,10 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
     /** Sets the specified value to the {@code physicalDeviceCount} field of the specified {@code struct}. */
     public static void nphysicalDeviceCount(long struct, int value) { memPutInt(struct + VkDeviceGroupDeviceCreateInfo.PHYSICALDEVICECOUNT, value); }
     /** Unsafe version of {@link #pPhysicalDevices(PointerBuffer) pPhysicalDevices}. */
-    public static void npPhysicalDevices(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkDeviceGroupDeviceCreateInfo.PPHYSICALDEVICES, memAddressSafe(value)); nphysicalDeviceCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPhysicalDevices(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + VkDeviceGroupDeviceCreateInfo.PPHYSICALDEVICES, memAddressSafe(value));
+        nphysicalDeviceCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkDeviceGroupDeviceCreateInfo extends Struct<VkDeviceGroupDeviceCre
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceGroupDeviceCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceGroupDeviceCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceGroupDeviceCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceGroupDeviceCreateInfo.npNext(address()); }
         /** @return the value of the {@code physicalDeviceCount} field. */
-        @NativeType("uint32_t")
-        public int physicalDeviceCount() { return VkDeviceGroupDeviceCreateInfo.nphysicalDeviceCount(address()); }
+        public @NativeType("uint32_t") int physicalDeviceCount() { return VkDeviceGroupDeviceCreateInfo.nphysicalDeviceCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pPhysicalDevices} field. */
-        @NativeType("VkPhysicalDevice const *")
-        public @Nullable PointerBuffer pPhysicalDevices() { return VkDeviceGroupDeviceCreateInfo.npPhysicalDevices(address()); }
+        public @Nullable @NativeType("VkPhysicalDevice const *") PointerBuffer pPhysicalDevices() { return VkDeviceGroupDeviceCreateInfo.npPhysicalDevices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceGroupDeviceCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceGroupDeviceCreateInfo.nsType(address(), value); return this; }

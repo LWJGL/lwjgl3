@@ -7,18 +7,37 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.Pointer.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class INTELUnifiedSharedMemory {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        @FFMPointer long HostMemAllocINTEL(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long properties, long size, @FFMUnsigned int alignment, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long DeviceMemAllocINTEL(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long device, @FFMNullable @FFMPointer long properties, long size, @FFMUnsigned int alignment, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long SharedMemAllocINTEL(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long properties, long size, @FFMUnsigned int alignment, @FFMNullable @FFMPointer long errcode_ret);
+        int MemFreeINTEL(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long ptr);
+        int MemBlockingFreeINTEL(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long ptr);
+        int GetMemAllocInfoINTEL(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long ptr, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int SetKernelArgMemPointerINTEL(MemorySegment __functionAddress, @FFMPointer long kernel, @FFMUnsigned int arg_index, @FFMPointer long arg_value);
+        int EnqueueMemFillINTEL(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long dst_ptr, @FFMPointer long pattern, long pattern_size, long size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueMemcpyINTEL(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMBooleanInt boolean blocking, @FFMPointer long dst_ptr, @FFMPointer long src_ptr, long size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueMigrateMemINTEL(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long ptr, long size, long flags, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueMemAdviseINTEL(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long ptr, long size, long advice, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+    }
 
     public static final int
         CL_DEVICE_HOST_MEM_CAPABILITIES_INTEL                 = 0x4190,
@@ -73,22 +92,17 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code void * clHostMemAllocINTEL(cl_context context, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
     public static long nclHostMemAllocINTEL(long context, long properties, long size, int alignment, long errcode_ret) {
-        long __functionAddress = CL.getICD().clHostMemAllocINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPPPP(context, properties, size, alignment, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clHostMemAllocINTEL;
+        return $.HostMemAllocINTEL(__functionAddress, context, properties, size, alignment, errcode_ret);
     }
 
     /** {@code void * clHostMemAllocINTEL(cl_context context, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clHostMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_mem_properties_intel const *") @Nullable LongBuffer properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @Nullable @NativeType("void *") ByteBuffer clHostMemAllocINTEL(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties_intel const *") LongBuffer properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
         }
-        long __result = nclHostMemAllocINTEL(context, memAddressSafe(properties), size, alignment, memAddressSafe(errcode_ret));
+        var __result = nclHostMemAllocINTEL(context, memAddressSafe(properties), size, alignment, memAddressSafe(errcode_ret));
         return memByteBufferSafe(__result, (int)size);
     }
 
@@ -96,23 +110,17 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code void * clDeviceMemAllocINTEL(cl_context context, cl_device_id device, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
     public static long nclDeviceMemAllocINTEL(long context, long device, long properties, long size, int alignment, long errcode_ret) {
-        long __functionAddress = CL.getICD().clDeviceMemAllocINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(device);
-        }
-        return callPPPPPP(context, device, properties, size, alignment, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clDeviceMemAllocINTEL;
+        return $.DeviceMemAllocINTEL(__functionAddress, context, device, properties, size, alignment, errcode_ret);
     }
 
     /** {@code void * clDeviceMemAllocINTEL(cl_context context, cl_device_id device, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clDeviceMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_mem_properties_intel const *") @Nullable LongBuffer properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @Nullable @NativeType("void *") ByteBuffer clDeviceMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @Nullable @NativeType("cl_mem_properties_intel const *") LongBuffer properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
         }
-        long __result = nclDeviceMemAllocINTEL(context, device, memAddressSafe(properties), size, alignment, memAddressSafe(errcode_ret));
+        var __result = nclDeviceMemAllocINTEL(context, device, memAddressSafe(properties), size, alignment, memAddressSafe(errcode_ret));
         return memByteBufferSafe(__result, (int)size);
     }
 
@@ -120,22 +128,17 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code void * clSharedMemAllocINTEL(cl_context context, cl_device_id device, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
     public static long nclSharedMemAllocINTEL(long context, long device, long properties, long size, int alignment, long errcode_ret) {
-        long __functionAddress = CL.getICD().clSharedMemAllocINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPPPPP(context, device, properties, size, alignment, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clSharedMemAllocINTEL;
+        return $.SharedMemAllocINTEL(__functionAddress, context, device, properties, size, alignment, errcode_ret);
     }
 
     /** {@code void * clSharedMemAllocINTEL(cl_context context, cl_device_id device, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clSharedMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_mem_properties_intel const *") @Nullable LongBuffer properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @Nullable @NativeType("void *") ByteBuffer clSharedMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @Nullable @NativeType("cl_mem_properties_intel const *") LongBuffer properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
         }
-        long __result = nclSharedMemAllocINTEL(context, device, memAddressSafe(properties), size, alignment, memAddressSafe(errcode_ret));
+        var __result = nclSharedMemAllocINTEL(context, device, memAddressSafe(properties), size, alignment, memAddressSafe(errcode_ret));
         return memByteBufferSafe(__result, (int)size);
     }
 
@@ -143,17 +146,12 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clMemFreeINTEL(cl_context context, void * ptr)} */
     public static int nclMemFreeINTEL(long context, long ptr) {
-        long __functionAddress = CL.getICD().clMemFreeINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPI(context, ptr, __functionAddress);
+        var __functionAddress = CL.getICD().clMemFreeINTEL;
+        return $.MemFreeINTEL(__functionAddress, context, ptr);
     }
 
     /** {@code cl_int clMemFreeINTEL(cl_context context, void * ptr)} */
-    @NativeType("cl_int")
-    public static int clMemFreeINTEL(@NativeType("cl_context") long context, @NativeType("void *") @Nullable ByteBuffer ptr) {
+    public static @NativeType("cl_int") int clMemFreeINTEL(@NativeType("cl_context") long context, @Nullable @NativeType("void *") ByteBuffer ptr) {
         return nclMemFreeINTEL(context, memAddressSafe(ptr));
     }
 
@@ -161,17 +159,12 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clMemBlockingFreeINTEL(cl_context context, void * ptr)} */
     public static int nclMemBlockingFreeINTEL(long context, long ptr) {
-        long __functionAddress = CL.getICD().clMemBlockingFreeINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPI(context, ptr, __functionAddress);
+        var __functionAddress = CL.getICD().clMemBlockingFreeINTEL;
+        return $.MemBlockingFreeINTEL(__functionAddress, context, ptr);
     }
 
     /** {@code cl_int clMemBlockingFreeINTEL(cl_context context, void * ptr)} */
-    @NativeType("cl_int")
-    public static int clMemBlockingFreeINTEL(@NativeType("cl_context") long context, @NativeType("void *") @Nullable ByteBuffer ptr) {
+    public static @NativeType("cl_int") int clMemBlockingFreeINTEL(@NativeType("cl_context") long context, @Nullable @NativeType("void *") ByteBuffer ptr) {
         return nclMemBlockingFreeINTEL(context, memAddressSafe(ptr));
     }
 
@@ -179,17 +172,12 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clGetMemAllocInfoINTEL(cl_context context, void const * ptr, cl_mem_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetMemAllocInfoINTEL(long context, long ptr, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetMemAllocInfoINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPPPPI(context, ptr, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetMemAllocInfoINTEL;
+        return $.GetMemAllocInfoINTEL(__functionAddress, context, ptr, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetMemAllocInfoINTEL(cl_context context, void const * ptr, cl_mem_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemAllocInfoINTEL(@NativeType("cl_context") long context, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_info_intel") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMemAllocInfoINTEL(@NativeType("cl_context") long context, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_info_intel") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -197,8 +185,7 @@ public class INTELUnifiedSharedMemory {
     }
 
     /** {@code cl_int clGetMemAllocInfoINTEL(cl_context context, void const * ptr, cl_mem_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemAllocInfoINTEL(@NativeType("cl_context") long context, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_info_intel") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMemAllocInfoINTEL(@NativeType("cl_context") long context, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_info_intel") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -206,8 +193,7 @@ public class INTELUnifiedSharedMemory {
     }
 
     /** {@code cl_int clGetMemAllocInfoINTEL(cl_context context, void const * ptr, cl_mem_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemAllocInfoINTEL(@NativeType("cl_context") long context, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_info_intel") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMemAllocInfoINTEL(@NativeType("cl_context") long context, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_info_intel") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -218,53 +204,42 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
     public static int nclSetKernelArgMemPointerINTEL(long kernel, int arg_index, long arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgMemPointerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPI(kernel, arg_index, arg_value, __functionAddress);
+        var __functionAddress = CL.getICD().clSetKernelArgMemPointerINTEL;
+        return $.SetKernelArgMemPointerINTEL(__functionAddress, kernel, arg_index, arg_value);
     }
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ByteBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ByteBuffer arg_value) {
         return nclSetKernelArgMemPointerINTEL(kernel, arg_index, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ShortBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ShortBuffer arg_value) {
         return nclSetKernelArgMemPointerINTEL(kernel, arg_index, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") IntBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") IntBuffer arg_value) {
         return nclSetKernelArgMemPointerINTEL(kernel, arg_index, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") LongBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") LongBuffer arg_value) {
         return nclSetKernelArgMemPointerINTEL(kernel, arg_index, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") FloatBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") FloatBuffer arg_value) {
         return nclSetKernelArgMemPointerINTEL(kernel, arg_index, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") DoubleBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") DoubleBuffer arg_value) {
         return nclSetKernelArgMemPointerINTEL(kernel, arg_index, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") PointerBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") PointerBuffer arg_value) {
         return nclSetKernelArgMemPointerINTEL(kernel, arg_index, memAddress(arg_value));
     }
 
@@ -272,17 +247,12 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clEnqueueMemFillINTEL(cl_command_queue command_queue, void * dst_ptr, void const * pattern, size_t pattern_size, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueMemFillINTEL(long command_queue, long dst_ptr, long pattern, long pattern_size, long size, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueMemFillINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPPPPI(command_queue, dst_ptr, pattern, pattern_size, size, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueMemFillINTEL;
+        return $.EnqueueMemFillINTEL(__functionAddress, command_queue, dst_ptr, pattern, pattern_size, size, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueMemFillINTEL(cl_command_queue command_queue, void * dst_ptr, void const * pattern, size_t pattern_size, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueMemFillINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("void *") ByteBuffer dst_ptr, @NativeType("void const *") ByteBuffer pattern, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueMemFillINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("void *") ByteBuffer dst_ptr, @NativeType("void const *") ByteBuffer pattern, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -293,17 +263,12 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clEnqueueMemcpyINTEL(cl_command_queue command_queue, cl_bool blocking, void * dst_ptr, void const * src_ptr, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueMemcpyINTEL(long command_queue, int blocking, long dst_ptr, long src_ptr, long size, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueMemcpyINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPPPI(command_queue, blocking, dst_ptr, src_ptr, size, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueMemcpyINTEL;
+        return $.EnqueueMemcpyINTEL(__functionAddress, command_queue, blocking != 0, dst_ptr, src_ptr, size, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueMemcpyINTEL(cl_command_queue command_queue, cl_bool blocking, void * dst_ptr, void const * src_ptr, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueMemcpyINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_bool") boolean blocking, @NativeType("void *") ByteBuffer dst_ptr, @NativeType("void const *") ByteBuffer src_ptr, @NativeType("size_t") long size, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueMemcpyINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_bool") boolean blocking, @NativeType("void *") ByteBuffer dst_ptr, @NativeType("void const *") ByteBuffer src_ptr, @NativeType("size_t") long size, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(dst_ptr, size);
             check(src_ptr, size);
@@ -316,17 +281,12 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clEnqueueMigrateMemINTEL(cl_command_queue command_queue, void const * ptr, size_t size, cl_mem_migration_flags flags, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueMigrateMemINTEL(long command_queue, long ptr, long size, long flags, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueMigrateMemINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPJPPI(command_queue, ptr, size, flags, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueMigrateMemINTEL;
+        return $.EnqueueMigrateMemINTEL(__functionAddress, command_queue, ptr, size, flags, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueMigrateMemINTEL(cl_command_queue command_queue, void const * ptr, size_t size, cl_mem_migration_flags flags, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueMigrateMemINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_migration_flags") long flags, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueMigrateMemINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_migration_flags") long flags, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -337,131 +297,16 @@ public class INTELUnifiedSharedMemory {
 
     /** {@code cl_int clEnqueueMemAdviseINTEL(cl_command_queue command_queue, void const * ptr, size_t size, cl_mem_advice_intel advice, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueMemAdviseINTEL(long command_queue, long ptr, long size, long advice, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueMemAdviseINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPJPPI(command_queue, ptr, size, advice, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueMemAdviseINTEL;
+        return $.EnqueueMemAdviseINTEL(__functionAddress, command_queue, ptr, size, advice, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueMemAdviseINTEL(cl_command_queue command_queue, void const * ptr, size_t size, cl_mem_advice_intel advice, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueMemAdviseINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_advice_intel") long advice, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueMemAdviseINTEL(@NativeType("cl_command_queue") long command_queue, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_advice_intel") long advice, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
         return nclEnqueueMemAdviseINTEL(command_queue, memAddress(ptr), ptr.remaining(), advice, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event));
-    }
-
-    /** {@code void * clHostMemAllocINTEL(cl_context context, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clHostMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_mem_properties_intel const *") long @Nullable [] properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clHostMemAllocINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        long __result = callPPPPP(context, properties, size, alignment, errcode_ret, __functionAddress);
-        return memByteBufferSafe(__result, (int)size);
-    }
-
-    /** {@code void * clDeviceMemAllocINTEL(cl_context context, cl_device_id device, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clDeviceMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_mem_properties_intel const *") long @Nullable [] properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clDeviceMemAllocINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(device);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        long __result = callPPPPPP(context, device, properties, size, alignment, errcode_ret, __functionAddress);
-        return memByteBufferSafe(__result, (int)size);
-    }
-
-    /** {@code void * clSharedMemAllocINTEL(cl_context context, cl_device_id device, cl_mem_properties_intel const * properties, size_t size, cl_uint alignment, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clSharedMemAllocINTEL(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_mem_properties_intel const *") long @Nullable [] properties, @NativeType("size_t") long size, @NativeType("cl_uint") int alignment, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clSharedMemAllocINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        long __result = callPPPPPP(context, device, properties, size, alignment, errcode_ret, __functionAddress);
-        return memByteBufferSafe(__result, (int)size);
-    }
-
-    /** {@code cl_int clGetMemAllocInfoINTEL(cl_context context, void const * ptr, cl_mem_info_intel param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemAllocInfoINTEL(@NativeType("cl_context") long context, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_mem_info_intel") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetMemAllocInfoINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPPI(context, memAddress(ptr), param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgMemPointerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPI(kernel, arg_index, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgMemPointerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPI(kernel, arg_index, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgMemPointerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPI(kernel, arg_index, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgMemPointerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPI(kernel, arg_index, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArgMemPointerINTEL(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgMemPointerINTEL(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgMemPointerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPI(kernel, arg_index, arg_value, __functionAddress);
     }
 
 }

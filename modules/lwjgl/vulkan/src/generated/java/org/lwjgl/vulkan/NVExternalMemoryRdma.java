@@ -5,15 +5,25 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVExternalMemoryRdma {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetMemoryRemoteAddressNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pMemoryGetRemoteAddressInfo, @FFMPointer long pAddress);
+    }
 
     public static final int VK_NV_EXTERNAL_MEMORY_RDMA_SPEC_VERSION = 1;
 
@@ -35,16 +45,12 @@ public class NVExternalMemoryRdma {
 
     /** {@code VkResult vkGetMemoryRemoteAddressNV(VkDevice device, VkMemoryGetRemoteAddressInfoNV const * pMemoryGetRemoteAddressInfo, VkRemoteAddressNV * pAddress)} */
     public static int nvkGetMemoryRemoteAddressNV(VkDevice device, long pMemoryGetRemoteAddressInfo, long pAddress) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryRemoteAddressNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pMemoryGetRemoteAddressInfo, pAddress, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryRemoteAddressNV;
+        return $.GetMemoryRemoteAddressNV(__functionAddress, device.address(), pMemoryGetRemoteAddressInfo, pAddress);
     }
 
     /** {@code VkResult vkGetMemoryRemoteAddressNV(VkDevice device, VkMemoryGetRemoteAddressInfoNV const * pMemoryGetRemoteAddressInfo, VkRemoteAddressNV * pAddress)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryRemoteAddressNV(VkDevice device, @NativeType("VkMemoryGetRemoteAddressInfoNV const *") VkMemoryGetRemoteAddressInfoNV pMemoryGetRemoteAddressInfo, @NativeType("VkRemoteAddressNV *") PointerBuffer pAddress) {
+    public static @NativeType("VkResult") int vkGetMemoryRemoteAddressNV(VkDevice device, @NativeType("VkMemoryGetRemoteAddressInfoNV const *") VkMemoryGetRemoteAddressInfoNV pMemoryGetRemoteAddressInfo, @NativeType("VkRemoteAddressNV *") PointerBuffer pAddress) {
         if (CHECKS) {
             check(pAddress, 1);
         }

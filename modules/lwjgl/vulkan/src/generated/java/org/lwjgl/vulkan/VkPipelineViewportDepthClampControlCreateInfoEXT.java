@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkPipelineViewportDepthClampControlCreateInfoEXT extends Struct<VkP
         PDEPTHCLAMPRANGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPipelineViewportDepthClampControlCreateInfoEXT extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportDepthClampControlCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code depthClampMode} field. */
-    @NativeType("VkDepthClampModeEXT")
-    public int depthClampMode() { return ndepthClampMode(address()); }
+    public @NativeType("VkDepthClampModeEXT") int depthClampMode() { return ndepthClampMode(address()); }
     /** @return a {@link VkDepthClampRangeEXT} view of the struct pointed to by the {@code pDepthClampRange} field. */
-    @NativeType("VkDepthClampRangeEXT const *")
-    public @Nullable VkDepthClampRangeEXT pDepthClampRange() { return npDepthClampRange(address()); }
+    public @Nullable @NativeType("VkDepthClampRangeEXT const *") VkDepthClampRangeEXT pDepthClampRange() { return npDepthClampRange(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportDepthClampControlCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPipelineViewportDepthClampControlCreateInfoEXT extends Struct<VkP
         pNext(pNext);
         depthClampMode(depthClampMode);
         pDepthClampRange(pDepthClampRange);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPipelineViewportDepthClampControlCreateInfoEXT extends Struct<VkP
 
     /** Returns a new {@code VkPipelineViewportDepthClampControlCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportDepthClampControlCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportDepthClampControlCreateInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPipelineViewportDepthClampControlCreateInfoEXT extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportDepthClampControlCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPipelineViewportDepthClampControlCreateInfoEXT extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportDepthClampControlCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportDepthClampControlCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #depthClampMode}. */
+    /** Unsafe version of {@link #depthClampMode() depthClampMode}. */
     public static int ndepthClampMode(long struct) { return memGetInt(struct + VkPipelineViewportDepthClampControlCreateInfoEXT.DEPTHCLAMPMODE); }
-    /** Unsafe version of {@link #pDepthClampRange}. */
+    /** Unsafe version of {@link #pDepthClampRange() pDepthClampRange}. */
     public static @Nullable VkDepthClampRangeEXT npDepthClampRange(long struct) { return VkDepthClampRangeEXT.createSafe(memGetAddress(struct + VkPipelineViewportDepthClampControlCreateInfoEXT.PDEPTHCLAMPRANGE)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPipelineViewportDepthClampControlCreateInfoEXT extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportDepthClampControlCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportDepthClampControlCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportDepthClampControlCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportDepthClampControlCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code depthClampMode} field. */
-        @NativeType("VkDepthClampModeEXT")
-        public int depthClampMode() { return VkPipelineViewportDepthClampControlCreateInfoEXT.ndepthClampMode(address()); }
+        public @NativeType("VkDepthClampModeEXT") int depthClampMode() { return VkPipelineViewportDepthClampControlCreateInfoEXT.ndepthClampMode(address()); }
         /** @return a {@link VkDepthClampRangeEXT} view of the struct pointed to by the {@code pDepthClampRange} field. */
-        @NativeType("VkDepthClampRangeEXT const *")
-        public @Nullable VkDepthClampRangeEXT pDepthClampRange() { return VkPipelineViewportDepthClampControlCreateInfoEXT.npDepthClampRange(address()); }
+        public @Nullable @NativeType("VkDepthClampRangeEXT const *") VkDepthClampRangeEXT pDepthClampRange() { return VkPipelineViewportDepthClampControlCreateInfoEXT.npDepthClampRange(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportDepthClampControlCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportDepthClampControlCreateInfoEXT.nsType(address(), value); return this; }

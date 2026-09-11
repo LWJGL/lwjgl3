@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrCreateTrackableImageDatabaseCompletionANDROID extends Struct<XrCr
         DATABASE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrCreateTrackableImageDatabaseCompletionANDROID extends Struct<XrCr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateTrackableImageDatabaseCompletionANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code database} field. */
-    @NativeType("XrTrackableImageDatabaseANDROID")
-    public long database() { return ndatabase(address()); }
+    public @NativeType("XrTrackableImageDatabaseANDROID") long database() { return ndatabase(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateTrackableImageDatabaseCompletionANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrCreateTrackableImageDatabaseCompletionANDROID extends Struct<XrCr
         next(next);
         futureResult(futureResult);
         database(database);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrCreateTrackableImageDatabaseCompletionANDROID extends Struct<XrCr
 
     /** Returns a new {@code XrCreateTrackableImageDatabaseCompletionANDROID} instance allocated with {@link BufferUtils}. */
     public static XrCreateTrackableImageDatabaseCompletionANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateTrackableImageDatabaseCompletionANDROID(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class XrCreateTrackableImageDatabaseCompletionANDROID extends Struct<XrCr
      * @param capacity the buffer capacity
      */
     public static XrCreateTrackableImageDatabaseCompletionANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +246,13 @@ public class XrCreateTrackableImageDatabaseCompletionANDROID extends Struct<XrCr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateTrackableImageDatabaseCompletionANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateTrackableImageDatabaseCompletionANDROID.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrCreateTrackableImageDatabaseCompletionANDROID.FUTURERESULT); }
-    /** Unsafe version of {@link #database}. */
+    /** Unsafe version of {@link #database() database}. */
     public static long ndatabase(long struct) { return memGetAddress(struct + XrCreateTrackableImageDatabaseCompletionANDROID.DATABASE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,17 +317,13 @@ public class XrCreateTrackableImageDatabaseCompletionANDROID extends Struct<XrCr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateTrackableImageDatabaseCompletionANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateTrackableImageDatabaseCompletionANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCreateTrackableImageDatabaseCompletionANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCreateTrackableImageDatabaseCompletionANDROID.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrCreateTrackableImageDatabaseCompletionANDROID.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrCreateTrackableImageDatabaseCompletionANDROID.nfutureResult(address()); }
         /** @return the value of the {@code database} field. */
-        @NativeType("XrTrackableImageDatabaseANDROID")
-        public long database() { return XrCreateTrackableImageDatabaseCompletionANDROID.ndatabase(address()); }
+        public @NativeType("XrTrackableImageDatabaseANDROID") long database() { return XrCreateTrackableImageDatabaseCompletionANDROID.ndatabase(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateTrackableImageDatabaseCompletionANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrCreateTrackableImageDatabaseCompletionANDROID.ntype(address(), value); return this; }

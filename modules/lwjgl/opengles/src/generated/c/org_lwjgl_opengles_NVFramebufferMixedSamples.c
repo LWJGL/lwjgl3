@@ -6,20 +6,20 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glCoverageModulationTableNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetCoverageModulationTableNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glCoverageModulationNVPROC) (jint);
+typedef void (*glCoverageModulationTableNVPROC) (jint, uintptr_t);
+typedef void (*glGetCoverageModulationTableNVPROC) (jint, uintptr_t);
+typedef void (*glCoverageModulationNVPROC) (jint);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFramebufferMixedSamples_nglCoverageModulationTableNV__IJ(JNIEnv *__env, jclass clazz, jint n, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFramebufferMixedSamples_nglCoverageModulationTableNV(JNIEnv *__env, jclass clazz, jint n, jlong vAddress) {
     glCoverageModulationTableNVPROC glCoverageModulationTableNV = (glCoverageModulationTableNVPROC)tlsGetFunction(647);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glCoverageModulationTableNV(n, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFramebufferMixedSamples_nglGetCoverageModulationTableNV__IJ(JNIEnv *__env, jclass clazz, jint bufsize, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFramebufferMixedSamples_nglGetCoverageModulationTableNV(JNIEnv *__env, jclass clazz, jint bufsize, jlong vAddress) {
     glGetCoverageModulationTableNVPROC glGetCoverageModulationTableNV = (glGetCoverageModulationTableNVPROC)tlsGetFunction(648);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)

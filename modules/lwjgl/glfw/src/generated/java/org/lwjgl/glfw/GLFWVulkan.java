@@ -10,33 +10,28 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.lwjgl.vulkan.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWVulkan {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            InitVulkanLoader                     = apiGetFunctionAddress(GLFW.getLibrary(), "glfwInitVulkanLoader"),
-            VulkanSupported                      = apiGetFunctionAddress(GLFW.getLibrary(), "glfwVulkanSupported"),
-            GetRequiredInstanceExtensions        = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetRequiredInstanceExtensions"),
-            GetInstanceProcAddress               = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetInstanceProcAddress"),
-            GetPhysicalDevicePresentationSupport = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetPhysicalDevicePresentationSupport"),
-            CreateWindowSurface                  = apiGetFunctionAddress(GLFW.getLibrary(), "glfwCreateWindowSurface");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        void InitVulkanLoader(@FFMNullable @FFMPointer long loader);
+        @FFMBooleanInt boolean VulkanSupported();
+        @FFMPointer long GetRequiredInstanceExtensions(@FFMPointer long count);
+        @FFMPointer long GetInstanceProcAddress(@FFMNullable @FFMPointer long instance, @FFMPointer long procname);
+        @FFMBooleanInt boolean GetPhysicalDevicePresentationSupport(@FFMPointer long instance, @FFMPointer long device, @FFMUnsigned int queuefamily);
+        int CreateWindowSurface(@FFMPointer long instance, @FFMPointer long window, @FFMNullable @FFMPointer long allocator, @FFMPointer long surface);
     }
 
     static {
@@ -53,34 +48,25 @@ public class GLFWVulkan {
 
     /** {@code void glfwInitVulkanLoader(PFN_vkGetInstanceProcAddr loader)} */
     public static void glfwInitVulkanLoader(@NativeType("PFN_vkGetInstanceProcAddr") long loader) {
-        long __functionAddress = Functions.InitVulkanLoader;
-        invokePV(loader, __functionAddress);
+        $.InitVulkanLoader(loader);
     }
 
     // --- [ glfwVulkanSupported ] ---
 
     /** {@code int glfwVulkanSupported(void)} */
-    @NativeType("int")
-    public static boolean glfwVulkanSupported() {
-        long __functionAddress = Functions.VulkanSupported;
-        return invokeI(__functionAddress) != 0;
+    public static @NativeType("int") boolean glfwVulkanSupported() {
+        return $.VulkanSupported();
     }
 
     // --- [ glfwGetRequiredInstanceExtensions ] ---
 
     /** {@code char const ** glfwGetRequiredInstanceExtensions(uint32_t * count)} */
-    public static long nglfwGetRequiredInstanceExtensions(long count) {
-        long __functionAddress = Functions.GetRequiredInstanceExtensions;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code char const ** glfwGetRequiredInstanceExtensions(uint32_t * count)} */
-    @NativeType("char const **")
-    public static @Nullable PointerBuffer glfwGetRequiredInstanceExtensions() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("char const **") PointerBuffer glfwGetRequiredInstanceExtensions() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nglfwGetRequiredInstanceExtensions(memAddress(count));
+            var __result = $.GetRequiredInstanceExtensions(memAddress(count));
             return memPointerBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -90,28 +76,21 @@ public class GLFWVulkan {
     // --- [ glfwGetInstanceProcAddress ] ---
 
     /** {@code GLFWvkproc glfwGetInstanceProcAddress(VkInstance instance, char const * procname)} */
-    public static long nglfwGetInstanceProcAddress(long instance, long procname) {
-        long __functionAddress = Functions.GetInstanceProcAddress;
-        return invokePPP(instance, procname, __functionAddress);
-    }
-
-    /** {@code GLFWvkproc glfwGetInstanceProcAddress(VkInstance instance, char const * procname)} */
-    @NativeType("GLFWvkproc")
-    public static long glfwGetInstanceProcAddress(@NativeType("VkInstance") @Nullable VkInstance instance, @NativeType("char const *") ByteBuffer procname) {
+    public static @NativeType("GLFWvkproc") long glfwGetInstanceProcAddress(@Nullable VkInstance instance, @NativeType("char const *") ByteBuffer procname) {
         if (CHECKS) {
             checkNT1(procname);
         }
-        return nglfwGetInstanceProcAddress(memAddressSafe(instance), memAddress(procname));
+        return $.GetInstanceProcAddress(memAddressSafe(instance), memAddress(procname));
     }
 
     /** {@code GLFWvkproc glfwGetInstanceProcAddress(VkInstance instance, char const * procname)} */
-    @NativeType("GLFWvkproc")
-    public static long glfwGetInstanceProcAddress(@NativeType("VkInstance") @Nullable VkInstance instance, @NativeType("char const *") CharSequence procname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLFWvkproc") long glfwGetInstanceProcAddress(@Nullable VkInstance instance, @NativeType("char const *") CharSequence procname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(procname, true);
-            long procnameEncoded = stack.getPointerAddress();
-            return nglfwGetInstanceProcAddress(memAddressSafe(instance), procnameEncoded);
+            var procnameEncoded = stack.getPointerAddress();
+            return $.GetInstanceProcAddress(memAddressSafe(instance), procnameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -120,41 +99,18 @@ public class GLFWVulkan {
     // --- [ glfwGetPhysicalDevicePresentationSupport ] ---
 
     /** {@code int glfwGetPhysicalDevicePresentationSupport(VkInstance instance, VkPhysicalDevice device, uint32_t queuefamily)} */
-    @NativeType("int")
-    public static boolean glfwGetPhysicalDevicePresentationSupport(VkInstance instance, VkPhysicalDevice device, @NativeType("uint32_t") int queuefamily) {
-        long __functionAddress = Functions.GetPhysicalDevicePresentationSupport;
-        return invokePPI(instance.address(), device.address(), queuefamily, __functionAddress) != 0;
+    public static @NativeType("int") boolean glfwGetPhysicalDevicePresentationSupport(VkInstance instance, VkPhysicalDevice device, @NativeType("uint32_t") int queuefamily) {
+        return $.GetPhysicalDevicePresentationSupport(instance.address(), device.address(), queuefamily);
     }
 
     // --- [ glfwCreateWindowSurface ] ---
 
     /** {@code VkResult glfwCreateWindowSurface(VkInstance instance, GLFWwindow * window, VkAllocationCallbacks const * allocator, VkSurfaceKHR * surface)} */
-    public static int nglfwCreateWindowSurface(long instance, long window, long allocator, long surface) {
-        long __functionAddress = Functions.CreateWindowSurface;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPPI(instance, window, allocator, surface, __functionAddress);
-    }
-
-    /** {@code VkResult glfwCreateWindowSurface(VkInstance instance, GLFWwindow * window, VkAllocationCallbacks const * allocator, VkSurfaceKHR * surface)} */
-    @NativeType("VkResult")
-    public static int glfwCreateWindowSurface(VkInstance instance, @NativeType("GLFWwindow *") long window, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks allocator, @NativeType("VkSurfaceKHR *") LongBuffer surface) {
+    public static @NativeType("VkResult") int glfwCreateWindowSurface(VkInstance instance, @NativeType("GLFWwindow *") long window, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks allocator, @NativeType("VkSurfaceKHR *") LongBuffer surface) {
         if (CHECKS) {
             check(surface, 1);
         }
-        return nglfwCreateWindowSurface(instance.address(), window, memAddressSafe(allocator), memAddress(surface));
-    }
-
-    /** {@code VkResult glfwCreateWindowSurface(VkInstance instance, GLFWwindow * window, VkAllocationCallbacks const * allocator, VkSurfaceKHR * surface)} */
-    @NativeType("VkResult")
-    public static int glfwCreateWindowSurface(VkInstance instance, @NativeType("GLFWwindow *") long window, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks allocator, @NativeType("VkSurfaceKHR *") long[] surface) {
-        long __functionAddress = Functions.CreateWindowSurface;
-        if (CHECKS) {
-            check(window);
-            check(surface, 1);
-        }
-        return invokePPPPI(instance.address(), window, memAddressSafe(allocator), surface, __functionAddress);
+        return $.CreateWindowSurface(instance.address(), window, memAddressSafe(allocator), memAddress(surface));
     }
 
     /**
@@ -165,12 +121,12 @@ public class GLFWVulkan {
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW Vulkan path override not set: function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW Vulkan path override not set: Could not resolve the shared library path.");
             return;

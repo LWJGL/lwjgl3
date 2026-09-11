@@ -11,15 +11,17 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
  * struct aiLogStream {
- *     {@link AILogStreamCallbackI aiLogStreamCallback} callback;
+ *     {@link AILogStreamCallback aiLogStreamCallback} callback;
  *     char * user;
  * }</code></pre>
  */
@@ -38,9 +40,9 @@ public class AILogStream extends Struct<AILogStream> implements NativeResource {
         USER;
 
     static {
-        java.util.Objects.requireNonNull(AILogStreamCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(AILogStreamCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -51,6 +53,15 @@ public class AILogStream extends Struct<AILogStream> implements NativeResource {
         CALLBACK = layout.offsetof(0);
         USER = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Assimp.LazyInit.BINDER_CONFIG)
+        .m("callback", opaque.p())
+        .m("user", opaque.p())
+        .build();
 
     protected AILogStream(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -68,32 +79,30 @@ public class AILogStream extends Struct<AILogStream> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AILogStream(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code callback} field. */
-    @NativeType("aiLogStreamCallback")
-    public AILogStreamCallback callback() { return ncallback(address()); }
+    public @NativeType("aiLogStreamCallback") AILogStreamCallback callback() { return ncallback(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code user} field. */
-    @NativeType("char *")
-    public @Nullable ByteBuffer user(int capacity) { return nuser(address(), capacity); }
+    public @Nullable @NativeType("char *") ByteBuffer user(int capacity) { return nuser(address(), capacity); }
 
     /** Sets the specified value to the {@code callback} field. */
-    public AILogStream callback(@NativeType("aiLogStreamCallback") AILogStreamCallbackI value) { ncallback(address(), value); return this; }
+    public AILogStream callback(@NativeType("aiLogStreamCallback") AILogStreamCallback value) { ncallback(address(), value); return this; }
     /** Sets the address of the specified {@link ByteBuffer} to the {@code user} field. */
     public AILogStream user(@Nullable @NativeType("char *") ByteBuffer value) { nuser(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public AILogStream set(
-        AILogStreamCallbackI callback,
+        AILogStreamCallback callback,
         @Nullable ByteBuffer user
     ) {
         callback(callback);
         user(user);
-
         return this;
     }
 
@@ -123,7 +132,7 @@ public class AILogStream extends Struct<AILogStream> implements NativeResource {
 
     /** Returns a new {@code AILogStream} instance allocated with {@link BufferUtils}. */
     public static AILogStream create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AILogStream(memAddress(container), container);
     }
 
@@ -161,7 +170,7 @@ public class AILogStream extends Struct<AILogStream> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AILogStream.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,13 +229,13 @@ public class AILogStream extends Struct<AILogStream> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #callback}. */
+    /** Unsafe version of {@link #callback() callback}. */
     public static AILogStreamCallback ncallback(long struct) { return AILogStreamCallback.create(memGetAddress(struct + AILogStream.CALLBACK)); }
     /** Unsafe version of {@link #user(int) user}. */
     public static @Nullable ByteBuffer nuser(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + AILogStream.USER), capacity); }
 
-    /** Unsafe version of {@link #callback(AILogStreamCallbackI) callback}. */
-    public static void ncallback(long struct, AILogStreamCallbackI value) { memPutAddress(struct + AILogStream.CALLBACK, value.address()); }
+    /** Unsafe version of {@link #callback(AILogStreamCallback) callback}. */
+    public static void ncallback(long struct, AILogStreamCallback value) { memPutAddress(struct + AILogStream.CALLBACK, value.address()); }
     /** Unsafe version of {@link #user(ByteBuffer) user}. */
     public static void nuser(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + AILogStream.USER, memAddressSafe(value)); }
 
@@ -283,14 +292,12 @@ public class AILogStream extends Struct<AILogStream> implements NativeResource {
         }
 
         /** @return the value of the {@code callback} field. */
-        @NativeType("aiLogStreamCallback")
-        public AILogStreamCallback callback() { return AILogStream.ncallback(address()); }
+        public @NativeType("aiLogStreamCallback") AILogStreamCallback callback() { return AILogStream.ncallback(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code user} field. */
-        @NativeType("char *")
-        public @Nullable ByteBuffer user(int capacity) { return AILogStream.nuser(address(), capacity); }
+        public @Nullable @NativeType("char *") ByteBuffer user(int capacity) { return AILogStream.nuser(address(), capacity); }
 
         /** Sets the specified value to the {@code callback} field. */
-        public AILogStream.Buffer callback(@NativeType("aiLogStreamCallback") AILogStreamCallbackI value) { AILogStream.ncallback(address(), value); return this; }
+        public AILogStream.Buffer callback(@NativeType("aiLogStreamCallback") AILogStreamCallback value) { AILogStream.ncallback(address(), value); return this; }
         /** Sets the address of the specified {@link ByteBuffer} to the {@code user} field. */
         public AILogStream.Buffer user(@Nullable @NativeType("char *") ByteBuffer value) { AILogStream.nuser(address(), value); return this; }
 

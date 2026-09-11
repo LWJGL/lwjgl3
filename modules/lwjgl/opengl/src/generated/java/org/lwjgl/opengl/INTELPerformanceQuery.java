@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -72,11 +71,11 @@ public class INTELPerformanceQuery {
     }
 
     /** {@code void glCreatePerfQueryINTEL(GLuint queryId, GLuint * queryHandle)} */
-    @NativeType("void")
-    public static int glCreatePerfQueryINTEL(@NativeType("GLuint") int queryId) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glCreatePerfQueryINTEL(@NativeType("GLuint") int queryId) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer queryHandle = stack.callocInt(1);
+            var queryHandle = stack.callocInt(1);
             nglCreatePerfQueryINTEL(queryId, memAddress(queryHandle));
             return queryHandle.get(0);
         } finally {
@@ -108,11 +107,11 @@ public class INTELPerformanceQuery {
     }
 
     /** {@code void glGetFirstPerfQueryIdINTEL(GLuint * queryId)} */
-    @NativeType("void")
-    public static int glGetFirstPerfQueryIdINTEL() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetFirstPerfQueryIdINTEL() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer queryId = stack.callocInt(1);
+            var queryId = stack.callocInt(1);
             nglGetFirstPerfQueryIdINTEL(memAddress(queryId));
             return queryId.get(0);
         } finally {
@@ -134,11 +133,11 @@ public class INTELPerformanceQuery {
     }
 
     /** {@code void glGetNextPerfQueryIdINTEL(GLuint queryId, GLuint * nextQueryId)} */
-    @NativeType("void")
-    public static int glGetNextPerfQueryIdINTEL(@NativeType("GLuint") int queryId) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetNextPerfQueryIdINTEL(@NativeType("GLuint") int queryId) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer nextQueryId = stack.callocInt(1);
+            var nextQueryId = stack.callocInt(1);
             nglGetNextPerfQueryIdINTEL(queryId, memAddress(nextQueryId));
             return nextQueryId.get(0);
         } finally {
@@ -195,10 +194,11 @@ public class INTELPerformanceQuery {
         if (CHECKS) {
             check(queryId, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(queryName, true);
-            long queryNameEncoded = stack.getPointerAddress();
+            var queryNameEncoded = stack.getPointerAddress();
             nglGetPerfQueryIdByNameINTEL(queryNameEncoded, memAddress(queryId));
         } finally {
             stack.setPointer(stackPointer);
@@ -206,13 +206,13 @@ public class INTELPerformanceQuery {
     }
 
     /** {@code void glGetPerfQueryIdByNameINTEL(GLchar * queryName, GLuint * queryId)} */
-    @NativeType("void")
-    public static int glGetPerfQueryIdByNameINTEL(@NativeType("GLchar *") CharSequence queryName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetPerfQueryIdByNameINTEL(@NativeType("GLchar *") CharSequence queryName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(queryName, true);
-            long queryNameEncoded = stack.getPointerAddress();
-            IntBuffer queryId = stack.callocInt(1);
+            var queryNameEncoded = stack.getPointerAddress();
+            var queryId = stack.callocInt(1);
             nglGetPerfQueryIdByNameINTEL(queryNameEncoded, memAddress(queryId));
             return queryId.get(0);
         } finally {
@@ -234,101 +234,6 @@ public class INTELPerformanceQuery {
             check(capsMask, 1);
         }
         nglGetPerfQueryInfoINTEL(queryId, queryName.remaining(), memAddress(queryName), memAddress(dataSize), memAddress(noCounters), memAddress(noInstances), memAddress(capsMask));
-    }
-
-    /** {@code void glCreatePerfQueryINTEL(GLuint queryId, GLuint * queryHandle)} */
-    public static void glCreatePerfQueryINTEL(@NativeType("GLuint") int queryId, @NativeType("GLuint *") int[] queryHandle) {
-        long __functionAddress = GL.getICD().glCreatePerfQueryINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(queryHandle, 1);
-        }
-        callPV(queryId, queryHandle, __functionAddress);
-    }
-
-    /** {@code void glGetFirstPerfQueryIdINTEL(GLuint * queryId)} */
-    public static void glGetFirstPerfQueryIdINTEL(@NativeType("GLuint *") int[] queryId) {
-        long __functionAddress = GL.getICD().glGetFirstPerfQueryIdINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(queryId, 1);
-        }
-        callPV(queryId, __functionAddress);
-    }
-
-    /** {@code void glGetNextPerfQueryIdINTEL(GLuint queryId, GLuint * nextQueryId)} */
-    public static void glGetNextPerfQueryIdINTEL(@NativeType("GLuint") int queryId, @NativeType("GLuint *") int[] nextQueryId) {
-        long __functionAddress = GL.getICD().glGetNextPerfQueryIdINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(nextQueryId, 1);
-        }
-        callPV(queryId, nextQueryId, __functionAddress);
-    }
-
-    /** {@code void glGetPerfCounterInfoINTEL(GLuint queryId, GLuint counterId, GLuint counterNameLength, GLchar * counterName, GLuint counterDescLength, GLchar * counterDesc, GLuint * counterOffset, GLuint * counterDataSize, GLuint * counterTypeEnum, GLuint * counterDataTypeEnum, GLuint64 * rawCounterMaxValue)} */
-    public static void glGetPerfCounterInfoINTEL(@NativeType("GLuint") int queryId, @NativeType("GLuint") int counterId, @NativeType("GLchar *") ByteBuffer counterName, @NativeType("GLchar *") ByteBuffer counterDesc, @NativeType("GLuint *") int[] counterOffset, @NativeType("GLuint *") int[] counterDataSize, @NativeType("GLuint *") int[] counterTypeEnum, @NativeType("GLuint *") int[] counterDataTypeEnum, @NativeType("GLuint64 *") long[] rawCounterMaxValue) {
-        long __functionAddress = GL.getICD().glGetPerfCounterInfoINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(counterOffset, 1);
-            check(counterDataSize, 1);
-            check(counterTypeEnum, 1);
-            check(counterDataTypeEnum, 1);
-            check(rawCounterMaxValue, 1);
-        }
-        callPPPPPPPV(queryId, counterId, counterName.remaining(), memAddress(counterName), counterDesc.remaining(), memAddress(counterDesc), counterOffset, counterDataSize, counterTypeEnum, counterDataTypeEnum, rawCounterMaxValue, __functionAddress);
-    }
-
-    /** {@code void glGetPerfQueryDataINTEL(GLuint queryHandle, GLuint flags, GLsizei dataSize, void * data, GLuint * bytesWritten)} */
-    public static void glGetPerfQueryDataINTEL(@NativeType("GLuint") int queryHandle, @NativeType("GLuint") int flags, @NativeType("void *") ByteBuffer data, @NativeType("GLuint *") int[] bytesWritten) {
-        long __functionAddress = GL.getICD().glGetPerfQueryDataINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(bytesWritten, 1);
-        }
-        callPPV(queryHandle, flags, data.remaining(), memAddress(data), bytesWritten, __functionAddress);
-    }
-
-    /** {@code void glGetPerfQueryIdByNameINTEL(GLchar * queryName, GLuint * queryId)} */
-    public static void glGetPerfQueryIdByNameINTEL(@NativeType("GLchar *") ByteBuffer queryName, @NativeType("GLuint *") int[] queryId) {
-        long __functionAddress = GL.getICD().glGetPerfQueryIdByNameINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkNT1(queryName);
-            check(queryId, 1);
-        }
-        callPPV(memAddress(queryName), queryId, __functionAddress);
-    }
-
-    /** {@code void glGetPerfQueryIdByNameINTEL(GLchar * queryName, GLuint * queryId)} */
-    public static void glGetPerfQueryIdByNameINTEL(@NativeType("GLchar *") CharSequence queryName, @NativeType("GLuint *") int[] queryId) {
-        long __functionAddress = GL.getICD().glGetPerfQueryIdByNameINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(queryId, 1);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nASCII(queryName, true);
-            long queryNameEncoded = stack.getPointerAddress();
-            callPPV(queryNameEncoded, queryId, __functionAddress);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code void glGetPerfQueryInfoINTEL(GLuint queryId, GLuint queryNameLength, GLchar * queryName, GLuint * dataSize, GLuint * noCounters, GLuint * noInstances, GLuint * capsMask)} */
-    public static void glGetPerfQueryInfoINTEL(@NativeType("GLuint") int queryId, @NativeType("GLchar *") ByteBuffer queryName, @NativeType("GLuint *") int[] dataSize, @NativeType("GLuint *") int[] noCounters, @NativeType("GLuint *") int[] noInstances, @NativeType("GLuint *") int[] capsMask) {
-        long __functionAddress = GL.getICD().glGetPerfQueryInfoINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dataSize, 1);
-            check(noCounters, 1);
-            check(noInstances, 1);
-            check(capsMask, 1);
-        }
-        callPPPPPV(queryId, queryName.remaining(), memAddress(queryName), dataSize, noCounters, noInstances, capsMask, __functionAddress);
     }
 
 }

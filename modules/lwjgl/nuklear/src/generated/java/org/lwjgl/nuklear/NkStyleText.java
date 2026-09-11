@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class NkStyleText extends Struct<NkStyleText> implements NativeResource {
         NkColor.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
             __member(4),
@@ -76,18 +75,17 @@ public class NkStyleText extends Struct<NkStyleText> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleText(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkColor} view of the {@code color} field. */
-    @NativeType("struct nk_color")
-    public NkColor color() { return ncolor(address()); }
+    public @NativeType("struct nk_color") NkColor color() { return ncolor(address()); }
     /** @return a {@link NkVec2} view of the {@code padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 padding() { return npadding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 padding() { return npadding(address()); }
     /** @return the value of the {@code color_factor} field. */
     public float color_factor() { return ncolor_factor(address()); }
     /** @return the value of the {@code disabled_factor} field. */
@@ -117,7 +115,6 @@ public class NkStyleText extends Struct<NkStyleText> implements NativeResource {
         padding(padding);
         color_factor(color_factor);
         disabled_factor(disabled_factor);
-
         return this;
     }
 
@@ -147,7 +144,7 @@ public class NkStyleText extends Struct<NkStyleText> implements NativeResource {
 
     /** Returns a new {@code NkStyleText} instance allocated with {@link BufferUtils}. */
     public static NkStyleText create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleText(memAddress(container), container);
     }
 
@@ -185,7 +182,7 @@ public class NkStyleText extends Struct<NkStyleText> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkStyleText.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +241,13 @@ public class NkStyleText extends Struct<NkStyleText> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static NkColor ncolor(long struct) { return NkColor.create(struct + NkStyleText.COLOR); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static NkVec2 npadding(long struct) { return NkVec2.create(struct + NkStyleText.PADDING); }
-    /** Unsafe version of {@link #color_factor}. */
+    /** Unsafe version of {@link #color_factor() color_factor}. */
     public static float ncolor_factor(long struct) { return memGetFloat(struct + NkStyleText.COLOR_FACTOR); }
-    /** Unsafe version of {@link #disabled_factor}. */
+    /** Unsafe version of {@link #disabled_factor() disabled_factor}. */
     public static float ndisabled_factor(long struct) { return memGetFloat(struct + NkStyleText.DISABLED_FACTOR); }
 
     /** Unsafe version of {@link #color(NkColor) color}. */
@@ -306,11 +303,9 @@ public class NkStyleText extends Struct<NkStyleText> implements NativeResource {
         }
 
         /** @return a {@link NkColor} view of the {@code color} field. */
-        @NativeType("struct nk_color")
-        public NkColor color() { return NkStyleText.ncolor(address()); }
+        public @NativeType("struct nk_color") NkColor color() { return NkStyleText.ncolor(address()); }
         /** @return a {@link NkVec2} view of the {@code padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 padding() { return NkStyleText.npadding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 padding() { return NkStyleText.npadding(address()); }
         /** @return the value of the {@code color_factor} field. */
         public float color_factor() { return NkStyleText.ncolor_factor(address()); }
         /** @return the value of the {@code disabled_factor} field. */

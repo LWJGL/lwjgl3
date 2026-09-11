@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class FT_Size_Request extends Struct<FT_Size_Request> implements NativeRe
         VERTRESOLUTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -77,27 +76,23 @@ public class FT_Size_Request extends Struct<FT_Size_Request> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Size_Request(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("FT_Size_Request_Type")
-    public int type() { return ntype(address()); }
+    public @NativeType("FT_Size_Request_Type") int type() { return ntype(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("FT_Long")
-    public long width() { return nwidth(address()); }
+    public @NativeType("FT_Long") long width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("FT_Long")
-    public long height() { return nheight(address()); }
+    public @NativeType("FT_Long") long height() { return nheight(address()); }
     /** @return the value of the {@code horiResolution} field. */
-    @NativeType("FT_UInt")
-    public int horiResolution() { return nhoriResolution(address()); }
+    public @NativeType("FT_UInt") int horiResolution() { return nhoriResolution(address()); }
     /** @return the value of the {@code vertResolution} field. */
-    @NativeType("FT_UInt")
-    public int vertResolution() { return nvertResolution(address()); }
+    public @NativeType("FT_UInt") int vertResolution() { return nvertResolution(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public FT_Size_Request type(@NativeType("FT_Size_Request_Type") int value) { ntype(address(), value); return this; }
@@ -123,7 +118,6 @@ public class FT_Size_Request extends Struct<FT_Size_Request> implements NativeRe
         height(height);
         horiResolution(horiResolution);
         vertResolution(vertResolution);
-
         return this;
     }
 
@@ -153,7 +147,7 @@ public class FT_Size_Request extends Struct<FT_Size_Request> implements NativeRe
 
     /** Returns a new {@code FT_Size_Request} instance allocated with {@link BufferUtils}. */
     public static FT_Size_Request create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Size_Request(memAddress(container), container);
     }
 
@@ -191,7 +185,7 @@ public class FT_Size_Request extends Struct<FT_Size_Request> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static FT_Size_Request.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +244,15 @@ public class FT_Size_Request extends Struct<FT_Size_Request> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + FT_Size_Request.TYPE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static long nwidth(long struct) { return memGetCLong(struct + FT_Size_Request.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static long nheight(long struct) { return memGetCLong(struct + FT_Size_Request.HEIGHT); }
-    /** Unsafe version of {@link #horiResolution}. */
+    /** Unsafe version of {@link #horiResolution() horiResolution}. */
     public static int nhoriResolution(long struct) { return memGetInt(struct + FT_Size_Request.HORIRESOLUTION); }
-    /** Unsafe version of {@link #vertResolution}. */
+    /** Unsafe version of {@link #vertResolution() vertResolution}. */
     public static int nvertResolution(long struct) { return memGetInt(struct + FT_Size_Request.VERTRESOLUTION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -316,20 +310,15 @@ public class FT_Size_Request extends Struct<FT_Size_Request> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("FT_Size_Request_Type")
-        public int type() { return FT_Size_Request.ntype(address()); }
+        public @NativeType("FT_Size_Request_Type") int type() { return FT_Size_Request.ntype(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("FT_Long")
-        public long width() { return FT_Size_Request.nwidth(address()); }
+        public @NativeType("FT_Long") long width() { return FT_Size_Request.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("FT_Long")
-        public long height() { return FT_Size_Request.nheight(address()); }
+        public @NativeType("FT_Long") long height() { return FT_Size_Request.nheight(address()); }
         /** @return the value of the {@code horiResolution} field. */
-        @NativeType("FT_UInt")
-        public int horiResolution() { return FT_Size_Request.nhoriResolution(address()); }
+        public @NativeType("FT_UInt") int horiResolution() { return FT_Size_Request.nhoriResolution(address()); }
         /** @return the value of the {@code vertResolution} field. */
-        @NativeType("FT_UInt")
-        public int vertResolution() { return FT_Size_Request.nvertResolution(address()); }
+        public @NativeType("FT_UInt") int vertResolution() { return FT_Size_Request.nvertResolution(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public FT_Size_Request.Buffer type(@NativeType("FT_Size_Request_Type") int value) { FT_Size_Request.ntype(address(), value); return this; }

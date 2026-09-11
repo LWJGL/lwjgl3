@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -62,7 +61,7 @@ public class SDL_HapticPeriodic extends Struct<SDL_HapticPeriodic> implements Na
     static {
         SDL_HapticDirection.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(SDL_HapticDirection.SIZEOF, SDL_HapticDirection.ALIGNOF),
             __member(4),
@@ -114,53 +113,41 @@ public class SDL_HapticPeriodic extends Struct<SDL_HapticPeriodic> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_HapticPeriodic(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_HapticEffectType")
-    public short type() { return ntype(address()); }
+    public @NativeType("SDL_HapticEffectType") short type() { return ntype(address()); }
     /** @return a {@link SDL_HapticDirection} view of the {@code direction} field. */
     public SDL_HapticDirection direction() { return ndirection(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("Uint32")
-    public int length() { return nlength(address()); }
+    public @NativeType("Uint32") int length() { return nlength(address()); }
     /** @return the value of the {@code delay} field. */
-    @NativeType("Uint16")
-    public short delay() { return ndelay(address()); }
+    public @NativeType("Uint16") short delay() { return ndelay(address()); }
     /** @return the value of the {@code button} field. */
-    @NativeType("Uint16")
-    public short button() { return nbutton(address()); }
+    public @NativeType("Uint16") short button() { return nbutton(address()); }
     /** @return the value of the {@code interval} field. */
-    @NativeType("Uint16")
-    public short interval() { return ninterval(address()); }
+    public @NativeType("Uint16") short interval() { return ninterval(address()); }
     /** @return the value of the {@code period} field. */
-    @NativeType("Uint16")
-    public short period() { return nperiod(address()); }
+    public @NativeType("Uint16") short period() { return nperiod(address()); }
     /** @return the value of the {@code magnitude} field. */
-    @NativeType("Sint16")
-    public short magnitude() { return nmagnitude(address()); }
+    public @NativeType("Sint16") short magnitude() { return nmagnitude(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("Sint16")
-    public short offset() { return noffset(address()); }
+    public @NativeType("Sint16") short offset() { return noffset(address()); }
     /** @return the value of the {@code phase} field. */
-    @NativeType("Uint16")
-    public short phase() { return nphase(address()); }
+    public @NativeType("Uint16") short phase() { return nphase(address()); }
     /** @return the value of the {@code attack_length} field. */
-    @NativeType("Uint16")
-    public short attack_length() { return nattack_length(address()); }
+    public @NativeType("Uint16") short attack_length() { return nattack_length(address()); }
     /** @return the value of the {@code attack_level} field. */
-    @NativeType("Uint16")
-    public short attack_level() { return nattack_level(address()); }
+    public @NativeType("Uint16") short attack_level() { return nattack_level(address()); }
     /** @return the value of the {@code fade_length} field. */
-    @NativeType("Uint16")
-    public short fade_length() { return nfade_length(address()); }
+    public @NativeType("Uint16") short fade_length() { return nfade_length(address()); }
     /** @return the value of the {@code fade_level} field. */
-    @NativeType("Uint16")
-    public short fade_level() { return nfade_level(address()); }
+    public @NativeType("Uint16") short fade_level() { return nfade_level(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_HapticPeriodic type(@NativeType("SDL_HapticEffectType") short value) { ntype(address(), value); return this; }
@@ -224,7 +211,6 @@ public class SDL_HapticPeriodic extends Struct<SDL_HapticPeriodic> implements Na
         attack_level(attack_level);
         fade_length(fade_length);
         fade_level(fade_level);
-
         return this;
     }
 
@@ -254,7 +240,7 @@ public class SDL_HapticPeriodic extends Struct<SDL_HapticPeriodic> implements Na
 
     /** Returns a new {@code SDL_HapticPeriodic} instance allocated with {@link BufferUtils}. */
     public static SDL_HapticPeriodic create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_HapticPeriodic(memAddress(container), container);
     }
 
@@ -292,7 +278,7 @@ public class SDL_HapticPeriodic extends Struct<SDL_HapticPeriodic> implements Na
      * @param capacity the buffer capacity
      */
     public static SDL_HapticPeriodic.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -351,33 +337,33 @@ public class SDL_HapticPeriodic extends Struct<SDL_HapticPeriodic> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static short ntype(long struct) { return memGetShort(struct + SDL_HapticPeriodic.TYPE); }
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static SDL_HapticDirection ndirection(long struct) { return SDL_HapticDirection.create(struct + SDL_HapticPeriodic.DIRECTION); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + SDL_HapticPeriodic.LENGTH); }
-    /** Unsafe version of {@link #delay}. */
+    /** Unsafe version of {@link #delay() delay}. */
     public static short ndelay(long struct) { return memGetShort(struct + SDL_HapticPeriodic.DELAY); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static short nbutton(long struct) { return memGetShort(struct + SDL_HapticPeriodic.BUTTON); }
-    /** Unsafe version of {@link #interval}. */
+    /** Unsafe version of {@link #interval() interval}. */
     public static short ninterval(long struct) { return memGetShort(struct + SDL_HapticPeriodic.INTERVAL); }
-    /** Unsafe version of {@link #period}. */
+    /** Unsafe version of {@link #period() period}. */
     public static short nperiod(long struct) { return memGetShort(struct + SDL_HapticPeriodic.PERIOD); }
-    /** Unsafe version of {@link #magnitude}. */
+    /** Unsafe version of {@link #magnitude() magnitude}. */
     public static short nmagnitude(long struct) { return memGetShort(struct + SDL_HapticPeriodic.MAGNITUDE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static short noffset(long struct) { return memGetShort(struct + SDL_HapticPeriodic.OFFSET); }
-    /** Unsafe version of {@link #phase}. */
+    /** Unsafe version of {@link #phase() phase}. */
     public static short nphase(long struct) { return memGetShort(struct + SDL_HapticPeriodic.PHASE); }
-    /** Unsafe version of {@link #attack_length}. */
+    /** Unsafe version of {@link #attack_length() attack_length}. */
     public static short nattack_length(long struct) { return memGetShort(struct + SDL_HapticPeriodic.ATTACK_LENGTH); }
-    /** Unsafe version of {@link #attack_level}. */
+    /** Unsafe version of {@link #attack_level() attack_level}. */
     public static short nattack_level(long struct) { return memGetShort(struct + SDL_HapticPeriodic.ATTACK_LEVEL); }
-    /** Unsafe version of {@link #fade_length}. */
+    /** Unsafe version of {@link #fade_length() fade_length}. */
     public static short nfade_length(long struct) { return memGetShort(struct + SDL_HapticPeriodic.FADE_LENGTH); }
-    /** Unsafe version of {@link #fade_level}. */
+    /** Unsafe version of {@link #fade_level() fade_level}. */
     public static short nfade_level(long struct) { return memGetShort(struct + SDL_HapticPeriodic.FADE_LEVEL); }
 
     /** Unsafe version of {@link #type(short) type}. */
@@ -453,46 +439,33 @@ public class SDL_HapticPeriodic extends Struct<SDL_HapticPeriodic> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_HapticEffectType")
-        public short type() { return SDL_HapticPeriodic.ntype(address()); }
+        public @NativeType("SDL_HapticEffectType") short type() { return SDL_HapticPeriodic.ntype(address()); }
         /** @return a {@link SDL_HapticDirection} view of the {@code direction} field. */
         public SDL_HapticDirection direction() { return SDL_HapticPeriodic.ndirection(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("Uint32")
-        public int length() { return SDL_HapticPeriodic.nlength(address()); }
+        public @NativeType("Uint32") int length() { return SDL_HapticPeriodic.nlength(address()); }
         /** @return the value of the {@code delay} field. */
-        @NativeType("Uint16")
-        public short delay() { return SDL_HapticPeriodic.ndelay(address()); }
+        public @NativeType("Uint16") short delay() { return SDL_HapticPeriodic.ndelay(address()); }
         /** @return the value of the {@code button} field. */
-        @NativeType("Uint16")
-        public short button() { return SDL_HapticPeriodic.nbutton(address()); }
+        public @NativeType("Uint16") short button() { return SDL_HapticPeriodic.nbutton(address()); }
         /** @return the value of the {@code interval} field. */
-        @NativeType("Uint16")
-        public short interval() { return SDL_HapticPeriodic.ninterval(address()); }
+        public @NativeType("Uint16") short interval() { return SDL_HapticPeriodic.ninterval(address()); }
         /** @return the value of the {@code period} field. */
-        @NativeType("Uint16")
-        public short period() { return SDL_HapticPeriodic.nperiod(address()); }
+        public @NativeType("Uint16") short period() { return SDL_HapticPeriodic.nperiod(address()); }
         /** @return the value of the {@code magnitude} field. */
-        @NativeType("Sint16")
-        public short magnitude() { return SDL_HapticPeriodic.nmagnitude(address()); }
+        public @NativeType("Sint16") short magnitude() { return SDL_HapticPeriodic.nmagnitude(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("Sint16")
-        public short offset() { return SDL_HapticPeriodic.noffset(address()); }
+        public @NativeType("Sint16") short offset() { return SDL_HapticPeriodic.noffset(address()); }
         /** @return the value of the {@code phase} field. */
-        @NativeType("Uint16")
-        public short phase() { return SDL_HapticPeriodic.nphase(address()); }
+        public @NativeType("Uint16") short phase() { return SDL_HapticPeriodic.nphase(address()); }
         /** @return the value of the {@code attack_length} field. */
-        @NativeType("Uint16")
-        public short attack_length() { return SDL_HapticPeriodic.nattack_length(address()); }
+        public @NativeType("Uint16") short attack_length() { return SDL_HapticPeriodic.nattack_length(address()); }
         /** @return the value of the {@code attack_level} field. */
-        @NativeType("Uint16")
-        public short attack_level() { return SDL_HapticPeriodic.nattack_level(address()); }
+        public @NativeType("Uint16") short attack_level() { return SDL_HapticPeriodic.nattack_level(address()); }
         /** @return the value of the {@code fade_length} field. */
-        @NativeType("Uint16")
-        public short fade_length() { return SDL_HapticPeriodic.nfade_length(address()); }
+        public @NativeType("Uint16") short fade_length() { return SDL_HapticPeriodic.nfade_length(address()); }
         /** @return the value of the {@code fade_level} field. */
-        @NativeType("Uint16")
-        public short fade_level() { return SDL_HapticPeriodic.nfade_level(address()); }
+        public @NativeType("Uint16") short fade_level() { return SDL_HapticPeriodic.nfade_level(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_HapticPeriodic.Buffer type(@NativeType("SDL_HapticEffectType") short value) { SDL_HapticPeriodic.ntype(address(), value); return this; }

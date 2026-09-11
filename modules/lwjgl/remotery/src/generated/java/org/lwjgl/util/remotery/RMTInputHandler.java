@@ -8,41 +8,31 @@ package org.lwjgl.util.remotery;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke rmtInputHandlerPtr} */
-public abstract class RMTInputHandler extends Callback implements RMTInputHandlerI {
+@FunctionalInterface
+@NativeType("rmtInputHandlerPtr")
+public interface RMTInputHandler extends Callback {
 
-    /**
-     * Creates a {@code RMTInputHandler} instance from the specified function pointer.
-     *
-     * @return the new {@code RMTInputHandler}
-     */
-    public static RMTInputHandler create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<RMTInputHandler> $ = ffmUpcall(RMTInputHandler.class, Remotery.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<RMTInputHandler> binder() { return $; }
+
+    /** Creates a {@code RMTInputHandler} instance from the specified function pointer. */
+    static RMTInputHandler create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable RMTInputHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable RMTInputHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code RMTInputHandler} instance that delegates to the specified {@code RMTInputHandlerI} instance. */
-    public static RMTInputHandler create(RMTInputHandlerI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code RMTInputHandler} instance that delegates to the specified callback. */
+    static RMTInputHandler create(RMTInputHandler instance) { return $.container(instance, instance.address()); }
 
-    private static RMTInputHandler create(RMTInputHandlerI instance, long functionPointer) {
-        return instance instanceof RMTInputHandler
-            ? (RMTInputHandler)instance
-            : new RMTInputHandler(functionPointer) {
-                @Override public long invoke(long text, long context) {
-                    return instance.invoke(text, context);
-                }
-            };
-    }
-
-    protected RMTInputHandler() {
-        super(DESCRIPTOR);
-    }
-
-    RMTInputHandler(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* rmtInputHandlerPtr) (char const * text, void * context)} */
+    void invoke(@FFMPointer @NativeType("char const *") long text, @FFMPointer @NativeType("void *") long context);
 
 }

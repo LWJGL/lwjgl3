@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpaceEraseInfoFB extends Struct<XrSpaceEraseInfoFB> implements Na
         LOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrSpaceEraseInfoFB extends Struct<XrSpaceEraseInfoFB> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceEraseInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code location} field. */
-    @NativeType("XrSpaceStorageLocationFB")
-    public int location() { return nlocation(address()); }
+    public @NativeType("XrSpaceStorageLocationFB") int location() { return nlocation(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceEraseInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSpaceEraseInfoFB extends Struct<XrSpaceEraseInfoFB> implements Na
         next(next);
         space(space);
         location(location);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSpaceEraseInfoFB extends Struct<XrSpaceEraseInfoFB> implements Na
 
     /** Returns a new {@code XrSpaceEraseInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceEraseInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceEraseInfoFB(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrSpaceEraseInfoFB extends Struct<XrSpaceEraseInfoFB> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSpaceEraseInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrSpaceEraseInfoFB extends Struct<XrSpaceEraseInfoFB> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceEraseInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceEraseInfoFB.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrSpaceEraseInfoFB.SPACE); }
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + XrSpaceEraseInfoFB.LOCATION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrSpaceEraseInfoFB extends Struct<XrSpaceEraseInfoFB> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceEraseInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceEraseInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceEraseInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceEraseInfoFB.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrSpaceEraseInfoFB.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrSpaceEraseInfoFB.nspace(address()); }
         /** @return the value of the {@code location} field. */
-        @NativeType("XrSpaceStorageLocationFB")
-        public int location() { return XrSpaceEraseInfoFB.nlocation(address()); }
+        public @NativeType("XrSpaceStorageLocationFB") int location() { return XrSpaceEraseInfoFB.nlocation(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceEraseInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceEraseInfoFB.ntype(address(), value); return this; }

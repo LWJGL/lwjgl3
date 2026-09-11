@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkBindVertexBufferIndirectCommandNV extends Struct<VkBindVertexBuff
         STRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkBindVertexBufferIndirectCommandNV extends Struct<VkBindVertexBuff
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindVertexBufferIndirectCommandNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bufferAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long bufferAddress() { return nbufferAddress(address()); }
+    public @NativeType("VkDeviceAddress") long bufferAddress() { return nbufferAddress(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint32_t")
-    public int stride() { return nstride(address()); }
+    public @NativeType("uint32_t") int stride() { return nstride(address()); }
 
     /** Sets the specified value to the {@code bufferAddress} field. */
     public VkBindVertexBufferIndirectCommandNV bufferAddress(@NativeType("VkDeviceAddress") long value) { nbufferAddress(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkBindVertexBufferIndirectCommandNV extends Struct<VkBindVertexBuff
         bufferAddress(bufferAddress);
         size(size);
         stride(stride);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkBindVertexBufferIndirectCommandNV extends Struct<VkBindVertexBuff
 
     /** Returns a new {@code VkBindVertexBufferIndirectCommandNV} instance allocated with {@link BufferUtils}. */
     public static VkBindVertexBufferIndirectCommandNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindVertexBufferIndirectCommandNV(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkBindVertexBufferIndirectCommandNV extends Struct<VkBindVertexBuff
      * @param capacity the buffer capacity
      */
     public static VkBindVertexBufferIndirectCommandNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkBindVertexBufferIndirectCommandNV extends Struct<VkBindVertexBuff
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bufferAddress}. */
+    /** Unsafe version of {@link #bufferAddress() bufferAddress}. */
     public static long nbufferAddress(long struct) { return memGetLong(struct + VkBindVertexBufferIndirectCommandNV.BUFFERADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + VkBindVertexBufferIndirectCommandNV.SIZE); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static int nstride(long struct) { return memGetInt(struct + VkBindVertexBufferIndirectCommandNV.STRIDE); }
 
     /** Unsafe version of {@link #bufferAddress(long) bufferAddress}. */
@@ -285,14 +281,11 @@ public class VkBindVertexBufferIndirectCommandNV extends Struct<VkBindVertexBuff
         }
 
         /** @return the value of the {@code bufferAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long bufferAddress() { return VkBindVertexBufferIndirectCommandNV.nbufferAddress(address()); }
+        public @NativeType("VkDeviceAddress") long bufferAddress() { return VkBindVertexBufferIndirectCommandNV.nbufferAddress(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return VkBindVertexBufferIndirectCommandNV.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return VkBindVertexBufferIndirectCommandNV.nsize(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint32_t")
-        public int stride() { return VkBindVertexBufferIndirectCommandNV.nstride(address()); }
+        public @NativeType("uint32_t") int stride() { return VkBindVertexBufferIndirectCommandNV.nstride(address()); }
 
         /** Sets the specified value to the {@code bufferAddress} field. */
         public VkBindVertexBufferIndirectCommandNV.Buffer bufferAddress(@NativeType("VkDeviceAddress") long value) { VkBindVertexBufferIndirectCommandNV.nbufferAddress(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPipelineRepresentativeFragmentTestStateCreateInfoNV extends Struc
         REPRESENTATIVEFRAGMENTTESTENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPipelineRepresentativeFragmentTestStateCreateInfoNV extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineRepresentativeFragmentTestStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code representativeFragmentTestEnable} field. */
-    @NativeType("VkBool32")
-    public boolean representativeFragmentTestEnable() { return nrepresentativeFragmentTestEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean representativeFragmentTestEnable() { return nrepresentativeFragmentTestEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineRepresentativeFragmentTestStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPipelineRepresentativeFragmentTestStateCreateInfoNV extends Struc
         sType(sType);
         pNext(pNext);
         representativeFragmentTestEnable(representativeFragmentTestEnable);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPipelineRepresentativeFragmentTestStateCreateInfoNV extends Struc
 
     /** Returns a new {@code VkPipelineRepresentativeFragmentTestStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRepresentativeFragmentTestStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRepresentativeFragmentTestStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPipelineRepresentativeFragmentTestStateCreateInfoNV extends Struc
      * @param capacity the buffer capacity
      */
     public static VkPipelineRepresentativeFragmentTestStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPipelineRepresentativeFragmentTestStateCreateInfoNV extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineRepresentativeFragmentTestStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineRepresentativeFragmentTestStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #representativeFragmentTestEnable}. */
+    /** Unsafe version of {@link #representativeFragmentTestEnable() representativeFragmentTestEnable}. */
     public static int nrepresentativeFragmentTestEnable(long struct) { return memGetInt(struct + VkPipelineRepresentativeFragmentTestStateCreateInfoNV.REPRESENTATIVEFRAGMENTTESTENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPipelineRepresentativeFragmentTestStateCreateInfoNV extends Struc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineRepresentativeFragmentTestStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineRepresentativeFragmentTestStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineRepresentativeFragmentTestStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineRepresentativeFragmentTestStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code representativeFragmentTestEnable} field. */
-        @NativeType("VkBool32")
-        public boolean representativeFragmentTestEnable() { return VkPipelineRepresentativeFragmentTestStateCreateInfoNV.nrepresentativeFragmentTestEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean representativeFragmentTestEnable() { return VkPipelineRepresentativeFragmentTestStateCreateInfoNV.nrepresentativeFragmentTestEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineRepresentativeFragmentTestStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineRepresentativeFragmentTestStateCreateInfoNV.nsType(address(), value); return this; }

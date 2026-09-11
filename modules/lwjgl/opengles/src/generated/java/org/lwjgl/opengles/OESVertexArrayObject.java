@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -41,9 +40,10 @@ public class OESVertexArrayObject {
 
     /** {@code void glDeleteVertexArraysOES(GLsizei n, GLuint const * arrays)} */
     public static void glDeleteVertexArraysOES(@NativeType("GLuint const *") int array) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer arrays = stack.ints(array);
+            var arrays = stack.ints(array);
             nglDeleteVertexArraysOES(1, memAddress(arrays));
         } finally {
             stack.setPointer(stackPointer);
@@ -64,11 +64,11 @@ public class OESVertexArrayObject {
     }
 
     /** {@code void glGenVertexArraysOES(GLsizei n, GLuint * arrays)} */
-    @NativeType("void")
-    public static int glGenVertexArraysOES() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenVertexArraysOES() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer arrays = stack.callocInt(1);
+            var arrays = stack.callocInt(1);
             nglGenVertexArraysOES(1, memAddress(arrays));
             return arrays.get(0);
         } finally {
@@ -79,26 +79,6 @@ public class OESVertexArrayObject {
     // --- [ glIsVertexArrayOES ] ---
 
     /** {@code GLboolean glIsVertexArrayOES(GLuint array)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsVertexArrayOES(@NativeType("GLuint") int array);
-
-    /** {@code void glDeleteVertexArraysOES(GLsizei n, GLuint const * arrays)} */
-    public static void glDeleteVertexArraysOES(@NativeType("GLuint const *") int[] arrays) {
-        long __functionAddress = GLES.getICD().glDeleteVertexArraysOES;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(arrays.length, arrays, __functionAddress);
-    }
-
-    /** {@code void glGenVertexArraysOES(GLsizei n, GLuint * arrays)} */
-    public static void glGenVertexArraysOES(@NativeType("GLuint *") int[] arrays) {
-        long __functionAddress = GLES.getICD().glGenVertexArraysOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(arrays, 1);
-        }
-        callPV(arrays.length, arrays, __functionAddress);
-    }
+    public static native @NativeType("GLboolean") boolean glIsVertexArrayOES(@NativeType("GLuint") int array);
 
 }

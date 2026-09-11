@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +37,7 @@ public class VkClusterAccelerationStructureOpInputNV extends Struct<VkClusterAcc
         PMOVEOBJECTS;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +67,19 @@ public class VkClusterAccelerationStructureOpInputNV extends Struct<VkClusterAcc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureOpInputNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link VkClusterAccelerationStructureClustersBottomLevelInputNV} view of the struct pointed to by the {@code pClustersBottomLevel} field. */
-    @NativeType("VkClusterAccelerationStructureClustersBottomLevelInputNV *")
-    public VkClusterAccelerationStructureClustersBottomLevelInputNV pClustersBottomLevel() { return npClustersBottomLevel(address()); }
+    public @NativeType("VkClusterAccelerationStructureClustersBottomLevelInputNV *") VkClusterAccelerationStructureClustersBottomLevelInputNV pClustersBottomLevel() { return npClustersBottomLevel(address()); }
     /** @return a {@link VkClusterAccelerationStructureTriangleClusterInputNV} view of the struct pointed to by the {@code pTriangleClusters} field. */
-    @NativeType("VkClusterAccelerationStructureTriangleClusterInputNV *")
-    public VkClusterAccelerationStructureTriangleClusterInputNV pTriangleClusters() { return npTriangleClusters(address()); }
+    public @NativeType("VkClusterAccelerationStructureTriangleClusterInputNV *") VkClusterAccelerationStructureTriangleClusterInputNV pTriangleClusters() { return npTriangleClusters(address()); }
     /** @return a {@link VkClusterAccelerationStructureMoveObjectsInputNV} view of the struct pointed to by the {@code pMoveObjects} field. */
-    @NativeType("VkClusterAccelerationStructureMoveObjectsInputNV *")
-    public VkClusterAccelerationStructureMoveObjectsInputNV pMoveObjects() { return npMoveObjects(address()); }
+    public @NativeType("VkClusterAccelerationStructureMoveObjectsInputNV *") VkClusterAccelerationStructureMoveObjectsInputNV pMoveObjects() { return npMoveObjects(address()); }
 
     /** Sets the address of the specified {@link VkClusterAccelerationStructureClustersBottomLevelInputNV} to the {@code pClustersBottomLevel} field. */
     public VkClusterAccelerationStructureOpInputNV pClustersBottomLevel(@NativeType("VkClusterAccelerationStructureClustersBottomLevelInputNV *") VkClusterAccelerationStructureClustersBottomLevelInputNV value) { npClustersBottomLevel(address(), value); return this; }
@@ -118,7 +114,7 @@ public class VkClusterAccelerationStructureOpInputNV extends Struct<VkClusterAcc
 
     /** Returns a new {@code VkClusterAccelerationStructureOpInputNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureOpInputNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureOpInputNV(memAddress(container), container);
     }
 
@@ -156,7 +152,7 @@ public class VkClusterAccelerationStructureOpInputNV extends Struct<VkClusterAcc
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureOpInputNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,11 +211,11 @@ public class VkClusterAccelerationStructureOpInputNV extends Struct<VkClusterAcc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pClustersBottomLevel}. */
+    /** Unsafe version of {@link #pClustersBottomLevel() pClustersBottomLevel}. */
     public static VkClusterAccelerationStructureClustersBottomLevelInputNV npClustersBottomLevel(long struct) { return VkClusterAccelerationStructureClustersBottomLevelInputNV.create(memGetAddress(struct + VkClusterAccelerationStructureOpInputNV.PCLUSTERSBOTTOMLEVEL)); }
-    /** Unsafe version of {@link #pTriangleClusters}. */
+    /** Unsafe version of {@link #pTriangleClusters() pTriangleClusters}. */
     public static VkClusterAccelerationStructureTriangleClusterInputNV npTriangleClusters(long struct) { return VkClusterAccelerationStructureTriangleClusterInputNV.create(memGetAddress(struct + VkClusterAccelerationStructureOpInputNV.PTRIANGLECLUSTERS)); }
-    /** Unsafe version of {@link #pMoveObjects}. */
+    /** Unsafe version of {@link #pMoveObjects() pMoveObjects}. */
     public static VkClusterAccelerationStructureMoveObjectsInputNV npMoveObjects(long struct) { return VkClusterAccelerationStructureMoveObjectsInputNV.create(memGetAddress(struct + VkClusterAccelerationStructureOpInputNV.PMOVEOBJECTS)); }
 
     /** Unsafe version of {@link #pClustersBottomLevel(VkClusterAccelerationStructureClustersBottomLevelInputNV) pClustersBottomLevel}. */
@@ -273,14 +269,11 @@ public class VkClusterAccelerationStructureOpInputNV extends Struct<VkClusterAcc
         }
 
         /** @return a {@link VkClusterAccelerationStructureClustersBottomLevelInputNV} view of the struct pointed to by the {@code pClustersBottomLevel} field. */
-        @NativeType("VkClusterAccelerationStructureClustersBottomLevelInputNV *")
-        public VkClusterAccelerationStructureClustersBottomLevelInputNV pClustersBottomLevel() { return VkClusterAccelerationStructureOpInputNV.npClustersBottomLevel(address()); }
+        public @NativeType("VkClusterAccelerationStructureClustersBottomLevelInputNV *") VkClusterAccelerationStructureClustersBottomLevelInputNV pClustersBottomLevel() { return VkClusterAccelerationStructureOpInputNV.npClustersBottomLevel(address()); }
         /** @return a {@link VkClusterAccelerationStructureTriangleClusterInputNV} view of the struct pointed to by the {@code pTriangleClusters} field. */
-        @NativeType("VkClusterAccelerationStructureTriangleClusterInputNV *")
-        public VkClusterAccelerationStructureTriangleClusterInputNV pTriangleClusters() { return VkClusterAccelerationStructureOpInputNV.npTriangleClusters(address()); }
+        public @NativeType("VkClusterAccelerationStructureTriangleClusterInputNV *") VkClusterAccelerationStructureTriangleClusterInputNV pTriangleClusters() { return VkClusterAccelerationStructureOpInputNV.npTriangleClusters(address()); }
         /** @return a {@link VkClusterAccelerationStructureMoveObjectsInputNV} view of the struct pointed to by the {@code pMoveObjects} field. */
-        @NativeType("VkClusterAccelerationStructureMoveObjectsInputNV *")
-        public VkClusterAccelerationStructureMoveObjectsInputNV pMoveObjects() { return VkClusterAccelerationStructureOpInputNV.npMoveObjects(address()); }
+        public @NativeType("VkClusterAccelerationStructureMoveObjectsInputNV *") VkClusterAccelerationStructureMoveObjectsInputNV pMoveObjects() { return VkClusterAccelerationStructureOpInputNV.npMoveObjects(address()); }
 
         /** Sets the address of the specified {@link VkClusterAccelerationStructureClustersBottomLevelInputNV} to the {@code pClustersBottomLevel} field. */
         public VkClusterAccelerationStructureOpInputNV.Buffer pClustersBottomLevel(@NativeType("VkClusterAccelerationStructureClustersBottomLevelInputNV *") VkClusterAccelerationStructureClustersBottomLevelInputNV value) { VkClusterAccelerationStructureOpInputNV.npClustersBottomLevel(address(), value); return this; }

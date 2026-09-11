@@ -14,10 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.linux.*;
-import org.lwjgl.opengl.*;
 
 /**
  * <pre>{@code
@@ -50,7 +46,7 @@ public class XrGraphicsBindingOpenGLXlibKHR extends Struct<XrGraphicsBindingOpen
         GLXCONTEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -88,33 +84,27 @@ public class XrGraphicsBindingOpenGLXlibKHR extends Struct<XrGraphicsBindingOpen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGraphicsBindingOpenGLXlibKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code xDisplay} field. */
-    @NativeType("Display *")
-    public long xDisplay() { return nxDisplay(address()); }
+    public @NativeType("Display *") long xDisplay() { return nxDisplay(address()); }
     /** @return the value of the {@code visualid} field. */
-    @NativeType("uint32_t")
-    public int visualid() { return nvisualid(address()); }
+    public @NativeType("uint32_t") int visualid() { return nvisualid(address()); }
     /** @return the value of the {@code glxFBConfig} field. */
-    @NativeType("GLXFBConfig")
-    public long glxFBConfig() { return nglxFBConfig(address()); }
+    public @NativeType("GLXFBConfig") long glxFBConfig() { return nglxFBConfig(address()); }
     /** @return the value of the {@code glxDrawable} field. */
-    @NativeType("GLXDrawable")
-    public long glxDrawable() { return nglxDrawable(address()); }
+    public @NativeType("GLXDrawable") long glxDrawable() { return nglxDrawable(address()); }
     /** @return the value of the {@code glxContext} field. */
-    @NativeType("GLXContext")
-    public long glxContext() { return nglxContext(address()); }
+    public @NativeType("GLXContext") long glxContext() { return nglxContext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGraphicsBindingOpenGLXlibKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -150,7 +140,6 @@ public class XrGraphicsBindingOpenGLXlibKHR extends Struct<XrGraphicsBindingOpen
         glxFBConfig(glxFBConfig);
         glxDrawable(glxDrawable);
         glxContext(glxContext);
-
         return this;
     }
 
@@ -180,7 +169,7 @@ public class XrGraphicsBindingOpenGLXlibKHR extends Struct<XrGraphicsBindingOpen
 
     /** Returns a new {@code XrGraphicsBindingOpenGLXlibKHR} instance allocated with {@link BufferUtils}. */
     public static XrGraphicsBindingOpenGLXlibKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGraphicsBindingOpenGLXlibKHR(memAddress(container), container);
     }
 
@@ -218,7 +207,7 @@ public class XrGraphicsBindingOpenGLXlibKHR extends Struct<XrGraphicsBindingOpen
      * @param capacity the buffer capacity
      */
     public static XrGraphicsBindingOpenGLXlibKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -277,19 +266,19 @@ public class XrGraphicsBindingOpenGLXlibKHR extends Struct<XrGraphicsBindingOpen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXlibKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLXlibKHR.NEXT); }
-    /** Unsafe version of {@link #xDisplay}. */
+    /** Unsafe version of {@link #xDisplay() xDisplay}. */
     public static long nxDisplay(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLXlibKHR.XDISPLAY); }
-    /** Unsafe version of {@link #visualid}. */
+    /** Unsafe version of {@link #visualid() visualid}. */
     public static int nvisualid(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXlibKHR.VISUALID); }
-    /** Unsafe version of {@link #glxFBConfig}. */
+    /** Unsafe version of {@link #glxFBConfig() glxFBConfig}. */
     public static long nglxFBConfig(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLXlibKHR.GLXFBCONFIG); }
-    /** Unsafe version of {@link #glxDrawable}. */
+    /** Unsafe version of {@link #glxDrawable() glxDrawable}. */
     public static long nglxDrawable(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLXlibKHR.GLXDRAWABLE); }
-    /** Unsafe version of {@link #glxContext}. */
+    /** Unsafe version of {@link #glxContext() glxContext}. */
     public static long nglxContext(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLXlibKHR.GLXCONTEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -363,26 +352,19 @@ public class XrGraphicsBindingOpenGLXlibKHR extends Struct<XrGraphicsBindingOpen
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGraphicsBindingOpenGLXlibKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGraphicsBindingOpenGLXlibKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGraphicsBindingOpenGLXlibKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGraphicsBindingOpenGLXlibKHR.nnext(address()); }
         /** @return the value of the {@code xDisplay} field. */
-        @NativeType("Display *")
-        public long xDisplay() { return XrGraphicsBindingOpenGLXlibKHR.nxDisplay(address()); }
+        public @NativeType("Display *") long xDisplay() { return XrGraphicsBindingOpenGLXlibKHR.nxDisplay(address()); }
         /** @return the value of the {@code visualid} field. */
-        @NativeType("uint32_t")
-        public int visualid() { return XrGraphicsBindingOpenGLXlibKHR.nvisualid(address()); }
+        public @NativeType("uint32_t") int visualid() { return XrGraphicsBindingOpenGLXlibKHR.nvisualid(address()); }
         /** @return the value of the {@code glxFBConfig} field. */
-        @NativeType("GLXFBConfig")
-        public long glxFBConfig() { return XrGraphicsBindingOpenGLXlibKHR.nglxFBConfig(address()); }
+        public @NativeType("GLXFBConfig") long glxFBConfig() { return XrGraphicsBindingOpenGLXlibKHR.nglxFBConfig(address()); }
         /** @return the value of the {@code glxDrawable} field. */
-        @NativeType("GLXDrawable")
-        public long glxDrawable() { return XrGraphicsBindingOpenGLXlibKHR.nglxDrawable(address()); }
+        public @NativeType("GLXDrawable") long glxDrawable() { return XrGraphicsBindingOpenGLXlibKHR.nglxDrawable(address()); }
         /** @return the value of the {@code glxContext} field. */
-        @NativeType("GLXContext")
-        public long glxContext() { return XrGraphicsBindingOpenGLXlibKHR.nglxContext(address()); }
+        public @NativeType("GLXContext") long glxContext() { return XrGraphicsBindingOpenGLXlibKHR.nglxContext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGraphicsBindingOpenGLXlibKHR.Buffer type(@NativeType("XrStructureType") int value) { XrGraphicsBindingOpenGLXlibKHR.ntype(address(), value); return this; }

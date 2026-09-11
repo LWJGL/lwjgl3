@@ -72,7 +72,7 @@ public class CID_FaceInfo extends Struct<CID_FaceInfo> {
         PS_FontInfo.createSafe(NULL);
         FT_BBox.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(4),
@@ -132,76 +132,57 @@ public class CID_FaceInfo extends Struct<CID_FaceInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CID_FaceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code cid_font_name} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer cid_font_name() { return ncid_font_name(address()); }
+    public @NativeType("FT_String *") ByteBuffer cid_font_name() { return ncid_font_name(address()); }
     /** @return the null-terminated string pointed to by the {@code cid_font_name} field. */
-    @NativeType("FT_String *")
-    public String cid_font_nameString() { return ncid_font_nameString(address()); }
+    public @NativeType("FT_String *") String cid_font_nameString() { return ncid_font_nameString(address()); }
     /** @return the value of the {@code cid_version} field. */
-    @NativeType("FT_Fixed")
-    public long cid_version() { return ncid_version(address()); }
+    public @NativeType("FT_Fixed") long cid_version() { return ncid_version(address()); }
     /** @return the value of the {@code cid_font_type} field. */
-    @NativeType("FT_Int")
-    public int cid_font_type() { return ncid_font_type(address()); }
+    public @NativeType("FT_Int") int cid_font_type() { return ncid_font_type(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code registry} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer registry() { return nregistry(address()); }
+    public @NativeType("FT_String *") ByteBuffer registry() { return nregistry(address()); }
     /** @return the null-terminated string pointed to by the {@code registry} field. */
-    @NativeType("FT_String *")
-    public String registryString() { return nregistryString(address()); }
+    public @NativeType("FT_String *") String registryString() { return nregistryString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code ordering} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer ordering() { return nordering(address()); }
+    public @NativeType("FT_String *") ByteBuffer ordering() { return nordering(address()); }
     /** @return the null-terminated string pointed to by the {@code ordering} field. */
-    @NativeType("FT_String *")
-    public String orderingString() { return norderingString(address()); }
+    public @NativeType("FT_String *") String orderingString() { return norderingString(address()); }
     /** @return the value of the {@code supplement} field. */
-    @NativeType("FT_Int")
-    public int supplement() { return nsupplement(address()); }
+    public @NativeType("FT_Int") int supplement() { return nsupplement(address()); }
     /** @return a {@link PS_FontInfo} view of the {@code font_info} field. */
-    @NativeType("PS_FontInfoRec")
-    public PS_FontInfo font_info() { return nfont_info(address()); }
+    public @NativeType("PS_FontInfoRec") PS_FontInfo font_info() { return nfont_info(address()); }
     /** @return a {@link FT_BBox} view of the {@code font_bbox} field. */
     public FT_BBox font_bbox() { return nfont_bbox(address()); }
     /** @return the value of the {@code uid_base} field. */
-    @NativeType("FT_ULong")
-    public long uid_base() { return nuid_base(address()); }
+    public @NativeType("FT_ULong") long uid_base() { return nuid_base(address()); }
     /** @return the value of the {@code num_xuid} field. */
-    @NativeType("FT_Int")
-    public int num_xuid() { return nnum_xuid(address()); }
+    public @NativeType("FT_Int") int num_xuid() { return nnum_xuid(address()); }
     /** @return a {@link CLongBuffer} view of the {@code xuid} field. */
-    @NativeType("FT_ULong[16]")
-    public CLongBuffer xuid() { return nxuid(address()); }
+    public @NativeType("FT_ULong[16]") CLongBuffer xuid() { return nxuid(address()); }
     /** @return the value at the specified index of the {@code xuid} field. */
-    @NativeType("FT_ULong")
-    public long xuid(int index) { return nxuid(address(), index); }
+    public @NativeType("FT_ULong") long xuid(int index) { return nxuid(address(), index); }
     /** @return the value of the {@code cidmap_offset} field. */
-    @NativeType("FT_ULong")
-    public long cidmap_offset() { return ncidmap_offset(address()); }
+    public @NativeType("FT_ULong") long cidmap_offset() { return ncidmap_offset(address()); }
     /** @return the value of the {@code fd_bytes} field. */
-    @NativeType("FT_UInt")
-    public int fd_bytes() { return nfd_bytes(address()); }
+    public @NativeType("FT_UInt") int fd_bytes() { return nfd_bytes(address()); }
     /** @return the value of the {@code gd_bytes} field. */
-    @NativeType("FT_UInt")
-    public int gd_bytes() { return ngd_bytes(address()); }
+    public @NativeType("FT_UInt") int gd_bytes() { return ngd_bytes(address()); }
     /** @return the value of the {@code cid_count} field. */
-    @NativeType("FT_ULong")
-    public long cid_count() { return ncid_count(address()); }
+    public @NativeType("FT_ULong") long cid_count() { return ncid_count(address()); }
     /** @return the value of the {@code num_dicts} field. */
-    @NativeType("FT_UInt")
-    public int num_dicts() { return nnum_dicts(address()); }
+    public @NativeType("FT_UInt") int num_dicts() { return nnum_dicts(address()); }
     /** @return a {@link CID_FaceDict} view of the struct pointed to by the {@code font_dicts} field. */
     public CID_FaceDict font_dicts() { return nfont_dicts(address()); }
     /** @return the value of the {@code data_offset} field. */
-    @NativeType("FT_ULong")
-    public long data_offset() { return ndata_offset(address()); }
+    public @NativeType("FT_ULong") long data_offset() { return ndata_offset(address()); }
 
     // -----------------------------------
 
@@ -232,52 +213,50 @@ public class CID_FaceInfo extends Struct<CID_FaceInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cid_font_name}. */
+    /** Unsafe version of {@link #cid_font_name() cid_font_name}. */
     public static ByteBuffer ncid_font_name(long struct) { return memByteBufferNT1(memGetAddress(struct + CID_FaceInfo.CID_FONT_NAME)); }
-    /** Unsafe version of {@link #cid_font_nameString}. */
+    /** Unsafe version of {@link #cid_font_nameString() cid_font_nameString}. */
     public static String ncid_font_nameString(long struct) { return memUTF8(memGetAddress(struct + CID_FaceInfo.CID_FONT_NAME)); }
-    /** Unsafe version of {@link #cid_version}. */
+    /** Unsafe version of {@link #cid_version() cid_version}. */
     public static long ncid_version(long struct) { return memGetCLong(struct + CID_FaceInfo.CID_VERSION); }
-    /** Unsafe version of {@link #cid_font_type}. */
+    /** Unsafe version of {@link #cid_font_type() cid_font_type}. */
     public static int ncid_font_type(long struct) { return memGetInt(struct + CID_FaceInfo.CID_FONT_TYPE); }
-    /** Unsafe version of {@link #registry}. */
+    /** Unsafe version of {@link #registry() registry}. */
     public static ByteBuffer nregistry(long struct) { return memByteBufferNT1(memGetAddress(struct + CID_FaceInfo.REGISTRY)); }
-    /** Unsafe version of {@link #registryString}. */
+    /** Unsafe version of {@link #registryString() registryString}. */
     public static String nregistryString(long struct) { return memUTF8(memGetAddress(struct + CID_FaceInfo.REGISTRY)); }
-    /** Unsafe version of {@link #ordering}. */
+    /** Unsafe version of {@link #ordering() ordering}. */
     public static ByteBuffer nordering(long struct) { return memByteBufferNT1(memGetAddress(struct + CID_FaceInfo.ORDERING)); }
-    /** Unsafe version of {@link #orderingString}. */
+    /** Unsafe version of {@link #orderingString() orderingString}. */
     public static String norderingString(long struct) { return memUTF8(memGetAddress(struct + CID_FaceInfo.ORDERING)); }
-    /** Unsafe version of {@link #supplement}. */
+    /** Unsafe version of {@link #supplement() supplement}. */
     public static int nsupplement(long struct) { return memGetInt(struct + CID_FaceInfo.SUPPLEMENT); }
-    /** Unsafe version of {@link #font_info}. */
+    /** Unsafe version of {@link #font_info() font_info}. */
     public static PS_FontInfo nfont_info(long struct) { return PS_FontInfo.create(struct + CID_FaceInfo.FONT_INFO); }
-    /** Unsafe version of {@link #font_bbox}. */
+    /** Unsafe version of {@link #font_bbox() font_bbox}. */
     public static FT_BBox nfont_bbox(long struct) { return FT_BBox.create(struct + CID_FaceInfo.FONT_BBOX); }
-    /** Unsafe version of {@link #uid_base}. */
-    public static long nuid_base(long struct) { return memGetCLong(struct + CID_FaceInfo.UID_BASE); }
-    /** Unsafe version of {@link #num_xuid}. */
+    /** Unsafe version of {@link #uid_base() uid_base}. */
+    public static long nuid_base(long struct) { return memGetCULong(struct + CID_FaceInfo.UID_BASE); }
+    /** Unsafe version of {@link #num_xuid() num_xuid}. */
     public static int nnum_xuid(long struct) { return memGetInt(struct + CID_FaceInfo.NUM_XUID); }
-    /** Unsafe version of {@link #xuid}. */
+    /** Unsafe version of {@link #xuid() xuid}. */
     public static CLongBuffer nxuid(long struct) { return memCLongBuffer(struct + CID_FaceInfo.XUID, 16); }
     /** Unsafe version of {@link #xuid(int) xuid}. */
-    public static long nxuid(long struct, int index) {
-        return memGetCLong(struct + CID_FaceInfo.XUID + check(index, 16) * CLONG_SIZE);
-    }
-    /** Unsafe version of {@link #cidmap_offset}. */
-    public static long ncidmap_offset(long struct) { return memGetCLong(struct + CID_FaceInfo.CIDMAP_OFFSET); }
-    /** Unsafe version of {@link #fd_bytes}. */
+    public static long nxuid(long struct, int index) { return memGetCULong(struct + CID_FaceInfo.XUID + check(index, 16) * CLONG_SIZE); }
+    /** Unsafe version of {@link #cidmap_offset() cidmap_offset}. */
+    public static long ncidmap_offset(long struct) { return memGetCULong(struct + CID_FaceInfo.CIDMAP_OFFSET); }
+    /** Unsafe version of {@link #fd_bytes() fd_bytes}. */
     public static int nfd_bytes(long struct) { return memGetInt(struct + CID_FaceInfo.FD_BYTES); }
-    /** Unsafe version of {@link #gd_bytes}. */
+    /** Unsafe version of {@link #gd_bytes() gd_bytes}. */
     public static int ngd_bytes(long struct) { return memGetInt(struct + CID_FaceInfo.GD_BYTES); }
-    /** Unsafe version of {@link #cid_count}. */
-    public static long ncid_count(long struct) { return memGetCLong(struct + CID_FaceInfo.CID_COUNT); }
-    /** Unsafe version of {@link #num_dicts}. */
+    /** Unsafe version of {@link #cid_count() cid_count}. */
+    public static long ncid_count(long struct) { return memGetCULong(struct + CID_FaceInfo.CID_COUNT); }
+    /** Unsafe version of {@link #num_dicts() num_dicts}. */
     public static int nnum_dicts(long struct) { return memGetInt(struct + CID_FaceInfo.NUM_DICTS); }
-    /** Unsafe version of {@link #font_dicts}. */
+    /** Unsafe version of {@link #font_dicts() font_dicts}. */
     public static CID_FaceDict nfont_dicts(long struct) { return CID_FaceDict.create(memGetAddress(struct + CID_FaceInfo.FONT_DICTS)); }
-    /** Unsafe version of {@link #data_offset}. */
-    public static long ndata_offset(long struct) { return memGetCLong(struct + CID_FaceInfo.DATA_OFFSET); }
+    /** Unsafe version of {@link #data_offset() data_offset}. */
+    public static long ndata_offset(long struct) { return memGetCULong(struct + CID_FaceInfo.DATA_OFFSET); }
 
     // -----------------------------------
 
@@ -323,69 +302,49 @@ public class CID_FaceInfo extends Struct<CID_FaceInfo> {
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code cid_font_name} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer cid_font_name() { return CID_FaceInfo.ncid_font_name(address()); }
+        public @NativeType("FT_String *") ByteBuffer cid_font_name() { return CID_FaceInfo.ncid_font_name(address()); }
         /** @return the null-terminated string pointed to by the {@code cid_font_name} field. */
-        @NativeType("FT_String *")
-        public String cid_font_nameString() { return CID_FaceInfo.ncid_font_nameString(address()); }
+        public @NativeType("FT_String *") String cid_font_nameString() { return CID_FaceInfo.ncid_font_nameString(address()); }
         /** @return the value of the {@code cid_version} field. */
-        @NativeType("FT_Fixed")
-        public long cid_version() { return CID_FaceInfo.ncid_version(address()); }
+        public @NativeType("FT_Fixed") long cid_version() { return CID_FaceInfo.ncid_version(address()); }
         /** @return the value of the {@code cid_font_type} field. */
-        @NativeType("FT_Int")
-        public int cid_font_type() { return CID_FaceInfo.ncid_font_type(address()); }
+        public @NativeType("FT_Int") int cid_font_type() { return CID_FaceInfo.ncid_font_type(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code registry} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer registry() { return CID_FaceInfo.nregistry(address()); }
+        public @NativeType("FT_String *") ByteBuffer registry() { return CID_FaceInfo.nregistry(address()); }
         /** @return the null-terminated string pointed to by the {@code registry} field. */
-        @NativeType("FT_String *")
-        public String registryString() { return CID_FaceInfo.nregistryString(address()); }
+        public @NativeType("FT_String *") String registryString() { return CID_FaceInfo.nregistryString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code ordering} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer ordering() { return CID_FaceInfo.nordering(address()); }
+        public @NativeType("FT_String *") ByteBuffer ordering() { return CID_FaceInfo.nordering(address()); }
         /** @return the null-terminated string pointed to by the {@code ordering} field. */
-        @NativeType("FT_String *")
-        public String orderingString() { return CID_FaceInfo.norderingString(address()); }
+        public @NativeType("FT_String *") String orderingString() { return CID_FaceInfo.norderingString(address()); }
         /** @return the value of the {@code supplement} field. */
-        @NativeType("FT_Int")
-        public int supplement() { return CID_FaceInfo.nsupplement(address()); }
+        public @NativeType("FT_Int") int supplement() { return CID_FaceInfo.nsupplement(address()); }
         /** @return a {@link PS_FontInfo} view of the {@code font_info} field. */
-        @NativeType("PS_FontInfoRec")
-        public PS_FontInfo font_info() { return CID_FaceInfo.nfont_info(address()); }
+        public @NativeType("PS_FontInfoRec") PS_FontInfo font_info() { return CID_FaceInfo.nfont_info(address()); }
         /** @return a {@link FT_BBox} view of the {@code font_bbox} field. */
         public FT_BBox font_bbox() { return CID_FaceInfo.nfont_bbox(address()); }
         /** @return the value of the {@code uid_base} field. */
-        @NativeType("FT_ULong")
-        public long uid_base() { return CID_FaceInfo.nuid_base(address()); }
+        public @NativeType("FT_ULong") long uid_base() { return CID_FaceInfo.nuid_base(address()); }
         /** @return the value of the {@code num_xuid} field. */
-        @NativeType("FT_Int")
-        public int num_xuid() { return CID_FaceInfo.nnum_xuid(address()); }
+        public @NativeType("FT_Int") int num_xuid() { return CID_FaceInfo.nnum_xuid(address()); }
         /** @return a {@link CLongBuffer} view of the {@code xuid} field. */
-        @NativeType("FT_ULong[16]")
-        public CLongBuffer xuid() { return CID_FaceInfo.nxuid(address()); }
+        public @NativeType("FT_ULong[16]") CLongBuffer xuid() { return CID_FaceInfo.nxuid(address()); }
         /** @return the value at the specified index of the {@code xuid} field. */
-        @NativeType("FT_ULong")
-        public long xuid(int index) { return CID_FaceInfo.nxuid(address(), index); }
+        public @NativeType("FT_ULong") long xuid(int index) { return CID_FaceInfo.nxuid(address(), index); }
         /** @return the value of the {@code cidmap_offset} field. */
-        @NativeType("FT_ULong")
-        public long cidmap_offset() { return CID_FaceInfo.ncidmap_offset(address()); }
+        public @NativeType("FT_ULong") long cidmap_offset() { return CID_FaceInfo.ncidmap_offset(address()); }
         /** @return the value of the {@code fd_bytes} field. */
-        @NativeType("FT_UInt")
-        public int fd_bytes() { return CID_FaceInfo.nfd_bytes(address()); }
+        public @NativeType("FT_UInt") int fd_bytes() { return CID_FaceInfo.nfd_bytes(address()); }
         /** @return the value of the {@code gd_bytes} field. */
-        @NativeType("FT_UInt")
-        public int gd_bytes() { return CID_FaceInfo.ngd_bytes(address()); }
+        public @NativeType("FT_UInt") int gd_bytes() { return CID_FaceInfo.ngd_bytes(address()); }
         /** @return the value of the {@code cid_count} field. */
-        @NativeType("FT_ULong")
-        public long cid_count() { return CID_FaceInfo.ncid_count(address()); }
+        public @NativeType("FT_ULong") long cid_count() { return CID_FaceInfo.ncid_count(address()); }
         /** @return the value of the {@code num_dicts} field. */
-        @NativeType("FT_UInt")
-        public int num_dicts() { return CID_FaceInfo.nnum_dicts(address()); }
+        public @NativeType("FT_UInt") int num_dicts() { return CID_FaceInfo.nnum_dicts(address()); }
         /** @return a {@link CID_FaceDict} view of the struct pointed to by the {@code font_dicts} field. */
         public CID_FaceDict font_dicts() { return CID_FaceInfo.nfont_dicts(address()); }
         /** @return the value of the {@code data_offset} field. */
-        @NativeType("FT_ULong")
-        public long data_offset() { return CID_FaceInfo.ndata_offset(address()); }
+        public @NativeType("FT_ULong") long data_offset() { return CID_FaceInfo.ndata_offset(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialContainerLayerVolumeClippingEXT extends Struct<XrSpatialCo
         VOLUMECLIPPING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSpatialContainerLayerVolumeClippingEXT extends Struct<XrSpatialCo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerLayerVolumeClippingEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code volumeClipping} field. */
-    @NativeType("XrSpatialContainerVolumeClippingEXT")
-    public int volumeClipping() { return nvolumeClipping(address()); }
+    public @NativeType("XrSpatialContainerVolumeClippingEXT") int volumeClipping() { return nvolumeClipping(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerLayerVolumeClippingEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpatialContainerLayerVolumeClippingEXT extends Struct<XrSpatialCo
         type(type);
         next(next);
         volumeClipping(volumeClipping);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpatialContainerLayerVolumeClippingEXT extends Struct<XrSpatialCo
 
     /** Returns a new {@code XrSpatialContainerLayerVolumeClippingEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerLayerVolumeClippingEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerLayerVolumeClippingEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSpatialContainerLayerVolumeClippingEXT extends Struct<XrSpatialCo
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerLayerVolumeClippingEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSpatialContainerLayerVolumeClippingEXT extends Struct<XrSpatialCo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerLayerVolumeClippingEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerLayerVolumeClippingEXT.NEXT); }
-    /** Unsafe version of {@link #volumeClipping}. */
+    /** Unsafe version of {@link #volumeClipping() volumeClipping}. */
     public static int nvolumeClipping(long struct) { return memGetInt(struct + XrSpatialContainerLayerVolumeClippingEXT.VOLUMECLIPPING); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSpatialContainerLayerVolumeClippingEXT extends Struct<XrSpatialCo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerLayerVolumeClippingEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerLayerVolumeClippingEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerLayerVolumeClippingEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerLayerVolumeClippingEXT.nnext(address()); }
         /** @return the value of the {@code volumeClipping} field. */
-        @NativeType("XrSpatialContainerVolumeClippingEXT")
-        public int volumeClipping() { return XrSpatialContainerLayerVolumeClippingEXT.nvolumeClipping(address()); }
+        public @NativeType("XrSpatialContainerVolumeClippingEXT") int volumeClipping() { return XrSpatialContainerLayerVolumeClippingEXT.nvolumeClipping(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerLayerVolumeClippingEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerLayerVolumeClippingEXT.ntype(address(), value); return this; }

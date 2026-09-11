@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrGraphicsRequirementsVulkanKHR extends Struct<XrGraphicsRequiremen
         MAXAPIVERSIONSUPPORTED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrGraphicsRequirementsVulkanKHR extends Struct<XrGraphicsRequiremen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGraphicsRequirementsVulkanKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code minApiVersionSupported} field. */
-    @NativeType("XrVersion")
-    public long minApiVersionSupported() { return nminApiVersionSupported(address()); }
+    public @NativeType("XrVersion") long minApiVersionSupported() { return nminApiVersionSupported(address()); }
     /** @return the value of the {@code maxApiVersionSupported} field. */
-    @NativeType("XrVersion")
-    public long maxApiVersionSupported() { return nmaxApiVersionSupported(address()); }
+    public @NativeType("XrVersion") long maxApiVersionSupported() { return nmaxApiVersionSupported(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGraphicsRequirementsVulkanKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrGraphicsRequirementsVulkanKHR extends Struct<XrGraphicsRequiremen
         next(next);
         minApiVersionSupported(minApiVersionSupported);
         maxApiVersionSupported(maxApiVersionSupported);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrGraphicsRequirementsVulkanKHR extends Struct<XrGraphicsRequiremen
 
     /** Returns a new {@code XrGraphicsRequirementsVulkanKHR} instance allocated with {@link BufferUtils}. */
     public static XrGraphicsRequirementsVulkanKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGraphicsRequirementsVulkanKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrGraphicsRequirementsVulkanKHR extends Struct<XrGraphicsRequiremen
      * @param capacity the buffer capacity
      */
     public static XrGraphicsRequirementsVulkanKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrGraphicsRequirementsVulkanKHR extends Struct<XrGraphicsRequiremen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGraphicsRequirementsVulkanKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGraphicsRequirementsVulkanKHR.NEXT); }
-    /** Unsafe version of {@link #minApiVersionSupported}. */
+    /** Unsafe version of {@link #minApiVersionSupported() minApiVersionSupported}. */
     public static long nminApiVersionSupported(long struct) { return memGetLong(struct + XrGraphicsRequirementsVulkanKHR.MINAPIVERSIONSUPPORTED); }
-    /** Unsafe version of {@link #maxApiVersionSupported}. */
+    /** Unsafe version of {@link #maxApiVersionSupported() maxApiVersionSupported}. */
     public static long nmaxApiVersionSupported(long struct) { return memGetLong(struct + XrGraphicsRequirementsVulkanKHR.MAXAPIVERSIONSUPPORTED); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrGraphicsRequirementsVulkanKHR extends Struct<XrGraphicsRequiremen
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGraphicsRequirementsVulkanKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGraphicsRequirementsVulkanKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrGraphicsRequirementsVulkanKHR.nnext(address()); }
+        public @NativeType("void *") long next() { return XrGraphicsRequirementsVulkanKHR.nnext(address()); }
         /** @return the value of the {@code minApiVersionSupported} field. */
-        @NativeType("XrVersion")
-        public long minApiVersionSupported() { return XrGraphicsRequirementsVulkanKHR.nminApiVersionSupported(address()); }
+        public @NativeType("XrVersion") long minApiVersionSupported() { return XrGraphicsRequirementsVulkanKHR.nminApiVersionSupported(address()); }
         /** @return the value of the {@code maxApiVersionSupported} field. */
-        @NativeType("XrVersion")
-        public long maxApiVersionSupported() { return XrGraphicsRequirementsVulkanKHR.nmaxApiVersionSupported(address()); }
+        public @NativeType("XrVersion") long maxApiVersionSupported() { return XrGraphicsRequirementsVulkanKHR.nmaxApiVersionSupported(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGraphicsRequirementsVulkanKHR.Buffer type(@NativeType("XrStructureType") int value) { XrGraphicsRequirementsVulkanKHR.ntype(address(), value); return this; }

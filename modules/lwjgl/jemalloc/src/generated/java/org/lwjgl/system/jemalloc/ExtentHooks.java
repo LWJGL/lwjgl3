@@ -14,20 +14,19 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct extent_hooks_t {
- *     {@link ExtentAllocI extent_alloc_t} alloc;
- *     {@link ExtentDallocI extent_dalloc_t} dalloc;
- *     {@link ExtentDestroyI extent_destroy_t} destroy;
- *     {@link ExtentCommitI extent_commit_t} commit;
- *     {@link ExtentDecommitI extent_decommit_t} decommit;
- *     {@link ExtentPurgeI extent_purge_t} purge_lazy;
- *     {@link ExtentPurgeI extent_purge_t} purge_forced;
- *     {@link ExtentSplitI extent_split_t} split;
- *     {@link ExtentMergeI extent_merge_t} merge;
+ *     {@link ExtentAlloc extent_alloc_t} alloc;
+ *     {@link ExtentDalloc extent_dalloc_t} dalloc;
+ *     {@link ExtentDestroy extent_destroy_t} destroy;
+ *     {@link ExtentCommit extent_commit_t} commit;
+ *     {@link ExtentDecommit extent_decommit_t} decommit;
+ *     {@link ExtentPurge extent_purge_t} purge_lazy;
+ *     {@link ExtentPurge extent_purge_t} purge_forced;
+ *     {@link ExtentSplit extent_split_t} split;
+ *     {@link ExtentMerge extent_merge_t} merge;
  * }</code></pre>
  */
 @NativeType("struct extent_hooks_t")
@@ -52,16 +51,16 @@ public class ExtentHooks extends Struct<ExtentHooks> implements NativeResource {
         MERGE;
 
     static {
-        java.util.Objects.requireNonNull(ExtentAllocI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ExtentDallocI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ExtentDestroyI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ExtentCommitI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ExtentDecommitI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ExtentPurgeI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ExtentSplitI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ExtentMergeI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(ExtentAlloc.$);
+        java.util.Objects.requireNonNull(ExtentDalloc.$);
+        java.util.Objects.requireNonNull(ExtentDestroy.$);
+        java.util.Objects.requireNonNull(ExtentCommit.$);
+        java.util.Objects.requireNonNull(ExtentDecommit.$);
+        java.util.Objects.requireNonNull(ExtentPurge.$);
+        java.util.Objects.requireNonNull(ExtentSplit.$);
+        java.util.Objects.requireNonNull(ExtentMerge.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -103,70 +102,62 @@ public class ExtentHooks extends Struct<ExtentHooks> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ExtentHooks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code alloc} field. */
-    @NativeType("extent_alloc_t")
-    public ExtentAlloc alloc() { return nalloc(address()); }
+    public @NativeType("extent_alloc_t") ExtentAlloc alloc() { return nalloc(address()); }
     /** @return the value of the {@code dalloc} field. */
-    @NativeType("extent_dalloc_t")
-    public @Nullable ExtentDalloc dalloc() { return ndalloc(address()); }
+    public @Nullable @NativeType("extent_dalloc_t") ExtentDalloc dalloc() { return ndalloc(address()); }
     /** @return the value of the {@code destroy} field. */
-    @NativeType("extent_destroy_t")
-    public @Nullable ExtentDestroy destroy() { return ndestroy(address()); }
+    public @Nullable @NativeType("extent_destroy_t") ExtentDestroy destroy() { return ndestroy(address()); }
     /** @return the value of the {@code commit} field. */
-    @NativeType("extent_commit_t")
-    public @Nullable ExtentCommit commit() { return ncommit(address()); }
+    public @Nullable @NativeType("extent_commit_t") ExtentCommit commit() { return ncommit(address()); }
     /** @return the value of the {@code decommit} field. */
-    @NativeType("extent_decommit_t")
-    public @Nullable ExtentDecommit decommit() { return ndecommit(address()); }
+    public @Nullable @NativeType("extent_decommit_t") ExtentDecommit decommit() { return ndecommit(address()); }
     /** @return the value of the {@code purge_lazy} field. */
-    @NativeType("extent_purge_t")
-    public @Nullable ExtentPurge purge_lazy() { return npurge_lazy(address()); }
+    public @Nullable @NativeType("extent_purge_t") ExtentPurge purge_lazy() { return npurge_lazy(address()); }
     /** @return the value of the {@code purge_forced} field. */
-    @NativeType("extent_purge_t")
-    public @Nullable ExtentPurge purge_forced() { return npurge_forced(address()); }
+    public @Nullable @NativeType("extent_purge_t") ExtentPurge purge_forced() { return npurge_forced(address()); }
     /** @return the value of the {@code split} field. */
-    @NativeType("extent_split_t")
-    public @Nullable ExtentSplit split() { return nsplit(address()); }
+    public @Nullable @NativeType("extent_split_t") ExtentSplit split() { return nsplit(address()); }
     /** @return the value of the {@code merge} field. */
-    @NativeType("extent_merge_t")
-    public @Nullable ExtentMerge merge() { return nmerge(address()); }
+    public @Nullable @NativeType("extent_merge_t") ExtentMerge merge() { return nmerge(address()); }
 
     /** Sets the specified value to the {@code alloc} field. */
-    public ExtentHooks alloc(@NativeType("extent_alloc_t") ExtentAllocI value) { nalloc(address(), value); return this; }
+    public ExtentHooks alloc(@NativeType("extent_alloc_t") ExtentAlloc value) { nalloc(address(), value); return this; }
     /** Sets the specified value to the {@code dalloc} field. */
-    public ExtentHooks dalloc(@Nullable @NativeType("extent_dalloc_t") ExtentDallocI value) { ndalloc(address(), value); return this; }
+    public ExtentHooks dalloc(@Nullable @NativeType("extent_dalloc_t") ExtentDalloc value) { ndalloc(address(), value); return this; }
     /** Sets the specified value to the {@code destroy} field. */
-    public ExtentHooks destroy(@Nullable @NativeType("extent_destroy_t") ExtentDestroyI value) { ndestroy(address(), value); return this; }
+    public ExtentHooks destroy(@Nullable @NativeType("extent_destroy_t") ExtentDestroy value) { ndestroy(address(), value); return this; }
     /** Sets the specified value to the {@code commit} field. */
-    public ExtentHooks commit(@Nullable @NativeType("extent_commit_t") ExtentCommitI value) { ncommit(address(), value); return this; }
+    public ExtentHooks commit(@Nullable @NativeType("extent_commit_t") ExtentCommit value) { ncommit(address(), value); return this; }
     /** Sets the specified value to the {@code decommit} field. */
-    public ExtentHooks decommit(@Nullable @NativeType("extent_decommit_t") ExtentDecommitI value) { ndecommit(address(), value); return this; }
+    public ExtentHooks decommit(@Nullable @NativeType("extent_decommit_t") ExtentDecommit value) { ndecommit(address(), value); return this; }
     /** Sets the specified value to the {@code purge_lazy} field. */
-    public ExtentHooks purge_lazy(@Nullable @NativeType("extent_purge_t") ExtentPurgeI value) { npurge_lazy(address(), value); return this; }
+    public ExtentHooks purge_lazy(@Nullable @NativeType("extent_purge_t") ExtentPurge value) { npurge_lazy(address(), value); return this; }
     /** Sets the specified value to the {@code purge_forced} field. */
-    public ExtentHooks purge_forced(@Nullable @NativeType("extent_purge_t") ExtentPurgeI value) { npurge_forced(address(), value); return this; }
+    public ExtentHooks purge_forced(@Nullable @NativeType("extent_purge_t") ExtentPurge value) { npurge_forced(address(), value); return this; }
     /** Sets the specified value to the {@code split} field. */
-    public ExtentHooks split(@Nullable @NativeType("extent_split_t") ExtentSplitI value) { nsplit(address(), value); return this; }
+    public ExtentHooks split(@Nullable @NativeType("extent_split_t") ExtentSplit value) { nsplit(address(), value); return this; }
     /** Sets the specified value to the {@code merge} field. */
-    public ExtentHooks merge(@Nullable @NativeType("extent_merge_t") ExtentMergeI value) { nmerge(address(), value); return this; }
+    public ExtentHooks merge(@Nullable @NativeType("extent_merge_t") ExtentMerge value) { nmerge(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public ExtentHooks set(
-        ExtentAllocI alloc,
-        ExtentDallocI dalloc,
-        ExtentDestroyI destroy,
-        ExtentCommitI commit,
-        ExtentDecommitI decommit,
-        ExtentPurgeI purge_lazy,
-        ExtentPurgeI purge_forced,
-        ExtentSplitI split,
-        ExtentMergeI merge
+        ExtentAlloc alloc,
+        @Nullable ExtentDalloc dalloc,
+        @Nullable ExtentDestroy destroy,
+        @Nullable ExtentCommit commit,
+        @Nullable ExtentDecommit decommit,
+        @Nullable ExtentPurge purge_lazy,
+        @Nullable ExtentPurge purge_forced,
+        @Nullable ExtentSplit split,
+        @Nullable ExtentMerge merge
     ) {
         alloc(alloc);
         dalloc(dalloc);
@@ -177,7 +168,6 @@ public class ExtentHooks extends Struct<ExtentHooks> implements NativeResource {
         purge_forced(purge_forced);
         split(split);
         merge(merge);
-
         return this;
     }
 
@@ -207,7 +197,7 @@ public class ExtentHooks extends Struct<ExtentHooks> implements NativeResource {
 
     /** Returns a new {@code ExtentHooks} instance allocated with {@link BufferUtils}. */
     public static ExtentHooks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ExtentHooks(memAddress(container), container);
     }
 
@@ -241,43 +231,43 @@ public class ExtentHooks extends Struct<ExtentHooks> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #alloc}. */
+    /** Unsafe version of {@link #alloc() alloc}. */
     public static ExtentAlloc nalloc(long struct) { return ExtentAlloc.create(memGetAddress(struct + ExtentHooks.ALLOC)); }
-    /** Unsafe version of {@link #dalloc}. */
+    /** Unsafe version of {@link #dalloc() dalloc}. */
     public static @Nullable ExtentDalloc ndalloc(long struct) { return ExtentDalloc.createSafe(memGetAddress(struct + ExtentHooks.DALLOC)); }
-    /** Unsafe version of {@link #destroy}. */
+    /** Unsafe version of {@link #destroy() destroy}. */
     public static @Nullable ExtentDestroy ndestroy(long struct) { return ExtentDestroy.createSafe(memGetAddress(struct + ExtentHooks.DESTROY)); }
-    /** Unsafe version of {@link #commit}. */
+    /** Unsafe version of {@link #commit() commit}. */
     public static @Nullable ExtentCommit ncommit(long struct) { return ExtentCommit.createSafe(memGetAddress(struct + ExtentHooks.COMMIT)); }
-    /** Unsafe version of {@link #decommit}. */
+    /** Unsafe version of {@link #decommit() decommit}. */
     public static @Nullable ExtentDecommit ndecommit(long struct) { return ExtentDecommit.createSafe(memGetAddress(struct + ExtentHooks.DECOMMIT)); }
-    /** Unsafe version of {@link #purge_lazy}. */
+    /** Unsafe version of {@link #purge_lazy() purge_lazy}. */
     public static @Nullable ExtentPurge npurge_lazy(long struct) { return ExtentPurge.createSafe(memGetAddress(struct + ExtentHooks.PURGE_LAZY)); }
-    /** Unsafe version of {@link #purge_forced}. */
+    /** Unsafe version of {@link #purge_forced() purge_forced}. */
     public static @Nullable ExtentPurge npurge_forced(long struct) { return ExtentPurge.createSafe(memGetAddress(struct + ExtentHooks.PURGE_FORCED)); }
-    /** Unsafe version of {@link #split}. */
+    /** Unsafe version of {@link #split() split}. */
     public static @Nullable ExtentSplit nsplit(long struct) { return ExtentSplit.createSafe(memGetAddress(struct + ExtentHooks.SPLIT)); }
-    /** Unsafe version of {@link #merge}. */
+    /** Unsafe version of {@link #merge() merge}. */
     public static @Nullable ExtentMerge nmerge(long struct) { return ExtentMerge.createSafe(memGetAddress(struct + ExtentHooks.MERGE)); }
 
-    /** Unsafe version of {@link #alloc(ExtentAllocI) alloc}. */
-    public static void nalloc(long struct, ExtentAllocI value) { memPutAddress(struct + ExtentHooks.ALLOC, value.address()); }
-    /** Unsafe version of {@link #dalloc(ExtentDallocI) dalloc}. */
-    public static void ndalloc(long struct, @Nullable ExtentDallocI value) { memPutAddress(struct + ExtentHooks.DALLOC, memAddressSafe(value)); }
-    /** Unsafe version of {@link #destroy(ExtentDestroyI) destroy}. */
-    public static void ndestroy(long struct, @Nullable ExtentDestroyI value) { memPutAddress(struct + ExtentHooks.DESTROY, memAddressSafe(value)); }
-    /** Unsafe version of {@link #commit(ExtentCommitI) commit}. */
-    public static void ncommit(long struct, @Nullable ExtentCommitI value) { memPutAddress(struct + ExtentHooks.COMMIT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #decommit(ExtentDecommitI) decommit}. */
-    public static void ndecommit(long struct, @Nullable ExtentDecommitI value) { memPutAddress(struct + ExtentHooks.DECOMMIT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #purge_lazy(ExtentPurgeI) purge_lazy}. */
-    public static void npurge_lazy(long struct, @Nullable ExtentPurgeI value) { memPutAddress(struct + ExtentHooks.PURGE_LAZY, memAddressSafe(value)); }
-    /** Unsafe version of {@link #purge_forced(ExtentPurgeI) purge_forced}. */
-    public static void npurge_forced(long struct, @Nullable ExtentPurgeI value) { memPutAddress(struct + ExtentHooks.PURGE_FORCED, memAddressSafe(value)); }
-    /** Unsafe version of {@link #split(ExtentSplitI) split}. */
-    public static void nsplit(long struct, @Nullable ExtentSplitI value) { memPutAddress(struct + ExtentHooks.SPLIT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #merge(ExtentMergeI) merge}. */
-    public static void nmerge(long struct, @Nullable ExtentMergeI value) { memPutAddress(struct + ExtentHooks.MERGE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #alloc(ExtentAlloc) alloc}. */
+    public static void nalloc(long struct, ExtentAlloc value) { memPutAddress(struct + ExtentHooks.ALLOC, value.address()); }
+    /** Unsafe version of {@link #dalloc(ExtentDalloc) dalloc}. */
+    public static void ndalloc(long struct, @Nullable ExtentDalloc value) { memPutAddress(struct + ExtentHooks.DALLOC, memAddressSafe(value)); }
+    /** Unsafe version of {@link #destroy(ExtentDestroy) destroy}. */
+    public static void ndestroy(long struct, @Nullable ExtentDestroy value) { memPutAddress(struct + ExtentHooks.DESTROY, memAddressSafe(value)); }
+    /** Unsafe version of {@link #commit(ExtentCommit) commit}. */
+    public static void ncommit(long struct, @Nullable ExtentCommit value) { memPutAddress(struct + ExtentHooks.COMMIT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #decommit(ExtentDecommit) decommit}. */
+    public static void ndecommit(long struct, @Nullable ExtentDecommit value) { memPutAddress(struct + ExtentHooks.DECOMMIT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #purge_lazy(ExtentPurge) purge_lazy}. */
+    public static void npurge_lazy(long struct, @Nullable ExtentPurge value) { memPutAddress(struct + ExtentHooks.PURGE_LAZY, memAddressSafe(value)); }
+    /** Unsafe version of {@link #purge_forced(ExtentPurge) purge_forced}. */
+    public static void npurge_forced(long struct, @Nullable ExtentPurge value) { memPutAddress(struct + ExtentHooks.PURGE_FORCED, memAddressSafe(value)); }
+    /** Unsafe version of {@link #split(ExtentSplit) split}. */
+    public static void nsplit(long struct, @Nullable ExtentSplit value) { memPutAddress(struct + ExtentHooks.SPLIT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #merge(ExtentMerge) merge}. */
+    public static void nmerge(long struct, @Nullable ExtentMerge value) { memPutAddress(struct + ExtentHooks.MERGE, memAddressSafe(value)); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.

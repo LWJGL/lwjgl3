@@ -6,28 +6,28 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glInsertEventMarkerEXTPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glPushGroupMarkerEXTPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glPopGroupMarkerEXTPROC) (void);
+typedef void (*glInsertEventMarkerEXTPROC) (jint, uintptr_t);
+typedef void (*glPushGroupMarkerEXTPROC) (jint, uintptr_t);
+typedef void (*glPopGroupMarkerEXTPROC) (void);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_EXTDebugMarker_nglInsertEventMarkerEXT(JNIEnv *__env, jclass clazz, jint length, jlong markerAddress) {
-    glInsertEventMarkerEXTPROC glInsertEventMarkerEXT = (glInsertEventMarkerEXTPROC)tlsGetFunction(1538);
+    glInsertEventMarkerEXTPROC glInsertEventMarkerEXT = (glInsertEventMarkerEXTPROC)tlsGetFunction(1542);
     uintptr_t marker = (uintptr_t)markerAddress;
     UNUSED_PARAM(clazz)
     glInsertEventMarkerEXT(length, marker);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_EXTDebugMarker_nglPushGroupMarkerEXT(JNIEnv *__env, jclass clazz, jint length, jlong markerAddress) {
-    glPushGroupMarkerEXTPROC glPushGroupMarkerEXT = (glPushGroupMarkerEXTPROC)tlsGetFunction(1539);
+    glPushGroupMarkerEXTPROC glPushGroupMarkerEXT = (glPushGroupMarkerEXTPROC)tlsGetFunction(1543);
     uintptr_t marker = (uintptr_t)markerAddress;
     UNUSED_PARAM(clazz)
     glPushGroupMarkerEXT(length, marker);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_EXTDebugMarker_glPopGroupMarkerEXT(JNIEnv *__env, jclass clazz) {
-    glPopGroupMarkerEXTPROC glPopGroupMarkerEXT = (glPopGroupMarkerEXTPROC)tlsGetFunction(1540);
+    glPopGroupMarkerEXTPROC glPopGroupMarkerEXT = (glPopGroupMarkerEXTPROC)tlsGetFunction(1544);
     UNUSED_PARAM(clazz)
     glPopGroupMarkerEXT();
 }

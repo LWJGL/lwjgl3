@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM extends Str
         COOPERATIVEMATRIXCONVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM extends Str
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code cooperativeMatrixConversion} field. */
-    @NativeType("VkBool32")
-    public boolean cooperativeMatrixConversion() { return ncooperativeMatrixConversion(address()) != 0; }
+    public @NativeType("VkBool32") boolean cooperativeMatrixConversion() { return ncooperativeMatrixConversion(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM extends Str
         sType(sType);
         pNext(pNext);
         cooperativeMatrixConversion(cooperativeMatrixConversion);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM extends Str
 
     /** Returns a new {@code VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM extends Str
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM extends Str
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.PNEXT); }
-    /** Unsafe version of {@link #cooperativeMatrixConversion}. */
+    /** Unsafe version of {@link #cooperativeMatrixConversion() cooperativeMatrixConversion}. */
     public static int ncooperativeMatrixConversion(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.COOPERATIVEMATRIXCONVERSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM extends Str
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.npNext(address()); }
         /** @return the value of the {@code cooperativeMatrixConversion} field. */
-        @NativeType("VkBool32")
-        public boolean cooperativeMatrixConversion() { return VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.ncooperativeMatrixConversion(address()) != 0; }
+        public @NativeType("VkBool32") boolean cooperativeMatrixConversion() { return VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.ncooperativeMatrixConversion(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCooperativeMatrixConversionFeaturesQCOM.nsType(address(), value); return this; }

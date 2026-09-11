@@ -60,7 +60,7 @@ public class NkRowLayout extends Struct<NkRowLayout> {
     static {
         NkRect.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -110,15 +110,15 @@ public class NkRowLayout extends Struct<NkRowLayout> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkRowLayout(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("enum nk_panel_row_layout_type")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum nk_panel_row_layout_type") int type() { return ntype(address()); }
     /** @return the value of the {@code index} field. */
     public int index() { return nindex(address()); }
     /** @return the value of the {@code height} field. */
@@ -128,8 +128,7 @@ public class NkRowLayout extends Struct<NkRowLayout> {
     /** @return the value of the {@code columns} field. */
     public int columns() { return ncolumns(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code ratio} field. */
-    @NativeType("float const *")
-    public FloatBuffer ratio(int capacity) { return nratio(address(), capacity); }
+    public @NativeType("float const *") FloatBuffer ratio(int capacity) { return nratio(address(), capacity); }
     /** @return the value of the {@code item_width} field. */
     public float item_width() { return nitem_width(address()); }
     /** @return the value of the {@code item_height} field. */
@@ -139,13 +138,11 @@ public class NkRowLayout extends Struct<NkRowLayout> {
     /** @return the value of the {@code filled} field. */
     public float filled() { return nfilled(address()); }
     /** @return a {@link NkRect} view of the {@code item} field. */
-    @NativeType("struct nk_rect")
-    public NkRect item() { return nitem(address()); }
+    public @NativeType("struct nk_rect") NkRect item() { return nitem(address()); }
     /** @return the value of the {@code tree_depth} field. */
     public int tree_depth() { return ntree_depth(address()); }
     /** @return a {@link FloatBuffer} view of the {@code templates} field. */
-    @NativeType("float[16]")
-    public FloatBuffer templates() { return ntemplates(address()); }
+    public @NativeType("float[16]") FloatBuffer templates() { return ntemplates(address()); }
     /** @return the value at the specified index of the {@code templates} field. */
     public float templates(int index) { return ntemplates(address(), index); }
 
@@ -178,36 +175,34 @@ public class NkRowLayout extends Struct<NkRowLayout> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkRowLayout.TYPE); }
-    /** Unsafe version of {@link #index}. */
+    /** Unsafe version of {@link #index() index}. */
     public static int nindex(long struct) { return memGetInt(struct + NkRowLayout.INDEX); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + NkRowLayout.HEIGHT); }
-    /** Unsafe version of {@link #min_height}. */
+    /** Unsafe version of {@link #min_height() min_height}. */
     public static float nmin_height(long struct) { return memGetFloat(struct + NkRowLayout.MIN_HEIGHT); }
-    /** Unsafe version of {@link #columns}. */
+    /** Unsafe version of {@link #columns() columns}. */
     public static int ncolumns(long struct) { return memGetInt(struct + NkRowLayout.COLUMNS); }
     /** Unsafe version of {@link #ratio(int) ratio}. */
     public static FloatBuffer nratio(long struct, int capacity) { return memFloatBuffer(memGetAddress(struct + NkRowLayout.RATIO), capacity); }
-    /** Unsafe version of {@link #item_width}. */
+    /** Unsafe version of {@link #item_width() item_width}. */
     public static float nitem_width(long struct) { return memGetFloat(struct + NkRowLayout.ITEM_WIDTH); }
-    /** Unsafe version of {@link #item_height}. */
+    /** Unsafe version of {@link #item_height() item_height}. */
     public static float nitem_height(long struct) { return memGetFloat(struct + NkRowLayout.ITEM_HEIGHT); }
-    /** Unsafe version of {@link #item_offset}. */
+    /** Unsafe version of {@link #item_offset() item_offset}. */
     public static float nitem_offset(long struct) { return memGetFloat(struct + NkRowLayout.ITEM_OFFSET); }
-    /** Unsafe version of {@link #filled}. */
+    /** Unsafe version of {@link #filled() filled}. */
     public static float nfilled(long struct) { return memGetFloat(struct + NkRowLayout.FILLED); }
-    /** Unsafe version of {@link #item}. */
+    /** Unsafe version of {@link #item() item}. */
     public static NkRect nitem(long struct) { return NkRect.create(struct + NkRowLayout.ITEM); }
-    /** Unsafe version of {@link #tree_depth}. */
+    /** Unsafe version of {@link #tree_depth() tree_depth}. */
     public static int ntree_depth(long struct) { return memGetInt(struct + NkRowLayout.TREE_DEPTH); }
-    /** Unsafe version of {@link #templates}. */
+    /** Unsafe version of {@link #templates() templates}. */
     public static FloatBuffer ntemplates(long struct) { return memFloatBuffer(struct + NkRowLayout.TEMPLATES, 16); }
     /** Unsafe version of {@link #templates(int) templates}. */
-    public static float ntemplates(long struct, int index) {
-        return memGetFloat(struct + NkRowLayout.TEMPLATES + check(index, 16) * 4);
-    }
+    public static float ntemplates(long struct, int index) { return memGetFloat(struct + NkRowLayout.TEMPLATES + check(index, 16) * 4); }
 
     // -----------------------------------
 
@@ -253,8 +248,7 @@ public class NkRowLayout extends Struct<NkRowLayout> {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("enum nk_panel_row_layout_type")
-        public int type() { return NkRowLayout.ntype(address()); }
+        public @NativeType("enum nk_panel_row_layout_type") int type() { return NkRowLayout.ntype(address()); }
         /** @return the value of the {@code index} field. */
         public int index() { return NkRowLayout.nindex(address()); }
         /** @return the value of the {@code height} field. */
@@ -264,8 +258,7 @@ public class NkRowLayout extends Struct<NkRowLayout> {
         /** @return the value of the {@code columns} field. */
         public int columns() { return NkRowLayout.ncolumns(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code ratio} field. */
-        @NativeType("float const *")
-        public FloatBuffer ratio(int capacity) { return NkRowLayout.nratio(address(), capacity); }
+        public @NativeType("float const *") FloatBuffer ratio(int capacity) { return NkRowLayout.nratio(address(), capacity); }
         /** @return the value of the {@code item_width} field. */
         public float item_width() { return NkRowLayout.nitem_width(address()); }
         /** @return the value of the {@code item_height} field. */
@@ -275,13 +268,11 @@ public class NkRowLayout extends Struct<NkRowLayout> {
         /** @return the value of the {@code filled} field. */
         public float filled() { return NkRowLayout.nfilled(address()); }
         /** @return a {@link NkRect} view of the {@code item} field. */
-        @NativeType("struct nk_rect")
-        public NkRect item() { return NkRowLayout.nitem(address()); }
+        public @NativeType("struct nk_rect") NkRect item() { return NkRowLayout.nitem(address()); }
         /** @return the value of the {@code tree_depth} field. */
         public int tree_depth() { return NkRowLayout.ntree_depth(address()); }
         /** @return a {@link FloatBuffer} view of the {@code templates} field. */
-        @NativeType("float[16]")
-        public FloatBuffer templates() { return NkRowLayout.ntemplates(address()); }
+        public @NativeType("float[16]") FloatBuffer templates() { return NkRowLayout.ntemplates(address()); }
         /** @return the value at the specified index of the {@code templates} field. */
         public float templates(int index) { return NkRowLayout.ntemplates(address(), index); }
 

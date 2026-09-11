@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDrawIndirectCountIndirectCommandEXT extends Struct<VkDrawIndirect
         COMMANDCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDrawIndirectCountIndirectCommandEXT extends Struct<VkDrawIndirect
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrawIndirectCountIndirectCommandEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bufferAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long bufferAddress() { return nbufferAddress(address()); }
+    public @NativeType("VkDeviceAddress") long bufferAddress() { return nbufferAddress(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint32_t")
-    public int stride() { return nstride(address()); }
+    public @NativeType("uint32_t") int stride() { return nstride(address()); }
     /** @return the value of the {@code commandCount} field. */
-    @NativeType("uint32_t")
-    public int commandCount() { return ncommandCount(address()); }
+    public @NativeType("uint32_t") int commandCount() { return ncommandCount(address()); }
 
     /** Sets the specified value to the {@code bufferAddress} field. */
     public VkDrawIndirectCountIndirectCommandEXT bufferAddress(@NativeType("VkDeviceAddress") long value) { nbufferAddress(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkDrawIndirectCountIndirectCommandEXT extends Struct<VkDrawIndirect
         bufferAddress(bufferAddress);
         stride(stride);
         commandCount(commandCount);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkDrawIndirectCountIndirectCommandEXT extends Struct<VkDrawIndirect
 
     /** Returns a new {@code VkDrawIndirectCountIndirectCommandEXT} instance allocated with {@link BufferUtils}. */
     public static VkDrawIndirectCountIndirectCommandEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDrawIndirectCountIndirectCommandEXT(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkDrawIndirectCountIndirectCommandEXT extends Struct<VkDrawIndirect
      * @param capacity the buffer capacity
      */
     public static VkDrawIndirectCountIndirectCommandEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkDrawIndirectCountIndirectCommandEXT extends Struct<VkDrawIndirect
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bufferAddress}. */
+    /** Unsafe version of {@link #bufferAddress() bufferAddress}. */
     public static long nbufferAddress(long struct) { return memGetLong(struct + VkDrawIndirectCountIndirectCommandEXT.BUFFERADDRESS); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static int nstride(long struct) { return memGetInt(struct + VkDrawIndirectCountIndirectCommandEXT.STRIDE); }
-    /** Unsafe version of {@link #commandCount}. */
+    /** Unsafe version of {@link #commandCount() commandCount}. */
     public static int ncommandCount(long struct) { return memGetInt(struct + VkDrawIndirectCountIndirectCommandEXT.COMMANDCOUNT); }
 
     /** Unsafe version of {@link #bufferAddress(long) bufferAddress}. */
@@ -285,14 +281,11 @@ public class VkDrawIndirectCountIndirectCommandEXT extends Struct<VkDrawIndirect
         }
 
         /** @return the value of the {@code bufferAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long bufferAddress() { return VkDrawIndirectCountIndirectCommandEXT.nbufferAddress(address()); }
+        public @NativeType("VkDeviceAddress") long bufferAddress() { return VkDrawIndirectCountIndirectCommandEXT.nbufferAddress(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint32_t")
-        public int stride() { return VkDrawIndirectCountIndirectCommandEXT.nstride(address()); }
+        public @NativeType("uint32_t") int stride() { return VkDrawIndirectCountIndirectCommandEXT.nstride(address()); }
         /** @return the value of the {@code commandCount} field. */
-        @NativeType("uint32_t")
-        public int commandCount() { return VkDrawIndirectCountIndirectCommandEXT.ncommandCount(address()); }
+        public @NativeType("uint32_t") int commandCount() { return VkDrawIndirectCountIndirectCommandEXT.ncommandCount(address()); }
 
         /** Sets the specified value to the {@code bufferAddress} field. */
         public VkDrawIndirectCountIndirectCommandEXT.Buffer bufferAddress(@NativeType("VkDeviceAddress") long value) { VkDrawIndirectCountIndirectCommandEXT.nbufferAddress(address(), value); return this; }

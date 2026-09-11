@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
         PPUSHCONSTANTRANGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineLayoutCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineLayoutCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineLayoutCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code setLayoutCount} field. */
-    @NativeType("uint32_t")
-    public int setLayoutCount() { return nsetLayoutCount(address()); }
+    public @NativeType("uint32_t") int setLayoutCount() { return nsetLayoutCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSetLayouts} field. */
-    @NativeType("VkDescriptorSetLayout const *")
-    public @Nullable LongBuffer pSetLayouts() { return npSetLayouts(address()); }
+    public @Nullable @NativeType("VkDescriptorSetLayout const *") LongBuffer pSetLayouts() { return npSetLayouts(address()); }
     /** @return the value of the {@code pushConstantRangeCount} field. */
-    @NativeType("uint32_t")
-    public int pushConstantRangeCount() { return npushConstantRangeCount(address()); }
+    public @NativeType("uint32_t") int pushConstantRangeCount() { return npushConstantRangeCount(address()); }
     /** @return a {@link VkPushConstantRange.Buffer} view of the struct array pointed to by the {@code pPushConstantRanges} field. */
-    @NativeType("VkPushConstantRange const *")
-    public VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return npPushConstantRanges(address()); }
+    public @NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return npPushConstantRanges(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineLayoutCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -143,7 +136,6 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
         setLayoutCount(setLayoutCount);
         pSetLayouts(pSetLayouts);
         pPushConstantRanges(pPushConstantRanges);
-
         return this;
     }
 
@@ -173,7 +165,7 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
 
     /** Returns a new {@code VkPipelineLayoutCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineLayoutCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineLayoutCreateInfo(memAddress(container), container);
     }
 
@@ -211,7 +203,7 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
      * @param capacity the buffer capacity
      */
     public static VkPipelineLayoutCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,19 +262,19 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineLayoutCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineLayoutCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineLayoutCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #setLayoutCount}. */
+    /** Unsafe version of {@link #setLayoutCount() setLayoutCount}. */
     public static int nsetLayoutCount(long struct) { return memGetInt(struct + VkPipelineLayoutCreateInfo.SETLAYOUTCOUNT); }
     /** Unsafe version of {@link #pSetLayouts() pSetLayouts}. */
     public static @Nullable LongBuffer npSetLayouts(long struct) { return memLongBufferSafe(memGetAddress(struct + VkPipelineLayoutCreateInfo.PSETLAYOUTS), nsetLayoutCount(struct)); }
-    /** Unsafe version of {@link #pushConstantRangeCount}. */
+    /** Unsafe version of {@link #pushConstantRangeCount() pushConstantRangeCount}. */
     public static int npushConstantRangeCount(long struct) { return memGetInt(struct + VkPipelineLayoutCreateInfo.PUSHCONSTANTRANGECOUNT); }
-    /** Unsafe version of {@link #pPushConstantRanges}. */
+    /** Unsafe version of {@link #pPushConstantRanges() pPushConstantRanges}. */
     public static VkPushConstantRange.@Nullable Buffer npPushConstantRanges(long struct) { return VkPushConstantRange.createSafe(memGetAddress(struct + VkPipelineLayoutCreateInfo.PPUSHCONSTANTRANGES), npushConstantRangeCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -294,11 +286,19 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
     /** Sets the specified value to the {@code setLayoutCount} field of the specified {@code struct}. */
     public static void nsetLayoutCount(long struct, int value) { memPutInt(struct + VkPipelineLayoutCreateInfo.SETLAYOUTCOUNT, value); }
     /** Unsafe version of {@link #pSetLayouts(LongBuffer) pSetLayouts}. */
-    public static void npSetLayouts(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkPipelineLayoutCreateInfo.PSETLAYOUTS, memAddressSafe(value)); if (value != null) { nsetLayoutCount(struct, value.remaining()); } }
+    public static void npSetLayouts(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkPipelineLayoutCreateInfo.PSETLAYOUTS, memAddressSafe(value));
+        if (value != null) {
+            nsetLayoutCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code pushConstantRangeCount} field of the specified {@code struct}. */
     public static void npushConstantRangeCount(long struct, int value) { memPutInt(struct + VkPipelineLayoutCreateInfo.PUSHCONSTANTRANGECOUNT, value); }
     /** Unsafe version of {@link #pPushConstantRanges(VkPushConstantRange.Buffer) pPushConstantRanges}. */
-    public static void npPushConstantRanges(long struct, VkPushConstantRange.@Nullable Buffer value) { memPutAddress(struct + VkPipelineLayoutCreateInfo.PPUSHCONSTANTRANGES, memAddressSafe(value)); npushConstantRangeCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPushConstantRanges(long struct, VkPushConstantRange.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineLayoutCreateInfo.PPUSHCONSTANTRANGES, memAddressSafe(value));
+        npushConstantRangeCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -355,26 +355,19 @@ public class VkPipelineLayoutCreateInfo extends Struct<VkPipelineLayoutCreateInf
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineLayoutCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineLayoutCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineLayoutCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineLayoutCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineLayoutCreateFlags")
-        public int flags() { return VkPipelineLayoutCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineLayoutCreateFlags") int flags() { return VkPipelineLayoutCreateInfo.nflags(address()); }
         /** @return the value of the {@code setLayoutCount} field. */
-        @NativeType("uint32_t")
-        public int setLayoutCount() { return VkPipelineLayoutCreateInfo.nsetLayoutCount(address()); }
+        public @NativeType("uint32_t") int setLayoutCount() { return VkPipelineLayoutCreateInfo.nsetLayoutCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSetLayouts} field. */
-        @NativeType("VkDescriptorSetLayout const *")
-        public @Nullable LongBuffer pSetLayouts() { return VkPipelineLayoutCreateInfo.npSetLayouts(address()); }
+        public @Nullable @NativeType("VkDescriptorSetLayout const *") LongBuffer pSetLayouts() { return VkPipelineLayoutCreateInfo.npSetLayouts(address()); }
         /** @return the value of the {@code pushConstantRangeCount} field. */
-        @NativeType("uint32_t")
-        public int pushConstantRangeCount() { return VkPipelineLayoutCreateInfo.npushConstantRangeCount(address()); }
+        public @NativeType("uint32_t") int pushConstantRangeCount() { return VkPipelineLayoutCreateInfo.npushConstantRangeCount(address()); }
         /** @return a {@link VkPushConstantRange.Buffer} view of the struct array pointed to by the {@code pPushConstantRanges} field. */
-        @NativeType("VkPushConstantRange const *")
-        public VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return VkPipelineLayoutCreateInfo.npPushConstantRanges(address()); }
+        public @NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return VkPipelineLayoutCreateInfo.npPushConstantRanges(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineLayoutCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineLayoutCreateInfo.nsType(address(), value); return this; }

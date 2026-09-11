@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkExternalComputeQueueCreateInfoNV extends Struct<VkExternalCompute
         PREFERREDQUEUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkExternalComputeQueueCreateInfoNV extends Struct<VkExternalCompute
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExternalComputeQueueCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code preferredQueue} field. */
-    @NativeType("VkQueue")
-    public long preferredQueue() { return npreferredQueue(address()); }
+    public @NativeType("VkQueue") long preferredQueue() { return npreferredQueue(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExternalComputeQueueCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkExternalComputeQueueCreateInfoNV extends Struct<VkExternalCompute
         sType(sType);
         pNext(pNext);
         preferredQueue(preferredQueue);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkExternalComputeQueueCreateInfoNV extends Struct<VkExternalCompute
 
     /** Returns a new {@code VkExternalComputeQueueCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkExternalComputeQueueCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalComputeQueueCreateInfoNV(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkExternalComputeQueueCreateInfoNV extends Struct<VkExternalCompute
      * @param capacity the buffer capacity
      */
     public static VkExternalComputeQueueCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class VkExternalComputeQueueCreateInfoNV extends Struct<VkExternalCompute
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExternalComputeQueueCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExternalComputeQueueCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #preferredQueue}. */
+    /** Unsafe version of {@link #preferredQueue() preferredQueue}. */
     public static long npreferredQueue(long struct) { return memGetAddress(struct + VkExternalComputeQueueCreateInfoNV.PREFERREDQUEUE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -297,14 +293,11 @@ public class VkExternalComputeQueueCreateInfoNV extends Struct<VkExternalCompute
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExternalComputeQueueCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExternalComputeQueueCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExternalComputeQueueCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExternalComputeQueueCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code preferredQueue} field. */
-        @NativeType("VkQueue")
-        public long preferredQueue() { return VkExternalComputeQueueCreateInfoNV.npreferredQueue(address()); }
+        public @NativeType("VkQueue") long preferredQueue() { return VkExternalComputeQueueCreateInfoNV.npreferredQueue(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExternalComputeQueueCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkExternalComputeQueueCreateInfoNV.nsType(address(), value); return this; }

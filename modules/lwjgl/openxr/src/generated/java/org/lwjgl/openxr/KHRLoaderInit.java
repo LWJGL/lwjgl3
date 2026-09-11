@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRLoaderInit {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int InitializeLoaderKHR(MemorySegment __functionAddress, @FFMPointer long loaderInitInfo);
+    }
 
     public static final int XR_KHR_loader_init_SPEC_VERSION = 2;
 
@@ -24,16 +34,12 @@ public class KHRLoaderInit {
 
     /** {@code XrResult xrInitializeLoaderKHR(XrLoaderInitInfoBaseHeaderKHR const * loaderInitInfo)} */
     public static int nxrInitializeLoaderKHR(long loaderInitInfo) {
-        long __functionAddress = XR.getGlobalCommands().xrInitializeLoaderKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(loaderInitInfo, __functionAddress);
+        var __functionAddress = XR.getGlobalCommands().xrInitializeLoaderKHR;
+        return $.InitializeLoaderKHR(__functionAddress, loaderInitInfo);
     }
 
     /** {@code XrResult xrInitializeLoaderKHR(XrLoaderInitInfoBaseHeaderKHR const * loaderInitInfo)} */
-    @NativeType("XrResult")
-    public static int xrInitializeLoaderKHR(@NativeType("XrLoaderInitInfoBaseHeaderKHR const *") XrLoaderInitInfoBaseHeaderKHR loaderInitInfo) {
+    public static @NativeType("XrResult") int xrInitializeLoaderKHR(@NativeType("XrLoaderInitInfoBaseHeaderKHR const *") XrLoaderInitInfoBaseHeaderKHR loaderInitInfo) {
         return nxrInitializeLoaderKHR(loaderInitInfo.address());
     }
 

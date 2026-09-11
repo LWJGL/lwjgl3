@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
         DICTID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -52,6 +54,16 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
         NOTIFICATIONLEVEL = layout.offsetof(1);
         DICTID = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("compressionLevel", int32_t)
+        .m("notificationLevel", uint32_t)
+        .m("dictID", uint32_t)
+        .build();
 
     protected ZDICTParams(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,7 +81,8 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZDICTParams(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -78,11 +91,9 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
     /** @return the value of the {@code compressionLevel} field. */
     public int compressionLevel() { return ncompressionLevel(address()); }
     /** @return the value of the {@code notificationLevel} field. */
-    @NativeType("unsigned")
-    public int notificationLevel() { return nnotificationLevel(address()); }
+    public @NativeType("unsigned") int notificationLevel() { return nnotificationLevel(address()); }
     /** @return the value of the {@code dictID} field. */
-    @NativeType("unsigned")
-    public int dictID() { return ndictID(address()); }
+    public @NativeType("unsigned") int dictID() { return ndictID(address()); }
 
     /** Sets the specified value to the {@code compressionLevel} field. */
     public ZDICTParams compressionLevel(int value) { ncompressionLevel(address(), value); return this; }
@@ -100,7 +111,6 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
         compressionLevel(compressionLevel);
         notificationLevel(notificationLevel);
         dictID(dictID);
-
         return this;
     }
 
@@ -130,7 +140,7 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
 
     /** Returns a new {@code ZDICTParams} instance allocated with {@link BufferUtils}. */
     public static ZDICTParams create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZDICTParams(memAddress(container), container);
     }
 
@@ -168,7 +178,7 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static ZDICTParams.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +237,11 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #compressionLevel}. */
+    /** Unsafe version of {@link #compressionLevel() compressionLevel}. */
     public static int ncompressionLevel(long struct) { return memGetInt(struct + ZDICTParams.COMPRESSIONLEVEL); }
-    /** Unsafe version of {@link #notificationLevel}. */
+    /** Unsafe version of {@link #notificationLevel() notificationLevel}. */
     public static int nnotificationLevel(long struct) { return memGetInt(struct + ZDICTParams.NOTIFICATIONLEVEL); }
-    /** Unsafe version of {@link #dictID}. */
+    /** Unsafe version of {@link #dictID() dictID}. */
     public static int ndictID(long struct) { return memGetInt(struct + ZDICTParams.DICTID); }
 
     /** Unsafe version of {@link #compressionLevel(int) compressionLevel}. */
@@ -287,11 +297,9 @@ public class ZDICTParams extends Struct<ZDICTParams> implements NativeResource {
         /** @return the value of the {@code compressionLevel} field. */
         public int compressionLevel() { return ZDICTParams.ncompressionLevel(address()); }
         /** @return the value of the {@code notificationLevel} field. */
-        @NativeType("unsigned")
-        public int notificationLevel() { return ZDICTParams.nnotificationLevel(address()); }
+        public @NativeType("unsigned") int notificationLevel() { return ZDICTParams.nnotificationLevel(address()); }
         /** @return the value of the {@code dictID} field. */
-        @NativeType("unsigned")
-        public int dictID() { return ZDICTParams.ndictID(address()); }
+        public @NativeType("unsigned") int dictID() { return ZDICTParams.ndictID(address()); }
 
         /** Sets the specified value to the {@code compressionLevel} field. */
         public ZDICTParams.Buffer compressionLevel(int value) { ZDICTParams.ncompressionLevel(address(), value); return this; }

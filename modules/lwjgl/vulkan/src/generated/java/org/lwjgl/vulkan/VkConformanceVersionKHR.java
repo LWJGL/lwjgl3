@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -70,7 +69,6 @@ public class VkConformanceVersionKHR extends VkConformanceVersion {
         minor(minor);
         subminor(subminor);
         patch(patch);
-
         return this;
     }
 
@@ -100,7 +98,7 @@ public class VkConformanceVersionKHR extends VkConformanceVersion {
 
     /** Returns a new {@code VkConformanceVersionKHR} instance allocated with {@link BufferUtils}. */
     public static VkConformanceVersionKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkConformanceVersionKHR(memAddress(container), container);
     }
 
@@ -138,7 +136,7 @@ public class VkConformanceVersionKHR extends VkConformanceVersion {
      * @param capacity the buffer capacity
      */
     public static VkConformanceVersionKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkImportMetalTextureInfoEXT extends Struct<VkImportMetalTextureInfo
         MTLTEXTURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkImportMetalTextureInfoEXT extends Struct<VkImportMetalTextureInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImportMetalTextureInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code plane} field. */
-    @NativeType("VkImageAspectFlagBits")
-    public int plane() { return nplane(address()); }
+    public @NativeType("VkImageAspectFlagBits") int plane() { return nplane(address()); }
     /** @return the value of the {@code mtlTexture} field. */
-    @NativeType("MTLTexture_id")
-    public long mtlTexture() { return nmtlTexture(address()); }
+    public @NativeType("MTLTexture_id") long mtlTexture() { return nmtlTexture(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImportMetalTextureInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -114,7 +110,6 @@ public class VkImportMetalTextureInfoEXT extends Struct<VkImportMetalTextureInfo
         pNext(pNext);
         plane(plane);
         mtlTexture(mtlTexture);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class VkImportMetalTextureInfoEXT extends Struct<VkImportMetalTextureInfo
 
     /** Returns a new {@code VkImportMetalTextureInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImportMetalTextureInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImportMetalTextureInfoEXT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class VkImportMetalTextureInfoEXT extends Struct<VkImportMetalTextureInfo
      * @param capacity the buffer capacity
      */
     public static VkImportMetalTextureInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class VkImportMetalTextureInfoEXT extends Struct<VkImportMetalTextureInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImportMetalTextureInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImportMetalTextureInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #plane}. */
+    /** Unsafe version of {@link #plane() plane}. */
     public static int nplane(long struct) { return memGetInt(struct + VkImportMetalTextureInfoEXT.PLANE); }
-    /** Unsafe version of {@link #mtlTexture}. */
+    /** Unsafe version of {@link #mtlTexture() mtlTexture}. */
     public static long nmtlTexture(long struct) { return memGetAddress(struct + VkImportMetalTextureInfoEXT.MTLTEXTURE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -312,17 +307,13 @@ public class VkImportMetalTextureInfoEXT extends Struct<VkImportMetalTextureInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImportMetalTextureInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImportMetalTextureInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImportMetalTextureInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImportMetalTextureInfoEXT.npNext(address()); }
         /** @return the value of the {@code plane} field. */
-        @NativeType("VkImageAspectFlagBits")
-        public int plane() { return VkImportMetalTextureInfoEXT.nplane(address()); }
+        public @NativeType("VkImageAspectFlagBits") int plane() { return VkImportMetalTextureInfoEXT.nplane(address()); }
         /** @return the value of the {@code mtlTexture} field. */
-        @NativeType("MTLTexture_id")
-        public long mtlTexture() { return VkImportMetalTextureInfoEXT.nmtlTexture(address()); }
+        public @NativeType("MTLTexture_id") long mtlTexture() { return VkImportMetalTextureInfoEXT.nmtlTexture(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImportMetalTextureInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImportMetalTextureInfoEXT.nsType(address(), value); return this; }

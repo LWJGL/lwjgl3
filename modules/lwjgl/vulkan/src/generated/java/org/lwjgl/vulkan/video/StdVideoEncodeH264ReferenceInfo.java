@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
     static {
         StdVideoEncodeH264ReferenceInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH264ReferenceInfoFlags.SIZEOF, StdVideoEncodeH264ReferenceInfoFlags.ALIGNOF),
             __member(4),
             __member(4),
@@ -86,7 +85,8 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264ReferenceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -95,23 +95,17 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
     /** @return a {@link StdVideoEncodeH264ReferenceInfoFlags} view of the {@code flags} field. */
     public StdVideoEncodeH264ReferenceInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code primary_pic_type} field. */
-    @NativeType("StdVideoH264PictureType")
-    public int primary_pic_type() { return nprimary_pic_type(address()); }
+    public @NativeType("StdVideoH264PictureType") int primary_pic_type() { return nprimary_pic_type(address()); }
     /** @return the value of the {@code FrameNum} field. */
-    @NativeType("uint32_t")
-    public int FrameNum() { return nFrameNum(address()); }
+    public @NativeType("uint32_t") int FrameNum() { return nFrameNum(address()); }
     /** @return the value of the {@code PicOrderCnt} field. */
-    @NativeType("int32_t")
-    public int PicOrderCnt() { return nPicOrderCnt(address()); }
+    public @NativeType("int32_t") int PicOrderCnt() { return nPicOrderCnt(address()); }
     /** @return the value of the {@code long_term_pic_num} field. */
-    @NativeType("uint16_t")
-    public short long_term_pic_num() { return nlong_term_pic_num(address()); }
+    public @NativeType("uint16_t") short long_term_pic_num() { return nlong_term_pic_num(address()); }
     /** @return the value of the {@code long_term_frame_idx} field. */
-    @NativeType("uint16_t")
-    public short long_term_frame_idx() { return nlong_term_frame_idx(address()); }
+    public @NativeType("uint16_t") short long_term_frame_idx() { return nlong_term_frame_idx(address()); }
     /** @return the value of the {@code temporal_id} field. */
-    @NativeType("uint8_t")
-    public byte temporal_id() { return ntemporal_id(address()); }
+    public @NativeType("uint8_t") byte temporal_id() { return ntemporal_id(address()); }
 
     /** Copies the specified {@link StdVideoEncodeH264ReferenceInfoFlags} to the {@code flags} field. */
     public StdVideoEncodeH264ReferenceInfo flags(StdVideoEncodeH264ReferenceInfoFlags value) { nflags(address(), value); return this; }
@@ -147,7 +141,6 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
         long_term_pic_num(long_term_pic_num);
         long_term_frame_idx(long_term_frame_idx);
         temporal_id(temporal_id);
-
         return this;
     }
 
@@ -177,7 +170,7 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
 
     /** Returns a new {@code StdVideoEncodeH264ReferenceInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264ReferenceInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264ReferenceInfo(memAddress(container), container);
     }
 
@@ -215,7 +208,7 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264ReferenceInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,19 +267,19 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH264ReferenceInfoFlags nflags(long struct) { return StdVideoEncodeH264ReferenceInfoFlags.create(struct + StdVideoEncodeH264ReferenceInfo.FLAGS); }
-    /** Unsafe version of {@link #primary_pic_type}. */
+    /** Unsafe version of {@link #primary_pic_type() primary_pic_type}. */
     public static int nprimary_pic_type(long struct) { return memGetInt(struct + StdVideoEncodeH264ReferenceInfo.PRIMARY_PIC_TYPE); }
-    /** Unsafe version of {@link #FrameNum}. */
+    /** Unsafe version of {@link #FrameNum() FrameNum}. */
     public static int nFrameNum(long struct) { return memGetInt(struct + StdVideoEncodeH264ReferenceInfo.FRAMENUM); }
-    /** Unsafe version of {@link #PicOrderCnt}. */
+    /** Unsafe version of {@link #PicOrderCnt() PicOrderCnt}. */
     public static int nPicOrderCnt(long struct) { return memGetInt(struct + StdVideoEncodeH264ReferenceInfo.PICORDERCNT); }
-    /** Unsafe version of {@link #long_term_pic_num}. */
+    /** Unsafe version of {@link #long_term_pic_num() long_term_pic_num}. */
     public static short nlong_term_pic_num(long struct) { return memGetShort(struct + StdVideoEncodeH264ReferenceInfo.LONG_TERM_PIC_NUM); }
-    /** Unsafe version of {@link #long_term_frame_idx}. */
+    /** Unsafe version of {@link #long_term_frame_idx() long_term_frame_idx}. */
     public static short nlong_term_frame_idx(long struct) { return memGetShort(struct + StdVideoEncodeH264ReferenceInfo.LONG_TERM_FRAME_IDX); }
-    /** Unsafe version of {@link #temporal_id}. */
+    /** Unsafe version of {@link #temporal_id() temporal_id}. */
     public static byte ntemporal_id(long struct) { return memGetByte(struct + StdVideoEncodeH264ReferenceInfo.TEMPORAL_ID); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH264ReferenceInfoFlags) flags}. */
@@ -350,23 +343,17 @@ public class StdVideoEncodeH264ReferenceInfo extends Struct<StdVideoEncodeH264Re
         /** @return a {@link StdVideoEncodeH264ReferenceInfoFlags} view of the {@code flags} field. */
         public StdVideoEncodeH264ReferenceInfoFlags flags() { return StdVideoEncodeH264ReferenceInfo.nflags(address()); }
         /** @return the value of the {@code primary_pic_type} field. */
-        @NativeType("StdVideoH264PictureType")
-        public int primary_pic_type() { return StdVideoEncodeH264ReferenceInfo.nprimary_pic_type(address()); }
+        public @NativeType("StdVideoH264PictureType") int primary_pic_type() { return StdVideoEncodeH264ReferenceInfo.nprimary_pic_type(address()); }
         /** @return the value of the {@code FrameNum} field. */
-        @NativeType("uint32_t")
-        public int FrameNum() { return StdVideoEncodeH264ReferenceInfo.nFrameNum(address()); }
+        public @NativeType("uint32_t") int FrameNum() { return StdVideoEncodeH264ReferenceInfo.nFrameNum(address()); }
         /** @return the value of the {@code PicOrderCnt} field. */
-        @NativeType("int32_t")
-        public int PicOrderCnt() { return StdVideoEncodeH264ReferenceInfo.nPicOrderCnt(address()); }
+        public @NativeType("int32_t") int PicOrderCnt() { return StdVideoEncodeH264ReferenceInfo.nPicOrderCnt(address()); }
         /** @return the value of the {@code long_term_pic_num} field. */
-        @NativeType("uint16_t")
-        public short long_term_pic_num() { return StdVideoEncodeH264ReferenceInfo.nlong_term_pic_num(address()); }
+        public @NativeType("uint16_t") short long_term_pic_num() { return StdVideoEncodeH264ReferenceInfo.nlong_term_pic_num(address()); }
         /** @return the value of the {@code long_term_frame_idx} field. */
-        @NativeType("uint16_t")
-        public short long_term_frame_idx() { return StdVideoEncodeH264ReferenceInfo.nlong_term_frame_idx(address()); }
+        public @NativeType("uint16_t") short long_term_frame_idx() { return StdVideoEncodeH264ReferenceInfo.nlong_term_frame_idx(address()); }
         /** @return the value of the {@code temporal_id} field. */
-        @NativeType("uint8_t")
-        public byte temporal_id() { return StdVideoEncodeH264ReferenceInfo.ntemporal_id(address()); }
+        public @NativeType("uint8_t") byte temporal_id() { return StdVideoEncodeH264ReferenceInfo.ntemporal_id(address()); }
 
         /** Copies the specified {@link StdVideoEncodeH264ReferenceInfoFlags} to the {@code flags} field. */
         public StdVideoEncodeH264ReferenceInfo.Buffer flags(StdVideoEncodeH264ReferenceInfoFlags value) { StdVideoEncodeH264ReferenceInfo.nflags(address(), value); return this; }

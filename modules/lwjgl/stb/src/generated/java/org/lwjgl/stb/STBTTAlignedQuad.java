@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class STBTTAlignedQuad extends Struct<STBTTAlignedQuad> implements Native
         T1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -89,7 +88,8 @@ public class STBTTAlignedQuad extends Struct<STBTTAlignedQuad> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTAlignedQuad(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -126,7 +126,7 @@ public class STBTTAlignedQuad extends Struct<STBTTAlignedQuad> implements Native
 
     /** Returns a new {@code STBTTAlignedQuad} instance allocated with {@link BufferUtils}. */
     public static STBTTAlignedQuad create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTAlignedQuad(memAddress(container), container);
     }
 
@@ -164,7 +164,7 @@ public class STBTTAlignedQuad extends Struct<STBTTAlignedQuad> implements Native
      * @param capacity the buffer capacity
      */
     public static STBTTAlignedQuad.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,21 +223,21 @@ public class STBTTAlignedQuad extends Struct<STBTTAlignedQuad> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x0}. */
+    /** Unsafe version of {@link #x0() x0}. */
     public static float nx0(long struct) { return memGetFloat(struct + STBTTAlignedQuad.X0); }
-    /** Unsafe version of {@link #y0}. */
+    /** Unsafe version of {@link #y0() y0}. */
     public static float ny0(long struct) { return memGetFloat(struct + STBTTAlignedQuad.Y0); }
-    /** Unsafe version of {@link #s0}. */
+    /** Unsafe version of {@link #s0() s0}. */
     public static float ns0(long struct) { return memGetFloat(struct + STBTTAlignedQuad.S0); }
-    /** Unsafe version of {@link #t0}. */
+    /** Unsafe version of {@link #t0() t0}. */
     public static float nt0(long struct) { return memGetFloat(struct + STBTTAlignedQuad.T0); }
-    /** Unsafe version of {@link #x1}. */
+    /** Unsafe version of {@link #x1() x1}. */
     public static float nx1(long struct) { return memGetFloat(struct + STBTTAlignedQuad.X1); }
-    /** Unsafe version of {@link #y1}. */
+    /** Unsafe version of {@link #y1() y1}. */
     public static float ny1(long struct) { return memGetFloat(struct + STBTTAlignedQuad.Y1); }
-    /** Unsafe version of {@link #s1}. */
+    /** Unsafe version of {@link #s1() s1}. */
     public static float ns1(long struct) { return memGetFloat(struct + STBTTAlignedQuad.S1); }
-    /** Unsafe version of {@link #t1}. */
+    /** Unsafe version of {@link #t1() t1}. */
     public static float nt1(long struct) { return memGetFloat(struct + STBTTAlignedQuad.T1); }
 
     // -----------------------------------

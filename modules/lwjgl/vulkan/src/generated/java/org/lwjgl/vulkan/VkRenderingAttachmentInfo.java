@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class VkRenderingAttachmentInfo extends Struct<VkRenderingAttachmentInfo>
     static {
         VkClearValue.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -98,39 +97,31 @@ public class VkRenderingAttachmentInfo extends Struct<VkRenderingAttachmentInfo>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderingAttachmentInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageView} field. */
-    @NativeType("VkImageView")
-    public long imageView() { return nimageView(address()); }
+    public @NativeType("VkImageView") long imageView() { return nimageView(address()); }
     /** @return the value of the {@code imageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int imageLayout() { return nimageLayout(address()); }
+    public @NativeType("VkImageLayout") int imageLayout() { return nimageLayout(address()); }
     /** @return the value of the {@code resolveMode} field. */
-    @NativeType("VkResolveModeFlagBits")
-    public int resolveMode() { return nresolveMode(address()); }
+    public @NativeType("VkResolveModeFlagBits") int resolveMode() { return nresolveMode(address()); }
     /** @return the value of the {@code resolveImageView} field. */
-    @NativeType("VkImageView")
-    public long resolveImageView() { return nresolveImageView(address()); }
+    public @NativeType("VkImageView") long resolveImageView() { return nresolveImageView(address()); }
     /** @return the value of the {@code resolveImageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int resolveImageLayout() { return nresolveImageLayout(address()); }
+    public @NativeType("VkImageLayout") int resolveImageLayout() { return nresolveImageLayout(address()); }
     /** @return the value of the {@code loadOp} field. */
-    @NativeType("VkAttachmentLoadOp")
-    public int loadOp() { return nloadOp(address()); }
+    public @NativeType("VkAttachmentLoadOp") int loadOp() { return nloadOp(address()); }
     /** @return the value of the {@code storeOp} field. */
-    @NativeType("VkAttachmentStoreOp")
-    public int storeOp() { return nstoreOp(address()); }
+    public @NativeType("VkAttachmentStoreOp") int storeOp() { return nstoreOp(address()); }
     /** @return a {@link VkClearValue} view of the {@code clearValue} field. */
     public VkClearValue clearValue() { return nclearValue(address()); }
 
@@ -186,7 +177,6 @@ public class VkRenderingAttachmentInfo extends Struct<VkRenderingAttachmentInfo>
         loadOp(loadOp);
         storeOp(storeOp);
         clearValue(clearValue);
-
         return this;
     }
 
@@ -216,7 +206,7 @@ public class VkRenderingAttachmentInfo extends Struct<VkRenderingAttachmentInfo>
 
     /** Returns a new {@code VkRenderingAttachmentInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderingAttachmentInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderingAttachmentInfo(memAddress(container), container);
     }
 
@@ -254,7 +244,7 @@ public class VkRenderingAttachmentInfo extends Struct<VkRenderingAttachmentInfo>
      * @param capacity the buffer capacity
      */
     public static VkRenderingAttachmentInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -313,25 +303,25 @@ public class VkRenderingAttachmentInfo extends Struct<VkRenderingAttachmentInfo>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderingAttachmentInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderingAttachmentInfo.PNEXT); }
-    /** Unsafe version of {@link #imageView}. */
+    /** Unsafe version of {@link #imageView() imageView}. */
     public static long nimageView(long struct) { return memGetLong(struct + VkRenderingAttachmentInfo.IMAGEVIEW); }
-    /** Unsafe version of {@link #imageLayout}. */
+    /** Unsafe version of {@link #imageLayout() imageLayout}. */
     public static int nimageLayout(long struct) { return memGetInt(struct + VkRenderingAttachmentInfo.IMAGELAYOUT); }
-    /** Unsafe version of {@link #resolveMode}. */
+    /** Unsafe version of {@link #resolveMode() resolveMode}. */
     public static int nresolveMode(long struct) { return memGetInt(struct + VkRenderingAttachmentInfo.RESOLVEMODE); }
-    /** Unsafe version of {@link #resolveImageView}. */
+    /** Unsafe version of {@link #resolveImageView() resolveImageView}. */
     public static long nresolveImageView(long struct) { return memGetLong(struct + VkRenderingAttachmentInfo.RESOLVEIMAGEVIEW); }
-    /** Unsafe version of {@link #resolveImageLayout}. */
+    /** Unsafe version of {@link #resolveImageLayout() resolveImageLayout}. */
     public static int nresolveImageLayout(long struct) { return memGetInt(struct + VkRenderingAttachmentInfo.RESOLVEIMAGELAYOUT); }
-    /** Unsafe version of {@link #loadOp}. */
+    /** Unsafe version of {@link #loadOp() loadOp}. */
     public static int nloadOp(long struct) { return memGetInt(struct + VkRenderingAttachmentInfo.LOADOP); }
-    /** Unsafe version of {@link #storeOp}. */
+    /** Unsafe version of {@link #storeOp() storeOp}. */
     public static int nstoreOp(long struct) { return memGetInt(struct + VkRenderingAttachmentInfo.STOREOP); }
-    /** Unsafe version of {@link #clearValue}. */
+    /** Unsafe version of {@link #clearValue() clearValue}. */
     public static VkClearValue nclearValue(long struct) { return VkClearValue.create(struct + VkRenderingAttachmentInfo.CLEARVALUE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -399,32 +389,23 @@ public class VkRenderingAttachmentInfo extends Struct<VkRenderingAttachmentInfo>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderingAttachmentInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderingAttachmentInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderingAttachmentInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderingAttachmentInfo.npNext(address()); }
         /** @return the value of the {@code imageView} field. */
-        @NativeType("VkImageView")
-        public long imageView() { return VkRenderingAttachmentInfo.nimageView(address()); }
+        public @NativeType("VkImageView") long imageView() { return VkRenderingAttachmentInfo.nimageView(address()); }
         /** @return the value of the {@code imageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int imageLayout() { return VkRenderingAttachmentInfo.nimageLayout(address()); }
+        public @NativeType("VkImageLayout") int imageLayout() { return VkRenderingAttachmentInfo.nimageLayout(address()); }
         /** @return the value of the {@code resolveMode} field. */
-        @NativeType("VkResolveModeFlagBits")
-        public int resolveMode() { return VkRenderingAttachmentInfo.nresolveMode(address()); }
+        public @NativeType("VkResolveModeFlagBits") int resolveMode() { return VkRenderingAttachmentInfo.nresolveMode(address()); }
         /** @return the value of the {@code resolveImageView} field. */
-        @NativeType("VkImageView")
-        public long resolveImageView() { return VkRenderingAttachmentInfo.nresolveImageView(address()); }
+        public @NativeType("VkImageView") long resolveImageView() { return VkRenderingAttachmentInfo.nresolveImageView(address()); }
         /** @return the value of the {@code resolveImageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int resolveImageLayout() { return VkRenderingAttachmentInfo.nresolveImageLayout(address()); }
+        public @NativeType("VkImageLayout") int resolveImageLayout() { return VkRenderingAttachmentInfo.nresolveImageLayout(address()); }
         /** @return the value of the {@code loadOp} field. */
-        @NativeType("VkAttachmentLoadOp")
-        public int loadOp() { return VkRenderingAttachmentInfo.nloadOp(address()); }
+        public @NativeType("VkAttachmentLoadOp") int loadOp() { return VkRenderingAttachmentInfo.nloadOp(address()); }
         /** @return the value of the {@code storeOp} field. */
-        @NativeType("VkAttachmentStoreOp")
-        public int storeOp() { return VkRenderingAttachmentInfo.nstoreOp(address()); }
+        public @NativeType("VkAttachmentStoreOp") int storeOp() { return VkRenderingAttachmentInfo.nstoreOp(address()); }
         /** @return a {@link VkClearValue} view of the {@code clearValue} field. */
         public VkClearValue clearValue() { return VkRenderingAttachmentInfo.nclearValue(address()); }
 

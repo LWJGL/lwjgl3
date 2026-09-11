@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVClipSpaceWScaling {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetViewportWScalingNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstViewport, @FFMUnsigned int viewportCount, @FFMPointer long pViewportWScalings);
+    }
 
     public static final int VK_NV_CLIP_SPACE_W_SCALING_SPEC_VERSION = 1;
 
@@ -28,11 +38,8 @@ public class NVClipSpaceWScaling {
 
     /** {@code void vkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount, VkViewportWScalingNV const * pViewportWScalings)} */
     public static void nvkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, int firstViewport, int viewportCount, long pViewportWScalings) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetViewportWScalingNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstViewport, viewportCount, pViewportWScalings, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetViewportWScalingNV;
+        $.CmdSetViewportWScalingNV(__functionAddress, commandBuffer.address(), firstViewport, viewportCount, pViewportWScalings);
     }
 
     /** {@code void vkCmdSetViewportWScalingNV(VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount, VkViewportWScalingNV const * pViewportWScalings)} */

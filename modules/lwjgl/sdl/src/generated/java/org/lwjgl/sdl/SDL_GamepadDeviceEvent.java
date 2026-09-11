@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_GamepadDeviceEvent extends Struct<SDL_GamepadDeviceEvent> imple
         WHICH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -72,21 +71,19 @@ public class SDL_GamepadDeviceEvent extends Struct<SDL_GamepadDeviceEvent> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GamepadDeviceEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_JoystickID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_JoystickID") int which() { return nwhich(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_GamepadDeviceEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -104,7 +101,6 @@ public class SDL_GamepadDeviceEvent extends Struct<SDL_GamepadDeviceEvent> imple
         type(type);
         timestamp(timestamp);
         which(which);
-
         return this;
     }
 
@@ -134,7 +130,7 @@ public class SDL_GamepadDeviceEvent extends Struct<SDL_GamepadDeviceEvent> imple
 
     /** Returns a new {@code SDL_GamepadDeviceEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_GamepadDeviceEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GamepadDeviceEvent(memAddress(container), container);
     }
 
@@ -172,7 +168,7 @@ public class SDL_GamepadDeviceEvent extends Struct<SDL_GamepadDeviceEvent> imple
      * @param capacity the buffer capacity
      */
     public static SDL_GamepadDeviceEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,12 +227,12 @@ public class SDL_GamepadDeviceEvent extends Struct<SDL_GamepadDeviceEvent> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_GamepadDeviceEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_GamepadDeviceEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_GamepadDeviceEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_GamepadDeviceEvent.WHICH); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class SDL_GamepadDeviceEvent extends Struct<SDL_GamepadDeviceEvent> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_GamepadDeviceEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_GamepadDeviceEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_GamepadDeviceEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_GamepadDeviceEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_JoystickID")
-        public int which() { return SDL_GamepadDeviceEvent.nwhich(address()); }
+        public @NativeType("SDL_JoystickID") int which() { return SDL_GamepadDeviceEvent.nwhich(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_GamepadDeviceEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_GamepadDeviceEvent.ntype(address(), value); return this; }

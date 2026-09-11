@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
         GLTFEXTENSIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code renderModelId} field. */
-    @NativeType("XrRenderModelIdEXT")
-    public long renderModelId() { return nrenderModelId(address()); }
+    public @NativeType("XrRenderModelIdEXT") long renderModelId() { return nrenderModelId(address()); }
     /** @return the value of the {@code gltfExtensionCount} field. */
-    @NativeType("uint32_t")
-    public int gltfExtensionCount() { return ngltfExtensionCount(address()); }
+    public @NativeType("uint32_t") int gltfExtensionCount() { return ngltfExtensionCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code gltfExtensions} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer gltfExtensions() { return ngltfExtensions(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer gltfExtensions() { return ngltfExtensions(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
         renderModelId(renderModelId);
         gltfExtensionCount(gltfExtensionCount);
         gltfExtensions(gltfExtensions);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
 
     /** Returns a new {@code XrRenderModelCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelCreateInfoEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
      * @param capacity the buffer capacity
      */
     public static XrRenderModelCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #renderModelId}. */
+    /** Unsafe version of {@link #renderModelId() renderModelId}. */
     public static long nrenderModelId(long struct) { return memGetLong(struct + XrRenderModelCreateInfoEXT.RENDERMODELID); }
-    /** Unsafe version of {@link #gltfExtensionCount}. */
+    /** Unsafe version of {@link #gltfExtensionCount() gltfExtensionCount}. */
     public static int ngltfExtensionCount(long struct) { return memGetInt(struct + XrRenderModelCreateInfoEXT.GLTFEXTENSIONCOUNT); }
     /** Unsafe version of {@link #gltfExtensions() gltfExtensions}. */
     public static @Nullable PointerBuffer ngltfExtensions(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrRenderModelCreateInfoEXT.GLTFEXTENSIONS), ngltfExtensionCount(struct)); }
@@ -271,7 +265,12 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
     /** Sets the specified value to the {@code gltfExtensionCount} field of the specified {@code struct}. */
     public static void ngltfExtensionCount(long struct, int value) { memPutInt(struct + XrRenderModelCreateInfoEXT.GLTFEXTENSIONCOUNT, value); }
     /** Unsafe version of {@link #gltfExtensions(PointerBuffer) gltfExtensions}. */
-    public static void ngltfExtensions(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrRenderModelCreateInfoEXT.GLTFEXTENSIONS, memAddressSafe(value)); if (value != null) { ngltfExtensionCount(struct, value.remaining()); } }
+    public static void ngltfExtensions(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrRenderModelCreateInfoEXT.GLTFEXTENSIONS, memAddressSafe(value));
+        if (value != null) {
+            ngltfExtensionCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrRenderModelCreateInfoEXT extends Struct<XrRenderModelCreateInfoEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrRenderModelCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrRenderModelCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code renderModelId} field. */
-        @NativeType("XrRenderModelIdEXT")
-        public long renderModelId() { return XrRenderModelCreateInfoEXT.nrenderModelId(address()); }
+        public @NativeType("XrRenderModelIdEXT") long renderModelId() { return XrRenderModelCreateInfoEXT.nrenderModelId(address()); }
         /** @return the value of the {@code gltfExtensionCount} field. */
-        @NativeType("uint32_t")
-        public int gltfExtensionCount() { return XrRenderModelCreateInfoEXT.ngltfExtensionCount(address()); }
+        public @NativeType("uint32_t") int gltfExtensionCount() { return XrRenderModelCreateInfoEXT.ngltfExtensionCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code gltfExtensions} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer gltfExtensions() { return XrRenderModelCreateInfoEXT.ngltfExtensions(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer gltfExtensions() { return XrRenderModelCreateInfoEXT.ngltfExtensions(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelCreateInfoEXT.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemSpacePersistencePropertiesMETA extends Struct<XrSystemSpace
         SUPPORTSSPACEPERSISTENCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemSpacePersistencePropertiesMETA extends Struct<XrSystemSpace
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemSpacePersistencePropertiesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsSpacePersistence} field. */
-    @NativeType("XrBool32")
-    public boolean supportsSpacePersistence() { return nsupportsSpacePersistence(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsSpacePersistence() { return nsupportsSpacePersistence(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemSpacePersistencePropertiesMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemSpacePersistencePropertiesMETA extends Struct<XrSystemSpace
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemSpacePersistencePropertiesMETA extends Struct<XrSystemSpace
 
     /** Returns a new {@code XrSystemSpacePersistencePropertiesMETA} instance allocated with {@link BufferUtils}. */
     public static XrSystemSpacePersistencePropertiesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemSpacePersistencePropertiesMETA(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemSpacePersistencePropertiesMETA extends Struct<XrSystemSpace
      * @param capacity the buffer capacity
      */
     public static XrSystemSpacePersistencePropertiesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemSpacePersistencePropertiesMETA extends Struct<XrSystemSpace
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemSpacePersistencePropertiesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemSpacePersistencePropertiesMETA.NEXT); }
-    /** Unsafe version of {@link #supportsSpacePersistence}. */
+    /** Unsafe version of {@link #supportsSpacePersistence() supportsSpacePersistence}. */
     public static int nsupportsSpacePersistence(long struct) { return memGetInt(struct + XrSystemSpacePersistencePropertiesMETA.SUPPORTSSPACEPERSISTENCE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemSpacePersistencePropertiesMETA extends Struct<XrSystemSpace
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemSpacePersistencePropertiesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemSpacePersistencePropertiesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSystemSpacePersistencePropertiesMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSystemSpacePersistencePropertiesMETA.nnext(address()); }
         /** @return the value of the {@code supportsSpacePersistence} field. */
-        @NativeType("XrBool32")
-        public boolean supportsSpacePersistence() { return XrSystemSpacePersistencePropertiesMETA.nsupportsSpacePersistence(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsSpacePersistence() { return XrSystemSpacePersistencePropertiesMETA.nsupportsSpacePersistence(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemSpacePersistencePropertiesMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSystemSpacePersistencePropertiesMETA.ntype(address(), value); return this; }

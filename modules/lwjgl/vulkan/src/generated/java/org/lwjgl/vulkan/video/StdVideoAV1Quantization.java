@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
     static {
         StdVideoAV1QuantizationFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoAV1QuantizationFlags.SIZEOF, StdVideoAV1QuantizationFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -98,7 +97,8 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1Quantization(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,32 +107,23 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
     /** @return a {@link StdVideoAV1QuantizationFlags} view of the {@code flags} field. */
     public StdVideoAV1QuantizationFlags flags() { return nflags(address()); }
     /** @return the value of the {@code base_q_idx} field. */
-    @NativeType("uint8_t")
-    public byte base_q_idx() { return nbase_q_idx(address()); }
+    public @NativeType("uint8_t") byte base_q_idx() { return nbase_q_idx(address()); }
     /** @return the value of the {@code DeltaQYDc} field. */
-    @NativeType("int8_t")
-    public byte DeltaQYDc() { return nDeltaQYDc(address()); }
+    public @NativeType("int8_t") byte DeltaQYDc() { return nDeltaQYDc(address()); }
     /** @return the value of the {@code DeltaQUDc} field. */
-    @NativeType("int8_t")
-    public byte DeltaQUDc() { return nDeltaQUDc(address()); }
+    public @NativeType("int8_t") byte DeltaQUDc() { return nDeltaQUDc(address()); }
     /** @return the value of the {@code DeltaQUAc} field. */
-    @NativeType("int8_t")
-    public byte DeltaQUAc() { return nDeltaQUAc(address()); }
+    public @NativeType("int8_t") byte DeltaQUAc() { return nDeltaQUAc(address()); }
     /** @return the value of the {@code DeltaQVDc} field. */
-    @NativeType("int8_t")
-    public byte DeltaQVDc() { return nDeltaQVDc(address()); }
+    public @NativeType("int8_t") byte DeltaQVDc() { return nDeltaQVDc(address()); }
     /** @return the value of the {@code DeltaQVAc} field. */
-    @NativeType("int8_t")
-    public byte DeltaQVAc() { return nDeltaQVAc(address()); }
+    public @NativeType("int8_t") byte DeltaQVAc() { return nDeltaQVAc(address()); }
     /** @return the value of the {@code qm_y} field. */
-    @NativeType("uint8_t")
-    public byte qm_y() { return nqm_y(address()); }
+    public @NativeType("uint8_t") byte qm_y() { return nqm_y(address()); }
     /** @return the value of the {@code qm_u} field. */
-    @NativeType("uint8_t")
-    public byte qm_u() { return nqm_u(address()); }
+    public @NativeType("uint8_t") byte qm_u() { return nqm_u(address()); }
     /** @return the value of the {@code qm_v} field. */
-    @NativeType("uint8_t")
-    public byte qm_v() { return nqm_v(address()); }
+    public @NativeType("uint8_t") byte qm_v() { return nqm_v(address()); }
 
     /** Copies the specified {@link StdVideoAV1QuantizationFlags} to the {@code flags} field. */
     public StdVideoAV1Quantization flags(StdVideoAV1QuantizationFlags value) { nflags(address(), value); return this; }
@@ -180,7 +171,6 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
         qm_y(qm_y);
         qm_u(qm_u);
         qm_v(qm_v);
-
         return this;
     }
 
@@ -210,7 +200,7 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
 
     /** Returns a new {@code StdVideoAV1Quantization} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1Quantization create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1Quantization(memAddress(container), container);
     }
 
@@ -248,7 +238,7 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1Quantization.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -307,25 +297,25 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoAV1QuantizationFlags nflags(long struct) { return StdVideoAV1QuantizationFlags.create(struct + StdVideoAV1Quantization.FLAGS); }
-    /** Unsafe version of {@link #base_q_idx}. */
+    /** Unsafe version of {@link #base_q_idx() base_q_idx}. */
     public static byte nbase_q_idx(long struct) { return memGetByte(struct + StdVideoAV1Quantization.BASE_Q_IDX); }
-    /** Unsafe version of {@link #DeltaQYDc}. */
+    /** Unsafe version of {@link #DeltaQYDc() DeltaQYDc}. */
     public static byte nDeltaQYDc(long struct) { return memGetByte(struct + StdVideoAV1Quantization.DELTAQYDC); }
-    /** Unsafe version of {@link #DeltaQUDc}. */
+    /** Unsafe version of {@link #DeltaQUDc() DeltaQUDc}. */
     public static byte nDeltaQUDc(long struct) { return memGetByte(struct + StdVideoAV1Quantization.DELTAQUDC); }
-    /** Unsafe version of {@link #DeltaQUAc}. */
+    /** Unsafe version of {@link #DeltaQUAc() DeltaQUAc}. */
     public static byte nDeltaQUAc(long struct) { return memGetByte(struct + StdVideoAV1Quantization.DELTAQUAC); }
-    /** Unsafe version of {@link #DeltaQVDc}. */
+    /** Unsafe version of {@link #DeltaQVDc() DeltaQVDc}. */
     public static byte nDeltaQVDc(long struct) { return memGetByte(struct + StdVideoAV1Quantization.DELTAQVDC); }
-    /** Unsafe version of {@link #DeltaQVAc}. */
+    /** Unsafe version of {@link #DeltaQVAc() DeltaQVAc}. */
     public static byte nDeltaQVAc(long struct) { return memGetByte(struct + StdVideoAV1Quantization.DELTAQVAC); }
-    /** Unsafe version of {@link #qm_y}. */
+    /** Unsafe version of {@link #qm_y() qm_y}. */
     public static byte nqm_y(long struct) { return memGetByte(struct + StdVideoAV1Quantization.QM_Y); }
-    /** Unsafe version of {@link #qm_u}. */
+    /** Unsafe version of {@link #qm_u() qm_u}. */
     public static byte nqm_u(long struct) { return memGetByte(struct + StdVideoAV1Quantization.QM_U); }
-    /** Unsafe version of {@link #qm_v}. */
+    /** Unsafe version of {@link #qm_v() qm_v}. */
     public static byte nqm_v(long struct) { return memGetByte(struct + StdVideoAV1Quantization.QM_V); }
 
     /** Unsafe version of {@link #flags(StdVideoAV1QuantizationFlags) flags}. */
@@ -395,32 +385,23 @@ public class StdVideoAV1Quantization extends Struct<StdVideoAV1Quantization> imp
         /** @return a {@link StdVideoAV1QuantizationFlags} view of the {@code flags} field. */
         public StdVideoAV1QuantizationFlags flags() { return StdVideoAV1Quantization.nflags(address()); }
         /** @return the value of the {@code base_q_idx} field. */
-        @NativeType("uint8_t")
-        public byte base_q_idx() { return StdVideoAV1Quantization.nbase_q_idx(address()); }
+        public @NativeType("uint8_t") byte base_q_idx() { return StdVideoAV1Quantization.nbase_q_idx(address()); }
         /** @return the value of the {@code DeltaQYDc} field. */
-        @NativeType("int8_t")
-        public byte DeltaQYDc() { return StdVideoAV1Quantization.nDeltaQYDc(address()); }
+        public @NativeType("int8_t") byte DeltaQYDc() { return StdVideoAV1Quantization.nDeltaQYDc(address()); }
         /** @return the value of the {@code DeltaQUDc} field. */
-        @NativeType("int8_t")
-        public byte DeltaQUDc() { return StdVideoAV1Quantization.nDeltaQUDc(address()); }
+        public @NativeType("int8_t") byte DeltaQUDc() { return StdVideoAV1Quantization.nDeltaQUDc(address()); }
         /** @return the value of the {@code DeltaQUAc} field. */
-        @NativeType("int8_t")
-        public byte DeltaQUAc() { return StdVideoAV1Quantization.nDeltaQUAc(address()); }
+        public @NativeType("int8_t") byte DeltaQUAc() { return StdVideoAV1Quantization.nDeltaQUAc(address()); }
         /** @return the value of the {@code DeltaQVDc} field. */
-        @NativeType("int8_t")
-        public byte DeltaQVDc() { return StdVideoAV1Quantization.nDeltaQVDc(address()); }
+        public @NativeType("int8_t") byte DeltaQVDc() { return StdVideoAV1Quantization.nDeltaQVDc(address()); }
         /** @return the value of the {@code DeltaQVAc} field. */
-        @NativeType("int8_t")
-        public byte DeltaQVAc() { return StdVideoAV1Quantization.nDeltaQVAc(address()); }
+        public @NativeType("int8_t") byte DeltaQVAc() { return StdVideoAV1Quantization.nDeltaQVAc(address()); }
         /** @return the value of the {@code qm_y} field. */
-        @NativeType("uint8_t")
-        public byte qm_y() { return StdVideoAV1Quantization.nqm_y(address()); }
+        public @NativeType("uint8_t") byte qm_y() { return StdVideoAV1Quantization.nqm_y(address()); }
         /** @return the value of the {@code qm_u} field. */
-        @NativeType("uint8_t")
-        public byte qm_u() { return StdVideoAV1Quantization.nqm_u(address()); }
+        public @NativeType("uint8_t") byte qm_u() { return StdVideoAV1Quantization.nqm_u(address()); }
         /** @return the value of the {@code qm_v} field. */
-        @NativeType("uint8_t")
-        public byte qm_v() { return StdVideoAV1Quantization.nqm_v(address()); }
+        public @NativeType("uint8_t") byte qm_v() { return StdVideoAV1Quantization.nqm_v(address()); }
 
         /** Copies the specified {@link StdVideoAV1QuantizationFlags} to the {@code flags} field. */
         public StdVideoAV1Quantization.Buffer flags(StdVideoAV1QuantizationFlags value) { StdVideoAV1Quantization.nflags(address(), value); return this; }

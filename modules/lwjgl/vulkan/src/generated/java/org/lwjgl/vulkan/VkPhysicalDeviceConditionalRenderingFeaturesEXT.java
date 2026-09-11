@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceConditionalRenderingFeaturesEXT extends Struct<VkPh
         INHERITEDCONDITIONALRENDERING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceConditionalRenderingFeaturesEXT extends Struct<VkPh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceConditionalRenderingFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code conditionalRendering} field. */
-    @NativeType("VkBool32")
-    public boolean conditionalRendering() { return nconditionalRendering(address()) != 0; }
+    public @NativeType("VkBool32") boolean conditionalRendering() { return nconditionalRendering(address()) != 0; }
     /** @return the value of the {@code inheritedConditionalRendering} field. */
-    @NativeType("VkBool32")
-    public boolean inheritedConditionalRendering() { return ninheritedConditionalRendering(address()) != 0; }
+    public @NativeType("VkBool32") boolean inheritedConditionalRendering() { return ninheritedConditionalRendering(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceConditionalRenderingFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceConditionalRenderingFeaturesEXT extends Struct<VkPh
         pNext(pNext);
         conditionalRendering(conditionalRendering);
         inheritedConditionalRendering(inheritedConditionalRendering);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceConditionalRenderingFeaturesEXT extends Struct<VkPh
 
     /** Returns a new {@code VkPhysicalDeviceConditionalRenderingFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceConditionalRenderingFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceConditionalRenderingFeaturesEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceConditionalRenderingFeaturesEXT extends Struct<VkPh
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceConditionalRenderingFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceConditionalRenderingFeaturesEXT extends Struct<VkPh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceConditionalRenderingFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceConditionalRenderingFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #conditionalRendering}. */
+    /** Unsafe version of {@link #conditionalRendering() conditionalRendering}. */
     public static int nconditionalRendering(long struct) { return memGetInt(struct + VkPhysicalDeviceConditionalRenderingFeaturesEXT.CONDITIONALRENDERING); }
-    /** Unsafe version of {@link #inheritedConditionalRendering}. */
+    /** Unsafe version of {@link #inheritedConditionalRendering() inheritedConditionalRendering}. */
     public static int ninheritedConditionalRendering(long struct) { return memGetInt(struct + VkPhysicalDeviceConditionalRenderingFeaturesEXT.INHERITEDCONDITIONALRENDERING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceConditionalRenderingFeaturesEXT extends Struct<VkPh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code conditionalRendering} field. */
-        @NativeType("VkBool32")
-        public boolean conditionalRendering() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.nconditionalRendering(address()) != 0; }
+        public @NativeType("VkBool32") boolean conditionalRendering() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.nconditionalRendering(address()) != 0; }
         /** @return the value of the {@code inheritedConditionalRendering} field. */
-        @NativeType("VkBool32")
-        public boolean inheritedConditionalRendering() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.ninheritedConditionalRendering(address()) != 0; }
+        public @NativeType("VkBool32") boolean inheritedConditionalRendering() { return VkPhysicalDeviceConditionalRenderingFeaturesEXT.ninheritedConditionalRendering(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceConditionalRenderingFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceConditionalRenderingFeaturesEXT.nsType(address(), value); return this; }

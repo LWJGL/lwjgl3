@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSpatialAudioRendererCreateInfoBD extends Struct<XrSpatialAudioRen
         SAMPLERATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSpatialAudioRendererCreateInfoBD extends Struct<XrSpatialAudioRen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAudioRendererCreateInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code framesPerBuffer} field. */
-    @NativeType("uint32_t")
-    public int framesPerBuffer() { return nframesPerBuffer(address()); }
+    public @NativeType("uint32_t") int framesPerBuffer() { return nframesPerBuffer(address()); }
     /** @return the value of the {@code sampleRate} field. */
-    @NativeType("XrAudioSampleRateBD")
-    public int sampleRate() { return nsampleRate(address()); }
+    public @NativeType("XrAudioSampleRateBD") int sampleRate() { return nsampleRate(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAudioRendererCreateInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSpatialAudioRendererCreateInfoBD extends Struct<XrSpatialAudioRen
         next(next);
         framesPerBuffer(framesPerBuffer);
         sampleRate(sampleRate);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSpatialAudioRendererCreateInfoBD extends Struct<XrSpatialAudioRen
 
     /** Returns a new {@code XrSpatialAudioRendererCreateInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAudioRendererCreateInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAudioRendererCreateInfoBD(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSpatialAudioRendererCreateInfoBD extends Struct<XrSpatialAudioRen
      * @param capacity the buffer capacity
      */
     public static XrSpatialAudioRendererCreateInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrSpatialAudioRendererCreateInfoBD extends Struct<XrSpatialAudioRen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAudioRendererCreateInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAudioRendererCreateInfoBD.NEXT); }
-    /** Unsafe version of {@link #framesPerBuffer}. */
+    /** Unsafe version of {@link #framesPerBuffer() framesPerBuffer}. */
     public static int nframesPerBuffer(long struct) { return memGetInt(struct + XrSpatialAudioRendererCreateInfoBD.FRAMESPERBUFFER); }
-    /** Unsafe version of {@link #sampleRate}. */
+    /** Unsafe version of {@link #sampleRate() sampleRate}. */
     public static int nsampleRate(long struct) { return memGetInt(struct + XrSpatialAudioRendererCreateInfoBD.SAMPLERATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrSpatialAudioRendererCreateInfoBD extends Struct<XrSpatialAudioRen
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAudioRendererCreateInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAudioRendererCreateInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAudioRendererCreateInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAudioRendererCreateInfoBD.nnext(address()); }
         /** @return the value of the {@code framesPerBuffer} field. */
-        @NativeType("uint32_t")
-        public int framesPerBuffer() { return XrSpatialAudioRendererCreateInfoBD.nframesPerBuffer(address()); }
+        public @NativeType("uint32_t") int framesPerBuffer() { return XrSpatialAudioRendererCreateInfoBD.nframesPerBuffer(address()); }
         /** @return the value of the {@code sampleRate} field. */
-        @NativeType("XrAudioSampleRateBD")
-        public int sampleRate() { return XrSpatialAudioRendererCreateInfoBD.nsampleRate(address()); }
+        public @NativeType("XrAudioSampleRateBD") int sampleRate() { return XrSpatialAudioRendererCreateInfoBD.nsampleRate(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAudioRendererCreateInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAudioRendererCreateInfoBD.ntype(address(), value); return this; }

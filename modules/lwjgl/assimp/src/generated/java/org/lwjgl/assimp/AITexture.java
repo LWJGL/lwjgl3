@@ -43,7 +43,7 @@ public class AITexture extends Struct<AITexture> {
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(1, 9),
@@ -77,30 +77,25 @@ public class AITexture extends Struct<AITexture> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AITexture(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mWidth} field. */
-    @NativeType("unsigned int")
-    public int mWidth() { return nmWidth(address()); }
+    public @NativeType("unsigned int") int mWidth() { return nmWidth(address()); }
     /** @return the value of the {@code mHeight} field. */
-    @NativeType("unsigned int")
-    public int mHeight() { return nmHeight(address()); }
+    public @NativeType("unsigned int") int mHeight() { return nmHeight(address()); }
     /** @return a {@link ByteBuffer} view of the {@code achFormatHint} field. */
-    @NativeType("char[9]")
-    public ByteBuffer achFormatHint() { return nachFormatHint(address()); }
+    public @NativeType("char[9]") ByteBuffer achFormatHint() { return nachFormatHint(address()); }
     /** @return the null-terminated string stored in the {@code achFormatHint} field. */
-    @NativeType("char[9]")
-    public String achFormatHintString() { return nachFormatHintString(address()); }
+    public @NativeType("char[9]") String achFormatHintString() { return nachFormatHintString(address()); }
     /** @return a {@link AITexel.Buffer} view of the struct array pointed to by the {@code pcData} field. */
-    @NativeType("struct aiTexel *")
-    public AITexel.Buffer pcData() { return npcData(address()); }
+    public @NativeType("struct aiTexel *") AITexel.Buffer pcData() { return npcData(address()); }
     /** @return a {@link AIString} view of the {@code mFilename} field. */
-    @NativeType("struct aiString")
-    public AIString mFilename() { return nmFilename(address()); }
+    public @NativeType("struct aiString") AIString mFilename() { return nmFilename(address()); }
 
     // -----------------------------------
 
@@ -131,24 +126,23 @@ public class AITexture extends Struct<AITexture> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mWidth}. */
+    /** Unsafe version of {@link #mWidth() mWidth}. */
     public static int nmWidth(long struct) { return memGetInt(struct + AITexture.MWIDTH); }
-    /** Unsafe version of {@link #mHeight}. */
+    /** Unsafe version of {@link #mHeight() mHeight}. */
     public static int nmHeight(long struct) { return memGetInt(struct + AITexture.MHEIGHT); }
-    /** Unsafe version of {@link #achFormatHint}. */
+    /** Unsafe version of {@link #achFormatHint() achFormatHint}. */
     public static ByteBuffer nachFormatHint(long struct) { return memByteBuffer(struct + AITexture.ACHFORMATHINT, 9); }
-    /** Unsafe version of {@link #achFormatHintString}. */
+    /** Unsafe version of {@link #achFormatHintString() achFormatHintString}. */
     public static String nachFormatHintString(long struct) { return memASCII(struct + AITexture.ACHFORMATHINT); }
-    /** Unsafe version of {@link #pcData}. */
+    /** Unsafe version of {@link #pcData() pcData}. */
     public static AITexel.Buffer npcData(long struct) { return AITexel.create(memGetAddress(struct + AITexture.PCDATA), nmWidth(struct) * nmHeight(struct)); }
-    /** Unsafe version of {@link #mFilename}. */
+    /** Unsafe version of {@link #mFilename() mFilename}. */
     public static AIString nmFilename(long struct) { return AIString.create(struct + AITexture.MFILENAME); }
 
     /** Returns a {@code char *} view of the array pointed to by the {@code pcData} field. */
-    @NativeType("char *")
-    public ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }
+    public @NativeType("char *") ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }
 
-    /** Unsafe version of {@link #pcDataCompressed}. */
+    /** Unsafe version of {@link #pcDataCompressed() pcDataCompressed}. */
     public static ByteBuffer npcDataCompressed(long struct) { return memByteBuffer(memGetAddress(struct + AITexture.PCDATA), nmWidth(struct)); }
 
     // -----------------------------------
@@ -195,27 +189,20 @@ public class AITexture extends Struct<AITexture> {
         }
 
         /** @return the value of the {@code mWidth} field. */
-        @NativeType("unsigned int")
-        public int mWidth() { return AITexture.nmWidth(address()); }
+        public @NativeType("unsigned int") int mWidth() { return AITexture.nmWidth(address()); }
         /** @return the value of the {@code mHeight} field. */
-        @NativeType("unsigned int")
-        public int mHeight() { return AITexture.nmHeight(address()); }
+        public @NativeType("unsigned int") int mHeight() { return AITexture.nmHeight(address()); }
         /** @return a {@link ByteBuffer} view of the {@code achFormatHint} field. */
-        @NativeType("char[9]")
-        public ByteBuffer achFormatHint() { return AITexture.nachFormatHint(address()); }
+        public @NativeType("char[9]") ByteBuffer achFormatHint() { return AITexture.nachFormatHint(address()); }
         /** @return the null-terminated string stored in the {@code achFormatHint} field. */
-        @NativeType("char[9]")
-        public String achFormatHintString() { return AITexture.nachFormatHintString(address()); }
+        public @NativeType("char[9]") String achFormatHintString() { return AITexture.nachFormatHintString(address()); }
         /** @return a {@link AITexel.Buffer} view of the struct array pointed to by the {@code pcData} field. */
-        @NativeType("struct aiTexel *")
-        public AITexel.Buffer pcData() { return AITexture.npcData(address()); }
+        public @NativeType("struct aiTexel *") AITexel.Buffer pcData() { return AITexture.npcData(address()); }
         /** @return a {@link AIString} view of the {@code mFilename} field. */
-        @NativeType("struct aiString")
-        public AIString mFilename() { return AITexture.nmFilename(address()); }
+        public @NativeType("struct aiString") AIString mFilename() { return AITexture.nmFilename(address()); }
 
         /** Returns a {@code char *} view of the array pointed to by the {@code pcData} field. */
-        @NativeType("char *")
-        public ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }
+        public @NativeType("char *") ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }
 
     }
 

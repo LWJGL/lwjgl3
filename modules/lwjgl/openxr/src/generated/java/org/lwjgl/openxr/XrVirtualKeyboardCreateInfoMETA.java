@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrVirtualKeyboardCreateInfoMETA extends Struct<XrVirtualKeyboardCre
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrVirtualKeyboardCreateInfoMETA extends Struct<XrVirtualKeyboardCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVirtualKeyboardCreateInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVirtualKeyboardCreateInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -91,7 +89,6 @@ public class XrVirtualKeyboardCreateInfoMETA extends Struct<XrVirtualKeyboardCre
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -121,7 +118,7 @@ public class XrVirtualKeyboardCreateInfoMETA extends Struct<XrVirtualKeyboardCre
 
     /** Returns a new {@code XrVirtualKeyboardCreateInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrVirtualKeyboardCreateInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVirtualKeyboardCreateInfoMETA(memAddress(container), container);
     }
 
@@ -159,7 +156,7 @@ public class XrVirtualKeyboardCreateInfoMETA extends Struct<XrVirtualKeyboardCre
      * @param capacity the buffer capacity
      */
     public static XrVirtualKeyboardCreateInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class XrVirtualKeyboardCreateInfoMETA extends Struct<XrVirtualKeyboardCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVirtualKeyboardCreateInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVirtualKeyboardCreateInfoMETA.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -272,11 +269,9 @@ public class XrVirtualKeyboardCreateInfoMETA extends Struct<XrVirtualKeyboardCre
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVirtualKeyboardCreateInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVirtualKeyboardCreateInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVirtualKeyboardCreateInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVirtualKeyboardCreateInfoMETA.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVirtualKeyboardCreateInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrVirtualKeyboardCreateInfoMETA.ntype(address(), value); return this; }

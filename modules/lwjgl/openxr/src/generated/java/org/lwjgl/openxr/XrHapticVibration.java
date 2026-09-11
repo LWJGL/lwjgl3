@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrHapticVibration extends Struct<XrHapticVibration> implements Nati
         AMPLITUDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,21 +75,19 @@ public class XrHapticVibration extends Struct<XrHapticVibration> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticVibration(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code duration} field. */
-    @NativeType("XrDuration")
-    public long duration() { return nduration(address()); }
+    public @NativeType("XrDuration") long duration() { return nduration(address()); }
     /** @return the value of the {@code frequency} field. */
     public float frequency() { return nfrequency(address()); }
     /** @return the value of the {@code amplitude} field. */
@@ -122,7 +119,6 @@ public class XrHapticVibration extends Struct<XrHapticVibration> implements Nati
         duration(duration);
         frequency(frequency);
         amplitude(amplitude);
-
         return this;
     }
 
@@ -152,7 +148,7 @@ public class XrHapticVibration extends Struct<XrHapticVibration> implements Nati
 
     /** Returns a new {@code XrHapticVibration} instance allocated with {@link BufferUtils}. */
     public static XrHapticVibration create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticVibration(memAddress(container), container);
     }
 
@@ -195,7 +191,7 @@ public class XrHapticVibration extends Struct<XrHapticVibration> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrHapticVibration.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,15 +255,15 @@ public class XrHapticVibration extends Struct<XrHapticVibration> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHapticVibration.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHapticVibration.NEXT); }
-    /** Unsafe version of {@link #duration}. */
+    /** Unsafe version of {@link #duration() duration}. */
     public static long nduration(long struct) { return memGetLong(struct + XrHapticVibration.DURATION); }
-    /** Unsafe version of {@link #frequency}. */
+    /** Unsafe version of {@link #frequency() frequency}. */
     public static float nfrequency(long struct) { return memGetFloat(struct + XrHapticVibration.FREQUENCY); }
-    /** Unsafe version of {@link #amplitude}. */
+    /** Unsafe version of {@link #amplitude() amplitude}. */
     public static float namplitude(long struct) { return memGetFloat(struct + XrHapticVibration.AMPLITUDE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -325,14 +321,11 @@ public class XrHapticVibration extends Struct<XrHapticVibration> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHapticVibration.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHapticVibration.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHapticVibration.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHapticVibration.nnext(address()); }
         /** @return the value of the {@code duration} field. */
-        @NativeType("XrDuration")
-        public long duration() { return XrHapticVibration.nduration(address()); }
+        public @NativeType("XrDuration") long duration() { return XrHapticVibration.nduration(address()); }
         /** @return the value of the {@code frequency} field. */
         public float frequency() { return XrHapticVibration.nfrequency(address()); }
         /** @return the value of the {@code amplitude} field. */

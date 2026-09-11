@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDBodyTrackingAuxiliaryMetrics {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int StartBodyTrackingCalibrationAppBD(MemorySegment __functionAddress, @FFMPointer long session);
+        int GetBodyTrackingStateBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long state);
+    }
 
     public static final int XR_BD_body_tracking_auxiliary_metrics_SPEC_VERSION = 1;
 
@@ -26,9 +37,9 @@ public class BDBodyTrackingAuxiliaryMetrics {
         XR_BODY_TRACKING_POSTURE_STOMP_BD  = 1,
         XR_BODY_TRACKING_POSTURE_STATIC_BD = 2;
 
-    public static final int
-        XR_SPACE_ACCELERATION_LINEAR_VALID_BIT_BD  = 0x1,
-        XR_SPACE_ACCELERATION_ANGULAR_VALID_BIT_BD = 0x2;
+    public static final long
+        XR_SPACE_ACCELERATION_LINEAR_VALID_BIT_BD  = 0x1L,
+        XR_SPACE_ACCELERATION_ANGULAR_VALID_BIT_BD = 0x2L;
 
     public static final int
         XR_BODY_TRACKING_STATUS_INVALID_BD = 0,
@@ -52,29 +63,21 @@ public class BDBodyTrackingAuxiliaryMetrics {
     // --- [ xrStartBodyTrackingCalibrationAppBD ] ---
 
     /** {@code XrResult xrStartBodyTrackingCalibrationAppBD(XrSession session)} */
-    @NativeType("XrResult")
-    public static int xrStartBodyTrackingCalibrationAppBD(XrSession session) {
-        long __functionAddress = session.getCapabilities().xrStartBodyTrackingCalibrationAppBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrStartBodyTrackingCalibrationAppBD(XrSession session) {
+        var __functionAddress = session.capabilities().xrStartBodyTrackingCalibrationAppBD;
+        return $.StartBodyTrackingCalibrationAppBD(__functionAddress, session.address());
     }
 
     // --- [ xrGetBodyTrackingStateBD ] ---
 
     /** {@code XrResult xrGetBodyTrackingStateBD(XrSession session, XrBodyTrackingStateBD * state)} */
     public static int nxrGetBodyTrackingStateBD(XrSession session, long state) {
-        long __functionAddress = session.getCapabilities().xrGetBodyTrackingStateBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), state, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetBodyTrackingStateBD;
+        return $.GetBodyTrackingStateBD(__functionAddress, session.address(), state);
     }
 
     /** {@code XrResult xrGetBodyTrackingStateBD(XrSession session, XrBodyTrackingStateBD * state)} */
-    @NativeType("XrResult")
-    public static int xrGetBodyTrackingStateBD(XrSession session, @NativeType("XrBodyTrackingStateBD *") XrBodyTrackingStateBD state) {
+    public static @NativeType("XrResult") int xrGetBodyTrackingStateBD(XrSession session, @NativeType("XrBodyTrackingStateBD *") XrBodyTrackingStateBD state) {
         return nxrGetBodyTrackingStateBD(session, state.address());
     }
 

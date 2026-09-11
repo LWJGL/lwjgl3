@@ -173,8 +173,7 @@ public class GL42 extends GL41 {
     }
 
     /** {@code void glGetActiveAtomicCounterBufferiv(GLuint program, GLuint bufferIndex, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetActiveAtomicCounterBufferi(@NativeType("GLuint") int program, @NativeType("GLuint") int bufferIndex, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetActiveAtomicCounterBufferi(@NativeType("GLuint") int program, @NativeType("GLuint") int bufferIndex, @NativeType("GLenum") int pname) {
         return GL42C.glGetActiveAtomicCounterBufferi(program, bufferIndex, pname);
     }
 
@@ -311,19 +310,8 @@ public class GL42 extends GL41 {
     }
 
     /** {@code void glGetInternalformativ(GLenum target, GLenum internalformat, GLenum pname, GLsizei bufSize, GLint * params)} */
-    @NativeType("void")
-    public static int glGetInternalformati(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetInternalformati(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int pname) {
         return GL42C.glGetInternalformati(target, internalformat, pname);
-    }
-
-    /** {@code void glGetActiveAtomicCounterBufferiv(GLuint program, GLuint bufferIndex, GLenum pname, GLint * params)} */
-    public static void glGetActiveAtomicCounterBufferiv(@NativeType("GLuint") int program, @NativeType("GLuint") int bufferIndex, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL42C.glGetActiveAtomicCounterBufferiv(program, bufferIndex, pname, params);
-    }
-
-    /** {@code void glGetInternalformativ(GLenum target, GLenum internalformat, GLenum pname, GLsizei bufSize, GLint * params)} */
-    public static void glGetInternalformativ(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL42C.glGetInternalformativ(target, internalformat, pname, params);
     }
 
 }

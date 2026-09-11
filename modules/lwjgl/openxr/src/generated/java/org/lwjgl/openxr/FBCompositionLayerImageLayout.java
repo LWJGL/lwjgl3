@@ -13,7 +13,7 @@ public final class FBCompositionLayerImageLayout {
 
     public static final int XR_TYPE_COMPOSITION_LAYER_IMAGE_LAYOUT_FB = 1000040000;
 
-    public static final int XR_COMPOSITION_LAYER_IMAGE_LAYOUT_VERTICAL_FLIP_BIT_FB = 0x1;
+    public static final long XR_COMPOSITION_LAYER_IMAGE_LAYOUT_VERTICAL_FLIP_BIT_FB = 0x1L;
 
     private FBCompositionLayerImageLayout() {}
 

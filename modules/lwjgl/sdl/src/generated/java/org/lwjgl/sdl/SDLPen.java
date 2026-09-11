@@ -6,21 +6,17 @@
 package org.lwjgl.sdl;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLPen {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetPenDeviceType = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPenDeviceType");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        int GetPenDeviceType(@FFMUnsigned int instance_id);
     }
 
     public static final int SDL_PEN_MOUSEID = -2;
@@ -60,10 +56,8 @@ public class SDLPen {
     // --- [ SDL_GetPenDeviceType ] ---
 
     /** {@code SDL_PenDeviceType SDL_GetPenDeviceType(SDL_PenID instance_id)} */
-    @NativeType("SDL_PenDeviceType")
-    public static int SDL_GetPenDeviceType(@NativeType("SDL_PenID") int instance_id) {
-        long __functionAddress = Functions.GetPenDeviceType;
-        return invokeI(instance_id, __functionAddress);
+    public static @NativeType("SDL_PenDeviceType") int SDL_GetPenDeviceType(@NativeType("SDL_PenID") int instance_id) {
+        return $.GetPenDeviceType(instance_id);
     }
 
 }

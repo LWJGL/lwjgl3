@@ -7,243 +7,259 @@ package org.lwjgl.util.freetype;
 
 import org.jspecify.annotations.*;
 
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
-import org.lwjgl.system.libffi.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.libffi.LibFFI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FreeType {
 
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
     private static final SharedLibrary FREETYPE = Library.loadNative(FreeType.class, "org.lwjgl.freetype", Configuration.FREETYPE_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("freetype")), true);
 
-    /** Contains the function pointers loaded from the freetype {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(FREETYPE, LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            Init_FreeType                        = apiGetFunctionAddress(FREETYPE, "FT_Init_FreeType"),
-            Done_FreeType                        = apiGetFunctionAddress(FREETYPE, "FT_Done_FreeType"),
-            New_Face                             = apiGetFunctionAddress(FREETYPE, "FT_New_Face"),
-            New_Memory_Face                      = apiGetFunctionAddress(FREETYPE, "FT_New_Memory_Face"),
-            Open_Face                            = apiGetFunctionAddress(FREETYPE, "FT_Open_Face"),
-            Attach_File                          = apiGetFunctionAddress(FREETYPE, "FT_Attach_File"),
-            Attach_Stream                        = apiGetFunctionAddress(FREETYPE, "FT_Attach_Stream"),
-            Reference_Face                       = apiGetFunctionAddress(FREETYPE, "FT_Reference_Face"),
-            Done_Face                            = apiGetFunctionAddress(FREETYPE, "FT_Done_Face"),
-            Select_Size                          = apiGetFunctionAddress(FREETYPE, "FT_Select_Size"),
-            Request_Size                         = apiGetFunctionAddress(FREETYPE, "FT_Request_Size"),
-            Set_Char_Size                        = apiGetFunctionAddress(FREETYPE, "FT_Set_Char_Size"),
-            Set_Pixel_Sizes                      = apiGetFunctionAddress(FREETYPE, "FT_Set_Pixel_Sizes"),
-            Load_Glyph                           = apiGetFunctionAddress(FREETYPE, "FT_Load_Glyph"),
-            Load_Char                            = apiGetFunctionAddress(FREETYPE, "FT_Load_Char"),
-            Set_Transform                        = apiGetFunctionAddress(FREETYPE, "FT_Set_Transform"),
-            Get_Transform                        = apiGetFunctionAddress(FREETYPE, "FT_Get_Transform"),
-            Render_Glyph                         = apiGetFunctionAddress(FREETYPE, "FT_Render_Glyph"),
-            Get_Kerning                          = apiGetFunctionAddress(FREETYPE, "FT_Get_Kerning"),
-            Get_Track_Kerning                    = apiGetFunctionAddress(FREETYPE, "FT_Get_Track_Kerning"),
-            Select_Charmap                       = apiGetFunctionAddress(FREETYPE, "FT_Select_Charmap"),
-            Set_Charmap                          = apiGetFunctionAddress(FREETYPE, "FT_Set_Charmap"),
-            Get_Charmap_Index                    = apiGetFunctionAddress(FREETYPE, "FT_Get_Charmap_Index"),
-            Get_Char_Index                       = apiGetFunctionAddress(FREETYPE, "FT_Get_Char_Index"),
-            Get_First_Char                       = apiGetFunctionAddress(FREETYPE, "FT_Get_First_Char"),
-            Get_Next_Char                        = apiGetFunctionAddress(FREETYPE, "FT_Get_Next_Char"),
-            Face_Properties                      = apiGetFunctionAddress(FREETYPE, "FT_Face_Properties"),
-            Get_Name_Index                       = apiGetFunctionAddress(FREETYPE, "FT_Get_Name_Index"),
-            Get_Glyph_Name                       = apiGetFunctionAddress(FREETYPE, "FT_Get_Glyph_Name"),
-            Get_Postscript_Name                  = apiGetFunctionAddress(FREETYPE, "FT_Get_Postscript_Name"),
-            Get_SubGlyph_Info                    = apiGetFunctionAddress(FREETYPE, "FT_Get_SubGlyph_Info"),
-            Get_FSType_Flags                     = apiGetFunctionAddress(FREETYPE, "FT_Get_FSType_Flags"),
-            Face_GetCharVariantIndex             = apiGetFunctionAddress(FREETYPE, "FT_Face_GetCharVariantIndex"),
-            Face_GetCharVariantIsDefault         = apiGetFunctionAddress(FREETYPE, "FT_Face_GetCharVariantIsDefault"),
-            Face_GetVariantSelectors             = apiGetFunctionAddress(FREETYPE, "FT_Face_GetVariantSelectors"),
-            Face_GetVariantsOfChar               = apiGetFunctionAddress(FREETYPE, "FT_Face_GetVariantsOfChar"),
-            Face_GetCharsOfVariant               = apiGetFunctionAddress(FREETYPE, "FT_Face_GetCharsOfVariant"),
-            MulDiv                               = apiGetFunctionAddress(FREETYPE, "FT_MulDiv"),
-            MulFix                               = apiGetFunctionAddress(FREETYPE, "FT_MulFix"),
-            DivFix                               = apiGetFunctionAddress(FREETYPE, "FT_DivFix"),
-            RoundFix                             = apiGetFunctionAddress(FREETYPE, "FT_RoundFix"),
-            CeilFix                              = apiGetFunctionAddress(FREETYPE, "FT_CeilFix"),
-            FloorFix                             = apiGetFunctionAddress(FREETYPE, "FT_FloorFix"),
-            Vector_Transform                     = apiGetFunctionAddress(FREETYPE, "FT_Vector_Transform"),
-            Library_Version                      = apiGetFunctionAddress(FREETYPE, "FT_Library_Version"),
-            Face_CheckTrueTypePatents            = apiGetFunctionAddress(FREETYPE, "FT_Face_CheckTrueTypePatents"),
-            Face_SetUnpatentedHinting            = apiGetFunctionAddress(FREETYPE, "FT_Face_SetUnpatentedHinting"),
-            Get_Advance                          = apiGetFunctionAddress(FREETYPE, "FT_Get_Advance"),
-            Get_Advances                         = apiGetFunctionAddress(FREETYPE, "FT_Get_Advances"),
-            Outline_Get_BBox                     = apiGetFunctionAddress(FREETYPE, "FT_Outline_Get_BBox"),
-            Get_BDF_Charset_ID                   = apiGetFunctionAddress(FREETYPE, "FT_Get_BDF_Charset_ID"),
-            Get_BDF_Property                     = apiGetFunctionAddress(FREETYPE, "FT_Get_BDF_Property"),
-            Bitmap_Init                          = apiGetFunctionAddress(FREETYPE, "FT_Bitmap_Init"),
-            Bitmap_Copy                          = apiGetFunctionAddress(FREETYPE, "FT_Bitmap_Copy"),
-            Bitmap_Embolden                      = apiGetFunctionAddress(FREETYPE, "FT_Bitmap_Embolden"),
-            Bitmap_Convert                       = apiGetFunctionAddress(FREETYPE, "FT_Bitmap_Convert"),
-            Bitmap_Blend                         = apiGetFunctionAddress(FREETYPE, "FT_Bitmap_Blend"),
-            GlyphSlot_Own_Bitmap                 = apiGetFunctionAddress(FREETYPE, "FT_GlyphSlot_Own_Bitmap"),
-            Bitmap_Done                          = apiGetFunctionAddress(FREETYPE, "FT_Bitmap_Done"),
-            Stream_OpenBzip2                     = apiGetFunctionAddressOptional(FREETYPE, "FT_Stream_OpenBzip2"),
-            FTC_Manager_New                      = apiGetFunctionAddress(FREETYPE, "FTC_Manager_New"),
-            FTC_Manager_Reset                    = apiGetFunctionAddress(FREETYPE, "FTC_Manager_Reset"),
-            FTC_Manager_Done                     = apiGetFunctionAddress(FREETYPE, "FTC_Manager_Done"),
-            FTC_Manager_LookupFace               = apiGetFunctionAddress(FREETYPE, "FTC_Manager_LookupFace"),
-            FTC_Manager_LookupSize               = apiGetFunctionAddress(FREETYPE, "FTC_Manager_LookupSize"),
-            FTC_Node_Unref                       = apiGetFunctionAddress(FREETYPE, "FTC_Node_Unref"),
-            FTC_Manager_RemoveFaceID             = apiGetFunctionAddress(FREETYPE, "FTC_Manager_RemoveFaceID"),
-            FTC_CMapCache_New                    = apiGetFunctionAddress(FREETYPE, "FTC_CMapCache_New"),
-            FTC_CMapCache_Lookup                 = apiGetFunctionAddress(FREETYPE, "FTC_CMapCache_Lookup"),
-            FTC_ImageCache_New                   = apiGetFunctionAddress(FREETYPE, "FTC_ImageCache_New"),
-            FTC_ImageCache_Lookup                = apiGetFunctionAddress(FREETYPE, "FTC_ImageCache_Lookup"),
-            FTC_ImageCache_LookupScaler          = apiGetFunctionAddress(FREETYPE, "FTC_ImageCache_LookupScaler"),
-            FTC_SBitCache_New                    = apiGetFunctionAddress(FREETYPE, "FTC_SBitCache_New"),
-            FTC_SBitCache_Lookup                 = apiGetFunctionAddress(FREETYPE, "FTC_SBitCache_Lookup"),
-            FTC_SBitCache_LookupScaler           = apiGetFunctionAddress(FREETYPE, "FTC_SBitCache_LookupScaler"),
-            Get_CID_Registry_Ordering_Supplement = apiGetFunctionAddress(FREETYPE, "FT_Get_CID_Registry_Ordering_Supplement"),
-            Get_CID_Is_Internally_CID_Keyed      = apiGetFunctionAddress(FREETYPE, "FT_Get_CID_Is_Internally_CID_Keyed"),
-            Get_CID_From_Glyph_Index             = apiGetFunctionAddress(FREETYPE, "FT_Get_CID_From_Glyph_Index"),
-            Palette_Data_Get                     = apiGetFunctionAddress(FREETYPE, "FT_Palette_Data_Get"),
-            Palette_Select                       = apiGetFunctionAddress(FREETYPE, "FT_Palette_Select"),
-            Palette_Set_Foreground_Color         = apiGetFunctionAddress(FREETYPE, "FT_Palette_Set_Foreground_Color"),
-            Get_Color_Glyph_Layer                = apiGetFunctionAddress(FREETYPE, "FT_Get_Color_Glyph_Layer"),
-            Get_Color_Glyph_Paint                = apiGetFunctionAddress(FREETYPE, "FT_Get_Color_Glyph_Paint"),
-            Get_Color_Glyph_ClipBox              = apiGetFunctionAddress(FREETYPE, "FT_Get_Color_Glyph_ClipBox"),
-            Get_Paint_Layers                     = apiGetFunctionAddress(FREETYPE, "FT_Get_Paint_Layers"),
-            Get_Colorline_Stops                  = apiGetFunctionAddress(FREETYPE, "FT_Get_Colorline_Stops"),
-            Get_Paint                            = apiGetFunctionAddress(FREETYPE, "FT_Get_Paint"),
-            Error_String                         = apiGetFunctionAddress(FREETYPE, "FT_Error_String"),
-            Get_Font_Format                      = apiGetFunctionAddress(FREETYPE, "FT_Get_Font_Format"),
-            Get_Gasp                             = apiGetFunctionAddress(FREETYPE, "FT_Get_Gasp"),
-            New_Glyph                            = apiGetFunctionAddress(FREETYPE, "FT_New_Glyph"),
-            Get_Glyph                            = apiGetFunctionAddress(FREETYPE, "FT_Get_Glyph"),
-            Glyph_Copy                           = apiGetFunctionAddress(FREETYPE, "FT_Glyph_Copy"),
-            Glyph_Transform                      = apiGetFunctionAddress(FREETYPE, "FT_Glyph_Transform"),
-            Glyph_Get_CBox                       = apiGetFunctionAddress(FREETYPE, "FT_Glyph_Get_CBox"),
-            Glyph_To_Bitmap                      = apiGetFunctionAddress(FREETYPE, "FT_Glyph_To_Bitmap"),
-            Done_Glyph                           = apiGetFunctionAddress(FREETYPE, "FT_Done_Glyph"),
-            Matrix_Multiply                      = apiGetFunctionAddress(FREETYPE, "FT_Matrix_Multiply"),
-            Matrix_Invert                        = apiGetFunctionAddress(FREETYPE, "FT_Matrix_Invert"),
-            TrueTypeGX_Validate                  = apiGetFunctionAddress(FREETYPE, "FT_TrueTypeGX_Validate"),
-            TrueTypeGX_Free                      = apiGetFunctionAddress(FREETYPE, "FT_TrueTypeGX_Free"),
-            ClassicKern_Validate                 = apiGetFunctionAddress(FREETYPE, "FT_ClassicKern_Validate"),
-            ClassicKern_Free                     = apiGetFunctionAddress(FREETYPE, "FT_ClassicKern_Free"),
-            Stream_OpenGzip                      = apiGetFunctionAddress(FREETYPE, "FT_Stream_OpenGzip"),
-            Gzip_Uncompress                      = apiGetFunctionAddress(FREETYPE, "FT_Gzip_Uncompress"),
-            Library_SetLcdFilter                 = apiGetFunctionAddress(FREETYPE, "FT_Library_SetLcdFilter"),
-            Library_SetLcdFilterWeights          = apiGetFunctionAddress(FREETYPE, "FT_Library_SetLcdFilterWeights"),
-            Library_SetLcdGeometry               = apiGetFunctionAddress(FREETYPE, "FT_Library_SetLcdGeometry"),
-            List_Find                            = apiGetFunctionAddress(FREETYPE, "FT_List_Find"),
-            List_Add                             = apiGetFunctionAddress(FREETYPE, "FT_List_Add"),
-            List_Insert                          = apiGetFunctionAddress(FREETYPE, "FT_List_Insert"),
-            List_Remove                          = apiGetFunctionAddress(FREETYPE, "FT_List_Remove"),
-            List_Up                              = apiGetFunctionAddress(FREETYPE, "FT_List_Up"),
-            List_Iterate                         = apiGetFunctionAddress(FREETYPE, "FT_List_Iterate"),
-            List_Finalize                        = apiGetFunctionAddress(FREETYPE, "FT_List_Finalize"),
-            Stream_OpenLZW                       = apiGetFunctionAddress(FREETYPE, "FT_Stream_OpenLZW"),
-            Get_Multi_Master                     = apiGetFunctionAddress(FREETYPE, "FT_Get_Multi_Master"),
-            Get_MM_Var                           = apiGetFunctionAddress(FREETYPE, "FT_Get_MM_Var"),
-            Done_MM_Var                          = apiGetFunctionAddress(FREETYPE, "FT_Done_MM_Var"),
-            Set_MM_Design_Coordinates            = apiGetFunctionAddress(FREETYPE, "FT_Set_MM_Design_Coordinates"),
-            Set_Var_Design_Coordinates           = apiGetFunctionAddress(FREETYPE, "FT_Set_Var_Design_Coordinates"),
-            Get_Var_Design_Coordinates           = apiGetFunctionAddress(FREETYPE, "FT_Get_Var_Design_Coordinates"),
-            Set_MM_Blend_Coordinates             = apiGetFunctionAddress(FREETYPE, "FT_Set_MM_Blend_Coordinates"),
-            Get_MM_Blend_Coordinates             = apiGetFunctionAddress(FREETYPE, "FT_Get_MM_Blend_Coordinates"),
-            Set_Var_Blend_Coordinates            = apiGetFunctionAddress(FREETYPE, "FT_Set_Var_Blend_Coordinates"),
-            Get_Var_Blend_Coordinates            = apiGetFunctionAddress(FREETYPE, "FT_Get_Var_Blend_Coordinates"),
-            Set_MM_WeightVector                  = apiGetFunctionAddress(FREETYPE, "FT_Set_MM_WeightVector"),
-            Get_MM_WeightVector                  = apiGetFunctionAddress(FREETYPE, "FT_Get_MM_WeightVector"),
-            Get_Var_Axis_Flags                   = apiGetFunctionAddress(FREETYPE, "FT_Get_Var_Axis_Flags"),
-            Set_Named_Instance                   = apiGetFunctionAddress(FREETYPE, "FT_Set_Named_Instance"),
-            Get_Default_Named_Instance           = apiGetFunctionAddress(FREETYPE, "FT_Get_Default_Named_Instance"),
-            Add_Module                           = apiGetFunctionAddress(FREETYPE, "FT_Add_Module"),
-            Get_Module                           = apiGetFunctionAddress(FREETYPE, "FT_Get_Module"),
-            Remove_Module                        = apiGetFunctionAddress(FREETYPE, "FT_Remove_Module"),
-            Property_Set                         = apiGetFunctionAddress(FREETYPE, "FT_Property_Set"),
-            Property_Get                         = apiGetFunctionAddress(FREETYPE, "FT_Property_Get"),
-            Set_Default_Properties               = apiGetFunctionAddress(FREETYPE, "FT_Set_Default_Properties"),
-            Reference_Library                    = apiGetFunctionAddress(FREETYPE, "FT_Reference_Library"),
-            New_Library                          = apiGetFunctionAddress(FREETYPE, "FT_New_Library"),
-            Done_Library                         = apiGetFunctionAddress(FREETYPE, "FT_Done_Library"),
-            Set_Debug_Hook                       = apiGetFunctionAddress(FREETYPE, "FT_Set_Debug_Hook"),
-            Add_Default_Modules                  = apiGetFunctionAddress(FREETYPE, "FT_Add_Default_Modules"),
-            Get_TrueType_Engine_Type             = apiGetFunctionAddress(FREETYPE, "FT_Get_TrueType_Engine_Type"),
-            OpenType_Validate                    = apiGetFunctionAddress(FREETYPE, "FT_OpenType_Validate"),
-            OpenType_Free                        = apiGetFunctionAddress(FREETYPE, "FT_OpenType_Free"),
-            Outline_Decompose                    = apiGetFunctionAddress(FREETYPE, "FT_Outline_Decompose"),
-            Outline_New                          = apiGetFunctionAddress(FREETYPE, "FT_Outline_New"),
-            Outline_Done                         = apiGetFunctionAddress(FREETYPE, "FT_Outline_Done"),
-            Outline_Check                        = apiGetFunctionAddress(FREETYPE, "FT_Outline_Check"),
-            Outline_Get_CBox                     = apiGetFunctionAddress(FREETYPE, "FT_Outline_Get_CBox"),
-            Outline_Translate                    = apiGetFunctionAddress(FREETYPE, "FT_Outline_Translate"),
-            Outline_Copy                         = apiGetFunctionAddress(FREETYPE, "FT_Outline_Copy"),
-            Outline_Transform                    = apiGetFunctionAddress(FREETYPE, "FT_Outline_Transform"),
-            Outline_Embolden                     = apiGetFunctionAddress(FREETYPE, "FT_Outline_Embolden"),
-            Outline_EmboldenXY                   = apiGetFunctionAddress(FREETYPE, "FT_Outline_EmboldenXY"),
-            Outline_Reverse                      = apiGetFunctionAddress(FREETYPE, "FT_Outline_Reverse"),
-            Outline_Get_Bitmap                   = apiGetFunctionAddress(FREETYPE, "FT_Outline_Get_Bitmap"),
-            Outline_Render                       = apiGetFunctionAddress(FREETYPE, "FT_Outline_Render"),
-            Outline_Get_Orientation              = apiGetFunctionAddress(FREETYPE, "FT_Outline_Get_Orientation"),
-            Get_PFR_Metrics                      = apiGetFunctionAddress(FREETYPE, "FT_Get_PFR_Metrics"),
-            Get_PFR_Kerning                      = apiGetFunctionAddress(FREETYPE, "FT_Get_PFR_Kerning"),
-            Get_PFR_Advance                      = apiGetFunctionAddress(FREETYPE, "FT_Get_PFR_Advance"),
-            Get_Renderer                         = apiGetFunctionAddress(FREETYPE, "FT_Get_Renderer"),
-            Set_Renderer                         = apiGetFunctionAddress(FREETYPE, "FT_Set_Renderer"),
-            New_Size                             = apiGetFunctionAddress(FREETYPE, "FT_New_Size"),
-            Done_Size                            = apiGetFunctionAddress(FREETYPE, "FT_Done_Size"),
-            Activate_Size                        = apiGetFunctionAddress(FREETYPE, "FT_Activate_Size"),
-            Get_Sfnt_Name_Count                  = apiGetFunctionAddress(FREETYPE, "FT_Get_Sfnt_Name_Count"),
-            Get_Sfnt_Name                        = apiGetFunctionAddress(FREETYPE, "FT_Get_Sfnt_Name"),
-            Get_Sfnt_LangTag                     = apiGetFunctionAddress(FREETYPE, "FT_Get_Sfnt_LangTag"),
-            Outline_GetInsideBorder              = apiGetFunctionAddress(FREETYPE, "FT_Outline_GetInsideBorder"),
-            Outline_GetOutsideBorder             = apiGetFunctionAddress(FREETYPE, "FT_Outline_GetOutsideBorder"),
-            Stroker_New                          = apiGetFunctionAddress(FREETYPE, "FT_Stroker_New"),
-            Stroker_Set                          = apiGetFunctionAddress(FREETYPE, "FT_Stroker_Set"),
-            Stroker_Rewind                       = apiGetFunctionAddress(FREETYPE, "FT_Stroker_Rewind"),
-            Stroker_ParseOutline                 = apiGetFunctionAddress(FREETYPE, "FT_Stroker_ParseOutline"),
-            Stroker_BeginSubPath                 = apiGetFunctionAddress(FREETYPE, "FT_Stroker_BeginSubPath"),
-            Stroker_EndSubPath                   = apiGetFunctionAddress(FREETYPE, "FT_Stroker_EndSubPath"),
-            Stroker_LineTo                       = apiGetFunctionAddress(FREETYPE, "FT_Stroker_LineTo"),
-            Stroker_ConicTo                      = apiGetFunctionAddress(FREETYPE, "FT_Stroker_ConicTo"),
-            Stroker_CubicTo                      = apiGetFunctionAddress(FREETYPE, "FT_Stroker_CubicTo"),
-            Stroker_GetBorderCounts              = apiGetFunctionAddress(FREETYPE, "FT_Stroker_GetBorderCounts"),
-            Stroker_ExportBorder                 = apiGetFunctionAddress(FREETYPE, "FT_Stroker_ExportBorder"),
-            Stroker_GetCounts                    = apiGetFunctionAddress(FREETYPE, "FT_Stroker_GetCounts"),
-            Stroker_Export                       = apiGetFunctionAddress(FREETYPE, "FT_Stroker_Export"),
-            Stroker_Done                         = apiGetFunctionAddress(FREETYPE, "FT_Stroker_Done"),
-            Glyph_Stroke                         = apiGetFunctionAddress(FREETYPE, "FT_Glyph_Stroke"),
-            Glyph_StrokeBorder                   = apiGetFunctionAddress(FREETYPE, "FT_Glyph_StrokeBorder"),
-            GlyphSlot_Embolden                   = apiGetFunctionAddress(FREETYPE, "FT_GlyphSlot_Embolden"),
-            GlyphSlot_AdjustWeight               = apiGetFunctionAddress(FREETYPE, "FT_GlyphSlot_AdjustWeight"),
-            GlyphSlot_Oblique                    = apiGetFunctionAddress(FREETYPE, "FT_GlyphSlot_Oblique"),
-            GlyphSlot_Slant                      = apiGetFunctionAddress(FREETYPE, "FT_GlyphSlot_Slant"),
-            Sin                                  = apiGetFunctionAddress(FREETYPE, "FT_Sin"),
-            Cos                                  = apiGetFunctionAddress(FREETYPE, "FT_Cos"),
-            Tan                                  = apiGetFunctionAddress(FREETYPE, "FT_Tan"),
-            Atan2                                = apiGetFunctionAddress(FREETYPE, "FT_Atan2"),
-            Angle_Diff                           = apiGetFunctionAddress(FREETYPE, "FT_Angle_Diff"),
-            Vector_Unit                          = apiGetFunctionAddress(FREETYPE, "FT_Vector_Unit"),
-            Vector_Rotate                        = apiGetFunctionAddress(FREETYPE, "FT_Vector_Rotate"),
-            Vector_Length                        = apiGetFunctionAddress(FREETYPE, "FT_Vector_Length"),
-            Vector_Polarize                      = apiGetFunctionAddress(FREETYPE, "FT_Vector_Polarize"),
-            Vector_From_Polar                    = apiGetFunctionAddress(FREETYPE, "FT_Vector_From_Polar"),
-            Has_PS_Glyph_Names                   = apiGetFunctionAddress(FREETYPE, "FT_Has_PS_Glyph_Names"),
-            Get_PS_Font_Info                     = apiGetFunctionAddress(FREETYPE, "FT_Get_PS_Font_Info"),
-            Get_PS_Font_Private                  = apiGetFunctionAddress(FREETYPE, "FT_Get_PS_Font_Private"),
-            Get_PS_Font_Value                    = apiGetFunctionAddress(FREETYPE, "FT_Get_PS_Font_Value"),
-            Get_Sfnt_Table                       = apiGetFunctionAddress(FREETYPE, "FT_Get_Sfnt_Table"),
-            Load_Sfnt_Table                      = apiGetFunctionAddress(FREETYPE, "FT_Load_Sfnt_Table"),
-            Sfnt_Table_Info                      = apiGetFunctionAddress(FREETYPE, "FT_Sfnt_Table_Info"),
-            Get_CMap_Language_ID                 = apiGetFunctionAddress(FREETYPE, "FT_Get_CMap_Language_ID"),
-            Get_CMap_Format                      = apiGetFunctionAddress(FREETYPE, "FT_Get_CMap_Format");
-
+    @FFMPrefix("FT_")
+    public interface Binding {
+        int Init_FreeType(@FFMPointer long alibrary);
+        int Done_FreeType(@FFMPointer long library);
+        int New_Face(@FFMPointer long library, @FFMPointer long filepathname, @FFMCLong long face_index, @FFMPointer long aface);
+        int New_Memory_Face(@FFMPointer long library, @FFMPointer long file_base, @FFMCLong long file_size, @FFMCLong long face_index, @FFMPointer long aface);
+        int Open_Face(@FFMPointer long library, @FFMPointer long args, @FFMCLong long face_index, @FFMPointer long aface);
+        int Attach_File(@FFMPointer long face, @FFMPointer long filepathname);
+        int Attach_Stream(@FFMPointer long face, @FFMPointer long parameters);
+        int Reference_Face(@FFMPointer long face);
+        int Done_Face(@FFMPointer long face);
+        int Select_Size(@FFMPointer long face, int strike_index);
+        int Request_Size(@FFMPointer long face, @FFMPointer long req);
+        int Set_Char_Size(@FFMPointer long face, @FFMCLong long char_width, @FFMCLong long char_height, @FFMUnsigned int horz_resolution, @FFMUnsigned int vert_resolution);
+        int Set_Pixel_Sizes(@FFMPointer long face, @FFMUnsigned int pixel_width, @FFMUnsigned int pixel_height);
+        int Load_Glyph(@FFMPointer long face, @FFMUnsigned int glyph_index, int load_flags);
+        int Load_Char(@FFMPointer long face, @FFMCLong @FFMUnsigned long char_code, int load_flags);
+        void Set_Transform(@FFMPointer long face, @FFMNullable @FFMPointer long matrix, @FFMNullable @FFMPointer long delta);
+        void Get_Transform(@FFMPointer long face, @FFMNullable @FFMPointer long matrix, @FFMNullable @FFMPointer long delta);
+        int Render_Glyph(@FFMPointer long slot, @FFMUnsigned int render_mode);
+        int Get_Kerning(@FFMPointer long face, @FFMUnsigned int left_glyph, @FFMUnsigned int right_glyph, @FFMUnsigned int kern_mode, @FFMPointer long akerning);
+        int Get_Track_Kerning(@FFMPointer long face, @FFMCLong long point_size, int degree, @FFMPointer long akerning);
+        int Select_Charmap(@FFMPointer long face, @FFMUnsigned int encoding);
+        int Set_Charmap(@FFMPointer long face, @FFMPointer long charmap);
+        int Get_Charmap_Index(@FFMPointer long charmap);
+        int Get_Char_Index(@FFMPointer long face, @FFMCLong @FFMUnsigned long charcode);
+        @FFMCLong @FFMUnsigned long Get_First_Char(@FFMPointer long face, @FFMPointer long agindex);
+        @FFMCLong @FFMUnsigned long Get_Next_Char(@FFMPointer long face, @FFMCLong @FFMUnsigned long char_code, @FFMPointer long agindex);
+        int Face_Properties(@FFMPointer long face, @FFMUnsigned int num_properties, @FFMPointer long properties);
+        int Get_Name_Index(@FFMPointer long face, @FFMPointer long glyph_name);
+        int Get_Glyph_Name(@FFMPointer long face, @FFMUnsigned int glyph_index, @FFMPointer long buffer, @FFMUnsigned int buffer_max);
+        @FFMPointer long Get_Postscript_Name(@FFMPointer long face);
+        int Get_SubGlyph_Info(@FFMPointer long glyph, @FFMUnsigned int sub_index, @FFMPointer long p_index, @FFMPointer long p_flags, @FFMPointer long p_arg1, @FFMPointer long p_arg2, @FFMPointer long p_transform);
+        short Get_FSType_Flags(@FFMPointer long face);
+        int Face_GetCharVariantIndex(@FFMPointer long face, @FFMCLong @FFMUnsigned long charcode, @FFMCLong @FFMUnsigned long variantSelector);
+        int Face_GetCharVariantIsDefault(@FFMPointer long face, @FFMCLong @FFMUnsigned long charcode, @FFMCLong @FFMUnsigned long variantSelector);
+        @FFMPointer long Face_GetVariantSelectors(@FFMPointer long face);
+        @FFMPointer long Face_GetVariantsOfChar(@FFMPointer long face, @FFMCLong @FFMUnsigned long charcode);
+        @FFMPointer long Face_GetCharsOfVariant(@FFMPointer long face, @FFMCLong @FFMUnsigned long variantSelector);
+        @FFMCLong long MulDiv(@FFMCLong long a, @FFMCLong long b, @FFMCLong long c);
+        @FFMCLong long MulFix(@FFMCLong long a, @FFMCLong long b);
+        @FFMCLong long DivFix(@FFMCLong long a, @FFMCLong long b);
+        @FFMCLong long RoundFix(@FFMCLong long a);
+        @FFMCLong long CeilFix(@FFMCLong long a);
+        @FFMCLong long FloorFix(@FFMCLong long a);
+        void Vector_Transform(@FFMPointer long vector, @FFMPointer long matrix);
+        void Library_Version(@FFMPointer long library, @FFMPointer long amajor, @FFMPointer long aminor, @FFMPointer long apatch);
+        boolean Face_CheckTrueTypePatents(@FFMPointer long face);
+        boolean Face_SetUnpatentedHinting(@FFMPointer long face, boolean value);
+        int Get_Advance(@FFMPointer long face, @FFMUnsigned int gindex, int load_flags, @FFMPointer long padvance);
+        int Get_Advances(@FFMPointer long face, @FFMUnsigned int start, @FFMUnsigned int count, int load_flags, @FFMPointer long padvances);
+        int Outline_Get_BBox(@FFMPointer long outline, @FFMPointer long abbox);
+        int Get_BDF_Charset_ID(@FFMPointer long face, @FFMPointer long acharset_encoding, @FFMPointer long acharset_registry);
+        int Get_BDF_Property(@FFMPointer long face, @FFMPointer long prop_name, @FFMPointer long aproperty);
+        void Bitmap_Init(@FFMPointer long abitmap);
+        int Bitmap_Copy(@FFMPointer long library, @FFMPointer long source, @FFMPointer long target);
+        int Bitmap_Embolden(@FFMPointer long library, @FFMPointer long bitmap, @FFMCLong long xStrength, @FFMCLong long yStrength);
+        int Bitmap_Convert(@FFMPointer long library, @FFMPointer long source, @FFMPointer long target, int alignment);
+        int Bitmap_Blend(@FFMPointer long library, @FFMPointer long source, @FFMByValue FT_Vector.FFM source_offset, @FFMPointer long target, @FFMPointer long atarget_offset, @FFMByValue FT_Color.FFM color);
+        int GlyphSlot_Own_Bitmap(@FFMPointer long slot);
+        int Bitmap_Done(@FFMPointer long library, @FFMPointer long bitmap);
+        int Stream_OpenBzip2(@FFMPointer long stream, @FFMPointer long source);
+        @FFMNoPrefix
+        int FTC_Manager_New(@FFMPointer long library, @FFMUnsigned int max_faces, @FFMUnsigned int max_sizes, @FFMCLong @FFMUnsigned long max_bytes, @FFMPointer long requester, @FFMNullable @FFMPointer long req_data, @FFMPointer long amanager);
+        @FFMNoPrefix
+        void FTC_Manager_Reset(@FFMPointer long manager);
+        @FFMNoPrefix
+        void FTC_Manager_Done(@FFMPointer long manager);
+        @FFMNoPrefix
+        int FTC_Manager_LookupFace(@FFMPointer long manager, @FFMPointer long face_id, @FFMPointer long aface);
+        @FFMNoPrefix
+        int FTC_Manager_LookupSize(@FFMPointer long manager, @FFMPointer long scaler, @FFMPointer long asize);
+        @FFMNoPrefix
+        void FTC_Node_Unref(@FFMPointer long node, @FFMPointer long manager);
+        @FFMNoPrefix
+        void FTC_Manager_RemoveFaceID(@FFMPointer long manager, @FFMPointer long face_id);
+        @FFMNoPrefix
+        int FTC_CMapCache_New(@FFMPointer long manager, @FFMPointer long acache);
+        @FFMNoPrefix
+        int FTC_CMapCache_Lookup(@FFMPointer long cache, @FFMPointer long face_id, int cmap_index, @FFMUnsigned int char_code);
+        @FFMNoPrefix
+        int FTC_ImageCache_New(@FFMPointer long manager, @FFMPointer long acache);
+        @FFMNoPrefix
+        int FTC_ImageCache_Lookup(@FFMPointer long cache, @FFMPointer long type, @FFMUnsigned int gindex, @FFMPointer long aglyph, @FFMNullable @FFMPointer long anode);
+        @FFMNoPrefix
+        int FTC_ImageCache_LookupScaler(@FFMPointer long cache, @FFMPointer long scaler, @FFMCLong @FFMUnsigned long load_flags, @FFMUnsigned int gindex, @FFMPointer long aglyph, @FFMNullable @FFMPointer long anode);
+        @FFMNoPrefix
+        int FTC_SBitCache_New(@FFMPointer long manager, @FFMPointer long acache);
+        @FFMNoPrefix
+        int FTC_SBitCache_Lookup(@FFMPointer long cache, @FFMPointer long type, @FFMUnsigned int gindex, @FFMPointer long sbit, @FFMNullable @FFMPointer long anode);
+        @FFMNoPrefix
+        int FTC_SBitCache_LookupScaler(@FFMPointer long cache, @FFMPointer long scaler, @FFMCLong @FFMUnsigned long load_flags, @FFMUnsigned int gindex, @FFMPointer long sbit, @FFMNullable @FFMPointer long anode);
+        int Get_CID_Registry_Ordering_Supplement(@FFMPointer long face, @FFMPointer long registry, @FFMPointer long ordering, @FFMPointer long supplement);
+        int Get_CID_Is_Internally_CID_Keyed(@FFMPointer long face, @FFMPointer long is_cid);
+        int Get_CID_From_Glyph_Index(@FFMPointer long face, @FFMUnsigned int glyph_index, @FFMPointer long cid);
+        int Palette_Data_Get(@FFMPointer long face, @FFMPointer long apalette);
+        int Palette_Select(@FFMPointer long face, @FFMUnsigned short palette_index, @FFMNullable @FFMPointer long apalette);
+        int Palette_Set_Foreground_Color(@FFMPointer long face, @FFMByValue FT_Color.FFM foreground_color);
+        boolean Get_Color_Glyph_Layer(@FFMPointer long face, @FFMUnsigned int base_glyph, @FFMPointer long aglyph_index, @FFMPointer long acolor_index, @FFMPointer long iterator);
+        boolean Get_Color_Glyph_Paint(@FFMPointer long face, @FFMUnsigned int base_glyph, @FFMUnsigned int root_transform, @FFMPointer long paint);
+        boolean Get_Color_Glyph_ClipBox(@FFMPointer long face, @FFMUnsigned int base_glyph, @FFMPointer long clip_box);
+        boolean Get_Paint_Layers(@FFMPointer long face, @FFMPointer long iterator, @FFMPointer long paint);
+        boolean Get_Colorline_Stops(@FFMPointer long face, @FFMPointer long color_stop, @FFMPointer long iterator);
+        boolean Get_Paint(@FFMPointer long face, @FFMByValue FT_OpaquePaint.FFM opaque_paint, @FFMPointer long paint);
+        @FFMPointer long Error_String(int error_code);
+        @FFMPointer long Get_Font_Format(@FFMPointer long face);
+        int Get_Gasp(@FFMPointer long face, @FFMUnsigned int ppem);
+        int New_Glyph(@FFMPointer long library, @FFMUnsigned int format, @FFMPointer long aglyph);
+        int Get_Glyph(@FFMPointer long slot, @FFMPointer long aglyph);
+        int Glyph_Copy(@FFMPointer long source, @FFMPointer long target);
+        int Glyph_Transform(@FFMPointer long glyph, @FFMNullable @FFMPointer long matrix, @FFMNullable @FFMPointer long delta);
+        void Glyph_Get_CBox(@FFMPointer long glyph, @FFMUnsigned int bbox_mode, @FFMPointer long acbox);
+        int Glyph_To_Bitmap(@FFMPointer long the_glyph, @FFMUnsigned int render_mode, @FFMNullable @FFMPointer long origin, boolean destroy);
+        void Done_Glyph(@FFMNullable @FFMPointer long glyph);
+        void Matrix_Multiply(@FFMPointer long a, @FFMPointer long b);
+        int Matrix_Invert(@FFMPointer long matrix);
+        int TrueTypeGX_Validate(@FFMPointer long face, @FFMUnsigned int validation_flags, @FFMPointer long tables, @FFMUnsigned int table_length);
+        void TrueTypeGX_Free(@FFMPointer long face, @FFMPointer long table);
+        int ClassicKern_Validate(@FFMPointer long face, @FFMUnsigned int validation_flags, @FFMPointer long ckern_table);
+        void ClassicKern_Free(@FFMPointer long face, @FFMPointer long table);
+        int Stream_OpenGzip(@FFMPointer long stream, @FFMPointer long source);
+        int Gzip_Uncompress(@FFMPointer long memory, @FFMPointer long output, @FFMPointer long output_len, @FFMPointer long input, @FFMCLong @FFMUnsigned long input_len);
+        int Library_SetLcdFilter(@FFMPointer long library, @FFMUnsigned int filter);
+        int Library_SetLcdFilterWeights(@FFMPointer long library, @FFMPointer long weights);
+        int Library_SetLcdGeometry(@FFMPointer long library, @FFMPointer long sub);
+        @FFMPointer long List_Find(@FFMPointer long list, @FFMPointer long data);
+        void List_Add(@FFMPointer long list, @FFMPointer long node);
+        void List_Insert(@FFMPointer long list, @FFMPointer long node);
+        void List_Remove(@FFMPointer long list, @FFMPointer long node);
+        void List_Up(@FFMPointer long list, @FFMPointer long node);
+        int List_Iterate(@FFMPointer long list, @FFMPointer long iterator, @FFMNullable @FFMPointer long user);
+        void List_Finalize(@FFMPointer long list, @FFMNullable @FFMPointer long destroy, @FFMPointer long memory, @FFMNullable @FFMPointer long user);
+        int Stream_OpenLZW(@FFMPointer long stream, @FFMPointer long source);
+        int Get_Multi_Master(@FFMPointer long face, @FFMPointer long amaster);
+        int Get_MM_Var(@FFMPointer long face, @FFMPointer long amaster);
+        int Done_MM_Var(@FFMPointer long library, @FFMPointer long amaster);
+        int Set_MM_Design_Coordinates(@FFMPointer long face, @FFMUnsigned int num_coords, @FFMPointer long coords);
+        int Set_Var_Design_Coordinates(@FFMPointer long face, @FFMUnsigned int num_coords, @FFMPointer long coords);
+        int Get_Var_Design_Coordinates(@FFMPointer long face, @FFMUnsigned int num_coords, @FFMPointer long coords);
+        int Set_MM_Blend_Coordinates(@FFMPointer long face, @FFMUnsigned int num_coords, @FFMPointer long coords);
+        int Get_MM_Blend_Coordinates(@FFMPointer long face, @FFMUnsigned int num_coords, @FFMPointer long coords);
+        int Set_Var_Blend_Coordinates(@FFMPointer long face, @FFMUnsigned int num_coords, @FFMPointer long coords);
+        int Get_Var_Blend_Coordinates(@FFMPointer long face, @FFMUnsigned int num_coords, @FFMPointer long coords);
+        int Set_MM_WeightVector(@FFMPointer long face, @FFMUnsigned int len, @FFMNullable @FFMPointer long weightvector);
+        int Get_MM_WeightVector(@FFMPointer long face, @FFMPointer long len, @FFMPointer long weightvector);
+        int Get_Var_Axis_Flags(@FFMPointer long master, @FFMUnsigned int axis_index, @FFMPointer long flags);
+        int Set_Named_Instance(@FFMPointer long face, @FFMUnsigned int instance_index);
+        int Get_Default_Named_Instance(@FFMPointer long face, @FFMPointer long instance_index);
+        int Add_Module(@FFMPointer long library, @FFMPointer long clazz);
+        @FFMPointer long Get_Module(@FFMPointer long library, @FFMPointer long module_name);
+        int Remove_Module(@FFMPointer long library, @FFMPointer long module);
+        int Property_Set(@FFMPointer long library, @FFMPointer long module_name, @FFMPointer long property_name, @FFMPointer long value);
+        int Property_Get(@FFMPointer long library, @FFMPointer long module_name, @FFMPointer long property_name, @FFMPointer long value);
+        void Set_Default_Properties(@FFMPointer long library);
+        int Reference_Library(@FFMPointer long library);
+        int New_Library(@FFMPointer long memory, @FFMPointer long alibrary);
+        int Done_Library(@FFMPointer long library);
+        void Set_Debug_Hook(@FFMPointer long library, @FFMUnsigned int hook_index, @FFMNullable @FFMPointer long debug_hook);
+        void Add_Default_Modules(@FFMPointer long library);
+        int Get_TrueType_Engine_Type(@FFMPointer long library);
+        int OpenType_Validate(@FFMPointer long face, @FFMUnsigned int validation_flags, @FFMPointer long BASE_table, @FFMPointer long GDEF_table, @FFMPointer long GPOS_table, @FFMPointer long GSUB_table, @FFMPointer long JSTF_table);
+        void OpenType_Free(@FFMPointer long face, @FFMPointer long table);
+        int Outline_Decompose(@FFMPointer long outline, @FFMPointer long func_interface, @FFMNullable @FFMPointer long user);
+        int Outline_New(@FFMPointer long library, @FFMUnsigned int numPoints, int numContours, @FFMPointer long anoutline);
+        int Outline_Done(@FFMPointer long library, @FFMPointer long outline);
+        int Outline_Check(@FFMPointer long outline);
+        void Outline_Get_CBox(@FFMPointer long outline, @FFMPointer long acbox);
+        void Outline_Translate(@FFMPointer long outline, @FFMCLong long xOffset, @FFMCLong long yOffset);
+        int Outline_Copy(@FFMPointer long source, @FFMPointer long target);
+        void Outline_Transform(@FFMPointer long outline, @FFMPointer long matrix);
+        int Outline_Embolden(@FFMPointer long outline, @FFMCLong long strength);
+        int Outline_EmboldenXY(@FFMPointer long outline, @FFMCLong long xstrength, @FFMCLong long ystrength);
+        void Outline_Reverse(@FFMPointer long outline);
+        int Outline_Get_Bitmap(@FFMPointer long library, @FFMPointer long outline, @FFMPointer long abitmap);
+        int Outline_Render(@FFMPointer long library, @FFMPointer long outline, @FFMPointer long params);
+        int Outline_Get_Orientation(@FFMPointer long outline);
+        int Get_PFR_Metrics(@FFMPointer long face, @FFMNullable @FFMPointer long aoutline_resolution, @FFMNullable @FFMPointer long ametrics_resolution, @FFMNullable @FFMPointer long ametrics_x_scale, @FFMNullable @FFMPointer long ametrics_y_scale);
+        int Get_PFR_Kerning(@FFMPointer long face, @FFMUnsigned int left, @FFMUnsigned int right, @FFMPointer long avector);
+        int Get_PFR_Advance(@FFMPointer long face, @FFMUnsigned int gindex, @FFMPointer long aadvance);
+        @FFMPointer long Get_Renderer(@FFMPointer long library, @FFMUnsigned int format);
+        int Set_Renderer(@FFMPointer long library, @FFMPointer long renderer, @FFMUnsigned int num_params, @FFMPointer long parameters);
+        int New_Size(@FFMPointer long face, @FFMPointer long size);
+        int Done_Size(@FFMPointer long size);
+        int Activate_Size(@FFMPointer long size);
+        int Get_Sfnt_Name_Count(@FFMPointer long face);
+        int Get_Sfnt_Name(@FFMPointer long face, @FFMUnsigned int idx, @FFMPointer long aname);
+        int Get_Sfnt_LangTag(@FFMPointer long face, @FFMUnsigned int langID, @FFMPointer long alangTag);
+        int Outline_GetInsideBorder(@FFMPointer long outline);
+        int Outline_GetOutsideBorder(@FFMPointer long outline);
+        int Stroker_New(@FFMPointer long library, @FFMPointer long astroker);
+        void Stroker_Set(@FFMPointer long stroker, @FFMCLong long radius, @FFMUnsigned int line_cap, @FFMUnsigned int line_join, @FFMCLong long miter_limit);
+        void Stroker_Rewind(@FFMPointer long stroker);
+        int Stroker_ParseOutline(@FFMPointer long stroker, @FFMPointer long outline, boolean opened);
+        int Stroker_BeginSubPath(@FFMPointer long stroker, @FFMPointer long to, boolean open);
+        int Stroker_EndSubPath(@FFMPointer long stroker);
+        int Stroker_LineTo(@FFMPointer long stroker, @FFMPointer long to);
+        int Stroker_ConicTo(@FFMPointer long stroker, @FFMPointer long control, @FFMPointer long to);
+        int Stroker_CubicTo(@FFMPointer long stroker, @FFMPointer long control1, @FFMPointer long control2, @FFMPointer long to);
+        int Stroker_GetBorderCounts(@FFMPointer long stroker, @FFMUnsigned int border, @FFMPointer long anum_points, @FFMPointer long anum_contours);
+        void Stroker_ExportBorder(@FFMPointer long stroker, @FFMUnsigned int border, @FFMPointer long outline);
+        int Stroker_GetCounts(@FFMPointer long stroker, @FFMPointer long anum_points, @FFMPointer long anum_contours);
+        void Stroker_Export(@FFMPointer long stroker, @FFMPointer long outline);
+        void Stroker_Done(@FFMPointer long stroker);
+        int Glyph_Stroke(@FFMPointer long pglyph, @FFMPointer long stroker, boolean destroy);
+        int Glyph_StrokeBorder(@FFMPointer long pglyph, @FFMPointer long stroker, boolean inside, boolean destroy);
+        void GlyphSlot_Embolden(@FFMPointer long slot);
+        void GlyphSlot_AdjustWeight(@FFMPointer long slot, @FFMCLong long xdelta, @FFMCLong long ydelta);
+        void GlyphSlot_Oblique(@FFMPointer long slot);
+        void GlyphSlot_Slant(@FFMPointer long slot, @FFMCLong long xslant, @FFMCLong long yslant);
+        @FFMCLong long Sin(@FFMCLong long angle);
+        @FFMCLong long Cos(@FFMCLong long angle);
+        @FFMCLong long Tan(@FFMCLong long angle);
+        @FFMCLong long Atan2(@FFMCLong long x, @FFMCLong long y);
+        @FFMCLong long Angle_Diff(@FFMCLong long angle1, @FFMCLong long angle2);
+        void Vector_Unit(@FFMPointer long vec, @FFMCLong long angle);
+        void Vector_Rotate(@FFMPointer long vec, @FFMCLong long angle);
+        @FFMCLong long Vector_Length(@FFMPointer long vec);
+        void Vector_Polarize(@FFMPointer long vec, @FFMPointer long length, @FFMPointer long angle);
+        void Vector_From_Polar(@FFMPointer long vec, @FFMCLong long length, @FFMCLong long angle);
+        int Has_PS_Glyph_Names(@FFMPointer long face);
+        int Get_PS_Font_Info(@FFMPointer long face, @FFMPointer long afont_info);
+        int Get_PS_Font_Private(@FFMPointer long face, @FFMPointer long afont_private);
+        @FFMCLong long Get_PS_Font_Value(@FFMPointer long face, @FFMUnsigned int key, @FFMUnsigned int idx, @FFMNullable @FFMPointer long value, @FFMCLong long value_len);
+        @FFMPointer long Get_Sfnt_Table(@FFMPointer long face, @FFMUnsigned int tag);
+        int Load_Sfnt_Table(@FFMPointer long face, @FFMCLong @FFMUnsigned long tag, @FFMCLong long offset, @FFMNullable @FFMPointer long buffer, @FFMNullable @FFMPointer long length);
+        int Sfnt_Table_Info(@FFMPointer long face, @FFMUnsigned int table_index, @FFMNullable @FFMPointer long tag, @FFMNullable @FFMPointer long length);
+        @FFMCLong @FFMUnsigned long Get_CMap_Language_ID(@FFMPointer long charmap);
+        @FFMCLong long Get_CMap_Format(@FFMPointer long charmap);
     }
 
     /** Returns the freetype {@link SharedLibrary}. */
@@ -1540,64 +1556,42 @@ public class FreeType {
     // --- [ FT_Init_FreeType ] ---
 
     /** {@code FT_Error FT_Init_FreeType(FT_Library * alibrary)} */
-    public static int nFT_Init_FreeType(long alibrary) {
-        long __functionAddress = Functions.Init_FreeType;
-        return invokePI(alibrary, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Init_FreeType(FT_Library * alibrary)} */
-    @NativeType("FT_Error")
-    public static int FT_Init_FreeType(@NativeType("FT_Library *") PointerBuffer alibrary) {
+    public static @NativeType("FT_Error") int FT_Init_FreeType(@NativeType("FT_Library *") PointerBuffer alibrary) {
         if (CHECKS) {
             check(alibrary, 1);
         }
-        return nFT_Init_FreeType(memAddress(alibrary));
+        return $.Init_FreeType(memAddress(alibrary));
     }
 
     // --- [ FT_Done_FreeType ] ---
 
     /** {@code FT_Error FT_Done_FreeType(FT_Library library)} */
-    @NativeType("FT_Error")
-    public static int FT_Done_FreeType(@NativeType("FT_Library") long library) {
-        long __functionAddress = Functions.Done_FreeType;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePI(library, __functionAddress);
+    public static @NativeType("FT_Error") int FT_Done_FreeType(@NativeType("FT_Library") long library) {
+        return $.Done_FreeType(library);
     }
 
     // --- [ FT_New_Face ] ---
 
     /** {@code FT_Error FT_New_Face(FT_Library library, char const * filepathname, FT_Long face_index, FT_Face * aface)} */
-    public static int nFT_New_Face(long library, long filepathname, long face_index, long aface) {
-        long __functionAddress = Functions.New_Face;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPNPI(library, filepathname, face_index, aface, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_New_Face(FT_Library library, char const * filepathname, FT_Long face_index, FT_Face * aface)} */
-    @NativeType("FT_Error")
-    public static int FT_New_Face(@NativeType("FT_Library") long library, @NativeType("char const *") ByteBuffer filepathname, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
+    public static @NativeType("FT_Error") int FT_New_Face(@NativeType("FT_Library") long library, @NativeType("char const *") ByteBuffer filepathname, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
         if (CHECKS) {
             checkNT1(filepathname);
             check(aface, 1);
         }
-        return nFT_New_Face(library, memAddress(filepathname), face_index, memAddress(aface));
+        return $.New_Face(library, memAddress(filepathname), face_index, memAddress(aface));
     }
 
     /** {@code FT_Error FT_New_Face(FT_Library library, char const * filepathname, FT_Long face_index, FT_Face * aface)} */
-    @NativeType("FT_Error")
-    public static int FT_New_Face(@NativeType("FT_Library") long library, @NativeType("char const *") CharSequence filepathname, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
+    public static @NativeType("FT_Error") int FT_New_Face(@NativeType("FT_Library") long library, @NativeType("char const *") CharSequence filepathname, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
         if (CHECKS) {
             check(aface, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filepathname, true);
-            long filepathnameEncoded = stack.getPointerAddress();
-            return nFT_New_Face(library, filepathnameEncoded, face_index, memAddress(aface));
+            var filepathnameEncoded = stack.getPointerAddress();
+            return $.New_Face(library, filepathnameEncoded, face_index, memAddress(aface));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1606,68 +1600,41 @@ public class FreeType {
     // --- [ FT_New_Memory_Face ] ---
 
     /** {@code FT_Error FT_New_Memory_Face(FT_Library library, FT_Byte const * file_base, FT_Long file_size, FT_Long face_index, FT_Face * aface)} */
-    public static int nFT_New_Memory_Face(long library, long file_base, long file_size, long face_index, long aface) {
-        long __functionAddress = Functions.New_Memory_Face;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPNNPI(library, file_base, file_size, face_index, aface, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_New_Memory_Face(FT_Library library, FT_Byte const * file_base, FT_Long file_size, FT_Long face_index, FT_Face * aface)} */
-    @NativeType("FT_Error")
-    public static int FT_New_Memory_Face(@NativeType("FT_Library") long library, @NativeType("FT_Byte const *") ByteBuffer file_base, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
+    public static @NativeType("FT_Error") int FT_New_Memory_Face(@NativeType("FT_Library") long library, @NativeType("FT_Byte const *") ByteBuffer file_base, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
         if (CHECKS) {
             check(aface, 1);
         }
-        return nFT_New_Memory_Face(library, memAddress(file_base), file_base.remaining(), face_index, memAddress(aface));
+        return $.New_Memory_Face(library, memAddress(file_base), (long)file_base.remaining(), face_index, memAddress(aface));
     }
 
     // --- [ FT_Open_Face ] ---
 
     /** {@code FT_Error FT_Open_Face(FT_Library library, FT_Open_Args const * args, FT_Long face_index, FT_Face * aface)} */
-    public static int nFT_Open_Face(long library, long args, long face_index, long aface) {
-        long __functionAddress = Functions.Open_Face;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPNPI(library, args, face_index, aface, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Open_Face(FT_Library library, FT_Open_Args const * args, FT_Long face_index, FT_Face * aface)} */
-    @NativeType("FT_Error")
-    public static int FT_Open_Face(@NativeType("FT_Library") long library, @NativeType("FT_Open_Args const *") FT_Open_Args args, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
+    public static @NativeType("FT_Error") int FT_Open_Face(@NativeType("FT_Library") long library, @NativeType("FT_Open_Args const *") FT_Open_Args args, @NativeType("FT_Long") long face_index, @NativeType("FT_Face *") PointerBuffer aface) {
         if (CHECKS) {
             check(aface, 1);
         }
-        return nFT_Open_Face(library, args.address(), face_index, memAddress(aface));
+        return $.Open_Face(library, args.address(), face_index, memAddress(aface));
     }
 
     // --- [ FT_Attach_File ] ---
 
     /** {@code FT_Error FT_Attach_File(FT_Face face, char const * filepathname)} */
-    public static int nFT_Attach_File(long face, long filepathname) {
-        long __functionAddress = Functions.Attach_File;
-        return invokePPI(face, filepathname, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Attach_File(FT_Face face, char const * filepathname)} */
-    @NativeType("FT_Error")
-    public static int FT_Attach_File(FT_Face face, @NativeType("char const *") ByteBuffer filepathname) {
+    public static @NativeType("FT_Error") int FT_Attach_File(FT_Face face, @NativeType("char const *") ByteBuffer filepathname) {
         if (CHECKS) {
             checkNT1(filepathname);
         }
-        return nFT_Attach_File(face.address(), memAddress(filepathname));
+        return $.Attach_File(face.address(), memAddress(filepathname));
     }
 
     /** {@code FT_Error FT_Attach_File(FT_Face face, char const * filepathname)} */
-    @NativeType("FT_Error")
-    public static int FT_Attach_File(FT_Face face, @NativeType("char const *") CharSequence filepathname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("FT_Error") int FT_Attach_File(FT_Face face, @NativeType("char const *") CharSequence filepathname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filepathname, true);
-            long filepathnameEncoded = stack.getPointerAddress();
-            return nFT_Attach_File(face.address(), filepathnameEncoded);
+            var filepathnameEncoded = stack.getPointerAddress();
+            return $.Attach_File(face.address(), filepathnameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1676,329 +1643,177 @@ public class FreeType {
     // --- [ FT_Attach_Stream ] ---
 
     /** {@code FT_Error FT_Attach_Stream(FT_Face face, FT_Open_Args const * parameters)} */
-    public static int nFT_Attach_Stream(long face, long parameters) {
-        long __functionAddress = Functions.Attach_Stream;
-        return invokePPI(face, parameters, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Attach_Stream(FT_Face face, FT_Open_Args const * parameters)} */
-    @NativeType("FT_Error")
-    public static int FT_Attach_Stream(FT_Face face, @NativeType("FT_Open_Args const *") FT_Open_Args parameters) {
-        return nFT_Attach_Stream(face.address(), parameters.address());
+    public static @NativeType("FT_Error") int FT_Attach_Stream(FT_Face face, @NativeType("FT_Open_Args const *") FT_Open_Args parameters) {
+        return $.Attach_Stream(face.address(), parameters.address());
     }
 
     // --- [ FT_Reference_Face ] ---
 
     /** {@code FT_Error FT_Reference_Face(FT_Face face)} */
-    public static int nFT_Reference_Face(long face) {
-        long __functionAddress = Functions.Reference_Face;
-        return invokePI(face, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Reference_Face(FT_Face face)} */
-    @NativeType("FT_Error")
-    public static int FT_Reference_Face(FT_Face face) {
-        return nFT_Reference_Face(face.address());
+    public static @NativeType("FT_Error") int FT_Reference_Face(FT_Face face) {
+        return $.Reference_Face(face.address());
     }
 
     // --- [ FT_Done_Face ] ---
 
     /** {@code FT_Error FT_Done_Face(FT_Face face)} */
-    public static int nFT_Done_Face(long face) {
-        long __functionAddress = Functions.Done_Face;
-        return invokePI(face, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Done_Face(FT_Face face)} */
-    @NativeType("FT_Error")
-    public static int FT_Done_Face(FT_Face face) {
-        return nFT_Done_Face(face.address());
+    public static @NativeType("FT_Error") int FT_Done_Face(FT_Face face) {
+        return $.Done_Face(face.address());
     }
 
     // --- [ FT_Select_Size ] ---
 
     /** {@code FT_Error FT_Select_Size(FT_Face face, FT_Int strike_index)} */
-    public static int nFT_Select_Size(long face, int strike_index) {
-        long __functionAddress = Functions.Select_Size;
-        return invokePI(face, strike_index, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Select_Size(FT_Face face, FT_Int strike_index)} */
-    @NativeType("FT_Error")
-    public static int FT_Select_Size(FT_Face face, @NativeType("FT_Int") int strike_index) {
-        return nFT_Select_Size(face.address(), strike_index);
+    public static @NativeType("FT_Error") int FT_Select_Size(FT_Face face, @NativeType("FT_Int") int strike_index) {
+        return $.Select_Size(face.address(), strike_index);
     }
 
     // --- [ FT_Request_Size ] ---
 
     /** {@code FT_Error FT_Request_Size(FT_Face face, FT_Size_Request req)} */
-    public static int nFT_Request_Size(long face, long req) {
-        long __functionAddress = Functions.Request_Size;
-        return invokePPI(face, req, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Request_Size(FT_Face face, FT_Size_Request req)} */
-    @NativeType("FT_Error")
-    public static int FT_Request_Size(FT_Face face, FT_Size_Request req) {
-        return nFT_Request_Size(face.address(), req.address());
+    public static @NativeType("FT_Error") int FT_Request_Size(FT_Face face, FT_Size_Request req) {
+        return $.Request_Size(face.address(), req.address());
     }
 
     // --- [ FT_Set_Char_Size ] ---
 
     /** {@code FT_Error FT_Set_Char_Size(FT_Face face, FT_F26Dot6 char_width, FT_F26Dot6 char_height, FT_UInt horz_resolution, FT_UInt vert_resolution)} */
-    public static int nFT_Set_Char_Size(long face, long char_width, long char_height, int horz_resolution, int vert_resolution) {
-        long __functionAddress = Functions.Set_Char_Size;
-        return invokePNNI(face, char_width, char_height, horz_resolution, vert_resolution, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_Char_Size(FT_Face face, FT_F26Dot6 char_width, FT_F26Dot6 char_height, FT_UInt horz_resolution, FT_UInt vert_resolution)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_Char_Size(FT_Face face, @NativeType("FT_F26Dot6") long char_width, @NativeType("FT_F26Dot6") long char_height, @NativeType("FT_UInt") int horz_resolution, @NativeType("FT_UInt") int vert_resolution) {
-        return nFT_Set_Char_Size(face.address(), char_width, char_height, horz_resolution, vert_resolution);
+    public static @NativeType("FT_Error") int FT_Set_Char_Size(FT_Face face, @NativeType("FT_F26Dot6") long char_width, @NativeType("FT_F26Dot6") long char_height, @NativeType("FT_UInt") int horz_resolution, @NativeType("FT_UInt") int vert_resolution) {
+        return $.Set_Char_Size(face.address(), char_width, char_height, horz_resolution, vert_resolution);
     }
 
     // --- [ FT_Set_Pixel_Sizes ] ---
 
     /** {@code FT_Error FT_Set_Pixel_Sizes(FT_Face face, FT_UInt pixel_width, FT_UInt pixel_height)} */
-    public static int nFT_Set_Pixel_Sizes(long face, int pixel_width, int pixel_height) {
-        long __functionAddress = Functions.Set_Pixel_Sizes;
-        return invokePI(face, pixel_width, pixel_height, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_Pixel_Sizes(FT_Face face, FT_UInt pixel_width, FT_UInt pixel_height)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_Pixel_Sizes(FT_Face face, @NativeType("FT_UInt") int pixel_width, @NativeType("FT_UInt") int pixel_height) {
-        return nFT_Set_Pixel_Sizes(face.address(), pixel_width, pixel_height);
+    public static @NativeType("FT_Error") int FT_Set_Pixel_Sizes(FT_Face face, @NativeType("FT_UInt") int pixel_width, @NativeType("FT_UInt") int pixel_height) {
+        return $.Set_Pixel_Sizes(face.address(), pixel_width, pixel_height);
     }
 
     // --- [ FT_Load_Glyph ] ---
 
     /** {@code FT_Error FT_Load_Glyph(FT_Face face, FT_UInt glyph_index, FT_Int32 load_flags)} */
-    public static int nFT_Load_Glyph(long face, int glyph_index, int load_flags) {
-        long __functionAddress = Functions.Load_Glyph;
-        return invokePI(face, glyph_index, load_flags, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Load_Glyph(FT_Face face, FT_UInt glyph_index, FT_Int32 load_flags)} */
-    @NativeType("FT_Error")
-    public static int FT_Load_Glyph(FT_Face face, @NativeType("FT_UInt") int glyph_index, @NativeType("FT_Int32") int load_flags) {
-        return nFT_Load_Glyph(face.address(), glyph_index, load_flags);
+    public static @NativeType("FT_Error") int FT_Load_Glyph(FT_Face face, @NativeType("FT_UInt") int glyph_index, @NativeType("FT_Int32") int load_flags) {
+        return $.Load_Glyph(face.address(), glyph_index, load_flags);
     }
 
     // --- [ FT_Load_Char ] ---
 
     /** {@code FT_Error FT_Load_Char(FT_Face face, FT_ULong char_code, FT_Int32 load_flags)} */
-    public static int nFT_Load_Char(long face, long char_code, int load_flags) {
-        long __functionAddress = Functions.Load_Char;
-        return invokePNI(face, char_code, load_flags, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Load_Char(FT_Face face, FT_ULong char_code, FT_Int32 load_flags)} */
-    @NativeType("FT_Error")
-    public static int FT_Load_Char(FT_Face face, @NativeType("FT_ULong") long char_code, @NativeType("FT_Int32") int load_flags) {
-        return nFT_Load_Char(face.address(), char_code, load_flags);
+    public static @NativeType("FT_Error") int FT_Load_Char(FT_Face face, @NativeType("FT_ULong") long char_code, @NativeType("FT_Int32") int load_flags) {
+        return $.Load_Char(face.address(), char_code, load_flags);
     }
 
     // --- [ FT_Set_Transform ] ---
 
     /** {@code void FT_Set_Transform(FT_Face face, FT_Matrix * matrix, FT_Vector * delta)} */
-    public static void nFT_Set_Transform(long face, long matrix, long delta) {
-        long __functionAddress = Functions.Set_Transform;
-        invokePPPV(face, matrix, delta, __functionAddress);
-    }
-
-    /** {@code void FT_Set_Transform(FT_Face face, FT_Matrix * matrix, FT_Vector * delta)} */
-    public static void FT_Set_Transform(FT_Face face, @NativeType("FT_Matrix *") @Nullable FT_Matrix matrix, @NativeType("FT_Vector *") @Nullable FT_Vector delta) {
-        nFT_Set_Transform(face.address(), memAddressSafe(matrix), memAddressSafe(delta));
+    public static void FT_Set_Transform(FT_Face face, @Nullable @NativeType("FT_Matrix *") FT_Matrix matrix, @Nullable @NativeType("FT_Vector *") FT_Vector delta) {
+        $.Set_Transform(face.address(), memAddressSafe(matrix), memAddressSafe(delta));
     }
 
     // --- [ FT_Get_Transform ] ---
 
     /** {@code void FT_Get_Transform(FT_Face face, FT_Matrix * matrix, FT_Vector * delta)} */
-    public static void nFT_Get_Transform(long face, long matrix, long delta) {
-        long __functionAddress = Functions.Get_Transform;
-        invokePPPV(face, matrix, delta, __functionAddress);
-    }
-
-    /** {@code void FT_Get_Transform(FT_Face face, FT_Matrix * matrix, FT_Vector * delta)} */
-    public static void FT_Get_Transform(FT_Face face, @NativeType("FT_Matrix *") @Nullable FT_Matrix matrix, @NativeType("FT_Vector *") @Nullable FT_Vector delta) {
-        nFT_Get_Transform(face.address(), memAddressSafe(matrix), memAddressSafe(delta));
+    public static void FT_Get_Transform(FT_Face face, @Nullable @NativeType("FT_Matrix *") FT_Matrix matrix, @Nullable @NativeType("FT_Vector *") FT_Vector delta) {
+        $.Get_Transform(face.address(), memAddressSafe(matrix), memAddressSafe(delta));
     }
 
     // --- [ FT_Render_Glyph ] ---
 
     /** {@code FT_Error FT_Render_Glyph(FT_GlyphSlot slot, FT_Render_Mode render_mode)} */
-    public static int nFT_Render_Glyph(long slot, int render_mode) {
-        long __functionAddress = Functions.Render_Glyph;
-        return invokePI(slot, render_mode, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Render_Glyph(FT_GlyphSlot slot, FT_Render_Mode render_mode)} */
-    @NativeType("FT_Error")
-    public static int FT_Render_Glyph(FT_GlyphSlot slot, @NativeType("FT_Render_Mode") int render_mode) {
-        return nFT_Render_Glyph(slot.address(), render_mode);
+    public static @NativeType("FT_Error") int FT_Render_Glyph(FT_GlyphSlot slot, @NativeType("FT_Render_Mode") int render_mode) {
+        return $.Render_Glyph(slot.address(), render_mode);
     }
 
     // --- [ FT_Get_Kerning ] ---
 
     /** {@code FT_Error FT_Get_Kerning(FT_Face face, FT_UInt left_glyph, FT_UInt right_glyph, FT_UInt kern_mode, FT_Vector * akerning)} */
-    public static int nFT_Get_Kerning(long face, int left_glyph, int right_glyph, int kern_mode, long akerning) {
-        long __functionAddress = Functions.Get_Kerning;
-        return invokePPI(face, left_glyph, right_glyph, kern_mode, akerning, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Kerning(FT_Face face, FT_UInt left_glyph, FT_UInt right_glyph, FT_UInt kern_mode, FT_Vector * akerning)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Kerning(FT_Face face, @NativeType("FT_UInt") int left_glyph, @NativeType("FT_UInt") int right_glyph, @NativeType("FT_UInt") int kern_mode, @NativeType("FT_Vector *") FT_Vector akerning) {
-        return nFT_Get_Kerning(face.address(), left_glyph, right_glyph, kern_mode, akerning.address());
+    public static @NativeType("FT_Error") int FT_Get_Kerning(FT_Face face, @NativeType("FT_UInt") int left_glyph, @NativeType("FT_UInt") int right_glyph, @NativeType("FT_UInt") int kern_mode, @NativeType("FT_Vector *") FT_Vector akerning) {
+        return $.Get_Kerning(face.address(), left_glyph, right_glyph, kern_mode, akerning.address());
     }
 
     // --- [ FT_Get_Track_Kerning ] ---
 
     /** {@code FT_Error FT_Get_Track_Kerning(FT_Face face, FT_Fixed point_size, FT_Int degree, FT_Fixed * akerning)} */
-    public static int nFT_Get_Track_Kerning(long face, long point_size, int degree, long akerning) {
-        long __functionAddress = Functions.Get_Track_Kerning;
-        return invokePNPI(face, point_size, degree, akerning, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Track_Kerning(FT_Face face, FT_Fixed point_size, FT_Int degree, FT_Fixed * akerning)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Track_Kerning(FT_Face face, @NativeType("FT_Fixed") long point_size, @NativeType("FT_Int") int degree, @NativeType("FT_Fixed *") CLongBuffer akerning) {
+    public static @NativeType("FT_Error") int FT_Get_Track_Kerning(FT_Face face, @NativeType("FT_Fixed") long point_size, @NativeType("FT_Int") int degree, @NativeType("FT_Fixed *") CLongBuffer akerning) {
         if (CHECKS) {
             check(akerning, 1);
         }
-        return nFT_Get_Track_Kerning(face.address(), point_size, degree, memAddress(akerning));
+        return $.Get_Track_Kerning(face.address(), point_size, degree, memAddress(akerning));
     }
 
     // --- [ FT_Select_Charmap ] ---
 
     /** {@code FT_Error FT_Select_Charmap(FT_Face face, FT_Encoding encoding)} */
-    public static int nFT_Select_Charmap(long face, int encoding) {
-        long __functionAddress = Functions.Select_Charmap;
-        return invokePI(face, encoding, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Select_Charmap(FT_Face face, FT_Encoding encoding)} */
-    @NativeType("FT_Error")
-    public static int FT_Select_Charmap(FT_Face face, @NativeType("FT_Encoding") int encoding) {
-        return nFT_Select_Charmap(face.address(), encoding);
+    public static @NativeType("FT_Error") int FT_Select_Charmap(FT_Face face, @NativeType("FT_Encoding") int encoding) {
+        return $.Select_Charmap(face.address(), encoding);
     }
 
     // --- [ FT_Set_Charmap ] ---
 
     /** {@code FT_Error FT_Set_Charmap(FT_Face face, FT_CharMap charmap)} */
-    public static int nFT_Set_Charmap(long face, long charmap) {
-        long __functionAddress = Functions.Set_Charmap;
-        return invokePPI(face, charmap, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_Charmap(FT_Face face, FT_CharMap charmap)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_Charmap(FT_Face face, FT_CharMap charmap) {
-        return nFT_Set_Charmap(face.address(), charmap.address());
+    public static @NativeType("FT_Error") int FT_Set_Charmap(FT_Face face, FT_CharMap charmap) {
+        return $.Set_Charmap(face.address(), charmap.address());
     }
 
     // --- [ FT_Get_Charmap_Index ] ---
 
     /** {@code FT_Int FT_Get_Charmap_Index(FT_CharMap charmap)} */
-    public static int nFT_Get_Charmap_Index(long charmap) {
-        long __functionAddress = Functions.Get_Charmap_Index;
-        return invokePI(charmap, __functionAddress);
-    }
-
-    /** {@code FT_Int FT_Get_Charmap_Index(FT_CharMap charmap)} */
-    @NativeType("FT_Int")
-    public static int FT_Get_Charmap_Index(FT_CharMap charmap) {
-        return nFT_Get_Charmap_Index(charmap.address());
+    public static @NativeType("FT_Int") int FT_Get_Charmap_Index(FT_CharMap charmap) {
+        return $.Get_Charmap_Index(charmap.address());
     }
 
     // --- [ FT_Get_Char_Index ] ---
 
     /** {@code FT_UInt FT_Get_Char_Index(FT_Face face, FT_ULong charcode)} */
-    public static int nFT_Get_Char_Index(long face, long charcode) {
-        long __functionAddress = Functions.Get_Char_Index;
-        return invokePNI(face, charcode, __functionAddress);
-    }
-
-    /** {@code FT_UInt FT_Get_Char_Index(FT_Face face, FT_ULong charcode)} */
-    @NativeType("FT_UInt")
-    public static int FT_Get_Char_Index(FT_Face face, @NativeType("FT_ULong") long charcode) {
-        return nFT_Get_Char_Index(face.address(), charcode);
+    public static @NativeType("FT_UInt") int FT_Get_Char_Index(FT_Face face, @NativeType("FT_ULong") long charcode) {
+        return $.Get_Char_Index(face.address(), charcode);
     }
 
     // --- [ FT_Get_First_Char ] ---
 
     /** {@code FT_ULong FT_Get_First_Char(FT_Face face, FT_UInt * agindex)} */
-    public static long nFT_Get_First_Char(long face, long agindex) {
-        long __functionAddress = Functions.Get_First_Char;
-        return invokePPN(face, agindex, __functionAddress);
-    }
-
-    /** {@code FT_ULong FT_Get_First_Char(FT_Face face, FT_UInt * agindex)} */
-    @NativeType("FT_ULong")
-    public static long FT_Get_First_Char(FT_Face face, @NativeType("FT_UInt *") IntBuffer agindex) {
+    public static @NativeType("FT_ULong") long FT_Get_First_Char(FT_Face face, @NativeType("FT_UInt *") IntBuffer agindex) {
         if (CHECKS) {
             check(agindex, 1);
         }
-        return nFT_Get_First_Char(face.address(), memAddress(agindex));
+        return $.Get_First_Char(face.address(), memAddress(agindex));
     }
 
     // --- [ FT_Get_Next_Char ] ---
 
     /** {@code FT_ULong FT_Get_Next_Char(FT_Face face, FT_ULong char_code, FT_UInt * agindex)} */
-    public static long nFT_Get_Next_Char(long face, long char_code, long agindex) {
-        long __functionAddress = Functions.Get_Next_Char;
-        return invokePNPN(face, char_code, agindex, __functionAddress);
-    }
-
-    /** {@code FT_ULong FT_Get_Next_Char(FT_Face face, FT_ULong char_code, FT_UInt * agindex)} */
-    @NativeType("FT_ULong")
-    public static long FT_Get_Next_Char(FT_Face face, @NativeType("FT_ULong") long char_code, @NativeType("FT_UInt *") IntBuffer agindex) {
+    public static @NativeType("FT_ULong") long FT_Get_Next_Char(FT_Face face, @NativeType("FT_ULong") long char_code, @NativeType("FT_UInt *") IntBuffer agindex) {
         if (CHECKS) {
             check(agindex, 1);
         }
-        return nFT_Get_Next_Char(face.address(), char_code, memAddress(agindex));
+        return $.Get_Next_Char(face.address(), char_code, memAddress(agindex));
     }
 
     // --- [ FT_Face_Properties ] ---
 
     /** {@code FT_Error FT_Face_Properties(FT_Face face, FT_UInt num_properties, FT_Parameter * properties)} */
-    public static int nFT_Face_Properties(long face, int num_properties, long properties) {
-        long __functionAddress = Functions.Face_Properties;
-        return invokePPI(face, num_properties, properties, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Face_Properties(FT_Face face, FT_UInt num_properties, FT_Parameter * properties)} */
-    @NativeType("FT_Error")
-    public static int FT_Face_Properties(FT_Face face, @NativeType("FT_Parameter *") FT_Parameter.Buffer properties) {
-        return nFT_Face_Properties(face.address(), properties.remaining(), properties.address());
+    public static @NativeType("FT_Error") int FT_Face_Properties(FT_Face face, @NativeType("FT_Parameter *") FT_Parameter.Buffer properties) {
+        return $.Face_Properties(face.address(), properties.remaining(), properties.address());
     }
 
     // --- [ FT_Get_Name_Index ] ---
 
     /** {@code FT_UInt FT_Get_Name_Index(FT_Face face, FT_String const * glyph_name)} */
-    public static int nFT_Get_Name_Index(long face, long glyph_name) {
-        long __functionAddress = Functions.Get_Name_Index;
-        return invokePPI(face, glyph_name, __functionAddress);
-    }
-
-    /** {@code FT_UInt FT_Get_Name_Index(FT_Face face, FT_String const * glyph_name)} */
-    @NativeType("FT_UInt")
-    public static int FT_Get_Name_Index(FT_Face face, @NativeType("FT_String const *") ByteBuffer glyph_name) {
+    public static @NativeType("FT_UInt") int FT_Get_Name_Index(FT_Face face, @NativeType("FT_String const *") ByteBuffer glyph_name) {
         if (CHECKS) {
             checkNT1(glyph_name);
         }
-        return nFT_Get_Name_Index(face.address(), memAddress(glyph_name));
+        return $.Get_Name_Index(face.address(), memAddress(glyph_name));
     }
 
     /** {@code FT_UInt FT_Get_Name_Index(FT_Face face, FT_String const * glyph_name)} */
-    @NativeType("FT_UInt")
-    public static int FT_Get_Name_Index(FT_Face face, @NativeType("FT_String const *") CharSequence glyph_name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("FT_UInt") int FT_Get_Name_Index(FT_Face face, @NativeType("FT_String const *") CharSequence glyph_name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(glyph_name, true);
-            long glyph_nameEncoded = stack.getPointerAddress();
-            return nFT_Get_Name_Index(face.address(), glyph_nameEncoded);
+            var glyph_nameEncoded = stack.getPointerAddress();
+            return $.Get_Name_Index(face.address(), glyph_nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2007,213 +1822,123 @@ public class FreeType {
     // --- [ FT_Get_Glyph_Name ] ---
 
     /** {@code FT_Error FT_Get_Glyph_Name(FT_Face face, FT_UInt glyph_index, FT_Pointer buffer, FT_UInt buffer_max)} */
-    public static int nFT_Get_Glyph_Name(long face, int glyph_index, long buffer, int buffer_max) {
-        long __functionAddress = Functions.Get_Glyph_Name;
-        return invokePPI(face, glyph_index, buffer, buffer_max, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Glyph_Name(FT_Face face, FT_UInt glyph_index, FT_Pointer buffer, FT_UInt buffer_max)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Glyph_Name(FT_Face face, @NativeType("FT_UInt") int glyph_index, @NativeType("FT_Pointer") ByteBuffer buffer) {
-        return nFT_Get_Glyph_Name(face.address(), glyph_index, memAddress(buffer), buffer.remaining());
+    public static @NativeType("FT_Error") int FT_Get_Glyph_Name(FT_Face face, @NativeType("FT_UInt") int glyph_index, @NativeType("FT_Pointer") ByteBuffer buffer) {
+        return $.Get_Glyph_Name(face.address(), glyph_index, memAddress(buffer), buffer.remaining());
     }
 
     // --- [ FT_Get_Postscript_Name ] ---
 
     /** {@code char const * FT_Get_Postscript_Name(FT_Face face)} */
-    public static long nFT_Get_Postscript_Name(long face) {
-        long __functionAddress = Functions.Get_Postscript_Name;
-        return invokePP(face, __functionAddress);
-    }
-
-    /** {@code char const * FT_Get_Postscript_Name(FT_Face face)} */
-    @NativeType("char const *")
-    public static @Nullable String FT_Get_Postscript_Name(FT_Face face) {
-        long __result = nFT_Get_Postscript_Name(face.address());
+    public static @Nullable @NativeType("char const *") String FT_Get_Postscript_Name(FT_Face face) {
+        var __result = $.Get_Postscript_Name(face.address());
         return memASCIISafe(__result);
     }
 
     // --- [ FT_Get_SubGlyph_Info ] ---
 
     /** {@code FT_Error FT_Get_SubGlyph_Info(FT_GlyphSlot glyph, FT_UInt sub_index, FT_Int * p_index, FT_UInt * p_flags, FT_Int * p_arg1, FT_Int * p_arg2, FT_Matrix * p_transform)} */
-    public static int nFT_Get_SubGlyph_Info(long glyph, int sub_index, long p_index, long p_flags, long p_arg1, long p_arg2, long p_transform) {
-        long __functionAddress = Functions.Get_SubGlyph_Info;
-        return invokePPPPPPI(glyph, sub_index, p_index, p_flags, p_arg1, p_arg2, p_transform, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_SubGlyph_Info(FT_GlyphSlot glyph, FT_UInt sub_index, FT_Int * p_index, FT_UInt * p_flags, FT_Int * p_arg1, FT_Int * p_arg2, FT_Matrix * p_transform)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_SubGlyph_Info(FT_GlyphSlot glyph, @NativeType("FT_UInt") int sub_index, @NativeType("FT_Int *") IntBuffer p_index, @NativeType("FT_UInt *") IntBuffer p_flags, @NativeType("FT_Int *") IntBuffer p_arg1, @NativeType("FT_Int *") IntBuffer p_arg2, @NativeType("FT_Matrix *") FT_Matrix p_transform) {
+    public static @NativeType("FT_Error") int FT_Get_SubGlyph_Info(FT_GlyphSlot glyph, @NativeType("FT_UInt") int sub_index, @NativeType("FT_Int *") IntBuffer p_index, @NativeType("FT_UInt *") IntBuffer p_flags, @NativeType("FT_Int *") IntBuffer p_arg1, @NativeType("FT_Int *") IntBuffer p_arg2, @NativeType("FT_Matrix *") FT_Matrix p_transform) {
         if (CHECKS) {
             check(p_index, 1);
             check(p_flags, 1);
             check(p_arg1, 1);
             check(p_arg2, 1);
         }
-        return nFT_Get_SubGlyph_Info(glyph.address(), sub_index, memAddress(p_index), memAddress(p_flags), memAddress(p_arg1), memAddress(p_arg2), p_transform.address());
+        return $.Get_SubGlyph_Info(glyph.address(), sub_index, memAddress(p_index), memAddress(p_flags), memAddress(p_arg1), memAddress(p_arg2), p_transform.address());
     }
 
     // --- [ FT_Get_FSType_Flags ] ---
 
     /** {@code FT_UShort FT_Get_FSType_Flags(FT_Face face)} */
-    public static short nFT_Get_FSType_Flags(long face) {
-        long __functionAddress = Functions.Get_FSType_Flags;
-        return invokePC(face, __functionAddress);
-    }
-
-    /** {@code FT_UShort FT_Get_FSType_Flags(FT_Face face)} */
-    @NativeType("FT_UShort")
-    public static short FT_Get_FSType_Flags(FT_Face face) {
-        return nFT_Get_FSType_Flags(face.address());
+    public static @NativeType("FT_UShort") short FT_Get_FSType_Flags(FT_Face face) {
+        return $.Get_FSType_Flags(face.address());
     }
 
     // --- [ FT_Face_GetCharVariantIndex ] ---
 
     /** {@code FT_UInt FT_Face_GetCharVariantIndex(FT_Face face, FT_ULong charcode, FT_ULong variantSelector)} */
-    public static int nFT_Face_GetCharVariantIndex(long face, long charcode, long variantSelector) {
-        long __functionAddress = Functions.Face_GetCharVariantIndex;
-        return invokePNNI(face, charcode, variantSelector, __functionAddress);
-    }
-
-    /** {@code FT_UInt FT_Face_GetCharVariantIndex(FT_Face face, FT_ULong charcode, FT_ULong variantSelector)} */
-    @NativeType("FT_UInt")
-    public static int FT_Face_GetCharVariantIndex(FT_Face face, @NativeType("FT_ULong") long charcode, @NativeType("FT_ULong") long variantSelector) {
-        return nFT_Face_GetCharVariantIndex(face.address(), charcode, variantSelector);
+    public static @NativeType("FT_UInt") int FT_Face_GetCharVariantIndex(FT_Face face, @NativeType("FT_ULong") long charcode, @NativeType("FT_ULong") long variantSelector) {
+        return $.Face_GetCharVariantIndex(face.address(), charcode, variantSelector);
     }
 
     // --- [ FT_Face_GetCharVariantIsDefault ] ---
 
     /** {@code FT_Int FT_Face_GetCharVariantIsDefault(FT_Face face, FT_ULong charcode, FT_ULong variantSelector)} */
-    public static int nFT_Face_GetCharVariantIsDefault(long face, long charcode, long variantSelector) {
-        long __functionAddress = Functions.Face_GetCharVariantIsDefault;
-        return invokePNNI(face, charcode, variantSelector, __functionAddress);
-    }
-
-    /** {@code FT_Int FT_Face_GetCharVariantIsDefault(FT_Face face, FT_ULong charcode, FT_ULong variantSelector)} */
-    @NativeType("FT_Int")
-    public static int FT_Face_GetCharVariantIsDefault(FT_Face face, @NativeType("FT_ULong") long charcode, @NativeType("FT_ULong") long variantSelector) {
-        return nFT_Face_GetCharVariantIsDefault(face.address(), charcode, variantSelector);
+    public static @NativeType("FT_Int") int FT_Face_GetCharVariantIsDefault(FT_Face face, @NativeType("FT_ULong") long charcode, @NativeType("FT_ULong") long variantSelector) {
+        return $.Face_GetCharVariantIsDefault(face.address(), charcode, variantSelector);
     }
 
     // --- [ FT_Face_GetVariantSelectors ] ---
 
     /** {@code FT_UInt32 * FT_Face_GetVariantSelectors(FT_Face face)} */
-    public static long nFT_Face_GetVariantSelectors(long face) {
-        long __functionAddress = Functions.Face_GetVariantSelectors;
-        return invokePP(face, __functionAddress);
-    }
-
-    /** {@code FT_UInt32 * FT_Face_GetVariantSelectors(FT_Face face)} */
-    @NativeType("FT_UInt32 *")
-    public static long FT_Face_GetVariantSelectors(FT_Face face) {
-        return nFT_Face_GetVariantSelectors(face.address());
+    public static @NativeType("FT_UInt32 *") long FT_Face_GetVariantSelectors(FT_Face face) {
+        return $.Face_GetVariantSelectors(face.address());
     }
 
     // --- [ FT_Face_GetVariantsOfChar ] ---
 
     /** {@code FT_UInt32 * FT_Face_GetVariantsOfChar(FT_Face face, FT_ULong charcode)} */
-    public static long nFT_Face_GetVariantsOfChar(long face, long charcode) {
-        long __functionAddress = Functions.Face_GetVariantsOfChar;
-        return invokePNP(face, charcode, __functionAddress);
-    }
-
-    /** {@code FT_UInt32 * FT_Face_GetVariantsOfChar(FT_Face face, FT_ULong charcode)} */
-    @NativeType("FT_UInt32 *")
-    public static long FT_Face_GetVariantsOfChar(FT_Face face, @NativeType("FT_ULong") long charcode) {
-        return nFT_Face_GetVariantsOfChar(face.address(), charcode);
+    public static @NativeType("FT_UInt32 *") long FT_Face_GetVariantsOfChar(FT_Face face, @NativeType("FT_ULong") long charcode) {
+        return $.Face_GetVariantsOfChar(face.address(), charcode);
     }
 
     // --- [ FT_Face_GetCharsOfVariant ] ---
 
     /** {@code FT_UInt32 * FT_Face_GetCharsOfVariant(FT_Face face, FT_ULong variantSelector)} */
-    public static long nFT_Face_GetCharsOfVariant(long face, long variantSelector) {
-        long __functionAddress = Functions.Face_GetCharsOfVariant;
-        return invokePNP(face, variantSelector, __functionAddress);
-    }
-
-    /** {@code FT_UInt32 * FT_Face_GetCharsOfVariant(FT_Face face, FT_ULong variantSelector)} */
-    @NativeType("FT_UInt32 *")
-    public static long FT_Face_GetCharsOfVariant(FT_Face face, @NativeType("FT_ULong") long variantSelector) {
-        return nFT_Face_GetCharsOfVariant(face.address(), variantSelector);
+    public static @NativeType("FT_UInt32 *") long FT_Face_GetCharsOfVariant(FT_Face face, @NativeType("FT_ULong") long variantSelector) {
+        return $.Face_GetCharsOfVariant(face.address(), variantSelector);
     }
 
     // --- [ FT_MulDiv ] ---
 
     /** {@code FT_Long FT_MulDiv(FT_Long a, FT_Long b, FT_Long c)} */
-    @NativeType("FT_Long")
-    public static long FT_MulDiv(@NativeType("FT_Long") long a, @NativeType("FT_Long") long b, @NativeType("FT_Long") long c) {
-        long __functionAddress = Functions.MulDiv;
-        return invokeNNNN(a, b, c, __functionAddress);
+    public static @NativeType("FT_Long") long FT_MulDiv(@NativeType("FT_Long") long a, @NativeType("FT_Long") long b, @NativeType("FT_Long") long c) {
+        return $.MulDiv(a, b, c);
     }
 
     // --- [ FT_MulFix ] ---
 
     /** {@code FT_Long FT_MulFix(FT_Long a, FT_Long b)} */
-    @NativeType("FT_Long")
-    public static long FT_MulFix(@NativeType("FT_Long") long a, @NativeType("FT_Long") long b) {
-        long __functionAddress = Functions.MulFix;
-        return invokeNNN(a, b, __functionAddress);
+    public static @NativeType("FT_Long") long FT_MulFix(@NativeType("FT_Long") long a, @NativeType("FT_Long") long b) {
+        return $.MulFix(a, b);
     }
 
     // --- [ FT_DivFix ] ---
 
     /** {@code FT_Long FT_DivFix(FT_Long a, FT_Long b)} */
-    @NativeType("FT_Long")
-    public static long FT_DivFix(@NativeType("FT_Long") long a, @NativeType("FT_Long") long b) {
-        long __functionAddress = Functions.DivFix;
-        return invokeNNN(a, b, __functionAddress);
+    public static @NativeType("FT_Long") long FT_DivFix(@NativeType("FT_Long") long a, @NativeType("FT_Long") long b) {
+        return $.DivFix(a, b);
     }
 
     // --- [ FT_RoundFix ] ---
 
     /** {@code FT_Fixed FT_RoundFix(FT_Fixed a)} */
-    @NativeType("FT_Fixed")
-    public static long FT_RoundFix(@NativeType("FT_Fixed") long a) {
-        long __functionAddress = Functions.RoundFix;
-        return invokeNN(a, __functionAddress);
+    public static @NativeType("FT_Fixed") long FT_RoundFix(@NativeType("FT_Fixed") long a) {
+        return $.RoundFix(a);
     }
 
     // --- [ FT_CeilFix ] ---
 
     /** {@code FT_Fixed FT_CeilFix(FT_Fixed a)} */
-    @NativeType("FT_Fixed")
-    public static long FT_CeilFix(@NativeType("FT_Fixed") long a) {
-        long __functionAddress = Functions.CeilFix;
-        return invokeNN(a, __functionAddress);
+    public static @NativeType("FT_Fixed") long FT_CeilFix(@NativeType("FT_Fixed") long a) {
+        return $.CeilFix(a);
     }
 
     // --- [ FT_FloorFix ] ---
 
     /** {@code FT_Fixed FT_FloorFix(FT_Fixed a)} */
-    @NativeType("FT_Fixed")
-    public static long FT_FloorFix(@NativeType("FT_Fixed") long a) {
-        long __functionAddress = Functions.FloorFix;
-        return invokeNN(a, __functionAddress);
+    public static @NativeType("FT_Fixed") long FT_FloorFix(@NativeType("FT_Fixed") long a) {
+        return $.FloorFix(a);
     }
 
     // --- [ FT_Vector_Transform ] ---
 
     /** {@code void FT_Vector_Transform(FT_Vector * vector, FT_Matrix const * matrix)} */
-    public static void nFT_Vector_Transform(long vector, long matrix) {
-        long __functionAddress = Functions.Vector_Transform;
-        invokePPV(vector, matrix, __functionAddress);
-    }
-
-    /** {@code void FT_Vector_Transform(FT_Vector * vector, FT_Matrix const * matrix)} */
     public static void FT_Vector_Transform(@NativeType("FT_Vector *") FT_Vector vector, @NativeType("FT_Matrix const *") FT_Matrix matrix) {
-        nFT_Vector_Transform(vector.address(), matrix.address());
+        $.Vector_Transform(vector.address(), matrix.address());
     }
 
     // --- [ FT_Library_Version ] ---
-
-    /** {@code void FT_Library_Version(FT_Library library, FT_Int * amajor, FT_Int * aminor, FT_Int * apatch)} */
-    public static void nFT_Library_Version(long library, long amajor, long aminor, long apatch) {
-        long __functionAddress = Functions.Library_Version;
-        if (CHECKS) {
-            check(library);
-        }
-        invokePPPPV(library, amajor, aminor, apatch, __functionAddress);
-    }
 
     /** {@code void FT_Library_Version(FT_Library library, FT_Int * amajor, FT_Int * aminor, FT_Int * apatch)} */
     public static void FT_Library_Version(@NativeType("FT_Library") long library, @NativeType("FT_Int *") IntBuffer amajor, @NativeType("FT_Int *") IntBuffer aminor, @NativeType("FT_Int *") IntBuffer apatch) {
@@ -2222,125 +1947,76 @@ public class FreeType {
             check(aminor, 1);
             check(apatch, 1);
         }
-        nFT_Library_Version(library, memAddress(amajor), memAddress(aminor), memAddress(apatch));
+        $.Library_Version(library, memAddress(amajor), memAddress(aminor), memAddress(apatch));
     }
 
     // --- [ FT_Face_CheckTrueTypePatents ] ---
 
     /** {@code FT_Bool FT_Face_CheckTrueTypePatents(FT_Face face)} */
-    public static boolean nFT_Face_CheckTrueTypePatents(long face) {
-        long __functionAddress = Functions.Face_CheckTrueTypePatents;
-        return invokePZ(face, __functionAddress);
-    }
-
-    /** {@code FT_Bool FT_Face_CheckTrueTypePatents(FT_Face face)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Face_CheckTrueTypePatents(FT_Face face) {
-        return nFT_Face_CheckTrueTypePatents(face.address());
+    public static @NativeType("FT_Bool") boolean FT_Face_CheckTrueTypePatents(FT_Face face) {
+        return $.Face_CheckTrueTypePatents(face.address());
     }
 
     // --- [ FT_Face_SetUnpatentedHinting ] ---
 
     /** {@code FT_Bool FT_Face_SetUnpatentedHinting(FT_Face face, FT_Bool value)} */
-    public static boolean nFT_Face_SetUnpatentedHinting(long face, boolean value) {
-        long __functionAddress = Functions.Face_SetUnpatentedHinting;
-        return invokePZ(face, value, __functionAddress);
-    }
-
-    /** {@code FT_Bool FT_Face_SetUnpatentedHinting(FT_Face face, FT_Bool value)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Face_SetUnpatentedHinting(FT_Face face, @NativeType("FT_Bool") boolean value) {
-        return nFT_Face_SetUnpatentedHinting(face.address(), value);
+    public static @NativeType("FT_Bool") boolean FT_Face_SetUnpatentedHinting(FT_Face face, @NativeType("FT_Bool") boolean value) {
+        return $.Face_SetUnpatentedHinting(face.address(), value);
     }
 
     // --- [ FT_Get_Advance ] ---
 
     /** {@code FT_Error FT_Get_Advance(FT_Face face, FT_UInt gindex, FT_Int32 load_flags, FT_Fixed * padvance)} */
-    public static int nFT_Get_Advance(long face, int gindex, int load_flags, long padvance) {
-        long __functionAddress = Functions.Get_Advance;
-        return invokePPI(face, gindex, load_flags, padvance, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Advance(FT_Face face, FT_UInt gindex, FT_Int32 load_flags, FT_Fixed * padvance)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Advance(FT_Face face, @NativeType("FT_UInt") int gindex, @NativeType("FT_Int32") int load_flags, @NativeType("FT_Fixed *") CLongBuffer padvance) {
+    public static @NativeType("FT_Error") int FT_Get_Advance(FT_Face face, @NativeType("FT_UInt") int gindex, @NativeType("FT_Int32") int load_flags, @NativeType("FT_Fixed *") CLongBuffer padvance) {
         if (CHECKS) {
             check(padvance, 1);
         }
-        return nFT_Get_Advance(face.address(), gindex, load_flags, memAddress(padvance));
+        return $.Get_Advance(face.address(), gindex, load_flags, memAddress(padvance));
     }
 
     // --- [ FT_Get_Advances ] ---
 
     /** {@code FT_Error FT_Get_Advances(FT_Face face, FT_UInt start, FT_UInt count, FT_Int32 load_flags, FT_Fixed * padvances)} */
-    public static int nFT_Get_Advances(long face, int start, int count, int load_flags, long padvances) {
-        long __functionAddress = Functions.Get_Advances;
-        return invokePPI(face, start, count, load_flags, padvances, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Advances(FT_Face face, FT_UInt start, FT_UInt count, FT_Int32 load_flags, FT_Fixed * padvances)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Advances(FT_Face face, @NativeType("FT_UInt") int start, @NativeType("FT_Int32") int load_flags, @NativeType("FT_Fixed *") CLongBuffer padvances) {
-        return nFT_Get_Advances(face.address(), start, padvances.remaining(), load_flags, memAddress(padvances));
+    public static @NativeType("FT_Error") int FT_Get_Advances(FT_Face face, @NativeType("FT_UInt") int start, @NativeType("FT_Int32") int load_flags, @NativeType("FT_Fixed *") CLongBuffer padvances) {
+        return $.Get_Advances(face.address(), start, padvances.remaining(), load_flags, memAddress(padvances));
     }
 
     // --- [ FT_Outline_Get_BBox ] ---
 
     /** {@code FT_Error FT_Outline_Get_BBox(FT_Outline * outline, FT_BBox * abbox)} */
-    public static int nFT_Outline_Get_BBox(long outline, long abbox) {
-        long __functionAddress = Functions.Outline_Get_BBox;
-        return invokePPI(outline, abbox, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Get_BBox(FT_Outline * outline, FT_BBox * abbox)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Get_BBox(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_BBox *") FT_BBox abbox) {
-        return nFT_Outline_Get_BBox(outline.address(), abbox.address());
+    public static @NativeType("FT_Error") int FT_Outline_Get_BBox(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_BBox *") FT_BBox abbox) {
+        return $.Outline_Get_BBox(outline.address(), abbox.address());
     }
 
     // --- [ FT_Get_BDF_Charset_ID ] ---
 
     /** {@code FT_Error FT_Get_BDF_Charset_ID(FT_Face face, char const ** acharset_encoding, char const ** acharset_registry)} */
-    public static int nFT_Get_BDF_Charset_ID(long face, long acharset_encoding, long acharset_registry) {
-        long __functionAddress = Functions.Get_BDF_Charset_ID;
-        return invokePPPI(face, acharset_encoding, acharset_registry, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_BDF_Charset_ID(FT_Face face, char const ** acharset_encoding, char const ** acharset_registry)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_BDF_Charset_ID(FT_Face face, @NativeType("char const **") PointerBuffer acharset_encoding, @NativeType("char const **") PointerBuffer acharset_registry) {
+    public static @NativeType("FT_Error") int FT_Get_BDF_Charset_ID(FT_Face face, @NativeType("char const **") PointerBuffer acharset_encoding, @NativeType("char const **") PointerBuffer acharset_registry) {
         if (CHECKS) {
             check(acharset_encoding, 1);
             check(acharset_registry, 1);
         }
-        return nFT_Get_BDF_Charset_ID(face.address(), memAddress(acharset_encoding), memAddress(acharset_registry));
+        return $.Get_BDF_Charset_ID(face.address(), memAddress(acharset_encoding), memAddress(acharset_registry));
     }
 
     // --- [ FT_Get_BDF_Property ] ---
 
     /** {@code FT_Error FT_Get_BDF_Property(FT_Face face, char const * prop_name, BDF_PropertyRec * aproperty)} */
-    public static int nFT_Get_BDF_Property(long face, long prop_name, long aproperty) {
-        long __functionAddress = Functions.Get_BDF_Property;
-        return invokePPPI(face, prop_name, aproperty, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_BDF_Property(FT_Face face, char const * prop_name, BDF_PropertyRec * aproperty)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_BDF_Property(FT_Face face, @NativeType("char const *") ByteBuffer prop_name, @NativeType("BDF_PropertyRec *") BDF_Property aproperty) {
+    public static @NativeType("FT_Error") int FT_Get_BDF_Property(FT_Face face, @NativeType("char const *") ByteBuffer prop_name, @NativeType("BDF_PropertyRec *") BDF_Property aproperty) {
         if (CHECKS) {
             checkNT1(prop_name);
         }
-        return nFT_Get_BDF_Property(face.address(), memAddress(prop_name), aproperty.address());
+        return $.Get_BDF_Property(face.address(), memAddress(prop_name), aproperty.address());
     }
 
     /** {@code FT_Error FT_Get_BDF_Property(FT_Face face, char const * prop_name, BDF_PropertyRec * aproperty)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_BDF_Property(FT_Face face, @NativeType("char const *") CharSequence prop_name, @NativeType("BDF_PropertyRec *") BDF_Property aproperty) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("FT_Error") int FT_Get_BDF_Property(FT_Face face, @NativeType("char const *") CharSequence prop_name, @NativeType("BDF_PropertyRec *") BDF_Property aproperty) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(prop_name, true);
-            long prop_nameEncoded = stack.getPointerAddress();
-            return nFT_Get_BDF_Property(face.address(), prop_nameEncoded, aproperty.address());
+            var prop_nameEncoded = stack.getPointerAddress();
+            return $.Get_BDF_Property(face.address(), prop_nameEncoded, aproperty.address());
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2349,1350 +2025,697 @@ public class FreeType {
     // --- [ FT_Bitmap_Init ] ---
 
     /** {@code void FT_Bitmap_Init(FT_Bitmap * abitmap)} */
-    public static void nFT_Bitmap_Init(long abitmap) {
-        long __functionAddress = Functions.Bitmap_Init;
-        invokePV(abitmap, __functionAddress);
-    }
-
-    /** {@code void FT_Bitmap_Init(FT_Bitmap * abitmap)} */
     public static void FT_Bitmap_Init(@NativeType("FT_Bitmap *") FT_Bitmap abitmap) {
-        nFT_Bitmap_Init(abitmap.address());
+        $.Bitmap_Init(abitmap.address());
     }
 
     // --- [ FT_Bitmap_Copy ] ---
 
     /** {@code FT_Error FT_Bitmap_Copy(FT_Library library, FT_Bitmap const * source, FT_Bitmap * target)} */
-    public static int nFT_Bitmap_Copy(long library, long source, long target) {
-        long __functionAddress = Functions.Bitmap_Copy;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPPI(library, source, target, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Bitmap_Copy(FT_Library library, FT_Bitmap const * source, FT_Bitmap * target)} */
-    @NativeType("FT_Error")
-    public static int FT_Bitmap_Copy(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap const *") FT_Bitmap source, @NativeType("FT_Bitmap *") FT_Bitmap target) {
-        return nFT_Bitmap_Copy(library, source.address(), target.address());
+    public static @NativeType("FT_Error") int FT_Bitmap_Copy(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap const *") FT_Bitmap source, @NativeType("FT_Bitmap *") FT_Bitmap target) {
+        return $.Bitmap_Copy(library, source.address(), target.address());
     }
 
     // --- [ FT_Bitmap_Embolden ] ---
 
     /** {@code FT_Error FT_Bitmap_Embolden(FT_Library library, FT_Bitmap * bitmap, FT_Pos xStrength, FT_Pos yStrength)} */
-    public static int nFT_Bitmap_Embolden(long library, long bitmap, long xStrength, long yStrength) {
-        long __functionAddress = Functions.Bitmap_Embolden;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPNNI(library, bitmap, xStrength, yStrength, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Bitmap_Embolden(FT_Library library, FT_Bitmap * bitmap, FT_Pos xStrength, FT_Pos yStrength)} */
-    @NativeType("FT_Error")
-    public static int FT_Bitmap_Embolden(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap *") FT_Bitmap bitmap, @NativeType("FT_Pos") long xStrength, @NativeType("FT_Pos") long yStrength) {
-        return nFT_Bitmap_Embolden(library, bitmap.address(), xStrength, yStrength);
+    public static @NativeType("FT_Error") int FT_Bitmap_Embolden(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap *") FT_Bitmap bitmap, @NativeType("FT_Pos") long xStrength, @NativeType("FT_Pos") long yStrength) {
+        return $.Bitmap_Embolden(library, bitmap.address(), xStrength, yStrength);
     }
 
     // --- [ FT_Bitmap_Convert ] ---
 
     /** {@code FT_Error FT_Bitmap_Convert(FT_Library library, FT_Bitmap const * source, FT_Bitmap * target, FT_Int alignment)} */
-    public static int nFT_Bitmap_Convert(long library, long source, long target, int alignment) {
-        long __functionAddress = Functions.Bitmap_Convert;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPPI(library, source, target, alignment, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Bitmap_Convert(FT_Library library, FT_Bitmap const * source, FT_Bitmap * target, FT_Int alignment)} */
-    @NativeType("FT_Error")
-    public static int FT_Bitmap_Convert(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap const *") FT_Bitmap source, @NativeType("FT_Bitmap *") FT_Bitmap target, @NativeType("FT_Int") int alignment) {
-        return nFT_Bitmap_Convert(library, source.address(), target.address(), alignment);
+    public static @NativeType("FT_Error") int FT_Bitmap_Convert(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap const *") FT_Bitmap source, @NativeType("FT_Bitmap *") FT_Bitmap target, @NativeType("FT_Int") int alignment) {
+        return $.Bitmap_Convert(library, source.address(), target.address(), alignment);
     }
 
     // --- [ FT_Bitmap_Blend ] ---
 
-    private static final class FT_Bitmap_Blend {
-        static final FFICIF CIF = apiCreateCIF(
-            ffi_type_sint32,
-            ffi_type_pointer, ffi_type_pointer, apiCreateStruct(ffi_type_slong, ffi_type_slong), ffi_type_pointer, ffi_type_pointer, apiCreateStruct(ffi_type_uint8, ffi_type_uint8, ffi_type_uint8, ffi_type_uint8)
-        );
-    }
-
     /** {@code FT_Error FT_Bitmap_Blend(FT_Library library, FT_Bitmap const * source, FT_Vector const source_offset, FT_Bitmap * target, FT_Vector * atarget_offset, FT_Color color)} */
     public static int nFT_Bitmap_Blend(long library, long source, long source_offset, long target, long atarget_offset, long color) {
-        long __functionAddress = Functions.Bitmap_Blend;
-        if (CHECKS) {
-            check(library);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            long __result = stack.nint(0);
-            long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * 6);
-            memPutAddress(arguments, stack.npointer(library));
-            memPutAddress(arguments + POINTER_SIZE, stack.npointer(source));
-            memPutAddress(arguments + 2 * POINTER_SIZE, source_offset);
-            memPutAddress(arguments + 3 * POINTER_SIZE, stack.npointer(target));
-            memPutAddress(arguments + 4 * POINTER_SIZE, stack.npointer(atarget_offset));
-            memPutAddress(arguments + 5 * POINTER_SIZE, color);
-
-            nffi_call(FT_Bitmap_Blend.CIF.address(), __functionAddress, __result, arguments);
-
-            return memGetInt(__result);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        return $.Bitmap_Blend(library, source, FT_Vector.$.ofAddress(source_offset), target, atarget_offset, FT_Color.$.ofAddress(color));
     }
 
     /** {@code FT_Error FT_Bitmap_Blend(FT_Library library, FT_Bitmap const * source, FT_Vector const source_offset, FT_Bitmap * target, FT_Vector * atarget_offset, FT_Color color)} */
-    @NativeType("FT_Error")
-    public static int FT_Bitmap_Blend(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap const *") FT_Bitmap source, @NativeType("FT_Vector const") FT_Vector source_offset, @NativeType("FT_Bitmap *") FT_Bitmap target, @NativeType("FT_Vector *") FT_Vector atarget_offset, FT_Color color) {
+    public static @NativeType("FT_Error") int FT_Bitmap_Blend(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap const *") FT_Bitmap source, @NativeType("FT_Vector const") FT_Vector source_offset, @NativeType("FT_Bitmap *") FT_Bitmap target, @NativeType("FT_Vector *") FT_Vector atarget_offset, FT_Color color) {
         return nFT_Bitmap_Blend(library, source.address(), source_offset.address(), target.address(), atarget_offset.address(), color.address());
     }
 
     // --- [ FT_GlyphSlot_Own_Bitmap ] ---
 
     /** {@code FT_Error FT_GlyphSlot_Own_Bitmap(FT_GlyphSlot slot)} */
-    public static int nFT_GlyphSlot_Own_Bitmap(long slot) {
-        long __functionAddress = Functions.GlyphSlot_Own_Bitmap;
-        return invokePI(slot, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_GlyphSlot_Own_Bitmap(FT_GlyphSlot slot)} */
-    @NativeType("FT_Error")
-    public static int FT_GlyphSlot_Own_Bitmap(FT_GlyphSlot slot) {
-        return nFT_GlyphSlot_Own_Bitmap(slot.address());
+    public static @NativeType("FT_Error") int FT_GlyphSlot_Own_Bitmap(FT_GlyphSlot slot) {
+        return $.GlyphSlot_Own_Bitmap(slot.address());
     }
 
     // --- [ FT_Bitmap_Done ] ---
 
     /** {@code FT_Error FT_Bitmap_Done(FT_Library library, FT_Bitmap * bitmap)} */
-    public static int nFT_Bitmap_Done(long library, long bitmap) {
-        long __functionAddress = Functions.Bitmap_Done;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, bitmap, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Bitmap_Done(FT_Library library, FT_Bitmap * bitmap)} */
-    @NativeType("FT_Error")
-    public static int FT_Bitmap_Done(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap *") FT_Bitmap bitmap) {
-        return nFT_Bitmap_Done(library, bitmap.address());
+    public static @NativeType("FT_Error") int FT_Bitmap_Done(@NativeType("FT_Library") long library, @NativeType("FT_Bitmap *") FT_Bitmap bitmap) {
+        return $.Bitmap_Done(library, bitmap.address());
     }
 
     // --- [ FT_Stream_OpenBzip2 ] ---
 
     /** {@code FT_Error FT_Stream_OpenBzip2(FT_Stream stream, FT_Stream source)} */
-    public static int nFT_Stream_OpenBzip2(long stream, long source) {
-        long __functionAddress = Functions.Stream_OpenBzip2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPI(stream, source, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stream_OpenBzip2(FT_Stream stream, FT_Stream source)} */
-    @NativeType("FT_Error")
-    public static int FT_Stream_OpenBzip2(FT_Stream stream, FT_Stream source) {
-        return nFT_Stream_OpenBzip2(stream.address(), source.address());
+    public static @NativeType("FT_Error") int FT_Stream_OpenBzip2(FT_Stream stream, FT_Stream source) {
+        return $.Stream_OpenBzip2(stream.address(), source.address());
     }
 
     // --- [ FTC_Manager_New ] ---
 
     /** {@code FT_Error FTC_Manager_New(FT_Library library, FT_UInt max_faces, FT_UInt max_sizes, FT_ULong max_bytes, FTC_Face_Requester requester, FT_Pointer req_data, FTC_Manager * amanager)} */
-    public static int nFTC_Manager_New(long library, int max_faces, int max_sizes, long max_bytes, long requester, long req_data, long amanager) {
-        long __functionAddress = Functions.FTC_Manager_New;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePNPPPI(library, max_faces, max_sizes, max_bytes, requester, req_data, amanager, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_Manager_New(FT_Library library, FT_UInt max_faces, FT_UInt max_sizes, FT_ULong max_bytes, FTC_Face_Requester requester, FT_Pointer req_data, FTC_Manager * amanager)} */
-    @NativeType("FT_Error")
-    public static int FTC_Manager_New(@NativeType("FT_Library") long library, @NativeType("FT_UInt") int max_faces, @NativeType("FT_UInt") int max_sizes, @NativeType("FT_ULong") long max_bytes, @NativeType("FTC_Face_Requester") FTC_Face_RequesterI requester, @NativeType("FT_Pointer") @Nullable ByteBuffer req_data, @NativeType("FTC_Manager *") PointerBuffer amanager) {
+    public static @NativeType("FT_Error") int FTC_Manager_New(@NativeType("FT_Library") long library, @NativeType("FT_UInt") int max_faces, @NativeType("FT_UInt") int max_sizes, @NativeType("FT_ULong") long max_bytes, FTC_Face_Requester requester, @Nullable @NativeType("FT_Pointer") ByteBuffer req_data, @NativeType("FTC_Manager *") PointerBuffer amanager) {
         if (CHECKS) {
             check(amanager, 1);
         }
-        return nFTC_Manager_New(library, max_faces, max_sizes, max_bytes, requester.address(), memAddressSafe(req_data), memAddress(amanager));
+        return $.FTC_Manager_New(library, max_faces, max_sizes, max_bytes, requester.address(), memAddressSafe(req_data), memAddress(amanager));
     }
 
     // --- [ FTC_Manager_Reset ] ---
 
     /** {@code void FTC_Manager_Reset(FTC_Manager manager)} */
     public static void FTC_Manager_Reset(@NativeType("FTC_Manager") long manager) {
-        long __functionAddress = Functions.FTC_Manager_Reset;
-        if (CHECKS) {
-            check(manager);
-        }
-        invokePV(manager, __functionAddress);
+        $.FTC_Manager_Reset(manager);
     }
 
     // --- [ FTC_Manager_Done ] ---
 
     /** {@code void FTC_Manager_Done(FTC_Manager manager)} */
     public static void FTC_Manager_Done(@NativeType("FTC_Manager") long manager) {
-        long __functionAddress = Functions.FTC_Manager_Done;
-        if (CHECKS) {
-            check(manager);
-        }
-        invokePV(manager, __functionAddress);
+        $.FTC_Manager_Done(manager);
     }
 
     // --- [ FTC_Manager_LookupFace ] ---
 
     /** {@code FT_Error FTC_Manager_LookupFace(FTC_Manager manager, FTC_FaceID face_id, FT_Face * aface)} */
-    public static int nFTC_Manager_LookupFace(long manager, long face_id, long aface) {
-        long __functionAddress = Functions.FTC_Manager_LookupFace;
-        if (CHECKS) {
-            check(manager);
-            check(face_id);
-        }
-        return invokePPPI(manager, face_id, aface, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_Manager_LookupFace(FTC_Manager manager, FTC_FaceID face_id, FT_Face * aface)} */
-    @NativeType("FT_Error")
-    public static int FTC_Manager_LookupFace(@NativeType("FTC_Manager") long manager, @NativeType("FTC_FaceID") long face_id, @NativeType("FT_Face *") PointerBuffer aface) {
+    public static @NativeType("FT_Error") int FTC_Manager_LookupFace(@NativeType("FTC_Manager") long manager, @NativeType("FTC_FaceID") long face_id, @NativeType("FT_Face *") PointerBuffer aface) {
         if (CHECKS) {
             check(aface, 1);
         }
-        return nFTC_Manager_LookupFace(manager, face_id, memAddress(aface));
+        return $.FTC_Manager_LookupFace(manager, face_id, memAddress(aface));
     }
 
     // --- [ FTC_Manager_LookupSize ] ---
 
     /** {@code FT_Error FTC_Manager_LookupSize(FTC_Manager manager, FTC_Scaler scaler, FT_Size * asize)} */
-    public static int nFTC_Manager_LookupSize(long manager, long scaler, long asize) {
-        long __functionAddress = Functions.FTC_Manager_LookupSize;
-        if (CHECKS) {
-            check(manager);
-        }
-        return invokePPPI(manager, scaler, asize, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_Manager_LookupSize(FTC_Manager manager, FTC_Scaler scaler, FT_Size * asize)} */
-    @NativeType("FT_Error")
-    public static int FTC_Manager_LookupSize(@NativeType("FTC_Manager") long manager, FTC_Scaler scaler, @NativeType("FT_Size *") PointerBuffer asize) {
+    public static @NativeType("FT_Error") int FTC_Manager_LookupSize(@NativeType("FTC_Manager") long manager, FTC_Scaler scaler, @NativeType("FT_Size *") PointerBuffer asize) {
         if (CHECKS) {
             check(asize, 1);
         }
-        return nFTC_Manager_LookupSize(manager, scaler.address(), memAddress(asize));
+        return $.FTC_Manager_LookupSize(manager, scaler.address(), memAddress(asize));
     }
 
     // --- [ FTC_Node_Unref ] ---
 
     /** {@code void FTC_Node_Unref(FTC_Node node, FTC_Manager manager)} */
     public static void FTC_Node_Unref(@NativeType("FTC_Node") long node, @NativeType("FTC_Manager") long manager) {
-        long __functionAddress = Functions.FTC_Node_Unref;
-        if (CHECKS) {
-            check(node);
-            check(manager);
-        }
-        invokePPV(node, manager, __functionAddress);
+        $.FTC_Node_Unref(node, manager);
     }
 
     // --- [ FTC_Manager_RemoveFaceID ] ---
 
     /** {@code void FTC_Manager_RemoveFaceID(FTC_Manager manager, FTC_FaceID face_id)} */
     public static void FTC_Manager_RemoveFaceID(@NativeType("FTC_Manager") long manager, @NativeType("FTC_FaceID") long face_id) {
-        long __functionAddress = Functions.FTC_Manager_RemoveFaceID;
-        if (CHECKS) {
-            check(manager);
-            check(face_id);
-        }
-        invokePPV(manager, face_id, __functionAddress);
+        $.FTC_Manager_RemoveFaceID(manager, face_id);
     }
 
     // --- [ FTC_CMapCache_New ] ---
 
     /** {@code FT_Error FTC_CMapCache_New(FTC_Manager manager, FTC_CMapCache * acache)} */
-    public static int nFTC_CMapCache_New(long manager, long acache) {
-        long __functionAddress = Functions.FTC_CMapCache_New;
-        if (CHECKS) {
-            check(manager);
-        }
-        return invokePPI(manager, acache, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_CMapCache_New(FTC_Manager manager, FTC_CMapCache * acache)} */
-    @NativeType("FT_Error")
-    public static int FTC_CMapCache_New(@NativeType("FTC_Manager") long manager, @NativeType("FTC_CMapCache *") PointerBuffer acache) {
+    public static @NativeType("FT_Error") int FTC_CMapCache_New(@NativeType("FTC_Manager") long manager, @NativeType("FTC_CMapCache *") PointerBuffer acache) {
         if (CHECKS) {
             check(acache, 1);
         }
-        return nFTC_CMapCache_New(manager, memAddress(acache));
+        return $.FTC_CMapCache_New(manager, memAddress(acache));
     }
 
     // --- [ FTC_CMapCache_Lookup ] ---
 
     /** {@code FT_UInt FTC_CMapCache_Lookup(FTC_CMapCache cache, FTC_FaceID face_id, FT_Int cmap_index, FT_UInt32 char_code)} */
-    @NativeType("FT_UInt")
-    public static int FTC_CMapCache_Lookup(@NativeType("FTC_CMapCache") long cache, @NativeType("FTC_FaceID") long face_id, @NativeType("FT_Int") int cmap_index, @NativeType("FT_UInt32") int char_code) {
-        long __functionAddress = Functions.FTC_CMapCache_Lookup;
-        if (CHECKS) {
-            check(cache);
-            check(face_id);
-        }
-        return invokePPI(cache, face_id, cmap_index, char_code, __functionAddress);
+    public static @NativeType("FT_UInt") int FTC_CMapCache_Lookup(@NativeType("FTC_CMapCache") long cache, @NativeType("FTC_FaceID") long face_id, @NativeType("FT_Int") int cmap_index, @NativeType("FT_UInt32") int char_code) {
+        return $.FTC_CMapCache_Lookup(cache, face_id, cmap_index, char_code);
     }
 
     // --- [ FTC_ImageCache_New ] ---
 
     /** {@code FT_Error FTC_ImageCache_New(FTC_Manager manager, FTC_ImageCache * acache)} */
-    public static int nFTC_ImageCache_New(long manager, long acache) {
-        long __functionAddress = Functions.FTC_ImageCache_New;
-        if (CHECKS) {
-            check(manager);
-        }
-        return invokePPI(manager, acache, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_ImageCache_New(FTC_Manager manager, FTC_ImageCache * acache)} */
-    @NativeType("FT_Error")
-    public static int FTC_ImageCache_New(@NativeType("FTC_Manager") long manager, @NativeType("FTC_ImageCache *") PointerBuffer acache) {
+    public static @NativeType("FT_Error") int FTC_ImageCache_New(@NativeType("FTC_Manager") long manager, @NativeType("FTC_ImageCache *") PointerBuffer acache) {
         if (CHECKS) {
             check(acache, 1);
         }
-        return nFTC_ImageCache_New(manager, memAddress(acache));
+        return $.FTC_ImageCache_New(manager, memAddress(acache));
     }
 
     // --- [ FTC_ImageCache_Lookup ] ---
 
     /** {@code FT_Error FTC_ImageCache_Lookup(FTC_ImageCache cache, FTC_ImageType type, FT_UInt gindex, FT_Glyph * aglyph, FTC_Node * anode)} */
-    public static int nFTC_ImageCache_Lookup(long cache, long type, int gindex, long aglyph, long anode) {
-        long __functionAddress = Functions.FTC_ImageCache_Lookup;
-        if (CHECKS) {
-            check(cache);
-        }
-        return invokePPPPI(cache, type, gindex, aglyph, anode, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_ImageCache_Lookup(FTC_ImageCache cache, FTC_ImageType type, FT_UInt gindex, FT_Glyph * aglyph, FTC_Node * anode)} */
-    @NativeType("FT_Error")
-    public static int FTC_ImageCache_Lookup(@NativeType("FTC_ImageCache") long cache, FTC_ImageType type, @NativeType("FT_UInt") int gindex, @NativeType("FT_Glyph *") PointerBuffer aglyph, @NativeType("FTC_Node *") @Nullable PointerBuffer anode) {
+    public static @NativeType("FT_Error") int FTC_ImageCache_Lookup(@NativeType("FTC_ImageCache") long cache, FTC_ImageType type, @NativeType("FT_UInt") int gindex, @NativeType("FT_Glyph *") PointerBuffer aglyph, @Nullable @NativeType("FTC_Node *") PointerBuffer anode) {
         if (CHECKS) {
             check(aglyph, 1);
             checkSafe(anode, 1);
         }
-        return nFTC_ImageCache_Lookup(cache, type.address(), gindex, memAddress(aglyph), memAddressSafe(anode));
+        return $.FTC_ImageCache_Lookup(cache, type.address(), gindex, memAddress(aglyph), memAddressSafe(anode));
     }
 
     // --- [ FTC_ImageCache_LookupScaler ] ---
 
     /** {@code FT_Error FTC_ImageCache_LookupScaler(FTC_ImageCache cache, FTC_Scaler scaler, FT_ULong load_flags, FT_UInt gindex, FT_Glyph * aglyph, FTC_Node * anode)} */
-    public static int nFTC_ImageCache_LookupScaler(long cache, long scaler, long load_flags, int gindex, long aglyph, long anode) {
-        long __functionAddress = Functions.FTC_ImageCache_LookupScaler;
-        if (CHECKS) {
-            check(cache);
-        }
-        return invokePPNPPI(cache, scaler, load_flags, gindex, aglyph, anode, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_ImageCache_LookupScaler(FTC_ImageCache cache, FTC_Scaler scaler, FT_ULong load_flags, FT_UInt gindex, FT_Glyph * aglyph, FTC_Node * anode)} */
-    @NativeType("FT_Error")
-    public static int FTC_ImageCache_LookupScaler(@NativeType("FTC_ImageCache") long cache, FTC_Scaler scaler, @NativeType("FT_ULong") long load_flags, @NativeType("FT_UInt") int gindex, @NativeType("FT_Glyph *") PointerBuffer aglyph, @NativeType("FTC_Node *") @Nullable PointerBuffer anode) {
+    public static @NativeType("FT_Error") int FTC_ImageCache_LookupScaler(@NativeType("FTC_ImageCache") long cache, FTC_Scaler scaler, @NativeType("FT_ULong") long load_flags, @NativeType("FT_UInt") int gindex, @NativeType("FT_Glyph *") PointerBuffer aglyph, @Nullable @NativeType("FTC_Node *") PointerBuffer anode) {
         if (CHECKS) {
             check(aglyph, 1);
             checkSafe(anode, 1);
         }
-        return nFTC_ImageCache_LookupScaler(cache, scaler.address(), load_flags, gindex, memAddress(aglyph), memAddressSafe(anode));
+        return $.FTC_ImageCache_LookupScaler(cache, scaler.address(), load_flags, gindex, memAddress(aglyph), memAddressSafe(anode));
     }
 
     // --- [ FTC_SBitCache_New ] ---
 
     /** {@code FT_Error FTC_SBitCache_New(FTC_Manager manager, FTC_SBitCache * acache)} */
-    public static int nFTC_SBitCache_New(long manager, long acache) {
-        long __functionAddress = Functions.FTC_SBitCache_New;
-        if (CHECKS) {
-            check(manager);
-        }
-        return invokePPI(manager, acache, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_SBitCache_New(FTC_Manager manager, FTC_SBitCache * acache)} */
-    @NativeType("FT_Error")
-    public static int FTC_SBitCache_New(@NativeType("FTC_Manager") long manager, @NativeType("FTC_SBitCache *") PointerBuffer acache) {
+    public static @NativeType("FT_Error") int FTC_SBitCache_New(@NativeType("FTC_Manager") long manager, @NativeType("FTC_SBitCache *") PointerBuffer acache) {
         if (CHECKS) {
             check(acache, 1);
         }
-        return nFTC_SBitCache_New(manager, memAddress(acache));
+        return $.FTC_SBitCache_New(manager, memAddress(acache));
     }
 
     // --- [ FTC_SBitCache_Lookup ] ---
 
     /** {@code FT_Error FTC_SBitCache_Lookup(FTC_SBitCache cache, FTC_ImageType type, FT_UInt gindex, FTC_SBit * sbit, FTC_Node * anode)} */
-    public static int nFTC_SBitCache_Lookup(long cache, long type, int gindex, long sbit, long anode) {
-        long __functionAddress = Functions.FTC_SBitCache_Lookup;
-        if (CHECKS) {
-            check(cache);
-        }
-        return invokePPPPI(cache, type, gindex, sbit, anode, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_SBitCache_Lookup(FTC_SBitCache cache, FTC_ImageType type, FT_UInt gindex, FTC_SBit * sbit, FTC_Node * anode)} */
-    @NativeType("FT_Error")
-    public static int FTC_SBitCache_Lookup(@NativeType("FTC_SBitCache") long cache, FTC_ImageType type, @NativeType("FT_UInt") int gindex, @NativeType("FTC_SBit *") PointerBuffer sbit, @NativeType("FTC_Node *") @Nullable PointerBuffer anode) {
+    public static @NativeType("FT_Error") int FTC_SBitCache_Lookup(@NativeType("FTC_SBitCache") long cache, FTC_ImageType type, @NativeType("FT_UInt") int gindex, @NativeType("FTC_SBit *") PointerBuffer sbit, @Nullable @NativeType("FTC_Node *") PointerBuffer anode) {
         if (CHECKS) {
             check(sbit, 1);
             checkSafe(anode, 1);
         }
-        return nFTC_SBitCache_Lookup(cache, type.address(), gindex, memAddress(sbit), memAddressSafe(anode));
+        return $.FTC_SBitCache_Lookup(cache, type.address(), gindex, memAddress(sbit), memAddressSafe(anode));
     }
 
     // --- [ FTC_SBitCache_LookupScaler ] ---
 
     /** {@code FT_Error FTC_SBitCache_LookupScaler(FTC_SBitCache cache, FTC_Scaler scaler, FT_ULong load_flags, FT_UInt gindex, FTC_SBit * sbit, FTC_Node * anode)} */
-    public static int nFTC_SBitCache_LookupScaler(long cache, long scaler, long load_flags, int gindex, long sbit, long anode) {
-        long __functionAddress = Functions.FTC_SBitCache_LookupScaler;
-        if (CHECKS) {
-            check(cache);
-        }
-        return invokePPNPPI(cache, scaler, load_flags, gindex, sbit, anode, __functionAddress);
-    }
-
-    /** {@code FT_Error FTC_SBitCache_LookupScaler(FTC_SBitCache cache, FTC_Scaler scaler, FT_ULong load_flags, FT_UInt gindex, FTC_SBit * sbit, FTC_Node * anode)} */
-    @NativeType("FT_Error")
-    public static int FTC_SBitCache_LookupScaler(@NativeType("FTC_SBitCache") long cache, FTC_Scaler scaler, @NativeType("FT_ULong") long load_flags, @NativeType("FT_UInt") int gindex, @NativeType("FTC_SBit *") PointerBuffer sbit, @NativeType("FTC_Node *") @Nullable PointerBuffer anode) {
+    public static @NativeType("FT_Error") int FTC_SBitCache_LookupScaler(@NativeType("FTC_SBitCache") long cache, FTC_Scaler scaler, @NativeType("FT_ULong") long load_flags, @NativeType("FT_UInt") int gindex, @NativeType("FTC_SBit *") PointerBuffer sbit, @Nullable @NativeType("FTC_Node *") PointerBuffer anode) {
         if (CHECKS) {
             check(sbit, 1);
             checkSafe(anode, 1);
         }
-        return nFTC_SBitCache_LookupScaler(cache, scaler.address(), load_flags, gindex, memAddress(sbit), memAddressSafe(anode));
+        return $.FTC_SBitCache_LookupScaler(cache, scaler.address(), load_flags, gindex, memAddress(sbit), memAddressSafe(anode));
     }
 
     // --- [ FT_Get_CID_Registry_Ordering_Supplement ] ---
 
     /** {@code FT_Error FT_Get_CID_Registry_Ordering_Supplement(FT_Face face, char const ** registry, char const ** ordering, FT_Int * supplement)} */
-    public static int nFT_Get_CID_Registry_Ordering_Supplement(long face, long registry, long ordering, long supplement) {
-        long __functionAddress = Functions.Get_CID_Registry_Ordering_Supplement;
-        return invokePPPPI(face, registry, ordering, supplement, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_CID_Registry_Ordering_Supplement(FT_Face face, char const ** registry, char const ** ordering, FT_Int * supplement)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_CID_Registry_Ordering_Supplement(FT_Face face, @NativeType("char const **") PointerBuffer registry, @NativeType("char const **") PointerBuffer ordering, @NativeType("FT_Int *") IntBuffer supplement) {
+    public static @NativeType("FT_Error") int FT_Get_CID_Registry_Ordering_Supplement(FT_Face face, @NativeType("char const **") PointerBuffer registry, @NativeType("char const **") PointerBuffer ordering, @NativeType("FT_Int *") IntBuffer supplement) {
         if (CHECKS) {
             check(registry, 1);
             check(ordering, 1);
             check(supplement, 1);
         }
-        return nFT_Get_CID_Registry_Ordering_Supplement(face.address(), memAddress(registry), memAddress(ordering), memAddress(supplement));
+        return $.Get_CID_Registry_Ordering_Supplement(face.address(), memAddress(registry), memAddress(ordering), memAddress(supplement));
     }
 
     // --- [ FT_Get_CID_Is_Internally_CID_Keyed ] ---
 
     /** {@code FT_Error FT_Get_CID_Is_Internally_CID_Keyed(FT_Face face, FT_Bool * is_cid)} */
-    public static int nFT_Get_CID_Is_Internally_CID_Keyed(long face, long is_cid) {
-        long __functionAddress = Functions.Get_CID_Is_Internally_CID_Keyed;
-        return invokePPI(face, is_cid, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_CID_Is_Internally_CID_Keyed(FT_Face face, FT_Bool * is_cid)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_CID_Is_Internally_CID_Keyed(FT_Face face, @NativeType("FT_Bool *") ByteBuffer is_cid) {
+    public static @NativeType("FT_Error") int FT_Get_CID_Is_Internally_CID_Keyed(FT_Face face, @NativeType("FT_Bool *") ByteBuffer is_cid) {
         if (CHECKS) {
             check(is_cid, 1);
         }
-        return nFT_Get_CID_Is_Internally_CID_Keyed(face.address(), memAddress(is_cid));
+        return $.Get_CID_Is_Internally_CID_Keyed(face.address(), memAddress(is_cid));
     }
 
     // --- [ FT_Get_CID_From_Glyph_Index ] ---
 
     /** {@code FT_Error FT_Get_CID_From_Glyph_Index(FT_Face face, FT_UInt glyph_index, FT_UInt * cid)} */
-    public static int nFT_Get_CID_From_Glyph_Index(long face, int glyph_index, long cid) {
-        long __functionAddress = Functions.Get_CID_From_Glyph_Index;
-        return invokePPI(face, glyph_index, cid, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_CID_From_Glyph_Index(FT_Face face, FT_UInt glyph_index, FT_UInt * cid)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_CID_From_Glyph_Index(FT_Face face, @NativeType("FT_UInt") int glyph_index, @NativeType("FT_UInt *") IntBuffer cid) {
+    public static @NativeType("FT_Error") int FT_Get_CID_From_Glyph_Index(FT_Face face, @NativeType("FT_UInt") int glyph_index, @NativeType("FT_UInt *") IntBuffer cid) {
         if (CHECKS) {
             check(cid, 1);
         }
-        return nFT_Get_CID_From_Glyph_Index(face.address(), glyph_index, memAddress(cid));
+        return $.Get_CID_From_Glyph_Index(face.address(), glyph_index, memAddress(cid));
     }
 
     // --- [ FT_Palette_Data_Get ] ---
 
     /** {@code FT_Error FT_Palette_Data_Get(FT_Face face, FT_Palette_Data * apalette)} */
-    public static int nFT_Palette_Data_Get(long face, long apalette) {
-        long __functionAddress = Functions.Palette_Data_Get;
-        return invokePPI(face, apalette, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Palette_Data_Get(FT_Face face, FT_Palette_Data * apalette)} */
-    @NativeType("FT_Error")
-    public static int FT_Palette_Data_Get(FT_Face face, @NativeType("FT_Palette_Data *") FT_Palette_Data apalette) {
-        return nFT_Palette_Data_Get(face.address(), apalette.address());
+    public static @NativeType("FT_Error") int FT_Palette_Data_Get(FT_Face face, @NativeType("FT_Palette_Data *") FT_Palette_Data apalette) {
+        return $.Palette_Data_Get(face.address(), apalette.address());
     }
 
     // --- [ FT_Palette_Select ] ---
 
     /** {@code FT_Error FT_Palette_Select(FT_Face face, FT_UShort palette_index, FT_Color ** apalette)} */
-    public static int nFT_Palette_Select(long face, short palette_index, long apalette) {
-        long __functionAddress = Functions.Palette_Select;
-        return invokePCPI(face, palette_index, apalette, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Palette_Select(FT_Face face, FT_UShort palette_index, FT_Color ** apalette)} */
-    @NativeType("FT_Error")
-    public static int FT_Palette_Select(FT_Face face, @NativeType("FT_UShort") short palette_index, @NativeType("FT_Color **") @Nullable PointerBuffer apalette) {
+    public static @NativeType("FT_Error") int FT_Palette_Select(FT_Face face, @NativeType("FT_UShort") short palette_index, @Nullable @NativeType("FT_Color **") PointerBuffer apalette) {
         if (CHECKS) {
             checkSafe(apalette, 1);
         }
-        return nFT_Palette_Select(face.address(), palette_index, memAddressSafe(apalette));
+        return $.Palette_Select(face.address(), palette_index, memAddressSafe(apalette));
     }
 
     // --- [ FT_Palette_Set_Foreground_Color ] ---
 
-    private static final class FT_Palette_Set_Foreground_Color {
-        static final FFICIF CIF = apiCreateCIF(
-            ffi_type_sint32,
-            ffi_type_pointer, apiCreateStruct(ffi_type_uint8, ffi_type_uint8, ffi_type_uint8, ffi_type_uint8)
-        );
-    }
-
     /** {@code FT_Error FT_Palette_Set_Foreground_Color(FT_Face face, FT_Color foreground_color)} */
     public static int nFT_Palette_Set_Foreground_Color(long face, long foreground_color) {
-        long __functionAddress = Functions.Palette_Set_Foreground_Color;
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            long __result = stack.nint(0);
-            long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * 2);
-            memPutAddress(arguments, stack.npointer(face));
-            memPutAddress(arguments + POINTER_SIZE, foreground_color);
-
-            nffi_call(FT_Palette_Set_Foreground_Color.CIF.address(), __functionAddress, __result, arguments);
-
-            return memGetInt(__result);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        return $.Palette_Set_Foreground_Color(face, FT_Color.$.ofAddress(foreground_color));
     }
 
     /** {@code FT_Error FT_Palette_Set_Foreground_Color(FT_Face face, FT_Color foreground_color)} */
-    @NativeType("FT_Error")
-    public static int FT_Palette_Set_Foreground_Color(FT_Face face, FT_Color foreground_color) {
+    public static @NativeType("FT_Error") int FT_Palette_Set_Foreground_Color(FT_Face face, FT_Color foreground_color) {
         return nFT_Palette_Set_Foreground_Color(face.address(), foreground_color.address());
     }
 
     // --- [ FT_Get_Color_Glyph_Layer ] ---
 
     /** {@code FT_Bool FT_Get_Color_Glyph_Layer(FT_Face face, FT_UInt base_glyph, FT_UInt * aglyph_index, FT_UInt * acolor_index, FT_LayerIterator * iterator)} */
-    public static boolean nFT_Get_Color_Glyph_Layer(long face, int base_glyph, long aglyph_index, long acolor_index, long iterator) {
-        long __functionAddress = Functions.Get_Color_Glyph_Layer;
-        return invokePPPPZ(face, base_glyph, aglyph_index, acolor_index, iterator, __functionAddress);
-    }
-
-    /** {@code FT_Bool FT_Get_Color_Glyph_Layer(FT_Face face, FT_UInt base_glyph, FT_UInt * aglyph_index, FT_UInt * acolor_index, FT_LayerIterator * iterator)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Get_Color_Glyph_Layer(FT_Face face, @NativeType("FT_UInt") int base_glyph, @NativeType("FT_UInt *") IntBuffer aglyph_index, @NativeType("FT_UInt *") IntBuffer acolor_index, @NativeType("FT_LayerIterator *") FT_LayerIterator iterator) {
+    public static @NativeType("FT_Bool") boolean FT_Get_Color_Glyph_Layer(FT_Face face, @NativeType("FT_UInt") int base_glyph, @NativeType("FT_UInt *") IntBuffer aglyph_index, @NativeType("FT_UInt *") IntBuffer acolor_index, @NativeType("FT_LayerIterator *") FT_LayerIterator iterator) {
         if (CHECKS) {
             check(aglyph_index, 1);
             check(acolor_index, 1);
         }
-        return nFT_Get_Color_Glyph_Layer(face.address(), base_glyph, memAddress(aglyph_index), memAddress(acolor_index), iterator.address());
+        return $.Get_Color_Glyph_Layer(face.address(), base_glyph, memAddress(aglyph_index), memAddress(acolor_index), iterator.address());
     }
 
     // --- [ FT_Get_Color_Glyph_Paint ] ---
 
     /** {@code FT_Bool FT_Get_Color_Glyph_Paint(FT_Face face, FT_UInt base_glyph, FT_Color_Root_Transform root_transform, FT_OpaquePaintRec * paint)} */
-    public static boolean nFT_Get_Color_Glyph_Paint(long face, int base_glyph, int root_transform, long paint) {
-        long __functionAddress = Functions.Get_Color_Glyph_Paint;
-        return invokePPZ(face, base_glyph, root_transform, paint, __functionAddress);
-    }
-
-    /** {@code FT_Bool FT_Get_Color_Glyph_Paint(FT_Face face, FT_UInt base_glyph, FT_Color_Root_Transform root_transform, FT_OpaquePaintRec * paint)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Get_Color_Glyph_Paint(FT_Face face, @NativeType("FT_UInt") int base_glyph, @NativeType("FT_Color_Root_Transform") int root_transform, @NativeType("FT_OpaquePaintRec *") FT_OpaquePaint paint) {
-        return nFT_Get_Color_Glyph_Paint(face.address(), base_glyph, root_transform, paint.address());
+    public static @NativeType("FT_Bool") boolean FT_Get_Color_Glyph_Paint(FT_Face face, @NativeType("FT_UInt") int base_glyph, @NativeType("FT_Color_Root_Transform") int root_transform, @NativeType("FT_OpaquePaintRec *") FT_OpaquePaint paint) {
+        return $.Get_Color_Glyph_Paint(face.address(), base_glyph, root_transform, paint.address());
     }
 
     // --- [ FT_Get_Color_Glyph_ClipBox ] ---
 
     /** {@code FT_Bool FT_Get_Color_Glyph_ClipBox(FT_Face face, FT_UInt base_glyph, FT_ClipBox * clip_box)} */
-    public static boolean nFT_Get_Color_Glyph_ClipBox(long face, int base_glyph, long clip_box) {
-        long __functionAddress = Functions.Get_Color_Glyph_ClipBox;
-        return invokePPZ(face, base_glyph, clip_box, __functionAddress);
-    }
-
-    /** {@code FT_Bool FT_Get_Color_Glyph_ClipBox(FT_Face face, FT_UInt base_glyph, FT_ClipBox * clip_box)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Get_Color_Glyph_ClipBox(FT_Face face, @NativeType("FT_UInt") int base_glyph, @NativeType("FT_ClipBox *") FT_ClipBox clip_box) {
-        return nFT_Get_Color_Glyph_ClipBox(face.address(), base_glyph, clip_box.address());
+    public static @NativeType("FT_Bool") boolean FT_Get_Color_Glyph_ClipBox(FT_Face face, @NativeType("FT_UInt") int base_glyph, @NativeType("FT_ClipBox *") FT_ClipBox clip_box) {
+        return $.Get_Color_Glyph_ClipBox(face.address(), base_glyph, clip_box.address());
     }
 
     // --- [ FT_Get_Paint_Layers ] ---
 
     /** {@code FT_Bool FT_Get_Paint_Layers(FT_Face face, FT_LayerIterator * iterator, FT_OpaquePaintRec * paint)} */
-    public static boolean nFT_Get_Paint_Layers(long face, long iterator, long paint) {
-        long __functionAddress = Functions.Get_Paint_Layers;
-        return invokePPPZ(face, iterator, paint, __functionAddress);
-    }
-
-    /** {@code FT_Bool FT_Get_Paint_Layers(FT_Face face, FT_LayerIterator * iterator, FT_OpaquePaintRec * paint)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Get_Paint_Layers(FT_Face face, @NativeType("FT_LayerIterator *") FT_LayerIterator iterator, @NativeType("FT_OpaquePaintRec *") FT_OpaquePaint paint) {
-        return nFT_Get_Paint_Layers(face.address(), iterator.address(), paint.address());
+    public static @NativeType("FT_Bool") boolean FT_Get_Paint_Layers(FT_Face face, @NativeType("FT_LayerIterator *") FT_LayerIterator iterator, @NativeType("FT_OpaquePaintRec *") FT_OpaquePaint paint) {
+        return $.Get_Paint_Layers(face.address(), iterator.address(), paint.address());
     }
 
     // --- [ FT_Get_Colorline_Stops ] ---
 
     /** {@code FT_Bool FT_Get_Colorline_Stops(FT_Face face, FT_ColorStop * color_stop, FT_ColorStopIterator * iterator)} */
-    public static boolean nFT_Get_Colorline_Stops(long face, long color_stop, long iterator) {
-        long __functionAddress = Functions.Get_Colorline_Stops;
-        return invokePPPZ(face, color_stop, iterator, __functionAddress);
-    }
-
-    /** {@code FT_Bool FT_Get_Colorline_Stops(FT_Face face, FT_ColorStop * color_stop, FT_ColorStopIterator * iterator)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Get_Colorline_Stops(FT_Face face, @NativeType("FT_ColorStop *") FT_ColorStop color_stop, @NativeType("FT_ColorStopIterator *") FT_ColorStopIterator iterator) {
-        return nFT_Get_Colorline_Stops(face.address(), color_stop.address(), iterator.address());
+    public static @NativeType("FT_Bool") boolean FT_Get_Colorline_Stops(FT_Face face, @NativeType("FT_ColorStop *") FT_ColorStop color_stop, @NativeType("FT_ColorStopIterator *") FT_ColorStopIterator iterator) {
+        return $.Get_Colorline_Stops(face.address(), color_stop.address(), iterator.address());
     }
 
     // --- [ FT_Get_Paint ] ---
 
-    private static final class FT_Get_Paint {
-        static final FFICIF CIF = apiCreateCIF(
-            ffi_type_uint8,
-            ffi_type_pointer, apiCreateStruct(ffi_type_pointer, ffi_type_uint8), ffi_type_pointer
-        );
-    }
-
     /** {@code FT_Bool FT_Get_Paint(FT_Face face, FT_OpaquePaintRec opaque_paint, FT_COLR_Paint * paint)} */
     public static boolean nFT_Get_Paint(long face, long opaque_paint, long paint) {
-        long __functionAddress = Functions.Get_Paint;
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            long __result = stack.nbyte((byte)0);
-            long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * 3);
-            memPutAddress(arguments, stack.npointer(face));
-            memPutAddress(arguments + POINTER_SIZE, opaque_paint);
-            memPutAddress(arguments + 2 * POINTER_SIZE, stack.npointer(paint));
-
-            nffi_call(FT_Get_Paint.CIF.address(), __functionAddress, __result, arguments);
-
-            return memGetByte(__result) != 0;
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        return $.Get_Paint(face, FT_OpaquePaint.$.ofAddress(opaque_paint), paint);
     }
 
     /** {@code FT_Bool FT_Get_Paint(FT_Face face, FT_OpaquePaintRec opaque_paint, FT_COLR_Paint * paint)} */
-    @NativeType("FT_Bool")
-    public static boolean FT_Get_Paint(FT_Face face, @NativeType("FT_OpaquePaintRec") FT_OpaquePaint opaque_paint, @NativeType("FT_COLR_Paint *") FT_COLR_Paint paint) {
+    public static @NativeType("FT_Bool") boolean FT_Get_Paint(FT_Face face, @NativeType("FT_OpaquePaintRec") FT_OpaquePaint opaque_paint, @NativeType("FT_COLR_Paint *") FT_COLR_Paint paint) {
         return nFT_Get_Paint(face.address(), opaque_paint.address(), paint.address());
     }
 
     // --- [ FT_Error_String ] ---
 
     /** {@code char const * FT_Error_String(FT_Error error_code)} */
-    public static long nFT_Error_String(int error_code) {
-        long __functionAddress = Functions.Error_String;
-        return invokeP(error_code, __functionAddress);
-    }
-
-    /** {@code char const * FT_Error_String(FT_Error error_code)} */
-    @NativeType("char const *")
-    public static @Nullable String FT_Error_String(@NativeType("FT_Error") int error_code) {
-        long __result = nFT_Error_String(error_code);
+    public static @Nullable @NativeType("char const *") String FT_Error_String(@NativeType("FT_Error") int error_code) {
+        var __result = $.Error_String(error_code);
         return memASCIISafe(__result);
     }
 
     // --- [ FT_Get_Font_Format ] ---
 
     /** {@code char const * FT_Get_Font_Format(FT_Face face)} */
-    public static long nFT_Get_Font_Format(long face) {
-        long __functionAddress = Functions.Get_Font_Format;
-        return invokePP(face, __functionAddress);
-    }
-
-    /** {@code char const * FT_Get_Font_Format(FT_Face face)} */
-    @NativeType("char const *")
-    public static @Nullable String FT_Get_Font_Format(FT_Face face) {
-        long __result = nFT_Get_Font_Format(face.address());
+    public static @Nullable @NativeType("char const *") String FT_Get_Font_Format(FT_Face face) {
+        var __result = $.Get_Font_Format(face.address());
         return memASCIISafe(__result);
     }
 
     // --- [ FT_Get_Gasp ] ---
 
     /** {@code FT_Int FT_Get_Gasp(FT_Face face, FT_UInt ppem)} */
-    public static int nFT_Get_Gasp(long face, int ppem) {
-        long __functionAddress = Functions.Get_Gasp;
-        return invokePI(face, ppem, __functionAddress);
-    }
-
-    /** {@code FT_Int FT_Get_Gasp(FT_Face face, FT_UInt ppem)} */
-    @NativeType("FT_Int")
-    public static int FT_Get_Gasp(FT_Face face, @NativeType("FT_UInt") int ppem) {
-        return nFT_Get_Gasp(face.address(), ppem);
+    public static @NativeType("FT_Int") int FT_Get_Gasp(FT_Face face, @NativeType("FT_UInt") int ppem) {
+        return $.Get_Gasp(face.address(), ppem);
     }
 
     // --- [ FT_New_Glyph ] ---
 
     /** {@code FT_Error FT_New_Glyph(FT_Library library, FT_Glyph_Format format, FT_Glyph * aglyph)} */
-    public static int nFT_New_Glyph(long library, int format, long aglyph) {
-        long __functionAddress = Functions.New_Glyph;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, format, aglyph, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_New_Glyph(FT_Library library, FT_Glyph_Format format, FT_Glyph * aglyph)} */
-    @NativeType("FT_Error")
-    public static int FT_New_Glyph(@NativeType("FT_Library") long library, @NativeType("FT_Glyph_Format") int format, @NativeType("FT_Glyph *") PointerBuffer aglyph) {
+    public static @NativeType("FT_Error") int FT_New_Glyph(@NativeType("FT_Library") long library, @NativeType("FT_Glyph_Format") int format, @NativeType("FT_Glyph *") PointerBuffer aglyph) {
         if (CHECKS) {
             check(aglyph, 1);
         }
-        return nFT_New_Glyph(library, format, memAddress(aglyph));
+        return $.New_Glyph(library, format, memAddress(aglyph));
     }
 
     // --- [ FT_Get_Glyph ] ---
 
     /** {@code FT_Error FT_Get_Glyph(FT_GlyphSlot slot, FT_Glyph * aglyph)} */
-    public static int nFT_Get_Glyph(long slot, long aglyph) {
-        long __functionAddress = Functions.Get_Glyph;
-        return invokePPI(slot, aglyph, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Glyph(FT_GlyphSlot slot, FT_Glyph * aglyph)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Glyph(FT_GlyphSlot slot, @NativeType("FT_Glyph *") PointerBuffer aglyph) {
+    public static @NativeType("FT_Error") int FT_Get_Glyph(FT_GlyphSlot slot, @NativeType("FT_Glyph *") PointerBuffer aglyph) {
         if (CHECKS) {
             check(aglyph, 1);
         }
-        return nFT_Get_Glyph(slot.address(), memAddress(aglyph));
+        return $.Get_Glyph(slot.address(), memAddress(aglyph));
     }
 
     // --- [ FT_Glyph_Copy ] ---
 
     /** {@code FT_Error FT_Glyph_Copy(FT_Glyph source, FT_Glyph * target)} */
-    public static int nFT_Glyph_Copy(long source, long target) {
-        long __functionAddress = Functions.Glyph_Copy;
-        return invokePPI(source, target, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Glyph_Copy(FT_Glyph source, FT_Glyph * target)} */
-    @NativeType("FT_Error")
-    public static int FT_Glyph_Copy(FT_Glyph source, @NativeType("FT_Glyph *") PointerBuffer target) {
+    public static @NativeType("FT_Error") int FT_Glyph_Copy(FT_Glyph source, @NativeType("FT_Glyph *") PointerBuffer target) {
         if (CHECKS) {
             check(target, 1);
         }
-        return nFT_Glyph_Copy(source.address(), memAddress(target));
+        return $.Glyph_Copy(source.address(), memAddress(target));
     }
 
     // --- [ FT_Glyph_Transform ] ---
 
     /** {@code FT_Error FT_Glyph_Transform(FT_Glyph glyph, FT_Matrix const * matrix, FT_Vector const * delta)} */
-    public static int nFT_Glyph_Transform(long glyph, long matrix, long delta) {
-        long __functionAddress = Functions.Glyph_Transform;
-        return invokePPPI(glyph, matrix, delta, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Glyph_Transform(FT_Glyph glyph, FT_Matrix const * matrix, FT_Vector const * delta)} */
-    @NativeType("FT_Error")
-    public static int FT_Glyph_Transform(FT_Glyph glyph, @NativeType("FT_Matrix const *") @Nullable FT_Matrix matrix, @NativeType("FT_Vector const *") @Nullable FT_Vector delta) {
-        return nFT_Glyph_Transform(glyph.address(), memAddressSafe(matrix), memAddressSafe(delta));
+    public static @NativeType("FT_Error") int FT_Glyph_Transform(FT_Glyph glyph, @Nullable @NativeType("FT_Matrix const *") FT_Matrix matrix, @Nullable @NativeType("FT_Vector const *") FT_Vector delta) {
+        return $.Glyph_Transform(glyph.address(), memAddressSafe(matrix), memAddressSafe(delta));
     }
 
     // --- [ FT_Glyph_Get_CBox ] ---
 
     /** {@code void FT_Glyph_Get_CBox(FT_Glyph glyph, FT_UInt bbox_mode, FT_BBox * acbox)} */
-    public static void nFT_Glyph_Get_CBox(long glyph, int bbox_mode, long acbox) {
-        long __functionAddress = Functions.Glyph_Get_CBox;
-        invokePPV(glyph, bbox_mode, acbox, __functionAddress);
-    }
-
-    /** {@code void FT_Glyph_Get_CBox(FT_Glyph glyph, FT_UInt bbox_mode, FT_BBox * acbox)} */
     public static void FT_Glyph_Get_CBox(FT_Glyph glyph, @NativeType("FT_UInt") int bbox_mode, @NativeType("FT_BBox *") FT_BBox acbox) {
-        nFT_Glyph_Get_CBox(glyph.address(), bbox_mode, acbox.address());
+        $.Glyph_Get_CBox(glyph.address(), bbox_mode, acbox.address());
     }
 
     // --- [ FT_Glyph_To_Bitmap ] ---
 
     /** {@code FT_Error FT_Glyph_To_Bitmap(FT_Glyph * the_glyph, FT_Render_Mode render_mode, FT_Vector const * origin, FT_Bool destroy)} */
-    public static int nFT_Glyph_To_Bitmap(long the_glyph, int render_mode, long origin, boolean destroy) {
-        long __functionAddress = Functions.Glyph_To_Bitmap;
-        return invokePPI(the_glyph, render_mode, origin, destroy, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Glyph_To_Bitmap(FT_Glyph * the_glyph, FT_Render_Mode render_mode, FT_Vector const * origin, FT_Bool destroy)} */
-    @NativeType("FT_Error")
-    public static int FT_Glyph_To_Bitmap(@NativeType("FT_Glyph *") PointerBuffer the_glyph, @NativeType("FT_Render_Mode") int render_mode, @NativeType("FT_Vector const *") @Nullable FT_Vector origin, @NativeType("FT_Bool") boolean destroy) {
+    public static @NativeType("FT_Error") int FT_Glyph_To_Bitmap(@NativeType("FT_Glyph *") PointerBuffer the_glyph, @NativeType("FT_Render_Mode") int render_mode, @Nullable @NativeType("FT_Vector const *") FT_Vector origin, @NativeType("FT_Bool") boolean destroy) {
         if (CHECKS) {
             check(the_glyph, 1);
         }
-        return nFT_Glyph_To_Bitmap(memAddress(the_glyph), render_mode, memAddressSafe(origin), destroy);
+        return $.Glyph_To_Bitmap(memAddress(the_glyph), render_mode, memAddressSafe(origin), destroy);
     }
 
     // --- [ FT_Done_Glyph ] ---
 
     /** {@code void FT_Done_Glyph(FT_Glyph glyph)} */
-    public static void nFT_Done_Glyph(long glyph) {
-        long __functionAddress = Functions.Done_Glyph;
-        invokePV(glyph, __functionAddress);
-    }
-
-    /** {@code void FT_Done_Glyph(FT_Glyph glyph)} */
-    public static void FT_Done_Glyph(@NativeType("FT_Glyph") @Nullable FT_Glyph glyph) {
-        nFT_Done_Glyph(memAddressSafe(glyph));
+    public static void FT_Done_Glyph(@Nullable FT_Glyph glyph) {
+        $.Done_Glyph(memAddressSafe(glyph));
     }
 
     // --- [ FT_Matrix_Multiply ] ---
 
     /** {@code void FT_Matrix_Multiply(FT_Matrix const * a, FT_Matrix * b)} */
-    public static void nFT_Matrix_Multiply(long a, long b) {
-        long __functionAddress = Functions.Matrix_Multiply;
-        invokePPV(a, b, __functionAddress);
-    }
-
-    /** {@code void FT_Matrix_Multiply(FT_Matrix const * a, FT_Matrix * b)} */
     public static void FT_Matrix_Multiply(@NativeType("FT_Matrix const *") FT_Matrix a, @NativeType("FT_Matrix *") FT_Matrix b) {
-        nFT_Matrix_Multiply(a.address(), b.address());
+        $.Matrix_Multiply(a.address(), b.address());
     }
 
     // --- [ FT_Matrix_Invert ] ---
 
     /** {@code FT_Error FT_Matrix_Invert(FT_Matrix * matrix)} */
-    public static int nFT_Matrix_Invert(long matrix) {
-        long __functionAddress = Functions.Matrix_Invert;
-        return invokePI(matrix, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Matrix_Invert(FT_Matrix * matrix)} */
-    @NativeType("FT_Error")
-    public static int FT_Matrix_Invert(@NativeType("FT_Matrix *") FT_Matrix matrix) {
-        return nFT_Matrix_Invert(matrix.address());
+    public static @NativeType("FT_Error") int FT_Matrix_Invert(@NativeType("FT_Matrix *") FT_Matrix matrix) {
+        return $.Matrix_Invert(matrix.address());
     }
 
     // --- [ FT_TrueTypeGX_Validate ] ---
 
     /** {@code FT_Error FT_TrueTypeGX_Validate(FT_Face face, FT_UInt validation_flags, FT_Bytes * tables, FT_UInt table_length)} */
-    public static int nFT_TrueTypeGX_Validate(long face, int validation_flags, long tables, int table_length) {
-        long __functionAddress = Functions.TrueTypeGX_Validate;
-        return invokePPI(face, validation_flags, tables, table_length, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_TrueTypeGX_Validate(FT_Face face, FT_UInt validation_flags, FT_Bytes * tables, FT_UInt table_length)} */
-    @NativeType("FT_Error")
-    public static int FT_TrueTypeGX_Validate(FT_Face face, @NativeType("FT_UInt") int validation_flags, @NativeType("FT_Bytes *") PointerBuffer tables) {
-        return nFT_TrueTypeGX_Validate(face.address(), validation_flags, memAddress(tables), tables.remaining());
+    public static @NativeType("FT_Error") int FT_TrueTypeGX_Validate(FT_Face face, @NativeType("FT_UInt") int validation_flags, @NativeType("FT_Bytes *") PointerBuffer tables) {
+        return $.TrueTypeGX_Validate(face.address(), validation_flags, memAddress(tables), tables.remaining());
     }
 
     // --- [ FT_TrueTypeGX_Free ] ---
 
     /** {@code void FT_TrueTypeGX_Free(FT_Face face, FT_Bytes table)} */
-    public static void nFT_TrueTypeGX_Free(long face, long table) {
-        long __functionAddress = Functions.TrueTypeGX_Free;
-        invokePPV(face, table, __functionAddress);
-    }
-
-    /** {@code void FT_TrueTypeGX_Free(FT_Face face, FT_Bytes table)} */
     public static void FT_TrueTypeGX_Free(FT_Face face, @NativeType("FT_Bytes") ByteBuffer table) {
-        nFT_TrueTypeGX_Free(face.address(), memAddress(table));
+        $.TrueTypeGX_Free(face.address(), memAddress(table));
     }
 
     // --- [ FT_ClassicKern_Validate ] ---
 
     /** {@code FT_Error FT_ClassicKern_Validate(FT_Face face, FT_UInt validation_flags, FT_Bytes * ckern_table)} */
-    public static int nFT_ClassicKern_Validate(long face, int validation_flags, long ckern_table) {
-        long __functionAddress = Functions.ClassicKern_Validate;
-        return invokePPI(face, validation_flags, ckern_table, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_ClassicKern_Validate(FT_Face face, FT_UInt validation_flags, FT_Bytes * ckern_table)} */
-    @NativeType("FT_Error")
-    public static int FT_ClassicKern_Validate(FT_Face face, @NativeType("FT_UInt") int validation_flags, @NativeType("FT_Bytes *") PointerBuffer ckern_table) {
+    public static @NativeType("FT_Error") int FT_ClassicKern_Validate(FT_Face face, @NativeType("FT_UInt") int validation_flags, @NativeType("FT_Bytes *") PointerBuffer ckern_table) {
         if (CHECKS) {
             check(ckern_table, 1);
         }
-        return nFT_ClassicKern_Validate(face.address(), validation_flags, memAddress(ckern_table));
+        return $.ClassicKern_Validate(face.address(), validation_flags, memAddress(ckern_table));
     }
 
     // --- [ FT_ClassicKern_Free ] ---
 
     /** {@code void FT_ClassicKern_Free(FT_Face face, FT_Bytes table)} */
-    public static void nFT_ClassicKern_Free(long face, long table) {
-        long __functionAddress = Functions.ClassicKern_Free;
-        invokePPV(face, table, __functionAddress);
-    }
-
-    /** {@code void FT_ClassicKern_Free(FT_Face face, FT_Bytes table)} */
     public static void FT_ClassicKern_Free(FT_Face face, @NativeType("FT_Bytes") ByteBuffer table) {
-        nFT_ClassicKern_Free(face.address(), memAddress(table));
+        $.ClassicKern_Free(face.address(), memAddress(table));
     }
 
     // --- [ FT_Stream_OpenGzip ] ---
 
     /** {@code FT_Error FT_Stream_OpenGzip(FT_Stream stream, FT_Stream source)} */
-    public static int nFT_Stream_OpenGzip(long stream, long source) {
-        long __functionAddress = Functions.Stream_OpenGzip;
-        return invokePPI(stream, source, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stream_OpenGzip(FT_Stream stream, FT_Stream source)} */
-    @NativeType("FT_Error")
-    public static int FT_Stream_OpenGzip(FT_Stream stream, FT_Stream source) {
-        return nFT_Stream_OpenGzip(stream.address(), source.address());
+    public static @NativeType("FT_Error") int FT_Stream_OpenGzip(FT_Stream stream, FT_Stream source) {
+        return $.Stream_OpenGzip(stream.address(), source.address());
     }
 
     // --- [ FT_Gzip_Uncompress ] ---
 
     /** {@code FT_Error FT_Gzip_Uncompress(FT_Memory memory, FT_Byte * output, FT_ULong * output_len, FT_Byte const * input, FT_ULong input_len)} */
-    public static int nFT_Gzip_Uncompress(long memory, long output, long output_len, long input, long input_len) {
-        long __functionAddress = Functions.Gzip_Uncompress;
-        return invokePPPPNI(memory, output, output_len, input, input_len, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Gzip_Uncompress(FT_Memory memory, FT_Byte * output, FT_ULong * output_len, FT_Byte const * input, FT_ULong input_len)} */
-    @NativeType("FT_Error")
-    public static int FT_Gzip_Uncompress(FT_Memory memory, @NativeType("FT_Byte *") ByteBuffer output, @NativeType("FT_ULong *") CLongBuffer output_len, @NativeType("FT_Byte const *") ByteBuffer input) {
+    public static @NativeType("FT_Error") int FT_Gzip_Uncompress(FT_Memory memory, @NativeType("FT_Byte *") ByteBuffer output, @NativeType("FT_ULong *") CLongBuffer output_len, @NativeType("FT_Byte const *") ByteBuffer input) {
         if (CHECKS) {
             check(output_len, 1);
             check(output, output_len.get(output_len.position()));
         }
-        return nFT_Gzip_Uncompress(memory.address(), memAddress(output), memAddress(output_len), memAddress(input), input.remaining());
+        return $.Gzip_Uncompress(memory.address(), memAddress(output), memAddress(output_len), memAddress(input), (long)input.remaining());
     }
 
     // --- [ FT_Library_SetLcdFilter ] ---
 
     /** {@code FT_Error FT_Library_SetLcdFilter(FT_Library library, FT_LcdFilter filter)} */
-    @NativeType("FT_Error")
-    public static int FT_Library_SetLcdFilter(@NativeType("FT_Library") long library, @NativeType("FT_LcdFilter") int filter) {
-        long __functionAddress = Functions.Library_SetLcdFilter;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePI(library, filter, __functionAddress);
+    public static @NativeType("FT_Error") int FT_Library_SetLcdFilter(@NativeType("FT_Library") long library, @NativeType("FT_LcdFilter") int filter) {
+        return $.Library_SetLcdFilter(library, filter);
     }
 
     // --- [ FT_Library_SetLcdFilterWeights ] ---
 
     /** {@code FT_Error FT_Library_SetLcdFilterWeights(FT_Library library, unsigned char * weights)} */
-    public static int nFT_Library_SetLcdFilterWeights(long library, long weights) {
-        long __functionAddress = Functions.Library_SetLcdFilterWeights;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, weights, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Library_SetLcdFilterWeights(FT_Library library, unsigned char * weights)} */
-    @NativeType("FT_Error")
-    public static int FT_Library_SetLcdFilterWeights(@NativeType("FT_Library") long library, @NativeType("unsigned char *") ByteBuffer weights) {
+    public static @NativeType("FT_Error") int FT_Library_SetLcdFilterWeights(@NativeType("FT_Library") long library, @NativeType("unsigned char *") ByteBuffer weights) {
         if (CHECKS) {
             check(weights, 5);
         }
-        return nFT_Library_SetLcdFilterWeights(library, memAddress(weights));
+        return $.Library_SetLcdFilterWeights(library, memAddress(weights));
     }
 
     // --- [ FT_Library_SetLcdGeometry ] ---
 
     /** {@code FT_Error FT_Library_SetLcdGeometry(FT_Library library, FT_Vector * sub)} */
-    public static int nFT_Library_SetLcdGeometry(long library, long sub) {
-        long __functionAddress = Functions.Library_SetLcdGeometry;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, sub, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Library_SetLcdGeometry(FT_Library library, FT_Vector * sub)} */
-    @NativeType("FT_Error")
-    public static int FT_Library_SetLcdGeometry(@NativeType("FT_Library") long library, @NativeType("FT_Vector *") FT_Vector.Buffer sub) {
+    public static @NativeType("FT_Error") int FT_Library_SetLcdGeometry(@NativeType("FT_Library") long library, @NativeType("FT_Vector *") FT_Vector.Buffer sub) {
         if (CHECKS) {
             check(sub, 3);
         }
-        return nFT_Library_SetLcdGeometry(library, sub.address());
+        return $.Library_SetLcdGeometry(library, sub.address());
     }
 
     // --- [ FT_List_Find ] ---
 
     /** {@code FT_ListNode FT_List_Find(FT_List list, void * data)} */
-    public static long nFT_List_Find(long list, long data) {
-        long __functionAddress = Functions.List_Find;
-        if (CHECKS) {
-            check(data);
-        }
-        return invokePPP(list, data, __functionAddress);
-    }
-
-    /** {@code FT_ListNode FT_List_Find(FT_List list, void * data)} */
-    @NativeType("FT_ListNode")
     public static @Nullable FT_ListNode FT_List_Find(FT_List list, @NativeType("void *") long data) {
-        long __result = nFT_List_Find(list.address(), data);
+        var __result = $.List_Find(list.address(), data);
         return FT_ListNode.createSafe(__result);
     }
 
     // --- [ FT_List_Add ] ---
 
     /** {@code void FT_List_Add(FT_List list, FT_ListNode node)} */
-    public static void nFT_List_Add(long list, long node) {
-        long __functionAddress = Functions.List_Add;
-        invokePPV(list, node, __functionAddress);
-    }
-
-    /** {@code void FT_List_Add(FT_List list, FT_ListNode node)} */
     public static void FT_List_Add(FT_List list, FT_ListNode node) {
-        nFT_List_Add(list.address(), node.address());
+        $.List_Add(list.address(), node.address());
     }
 
     // --- [ FT_List_Insert ] ---
 
     /** {@code void FT_List_Insert(FT_List list, FT_ListNode node)} */
-    public static void nFT_List_Insert(long list, long node) {
-        long __functionAddress = Functions.List_Insert;
-        invokePPV(list, node, __functionAddress);
-    }
-
-    /** {@code void FT_List_Insert(FT_List list, FT_ListNode node)} */
     public static void FT_List_Insert(FT_List list, FT_ListNode node) {
-        nFT_List_Insert(list.address(), node.address());
+        $.List_Insert(list.address(), node.address());
     }
 
     // --- [ FT_List_Remove ] ---
 
     /** {@code void FT_List_Remove(FT_List list, FT_ListNode node)} */
-    public static void nFT_List_Remove(long list, long node) {
-        long __functionAddress = Functions.List_Remove;
-        invokePPV(list, node, __functionAddress);
-    }
-
-    /** {@code void FT_List_Remove(FT_List list, FT_ListNode node)} */
     public static void FT_List_Remove(FT_List list, FT_ListNode node) {
-        nFT_List_Remove(list.address(), node.address());
+        $.List_Remove(list.address(), node.address());
     }
 
     // --- [ FT_List_Up ] ---
 
     /** {@code void FT_List_Up(FT_List list, FT_ListNode node)} */
-    public static void nFT_List_Up(long list, long node) {
-        long __functionAddress = Functions.List_Up;
-        invokePPV(list, node, __functionAddress);
-    }
-
-    /** {@code void FT_List_Up(FT_List list, FT_ListNode node)} */
     public static void FT_List_Up(FT_List list, FT_ListNode node) {
-        nFT_List_Up(list.address(), node.address());
+        $.List_Up(list.address(), node.address());
     }
 
     // --- [ FT_List_Iterate ] ---
 
     /** {@code FT_Error FT_List_Iterate(FT_List list, FT_List_Iterator iterator, void * user)} */
-    public static int nFT_List_Iterate(long list, long iterator, long user) {
-        long __functionAddress = Functions.List_Iterate;
-        return invokePPPI(list, iterator, user, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_List_Iterate(FT_List list, FT_List_Iterator iterator, void * user)} */
-    @NativeType("FT_Error")
-    public static int FT_List_Iterate(FT_List list, @NativeType("FT_List_Iterator") FT_List_IteratorI iterator, @NativeType("void *") long user) {
-        return nFT_List_Iterate(list.address(), iterator.address(), user);
+    public static @NativeType("FT_Error") int FT_List_Iterate(FT_List list, FT_List_Iterator iterator, @NativeType("void *") long user) {
+        return $.List_Iterate(list.address(), iterator.address(), user);
     }
 
     // --- [ FT_List_Finalize ] ---
 
     /** {@code void FT_List_Finalize(FT_List list, FT_List_Destructor destroy, FT_Memory memory, void * user)} */
-    public static void nFT_List_Finalize(long list, long destroy, long memory, long user) {
-        long __functionAddress = Functions.List_Finalize;
-        invokePPPPV(list, destroy, memory, user, __functionAddress);
-    }
-
-    /** {@code void FT_List_Finalize(FT_List list, FT_List_Destructor destroy, FT_Memory memory, void * user)} */
-    public static void FT_List_Finalize(FT_List list, @NativeType("FT_List_Destructor") @Nullable FT_List_DestructorI destroy, FT_Memory memory, @NativeType("void *") long user) {
-        nFT_List_Finalize(list.address(), memAddressSafe(destroy), memory.address(), user);
+    public static void FT_List_Finalize(FT_List list, @Nullable FT_List_Destructor destroy, FT_Memory memory, @NativeType("void *") long user) {
+        $.List_Finalize(list.address(), memAddressSafe(destroy), memory.address(), user);
     }
 
     // --- [ FT_Stream_OpenLZW ] ---
 
     /** {@code FT_Error FT_Stream_OpenLZW(FT_Stream stream, FT_Stream source)} */
-    public static int nFT_Stream_OpenLZW(long stream, long source) {
-        long __functionAddress = Functions.Stream_OpenLZW;
-        return invokePPI(stream, source, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stream_OpenLZW(FT_Stream stream, FT_Stream source)} */
-    @NativeType("FT_Error")
-    public static int FT_Stream_OpenLZW(FT_Stream stream, FT_Stream source) {
-        return nFT_Stream_OpenLZW(stream.address(), source.address());
+    public static @NativeType("FT_Error") int FT_Stream_OpenLZW(FT_Stream stream, FT_Stream source) {
+        return $.Stream_OpenLZW(stream.address(), source.address());
     }
 
     // --- [ FT_Get_Multi_Master ] ---
 
     /** {@code FT_Error FT_Get_Multi_Master(FT_Face face, FT_Multi_Master * amaster)} */
-    public static int nFT_Get_Multi_Master(long face, long amaster) {
-        long __functionAddress = Functions.Get_Multi_Master;
-        return invokePPI(face, amaster, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Multi_Master(FT_Face face, FT_Multi_Master * amaster)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Multi_Master(FT_Face face, @NativeType("FT_Multi_Master *") FT_Multi_Master amaster) {
-        return nFT_Get_Multi_Master(face.address(), amaster.address());
+    public static @NativeType("FT_Error") int FT_Get_Multi_Master(FT_Face face, @NativeType("FT_Multi_Master *") FT_Multi_Master amaster) {
+        return $.Get_Multi_Master(face.address(), amaster.address());
     }
 
     // --- [ FT_Get_MM_Var ] ---
 
     /** {@code FT_Error FT_Get_MM_Var(FT_Face face, FT_MM_Var ** amaster)} */
-    public static int nFT_Get_MM_Var(long face, long amaster) {
-        long __functionAddress = Functions.Get_MM_Var;
-        return invokePPI(face, amaster, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_MM_Var(FT_Face face, FT_MM_Var ** amaster)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_MM_Var(FT_Face face, @NativeType("FT_MM_Var **") PointerBuffer amaster) {
+    public static @NativeType("FT_Error") int FT_Get_MM_Var(FT_Face face, @NativeType("FT_MM_Var **") PointerBuffer amaster) {
         if (CHECKS) {
             check(amaster, 1);
         }
-        return nFT_Get_MM_Var(face.address(), memAddress(amaster));
+        return $.Get_MM_Var(face.address(), memAddress(amaster));
     }
 
     // --- [ FT_Done_MM_Var ] ---
 
     /** {@code FT_Error FT_Done_MM_Var(FT_Library library, FT_MM_Var * amaster)} */
-    public static int nFT_Done_MM_Var(long library, long amaster) {
-        long __functionAddress = Functions.Done_MM_Var;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, amaster, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Done_MM_Var(FT_Library library, FT_MM_Var * amaster)} */
-    @NativeType("FT_Error")
-    public static int FT_Done_MM_Var(@NativeType("FT_Library") long library, @NativeType("FT_MM_Var *") FT_MM_Var amaster) {
-        return nFT_Done_MM_Var(library, amaster.address());
+    public static @NativeType("FT_Error") int FT_Done_MM_Var(@NativeType("FT_Library") long library, @NativeType("FT_MM_Var *") FT_MM_Var amaster) {
+        return $.Done_MM_Var(library, amaster.address());
     }
 
     // --- [ FT_Set_MM_Design_Coordinates ] ---
 
     /** {@code FT_Error FT_Set_MM_Design_Coordinates(FT_Face face, FT_UInt num_coords, FT_Long * coords)} */
-    public static int nFT_Set_MM_Design_Coordinates(long face, int num_coords, long coords) {
-        long __functionAddress = Functions.Set_MM_Design_Coordinates;
-        return invokePPI(face, num_coords, coords, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_MM_Design_Coordinates(FT_Face face, FT_UInt num_coords, FT_Long * coords)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_MM_Design_Coordinates(FT_Face face, @NativeType("FT_Long *") CLongBuffer coords) {
-        return nFT_Set_MM_Design_Coordinates(face.address(), coords.remaining(), memAddress(coords));
+    public static @NativeType("FT_Error") int FT_Set_MM_Design_Coordinates(FT_Face face, @NativeType("FT_Long *") CLongBuffer coords) {
+        return $.Set_MM_Design_Coordinates(face.address(), coords.remaining(), memAddress(coords));
     }
 
     // --- [ FT_Set_Var_Design_Coordinates ] ---
 
     /** {@code FT_Error FT_Set_Var_Design_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    public static int nFT_Set_Var_Design_Coordinates(long face, int num_coords, long coords) {
-        long __functionAddress = Functions.Set_Var_Design_Coordinates;
-        return invokePPI(face, num_coords, coords, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_Var_Design_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_Var_Design_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
-        return nFT_Set_Var_Design_Coordinates(face.address(), coords.remaining(), memAddress(coords));
+    public static @NativeType("FT_Error") int FT_Set_Var_Design_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
+        return $.Set_Var_Design_Coordinates(face.address(), coords.remaining(), memAddress(coords));
     }
 
     // --- [ FT_Get_Var_Design_Coordinates ] ---
 
     /** {@code FT_Error FT_Get_Var_Design_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    public static int nFT_Get_Var_Design_Coordinates(long face, int num_coords, long coords) {
-        long __functionAddress = Functions.Get_Var_Design_Coordinates;
-        return invokePPI(face, num_coords, coords, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Var_Design_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Var_Design_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
-        return nFT_Get_Var_Design_Coordinates(face.address(), coords.remaining(), memAddress(coords));
+    public static @NativeType("FT_Error") int FT_Get_Var_Design_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
+        return $.Get_Var_Design_Coordinates(face.address(), coords.remaining(), memAddress(coords));
     }
 
     // --- [ FT_Set_MM_Blend_Coordinates ] ---
 
     /** {@code FT_Error FT_Set_MM_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    public static int nFT_Set_MM_Blend_Coordinates(long face, int num_coords, long coords) {
-        long __functionAddress = Functions.Set_MM_Blend_Coordinates;
-        return invokePPI(face, num_coords, coords, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_MM_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_MM_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
-        return nFT_Set_MM_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
+    public static @NativeType("FT_Error") int FT_Set_MM_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
+        return $.Set_MM_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
     }
 
     // --- [ FT_Get_MM_Blend_Coordinates ] ---
 
     /** {@code FT_Error FT_Get_MM_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    public static int nFT_Get_MM_Blend_Coordinates(long face, int num_coords, long coords) {
-        long __functionAddress = Functions.Get_MM_Blend_Coordinates;
-        return invokePPI(face, num_coords, coords, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_MM_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_MM_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
-        return nFT_Get_MM_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
+    public static @NativeType("FT_Error") int FT_Get_MM_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
+        return $.Get_MM_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
     }
 
     // --- [ FT_Set_Var_Blend_Coordinates ] ---
 
     /** {@code FT_Error FT_Set_Var_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    public static int nFT_Set_Var_Blend_Coordinates(long face, int num_coords, long coords) {
-        long __functionAddress = Functions.Set_Var_Blend_Coordinates;
-        return invokePPI(face, num_coords, coords, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_Var_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_Var_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
-        return nFT_Set_Var_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
+    public static @NativeType("FT_Error") int FT_Set_Var_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
+        return $.Set_Var_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
     }
 
     // --- [ FT_Get_Var_Blend_Coordinates ] ---
 
     /** {@code FT_Error FT_Get_Var_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    public static int nFT_Get_Var_Blend_Coordinates(long face, int num_coords, long coords) {
-        long __functionAddress = Functions.Get_Var_Blend_Coordinates;
-        return invokePPI(face, num_coords, coords, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Var_Blend_Coordinates(FT_Face face, FT_UInt num_coords, FT_Fixed * coords)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Var_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
-        return nFT_Get_Var_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
+    public static @NativeType("FT_Error") int FT_Get_Var_Blend_Coordinates(FT_Face face, @NativeType("FT_Fixed *") CLongBuffer coords) {
+        return $.Get_Var_Blend_Coordinates(face.address(), coords.remaining(), memAddress(coords));
     }
 
     // --- [ FT_Set_MM_WeightVector ] ---
 
     /** {@code FT_Error FT_Set_MM_WeightVector(FT_Face face, FT_UInt len, FT_Fixed * weightvector)} */
-    public static int nFT_Set_MM_WeightVector(long face, int len, long weightvector) {
-        long __functionAddress = Functions.Set_MM_WeightVector;
-        return invokePPI(face, len, weightvector, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_MM_WeightVector(FT_Face face, FT_UInt len, FT_Fixed * weightvector)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_MM_WeightVector(FT_Face face, @NativeType("FT_Fixed *") @Nullable CLongBuffer weightvector) {
-        return nFT_Set_MM_WeightVector(face.address(), remainingSafe(weightvector), memAddressSafe(weightvector));
+    public static @NativeType("FT_Error") int FT_Set_MM_WeightVector(FT_Face face, @Nullable @NativeType("FT_Fixed *") CLongBuffer weightvector) {
+        return $.Set_MM_WeightVector(face.address(), remainingSafe(weightvector), memAddressSafe(weightvector));
     }
 
     // --- [ FT_Get_MM_WeightVector ] ---
 
     /** {@code FT_Error FT_Get_MM_WeightVector(FT_Face face, FT_UInt * len, FT_Fixed * weightvector)} */
-    public static int nFT_Get_MM_WeightVector(long face, long len, long weightvector) {
-        long __functionAddress = Functions.Get_MM_WeightVector;
-        return invokePPPI(face, len, weightvector, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_MM_WeightVector(FT_Face face, FT_UInt * len, FT_Fixed * weightvector)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_MM_WeightVector(FT_Face face, @NativeType("FT_UInt *") IntBuffer len, @NativeType("FT_Fixed *") CLongBuffer weightvector) {
+    public static @NativeType("FT_Error") int FT_Get_MM_WeightVector(FT_Face face, @NativeType("FT_UInt *") IntBuffer len, @NativeType("FT_Fixed *") CLongBuffer weightvector) {
         if (CHECKS) {
             check(len, 1);
             check(weightvector, len.get(len.position()));
         }
-        return nFT_Get_MM_WeightVector(face.address(), memAddress(len), memAddress(weightvector));
+        return $.Get_MM_WeightVector(face.address(), memAddress(len), memAddress(weightvector));
     }
 
     // --- [ FT_Get_Var_Axis_Flags ] ---
 
     /** {@code FT_Error FT_Get_Var_Axis_Flags(FT_MM_Var * master, FT_UInt axis_index, FT_UInt * flags)} */
-    public static int nFT_Get_Var_Axis_Flags(long master, int axis_index, long flags) {
-        long __functionAddress = Functions.Get_Var_Axis_Flags;
-        return invokePPI(master, axis_index, flags, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Var_Axis_Flags(FT_MM_Var * master, FT_UInt axis_index, FT_UInt * flags)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Var_Axis_Flags(@NativeType("FT_MM_Var *") FT_MM_Var master, @NativeType("FT_UInt") int axis_index, @NativeType("FT_UInt *") IntBuffer flags) {
+    public static @NativeType("FT_Error") int FT_Get_Var_Axis_Flags(@NativeType("FT_MM_Var *") FT_MM_Var master, @NativeType("FT_UInt") int axis_index, @NativeType("FT_UInt *") IntBuffer flags) {
         if (CHECKS) {
             check(flags, 1);
         }
-        return nFT_Get_Var_Axis_Flags(master.address(), axis_index, memAddress(flags));
+        return $.Get_Var_Axis_Flags(master.address(), axis_index, memAddress(flags));
     }
 
     // --- [ FT_Set_Named_Instance ] ---
 
     /** {@code FT_Error FT_Set_Named_Instance(FT_Face face, FT_UInt instance_index)} */
-    public static int nFT_Set_Named_Instance(long face, int instance_index) {
-        long __functionAddress = Functions.Set_Named_Instance;
-        return invokePI(face, instance_index, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_Named_Instance(FT_Face face, FT_UInt instance_index)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_Named_Instance(FT_Face face, @NativeType("FT_UInt") int instance_index) {
-        return nFT_Set_Named_Instance(face.address(), instance_index);
+    public static @NativeType("FT_Error") int FT_Set_Named_Instance(FT_Face face, @NativeType("FT_UInt") int instance_index) {
+        return $.Set_Named_Instance(face.address(), instance_index);
     }
 
     // --- [ FT_Get_Default_Named_Instance ] ---
 
     /** {@code FT_Error FT_Get_Default_Named_Instance(FT_Face face, FT_UInt * instance_index)} */
-    public static int nFT_Get_Default_Named_Instance(long face, long instance_index) {
-        long __functionAddress = Functions.Get_Default_Named_Instance;
-        return invokePPI(face, instance_index, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Default_Named_Instance(FT_Face face, FT_UInt * instance_index)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Default_Named_Instance(FT_Face face, @NativeType("FT_UInt *") IntBuffer instance_index) {
+    public static @NativeType("FT_Error") int FT_Get_Default_Named_Instance(FT_Face face, @NativeType("FT_UInt *") IntBuffer instance_index) {
         if (CHECKS) {
             check(instance_index, 1);
         }
-        return nFT_Get_Default_Named_Instance(face.address(), memAddress(instance_index));
+        return $.Get_Default_Named_Instance(face.address(), memAddress(instance_index));
     }
 
     // --- [ FT_Add_Module ] ---
 
     /** {@code FT_Error FT_Add_Module(FT_Library library, FT_Module_Class const * clazz)} */
     public static int nFT_Add_Module(long library, long clazz) {
-        long __functionAddress = Functions.Add_Module;
         if (CHECKS) {
-            check(library);
             FT_Module_Class.validate(clazz);
         }
-        return invokePPI(library, clazz, __functionAddress);
+        return $.Add_Module(library, clazz);
     }
 
     /** {@code FT_Error FT_Add_Module(FT_Library library, FT_Module_Class const * clazz)} */
-    @NativeType("FT_Error")
-    public static int FT_Add_Module(@NativeType("FT_Library") long library, @NativeType("FT_Module_Class const *") FT_Module_Class clazz) {
+    public static @NativeType("FT_Error") int FT_Add_Module(@NativeType("FT_Library") long library, @NativeType("FT_Module_Class const *") FT_Module_Class clazz) {
         return nFT_Add_Module(library, clazz.address());
     }
 
     // --- [ FT_Get_Module ] ---
 
     /** {@code FT_Module FT_Get_Module(FT_Library library, char const * module_name)} */
-    public static long nFT_Get_Module(long library, long module_name) {
-        long __functionAddress = Functions.Get_Module;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPP(library, module_name, __functionAddress);
-    }
-
-    /** {@code FT_Module FT_Get_Module(FT_Library library, char const * module_name)} */
-    @NativeType("FT_Module")
-    public static long FT_Get_Module(@NativeType("FT_Library") long library, @NativeType("char const *") ByteBuffer module_name) {
+    public static @NativeType("FT_Module") long FT_Get_Module(@NativeType("FT_Library") long library, @NativeType("char const *") ByteBuffer module_name) {
         if (CHECKS) {
             checkNT1(module_name);
         }
-        return nFT_Get_Module(library, memAddress(module_name));
+        return $.Get_Module(library, memAddress(module_name));
     }
 
     /** {@code FT_Module FT_Get_Module(FT_Library library, char const * module_name)} */
-    @NativeType("FT_Module")
-    public static long FT_Get_Module(@NativeType("FT_Library") long library, @NativeType("char const *") CharSequence module_name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("FT_Module") long FT_Get_Module(@NativeType("FT_Library") long library, @NativeType("char const *") CharSequence module_name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(module_name, true);
-            long module_nameEncoded = stack.getPointerAddress();
-            return nFT_Get_Module(library, module_nameEncoded);
+            var module_nameEncoded = stack.getPointerAddress();
+            return $.Get_Module(library, module_nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -3701,47 +2724,31 @@ public class FreeType {
     // --- [ FT_Remove_Module ] ---
 
     /** {@code FT_Error FT_Remove_Module(FT_Library library, FT_Module module)} */
-    @NativeType("FT_Error")
-    public static int FT_Remove_Module(@NativeType("FT_Library") long library, @NativeType("FT_Module") long module) {
-        long __functionAddress = Functions.Remove_Module;
-        if (CHECKS) {
-            check(library);
-            check(module);
-        }
-        return invokePPI(library, module, __functionAddress);
+    public static @NativeType("FT_Error") int FT_Remove_Module(@NativeType("FT_Library") long library, @NativeType("FT_Module") long module) {
+        return $.Remove_Module(library, module);
     }
 
     // --- [ FT_Property_Set ] ---
 
     /** {@code FT_Error FT_Property_Set(FT_Library library, FT_String const * module_name, FT_String const * property_name, void const * value)} */
-    public static int nFT_Property_Set(long library, long module_name, long property_name, long value) {
-        long __functionAddress = Functions.Property_Set;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPPPI(library, module_name, property_name, value, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Property_Set(FT_Library library, FT_String const * module_name, FT_String const * property_name, void const * value)} */
-    @NativeType("FT_Error")
-    public static int FT_Property_Set(@NativeType("FT_Library") long library, @NativeType("FT_String const *") ByteBuffer module_name, @NativeType("FT_String const *") ByteBuffer property_name, @NativeType("void const *") ByteBuffer value) {
+    public static @NativeType("FT_Error") int FT_Property_Set(@NativeType("FT_Library") long library, @NativeType("FT_String const *") ByteBuffer module_name, @NativeType("FT_String const *") ByteBuffer property_name, @NativeType("void const *") ByteBuffer value) {
         if (CHECKS) {
             checkNT1(module_name);
             checkNT1(property_name);
         }
-        return nFT_Property_Set(library, memAddress(module_name), memAddress(property_name), memAddress(value));
+        return $.Property_Set(library, memAddress(module_name), memAddress(property_name), memAddress(value));
     }
 
     /** {@code FT_Error FT_Property_Set(FT_Library library, FT_String const * module_name, FT_String const * property_name, void const * value)} */
-    @NativeType("FT_Error")
-    public static int FT_Property_Set(@NativeType("FT_Library") long library, @NativeType("FT_String const *") CharSequence module_name, @NativeType("FT_String const *") CharSequence property_name, @NativeType("void const *") ByteBuffer value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("FT_Error") int FT_Property_Set(@NativeType("FT_Library") long library, @NativeType("FT_String const *") CharSequence module_name, @NativeType("FT_String const *") CharSequence property_name, @NativeType("void const *") ByteBuffer value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(module_name, true);
-            long module_nameEncoded = stack.getPointerAddress();
+            var module_nameEncoded = stack.getPointerAddress();
             stack.nUTF8(property_name, true);
-            long property_nameEncoded = stack.getPointerAddress();
-            return nFT_Property_Set(library, module_nameEncoded, property_nameEncoded, memAddress(value));
+            var property_nameEncoded = stack.getPointerAddress();
+            return $.Property_Set(library, module_nameEncoded, property_nameEncoded, memAddress(value));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -3750,34 +2757,24 @@ public class FreeType {
     // --- [ FT_Property_Get ] ---
 
     /** {@code FT_Error FT_Property_Get(FT_Library library, FT_String const * module_name, FT_String const * property_name, void * value)} */
-    public static int nFT_Property_Get(long library, long module_name, long property_name, long value) {
-        long __functionAddress = Functions.Property_Get;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPPPI(library, module_name, property_name, value, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Property_Get(FT_Library library, FT_String const * module_name, FT_String const * property_name, void * value)} */
-    @NativeType("FT_Error")
-    public static int FT_Property_Get(@NativeType("FT_Library") long library, @NativeType("FT_String const *") ByteBuffer module_name, @NativeType("FT_String const *") ByteBuffer property_name, @NativeType("void *") ByteBuffer value) {
+    public static @NativeType("FT_Error") int FT_Property_Get(@NativeType("FT_Library") long library, @NativeType("FT_String const *") ByteBuffer module_name, @NativeType("FT_String const *") ByteBuffer property_name, @NativeType("void *") ByteBuffer value) {
         if (CHECKS) {
             checkNT1(module_name);
             checkNT1(property_name);
         }
-        return nFT_Property_Get(library, memAddress(module_name), memAddress(property_name), memAddress(value));
+        return $.Property_Get(library, memAddress(module_name), memAddress(property_name), memAddress(value));
     }
 
     /** {@code FT_Error FT_Property_Get(FT_Library library, FT_String const * module_name, FT_String const * property_name, void * value)} */
-    @NativeType("FT_Error")
-    public static int FT_Property_Get(@NativeType("FT_Library") long library, @NativeType("FT_String const *") CharSequence module_name, @NativeType("FT_String const *") CharSequence property_name, @NativeType("void *") ByteBuffer value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("FT_Error") int FT_Property_Get(@NativeType("FT_Library") long library, @NativeType("FT_String const *") CharSequence module_name, @NativeType("FT_String const *") CharSequence property_name, @NativeType("void *") ByteBuffer value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(module_name, true);
-            long module_nameEncoded = stack.getPointerAddress();
+            var module_nameEncoded = stack.getPointerAddress();
             stack.nUTF8(property_name, true);
-            long property_nameEncoded = stack.getPointerAddress();
-            return nFT_Property_Get(library, module_nameEncoded, property_nameEncoded, memAddress(value));
+            var property_nameEncoded = stack.getPointerAddress();
+            return $.Property_Get(library, module_nameEncoded, property_nameEncoded, memAddress(value));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -3787,104 +2784,58 @@ public class FreeType {
 
     /** {@code void FT_Set_Default_Properties(FT_Library library)} */
     public static void FT_Set_Default_Properties(@NativeType("FT_Library") long library) {
-        long __functionAddress = Functions.Set_Default_Properties;
-        if (CHECKS) {
-            check(library);
-        }
-        invokePV(library, __functionAddress);
+        $.Set_Default_Properties(library);
     }
 
     // --- [ FT_Reference_Library ] ---
 
     /** {@code FT_Error FT_Reference_Library(FT_Library library)} */
-    @NativeType("FT_Error")
-    public static int FT_Reference_Library(@NativeType("FT_Library") long library) {
-        long __functionAddress = Functions.Reference_Library;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePI(library, __functionAddress);
+    public static @NativeType("FT_Error") int FT_Reference_Library(@NativeType("FT_Library") long library) {
+        return $.Reference_Library(library);
     }
 
     // --- [ FT_New_Library ] ---
 
     /** {@code FT_Error FT_New_Library(FT_Memory memory, FT_Library * alibrary)} */
-    public static int nFT_New_Library(long memory, long alibrary) {
-        long __functionAddress = Functions.New_Library;
-        return invokePPI(memory, alibrary, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_New_Library(FT_Memory memory, FT_Library * alibrary)} */
-    @NativeType("FT_Error")
-    public static int FT_New_Library(FT_Memory memory, @NativeType("FT_Library *") PointerBuffer alibrary) {
+    public static @NativeType("FT_Error") int FT_New_Library(FT_Memory memory, @NativeType("FT_Library *") PointerBuffer alibrary) {
         if (CHECKS) {
             check(alibrary, 1);
         }
-        return nFT_New_Library(memory.address(), memAddress(alibrary));
+        return $.New_Library(memory.address(), memAddress(alibrary));
     }
 
     // --- [ FT_Done_Library ] ---
 
     /** {@code FT_Error FT_Done_Library(FT_Library library)} */
-    @NativeType("FT_Error")
-    public static int FT_Done_Library(@NativeType("FT_Library") long library) {
-        long __functionAddress = Functions.Done_Library;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePI(library, __functionAddress);
+    public static @NativeType("FT_Error") int FT_Done_Library(@NativeType("FT_Library") long library) {
+        return $.Done_Library(library);
     }
 
     // --- [ FT_Set_Debug_Hook ] ---
 
     /** {@code void FT_Set_Debug_Hook(FT_Library library, FT_UInt hook_index, FT_DebugHook_Func debug_hook)} */
-    public static void nFT_Set_Debug_Hook(long library, int hook_index, long debug_hook) {
-        long __functionAddress = Functions.Set_Debug_Hook;
-        if (CHECKS) {
-            check(library);
-        }
-        invokePPV(library, hook_index, debug_hook, __functionAddress);
-    }
-
-    /** {@code void FT_Set_Debug_Hook(FT_Library library, FT_UInt hook_index, FT_DebugHook_Func debug_hook)} */
-    public static void FT_Set_Debug_Hook(@NativeType("FT_Library") long library, @NativeType("FT_UInt") int hook_index, @NativeType("FT_DebugHook_Func") @Nullable FT_DebugHook_FuncI debug_hook) {
-        nFT_Set_Debug_Hook(library, hook_index, memAddressSafe(debug_hook));
+    public static void FT_Set_Debug_Hook(@NativeType("FT_Library") long library, @NativeType("FT_UInt") int hook_index, @Nullable FT_DebugHook_Func debug_hook) {
+        $.Set_Debug_Hook(library, hook_index, memAddressSafe(debug_hook));
     }
 
     // --- [ FT_Add_Default_Modules ] ---
 
     /** {@code void FT_Add_Default_Modules(FT_Library library)} */
     public static void FT_Add_Default_Modules(@NativeType("FT_Library") long library) {
-        long __functionAddress = Functions.Add_Default_Modules;
-        if (CHECKS) {
-            check(library);
-        }
-        invokePV(library, __functionAddress);
+        $.Add_Default_Modules(library);
     }
 
     // --- [ FT_Get_TrueType_Engine_Type ] ---
 
     /** {@code FT_TrueTypeEngineType FT_Get_TrueType_Engine_Type(FT_Library library)} */
-    @NativeType("FT_TrueTypeEngineType")
-    public static int FT_Get_TrueType_Engine_Type(@NativeType("FT_Library") long library) {
-        long __functionAddress = Functions.Get_TrueType_Engine_Type;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePI(library, __functionAddress);
+    public static @NativeType("FT_TrueTypeEngineType") int FT_Get_TrueType_Engine_Type(@NativeType("FT_Library") long library) {
+        return $.Get_TrueType_Engine_Type(library);
     }
 
     // --- [ FT_OpenType_Validate ] ---
 
     /** {@code FT_Error FT_OpenType_Validate(FT_Face face, FT_UInt validation_flags, FT_Bytes * BASE_table, FT_Bytes * GDEF_table, FT_Bytes * GPOS_table, FT_Bytes * GSUB_table, FT_Bytes * JSTF_table)} */
-    public static int nFT_OpenType_Validate(long face, int validation_flags, long BASE_table, long GDEF_table, long GPOS_table, long GSUB_table, long JSTF_table) {
-        long __functionAddress = Functions.OpenType_Validate;
-        return invokePPPPPPI(face, validation_flags, BASE_table, GDEF_table, GPOS_table, GSUB_table, JSTF_table, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_OpenType_Validate(FT_Face face, FT_UInt validation_flags, FT_Bytes * BASE_table, FT_Bytes * GDEF_table, FT_Bytes * GPOS_table, FT_Bytes * GSUB_table, FT_Bytes * JSTF_table)} */
-    @NativeType("FT_Error")
-    public static int FT_OpenType_Validate(FT_Face face, @NativeType("FT_UInt") int validation_flags, @NativeType("FT_Bytes *") PointerBuffer BASE_table, @NativeType("FT_Bytes *") PointerBuffer GDEF_table, @NativeType("FT_Bytes *") PointerBuffer GPOS_table, @NativeType("FT_Bytes *") PointerBuffer GSUB_table, @NativeType("FT_Bytes *") PointerBuffer JSTF_table) {
+    public static @NativeType("FT_Error") int FT_OpenType_Validate(FT_Face face, @NativeType("FT_UInt") int validation_flags, @NativeType("FT_Bytes *") PointerBuffer BASE_table, @NativeType("FT_Bytes *") PointerBuffer GDEF_table, @NativeType("FT_Bytes *") PointerBuffer GPOS_table, @NativeType("FT_Bytes *") PointerBuffer GSUB_table, @NativeType("FT_Bytes *") PointerBuffer JSTF_table) {
         if (CHECKS) {
             check(BASE_table, 1);
             check(GDEF_table, 1);
@@ -3892,830 +2843,431 @@ public class FreeType {
             check(GSUB_table, 1);
             check(JSTF_table, 1);
         }
-        return nFT_OpenType_Validate(face.address(), validation_flags, memAddress(BASE_table), memAddress(GDEF_table), memAddress(GPOS_table), memAddress(GSUB_table), memAddress(JSTF_table));
+        return $.OpenType_Validate(face.address(), validation_flags, memAddress(BASE_table), memAddress(GDEF_table), memAddress(GPOS_table), memAddress(GSUB_table), memAddress(JSTF_table));
     }
 
     // --- [ FT_OpenType_Free ] ---
 
     /** {@code void FT_OpenType_Free(FT_Face face, FT_Bytes table)} */
-    public static void nFT_OpenType_Free(long face, long table) {
-        long __functionAddress = Functions.OpenType_Free;
-        invokePPV(face, table, __functionAddress);
-    }
-
-    /** {@code void FT_OpenType_Free(FT_Face face, FT_Bytes table)} */
     public static void FT_OpenType_Free(FT_Face face, @NativeType("FT_Bytes") ByteBuffer table) {
-        nFT_OpenType_Free(face.address(), memAddress(table));
+        $.OpenType_Free(face.address(), memAddress(table));
     }
 
     // --- [ FT_Outline_Decompose ] ---
 
     /** {@code FT_Error FT_Outline_Decompose(FT_Outline * outline, FT_Outline_Funcs const * func_interface, void * user)} */
-    public static int nFT_Outline_Decompose(long outline, long func_interface, long user) {
-        long __functionAddress = Functions.Outline_Decompose;
-        return invokePPPI(outline, func_interface, user, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Decompose(FT_Outline * outline, FT_Outline_Funcs const * func_interface, void * user)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Decompose(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Outline_Funcs const *") FT_Outline_Funcs func_interface, @NativeType("void *") long user) {
-        return nFT_Outline_Decompose(outline.address(), func_interface.address(), user);
+    public static @NativeType("FT_Error") int FT_Outline_Decompose(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Outline_Funcs const *") FT_Outline_Funcs func_interface, @NativeType("void *") long user) {
+        return $.Outline_Decompose(outline.address(), func_interface.address(), user);
     }
 
     // --- [ FT_Outline_New ] ---
 
     /** {@code FT_Error FT_Outline_New(FT_Library library, FT_UInt numPoints, FT_Int numContours, FT_Outline * anoutline)} */
-    public static int nFT_Outline_New(long library, int numPoints, int numContours, long anoutline) {
-        long __functionAddress = Functions.Outline_New;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, numPoints, numContours, anoutline, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_New(FT_Library library, FT_UInt numPoints, FT_Int numContours, FT_Outline * anoutline)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_New(@NativeType("FT_Library") long library, @NativeType("FT_UInt") int numPoints, @NativeType("FT_Int") int numContours, @NativeType("FT_Outline *") FT_Outline anoutline) {
-        return nFT_Outline_New(library, numPoints, numContours, anoutline.address());
+    public static @NativeType("FT_Error") int FT_Outline_New(@NativeType("FT_Library") long library, @NativeType("FT_UInt") int numPoints, @NativeType("FT_Int") int numContours, @NativeType("FT_Outline *") FT_Outline anoutline) {
+        return $.Outline_New(library, numPoints, numContours, anoutline.address());
     }
 
     // --- [ FT_Outline_Done ] ---
 
     /** {@code FT_Error FT_Outline_Done(FT_Library library, FT_Outline * outline)} */
-    public static int nFT_Outline_Done(long library, long outline) {
-        long __functionAddress = Functions.Outline_Done;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, outline, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Done(FT_Library library, FT_Outline * outline)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Done(@NativeType("FT_Library") long library, @NativeType("FT_Outline *") FT_Outline outline) {
-        return nFT_Outline_Done(library, outline.address());
+    public static @NativeType("FT_Error") int FT_Outline_Done(@NativeType("FT_Library") long library, @NativeType("FT_Outline *") FT_Outline outline) {
+        return $.Outline_Done(library, outline.address());
     }
 
     // --- [ FT_Outline_Check ] ---
 
     /** {@code FT_Error FT_Outline_Check(FT_Outline * outline)} */
-    public static int nFT_Outline_Check(long outline) {
-        long __functionAddress = Functions.Outline_Check;
-        return invokePI(outline, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Check(FT_Outline * outline)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Check(@NativeType("FT_Outline *") FT_Outline outline) {
-        return nFT_Outline_Check(outline.address());
+    public static @NativeType("FT_Error") int FT_Outline_Check(@NativeType("FT_Outline *") FT_Outline outline) {
+        return $.Outline_Check(outline.address());
     }
 
     // --- [ FT_Outline_Get_CBox ] ---
 
     /** {@code void FT_Outline_Get_CBox(FT_Outline const * outline, FT_BBox * acbox)} */
-    public static void nFT_Outline_Get_CBox(long outline, long acbox) {
-        long __functionAddress = Functions.Outline_Get_CBox;
-        invokePPV(outline, acbox, __functionAddress);
-    }
-
-    /** {@code void FT_Outline_Get_CBox(FT_Outline const * outline, FT_BBox * acbox)} */
     public static void FT_Outline_Get_CBox(@NativeType("FT_Outline const *") FT_Outline outline, @NativeType("FT_BBox *") FT_BBox acbox) {
-        nFT_Outline_Get_CBox(outline.address(), acbox.address());
+        $.Outline_Get_CBox(outline.address(), acbox.address());
     }
 
     // --- [ FT_Outline_Translate ] ---
 
     /** {@code void FT_Outline_Translate(FT_Outline const * outline, FT_Pos xOffset, FT_Pos yOffset)} */
-    public static void nFT_Outline_Translate(long outline, long xOffset, long yOffset) {
-        long __functionAddress = Functions.Outline_Translate;
-        invokePNNV(outline, xOffset, yOffset, __functionAddress);
-    }
-
-    /** {@code void FT_Outline_Translate(FT_Outline const * outline, FT_Pos xOffset, FT_Pos yOffset)} */
     public static void FT_Outline_Translate(@NativeType("FT_Outline const *") FT_Outline outline, @NativeType("FT_Pos") long xOffset, @NativeType("FT_Pos") long yOffset) {
-        nFT_Outline_Translate(outline.address(), xOffset, yOffset);
+        $.Outline_Translate(outline.address(), xOffset, yOffset);
     }
 
     // --- [ FT_Outline_Copy ] ---
 
     /** {@code FT_Error FT_Outline_Copy(FT_Outline const * source, FT_Outline * target)} */
-    public static int nFT_Outline_Copy(long source, long target) {
-        long __functionAddress = Functions.Outline_Copy;
-        return invokePPI(source, target, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Copy(FT_Outline const * source, FT_Outline * target)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Copy(@NativeType("FT_Outline const *") FT_Outline source, @NativeType("FT_Outline *") FT_Outline target) {
-        return nFT_Outline_Copy(source.address(), target.address());
+    public static @NativeType("FT_Error") int FT_Outline_Copy(@NativeType("FT_Outline const *") FT_Outline source, @NativeType("FT_Outline *") FT_Outline target) {
+        return $.Outline_Copy(source.address(), target.address());
     }
 
     // --- [ FT_Outline_Transform ] ---
 
     /** {@code void FT_Outline_Transform(FT_Outline const * outline, FT_Matrix const * matrix)} */
-    public static void nFT_Outline_Transform(long outline, long matrix) {
-        long __functionAddress = Functions.Outline_Transform;
-        invokePPV(outline, matrix, __functionAddress);
-    }
-
-    /** {@code void FT_Outline_Transform(FT_Outline const * outline, FT_Matrix const * matrix)} */
     public static void FT_Outline_Transform(@NativeType("FT_Outline const *") FT_Outline outline, @NativeType("FT_Matrix const *") FT_Matrix matrix) {
-        nFT_Outline_Transform(outline.address(), matrix.address());
+        $.Outline_Transform(outline.address(), matrix.address());
     }
 
     // --- [ FT_Outline_Embolden ] ---
 
     /** {@code FT_Error FT_Outline_Embolden(FT_Outline * outline, FT_Pos strength)} */
-    public static int nFT_Outline_Embolden(long outline, long strength) {
-        long __functionAddress = Functions.Outline_Embolden;
-        return invokePNI(outline, strength, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Embolden(FT_Outline * outline, FT_Pos strength)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Embolden(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Pos") long strength) {
-        return nFT_Outline_Embolden(outline.address(), strength);
+    public static @NativeType("FT_Error") int FT_Outline_Embolden(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Pos") long strength) {
+        return $.Outline_Embolden(outline.address(), strength);
     }
 
     // --- [ FT_Outline_EmboldenXY ] ---
 
     /** {@code FT_Error FT_Outline_EmboldenXY(FT_Outline * outline, FT_Pos xstrength, FT_Pos ystrength)} */
-    public static int nFT_Outline_EmboldenXY(long outline, long xstrength, long ystrength) {
-        long __functionAddress = Functions.Outline_EmboldenXY;
-        return invokePNNI(outline, xstrength, ystrength, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_EmboldenXY(FT_Outline * outline, FT_Pos xstrength, FT_Pos ystrength)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_EmboldenXY(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Pos") long xstrength, @NativeType("FT_Pos") long ystrength) {
-        return nFT_Outline_EmboldenXY(outline.address(), xstrength, ystrength);
+    public static @NativeType("FT_Error") int FT_Outline_EmboldenXY(@NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Pos") long xstrength, @NativeType("FT_Pos") long ystrength) {
+        return $.Outline_EmboldenXY(outline.address(), xstrength, ystrength);
     }
 
     // --- [ FT_Outline_Reverse ] ---
 
     /** {@code void FT_Outline_Reverse(FT_Outline * outline)} */
-    public static void nFT_Outline_Reverse(long outline) {
-        long __functionAddress = Functions.Outline_Reverse;
-        invokePV(outline, __functionAddress);
-    }
-
-    /** {@code void FT_Outline_Reverse(FT_Outline * outline)} */
     public static void FT_Outline_Reverse(@NativeType("FT_Outline *") FT_Outline outline) {
-        nFT_Outline_Reverse(outline.address());
+        $.Outline_Reverse(outline.address());
     }
 
     // --- [ FT_Outline_Get_Bitmap ] ---
 
     /** {@code FT_Error FT_Outline_Get_Bitmap(FT_Library library, FT_Outline * outline, FT_Bitmap const * abitmap)} */
-    public static int nFT_Outline_Get_Bitmap(long library, long outline, long abitmap) {
-        long __functionAddress = Functions.Outline_Get_Bitmap;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPPI(library, outline, abitmap, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Get_Bitmap(FT_Library library, FT_Outline * outline, FT_Bitmap const * abitmap)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Get_Bitmap(@NativeType("FT_Library") long library, @NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Bitmap const *") FT_Bitmap abitmap) {
-        return nFT_Outline_Get_Bitmap(library, outline.address(), abitmap.address());
+    public static @NativeType("FT_Error") int FT_Outline_Get_Bitmap(@NativeType("FT_Library") long library, @NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Bitmap const *") FT_Bitmap abitmap) {
+        return $.Outline_Get_Bitmap(library, outline.address(), abitmap.address());
     }
 
     // --- [ FT_Outline_Render ] ---
 
     /** {@code FT_Error FT_Outline_Render(FT_Library library, FT_Outline * outline, FT_Raster_Params * params)} */
-    public static int nFT_Outline_Render(long library, long outline, long params) {
-        long __functionAddress = Functions.Outline_Render;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPPI(library, outline, params, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Outline_Render(FT_Library library, FT_Outline * outline, FT_Raster_Params * params)} */
-    @NativeType("FT_Error")
-    public static int FT_Outline_Render(@NativeType("FT_Library") long library, @NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Raster_Params *") FT_Raster_Params params) {
-        return nFT_Outline_Render(library, outline.address(), params.address());
+    public static @NativeType("FT_Error") int FT_Outline_Render(@NativeType("FT_Library") long library, @NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Raster_Params *") FT_Raster_Params params) {
+        return $.Outline_Render(library, outline.address(), params.address());
     }
 
     // --- [ FT_Outline_Get_Orientation ] ---
 
     /** {@code FT_Orientation FT_Outline_Get_Orientation(FT_Outline * outline)} */
-    public static int nFT_Outline_Get_Orientation(long outline) {
-        long __functionAddress = Functions.Outline_Get_Orientation;
-        return invokePI(outline, __functionAddress);
-    }
-
-    /** {@code FT_Orientation FT_Outline_Get_Orientation(FT_Outline * outline)} */
-    @NativeType("FT_Orientation")
-    public static int FT_Outline_Get_Orientation(@NativeType("FT_Outline *") FT_Outline outline) {
-        return nFT_Outline_Get_Orientation(outline.address());
+    public static @NativeType("FT_Orientation") int FT_Outline_Get_Orientation(@NativeType("FT_Outline *") FT_Outline outline) {
+        return $.Outline_Get_Orientation(outline.address());
     }
 
     // --- [ FT_Get_PFR_Metrics ] ---
 
     /** {@code FT_Error FT_Get_PFR_Metrics(FT_Face face, FT_UInt * aoutline_resolution, FT_UInt * ametrics_resolution, FT_Fixed * ametrics_x_scale, FT_Fixed * ametrics_y_scale)} */
-    public static int nFT_Get_PFR_Metrics(long face, long aoutline_resolution, long ametrics_resolution, long ametrics_x_scale, long ametrics_y_scale) {
-        long __functionAddress = Functions.Get_PFR_Metrics;
-        return invokePPPPPI(face, aoutline_resolution, ametrics_resolution, ametrics_x_scale, ametrics_y_scale, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_PFR_Metrics(FT_Face face, FT_UInt * aoutline_resolution, FT_UInt * ametrics_resolution, FT_Fixed * ametrics_x_scale, FT_Fixed * ametrics_y_scale)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_PFR_Metrics(FT_Face face, @NativeType("FT_UInt *") @Nullable IntBuffer aoutline_resolution, @NativeType("FT_UInt *") @Nullable IntBuffer ametrics_resolution, @NativeType("FT_Fixed *") @Nullable CLongBuffer ametrics_x_scale, @NativeType("FT_Fixed *") @Nullable CLongBuffer ametrics_y_scale) {
+    public static @NativeType("FT_Error") int FT_Get_PFR_Metrics(FT_Face face, @Nullable @NativeType("FT_UInt *") IntBuffer aoutline_resolution, @Nullable @NativeType("FT_UInt *") IntBuffer ametrics_resolution, @Nullable @NativeType("FT_Fixed *") CLongBuffer ametrics_x_scale, @Nullable @NativeType("FT_Fixed *") CLongBuffer ametrics_y_scale) {
         if (CHECKS) {
             checkSafe(aoutline_resolution, 1);
             checkSafe(ametrics_resolution, 1);
             checkSafe(ametrics_x_scale, 1);
             checkSafe(ametrics_y_scale, 1);
         }
-        return nFT_Get_PFR_Metrics(face.address(), memAddressSafe(aoutline_resolution), memAddressSafe(ametrics_resolution), memAddressSafe(ametrics_x_scale), memAddressSafe(ametrics_y_scale));
+        return $.Get_PFR_Metrics(face.address(), memAddressSafe(aoutline_resolution), memAddressSafe(ametrics_resolution), memAddressSafe(ametrics_x_scale), memAddressSafe(ametrics_y_scale));
     }
 
     // --- [ FT_Get_PFR_Kerning ] ---
 
     /** {@code FT_Error FT_Get_PFR_Kerning(FT_Face face, FT_UInt left, FT_UInt right, FT_Vector * avector)} */
-    public static int nFT_Get_PFR_Kerning(long face, int left, int right, long avector) {
-        long __functionAddress = Functions.Get_PFR_Kerning;
-        return invokePPI(face, left, right, avector, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_PFR_Kerning(FT_Face face, FT_UInt left, FT_UInt right, FT_Vector * avector)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_PFR_Kerning(FT_Face face, @NativeType("FT_UInt") int left, @NativeType("FT_UInt") int right, @NativeType("FT_Vector *") FT_Vector avector) {
-        return nFT_Get_PFR_Kerning(face.address(), left, right, avector.address());
+    public static @NativeType("FT_Error") int FT_Get_PFR_Kerning(FT_Face face, @NativeType("FT_UInt") int left, @NativeType("FT_UInt") int right, @NativeType("FT_Vector *") FT_Vector avector) {
+        return $.Get_PFR_Kerning(face.address(), left, right, avector.address());
     }
 
     // --- [ FT_Get_PFR_Advance ] ---
 
     /** {@code FT_Error FT_Get_PFR_Advance(FT_Face face, FT_UInt gindex, FT_Pos * aadvance)} */
-    public static int nFT_Get_PFR_Advance(long face, int gindex, long aadvance) {
-        long __functionAddress = Functions.Get_PFR_Advance;
-        return invokePPI(face, gindex, aadvance, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_PFR_Advance(FT_Face face, FT_UInt gindex, FT_Pos * aadvance)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_PFR_Advance(FT_Face face, @NativeType("FT_UInt") int gindex, @NativeType("FT_Pos *") CLongBuffer aadvance) {
+    public static @NativeType("FT_Error") int FT_Get_PFR_Advance(FT_Face face, @NativeType("FT_UInt") int gindex, @NativeType("FT_Pos *") CLongBuffer aadvance) {
         if (CHECKS) {
             check(aadvance, 1);
         }
-        return nFT_Get_PFR_Advance(face.address(), gindex, memAddress(aadvance));
+        return $.Get_PFR_Advance(face.address(), gindex, memAddress(aadvance));
     }
 
     // --- [ FT_Get_Renderer ] ---
 
     /** {@code FT_Renderer FT_Get_Renderer(FT_Library library, FT_Glyph_Format format)} */
-    @NativeType("FT_Renderer")
-    public static long FT_Get_Renderer(@NativeType("FT_Library") long library, @NativeType("FT_Glyph_Format") int format) {
-        long __functionAddress = Functions.Get_Renderer;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePP(library, format, __functionAddress);
+    public static @NativeType("FT_Renderer") long FT_Get_Renderer(@NativeType("FT_Library") long library, @NativeType("FT_Glyph_Format") int format) {
+        return $.Get_Renderer(library, format);
     }
 
     // --- [ FT_Set_Renderer ] ---
 
     /** {@code FT_Error FT_Set_Renderer(FT_Library library, FT_Renderer renderer, FT_UInt num_params, FT_Parameter * parameters)} */
-    public static int nFT_Set_Renderer(long library, long renderer, int num_params, long parameters) {
-        long __functionAddress = Functions.Set_Renderer;
-        if (CHECKS) {
-            check(library);
-            check(renderer);
-        }
-        return invokePPPI(library, renderer, num_params, parameters, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Set_Renderer(FT_Library library, FT_Renderer renderer, FT_UInt num_params, FT_Parameter * parameters)} */
-    @NativeType("FT_Error")
-    public static int FT_Set_Renderer(@NativeType("FT_Library") long library, @NativeType("FT_Renderer") long renderer, @NativeType("FT_Parameter *") FT_Parameter.Buffer parameters) {
-        return nFT_Set_Renderer(library, renderer, parameters.remaining(), parameters.address());
+    public static @NativeType("FT_Error") int FT_Set_Renderer(@NativeType("FT_Library") long library, @NativeType("FT_Renderer") long renderer, @NativeType("FT_Parameter *") FT_Parameter.Buffer parameters) {
+        return $.Set_Renderer(library, renderer, parameters.remaining(), parameters.address());
     }
 
     // --- [ FT_New_Size ] ---
 
     /** {@code FT_Error FT_New_Size(FT_Face face, FT_Size * size)} */
-    public static int nFT_New_Size(long face, long size) {
-        long __functionAddress = Functions.New_Size;
-        return invokePPI(face, size, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_New_Size(FT_Face face, FT_Size * size)} */
-    @NativeType("FT_Error")
-    public static int FT_New_Size(FT_Face face, @NativeType("FT_Size *") PointerBuffer size) {
+    public static @NativeType("FT_Error") int FT_New_Size(FT_Face face, @NativeType("FT_Size *") PointerBuffer size) {
         if (CHECKS) {
             check(size, 1);
         }
-        return nFT_New_Size(face.address(), memAddress(size));
+        return $.New_Size(face.address(), memAddress(size));
     }
 
     // --- [ FT_Done_Size ] ---
 
     /** {@code FT_Error FT_Done_Size(FT_Size size)} */
-    public static int nFT_Done_Size(long size) {
-        long __functionAddress = Functions.Done_Size;
-        return invokePI(size, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Done_Size(FT_Size size)} */
-    @NativeType("FT_Error")
-    public static int FT_Done_Size(FT_Size size) {
-        return nFT_Done_Size(size.address());
+    public static @NativeType("FT_Error") int FT_Done_Size(FT_Size size) {
+        return $.Done_Size(size.address());
     }
 
     // --- [ FT_Activate_Size ] ---
 
     /** {@code FT_Error FT_Activate_Size(FT_Size size)} */
-    public static int nFT_Activate_Size(long size) {
-        long __functionAddress = Functions.Activate_Size;
-        return invokePI(size, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Activate_Size(FT_Size size)} */
-    @NativeType("FT_Error")
-    public static int FT_Activate_Size(FT_Size size) {
-        return nFT_Activate_Size(size.address());
+    public static @NativeType("FT_Error") int FT_Activate_Size(FT_Size size) {
+        return $.Activate_Size(size.address());
     }
 
     // --- [ FT_Get_Sfnt_Name_Count ] ---
 
     /** {@code FT_UInt FT_Get_Sfnt_Name_Count(FT_Face face)} */
-    public static int nFT_Get_Sfnt_Name_Count(long face) {
-        long __functionAddress = Functions.Get_Sfnt_Name_Count;
-        return invokePI(face, __functionAddress);
-    }
-
-    /** {@code FT_UInt FT_Get_Sfnt_Name_Count(FT_Face face)} */
-    @NativeType("FT_UInt")
-    public static int FT_Get_Sfnt_Name_Count(FT_Face face) {
-        return nFT_Get_Sfnt_Name_Count(face.address());
+    public static @NativeType("FT_UInt") int FT_Get_Sfnt_Name_Count(FT_Face face) {
+        return $.Get_Sfnt_Name_Count(face.address());
     }
 
     // --- [ FT_Get_Sfnt_Name ] ---
 
     /** {@code FT_Error FT_Get_Sfnt_Name(FT_Face face, FT_UInt idx, FT_SfntName * aname)} */
-    public static int nFT_Get_Sfnt_Name(long face, int idx, long aname) {
-        long __functionAddress = Functions.Get_Sfnt_Name;
-        return invokePPI(face, idx, aname, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Sfnt_Name(FT_Face face, FT_UInt idx, FT_SfntName * aname)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Sfnt_Name(FT_Face face, @NativeType("FT_UInt") int idx, @NativeType("FT_SfntName *") FT_SfntName aname) {
-        return nFT_Get_Sfnt_Name(face.address(), idx, aname.address());
+    public static @NativeType("FT_Error") int FT_Get_Sfnt_Name(FT_Face face, @NativeType("FT_UInt") int idx, @NativeType("FT_SfntName *") FT_SfntName aname) {
+        return $.Get_Sfnt_Name(face.address(), idx, aname.address());
     }
 
     // --- [ FT_Get_Sfnt_LangTag ] ---
 
     /** {@code FT_Error FT_Get_Sfnt_LangTag(FT_Face face, FT_UInt langID, FT_SfntLangTag * alangTag)} */
-    public static int nFT_Get_Sfnt_LangTag(long face, int langID, long alangTag) {
-        long __functionAddress = Functions.Get_Sfnt_LangTag;
-        return invokePPI(face, langID, alangTag, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_Sfnt_LangTag(FT_Face face, FT_UInt langID, FT_SfntLangTag * alangTag)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_Sfnt_LangTag(FT_Face face, @NativeType("FT_UInt") int langID, @NativeType("FT_SfntLangTag *") FT_SfntLangTag alangTag) {
-        return nFT_Get_Sfnt_LangTag(face.address(), langID, alangTag.address());
+    public static @NativeType("FT_Error") int FT_Get_Sfnt_LangTag(FT_Face face, @NativeType("FT_UInt") int langID, @NativeType("FT_SfntLangTag *") FT_SfntLangTag alangTag) {
+        return $.Get_Sfnt_LangTag(face.address(), langID, alangTag.address());
     }
 
     // --- [ FT_Outline_GetInsideBorder ] ---
 
     /** {@code FT_StrokerBorder FT_Outline_GetInsideBorder(FT_Outline * outline)} */
-    public static int nFT_Outline_GetInsideBorder(long outline) {
-        long __functionAddress = Functions.Outline_GetInsideBorder;
-        return invokePI(outline, __functionAddress);
-    }
-
-    /** {@code FT_StrokerBorder FT_Outline_GetInsideBorder(FT_Outline * outline)} */
-    @NativeType("FT_StrokerBorder")
-    public static int FT_Outline_GetInsideBorder(@NativeType("FT_Outline *") FT_Outline outline) {
-        return nFT_Outline_GetInsideBorder(outline.address());
+    public static @NativeType("FT_StrokerBorder") int FT_Outline_GetInsideBorder(@NativeType("FT_Outline *") FT_Outline outline) {
+        return $.Outline_GetInsideBorder(outline.address());
     }
 
     // --- [ FT_Outline_GetOutsideBorder ] ---
 
     /** {@code FT_StrokerBorder FT_Outline_GetOutsideBorder(FT_Outline * outline)} */
-    public static int nFT_Outline_GetOutsideBorder(long outline) {
-        long __functionAddress = Functions.Outline_GetOutsideBorder;
-        return invokePI(outline, __functionAddress);
-    }
-
-    /** {@code FT_StrokerBorder FT_Outline_GetOutsideBorder(FT_Outline * outline)} */
-    @NativeType("FT_StrokerBorder")
-    public static int FT_Outline_GetOutsideBorder(@NativeType("FT_Outline *") FT_Outline outline) {
-        return nFT_Outline_GetOutsideBorder(outline.address());
+    public static @NativeType("FT_StrokerBorder") int FT_Outline_GetOutsideBorder(@NativeType("FT_Outline *") FT_Outline outline) {
+        return $.Outline_GetOutsideBorder(outline.address());
     }
 
     // --- [ FT_Stroker_New ] ---
 
     /** {@code FT_Error FT_Stroker_New(FT_Library library, FT_Stroker * astroker)} */
-    public static int nFT_Stroker_New(long library, long astroker) {
-        long __functionAddress = Functions.Stroker_New;
-        if (CHECKS) {
-            check(library);
-        }
-        return invokePPI(library, astroker, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_New(FT_Library library, FT_Stroker * astroker)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_New(@NativeType("FT_Library") long library, @NativeType("FT_Stroker *") PointerBuffer astroker) {
+    public static @NativeType("FT_Error") int FT_Stroker_New(@NativeType("FT_Library") long library, @NativeType("FT_Stroker *") PointerBuffer astroker) {
         if (CHECKS) {
             check(astroker, 1);
         }
-        return nFT_Stroker_New(library, memAddress(astroker));
+        return $.Stroker_New(library, memAddress(astroker));
     }
 
     // --- [ FT_Stroker_Set ] ---
 
     /** {@code void FT_Stroker_Set(FT_Stroker stroker, FT_Fixed radius, FT_Stroker_LineCap line_cap, FT_Stroker_LineJoin line_join, FT_Fixed miter_limit)} */
     public static void FT_Stroker_Set(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Fixed") long radius, @NativeType("FT_Stroker_LineCap") int line_cap, @NativeType("FT_Stroker_LineJoin") int line_join, @NativeType("FT_Fixed") long miter_limit) {
-        long __functionAddress = Functions.Stroker_Set;
-        if (CHECKS) {
-            check(stroker);
-        }
-        invokePNNV(stroker, radius, line_cap, line_join, miter_limit, __functionAddress);
+        $.Stroker_Set(stroker, radius, line_cap, line_join, miter_limit);
     }
 
     // --- [ FT_Stroker_Rewind ] ---
 
     /** {@code void FT_Stroker_Rewind(FT_Stroker stroker)} */
     public static void FT_Stroker_Rewind(@NativeType("FT_Stroker") long stroker) {
-        long __functionAddress = Functions.Stroker_Rewind;
-        if (CHECKS) {
-            check(stroker);
-        }
-        invokePV(stroker, __functionAddress);
+        $.Stroker_Rewind(stroker);
     }
 
     // --- [ FT_Stroker_ParseOutline ] ---
 
     /** {@code FT_Error FT_Stroker_ParseOutline(FT_Stroker stroker, FT_Outline * outline, FT_Bool opened)} */
-    public static int nFT_Stroker_ParseOutline(long stroker, long outline, boolean opened) {
-        long __functionAddress = Functions.Stroker_ParseOutline;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPI(stroker, outline, opened, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_ParseOutline(FT_Stroker stroker, FT_Outline * outline, FT_Bool opened)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_ParseOutline(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Bool") boolean opened) {
-        return nFT_Stroker_ParseOutline(stroker, outline.address(), opened);
+    public static @NativeType("FT_Error") int FT_Stroker_ParseOutline(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Outline *") FT_Outline outline, @NativeType("FT_Bool") boolean opened) {
+        return $.Stroker_ParseOutline(stroker, outline.address(), opened);
     }
 
     // --- [ FT_Stroker_BeginSubPath ] ---
 
     /** {@code FT_Error FT_Stroker_BeginSubPath(FT_Stroker stroker, FT_Vector * to, FT_Bool open)} */
-    public static int nFT_Stroker_BeginSubPath(long stroker, long to, boolean open) {
-        long __functionAddress = Functions.Stroker_BeginSubPath;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPI(stroker, to, open, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_BeginSubPath(FT_Stroker stroker, FT_Vector * to, FT_Bool open)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_BeginSubPath(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector to, @NativeType("FT_Bool") boolean open) {
-        return nFT_Stroker_BeginSubPath(stroker, to.address(), open);
+    public static @NativeType("FT_Error") int FT_Stroker_BeginSubPath(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector to, @NativeType("FT_Bool") boolean open) {
+        return $.Stroker_BeginSubPath(stroker, to.address(), open);
     }
 
     // --- [ FT_Stroker_EndSubPath ] ---
 
     /** {@code FT_Error FT_Stroker_EndSubPath(FT_Stroker stroker)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_EndSubPath(@NativeType("FT_Stroker") long stroker) {
-        long __functionAddress = Functions.Stroker_EndSubPath;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePI(stroker, __functionAddress);
+    public static @NativeType("FT_Error") int FT_Stroker_EndSubPath(@NativeType("FT_Stroker") long stroker) {
+        return $.Stroker_EndSubPath(stroker);
     }
 
     // --- [ FT_Stroker_LineTo ] ---
 
     /** {@code FT_Error FT_Stroker_LineTo(FT_Stroker stroker, FT_Vector * to)} */
-    public static int nFT_Stroker_LineTo(long stroker, long to) {
-        long __functionAddress = Functions.Stroker_LineTo;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPI(stroker, to, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_LineTo(FT_Stroker stroker, FT_Vector * to)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_LineTo(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector to) {
-        return nFT_Stroker_LineTo(stroker, to.address());
+    public static @NativeType("FT_Error") int FT_Stroker_LineTo(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector to) {
+        return $.Stroker_LineTo(stroker, to.address());
     }
 
     // --- [ FT_Stroker_ConicTo ] ---
 
     /** {@code FT_Error FT_Stroker_ConicTo(FT_Stroker stroker, FT_Vector * control, FT_Vector * to)} */
-    public static int nFT_Stroker_ConicTo(long stroker, long control, long to) {
-        long __functionAddress = Functions.Stroker_ConicTo;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPPI(stroker, control, to, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_ConicTo(FT_Stroker stroker, FT_Vector * control, FT_Vector * to)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_ConicTo(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector control, @NativeType("FT_Vector *") FT_Vector to) {
-        return nFT_Stroker_ConicTo(stroker, control.address(), to.address());
+    public static @NativeType("FT_Error") int FT_Stroker_ConicTo(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector control, @NativeType("FT_Vector *") FT_Vector to) {
+        return $.Stroker_ConicTo(stroker, control.address(), to.address());
     }
 
     // --- [ FT_Stroker_CubicTo ] ---
 
     /** {@code FT_Error FT_Stroker_CubicTo(FT_Stroker stroker, FT_Vector * control1, FT_Vector * control2, FT_Vector * to)} */
-    public static int nFT_Stroker_CubicTo(long stroker, long control1, long control2, long to) {
-        long __functionAddress = Functions.Stroker_CubicTo;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPPPI(stroker, control1, control2, to, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_CubicTo(FT_Stroker stroker, FT_Vector * control1, FT_Vector * control2, FT_Vector * to)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_CubicTo(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector control1, @NativeType("FT_Vector *") FT_Vector control2, @NativeType("FT_Vector *") FT_Vector to) {
-        return nFT_Stroker_CubicTo(stroker, control1.address(), control2.address(), to.address());
+    public static @NativeType("FT_Error") int FT_Stroker_CubicTo(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Vector *") FT_Vector control1, @NativeType("FT_Vector *") FT_Vector control2, @NativeType("FT_Vector *") FT_Vector to) {
+        return $.Stroker_CubicTo(stroker, control1.address(), control2.address(), to.address());
     }
 
     // --- [ FT_Stroker_GetBorderCounts ] ---
 
     /** {@code FT_Error FT_Stroker_GetBorderCounts(FT_Stroker stroker, FT_StrokerBorder border, FT_UInt * anum_points, FT_UInt * anum_contours)} */
-    public static int nFT_Stroker_GetBorderCounts(long stroker, int border, long anum_points, long anum_contours) {
-        long __functionAddress = Functions.Stroker_GetBorderCounts;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPPI(stroker, border, anum_points, anum_contours, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_GetBorderCounts(FT_Stroker stroker, FT_StrokerBorder border, FT_UInt * anum_points, FT_UInt * anum_contours)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_GetBorderCounts(@NativeType("FT_Stroker") long stroker, @NativeType("FT_StrokerBorder") int border, @NativeType("FT_UInt *") IntBuffer anum_points, @NativeType("FT_UInt *") IntBuffer anum_contours) {
+    public static @NativeType("FT_Error") int FT_Stroker_GetBorderCounts(@NativeType("FT_Stroker") long stroker, @NativeType("FT_StrokerBorder") int border, @NativeType("FT_UInt *") IntBuffer anum_points, @NativeType("FT_UInt *") IntBuffer anum_contours) {
         if (CHECKS) {
             check(anum_points, 1);
             check(anum_contours, 1);
         }
-        return nFT_Stroker_GetBorderCounts(stroker, border, memAddress(anum_points), memAddress(anum_contours));
+        return $.Stroker_GetBorderCounts(stroker, border, memAddress(anum_points), memAddress(anum_contours));
     }
 
     // --- [ FT_Stroker_ExportBorder ] ---
 
     /** {@code void FT_Stroker_ExportBorder(FT_Stroker stroker, FT_StrokerBorder border, FT_Outline * outline)} */
-    public static void nFT_Stroker_ExportBorder(long stroker, int border, long outline) {
-        long __functionAddress = Functions.Stroker_ExportBorder;
-        if (CHECKS) {
-            check(stroker);
-        }
-        invokePPV(stroker, border, outline, __functionAddress);
-    }
-
-    /** {@code void FT_Stroker_ExportBorder(FT_Stroker stroker, FT_StrokerBorder border, FT_Outline * outline)} */
     public static void FT_Stroker_ExportBorder(@NativeType("FT_Stroker") long stroker, @NativeType("FT_StrokerBorder") int border, @NativeType("FT_Outline *") FT_Outline outline) {
-        nFT_Stroker_ExportBorder(stroker, border, outline.address());
+        $.Stroker_ExportBorder(stroker, border, outline.address());
     }
 
     // --- [ FT_Stroker_GetCounts ] ---
 
     /** {@code FT_Error FT_Stroker_GetCounts(FT_Stroker stroker, FT_UInt * anum_points, FT_UInt * anum_contours)} */
-    public static int nFT_Stroker_GetCounts(long stroker, long anum_points, long anum_contours) {
-        long __functionAddress = Functions.Stroker_GetCounts;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPPI(stroker, anum_points, anum_contours, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Stroker_GetCounts(FT_Stroker stroker, FT_UInt * anum_points, FT_UInt * anum_contours)} */
-    @NativeType("FT_Error")
-    public static int FT_Stroker_GetCounts(@NativeType("FT_Stroker") long stroker, @NativeType("FT_UInt *") IntBuffer anum_points, @NativeType("FT_UInt *") IntBuffer anum_contours) {
+    public static @NativeType("FT_Error") int FT_Stroker_GetCounts(@NativeType("FT_Stroker") long stroker, @NativeType("FT_UInt *") IntBuffer anum_points, @NativeType("FT_UInt *") IntBuffer anum_contours) {
         if (CHECKS) {
             check(anum_points, 1);
             check(anum_contours, 1);
         }
-        return nFT_Stroker_GetCounts(stroker, memAddress(anum_points), memAddress(anum_contours));
+        return $.Stroker_GetCounts(stroker, memAddress(anum_points), memAddress(anum_contours));
     }
 
     // --- [ FT_Stroker_Export ] ---
 
     /** {@code void FT_Stroker_Export(FT_Stroker stroker, FT_Outline * outline)} */
-    public static void nFT_Stroker_Export(long stroker, long outline) {
-        long __functionAddress = Functions.Stroker_Export;
-        if (CHECKS) {
-            check(stroker);
-        }
-        invokePPV(stroker, outline, __functionAddress);
-    }
-
-    /** {@code void FT_Stroker_Export(FT_Stroker stroker, FT_Outline * outline)} */
     public static void FT_Stroker_Export(@NativeType("FT_Stroker") long stroker, @NativeType("FT_Outline *") FT_Outline outline) {
-        nFT_Stroker_Export(stroker, outline.address());
+        $.Stroker_Export(stroker, outline.address());
     }
 
     // --- [ FT_Stroker_Done ] ---
 
     /** {@code void FT_Stroker_Done(FT_Stroker stroker)} */
     public static void FT_Stroker_Done(@NativeType("FT_Stroker") long stroker) {
-        long __functionAddress = Functions.Stroker_Done;
-        if (CHECKS) {
-            check(stroker);
-        }
-        invokePV(stroker, __functionAddress);
+        $.Stroker_Done(stroker);
     }
 
     // --- [ FT_Glyph_Stroke ] ---
 
     /** {@code FT_Error FT_Glyph_Stroke(FT_Glyph * pglyph, FT_Stroker stroker, FT_Bool destroy)} */
-    public static int nFT_Glyph_Stroke(long pglyph, long stroker, boolean destroy) {
-        long __functionAddress = Functions.Glyph_Stroke;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPI(pglyph, stroker, destroy, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Glyph_Stroke(FT_Glyph * pglyph, FT_Stroker stroker, FT_Bool destroy)} */
-    @NativeType("FT_Error")
-    public static int FT_Glyph_Stroke(@NativeType("FT_Glyph *") PointerBuffer pglyph, @NativeType("FT_Stroker") long stroker, @NativeType("FT_Bool") boolean destroy) {
+    public static @NativeType("FT_Error") int FT_Glyph_Stroke(@NativeType("FT_Glyph *") PointerBuffer pglyph, @NativeType("FT_Stroker") long stroker, @NativeType("FT_Bool") boolean destroy) {
         if (CHECKS) {
             check(pglyph, 1);
         }
-        return nFT_Glyph_Stroke(memAddress(pglyph), stroker, destroy);
+        return $.Glyph_Stroke(memAddress(pglyph), stroker, destroy);
     }
 
     // --- [ FT_Glyph_StrokeBorder ] ---
 
     /** {@code FT_Error FT_Glyph_StrokeBorder(FT_Glyph * pglyph, FT_Stroker stroker, FT_Bool inside, FT_Bool destroy)} */
-    public static int nFT_Glyph_StrokeBorder(long pglyph, long stroker, boolean inside, boolean destroy) {
-        long __functionAddress = Functions.Glyph_StrokeBorder;
-        if (CHECKS) {
-            check(stroker);
-        }
-        return invokePPI(pglyph, stroker, inside, destroy, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Glyph_StrokeBorder(FT_Glyph * pglyph, FT_Stroker stroker, FT_Bool inside, FT_Bool destroy)} */
-    @NativeType("FT_Error")
-    public static int FT_Glyph_StrokeBorder(@NativeType("FT_Glyph *") PointerBuffer pglyph, @NativeType("FT_Stroker") long stroker, @NativeType("FT_Bool") boolean inside, @NativeType("FT_Bool") boolean destroy) {
+    public static @NativeType("FT_Error") int FT_Glyph_StrokeBorder(@NativeType("FT_Glyph *") PointerBuffer pglyph, @NativeType("FT_Stroker") long stroker, @NativeType("FT_Bool") boolean inside, @NativeType("FT_Bool") boolean destroy) {
         if (CHECKS) {
             check(pglyph, 1);
         }
-        return nFT_Glyph_StrokeBorder(memAddress(pglyph), stroker, inside, destroy);
+        return $.Glyph_StrokeBorder(memAddress(pglyph), stroker, inside, destroy);
     }
 
     // --- [ FT_GlyphSlot_Embolden ] ---
 
     /** {@code void FT_GlyphSlot_Embolden(FT_GlyphSlot slot)} */
-    public static void nFT_GlyphSlot_Embolden(long slot) {
-        long __functionAddress = Functions.GlyphSlot_Embolden;
-        invokePV(slot, __functionAddress);
-    }
-
-    /** {@code void FT_GlyphSlot_Embolden(FT_GlyphSlot slot)} */
     public static void FT_GlyphSlot_Embolden(FT_GlyphSlot slot) {
-        nFT_GlyphSlot_Embolden(slot.address());
+        $.GlyphSlot_Embolden(slot.address());
     }
 
     // --- [ FT_GlyphSlot_AdjustWeight ] ---
 
     /** {@code void FT_GlyphSlot_AdjustWeight(FT_GlyphSlot slot, FT_Fixed xdelta, FT_Fixed ydelta)} */
-    public static void nFT_GlyphSlot_AdjustWeight(long slot, long xdelta, long ydelta) {
-        long __functionAddress = Functions.GlyphSlot_AdjustWeight;
-        invokePNNV(slot, xdelta, ydelta, __functionAddress);
-    }
-
-    /** {@code void FT_GlyphSlot_AdjustWeight(FT_GlyphSlot slot, FT_Fixed xdelta, FT_Fixed ydelta)} */
     public static void FT_GlyphSlot_AdjustWeight(FT_GlyphSlot slot, @NativeType("FT_Fixed") long xdelta, @NativeType("FT_Fixed") long ydelta) {
-        nFT_GlyphSlot_AdjustWeight(slot.address(), xdelta, ydelta);
+        $.GlyphSlot_AdjustWeight(slot.address(), xdelta, ydelta);
     }
 
     // --- [ FT_GlyphSlot_Oblique ] ---
 
     /** {@code void FT_GlyphSlot_Oblique(FT_GlyphSlot slot)} */
-    public static void nFT_GlyphSlot_Oblique(long slot) {
-        long __functionAddress = Functions.GlyphSlot_Oblique;
-        invokePV(slot, __functionAddress);
-    }
-
-    /** {@code void FT_GlyphSlot_Oblique(FT_GlyphSlot slot)} */
     public static void FT_GlyphSlot_Oblique(FT_GlyphSlot slot) {
-        nFT_GlyphSlot_Oblique(slot.address());
+        $.GlyphSlot_Oblique(slot.address());
     }
 
     // --- [ FT_GlyphSlot_Slant ] ---
 
     /** {@code void FT_GlyphSlot_Slant(FT_GlyphSlot slot, FT_Fixed xslant, FT_Fixed yslant)} */
-    public static void nFT_GlyphSlot_Slant(long slot, long xslant, long yslant) {
-        long __functionAddress = Functions.GlyphSlot_Slant;
-        invokePNNV(slot, xslant, yslant, __functionAddress);
-    }
-
-    /** {@code void FT_GlyphSlot_Slant(FT_GlyphSlot slot, FT_Fixed xslant, FT_Fixed yslant)} */
     public static void FT_GlyphSlot_Slant(FT_GlyphSlot slot, @NativeType("FT_Fixed") long xslant, @NativeType("FT_Fixed") long yslant) {
-        nFT_GlyphSlot_Slant(slot.address(), xslant, yslant);
+        $.GlyphSlot_Slant(slot.address(), xslant, yslant);
     }
 
     // --- [ FT_Sin ] ---
 
     /** {@code FT_Fixed FT_Sin(FT_Angle angle)} */
-    @NativeType("FT_Fixed")
-    public static long FT_Sin(@NativeType("FT_Angle") long angle) {
-        long __functionAddress = Functions.Sin;
-        return invokeNN(angle, __functionAddress);
+    public static @NativeType("FT_Fixed") long FT_Sin(@NativeType("FT_Angle") long angle) {
+        return $.Sin(angle);
     }
 
     // --- [ FT_Cos ] ---
 
     /** {@code FT_Fixed FT_Cos(FT_Angle angle)} */
-    @NativeType("FT_Fixed")
-    public static long FT_Cos(@NativeType("FT_Angle") long angle) {
-        long __functionAddress = Functions.Cos;
-        return invokeNN(angle, __functionAddress);
+    public static @NativeType("FT_Fixed") long FT_Cos(@NativeType("FT_Angle") long angle) {
+        return $.Cos(angle);
     }
 
     // --- [ FT_Tan ] ---
 
     /** {@code FT_Fixed FT_Tan(FT_Angle angle)} */
-    @NativeType("FT_Fixed")
-    public static long FT_Tan(@NativeType("FT_Angle") long angle) {
-        long __functionAddress = Functions.Tan;
-        return invokeNN(angle, __functionAddress);
+    public static @NativeType("FT_Fixed") long FT_Tan(@NativeType("FT_Angle") long angle) {
+        return $.Tan(angle);
     }
 
     // --- [ FT_Atan2 ] ---
 
     /** {@code FT_Angle FT_Atan2(FT_Fixed x, FT_Fixed y)} */
-    @NativeType("FT_Angle")
-    public static long FT_Atan2(@NativeType("FT_Fixed") long x, @NativeType("FT_Fixed") long y) {
-        long __functionAddress = Functions.Atan2;
-        return invokeNNN(x, y, __functionAddress);
+    public static @NativeType("FT_Angle") long FT_Atan2(@NativeType("FT_Fixed") long x, @NativeType("FT_Fixed") long y) {
+        return $.Atan2(x, y);
     }
 
     // --- [ FT_Angle_Diff ] ---
 
     /** {@code FT_Angle FT_Angle_Diff(FT_Angle angle1, FT_Angle angle2)} */
-    @NativeType("FT_Angle")
-    public static long FT_Angle_Diff(@NativeType("FT_Angle") long angle1, @NativeType("FT_Angle") long angle2) {
-        long __functionAddress = Functions.Angle_Diff;
-        return invokeNNN(angle1, angle2, __functionAddress);
+    public static @NativeType("FT_Angle") long FT_Angle_Diff(@NativeType("FT_Angle") long angle1, @NativeType("FT_Angle") long angle2) {
+        return $.Angle_Diff(angle1, angle2);
     }
 
     // --- [ FT_Vector_Unit ] ---
 
     /** {@code void FT_Vector_Unit(FT_Vector * vec, FT_Angle angle)} */
-    public static void nFT_Vector_Unit(long vec, long angle) {
-        long __functionAddress = Functions.Vector_Unit;
-        invokePNV(vec, angle, __functionAddress);
-    }
-
-    /** {@code void FT_Vector_Unit(FT_Vector * vec, FT_Angle angle)} */
     public static void FT_Vector_Unit(@NativeType("FT_Vector *") FT_Vector vec, @NativeType("FT_Angle") long angle) {
-        nFT_Vector_Unit(vec.address(), angle);
+        $.Vector_Unit(vec.address(), angle);
     }
 
     // --- [ FT_Vector_Rotate ] ---
 
     /** {@code void FT_Vector_Rotate(FT_Vector * vec, FT_Angle angle)} */
-    public static void nFT_Vector_Rotate(long vec, long angle) {
-        long __functionAddress = Functions.Vector_Rotate;
-        invokePNV(vec, angle, __functionAddress);
-    }
-
-    /** {@code void FT_Vector_Rotate(FT_Vector * vec, FT_Angle angle)} */
     public static void FT_Vector_Rotate(@NativeType("FT_Vector *") FT_Vector vec, @NativeType("FT_Angle") long angle) {
-        nFT_Vector_Rotate(vec.address(), angle);
+        $.Vector_Rotate(vec.address(), angle);
     }
 
     // --- [ FT_Vector_Length ] ---
 
     /** {@code FT_Fixed FT_Vector_Length(FT_Vector * vec)} */
-    public static long nFT_Vector_Length(long vec) {
-        long __functionAddress = Functions.Vector_Length;
-        return invokePN(vec, __functionAddress);
-    }
-
-    /** {@code FT_Fixed FT_Vector_Length(FT_Vector * vec)} */
-    @NativeType("FT_Fixed")
-    public static long FT_Vector_Length(@NativeType("FT_Vector *") FT_Vector vec) {
-        return nFT_Vector_Length(vec.address());
+    public static @NativeType("FT_Fixed") long FT_Vector_Length(@NativeType("FT_Vector *") FT_Vector vec) {
+        return $.Vector_Length(vec.address());
     }
 
     // --- [ FT_Vector_Polarize ] ---
-
-    /** {@code void FT_Vector_Polarize(FT_Vector * vec, FT_Fixed * length, FT_Angle * angle)} */
-    public static void nFT_Vector_Polarize(long vec, long length, long angle) {
-        long __functionAddress = Functions.Vector_Polarize;
-        invokePPPV(vec, length, angle, __functionAddress);
-    }
 
     /** {@code void FT_Vector_Polarize(FT_Vector * vec, FT_Fixed * length, FT_Angle * angle)} */
     public static void FT_Vector_Polarize(@NativeType("FT_Vector *") FT_Vector vec, @NativeType("FT_Fixed *") CLongBuffer length, @NativeType("FT_Angle *") CLongBuffer angle) {
@@ -4723,155 +3275,83 @@ public class FreeType {
             check(length, 1);
             check(angle, 1);
         }
-        nFT_Vector_Polarize(vec.address(), memAddress(length), memAddress(angle));
+        $.Vector_Polarize(vec.address(), memAddress(length), memAddress(angle));
     }
 
     // --- [ FT_Vector_From_Polar ] ---
 
     /** {@code void FT_Vector_From_Polar(FT_Vector * vec, FT_Fixed length, FT_Angle angle)} */
-    public static void nFT_Vector_From_Polar(long vec, long length, long angle) {
-        long __functionAddress = Functions.Vector_From_Polar;
-        invokePNNV(vec, length, angle, __functionAddress);
-    }
-
-    /** {@code void FT_Vector_From_Polar(FT_Vector * vec, FT_Fixed length, FT_Angle angle)} */
     public static void FT_Vector_From_Polar(@NativeType("FT_Vector *") FT_Vector vec, @NativeType("FT_Fixed") long length, @NativeType("FT_Angle") long angle) {
-        nFT_Vector_From_Polar(vec.address(), length, angle);
+        $.Vector_From_Polar(vec.address(), length, angle);
     }
 
     // --- [ FT_Has_PS_Glyph_Names ] ---
 
     /** {@code FT_Int FT_Has_PS_Glyph_Names(FT_Face face)} */
-    public static int nFT_Has_PS_Glyph_Names(long face) {
-        long __functionAddress = Functions.Has_PS_Glyph_Names;
-        return invokePI(face, __functionAddress);
-    }
-
-    /** {@code FT_Int FT_Has_PS_Glyph_Names(FT_Face face)} */
-    @NativeType("FT_Int")
-    public static int FT_Has_PS_Glyph_Names(FT_Face face) {
-        return nFT_Has_PS_Glyph_Names(face.address());
+    public static @NativeType("FT_Int") int FT_Has_PS_Glyph_Names(FT_Face face) {
+        return $.Has_PS_Glyph_Names(face.address());
     }
 
     // --- [ FT_Get_PS_Font_Info ] ---
 
     /** {@code FT_Error FT_Get_PS_Font_Info(FT_Face face, PS_FontInfo afont_info)} */
-    public static int nFT_Get_PS_Font_Info(long face, long afont_info) {
-        long __functionAddress = Functions.Get_PS_Font_Info;
-        return invokePPI(face, afont_info, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_PS_Font_Info(FT_Face face, PS_FontInfo afont_info)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_PS_Font_Info(FT_Face face, PS_FontInfo afont_info) {
-        return nFT_Get_PS_Font_Info(face.address(), afont_info.address());
+    public static @NativeType("FT_Error") int FT_Get_PS_Font_Info(FT_Face face, PS_FontInfo afont_info) {
+        return $.Get_PS_Font_Info(face.address(), afont_info.address());
     }
 
     // --- [ FT_Get_PS_Font_Private ] ---
 
     /** {@code FT_Error FT_Get_PS_Font_Private(FT_Face face, PS_Private afont_private)} */
-    public static int nFT_Get_PS_Font_Private(long face, long afont_private) {
-        long __functionAddress = Functions.Get_PS_Font_Private;
-        if (CHECKS) {
-            check(afont_private);
-        }
-        return invokePPI(face, afont_private, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Get_PS_Font_Private(FT_Face face, PS_Private afont_private)} */
-    @NativeType("FT_Error")
-    public static int FT_Get_PS_Font_Private(FT_Face face, @NativeType("PS_Private") long afont_private) {
-        return nFT_Get_PS_Font_Private(face.address(), afont_private);
+    public static @NativeType("FT_Error") int FT_Get_PS_Font_Private(FT_Face face, @NativeType("PS_Private") long afont_private) {
+        return $.Get_PS_Font_Private(face.address(), afont_private);
     }
 
     // --- [ FT_Get_PS_Font_Value ] ---
 
     /** {@code FT_Long FT_Get_PS_Font_Value(FT_Face face, PS_Dict_Keys key, FT_UInt idx, void * value, FT_Long value_len)} */
-    public static long nFT_Get_PS_Font_Value(long face, int key, int idx, long value, long value_len) {
-        long __functionAddress = Functions.Get_PS_Font_Value;
-        return invokePPNN(face, key, idx, value, value_len, __functionAddress);
-    }
-
-    /** {@code FT_Long FT_Get_PS_Font_Value(FT_Face face, PS_Dict_Keys key, FT_UInt idx, void * value, FT_Long value_len)} */
-    @NativeType("FT_Long")
-    public static long FT_Get_PS_Font_Value(FT_Face face, @NativeType("PS_Dict_Keys") int key, @NativeType("FT_UInt") int idx, @NativeType("void *") @Nullable ByteBuffer value) {
-        return nFT_Get_PS_Font_Value(face.address(), key, idx, memAddressSafe(value), remainingSafe(value));
+    public static @NativeType("FT_Long") long FT_Get_PS_Font_Value(FT_Face face, @NativeType("PS_Dict_Keys") int key, @NativeType("FT_UInt") int idx, @Nullable @NativeType("void *") ByteBuffer value) {
+        return $.Get_PS_Font_Value(face.address(), key, idx, memAddressSafe(value), (long)remainingSafe(value));
     }
 
     // --- [ FT_Get_Sfnt_Table ] ---
 
     /** {@code void * FT_Get_Sfnt_Table(FT_Face face, FT_Sfnt_Tag tag)} */
-    public static long nFT_Get_Sfnt_Table(long face, int tag) {
-        long __functionAddress = Functions.Get_Sfnt_Table;
-        return invokePP(face, tag, __functionAddress);
-    }
-
-    /** {@code void * FT_Get_Sfnt_Table(FT_Face face, FT_Sfnt_Tag tag)} */
-    @NativeType("void *")
-    public static long FT_Get_Sfnt_Table(FT_Face face, @NativeType("FT_Sfnt_Tag") int tag) {
-        return nFT_Get_Sfnt_Table(face.address(), tag);
+    public static @NativeType("void *") long FT_Get_Sfnt_Table(FT_Face face, @NativeType("FT_Sfnt_Tag") int tag) {
+        return $.Get_Sfnt_Table(face.address(), tag);
     }
 
     // --- [ FT_Load_Sfnt_Table ] ---
 
     /** {@code FT_Error FT_Load_Sfnt_Table(FT_Face face, FT_ULong tag, FT_Long offset, FT_Byte * buffer, FT_ULong * length)} */
-    public static int nFT_Load_Sfnt_Table(long face, long tag, long offset, long buffer, long length) {
-        long __functionAddress = Functions.Load_Sfnt_Table;
-        return invokePNNPPI(face, tag, offset, buffer, length, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Load_Sfnt_Table(FT_Face face, FT_ULong tag, FT_Long offset, FT_Byte * buffer, FT_ULong * length)} */
-    @NativeType("FT_Error")
-    public static int FT_Load_Sfnt_Table(FT_Face face, @NativeType("FT_ULong") long tag, @NativeType("FT_Long") long offset, @NativeType("FT_Byte *") @Nullable ByteBuffer buffer, @NativeType("FT_ULong *") @Nullable CLongBuffer length) {
+    public static @NativeType("FT_Error") int FT_Load_Sfnt_Table(FT_Face face, @NativeType("FT_ULong") long tag, @NativeType("FT_Long") long offset, @Nullable @NativeType("FT_Byte *") ByteBuffer buffer, @Nullable @NativeType("FT_ULong *") CLongBuffer length) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
-        return nFT_Load_Sfnt_Table(face.address(), tag, offset, memAddressSafe(buffer), memAddressSafe(length));
+        return $.Load_Sfnt_Table(face.address(), tag, offset, memAddressSafe(buffer), memAddressSafe(length));
     }
 
     // --- [ FT_Sfnt_Table_Info ] ---
 
     /** {@code FT_Error FT_Sfnt_Table_Info(FT_Face face, FT_UInt table_index, FT_ULong * tag, FT_ULong * length)} */
-    public static int nFT_Sfnt_Table_Info(long face, int table_index, long tag, long length) {
-        long __functionAddress = Functions.Sfnt_Table_Info;
-        return invokePPPI(face, table_index, tag, length, __functionAddress);
-    }
-
-    /** {@code FT_Error FT_Sfnt_Table_Info(FT_Face face, FT_UInt table_index, FT_ULong * tag, FT_ULong * length)} */
-    @NativeType("FT_Error")
-    public static int FT_Sfnt_Table_Info(FT_Face face, @NativeType("FT_UInt") int table_index, @NativeType("FT_ULong *") @Nullable CLongBuffer tag, @NativeType("FT_ULong *") @Nullable CLongBuffer length) {
+    public static @NativeType("FT_Error") int FT_Sfnt_Table_Info(FT_Face face, @NativeType("FT_UInt") int table_index, @Nullable @NativeType("FT_ULong *") CLongBuffer tag, @Nullable @NativeType("FT_ULong *") CLongBuffer length) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
-        return nFT_Sfnt_Table_Info(face.address(), table_index, memAddressSafe(tag), memAddressSafe(length));
+        return $.Sfnt_Table_Info(face.address(), table_index, memAddressSafe(tag), memAddressSafe(length));
     }
 
     // --- [ FT_Get_CMap_Language_ID ] ---
 
     /** {@code FT_ULong FT_Get_CMap_Language_ID(FT_CharMap charmap)} */
-    public static long nFT_Get_CMap_Language_ID(long charmap) {
-        long __functionAddress = Functions.Get_CMap_Language_ID;
-        return invokePN(charmap, __functionAddress);
-    }
-
-    /** {@code FT_ULong FT_Get_CMap_Language_ID(FT_CharMap charmap)} */
-    @NativeType("FT_ULong")
-    public static long FT_Get_CMap_Language_ID(FT_CharMap charmap) {
-        return nFT_Get_CMap_Language_ID(charmap.address());
+    public static @NativeType("FT_ULong") long FT_Get_CMap_Language_ID(FT_CharMap charmap) {
+        return $.Get_CMap_Language_ID(charmap.address());
     }
 
     // --- [ FT_Get_CMap_Format ] ---
 
     /** {@code FT_Long FT_Get_CMap_Format(FT_CharMap charmap)} */
-    public static long nFT_Get_CMap_Format(long charmap) {
-        long __functionAddress = Functions.Get_CMap_Format;
-        return invokePN(charmap, __functionAddress);
-    }
-
-    /** {@code FT_Long FT_Get_CMap_Format(FT_CharMap charmap)} */
-    @NativeType("FT_Long")
-    public static long FT_Get_CMap_Format(FT_CharMap charmap) {
-        return nFT_Get_CMap_Format(charmap.address());
+    public static @NativeType("FT_Long") long FT_Get_CMap_Format(FT_CharMap charmap) {
+        return $.Get_CMap_Format(charmap.address());
     }
 
     public static int FT_ENC_TAG(int a, int b, int c, int d) {

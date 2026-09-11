@@ -8,41 +8,31 @@ package org.lwjgl.util.yoga;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke YGBaselineFunc} */
-public abstract class YGBaselineFunc extends Callback implements YGBaselineFuncI {
+@FunctionalInterface
+@NativeType("YGBaselineFunc")
+public interface YGBaselineFunc extends Callback {
 
-    /**
-     * Creates a {@code YGBaselineFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code YGBaselineFunc}
-     */
-    public static YGBaselineFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<YGBaselineFunc> $ = ffmUpcall(YGBaselineFunc.class, Yoga.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<YGBaselineFunc> binder() { return $; }
+
+    /** Creates a {@code YGBaselineFunc} instance from the specified function pointer. */
+    static YGBaselineFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable YGBaselineFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable YGBaselineFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code YGBaselineFunc} instance that delegates to the specified {@code YGBaselineFuncI} instance. */
-    public static YGBaselineFunc create(YGBaselineFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code YGBaselineFunc} instance that delegates to the specified callback. */
+    static YGBaselineFunc create(YGBaselineFunc instance) { return $.container(instance, instance.address()); }
 
-    private static YGBaselineFunc create(YGBaselineFuncI instance, long functionPointer) {
-        return instance instanceof YGBaselineFunc
-            ? (YGBaselineFunc)instance
-            : new YGBaselineFunc(functionPointer) {
-                @Override public float invoke(long node, float width, float height) {
-                    return instance.invoke(node, width, height);
-                }
-            };
-    }
-
-    protected YGBaselineFunc() {
-        super(DESCRIPTOR);
-    }
-
-    YGBaselineFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code float (* YGBaselineFunc) (YGNodeConstRef node, float width, float height)} */
+    float invoke(@FFMPointer @NativeType("YGNodeConstRef") long node, float width, float height);
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkSparseMemoryBind extends Struct<VkSparseMemoryBind> implements Na
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -76,27 +75,23 @@ public class VkSparseMemoryBind extends Struct<VkSparseMemoryBind> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSparseMemoryBind(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code resourceOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long resourceOffset() { return nresourceOffset(address()); }
+    public @NativeType("VkDeviceSize") long resourceOffset() { return nresourceOffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
     /** @return the value of the {@code memoryOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long memoryOffset() { return nmemoryOffset(address()); }
+    public @NativeType("VkDeviceSize") long memoryOffset() { return nmemoryOffset(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSparseMemoryBindFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSparseMemoryBindFlags") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code resourceOffset} field. */
     public VkSparseMemoryBind resourceOffset(@NativeType("VkDeviceSize") long value) { nresourceOffset(address(), value); return this; }
@@ -122,7 +117,6 @@ public class VkSparseMemoryBind extends Struct<VkSparseMemoryBind> implements Na
         memory(memory);
         memoryOffset(memoryOffset);
         flags(flags);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class VkSparseMemoryBind extends Struct<VkSparseMemoryBind> implements Na
 
     /** Returns a new {@code VkSparseMemoryBind} instance allocated with {@link BufferUtils}. */
     public static VkSparseMemoryBind create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseMemoryBind(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class VkSparseMemoryBind extends Struct<VkSparseMemoryBind> implements Na
      * @param capacity the buffer capacity
      */
     public static VkSparseMemoryBind.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class VkSparseMemoryBind extends Struct<VkSparseMemoryBind> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #resourceOffset}. */
+    /** Unsafe version of {@link #resourceOffset() resourceOffset}. */
     public static long nresourceOffset(long struct) { return memGetLong(struct + VkSparseMemoryBind.RESOURCEOFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkSparseMemoryBind.SIZE); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkSparseMemoryBind.MEMORY); }
-    /** Unsafe version of {@link #memoryOffset}. */
+    /** Unsafe version of {@link #memoryOffset() memoryOffset}. */
     public static long nmemoryOffset(long struct) { return memGetLong(struct + VkSparseMemoryBind.MEMORYOFFSET); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSparseMemoryBind.FLAGS); }
 
     /** Unsafe version of {@link #resourceOffset(long) resourceOffset}. */
@@ -315,20 +309,15 @@ public class VkSparseMemoryBind extends Struct<VkSparseMemoryBind> implements Na
         }
 
         /** @return the value of the {@code resourceOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long resourceOffset() { return VkSparseMemoryBind.nresourceOffset(address()); }
+        public @NativeType("VkDeviceSize") long resourceOffset() { return VkSparseMemoryBind.nresourceOffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkSparseMemoryBind.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkSparseMemoryBind.nsize(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkSparseMemoryBind.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkSparseMemoryBind.nmemory(address()); }
         /** @return the value of the {@code memoryOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long memoryOffset() { return VkSparseMemoryBind.nmemoryOffset(address()); }
+        public @NativeType("VkDeviceSize") long memoryOffset() { return VkSparseMemoryBind.nmemoryOffset(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSparseMemoryBindFlags")
-        public int flags() { return VkSparseMemoryBind.nflags(address()); }
+        public @NativeType("VkSparseMemoryBindFlags") int flags() { return VkSparseMemoryBind.nflags(address()); }
 
         /** Sets the specified value to the {@code resourceOffset} field. */
         public VkSparseMemoryBind.Buffer resourceOffset(@NativeType("VkDeviceSize") long value) { VkSparseMemoryBind.nresourceOffset(address(), value); return this; }

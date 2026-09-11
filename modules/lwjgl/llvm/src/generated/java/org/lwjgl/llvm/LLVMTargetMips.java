@@ -5,27 +5,22 @@
  */
 package org.lwjgl.llvm;
 
-import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMTargetMips {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            InitializeMipsTargetInfo   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeMipsTargetInfo"),
-            InitializeMipsTarget       = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeMipsTarget"),
-            InitializeMipsTargetMC     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeMipsTargetMC"),
-            InitializeMipsAsmPrinter   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeMipsAsmPrinter"),
-            InitializeMipsAsmParser    = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeMipsAsmParser"),
-            InitializeMipsDisassembler = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeMipsDisassembler");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        void InitializeMipsTargetInfo();
+        void InitializeMipsTarget();
+        void InitializeMipsTargetMC();
+        void InitializeMipsAsmPrinter();
+        void InitializeMipsAsmParser();
+        void InitializeMipsDisassembler();
     }
 
     protected LLVMTargetMips() {
@@ -36,48 +31,42 @@ public class LLVMTargetMips {
 
     /** {@code void LLVMInitializeMipsTargetInfo(void)} */
     public static void LLVMInitializeMipsTargetInfo() {
-        long __functionAddress = Functions.InitializeMipsTargetInfo;
-        invokeV(__functionAddress);
+        $.InitializeMipsTargetInfo();
     }
 
     // --- [ LLVMInitializeMipsTarget ] ---
 
     /** {@code void LLVMInitializeMipsTarget(void)} */
     public static void LLVMInitializeMipsTarget() {
-        long __functionAddress = Functions.InitializeMipsTarget;
-        invokeV(__functionAddress);
+        $.InitializeMipsTarget();
     }
 
     // --- [ LLVMInitializeMipsTargetMC ] ---
 
     /** {@code void LLVMInitializeMipsTargetMC(void)} */
     public static void LLVMInitializeMipsTargetMC() {
-        long __functionAddress = Functions.InitializeMipsTargetMC;
-        invokeV(__functionAddress);
+        $.InitializeMipsTargetMC();
     }
 
     // --- [ LLVMInitializeMipsAsmPrinter ] ---
 
     /** {@code void LLVMInitializeMipsAsmPrinter(void)} */
     public static void LLVMInitializeMipsAsmPrinter() {
-        long __functionAddress = Functions.InitializeMipsAsmPrinter;
-        invokeV(__functionAddress);
+        $.InitializeMipsAsmPrinter();
     }
 
     // --- [ LLVMInitializeMipsAsmParser ] ---
 
     /** {@code void LLVMInitializeMipsAsmParser(void)} */
     public static void LLVMInitializeMipsAsmParser() {
-        long __functionAddress = Functions.InitializeMipsAsmParser;
-        invokeV(__functionAddress);
+        $.InitializeMipsAsmParser();
     }
 
     // --- [ LLVMInitializeMipsDisassembler ] ---
 
     /** {@code void LLVMInitializeMipsDisassembler(void)} */
     public static void LLVMInitializeMipsDisassembler() {
-        long __functionAddress = Functions.InitializeMipsDisassembler;
-        invokeV(__functionAddress);
+        $.InitializeMipsDisassembler();
     }
 
 }

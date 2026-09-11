@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
         COMPONENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneComponentsMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code componentCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int componentCapacityInput() { return ncomponentCapacityInput(address()); }
+    public @NativeType("uint32_t") int componentCapacityInput() { return ncomponentCapacityInput(address()); }
     /** @return the value of the {@code componentCountOutput} field. */
-    @NativeType("uint32_t")
-    public int componentCountOutput() { return ncomponentCountOutput(address()); }
+    public @NativeType("uint32_t") int componentCountOutput() { return ncomponentCountOutput(address()); }
     /** @return a {@link XrSceneComponentMSFT.Buffer} view of the struct array pointed to by the {@code components} field. */
-    @NativeType("XrSceneComponentMSFT *")
-    public XrSceneComponentMSFT.@Nullable Buffer components() { return ncomponents(address()); }
+    public @NativeType("XrSceneComponentMSFT *") XrSceneComponentMSFT.@Nullable Buffer components() { return ncomponents(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneComponentsMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -134,7 +129,6 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
         componentCapacityInput(componentCapacityInput);
         componentCountOutput(componentCountOutput);
         components(components);
-
         return this;
     }
 
@@ -164,7 +158,7 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
 
     /** Returns a new {@code XrSceneComponentsMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneComponentsMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneComponentsMSFT(memAddress(container), container);
     }
 
@@ -202,7 +196,7 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
      * @param capacity the buffer capacity
      */
     public static XrSceneComponentsMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,15 +255,15 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneComponentsMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneComponentsMSFT.NEXT); }
-    /** Unsafe version of {@link #componentCapacityInput}. */
+    /** Unsafe version of {@link #componentCapacityInput() componentCapacityInput}. */
     public static int ncomponentCapacityInput(long struct) { return memGetInt(struct + XrSceneComponentsMSFT.COMPONENTCAPACITYINPUT); }
-    /** Unsafe version of {@link #componentCountOutput}. */
+    /** Unsafe version of {@link #componentCountOutput() componentCountOutput}. */
     public static int ncomponentCountOutput(long struct) { return memGetInt(struct + XrSceneComponentsMSFT.COMPONENTCOUNTOUTPUT); }
-    /** Unsafe version of {@link #components}. */
+    /** Unsafe version of {@link #components() components}. */
     public static XrSceneComponentMSFT.@Nullable Buffer ncomponents(long struct) { return XrSceneComponentMSFT.createSafe(memGetAddress(struct + XrSceneComponentsMSFT.COMPONENTS), ncomponentCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,7 +275,12 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
     /** Unsafe version of {@link #componentCountOutput(int) componentCountOutput}. */
     public static void ncomponentCountOutput(long struct, int value) { memPutInt(struct + XrSceneComponentsMSFT.COMPONENTCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #components(XrSceneComponentMSFT.Buffer) components}. */
-    public static void ncomponents(long struct, XrSceneComponentMSFT.@Nullable Buffer value) { memPutAddress(struct + XrSceneComponentsMSFT.COMPONENTS, memAddressSafe(value)); if (value != null) { ncomponentCapacityInput(struct, value.remaining()); } }
+    public static void ncomponents(long struct, XrSceneComponentMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSceneComponentsMSFT.COMPONENTS, memAddressSafe(value));
+        if (value != null) {
+            ncomponentCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -327,20 +326,15 @@ public class XrSceneComponentsMSFT extends Struct<XrSceneComponentsMSFT> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneComponentsMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneComponentsMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSceneComponentsMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSceneComponentsMSFT.nnext(address()); }
         /** @return the value of the {@code componentCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int componentCapacityInput() { return XrSceneComponentsMSFT.ncomponentCapacityInput(address()); }
+        public @NativeType("uint32_t") int componentCapacityInput() { return XrSceneComponentsMSFT.ncomponentCapacityInput(address()); }
         /** @return the value of the {@code componentCountOutput} field. */
-        @NativeType("uint32_t")
-        public int componentCountOutput() { return XrSceneComponentsMSFT.ncomponentCountOutput(address()); }
+        public @NativeType("uint32_t") int componentCountOutput() { return XrSceneComponentsMSFT.ncomponentCountOutput(address()); }
         /** @return a {@link XrSceneComponentMSFT.Buffer} view of the struct array pointed to by the {@code components} field. */
-        @NativeType("XrSceneComponentMSFT *")
-        public XrSceneComponentMSFT.@Nullable Buffer components() { return XrSceneComponentsMSFT.ncomponents(address()); }
+        public @NativeType("XrSceneComponentMSFT *") XrSceneComponentMSFT.@Nullable Buffer components() { return XrSceneComponentsMSFT.ncomponents(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneComponentsMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneComponentsMSFT.ntype(address(), value); return this; }

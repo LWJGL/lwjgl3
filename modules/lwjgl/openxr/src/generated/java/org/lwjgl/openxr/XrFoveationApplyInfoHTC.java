@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
         SUBIMAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFoveationApplyInfoHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("XrFoveationModeHTC")
-    public int mode() { return nmode(address()); }
+    public @NativeType("XrFoveationModeHTC") int mode() { return nmode(address()); }
     /** @return the value of the {@code subImageCount} field. */
-    @NativeType("uint32_t")
-    public int subImageCount() { return nsubImageCount(address()); }
+    public @NativeType("uint32_t") int subImageCount() { return nsubImageCount(address()); }
     /** @return a {@link XrSwapchainSubImage.Buffer} view of the struct array pointed to by the {@code subImages} field. */
-    @NativeType("XrSwapchainSubImage *")
-    public XrSwapchainSubImage.Buffer subImages() { return nsubImages(address()); }
+    public @NativeType("XrSwapchainSubImage *") XrSwapchainSubImage.Buffer subImages() { return nsubImages(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFoveationApplyInfoHTC type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -125,7 +120,6 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
         next(next);
         mode(mode);
         subImages(subImages);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
 
     /** Returns a new {@code XrFoveationApplyInfoHTC} instance allocated with {@link BufferUtils}. */
     public static XrFoveationApplyInfoHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFoveationApplyInfoHTC(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
      * @param capacity the buffer capacity
      */
     public static XrFoveationApplyInfoHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +246,15 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFoveationApplyInfoHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFoveationApplyInfoHTC.NEXT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + XrFoveationApplyInfoHTC.MODE); }
-    /** Unsafe version of {@link #subImageCount}. */
+    /** Unsafe version of {@link #subImageCount() subImageCount}. */
     public static int nsubImageCount(long struct) { return memGetInt(struct + XrFoveationApplyInfoHTC.SUBIMAGECOUNT); }
-    /** Unsafe version of {@link #subImages}. */
+    /** Unsafe version of {@link #subImages() subImages}. */
     public static XrSwapchainSubImage.Buffer nsubImages(long struct) { return XrSwapchainSubImage.create(memGetAddress(struct + XrFoveationApplyInfoHTC.SUBIMAGES), nsubImageCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -272,7 +266,10 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
     /** Sets the specified value to the {@code subImageCount} field of the specified {@code struct}. */
     public static void nsubImageCount(long struct, int value) { memPutInt(struct + XrFoveationApplyInfoHTC.SUBIMAGECOUNT, value); }
     /** Unsafe version of {@link #subImages(XrSwapchainSubImage.Buffer) subImages}. */
-    public static void nsubImages(long struct, XrSwapchainSubImage.Buffer value) { memPutAddress(struct + XrFoveationApplyInfoHTC.SUBIMAGES, value.address()); nsubImageCount(struct, value.remaining()); }
+    public static void nsubImages(long struct, XrSwapchainSubImage.Buffer value) {
+        memPutAddress(struct + XrFoveationApplyInfoHTC.SUBIMAGES, value.address());
+        nsubImageCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -281,7 +278,7 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
      */
     public static void validate(long struct) {
         int subImageCount = nsubImageCount(struct);
-        long subImages = memGetAddress(struct + XrFoveationApplyInfoHTC.SUBIMAGES);
+        var subImages = memGetAddress(struct + XrFoveationApplyInfoHTC.SUBIMAGES);
         check(subImages);
         validate(subImages, subImageCount, XrSwapchainSubImage.SIZEOF, XrSwapchainSubImage::validate);
     }
@@ -330,20 +327,15 @@ public class XrFoveationApplyInfoHTC extends Struct<XrFoveationApplyInfoHTC> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFoveationApplyInfoHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFoveationApplyInfoHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFoveationApplyInfoHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFoveationApplyInfoHTC.nnext(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("XrFoveationModeHTC")
-        public int mode() { return XrFoveationApplyInfoHTC.nmode(address()); }
+        public @NativeType("XrFoveationModeHTC") int mode() { return XrFoveationApplyInfoHTC.nmode(address()); }
         /** @return the value of the {@code subImageCount} field. */
-        @NativeType("uint32_t")
-        public int subImageCount() { return XrFoveationApplyInfoHTC.nsubImageCount(address()); }
+        public @NativeType("uint32_t") int subImageCount() { return XrFoveationApplyInfoHTC.nsubImageCount(address()); }
         /** @return a {@link XrSwapchainSubImage.Buffer} view of the struct array pointed to by the {@code subImages} field. */
-        @NativeType("XrSwapchainSubImage *")
-        public XrSwapchainSubImage.Buffer subImages() { return XrFoveationApplyInfoHTC.nsubImages(address()); }
+        public @NativeType("XrSwapchainSubImage *") XrSwapchainSubImage.Buffer subImages() { return XrFoveationApplyInfoHTC.nsubImages(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFoveationApplyInfoHTC.Buffer type(@NativeType("XrStructureType") int value) { XrFoveationApplyInfoHTC.ntype(address(), value); return this; }

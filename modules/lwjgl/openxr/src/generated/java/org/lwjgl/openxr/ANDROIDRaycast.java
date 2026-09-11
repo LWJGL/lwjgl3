@@ -7,15 +7,26 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDRaycast {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateRaycastSupportedTrackableTypesANDROID(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int trackableTypeCapacityInput, @FFMPointer long trackableTypeCountOutput, @FFMNullable @FFMPointer long trackableTypes);
+        int RaycastANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long rayInfo, @FFMPointer long results);
+    }
 
     public static final int XR_ANDROID_raycast_SPEC_VERSION = 1;
 
@@ -35,16 +46,12 @@ public class ANDROIDRaycast {
 
     /** {@code XrResult xrEnumerateRaycastSupportedTrackableTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
     public static int nxrEnumerateRaycastSupportedTrackableTypesANDROID(XrInstance instance, long systemId, int trackableTypeCapacityInput, long trackableTypeCountOutput, long trackableTypes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateRaycastSupportedTrackableTypesANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateRaycastSupportedTrackableTypesANDROID;
+        return $.EnumerateRaycastSupportedTrackableTypesANDROID(__functionAddress, instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes);
     }
 
     /** {@code XrResult xrEnumerateRaycastSupportedTrackableTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateRaycastSupportedTrackableTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @NativeType("XrTrackableTypeANDROID *") @Nullable IntBuffer trackableTypes) {
+    public static @NativeType("XrResult") int xrEnumerateRaycastSupportedTrackableTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @Nullable @NativeType("XrTrackableTypeANDROID *") IntBuffer trackableTypes) {
         if (CHECKS) {
             check(trackableTypeCountOutput, 1);
         }
@@ -55,17 +62,15 @@ public class ANDROIDRaycast {
 
     /** {@code XrResult xrRaycastANDROID(XrSession session, XrRaycastInfoANDROID const * rayInfo, XrRaycastHitResultsANDROID * results)} */
     public static int nxrRaycastANDROID(XrSession session, long rayInfo, long results) {
-        long __functionAddress = session.getCapabilities().xrRaycastANDROID;
+        var __functionAddress = session.capabilities().xrRaycastANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrRaycastInfoANDROID.validate(rayInfo);
         }
-        return callPPPI(session.address(), rayInfo, results, __functionAddress);
+        return $.RaycastANDROID(__functionAddress, session.address(), rayInfo, results);
     }
 
     /** {@code XrResult xrRaycastANDROID(XrSession session, XrRaycastInfoANDROID const * rayInfo, XrRaycastHitResultsANDROID * results)} */
-    @NativeType("XrResult")
-    public static int xrRaycastANDROID(XrSession session, @NativeType("XrRaycastInfoANDROID const *") XrRaycastInfoANDROID rayInfo, @NativeType("XrRaycastHitResultsANDROID *") XrRaycastHitResultsANDROID results) {
+    public static @NativeType("XrResult") int xrRaycastANDROID(XrSession session, @NativeType("XrRaycastInfoANDROID const *") XrRaycastInfoANDROID rayInfo, @NativeType("XrRaycastHitResultsANDROID *") XrRaycastHitResultsANDROID results) {
         return nxrRaycastANDROID(session, rayInfo.address(), results.address());
     }
 

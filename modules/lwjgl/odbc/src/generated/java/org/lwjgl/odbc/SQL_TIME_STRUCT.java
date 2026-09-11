@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SQL_TIME_STRUCT extends Struct<SQL_TIME_STRUCT> implements NativeRe
         SECOND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2)
@@ -68,21 +67,19 @@ public class SQL_TIME_STRUCT extends Struct<SQL_TIME_STRUCT> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQL_TIME_STRUCT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code hour} field. */
-    @NativeType("SQLUSMALLINT")
-    public short hour() { return nhour(address()); }
+    public @NativeType("SQLUSMALLINT") short hour() { return nhour(address()); }
     /** @return the value of the {@code minute} field. */
-    @NativeType("SQLUSMALLINT")
-    public short minute() { return nminute(address()); }
+    public @NativeType("SQLUSMALLINT") short minute() { return nminute(address()); }
     /** @return the value of the {@code second} field. */
-    @NativeType("SQLUSMALLINT")
-    public short second() { return nsecond(address()); }
+    public @NativeType("SQLUSMALLINT") short second() { return nsecond(address()); }
 
     /** Sets the specified value to the {@code hour} field. */
     public SQL_TIME_STRUCT hour(@NativeType("SQLUSMALLINT") short value) { nhour(address(), value); return this; }
@@ -100,7 +97,6 @@ public class SQL_TIME_STRUCT extends Struct<SQL_TIME_STRUCT> implements NativeRe
         hour(hour);
         minute(minute);
         second(second);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class SQL_TIME_STRUCT extends Struct<SQL_TIME_STRUCT> implements NativeRe
 
     /** Returns a new {@code SQL_TIME_STRUCT} instance allocated with {@link BufferUtils}. */
     public static SQL_TIME_STRUCT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQL_TIME_STRUCT(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class SQL_TIME_STRUCT extends Struct<SQL_TIME_STRUCT> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SQL_TIME_STRUCT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class SQL_TIME_STRUCT extends Struct<SQL_TIME_STRUCT> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hour}. */
+    /** Unsafe version of {@link #hour() hour}. */
     public static short nhour(long struct) { return memGetShort(struct + SQL_TIME_STRUCT.HOUR); }
-    /** Unsafe version of {@link #minute}. */
+    /** Unsafe version of {@link #minute() minute}. */
     public static short nminute(long struct) { return memGetShort(struct + SQL_TIME_STRUCT.MINUTE); }
-    /** Unsafe version of {@link #second}. */
+    /** Unsafe version of {@link #second() second}. */
     public static short nsecond(long struct) { return memGetShort(struct + SQL_TIME_STRUCT.SECOND); }
 
     /** Unsafe version of {@link #hour(short) hour}. */
@@ -285,14 +281,11 @@ public class SQL_TIME_STRUCT extends Struct<SQL_TIME_STRUCT> implements NativeRe
         }
 
         /** @return the value of the {@code hour} field. */
-        @NativeType("SQLUSMALLINT")
-        public short hour() { return SQL_TIME_STRUCT.nhour(address()); }
+        public @NativeType("SQLUSMALLINT") short hour() { return SQL_TIME_STRUCT.nhour(address()); }
         /** @return the value of the {@code minute} field. */
-        @NativeType("SQLUSMALLINT")
-        public short minute() { return SQL_TIME_STRUCT.nminute(address()); }
+        public @NativeType("SQLUSMALLINT") short minute() { return SQL_TIME_STRUCT.nminute(address()); }
         /** @return the value of the {@code second} field. */
-        @NativeType("SQLUSMALLINT")
-        public short second() { return SQL_TIME_STRUCT.nsecond(address()); }
+        public @NativeType("SQLUSMALLINT") short second() { return SQL_TIME_STRUCT.nsecond(address()); }
 
         /** Sets the specified value to the {@code hour} field. */
         public SQL_TIME_STRUCT.Buffer hour(@NativeType("SQLUSMALLINT") short value) { SQL_TIME_STRUCT.nhour(address(), value); return this; }

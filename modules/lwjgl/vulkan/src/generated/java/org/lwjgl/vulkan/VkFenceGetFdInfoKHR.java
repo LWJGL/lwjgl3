@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkFenceGetFdInfoKHR extends Struct<VkFenceGetFdInfoKHR> implements 
         HANDLETYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkFenceGetFdInfoKHR extends Struct<VkFenceGetFdInfoKHR> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFenceGetFdInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code fence} field. */
-    @NativeType("VkFence")
-    public long fence() { return nfence(address()); }
+    public @NativeType("VkFence") long fence() { return nfence(address()); }
     /** @return the value of the {@code handleType} field. */
-    @NativeType("VkExternalFenceHandleTypeFlagBits")
-    public int handleType() { return nhandleType(address()); }
+    public @NativeType("VkExternalFenceHandleTypeFlagBits") int handleType() { return nhandleType(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkFenceGetFdInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkFenceGetFdInfoKHR extends Struct<VkFenceGetFdInfoKHR> implements 
         pNext(pNext);
         fence(fence);
         handleType(handleType);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkFenceGetFdInfoKHR extends Struct<VkFenceGetFdInfoKHR> implements 
 
     /** Returns a new {@code VkFenceGetFdInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkFenceGetFdInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFenceGetFdInfoKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkFenceGetFdInfoKHR extends Struct<VkFenceGetFdInfoKHR> implements 
      * @param capacity the buffer capacity
      */
     public static VkFenceGetFdInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkFenceGetFdInfoKHR extends Struct<VkFenceGetFdInfoKHR> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFenceGetFdInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFenceGetFdInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #fence}. */
+    /** Unsafe version of {@link #fence() fence}. */
     public static long nfence(long struct) { return memGetLong(struct + VkFenceGetFdInfoKHR.FENCE); }
-    /** Unsafe version of {@link #handleType}. */
+    /** Unsafe version of {@link #handleType() handleType}. */
     public static int nhandleType(long struct) { return memGetInt(struct + VkFenceGetFdInfoKHR.HANDLETYPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkFenceGetFdInfoKHR extends Struct<VkFenceGetFdInfoKHR> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFenceGetFdInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFenceGetFdInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkFenceGetFdInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkFenceGetFdInfoKHR.npNext(address()); }
         /** @return the value of the {@code fence} field. */
-        @NativeType("VkFence")
-        public long fence() { return VkFenceGetFdInfoKHR.nfence(address()); }
+        public @NativeType("VkFence") long fence() { return VkFenceGetFdInfoKHR.nfence(address()); }
         /** @return the value of the {@code handleType} field. */
-        @NativeType("VkExternalFenceHandleTypeFlagBits")
-        public int handleType() { return VkFenceGetFdInfoKHR.nhandleType(address()); }
+        public @NativeType("VkExternalFenceHandleTypeFlagBits") int handleType() { return VkFenceGetFdInfoKHR.nhandleType(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkFenceGetFdInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkFenceGetFdInfoKHR.nsType(address(), value); return this; }

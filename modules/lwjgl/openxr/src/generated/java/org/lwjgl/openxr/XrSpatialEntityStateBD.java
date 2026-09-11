@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrSpatialEntityStateBD extends Struct<XrSpatialEntityStateBD> imple
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -78,24 +77,21 @@ public class XrSpatialEntityStateBD extends Struct<XrSpatialEntityStateBD> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityStateBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code entityId} field. */
-    @NativeType("XrSpatialEntityIdBD")
-    public long entityId() { return nentityId(address()); }
+    public @NativeType("XrSpatialEntityIdBD") long entityId() { return nentityId(address()); }
     /** @return the value of the {@code lastUpdateTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdateTime() { return nlastUpdateTime(address()); }
+    public @NativeType("XrTime") long lastUpdateTime() { return nlastUpdateTime(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
     public XrUuidEXT uuid() { return nuuid(address()); }
 
@@ -127,7 +123,6 @@ public class XrSpatialEntityStateBD extends Struct<XrSpatialEntityStateBD> imple
         entityId(entityId);
         lastUpdateTime(lastUpdateTime);
         uuid(uuid);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class XrSpatialEntityStateBD extends Struct<XrSpatialEntityStateBD> imple
 
     /** Returns a new {@code XrSpatialEntityStateBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityStateBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityStateBD(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class XrSpatialEntityStateBD extends Struct<XrSpatialEntityStateBD> imple
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityStateBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class XrSpatialEntityStateBD extends Struct<XrSpatialEntityStateBD> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityStateBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityStateBD.NEXT); }
-    /** Unsafe version of {@link #entityId}. */
+    /** Unsafe version of {@link #entityId() entityId}. */
     public static long nentityId(long struct) { return memGetLong(struct + XrSpatialEntityStateBD.ENTITYID); }
-    /** Unsafe version of {@link #lastUpdateTime}. */
+    /** Unsafe version of {@link #lastUpdateTime() lastUpdateTime}. */
     public static long nlastUpdateTime(long struct) { return memGetLong(struct + XrSpatialEntityStateBD.LASTUPDATETIME); }
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static XrUuidEXT nuuid(long struct) { return XrUuidEXT.create(struct + XrSpatialEntityStateBD.UUID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -320,17 +315,13 @@ public class XrSpatialEntityStateBD extends Struct<XrSpatialEntityStateBD> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityStateBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityStateBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityStateBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityStateBD.nnext(address()); }
         /** @return the value of the {@code entityId} field. */
-        @NativeType("XrSpatialEntityIdBD")
-        public long entityId() { return XrSpatialEntityStateBD.nentityId(address()); }
+        public @NativeType("XrSpatialEntityIdBD") long entityId() { return XrSpatialEntityStateBD.nentityId(address()); }
         /** @return the value of the {@code lastUpdateTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdateTime() { return XrSpatialEntityStateBD.nlastUpdateTime(address()); }
+        public @NativeType("XrTime") long lastUpdateTime() { return XrSpatialEntityStateBD.nlastUpdateTime(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
         public XrUuidEXT uuid() { return XrSpatialEntityStateBD.nuuid(address()); }
 

@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTShaderModuleIdentifier {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetShaderModuleIdentifierEXT(MemorySegment __functionAddress, @FFMPointer long device, long shaderModule, @FFMPointer long pIdentifier);
+        void GetShaderModuleCreateInfoIdentifierEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMPointer long pIdentifier);
+    }
 
     public static final int VK_EXT_SHADER_MODULE_IDENTIFIER_SPEC_VERSION = 1;
 
@@ -32,11 +44,8 @@ public class EXTShaderModuleIdentifier {
 
     /** {@code void vkGetShaderModuleIdentifierEXT(VkDevice device, VkShaderModule shaderModule, VkShaderModuleIdentifierEXT * pIdentifier)} */
     public static void nvkGetShaderModuleIdentifierEXT(VkDevice device, long shaderModule, long pIdentifier) {
-        long __functionAddress = device.getCapabilities().vkGetShaderModuleIdentifierEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), shaderModule, pIdentifier, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetShaderModuleIdentifierEXT;
+        $.GetShaderModuleIdentifierEXT(__functionAddress, device.address(), shaderModule, pIdentifier);
     }
 
     /** {@code void vkGetShaderModuleIdentifierEXT(VkDevice device, VkShaderModule shaderModule, VkShaderModuleIdentifierEXT * pIdentifier)} */
@@ -48,12 +57,11 @@ public class EXTShaderModuleIdentifier {
 
     /** {@code void vkGetShaderModuleCreateInfoIdentifierEXT(VkDevice device, VkShaderModuleCreateInfo const * pCreateInfo, VkShaderModuleIdentifierEXT * pIdentifier)} */
     public static void nvkGetShaderModuleCreateInfoIdentifierEXT(VkDevice device, long pCreateInfo, long pIdentifier) {
-        long __functionAddress = device.getCapabilities().vkGetShaderModuleCreateInfoIdentifierEXT;
+        var __functionAddress = device.capabilities().vkGetShaderModuleCreateInfoIdentifierEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkShaderModuleCreateInfo.validate(pCreateInfo);
         }
-        callPPPV(device.address(), pCreateInfo, pIdentifier, __functionAddress);
+        $.GetShaderModuleCreateInfoIdentifierEXT(__functionAddress, device.address(), pCreateInfo, pIdentifier);
     }
 
     /** {@code void vkGetShaderModuleCreateInfoIdentifierEXT(VkDevice device, VkShaderModuleCreateInfo const * pCreateInfo, VkShaderModuleIdentifierEXT * pIdentifier)} */

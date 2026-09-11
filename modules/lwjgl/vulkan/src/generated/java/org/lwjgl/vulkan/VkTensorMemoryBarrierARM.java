@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class VkTensorMemoryBarrierARM extends Struct<VkTensorMemoryBarrierARM> i
         TENSOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -92,39 +91,31 @@ public class VkTensorMemoryBarrierARM extends Struct<VkTensorMemoryBarrierARM> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorMemoryBarrierARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcStageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long srcStageMask() { return nsrcStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long srcStageMask() { return nsrcStageMask(address()); }
     /** @return the value of the {@code srcAccessMask} field. */
-    @NativeType("VkAccessFlags2")
-    public long srcAccessMask() { return nsrcAccessMask(address()); }
+    public @NativeType("VkAccessFlags2") long srcAccessMask() { return nsrcAccessMask(address()); }
     /** @return the value of the {@code dstStageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long dstStageMask() { return ndstStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long dstStageMask() { return ndstStageMask(address()); }
     /** @return the value of the {@code dstAccessMask} field. */
-    @NativeType("VkAccessFlags2")
-    public long dstAccessMask() { return ndstAccessMask(address()); }
+    public @NativeType("VkAccessFlags2") long dstAccessMask() { return ndstAccessMask(address()); }
     /** @return the value of the {@code srcQueueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int srcQueueFamilyIndex() { return nsrcQueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int srcQueueFamilyIndex() { return nsrcQueueFamilyIndex(address()); }
     /** @return the value of the {@code dstQueueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int dstQueueFamilyIndex() { return ndstQueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int dstQueueFamilyIndex() { return ndstQueueFamilyIndex(address()); }
     /** @return the value of the {@code tensor} field. */
-    @NativeType("VkTensorARM")
-    public long tensor() { return ntensor(address()); }
+    public @NativeType("VkTensorARM") long tensor() { return ntensor(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorMemoryBarrierARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -168,7 +159,6 @@ public class VkTensorMemoryBarrierARM extends Struct<VkTensorMemoryBarrierARM> i
         srcQueueFamilyIndex(srcQueueFamilyIndex);
         dstQueueFamilyIndex(dstQueueFamilyIndex);
         tensor(tensor);
-
         return this;
     }
 
@@ -198,7 +188,7 @@ public class VkTensorMemoryBarrierARM extends Struct<VkTensorMemoryBarrierARM> i
 
     /** Returns a new {@code VkTensorMemoryBarrierARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorMemoryBarrierARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorMemoryBarrierARM(memAddress(container), container);
     }
 
@@ -236,7 +226,7 @@ public class VkTensorMemoryBarrierARM extends Struct<VkTensorMemoryBarrierARM> i
      * @param capacity the buffer capacity
      */
     public static VkTensorMemoryBarrierARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -295,23 +285,23 @@ public class VkTensorMemoryBarrierARM extends Struct<VkTensorMemoryBarrierARM> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorMemoryBarrierARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorMemoryBarrierARM.PNEXT); }
-    /** Unsafe version of {@link #srcStageMask}. */
+    /** Unsafe version of {@link #srcStageMask() srcStageMask}. */
     public static long nsrcStageMask(long struct) { return memGetLong(struct + VkTensorMemoryBarrierARM.SRCSTAGEMASK); }
-    /** Unsafe version of {@link #srcAccessMask}. */
+    /** Unsafe version of {@link #srcAccessMask() srcAccessMask}. */
     public static long nsrcAccessMask(long struct) { return memGetLong(struct + VkTensorMemoryBarrierARM.SRCACCESSMASK); }
-    /** Unsafe version of {@link #dstStageMask}. */
+    /** Unsafe version of {@link #dstStageMask() dstStageMask}. */
     public static long ndstStageMask(long struct) { return memGetLong(struct + VkTensorMemoryBarrierARM.DSTSTAGEMASK); }
-    /** Unsafe version of {@link #dstAccessMask}. */
+    /** Unsafe version of {@link #dstAccessMask() dstAccessMask}. */
     public static long ndstAccessMask(long struct) { return memGetLong(struct + VkTensorMemoryBarrierARM.DSTACCESSMASK); }
-    /** Unsafe version of {@link #srcQueueFamilyIndex}. */
+    /** Unsafe version of {@link #srcQueueFamilyIndex() srcQueueFamilyIndex}. */
     public static int nsrcQueueFamilyIndex(long struct) { return memGetInt(struct + VkTensorMemoryBarrierARM.SRCQUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #dstQueueFamilyIndex}. */
+    /** Unsafe version of {@link #dstQueueFamilyIndex() dstQueueFamilyIndex}. */
     public static int ndstQueueFamilyIndex(long struct) { return memGetInt(struct + VkTensorMemoryBarrierARM.DSTQUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #tensor}. */
+    /** Unsafe version of {@link #tensor() tensor}. */
     public static long ntensor(long struct) { return memGetLong(struct + VkTensorMemoryBarrierARM.TENSOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -377,32 +367,23 @@ public class VkTensorMemoryBarrierARM extends Struct<VkTensorMemoryBarrierARM> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorMemoryBarrierARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorMemoryBarrierARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorMemoryBarrierARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorMemoryBarrierARM.npNext(address()); }
         /** @return the value of the {@code srcStageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long srcStageMask() { return VkTensorMemoryBarrierARM.nsrcStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long srcStageMask() { return VkTensorMemoryBarrierARM.nsrcStageMask(address()); }
         /** @return the value of the {@code srcAccessMask} field. */
-        @NativeType("VkAccessFlags2")
-        public long srcAccessMask() { return VkTensorMemoryBarrierARM.nsrcAccessMask(address()); }
+        public @NativeType("VkAccessFlags2") long srcAccessMask() { return VkTensorMemoryBarrierARM.nsrcAccessMask(address()); }
         /** @return the value of the {@code dstStageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long dstStageMask() { return VkTensorMemoryBarrierARM.ndstStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long dstStageMask() { return VkTensorMemoryBarrierARM.ndstStageMask(address()); }
         /** @return the value of the {@code dstAccessMask} field. */
-        @NativeType("VkAccessFlags2")
-        public long dstAccessMask() { return VkTensorMemoryBarrierARM.ndstAccessMask(address()); }
+        public @NativeType("VkAccessFlags2") long dstAccessMask() { return VkTensorMemoryBarrierARM.ndstAccessMask(address()); }
         /** @return the value of the {@code srcQueueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int srcQueueFamilyIndex() { return VkTensorMemoryBarrierARM.nsrcQueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int srcQueueFamilyIndex() { return VkTensorMemoryBarrierARM.nsrcQueueFamilyIndex(address()); }
         /** @return the value of the {@code dstQueueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int dstQueueFamilyIndex() { return VkTensorMemoryBarrierARM.ndstQueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int dstQueueFamilyIndex() { return VkTensorMemoryBarrierARM.ndstQueueFamilyIndex(address()); }
         /** @return the value of the {@code tensor} field. */
-        @NativeType("VkTensorARM")
-        public long tensor() { return VkTensorMemoryBarrierARM.ntensor(address()); }
+        public @NativeType("VkTensorARM") long tensor() { return VkTensorMemoryBarrierARM.ntensor(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorMemoryBarrierARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorMemoryBarrierARM.nsType(address(), value); return this; }

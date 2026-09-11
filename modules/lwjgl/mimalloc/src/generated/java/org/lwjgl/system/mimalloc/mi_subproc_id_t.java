@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -34,7 +36,7 @@ public class mi_subproc_id_t extends Struct<mi_subproc_id_t> implements NativeRe
         _MI_SUBPROC_ID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE)
         );
 
@@ -43,6 +45,14 @@ public class mi_subproc_id_t extends Struct<mi_subproc_id_t> implements NativeRe
 
         _MI_SUBPROC_ID = layout.offsetof(0);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, mimalloc.LazyInit.BINDER_CONFIG)
+        .m("_mi_subproc_id", opaque.p())
+        .build();
 
     protected mi_subproc_id_t(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -60,7 +70,8 @@ public class mi_subproc_id_t extends Struct<mi_subproc_id_t> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public mi_subproc_id_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -80,7 +91,7 @@ public class mi_subproc_id_t extends Struct<mi_subproc_id_t> implements NativeRe
 
     /** Returns a new {@code mi_subproc_id_t} instance allocated with {@link BufferUtils}. */
     public static mi_subproc_id_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new mi_subproc_id_t(memAddress(container), container);
     }
 
@@ -118,7 +129,7 @@ public class mi_subproc_id_t extends Struct<mi_subproc_id_t> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static mi_subproc_id_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

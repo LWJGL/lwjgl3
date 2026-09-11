@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceDescriptorHeapTensorPropertiesARM extends Struct<Vk
         TENSORCAPTUREREPLAYOPAQUEDATASIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceDescriptorHeapTensorPropertiesARM extends Struct<Vk
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDescriptorHeapTensorPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tensorDescriptorSize} field. */
-    @NativeType("VkDeviceSize")
-    public long tensorDescriptorSize() { return ntensorDescriptorSize(address()); }
+    public @NativeType("VkDeviceSize") long tensorDescriptorSize() { return ntensorDescriptorSize(address()); }
     /** @return the value of the {@code tensorDescriptorAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long tensorDescriptorAlignment() { return ntensorDescriptorAlignment(address()); }
+    public @NativeType("VkDeviceSize") long tensorDescriptorAlignment() { return ntensorDescriptorAlignment(address()); }
     /** @return the value of the {@code tensorCaptureReplayOpaqueDataSize} field. */
-    @NativeType("size_t")
-    public long tensorCaptureReplayOpaqueDataSize() { return ntensorCaptureReplayOpaqueDataSize(address()); }
+    public @NativeType("size_t") long tensorCaptureReplayOpaqueDataSize() { return ntensorCaptureReplayOpaqueDataSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDescriptorHeapTensorPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceDescriptorHeapTensorPropertiesARM extends Struct<Vk
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceDescriptorHeapTensorPropertiesARM extends Struct<Vk
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorHeapTensorPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorHeapTensorPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorHeapTensorPropertiesARM(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceDescriptorHeapTensorPropertiesARM extends Struct<Vk
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceDescriptorHeapTensorPropertiesARM extends Struct<Vk
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #tensorDescriptorSize}. */
+    /** Unsafe version of {@link #tensorDescriptorSize() tensorDescriptorSize}. */
     public static long ntensorDescriptorSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.TENSORDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #tensorDescriptorAlignment}. */
+    /** Unsafe version of {@link #tensorDescriptorAlignment() tensorDescriptorAlignment}. */
     public static long ntensorDescriptorAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.TENSORDESCRIPTORALIGNMENT); }
-    /** Unsafe version of {@link #tensorCaptureReplayOpaqueDataSize}. */
+    /** Unsafe version of {@link #tensorCaptureReplayOpaqueDataSize() tensorCaptureReplayOpaqueDataSize}. */
     public static long ntensorCaptureReplayOpaqueDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.TENSORCAPTUREREPLAYOPAQUEDATASIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceDescriptorHeapTensorPropertiesARM extends Struct<Vk
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.npNext(address()); }
         /** @return the value of the {@code tensorDescriptorSize} field. */
-        @NativeType("VkDeviceSize")
-        public long tensorDescriptorSize() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.ntensorDescriptorSize(address()); }
+        public @NativeType("VkDeviceSize") long tensorDescriptorSize() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.ntensorDescriptorSize(address()); }
         /** @return the value of the {@code tensorDescriptorAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long tensorDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.ntensorDescriptorAlignment(address()); }
+        public @NativeType("VkDeviceSize") long tensorDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.ntensorDescriptorAlignment(address()); }
         /** @return the value of the {@code tensorCaptureReplayOpaqueDataSize} field. */
-        @NativeType("size_t")
-        public long tensorCaptureReplayOpaqueDataSize() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.ntensorCaptureReplayOpaqueDataSize(address()); }
+        public @NativeType("size_t") long tensorCaptureReplayOpaqueDataSize() { return VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.ntensorCaptureReplayOpaqueDataSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDescriptorHeapTensorPropertiesARM.nsType(address(), value); return this; }

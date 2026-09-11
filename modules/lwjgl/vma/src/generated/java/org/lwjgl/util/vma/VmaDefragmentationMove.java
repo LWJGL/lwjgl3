@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VmaDefragmentationMove extends Struct<VmaDefragmentationMove> imple
         DSTTMPALLOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VmaDefragmentationMove extends Struct<VmaDefragmentationMove> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaDefragmentationMove(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code operation} field. */
-    @NativeType("VmaDefragmentationMoveOperation")
-    public int operation() { return noperation(address()); }
+    public @NativeType("VmaDefragmentationMoveOperation") int operation() { return noperation(address()); }
     /** @return the value of the {@code srcAllocation} field. */
-    @NativeType("VmaAllocation")
-    public long srcAllocation() { return nsrcAllocation(address()); }
+    public @NativeType("VmaAllocation") long srcAllocation() { return nsrcAllocation(address()); }
     /** @return the value of the {@code dstTmpAllocation} field. */
-    @NativeType("VmaAllocation")
-    public long dstTmpAllocation() { return ndstTmpAllocation(address()); }
+    public @NativeType("VmaAllocation") long dstTmpAllocation() { return ndstTmpAllocation(address()); }
 
     /** Sets the specified value to the {@code operation} field. */
     public VmaDefragmentationMove operation(@NativeType("VmaDefragmentationMoveOperation") int value) { noperation(address(), value); return this; }
@@ -101,7 +98,6 @@ public class VmaDefragmentationMove extends Struct<VmaDefragmentationMove> imple
         operation(operation);
         srcAllocation(srcAllocation);
         dstTmpAllocation(dstTmpAllocation);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class VmaDefragmentationMove extends Struct<VmaDefragmentationMove> imple
 
     /** Returns a new {@code VmaDefragmentationMove} instance allocated with {@link BufferUtils}. */
     public static VmaDefragmentationMove create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaDefragmentationMove(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class VmaDefragmentationMove extends Struct<VmaDefragmentationMove> imple
      * @param capacity the buffer capacity
      */
     public static VmaDefragmentationMove.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class VmaDefragmentationMove extends Struct<VmaDefragmentationMove> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #operation}. */
+    /** Unsafe version of {@link #operation() operation}. */
     public static int noperation(long struct) { return memGetInt(struct + VmaDefragmentationMove.OPERATION); }
-    /** Unsafe version of {@link #srcAllocation}. */
+    /** Unsafe version of {@link #srcAllocation() srcAllocation}. */
     public static long nsrcAllocation(long struct) { return memGetAddress(struct + VmaDefragmentationMove.SRCALLOCATION); }
-    /** Unsafe version of {@link #dstTmpAllocation}. */
+    /** Unsafe version of {@link #dstTmpAllocation() dstTmpAllocation}. */
     public static long ndstTmpAllocation(long struct) { return memGetAddress(struct + VmaDefragmentationMove.DSTTMPALLOCATION); }
 
     /** Unsafe version of {@link #operation(int) operation}. */
@@ -296,14 +292,11 @@ public class VmaDefragmentationMove extends Struct<VmaDefragmentationMove> imple
         }
 
         /** @return the value of the {@code operation} field. */
-        @NativeType("VmaDefragmentationMoveOperation")
-        public int operation() { return VmaDefragmentationMove.noperation(address()); }
+        public @NativeType("VmaDefragmentationMoveOperation") int operation() { return VmaDefragmentationMove.noperation(address()); }
         /** @return the value of the {@code srcAllocation} field. */
-        @NativeType("VmaAllocation")
-        public long srcAllocation() { return VmaDefragmentationMove.nsrcAllocation(address()); }
+        public @NativeType("VmaAllocation") long srcAllocation() { return VmaDefragmentationMove.nsrcAllocation(address()); }
         /** @return the value of the {@code dstTmpAllocation} field. */
-        @NativeType("VmaAllocation")
-        public long dstTmpAllocation() { return VmaDefragmentationMove.ndstTmpAllocation(address()); }
+        public @NativeType("VmaAllocation") long dstTmpAllocation() { return VmaDefragmentationMove.ndstTmpAllocation(address()); }
 
         /** Sets the specified value to the {@code operation} field. */
         public VmaDefragmentationMove.Buffer operation(@NativeType("VmaDefragmentationMoveOperation") int value) { VmaDefragmentationMove.noperation(address(), value); return this; }

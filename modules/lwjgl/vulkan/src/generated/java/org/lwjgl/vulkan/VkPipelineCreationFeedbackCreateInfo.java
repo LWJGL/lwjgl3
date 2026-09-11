@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
         PPIPELINESTAGECREATIONFEEDBACKS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,27 +76,23 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineCreationFeedbackCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkPipelineCreationFeedback} view of the struct pointed to by the {@code pPipelineCreationFeedback} field. */
-    @NativeType("VkPipelineCreationFeedback *")
-    public VkPipelineCreationFeedback pPipelineCreationFeedback() { return npPipelineCreationFeedback(address()); }
+    public @NativeType("VkPipelineCreationFeedback *") VkPipelineCreationFeedback pPipelineCreationFeedback() { return npPipelineCreationFeedback(address()); }
     /** @return the value of the {@code pipelineStageCreationFeedbackCount} field. */
-    @NativeType("uint32_t")
-    public int pipelineStageCreationFeedbackCount() { return npipelineStageCreationFeedbackCount(address()); }
+    public @NativeType("uint32_t") int pipelineStageCreationFeedbackCount() { return npipelineStageCreationFeedbackCount(address()); }
     /** @return a {@link VkPipelineCreationFeedback.Buffer} view of the struct array pointed to by the {@code pPipelineStageCreationFeedbacks} field. */
-    @NativeType("VkPipelineCreationFeedback *")
-    public VkPipelineCreationFeedback.@Nullable Buffer pPipelineStageCreationFeedbacks() { return npPipelineStageCreationFeedbacks(address()); }
+    public @NativeType("VkPipelineCreationFeedback *") VkPipelineCreationFeedback.@Nullable Buffer pPipelineStageCreationFeedbacks() { return npPipelineStageCreationFeedbacks(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineCreationFeedbackCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
         pNext(pNext);
         pPipelineCreationFeedback(pPipelineCreationFeedback);
         pPipelineStageCreationFeedbacks(pPipelineStageCreationFeedbacks);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
 
     /** Returns a new {@code VkPipelineCreationFeedbackCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCreationFeedbackCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCreationFeedbackCreateInfo(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
      * @param capacity the buffer capacity
      */
     public static VkPipelineCreationFeedbackCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineCreationFeedbackCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineCreationFeedbackCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #pPipelineCreationFeedback}. */
+    /** Unsafe version of {@link #pPipelineCreationFeedback() pPipelineCreationFeedback}. */
     public static VkPipelineCreationFeedback npPipelineCreationFeedback(long struct) { return VkPipelineCreationFeedback.create(memGetAddress(struct + VkPipelineCreationFeedbackCreateInfo.PPIPELINECREATIONFEEDBACK)); }
-    /** Unsafe version of {@link #pipelineStageCreationFeedbackCount}. */
+    /** Unsafe version of {@link #pipelineStageCreationFeedbackCount() pipelineStageCreationFeedbackCount}. */
     public static int npipelineStageCreationFeedbackCount(long struct) { return memGetInt(struct + VkPipelineCreationFeedbackCreateInfo.PIPELINESTAGECREATIONFEEDBACKCOUNT); }
-    /** Unsafe version of {@link #pPipelineStageCreationFeedbacks}. */
+    /** Unsafe version of {@link #pPipelineStageCreationFeedbacks() pPipelineStageCreationFeedbacks}. */
     public static VkPipelineCreationFeedback.@Nullable Buffer npPipelineStageCreationFeedbacks(long struct) { return VkPipelineCreationFeedback.createSafe(memGetAddress(struct + VkPipelineCreationFeedbackCreateInfo.PPIPELINESTAGECREATIONFEEDBACKS), npipelineStageCreationFeedbackCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
     /** Sets the specified value to the {@code pipelineStageCreationFeedbackCount} field of the specified {@code struct}. */
     public static void npipelineStageCreationFeedbackCount(long struct, int value) { memPutInt(struct + VkPipelineCreationFeedbackCreateInfo.PIPELINESTAGECREATIONFEEDBACKCOUNT, value); }
     /** Unsafe version of {@link #pPipelineStageCreationFeedbacks(VkPipelineCreationFeedback.Buffer) pPipelineStageCreationFeedbacks}. */
-    public static void npPipelineStageCreationFeedbacks(long struct, VkPipelineCreationFeedback.@Nullable Buffer value) { memPutAddress(struct + VkPipelineCreationFeedbackCreateInfo.PPIPELINESTAGECREATIONFEEDBACKS, memAddressSafe(value)); npipelineStageCreationFeedbackCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPipelineStageCreationFeedbacks(long struct, VkPipelineCreationFeedback.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineCreationFeedbackCreateInfo.PPIPELINESTAGECREATIONFEEDBACKS, memAddressSafe(value));
+        npipelineStageCreationFeedbackCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -326,20 +323,15 @@ public class VkPipelineCreationFeedbackCreateInfo extends Struct<VkPipelineCreat
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineCreationFeedbackCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineCreationFeedbackCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineCreationFeedbackCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineCreationFeedbackCreateInfo.npNext(address()); }
         /** @return a {@link VkPipelineCreationFeedback} view of the struct pointed to by the {@code pPipelineCreationFeedback} field. */
-        @NativeType("VkPipelineCreationFeedback *")
-        public VkPipelineCreationFeedback pPipelineCreationFeedback() { return VkPipelineCreationFeedbackCreateInfo.npPipelineCreationFeedback(address()); }
+        public @NativeType("VkPipelineCreationFeedback *") VkPipelineCreationFeedback pPipelineCreationFeedback() { return VkPipelineCreationFeedbackCreateInfo.npPipelineCreationFeedback(address()); }
         /** @return the value of the {@code pipelineStageCreationFeedbackCount} field. */
-        @NativeType("uint32_t")
-        public int pipelineStageCreationFeedbackCount() { return VkPipelineCreationFeedbackCreateInfo.npipelineStageCreationFeedbackCount(address()); }
+        public @NativeType("uint32_t") int pipelineStageCreationFeedbackCount() { return VkPipelineCreationFeedbackCreateInfo.npipelineStageCreationFeedbackCount(address()); }
         /** @return a {@link VkPipelineCreationFeedback.Buffer} view of the struct array pointed to by the {@code pPipelineStageCreationFeedbacks} field. */
-        @NativeType("VkPipelineCreationFeedback *")
-        public VkPipelineCreationFeedback.@Nullable Buffer pPipelineStageCreationFeedbacks() { return VkPipelineCreationFeedbackCreateInfo.npPipelineStageCreationFeedbacks(address()); }
+        public @NativeType("VkPipelineCreationFeedback *") VkPipelineCreationFeedback.@Nullable Buffer pPipelineStageCreationFeedbacks() { return VkPipelineCreationFeedbackCreateInfo.npPipelineStageCreationFeedbacks(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineCreationFeedbackCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineCreationFeedbackCreateInfo.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrTriangleMeshCreateInfoFB extends Struct<XrTriangleMeshCreateInfoF
         INDEXBUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -88,36 +87,29 @@ public class XrTriangleMeshCreateInfoFB extends Struct<XrTriangleMeshCreateInfoF
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTriangleMeshCreateInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrTriangleMeshFlagsFB")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrTriangleMeshFlagsFB") long flags() { return nflags(address()); }
     /** @return the value of the {@code windingOrder} field. */
-    @NativeType("XrWindingOrderFB")
-    public int windingOrder() { return nwindingOrder(address()); }
+    public @NativeType("XrWindingOrderFB") int windingOrder() { return nwindingOrder(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return a {@link XrVector3f} view of the struct pointed to by the {@code vertexBuffer} field. */
-    @NativeType("XrVector3f const *")
-    public @Nullable XrVector3f vertexBuffer() { return nvertexBuffer(address()); }
+    public @Nullable @NativeType("XrVector3f const *") XrVector3f vertexBuffer() { return nvertexBuffer(address()); }
     /** @return the value of the {@code triangleCount} field. */
-    @NativeType("uint32_t")
-    public int triangleCount() { return ntriangleCount(address()); }
+    public @NativeType("uint32_t") int triangleCount() { return ntriangleCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code indexBuffer} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer indexBuffer(int capacity) { return nindexBuffer(address(), capacity); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer indexBuffer(int capacity) { return nindexBuffer(address(), capacity); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTriangleMeshCreateInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -157,7 +149,6 @@ public class XrTriangleMeshCreateInfoFB extends Struct<XrTriangleMeshCreateInfoF
         vertexBuffer(vertexBuffer);
         triangleCount(triangleCount);
         indexBuffer(indexBuffer);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class XrTriangleMeshCreateInfoFB extends Struct<XrTriangleMeshCreateInfoF
 
     /** Returns a new {@code XrTriangleMeshCreateInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrTriangleMeshCreateInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTriangleMeshCreateInfoFB(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class XrTriangleMeshCreateInfoFB extends Struct<XrTriangleMeshCreateInfoF
      * @param capacity the buffer capacity
      */
     public static XrTriangleMeshCreateInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,19 +275,19 @@ public class XrTriangleMeshCreateInfoFB extends Struct<XrTriangleMeshCreateInfoF
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTriangleMeshCreateInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTriangleMeshCreateInfoFB.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrTriangleMeshCreateInfoFB.FLAGS); }
-    /** Unsafe version of {@link #windingOrder}. */
+    /** Unsafe version of {@link #windingOrder() windingOrder}. */
     public static int nwindingOrder(long struct) { return memGetInt(struct + XrTriangleMeshCreateInfoFB.WINDINGORDER); }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + XrTriangleMeshCreateInfoFB.VERTEXCOUNT); }
-    /** Unsafe version of {@link #vertexBuffer}. */
+    /** Unsafe version of {@link #vertexBuffer() vertexBuffer}. */
     public static @Nullable XrVector3f nvertexBuffer(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrTriangleMeshCreateInfoFB.VERTEXBUFFER)); }
-    /** Unsafe version of {@link #triangleCount}. */
+    /** Unsafe version of {@link #triangleCount() triangleCount}. */
     public static int ntriangleCount(long struct) { return memGetInt(struct + XrTriangleMeshCreateInfoFB.TRIANGLECOUNT); }
     /** Unsafe version of {@link #indexBuffer(int) indexBuffer}. */
     public static @Nullable IntBuffer nindexBuffer(long struct, int capacity) { return memIntBufferSafe(memGetAddress(struct + XrTriangleMeshCreateInfoFB.INDEXBUFFER), capacity); }
@@ -362,29 +353,21 @@ public class XrTriangleMeshCreateInfoFB extends Struct<XrTriangleMeshCreateInfoF
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTriangleMeshCreateInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTriangleMeshCreateInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrTriangleMeshCreateInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrTriangleMeshCreateInfoFB.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrTriangleMeshFlagsFB")
-        public long flags() { return XrTriangleMeshCreateInfoFB.nflags(address()); }
+        public @NativeType("XrTriangleMeshFlagsFB") long flags() { return XrTriangleMeshCreateInfoFB.nflags(address()); }
         /** @return the value of the {@code windingOrder} field. */
-        @NativeType("XrWindingOrderFB")
-        public int windingOrder() { return XrTriangleMeshCreateInfoFB.nwindingOrder(address()); }
+        public @NativeType("XrWindingOrderFB") int windingOrder() { return XrTriangleMeshCreateInfoFB.nwindingOrder(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return XrTriangleMeshCreateInfoFB.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return XrTriangleMeshCreateInfoFB.nvertexCount(address()); }
         /** @return a {@link XrVector3f} view of the struct pointed to by the {@code vertexBuffer} field. */
-        @NativeType("XrVector3f const *")
-        public @Nullable XrVector3f vertexBuffer() { return XrTriangleMeshCreateInfoFB.nvertexBuffer(address()); }
+        public @Nullable @NativeType("XrVector3f const *") XrVector3f vertexBuffer() { return XrTriangleMeshCreateInfoFB.nvertexBuffer(address()); }
         /** @return the value of the {@code triangleCount} field. */
-        @NativeType("uint32_t")
-        public int triangleCount() { return XrTriangleMeshCreateInfoFB.ntriangleCount(address()); }
+        public @NativeType("uint32_t") int triangleCount() { return XrTriangleMeshCreateInfoFB.ntriangleCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code indexBuffer} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer indexBuffer(int capacity) { return XrTriangleMeshCreateInfoFB.nindexBuffer(address(), capacity); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer indexBuffer(int capacity) { return XrTriangleMeshCreateInfoFB.nindexBuffer(address(), capacity); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTriangleMeshCreateInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrTriangleMeshCreateInfoFB.ntype(address(), value); return this; }

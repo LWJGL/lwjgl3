@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class StdVideoDecodeAV1PictureInfoFlags extends Struct<StdVideoDecodeAV1P
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -92,99 +91,71 @@ public class StdVideoDecodeAV1PictureInfoFlags extends Struct<StdVideoDecodeAV1P
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeAV1PictureInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code error_resilient_mode} field. */
-    @NativeType("uint32_t")
-    public boolean error_resilient_mode() { return nerror_resilient_mode(address()) != 0; }
+    public @NativeType("uint32_t") boolean error_resilient_mode() { return nerror_resilient_mode(address()) != 0; }
     /** @return the value of the {@code disable_cdf_update} field. */
-    @NativeType("uint32_t")
-    public boolean disable_cdf_update() { return ndisable_cdf_update(address()) != 0; }
+    public @NativeType("uint32_t") boolean disable_cdf_update() { return ndisable_cdf_update(address()) != 0; }
     /** @return the value of the {@code use_superres} field. */
-    @NativeType("uint32_t")
-    public boolean use_superres() { return nuse_superres(address()) != 0; }
+    public @NativeType("uint32_t") boolean use_superres() { return nuse_superres(address()) != 0; }
     /** @return the value of the {@code render_and_frame_size_different} field. */
-    @NativeType("uint32_t")
-    public boolean render_and_frame_size_different() { return nrender_and_frame_size_different(address()) != 0; }
+    public @NativeType("uint32_t") boolean render_and_frame_size_different() { return nrender_and_frame_size_different(address()) != 0; }
     /** @return the value of the {@code allow_screen_content_tools} field. */
-    @NativeType("uint32_t")
-    public boolean allow_screen_content_tools() { return nallow_screen_content_tools(address()) != 0; }
+    public @NativeType("uint32_t") boolean allow_screen_content_tools() { return nallow_screen_content_tools(address()) != 0; }
     /** @return the value of the {@code is_filter_switchable} field. */
-    @NativeType("uint32_t")
-    public boolean is_filter_switchable() { return nis_filter_switchable(address()) != 0; }
+    public @NativeType("uint32_t") boolean is_filter_switchable() { return nis_filter_switchable(address()) != 0; }
     /** @return the value of the {@code force_integer_mv} field. */
-    @NativeType("uint32_t")
-    public boolean force_integer_mv() { return nforce_integer_mv(address()) != 0; }
+    public @NativeType("uint32_t") boolean force_integer_mv() { return nforce_integer_mv(address()) != 0; }
     /** @return the value of the {@code frame_size_override_flag} field. */
-    @NativeType("uint32_t")
-    public boolean frame_size_override_flag() { return nframe_size_override_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean frame_size_override_flag() { return nframe_size_override_flag(address()) != 0; }
     /** @return the value of the {@code buffer_removal_time_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean buffer_removal_time_present_flag() { return nbuffer_removal_time_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean buffer_removal_time_present_flag() { return nbuffer_removal_time_present_flag(address()) != 0; }
     /** @return the value of the {@code allow_intrabc} field. */
-    @NativeType("uint32_t")
-    public boolean allow_intrabc() { return nallow_intrabc(address()) != 0; }
+    public @NativeType("uint32_t") boolean allow_intrabc() { return nallow_intrabc(address()) != 0; }
     /** @return the value of the {@code frame_refs_short_signaling} field. */
-    @NativeType("uint32_t")
-    public boolean frame_refs_short_signaling() { return nframe_refs_short_signaling(address()) != 0; }
+    public @NativeType("uint32_t") boolean frame_refs_short_signaling() { return nframe_refs_short_signaling(address()) != 0; }
     /** @return the value of the {@code allow_high_precision_mv} field. */
-    @NativeType("uint32_t")
-    public boolean allow_high_precision_mv() { return nallow_high_precision_mv(address()) != 0; }
+    public @NativeType("uint32_t") boolean allow_high_precision_mv() { return nallow_high_precision_mv(address()) != 0; }
     /** @return the value of the {@code is_motion_mode_switchable} field. */
-    @NativeType("uint32_t")
-    public boolean is_motion_mode_switchable() { return nis_motion_mode_switchable(address()) != 0; }
+    public @NativeType("uint32_t") boolean is_motion_mode_switchable() { return nis_motion_mode_switchable(address()) != 0; }
     /** @return the value of the {@code use_ref_frame_mvs} field. */
-    @NativeType("uint32_t")
-    public boolean use_ref_frame_mvs() { return nuse_ref_frame_mvs(address()) != 0; }
+    public @NativeType("uint32_t") boolean use_ref_frame_mvs() { return nuse_ref_frame_mvs(address()) != 0; }
     /** @return the value of the {@code disable_frame_end_update_cdf} field. */
-    @NativeType("uint32_t")
-    public boolean disable_frame_end_update_cdf() { return ndisable_frame_end_update_cdf(address()) != 0; }
+    public @NativeType("uint32_t") boolean disable_frame_end_update_cdf() { return ndisable_frame_end_update_cdf(address()) != 0; }
     /** @return the value of the {@code allow_warped_motion} field. */
-    @NativeType("uint32_t")
-    public boolean allow_warped_motion() { return nallow_warped_motion(address()) != 0; }
+    public @NativeType("uint32_t") boolean allow_warped_motion() { return nallow_warped_motion(address()) != 0; }
     /** @return the value of the {@code reduced_tx_set} field. */
-    @NativeType("uint32_t")
-    public boolean reduced_tx_set() { return nreduced_tx_set(address()) != 0; }
+    public @NativeType("uint32_t") boolean reduced_tx_set() { return nreduced_tx_set(address()) != 0; }
     /** @return the value of the {@code reference_select} field. */
-    @NativeType("uint32_t")
-    public boolean reference_select() { return nreference_select(address()) != 0; }
+    public @NativeType("uint32_t") boolean reference_select() { return nreference_select(address()) != 0; }
     /** @return the value of the {@code skip_mode_present} field. */
-    @NativeType("uint32_t")
-    public boolean skip_mode_present() { return nskip_mode_present(address()) != 0; }
+    public @NativeType("uint32_t") boolean skip_mode_present() { return nskip_mode_present(address()) != 0; }
     /** @return the value of the {@code delta_q_present} field. */
-    @NativeType("uint32_t")
-    public boolean delta_q_present() { return ndelta_q_present(address()) != 0; }
+    public @NativeType("uint32_t") boolean delta_q_present() { return ndelta_q_present(address()) != 0; }
     /** @return the value of the {@code delta_lf_present} field. */
-    @NativeType("uint32_t")
-    public boolean delta_lf_present() { return ndelta_lf_present(address()) != 0; }
+    public @NativeType("uint32_t") boolean delta_lf_present() { return ndelta_lf_present(address()) != 0; }
     /** @return the value of the {@code delta_lf_multi} field. */
-    @NativeType("uint32_t")
-    public boolean delta_lf_multi() { return ndelta_lf_multi(address()) != 0; }
+    public @NativeType("uint32_t") boolean delta_lf_multi() { return ndelta_lf_multi(address()) != 0; }
     /** @return the value of the {@code segmentation_enabled} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_enabled() { return nsegmentation_enabled(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_enabled() { return nsegmentation_enabled(address()) != 0; }
     /** @return the value of the {@code segmentation_update_map} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_update_map() { return nsegmentation_update_map(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_update_map() { return nsegmentation_update_map(address()) != 0; }
     /** @return the value of the {@code segmentation_temporal_update} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_temporal_update() { return nsegmentation_temporal_update(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_temporal_update() { return nsegmentation_temporal_update(address()) != 0; }
     /** @return the value of the {@code segmentation_update_data} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_update_data() { return nsegmentation_update_data(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_update_data() { return nsegmentation_update_data(address()) != 0; }
     /** @return the value of the {@code UsesLr} field. */
-    @NativeType("uint32_t")
-    public boolean UsesLr() { return nUsesLr(address()) != 0; }
+    public @NativeType("uint32_t") boolean UsesLr() { return nUsesLr(address()) != 0; }
     /** @return the value of the {@code usesChromaLr} field. */
-    @NativeType("uint32_t")
-    public boolean usesChromaLr() { return nusesChromaLr(address()) != 0; }
+    public @NativeType("uint32_t") boolean usesChromaLr() { return nusesChromaLr(address()) != 0; }
     /** @return the value of the {@code apply_grain} field. */
-    @NativeType("uint32_t")
-    public boolean apply_grain() { return napply_grain(address()) != 0; }
+    public @NativeType("uint32_t") boolean apply_grain() { return napply_grain(address()) != 0; }
 
     /** Sets the specified value to the {@code error_resilient_mode} field. */
     public StdVideoDecodeAV1PictureInfoFlags error_resilient_mode(@NativeType("uint32_t") boolean value) { nerror_resilient_mode(address(), value ? 1 : 0); return this; }
@@ -306,7 +277,6 @@ public class StdVideoDecodeAV1PictureInfoFlags extends Struct<StdVideoDecodeAV1P
         UsesLr(UsesLr);
         usesChromaLr(usesChromaLr);
         apply_grain(apply_grain);
-
         return this;
     }
 
@@ -336,7 +306,7 @@ public class StdVideoDecodeAV1PictureInfoFlags extends Struct<StdVideoDecodeAV1P
 
     /** Returns a new {@code StdVideoDecodeAV1PictureInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeAV1PictureInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeAV1PictureInfoFlags(memAddress(container), container);
     }
 
@@ -374,7 +344,7 @@ public class StdVideoDecodeAV1PictureInfoFlags extends Struct<StdVideoDecodeAV1P
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeAV1PictureInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -434,63 +404,63 @@ public class StdVideoDecodeAV1PictureInfoFlags extends Struct<StdVideoDecodeAV1P
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoDecodeAV1PictureInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #error_resilient_mode}. */
+    /** Unsafe version of {@link #error_resilient_mode() error_resilient_mode}. */
     public static int nerror_resilient_mode(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #disable_cdf_update}. */
+    /** Unsafe version of {@link #disable_cdf_update() disable_cdf_update}. */
     public static int ndisable_cdf_update(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #use_superres}. */
+    /** Unsafe version of {@link #use_superres() use_superres}. */
     public static int nuse_superres(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #render_and_frame_size_different}. */
+    /** Unsafe version of {@link #render_and_frame_size_different() render_and_frame_size_different}. */
     public static int nrender_and_frame_size_different(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #allow_screen_content_tools}. */
+    /** Unsafe version of {@link #allow_screen_content_tools() allow_screen_content_tools}. */
     public static int nallow_screen_content_tools(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #is_filter_switchable}. */
+    /** Unsafe version of {@link #is_filter_switchable() is_filter_switchable}. */
     public static int nis_filter_switchable(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #force_integer_mv}. */
+    /** Unsafe version of {@link #force_integer_mv() force_integer_mv}. */
     public static int nforce_integer_mv(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #frame_size_override_flag}. */
+    /** Unsafe version of {@link #frame_size_override_flag() frame_size_override_flag}. */
     public static int nframe_size_override_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
-    /** Unsafe version of {@link #buffer_removal_time_present_flag}. */
+    /** Unsafe version of {@link #buffer_removal_time_present_flag() buffer_removal_time_present_flag}. */
     public static int nbuffer_removal_time_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_01_00) >>> 8; }
-    /** Unsafe version of {@link #allow_intrabc}. */
+    /** Unsafe version of {@link #allow_intrabc() allow_intrabc}. */
     public static int nallow_intrabc(long struct) { return (nbitfield0(struct) & 0x00_00_02_00) >>> 9; }
-    /** Unsafe version of {@link #frame_refs_short_signaling}. */
+    /** Unsafe version of {@link #frame_refs_short_signaling() frame_refs_short_signaling}. */
     public static int nframe_refs_short_signaling(long struct) { return (nbitfield0(struct) & 0x00_00_04_00) >>> 10; }
-    /** Unsafe version of {@link #allow_high_precision_mv}. */
+    /** Unsafe version of {@link #allow_high_precision_mv() allow_high_precision_mv}. */
     public static int nallow_high_precision_mv(long struct) { return (nbitfield0(struct) & 0x00_00_08_00) >>> 11; }
-    /** Unsafe version of {@link #is_motion_mode_switchable}. */
+    /** Unsafe version of {@link #is_motion_mode_switchable() is_motion_mode_switchable}. */
     public static int nis_motion_mode_switchable(long struct) { return (nbitfield0(struct) & 0x00_00_10_00) >>> 12; }
-    /** Unsafe version of {@link #use_ref_frame_mvs}. */
+    /** Unsafe version of {@link #use_ref_frame_mvs() use_ref_frame_mvs}. */
     public static int nuse_ref_frame_mvs(long struct) { return (nbitfield0(struct) & 0x00_00_20_00) >>> 13; }
-    /** Unsafe version of {@link #disable_frame_end_update_cdf}. */
+    /** Unsafe version of {@link #disable_frame_end_update_cdf() disable_frame_end_update_cdf}. */
     public static int ndisable_frame_end_update_cdf(long struct) { return (nbitfield0(struct) & 0x00_00_40_00) >>> 14; }
-    /** Unsafe version of {@link #allow_warped_motion}. */
+    /** Unsafe version of {@link #allow_warped_motion() allow_warped_motion}. */
     public static int nallow_warped_motion(long struct) { return (nbitfield0(struct) & 0x00_00_80_00) >>> 15; }
-    /** Unsafe version of {@link #reduced_tx_set}. */
+    /** Unsafe version of {@link #reduced_tx_set() reduced_tx_set}. */
     public static int nreduced_tx_set(long struct) { return (nbitfield0(struct) & 0x00_01_00_00) >>> 16; }
-    /** Unsafe version of {@link #reference_select}. */
+    /** Unsafe version of {@link #reference_select() reference_select}. */
     public static int nreference_select(long struct) { return (nbitfield0(struct) & 0x00_02_00_00) >>> 17; }
-    /** Unsafe version of {@link #skip_mode_present}. */
+    /** Unsafe version of {@link #skip_mode_present() skip_mode_present}. */
     public static int nskip_mode_present(long struct) { return (nbitfield0(struct) & 0x00_04_00_00) >>> 18; }
-    /** Unsafe version of {@link #delta_q_present}. */
+    /** Unsafe version of {@link #delta_q_present() delta_q_present}. */
     public static int ndelta_q_present(long struct) { return (nbitfield0(struct) & 0x00_08_00_00) >>> 19; }
-    /** Unsafe version of {@link #delta_lf_present}. */
+    /** Unsafe version of {@link #delta_lf_present() delta_lf_present}. */
     public static int ndelta_lf_present(long struct) { return (nbitfield0(struct) & 0x00_10_00_00) >>> 20; }
-    /** Unsafe version of {@link #delta_lf_multi}. */
+    /** Unsafe version of {@link #delta_lf_multi() delta_lf_multi}. */
     public static int ndelta_lf_multi(long struct) { return (nbitfield0(struct) & 0x00_20_00_00) >>> 21; }
-    /** Unsafe version of {@link #segmentation_enabled}. */
+    /** Unsafe version of {@link #segmentation_enabled() segmentation_enabled}. */
     public static int nsegmentation_enabled(long struct) { return (nbitfield0(struct) & 0x00_40_00_00) >>> 22; }
-    /** Unsafe version of {@link #segmentation_update_map}. */
+    /** Unsafe version of {@link #segmentation_update_map() segmentation_update_map}. */
     public static int nsegmentation_update_map(long struct) { return (nbitfield0(struct) & 0x00_80_00_00) >>> 23; }
-    /** Unsafe version of {@link #segmentation_temporal_update}. */
+    /** Unsafe version of {@link #segmentation_temporal_update() segmentation_temporal_update}. */
     public static int nsegmentation_temporal_update(long struct) { return (nbitfield0(struct) & 0x01_00_00_00) >>> 24; }
-    /** Unsafe version of {@link #segmentation_update_data}. */
+    /** Unsafe version of {@link #segmentation_update_data() segmentation_update_data}. */
     public static int nsegmentation_update_data(long struct) { return (nbitfield0(struct) & 0x02_00_00_00) >>> 25; }
-    /** Unsafe version of {@link #UsesLr}. */
+    /** Unsafe version of {@link #UsesLr() UsesLr}. */
     public static int nUsesLr(long struct) { return (nbitfield0(struct) & 0x04_00_00_00) >>> 26; }
-    /** Unsafe version of {@link #usesChromaLr}. */
+    /** Unsafe version of {@link #usesChromaLr() usesChromaLr}. */
     public static int nusesChromaLr(long struct) { return (nbitfield0(struct) & 0x08_00_00_00) >>> 27; }
-    /** Unsafe version of {@link #apply_grain}. */
+    /** Unsafe version of {@link #apply_grain() apply_grain}. */
     public static int napply_grain(long struct) { return (nbitfield0(struct) & 0x10_00_00_00) >>> 28; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoDecodeAV1PictureInfoFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x00_00_00_07; }
@@ -601,92 +571,63 @@ public class StdVideoDecodeAV1PictureInfoFlags extends Struct<StdVideoDecodeAV1P
         }
 
         /** @return the value of the {@code error_resilient_mode} field. */
-        @NativeType("uint32_t")
-        public boolean error_resilient_mode() { return StdVideoDecodeAV1PictureInfoFlags.nerror_resilient_mode(address()) != 0; }
+        public @NativeType("uint32_t") boolean error_resilient_mode() { return StdVideoDecodeAV1PictureInfoFlags.nerror_resilient_mode(address()) != 0; }
         /** @return the value of the {@code disable_cdf_update} field. */
-        @NativeType("uint32_t")
-        public boolean disable_cdf_update() { return StdVideoDecodeAV1PictureInfoFlags.ndisable_cdf_update(address()) != 0; }
+        public @NativeType("uint32_t") boolean disable_cdf_update() { return StdVideoDecodeAV1PictureInfoFlags.ndisable_cdf_update(address()) != 0; }
         /** @return the value of the {@code use_superres} field. */
-        @NativeType("uint32_t")
-        public boolean use_superres() { return StdVideoDecodeAV1PictureInfoFlags.nuse_superres(address()) != 0; }
+        public @NativeType("uint32_t") boolean use_superres() { return StdVideoDecodeAV1PictureInfoFlags.nuse_superres(address()) != 0; }
         /** @return the value of the {@code render_and_frame_size_different} field. */
-        @NativeType("uint32_t")
-        public boolean render_and_frame_size_different() { return StdVideoDecodeAV1PictureInfoFlags.nrender_and_frame_size_different(address()) != 0; }
+        public @NativeType("uint32_t") boolean render_and_frame_size_different() { return StdVideoDecodeAV1PictureInfoFlags.nrender_and_frame_size_different(address()) != 0; }
         /** @return the value of the {@code allow_screen_content_tools} field. */
-        @NativeType("uint32_t")
-        public boolean allow_screen_content_tools() { return StdVideoDecodeAV1PictureInfoFlags.nallow_screen_content_tools(address()) != 0; }
+        public @NativeType("uint32_t") boolean allow_screen_content_tools() { return StdVideoDecodeAV1PictureInfoFlags.nallow_screen_content_tools(address()) != 0; }
         /** @return the value of the {@code is_filter_switchable} field. */
-        @NativeType("uint32_t")
-        public boolean is_filter_switchable() { return StdVideoDecodeAV1PictureInfoFlags.nis_filter_switchable(address()) != 0; }
+        public @NativeType("uint32_t") boolean is_filter_switchable() { return StdVideoDecodeAV1PictureInfoFlags.nis_filter_switchable(address()) != 0; }
         /** @return the value of the {@code force_integer_mv} field. */
-        @NativeType("uint32_t")
-        public boolean force_integer_mv() { return StdVideoDecodeAV1PictureInfoFlags.nforce_integer_mv(address()) != 0; }
+        public @NativeType("uint32_t") boolean force_integer_mv() { return StdVideoDecodeAV1PictureInfoFlags.nforce_integer_mv(address()) != 0; }
         /** @return the value of the {@code frame_size_override_flag} field. */
-        @NativeType("uint32_t")
-        public boolean frame_size_override_flag() { return StdVideoDecodeAV1PictureInfoFlags.nframe_size_override_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean frame_size_override_flag() { return StdVideoDecodeAV1PictureInfoFlags.nframe_size_override_flag(address()) != 0; }
         /** @return the value of the {@code buffer_removal_time_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean buffer_removal_time_present_flag() { return StdVideoDecodeAV1PictureInfoFlags.nbuffer_removal_time_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean buffer_removal_time_present_flag() { return StdVideoDecodeAV1PictureInfoFlags.nbuffer_removal_time_present_flag(address()) != 0; }
         /** @return the value of the {@code allow_intrabc} field. */
-        @NativeType("uint32_t")
-        public boolean allow_intrabc() { return StdVideoDecodeAV1PictureInfoFlags.nallow_intrabc(address()) != 0; }
+        public @NativeType("uint32_t") boolean allow_intrabc() { return StdVideoDecodeAV1PictureInfoFlags.nallow_intrabc(address()) != 0; }
         /** @return the value of the {@code frame_refs_short_signaling} field. */
-        @NativeType("uint32_t")
-        public boolean frame_refs_short_signaling() { return StdVideoDecodeAV1PictureInfoFlags.nframe_refs_short_signaling(address()) != 0; }
+        public @NativeType("uint32_t") boolean frame_refs_short_signaling() { return StdVideoDecodeAV1PictureInfoFlags.nframe_refs_short_signaling(address()) != 0; }
         /** @return the value of the {@code allow_high_precision_mv} field. */
-        @NativeType("uint32_t")
-        public boolean allow_high_precision_mv() { return StdVideoDecodeAV1PictureInfoFlags.nallow_high_precision_mv(address()) != 0; }
+        public @NativeType("uint32_t") boolean allow_high_precision_mv() { return StdVideoDecodeAV1PictureInfoFlags.nallow_high_precision_mv(address()) != 0; }
         /** @return the value of the {@code is_motion_mode_switchable} field. */
-        @NativeType("uint32_t")
-        public boolean is_motion_mode_switchable() { return StdVideoDecodeAV1PictureInfoFlags.nis_motion_mode_switchable(address()) != 0; }
+        public @NativeType("uint32_t") boolean is_motion_mode_switchable() { return StdVideoDecodeAV1PictureInfoFlags.nis_motion_mode_switchable(address()) != 0; }
         /** @return the value of the {@code use_ref_frame_mvs} field. */
-        @NativeType("uint32_t")
-        public boolean use_ref_frame_mvs() { return StdVideoDecodeAV1PictureInfoFlags.nuse_ref_frame_mvs(address()) != 0; }
+        public @NativeType("uint32_t") boolean use_ref_frame_mvs() { return StdVideoDecodeAV1PictureInfoFlags.nuse_ref_frame_mvs(address()) != 0; }
         /** @return the value of the {@code disable_frame_end_update_cdf} field. */
-        @NativeType("uint32_t")
-        public boolean disable_frame_end_update_cdf() { return StdVideoDecodeAV1PictureInfoFlags.ndisable_frame_end_update_cdf(address()) != 0; }
+        public @NativeType("uint32_t") boolean disable_frame_end_update_cdf() { return StdVideoDecodeAV1PictureInfoFlags.ndisable_frame_end_update_cdf(address()) != 0; }
         /** @return the value of the {@code allow_warped_motion} field. */
-        @NativeType("uint32_t")
-        public boolean allow_warped_motion() { return StdVideoDecodeAV1PictureInfoFlags.nallow_warped_motion(address()) != 0; }
+        public @NativeType("uint32_t") boolean allow_warped_motion() { return StdVideoDecodeAV1PictureInfoFlags.nallow_warped_motion(address()) != 0; }
         /** @return the value of the {@code reduced_tx_set} field. */
-        @NativeType("uint32_t")
-        public boolean reduced_tx_set() { return StdVideoDecodeAV1PictureInfoFlags.nreduced_tx_set(address()) != 0; }
+        public @NativeType("uint32_t") boolean reduced_tx_set() { return StdVideoDecodeAV1PictureInfoFlags.nreduced_tx_set(address()) != 0; }
         /** @return the value of the {@code reference_select} field. */
-        @NativeType("uint32_t")
-        public boolean reference_select() { return StdVideoDecodeAV1PictureInfoFlags.nreference_select(address()) != 0; }
+        public @NativeType("uint32_t") boolean reference_select() { return StdVideoDecodeAV1PictureInfoFlags.nreference_select(address()) != 0; }
         /** @return the value of the {@code skip_mode_present} field. */
-        @NativeType("uint32_t")
-        public boolean skip_mode_present() { return StdVideoDecodeAV1PictureInfoFlags.nskip_mode_present(address()) != 0; }
+        public @NativeType("uint32_t") boolean skip_mode_present() { return StdVideoDecodeAV1PictureInfoFlags.nskip_mode_present(address()) != 0; }
         /** @return the value of the {@code delta_q_present} field. */
-        @NativeType("uint32_t")
-        public boolean delta_q_present() { return StdVideoDecodeAV1PictureInfoFlags.ndelta_q_present(address()) != 0; }
+        public @NativeType("uint32_t") boolean delta_q_present() { return StdVideoDecodeAV1PictureInfoFlags.ndelta_q_present(address()) != 0; }
         /** @return the value of the {@code delta_lf_present} field. */
-        @NativeType("uint32_t")
-        public boolean delta_lf_present() { return StdVideoDecodeAV1PictureInfoFlags.ndelta_lf_present(address()) != 0; }
+        public @NativeType("uint32_t") boolean delta_lf_present() { return StdVideoDecodeAV1PictureInfoFlags.ndelta_lf_present(address()) != 0; }
         /** @return the value of the {@code delta_lf_multi} field. */
-        @NativeType("uint32_t")
-        public boolean delta_lf_multi() { return StdVideoDecodeAV1PictureInfoFlags.ndelta_lf_multi(address()) != 0; }
+        public @NativeType("uint32_t") boolean delta_lf_multi() { return StdVideoDecodeAV1PictureInfoFlags.ndelta_lf_multi(address()) != 0; }
         /** @return the value of the {@code segmentation_enabled} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_enabled() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_enabled(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_enabled() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_enabled(address()) != 0; }
         /** @return the value of the {@code segmentation_update_map} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_update_map() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_update_map(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_update_map() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_update_map(address()) != 0; }
         /** @return the value of the {@code segmentation_temporal_update} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_temporal_update() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_temporal_update(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_temporal_update() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_temporal_update(address()) != 0; }
         /** @return the value of the {@code segmentation_update_data} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_update_data() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_update_data(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_update_data() { return StdVideoDecodeAV1PictureInfoFlags.nsegmentation_update_data(address()) != 0; }
         /** @return the value of the {@code UsesLr} field. */
-        @NativeType("uint32_t")
-        public boolean UsesLr() { return StdVideoDecodeAV1PictureInfoFlags.nUsesLr(address()) != 0; }
+        public @NativeType("uint32_t") boolean UsesLr() { return StdVideoDecodeAV1PictureInfoFlags.nUsesLr(address()) != 0; }
         /** @return the value of the {@code usesChromaLr} field. */
-        @NativeType("uint32_t")
-        public boolean usesChromaLr() { return StdVideoDecodeAV1PictureInfoFlags.nusesChromaLr(address()) != 0; }
+        public @NativeType("uint32_t") boolean usesChromaLr() { return StdVideoDecodeAV1PictureInfoFlags.nusesChromaLr(address()) != 0; }
         /** @return the value of the {@code apply_grain} field. */
-        @NativeType("uint32_t")
-        public boolean apply_grain() { return StdVideoDecodeAV1PictureInfoFlags.napply_grain(address()) != 0; }
+        public @NativeType("uint32_t") boolean apply_grain() { return StdVideoDecodeAV1PictureInfoFlags.napply_grain(address()) != 0; }
 
         /** Sets the specified value to the {@code error_resilient_mode} field. */
         public StdVideoDecodeAV1PictureInfoFlags.Buffer error_resilient_mode(@NativeType("uint32_t") boolean value) { StdVideoDecodeAV1PictureInfoFlags.nerror_resilient_mode(address(), value ? 1 : 0); return this; }

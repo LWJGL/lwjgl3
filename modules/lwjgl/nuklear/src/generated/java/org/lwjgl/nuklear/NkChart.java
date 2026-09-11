@@ -11,10 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.nuklear.Nuklear.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.nuklear.Nuklear.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class NkChart extends Struct<NkChart> {
     static {
         NkChartSlot.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -84,7 +83,8 @@ public class NkChart extends Struct<NkChart> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkChart(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -101,11 +101,9 @@ public class NkChart extends Struct<NkChart> {
     /** @return the value of the {@code h} field. */
     public float h() { return nh(address()); }
     /** @return a {@link NkChartSlot}.Buffer view of the {@code slots} field. */
-    @NativeType("struct nk_chart_slot[NK_CHART_MAX_SLOT]")
-    public NkChartSlot.Buffer slots() { return nslots(address()); }
+    public @NativeType("struct nk_chart_slot[NK_CHART_MAX_SLOT]") NkChartSlot.Buffer slots() { return nslots(address()); }
     /** @return a {@link NkChartSlot} view of the struct at the specified index of the {@code slots} field. */
-    @NativeType("struct nk_chart_slot")
-    public NkChartSlot slots(int index) { return nslots(address(), index); }
+    public @NativeType("struct nk_chart_slot") NkChartSlot slots(int index) { return nslots(address(), index); }
 
     // -----------------------------------
 
@@ -136,22 +134,20 @@ public class NkChart extends Struct<NkChart> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #slot}. */
+    /** Unsafe version of {@link #slot() slot}. */
     public static int nslot(long struct) { return memGetInt(struct + NkChart.SLOT); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + NkChart.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + NkChart.Y); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + NkChart.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static float nh(long struct) { return memGetFloat(struct + NkChart.H); }
-    /** Unsafe version of {@link #slots}. */
+    /** Unsafe version of {@link #slots() slots}. */
     public static NkChartSlot.Buffer nslots(long struct) { return NkChartSlot.create(struct + NkChart.SLOTS, NK_CHART_MAX_SLOT); }
     /** Unsafe version of {@link #slots(int) slots}. */
-    public static NkChartSlot nslots(long struct, int index) {
-        return NkChartSlot.create(struct + NkChart.SLOTS + check(index, NK_CHART_MAX_SLOT) * NkChartSlot.SIZEOF);
-    }
+    public static NkChartSlot nslots(long struct, int index) { return NkChartSlot.create(struct + NkChart.SLOTS + check(index, NK_CHART_MAX_SLOT) * NkChartSlot.SIZEOF); }
 
     // -----------------------------------
 
@@ -207,11 +203,9 @@ public class NkChart extends Struct<NkChart> {
         /** @return the value of the {@code h} field. */
         public float h() { return NkChart.nh(address()); }
         /** @return a {@link NkChartSlot}.Buffer view of the {@code slots} field. */
-        @NativeType("struct nk_chart_slot[NK_CHART_MAX_SLOT]")
-        public NkChartSlot.Buffer slots() { return NkChart.nslots(address()); }
+        public @NativeType("struct nk_chart_slot[NK_CHART_MAX_SLOT]") NkChartSlot.Buffer slots() { return NkChart.nslots(address()); }
         /** @return a {@link NkChartSlot} view of the struct at the specified index of the {@code slots} field. */
-        @NativeType("struct nk_chart_slot")
-        public NkChartSlot slots(int index) { return NkChart.nslots(address(), index); }
+        public @NativeType("struct nk_chart_slot") NkChartSlot slots(int index) { return NkChart.nslots(address(), index); }
 
     }
 

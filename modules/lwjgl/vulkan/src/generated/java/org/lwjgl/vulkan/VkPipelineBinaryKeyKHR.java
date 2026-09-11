@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.KHRPipelineBinary.*;
 
 /**
@@ -43,7 +41,7 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
         KEY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -75,27 +73,23 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineBinaryKeyKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code keySize} field. */
-    @NativeType("uint32_t")
-    public int keySize() { return nkeySize(address()); }
+    public @NativeType("uint32_t") int keySize() { return nkeySize(address()); }
     /** @return a {@link ByteBuffer} view of the {@code key} field. */
-    @NativeType("uint8_t[VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR]")
-    public ByteBuffer key() { return nkey(address()); }
+    public @NativeType("uint8_t[VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR]") ByteBuffer key() { return nkey(address()); }
     /** @return the value at the specified index of the {@code key} field. */
-    @NativeType("uint8_t")
-    public byte key(int index) { return nkey(address(), index); }
+    public @NativeType("uint8_t") byte key(int index) { return nkey(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineBinaryKeyKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +115,6 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
         pNext(pNext);
         keySize(keySize);
         key(key);
-
         return this;
     }
 
@@ -151,7 +144,7 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
 
     /** Returns a new {@code VkPipelineBinaryKeyKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineBinaryKeyKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineBinaryKeyKHR(memAddress(container), container);
     }
 
@@ -189,7 +182,7 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
      * @param capacity the buffer capacity
      */
     public static VkPipelineBinaryKeyKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,18 +241,16 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineBinaryKeyKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineBinaryKeyKHR.PNEXT); }
-    /** Unsafe version of {@link #keySize}. */
+    /** Unsafe version of {@link #keySize() keySize}. */
     public static int nkeySize(long struct) { return memGetInt(struct + VkPipelineBinaryKeyKHR.KEYSIZE); }
-    /** Unsafe version of {@link #key}. */
+    /** Unsafe version of {@link #key() key}. */
     public static ByteBuffer nkey(long struct) { return memByteBuffer(struct + VkPipelineBinaryKeyKHR.KEY, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR); }
     /** Unsafe version of {@link #key(int) key}. */
-    public static byte nkey(long struct, int index) {
-        return memGetByte(struct + VkPipelineBinaryKeyKHR.KEY + check(index, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR) * 1);
-    }
+    public static byte nkey(long struct, int index) { return memGetByte(struct + VkPipelineBinaryKeyKHR.KEY + check(index, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR) * 1); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkPipelineBinaryKeyKHR.STYPE, value); }
@@ -269,13 +260,13 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
     public static void nkeySize(long struct, int value) { memPutInt(struct + VkPipelineBinaryKeyKHR.KEYSIZE, value); }
     /** Unsafe version of {@link #key(ByteBuffer) key}. */
     public static void nkey(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR); }
+        if (CHECKS) {
+            checkGT(value, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR);
+        }
         memCopy(memAddress(value), struct + VkPipelineBinaryKeyKHR.KEY, value.remaining() * 1);
     }
     /** Unsafe version of {@link #key(int, byte) key}. */
-    public static void nkey(long struct, int index, byte value) {
-        memPutByte(struct + VkPipelineBinaryKeyKHR.KEY + check(index, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR) * 1, value);
-    }
+    public static void nkey(long struct, int index, byte value) { memPutByte(struct + VkPipelineBinaryKeyKHR.KEY + check(index, VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR) * 1, value); }
 
     // -----------------------------------
 
@@ -321,20 +312,15 @@ public class VkPipelineBinaryKeyKHR extends Struct<VkPipelineBinaryKeyKHR> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineBinaryKeyKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineBinaryKeyKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPipelineBinaryKeyKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPipelineBinaryKeyKHR.npNext(address()); }
         /** @return the value of the {@code keySize} field. */
-        @NativeType("uint32_t")
-        public int keySize() { return VkPipelineBinaryKeyKHR.nkeySize(address()); }
+        public @NativeType("uint32_t") int keySize() { return VkPipelineBinaryKeyKHR.nkeySize(address()); }
         /** @return a {@link ByteBuffer} view of the {@code key} field. */
-        @NativeType("uint8_t[VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR]")
-        public ByteBuffer key() { return VkPipelineBinaryKeyKHR.nkey(address()); }
+        public @NativeType("uint8_t[VK_MAX_PIPELINE_BINARY_KEY_SIZE_KHR]") ByteBuffer key() { return VkPipelineBinaryKeyKHR.nkey(address()); }
         /** @return the value at the specified index of the {@code key} field. */
-        @NativeType("uint8_t")
-        public byte key(int index) { return VkPipelineBinaryKeyKHR.nkey(address(), index); }
+        public @NativeType("uint8_t") byte key(int index) { return VkPipelineBinaryKeyKHR.nkey(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineBinaryKeyKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineBinaryKeyKHR.nsType(address(), value); return this; }

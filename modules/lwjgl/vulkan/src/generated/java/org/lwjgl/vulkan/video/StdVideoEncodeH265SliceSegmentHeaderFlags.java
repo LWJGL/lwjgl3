@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class StdVideoEncodeH265SliceSegmentHeaderFlags extends Struct<StdVideoEn
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -75,48 +74,37 @@ public class StdVideoEncodeH265SliceSegmentHeaderFlags extends Struct<StdVideoEn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265SliceSegmentHeaderFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code first_slice_segment_in_pic_flag} field. */
-    @NativeType("uint32_t")
-    public boolean first_slice_segment_in_pic_flag() { return nfirst_slice_segment_in_pic_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean first_slice_segment_in_pic_flag() { return nfirst_slice_segment_in_pic_flag(address()) != 0; }
     /** @return the value of the {@code dependent_slice_segment_flag} field. */
-    @NativeType("uint32_t")
-    public boolean dependent_slice_segment_flag() { return ndependent_slice_segment_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean dependent_slice_segment_flag() { return ndependent_slice_segment_flag(address()) != 0; }
     /** @return the value of the {@code slice_sao_luma_flag} field. */
-    @NativeType("uint32_t")
-    public boolean slice_sao_luma_flag() { return nslice_sao_luma_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean slice_sao_luma_flag() { return nslice_sao_luma_flag(address()) != 0; }
     /** @return the value of the {@code slice_sao_chroma_flag} field. */
-    @NativeType("uint32_t")
-    public boolean slice_sao_chroma_flag() { return nslice_sao_chroma_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean slice_sao_chroma_flag() { return nslice_sao_chroma_flag(address()) != 0; }
     /** @return the value of the {@code num_ref_idx_active_override_flag} field. */
-    @NativeType("uint32_t")
-    public boolean num_ref_idx_active_override_flag() { return nnum_ref_idx_active_override_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean num_ref_idx_active_override_flag() { return nnum_ref_idx_active_override_flag(address()) != 0; }
     /** @return the value of the {@code mvd_l1_zero_flag} field. */
-    @NativeType("uint32_t")
-    public boolean mvd_l1_zero_flag() { return nmvd_l1_zero_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean mvd_l1_zero_flag() { return nmvd_l1_zero_flag(address()) != 0; }
     /** @return the value of the {@code cabac_init_flag} field. */
-    @NativeType("uint32_t")
-    public boolean cabac_init_flag() { return ncabac_init_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean cabac_init_flag() { return ncabac_init_flag(address()) != 0; }
     /** @return the value of the {@code cu_chroma_qp_offset_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean cu_chroma_qp_offset_enabled_flag() { return ncu_chroma_qp_offset_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean cu_chroma_qp_offset_enabled_flag() { return ncu_chroma_qp_offset_enabled_flag(address()) != 0; }
     /** @return the value of the {@code deblocking_filter_override_flag} field. */
-    @NativeType("uint32_t")
-    public boolean deblocking_filter_override_flag() { return ndeblocking_filter_override_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean deblocking_filter_override_flag() { return ndeblocking_filter_override_flag(address()) != 0; }
     /** @return the value of the {@code slice_deblocking_filter_disabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean slice_deblocking_filter_disabled_flag() { return nslice_deblocking_filter_disabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean slice_deblocking_filter_disabled_flag() { return nslice_deblocking_filter_disabled_flag(address()) != 0; }
     /** @return the value of the {@code collocated_from_l0_flag} field. */
-    @NativeType("uint32_t")
-    public boolean collocated_from_l0_flag() { return ncollocated_from_l0_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean collocated_from_l0_flag() { return ncollocated_from_l0_flag(address()) != 0; }
     /** @return the value of the {@code slice_loop_filter_across_slices_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean slice_loop_filter_across_slices_enabled_flag() { return nslice_loop_filter_across_slices_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean slice_loop_filter_across_slices_enabled_flag() { return nslice_loop_filter_across_slices_enabled_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code first_slice_segment_in_pic_flag} field. */
     public StdVideoEncodeH265SliceSegmentHeaderFlags first_slice_segment_in_pic_flag(@NativeType("uint32_t") boolean value) { nfirst_slice_segment_in_pic_flag(address(), value ? 1 : 0); return this; }
@@ -170,7 +158,6 @@ public class StdVideoEncodeH265SliceSegmentHeaderFlags extends Struct<StdVideoEn
         slice_deblocking_filter_disabled_flag(slice_deblocking_filter_disabled_flag);
         collocated_from_l0_flag(collocated_from_l0_flag);
         slice_loop_filter_across_slices_enabled_flag(slice_loop_filter_across_slices_enabled_flag);
-
         return this;
     }
 
@@ -200,7 +187,7 @@ public class StdVideoEncodeH265SliceSegmentHeaderFlags extends Struct<StdVideoEn
 
     /** Returns a new {@code StdVideoEncodeH265SliceSegmentHeaderFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265SliceSegmentHeaderFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265SliceSegmentHeaderFlags(memAddress(container), container);
     }
 
@@ -238,7 +225,7 @@ public class StdVideoEncodeH265SliceSegmentHeaderFlags extends Struct<StdVideoEn
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265SliceSegmentHeaderFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -298,29 +285,29 @@ public class StdVideoEncodeH265SliceSegmentHeaderFlags extends Struct<StdVideoEn
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoEncodeH265SliceSegmentHeaderFlags.BITFIELD0); }
-    /** Unsafe version of {@link #first_slice_segment_in_pic_flag}. */
+    /** Unsafe version of {@link #first_slice_segment_in_pic_flag() first_slice_segment_in_pic_flag}. */
     public static int nfirst_slice_segment_in_pic_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #dependent_slice_segment_flag}. */
+    /** Unsafe version of {@link #dependent_slice_segment_flag() dependent_slice_segment_flag}. */
     public static int ndependent_slice_segment_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #slice_sao_luma_flag}. */
+    /** Unsafe version of {@link #slice_sao_luma_flag() slice_sao_luma_flag}. */
     public static int nslice_sao_luma_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #slice_sao_chroma_flag}. */
+    /** Unsafe version of {@link #slice_sao_chroma_flag() slice_sao_chroma_flag}. */
     public static int nslice_sao_chroma_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #num_ref_idx_active_override_flag}. */
+    /** Unsafe version of {@link #num_ref_idx_active_override_flag() num_ref_idx_active_override_flag}. */
     public static int nnum_ref_idx_active_override_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #mvd_l1_zero_flag}. */
+    /** Unsafe version of {@link #mvd_l1_zero_flag() mvd_l1_zero_flag}. */
     public static int nmvd_l1_zero_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #cabac_init_flag}. */
+    /** Unsafe version of {@link #cabac_init_flag() cabac_init_flag}. */
     public static int ncabac_init_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #cu_chroma_qp_offset_enabled_flag}. */
+    /** Unsafe version of {@link #cu_chroma_qp_offset_enabled_flag() cu_chroma_qp_offset_enabled_flag}. */
     public static int ncu_chroma_qp_offset_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
-    /** Unsafe version of {@link #deblocking_filter_override_flag}. */
+    /** Unsafe version of {@link #deblocking_filter_override_flag() deblocking_filter_override_flag}. */
     public static int ndeblocking_filter_override_flag(long struct) { return (nbitfield0(struct) & 0x00_00_01_00) >>> 8; }
-    /** Unsafe version of {@link #slice_deblocking_filter_disabled_flag}. */
+    /** Unsafe version of {@link #slice_deblocking_filter_disabled_flag() slice_deblocking_filter_disabled_flag}. */
     public static int nslice_deblocking_filter_disabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_02_00) >>> 9; }
-    /** Unsafe version of {@link #collocated_from_l0_flag}. */
+    /** Unsafe version of {@link #collocated_from_l0_flag() collocated_from_l0_flag}. */
     public static int ncollocated_from_l0_flag(long struct) { return (nbitfield0(struct) & 0x00_00_04_00) >>> 10; }
-    /** Unsafe version of {@link #slice_loop_filter_across_slices_enabled_flag}. */
+    /** Unsafe version of {@link #slice_loop_filter_across_slices_enabled_flag() slice_loop_filter_across_slices_enabled_flag}. */
     public static int nslice_loop_filter_across_slices_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_08_00) >>> 11; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoEncodeH265SliceSegmentHeaderFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x00_0F_FF_FF; }
@@ -397,41 +384,29 @@ public class StdVideoEncodeH265SliceSegmentHeaderFlags extends Struct<StdVideoEn
         }
 
         /** @return the value of the {@code first_slice_segment_in_pic_flag} field. */
-        @NativeType("uint32_t")
-        public boolean first_slice_segment_in_pic_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nfirst_slice_segment_in_pic_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean first_slice_segment_in_pic_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nfirst_slice_segment_in_pic_flag(address()) != 0; }
         /** @return the value of the {@code dependent_slice_segment_flag} field. */
-        @NativeType("uint32_t")
-        public boolean dependent_slice_segment_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ndependent_slice_segment_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean dependent_slice_segment_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ndependent_slice_segment_flag(address()) != 0; }
         /** @return the value of the {@code slice_sao_luma_flag} field. */
-        @NativeType("uint32_t")
-        public boolean slice_sao_luma_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_sao_luma_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean slice_sao_luma_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_sao_luma_flag(address()) != 0; }
         /** @return the value of the {@code slice_sao_chroma_flag} field. */
-        @NativeType("uint32_t")
-        public boolean slice_sao_chroma_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_sao_chroma_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean slice_sao_chroma_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_sao_chroma_flag(address()) != 0; }
         /** @return the value of the {@code num_ref_idx_active_override_flag} field. */
-        @NativeType("uint32_t")
-        public boolean num_ref_idx_active_override_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nnum_ref_idx_active_override_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean num_ref_idx_active_override_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nnum_ref_idx_active_override_flag(address()) != 0; }
         /** @return the value of the {@code mvd_l1_zero_flag} field. */
-        @NativeType("uint32_t")
-        public boolean mvd_l1_zero_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nmvd_l1_zero_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean mvd_l1_zero_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nmvd_l1_zero_flag(address()) != 0; }
         /** @return the value of the {@code cabac_init_flag} field. */
-        @NativeType("uint32_t")
-        public boolean cabac_init_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ncabac_init_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean cabac_init_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ncabac_init_flag(address()) != 0; }
         /** @return the value of the {@code cu_chroma_qp_offset_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean cu_chroma_qp_offset_enabled_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ncu_chroma_qp_offset_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean cu_chroma_qp_offset_enabled_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ncu_chroma_qp_offset_enabled_flag(address()) != 0; }
         /** @return the value of the {@code deblocking_filter_override_flag} field. */
-        @NativeType("uint32_t")
-        public boolean deblocking_filter_override_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ndeblocking_filter_override_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean deblocking_filter_override_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ndeblocking_filter_override_flag(address()) != 0; }
         /** @return the value of the {@code slice_deblocking_filter_disabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean slice_deblocking_filter_disabled_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_deblocking_filter_disabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean slice_deblocking_filter_disabled_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_deblocking_filter_disabled_flag(address()) != 0; }
         /** @return the value of the {@code collocated_from_l0_flag} field. */
-        @NativeType("uint32_t")
-        public boolean collocated_from_l0_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ncollocated_from_l0_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean collocated_from_l0_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.ncollocated_from_l0_flag(address()) != 0; }
         /** @return the value of the {@code slice_loop_filter_across_slices_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean slice_loop_filter_across_slices_enabled_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_loop_filter_across_slices_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean slice_loop_filter_across_slices_enabled_flag() { return StdVideoEncodeH265SliceSegmentHeaderFlags.nslice_loop_filter_across_slices_enabled_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code first_slice_segment_in_pic_flag} field. */
         public StdVideoEncodeH265SliceSegmentHeaderFlags.Buffer first_slice_segment_in_pic_flag(@NativeType("uint32_t") boolean value) { StdVideoEncodeH265SliceSegmentHeaderFlags.nfirst_slice_segment_in_pic_flag(address(), value ? 1 : 0); return this; }

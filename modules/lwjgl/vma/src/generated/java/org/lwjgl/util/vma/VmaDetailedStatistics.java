@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VmaDetailedStatistics extends Struct<VmaDetailedStatistics> impleme
     static {
         VmaStatistics.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VmaStatistics.SIZEOF, VmaStatistics.ALIGNOF),
             __member(4),
             __member(8),
@@ -82,7 +81,8 @@ public class VmaDetailedStatistics extends Struct<VmaDetailedStatistics> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaDetailedStatistics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -91,20 +91,15 @@ public class VmaDetailedStatistics extends Struct<VmaDetailedStatistics> impleme
     /** @return a {@link VmaStatistics} view of the {@code statistics} field. */
     public VmaStatistics statistics() { return nstatistics(address()); }
     /** @return the value of the {@code unusedRangeCount} field. */
-    @NativeType("uint32_t")
-    public int unusedRangeCount() { return nunusedRangeCount(address()); }
+    public @NativeType("uint32_t") int unusedRangeCount() { return nunusedRangeCount(address()); }
     /** @return the value of the {@code allocationSizeMin} field. */
-    @NativeType("VkDeviceSize")
-    public long allocationSizeMin() { return nallocationSizeMin(address()); }
+    public @NativeType("VkDeviceSize") long allocationSizeMin() { return nallocationSizeMin(address()); }
     /** @return the value of the {@code allocationSizeMax} field. */
-    @NativeType("VkDeviceSize")
-    public long allocationSizeMax() { return nallocationSizeMax(address()); }
+    public @NativeType("VkDeviceSize") long allocationSizeMax() { return nallocationSizeMax(address()); }
     /** @return the value of the {@code unusedRangeSizeMin} field. */
-    @NativeType("VkDeviceSize")
-    public long unusedRangeSizeMin() { return nunusedRangeSizeMin(address()); }
+    public @NativeType("VkDeviceSize") long unusedRangeSizeMin() { return nunusedRangeSizeMin(address()); }
     /** @return the value of the {@code unusedRangeSizeMax} field. */
-    @NativeType("VkDeviceSize")
-    public long unusedRangeSizeMax() { return nunusedRangeSizeMax(address()); }
+    public @NativeType("VkDeviceSize") long unusedRangeSizeMax() { return nunusedRangeSizeMax(address()); }
 
     // -----------------------------------
 
@@ -120,7 +115,7 @@ public class VmaDetailedStatistics extends Struct<VmaDetailedStatistics> impleme
 
     /** Returns a new {@code VmaDetailedStatistics} instance allocated with {@link BufferUtils}. */
     public static VmaDetailedStatistics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaDetailedStatistics(memAddress(container), container);
     }
 
@@ -158,7 +153,7 @@ public class VmaDetailedStatistics extends Struct<VmaDetailedStatistics> impleme
      * @param capacity the buffer capacity
      */
     public static VmaDetailedStatistics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,17 +212,17 @@ public class VmaDetailedStatistics extends Struct<VmaDetailedStatistics> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #statistics}. */
+    /** Unsafe version of {@link #statistics() statistics}. */
     public static VmaStatistics nstatistics(long struct) { return VmaStatistics.create(struct + VmaDetailedStatistics.STATISTICS); }
-    /** Unsafe version of {@link #unusedRangeCount}. */
+    /** Unsafe version of {@link #unusedRangeCount() unusedRangeCount}. */
     public static int nunusedRangeCount(long struct) { return memGetInt(struct + VmaDetailedStatistics.UNUSEDRANGECOUNT); }
-    /** Unsafe version of {@link #allocationSizeMin}. */
+    /** Unsafe version of {@link #allocationSizeMin() allocationSizeMin}. */
     public static long nallocationSizeMin(long struct) { return memGetLong(struct + VmaDetailedStatistics.ALLOCATIONSIZEMIN); }
-    /** Unsafe version of {@link #allocationSizeMax}. */
+    /** Unsafe version of {@link #allocationSizeMax() allocationSizeMax}. */
     public static long nallocationSizeMax(long struct) { return memGetLong(struct + VmaDetailedStatistics.ALLOCATIONSIZEMAX); }
-    /** Unsafe version of {@link #unusedRangeSizeMin}. */
+    /** Unsafe version of {@link #unusedRangeSizeMin() unusedRangeSizeMin}. */
     public static long nunusedRangeSizeMin(long struct) { return memGetLong(struct + VmaDetailedStatistics.UNUSEDRANGESIZEMIN); }
-    /** Unsafe version of {@link #unusedRangeSizeMax}. */
+    /** Unsafe version of {@link #unusedRangeSizeMax() unusedRangeSizeMax}. */
     public static long nunusedRangeSizeMax(long struct) { return memGetLong(struct + VmaDetailedStatistics.UNUSEDRANGESIZEMAX); }
 
     // -----------------------------------
@@ -276,20 +271,15 @@ public class VmaDetailedStatistics extends Struct<VmaDetailedStatistics> impleme
         /** @return a {@link VmaStatistics} view of the {@code statistics} field. */
         public VmaStatistics statistics() { return VmaDetailedStatistics.nstatistics(address()); }
         /** @return the value of the {@code unusedRangeCount} field. */
-        @NativeType("uint32_t")
-        public int unusedRangeCount() { return VmaDetailedStatistics.nunusedRangeCount(address()); }
+        public @NativeType("uint32_t") int unusedRangeCount() { return VmaDetailedStatistics.nunusedRangeCount(address()); }
         /** @return the value of the {@code allocationSizeMin} field. */
-        @NativeType("VkDeviceSize")
-        public long allocationSizeMin() { return VmaDetailedStatistics.nallocationSizeMin(address()); }
+        public @NativeType("VkDeviceSize") long allocationSizeMin() { return VmaDetailedStatistics.nallocationSizeMin(address()); }
         /** @return the value of the {@code allocationSizeMax} field. */
-        @NativeType("VkDeviceSize")
-        public long allocationSizeMax() { return VmaDetailedStatistics.nallocationSizeMax(address()); }
+        public @NativeType("VkDeviceSize") long allocationSizeMax() { return VmaDetailedStatistics.nallocationSizeMax(address()); }
         /** @return the value of the {@code unusedRangeSizeMin} field. */
-        @NativeType("VkDeviceSize")
-        public long unusedRangeSizeMin() { return VmaDetailedStatistics.nunusedRangeSizeMin(address()); }
+        public @NativeType("VkDeviceSize") long unusedRangeSizeMin() { return VmaDetailedStatistics.nunusedRangeSizeMin(address()); }
         /** @return the value of the {@code unusedRangeSizeMax} field. */
-        @NativeType("VkDeviceSize")
-        public long unusedRangeSizeMax() { return VmaDetailedStatistics.nunusedRangeSizeMax(address()); }
+        public @NativeType("VkDeviceSize") long unusedRangeSizeMax() { return VmaDetailedStatistics.nunusedRangeSizeMax(address()); }
 
     }
 

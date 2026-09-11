@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class LLVMOrcCJITDylibSearchOrderElement extends Struct<LLVMOrcCJITDylibS
         JDLOOKUPFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class LLVMOrcCJITDylibSearchOrderElement extends Struct<LLVMOrcCJITDylibS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOrcCJITDylibSearchOrderElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code JD} field. */
-    @NativeType("LLVMOrcJITDylibRef")
-    public long JD() { return nJD(address()); }
+    public @NativeType("LLVMOrcJITDylibRef") long JD() { return nJD(address()); }
     /** @return the value of the {@code JDLookupFlags} field. */
-    @NativeType("LLVMOrcJITDylibLookupFlags")
-    public int JDLookupFlags() { return nJDLookupFlags(address()); }
+    public @NativeType("LLVMOrcJITDylibLookupFlags") int JDLookupFlags() { return nJDLookupFlags(address()); }
 
     /** Sets the specified value to the {@code JD} field. */
     public LLVMOrcCJITDylibSearchOrderElement JD(@NativeType("LLVMOrcJITDylibRef") long value) { nJD(address(), value); return this; }
@@ -90,7 +88,6 @@ public class LLVMOrcCJITDylibSearchOrderElement extends Struct<LLVMOrcCJITDylibS
     ) {
         JD(JD);
         JDLookupFlags(JDLookupFlags);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class LLVMOrcCJITDylibSearchOrderElement extends Struct<LLVMOrcCJITDylibS
 
     /** Returns a new {@code LLVMOrcCJITDylibSearchOrderElement} instance allocated with {@link BufferUtils}. */
     public static LLVMOrcCJITDylibSearchOrderElement create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOrcCJITDylibSearchOrderElement(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class LLVMOrcCJITDylibSearchOrderElement extends Struct<LLVMOrcCJITDylibS
      * @param capacity the buffer capacity
      */
     public static LLVMOrcCJITDylibSearchOrderElement.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class LLVMOrcCJITDylibSearchOrderElement extends Struct<LLVMOrcCJITDylibS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #JD}. */
+    /** Unsafe version of {@link #JD() JD}. */
     public static long nJD(long struct) { return memGetAddress(struct + LLVMOrcCJITDylibSearchOrderElement.JD); }
-    /** Unsafe version of {@link #JDLookupFlags}. */
+    /** Unsafe version of {@link #JDLookupFlags() JDLookupFlags}. */
     public static int nJDLookupFlags(long struct) { return memGetInt(struct + LLVMOrcCJITDylibSearchOrderElement.JDLOOKUPFLAGS); }
 
     /** Unsafe version of {@link #JD(long) JD}. */
@@ -280,11 +277,9 @@ public class LLVMOrcCJITDylibSearchOrderElement extends Struct<LLVMOrcCJITDylibS
         }
 
         /** @return the value of the {@code JD} field. */
-        @NativeType("LLVMOrcJITDylibRef")
-        public long JD() { return LLVMOrcCJITDylibSearchOrderElement.nJD(address()); }
+        public @NativeType("LLVMOrcJITDylibRef") long JD() { return LLVMOrcCJITDylibSearchOrderElement.nJD(address()); }
         /** @return the value of the {@code JDLookupFlags} field. */
-        @NativeType("LLVMOrcJITDylibLookupFlags")
-        public int JDLookupFlags() { return LLVMOrcCJITDylibSearchOrderElement.nJDLookupFlags(address()); }
+        public @NativeType("LLVMOrcJITDylibLookupFlags") int JDLookupFlags() { return LLVMOrcCJITDylibSearchOrderElement.nJDLookupFlags(address()); }
 
         /** Sets the specified value to the {@code JD} field. */
         public LLVMOrcCJITDylibSearchOrderElement.Buffer JD(@NativeType("LLVMOrcJITDylibRef") long value) { LLVMOrcCJITDylibSearchOrderElement.nJD(address(), value); return this; }

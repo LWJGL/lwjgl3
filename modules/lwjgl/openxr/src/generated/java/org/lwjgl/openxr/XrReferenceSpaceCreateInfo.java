@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrReferenceSpaceCreateInfo extends Struct<XrReferenceSpaceCreateInf
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class XrReferenceSpaceCreateInfo extends Struct<XrReferenceSpaceCreateInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrReferenceSpaceCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code referenceSpaceType} field. */
-    @NativeType("XrReferenceSpaceType")
-    public int referenceSpaceType() { return nreferenceSpaceType(address()); }
+    public @NativeType("XrReferenceSpaceType") int referenceSpaceType() { return nreferenceSpaceType(address()); }
     /** @return a {@link XrPosef} view of the {@code poseInReferenceSpace} field. */
     public XrPosef poseInReferenceSpace() { return nposeInReferenceSpace(address()); }
 
@@ -116,7 +113,6 @@ public class XrReferenceSpaceCreateInfo extends Struct<XrReferenceSpaceCreateInf
         next(next);
         referenceSpaceType(referenceSpaceType);
         poseInReferenceSpace(poseInReferenceSpace);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class XrReferenceSpaceCreateInfo extends Struct<XrReferenceSpaceCreateInf
 
     /** Returns a new {@code XrReferenceSpaceCreateInfo} instance allocated with {@link BufferUtils}. */
     public static XrReferenceSpaceCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrReferenceSpaceCreateInfo(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class XrReferenceSpaceCreateInfo extends Struct<XrReferenceSpaceCreateInf
      * @param capacity the buffer capacity
      */
     public static XrReferenceSpaceCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class XrReferenceSpaceCreateInfo extends Struct<XrReferenceSpaceCreateInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrReferenceSpaceCreateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrReferenceSpaceCreateInfo.NEXT); }
-    /** Unsafe version of {@link #referenceSpaceType}. */
+    /** Unsafe version of {@link #referenceSpaceType() referenceSpaceType}. */
     public static int nreferenceSpaceType(long struct) { return memGetInt(struct + XrReferenceSpaceCreateInfo.REFERENCESPACETYPE); }
-    /** Unsafe version of {@link #poseInReferenceSpace}. */
+    /** Unsafe version of {@link #poseInReferenceSpace() poseInReferenceSpace}. */
     public static XrPosef nposeInReferenceSpace(long struct) { return XrPosef.create(struct + XrReferenceSpaceCreateInfo.POSEINREFERENCESPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,14 +301,11 @@ public class XrReferenceSpaceCreateInfo extends Struct<XrReferenceSpaceCreateInf
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrReferenceSpaceCreateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrReferenceSpaceCreateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrReferenceSpaceCreateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrReferenceSpaceCreateInfo.nnext(address()); }
         /** @return the value of the {@code referenceSpaceType} field. */
-        @NativeType("XrReferenceSpaceType")
-        public int referenceSpaceType() { return XrReferenceSpaceCreateInfo.nreferenceSpaceType(address()); }
+        public @NativeType("XrReferenceSpaceType") int referenceSpaceType() { return XrReferenceSpaceCreateInfo.nreferenceSpaceType(address()); }
         /** @return a {@link XrPosef} view of the {@code poseInReferenceSpace} field. */
         public XrPosef poseInReferenceSpace() { return XrReferenceSpaceCreateInfo.nposeInReferenceSpace(address()); }
 

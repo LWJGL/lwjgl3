@@ -7,15 +7,26 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTImageDMABufImportModifiers {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean QueryDmaBufFormatsEXT(MemorySegment __functionAddress, @FFMPointer long dpy, int max_formats, @FFMNullable @FFMPointer long formats, @FFMPointer long num_formats);
+        @FFMBooleanInt boolean QueryDmaBufModifiersEXT(MemorySegment __functionAddress, @FFMPointer long dpy, int format, int max_modifiers, @FFMNullable @FFMPointer long modifiers, @FFMNullable @FFMPointer long external_only, @FFMPointer long num_modifiers);
+    }
 
     public static final int
         EGL_DMA_BUF_PLANE0_MODIFIER_LO_EXT = 0x3443,
@@ -38,17 +49,12 @@ public class EXTImageDMABufImportModifiers {
 
     /** {@code EGLBoolean eglQueryDmaBufFormatsEXT(EGLDisplay dpy, EGLint max_formats, EGLint * formats, EGLint * num_formats)} */
     public static int neglQueryDmaBufFormatsEXT(long dpy, int max_formats, long formats, long num_formats) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDmaBufFormatsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPPI(dpy, max_formats, formats, num_formats, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDmaBufFormatsEXT;
+        return $.QueryDmaBufFormatsEXT(__functionAddress, dpy, max_formats, formats, num_formats) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryDmaBufFormatsEXT(EGLDisplay dpy, EGLint max_formats, EGLint * formats, EGLint * num_formats)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDmaBufFormatsEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint *") @Nullable IntBuffer formats, @NativeType("EGLint *") IntBuffer num_formats) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDmaBufFormatsEXT(@NativeType("EGLDisplay") long dpy, @Nullable @NativeType("EGLint *") IntBuffer formats, @NativeType("EGLint *") IntBuffer num_formats) {
         if (CHECKS) {
             check(num_formats, 1);
         }
@@ -59,47 +65,17 @@ public class EXTImageDMABufImportModifiers {
 
     /** {@code EGLBoolean eglQueryDmaBufModifiersEXT(EGLDisplay dpy, EGLint format, EGLint max_modifiers, EGLuint64KHR * modifiers, EGLBoolean * external_only, EGLint * num_modifiers)} */
     public static int neglQueryDmaBufModifiersEXT(long dpy, int format, int max_modifiers, long modifiers, long external_only, long num_modifiers) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDmaBufModifiersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPPPI(dpy, format, max_modifiers, modifiers, external_only, num_modifiers, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDmaBufModifiersEXT;
+        return $.QueryDmaBufModifiersEXT(__functionAddress, dpy, format, max_modifiers, modifiers, external_only, num_modifiers) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryDmaBufModifiersEXT(EGLDisplay dpy, EGLint format, EGLint max_modifiers, EGLuint64KHR * modifiers, EGLBoolean * external_only, EGLint * num_modifiers)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDmaBufModifiersEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int format, @NativeType("EGLuint64KHR *") @Nullable LongBuffer modifiers, @NativeType("EGLBoolean *") @Nullable IntBuffer external_only, @NativeType("EGLint *") IntBuffer num_modifiers) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDmaBufModifiersEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int format, @Nullable @NativeType("EGLuint64KHR *") LongBuffer modifiers, @Nullable @NativeType("EGLBoolean *") IntBuffer external_only, @NativeType("EGLint *") IntBuffer num_modifiers) {
         if (CHECKS) {
             checkSafe(external_only, remainingSafe(modifiers));
             check(num_modifiers, 1);
         }
         return neglQueryDmaBufModifiersEXT(dpy, format, remainingSafe(modifiers), memAddressSafe(modifiers), memAddressSafe(external_only), memAddress(num_modifiers)) != 0;
-    }
-
-    /** {@code EGLBoolean eglQueryDmaBufFormatsEXT(EGLDisplay dpy, EGLint max_formats, EGLint * formats, EGLint * num_formats)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDmaBufFormatsEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint *") int @Nullable [] formats, @NativeType("EGLint *") int[] num_formats) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDmaBufFormatsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(num_formats, 1);
-        }
-        return callPPPI(dpy, lengthSafe(formats), formats, num_formats, __functionAddress) != 0;
-    }
-
-    /** {@code EGLBoolean eglQueryDmaBufModifiersEXT(EGLDisplay dpy, EGLint format, EGLint max_modifiers, EGLuint64KHR * modifiers, EGLBoolean * external_only, EGLint * num_modifiers)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDmaBufModifiersEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int format, @NativeType("EGLuint64KHR *") long @Nullable [] modifiers, @NativeType("EGLBoolean *") int @Nullable [] external_only, @NativeType("EGLint *") int[] num_modifiers) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDmaBufModifiersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            checkSafe(external_only, lengthSafe(modifiers));
-            check(num_modifiers, 1);
-        }
-        return callPPPPI(dpy, format, lengthSafe(modifiers), modifiers, external_only, num_modifiers, __functionAddress) != 0;
     }
 
 }

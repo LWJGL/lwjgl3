@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class SDL_GamepadButtonEvent extends Struct<SDL_GamepadButtonEvent> imple
         PADDING2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -88,27 +87,23 @@ public class SDL_GamepadButtonEvent extends Struct<SDL_GamepadButtonEvent> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GamepadButtonEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_JoystickID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_JoystickID") int which() { return nwhich(address()); }
     /** @return the value of the {@code button} field. */
-    @NativeType("Uint8")
-    public byte button() { return nbutton(address()); }
+    public @NativeType("Uint8") byte button() { return nbutton(address()); }
     /** @return the value of the {@code down} field. */
-    @NativeType("bool")
-    public boolean down() { return ndown(address()); }
+    public @NativeType("bool") boolean down() { return ndown(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_GamepadButtonEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -134,7 +129,6 @@ public class SDL_GamepadButtonEvent extends Struct<SDL_GamepadButtonEvent> imple
         which(which);
         button(button);
         down(down);
-
         return this;
     }
 
@@ -164,7 +158,7 @@ public class SDL_GamepadButtonEvent extends Struct<SDL_GamepadButtonEvent> imple
 
     /** Returns a new {@code SDL_GamepadButtonEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_GamepadButtonEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GamepadButtonEvent(memAddress(container), container);
     }
 
@@ -202,7 +196,7 @@ public class SDL_GamepadButtonEvent extends Struct<SDL_GamepadButtonEvent> imple
      * @param capacity the buffer capacity
      */
     public static SDL_GamepadButtonEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,16 +255,16 @@ public class SDL_GamepadButtonEvent extends Struct<SDL_GamepadButtonEvent> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_GamepadButtonEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_GamepadButtonEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_GamepadButtonEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_GamepadButtonEvent.WHICH); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static byte nbutton(long struct) { return memGetByte(struct + SDL_GamepadButtonEvent.BUTTON); }
-    /** Unsafe version of {@link #down}. */
+    /** Unsafe version of {@link #down() down}. */
     public static boolean ndown(long struct) { return memGetByte(struct + SDL_GamepadButtonEvent.DOWN) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GamepadButtonEvent.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GamepadButtonEvent.PADDING2); }
@@ -333,20 +327,15 @@ public class SDL_GamepadButtonEvent extends Struct<SDL_GamepadButtonEvent> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_GamepadButtonEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_GamepadButtonEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_GamepadButtonEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_GamepadButtonEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_JoystickID")
-        public int which() { return SDL_GamepadButtonEvent.nwhich(address()); }
+        public @NativeType("SDL_JoystickID") int which() { return SDL_GamepadButtonEvent.nwhich(address()); }
         /** @return the value of the {@code button} field. */
-        @NativeType("Uint8")
-        public byte button() { return SDL_GamepadButtonEvent.nbutton(address()); }
+        public @NativeType("Uint8") byte button() { return SDL_GamepadButtonEvent.nbutton(address()); }
         /** @return the value of the {@code down} field. */
-        @NativeType("bool")
-        public boolean down() { return SDL_GamepadButtonEvent.ndown(address()); }
+        public @NativeType("bool") boolean down() { return SDL_GamepadButtonEvent.ndown(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_GamepadButtonEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_GamepadButtonEvent.ntype(address(), value); return this; }

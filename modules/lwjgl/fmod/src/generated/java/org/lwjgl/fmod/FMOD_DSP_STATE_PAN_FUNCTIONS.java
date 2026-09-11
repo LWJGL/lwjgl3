@@ -14,17 +14,16 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FMOD_DSP_STATE_PAN_FUNCTIONS {
- *     {@link FMOD_DSP_PAN_SUMMONOMATRIX_FUNCI FMOD_DSP_PAN_SUMMONOMATRIX_FUNC} summonomatrix;
- *     {@link FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNCI FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC} sumstereomatrix;
- *     {@link FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNCI FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC} sumsurroundmatrix;
- *     {@link FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNCI FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC} summonotosurroundmatrix;
- *     {@link FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNCI FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC} sumstereotosurroundmatrix;
- *     {@link FMOD_DSP_PAN_GETROLLOFFGAIN_FUNCI FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC} getrolloffgain;
+ *     {@link FMOD_DSP_PAN_SUMMONOMATRIX_FUNC FMOD_DSP_PAN_SUMMONOMATRIX_FUNC} summonomatrix;
+ *     {@link FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC} sumstereomatrix;
+ *     {@link FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC} sumsurroundmatrix;
+ *     {@link FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC} summonotosurroundmatrix;
+ *     {@link FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC} sumstereotosurroundmatrix;
+ *     {@link FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC} getrolloffgain;
  * }</code></pre>
  */
 public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNCTIONS> implements NativeResource {
@@ -45,14 +44,14 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
         GETROLLOFFGAIN;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMMONOMATRIX_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_DSP_PAN_GETROLLOFFGAIN_FUNCI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMMONOMATRIX_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -88,7 +87,8 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_STATE_PAN_FUNCTIONS(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,26 +108,26 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
     public FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC getrolloffgain() { return ngetrolloffgain(address()); }
 
     /** Sets the specified value to the {@code summonomatrix} field. */
-    public FMOD_DSP_STATE_PAN_FUNCTIONS summonomatrix(@NativeType("FMOD_DSP_PAN_SUMMONOMATRIX_FUNC") FMOD_DSP_PAN_SUMMONOMATRIX_FUNCI value) { nsummonomatrix(address(), value); return this; }
+    public FMOD_DSP_STATE_PAN_FUNCTIONS summonomatrix(FMOD_DSP_PAN_SUMMONOMATRIX_FUNC value) { nsummonomatrix(address(), value); return this; }
     /** Sets the specified value to the {@code sumstereomatrix} field. */
-    public FMOD_DSP_STATE_PAN_FUNCTIONS sumstereomatrix(@NativeType("FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC") FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNCI value) { nsumstereomatrix(address(), value); return this; }
+    public FMOD_DSP_STATE_PAN_FUNCTIONS sumstereomatrix(FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC value) { nsumstereomatrix(address(), value); return this; }
     /** Sets the specified value to the {@code sumsurroundmatrix} field. */
-    public FMOD_DSP_STATE_PAN_FUNCTIONS sumsurroundmatrix(@NativeType("FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC") FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNCI value) { nsumsurroundmatrix(address(), value); return this; }
+    public FMOD_DSP_STATE_PAN_FUNCTIONS sumsurroundmatrix(FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC value) { nsumsurroundmatrix(address(), value); return this; }
     /** Sets the specified value to the {@code summonotosurroundmatrix} field. */
-    public FMOD_DSP_STATE_PAN_FUNCTIONS summonotosurroundmatrix(@NativeType("FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC") FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNCI value) { nsummonotosurroundmatrix(address(), value); return this; }
+    public FMOD_DSP_STATE_PAN_FUNCTIONS summonotosurroundmatrix(FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC value) { nsummonotosurroundmatrix(address(), value); return this; }
     /** Sets the specified value to the {@code sumstereotosurroundmatrix} field. */
-    public FMOD_DSP_STATE_PAN_FUNCTIONS sumstereotosurroundmatrix(@NativeType("FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC") FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNCI value) { nsumstereotosurroundmatrix(address(), value); return this; }
+    public FMOD_DSP_STATE_PAN_FUNCTIONS sumstereotosurroundmatrix(FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC value) { nsumstereotosurroundmatrix(address(), value); return this; }
     /** Sets the specified value to the {@code getrolloffgain} field. */
-    public FMOD_DSP_STATE_PAN_FUNCTIONS getrolloffgain(@NativeType("FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC") FMOD_DSP_PAN_GETROLLOFFGAIN_FUNCI value) { ngetrolloffgain(address(), value); return this; }
+    public FMOD_DSP_STATE_PAN_FUNCTIONS getrolloffgain(FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC value) { ngetrolloffgain(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_DSP_STATE_PAN_FUNCTIONS set(
-        FMOD_DSP_PAN_SUMMONOMATRIX_FUNCI summonomatrix,
-        FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNCI sumstereomatrix,
-        FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNCI sumsurroundmatrix,
-        FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNCI summonotosurroundmatrix,
-        FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNCI sumstereotosurroundmatrix,
-        FMOD_DSP_PAN_GETROLLOFFGAIN_FUNCI getrolloffgain
+        FMOD_DSP_PAN_SUMMONOMATRIX_FUNC summonomatrix,
+        FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC sumstereomatrix,
+        FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC sumsurroundmatrix,
+        FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC summonotosurroundmatrix,
+        FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC sumstereotosurroundmatrix,
+        FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC getrolloffgain
     ) {
         summonomatrix(summonomatrix);
         sumstereomatrix(sumstereomatrix);
@@ -135,7 +135,6 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
         summonotosurroundmatrix(summonotosurroundmatrix);
         sumstereotosurroundmatrix(sumstereotosurroundmatrix);
         getrolloffgain(getrolloffgain);
-
         return this;
     }
 
@@ -165,7 +164,7 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
 
     /** Returns a new {@code FMOD_DSP_STATE_PAN_FUNCTIONS} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_STATE_PAN_FUNCTIONS create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_STATE_PAN_FUNCTIONS(memAddress(container), container);
     }
 
@@ -203,7 +202,7 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,31 +261,31 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #summonomatrix}. */
+    /** Unsafe version of {@link #summonomatrix() summonomatrix}. */
     public static FMOD_DSP_PAN_SUMMONOMATRIX_FUNC nsummonomatrix(long struct) { return FMOD_DSP_PAN_SUMMONOMATRIX_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMMONOMATRIX)); }
-    /** Unsafe version of {@link #sumstereomatrix}. */
+    /** Unsafe version of {@link #sumstereomatrix() sumstereomatrix}. */
     public static FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC nsumstereomatrix(long struct) { return FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSTEREOMATRIX)); }
-    /** Unsafe version of {@link #sumsurroundmatrix}. */
+    /** Unsafe version of {@link #sumsurroundmatrix() sumsurroundmatrix}. */
     public static FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC nsumsurroundmatrix(long struct) { return FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSURROUNDMATRIX)); }
-    /** Unsafe version of {@link #summonotosurroundmatrix}. */
+    /** Unsafe version of {@link #summonotosurroundmatrix() summonotosurroundmatrix}. */
     public static FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC nsummonotosurroundmatrix(long struct) { return FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMMONOTOSURROUNDMATRIX)); }
-    /** Unsafe version of {@link #sumstereotosurroundmatrix}. */
+    /** Unsafe version of {@link #sumstereotosurroundmatrix() sumstereotosurroundmatrix}. */
     public static FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC nsumstereotosurroundmatrix(long struct) { return FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSTEREOTOSURROUNDMATRIX)); }
-    /** Unsafe version of {@link #getrolloffgain}. */
+    /** Unsafe version of {@link #getrolloffgain() getrolloffgain}. */
     public static FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC ngetrolloffgain(long struct) { return FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC.create(memGetAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.GETROLLOFFGAIN)); }
 
-    /** Unsafe version of {@link #summonomatrix(FMOD_DSP_PAN_SUMMONOMATRIX_FUNCI) summonomatrix}. */
-    public static void nsummonomatrix(long struct, FMOD_DSP_PAN_SUMMONOMATRIX_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMMONOMATRIX, value.address()); }
-    /** Unsafe version of {@link #sumstereomatrix(FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNCI) sumstereomatrix}. */
-    public static void nsumstereomatrix(long struct, FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSTEREOMATRIX, value.address()); }
-    /** Unsafe version of {@link #sumsurroundmatrix(FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNCI) sumsurroundmatrix}. */
-    public static void nsumsurroundmatrix(long struct, FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSURROUNDMATRIX, value.address()); }
-    /** Unsafe version of {@link #summonotosurroundmatrix(FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNCI) summonotosurroundmatrix}. */
-    public static void nsummonotosurroundmatrix(long struct, FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMMONOTOSURROUNDMATRIX, value.address()); }
-    /** Unsafe version of {@link #sumstereotosurroundmatrix(FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNCI) sumstereotosurroundmatrix}. */
-    public static void nsumstereotosurroundmatrix(long struct, FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSTEREOTOSURROUNDMATRIX, value.address()); }
-    /** Unsafe version of {@link #getrolloffgain(FMOD_DSP_PAN_GETROLLOFFGAIN_FUNCI) getrolloffgain}. */
-    public static void ngetrolloffgain(long struct, FMOD_DSP_PAN_GETROLLOFFGAIN_FUNCI value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.GETROLLOFFGAIN, value.address()); }
+    /** Unsafe version of {@link #summonomatrix(FMOD_DSP_PAN_SUMMONOMATRIX_FUNC) summonomatrix}. */
+    public static void nsummonomatrix(long struct, FMOD_DSP_PAN_SUMMONOMATRIX_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMMONOMATRIX, value.address()); }
+    /** Unsafe version of {@link #sumstereomatrix(FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC) sumstereomatrix}. */
+    public static void nsumstereomatrix(long struct, FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSTEREOMATRIX, value.address()); }
+    /** Unsafe version of {@link #sumsurroundmatrix(FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC) sumsurroundmatrix}. */
+    public static void nsumsurroundmatrix(long struct, FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSURROUNDMATRIX, value.address()); }
+    /** Unsafe version of {@link #summonotosurroundmatrix(FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC) summonotosurroundmatrix}. */
+    public static void nsummonotosurroundmatrix(long struct, FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMMONOTOSURROUNDMATRIX, value.address()); }
+    /** Unsafe version of {@link #sumstereotosurroundmatrix(FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC) sumstereotosurroundmatrix}. */
+    public static void nsumstereotosurroundmatrix(long struct, FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.SUMSTEREOTOSURROUNDMATRIX, value.address()); }
+    /** Unsafe version of {@link #getrolloffgain(FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC) getrolloffgain}. */
+    public static void ngetrolloffgain(long struct, FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC value) { memPutAddress(struct + FMOD_DSP_STATE_PAN_FUNCTIONS.GETROLLOFFGAIN, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -359,17 +358,17 @@ public class FMOD_DSP_STATE_PAN_FUNCTIONS extends Struct<FMOD_DSP_STATE_PAN_FUNC
         public FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC getrolloffgain() { return FMOD_DSP_STATE_PAN_FUNCTIONS.ngetrolloffgain(address()); }
 
         /** Sets the specified value to the {@code summonomatrix} field. */
-        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer summonomatrix(@NativeType("FMOD_DSP_PAN_SUMMONOMATRIX_FUNC") FMOD_DSP_PAN_SUMMONOMATRIX_FUNCI value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsummonomatrix(address(), value); return this; }
+        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer summonomatrix(FMOD_DSP_PAN_SUMMONOMATRIX_FUNC value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsummonomatrix(address(), value); return this; }
         /** Sets the specified value to the {@code sumstereomatrix} field. */
-        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer sumstereomatrix(@NativeType("FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC") FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNCI value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsumstereomatrix(address(), value); return this; }
+        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer sumstereomatrix(FMOD_DSP_PAN_SUMSTEREOMATRIX_FUNC value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsumstereomatrix(address(), value); return this; }
         /** Sets the specified value to the {@code sumsurroundmatrix} field. */
-        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer sumsurroundmatrix(@NativeType("FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC") FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNCI value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsumsurroundmatrix(address(), value); return this; }
+        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer sumsurroundmatrix(FMOD_DSP_PAN_SUMSURROUNDMATRIX_FUNC value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsumsurroundmatrix(address(), value); return this; }
         /** Sets the specified value to the {@code summonotosurroundmatrix} field. */
-        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer summonotosurroundmatrix(@NativeType("FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC") FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNCI value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsummonotosurroundmatrix(address(), value); return this; }
+        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer summonotosurroundmatrix(FMOD_DSP_PAN_SUMMONOTOSURROUNDMATRIX_FUNC value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsummonotosurroundmatrix(address(), value); return this; }
         /** Sets the specified value to the {@code sumstereotosurroundmatrix} field. */
-        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer sumstereotosurroundmatrix(@NativeType("FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC") FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNCI value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsumstereotosurroundmatrix(address(), value); return this; }
+        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer sumstereotosurroundmatrix(FMOD_DSP_PAN_SUMSTEREOTOSURROUNDMATRIX_FUNC value) { FMOD_DSP_STATE_PAN_FUNCTIONS.nsumstereotosurroundmatrix(address(), value); return this; }
         /** Sets the specified value to the {@code getrolloffgain} field. */
-        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer getrolloffgain(@NativeType("FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC") FMOD_DSP_PAN_GETROLLOFFGAIN_FUNCI value) { FMOD_DSP_STATE_PAN_FUNCTIONS.ngetrolloffgain(address(), value); return this; }
+        public FMOD_DSP_STATE_PAN_FUNCTIONS.Buffer getrolloffgain(FMOD_DSP_PAN_GETROLLOFFGAIN_FUNC value) { FMOD_DSP_STATE_PAN_FUNCTIONS.ngetrolloffgain(address(), value); return this; }
 
     }
 

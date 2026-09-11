@@ -5,8 +5,6 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
-
 public class EXTShaderFramebufferFetchNonCoherent {
 
     static { GL.initialize(); }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
         JOINTLOCATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyJointLocationsBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code allJointPosesTracked} field. */
-    @NativeType("XrBool32")
-    public boolean allJointPosesTracked() { return nallJointPosesTracked(address()) != 0; }
+    public @NativeType("XrBool32") boolean allJointPosesTracked() { return nallJointPosesTracked(address()) != 0; }
     /** @return the value of the {@code jointLocationCount} field. */
-    @NativeType("uint32_t")
-    public int jointLocationCount() { return njointLocationCount(address()); }
+    public @NativeType("uint32_t") int jointLocationCount() { return njointLocationCount(address()); }
     /** @return a {@link XrBodyJointLocationBD.Buffer} view of the struct array pointed to by the {@code jointLocations} field. */
-    @NativeType("XrBodyJointLocationBD *")
-    public XrBodyJointLocationBD.Buffer jointLocations() { return njointLocations(address()); }
+    public @NativeType("XrBodyJointLocationBD *") XrBodyJointLocationBD.Buffer jointLocations() { return njointLocations(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyJointLocationsBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -127,7 +122,6 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
         next(next);
         allJointPosesTracked(allJointPosesTracked);
         jointLocations(jointLocations);
-
         return this;
     }
 
@@ -157,7 +151,7 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
 
     /** Returns a new {@code XrBodyJointLocationsBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyJointLocationsBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyJointLocationsBD(memAddress(container), container);
     }
 
@@ -195,7 +189,7 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
      * @param capacity the buffer capacity
      */
     public static XrBodyJointLocationsBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +248,15 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyJointLocationsBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyJointLocationsBD.NEXT); }
-    /** Unsafe version of {@link #allJointPosesTracked}. */
+    /** Unsafe version of {@link #allJointPosesTracked() allJointPosesTracked}. */
     public static int nallJointPosesTracked(long struct) { return memGetInt(struct + XrBodyJointLocationsBD.ALLJOINTPOSESTRACKED); }
-    /** Unsafe version of {@link #jointLocationCount}. */
+    /** Unsafe version of {@link #jointLocationCount() jointLocationCount}. */
     public static int njointLocationCount(long struct) { return memGetInt(struct + XrBodyJointLocationsBD.JOINTLOCATIONCOUNT); }
-    /** Unsafe version of {@link #jointLocations}. */
+    /** Unsafe version of {@link #jointLocations() jointLocations}. */
     public static XrBodyJointLocationBD.Buffer njointLocations(long struct) { return XrBodyJointLocationBD.create(memGetAddress(struct + XrBodyJointLocationsBD.JOINTLOCATIONS), njointLocationCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -274,7 +268,10 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
     /** Sets the specified value to the {@code jointLocationCount} field of the specified {@code struct}. */
     public static void njointLocationCount(long struct, int value) { memPutInt(struct + XrBodyJointLocationsBD.JOINTLOCATIONCOUNT, value); }
     /** Unsafe version of {@link #jointLocations(XrBodyJointLocationBD.Buffer) jointLocations}. */
-    public static void njointLocations(long struct, XrBodyJointLocationBD.Buffer value) { memPutAddress(struct + XrBodyJointLocationsBD.JOINTLOCATIONS, value.address()); njointLocationCount(struct, value.remaining()); }
+    public static void njointLocations(long struct, XrBodyJointLocationBD.Buffer value) {
+        memPutAddress(struct + XrBodyJointLocationsBD.JOINTLOCATIONS, value.address());
+        njointLocationCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -329,20 +326,15 @@ public class XrBodyJointLocationsBD extends Struct<XrBodyJointLocationsBD> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyJointLocationsBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyJointLocationsBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBodyJointLocationsBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBodyJointLocationsBD.nnext(address()); }
         /** @return the value of the {@code allJointPosesTracked} field. */
-        @NativeType("XrBool32")
-        public boolean allJointPosesTracked() { return XrBodyJointLocationsBD.nallJointPosesTracked(address()) != 0; }
+        public @NativeType("XrBool32") boolean allJointPosesTracked() { return XrBodyJointLocationsBD.nallJointPosesTracked(address()) != 0; }
         /** @return the value of the {@code jointLocationCount} field. */
-        @NativeType("uint32_t")
-        public int jointLocationCount() { return XrBodyJointLocationsBD.njointLocationCount(address()); }
+        public @NativeType("uint32_t") int jointLocationCount() { return XrBodyJointLocationsBD.njointLocationCount(address()); }
         /** @return a {@link XrBodyJointLocationBD.Buffer} view of the struct array pointed to by the {@code jointLocations} field. */
-        @NativeType("XrBodyJointLocationBD *")
-        public XrBodyJointLocationBD.Buffer jointLocations() { return XrBodyJointLocationsBD.njointLocations(address()); }
+        public @NativeType("XrBodyJointLocationBD *") XrBodyJointLocationBD.Buffer jointLocations() { return XrBodyJointLocationsBD.njointLocations(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyJointLocationsBD.Buffer type(@NativeType("XrStructureType") int value) { XrBodyJointLocationsBD.ntype(address(), value); return this; }

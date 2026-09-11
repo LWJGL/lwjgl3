@@ -5,8 +5,6 @@
  */
 package org.lwjgl.opengles;
 
-import org.lwjgl.system.*;
-
 public class NVTextureBarrier {
 
     static { GLES.initialize(); }

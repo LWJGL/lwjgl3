@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class VkClusterAccelerationStructureGetTemplateIndicesInfoNV extends Stru
         CLUSTERTEMPLATEADDRESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8)
         );
 
@@ -60,15 +59,15 @@ public class VkClusterAccelerationStructureGetTemplateIndicesInfoNV extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureGetTemplateIndicesInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code clusterTemplateAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long clusterTemplateAddress() { return nclusterTemplateAddress(address()); }
+    public @NativeType("VkDeviceAddress") long clusterTemplateAddress() { return nclusterTemplateAddress(address()); }
 
     /** Sets the specified value to the {@code clusterTemplateAddress} field. */
     public VkClusterAccelerationStructureGetTemplateIndicesInfoNV clusterTemplateAddress(@NativeType("VkDeviceAddress") long value) { nclusterTemplateAddress(address(), value); return this; }
@@ -99,7 +98,7 @@ public class VkClusterAccelerationStructureGetTemplateIndicesInfoNV extends Stru
 
     /** Returns a new {@code VkClusterAccelerationStructureGetTemplateIndicesInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureGetTemplateIndicesInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureGetTemplateIndicesInfoNV(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class VkClusterAccelerationStructureGetTemplateIndicesInfoNV extends Stru
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureGetTemplateIndicesInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +195,7 @@ public class VkClusterAccelerationStructureGetTemplateIndicesInfoNV extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #clusterTemplateAddress}. */
+    /** Unsafe version of {@link #clusterTemplateAddress() clusterTemplateAddress}. */
     public static long nclusterTemplateAddress(long struct) { return memGetLong(struct + VkClusterAccelerationStructureGetTemplateIndicesInfoNV.CLUSTERTEMPLATEADDRESS); }
 
     /** Unsafe version of {@link #clusterTemplateAddress(long) clusterTemplateAddress}. */
@@ -246,8 +245,7 @@ public class VkClusterAccelerationStructureGetTemplateIndicesInfoNV extends Stru
         }
 
         /** @return the value of the {@code clusterTemplateAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long clusterTemplateAddress() { return VkClusterAccelerationStructureGetTemplateIndicesInfoNV.nclusterTemplateAddress(address()); }
+        public @NativeType("VkDeviceAddress") long clusterTemplateAddress() { return VkClusterAccelerationStructureGetTemplateIndicesInfoNV.nclusterTemplateAddress(address()); }
 
         /** Sets the specified value to the {@code clusterTemplateAddress} field. */
         public VkClusterAccelerationStructureGetTemplateIndicesInfoNV.Buffer clusterTemplateAddress(@NativeType("VkDeviceAddress") long value) { VkClusterAccelerationStructureGetTemplateIndicesInfoNV.nclusterTemplateAddress(address(), value); return this; }

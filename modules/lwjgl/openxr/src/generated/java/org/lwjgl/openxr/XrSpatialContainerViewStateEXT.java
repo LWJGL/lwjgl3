@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class XrSpatialContainerViewStateEXT extends Struct<XrSpatialContainerVie
     static {
         XrExtent2Di.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -82,27 +81,23 @@ public class XrSpatialContainerViewStateEXT extends Struct<XrSpatialContainerVie
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerViewStateEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewStateFlags} field. */
-    @NativeType("XrViewStateFlags")
-    public long viewStateFlags() { return nviewStateFlags(address()); }
+    public @NativeType("XrViewStateFlags") long viewStateFlags() { return nviewStateFlags(address()); }
     /** @return the value of the {@code viewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int viewConfigurationType() { return nviewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return nviewConfigurationType(address()); }
     /** @return the value of the {@code shouldSubmitLayers} field. */
-    @NativeType("XrBool32")
-    public boolean shouldSubmitLayers() { return nshouldSubmitLayers(address()) != 0; }
+    public @NativeType("XrBool32") boolean shouldSubmitLayers() { return nshouldSubmitLayers(address()) != 0; }
     /** @return a {@link XrExtent2Di} view of the {@code recommendedImageExtent} field. */
     public XrExtent2Di recommendedImageExtent() { return nrecommendedImageExtent(address()); }
 
@@ -138,7 +133,6 @@ public class XrSpatialContainerViewStateEXT extends Struct<XrSpatialContainerVie
         viewConfigurationType(viewConfigurationType);
         shouldSubmitLayers(shouldSubmitLayers);
         recommendedImageExtent(recommendedImageExtent);
-
         return this;
     }
 
@@ -168,7 +162,7 @@ public class XrSpatialContainerViewStateEXT extends Struct<XrSpatialContainerVie
 
     /** Returns a new {@code XrSpatialContainerViewStateEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerViewStateEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerViewStateEXT(memAddress(container), container);
     }
 
@@ -206,7 +200,7 @@ public class XrSpatialContainerViewStateEXT extends Struct<XrSpatialContainerVie
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerViewStateEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +259,17 @@ public class XrSpatialContainerViewStateEXT extends Struct<XrSpatialContainerVie
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerViewStateEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerViewStateEXT.NEXT); }
-    /** Unsafe version of {@link #viewStateFlags}. */
+    /** Unsafe version of {@link #viewStateFlags() viewStateFlags}. */
     public static long nviewStateFlags(long struct) { return memGetLong(struct + XrSpatialContainerViewStateEXT.VIEWSTATEFLAGS); }
-    /** Unsafe version of {@link #viewConfigurationType}. */
+    /** Unsafe version of {@link #viewConfigurationType() viewConfigurationType}. */
     public static int nviewConfigurationType(long struct) { return memGetInt(struct + XrSpatialContainerViewStateEXT.VIEWCONFIGURATIONTYPE); }
-    /** Unsafe version of {@link #shouldSubmitLayers}. */
+    /** Unsafe version of {@link #shouldSubmitLayers() shouldSubmitLayers}. */
     public static int nshouldSubmitLayers(long struct) { return memGetInt(struct + XrSpatialContainerViewStateEXT.SHOULDSUBMITLAYERS); }
-    /** Unsafe version of {@link #recommendedImageExtent}. */
+    /** Unsafe version of {@link #recommendedImageExtent() recommendedImageExtent}. */
     public static XrExtent2Di nrecommendedImageExtent(long struct) { return XrExtent2Di.create(struct + XrSpatialContainerViewStateEXT.RECOMMENDEDIMAGEEXTENT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -335,20 +329,15 @@ public class XrSpatialContainerViewStateEXT extends Struct<XrSpatialContainerVie
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerViewStateEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerViewStateEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialContainerViewStateEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialContainerViewStateEXT.nnext(address()); }
         /** @return the value of the {@code viewStateFlags} field. */
-        @NativeType("XrViewStateFlags")
-        public long viewStateFlags() { return XrSpatialContainerViewStateEXT.nviewStateFlags(address()); }
+        public @NativeType("XrViewStateFlags") long viewStateFlags() { return XrSpatialContainerViewStateEXT.nviewStateFlags(address()); }
         /** @return the value of the {@code viewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int viewConfigurationType() { return XrSpatialContainerViewStateEXT.nviewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return XrSpatialContainerViewStateEXT.nviewConfigurationType(address()); }
         /** @return the value of the {@code shouldSubmitLayers} field. */
-        @NativeType("XrBool32")
-        public boolean shouldSubmitLayers() { return XrSpatialContainerViewStateEXT.nshouldSubmitLayers(address()) != 0; }
+        public @NativeType("XrBool32") boolean shouldSubmitLayers() { return XrSpatialContainerViewStateEXT.nshouldSubmitLayers(address()) != 0; }
         /** @return a {@link XrExtent2Di} view of the {@code recommendedImageExtent} field. */
         public XrExtent2Di recommendedImageExtent() { return XrSpatialContainerViewStateEXT.nrecommendedImageExtent(address()); }
 

@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -41,8 +40,7 @@ public class NVShaderBufferLoad {
     // --- [ glIsBufferResidentNV ] ---
 
     /** {@code GLboolean glIsBufferResidentNV(GLenum target)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsBufferResidentNV(@NativeType("GLenum") int target);
+    public static native @NativeType("GLboolean") boolean glIsBufferResidentNV(@NativeType("GLenum") int target);
 
     // --- [ glMakeNamedBufferResidentNV ] ---
 
@@ -57,8 +55,7 @@ public class NVShaderBufferLoad {
     // --- [ glIsNamedBufferResidentNV ] ---
 
     /** {@code GLboolean glIsNamedBufferResidentNV(GLuint buffer)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsNamedBufferResidentNV(@NativeType("GLuint") int buffer);
+    public static native @NativeType("GLboolean") boolean glIsNamedBufferResidentNV(@NativeType("GLuint") int buffer);
 
     // --- [ glGetBufferParameterui64vNV ] ---
 
@@ -74,11 +71,11 @@ public class NVShaderBufferLoad {
     }
 
     /** {@code void glGetBufferParameterui64vNV(GLenum target, GLenum pname, GLuint64EXT * params)} */
-    @NativeType("void")
-    public static long glGetBufferParameterui64NV(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetBufferParameterui64NV(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetBufferParameterui64vNV(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -100,11 +97,11 @@ public class NVShaderBufferLoad {
     }
 
     /** {@code void glGetNamedBufferParameterui64vNV(GLuint buffer, GLenum pname, GLuint64EXT * params)} */
-    @NativeType("void")
-    public static long glGetNamedBufferParameterui64NV(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetNamedBufferParameterui64NV(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetNamedBufferParameterui64vNV(buffer, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -126,11 +123,11 @@ public class NVShaderBufferLoad {
     }
 
     /** {@code void glGetIntegerui64vNV(GLenum value, GLuint64EXT * result)} */
-    @NativeType("void")
-    public static long glGetIntegerui64NV(@NativeType("GLenum") int value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetIntegerui64NV(@NativeType("GLenum") int value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer result = stack.callocLong(1);
+            var result = stack.callocLong(1);
             nglGetIntegerui64vNV(value, memAddress(result));
             return result.get(0);
         } finally {
@@ -167,11 +164,11 @@ public class NVShaderBufferLoad {
     }
 
     /** {@code void glGetUniformui64vNV(GLuint program, GLint location, GLuint64EXT * params)} */
-    @NativeType("void")
-    public static long glGetUniformui64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetUniformui64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetUniformui64vNV(program, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -192,64 +189,6 @@ public class NVShaderBufferLoad {
     /** {@code void glProgramUniformui64vNV(GLuint program, GLint location, GLsizei count, GLuint64EXT const * value)} */
     public static void glProgramUniformui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT const *") LongBuffer value) {
         nglProgramUniformui64vNV(program, location, value.remaining(), memAddress(value));
-    }
-
-    /** {@code void glGetBufferParameterui64vNV(GLenum target, GLenum pname, GLuint64EXT * params)} */
-    public static void glGetBufferParameterui64vNV(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLuint64EXT *") long[] params) {
-        long __functionAddress = GL.getICD().glGetBufferParameterui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetNamedBufferParameterui64vNV(GLuint buffer, GLenum pname, GLuint64EXT * params)} */
-    public static void glGetNamedBufferParameterui64vNV(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname, @NativeType("GLuint64EXT *") long[] params) {
-        long __functionAddress = GL.getICD().glGetNamedBufferParameterui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(buffer, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetIntegerui64vNV(GLenum value, GLuint64EXT * result)} */
-    public static void glGetIntegerui64vNV(@NativeType("GLenum") int value, @NativeType("GLuint64EXT *") long[] result) {
-        long __functionAddress = GL.getICD().glGetIntegerui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(result, 1);
-        }
-        callPV(value, result, __functionAddress);
-    }
-
-    /** {@code void glUniformui64vNV(GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glUniformui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        long __functionAddress = GL.getICD().glUniformui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glGetUniformui64vNV(GLuint program, GLint location, GLuint64EXT * params)} */
-    public static void glGetUniformui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT *") long[] params) {
-        long __functionAddress = GL.getICD().glGetUniformui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(program, location, params, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformui64vNV(GLuint program, GLint location, GLsizei count, GLuint64EXT const * value)} */
-    public static void glProgramUniformui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64EXT const *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
     }
 
 }

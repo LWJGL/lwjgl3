@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVExplicitMultisample {
@@ -61,15 +60,5 @@ public class NVExplicitMultisample {
 
     /** {@code void glTexRenderbufferNV(GLenum target, GLuint renderbuffer)} */
     public static native void glTexRenderbufferNV(@NativeType("GLenum") int target, @NativeType("GLuint") int renderbuffer);
-
-    /** {@code void glGetMultisamplefvNV(GLenum pname, GLuint index, GLfloat * val)} */
-    public static void glGetMultisamplefvNV(@NativeType("GLenum") int pname, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] val) {
-        long __functionAddress = GL.getICD().glGetMultisamplefvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(val, 2);
-        }
-        callPV(pname, index, val, __functionAddress);
-    }
 
 }

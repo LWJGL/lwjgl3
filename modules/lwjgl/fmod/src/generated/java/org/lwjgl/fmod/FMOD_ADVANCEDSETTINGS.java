@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -77,7 +76,7 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
         MAXSPATIALOBJECTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -145,7 +144,8 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_ADVANCEDSETTINGS(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -170,22 +170,17 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
     /** @return the value of the {@code ASIONumChannels} field. */
     public int ASIONumChannels() { return nASIONumChannels(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ASIOChannelList} field. */
-    @NativeType("char **")
-    public PointerBuffer ASIOChannelList() { return nASIOChannelList(address()); }
+    public @NativeType("char **") PointerBuffer ASIOChannelList() { return nASIOChannelList(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code ASIOSpeakerList} field. */
-    @NativeType("FMOD_SPEAKER *")
-    public IntBuffer ASIOSpeakerList() { return nASIOSpeakerList(address()); }
+    public @NativeType("FMOD_SPEAKER *") IntBuffer ASIOSpeakerList() { return nASIOSpeakerList(address()); }
     /** @return the value of the {@code vol0virtualvol} field. */
     public float vol0virtualvol() { return nvol0virtualvol(address()); }
     /** @return the value of the {@code defaultDecodeBufferSize} field. */
-    @NativeType("unsigned int")
-    public int defaultDecodeBufferSize() { return ndefaultDecodeBufferSize(address()); }
+    public @NativeType("unsigned int") int defaultDecodeBufferSize() { return ndefaultDecodeBufferSize(address()); }
     /** @return the value of the {@code profilePort} field. */
-    @NativeType("unsigned short")
-    public short profilePort() { return nprofilePort(address()); }
+    public @NativeType("unsigned short") short profilePort() { return nprofilePort(address()); }
     /** @return the value of the {@code geometryMaxFadeTime} field. */
-    @NativeType("unsigned int")
-    public int geometryMaxFadeTime() { return ngeometryMaxFadeTime(address()); }
+    public @NativeType("unsigned int") int geometryMaxFadeTime() { return ngeometryMaxFadeTime(address()); }
     /** @return the value of the {@code distanceFilterCenterFreq} field. */
     public float distanceFilterCenterFreq() { return ndistanceFilterCenterFreq(address()); }
     /** @return the value of the {@code reverb3Dinstance} field. */
@@ -193,11 +188,9 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
     /** @return the value of the {@code DSPBufferPoolSize} field. */
     public int DSPBufferPoolSize() { return nDSPBufferPoolSize(address()); }
     /** @return the value of the {@code resamplerMethod} field. */
-    @NativeType("FMOD_DSP_RESAMPLER")
-    public int resamplerMethod() { return nresamplerMethod(address()); }
+    public @NativeType("FMOD_DSP_RESAMPLER") int resamplerMethod() { return nresamplerMethod(address()); }
     /** @return the value of the {@code randomSeed} field. */
-    @NativeType("unsigned int")
-    public int randomSeed() { return nrandomSeed(address()); }
+    public @NativeType("unsigned int") int randomSeed() { return nrandomSeed(address()); }
     /** @return the value of the {@code maxConvolutionThreads} field. */
     public int maxConvolutionThreads() { return nmaxConvolutionThreads(address()); }
     /** @return the value of the {@code maxSpatialObjects} field. */
@@ -295,7 +288,6 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
         randomSeed(randomSeed);
         maxConvolutionThreads(maxConvolutionThreads);
         maxSpatialObjects(maxSpatialObjects);
-
         return this;
     }
 
@@ -325,7 +317,7 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
 
     /** Returns a new {@code FMOD_ADVANCEDSETTINGS} instance allocated with {@link BufferUtils}. */
     public static FMOD_ADVANCEDSETTINGS create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_ADVANCEDSETTINGS(memAddress(container), container);
     }
 
@@ -363,7 +355,7 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
      * @param capacity the buffer capacity
      */
     public static FMOD_ADVANCEDSETTINGS.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -422,49 +414,49 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cbSize}. */
+    /** Unsafe version of {@link #cbSize() cbSize}. */
     public static int ncbSize(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.CBSIZE); }
-    /** Unsafe version of {@link #maxMPEGCodecs}. */
+    /** Unsafe version of {@link #maxMPEGCodecs() maxMPEGCodecs}. */
     public static int nmaxMPEGCodecs(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXMPEGCODECS); }
-    /** Unsafe version of {@link #maxADPCMCodecs}. */
+    /** Unsafe version of {@link #maxADPCMCodecs() maxADPCMCodecs}. */
     public static int nmaxADPCMCodecs(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXADPCMCODECS); }
-    /** Unsafe version of {@link #maxXMACodecs}. */
+    /** Unsafe version of {@link #maxXMACodecs() maxXMACodecs}. */
     public static int nmaxXMACodecs(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXXMACODECS); }
-    /** Unsafe version of {@link #maxVorbisCodecs}. */
+    /** Unsafe version of {@link #maxVorbisCodecs() maxVorbisCodecs}. */
     public static int nmaxVorbisCodecs(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXVORBISCODECS); }
-    /** Unsafe version of {@link #maxAT9Codecs}. */
+    /** Unsafe version of {@link #maxAT9Codecs() maxAT9Codecs}. */
     public static int nmaxAT9Codecs(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXAT9CODECS); }
-    /** Unsafe version of {@link #maxFADPCMCodecs}. */
+    /** Unsafe version of {@link #maxFADPCMCodecs() maxFADPCMCodecs}. */
     public static int nmaxFADPCMCodecs(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXFADPCMCODECS); }
-    /** Unsafe version of {@link #maxOpusCodecs}. */
+    /** Unsafe version of {@link #maxOpusCodecs() maxOpusCodecs}. */
     public static int nmaxOpusCodecs(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXOPUSCODECS); }
-    /** Unsafe version of {@link #ASIONumChannels}. */
+    /** Unsafe version of {@link #ASIONumChannels() ASIONumChannels}. */
     public static int nASIONumChannels(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.ASIONUMCHANNELS); }
     /** Unsafe version of {@link #ASIOChannelList() ASIOChannelList}. */
     public static PointerBuffer nASIOChannelList(long struct) { return memPointerBuffer(memGetAddress(struct + FMOD_ADVANCEDSETTINGS.ASIOCHANNELLIST), nASIONumChannels(struct)); }
     /** Unsafe version of {@link #ASIOSpeakerList() ASIOSpeakerList}. */
     public static IntBuffer nASIOSpeakerList(long struct) { return memIntBuffer(memGetAddress(struct + FMOD_ADVANCEDSETTINGS.ASIOSPEAKERLIST), nASIONumChannels(struct)); }
-    /** Unsafe version of {@link #vol0virtualvol}. */
+    /** Unsafe version of {@link #vol0virtualvol() vol0virtualvol}. */
     public static float nvol0virtualvol(long struct) { return memGetFloat(struct + FMOD_ADVANCEDSETTINGS.VOL0VIRTUALVOL); }
-    /** Unsafe version of {@link #defaultDecodeBufferSize}. */
+    /** Unsafe version of {@link #defaultDecodeBufferSize() defaultDecodeBufferSize}. */
     public static int ndefaultDecodeBufferSize(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.DEFAULTDECODEBUFFERSIZE); }
-    /** Unsafe version of {@link #profilePort}. */
+    /** Unsafe version of {@link #profilePort() profilePort}. */
     public static short nprofilePort(long struct) { return memGetShort(struct + FMOD_ADVANCEDSETTINGS.PROFILEPORT); }
-    /** Unsafe version of {@link #geometryMaxFadeTime}. */
+    /** Unsafe version of {@link #geometryMaxFadeTime() geometryMaxFadeTime}. */
     public static int ngeometryMaxFadeTime(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.GEOMETRYMAXFADETIME); }
-    /** Unsafe version of {@link #distanceFilterCenterFreq}. */
+    /** Unsafe version of {@link #distanceFilterCenterFreq() distanceFilterCenterFreq}. */
     public static float ndistanceFilterCenterFreq(long struct) { return memGetFloat(struct + FMOD_ADVANCEDSETTINGS.DISTANCEFILTERCENTERFREQ); }
-    /** Unsafe version of {@link #reverb3Dinstance}. */
+    /** Unsafe version of {@link #reverb3Dinstance() reverb3Dinstance}. */
     public static int nreverb3Dinstance(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.REVERB3DINSTANCE); }
-    /** Unsafe version of {@link #DSPBufferPoolSize}. */
+    /** Unsafe version of {@link #DSPBufferPoolSize() DSPBufferPoolSize}. */
     public static int nDSPBufferPoolSize(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.DSPBUFFERPOOLSIZE); }
-    /** Unsafe version of {@link #resamplerMethod}. */
+    /** Unsafe version of {@link #resamplerMethod() resamplerMethod}. */
     public static int nresamplerMethod(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.RESAMPLERMETHOD); }
-    /** Unsafe version of {@link #randomSeed}. */
+    /** Unsafe version of {@link #randomSeed() randomSeed}. */
     public static int nrandomSeed(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.RANDOMSEED); }
-    /** Unsafe version of {@link #maxConvolutionThreads}. */
+    /** Unsafe version of {@link #maxConvolutionThreads() maxConvolutionThreads}. */
     public static int nmaxConvolutionThreads(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXCONVOLUTIONTHREADS); }
-    /** Unsafe version of {@link #maxSpatialObjects}. */
+    /** Unsafe version of {@link #maxSpatialObjects() maxSpatialObjects}. */
     public static int nmaxSpatialObjects(long struct) { return memGetInt(struct + FMOD_ADVANCEDSETTINGS.MAXSPATIALOBJECTS); }
 
     /** Unsafe version of {@link #cbSize(int) cbSize}. */
@@ -584,22 +576,17 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
         /** @return the value of the {@code ASIONumChannels} field. */
         public int ASIONumChannels() { return FMOD_ADVANCEDSETTINGS.nASIONumChannels(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ASIOChannelList} field. */
-        @NativeType("char **")
-        public PointerBuffer ASIOChannelList() { return FMOD_ADVANCEDSETTINGS.nASIOChannelList(address()); }
+        public @NativeType("char **") PointerBuffer ASIOChannelList() { return FMOD_ADVANCEDSETTINGS.nASIOChannelList(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code ASIOSpeakerList} field. */
-        @NativeType("FMOD_SPEAKER *")
-        public IntBuffer ASIOSpeakerList() { return FMOD_ADVANCEDSETTINGS.nASIOSpeakerList(address()); }
+        public @NativeType("FMOD_SPEAKER *") IntBuffer ASIOSpeakerList() { return FMOD_ADVANCEDSETTINGS.nASIOSpeakerList(address()); }
         /** @return the value of the {@code vol0virtualvol} field. */
         public float vol0virtualvol() { return FMOD_ADVANCEDSETTINGS.nvol0virtualvol(address()); }
         /** @return the value of the {@code defaultDecodeBufferSize} field. */
-        @NativeType("unsigned int")
-        public int defaultDecodeBufferSize() { return FMOD_ADVANCEDSETTINGS.ndefaultDecodeBufferSize(address()); }
+        public @NativeType("unsigned int") int defaultDecodeBufferSize() { return FMOD_ADVANCEDSETTINGS.ndefaultDecodeBufferSize(address()); }
         /** @return the value of the {@code profilePort} field. */
-        @NativeType("unsigned short")
-        public short profilePort() { return FMOD_ADVANCEDSETTINGS.nprofilePort(address()); }
+        public @NativeType("unsigned short") short profilePort() { return FMOD_ADVANCEDSETTINGS.nprofilePort(address()); }
         /** @return the value of the {@code geometryMaxFadeTime} field. */
-        @NativeType("unsigned int")
-        public int geometryMaxFadeTime() { return FMOD_ADVANCEDSETTINGS.ngeometryMaxFadeTime(address()); }
+        public @NativeType("unsigned int") int geometryMaxFadeTime() { return FMOD_ADVANCEDSETTINGS.ngeometryMaxFadeTime(address()); }
         /** @return the value of the {@code distanceFilterCenterFreq} field. */
         public float distanceFilterCenterFreq() { return FMOD_ADVANCEDSETTINGS.ndistanceFilterCenterFreq(address()); }
         /** @return the value of the {@code reverb3Dinstance} field. */
@@ -607,11 +594,9 @@ public class FMOD_ADVANCEDSETTINGS extends Struct<FMOD_ADVANCEDSETTINGS> impleme
         /** @return the value of the {@code DSPBufferPoolSize} field. */
         public int DSPBufferPoolSize() { return FMOD_ADVANCEDSETTINGS.nDSPBufferPoolSize(address()); }
         /** @return the value of the {@code resamplerMethod} field. */
-        @NativeType("FMOD_DSP_RESAMPLER")
-        public int resamplerMethod() { return FMOD_ADVANCEDSETTINGS.nresamplerMethod(address()); }
+        public @NativeType("FMOD_DSP_RESAMPLER") int resamplerMethod() { return FMOD_ADVANCEDSETTINGS.nresamplerMethod(address()); }
         /** @return the value of the {@code randomSeed} field. */
-        @NativeType("unsigned int")
-        public int randomSeed() { return FMOD_ADVANCEDSETTINGS.nrandomSeed(address()); }
+        public @NativeType("unsigned int") int randomSeed() { return FMOD_ADVANCEDSETTINGS.nrandomSeed(address()); }
         /** @return the value of the {@code maxConvolutionThreads} field. */
         public int maxConvolutionThreads() { return FMOD_ADVANCEDSETTINGS.nmaxConvolutionThreads(address()); }
         /** @return the value of the {@code maxSpatialObjects} field. */

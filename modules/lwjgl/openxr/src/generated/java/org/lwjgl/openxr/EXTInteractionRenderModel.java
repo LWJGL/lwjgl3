@@ -7,15 +7,27 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTInteractionRenderModel {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateInteractionRenderModelIdsEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long getInfo, @FFMUnsigned int renderModelIdCapacityInput, @FFMPointer long renderModelIdCountOutput, @FFMNullable @FFMPointer long renderModelIds);
+        int EnumerateRenderModelSubactionPathsEXT(MemorySegment __functionAddress, @FFMPointer long renderModel, @FFMNullable @FFMPointer long info, @FFMUnsigned int pathCapacityInput, @FFMPointer long pathCountOutput, @FFMNullable @FFMPointer long paths);
+        int GetRenderModelPoseTopLevelUserPathEXT(MemorySegment __functionAddress, @FFMPointer long renderModel, @FFMPointer long info, @FFMPointer long topLevelUserPath);
+    }
 
     public static final int XR_EXT_interaction_render_model_SPEC_VERSION = 1;
 
@@ -37,16 +49,12 @@ public class EXTInteractionRenderModel {
 
     /** {@code XrResult xrEnumerateInteractionRenderModelIdsEXT(XrSession session, XrInteractionRenderModelIdsEnumerateInfoEXT const * getInfo, uint32_t renderModelIdCapacityInput, uint32_t * renderModelIdCountOutput, XrRenderModelIdEXT * renderModelIds)} */
     public static int nxrEnumerateInteractionRenderModelIdsEXT(XrSession session, long getInfo, int renderModelIdCapacityInput, long renderModelIdCountOutput, long renderModelIds) {
-        long __functionAddress = session.getCapabilities().xrEnumerateInteractionRenderModelIdsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(session.address(), getInfo, renderModelIdCapacityInput, renderModelIdCountOutput, renderModelIds, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateInteractionRenderModelIdsEXT;
+        return $.EnumerateInteractionRenderModelIdsEXT(__functionAddress, session.address(), getInfo, renderModelIdCapacityInput, renderModelIdCountOutput, renderModelIds);
     }
 
     /** {@code XrResult xrEnumerateInteractionRenderModelIdsEXT(XrSession session, XrInteractionRenderModelIdsEnumerateInfoEXT const * getInfo, uint32_t renderModelIdCapacityInput, uint32_t * renderModelIdCountOutput, XrRenderModelIdEXT * renderModelIds)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateInteractionRenderModelIdsEXT(XrSession session, @NativeType("XrInteractionRenderModelIdsEnumerateInfoEXT const *") XrInteractionRenderModelIdsEnumerateInfoEXT getInfo, @NativeType("uint32_t *") IntBuffer renderModelIdCountOutput, @NativeType("XrRenderModelIdEXT *") @Nullable LongBuffer renderModelIds) {
+    public static @NativeType("XrResult") int xrEnumerateInteractionRenderModelIdsEXT(XrSession session, @NativeType("XrInteractionRenderModelIdsEnumerateInfoEXT const *") XrInteractionRenderModelIdsEnumerateInfoEXT getInfo, @NativeType("uint32_t *") IntBuffer renderModelIdCountOutput, @Nullable @NativeType("XrRenderModelIdEXT *") LongBuffer renderModelIds) {
         if (CHECKS) {
             check(renderModelIdCountOutput, 1);
         }
@@ -57,16 +65,12 @@ public class EXTInteractionRenderModel {
 
     /** {@code XrResult xrEnumerateRenderModelSubactionPathsEXT(XrRenderModelEXT renderModel, XrInteractionRenderModelSubactionPathInfoEXT const * info, uint32_t pathCapacityInput, uint32_t * pathCountOutput, XrPath * paths)} */
     public static int nxrEnumerateRenderModelSubactionPathsEXT(XrRenderModelEXT renderModel, long info, int pathCapacityInput, long pathCountOutput, long paths) {
-        long __functionAddress = renderModel.getCapabilities().xrEnumerateRenderModelSubactionPathsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(renderModel.address(), info, pathCapacityInput, pathCountOutput, paths, __functionAddress);
+        var __functionAddress = renderModel.capabilities().xrEnumerateRenderModelSubactionPathsEXT;
+        return $.EnumerateRenderModelSubactionPathsEXT(__functionAddress, renderModel.address(), info, pathCapacityInput, pathCountOutput, paths);
     }
 
     /** {@code XrResult xrEnumerateRenderModelSubactionPathsEXT(XrRenderModelEXT renderModel, XrInteractionRenderModelSubactionPathInfoEXT const * info, uint32_t pathCapacityInput, uint32_t * pathCountOutput, XrPath * paths)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateRenderModelSubactionPathsEXT(XrRenderModelEXT renderModel, @NativeType("XrInteractionRenderModelSubactionPathInfoEXT const *") @Nullable XrInteractionRenderModelSubactionPathInfoEXT info, @NativeType("uint32_t *") IntBuffer pathCountOutput, @NativeType("XrPath *") @Nullable LongBuffer paths) {
+    public static @NativeType("XrResult") int xrEnumerateRenderModelSubactionPathsEXT(XrRenderModelEXT renderModel, @Nullable @NativeType("XrInteractionRenderModelSubactionPathInfoEXT const *") XrInteractionRenderModelSubactionPathInfoEXT info, @NativeType("uint32_t *") IntBuffer pathCountOutput, @Nullable @NativeType("XrPath *") LongBuffer paths) {
         if (CHECKS) {
             check(pathCountOutput, 1);
         }
@@ -77,17 +81,15 @@ public class EXTInteractionRenderModel {
 
     /** {@code XrResult xrGetRenderModelPoseTopLevelUserPathEXT(XrRenderModelEXT renderModel, XrInteractionRenderModelTopLevelUserPathGetInfoEXT const * info, XrPath * topLevelUserPath)} */
     public static int nxrGetRenderModelPoseTopLevelUserPathEXT(XrRenderModelEXT renderModel, long info, long topLevelUserPath) {
-        long __functionAddress = renderModel.getCapabilities().xrGetRenderModelPoseTopLevelUserPathEXT;
+        var __functionAddress = renderModel.capabilities().xrGetRenderModelPoseTopLevelUserPathEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrInteractionRenderModelTopLevelUserPathGetInfoEXT.validate(info);
         }
-        return callPPPI(renderModel.address(), info, topLevelUserPath, __functionAddress);
+        return $.GetRenderModelPoseTopLevelUserPathEXT(__functionAddress, renderModel.address(), info, topLevelUserPath);
     }
 
     /** {@code XrResult xrGetRenderModelPoseTopLevelUserPathEXT(XrRenderModelEXT renderModel, XrInteractionRenderModelTopLevelUserPathGetInfoEXT const * info, XrPath * topLevelUserPath)} */
-    @NativeType("XrResult")
-    public static int xrGetRenderModelPoseTopLevelUserPathEXT(XrRenderModelEXT renderModel, @NativeType("XrInteractionRenderModelTopLevelUserPathGetInfoEXT const *") XrInteractionRenderModelTopLevelUserPathGetInfoEXT info, @NativeType("XrPath *") LongBuffer topLevelUserPath) {
+    public static @NativeType("XrResult") int xrGetRenderModelPoseTopLevelUserPathEXT(XrRenderModelEXT renderModel, @NativeType("XrInteractionRenderModelTopLevelUserPathGetInfoEXT const *") XrInteractionRenderModelTopLevelUserPathGetInfoEXT info, @NativeType("XrPath *") LongBuffer topLevelUserPath) {
         if (CHECKS) {
             check(topLevelUserPath, 1);
         }

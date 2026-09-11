@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkImageTilingControlCreateInfoEXT extends Struct<VkImageTilingContr
         TILINGCONTROL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkImageTilingControlCreateInfoEXT extends Struct<VkImageTilingContr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageTilingControlCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tilingControl} field. */
-    @NativeType("VkImageTilingControlEXT")
-    public int tilingControl() { return ntilingControl(address()); }
+    public @NativeType("VkImageTilingControlEXT") int tilingControl() { return ntilingControl(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageTilingControlCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkImageTilingControlCreateInfoEXT extends Struct<VkImageTilingContr
         sType(sType);
         pNext(pNext);
         tilingControl(tilingControl);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkImageTilingControlCreateInfoEXT extends Struct<VkImageTilingContr
 
     /** Returns a new {@code VkImageTilingControlCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImageTilingControlCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageTilingControlCreateInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkImageTilingControlCreateInfoEXT extends Struct<VkImageTilingContr
      * @param capacity the buffer capacity
      */
     public static VkImageTilingControlCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkImageTilingControlCreateInfoEXT extends Struct<VkImageTilingContr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageTilingControlCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageTilingControlCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #tilingControl}. */
+    /** Unsafe version of {@link #tilingControl() tilingControl}. */
     public static int ntilingControl(long struct) { return memGetInt(struct + VkImageTilingControlCreateInfoEXT.TILINGCONTROL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkImageTilingControlCreateInfoEXT extends Struct<VkImageTilingContr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageTilingControlCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageTilingControlCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageTilingControlCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageTilingControlCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code tilingControl} field. */
-        @NativeType("VkImageTilingControlEXT")
-        public int tilingControl() { return VkImageTilingControlCreateInfoEXT.ntilingControl(address()); }
+        public @NativeType("VkImageTilingControlEXT") int tilingControl() { return VkImageTilingControlCreateInfoEXT.ntilingControl(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageTilingControlCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImageTilingControlCreateInfoEXT.nsType(address(), value); return this; }

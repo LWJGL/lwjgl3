@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkFramebufferMixedSamplesCombinationNV extends Struct<VkFramebuffer
         COLORSAMPLES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkFramebufferMixedSamplesCombinationNV extends Struct<VkFramebuffer
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFramebufferMixedSamplesCombinationNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code coverageReductionMode} field. */
-    @NativeType("VkCoverageReductionModeNV")
-    public int coverageReductionMode() { return ncoverageReductionMode(address()); }
+    public @NativeType("VkCoverageReductionModeNV") int coverageReductionMode() { return ncoverageReductionMode(address()); }
     /** @return the value of the {@code rasterizationSamples} field. */
-    @NativeType("VkSampleCountFlagBits")
-    public int rasterizationSamples() { return nrasterizationSamples(address()); }
+    public @NativeType("VkSampleCountFlagBits") int rasterizationSamples() { return nrasterizationSamples(address()); }
     /** @return the value of the {@code depthStencilSamples} field. */
-    @NativeType("VkSampleCountFlags")
-    public int depthStencilSamples() { return ndepthStencilSamples(address()); }
+    public @NativeType("VkSampleCountFlags") int depthStencilSamples() { return ndepthStencilSamples(address()); }
     /** @return the value of the {@code colorSamples} field. */
-    @NativeType("VkSampleCountFlags")
-    public int colorSamples() { return ncolorSamples(address()); }
+    public @NativeType("VkSampleCountFlags") int colorSamples() { return ncolorSamples(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkFramebufferMixedSamplesCombinationNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkFramebufferMixedSamplesCombinationNV extends Struct<VkFramebuffer
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkFramebufferMixedSamplesCombinationNV extends Struct<VkFramebuffer
 
     /** Returns a new {@code VkFramebufferMixedSamplesCombinationNV} instance allocated with {@link BufferUtils}. */
     public static VkFramebufferMixedSamplesCombinationNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFramebufferMixedSamplesCombinationNV(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkFramebufferMixedSamplesCombinationNV extends Struct<VkFramebuffer
      * @param capacity the buffer capacity
      */
     public static VkFramebufferMixedSamplesCombinationNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkFramebufferMixedSamplesCombinationNV extends Struct<VkFramebuffer
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFramebufferMixedSamplesCombinationNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFramebufferMixedSamplesCombinationNV.PNEXT); }
-    /** Unsafe version of {@link #coverageReductionMode}. */
+    /** Unsafe version of {@link #coverageReductionMode() coverageReductionMode}. */
     public static int ncoverageReductionMode(long struct) { return memGetInt(struct + VkFramebufferMixedSamplesCombinationNV.COVERAGEREDUCTIONMODE); }
-    /** Unsafe version of {@link #rasterizationSamples}. */
+    /** Unsafe version of {@link #rasterizationSamples() rasterizationSamples}. */
     public static int nrasterizationSamples(long struct) { return memGetInt(struct + VkFramebufferMixedSamplesCombinationNV.RASTERIZATIONSAMPLES); }
-    /** Unsafe version of {@link #depthStencilSamples}. */
+    /** Unsafe version of {@link #depthStencilSamples() depthStencilSamples}. */
     public static int ndepthStencilSamples(long struct) { return memGetInt(struct + VkFramebufferMixedSamplesCombinationNV.DEPTHSTENCILSAMPLES); }
-    /** Unsafe version of {@link #colorSamples}. */
+    /** Unsafe version of {@link #colorSamples() colorSamples}. */
     public static int ncolorSamples(long struct) { return memGetInt(struct + VkFramebufferMixedSamplesCombinationNV.COLORSAMPLES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkFramebufferMixedSamplesCombinationNV extends Struct<VkFramebuffer
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFramebufferMixedSamplesCombinationNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFramebufferMixedSamplesCombinationNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkFramebufferMixedSamplesCombinationNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkFramebufferMixedSamplesCombinationNV.npNext(address()); }
         /** @return the value of the {@code coverageReductionMode} field. */
-        @NativeType("VkCoverageReductionModeNV")
-        public int coverageReductionMode() { return VkFramebufferMixedSamplesCombinationNV.ncoverageReductionMode(address()); }
+        public @NativeType("VkCoverageReductionModeNV") int coverageReductionMode() { return VkFramebufferMixedSamplesCombinationNV.ncoverageReductionMode(address()); }
         /** @return the value of the {@code rasterizationSamples} field. */
-        @NativeType("VkSampleCountFlagBits")
-        public int rasterizationSamples() { return VkFramebufferMixedSamplesCombinationNV.nrasterizationSamples(address()); }
+        public @NativeType("VkSampleCountFlagBits") int rasterizationSamples() { return VkFramebufferMixedSamplesCombinationNV.nrasterizationSamples(address()); }
         /** @return the value of the {@code depthStencilSamples} field. */
-        @NativeType("VkSampleCountFlags")
-        public int depthStencilSamples() { return VkFramebufferMixedSamplesCombinationNV.ndepthStencilSamples(address()); }
+        public @NativeType("VkSampleCountFlags") int depthStencilSamples() { return VkFramebufferMixedSamplesCombinationNV.ndepthStencilSamples(address()); }
         /** @return the value of the {@code colorSamples} field. */
-        @NativeType("VkSampleCountFlags")
-        public int colorSamples() { return VkFramebufferMixedSamplesCombinationNV.ncolorSamples(address()); }
+        public @NativeType("VkSampleCountFlags") int colorSamples() { return VkFramebufferMixedSamplesCombinationNV.ncolorSamples(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkFramebufferMixedSamplesCombinationNV.Buffer sType(@NativeType("VkStructureType") int value) { VkFramebufferMixedSamplesCombinationNV.nsType(address(), value); return this; }

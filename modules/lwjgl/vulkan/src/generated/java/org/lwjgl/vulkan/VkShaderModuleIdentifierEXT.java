@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.EXTShaderModuleIdentifier.*;
 
 /**
@@ -43,7 +41,7 @@ public class VkShaderModuleIdentifierEXT extends Struct<VkShaderModuleIdentifier
         IDENTIFIER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -75,27 +73,23 @@ public class VkShaderModuleIdentifierEXT extends Struct<VkShaderModuleIdentifier
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderModuleIdentifierEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code identifierSize} field. */
-    @NativeType("uint32_t")
-    public int identifierSize() { return nidentifierSize(address()); }
+    public @NativeType("uint32_t") int identifierSize() { return nidentifierSize(address()); }
     /** @return a {@link ByteBuffer} view of the {@code identifier} field. */
-    @NativeType("uint8_t[VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT]")
-    public ByteBuffer identifier() { return nidentifier(address()); }
+    public @NativeType("uint8_t[VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT]") ByteBuffer identifier() { return nidentifier(address()); }
     /** @return the value at the specified index of the {@code identifier} field. */
-    @NativeType("uint8_t")
-    public byte identifier(int index) { return nidentifier(address(), index); }
+    public @NativeType("uint8_t") byte identifier(int index) { return nidentifier(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkShaderModuleIdentifierEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -111,7 +105,6 @@ public class VkShaderModuleIdentifierEXT extends Struct<VkShaderModuleIdentifier
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -141,7 +134,7 @@ public class VkShaderModuleIdentifierEXT extends Struct<VkShaderModuleIdentifier
 
     /** Returns a new {@code VkShaderModuleIdentifierEXT} instance allocated with {@link BufferUtils}. */
     public static VkShaderModuleIdentifierEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkShaderModuleIdentifierEXT(memAddress(container), container);
     }
 
@@ -179,7 +172,7 @@ public class VkShaderModuleIdentifierEXT extends Struct<VkShaderModuleIdentifier
      * @param capacity the buffer capacity
      */
     public static VkShaderModuleIdentifierEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,18 +231,16 @@ public class VkShaderModuleIdentifierEXT extends Struct<VkShaderModuleIdentifier
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkShaderModuleIdentifierEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkShaderModuleIdentifierEXT.PNEXT); }
-    /** Unsafe version of {@link #identifierSize}. */
+    /** Unsafe version of {@link #identifierSize() identifierSize}. */
     public static int nidentifierSize(long struct) { return memGetInt(struct + VkShaderModuleIdentifierEXT.IDENTIFIERSIZE); }
-    /** Unsafe version of {@link #identifier}. */
+    /** Unsafe version of {@link #identifier() identifier}. */
     public static ByteBuffer nidentifier(long struct) { return memByteBuffer(struct + VkShaderModuleIdentifierEXT.IDENTIFIER, nidentifierSize(struct)); }
     /** Unsafe version of {@link #identifier(int) identifier}. */
-    public static byte nidentifier(long struct, int index) {
-        return memGetByte(struct + VkShaderModuleIdentifierEXT.IDENTIFIER + check(index, VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT) * 1);
-    }
+    public static byte nidentifier(long struct, int index) { return memGetByte(struct + VkShaderModuleIdentifierEXT.IDENTIFIER + check(index, VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT) * 1); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkShaderModuleIdentifierEXT.STYPE, value); }
@@ -300,20 +291,15 @@ public class VkShaderModuleIdentifierEXT extends Struct<VkShaderModuleIdentifier
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkShaderModuleIdentifierEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkShaderModuleIdentifierEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkShaderModuleIdentifierEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkShaderModuleIdentifierEXT.npNext(address()); }
         /** @return the value of the {@code identifierSize} field. */
-        @NativeType("uint32_t")
-        public int identifierSize() { return VkShaderModuleIdentifierEXT.nidentifierSize(address()); }
+        public @NativeType("uint32_t") int identifierSize() { return VkShaderModuleIdentifierEXT.nidentifierSize(address()); }
         /** @return a {@link ByteBuffer} view of the {@code identifier} field. */
-        @NativeType("uint8_t[VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT]")
-        public ByteBuffer identifier() { return VkShaderModuleIdentifierEXT.nidentifier(address()); }
+        public @NativeType("uint8_t[VK_MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT]") ByteBuffer identifier() { return VkShaderModuleIdentifierEXT.nidentifier(address()); }
         /** @return the value at the specified index of the {@code identifier} field. */
-        @NativeType("uint8_t")
-        public byte identifier(int index) { return VkShaderModuleIdentifierEXT.nidentifier(address(), index); }
+        public @NativeType("uint8_t") byte identifier(int index) { return VkShaderModuleIdentifierEXT.nidentifier(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkShaderModuleIdentifierEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkShaderModuleIdentifierEXT.nsType(address(), value); return this; }

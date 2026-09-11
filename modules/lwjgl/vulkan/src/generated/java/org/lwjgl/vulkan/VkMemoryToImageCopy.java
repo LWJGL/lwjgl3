@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class VkMemoryToImageCopy extends Struct<VkMemoryToImageCopy> implements 
         VkOffset3D.createSafe(NULL);
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -93,27 +92,23 @@ public class VkMemoryToImageCopy extends Struct<VkMemoryToImageCopy> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryToImageCopy(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pHostPointer} field. */
-    @NativeType("void const *")
-    public long pHostPointer() { return npHostPointer(address()); }
+    public @NativeType("void const *") long pHostPointer() { return npHostPointer(address()); }
     /** @return the value of the {@code memoryRowLength} field. */
-    @NativeType("uint32_t")
-    public int memoryRowLength() { return nmemoryRowLength(address()); }
+    public @NativeType("uint32_t") int memoryRowLength() { return nmemoryRowLength(address()); }
     /** @return the value of the {@code memoryImageHeight} field. */
-    @NativeType("uint32_t")
-    public int memoryImageHeight() { return nmemoryImageHeight(address()); }
+    public @NativeType("uint32_t") int memoryImageHeight() { return nmemoryImageHeight(address()); }
     /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
     public VkImageSubresourceLayers imageSubresource() { return nimageSubresource(address()); }
     /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */
@@ -165,7 +160,6 @@ public class VkMemoryToImageCopy extends Struct<VkMemoryToImageCopy> implements 
         imageSubresource(imageSubresource);
         imageOffset(imageOffset);
         imageExtent(imageExtent);
-
         return this;
     }
 
@@ -195,7 +189,7 @@ public class VkMemoryToImageCopy extends Struct<VkMemoryToImageCopy> implements 
 
     /** Returns a new {@code VkMemoryToImageCopy} instance allocated with {@link BufferUtils}. */
     public static VkMemoryToImageCopy create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryToImageCopy(memAddress(container), container);
     }
 
@@ -233,7 +227,7 @@ public class VkMemoryToImageCopy extends Struct<VkMemoryToImageCopy> implements 
      * @param capacity the buffer capacity
      */
     public static VkMemoryToImageCopy.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -292,21 +286,21 @@ public class VkMemoryToImageCopy extends Struct<VkMemoryToImageCopy> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryToImageCopy.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryToImageCopy.PNEXT); }
-    /** Unsafe version of {@link #pHostPointer}. */
+    /** Unsafe version of {@link #pHostPointer() pHostPointer}. */
     public static long npHostPointer(long struct) { return memGetAddress(struct + VkMemoryToImageCopy.PHOSTPOINTER); }
-    /** Unsafe version of {@link #memoryRowLength}. */
+    /** Unsafe version of {@link #memoryRowLength() memoryRowLength}. */
     public static int nmemoryRowLength(long struct) { return memGetInt(struct + VkMemoryToImageCopy.MEMORYROWLENGTH); }
-    /** Unsafe version of {@link #memoryImageHeight}. */
+    /** Unsafe version of {@link #memoryImageHeight() memoryImageHeight}. */
     public static int nmemoryImageHeight(long struct) { return memGetInt(struct + VkMemoryToImageCopy.MEMORYIMAGEHEIGHT); }
-    /** Unsafe version of {@link #imageSubresource}. */
+    /** Unsafe version of {@link #imageSubresource() imageSubresource}. */
     public static VkImageSubresourceLayers nimageSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkMemoryToImageCopy.IMAGESUBRESOURCE); }
-    /** Unsafe version of {@link #imageOffset}. */
+    /** Unsafe version of {@link #imageOffset() imageOffset}. */
     public static VkOffset3D nimageOffset(long struct) { return VkOffset3D.create(struct + VkMemoryToImageCopy.IMAGEOFFSET); }
-    /** Unsafe version of {@link #imageExtent}. */
+    /** Unsafe version of {@link #imageExtent() imageExtent}. */
     public static VkExtent3D nimageExtent(long struct) { return VkExtent3D.create(struct + VkMemoryToImageCopy.IMAGEEXTENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -379,20 +373,15 @@ public class VkMemoryToImageCopy extends Struct<VkMemoryToImageCopy> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryToImageCopy.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryToImageCopy.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryToImageCopy.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryToImageCopy.npNext(address()); }
         /** @return the value of the {@code pHostPointer} field. */
-        @NativeType("void const *")
-        public long pHostPointer() { return VkMemoryToImageCopy.npHostPointer(address()); }
+        public @NativeType("void const *") long pHostPointer() { return VkMemoryToImageCopy.npHostPointer(address()); }
         /** @return the value of the {@code memoryRowLength} field. */
-        @NativeType("uint32_t")
-        public int memoryRowLength() { return VkMemoryToImageCopy.nmemoryRowLength(address()); }
+        public @NativeType("uint32_t") int memoryRowLength() { return VkMemoryToImageCopy.nmemoryRowLength(address()); }
         /** @return the value of the {@code memoryImageHeight} field. */
-        @NativeType("uint32_t")
-        public int memoryImageHeight() { return VkMemoryToImageCopy.nmemoryImageHeight(address()); }
+        public @NativeType("uint32_t") int memoryImageHeight() { return VkMemoryToImageCopy.nmemoryImageHeight(address()); }
         /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
         public VkImageSubresourceLayers imageSubresource() { return VkMemoryToImageCopy.nimageSubresource(address()); }
         /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */

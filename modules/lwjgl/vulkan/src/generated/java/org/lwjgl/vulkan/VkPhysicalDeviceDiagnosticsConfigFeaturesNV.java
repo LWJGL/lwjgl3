@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceDiagnosticsConfigFeaturesNV extends Struct<VkPhysic
         DIAGNOSTICSCONFIG;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceDiagnosticsConfigFeaturesNV extends Struct<VkPhysic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDiagnosticsConfigFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code diagnosticsConfig} field. */
-    @NativeType("VkBool32")
-    public boolean diagnosticsConfig() { return ndiagnosticsConfig(address()) != 0; }
+    public @NativeType("VkBool32") boolean diagnosticsConfig() { return ndiagnosticsConfig(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDiagnosticsConfigFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceDiagnosticsConfigFeaturesNV extends Struct<VkPhysic
         sType(sType);
         pNext(pNext);
         diagnosticsConfig(diagnosticsConfig);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceDiagnosticsConfigFeaturesNV extends Struct<VkPhysic
 
     /** Returns a new {@code VkPhysicalDeviceDiagnosticsConfigFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDiagnosticsConfigFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDiagnosticsConfigFeaturesNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceDiagnosticsConfigFeaturesNV extends Struct<VkPhysic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDiagnosticsConfigFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceDiagnosticsConfigFeaturesNV extends Struct<VkPhysic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDiagnosticsConfigFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDiagnosticsConfigFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #diagnosticsConfig}. */
+    /** Unsafe version of {@link #diagnosticsConfig() diagnosticsConfig}. */
     public static int ndiagnosticsConfig(long struct) { return memGetInt(struct + VkPhysicalDeviceDiagnosticsConfigFeaturesNV.DIAGNOSTICSCONFIG); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceDiagnosticsConfigFeaturesNV extends Struct<VkPhysic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDiagnosticsConfigFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDiagnosticsConfigFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDiagnosticsConfigFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDiagnosticsConfigFeaturesNV.npNext(address()); }
         /** @return the value of the {@code diagnosticsConfig} field. */
-        @NativeType("VkBool32")
-        public boolean diagnosticsConfig() { return VkPhysicalDeviceDiagnosticsConfigFeaturesNV.ndiagnosticsConfig(address()) != 0; }
+        public @NativeType("VkBool32") boolean diagnosticsConfig() { return VkPhysicalDeviceDiagnosticsConfigFeaturesNV.ndiagnosticsConfig(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDiagnosticsConfigFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDiagnosticsConfigFeaturesNV.nsType(address(), value); return this; }

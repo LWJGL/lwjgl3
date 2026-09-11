@@ -38,7 +38,7 @@ public class VkPipelineExecutableStatisticValueKHR extends Struct<VkPipelineExec
         F64;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(4),
             __member(8),
             __member(8),
@@ -70,21 +70,19 @@ public class VkPipelineExecutableStatisticValueKHR extends Struct<VkPipelineExec
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineExecutableStatisticValueKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code b32} field. */
-    @NativeType("VkBool32")
-    public boolean b32() { return nb32(address()) != 0; }
+    public @NativeType("VkBool32") boolean b32() { return nb32(address()) != 0; }
     /** @return the value of the {@code i64} field. */
-    @NativeType("int64_t")
-    public long i64() { return ni64(address()); }
+    public @NativeType("int64_t") long i64() { return ni64(address()); }
     /** @return the value of the {@code u64} field. */
-    @NativeType("uint64_t")
-    public long u64() { return nu64(address()); }
+    public @NativeType("uint64_t") long u64() { return nu64(address()); }
     /** @return the value of the {@code f64} field. */
     public double f64() { return nf64(address()); }
 
@@ -117,13 +115,13 @@ public class VkPipelineExecutableStatisticValueKHR extends Struct<VkPipelineExec
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #b32}. */
+    /** Unsafe version of {@link #b32() b32}. */
     public static int nb32(long struct) { return memGetInt(struct + VkPipelineExecutableStatisticValueKHR.B32); }
-    /** Unsafe version of {@link #i64}. */
+    /** Unsafe version of {@link #i64() i64}. */
     public static long ni64(long struct) { return memGetLong(struct + VkPipelineExecutableStatisticValueKHR.I64); }
-    /** Unsafe version of {@link #u64}. */
+    /** Unsafe version of {@link #u64() u64}. */
     public static long nu64(long struct) { return memGetLong(struct + VkPipelineExecutableStatisticValueKHR.U64); }
-    /** Unsafe version of {@link #f64}. */
+    /** Unsafe version of {@link #f64() f64}. */
     public static double nf64(long struct) { return memGetDouble(struct + VkPipelineExecutableStatisticValueKHR.F64); }
 
     // -----------------------------------
@@ -170,14 +168,11 @@ public class VkPipelineExecutableStatisticValueKHR extends Struct<VkPipelineExec
         }
 
         /** @return the value of the {@code b32} field. */
-        @NativeType("VkBool32")
-        public boolean b32() { return VkPipelineExecutableStatisticValueKHR.nb32(address()) != 0; }
+        public @NativeType("VkBool32") boolean b32() { return VkPipelineExecutableStatisticValueKHR.nb32(address()) != 0; }
         /** @return the value of the {@code i64} field. */
-        @NativeType("int64_t")
-        public long i64() { return VkPipelineExecutableStatisticValueKHR.ni64(address()); }
+        public @NativeType("int64_t") long i64() { return VkPipelineExecutableStatisticValueKHR.ni64(address()); }
         /** @return the value of the {@code u64} field. */
-        @NativeType("uint64_t")
-        public long u64() { return VkPipelineExecutableStatisticValueKHR.nu64(address()); }
+        public @NativeType("uint64_t") long u64() { return VkPipelineExecutableStatisticValueKHR.nu64(address()); }
         /** @return the value of the {@code f64} field. */
         public double f64() { return VkPipelineExecutableStatisticValueKHR.nf64(address()); }
 

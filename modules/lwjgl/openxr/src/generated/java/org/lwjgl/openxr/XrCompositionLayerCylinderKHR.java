@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class XrCompositionLayerCylinderKHR extends Struct<XrCompositionLayerCyli
         XrSwapchainSubImage.createSafe(NULL);
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -100,27 +99,23 @@ public class XrCompositionLayerCylinderKHR extends Struct<XrCompositionLayerCyli
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerCylinderKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerFlags")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerFlags") long layerFlags() { return nlayerFlags(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code eyeVisibility} field. */
-    @NativeType("XrEyeVisibility")
-    public int eyeVisibility() { return neyeVisibility(address()); }
+    public @NativeType("XrEyeVisibility") int eyeVisibility() { return neyeVisibility(address()); }
     /** @return a {@link XrSwapchainSubImage} view of the {@code subImage} field. */
     public XrSwapchainSubImage subImage() { return nsubImage(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
@@ -182,7 +177,6 @@ public class XrCompositionLayerCylinderKHR extends Struct<XrCompositionLayerCyli
         radius(radius);
         centralAngle(centralAngle);
         aspectRatio(aspectRatio);
-
         return this;
     }
 
@@ -212,7 +206,7 @@ public class XrCompositionLayerCylinderKHR extends Struct<XrCompositionLayerCyli
 
     /** Returns a new {@code XrCompositionLayerCylinderKHR} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerCylinderKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerCylinderKHR(memAddress(container), container);
     }
 
@@ -255,7 +249,7 @@ public class XrCompositionLayerCylinderKHR extends Struct<XrCompositionLayerCyli
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerCylinderKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -319,25 +313,25 @@ public class XrCompositionLayerCylinderKHR extends Struct<XrCompositionLayerCyli
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerCylinderKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerCylinderKHR.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerCylinderKHR.LAYERFLAGS); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrCompositionLayerCylinderKHR.SPACE); }
-    /** Unsafe version of {@link #eyeVisibility}. */
+    /** Unsafe version of {@link #eyeVisibility() eyeVisibility}. */
     public static int neyeVisibility(long struct) { return memGetInt(struct + XrCompositionLayerCylinderKHR.EYEVISIBILITY); }
-    /** Unsafe version of {@link #subImage}. */
+    /** Unsafe version of {@link #subImage() subImage}. */
     public static XrSwapchainSubImage nsubImage(long struct) { return XrSwapchainSubImage.create(struct + XrCompositionLayerCylinderKHR.SUBIMAGE); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrCompositionLayerCylinderKHR.POSE); }
-    /** Unsafe version of {@link #radius}. */
+    /** Unsafe version of {@link #radius() radius}. */
     public static float nradius(long struct) { return memGetFloat(struct + XrCompositionLayerCylinderKHR.RADIUS); }
-    /** Unsafe version of {@link #centralAngle}. */
+    /** Unsafe version of {@link #centralAngle() centralAngle}. */
     public static float ncentralAngle(long struct) { return memGetFloat(struct + XrCompositionLayerCylinderKHR.CENTRALANGLE); }
-    /** Unsafe version of {@link #aspectRatio}. */
+    /** Unsafe version of {@link #aspectRatio() aspectRatio}. */
     public static float naspectRatio(long struct) { return memGetFloat(struct + XrCompositionLayerCylinderKHR.ASPECTRATIO); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -415,20 +409,15 @@ public class XrCompositionLayerCylinderKHR extends Struct<XrCompositionLayerCyli
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerCylinderKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerCylinderKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerCylinderKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerCylinderKHR.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerFlags")
-        public long layerFlags() { return XrCompositionLayerCylinderKHR.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerFlags") long layerFlags() { return XrCompositionLayerCylinderKHR.nlayerFlags(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrCompositionLayerCylinderKHR.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrCompositionLayerCylinderKHR.nspace(address()); }
         /** @return the value of the {@code eyeVisibility} field. */
-        @NativeType("XrEyeVisibility")
-        public int eyeVisibility() { return XrCompositionLayerCylinderKHR.neyeVisibility(address()); }
+        public @NativeType("XrEyeVisibility") int eyeVisibility() { return XrCompositionLayerCylinderKHR.neyeVisibility(address()); }
         /** @return a {@link XrSwapchainSubImage} view of the {@code subImage} field. */
         public XrSwapchainSubImage subImage() { return XrCompositionLayerCylinderKHR.nsubImage(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */

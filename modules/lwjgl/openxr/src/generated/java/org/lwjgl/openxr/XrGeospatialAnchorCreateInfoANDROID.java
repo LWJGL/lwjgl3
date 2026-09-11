@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrGeospatialAnchorCreateInfoANDROID extends Struct<XrGeospatialAnch
     static {
         XrGeospatialPoseANDROID.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -75,21 +74,19 @@ public class XrGeospatialAnchorCreateInfoANDROID extends Struct<XrGeospatialAnch
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGeospatialAnchorCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code geospatialTracker} field. */
-    @NativeType("XrGeospatialTrackerANDROID")
-    public long geospatialTracker() { return ngeospatialTracker(address()); }
+    public @NativeType("XrGeospatialTrackerANDROID") long geospatialTracker() { return ngeospatialTracker(address()); }
     /** @return a {@link XrGeospatialPoseANDROID} view of the {@code geospatialPose} field. */
     public XrGeospatialPoseANDROID geospatialPose() { return ngeospatialPose(address()); }
 
@@ -117,7 +114,6 @@ public class XrGeospatialAnchorCreateInfoANDROID extends Struct<XrGeospatialAnch
         next(next);
         geospatialTracker(geospatialTracker);
         geospatialPose(geospatialPose);
-
         return this;
     }
 
@@ -147,7 +143,7 @@ public class XrGeospatialAnchorCreateInfoANDROID extends Struct<XrGeospatialAnch
 
     /** Returns a new {@code XrGeospatialAnchorCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGeospatialAnchorCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGeospatialAnchorCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -185,7 +181,7 @@ public class XrGeospatialAnchorCreateInfoANDROID extends Struct<XrGeospatialAnch
      * @param capacity the buffer capacity
      */
     public static XrGeospatialAnchorCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +240,13 @@ public class XrGeospatialAnchorCreateInfoANDROID extends Struct<XrGeospatialAnch
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGeospatialAnchorCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGeospatialAnchorCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #geospatialTracker}. */
+    /** Unsafe version of {@link #geospatialTracker() geospatialTracker}. */
     public static long ngeospatialTracker(long struct) { return memGetAddress(struct + XrGeospatialAnchorCreateInfoANDROID.GEOSPATIALTRACKER); }
-    /** Unsafe version of {@link #geospatialPose}. */
+    /** Unsafe version of {@link #geospatialPose() geospatialPose}. */
     public static XrGeospatialPoseANDROID ngeospatialPose(long struct) { return XrGeospatialPoseANDROID.create(struct + XrGeospatialAnchorCreateInfoANDROID.GEOSPATIALPOSE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -315,14 +311,11 @@ public class XrGeospatialAnchorCreateInfoANDROID extends Struct<XrGeospatialAnch
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGeospatialAnchorCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGeospatialAnchorCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGeospatialAnchorCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGeospatialAnchorCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code geospatialTracker} field. */
-        @NativeType("XrGeospatialTrackerANDROID")
-        public long geospatialTracker() { return XrGeospatialAnchorCreateInfoANDROID.ngeospatialTracker(address()); }
+        public @NativeType("XrGeospatialTrackerANDROID") long geospatialTracker() { return XrGeospatialAnchorCreateInfoANDROID.ngeospatialTracker(address()); }
         /** @return a {@link XrGeospatialPoseANDROID} view of the {@code geospatialPose} field. */
         public XrGeospatialPoseANDROID geospatialPose() { return XrGeospatialAnchorCreateInfoANDROID.ngeospatialPose(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class XrRect3DfFB extends Struct<XrRect3DfFB> implements NativeResource {
         XrOffset3DfFB.createSafe(NULL);
         XrExtent3DfFB.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrOffset3DfFB.SIZEOF, XrOffset3DfFB.ALIGNOF),
             __member(XrExtent3DfFB.SIZEOF, XrExtent3DfFB.ALIGNOF)
         );
@@ -67,7 +66,8 @@ public class XrRect3DfFB extends Struct<XrRect3DfFB> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRect3DfFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +94,6 @@ public class XrRect3DfFB extends Struct<XrRect3DfFB> implements NativeResource {
     ) {
         offset(offset);
         extent(extent);
-
         return this;
     }
 
@@ -124,7 +123,7 @@ public class XrRect3DfFB extends Struct<XrRect3DfFB> implements NativeResource {
 
     /** Returns a new {@code XrRect3DfFB} instance allocated with {@link BufferUtils}. */
     public static XrRect3DfFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRect3DfFB(memAddress(container), container);
     }
 
@@ -162,7 +161,7 @@ public class XrRect3DfFB extends Struct<XrRect3DfFB> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrRect3DfFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +220,9 @@ public class XrRect3DfFB extends Struct<XrRect3DfFB> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static XrOffset3DfFB noffset(long struct) { return XrOffset3DfFB.create(struct + XrRect3DfFB.OFFSET); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static XrExtent3DfFB nextent(long struct) { return XrExtent3DfFB.create(struct + XrRect3DfFB.EXTENT); }
 
     /** Unsafe version of {@link #offset(XrOffset3DfFB) offset}. */

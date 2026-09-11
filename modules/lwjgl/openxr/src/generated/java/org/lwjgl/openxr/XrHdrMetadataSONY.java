@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class XrHdrMetadataSONY extends Struct<XrHdrMetadataSONY> implements Nati
     static {
         XrXYColorSONY.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrXYColorSONY.SIZEOF, XrXYColorSONY.ALIGNOF),
@@ -98,18 +97,17 @@ public class XrHdrMetadataSONY extends Struct<XrHdrMetadataSONY> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHdrMetadataSONY(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrXYColorSONY} view of the {@code displayPrimaryRed} field. */
     public XrXYColorSONY displayPrimaryRed() { return ndisplayPrimaryRed(address()); }
     /** @return a {@link XrXYColorSONY} view of the {@code displayPrimaryGreen} field. */
@@ -181,7 +179,6 @@ public class XrHdrMetadataSONY extends Struct<XrHdrMetadataSONY> implements Nati
         minLuminance(minLuminance);
         maxContentLightLevel(maxContentLightLevel);
         maxFrameAverageLightLevel(maxFrameAverageLightLevel);
-
         return this;
     }
 
@@ -211,7 +208,7 @@ public class XrHdrMetadataSONY extends Struct<XrHdrMetadataSONY> implements Nati
 
     /** Returns a new {@code XrHdrMetadataSONY} instance allocated with {@link BufferUtils}. */
     public static XrHdrMetadataSONY create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHdrMetadataSONY(memAddress(container), container);
     }
 
@@ -249,7 +246,7 @@ public class XrHdrMetadataSONY extends Struct<XrHdrMetadataSONY> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrHdrMetadataSONY.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -308,25 +305,25 @@ public class XrHdrMetadataSONY extends Struct<XrHdrMetadataSONY> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHdrMetadataSONY.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHdrMetadataSONY.NEXT); }
-    /** Unsafe version of {@link #displayPrimaryRed}. */
+    /** Unsafe version of {@link #displayPrimaryRed() displayPrimaryRed}. */
     public static XrXYColorSONY ndisplayPrimaryRed(long struct) { return XrXYColorSONY.create(struct + XrHdrMetadataSONY.DISPLAYPRIMARYRED); }
-    /** Unsafe version of {@link #displayPrimaryGreen}. */
+    /** Unsafe version of {@link #displayPrimaryGreen() displayPrimaryGreen}. */
     public static XrXYColorSONY ndisplayPrimaryGreen(long struct) { return XrXYColorSONY.create(struct + XrHdrMetadataSONY.DISPLAYPRIMARYGREEN); }
-    /** Unsafe version of {@link #displayPrimaryBlue}. */
+    /** Unsafe version of {@link #displayPrimaryBlue() displayPrimaryBlue}. */
     public static XrXYColorSONY ndisplayPrimaryBlue(long struct) { return XrXYColorSONY.create(struct + XrHdrMetadataSONY.DISPLAYPRIMARYBLUE); }
-    /** Unsafe version of {@link #whitePoint}. */
+    /** Unsafe version of {@link #whitePoint() whitePoint}. */
     public static XrXYColorSONY nwhitePoint(long struct) { return XrXYColorSONY.create(struct + XrHdrMetadataSONY.WHITEPOINT); }
-    /** Unsafe version of {@link #maxLuminance}. */
+    /** Unsafe version of {@link #maxLuminance() maxLuminance}. */
     public static float nmaxLuminance(long struct) { return memGetFloat(struct + XrHdrMetadataSONY.MAXLUMINANCE); }
-    /** Unsafe version of {@link #minLuminance}. */
+    /** Unsafe version of {@link #minLuminance() minLuminance}. */
     public static float nminLuminance(long struct) { return memGetFloat(struct + XrHdrMetadataSONY.MINLUMINANCE); }
-    /** Unsafe version of {@link #maxContentLightLevel}. */
+    /** Unsafe version of {@link #maxContentLightLevel() maxContentLightLevel}. */
     public static float nmaxContentLightLevel(long struct) { return memGetFloat(struct + XrHdrMetadataSONY.MAXCONTENTLIGHTLEVEL); }
-    /** Unsafe version of {@link #maxFrameAverageLightLevel}. */
+    /** Unsafe version of {@link #maxFrameAverageLightLevel() maxFrameAverageLightLevel}. */
     public static float nmaxFrameAverageLightLevel(long struct) { return memGetFloat(struct + XrHdrMetadataSONY.MAXFRAMEAVERAGELIGHTLEVEL); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -394,11 +391,9 @@ public class XrHdrMetadataSONY extends Struct<XrHdrMetadataSONY> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHdrMetadataSONY.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHdrMetadataSONY.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHdrMetadataSONY.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHdrMetadataSONY.nnext(address()); }
         /** @return a {@link XrXYColorSONY} view of the {@code displayPrimaryRed} field. */
         public XrXYColorSONY displayPrimaryRed() { return XrHdrMetadataSONY.ndisplayPrimaryRed(address()); }
         /** @return a {@link XrXYColorSONY} view of the {@code displayPrimaryGreen} field. */

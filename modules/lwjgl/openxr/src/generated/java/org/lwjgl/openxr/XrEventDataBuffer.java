@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
         VARYING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, 4000)
@@ -69,24 +68,21 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code varying} field. */
-    @NativeType("uint8_t[4000]")
-    public ByteBuffer varying() { return nvarying(address()); }
+    public @NativeType("uint8_t[4000]") ByteBuffer varying() { return nvarying(address()); }
     /** @return the value at the specified index of the {@code varying} field. */
-    @NativeType("uint8_t")
-    public byte varying(int index) { return nvarying(address(), index); }
+    public @NativeType("uint8_t") byte varying(int index) { return nvarying(address(), index); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataBuffer type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -108,7 +104,6 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
         type(type);
         next(next);
         varying(varying);
-
         return this;
     }
 
@@ -138,7 +133,7 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
 
     /** Returns a new {@code XrEventDataBuffer} instance allocated with {@link BufferUtils}. */
     public static XrEventDataBuffer create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataBuffer(memAddress(container), container);
     }
 
@@ -176,7 +171,7 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrEventDataBuffer.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,16 +230,14 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataBuffer.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataBuffer.NEXT); }
-    /** Unsafe version of {@link #varying}. */
+    /** Unsafe version of {@link #varying() varying}. */
     public static ByteBuffer nvarying(long struct) { return memByteBuffer(struct + XrEventDataBuffer.VARYING, 4000); }
     /** Unsafe version of {@link #varying(int) varying}. */
-    public static byte nvarying(long struct, int index) {
-        return memGetByte(struct + XrEventDataBuffer.VARYING + check(index, 4000) * 1);
-    }
+    public static byte nvarying(long struct, int index) { return memGetByte(struct + XrEventDataBuffer.VARYING + check(index, 4000) * 1); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XrEventDataBuffer.TYPE, value); }
@@ -252,13 +245,13 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
     public static void nnext(long struct, long value) { memPutAddress(struct + XrEventDataBuffer.NEXT, value); }
     /** Unsafe version of {@link #varying(ByteBuffer) varying}. */
     public static void nvarying(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4000); }
+        if (CHECKS) {
+            checkGT(value, 4000);
+        }
         memCopy(memAddress(value), struct + XrEventDataBuffer.VARYING, value.remaining() * 1);
     }
     /** Unsafe version of {@link #varying(int, byte) varying}. */
-    public static void nvarying(long struct, int index, byte value) {
-        memPutByte(struct + XrEventDataBuffer.VARYING + check(index, 4000) * 1, value);
-    }
+    public static void nvarying(long struct, int index, byte value) { memPutByte(struct + XrEventDataBuffer.VARYING + check(index, 4000) * 1, value); }
 
     // -----------------------------------
 
@@ -304,17 +297,13 @@ public class XrEventDataBuffer extends Struct<XrEventDataBuffer> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataBuffer.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataBuffer.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataBuffer.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataBuffer.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code varying} field. */
-        @NativeType("uint8_t[4000]")
-        public ByteBuffer varying() { return XrEventDataBuffer.nvarying(address()); }
+        public @NativeType("uint8_t[4000]") ByteBuffer varying() { return XrEventDataBuffer.nvarying(address()); }
         /** @return the value at the specified index of the {@code varying} field. */
-        @NativeType("uint8_t")
-        public byte varying(int index) { return XrEventDataBuffer.nvarying(address(), index); }
+        public @NativeType("uint8_t") byte varying(int index) { return XrEventDataBuffer.nvarying(address(), index); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataBuffer.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataBuffer.ntype(address(), value); return this; }

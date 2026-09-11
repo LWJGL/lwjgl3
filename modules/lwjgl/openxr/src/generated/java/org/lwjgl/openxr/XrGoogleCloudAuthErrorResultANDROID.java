@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrGoogleCloudAuthErrorResultANDROID extends Struct<XrGoogleCloudAut
         ERROR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrGoogleCloudAuthErrorResultANDROID extends Struct<XrGoogleCloudAut
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGoogleCloudAuthErrorResultANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code error} field. */
-    @NativeType("XrGoogleCloudAuthErrorANDROID")
-    public int error() { return nerror(address()); }
+    public @NativeType("XrGoogleCloudAuthErrorANDROID") int error() { return nerror(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGoogleCloudAuthErrorResultANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrGoogleCloudAuthErrorResultANDROID extends Struct<XrGoogleCloudAut
         type(type);
         next(next);
         error(error);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrGoogleCloudAuthErrorResultANDROID extends Struct<XrGoogleCloudAut
 
     /** Returns a new {@code XrGoogleCloudAuthErrorResultANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGoogleCloudAuthErrorResultANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGoogleCloudAuthErrorResultANDROID(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrGoogleCloudAuthErrorResultANDROID extends Struct<XrGoogleCloudAut
      * @param capacity the buffer capacity
      */
     public static XrGoogleCloudAuthErrorResultANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrGoogleCloudAuthErrorResultANDROID extends Struct<XrGoogleCloudAut
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGoogleCloudAuthErrorResultANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGoogleCloudAuthErrorResultANDROID.NEXT); }
-    /** Unsafe version of {@link #error}. */
+    /** Unsafe version of {@link #error() error}. */
     public static int nerror(long struct) { return memGetInt(struct + XrGoogleCloudAuthErrorResultANDROID.ERROR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrGoogleCloudAuthErrorResultANDROID extends Struct<XrGoogleCloudAut
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGoogleCloudAuthErrorResultANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGoogleCloudAuthErrorResultANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrGoogleCloudAuthErrorResultANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrGoogleCloudAuthErrorResultANDROID.nnext(address()); }
         /** @return the value of the {@code error} field. */
-        @NativeType("XrGoogleCloudAuthErrorANDROID")
-        public int error() { return XrGoogleCloudAuthErrorResultANDROID.nerror(address()); }
+        public @NativeType("XrGoogleCloudAuthErrorANDROID") int error() { return XrGoogleCloudAuthErrorResultANDROID.nerror(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGoogleCloudAuthErrorResultANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrGoogleCloudAuthErrorResultANDROID.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
         UUIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpacesEraseInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spaceCount} field. */
-    @NativeType("uint32_t")
-    public int spaceCount() { return nspaceCount(address()); }
+    public @NativeType("uint32_t") int spaceCount() { return nspaceCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-    @NativeType("XrSpace *")
-    public @Nullable PointerBuffer spaces() { return nspaces(address()); }
+    public @Nullable @NativeType("XrSpace *") PointerBuffer spaces() { return nspaces(address()); }
     /** @return the value of the {@code uuidCount} field. */
-    @NativeType("uint32_t")
-    public int uuidCount() { return nuuidCount(address()); }
+    public @NativeType("uint32_t") int uuidCount() { return nuuidCount(address()); }
     /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-    @NativeType("XrUuidEXT *")
-    public XrUuidEXT.@Nullable Buffer uuids() { return nuuids(address()); }
+    public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer uuids() { return nuuids(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpacesEraseInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -135,7 +129,6 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
         spaces(spaces);
         uuidCount(uuidCount);
         uuids(uuids);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
 
     /** Returns a new {@code XrSpacesEraseInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrSpacesEraseInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpacesEraseInfoMETA(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
      * @param capacity the buffer capacity
      */
     public static XrSpacesEraseInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpacesEraseInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpacesEraseInfoMETA.NEXT); }
-    /** Unsafe version of {@link #spaceCount}. */
+    /** Unsafe version of {@link #spaceCount() spaceCount}. */
     public static int nspaceCount(long struct) { return memGetInt(struct + XrSpacesEraseInfoMETA.SPACECOUNT); }
     /** Unsafe version of {@link #spaces() spaces}. */
     public static @Nullable PointerBuffer nspaces(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrSpacesEraseInfoMETA.SPACES), nspaceCount(struct)); }
-    /** Unsafe version of {@link #uuidCount}. */
+    /** Unsafe version of {@link #uuidCount() uuidCount}. */
     public static int nuuidCount(long struct) { return memGetInt(struct + XrSpacesEraseInfoMETA.UUIDCOUNT); }
-    /** Unsafe version of {@link #uuids}. */
+    /** Unsafe version of {@link #uuids() uuids}. */
     public static XrUuidEXT.@Nullable Buffer nuuids(long struct) { return XrUuidEXT.createSafe(memGetAddress(struct + XrSpacesEraseInfoMETA.UUIDS), nuuidCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -282,11 +275,21 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
     /** Sets the specified value to the {@code spaceCount} field of the specified {@code struct}. */
     public static void nspaceCount(long struct, int value) { memPutInt(struct + XrSpacesEraseInfoMETA.SPACECOUNT, value); }
     /** Unsafe version of {@link #spaces(PointerBuffer) spaces}. */
-    public static void nspaces(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrSpacesEraseInfoMETA.SPACES, memAddressSafe(value)); if (value != null) { nspaceCount(struct, value.remaining()); } }
+    public static void nspaces(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrSpacesEraseInfoMETA.SPACES, memAddressSafe(value));
+        if (value != null) {
+            nspaceCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code uuidCount} field of the specified {@code struct}. */
     public static void nuuidCount(long struct, int value) { memPutInt(struct + XrSpacesEraseInfoMETA.UUIDCOUNT, value); }
     /** Unsafe version of {@link #uuids(XrUuidEXT.Buffer) uuids}. */
-    public static void nuuids(long struct, XrUuidEXT.@Nullable Buffer value) { memPutAddress(struct + XrSpacesEraseInfoMETA.UUIDS, memAddressSafe(value)); if (value != null) { nuuidCount(struct, value.remaining()); } }
+    public static void nuuids(long struct, XrUuidEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSpacesEraseInfoMETA.UUIDS, memAddressSafe(value));
+        if (value != null) {
+            nuuidCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -332,23 +335,17 @@ public class XrSpacesEraseInfoMETA extends Struct<XrSpacesEraseInfoMETA> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpacesEraseInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpacesEraseInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpacesEraseInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpacesEraseInfoMETA.nnext(address()); }
         /** @return the value of the {@code spaceCount} field. */
-        @NativeType("uint32_t")
-        public int spaceCount() { return XrSpacesEraseInfoMETA.nspaceCount(address()); }
+        public @NativeType("uint32_t") int spaceCount() { return XrSpacesEraseInfoMETA.nspaceCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-        @NativeType("XrSpace *")
-        public @Nullable PointerBuffer spaces() { return XrSpacesEraseInfoMETA.nspaces(address()); }
+        public @Nullable @NativeType("XrSpace *") PointerBuffer spaces() { return XrSpacesEraseInfoMETA.nspaces(address()); }
         /** @return the value of the {@code uuidCount} field. */
-        @NativeType("uint32_t")
-        public int uuidCount() { return XrSpacesEraseInfoMETA.nuuidCount(address()); }
+        public @NativeType("uint32_t") int uuidCount() { return XrSpacesEraseInfoMETA.nuuidCount(address()); }
         /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-        @NativeType("XrUuidEXT *")
-        public XrUuidEXT.@Nullable Buffer uuids() { return XrSpacesEraseInfoMETA.nuuids(address()); }
+        public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer uuids() { return XrSpacesEraseInfoMETA.nuuids(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpacesEraseInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSpacesEraseInfoMETA.ntype(address(), value); return this; }

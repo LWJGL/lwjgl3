@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -60,7 +59,7 @@ public class VkPhysicalDeviceShaderAtomicFloatFeaturesEXT extends Struct<VkPhysi
         SPARSEIMAGEFLOAT32ATOMICADD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -112,54 +111,41 @@ public class VkPhysicalDeviceShaderAtomicFloatFeaturesEXT extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderBufferFloat32Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat32Atomics() { return nshaderBufferFloat32Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat32Atomics() { return nshaderBufferFloat32Atomics(address()) != 0; }
     /** @return the value of the {@code shaderBufferFloat32AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat32AtomicAdd() { return nshaderBufferFloat32AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat32AtomicAdd() { return nshaderBufferFloat32AtomicAdd(address()) != 0; }
     /** @return the value of the {@code shaderBufferFloat64Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat64Atomics() { return nshaderBufferFloat64Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat64Atomics() { return nshaderBufferFloat64Atomics(address()) != 0; }
     /** @return the value of the {@code shaderBufferFloat64AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat64AtomicAdd() { return nshaderBufferFloat64AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat64AtomicAdd() { return nshaderBufferFloat64AtomicAdd(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat32Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat32Atomics() { return nshaderSharedFloat32Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat32Atomics() { return nshaderSharedFloat32Atomics(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat32AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat32AtomicAdd() { return nshaderSharedFloat32AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat32AtomicAdd() { return nshaderSharedFloat32AtomicAdd(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat64Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat64Atomics() { return nshaderSharedFloat64Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat64Atomics() { return nshaderSharedFloat64Atomics(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat64AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat64AtomicAdd() { return nshaderSharedFloat64AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat64AtomicAdd() { return nshaderSharedFloat64AtomicAdd(address()) != 0; }
     /** @return the value of the {@code shaderImageFloat32Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderImageFloat32Atomics() { return nshaderImageFloat32Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderImageFloat32Atomics() { return nshaderImageFloat32Atomics(address()) != 0; }
     /** @return the value of the {@code shaderImageFloat32AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean shaderImageFloat32AtomicAdd() { return nshaderImageFloat32AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderImageFloat32AtomicAdd() { return nshaderImageFloat32AtomicAdd(address()) != 0; }
     /** @return the value of the {@code sparseImageFloat32Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean sparseImageFloat32Atomics() { return nsparseImageFloat32Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean sparseImageFloat32Atomics() { return nsparseImageFloat32Atomics(address()) != 0; }
     /** @return the value of the {@code sparseImageFloat32AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean sparseImageFloat32AtomicAdd() { return nsparseImageFloat32AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean sparseImageFloat32AtomicAdd() { return nsparseImageFloat32AtomicAdd(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderAtomicFloatFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -223,7 +209,6 @@ public class VkPhysicalDeviceShaderAtomicFloatFeaturesEXT extends Struct<VkPhysi
         shaderImageFloat32AtomicAdd(shaderImageFloat32AtomicAdd);
         sparseImageFloat32Atomics(sparseImageFloat32Atomics);
         sparseImageFloat32AtomicAdd(sparseImageFloat32AtomicAdd);
-
         return this;
     }
 
@@ -253,7 +238,7 @@ public class VkPhysicalDeviceShaderAtomicFloatFeaturesEXT extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceShaderAtomicFloatFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderAtomicFloatFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderAtomicFloatFeaturesEXT(memAddress(container), container);
     }
 
@@ -291,7 +276,7 @@ public class VkPhysicalDeviceShaderAtomicFloatFeaturesEXT extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -350,33 +335,33 @@ public class VkPhysicalDeviceShaderAtomicFloatFeaturesEXT extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderBufferFloat32Atomics}. */
+    /** Unsafe version of {@link #shaderBufferFloat32Atomics() shaderBufferFloat32Atomics}. */
     public static int nshaderBufferFloat32Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERBUFFERFLOAT32ATOMICS); }
-    /** Unsafe version of {@link #shaderBufferFloat32AtomicAdd}. */
+    /** Unsafe version of {@link #shaderBufferFloat32AtomicAdd() shaderBufferFloat32AtomicAdd}. */
     public static int nshaderBufferFloat32AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERBUFFERFLOAT32ATOMICADD); }
-    /** Unsafe version of {@link #shaderBufferFloat64Atomics}. */
+    /** Unsafe version of {@link #shaderBufferFloat64Atomics() shaderBufferFloat64Atomics}. */
     public static int nshaderBufferFloat64Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERBUFFERFLOAT64ATOMICS); }
-    /** Unsafe version of {@link #shaderBufferFloat64AtomicAdd}. */
+    /** Unsafe version of {@link #shaderBufferFloat64AtomicAdd() shaderBufferFloat64AtomicAdd}. */
     public static int nshaderBufferFloat64AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERBUFFERFLOAT64ATOMICADD); }
-    /** Unsafe version of {@link #shaderSharedFloat32Atomics}. */
+    /** Unsafe version of {@link #shaderSharedFloat32Atomics() shaderSharedFloat32Atomics}. */
     public static int nshaderSharedFloat32Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERSHAREDFLOAT32ATOMICS); }
-    /** Unsafe version of {@link #shaderSharedFloat32AtomicAdd}. */
+    /** Unsafe version of {@link #shaderSharedFloat32AtomicAdd() shaderSharedFloat32AtomicAdd}. */
     public static int nshaderSharedFloat32AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERSHAREDFLOAT32ATOMICADD); }
-    /** Unsafe version of {@link #shaderSharedFloat64Atomics}. */
+    /** Unsafe version of {@link #shaderSharedFloat64Atomics() shaderSharedFloat64Atomics}. */
     public static int nshaderSharedFloat64Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERSHAREDFLOAT64ATOMICS); }
-    /** Unsafe version of {@link #shaderSharedFloat64AtomicAdd}. */
+    /** Unsafe version of {@link #shaderSharedFloat64AtomicAdd() shaderSharedFloat64AtomicAdd}. */
     public static int nshaderSharedFloat64AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERSHAREDFLOAT64ATOMICADD); }
-    /** Unsafe version of {@link #shaderImageFloat32Atomics}. */
+    /** Unsafe version of {@link #shaderImageFloat32Atomics() shaderImageFloat32Atomics}. */
     public static int nshaderImageFloat32Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERIMAGEFLOAT32ATOMICS); }
-    /** Unsafe version of {@link #shaderImageFloat32AtomicAdd}. */
+    /** Unsafe version of {@link #shaderImageFloat32AtomicAdd() shaderImageFloat32AtomicAdd}. */
     public static int nshaderImageFloat32AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SHADERIMAGEFLOAT32ATOMICADD); }
-    /** Unsafe version of {@link #sparseImageFloat32Atomics}. */
+    /** Unsafe version of {@link #sparseImageFloat32Atomics() sparseImageFloat32Atomics}. */
     public static int nsparseImageFloat32Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SPARSEIMAGEFLOAT32ATOMICS); }
-    /** Unsafe version of {@link #sparseImageFloat32AtomicAdd}. */
+    /** Unsafe version of {@link #sparseImageFloat32AtomicAdd() sparseImageFloat32AtomicAdd}. */
     public static int nsparseImageFloat32AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.SPARSEIMAGEFLOAT32ATOMICADD); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -452,47 +437,33 @@ public class VkPhysicalDeviceShaderAtomicFloatFeaturesEXT extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code shaderBufferFloat32Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat32Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat32Atomics(address()) != 0; }
         /** @return the value of the {@code shaderBufferFloat32AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat32AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat32AtomicAdd(address()) != 0; }
         /** @return the value of the {@code shaderBufferFloat64Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat64Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat64Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat64Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat64Atomics(address()) != 0; }
         /** @return the value of the {@code shaderBufferFloat64AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat64AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat64AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat64AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderBufferFloat64AtomicAdd(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat32Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat32Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat32Atomics(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat32AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat32AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat32AtomicAdd(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat64Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat64Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat64Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat64Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat64Atomics(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat64AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat64AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat64AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat64AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderSharedFloat64AtomicAdd(address()) != 0; }
         /** @return the value of the {@code shaderImageFloat32Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderImageFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderImageFloat32Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderImageFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderImageFloat32Atomics(address()) != 0; }
         /** @return the value of the {@code shaderImageFloat32AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean shaderImageFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderImageFloat32AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderImageFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nshaderImageFloat32AtomicAdd(address()) != 0; }
         /** @return the value of the {@code sparseImageFloat32Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean sparseImageFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nsparseImageFloat32Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean sparseImageFloat32Atomics() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nsparseImageFloat32Atomics(address()) != 0; }
         /** @return the value of the {@code sparseImageFloat32AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean sparseImageFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nsparseImageFloat32AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean sparseImageFloat32AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nsparseImageFloat32AtomicAdd(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderAtomicFloatFeaturesEXT.nsType(address(), value); return this; }

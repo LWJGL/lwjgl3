@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class VkImageResolve2 extends Struct<VkImageResolve2> implements NativeRe
         VkOffset3D.createSafe(NULL);
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkImageSubresourceLayers.SIZEOF, VkImageSubresourceLayers.ALIGNOF),
@@ -88,18 +87,17 @@ public class VkImageResolve2 extends Struct<VkImageResolve2> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageResolve2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkImageSubresourceLayers} view of the {@code srcSubresource} field. */
     public VkImageSubresourceLayers srcSubresource() { return nsrcSubresource(address()); }
     /** @return a {@link VkOffset3D} view of the {@code srcOffset} field. */
@@ -155,7 +153,6 @@ public class VkImageResolve2 extends Struct<VkImageResolve2> implements NativeRe
         dstSubresource(dstSubresource);
         dstOffset(dstOffset);
         extent(extent);
-
         return this;
     }
 
@@ -185,7 +182,7 @@ public class VkImageResolve2 extends Struct<VkImageResolve2> implements NativeRe
 
     /** Returns a new {@code VkImageResolve2} instance allocated with {@link BufferUtils}. */
     public static VkImageResolve2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageResolve2(memAddress(container), container);
     }
 
@@ -223,7 +220,7 @@ public class VkImageResolve2 extends Struct<VkImageResolve2> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static VkImageResolve2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -282,19 +279,19 @@ public class VkImageResolve2 extends Struct<VkImageResolve2> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageResolve2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageResolve2.PNEXT); }
-    /** Unsafe version of {@link #srcSubresource}. */
+    /** Unsafe version of {@link #srcSubresource() srcSubresource}. */
     public static VkImageSubresourceLayers nsrcSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkImageResolve2.SRCSUBRESOURCE); }
-    /** Unsafe version of {@link #srcOffset}. */
+    /** Unsafe version of {@link #srcOffset() srcOffset}. */
     public static VkOffset3D nsrcOffset(long struct) { return VkOffset3D.create(struct + VkImageResolve2.SRCOFFSET); }
-    /** Unsafe version of {@link #dstSubresource}. */
+    /** Unsafe version of {@link #dstSubresource() dstSubresource}. */
     public static VkImageSubresourceLayers ndstSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkImageResolve2.DSTSUBRESOURCE); }
-    /** Unsafe version of {@link #dstOffset}. */
+    /** Unsafe version of {@link #dstOffset() dstOffset}. */
     public static VkOffset3D ndstOffset(long struct) { return VkOffset3D.create(struct + VkImageResolve2.DSTOFFSET); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static VkExtent3D nextent(long struct) { return VkExtent3D.create(struct + VkImageResolve2.EXTENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -356,11 +353,9 @@ public class VkImageResolve2 extends Struct<VkImageResolve2> implements NativeRe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageResolve2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageResolve2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageResolve2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageResolve2.npNext(address()); }
         /** @return a {@link VkImageSubresourceLayers} view of the {@code srcSubresource} field. */
         public VkImageSubresourceLayers srcSubresource() { return VkImageResolve2.nsrcSubresource(address()); }
         /** @return a {@link VkOffset3D} view of the {@code srcOffset} field. */

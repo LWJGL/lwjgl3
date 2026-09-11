@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM extends Str
         MODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM extends Str
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkNeuralAcceleratorStatisticsModeARM")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkNeuralAcceleratorStatisticsModeARM") int mode() { return nmode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM extends Str
         sType(sType);
         pNext(pNext);
         mode(mode);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM extends Str
 
     /** Returns a new {@code VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM extends Str
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM extends Str
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.MODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM extends Str
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkNeuralAcceleratorStatisticsModeARM")
-        public int mode() { return VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.nmode(address()); }
+        public @NativeType("VkNeuralAcceleratorStatisticsModeARM") int mode() { return VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.nmode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM.nsType(address(), value); return this; }

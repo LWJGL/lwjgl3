@@ -7,17 +7,36 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METAVirtualKeyboard {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateVirtualKeyboardMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long keyboard);
+        int DestroyVirtualKeyboardMETA(MemorySegment __functionAddress, @FFMPointer long keyboard);
+        int CreateVirtualKeyboardSpaceMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long keyboard, @FFMPointer long createInfo, @FFMPointer long keyboardSpace);
+        int SuggestVirtualKeyboardLocationMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, @FFMPointer long locationInfo);
+        int GetVirtualKeyboardScaleMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, @FFMPointer long scale);
+        int SetVirtualKeyboardModelVisibilityMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, @FFMPointer long modelVisibility);
+        int GetVirtualKeyboardModelAnimationStatesMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, @FFMPointer long animationStates);
+        int GetVirtualKeyboardDirtyTexturesMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, @FFMUnsigned int textureIdCapacityInput, @FFMPointer long textureIdCountOutput, @FFMNullable @FFMPointer long textureIds);
+        int GetVirtualKeyboardTextureDataMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, long textureId, @FFMPointer long textureData);
+        int SendVirtualKeyboardInputMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, @FFMPointer long info, @FFMPointer long interactorRootPose);
+        int ChangeVirtualKeyboardTextContextMETA(MemorySegment __functionAddress, @FFMPointer long keyboard, @FFMPointer long changeInfo);
+    }
 
     public static final int XR_META_virtual_keyboard_SPEC_VERSION = 1;
 
@@ -59,7 +78,7 @@ public class METAVirtualKeyboard {
         XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_DIRECT_INDEX_TIP_LEFT_META  = 7,
         XR_VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_DIRECT_INDEX_TIP_RIGHT_META = 8;
 
-    public static final int XR_VIRTUAL_KEYBOARD_INPUT_STATE_PRESSED_BIT_META = 0x1;
+    public static final long XR_VIRTUAL_KEYBOARD_INPUT_STATE_PRESSED_BIT_META = 0x1L;
 
     protected METAVirtualKeyboard() {
         throw new UnsupportedOperationException();
@@ -69,16 +88,12 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrCreateVirtualKeyboardMETA(XrSession session, XrVirtualKeyboardCreateInfoMETA const * createInfo, XrVirtualKeyboardMETA * keyboard)} */
     public static int nxrCreateVirtualKeyboardMETA(XrSession session, long createInfo, long keyboard) {
-        long __functionAddress = session.getCapabilities().xrCreateVirtualKeyboardMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, keyboard, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateVirtualKeyboardMETA;
+        return $.CreateVirtualKeyboardMETA(__functionAddress, session.address(), createInfo, keyboard);
     }
 
     /** {@code XrResult xrCreateVirtualKeyboardMETA(XrSession session, XrVirtualKeyboardCreateInfoMETA const * createInfo, XrVirtualKeyboardMETA * keyboard)} */
-    @NativeType("XrResult")
-    public static int xrCreateVirtualKeyboardMETA(XrSession session, @NativeType("XrVirtualKeyboardCreateInfoMETA const *") XrVirtualKeyboardCreateInfoMETA createInfo, @NativeType("XrVirtualKeyboardMETA *") PointerBuffer keyboard) {
+    public static @NativeType("XrResult") int xrCreateVirtualKeyboardMETA(XrSession session, @NativeType("XrVirtualKeyboardCreateInfoMETA const *") XrVirtualKeyboardCreateInfoMETA createInfo, @NativeType("XrVirtualKeyboardMETA *") PointerBuffer keyboard) {
         if (CHECKS) {
             check(keyboard, 1);
         }
@@ -88,30 +103,24 @@ public class METAVirtualKeyboard {
     // --- [ xrDestroyVirtualKeyboardMETA ] ---
 
     /** {@code XrResult xrDestroyVirtualKeyboardMETA(XrVirtualKeyboardMETA keyboard)} */
-    @NativeType("XrResult")
-    public static int xrDestroyVirtualKeyboardMETA(XrVirtualKeyboardMETA keyboard) {
-        long __functionAddress = keyboard.getCapabilities().xrDestroyVirtualKeyboardMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(keyboard.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyVirtualKeyboardMETA(XrVirtualKeyboardMETA keyboard) {
+        var __functionAddress = keyboard.capabilities().xrDestroyVirtualKeyboardMETA;
+        return $.DestroyVirtualKeyboardMETA(__functionAddress, keyboard.address());
     }
 
     // --- [ xrCreateVirtualKeyboardSpaceMETA ] ---
 
     /** {@code XrResult xrCreateVirtualKeyboardSpaceMETA(XrSession session, XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardSpaceCreateInfoMETA const * createInfo, XrSpace * keyboardSpace)} */
     public static int nxrCreateVirtualKeyboardSpaceMETA(XrSession session, XrVirtualKeyboardMETA keyboard, long createInfo, long keyboardSpace) {
-        long __functionAddress = session.getCapabilities().xrCreateVirtualKeyboardSpaceMETA;
+        var __functionAddress = session.capabilities().xrCreateVirtualKeyboardSpaceMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrVirtualKeyboardSpaceCreateInfoMETA.validate(createInfo);
         }
-        return callPPPPI(session.address(), keyboard.address(), createInfo, keyboardSpace, __functionAddress);
+        return $.CreateVirtualKeyboardSpaceMETA(__functionAddress, session.address(), keyboard.address(), createInfo, keyboardSpace);
     }
 
     /** {@code XrResult xrCreateVirtualKeyboardSpaceMETA(XrSession session, XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardSpaceCreateInfoMETA const * createInfo, XrSpace * keyboardSpace)} */
-    @NativeType("XrResult")
-    public static int xrCreateVirtualKeyboardSpaceMETA(XrSession session, XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardSpaceCreateInfoMETA const *") XrVirtualKeyboardSpaceCreateInfoMETA createInfo, @NativeType("XrSpace *") PointerBuffer keyboardSpace) {
+    public static @NativeType("XrResult") int xrCreateVirtualKeyboardSpaceMETA(XrSession session, XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardSpaceCreateInfoMETA const *") XrVirtualKeyboardSpaceCreateInfoMETA createInfo, @NativeType("XrSpace *") PointerBuffer keyboardSpace) {
         if (CHECKS) {
             check(keyboardSpace, 1);
         }
@@ -122,17 +131,15 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrSuggestVirtualKeyboardLocationMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardLocationInfoMETA const * locationInfo)} */
     public static int nxrSuggestVirtualKeyboardLocationMETA(XrVirtualKeyboardMETA keyboard, long locationInfo) {
-        long __functionAddress = keyboard.getCapabilities().xrSuggestVirtualKeyboardLocationMETA;
+        var __functionAddress = keyboard.capabilities().xrSuggestVirtualKeyboardLocationMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrVirtualKeyboardLocationInfoMETA.validate(locationInfo);
         }
-        return callPPI(keyboard.address(), locationInfo, __functionAddress);
+        return $.SuggestVirtualKeyboardLocationMETA(__functionAddress, keyboard.address(), locationInfo);
     }
 
     /** {@code XrResult xrSuggestVirtualKeyboardLocationMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardLocationInfoMETA const * locationInfo)} */
-    @NativeType("XrResult")
-    public static int xrSuggestVirtualKeyboardLocationMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardLocationInfoMETA const *") XrVirtualKeyboardLocationInfoMETA locationInfo) {
+    public static @NativeType("XrResult") int xrSuggestVirtualKeyboardLocationMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardLocationInfoMETA const *") XrVirtualKeyboardLocationInfoMETA locationInfo) {
         return nxrSuggestVirtualKeyboardLocationMETA(keyboard, locationInfo.address());
     }
 
@@ -140,16 +147,12 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrGetVirtualKeyboardScaleMETA(XrVirtualKeyboardMETA keyboard, float * scale)} */
     public static int nxrGetVirtualKeyboardScaleMETA(XrVirtualKeyboardMETA keyboard, long scale) {
-        long __functionAddress = keyboard.getCapabilities().xrGetVirtualKeyboardScaleMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(keyboard.address(), scale, __functionAddress);
+        var __functionAddress = keyboard.capabilities().xrGetVirtualKeyboardScaleMETA;
+        return $.GetVirtualKeyboardScaleMETA(__functionAddress, keyboard.address(), scale);
     }
 
     /** {@code XrResult xrGetVirtualKeyboardScaleMETA(XrVirtualKeyboardMETA keyboard, float * scale)} */
-    @NativeType("XrResult")
-    public static int xrGetVirtualKeyboardScaleMETA(XrVirtualKeyboardMETA keyboard, @NativeType("float *") FloatBuffer scale) {
+    public static @NativeType("XrResult") int xrGetVirtualKeyboardScaleMETA(XrVirtualKeyboardMETA keyboard, @NativeType("float *") FloatBuffer scale) {
         if (CHECKS) {
             check(scale, 1);
         }
@@ -160,16 +163,12 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrSetVirtualKeyboardModelVisibilityMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardModelVisibilitySetInfoMETA const * modelVisibility)} */
     public static int nxrSetVirtualKeyboardModelVisibilityMETA(XrVirtualKeyboardMETA keyboard, long modelVisibility) {
-        long __functionAddress = keyboard.getCapabilities().xrSetVirtualKeyboardModelVisibilityMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(keyboard.address(), modelVisibility, __functionAddress);
+        var __functionAddress = keyboard.capabilities().xrSetVirtualKeyboardModelVisibilityMETA;
+        return $.SetVirtualKeyboardModelVisibilityMETA(__functionAddress, keyboard.address(), modelVisibility);
     }
 
     /** {@code XrResult xrSetVirtualKeyboardModelVisibilityMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardModelVisibilitySetInfoMETA const * modelVisibility)} */
-    @NativeType("XrResult")
-    public static int xrSetVirtualKeyboardModelVisibilityMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardModelVisibilitySetInfoMETA const *") XrVirtualKeyboardModelVisibilitySetInfoMETA modelVisibility) {
+    public static @NativeType("XrResult") int xrSetVirtualKeyboardModelVisibilityMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardModelVisibilitySetInfoMETA const *") XrVirtualKeyboardModelVisibilitySetInfoMETA modelVisibility) {
         return nxrSetVirtualKeyboardModelVisibilityMETA(keyboard, modelVisibility.address());
     }
 
@@ -177,16 +176,12 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrGetVirtualKeyboardModelAnimationStatesMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardModelAnimationStatesMETA * animationStates)} */
     public static int nxrGetVirtualKeyboardModelAnimationStatesMETA(XrVirtualKeyboardMETA keyboard, long animationStates) {
-        long __functionAddress = keyboard.getCapabilities().xrGetVirtualKeyboardModelAnimationStatesMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(keyboard.address(), animationStates, __functionAddress);
+        var __functionAddress = keyboard.capabilities().xrGetVirtualKeyboardModelAnimationStatesMETA;
+        return $.GetVirtualKeyboardModelAnimationStatesMETA(__functionAddress, keyboard.address(), animationStates);
     }
 
     /** {@code XrResult xrGetVirtualKeyboardModelAnimationStatesMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardModelAnimationStatesMETA * animationStates)} */
-    @NativeType("XrResult")
-    public static int xrGetVirtualKeyboardModelAnimationStatesMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardModelAnimationStatesMETA *") XrVirtualKeyboardModelAnimationStatesMETA animationStates) {
+    public static @NativeType("XrResult") int xrGetVirtualKeyboardModelAnimationStatesMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardModelAnimationStatesMETA *") XrVirtualKeyboardModelAnimationStatesMETA animationStates) {
         return nxrGetVirtualKeyboardModelAnimationStatesMETA(keyboard, animationStates.address());
     }
 
@@ -194,16 +189,12 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrGetVirtualKeyboardDirtyTexturesMETA(XrVirtualKeyboardMETA keyboard, uint32_t textureIdCapacityInput, uint32_t * textureIdCountOutput, uint64_t * textureIds)} */
     public static int nxrGetVirtualKeyboardDirtyTexturesMETA(XrVirtualKeyboardMETA keyboard, int textureIdCapacityInput, long textureIdCountOutput, long textureIds) {
-        long __functionAddress = keyboard.getCapabilities().xrGetVirtualKeyboardDirtyTexturesMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(keyboard.address(), textureIdCapacityInput, textureIdCountOutput, textureIds, __functionAddress);
+        var __functionAddress = keyboard.capabilities().xrGetVirtualKeyboardDirtyTexturesMETA;
+        return $.GetVirtualKeyboardDirtyTexturesMETA(__functionAddress, keyboard.address(), textureIdCapacityInput, textureIdCountOutput, textureIds);
     }
 
     /** {@code XrResult xrGetVirtualKeyboardDirtyTexturesMETA(XrVirtualKeyboardMETA keyboard, uint32_t textureIdCapacityInput, uint32_t * textureIdCountOutput, uint64_t * textureIds)} */
-    @NativeType("XrResult")
-    public static int xrGetVirtualKeyboardDirtyTexturesMETA(XrVirtualKeyboardMETA keyboard, @NativeType("uint32_t *") IntBuffer textureIdCountOutput, @NativeType("uint64_t *") @Nullable LongBuffer textureIds) {
+    public static @NativeType("XrResult") int xrGetVirtualKeyboardDirtyTexturesMETA(XrVirtualKeyboardMETA keyboard, @NativeType("uint32_t *") IntBuffer textureIdCountOutput, @Nullable @NativeType("uint64_t *") LongBuffer textureIds) {
         if (CHECKS) {
             check(textureIdCountOutput, 1);
         }
@@ -214,16 +205,12 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrGetVirtualKeyboardTextureDataMETA(XrVirtualKeyboardMETA keyboard, uint64_t textureId, XrVirtualKeyboardTextureDataMETA * textureData)} */
     public static int nxrGetVirtualKeyboardTextureDataMETA(XrVirtualKeyboardMETA keyboard, long textureId, long textureData) {
-        long __functionAddress = keyboard.getCapabilities().xrGetVirtualKeyboardTextureDataMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(keyboard.address(), textureId, textureData, __functionAddress);
+        var __functionAddress = keyboard.capabilities().xrGetVirtualKeyboardTextureDataMETA;
+        return $.GetVirtualKeyboardTextureDataMETA(__functionAddress, keyboard.address(), textureId, textureData);
     }
 
     /** {@code XrResult xrGetVirtualKeyboardTextureDataMETA(XrVirtualKeyboardMETA keyboard, uint64_t textureId, XrVirtualKeyboardTextureDataMETA * textureData)} */
-    @NativeType("XrResult")
-    public static int xrGetVirtualKeyboardTextureDataMETA(XrVirtualKeyboardMETA keyboard, @NativeType("uint64_t") long textureId, @NativeType("XrVirtualKeyboardTextureDataMETA *") XrVirtualKeyboardTextureDataMETA textureData) {
+    public static @NativeType("XrResult") int xrGetVirtualKeyboardTextureDataMETA(XrVirtualKeyboardMETA keyboard, @NativeType("uint64_t") long textureId, @NativeType("XrVirtualKeyboardTextureDataMETA *") XrVirtualKeyboardTextureDataMETA textureData) {
         return nxrGetVirtualKeyboardTextureDataMETA(keyboard, textureId, textureData.address());
     }
 
@@ -231,16 +218,12 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrSendVirtualKeyboardInputMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardInputInfoMETA const * info, XrPosef * interactorRootPose)} */
     public static int nxrSendVirtualKeyboardInputMETA(XrVirtualKeyboardMETA keyboard, long info, long interactorRootPose) {
-        long __functionAddress = keyboard.getCapabilities().xrSendVirtualKeyboardInputMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(keyboard.address(), info, interactorRootPose, __functionAddress);
+        var __functionAddress = keyboard.capabilities().xrSendVirtualKeyboardInputMETA;
+        return $.SendVirtualKeyboardInputMETA(__functionAddress, keyboard.address(), info, interactorRootPose);
     }
 
     /** {@code XrResult xrSendVirtualKeyboardInputMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardInputInfoMETA const * info, XrPosef * interactorRootPose)} */
-    @NativeType("XrResult")
-    public static int xrSendVirtualKeyboardInputMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardInputInfoMETA const *") XrVirtualKeyboardInputInfoMETA info, @NativeType("XrPosef *") XrPosef interactorRootPose) {
+    public static @NativeType("XrResult") int xrSendVirtualKeyboardInputMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardInputInfoMETA const *") XrVirtualKeyboardInputInfoMETA info, @NativeType("XrPosef *") XrPosef interactorRootPose) {
         return nxrSendVirtualKeyboardInputMETA(keyboard, info.address(), interactorRootPose.address());
     }
 
@@ -248,17 +231,15 @@ public class METAVirtualKeyboard {
 
     /** {@code XrResult xrChangeVirtualKeyboardTextContextMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardTextContextChangeInfoMETA const * changeInfo)} */
     public static int nxrChangeVirtualKeyboardTextContextMETA(XrVirtualKeyboardMETA keyboard, long changeInfo) {
-        long __functionAddress = keyboard.getCapabilities().xrChangeVirtualKeyboardTextContextMETA;
+        var __functionAddress = keyboard.capabilities().xrChangeVirtualKeyboardTextContextMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrVirtualKeyboardTextContextChangeInfoMETA.validate(changeInfo);
         }
-        return callPPI(keyboard.address(), changeInfo, __functionAddress);
+        return $.ChangeVirtualKeyboardTextContextMETA(__functionAddress, keyboard.address(), changeInfo);
     }
 
     /** {@code XrResult xrChangeVirtualKeyboardTextContextMETA(XrVirtualKeyboardMETA keyboard, XrVirtualKeyboardTextContextChangeInfoMETA const * changeInfo)} */
-    @NativeType("XrResult")
-    public static int xrChangeVirtualKeyboardTextContextMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardTextContextChangeInfoMETA const *") XrVirtualKeyboardTextContextChangeInfoMETA changeInfo) {
+    public static @NativeType("XrResult") int xrChangeVirtualKeyboardTextContextMETA(XrVirtualKeyboardMETA keyboard, @NativeType("XrVirtualKeyboardTextContextChangeInfoMETA const *") XrVirtualKeyboardTextContextChangeInfoMETA changeInfo) {
         return nxrChangeVirtualKeyboardTextContextMETA(keyboard, changeInfo.address());
     }
 

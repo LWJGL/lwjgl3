@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ALMALENCEDigitalLensControl {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetDigitalLensControlALMALENCE(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long digitalLensControl);
+    }
 
     public static final int XR_ALMALENCE_digital_lens_control_SPEC_VERSION = 1;
 
@@ -18,7 +28,7 @@ public class ALMALENCEDigitalLensControl {
 
     public static final int XR_TYPE_DIGITAL_LENS_CONTROL_ALMALENCE = 1000196000;
 
-    public static final int XR_DIGITAL_LENS_CONTROL_PROCESSING_DISABLE_BIT_ALMALENCE = 0x1;
+    public static final long XR_DIGITAL_LENS_CONTROL_PROCESSING_DISABLE_BIT_ALMALENCE = 0x1L;
 
     protected ALMALENCEDigitalLensControl() {
         throw new UnsupportedOperationException();
@@ -28,16 +38,12 @@ public class ALMALENCEDigitalLensControl {
 
     /** {@code XrResult xrSetDigitalLensControlALMALENCE(XrSession session, XrDigitalLensControlALMALENCE const * digitalLensControl)} */
     public static int nxrSetDigitalLensControlALMALENCE(XrSession session, long digitalLensControl) {
-        long __functionAddress = session.getCapabilities().xrSetDigitalLensControlALMALENCE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), digitalLensControl, __functionAddress);
+        var __functionAddress = session.capabilities().xrSetDigitalLensControlALMALENCE;
+        return $.SetDigitalLensControlALMALENCE(__functionAddress, session.address(), digitalLensControl);
     }
 
     /** {@code XrResult xrSetDigitalLensControlALMALENCE(XrSession session, XrDigitalLensControlALMALENCE const * digitalLensControl)} */
-    @NativeType("XrResult")
-    public static int xrSetDigitalLensControlALMALENCE(XrSession session, @NativeType("XrDigitalLensControlALMALENCE const *") XrDigitalLensControlALMALENCE digitalLensControl) {
+    public static @NativeType("XrResult") int xrSetDigitalLensControlALMALENCE(XrSession session, @NativeType("XrDigitalLensControlALMALENCE const *") XrDigitalLensControlALMALENCE digitalLensControl) {
         return nxrSetDigitalLensControlALMALENCE(session, digitalLensControl.address());
     }
 

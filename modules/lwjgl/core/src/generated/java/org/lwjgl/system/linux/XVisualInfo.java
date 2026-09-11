@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
         BITS_PER_RGB;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(4),
@@ -97,18 +96,17 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XVisualInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link Visual} view of the struct pointed to by the {@code visual} field. */
-    @NativeType("Visual *")
-    public Visual visual() { return nvisual(address()); }
+    public @NativeType("Visual *") Visual visual() { return nvisual(address()); }
     /** @return the value of the {@code visualid} field. */
-    @NativeType("VisualID")
-    public long visualid() { return nvisualid(address()); }
+    public @NativeType("VisualID") long visualid() { return nvisualid(address()); }
     /** @return the value of the {@code screen} field. */
     public int screen() { return nscreen(address()); }
     /** @return the value of the {@code depth} field. */
@@ -116,14 +114,11 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
     /** @return the value of the {@code class} field. */
     public int class$() { return nclass$(address()); }
     /** @return the value of the {@code red_mask} field. */
-    @NativeType("unsigned long")
-    public long red_mask() { return nred_mask(address()); }
+    public @NativeType("unsigned long") long red_mask() { return nred_mask(address()); }
     /** @return the value of the {@code green_mask} field. */
-    @NativeType("unsigned long")
-    public long green_mask() { return ngreen_mask(address()); }
+    public @NativeType("unsigned long") long green_mask() { return ngreen_mask(address()); }
     /** @return the value of the {@code blue_mask} field. */
-    @NativeType("unsigned long")
-    public long blue_mask() { return nblue_mask(address()); }
+    public @NativeType("unsigned long") long blue_mask() { return nblue_mask(address()); }
     /** @return the value of the {@code colormap_size} field. */
     public int colormap_size() { return ncolormap_size(address()); }
     /** @return the value of the {@code bits_per_rgb} field. */
@@ -173,7 +168,6 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
         blue_mask(blue_mask);
         colormap_size(colormap_size);
         bits_per_rgb(bits_per_rgb);
-
         return this;
     }
 
@@ -203,7 +197,7 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
 
     /** Returns a new {@code XVisualInfo} instance allocated with {@link BufferUtils}. */
     public static XVisualInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XVisualInfo(memAddress(container), container);
     }
 
@@ -241,7 +235,7 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XVisualInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -300,25 +294,25 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #visual}. */
+    /** Unsafe version of {@link #visual() visual}. */
     public static Visual nvisual(long struct) { return Visual.create(memGetAddress(struct + XVisualInfo.VISUAL)); }
-    /** Unsafe version of {@link #visualid}. */
-    public static long nvisualid(long struct) { return memGetCLong(struct + XVisualInfo.VISUALID); }
-    /** Unsafe version of {@link #screen}. */
+    /** Unsafe version of {@link #visualid() visualid}. */
+    public static long nvisualid(long struct) { return memGetCULong(struct + XVisualInfo.VISUALID); }
+    /** Unsafe version of {@link #screen() screen}. */
     public static int nscreen(long struct) { return memGetInt(struct + XVisualInfo.SCREEN); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + XVisualInfo.DEPTH); }
-    /** Unsafe version of {@link #class$}. */
+    /** Unsafe version of {@link #class$() class$}. */
     public static int nclass$(long struct) { return memGetInt(struct + XVisualInfo.CLASS); }
-    /** Unsafe version of {@link #red_mask}. */
-    public static long nred_mask(long struct) { return memGetCLong(struct + XVisualInfo.RED_MASK); }
-    /** Unsafe version of {@link #green_mask}. */
-    public static long ngreen_mask(long struct) { return memGetCLong(struct + XVisualInfo.GREEN_MASK); }
-    /** Unsafe version of {@link #blue_mask}. */
-    public static long nblue_mask(long struct) { return memGetCLong(struct + XVisualInfo.BLUE_MASK); }
-    /** Unsafe version of {@link #colormap_size}. */
+    /** Unsafe version of {@link #red_mask() red_mask}. */
+    public static long nred_mask(long struct) { return memGetCULong(struct + XVisualInfo.RED_MASK); }
+    /** Unsafe version of {@link #green_mask() green_mask}. */
+    public static long ngreen_mask(long struct) { return memGetCULong(struct + XVisualInfo.GREEN_MASK); }
+    /** Unsafe version of {@link #blue_mask() blue_mask}. */
+    public static long nblue_mask(long struct) { return memGetCULong(struct + XVisualInfo.BLUE_MASK); }
+    /** Unsafe version of {@link #colormap_size() colormap_size}. */
     public static int ncolormap_size(long struct) { return memGetInt(struct + XVisualInfo.COLORMAP_SIZE); }
-    /** Unsafe version of {@link #bits_per_rgb}. */
+    /** Unsafe version of {@link #bits_per_rgb() bits_per_rgb}. */
     public static int nbits_per_rgb(long struct) { return memGetInt(struct + XVisualInfo.BITS_PER_RGB); }
 
     /** Unsafe version of {@link #visual(Visual) visual}. */
@@ -395,11 +389,9 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
         }
 
         /** @return a {@link Visual} view of the struct pointed to by the {@code visual} field. */
-        @NativeType("Visual *")
-        public Visual visual() { return XVisualInfo.nvisual(address()); }
+        public @NativeType("Visual *") Visual visual() { return XVisualInfo.nvisual(address()); }
         /** @return the value of the {@code visualid} field. */
-        @NativeType("VisualID")
-        public long visualid() { return XVisualInfo.nvisualid(address()); }
+        public @NativeType("VisualID") long visualid() { return XVisualInfo.nvisualid(address()); }
         /** @return the value of the {@code screen} field. */
         public int screen() { return XVisualInfo.nscreen(address()); }
         /** @return the value of the {@code depth} field. */
@@ -407,14 +399,11 @@ public class XVisualInfo extends Struct<XVisualInfo> implements NativeResource {
         /** @return the value of the {@code class} field. */
         public int class$() { return XVisualInfo.nclass$(address()); }
         /** @return the value of the {@code red_mask} field. */
-        @NativeType("unsigned long")
-        public long red_mask() { return XVisualInfo.nred_mask(address()); }
+        public @NativeType("unsigned long") long red_mask() { return XVisualInfo.nred_mask(address()); }
         /** @return the value of the {@code green_mask} field. */
-        @NativeType("unsigned long")
-        public long green_mask() { return XVisualInfo.ngreen_mask(address()); }
+        public @NativeType("unsigned long") long green_mask() { return XVisualInfo.ngreen_mask(address()); }
         /** @return the value of the {@code blue_mask} field. */
-        @NativeType("unsigned long")
-        public long blue_mask() { return XVisualInfo.nblue_mask(address()); }
+        public @NativeType("unsigned long") long blue_mask() { return XVisualInfo.nblue_mask(address()); }
         /** @return the value of the {@code colormap_size} field. */
         public int colormap_size() { return XVisualInfo.ncolormap_size(address()); }
         /** @return the value of the {@code bits_per_rgb} field. */

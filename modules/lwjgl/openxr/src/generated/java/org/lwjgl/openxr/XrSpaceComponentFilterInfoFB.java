@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpaceComponentFilterInfoFB extends Struct<XrSpaceComponentFilterI
         COMPONENTTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSpaceComponentFilterInfoFB extends Struct<XrSpaceComponentFilterI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceComponentFilterInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code componentType} field. */
-    @NativeType("XrSpaceComponentTypeFB")
-    public int componentType() { return ncomponentType(address()); }
+    public @NativeType("XrSpaceComponentTypeFB") int componentType() { return ncomponentType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceComponentFilterInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpaceComponentFilterInfoFB extends Struct<XrSpaceComponentFilterI
         type(type);
         next(next);
         componentType(componentType);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpaceComponentFilterInfoFB extends Struct<XrSpaceComponentFilterI
 
     /** Returns a new {@code XrSpaceComponentFilterInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceComponentFilterInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceComponentFilterInfoFB(memAddress(container), container);
     }
 
@@ -175,7 +171,7 @@ public class XrSpaceComponentFilterInfoFB extends Struct<XrSpaceComponentFilterI
      * @param capacity the buffer capacity
      */
     public static XrSpaceComponentFilterInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,11 +235,11 @@ public class XrSpaceComponentFilterInfoFB extends Struct<XrSpaceComponentFilterI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceComponentFilterInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceComponentFilterInfoFB.NEXT); }
-    /** Unsafe version of {@link #componentType}. */
+    /** Unsafe version of {@link #componentType() componentType}. */
     public static int ncomponentType(long struct) { return memGetInt(struct + XrSpaceComponentFilterInfoFB.COMPONENTTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -297,14 +293,11 @@ public class XrSpaceComponentFilterInfoFB extends Struct<XrSpaceComponentFilterI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceComponentFilterInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceComponentFilterInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceComponentFilterInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceComponentFilterInfoFB.nnext(address()); }
         /** @return the value of the {@code componentType} field. */
-        @NativeType("XrSpaceComponentTypeFB")
-        public int componentType() { return XrSpaceComponentFilterInfoFB.ncomponentType(address()); }
+        public @NativeType("XrSpaceComponentTypeFB") int componentType() { return XrSpaceComponentFilterInfoFB.ncomponentType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceComponentFilterInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceComponentFilterInfoFB.ntype(address(), value); return this; }

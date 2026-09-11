@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class VkDisplaySurfaceCreateInfoKHR extends Struct<VkDisplaySurfaceCreate
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -98,38 +97,31 @@ public class VkDisplaySurfaceCreateInfoKHR extends Struct<VkDisplaySurfaceCreate
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplaySurfaceCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDisplaySurfaceCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDisplaySurfaceCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code displayMode} field. */
-    @NativeType("VkDisplayModeKHR")
-    public long displayMode() { return ndisplayMode(address()); }
+    public @NativeType("VkDisplayModeKHR") long displayMode() { return ndisplayMode(address()); }
     /** @return the value of the {@code planeIndex} field. */
-    @NativeType("uint32_t")
-    public int planeIndex() { return nplaneIndex(address()); }
+    public @NativeType("uint32_t") int planeIndex() { return nplaneIndex(address()); }
     /** @return the value of the {@code planeStackIndex} field. */
-    @NativeType("uint32_t")
-    public int planeStackIndex() { return nplaneStackIndex(address()); }
+    public @NativeType("uint32_t") int planeStackIndex() { return nplaneStackIndex(address()); }
     /** @return the value of the {@code transform} field. */
-    @NativeType("VkSurfaceTransformFlagBitsKHR")
-    public int transform() { return ntransform(address()); }
+    public @NativeType("VkSurfaceTransformFlagBitsKHR") int transform() { return ntransform(address()); }
     /** @return the value of the {@code globalAlpha} field. */
     public float globalAlpha() { return nglobalAlpha(address()); }
     /** @return the value of the {@code alphaMode} field. */
-    @NativeType("VkDisplayPlaneAlphaFlagBitsKHR")
-    public int alphaMode() { return nalphaMode(address()); }
+    public @NativeType("VkDisplayPlaneAlphaFlagBitsKHR") int alphaMode() { return nalphaMode(address()); }
     /** @return a {@link VkExtent2D} view of the {@code imageExtent} field. */
     public VkExtent2D imageExtent() { return nimageExtent(address()); }
 
@@ -183,7 +175,6 @@ public class VkDisplaySurfaceCreateInfoKHR extends Struct<VkDisplaySurfaceCreate
         globalAlpha(globalAlpha);
         alphaMode(alphaMode);
         imageExtent(imageExtent);
-
         return this;
     }
 
@@ -213,7 +204,7 @@ public class VkDisplaySurfaceCreateInfoKHR extends Struct<VkDisplaySurfaceCreate
 
     /** Returns a new {@code VkDisplaySurfaceCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplaySurfaceCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplaySurfaceCreateInfoKHR(memAddress(container), container);
     }
 
@@ -251,7 +242,7 @@ public class VkDisplaySurfaceCreateInfoKHR extends Struct<VkDisplaySurfaceCreate
      * @param capacity the buffer capacity
      */
     public static VkDisplaySurfaceCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -310,25 +301,25 @@ public class VkDisplaySurfaceCreateInfoKHR extends Struct<VkDisplaySurfaceCreate
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDisplaySurfaceCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDisplaySurfaceCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDisplaySurfaceCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #displayMode}. */
+    /** Unsafe version of {@link #displayMode() displayMode}. */
     public static long ndisplayMode(long struct) { return memGetLong(struct + VkDisplaySurfaceCreateInfoKHR.DISPLAYMODE); }
-    /** Unsafe version of {@link #planeIndex}. */
+    /** Unsafe version of {@link #planeIndex() planeIndex}. */
     public static int nplaneIndex(long struct) { return memGetInt(struct + VkDisplaySurfaceCreateInfoKHR.PLANEINDEX); }
-    /** Unsafe version of {@link #planeStackIndex}. */
+    /** Unsafe version of {@link #planeStackIndex() planeStackIndex}. */
     public static int nplaneStackIndex(long struct) { return memGetInt(struct + VkDisplaySurfaceCreateInfoKHR.PLANESTACKINDEX); }
-    /** Unsafe version of {@link #transform}. */
+    /** Unsafe version of {@link #transform() transform}. */
     public static int ntransform(long struct) { return memGetInt(struct + VkDisplaySurfaceCreateInfoKHR.TRANSFORM); }
-    /** Unsafe version of {@link #globalAlpha}. */
+    /** Unsafe version of {@link #globalAlpha() globalAlpha}. */
     public static float nglobalAlpha(long struct) { return memGetFloat(struct + VkDisplaySurfaceCreateInfoKHR.GLOBALALPHA); }
-    /** Unsafe version of {@link #alphaMode}. */
+    /** Unsafe version of {@link #alphaMode() alphaMode}. */
     public static int nalphaMode(long struct) { return memGetInt(struct + VkDisplaySurfaceCreateInfoKHR.ALPHAMODE); }
-    /** Unsafe version of {@link #imageExtent}. */
+    /** Unsafe version of {@link #imageExtent() imageExtent}. */
     public static VkExtent2D nimageExtent(long struct) { return VkExtent2D.create(struct + VkDisplaySurfaceCreateInfoKHR.IMAGEEXTENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -396,31 +387,23 @@ public class VkDisplaySurfaceCreateInfoKHR extends Struct<VkDisplaySurfaceCreate
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDisplaySurfaceCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDisplaySurfaceCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDisplaySurfaceCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDisplaySurfaceCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDisplaySurfaceCreateFlagsKHR")
-        public int flags() { return VkDisplaySurfaceCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkDisplaySurfaceCreateFlagsKHR") int flags() { return VkDisplaySurfaceCreateInfoKHR.nflags(address()); }
         /** @return the value of the {@code displayMode} field. */
-        @NativeType("VkDisplayModeKHR")
-        public long displayMode() { return VkDisplaySurfaceCreateInfoKHR.ndisplayMode(address()); }
+        public @NativeType("VkDisplayModeKHR") long displayMode() { return VkDisplaySurfaceCreateInfoKHR.ndisplayMode(address()); }
         /** @return the value of the {@code planeIndex} field. */
-        @NativeType("uint32_t")
-        public int planeIndex() { return VkDisplaySurfaceCreateInfoKHR.nplaneIndex(address()); }
+        public @NativeType("uint32_t") int planeIndex() { return VkDisplaySurfaceCreateInfoKHR.nplaneIndex(address()); }
         /** @return the value of the {@code planeStackIndex} field. */
-        @NativeType("uint32_t")
-        public int planeStackIndex() { return VkDisplaySurfaceCreateInfoKHR.nplaneStackIndex(address()); }
+        public @NativeType("uint32_t") int planeStackIndex() { return VkDisplaySurfaceCreateInfoKHR.nplaneStackIndex(address()); }
         /** @return the value of the {@code transform} field. */
-        @NativeType("VkSurfaceTransformFlagBitsKHR")
-        public int transform() { return VkDisplaySurfaceCreateInfoKHR.ntransform(address()); }
+        public @NativeType("VkSurfaceTransformFlagBitsKHR") int transform() { return VkDisplaySurfaceCreateInfoKHR.ntransform(address()); }
         /** @return the value of the {@code globalAlpha} field. */
         public float globalAlpha() { return VkDisplaySurfaceCreateInfoKHR.nglobalAlpha(address()); }
         /** @return the value of the {@code alphaMode} field. */
-        @NativeType("VkDisplayPlaneAlphaFlagBitsKHR")
-        public int alphaMode() { return VkDisplaySurfaceCreateInfoKHR.nalphaMode(address()); }
+        public @NativeType("VkDisplayPlaneAlphaFlagBitsKHR") int alphaMode() { return VkDisplaySurfaceCreateInfoKHR.nalphaMode(address()); }
         /** @return a {@link VkExtent2D} view of the {@code imageExtent} field. */
         public VkExtent2D imageExtent() { return VkDisplaySurfaceCreateInfoKHR.nimageExtent(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrFaceExpressionStatusFB extends Struct<XrFaceExpressionStatusFB> i
         ISEYEFOLLOWINGBLENDSHAPESVALID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class XrFaceExpressionStatusFB extends Struct<XrFaceExpressionStatusFB> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFaceExpressionStatusFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code isValid} field. */
-    @NativeType("XrBool32")
-    public boolean isValid() { return nisValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isValid() { return nisValid(address()) != 0; }
     /** @return the value of the {@code isEyeFollowingBlendshapesValid} field. */
-    @NativeType("XrBool32")
-    public boolean isEyeFollowingBlendshapesValid() { return nisEyeFollowingBlendshapesValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isEyeFollowingBlendshapesValid() { return nisEyeFollowingBlendshapesValid(address()) != 0; }
 
     /** Sets the specified value to the {@code isValid} field. */
     public XrFaceExpressionStatusFB isValid(@NativeType("XrBool32") boolean value) { nisValid(address(), value ? 1 : 0); return this; }
@@ -89,7 +87,6 @@ public class XrFaceExpressionStatusFB extends Struct<XrFaceExpressionStatusFB> i
     ) {
         isValid(isValid);
         isEyeFollowingBlendshapesValid(isEyeFollowingBlendshapesValid);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrFaceExpressionStatusFB extends Struct<XrFaceExpressionStatusFB> i
 
     /** Returns a new {@code XrFaceExpressionStatusFB} instance allocated with {@link BufferUtils}. */
     public static XrFaceExpressionStatusFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFaceExpressionStatusFB(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class XrFaceExpressionStatusFB extends Struct<XrFaceExpressionStatusFB> i
      * @param capacity the buffer capacity
      */
     public static XrFaceExpressionStatusFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class XrFaceExpressionStatusFB extends Struct<XrFaceExpressionStatusFB> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #isValid}. */
+    /** Unsafe version of {@link #isValid() isValid}. */
     public static int nisValid(long struct) { return memGetInt(struct + XrFaceExpressionStatusFB.ISVALID); }
-    /** Unsafe version of {@link #isEyeFollowingBlendshapesValid}. */
+    /** Unsafe version of {@link #isEyeFollowingBlendshapesValid() isEyeFollowingBlendshapesValid}. */
     public static int nisEyeFollowingBlendshapesValid(long struct) { return memGetInt(struct + XrFaceExpressionStatusFB.ISEYEFOLLOWINGBLENDSHAPESVALID); }
 
     /** Unsafe version of {@link #isValid(boolean) isValid}. */
@@ -270,11 +267,9 @@ public class XrFaceExpressionStatusFB extends Struct<XrFaceExpressionStatusFB> i
         }
 
         /** @return the value of the {@code isValid} field. */
-        @NativeType("XrBool32")
-        public boolean isValid() { return XrFaceExpressionStatusFB.nisValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isValid() { return XrFaceExpressionStatusFB.nisValid(address()) != 0; }
         /** @return the value of the {@code isEyeFollowingBlendshapesValid} field. */
-        @NativeType("XrBool32")
-        public boolean isEyeFollowingBlendshapesValid() { return XrFaceExpressionStatusFB.nisEyeFollowingBlendshapesValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isEyeFollowingBlendshapesValid() { return XrFaceExpressionStatusFB.nisEyeFollowingBlendshapesValid(address()) != 0; }
 
         /** Sets the specified value to the {@code isValid} field. */
         public XrFaceExpressionStatusFB.Buffer isValid(@NativeType("XrBool32") boolean value) { XrFaceExpressionStatusFB.nisValid(address(), value ? 1 : 0); return this; }

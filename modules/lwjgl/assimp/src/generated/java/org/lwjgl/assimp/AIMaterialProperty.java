@@ -20,7 +20,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     unsigned int mSemantic;
  *     unsigned int mIndex;
  *     unsigned int mDataLength;
- *     aiPropertyTypeInfo mType;
+ *     enum aiPropertyTypeInfo mType;
  *     char * mData;
  * }</code></pre>
  */
@@ -45,7 +45,7 @@ public class AIMaterialProperty extends Struct<AIMaterialProperty> {
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(4),
             __member(4),
@@ -81,30 +81,25 @@ public class AIMaterialProperty extends Struct<AIMaterialProperty> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMaterialProperty(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mKey} field. */
-    @NativeType("struct aiString")
-    public AIString mKey() { return nmKey(address()); }
+    public @NativeType("struct aiString") AIString mKey() { return nmKey(address()); }
     /** @return the value of the {@code mSemantic} field. */
-    @NativeType("unsigned int")
-    public int mSemantic() { return nmSemantic(address()); }
+    public @NativeType("unsigned int") int mSemantic() { return nmSemantic(address()); }
     /** @return the value of the {@code mIndex} field. */
-    @NativeType("unsigned int")
-    public int mIndex() { return nmIndex(address()); }
+    public @NativeType("unsigned int") int mIndex() { return nmIndex(address()); }
     /** @return the value of the {@code mDataLength} field. */
-    @NativeType("unsigned int")
-    public int mDataLength() { return nmDataLength(address()); }
+    public @NativeType("unsigned int") int mDataLength() { return nmDataLength(address()); }
     /** @return the value of the {@code mType} field. */
-    @NativeType("aiPropertyTypeInfo")
-    public int mType() { return nmType(address()); }
+    public @NativeType("enum aiPropertyTypeInfo") int mType() { return nmType(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mData} field. */
-    @NativeType("char *")
-    public ByteBuffer mData() { return nmData(address()); }
+    public @NativeType("char *") ByteBuffer mData() { return nmData(address()); }
 
     // -----------------------------------
 
@@ -135,15 +130,15 @@ public class AIMaterialProperty extends Struct<AIMaterialProperty> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mKey}. */
+    /** Unsafe version of {@link #mKey() mKey}. */
     public static AIString nmKey(long struct) { return AIString.create(struct + AIMaterialProperty.MKEY); }
-    /** Unsafe version of {@link #mSemantic}. */
+    /** Unsafe version of {@link #mSemantic() mSemantic}. */
     public static int nmSemantic(long struct) { return memGetInt(struct + AIMaterialProperty.MSEMANTIC); }
-    /** Unsafe version of {@link #mIndex}. */
+    /** Unsafe version of {@link #mIndex() mIndex}. */
     public static int nmIndex(long struct) { return memGetInt(struct + AIMaterialProperty.MINDEX); }
-    /** Unsafe version of {@link #mDataLength}. */
+    /** Unsafe version of {@link #mDataLength() mDataLength}. */
     public static int nmDataLength(long struct) { return memGetInt(struct + AIMaterialProperty.MDATALENGTH); }
-    /** Unsafe version of {@link #mType}. */
+    /** Unsafe version of {@link #mType() mType}. */
     public static int nmType(long struct) { return memGetInt(struct + AIMaterialProperty.MTYPE); }
     /** Unsafe version of {@link #mData() mData}. */
     public static ByteBuffer nmData(long struct) { return memByteBuffer(memGetAddress(struct + AIMaterialProperty.MDATA), nmDataLength(struct)); }
@@ -192,23 +187,17 @@ public class AIMaterialProperty extends Struct<AIMaterialProperty> {
         }
 
         /** @return a {@link AIString} view of the {@code mKey} field. */
-        @NativeType("struct aiString")
-        public AIString mKey() { return AIMaterialProperty.nmKey(address()); }
+        public @NativeType("struct aiString") AIString mKey() { return AIMaterialProperty.nmKey(address()); }
         /** @return the value of the {@code mSemantic} field. */
-        @NativeType("unsigned int")
-        public int mSemantic() { return AIMaterialProperty.nmSemantic(address()); }
+        public @NativeType("unsigned int") int mSemantic() { return AIMaterialProperty.nmSemantic(address()); }
         /** @return the value of the {@code mIndex} field. */
-        @NativeType("unsigned int")
-        public int mIndex() { return AIMaterialProperty.nmIndex(address()); }
+        public @NativeType("unsigned int") int mIndex() { return AIMaterialProperty.nmIndex(address()); }
         /** @return the value of the {@code mDataLength} field. */
-        @NativeType("unsigned int")
-        public int mDataLength() { return AIMaterialProperty.nmDataLength(address()); }
+        public @NativeType("unsigned int") int mDataLength() { return AIMaterialProperty.nmDataLength(address()); }
         /** @return the value of the {@code mType} field. */
-        @NativeType("aiPropertyTypeInfo")
-        public int mType() { return AIMaterialProperty.nmType(address()); }
+        public @NativeType("enum aiPropertyTypeInfo") int mType() { return AIMaterialProperty.nmType(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mData} field. */
-        @NativeType("char *")
-        public ByteBuffer mData() { return AIMaterialProperty.nmData(address()); }
+        public @NativeType("char *") ByteBuffer mData() { return AIMaterialProperty.nmData(address()); }
 
     }
 

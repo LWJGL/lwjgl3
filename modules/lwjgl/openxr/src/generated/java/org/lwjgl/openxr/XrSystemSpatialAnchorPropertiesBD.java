@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemSpatialAnchorPropertiesBD extends Struct<XrSystemSpatialAnc
         SUPPORTSSPATIALANCHOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemSpatialAnchorPropertiesBD extends Struct<XrSystemSpatialAnc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemSpatialAnchorPropertiesBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsSpatialAnchor} field. */
-    @NativeType("XrBool32")
-    public boolean supportsSpatialAnchor() { return nsupportsSpatialAnchor(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsSpatialAnchor() { return nsupportsSpatialAnchor(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemSpatialAnchorPropertiesBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemSpatialAnchorPropertiesBD extends Struct<XrSystemSpatialAnc
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemSpatialAnchorPropertiesBD extends Struct<XrSystemSpatialAnc
 
     /** Returns a new {@code XrSystemSpatialAnchorPropertiesBD} instance allocated with {@link BufferUtils}. */
     public static XrSystemSpatialAnchorPropertiesBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemSpatialAnchorPropertiesBD(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemSpatialAnchorPropertiesBD extends Struct<XrSystemSpatialAnc
      * @param capacity the buffer capacity
      */
     public static XrSystemSpatialAnchorPropertiesBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemSpatialAnchorPropertiesBD extends Struct<XrSystemSpatialAnc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemSpatialAnchorPropertiesBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemSpatialAnchorPropertiesBD.NEXT); }
-    /** Unsafe version of {@link #supportsSpatialAnchor}. */
+    /** Unsafe version of {@link #supportsSpatialAnchor() supportsSpatialAnchor}. */
     public static int nsupportsSpatialAnchor(long struct) { return memGetInt(struct + XrSystemSpatialAnchorPropertiesBD.SUPPORTSSPATIALANCHOR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemSpatialAnchorPropertiesBD extends Struct<XrSystemSpatialAnc
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemSpatialAnchorPropertiesBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemSpatialAnchorPropertiesBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemSpatialAnchorPropertiesBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemSpatialAnchorPropertiesBD.nnext(address()); }
         /** @return the value of the {@code supportsSpatialAnchor} field. */
-        @NativeType("XrBool32")
-        public boolean supportsSpatialAnchor() { return XrSystemSpatialAnchorPropertiesBD.nsupportsSpatialAnchor(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsSpatialAnchor() { return XrSystemSpatialAnchorPropertiesBD.nsupportsSpatialAnchor(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemSpatialAnchorPropertiesBD.Buffer type(@NativeType("XrStructureType") int value) { XrSystemSpatialAnchorPropertiesBD.ntype(address(), value); return this; }

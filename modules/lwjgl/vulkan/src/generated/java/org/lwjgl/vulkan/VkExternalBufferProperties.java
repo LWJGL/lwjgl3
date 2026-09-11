@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkExternalBufferProperties extends Struct<VkExternalBufferPropertie
     static {
         VkExternalMemoryProperties.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExternalMemoryProperties.SIZEOF, VkExternalMemoryProperties.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkExternalBufferProperties extends Struct<VkExternalBufferPropertie
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExternalBufferProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExternalMemoryProperties} view of the {@code externalMemoryProperties} field. */
     public VkExternalMemoryProperties externalMemoryProperties() { return nexternalMemoryProperties(address()); }
 
@@ -99,7 +97,6 @@ public class VkExternalBufferProperties extends Struct<VkExternalBufferPropertie
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class VkExternalBufferProperties extends Struct<VkExternalBufferPropertie
 
     /** Returns a new {@code VkExternalBufferProperties} instance allocated with {@link BufferUtils}. */
     public static VkExternalBufferProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalBufferProperties(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class VkExternalBufferProperties extends Struct<VkExternalBufferPropertie
      * @param capacity the buffer capacity
      */
     public static VkExternalBufferProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +223,11 @@ public class VkExternalBufferProperties extends Struct<VkExternalBufferPropertie
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExternalBufferProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExternalBufferProperties.PNEXT); }
-    /** Unsafe version of {@link #externalMemoryProperties}. */
+    /** Unsafe version of {@link #externalMemoryProperties() externalMemoryProperties}. */
     public static VkExternalMemoryProperties nexternalMemoryProperties(long struct) { return VkExternalMemoryProperties.create(struct + VkExternalBufferProperties.EXTERNALMEMORYPROPERTIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -282,11 +279,9 @@ public class VkExternalBufferProperties extends Struct<VkExternalBufferPropertie
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExternalBufferProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExternalBufferProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkExternalBufferProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkExternalBufferProperties.npNext(address()); }
         /** @return a {@link VkExternalMemoryProperties} view of the {@code externalMemoryProperties} field. */
         public VkExternalMemoryProperties externalMemoryProperties() { return VkExternalBufferProperties.nexternalMemoryProperties(address()); }
 

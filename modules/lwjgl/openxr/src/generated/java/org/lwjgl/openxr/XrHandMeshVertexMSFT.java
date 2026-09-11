@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrHandMeshVertexMSFT extends Struct<XrHandMeshVertexMSFT> implement
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF)
         );
@@ -66,7 +65,8 @@ public class XrHandMeshVertexMSFT extends Struct<XrHandMeshVertexMSFT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandMeshVertexMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -93,7 +93,6 @@ public class XrHandMeshVertexMSFT extends Struct<XrHandMeshVertexMSFT> implement
     ) {
         position$(position$);
         normal(normal);
-
         return this;
     }
 
@@ -123,7 +122,7 @@ public class XrHandMeshVertexMSFT extends Struct<XrHandMeshVertexMSFT> implement
 
     /** Returns a new {@code XrHandMeshVertexMSFT} instance allocated with {@link BufferUtils}. */
     public static XrHandMeshVertexMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandMeshVertexMSFT(memAddress(container), container);
     }
 
@@ -161,7 +160,7 @@ public class XrHandMeshVertexMSFT extends Struct<XrHandMeshVertexMSFT> implement
      * @param capacity the buffer capacity
      */
     public static XrHandMeshVertexMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,9 +219,9 @@ public class XrHandMeshVertexMSFT extends Struct<XrHandMeshVertexMSFT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static XrVector3f nposition$(long struct) { return XrVector3f.create(struct + XrHandMeshVertexMSFT.POSITION); }
-    /** Unsafe version of {@link #normal}. */
+    /** Unsafe version of {@link #normal() normal}. */
     public static XrVector3f nnormal(long struct) { return XrVector3f.create(struct + XrHandMeshVertexMSFT.NORMAL); }
 
     /** Unsafe version of {@link #position$(XrVector3f) position$}. */

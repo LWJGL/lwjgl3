@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
     static {
         RENDERDOC_AnnotationVectorValue.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(1),
             __member(4),
             __member(8),
@@ -99,27 +98,23 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RENDERDOC_AnnotationValue(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code boolean} field. */
-    @NativeType("bool")
-    public boolean boolean$() { return nboolean$(address()); }
+    public @NativeType("bool") boolean boolean$() { return nboolean$(address()); }
     /** @return the value of the {@code int32} field. */
-    @NativeType("int32_t")
-    public int int32() { return nint32(address()); }
+    public @NativeType("int32_t") int int32() { return nint32(address()); }
     /** @return the value of the {@code int64} field. */
-    @NativeType("int64_t")
-    public long int64() { return nint64(address()); }
+    public @NativeType("int64_t") long int64() { return nint64(address()); }
     /** @return the value of the {@code uint32} field. */
-    @NativeType("uint32_t")
-    public int uint32() { return nuint32(address()); }
+    public @NativeType("uint32_t") int uint32() { return nuint32(address()); }
     /** @return the value of the {@code uint64} field. */
-    @NativeType("uint64_t")
-    public long uint64() { return nuint64(address()); }
+    public @NativeType("uint64_t") long uint64() { return nuint64(address()); }
     /** @return the value of the {@code float32} field. */
     public float float32() { return nfloat32(address()); }
     /** @return the value of the {@code float64} field. */
@@ -127,14 +122,11 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
     /** @return a {@link RENDERDOC_AnnotationVectorValue} view of the {@code vector} field. */
     public RENDERDOC_AnnotationVectorValue vector() { return nvector(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code string} field. */
-    @NativeType("char const *")
-    public ByteBuffer string() { return nstring(address()); }
+    public @NativeType("char const *") ByteBuffer string() { return nstring(address()); }
     /** @return the null-terminated string pointed to by the {@code string} field. */
-    @NativeType("char const *")
-    public String stringString() { return nstringString(address()); }
+    public @NativeType("char const *") String stringString() { return nstringString(address()); }
     /** @return the value of the {@code apiObject} field. */
-    @NativeType("void *")
-    public long apiObject() { return napiObject(address()); }
+    public @NativeType("void *") long apiObject() { return napiObject(address()); }
 
     /** Sets the specified value to the {@code boolean} field. */
     public RENDERDOC_AnnotationValue boolean$(@NativeType("bool") boolean value) { nboolean$(address(), value); return this; }
@@ -185,7 +177,7 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
 
     /** Returns a new {@code RENDERDOC_AnnotationValue} instance allocated with {@link BufferUtils}. */
     public static RENDERDOC_AnnotationValue create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RENDERDOC_AnnotationValue(memAddress(container), container);
     }
 
@@ -223,7 +215,7 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
      * @param capacity the buffer capacity
      */
     public static RENDERDOC_AnnotationValue.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -282,27 +274,27 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #boolean$}. */
+    /** Unsafe version of {@link #boolean$() boolean$}. */
     public static boolean nboolean$(long struct) { return memGetByte(struct + RENDERDOC_AnnotationValue.BOOLEAN) != 0; }
-    /** Unsafe version of {@link #int32}. */
+    /** Unsafe version of {@link #int32() int32}. */
     public static int nint32(long struct) { return memGetInt(struct + RENDERDOC_AnnotationValue.INT32); }
-    /** Unsafe version of {@link #int64}. */
+    /** Unsafe version of {@link #int64() int64}. */
     public static long nint64(long struct) { return memGetLong(struct + RENDERDOC_AnnotationValue.INT64); }
-    /** Unsafe version of {@link #uint32}. */
+    /** Unsafe version of {@link #uint32() uint32}. */
     public static int nuint32(long struct) { return memGetInt(struct + RENDERDOC_AnnotationValue.UINT32); }
-    /** Unsafe version of {@link #uint64}. */
+    /** Unsafe version of {@link #uint64() uint64}. */
     public static long nuint64(long struct) { return memGetLong(struct + RENDERDOC_AnnotationValue.UINT64); }
-    /** Unsafe version of {@link #float32}. */
+    /** Unsafe version of {@link #float32() float32}. */
     public static float nfloat32(long struct) { return memGetFloat(struct + RENDERDOC_AnnotationValue.FLOAT32); }
-    /** Unsafe version of {@link #float64}. */
+    /** Unsafe version of {@link #float64() float64}. */
     public static double nfloat64(long struct) { return memGetDouble(struct + RENDERDOC_AnnotationValue.FLOAT64); }
-    /** Unsafe version of {@link #vector}. */
+    /** Unsafe version of {@link #vector() vector}. */
     public static RENDERDOC_AnnotationVectorValue nvector(long struct) { return RENDERDOC_AnnotationVectorValue.create(struct + RENDERDOC_AnnotationValue.VECTOR); }
-    /** Unsafe version of {@link #string}. */
+    /** Unsafe version of {@link #string() string}. */
     public static ByteBuffer nstring(long struct) { return memByteBufferNT1(memGetAddress(struct + RENDERDOC_AnnotationValue.STRING)); }
-    /** Unsafe version of {@link #stringString}. */
+    /** Unsafe version of {@link #stringString() stringString}. */
     public static String nstringString(long struct) { return memUTF8(memGetAddress(struct + RENDERDOC_AnnotationValue.STRING)); }
-    /** Unsafe version of {@link #apiObject}. */
+    /** Unsafe version of {@link #apiObject() apiObject}. */
     public static long napiObject(long struct) { return memGetAddress(struct + RENDERDOC_AnnotationValue.APIOBJECT); }
 
     /** Unsafe version of {@link #boolean$(boolean) boolean$}. */
@@ -323,7 +315,9 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
     public static void nvector(long struct, RENDERDOC_AnnotationVectorValue value) { memCopy(value.address(), struct + RENDERDOC_AnnotationValue.VECTOR, RENDERDOC_AnnotationVectorValue.SIZEOF); }
     /** Unsafe version of {@link #string(ByteBuffer) string}. */
     public static void nstring(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + RENDERDOC_AnnotationValue.STRING, memAddress(value));
     }
     /** Unsafe version of {@link #apiObject(long) apiObject}. */
@@ -373,20 +367,15 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
         }
 
         /** @return the value of the {@code boolean} field. */
-        @NativeType("bool")
-        public boolean boolean$() { return RENDERDOC_AnnotationValue.nboolean$(address()); }
+        public @NativeType("bool") boolean boolean$() { return RENDERDOC_AnnotationValue.nboolean$(address()); }
         /** @return the value of the {@code int32} field. */
-        @NativeType("int32_t")
-        public int int32() { return RENDERDOC_AnnotationValue.nint32(address()); }
+        public @NativeType("int32_t") int int32() { return RENDERDOC_AnnotationValue.nint32(address()); }
         /** @return the value of the {@code int64} field. */
-        @NativeType("int64_t")
-        public long int64() { return RENDERDOC_AnnotationValue.nint64(address()); }
+        public @NativeType("int64_t") long int64() { return RENDERDOC_AnnotationValue.nint64(address()); }
         /** @return the value of the {@code uint32} field. */
-        @NativeType("uint32_t")
-        public int uint32() { return RENDERDOC_AnnotationValue.nuint32(address()); }
+        public @NativeType("uint32_t") int uint32() { return RENDERDOC_AnnotationValue.nuint32(address()); }
         /** @return the value of the {@code uint64} field. */
-        @NativeType("uint64_t")
-        public long uint64() { return RENDERDOC_AnnotationValue.nuint64(address()); }
+        public @NativeType("uint64_t") long uint64() { return RENDERDOC_AnnotationValue.nuint64(address()); }
         /** @return the value of the {@code float32} field. */
         public float float32() { return RENDERDOC_AnnotationValue.nfloat32(address()); }
         /** @return the value of the {@code float64} field. */
@@ -394,14 +383,11 @@ public class RENDERDOC_AnnotationValue extends Struct<RENDERDOC_AnnotationValue>
         /** @return a {@link RENDERDOC_AnnotationVectorValue} view of the {@code vector} field. */
         public RENDERDOC_AnnotationVectorValue vector() { return RENDERDOC_AnnotationValue.nvector(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code string} field. */
-        @NativeType("char const *")
-        public ByteBuffer string() { return RENDERDOC_AnnotationValue.nstring(address()); }
+        public @NativeType("char const *") ByteBuffer string() { return RENDERDOC_AnnotationValue.nstring(address()); }
         /** @return the null-terminated string pointed to by the {@code string} field. */
-        @NativeType("char const *")
-        public String stringString() { return RENDERDOC_AnnotationValue.nstringString(address()); }
+        public @NativeType("char const *") String stringString() { return RENDERDOC_AnnotationValue.nstringString(address()); }
         /** @return the value of the {@code apiObject} field. */
-        @NativeType("void *")
-        public long apiObject() { return RENDERDOC_AnnotationValue.napiObject(address()); }
+        public @NativeType("void *") long apiObject() { return RENDERDOC_AnnotationValue.napiObject(address()); }
 
         /** Sets the specified value to the {@code boolean} field. */
         public RENDERDOC_AnnotationValue.Buffer boolean$(@NativeType("bool") boolean value) { RENDERDOC_AnnotationValue.nboolean$(address(), value); return this; }

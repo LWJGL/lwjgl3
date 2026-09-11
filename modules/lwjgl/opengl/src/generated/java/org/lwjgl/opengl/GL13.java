@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class GL13 extends GL12 {
@@ -168,7 +167,7 @@ public class GL13 extends GL12 {
     }
 
     /** {@code void glCompressedTexImage3D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, void const * data)} */
-    public static void glCompressedTexImage3D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLint") int border, @NativeType("void const *") @Nullable ByteBuffer data) {
+    public static void glCompressedTexImage3D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLint") int border, @Nullable @NativeType("void const *") ByteBuffer data) {
         GL13C.glCompressedTexImage3D(target, level, internalformat, width, height, depth, border, data);
     }
 
@@ -185,7 +184,7 @@ public class GL13 extends GL12 {
     }
 
     /** {@code void glCompressedTexImage2D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, void const * data)} */
-    public static void glCompressedTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("void const *") @Nullable ByteBuffer data) {
+    public static void glCompressedTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @Nullable @NativeType("void const *") ByteBuffer data) {
         GL13C.glCompressedTexImage2D(target, level, internalformat, width, height, border, data);
     }
 
@@ -202,7 +201,7 @@ public class GL13 extends GL12 {
     }
 
     /** {@code void glCompressedTexImage1D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLint border, GLsizei imageSize, void const * data)} */
-    public static void glCompressedTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("void const *") @Nullable ByteBuffer data) {
+    public static void glCompressedTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @Nullable @NativeType("void const *") ByteBuffer data) {
         GL13C.glCompressedTexImage1D(target, level, internalformat, width, border, data);
     }
 
@@ -631,206 +630,6 @@ public class GL13 extends GL12 {
             check(m, 16);
         }
         nglMultTransposeMatrixd(memAddress(m));
-    }
-
-    /** {@code void glMultiTexCoord1fv(GLenum texture, GLfloat const * v)} */
-    public static void glMultiTexCoord1fv(@NativeType("GLenum") int texture, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord1fv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord1sv(GLenum texture, GLshort const * v)} */
-    public static void glMultiTexCoord1sv(@NativeType("GLenum") int texture, @NativeType("GLshort const *") short[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord1sv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord1iv(GLenum texture, GLint const * v)} */
-    public static void glMultiTexCoord1iv(@NativeType("GLenum") int texture, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord1iv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord1dv(GLenum texture, GLdouble const * v)} */
-    public static void glMultiTexCoord1dv(@NativeType("GLenum") int texture, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord1dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord2fv(GLenum texture, GLfloat const * v)} */
-    public static void glMultiTexCoord2fv(@NativeType("GLenum") int texture, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord2fv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord2sv(GLenum texture, GLshort const * v)} */
-    public static void glMultiTexCoord2sv(@NativeType("GLenum") int texture, @NativeType("GLshort const *") short[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord2sv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord2iv(GLenum texture, GLint const * v)} */
-    public static void glMultiTexCoord2iv(@NativeType("GLenum") int texture, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord2iv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord2dv(GLenum texture, GLdouble const * v)} */
-    public static void glMultiTexCoord2dv(@NativeType("GLenum") int texture, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord2dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord3fv(GLenum texture, GLfloat const * v)} */
-    public static void glMultiTexCoord3fv(@NativeType("GLenum") int texture, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord3fv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord3sv(GLenum texture, GLshort const * v)} */
-    public static void glMultiTexCoord3sv(@NativeType("GLenum") int texture, @NativeType("GLshort const *") short[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord3sv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord3iv(GLenum texture, GLint const * v)} */
-    public static void glMultiTexCoord3iv(@NativeType("GLenum") int texture, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord3iv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord3dv(GLenum texture, GLdouble const * v)} */
-    public static void glMultiTexCoord3dv(@NativeType("GLenum") int texture, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord3dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord4fv(GLenum texture, GLfloat const * v)} */
-    public static void glMultiTexCoord4fv(@NativeType("GLenum") int texture, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord4fv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord4sv(GLenum texture, GLshort const * v)} */
-    public static void glMultiTexCoord4sv(@NativeType("GLenum") int texture, @NativeType("GLshort const *") short[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord4sv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord4iv(GLenum texture, GLint const * v)} */
-    public static void glMultiTexCoord4iv(@NativeType("GLenum") int texture, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord4iv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glMultiTexCoord4dv(GLenum texture, GLdouble const * v)} */
-    public static void glMultiTexCoord4dv(@NativeType("GLenum") int texture, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glMultiTexCoord4dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(texture, v, __functionAddress);
-    }
-
-    /** {@code void glLoadTransposeMatrixf(GLfloat const * m)} */
-    public static void glLoadTransposeMatrixf(@NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GL.getICD().glLoadTransposeMatrixf;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
-    }
-
-    /** {@code void glLoadTransposeMatrixd(GLdouble const * m)} */
-    public static void glLoadTransposeMatrixd(@NativeType("GLdouble const *") double[] m) {
-        long __functionAddress = GL.getICD().glLoadTransposeMatrixd;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
-    }
-
-    /** {@code void glMultTransposeMatrixf(GLfloat const * m)} */
-    public static void glMultTransposeMatrixf(@NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GL.getICD().glMultTransposeMatrixf;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
-    }
-
-    /** {@code void glMultTransposeMatrixd(GLdouble const * m)} */
-    public static void glMultTransposeMatrixd(@NativeType("GLdouble const *") double[] m) {
-        long __functionAddress = GL.getICD().glMultTransposeMatrixd;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
     }
 
 }

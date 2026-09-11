@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(4),
             __member(POINTER_SIZE)
@@ -72,21 +71,19 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMeshAnim(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return the value of the {@code mNumKeys} field. */
-    @NativeType("unsigned int")
-    public int mNumKeys() { return nmNumKeys(address()); }
+    public @NativeType("unsigned int") int mNumKeys() { return nmNumKeys(address()); }
     /** @return a {@link AIMeshKey.Buffer} view of the struct array pointed to by the {@code mKeys} field. */
-    @NativeType("struct aiMeshKey *")
-    public AIMeshKey.Buffer mKeys() { return nmKeys(address()); }
+    public @NativeType("struct aiMeshKey *") AIMeshKey.Buffer mKeys() { return nmKeys(address()); }
 
     /** Copies the specified {@link AIString} to the {@code mName} field. */
     public AIMeshAnim mName(@NativeType("struct aiString") AIString value) { nmName(address(), value); return this; }
@@ -102,7 +99,6 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
     ) {
         mName(mName);
         mKeys(mKeys);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
 
     /** Returns a new {@code AIMeshAnim} instance allocated with {@link BufferUtils}. */
     public static AIMeshAnim create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMeshAnim(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIMeshAnim.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AIMeshAnim.MNAME); }
-    /** Unsafe version of {@link #mNumKeys}. */
+    /** Unsafe version of {@link #mNumKeys() mNumKeys}. */
     public static int nmNumKeys(long struct) { return memGetInt(struct + AIMeshAnim.MNUMKEYS); }
-    /** Unsafe version of {@link #mKeys}. */
+    /** Unsafe version of {@link #mKeys() mKeys}. */
     public static AIMeshKey.Buffer nmKeys(long struct) { return AIMeshKey.create(memGetAddress(struct + AIMeshAnim.MKEYS), nmNumKeys(struct)); }
 
     /** Unsafe version of {@link #mName(AIString) mName}. */
@@ -241,7 +237,10 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
     /** Sets the specified value to the {@code mNumKeys} field of the specified {@code struct}. */
     public static void nmNumKeys(long struct, int value) { memPutInt(struct + AIMeshAnim.MNUMKEYS, value); }
     /** Unsafe version of {@link #mKeys(AIMeshKey.Buffer) mKeys}. */
-    public static void nmKeys(long struct, AIMeshKey.Buffer value) { memPutAddress(struct + AIMeshAnim.MKEYS, value.address()); nmNumKeys(struct, value.remaining()); }
+    public static void nmKeys(long struct, AIMeshKey.Buffer value) {
+        memPutAddress(struct + AIMeshAnim.MKEYS, value.address());
+        nmNumKeys(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -296,14 +295,11 @@ public class AIMeshAnim extends Struct<AIMeshAnim> implements NativeResource {
         }
 
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AIMeshAnim.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AIMeshAnim.nmName(address()); }
         /** @return the value of the {@code mNumKeys} field. */
-        @NativeType("unsigned int")
-        public int mNumKeys() { return AIMeshAnim.nmNumKeys(address()); }
+        public @NativeType("unsigned int") int mNumKeys() { return AIMeshAnim.nmNumKeys(address()); }
         /** @return a {@link AIMeshKey.Buffer} view of the struct array pointed to by the {@code mKeys} field. */
-        @NativeType("struct aiMeshKey *")
-        public AIMeshKey.Buffer mKeys() { return AIMeshAnim.nmKeys(address()); }
+        public @NativeType("struct aiMeshKey *") AIMeshKey.Buffer mKeys() { return AIMeshAnim.nmKeys(address()); }
 
         /** Copies the specified {@link AIString} to the {@code mName} field. */
         public AIMeshAnim.Buffer mName(@NativeType("struct aiString") AIString value) { AIMeshAnim.nmName(address(), value); return this; }

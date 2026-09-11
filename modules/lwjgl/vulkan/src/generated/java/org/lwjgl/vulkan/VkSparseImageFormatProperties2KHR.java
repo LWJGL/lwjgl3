@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -62,7 +61,6 @@ public class VkSparseImageFormatProperties2KHR extends VkSparseImageFormatProper
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -92,7 +90,7 @@ public class VkSparseImageFormatProperties2KHR extends VkSparseImageFormatProper
 
     /** Returns a new {@code VkSparseImageFormatProperties2KHR} instance allocated with {@link BufferUtils}. */
     public static VkSparseImageFormatProperties2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseImageFormatProperties2KHR(memAddress(container), container);
     }
 
@@ -130,7 +128,7 @@ public class VkSparseImageFormatProperties2KHR extends VkSparseImageFormatProper
      * @param capacity the buffer capacity
      */
     public static VkSparseImageFormatProperties2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

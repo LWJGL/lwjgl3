@@ -7,17 +7,37 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class AMDGpaInterface {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateGpaSessionAMD(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pGpaSession);
+        void DestroyGpaSessionAMD(MemorySegment __functionAddress, @FFMPointer long device, long gpaSession, @FFMNullable @FFMPointer long pAllocator);
+        int SetGpaDeviceClockModeAMD(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        int GetGpaDeviceClockInfoAMD(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        int CmdBeginGpaSessionAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long gpaSession);
+        int CmdEndGpaSessionAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long gpaSession);
+        int CmdBeginGpaSampleAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long gpaSession, @FFMPointer long pGpaSampleBeginInfo, @FFMPointer long pSampleID);
+        void CmdEndGpaSampleAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long gpaSession, @FFMUnsigned int sampleID);
+        int GetGpaSessionStatusAMD(MemorySegment __functionAddress, @FFMPointer long device, long gpaSession);
+        int GetGpaSessionResultsAMD(MemorySegment __functionAddress, @FFMPointer long device, long gpaSession, @FFMUnsigned int sampleID, @FFMPointer long pSizeInBytes, @FFMNullable @FFMPointer long pData);
+        int ResetGpaSessionAMD(MemorySegment __functionAddress, @FFMPointer long device, long gpaSession);
+        void CmdCopyGpaSessionResultsAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long gpaSession);
+    }
 
     public static final int VK_AMD_GPA_INTERFACE_SPEC_VERSION = 1;
 
@@ -125,16 +145,12 @@ public class AMDGpaInterface {
 
     /** {@code VkResult vkCreateGpaSessionAMD(VkDevice device, VkGpaSessionCreateInfoAMD const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkGpaSessionAMD * pGpaSession)} */
     public static int nvkCreateGpaSessionAMD(VkDevice device, long pCreateInfo, long pAllocator, long pGpaSession) {
-        long __functionAddress = device.getCapabilities().vkCreateGpaSessionAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pGpaSession, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateGpaSessionAMD;
+        return $.CreateGpaSessionAMD(__functionAddress, device.address(), pCreateInfo, pAllocator, pGpaSession);
     }
 
     /** {@code VkResult vkCreateGpaSessionAMD(VkDevice device, VkGpaSessionCreateInfoAMD const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkGpaSessionAMD * pGpaSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateGpaSessionAMD(VkDevice device, @NativeType("VkGpaSessionCreateInfoAMD const *") VkGpaSessionCreateInfoAMD pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkGpaSessionAMD *") LongBuffer pGpaSession) {
+    public static @NativeType("VkResult") int vkCreateGpaSessionAMD(VkDevice device, @NativeType("VkGpaSessionCreateInfoAMD const *") VkGpaSessionCreateInfoAMD pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkGpaSessionAMD *") LongBuffer pGpaSession) {
         if (CHECKS) {
             check(pGpaSession, 1);
         }
@@ -145,15 +161,12 @@ public class AMDGpaInterface {
 
     /** {@code void vkDestroyGpaSessionAMD(VkDevice device, VkGpaSessionAMD gpaSession, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyGpaSessionAMD(VkDevice device, long gpaSession, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyGpaSessionAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), gpaSession, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyGpaSessionAMD;
+        $.DestroyGpaSessionAMD(__functionAddress, device.address(), gpaSession, pAllocator);
     }
 
     /** {@code void vkDestroyGpaSessionAMD(VkDevice device, VkGpaSessionAMD gpaSession, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyGpaSessionAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyGpaSessionAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyGpaSessionAMD(device, gpaSession, memAddressSafe(pAllocator));
     }
 
@@ -161,16 +174,12 @@ public class AMDGpaInterface {
 
     /** {@code VkResult vkSetGpaDeviceClockModeAMD(VkDevice device, VkGpaDeviceClockModeInfoAMD * pInfo)} */
     public static int nvkSetGpaDeviceClockModeAMD(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkSetGpaDeviceClockModeAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkSetGpaDeviceClockModeAMD;
+        return $.SetGpaDeviceClockModeAMD(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkResult vkSetGpaDeviceClockModeAMD(VkDevice device, VkGpaDeviceClockModeInfoAMD * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkSetGpaDeviceClockModeAMD(VkDevice device, @NativeType("VkGpaDeviceClockModeInfoAMD *") VkGpaDeviceClockModeInfoAMD pInfo) {
+    public static @NativeType("VkResult") int vkSetGpaDeviceClockModeAMD(VkDevice device, @NativeType("VkGpaDeviceClockModeInfoAMD *") VkGpaDeviceClockModeInfoAMD pInfo) {
         return nvkSetGpaDeviceClockModeAMD(device, pInfo.address());
     }
 
@@ -178,58 +187,44 @@ public class AMDGpaInterface {
 
     /** {@code VkResult vkGetGpaDeviceClockInfoAMD(VkDevice device, VkGpaDeviceGetClockInfoAMD * pInfo)} */
     public static int nvkGetGpaDeviceClockInfoAMD(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetGpaDeviceClockInfoAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetGpaDeviceClockInfoAMD;
+        return $.GetGpaDeviceClockInfoAMD(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkResult vkGetGpaDeviceClockInfoAMD(VkDevice device, VkGpaDeviceGetClockInfoAMD * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkGetGpaDeviceClockInfoAMD(VkDevice device, @NativeType("VkGpaDeviceGetClockInfoAMD *") VkGpaDeviceGetClockInfoAMD pInfo) {
+    public static @NativeType("VkResult") int vkGetGpaDeviceClockInfoAMD(VkDevice device, @NativeType("VkGpaDeviceGetClockInfoAMD *") VkGpaDeviceGetClockInfoAMD pInfo) {
         return nvkGetGpaDeviceClockInfoAMD(device, pInfo.address());
     }
 
     // --- [ vkCmdBeginGpaSessionAMD ] ---
 
     /** {@code VkResult vkCmdBeginGpaSessionAMD(VkCommandBuffer commandBuffer, VkGpaSessionAMD gpaSession)} */
-    @NativeType("VkResult")
-    public static int vkCmdBeginGpaSessionAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginGpaSessionAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(commandBuffer.address(), gpaSession, __functionAddress);
+    public static @NativeType("VkResult") int vkCmdBeginGpaSessionAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession) {
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginGpaSessionAMD;
+        return $.CmdBeginGpaSessionAMD(__functionAddress, commandBuffer.address(), gpaSession);
     }
 
     // --- [ vkCmdEndGpaSessionAMD ] ---
 
     /** {@code VkResult vkCmdEndGpaSessionAMD(VkCommandBuffer commandBuffer, VkGpaSessionAMD gpaSession)} */
-    @NativeType("VkResult")
-    public static int vkCmdEndGpaSessionAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndGpaSessionAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(commandBuffer.address(), gpaSession, __functionAddress);
+    public static @NativeType("VkResult") int vkCmdEndGpaSessionAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession) {
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndGpaSessionAMD;
+        return $.CmdEndGpaSessionAMD(__functionAddress, commandBuffer.address(), gpaSession);
     }
 
     // --- [ vkCmdBeginGpaSampleAMD ] ---
 
     /** {@code VkResult vkCmdBeginGpaSampleAMD(VkCommandBuffer commandBuffer, VkGpaSessionAMD gpaSession, VkGpaSampleBeginInfoAMD const * pGpaSampleBeginInfo, uint32_t * pSampleID)} */
     public static int nvkCmdBeginGpaSampleAMD(VkCommandBuffer commandBuffer, long gpaSession, long pGpaSampleBeginInfo, long pSampleID) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginGpaSampleAMD;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginGpaSampleAMD;
         if (CHECKS) {
-            check(__functionAddress);
             VkGpaSampleBeginInfoAMD.validate(pGpaSampleBeginInfo);
         }
-        return callPJPPI(commandBuffer.address(), gpaSession, pGpaSampleBeginInfo, pSampleID, __functionAddress);
+        return $.CmdBeginGpaSampleAMD(__functionAddress, commandBuffer.address(), gpaSession, pGpaSampleBeginInfo, pSampleID);
     }
 
     /** {@code VkResult vkCmdBeginGpaSampleAMD(VkCommandBuffer commandBuffer, VkGpaSessionAMD gpaSession, VkGpaSampleBeginInfoAMD const * pGpaSampleBeginInfo, uint32_t * pSampleID)} */
-    @NativeType("VkResult")
-    public static int vkCmdBeginGpaSampleAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession, @NativeType("VkGpaSampleBeginInfoAMD const *") VkGpaSampleBeginInfoAMD pGpaSampleBeginInfo, @NativeType("uint32_t *") IntBuffer pSampleID) {
+    public static @NativeType("VkResult") int vkCmdBeginGpaSampleAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession, @NativeType("VkGpaSampleBeginInfoAMD const *") VkGpaSampleBeginInfoAMD pGpaSampleBeginInfo, @NativeType("uint32_t *") IntBuffer pSampleID) {
         return nvkCmdBeginGpaSampleAMD(commandBuffer, gpaSession, pGpaSampleBeginInfo.address(), memAddress(pSampleID));
     }
 
@@ -237,39 +232,28 @@ public class AMDGpaInterface {
 
     /** {@code void vkCmdEndGpaSampleAMD(VkCommandBuffer commandBuffer, VkGpaSessionAMD gpaSession, uint32_t sampleID)} */
     public static void vkCmdEndGpaSampleAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession, @NativeType("uint32_t") int sampleID) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndGpaSampleAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), gpaSession, sampleID, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndGpaSampleAMD;
+        $.CmdEndGpaSampleAMD(__functionAddress, commandBuffer.address(), gpaSession, sampleID);
     }
 
     // --- [ vkGetGpaSessionStatusAMD ] ---
 
     /** {@code VkResult vkGetGpaSessionStatusAMD(VkDevice device, VkGpaSessionAMD gpaSession)} */
-    @NativeType("VkResult")
-    public static int vkGetGpaSessionStatusAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession) {
-        long __functionAddress = device.getCapabilities().vkGetGpaSessionStatusAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), gpaSession, __functionAddress);
+    public static @NativeType("VkResult") int vkGetGpaSessionStatusAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession) {
+        var __functionAddress = device.capabilities().vkGetGpaSessionStatusAMD;
+        return $.GetGpaSessionStatusAMD(__functionAddress, device.address(), gpaSession);
     }
 
     // --- [ vkGetGpaSessionResultsAMD ] ---
 
     /** {@code VkResult vkGetGpaSessionResultsAMD(VkDevice device, VkGpaSessionAMD gpaSession, uint32_t sampleID, size_t * pSizeInBytes, void * pData)} */
     public static int nvkGetGpaSessionResultsAMD(VkDevice device, long gpaSession, int sampleID, long pSizeInBytes, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetGpaSessionResultsAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), gpaSession, sampleID, pSizeInBytes, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetGpaSessionResultsAMD;
+        return $.GetGpaSessionResultsAMD(__functionAddress, device.address(), gpaSession, sampleID, pSizeInBytes, pData);
     }
 
     /** {@code VkResult vkGetGpaSessionResultsAMD(VkDevice device, VkGpaSessionAMD gpaSession, uint32_t sampleID, size_t * pSizeInBytes, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetGpaSessionResultsAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession, @NativeType("uint32_t") int sampleID, @NativeType("size_t *") PointerBuffer pSizeInBytes, @NativeType("void *") @Nullable ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetGpaSessionResultsAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession, @NativeType("uint32_t") int sampleID, @NativeType("size_t *") PointerBuffer pSizeInBytes, @Nullable @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pSizeInBytes, 1);
             checkSafe(pData, pSizeInBytes.get(pSizeInBytes.position()));
@@ -280,46 +264,17 @@ public class AMDGpaInterface {
     // --- [ vkResetGpaSessionAMD ] ---
 
     /** {@code VkResult vkResetGpaSessionAMD(VkDevice device, VkGpaSessionAMD gpaSession)} */
-    @NativeType("VkResult")
-    public static int vkResetGpaSessionAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession) {
-        long __functionAddress = device.getCapabilities().vkResetGpaSessionAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), gpaSession, __functionAddress);
+    public static @NativeType("VkResult") int vkResetGpaSessionAMD(VkDevice device, @NativeType("VkGpaSessionAMD") long gpaSession) {
+        var __functionAddress = device.capabilities().vkResetGpaSessionAMD;
+        return $.ResetGpaSessionAMD(__functionAddress, device.address(), gpaSession);
     }
 
     // --- [ vkCmdCopyGpaSessionResultsAMD ] ---
 
     /** {@code void vkCmdCopyGpaSessionResultsAMD(VkCommandBuffer commandBuffer, VkGpaSessionAMD gpaSession)} */
     public static void vkCmdCopyGpaSessionResultsAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyGpaSessionResultsAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), gpaSession, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateGpaSessionAMD(VkDevice device, VkGpaSessionCreateInfoAMD const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkGpaSessionAMD * pGpaSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateGpaSessionAMD(VkDevice device, @NativeType("VkGpaSessionCreateInfoAMD const *") VkGpaSessionCreateInfoAMD pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkGpaSessionAMD *") long[] pGpaSession) {
-        long __functionAddress = device.getCapabilities().vkCreateGpaSessionAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pGpaSession, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pGpaSession, __functionAddress);
-    }
-
-    /** {@code VkResult vkCmdBeginGpaSampleAMD(VkCommandBuffer commandBuffer, VkGpaSessionAMD gpaSession, VkGpaSampleBeginInfoAMD const * pGpaSampleBeginInfo, uint32_t * pSampleID)} */
-    @NativeType("VkResult")
-    public static int vkCmdBeginGpaSampleAMD(VkCommandBuffer commandBuffer, @NativeType("VkGpaSessionAMD") long gpaSession, @NativeType("VkGpaSampleBeginInfoAMD const *") VkGpaSampleBeginInfoAMD pGpaSampleBeginInfo, @NativeType("uint32_t *") int[] pSampleID) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginGpaSampleAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            VkGpaSampleBeginInfoAMD.validate(pGpaSampleBeginInfo.address());
-        }
-        return callPJPPI(commandBuffer.address(), gpaSession, pGpaSampleBeginInfo.address(), pSampleID, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyGpaSessionResultsAMD;
+        $.CmdCopyGpaSessionResultsAMD(__functionAddress, commandBuffer.address(), gpaSession);
     }
 
 }

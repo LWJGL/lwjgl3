@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class StdVideoEncodeH265ReferenceInfoFlags extends Struct<StdVideoEncodeH
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class StdVideoEncodeH265ReferenceInfoFlags extends Struct<StdVideoEncodeH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265ReferenceInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code used_for_long_term_reference} field. */
-    @NativeType("uint32_t")
-    public boolean used_for_long_term_reference() { return nused_for_long_term_reference(address()) != 0; }
+    public @NativeType("uint32_t") boolean used_for_long_term_reference() { return nused_for_long_term_reference(address()) != 0; }
     /** @return the value of the {@code unused_for_reference} field. */
-    @NativeType("uint32_t")
-    public boolean unused_for_reference() { return nunused_for_reference(address()) != 0; }
+    public @NativeType("uint32_t") boolean unused_for_reference() { return nunused_for_reference(address()) != 0; }
 
     /** Sets the specified value to the {@code used_for_long_term_reference} field. */
     public StdVideoEncodeH265ReferenceInfoFlags used_for_long_term_reference(@NativeType("uint32_t") boolean value) { nused_for_long_term_reference(address(), value ? 1 : 0); return this; }
@@ -90,7 +88,6 @@ public class StdVideoEncodeH265ReferenceInfoFlags extends Struct<StdVideoEncodeH
     ) {
         used_for_long_term_reference(used_for_long_term_reference);
         unused_for_reference(unused_for_reference);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class StdVideoEncodeH265ReferenceInfoFlags extends Struct<StdVideoEncodeH
 
     /** Returns a new {@code StdVideoEncodeH265ReferenceInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265ReferenceInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265ReferenceInfoFlags(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class StdVideoEncodeH265ReferenceInfoFlags extends Struct<StdVideoEncodeH
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265ReferenceInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class StdVideoEncodeH265ReferenceInfoFlags extends Struct<StdVideoEncodeH
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoEncodeH265ReferenceInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #used_for_long_term_reference}. */
+    /** Unsafe version of {@link #used_for_long_term_reference() used_for_long_term_reference}. */
     public static int nused_for_long_term_reference(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #unused_for_reference}. */
+    /** Unsafe version of {@link #unused_for_reference() unused_for_reference}. */
     public static int nunused_for_reference(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoEncodeH265ReferenceInfoFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x3F_FF_FF_FF; }
@@ -277,11 +274,9 @@ public class StdVideoEncodeH265ReferenceInfoFlags extends Struct<StdVideoEncodeH
         }
 
         /** @return the value of the {@code used_for_long_term_reference} field. */
-        @NativeType("uint32_t")
-        public boolean used_for_long_term_reference() { return StdVideoEncodeH265ReferenceInfoFlags.nused_for_long_term_reference(address()) != 0; }
+        public @NativeType("uint32_t") boolean used_for_long_term_reference() { return StdVideoEncodeH265ReferenceInfoFlags.nused_for_long_term_reference(address()) != 0; }
         /** @return the value of the {@code unused_for_reference} field. */
-        @NativeType("uint32_t")
-        public boolean unused_for_reference() { return StdVideoEncodeH265ReferenceInfoFlags.nunused_for_reference(address()) != 0; }
+        public @NativeType("uint32_t") boolean unused_for_reference() { return StdVideoEncodeH265ReferenceInfoFlags.nunused_for_reference(address()) != 0; }
 
         /** Sets the specified value to the {@code used_for_long_term_reference} field. */
         public StdVideoEncodeH265ReferenceInfoFlags.Buffer used_for_long_term_reference(@NativeType("uint32_t") boolean value) { StdVideoEncodeH265ReferenceInfoFlags.nused_for_long_term_reference(address(), value ? 1 : 0); return this; }

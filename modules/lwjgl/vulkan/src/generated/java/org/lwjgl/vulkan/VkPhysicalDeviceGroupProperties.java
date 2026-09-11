@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK11.*;
 
 /**
@@ -45,7 +43,7 @@ public class VkPhysicalDeviceGroupProperties extends Struct<VkPhysicalDeviceGrou
         SUBSETALLOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -79,30 +77,25 @@ public class VkPhysicalDeviceGroupProperties extends Struct<VkPhysicalDeviceGrou
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceGroupProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code physicalDeviceCount} field. */
-    @NativeType("uint32_t")
-    public int physicalDeviceCount() { return nphysicalDeviceCount(address()); }
+    public @NativeType("uint32_t") int physicalDeviceCount() { return nphysicalDeviceCount(address()); }
     /** @return a {@link PointerBuffer} view of the {@code physicalDevices} field. */
-    @NativeType("VkPhysicalDevice[VK_MAX_DEVICE_GROUP_SIZE]")
-    public PointerBuffer physicalDevices() { return nphysicalDevices(address()); }
+    public @NativeType("VkPhysicalDevice[VK_MAX_DEVICE_GROUP_SIZE]") PointerBuffer physicalDevices() { return nphysicalDevices(address()); }
     /** @return the value at the specified index of the {@code physicalDevices} field. */
-    @NativeType("VkPhysicalDevice")
-    public long physicalDevices(int index) { return nphysicalDevices(address(), index); }
+    public @NativeType("VkPhysicalDevice") long physicalDevices(int index) { return nphysicalDevices(address(), index); }
     /** @return the value of the {@code subsetAllocation} field. */
-    @NativeType("VkBool32")
-    public boolean subsetAllocation() { return nsubsetAllocation(address()) != 0; }
+    public @NativeType("VkBool32") boolean subsetAllocation() { return nsubsetAllocation(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceGroupProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -118,7 +111,6 @@ public class VkPhysicalDeviceGroupProperties extends Struct<VkPhysicalDeviceGrou
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -148,7 +140,7 @@ public class VkPhysicalDeviceGroupProperties extends Struct<VkPhysicalDeviceGrou
 
     /** Returns a new {@code VkPhysicalDeviceGroupProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceGroupProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceGroupProperties(memAddress(container), container);
     }
 
@@ -186,7 +178,7 @@ public class VkPhysicalDeviceGroupProperties extends Struct<VkPhysicalDeviceGrou
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceGroupProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,19 +237,17 @@ public class VkPhysicalDeviceGroupProperties extends Struct<VkPhysicalDeviceGrou
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceGroupProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceGroupProperties.PNEXT); }
-    /** Unsafe version of {@link #physicalDeviceCount}. */
+    /** Unsafe version of {@link #physicalDeviceCount() physicalDeviceCount}. */
     public static int nphysicalDeviceCount(long struct) { return memGetInt(struct + VkPhysicalDeviceGroupProperties.PHYSICALDEVICECOUNT); }
-    /** Unsafe version of {@link #physicalDevices}. */
+    /** Unsafe version of {@link #physicalDevices() physicalDevices}. */
     public static PointerBuffer nphysicalDevices(long struct) { return memPointerBuffer(struct + VkPhysicalDeviceGroupProperties.PHYSICALDEVICES, nphysicalDeviceCount(struct)); }
     /** Unsafe version of {@link #physicalDevices(int) physicalDevices}. */
-    public static long nphysicalDevices(long struct, int index) {
-        return memGetAddress(struct + VkPhysicalDeviceGroupProperties.PHYSICALDEVICES + check(index, VK_MAX_DEVICE_GROUP_SIZE) * POINTER_SIZE);
-    }
-    /** Unsafe version of {@link #subsetAllocation}. */
+    public static long nphysicalDevices(long struct, int index) { return memGetAddress(struct + VkPhysicalDeviceGroupProperties.PHYSICALDEVICES + check(index, VK_MAX_DEVICE_GROUP_SIZE) * POINTER_SIZE); }
+    /** Unsafe version of {@link #subsetAllocation() subsetAllocation}. */
     public static int nsubsetAllocation(long struct) { return memGetInt(struct + VkPhysicalDeviceGroupProperties.SUBSETALLOCATION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -309,23 +299,17 @@ public class VkPhysicalDeviceGroupProperties extends Struct<VkPhysicalDeviceGrou
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceGroupProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceGroupProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceGroupProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceGroupProperties.npNext(address()); }
         /** @return the value of the {@code physicalDeviceCount} field. */
-        @NativeType("uint32_t")
-        public int physicalDeviceCount() { return VkPhysicalDeviceGroupProperties.nphysicalDeviceCount(address()); }
+        public @NativeType("uint32_t") int physicalDeviceCount() { return VkPhysicalDeviceGroupProperties.nphysicalDeviceCount(address()); }
         /** @return a {@link PointerBuffer} view of the {@code physicalDevices} field. */
-        @NativeType("VkPhysicalDevice[VK_MAX_DEVICE_GROUP_SIZE]")
-        public PointerBuffer physicalDevices() { return VkPhysicalDeviceGroupProperties.nphysicalDevices(address()); }
+        public @NativeType("VkPhysicalDevice[VK_MAX_DEVICE_GROUP_SIZE]") PointerBuffer physicalDevices() { return VkPhysicalDeviceGroupProperties.nphysicalDevices(address()); }
         /** @return the value at the specified index of the {@code physicalDevices} field. */
-        @NativeType("VkPhysicalDevice")
-        public long physicalDevices(int index) { return VkPhysicalDeviceGroupProperties.nphysicalDevices(address(), index); }
+        public @NativeType("VkPhysicalDevice") long physicalDevices(int index) { return VkPhysicalDeviceGroupProperties.nphysicalDevices(address(), index); }
         /** @return the value of the {@code subsetAllocation} field. */
-        @NativeType("VkBool32")
-        public boolean subsetAllocation() { return VkPhysicalDeviceGroupProperties.nsubsetAllocation(address()) != 0; }
+        public @NativeType("VkBool32") boolean subsetAllocation() { return VkPhysicalDeviceGroupProperties.nsubsetAllocation(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceGroupProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceGroupProperties.nsType(address(), value); return this; }

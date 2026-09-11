@@ -8,42 +8,32 @@ package org.lwjgl.opengles;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLDEBUGPROCKHR} */
-public abstract class GLDebugMessageKHRCallback extends Callback implements GLDebugMessageKHRCallbackI {
+@FunctionalInterface
+@NativeType("GLDEBUGPROCKHR")
+public interface GLDebugMessageKHRCallback extends Callback {
 
-    /**
-     * Creates a {@code GLDebugMessageKHRCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLDebugMessageKHRCallback}
-     */
-    public static GLDebugMessageKHRCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLDebugMessageKHRCallback> $ = ffmUpcall(GLDebugMessageKHRCallback.class, GLES.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLDebugMessageKHRCallback> binder() { return $; }
+
+    /** Creates a {@code GLDebugMessageKHRCallback} instance from the specified function pointer. */
+    static GLDebugMessageKHRCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLDebugMessageKHRCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLDebugMessageKHRCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLDebugMessageKHRCallback} instance that delegates to the specified {@code GLDebugMessageKHRCallbackI} instance. */
-    public static GLDebugMessageKHRCallback create(GLDebugMessageKHRCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLDebugMessageKHRCallback} instance that delegates to the specified callback. */
+    static GLDebugMessageKHRCallback create(GLDebugMessageKHRCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLDebugMessageKHRCallback create(GLDebugMessageKHRCallbackI instance, long functionPointer) {
-        return instance instanceof GLDebugMessageKHRCallback
-            ? (GLDebugMessageKHRCallback)instance
-            : new GLDebugMessageKHRCallback(functionPointer) {
-                @Override public void invoke(int source, int type, int id, int severity, int length, long message, long userParam) {
-                    instance.invoke(source, type, id, severity, length, message, userParam);
-                }
-            };
-    }
-
-    protected GLDebugMessageKHRCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLDebugMessageKHRCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLDEBUGPROCKHR) (GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, GLchar const * message, void const * userParam)} */
+    void invoke(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLuint") int id, @NativeType("GLenum") int severity, @NativeType("GLsizei") int length, @FFMPointer @NativeType("GLchar const *") long message, @FFMPointer @NativeType("void const *") long userParam);
 
     /**
      * Converts the specified {@link GLDebugMessageKHRCallback} arguments to a String.

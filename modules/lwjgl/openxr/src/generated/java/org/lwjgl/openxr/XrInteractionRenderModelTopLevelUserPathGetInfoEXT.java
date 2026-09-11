@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
         TOPLEVELUSERPATHS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInteractionRenderModelTopLevelUserPathGetInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code topLevelUserPathCount} field. */
-    @NativeType("uint32_t")
-    public int topLevelUserPathCount() { return ntopLevelUserPathCount(address()); }
+    public @NativeType("uint32_t") int topLevelUserPathCount() { return ntopLevelUserPathCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code topLevelUserPaths} field. */
-    @NativeType("XrPath const *")
-    public LongBuffer topLevelUserPaths() { return ntopLevelUserPaths(address()); }
+    public @NativeType("XrPath const *") LongBuffer topLevelUserPaths() { return ntopLevelUserPaths(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInteractionRenderModelTopLevelUserPathGetInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
         type(type);
         next(next);
         topLevelUserPaths(topLevelUserPaths);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
 
     /** Returns a new {@code XrInteractionRenderModelTopLevelUserPathGetInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrInteractionRenderModelTopLevelUserPathGetInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInteractionRenderModelTopLevelUserPathGetInfoEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
      * @param capacity the buffer capacity
      */
     public static XrInteractionRenderModelTopLevelUserPathGetInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInteractionRenderModelTopLevelUserPathGetInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInteractionRenderModelTopLevelUserPathGetInfoEXT.NEXT); }
-    /** Unsafe version of {@link #topLevelUserPathCount}. */
+    /** Unsafe version of {@link #topLevelUserPathCount() topLevelUserPathCount}. */
     public static int ntopLevelUserPathCount(long struct) { return memGetInt(struct + XrInteractionRenderModelTopLevelUserPathGetInfoEXT.TOPLEVELUSERPATHCOUNT); }
     /** Unsafe version of {@link #topLevelUserPaths() topLevelUserPaths}. */
     public static LongBuffer ntopLevelUserPaths(long struct) { return memLongBuffer(memGetAddress(struct + XrInteractionRenderModelTopLevelUserPathGetInfoEXT.TOPLEVELUSERPATHS), ntopLevelUserPathCount(struct)); }
@@ -253,7 +248,10 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
     /** Sets the specified value to the {@code topLevelUserPathCount} field of the specified {@code struct}. */
     public static void ntopLevelUserPathCount(long struct, int value) { memPutInt(struct + XrInteractionRenderModelTopLevelUserPathGetInfoEXT.TOPLEVELUSERPATHCOUNT, value); }
     /** Unsafe version of {@link #topLevelUserPaths(LongBuffer) topLevelUserPaths}. */
-    public static void ntopLevelUserPaths(long struct, LongBuffer value) { memPutAddress(struct + XrInteractionRenderModelTopLevelUserPathGetInfoEXT.TOPLEVELUSERPATHS, memAddress(value)); ntopLevelUserPathCount(struct, value.remaining()); }
+    public static void ntopLevelUserPaths(long struct, LongBuffer value) {
+        memPutAddress(struct + XrInteractionRenderModelTopLevelUserPathGetInfoEXT.TOPLEVELUSERPATHS, memAddress(value));
+        ntopLevelUserPathCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrInteractionRenderModelTopLevelUserPathGetInfoEXT extends Struct<X
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.nnext(address()); }
         /** @return the value of the {@code topLevelUserPathCount} field. */
-        @NativeType("uint32_t")
-        public int topLevelUserPathCount() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.ntopLevelUserPathCount(address()); }
+        public @NativeType("uint32_t") int topLevelUserPathCount() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.ntopLevelUserPathCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code topLevelUserPaths} field. */
-        @NativeType("XrPath const *")
-        public LongBuffer topLevelUserPaths() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.ntopLevelUserPaths(address()); }
+        public @NativeType("XrPath const *") LongBuffer topLevelUserPaths() { return XrInteractionRenderModelTopLevelUserPathGetInfoEXT.ntopLevelUserPaths(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInteractionRenderModelTopLevelUserPathGetInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrInteractionRenderModelTopLevelUserPathGetInfoEXT.ntype(address(), value); return this; }

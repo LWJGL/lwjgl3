@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_Outline_CubicToFunc} */
-public abstract class FT_Outline_CubicToFunc extends Callback implements FT_Outline_CubicToFuncI {
+@FunctionalInterface
+@NativeType("FT_Outline_CubicToFunc")
+public interface FT_Outline_CubicToFunc extends Callback {
 
-    /**
-     * Creates a {@code FT_Outline_CubicToFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_Outline_CubicToFunc}
-     */
-    public static FT_Outline_CubicToFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_Outline_CubicToFunc> $ = ffmUpcall(FT_Outline_CubicToFunc.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_Outline_CubicToFunc> binder() { return $; }
+
+    /** Creates a {@code FT_Outline_CubicToFunc} instance from the specified function pointer. */
+    static FT_Outline_CubicToFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_Outline_CubicToFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_Outline_CubicToFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_Outline_CubicToFunc} instance that delegates to the specified {@code FT_Outline_CubicToFuncI} instance. */
-    public static FT_Outline_CubicToFunc create(FT_Outline_CubicToFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_Outline_CubicToFunc} instance that delegates to the specified callback. */
+    static FT_Outline_CubicToFunc create(FT_Outline_CubicToFunc instance) { return $.container(instance, instance.address()); }
 
-    private static FT_Outline_CubicToFunc create(FT_Outline_CubicToFuncI instance, long functionPointer) {
-        return instance instanceof FT_Outline_CubicToFunc
-            ? (FT_Outline_CubicToFunc)instance
-            : new FT_Outline_CubicToFunc(functionPointer) {
-                @Override public int invoke(long control1, long control2, long to, long user) {
-                    return instance.invoke(control1, control2, to, user);
-                }
-            };
-    }
-
-    protected FT_Outline_CubicToFunc() {
-        super(DESCRIPTOR);
-    }
-
-    FT_Outline_CubicToFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (* FT_Outline_CubicToFunc) (FT_Vector const * control1, FT_Vector const * control2, FT_Vector const * to, void * user)} */
+    int invoke(@FFMPointer @NativeType("FT_Vector const *") long control1, @FFMPointer @NativeType("FT_Vector const *") long control2, @FFMPointer @NativeType("FT_Vector const *") long to, @FFMPointer @NativeType("void *") long user);
 
 }

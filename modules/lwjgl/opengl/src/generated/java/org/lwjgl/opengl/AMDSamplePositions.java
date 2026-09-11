@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class AMDSamplePositions {
@@ -34,16 +33,6 @@ public class AMDSamplePositions {
             check(val, 2);
         }
         nglSetMultisamplefvAMD(pname, index, memAddress(val));
-    }
-
-    /** {@code void glSetMultisamplefvAMD(GLenum pname, GLuint index, GLfloat const * val)} */
-    public static void glSetMultisamplefvAMD(@NativeType("GLenum") int pname, @NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] val) {
-        long __functionAddress = GL.getICD().glSetMultisamplefvAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(val, 2);
-        }
-        callPV(pname, index, val, __functionAddress);
     }
 
 }

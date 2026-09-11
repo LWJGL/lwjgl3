@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrHapticBaseHeader extends Struct<XrHapticBaseHeader> implements Na
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrHapticBaseHeader extends Struct<XrHapticBaseHeader> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticBaseHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHapticBaseHeader type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrHapticBaseHeader extends Struct<XrHapticBaseHeader> implements Na
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrHapticBaseHeader extends Struct<XrHapticBaseHeader> implements Na
 
     /** Returns a new {@code XrHapticBaseHeader} instance allocated with {@link BufferUtils}. */
     public static XrHapticBaseHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticBaseHeader(memAddress(container), container);
     }
 
@@ -177,7 +174,7 @@ public class XrHapticBaseHeader extends Struct<XrHapticBaseHeader> implements Na
      * @param capacity the buffer capacity
      */
     public static XrHapticBaseHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,9 +253,9 @@ public class XrHapticBaseHeader extends Struct<XrHapticBaseHeader> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHapticBaseHeader.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHapticBaseHeader.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -310,11 +307,9 @@ public class XrHapticBaseHeader extends Struct<XrHapticBaseHeader> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHapticBaseHeader.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHapticBaseHeader.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHapticBaseHeader.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHapticBaseHeader.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHapticBaseHeader.Buffer type(@NativeType("XrStructureType") int value) { XrHapticBaseHeader.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPartitionedAccelerationStructureFlagsNV extends Struct<VkPartitio
         ENABLEPARTITIONTRANSLATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPartitionedAccelerationStructureFlagsNV extends Struct<VkPartitio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPartitionedAccelerationStructureFlagsNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code enablePartitionTranslation} field. */
-    @NativeType("VkBool32")
-    public boolean enablePartitionTranslation() { return nenablePartitionTranslation(address()) != 0; }
+    public @NativeType("VkBool32") boolean enablePartitionTranslation() { return nenablePartitionTranslation(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPartitionedAccelerationStructureFlagsNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPartitionedAccelerationStructureFlagsNV extends Struct<VkPartitio
         sType(sType);
         pNext(pNext);
         enablePartitionTranslation(enablePartitionTranslation);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPartitionedAccelerationStructureFlagsNV extends Struct<VkPartitio
 
     /** Returns a new {@code VkPartitionedAccelerationStructureFlagsNV} instance allocated with {@link BufferUtils}. */
     public static VkPartitionedAccelerationStructureFlagsNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPartitionedAccelerationStructureFlagsNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPartitionedAccelerationStructureFlagsNV extends Struct<VkPartitio
      * @param capacity the buffer capacity
      */
     public static VkPartitionedAccelerationStructureFlagsNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPartitionedAccelerationStructureFlagsNV extends Struct<VkPartitio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureFlagsNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPartitionedAccelerationStructureFlagsNV.PNEXT); }
-    /** Unsafe version of {@link #enablePartitionTranslation}. */
+    /** Unsafe version of {@link #enablePartitionTranslation() enablePartitionTranslation}. */
     public static int nenablePartitionTranslation(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureFlagsNV.ENABLEPARTITIONTRANSLATION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPartitionedAccelerationStructureFlagsNV extends Struct<VkPartitio
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPartitionedAccelerationStructureFlagsNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPartitionedAccelerationStructureFlagsNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPartitionedAccelerationStructureFlagsNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPartitionedAccelerationStructureFlagsNV.npNext(address()); }
         /** @return the value of the {@code enablePartitionTranslation} field. */
-        @NativeType("VkBool32")
-        public boolean enablePartitionTranslation() { return VkPartitionedAccelerationStructureFlagsNV.nenablePartitionTranslation(address()) != 0; }
+        public @NativeType("VkBool32") boolean enablePartitionTranslation() { return VkPartitionedAccelerationStructureFlagsNV.nenablePartitionTranslation(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPartitionedAccelerationStructureFlagsNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPartitionedAccelerationStructureFlagsNV.nsType(address(), value); return this; }

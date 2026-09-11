@@ -36,7 +36,7 @@ public class FT_PaintGlyph extends Struct<FT_PaintGlyph> {
     static {
         FT_OpaquePaint.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF),
             __member(4)
         );
@@ -64,18 +64,17 @@ public class FT_PaintGlyph extends Struct<FT_PaintGlyph> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintGlyph(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint paint() { return npaint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return npaint(address()); }
     /** @return the value of the {@code glyphID} field. */
-    @NativeType("FT_UInt")
-    public int glyphID() { return nglyphID(address()); }
+    public @NativeType("FT_UInt") int glyphID() { return nglyphID(address()); }
 
     // -----------------------------------
 
@@ -106,9 +105,9 @@ public class FT_PaintGlyph extends Struct<FT_PaintGlyph> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #paint}. */
+    /** Unsafe version of {@link #paint() paint}. */
     public static FT_OpaquePaint npaint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintGlyph.PAINT); }
-    /** Unsafe version of {@link #glyphID}. */
+    /** Unsafe version of {@link #glyphID() glyphID}. */
     public static int nglyphID(long struct) { return memGetInt(struct + FT_PaintGlyph.GLYPHID); }
 
     // -----------------------------------
@@ -155,11 +154,9 @@ public class FT_PaintGlyph extends Struct<FT_PaintGlyph> {
         }
 
         /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint paint() { return FT_PaintGlyph.npaint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return FT_PaintGlyph.npaint(address()); }
         /** @return the value of the {@code glyphID} field. */
-        @NativeType("FT_UInt")
-        public int glyphID() { return FT_PaintGlyph.nglyphID(address()); }
+        public @NativeType("FT_UInt") int glyphID() { return FT_PaintGlyph.nglyphID(address()); }
 
     }
 

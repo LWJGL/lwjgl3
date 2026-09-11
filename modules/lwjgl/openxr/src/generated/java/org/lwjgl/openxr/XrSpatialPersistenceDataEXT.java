@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
     static {
         XrUuid.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrUuid.SIZEOF, XrUuid.ALIGNOF),
             __member(4)
         );
@@ -66,7 +65,8 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialPersistenceDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,8 +75,7 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
     /** @return a {@link XrUuid} view of the {@code persistUuid} field. */
     public XrUuid persistUuid() { return npersistUuid(address()); }
     /** @return the value of the {@code persistState} field. */
-    @NativeType("XrSpatialPersistenceStateEXT")
-    public int persistState() { return npersistState(address()); }
+    public @NativeType("XrSpatialPersistenceStateEXT") int persistState() { return npersistState(address()); }
 
     /** Copies the specified {@link XrUuid} to the {@code persistUuid} field. */
     public XrSpatialPersistenceDataEXT persistUuid(XrUuid value) { npersistUuid(address(), value); return this; }
@@ -92,7 +91,6 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
     ) {
         persistUuid(persistUuid);
         persistState(persistState);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
 
     /** Returns a new {@code XrSpatialPersistenceDataEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialPersistenceDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialPersistenceDataEXT(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
      * @param capacity the buffer capacity
      */
     public static XrSpatialPersistenceDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #persistUuid}. */
+    /** Unsafe version of {@link #persistUuid() persistUuid}. */
     public static XrUuid npersistUuid(long struct) { return XrUuid.create(struct + XrSpatialPersistenceDataEXT.PERSISTUUID); }
-    /** Unsafe version of {@link #persistState}. */
+    /** Unsafe version of {@link #persistState() persistState}. */
     public static int npersistState(long struct) { return memGetInt(struct + XrSpatialPersistenceDataEXT.PERSISTSTATE); }
 
     /** Unsafe version of {@link #persistUuid(XrUuid) persistUuid}. */
@@ -275,8 +273,7 @@ public class XrSpatialPersistenceDataEXT extends Struct<XrSpatialPersistenceData
         /** @return a {@link XrUuid} view of the {@code persistUuid} field. */
         public XrUuid persistUuid() { return XrSpatialPersistenceDataEXT.npersistUuid(address()); }
         /** @return the value of the {@code persistState} field. */
-        @NativeType("XrSpatialPersistenceStateEXT")
-        public int persistState() { return XrSpatialPersistenceDataEXT.npersistState(address()); }
+        public @NativeType("XrSpatialPersistenceStateEXT") int persistState() { return XrSpatialPersistenceDataEXT.npersistState(address()); }
 
         /** Copies the specified {@link XrUuid} to the {@code persistUuid} field. */
         public XrSpatialPersistenceDataEXT.Buffer persistUuid(XrUuid value) { XrSpatialPersistenceDataEXT.npersistUuid(address(), value); return this; }

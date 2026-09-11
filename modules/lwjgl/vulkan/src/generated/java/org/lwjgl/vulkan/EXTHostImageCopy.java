@@ -5,12 +5,27 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTHostImageCopy {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CopyMemoryToImageEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCopyMemoryToImageInfo);
+        int CopyImageToMemoryEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCopyImageToMemoryInfo);
+        int CopyImageToImageEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCopyImageToImageInfo);
+        int TransitionImageLayoutEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int transitionCount, @FFMPointer long pTransitions);
+        void GetImageSubresourceLayout2EXT(MemorySegment __functionAddress, @FFMPointer long device, long image, @FFMPointer long pSubresource, @FFMPointer long pLayout);
+    }
 
     public static final int VK_EXT_HOST_IMAGE_COPY_SPEC_VERSION = 1;
 
@@ -44,17 +59,15 @@ public class EXTHostImageCopy {
 
     /** {@code VkResult vkCopyMemoryToImageEXT(VkDevice device, VkCopyMemoryToImageInfo const * pCopyMemoryToImageInfo)} */
     public static int nvkCopyMemoryToImageEXT(VkDevice device, long pCopyMemoryToImageInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyMemoryToImageEXT;
+        var __functionAddress = device.capabilities().vkCopyMemoryToImageEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyMemoryToImageInfo.validate(pCopyMemoryToImageInfo);
         }
-        return callPPI(device.address(), pCopyMemoryToImageInfo, __functionAddress);
+        return $.CopyMemoryToImageEXT(__functionAddress, device.address(), pCopyMemoryToImageInfo);
     }
 
     /** {@code VkResult vkCopyMemoryToImageEXT(VkDevice device, VkCopyMemoryToImageInfo const * pCopyMemoryToImageInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyMemoryToImageEXT(VkDevice device, @NativeType("VkCopyMemoryToImageInfo const *") VkCopyMemoryToImageInfo pCopyMemoryToImageInfo) {
+    public static @NativeType("VkResult") int vkCopyMemoryToImageEXT(VkDevice device, @NativeType("VkCopyMemoryToImageInfo const *") VkCopyMemoryToImageInfo pCopyMemoryToImageInfo) {
         return nvkCopyMemoryToImageEXT(device, pCopyMemoryToImageInfo.address());
     }
 
@@ -62,17 +75,15 @@ public class EXTHostImageCopy {
 
     /** {@code VkResult vkCopyImageToMemoryEXT(VkDevice device, VkCopyImageToMemoryInfo const * pCopyImageToMemoryInfo)} */
     public static int nvkCopyImageToMemoryEXT(VkDevice device, long pCopyImageToMemoryInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyImageToMemoryEXT;
+        var __functionAddress = device.capabilities().vkCopyImageToMemoryEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyImageToMemoryInfo.validate(pCopyImageToMemoryInfo);
         }
-        return callPPI(device.address(), pCopyImageToMemoryInfo, __functionAddress);
+        return $.CopyImageToMemoryEXT(__functionAddress, device.address(), pCopyImageToMemoryInfo);
     }
 
     /** {@code VkResult vkCopyImageToMemoryEXT(VkDevice device, VkCopyImageToMemoryInfo const * pCopyImageToMemoryInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyImageToMemoryEXT(VkDevice device, @NativeType("VkCopyImageToMemoryInfo const *") VkCopyImageToMemoryInfo pCopyImageToMemoryInfo) {
+    public static @NativeType("VkResult") int vkCopyImageToMemoryEXT(VkDevice device, @NativeType("VkCopyImageToMemoryInfo const *") VkCopyImageToMemoryInfo pCopyImageToMemoryInfo) {
         return nvkCopyImageToMemoryEXT(device, pCopyImageToMemoryInfo.address());
     }
 
@@ -80,17 +91,15 @@ public class EXTHostImageCopy {
 
     /** {@code VkResult vkCopyImageToImageEXT(VkDevice device, VkCopyImageToImageInfo const * pCopyImageToImageInfo)} */
     public static int nvkCopyImageToImageEXT(VkDevice device, long pCopyImageToImageInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyImageToImageEXT;
+        var __functionAddress = device.capabilities().vkCopyImageToImageEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyImageToImageInfo.validate(pCopyImageToImageInfo);
         }
-        return callPPI(device.address(), pCopyImageToImageInfo, __functionAddress);
+        return $.CopyImageToImageEXT(__functionAddress, device.address(), pCopyImageToImageInfo);
     }
 
     /** {@code VkResult vkCopyImageToImageEXT(VkDevice device, VkCopyImageToImageInfo const * pCopyImageToImageInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyImageToImageEXT(VkDevice device, @NativeType("VkCopyImageToImageInfo const *") VkCopyImageToImageInfo pCopyImageToImageInfo) {
+    public static @NativeType("VkResult") int vkCopyImageToImageEXT(VkDevice device, @NativeType("VkCopyImageToImageInfo const *") VkCopyImageToImageInfo pCopyImageToImageInfo) {
         return nvkCopyImageToImageEXT(device, pCopyImageToImageInfo.address());
     }
 
@@ -98,16 +107,12 @@ public class EXTHostImageCopy {
 
     /** {@code VkResult vkTransitionImageLayoutEXT(VkDevice device, uint32_t transitionCount, VkHostImageLayoutTransitionInfo const * pTransitions)} */
     public static int nvkTransitionImageLayoutEXT(VkDevice device, int transitionCount, long pTransitions) {
-        long __functionAddress = device.getCapabilities().vkTransitionImageLayoutEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), transitionCount, pTransitions, __functionAddress);
+        var __functionAddress = device.capabilities().vkTransitionImageLayoutEXT;
+        return $.TransitionImageLayoutEXT(__functionAddress, device.address(), transitionCount, pTransitions);
     }
 
     /** {@code VkResult vkTransitionImageLayoutEXT(VkDevice device, uint32_t transitionCount, VkHostImageLayoutTransitionInfo const * pTransitions)} */
-    @NativeType("VkResult")
-    public static int vkTransitionImageLayoutEXT(VkDevice device, @NativeType("VkHostImageLayoutTransitionInfo const *") VkHostImageLayoutTransitionInfo.Buffer pTransitions) {
+    public static @NativeType("VkResult") int vkTransitionImageLayoutEXT(VkDevice device, @NativeType("VkHostImageLayoutTransitionInfo const *") VkHostImageLayoutTransitionInfo.Buffer pTransitions) {
         return nvkTransitionImageLayoutEXT(device, pTransitions.remaining(), pTransitions.address());
     }
 
@@ -115,11 +120,8 @@ public class EXTHostImageCopy {
 
     /** {@code void vkGetImageSubresourceLayout2EXT(VkDevice device, VkImage image, VkImageSubresource2 const * pSubresource, VkSubresourceLayout2 * pLayout)} */
     public static void nvkGetImageSubresourceLayout2EXT(VkDevice device, long image, long pSubresource, long pLayout) {
-        long __functionAddress = device.getCapabilities().vkGetImageSubresourceLayout2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPPV(device.address(), image, pSubresource, pLayout, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageSubresourceLayout2EXT;
+        $.GetImageSubresourceLayout2EXT(__functionAddress, device.address(), image, pSubresource, pLayout);
     }
 
     /** {@code void vkGetImageSubresourceLayout2EXT(VkDevice device, VkImage image, VkImageSubresource2 const * pSubresource, VkSubresourceLayout2 * pLayout)} */

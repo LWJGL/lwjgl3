@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke SDL_realloc_func} */
-public abstract class SDL_realloc_func extends Callback implements SDL_realloc_funcI {
+@FunctionalInterface
+@NativeType("SDL_realloc_func")
+public interface SDL_realloc_func extends Callback {
 
-    /**
-     * Creates a {@code SDL_realloc_func} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_realloc_func}
-     */
-    public static SDL_realloc_func create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_realloc_func> $ = ffmUpcall(SDL_realloc_func.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_realloc_func> binder() { return $; }
+
+    /** Creates a {@code SDL_realloc_func} instance from the specified function pointer. */
+    static SDL_realloc_func create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_realloc_func createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_realloc_func createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_realloc_func} instance that delegates to the specified {@code SDL_realloc_funcI} instance. */
-    public static SDL_realloc_func create(SDL_realloc_funcI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_realloc_func} instance that delegates to the specified callback. */
+    static SDL_realloc_func create(SDL_realloc_func instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_realloc_func create(SDL_realloc_funcI instance, long functionPointer) {
-        return instance instanceof SDL_realloc_func
-            ? (SDL_realloc_func)instance
-            : new SDL_realloc_func(functionPointer) {
-                @Override public long invoke(long mem, long size) {
-                    return instance.invoke(mem, size);
-                }
-            };
-    }
-
-    protected SDL_realloc_func() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_realloc_func(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* SDL_realloc_func) (void * mem, size_t size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("void *") long mem, @FFMPointer @NativeType("size_t") long size);
 
 }

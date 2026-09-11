@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceMultiviewFeatures extends Struct<VkPhysicalDeviceMu
         MULTIVIEWTESSELLATIONSHADER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceMultiviewFeatures extends Struct<VkPhysicalDeviceMu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMultiviewFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code multiview} field. */
-    @NativeType("VkBool32")
-    public boolean multiview() { return nmultiview(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiview() { return nmultiview(address()) != 0; }
     /** @return the value of the {@code multiviewGeometryShader} field. */
-    @NativeType("VkBool32")
-    public boolean multiviewGeometryShader() { return nmultiviewGeometryShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiviewGeometryShader() { return nmultiviewGeometryShader(address()) != 0; }
     /** @return the value of the {@code multiviewTessellationShader} field. */
-    @NativeType("VkBool32")
-    public boolean multiviewTessellationShader() { return nmultiviewTessellationShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiviewTessellationShader() { return nmultiviewTessellationShader(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMultiviewFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceMultiviewFeatures extends Struct<VkPhysicalDeviceMu
         multiview(multiview);
         multiviewGeometryShader(multiviewGeometryShader);
         multiviewTessellationShader(multiviewTessellationShader);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceMultiviewFeatures extends Struct<VkPhysicalDeviceMu
 
     /** Returns a new {@code VkPhysicalDeviceMultiviewFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMultiviewFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMultiviewFeatures(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceMultiviewFeatures extends Struct<VkPhysicalDeviceMu
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMultiviewFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceMultiviewFeatures extends Struct<VkPhysicalDeviceMu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMultiviewFeatures.PNEXT); }
-    /** Unsafe version of {@link #multiview}. */
+    /** Unsafe version of {@link #multiview() multiview}. */
     public static int nmultiview(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewFeatures.MULTIVIEW); }
-    /** Unsafe version of {@link #multiviewGeometryShader}. */
+    /** Unsafe version of {@link #multiviewGeometryShader() multiviewGeometryShader}. */
     public static int nmultiviewGeometryShader(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewFeatures.MULTIVIEWGEOMETRYSHADER); }
-    /** Unsafe version of {@link #multiviewTessellationShader}. */
+    /** Unsafe version of {@link #multiviewTessellationShader() multiviewTessellationShader}. */
     public static int nmultiviewTessellationShader(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewFeatures.MULTIVIEWTESSELLATIONSHADER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceMultiviewFeatures extends Struct<VkPhysicalDeviceMu
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMultiviewFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMultiviewFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMultiviewFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMultiviewFeatures.npNext(address()); }
         /** @return the value of the {@code multiview} field. */
-        @NativeType("VkBool32")
-        public boolean multiview() { return VkPhysicalDeviceMultiviewFeatures.nmultiview(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiview() { return VkPhysicalDeviceMultiviewFeatures.nmultiview(address()) != 0; }
         /** @return the value of the {@code multiviewGeometryShader} field. */
-        @NativeType("VkBool32")
-        public boolean multiviewGeometryShader() { return VkPhysicalDeviceMultiviewFeatures.nmultiviewGeometryShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiviewGeometryShader() { return VkPhysicalDeviceMultiviewFeatures.nmultiviewGeometryShader(address()) != 0; }
         /** @return the value of the {@code multiviewTessellationShader} field. */
-        @NativeType("VkBool32")
-        public boolean multiviewTessellationShader() { return VkPhysicalDeviceMultiviewFeatures.nmultiviewTessellationShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiviewTessellationShader() { return VkPhysicalDeviceMultiviewFeatures.nmultiviewTessellationShader(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMultiviewFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMultiviewFeatures.nsType(address(), value); return this; }

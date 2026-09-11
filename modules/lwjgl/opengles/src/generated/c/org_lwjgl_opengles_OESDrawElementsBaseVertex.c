@@ -6,10 +6,10 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glDrawElementsBaseVertexOESPROC) (jint, jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glDrawRangeElementsBaseVertexOESPROC) (jint, jint, jint, jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glDrawElementsInstancedBaseVertexOESPROC) (jint, jint, jint, uintptr_t, jint, jint);
-typedef void (APIENTRY *glMultiDrawElementsBaseVertexOESPROC) (jint, uintptr_t, jint, uintptr_t, jint, uintptr_t);
+typedef void (*glDrawElementsBaseVertexOESPROC) (jint, jint, jint, uintptr_t, jint);
+typedef void (*glDrawRangeElementsBaseVertexOESPROC) (jint, jint, jint, jint, jint, uintptr_t, jint);
+typedef void (*glDrawElementsInstancedBaseVertexOESPROC) (jint, jint, jint, uintptr_t, jint, jint);
+typedef void (*glMultiDrawElementsBaseVertexOESPROC) (jint, uintptr_t, jint, uintptr_t, jint, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -34,7 +34,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESDrawElementsBaseVertex_nglDraw
     glDrawElementsInstancedBaseVertexOES(mode, count, type, indices, instancecount, basevertex);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESDrawElementsBaseVertex_nglMultiDrawElementsBaseVertexOES__IJIJIJ(JNIEnv *__env, jclass clazz, jint mode, jlong countAddress, jint type, jlong indicesAddress, jint drawcount, jlong basevertexAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESDrawElementsBaseVertex_nglMultiDrawElementsBaseVertexOES(JNIEnv *__env, jclass clazz, jint mode, jlong countAddress, jint type, jlong indicesAddress, jint drawcount, jlong basevertexAddress) {
     glMultiDrawElementsBaseVertexOESPROC glMultiDrawElementsBaseVertexOES = (glMultiDrawElementsBaseVertexOESPROC)tlsGetFunction(805);
     uintptr_t count = (uintptr_t)countAddress;
     uintptr_t indices = (uintptr_t)indicesAddress;

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkAttachmentReference2 extends Struct<VkAttachmentReference2> imple
         ASPECTMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkAttachmentReference2 extends Struct<VkAttachmentReference2> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAttachmentReference2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code attachment} field. */
-    @NativeType("uint32_t")
-    public int attachment() { return nattachment(address()); }
+    public @NativeType("uint32_t") int attachment() { return nattachment(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkImageLayout")
-    public int layout() { return nlayout(address()); }
+    public @NativeType("VkImageLayout") int layout() { return nlayout(address()); }
     /** @return the value of the {@code aspectMask} field. */
-    @NativeType("VkImageAspectFlags")
-    public int aspectMask() { return naspectMask(address()); }
+    public @NativeType("VkImageAspectFlags") int aspectMask() { return naspectMask(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAttachmentReference2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +123,6 @@ public class VkAttachmentReference2 extends Struct<VkAttachmentReference2> imple
         attachment(attachment);
         layout(layout);
         aspectMask(aspectMask);
-
         return this;
     }
 
@@ -158,7 +152,7 @@ public class VkAttachmentReference2 extends Struct<VkAttachmentReference2> imple
 
     /** Returns a new {@code VkAttachmentReference2} instance allocated with {@link BufferUtils}. */
     public static VkAttachmentReference2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAttachmentReference2(memAddress(container), container);
     }
 
@@ -196,7 +190,7 @@ public class VkAttachmentReference2 extends Struct<VkAttachmentReference2> imple
      * @param capacity the buffer capacity
      */
     public static VkAttachmentReference2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +249,15 @@ public class VkAttachmentReference2 extends Struct<VkAttachmentReference2> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAttachmentReference2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAttachmentReference2.PNEXT); }
-    /** Unsafe version of {@link #attachment}. */
+    /** Unsafe version of {@link #attachment() attachment}. */
     public static int nattachment(long struct) { return memGetInt(struct + VkAttachmentReference2.ATTACHMENT); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static int nlayout(long struct) { return memGetInt(struct + VkAttachmentReference2.LAYOUT); }
-    /** Unsafe version of {@link #aspectMask}. */
+    /** Unsafe version of {@link #aspectMask() aspectMask}. */
     public static int naspectMask(long struct) { return memGetInt(struct + VkAttachmentReference2.ASPECTMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -321,20 +315,15 @@ public class VkAttachmentReference2 extends Struct<VkAttachmentReference2> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAttachmentReference2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAttachmentReference2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAttachmentReference2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAttachmentReference2.npNext(address()); }
         /** @return the value of the {@code attachment} field. */
-        @NativeType("uint32_t")
-        public int attachment() { return VkAttachmentReference2.nattachment(address()); }
+        public @NativeType("uint32_t") int attachment() { return VkAttachmentReference2.nattachment(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkImageLayout")
-        public int layout() { return VkAttachmentReference2.nlayout(address()); }
+        public @NativeType("VkImageLayout") int layout() { return VkAttachmentReference2.nlayout(address()); }
         /** @return the value of the {@code aspectMask} field. */
-        @NativeType("VkImageAspectFlags")
-        public int aspectMask() { return VkAttachmentReference2.naspectMask(address()); }
+        public @NativeType("VkImageAspectFlags") int aspectMask() { return VkAttachmentReference2.naspectMask(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAttachmentReference2.Buffer sType(@NativeType("VkStructureType") int value) { VkAttachmentReference2.nsType(address(), value); return this; }

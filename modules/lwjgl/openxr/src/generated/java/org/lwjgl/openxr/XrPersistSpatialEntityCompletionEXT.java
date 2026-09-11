@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrPersistSpatialEntityCompletionEXT extends Struct<XrPersistSpatial
     static {
         XrUuid.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -78,24 +77,21 @@ public class XrPersistSpatialEntityCompletionEXT extends Struct<XrPersistSpatial
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPersistSpatialEntityCompletionEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code persistResult} field. */
-    @NativeType("XrSpatialPersistenceContextResultEXT")
-    public int persistResult() { return npersistResult(address()); }
+    public @NativeType("XrSpatialPersistenceContextResultEXT") int persistResult() { return npersistResult(address()); }
     /** @return a {@link XrUuid} view of the {@code persistUuid} field. */
     public XrUuid persistUuid() { return npersistUuid(address()); }
 
@@ -127,7 +123,6 @@ public class XrPersistSpatialEntityCompletionEXT extends Struct<XrPersistSpatial
         futureResult(futureResult);
         persistResult(persistResult);
         persistUuid(persistUuid);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class XrPersistSpatialEntityCompletionEXT extends Struct<XrPersistSpatial
 
     /** Returns a new {@code XrPersistSpatialEntityCompletionEXT} instance allocated with {@link BufferUtils}. */
     public static XrPersistSpatialEntityCompletionEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPersistSpatialEntityCompletionEXT(memAddress(container), container);
     }
 
@@ -200,7 +195,7 @@ public class XrPersistSpatialEntityCompletionEXT extends Struct<XrPersistSpatial
      * @param capacity the buffer capacity
      */
     public static XrPersistSpatialEntityCompletionEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,15 +259,15 @@ public class XrPersistSpatialEntityCompletionEXT extends Struct<XrPersistSpatial
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPersistSpatialEntityCompletionEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPersistSpatialEntityCompletionEXT.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrPersistSpatialEntityCompletionEXT.FUTURERESULT); }
-    /** Unsafe version of {@link #persistResult}. */
+    /** Unsafe version of {@link #persistResult() persistResult}. */
     public static int npersistResult(long struct) { return memGetInt(struct + XrPersistSpatialEntityCompletionEXT.PERSISTRESULT); }
-    /** Unsafe version of {@link #persistUuid}. */
+    /** Unsafe version of {@link #persistUuid() persistUuid}. */
     public static XrUuid npersistUuid(long struct) { return XrUuid.create(struct + XrPersistSpatialEntityCompletionEXT.PERSISTUUID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrPersistSpatialEntityCompletionEXT extends Struct<XrPersistSpatial
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPersistSpatialEntityCompletionEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPersistSpatialEntityCompletionEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrPersistSpatialEntityCompletionEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrPersistSpatialEntityCompletionEXT.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrPersistSpatialEntityCompletionEXT.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrPersistSpatialEntityCompletionEXT.nfutureResult(address()); }
         /** @return the value of the {@code persistResult} field. */
-        @NativeType("XrSpatialPersistenceContextResultEXT")
-        public int persistResult() { return XrPersistSpatialEntityCompletionEXT.npersistResult(address()); }
+        public @NativeType("XrSpatialPersistenceContextResultEXT") int persistResult() { return XrPersistSpatialEntityCompletionEXT.npersistResult(address()); }
         /** @return a {@link XrUuid} view of the {@code persistUuid} field. */
         public XrUuid persistUuid() { return XrPersistSpatialEntityCompletionEXT.npersistUuid(address()); }
 

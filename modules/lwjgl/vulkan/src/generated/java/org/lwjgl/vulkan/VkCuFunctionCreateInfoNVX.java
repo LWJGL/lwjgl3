@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
         PNAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -73,27 +72,23 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCuFunctionCreateInfoNVX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code module} field. */
-    @NativeType("VkCuModuleNVX")
-    public long module() { return nmodule(address()); }
+    public @NativeType("VkCuModuleNVX") long module() { return nmodule(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public ByteBuffer pName() { return npName(address()); }
+    public @NativeType("char const *") ByteBuffer pName() { return npName(address()); }
     /** @return the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public String pNameString() { return npNameString(address()); }
+    public @NativeType("char const *") String pNameString() { return npNameString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCuFunctionCreateInfoNVX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -117,7 +112,6 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
         pNext(pNext);
         module(module);
         pName(pName);
-
         return this;
     }
 
@@ -147,7 +141,7 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
 
     /** Returns a new {@code VkCuFunctionCreateInfoNVX} instance allocated with {@link BufferUtils}. */
     public static VkCuFunctionCreateInfoNVX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCuFunctionCreateInfoNVX(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
      * @param capacity the buffer capacity
      */
     public static VkCuFunctionCreateInfoNVX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,15 +238,15 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCuFunctionCreateInfoNVX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCuFunctionCreateInfoNVX.PNEXT); }
-    /** Unsafe version of {@link #module}. */
+    /** Unsafe version of {@link #module() module}. */
     public static long nmodule(long struct) { return memGetLong(struct + VkCuFunctionCreateInfoNVX.MODULE); }
-    /** Unsafe version of {@link #pName}. */
+    /** Unsafe version of {@link #pName() pName}. */
     public static ByteBuffer npName(long struct) { return memByteBufferNT1(memGetAddress(struct + VkCuFunctionCreateInfoNVX.PNAME)); }
-    /** Unsafe version of {@link #pNameString}. */
+    /** Unsafe version of {@link #pNameString() pNameString}. */
     public static String npNameString(long struct) { return memUTF8(memGetAddress(struct + VkCuFunctionCreateInfoNVX.PNAME)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -263,7 +257,9 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
     public static void nmodule(long struct, long value) { memPutLong(struct + VkCuFunctionCreateInfoNVX.MODULE, value); }
     /** Unsafe version of {@link #pName(ByteBuffer) pName}. */
     public static void npName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkCuFunctionCreateInfoNVX.PNAME, memAddress(value));
     }
 
@@ -320,20 +316,15 @@ public class VkCuFunctionCreateInfoNVX extends Struct<VkCuFunctionCreateInfoNVX>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCuFunctionCreateInfoNVX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCuFunctionCreateInfoNVX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCuFunctionCreateInfoNVX.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCuFunctionCreateInfoNVX.npNext(address()); }
         /** @return the value of the {@code module} field. */
-        @NativeType("VkCuModuleNVX")
-        public long module() { return VkCuFunctionCreateInfoNVX.nmodule(address()); }
+        public @NativeType("VkCuModuleNVX") long module() { return VkCuFunctionCreateInfoNVX.nmodule(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public ByteBuffer pName() { return VkCuFunctionCreateInfoNVX.npName(address()); }
+        public @NativeType("char const *") ByteBuffer pName() { return VkCuFunctionCreateInfoNVX.npName(address()); }
         /** @return the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public String pNameString() { return VkCuFunctionCreateInfoNVX.npNameString(address()); }
+        public @NativeType("char const *") String pNameString() { return VkCuFunctionCreateInfoNVX.npNameString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCuFunctionCreateInfoNVX.Buffer sType(@NativeType("VkStructureType") int value) { VkCuFunctionCreateInfoNVX.nsType(address(), value); return this; }

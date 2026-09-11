@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SDL_GPUTransferBufferLocation extends Struct<SDL_GPUTransferBufferL
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class SDL_GPUTransferBufferLocation extends Struct<SDL_GPUTransferBufferL
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUTransferBufferLocation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code transfer_buffer} field. */
-    @NativeType("SDL_GPUTransferBuffer *")
-    public long transfer_buffer() { return ntransfer_buffer(address()); }
+    public @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer() { return ntransfer_buffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("Uint32")
-    public int offset() { return noffset(address()); }
+    public @NativeType("Uint32") int offset() { return noffset(address()); }
 
     /** Sets the specified value to the {@code transfer_buffer} field. */
     public SDL_GPUTransferBufferLocation transfer_buffer(@NativeType("SDL_GPUTransferBuffer *") long value) { ntransfer_buffer(address(), value); return this; }
@@ -90,7 +88,6 @@ public class SDL_GPUTransferBufferLocation extends Struct<SDL_GPUTransferBufferL
     ) {
         transfer_buffer(transfer_buffer);
         offset(offset);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class SDL_GPUTransferBufferLocation extends Struct<SDL_GPUTransferBufferL
 
     /** Returns a new {@code SDL_GPUTransferBufferLocation} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUTransferBufferLocation create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUTransferBufferLocation(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class SDL_GPUTransferBufferLocation extends Struct<SDL_GPUTransferBufferL
      * @param capacity the buffer capacity
      */
     public static SDL_GPUTransferBufferLocation.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class SDL_GPUTransferBufferLocation extends Struct<SDL_GPUTransferBufferL
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #transfer_buffer}. */
+    /** Unsafe version of {@link #transfer_buffer() transfer_buffer}. */
     public static long ntransfer_buffer(long struct) { return memGetAddress(struct + SDL_GPUTransferBufferLocation.TRANSFER_BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + SDL_GPUTransferBufferLocation.OFFSET); }
 
     /** Unsafe version of {@link #transfer_buffer(long) transfer_buffer}. */
@@ -280,11 +277,9 @@ public class SDL_GPUTransferBufferLocation extends Struct<SDL_GPUTransferBufferL
         }
 
         /** @return the value of the {@code transfer_buffer} field. */
-        @NativeType("SDL_GPUTransferBuffer *")
-        public long transfer_buffer() { return SDL_GPUTransferBufferLocation.ntransfer_buffer(address()); }
+        public @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer() { return SDL_GPUTransferBufferLocation.ntransfer_buffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("Uint32")
-        public int offset() { return SDL_GPUTransferBufferLocation.noffset(address()); }
+        public @NativeType("Uint32") int offset() { return SDL_GPUTransferBufferLocation.noffset(address()); }
 
         /** Sets the specified value to the {@code transfer_buffer} field. */
         public SDL_GPUTransferBufferLocation.Buffer transfer_buffer(@NativeType("SDL_GPUTransferBuffer *") long value) { SDL_GPUTransferBufferLocation.ntransfer_buffer(address(), value); return this; }

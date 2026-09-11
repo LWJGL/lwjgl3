@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
         MEMORYTYPEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryAllocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code allocationSize} field. */
-    @NativeType("VkDeviceSize")
-    public long allocationSize() { return nallocationSize(address()); }
+    public @NativeType("VkDeviceSize") long allocationSize() { return nallocationSize(address()); }
     /** @return the value of the {@code memoryTypeIndex} field. */
-    @NativeType("uint32_t")
-    public int memoryTypeIndex() { return nmemoryTypeIndex(address()); }
+    public @NativeType("uint32_t") int memoryTypeIndex() { return nmemoryTypeIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryAllocateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -157,7 +153,6 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
         pNext(pNext);
         allocationSize(allocationSize);
         memoryTypeIndex(memoryTypeIndex);
-
         return this;
     }
 
@@ -187,7 +182,7 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
 
     /** Returns a new {@code VkMemoryAllocateInfo} instance allocated with {@link BufferUtils}. */
     public static VkMemoryAllocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryAllocateInfo(memAddress(container), container);
     }
 
@@ -225,7 +220,7 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
      * @param capacity the buffer capacity
      */
     public static VkMemoryAllocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,13 +279,13 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryAllocateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryAllocateInfo.PNEXT); }
-    /** Unsafe version of {@link #allocationSize}. */
+    /** Unsafe version of {@link #allocationSize() allocationSize}. */
     public static long nallocationSize(long struct) { return memGetLong(struct + VkMemoryAllocateInfo.ALLOCATIONSIZE); }
-    /** Unsafe version of {@link #memoryTypeIndex}. */
+    /** Unsafe version of {@link #memoryTypeIndex() memoryTypeIndex}. */
     public static int nmemoryTypeIndex(long struct) { return memGetInt(struct + VkMemoryAllocateInfo.MEMORYTYPEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -346,17 +341,13 @@ public class VkMemoryAllocateInfo extends Struct<VkMemoryAllocateInfo> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryAllocateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryAllocateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryAllocateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryAllocateInfo.npNext(address()); }
         /** @return the value of the {@code allocationSize} field. */
-        @NativeType("VkDeviceSize")
-        public long allocationSize() { return VkMemoryAllocateInfo.nallocationSize(address()); }
+        public @NativeType("VkDeviceSize") long allocationSize() { return VkMemoryAllocateInfo.nallocationSize(address()); }
         /** @return the value of the {@code memoryTypeIndex} field. */
-        @NativeType("uint32_t")
-        public int memoryTypeIndex() { return VkMemoryAllocateInfo.nmemoryTypeIndex(address()); }
+        public @NativeType("uint32_t") int memoryTypeIndex() { return VkMemoryAllocateInfo.nmemoryTypeIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryAllocateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryAllocateInfo.nsType(address(), value); return this; }

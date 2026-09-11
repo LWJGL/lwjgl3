@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -68,7 +66,6 @@ public class VkDeviceBufferMemoryRequirementsKHR extends VkDeviceBufferMemoryReq
         sType(sType);
         pNext(pNext);
         pCreateInfo(pCreateInfo);
-
         return this;
     }
 
@@ -98,7 +95,7 @@ public class VkDeviceBufferMemoryRequirementsKHR extends VkDeviceBufferMemoryReq
 
     /** Returns a new {@code VkDeviceBufferMemoryRequirementsKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceBufferMemoryRequirementsKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceBufferMemoryRequirementsKHR(memAddress(container), container);
     }
 
@@ -136,7 +133,7 @@ public class VkDeviceBufferMemoryRequirementsKHR extends VkDeviceBufferMemoryReq
      * @param capacity the buffer capacity
      */
     public static VkDeviceBufferMemoryRequirementsKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePerformanceQueryPropertiesKHR extends Struct<VkPhys
         ALLOWCOMMANDBUFFERQUERYCOPIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePerformanceQueryPropertiesKHR extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePerformanceQueryPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code allowCommandBufferQueryCopies} field. */
-    @NativeType("VkBool32")
-    public boolean allowCommandBufferQueryCopies() { return nallowCommandBufferQueryCopies(address()) != 0; }
+    public @NativeType("VkBool32") boolean allowCommandBufferQueryCopies() { return nallowCommandBufferQueryCopies(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePerformanceQueryPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkPhysicalDevicePerformanceQueryPropertiesKHR extends Struct<VkPhys
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkPhysicalDevicePerformanceQueryPropertiesKHR extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDevicePerformanceQueryPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePerformanceQueryPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePerformanceQueryPropertiesKHR(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkPhysicalDevicePerformanceQueryPropertiesKHR extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePerformanceQueryPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkPhysicalDevicePerformanceQueryPropertiesKHR extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceQueryPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePerformanceQueryPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #allowCommandBufferQueryCopies}. */
+    /** Unsafe version of {@link #allowCommandBufferQueryCopies() allowCommandBufferQueryCopies}. */
     public static int nallowCommandBufferQueryCopies(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceQueryPropertiesKHR.ALLOWCOMMANDBUFFERQUERYCOPIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkPhysicalDevicePerformanceQueryPropertiesKHR extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePerformanceQueryPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePerformanceQueryPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePerformanceQueryPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePerformanceQueryPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code allowCommandBufferQueryCopies} field. */
-        @NativeType("VkBool32")
-        public boolean allowCommandBufferQueryCopies() { return VkPhysicalDevicePerformanceQueryPropertiesKHR.nallowCommandBufferQueryCopies(address()) != 0; }
+        public @NativeType("VkBool32") boolean allowCommandBufferQueryCopies() { return VkPhysicalDevicePerformanceQueryPropertiesKHR.nallowCommandBufferQueryCopies(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePerformanceQueryPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePerformanceQueryPropertiesKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
         RECOGNIZEDSEMANTICLABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceRoomMeshGetInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code recognizedSemanticLabelCount} field. */
-    @NativeType("uint32_t")
-    public int recognizedSemanticLabelCount() { return nrecognizedSemanticLabelCount(address()); }
+    public @NativeType("uint32_t") int recognizedSemanticLabelCount() { return nrecognizedSemanticLabelCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code recognizedSemanticLabels} field. */
-    @NativeType("XrSemanticLabelMETA const *")
-    public @Nullable IntBuffer recognizedSemanticLabels() { return nrecognizedSemanticLabels(address()); }
+    public @Nullable @NativeType("XrSemanticLabelMETA const *") IntBuffer recognizedSemanticLabels() { return nrecognizedSemanticLabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceRoomMeshGetInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
         next(next);
         recognizedSemanticLabelCount(recognizedSemanticLabelCount);
         recognizedSemanticLabels(recognizedSemanticLabels);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
 
     /** Returns a new {@code XrSpaceRoomMeshGetInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrSpaceRoomMeshGetInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceRoomMeshGetInfoMETA(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
      * @param capacity the buffer capacity
      */
     public static XrSpaceRoomMeshGetInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceRoomMeshGetInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceRoomMeshGetInfoMETA.NEXT); }
-    /** Unsafe version of {@link #recognizedSemanticLabelCount}. */
+    /** Unsafe version of {@link #recognizedSemanticLabelCount() recognizedSemanticLabelCount}. */
     public static int nrecognizedSemanticLabelCount(long struct) { return memGetInt(struct + XrSpaceRoomMeshGetInfoMETA.RECOGNIZEDSEMANTICLABELCOUNT); }
     /** Unsafe version of {@link #recognizedSemanticLabels() recognizedSemanticLabels}. */
     public static @Nullable IntBuffer nrecognizedSemanticLabels(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSpaceRoomMeshGetInfoMETA.RECOGNIZEDSEMANTICLABELS), nrecognizedSemanticLabelCount(struct)); }
@@ -256,7 +251,12 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
     /** Sets the specified value to the {@code recognizedSemanticLabelCount} field of the specified {@code struct}. */
     public static void nrecognizedSemanticLabelCount(long struct, int value) { memPutInt(struct + XrSpaceRoomMeshGetInfoMETA.RECOGNIZEDSEMANTICLABELCOUNT, value); }
     /** Unsafe version of {@link #recognizedSemanticLabels(IntBuffer) recognizedSemanticLabels}. */
-    public static void nrecognizedSemanticLabels(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSpaceRoomMeshGetInfoMETA.RECOGNIZEDSEMANTICLABELS, memAddressSafe(value)); if (value != null) { nrecognizedSemanticLabelCount(struct, value.remaining()); } }
+    public static void nrecognizedSemanticLabels(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSpaceRoomMeshGetInfoMETA.RECOGNIZEDSEMANTICLABELS, memAddressSafe(value));
+        if (value != null) {
+            nrecognizedSemanticLabelCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrSpaceRoomMeshGetInfoMETA extends Struct<XrSpaceRoomMeshGetInfoMET
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceRoomMeshGetInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceRoomMeshGetInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceRoomMeshGetInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceRoomMeshGetInfoMETA.nnext(address()); }
         /** @return the value of the {@code recognizedSemanticLabelCount} field. */
-        @NativeType("uint32_t")
-        public int recognizedSemanticLabelCount() { return XrSpaceRoomMeshGetInfoMETA.nrecognizedSemanticLabelCount(address()); }
+        public @NativeType("uint32_t") int recognizedSemanticLabelCount() { return XrSpaceRoomMeshGetInfoMETA.nrecognizedSemanticLabelCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code recognizedSemanticLabels} field. */
-        @NativeType("XrSemanticLabelMETA const *")
-        public @Nullable IntBuffer recognizedSemanticLabels() { return XrSpaceRoomMeshGetInfoMETA.nrecognizedSemanticLabels(address()); }
+        public @Nullable @NativeType("XrSemanticLabelMETA const *") IntBuffer recognizedSemanticLabels() { return XrSpaceRoomMeshGetInfoMETA.nrecognizedSemanticLabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceRoomMeshGetInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceRoomMeshGetInfoMETA.ntype(address(), value); return this; }

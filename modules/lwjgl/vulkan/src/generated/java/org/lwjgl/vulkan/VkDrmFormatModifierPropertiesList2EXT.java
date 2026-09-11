@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkDrmFormatModifierPropertiesList2EXT extends Struct<VkDrmFormatMod
         PDRMFORMATMODIFIERPROPERTIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkDrmFormatModifierPropertiesList2EXT extends Struct<VkDrmFormatMod
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrmFormatModifierPropertiesList2EXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code drmFormatModifierCount} field. */
-    @NativeType("uint32_t")
-    public int drmFormatModifierCount() { return ndrmFormatModifierCount(address()); }
+    public @NativeType("uint32_t") int drmFormatModifierCount() { return ndrmFormatModifierCount(address()); }
     /** @return a {@link VkDrmFormatModifierProperties2EXT.Buffer} view of the struct array pointed to by the {@code pDrmFormatModifierProperties} field. */
-    @NativeType("VkDrmFormatModifierProperties2EXT *")
-    public VkDrmFormatModifierProperties2EXT.@Nullable Buffer pDrmFormatModifierProperties() { return npDrmFormatModifierProperties(address()); }
+    public @NativeType("VkDrmFormatModifierProperties2EXT *") VkDrmFormatModifierProperties2EXT.@Nullable Buffer pDrmFormatModifierProperties() { return npDrmFormatModifierProperties(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDrmFormatModifierPropertiesList2EXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkDrmFormatModifierPropertiesList2EXT extends Struct<VkDrmFormatMod
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkDrmFormatModifierPropertiesList2EXT extends Struct<VkDrmFormatMod
 
     /** Returns a new {@code VkDrmFormatModifierPropertiesList2EXT} instance allocated with {@link BufferUtils}. */
     public static VkDrmFormatModifierPropertiesList2EXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDrmFormatModifierPropertiesList2EXT(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkDrmFormatModifierPropertiesList2EXT extends Struct<VkDrmFormatMod
      * @param capacity the buffer capacity
      */
     public static VkDrmFormatModifierPropertiesList2EXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkDrmFormatModifierPropertiesList2EXT extends Struct<VkDrmFormatMod
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDrmFormatModifierPropertiesList2EXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDrmFormatModifierPropertiesList2EXT.PNEXT); }
-    /** Unsafe version of {@link #drmFormatModifierCount}. */
+    /** Unsafe version of {@link #drmFormatModifierCount() drmFormatModifierCount}. */
     public static int ndrmFormatModifierCount(long struct) { return memGetInt(struct + VkDrmFormatModifierPropertiesList2EXT.DRMFORMATMODIFIERCOUNT); }
-    /** Unsafe version of {@link #pDrmFormatModifierProperties}. */
+    /** Unsafe version of {@link #pDrmFormatModifierProperties() pDrmFormatModifierProperties}. */
     public static VkDrmFormatModifierProperties2EXT.@Nullable Buffer npDrmFormatModifierProperties(long struct) { return VkDrmFormatModifierProperties2EXT.createSafe(memGetAddress(struct + VkDrmFormatModifierPropertiesList2EXT.PDRMFORMATMODIFIERPROPERTIES), ndrmFormatModifierCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkDrmFormatModifierPropertiesList2EXT extends Struct<VkDrmFormatMod
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDrmFormatModifierPropertiesList2EXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDrmFormatModifierPropertiesList2EXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDrmFormatModifierPropertiesList2EXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDrmFormatModifierPropertiesList2EXT.npNext(address()); }
         /** @return the value of the {@code drmFormatModifierCount} field. */
-        @NativeType("uint32_t")
-        public int drmFormatModifierCount() { return VkDrmFormatModifierPropertiesList2EXT.ndrmFormatModifierCount(address()); }
+        public @NativeType("uint32_t") int drmFormatModifierCount() { return VkDrmFormatModifierPropertiesList2EXT.ndrmFormatModifierCount(address()); }
         /** @return a {@link VkDrmFormatModifierProperties2EXT.Buffer} view of the struct array pointed to by the {@code pDrmFormatModifierProperties} field. */
-        @NativeType("VkDrmFormatModifierProperties2EXT *")
-        public VkDrmFormatModifierProperties2EXT.@Nullable Buffer pDrmFormatModifierProperties() { return VkDrmFormatModifierPropertiesList2EXT.npDrmFormatModifierProperties(address()); }
+        public @NativeType("VkDrmFormatModifierProperties2EXT *") VkDrmFormatModifierProperties2EXT.@Nullable Buffer pDrmFormatModifierProperties() { return VkDrmFormatModifierPropertiesList2EXT.npDrmFormatModifierProperties(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDrmFormatModifierPropertiesList2EXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDrmFormatModifierPropertiesList2EXT.nsType(address(), value); return this; }

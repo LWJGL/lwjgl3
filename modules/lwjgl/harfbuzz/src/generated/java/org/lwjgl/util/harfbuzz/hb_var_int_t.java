@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class hb_var_int_t extends Struct<hb_var_int_t> implements NativeResource
         I8;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(4),
             __member(4),
             __array(2, 2),
@@ -81,42 +80,33 @@ public class hb_var_int_t extends Struct<hb_var_int_t> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_var_int_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code u32} field. */
-    @NativeType("uint32_t")
-    public int u32() { return nu32(address()); }
+    public @NativeType("uint32_t") int u32() { return nu32(address()); }
     /** @return the value of the {@code i32} field. */
-    @NativeType("int32_t")
-    public int i32() { return ni32(address()); }
+    public @NativeType("int32_t") int i32() { return ni32(address()); }
     /** @return a {@link ShortBuffer} view of the {@code u16} field. */
-    @NativeType("uint16_t[2]")
-    public ShortBuffer u16() { return nu16(address()); }
+    public @NativeType("uint16_t[2]") ShortBuffer u16() { return nu16(address()); }
     /** @return the value at the specified index of the {@code u16} field. */
-    @NativeType("uint16_t")
-    public short u16(int index) { return nu16(address(), index); }
+    public @NativeType("uint16_t") short u16(int index) { return nu16(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code i16} field. */
-    @NativeType("int16_t[2]")
-    public ShortBuffer i16() { return ni16(address()); }
+    public @NativeType("int16_t[2]") ShortBuffer i16() { return ni16(address()); }
     /** @return the value at the specified index of the {@code i16} field. */
-    @NativeType("int16_t")
-    public short i16(int index) { return ni16(address(), index); }
+    public @NativeType("int16_t") short i16(int index) { return ni16(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code u8} field. */
-    @NativeType("uint8_t[4]")
-    public ByteBuffer u8() { return nu8(address()); }
+    public @NativeType("uint8_t[4]") ByteBuffer u8() { return nu8(address()); }
     /** @return the value at the specified index of the {@code u8} field. */
-    @NativeType("uint8_t")
-    public byte u8(int index) { return nu8(address(), index); }
+    public @NativeType("uint8_t") byte u8(int index) { return nu8(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code i8} field. */
-    @NativeType("int8_t[4]")
-    public ByteBuffer i8() { return ni8(address()); }
+    public @NativeType("int8_t[4]") ByteBuffer i8() { return ni8(address()); }
     /** @return the value at the specified index of the {@code i8} field. */
-    @NativeType("int8_t")
-    public byte i8(int index) { return ni8(address(), index); }
+    public @NativeType("int8_t") byte i8(int index) { return ni8(address(), index); }
 
     /** Sets the specified value to the {@code u32} field. */
     public hb_var_int_t u32(@NativeType("uint32_t") int value) { nu32(address(), value); return this; }
@@ -165,7 +155,7 @@ public class hb_var_int_t extends Struct<hb_var_int_t> implements NativeResource
 
     /** Returns a new {@code hb_var_int_t} instance allocated with {@link BufferUtils}. */
     public static hb_var_int_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_var_int_t(memAddress(container), container);
     }
 
@@ -203,7 +193,7 @@ public class hb_var_int_t extends Struct<hb_var_int_t> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static hb_var_int_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,34 +252,26 @@ public class hb_var_int_t extends Struct<hb_var_int_t> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #u32}. */
+    /** Unsafe version of {@link #u32() u32}. */
     public static int nu32(long struct) { return memGetInt(struct + hb_var_int_t.U32); }
-    /** Unsafe version of {@link #i32}. */
+    /** Unsafe version of {@link #i32() i32}. */
     public static int ni32(long struct) { return memGetInt(struct + hb_var_int_t.I32); }
-    /** Unsafe version of {@link #u16}. */
+    /** Unsafe version of {@link #u16() u16}. */
     public static ShortBuffer nu16(long struct) { return memShortBuffer(struct + hb_var_int_t.U16, 2); }
     /** Unsafe version of {@link #u16(int) u16}. */
-    public static short nu16(long struct, int index) {
-        return memGetShort(struct + hb_var_int_t.U16 + check(index, 2) * 2);
-    }
-    /** Unsafe version of {@link #i16}. */
+    public static short nu16(long struct, int index) { return memGetShort(struct + hb_var_int_t.U16 + check(index, 2) * 2); }
+    /** Unsafe version of {@link #i16() i16}. */
     public static ShortBuffer ni16(long struct) { return memShortBuffer(struct + hb_var_int_t.I16, 2); }
     /** Unsafe version of {@link #i16(int) i16}. */
-    public static short ni16(long struct, int index) {
-        return memGetShort(struct + hb_var_int_t.I16 + check(index, 2) * 2);
-    }
-    /** Unsafe version of {@link #u8}. */
+    public static short ni16(long struct, int index) { return memGetShort(struct + hb_var_int_t.I16 + check(index, 2) * 2); }
+    /** Unsafe version of {@link #u8() u8}. */
     public static ByteBuffer nu8(long struct) { return memByteBuffer(struct + hb_var_int_t.U8, 4); }
     /** Unsafe version of {@link #u8(int) u8}. */
-    public static byte nu8(long struct, int index) {
-        return memGetByte(struct + hb_var_int_t.U8 + check(index, 4) * 1);
-    }
-    /** Unsafe version of {@link #i8}. */
+    public static byte nu8(long struct, int index) { return memGetByte(struct + hb_var_int_t.U8 + check(index, 4) * 1); }
+    /** Unsafe version of {@link #i8() i8}. */
     public static ByteBuffer ni8(long struct) { return memByteBuffer(struct + hb_var_int_t.I8, 4); }
     /** Unsafe version of {@link #i8(int) i8}. */
-    public static byte ni8(long struct, int index) {
-        return memGetByte(struct + hb_var_int_t.I8 + check(index, 4) * 1);
-    }
+    public static byte ni8(long struct, int index) { return memGetByte(struct + hb_var_int_t.I8 + check(index, 4) * 1); }
 
     /** Unsafe version of {@link #u32(int) u32}. */
     public static void nu32(long struct, int value) { memPutInt(struct + hb_var_int_t.U32, value); }
@@ -297,40 +279,40 @@ public class hb_var_int_t extends Struct<hb_var_int_t> implements NativeResource
     public static void ni32(long struct, int value) { memPutInt(struct + hb_var_int_t.I32, value); }
     /** Unsafe version of {@link #u16(ShortBuffer) u16}. */
     public static void nu16(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + hb_var_int_t.U16, value.remaining() * 2);
     }
     /** Unsafe version of {@link #u16(int, short) u16}. */
-    public static void nu16(long struct, int index, short value) {
-        memPutShort(struct + hb_var_int_t.U16 + check(index, 2) * 2, value);
-    }
+    public static void nu16(long struct, int index, short value) { memPutShort(struct + hb_var_int_t.U16 + check(index, 2) * 2, value); }
     /** Unsafe version of {@link #i16(ShortBuffer) i16}. */
     public static void ni16(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + hb_var_int_t.I16, value.remaining() * 2);
     }
     /** Unsafe version of {@link #i16(int, short) i16}. */
-    public static void ni16(long struct, int index, short value) {
-        memPutShort(struct + hb_var_int_t.I16 + check(index, 2) * 2, value);
-    }
+    public static void ni16(long struct, int index, short value) { memPutShort(struct + hb_var_int_t.I16 + check(index, 2) * 2, value); }
     /** Unsafe version of {@link #u8(ByteBuffer) u8}. */
     public static void nu8(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + hb_var_int_t.U8, value.remaining() * 1);
     }
     /** Unsafe version of {@link #u8(int, byte) u8}. */
-    public static void nu8(long struct, int index, byte value) {
-        memPutByte(struct + hb_var_int_t.U8 + check(index, 4) * 1, value);
-    }
+    public static void nu8(long struct, int index, byte value) { memPutByte(struct + hb_var_int_t.U8 + check(index, 4) * 1, value); }
     /** Unsafe version of {@link #i8(ByteBuffer) i8}. */
     public static void ni8(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + hb_var_int_t.I8, value.remaining() * 1);
     }
     /** Unsafe version of {@link #i8(int, byte) i8}. */
-    public static void ni8(long struct, int index, byte value) {
-        memPutByte(struct + hb_var_int_t.I8 + check(index, 4) * 1, value);
-    }
+    public static void ni8(long struct, int index, byte value) { memPutByte(struct + hb_var_int_t.I8 + check(index, 4) * 1, value); }
 
     // -----------------------------------
 
@@ -376,35 +358,25 @@ public class hb_var_int_t extends Struct<hb_var_int_t> implements NativeResource
         }
 
         /** @return the value of the {@code u32} field. */
-        @NativeType("uint32_t")
-        public int u32() { return hb_var_int_t.nu32(address()); }
+        public @NativeType("uint32_t") int u32() { return hb_var_int_t.nu32(address()); }
         /** @return the value of the {@code i32} field. */
-        @NativeType("int32_t")
-        public int i32() { return hb_var_int_t.ni32(address()); }
+        public @NativeType("int32_t") int i32() { return hb_var_int_t.ni32(address()); }
         /** @return a {@link ShortBuffer} view of the {@code u16} field. */
-        @NativeType("uint16_t[2]")
-        public ShortBuffer u16() { return hb_var_int_t.nu16(address()); }
+        public @NativeType("uint16_t[2]") ShortBuffer u16() { return hb_var_int_t.nu16(address()); }
         /** @return the value at the specified index of the {@code u16} field. */
-        @NativeType("uint16_t")
-        public short u16(int index) { return hb_var_int_t.nu16(address(), index); }
+        public @NativeType("uint16_t") short u16(int index) { return hb_var_int_t.nu16(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code i16} field. */
-        @NativeType("int16_t[2]")
-        public ShortBuffer i16() { return hb_var_int_t.ni16(address()); }
+        public @NativeType("int16_t[2]") ShortBuffer i16() { return hb_var_int_t.ni16(address()); }
         /** @return the value at the specified index of the {@code i16} field. */
-        @NativeType("int16_t")
-        public short i16(int index) { return hb_var_int_t.ni16(address(), index); }
+        public @NativeType("int16_t") short i16(int index) { return hb_var_int_t.ni16(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code u8} field. */
-        @NativeType("uint8_t[4]")
-        public ByteBuffer u8() { return hb_var_int_t.nu8(address()); }
+        public @NativeType("uint8_t[4]") ByteBuffer u8() { return hb_var_int_t.nu8(address()); }
         /** @return the value at the specified index of the {@code u8} field. */
-        @NativeType("uint8_t")
-        public byte u8(int index) { return hb_var_int_t.nu8(address(), index); }
+        public @NativeType("uint8_t") byte u8(int index) { return hb_var_int_t.nu8(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code i8} field. */
-        @NativeType("int8_t[4]")
-        public ByteBuffer i8() { return hb_var_int_t.ni8(address()); }
+        public @NativeType("int8_t[4]") ByteBuffer i8() { return hb_var_int_t.ni8(address()); }
         /** @return the value at the specified index of the {@code i8} field. */
-        @NativeType("int8_t")
-        public byte i8(int index) { return hb_var_int_t.ni8(address(), index); }
+        public @NativeType("int8_t") byte i8(int index) { return hb_var_int_t.ni8(address(), index); }
 
         /** Sets the specified value to the {@code u32} field. */
         public hb_var_int_t.Buffer u32(@NativeType("uint32_t") int value) { hb_var_int_t.nu32(address(), value); return this; }

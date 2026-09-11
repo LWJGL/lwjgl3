@@ -46,7 +46,7 @@ public class FT_Size_Metrics extends Struct<FT_Size_Metrics> {
         MAX_ADVANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(CLONG_SIZE),
@@ -86,36 +86,29 @@ public class FT_Size_Metrics extends Struct<FT_Size_Metrics> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Size_Metrics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x_ppem} field. */
-    @NativeType("FT_UShort")
-    public short x_ppem() { return nx_ppem(address()); }
+    public @NativeType("FT_UShort") short x_ppem() { return nx_ppem(address()); }
     /** @return the value of the {@code y_ppem} field. */
-    @NativeType("FT_UShort")
-    public short y_ppem() { return ny_ppem(address()); }
+    public @NativeType("FT_UShort") short y_ppem() { return ny_ppem(address()); }
     /** @return the value of the {@code x_scale} field. */
-    @NativeType("FT_Fixed")
-    public long x_scale() { return nx_scale(address()); }
+    public @NativeType("FT_Fixed") long x_scale() { return nx_scale(address()); }
     /** @return the value of the {@code y_scale} field. */
-    @NativeType("FT_Fixed")
-    public long y_scale() { return ny_scale(address()); }
+    public @NativeType("FT_Fixed") long y_scale() { return ny_scale(address()); }
     /** @return the value of the {@code ascender} field. */
-    @NativeType("FT_Pos")
-    public long ascender() { return nascender(address()); }
+    public @NativeType("FT_Pos") long ascender() { return nascender(address()); }
     /** @return the value of the {@code descender} field. */
-    @NativeType("FT_Pos")
-    public long descender() { return ndescender(address()); }
+    public @NativeType("FT_Pos") long descender() { return ndescender(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("FT_Pos")
-    public long height() { return nheight(address()); }
+    public @NativeType("FT_Pos") long height() { return nheight(address()); }
     /** @return the value of the {@code max_advance} field. */
-    @NativeType("FT_Pos")
-    public long max_advance() { return nmax_advance(address()); }
+    public @NativeType("FT_Pos") long max_advance() { return nmax_advance(address()); }
 
     // -----------------------------------
 
@@ -146,21 +139,21 @@ public class FT_Size_Metrics extends Struct<FT_Size_Metrics> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x_ppem}. */
+    /** Unsafe version of {@link #x_ppem() x_ppem}. */
     public static short nx_ppem(long struct) { return memGetShort(struct + FT_Size_Metrics.X_PPEM); }
-    /** Unsafe version of {@link #y_ppem}. */
+    /** Unsafe version of {@link #y_ppem() y_ppem}. */
     public static short ny_ppem(long struct) { return memGetShort(struct + FT_Size_Metrics.Y_PPEM); }
-    /** Unsafe version of {@link #x_scale}. */
+    /** Unsafe version of {@link #x_scale() x_scale}. */
     public static long nx_scale(long struct) { return memGetCLong(struct + FT_Size_Metrics.X_SCALE); }
-    /** Unsafe version of {@link #y_scale}. */
+    /** Unsafe version of {@link #y_scale() y_scale}. */
     public static long ny_scale(long struct) { return memGetCLong(struct + FT_Size_Metrics.Y_SCALE); }
-    /** Unsafe version of {@link #ascender}. */
+    /** Unsafe version of {@link #ascender() ascender}. */
     public static long nascender(long struct) { return memGetCLong(struct + FT_Size_Metrics.ASCENDER); }
-    /** Unsafe version of {@link #descender}. */
+    /** Unsafe version of {@link #descender() descender}. */
     public static long ndescender(long struct) { return memGetCLong(struct + FT_Size_Metrics.DESCENDER); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static long nheight(long struct) { return memGetCLong(struct + FT_Size_Metrics.HEIGHT); }
-    /** Unsafe version of {@link #max_advance}. */
+    /** Unsafe version of {@link #max_advance() max_advance}. */
     public static long nmax_advance(long struct) { return memGetCLong(struct + FT_Size_Metrics.MAX_ADVANCE); }
 
     // -----------------------------------
@@ -207,29 +200,21 @@ public class FT_Size_Metrics extends Struct<FT_Size_Metrics> {
         }
 
         /** @return the value of the {@code x_ppem} field. */
-        @NativeType("FT_UShort")
-        public short x_ppem() { return FT_Size_Metrics.nx_ppem(address()); }
+        public @NativeType("FT_UShort") short x_ppem() { return FT_Size_Metrics.nx_ppem(address()); }
         /** @return the value of the {@code y_ppem} field. */
-        @NativeType("FT_UShort")
-        public short y_ppem() { return FT_Size_Metrics.ny_ppem(address()); }
+        public @NativeType("FT_UShort") short y_ppem() { return FT_Size_Metrics.ny_ppem(address()); }
         /** @return the value of the {@code x_scale} field. */
-        @NativeType("FT_Fixed")
-        public long x_scale() { return FT_Size_Metrics.nx_scale(address()); }
+        public @NativeType("FT_Fixed") long x_scale() { return FT_Size_Metrics.nx_scale(address()); }
         /** @return the value of the {@code y_scale} field. */
-        @NativeType("FT_Fixed")
-        public long y_scale() { return FT_Size_Metrics.ny_scale(address()); }
+        public @NativeType("FT_Fixed") long y_scale() { return FT_Size_Metrics.ny_scale(address()); }
         /** @return the value of the {@code ascender} field. */
-        @NativeType("FT_Pos")
-        public long ascender() { return FT_Size_Metrics.nascender(address()); }
+        public @NativeType("FT_Pos") long ascender() { return FT_Size_Metrics.nascender(address()); }
         /** @return the value of the {@code descender} field. */
-        @NativeType("FT_Pos")
-        public long descender() { return FT_Size_Metrics.ndescender(address()); }
+        public @NativeType("FT_Pos") long descender() { return FT_Size_Metrics.ndescender(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("FT_Pos")
-        public long height() { return FT_Size_Metrics.nheight(address()); }
+        public @NativeType("FT_Pos") long height() { return FT_Size_Metrics.nheight(address()); }
         /** @return the value of the {@code max_advance} field. */
-        @NativeType("FT_Pos")
-        public long max_advance() { return FT_Size_Metrics.nmax_advance(address()); }
+        public @NativeType("FT_Pos") long max_advance() { return FT_Size_Metrics.nmax_advance(address()); }
 
     }
 

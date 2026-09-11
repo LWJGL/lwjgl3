@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class OpusTags extends Struct<OpusTags> implements NativeResource {
         VENDOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,26 +71,23 @@ public class OpusTags extends Struct<OpusTags> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public OpusTags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code user_comments} field. */
-    @NativeType("char **")
-    public PointerBuffer user_comments() { return nuser_comments(address()); }
+    public @NativeType("char **") PointerBuffer user_comments() { return nuser_comments(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code comment_lengths} field. */
-    @NativeType("int *")
-    public IntBuffer comment_lengths() { return ncomment_lengths(address()); }
+    public @NativeType("int *") IntBuffer comment_lengths() { return ncomment_lengths(address()); }
     /** @return the value of the {@code comments} field. */
     public int comments() { return ncomments(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code vendor} field. */
-    @NativeType("char *")
-    public ByteBuffer vendor() { return nvendor(address()); }
+    public @NativeType("char *") ByteBuffer vendor() { return nvendor(address()); }
     /** @return the null-terminated string pointed to by the {@code vendor} field. */
-    @NativeType("char *")
-    public String vendorString() { return nvendorString(address()); }
+    public @NativeType("char *") String vendorString() { return nvendorString(address()); }
 
     // -----------------------------------
 
@@ -107,7 +103,7 @@ public class OpusTags extends Struct<OpusTags> implements NativeResource {
 
     /** Returns a new {@code OpusTags} instance allocated with {@link BufferUtils}. */
     public static OpusTags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new OpusTags(memAddress(container), container);
     }
 
@@ -145,7 +141,7 @@ public class OpusTags extends Struct<OpusTags> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static OpusTags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -208,11 +204,11 @@ public class OpusTags extends Struct<OpusTags> implements NativeResource {
     public static PointerBuffer nuser_comments(long struct) { return memPointerBuffer(memGetAddress(struct + OpusTags.USER_COMMENTS), ncomments(struct)); }
     /** Unsafe version of {@link #comment_lengths() comment_lengths}. */
     public static IntBuffer ncomment_lengths(long struct) { return memIntBuffer(memGetAddress(struct + OpusTags.COMMENT_LENGTHS), ncomments(struct)); }
-    /** Unsafe version of {@link #comments}. */
+    /** Unsafe version of {@link #comments() comments}. */
     public static int ncomments(long struct) { return memGetInt(struct + OpusTags.COMMENTS); }
-    /** Unsafe version of {@link #vendor}. */
+    /** Unsafe version of {@link #vendor() vendor}. */
     public static ByteBuffer nvendor(long struct) { return memByteBufferNT1(memGetAddress(struct + OpusTags.VENDOR)); }
-    /** Unsafe version of {@link #vendorString}. */
+    /** Unsafe version of {@link #vendorString() vendorString}. */
     public static String nvendorString(long struct) { return memUTF8(memGetAddress(struct + OpusTags.VENDOR)); }
 
     // -----------------------------------
@@ -259,19 +255,15 @@ public class OpusTags extends Struct<OpusTags> implements NativeResource {
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code user_comments} field. */
-        @NativeType("char **")
-        public PointerBuffer user_comments() { return OpusTags.nuser_comments(address()); }
+        public @NativeType("char **") PointerBuffer user_comments() { return OpusTags.nuser_comments(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code comment_lengths} field. */
-        @NativeType("int *")
-        public IntBuffer comment_lengths() { return OpusTags.ncomment_lengths(address()); }
+        public @NativeType("int *") IntBuffer comment_lengths() { return OpusTags.ncomment_lengths(address()); }
         /** @return the value of the {@code comments} field. */
         public int comments() { return OpusTags.ncomments(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code vendor} field. */
-        @NativeType("char *")
-        public ByteBuffer vendor() { return OpusTags.nvendor(address()); }
+        public @NativeType("char *") ByteBuffer vendor() { return OpusTags.nvendor(address()); }
         /** @return the null-terminated string pointed to by the {@code vendor} field. */
-        @NativeType("char *")
-        public String vendorString() { return OpusTags.nvendorString(address()); }
+        public @NativeType("char *") String vendorString() { return OpusTags.nvendorString(address()); }
 
     }
 

@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTBufferSubData {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void BufferSubDataSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, int format, @FFMPointer long data, int offset, int length);
+        void BufferSubDataDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int format, @FFMPointer long data, int offset, int length);
+    }
 
     public static final int
         AL_BYTE_RW_OFFSETS_SOFT   = 0x1031,
@@ -27,11 +37,8 @@ public class SOFTBufferSubData {
 
     /** {@code void alBufferSubDataSOFT(ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
     public static void nalBufferSubDataSOFT(int buffer, int format, long data, int offset, int length) {
-        long __functionAddress = AL.getICD().alBufferSubDataSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, format, data, offset, length, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferSubDataSOFT;
+        $.BufferSubDataSOFT(__functionAddress, buffer, format, data, offset, length);
     }
 
     /** {@code void alBufferSubDataSOFT(ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
@@ -58,12 +65,8 @@ public class SOFTBufferSubData {
 
     /** {@code void alBufferSubDataDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
     public static void nalBufferSubDataDirectSOFT(long context, int buffer, int format, long data, int offset, int length) {
-        long __functionAddress = AL.getICD().alBufferSubDataDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, format, data, offset, length, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferSubDataDirectSOFT;
+        $.BufferSubDataDirectSOFT(__functionAddress, context, buffer, format, data, offset, length);
     }
 
     /** {@code void alBufferSubDataDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
@@ -84,63 +87,6 @@ public class SOFTBufferSubData {
     /** {@code void alBufferSubDataDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
     public static void alBufferSubDataDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALvoid const *") FloatBuffer data, @NativeType("ALsizei") int offset) {
         nalBufferSubDataDirectSOFT(context, buffer, format, memAddress(data), offset, data.remaining() << 2);
-    }
-
-    /** {@code void alBufferSubDataSOFT(ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
-    public static void alBufferSubDataSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALvoid const *") short[] data, @NativeType("ALsizei") int offset) {
-        long __functionAddress = AL.getICD().alBufferSubDataSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, format, data, offset, data.length << 1, __functionAddress);
-    }
-
-    /** {@code void alBufferSubDataSOFT(ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
-    public static void alBufferSubDataSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALvoid const *") int[] data, @NativeType("ALsizei") int offset) {
-        long __functionAddress = AL.getICD().alBufferSubDataSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, format, data, offset, data.length << 2, __functionAddress);
-    }
-
-    /** {@code void alBufferSubDataSOFT(ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
-    public static void alBufferSubDataSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALvoid const *") float[] data, @NativeType("ALsizei") int offset) {
-        long __functionAddress = AL.getICD().alBufferSubDataSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, format, data, offset, data.length << 2, __functionAddress);
-    }
-
-    /** {@code void alBufferSubDataDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
-    public static void alBufferSubDataDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALvoid const *") short[] data, @NativeType("ALsizei") int offset) {
-        long __functionAddress = AL.getICD().alBufferSubDataDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, format, data, offset, data.length << 1, __functionAddress);
-    }
-
-    /** {@code void alBufferSubDataDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
-    public static void alBufferSubDataDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALvoid const *") int[] data, @NativeType("ALsizei") int offset) {
-        long __functionAddress = AL.getICD().alBufferSubDataDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, format, data, offset, data.length << 2, __functionAddress);
-    }
-
-    /** {@code void alBufferSubDataDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALvoid const * data, ALsizei offset, ALsizei length)} */
-    public static void alBufferSubDataDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALvoid const *") float[] data, @NativeType("ALsizei") int offset) {
-        long __functionAddress = AL.getICD().alBufferSubDataDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, format, data, offset, data.length << 2, __functionAddress);
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
         VIEWS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -81,30 +80,25 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerProjection(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerFlags")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerFlags") long layerFlags() { return nlayerFlags(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code viewCount} field. */
-    @NativeType("uint32_t")
-    public int viewCount() { return nviewCount(address()); }
+    public @NativeType("uint32_t") int viewCount() { return nviewCount(address()); }
     /** @return a {@link XrCompositionLayerProjectionView.Buffer} view of the struct array pointed to by the {@code views} field. */
-    @NativeType("XrCompositionLayerProjectionView const *")
-    public XrCompositionLayerProjectionView.Buffer views() { return nviews(address()); }
+    public @NativeType("XrCompositionLayerProjectionView const *") XrCompositionLayerProjectionView.Buffer views() { return nviews(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCompositionLayerProjection type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -140,7 +134,6 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
         layerFlags(layerFlags);
         space(space);
         views(views);
-
         return this;
     }
 
@@ -170,7 +163,7 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
 
     /** Returns a new {@code XrCompositionLayerProjection} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerProjection create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerProjection(memAddress(container), container);
     }
 
@@ -213,7 +206,7 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerProjection.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -277,17 +270,17 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerProjection.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerProjection.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerProjection.LAYERFLAGS); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrCompositionLayerProjection.SPACE); }
-    /** Unsafe version of {@link #viewCount}. */
+    /** Unsafe version of {@link #viewCount() viewCount}. */
     public static int nviewCount(long struct) { return memGetInt(struct + XrCompositionLayerProjection.VIEWCOUNT); }
-    /** Unsafe version of {@link #views}. */
+    /** Unsafe version of {@link #views() views}. */
     public static XrCompositionLayerProjectionView.Buffer nviews(long struct) { return XrCompositionLayerProjectionView.create(memGetAddress(struct + XrCompositionLayerProjection.VIEWS), nviewCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -301,7 +294,10 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
     /** Sets the specified value to the {@code viewCount} field of the specified {@code struct}. */
     public static void nviewCount(long struct, int value) { memPutInt(struct + XrCompositionLayerProjection.VIEWCOUNT, value); }
     /** Unsafe version of {@link #views(XrCompositionLayerProjectionView.Buffer) views}. */
-    public static void nviews(long struct, XrCompositionLayerProjectionView.Buffer value) { memPutAddress(struct + XrCompositionLayerProjection.VIEWS, value.address()); nviewCount(struct, value.remaining()); }
+    public static void nviews(long struct, XrCompositionLayerProjectionView.Buffer value) {
+        memPutAddress(struct + XrCompositionLayerProjection.VIEWS, value.address());
+        nviewCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -311,7 +307,7 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
     public static void validate(long struct) {
         check(memGetAddress(struct + XrCompositionLayerProjection.SPACE));
         int viewCount = nviewCount(struct);
-        long views = memGetAddress(struct + XrCompositionLayerProjection.VIEWS);
+        var views = memGetAddress(struct + XrCompositionLayerProjection.VIEWS);
         check(views);
         validate(views, viewCount, XrCompositionLayerProjectionView.SIZEOF, XrCompositionLayerProjectionView::validate);
     }
@@ -360,23 +356,17 @@ public class XrCompositionLayerProjection extends Struct<XrCompositionLayerProje
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerProjection.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerProjection.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerProjection.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerProjection.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerFlags")
-        public long layerFlags() { return XrCompositionLayerProjection.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerFlags") long layerFlags() { return XrCompositionLayerProjection.nlayerFlags(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrCompositionLayerProjection.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrCompositionLayerProjection.nspace(address()); }
         /** @return the value of the {@code viewCount} field. */
-        @NativeType("uint32_t")
-        public int viewCount() { return XrCompositionLayerProjection.nviewCount(address()); }
+        public @NativeType("uint32_t") int viewCount() { return XrCompositionLayerProjection.nviewCount(address()); }
         /** @return a {@link XrCompositionLayerProjectionView.Buffer} view of the struct array pointed to by the {@code views} field. */
-        @NativeType("XrCompositionLayerProjectionView const *")
-        public XrCompositionLayerProjectionView.Buffer views() { return XrCompositionLayerProjection.nviews(address()); }
+        public @NativeType("XrCompositionLayerProjectionView const *") XrCompositionLayerProjectionView.Buffer views() { return XrCompositionLayerProjection.nviews(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCompositionLayerProjection.Buffer type(@NativeType("XrStructureType") int value) { XrCompositionLayerProjection.ntype(address(), value); return this; }

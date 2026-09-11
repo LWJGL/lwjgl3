@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceFragmentShadingRateKHR extends Struct<VkPhysicalDev
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkPhysicalDeviceFragmentShadingRateKHR extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFragmentShadingRateKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code sampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int sampleCounts() { return nsampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int sampleCounts() { return nsampleCounts(address()); }
     /** @return a {@link VkExtent2D} view of the {@code fragmentSize} field. */
     public VkExtent2D fragmentSize() { return nfragmentSize(address()); }
 
@@ -106,7 +103,6 @@ public class VkPhysicalDeviceFragmentShadingRateKHR extends Struct<VkPhysicalDev
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class VkPhysicalDeviceFragmentShadingRateKHR extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceFragmentShadingRateKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFragmentShadingRateKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFragmentShadingRateKHR(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class VkPhysicalDeviceFragmentShadingRateKHR extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFragmentShadingRateKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +229,13 @@ public class VkPhysicalDeviceFragmentShadingRateKHR extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRateKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFragmentShadingRateKHR.PNEXT); }
-    /** Unsafe version of {@link #sampleCounts}. */
+    /** Unsafe version of {@link #sampleCounts() sampleCounts}. */
     public static int nsampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRateKHR.SAMPLECOUNTS); }
-    /** Unsafe version of {@link #fragmentSize}. */
+    /** Unsafe version of {@link #fragmentSize() fragmentSize}. */
     public static VkExtent2D nfragmentSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceFragmentShadingRateKHR.FRAGMENTSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -291,14 +287,11 @@ public class VkPhysicalDeviceFragmentShadingRateKHR extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFragmentShadingRateKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFragmentShadingRateKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFragmentShadingRateKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFragmentShadingRateKHR.npNext(address()); }
         /** @return the value of the {@code sampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int sampleCounts() { return VkPhysicalDeviceFragmentShadingRateKHR.nsampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int sampleCounts() { return VkPhysicalDeviceFragmentShadingRateKHR.nsampleCounts(address()); }
         /** @return a {@link VkExtent2D} view of the {@code fragmentSize} field. */
         public VkExtent2D fragmentSize() { return VkPhysicalDeviceFragmentShadingRateKHR.nfragmentSize(address()); }
 

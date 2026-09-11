@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SPVBinary extends Struct<SPVBinary> implements NativeResource {
         WORDCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class SPVBinary extends Struct<SPVBinary> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SPVBinary(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code code} field. */
-    @NativeType("uint32_t *")
-    public IntBuffer code() { return ncode(address()); }
+    public @NativeType("uint32_t *") IntBuffer code() { return ncode(address()); }
     /** @return the value of the {@code wordCount} field. */
-    @NativeType("size_t")
-    public long wordCount() { return nwordCount(address()); }
+    public @NativeType("size_t") long wordCount() { return nwordCount(address()); }
 
     // -----------------------------------
 
@@ -92,7 +90,7 @@ public class SPVBinary extends Struct<SPVBinary> implements NativeResource {
 
     /** Returns a new {@code SPVBinary} instance allocated with {@link BufferUtils}. */
     public static SPVBinary create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SPVBinary(memAddress(container), container);
     }
 
@@ -130,7 +128,7 @@ public class SPVBinary extends Struct<SPVBinary> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SPVBinary.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -191,7 +189,7 @@ public class SPVBinary extends Struct<SPVBinary> implements NativeResource {
 
     /** Unsafe version of {@link #code() code}. */
     public static IntBuffer ncode(long struct) { return memIntBuffer(memGetAddress(struct + SPVBinary.CODE), (int)nwordCount(struct)); }
-    /** Unsafe version of {@link #wordCount}. */
+    /** Unsafe version of {@link #wordCount() wordCount}. */
     public static long nwordCount(long struct) { return memGetAddress(struct + SPVBinary.WORDCOUNT); }
 
     // -----------------------------------
@@ -238,11 +236,9 @@ public class SPVBinary extends Struct<SPVBinary> implements NativeResource {
         }
 
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code code} field. */
-        @NativeType("uint32_t *")
-        public IntBuffer code() { return SPVBinary.ncode(address()); }
+        public @NativeType("uint32_t *") IntBuffer code() { return SPVBinary.ncode(address()); }
         /** @return the value of the {@code wordCount} field. */
-        @NativeType("size_t")
-        public long wordCount() { return SPVBinary.nwordCount(address()); }
+        public @NativeType("size_t") long wordCount() { return SPVBinary.nwordCount(address()); }
 
     }
 

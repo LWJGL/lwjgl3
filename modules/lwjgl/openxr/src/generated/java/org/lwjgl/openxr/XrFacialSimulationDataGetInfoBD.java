@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrFacialSimulationDataGetInfoBD extends Struct<XrFacialSimulationDa
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrFacialSimulationDataGetInfoBD extends Struct<XrFacialSimulationDa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFacialSimulationDataGetInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFacialSimulationDataGetInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrFacialSimulationDataGetInfoBD extends Struct<XrFacialSimulationDa
         type(type);
         next(next);
         time(time);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrFacialSimulationDataGetInfoBD extends Struct<XrFacialSimulationDa
 
     /** Returns a new {@code XrFacialSimulationDataGetInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrFacialSimulationDataGetInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFacialSimulationDataGetInfoBD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrFacialSimulationDataGetInfoBD extends Struct<XrFacialSimulationDa
      * @param capacity the buffer capacity
      */
     public static XrFacialSimulationDataGetInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrFacialSimulationDataGetInfoBD extends Struct<XrFacialSimulationDa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFacialSimulationDataGetInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFacialSimulationDataGetInfoBD.NEXT); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrFacialSimulationDataGetInfoBD.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrFacialSimulationDataGetInfoBD extends Struct<XrFacialSimulationDa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFacialSimulationDataGetInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFacialSimulationDataGetInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFacialSimulationDataGetInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFacialSimulationDataGetInfoBD.nnext(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrFacialSimulationDataGetInfoBD.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrFacialSimulationDataGetInfoBD.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFacialSimulationDataGetInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrFacialSimulationDataGetInfoBD.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrPassthroughCameraStateGetInfoANDROID extends Struct<XrPassthrough
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrPassthroughCameraStateGetInfoANDROID extends Struct<XrPassthrough
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughCameraStateGetInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPassthroughCameraStateGetInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -91,7 +89,6 @@ public class XrPassthroughCameraStateGetInfoANDROID extends Struct<XrPassthrough
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -121,7 +118,7 @@ public class XrPassthroughCameraStateGetInfoANDROID extends Struct<XrPassthrough
 
     /** Returns a new {@code XrPassthroughCameraStateGetInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughCameraStateGetInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughCameraStateGetInfoANDROID(memAddress(container), container);
     }
 
@@ -159,7 +156,7 @@ public class XrPassthroughCameraStateGetInfoANDROID extends Struct<XrPassthrough
      * @param capacity the buffer capacity
      */
     public static XrPassthroughCameraStateGetInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class XrPassthroughCameraStateGetInfoANDROID extends Struct<XrPassthrough
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughCameraStateGetInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughCameraStateGetInfoANDROID.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -272,11 +269,9 @@ public class XrPassthroughCameraStateGetInfoANDROID extends Struct<XrPassthrough
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughCameraStateGetInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughCameraStateGetInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughCameraStateGetInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughCameraStateGetInfoANDROID.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPassthroughCameraStateGetInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrPassthroughCameraStateGetInfoANDROID.ntype(address(), value); return this; }

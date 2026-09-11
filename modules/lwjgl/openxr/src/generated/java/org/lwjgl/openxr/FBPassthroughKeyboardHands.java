@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBPassthroughKeyboardHands {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int PassthroughLayerSetKeyboardHandsIntensityFB(MemorySegment __functionAddress, @FFMPointer long layer, @FFMPointer long intensity);
+    }
 
     public static final int XR_FB_passthrough_keyboard_hands_SPEC_VERSION = 2;
 
@@ -30,16 +40,12 @@ public class FBPassthroughKeyboardHands {
 
     /** {@code XrResult xrPassthroughLayerSetKeyboardHandsIntensityFB(XrPassthroughLayerFB layer, XrPassthroughKeyboardHandsIntensityFB const * intensity)} */
     public static int nxrPassthroughLayerSetKeyboardHandsIntensityFB(XrPassthroughLayerFB layer, long intensity) {
-        long __functionAddress = layer.getCapabilities().xrPassthroughLayerSetKeyboardHandsIntensityFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(layer.address(), intensity, __functionAddress);
+        var __functionAddress = layer.capabilities().xrPassthroughLayerSetKeyboardHandsIntensityFB;
+        return $.PassthroughLayerSetKeyboardHandsIntensityFB(__functionAddress, layer.address(), intensity);
     }
 
     /** {@code XrResult xrPassthroughLayerSetKeyboardHandsIntensityFB(XrPassthroughLayerFB layer, XrPassthroughKeyboardHandsIntensityFB const * intensity)} */
-    @NativeType("XrResult")
-    public static int xrPassthroughLayerSetKeyboardHandsIntensityFB(XrPassthroughLayerFB layer, @NativeType("XrPassthroughKeyboardHandsIntensityFB const *") XrPassthroughKeyboardHandsIntensityFB intensity) {
+    public static @NativeType("XrResult") int xrPassthroughLayerSetKeyboardHandsIntensityFB(XrPassthroughLayerFB layer, @NativeType("XrPassthroughKeyboardHandsIntensityFB const *") XrPassthroughKeyboardHandsIntensityFB intensity) {
         return nxrPassthroughLayerSetKeyboardHandsIntensityFB(layer, intensity.address());
     }
 

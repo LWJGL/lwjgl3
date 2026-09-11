@@ -14,12 +14,11 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
  * struct cmsghdr {
- *     socklen_t cmsg_len;
+ *     size_t cmsg_len;
  *     int cmsg_level;
  *     int cmsg_type;
  *     char cmsg_data[0];
@@ -42,8 +41,8 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
         CMSG_DATA;
 
     static {
-        Layout layout = __struct(
-            __member(4),
+        var layout = __struct(
+            __member(POINTER_SIZE),
             __member(4),
             __member(4),
             __array(1, 0)
@@ -74,28 +73,26 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CMsghdr(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code cmsg_len} field. */
-    @NativeType("socklen_t")
-    public int cmsg_len() { return ncmsg_len(address()); }
+    public @NativeType("size_t") long cmsg_len() { return ncmsg_len(address()); }
     /** @return the value of the {@code cmsg_level} field. */
     public int cmsg_level() { return ncmsg_level(address()); }
     /** @return the value of the {@code cmsg_type} field. */
     public int cmsg_type() { return ncmsg_type(address()); }
     /** @return a {@link ByteBuffer} view of the {@code cmsg_data} field. */
-    @NativeType("char[0]")
-    public ByteBuffer cmsg_data() { return ncmsg_data(address()); }
+    public @NativeType("char[0]") ByteBuffer cmsg_data() { return ncmsg_data(address()); }
     /** @return the value at the specified index of the {@code cmsg_data} field. */
-    @NativeType("char")
-    public byte cmsg_data(int index) { return ncmsg_data(address(), index); }
+    public @NativeType("char") byte cmsg_data(int index) { return ncmsg_data(address(), index); }
 
     /** Sets the specified value to the {@code cmsg_len} field. */
-    public CMsghdr cmsg_len(@NativeType("socklen_t") int value) { ncmsg_len(address(), value); return this; }
+    public CMsghdr cmsg_len(@NativeType("size_t") long value) { ncmsg_len(address(), value); return this; }
     /** Sets the specified value to the {@code cmsg_level} field. */
     public CMsghdr cmsg_level(int value) { ncmsg_level(address(), value); return this; }
     /** Sets the specified value to the {@code cmsg_type} field. */
@@ -107,7 +104,7 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
 
     /** Initializes this struct with the specified values. */
     public CMsghdr set(
-        int cmsg_len,
+        long cmsg_len,
         int cmsg_level,
         int cmsg_type,
         ByteBuffer cmsg_data
@@ -116,7 +113,6 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
         cmsg_level(cmsg_level);
         cmsg_type(cmsg_type);
         cmsg_data(cmsg_data);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
 
     /** Returns a new {@code CMsghdr} instance allocated with {@link BufferUtils}. */
     public static CMsghdr create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CMsghdr(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static CMsghdr.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,34 +239,32 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cmsg_len}. */
-    public static int ncmsg_len(long struct) { return memGetInt(struct + CMsghdr.CMSG_LEN); }
-    /** Unsafe version of {@link #cmsg_level}. */
+    /** Unsafe version of {@link #cmsg_len() cmsg_len}. */
+    public static long ncmsg_len(long struct) { return memGetAddress(struct + CMsghdr.CMSG_LEN); }
+    /** Unsafe version of {@link #cmsg_level() cmsg_level}. */
     public static int ncmsg_level(long struct) { return memGetInt(struct + CMsghdr.CMSG_LEVEL); }
-    /** Unsafe version of {@link #cmsg_type}. */
+    /** Unsafe version of {@link #cmsg_type() cmsg_type}. */
     public static int ncmsg_type(long struct) { return memGetInt(struct + CMsghdr.CMSG_TYPE); }
-    /** Unsafe version of {@link #cmsg_data}. */
+    /** Unsafe version of {@link #cmsg_data() cmsg_data}. */
     public static ByteBuffer ncmsg_data(long struct) { return memByteBuffer(struct + CMsghdr.CMSG_DATA, 0); }
     /** Unsafe version of {@link #cmsg_data(int) cmsg_data}. */
-    public static byte ncmsg_data(long struct, int index) {
-        return memGetByte(struct + CMsghdr.CMSG_DATA + check(index, 0) * 1);
-    }
+    public static byte ncmsg_data(long struct, int index) { return memGetByte(struct + CMsghdr.CMSG_DATA + check(index, 0) * 1); }
 
-    /** Unsafe version of {@link #cmsg_len(int) cmsg_len}. */
-    public static void ncmsg_len(long struct, int value) { memPutInt(struct + CMsghdr.CMSG_LEN, value); }
+    /** Unsafe version of {@link #cmsg_len(long) cmsg_len}. */
+    public static void ncmsg_len(long struct, long value) { memPutAddress(struct + CMsghdr.CMSG_LEN, value); }
     /** Unsafe version of {@link #cmsg_level(int) cmsg_level}. */
     public static void ncmsg_level(long struct, int value) { memPutInt(struct + CMsghdr.CMSG_LEVEL, value); }
     /** Unsafe version of {@link #cmsg_type(int) cmsg_type}. */
     public static void ncmsg_type(long struct, int value) { memPutInt(struct + CMsghdr.CMSG_TYPE, value); }
     /** Unsafe version of {@link #cmsg_data(ByteBuffer) cmsg_data}. */
     public static void ncmsg_data(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 0); }
+        if (CHECKS) {
+            checkGT(value, 0);
+        }
         memCopy(memAddress(value), struct + CMsghdr.CMSG_DATA, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cmsg_data(int, byte) cmsg_data}. */
-    public static void ncmsg_data(long struct, int index, byte value) {
-        memPutByte(struct + CMsghdr.CMSG_DATA + check(index, 0) * 1, value);
-    }
+    public static void ncmsg_data(long struct, int index, byte value) { memPutByte(struct + CMsghdr.CMSG_DATA + check(index, 0) * 1, value); }
 
     // -----------------------------------
 
@@ -316,21 +310,18 @@ public class CMsghdr extends Struct<CMsghdr> implements NativeResource {
         }
 
         /** @return the value of the {@code cmsg_len} field. */
-        @NativeType("socklen_t")
-        public int cmsg_len() { return CMsghdr.ncmsg_len(address()); }
+        public @NativeType("size_t") long cmsg_len() { return CMsghdr.ncmsg_len(address()); }
         /** @return the value of the {@code cmsg_level} field. */
         public int cmsg_level() { return CMsghdr.ncmsg_level(address()); }
         /** @return the value of the {@code cmsg_type} field. */
         public int cmsg_type() { return CMsghdr.ncmsg_type(address()); }
         /** @return a {@link ByteBuffer} view of the {@code cmsg_data} field. */
-        @NativeType("char[0]")
-        public ByteBuffer cmsg_data() { return CMsghdr.ncmsg_data(address()); }
+        public @NativeType("char[0]") ByteBuffer cmsg_data() { return CMsghdr.ncmsg_data(address()); }
         /** @return the value at the specified index of the {@code cmsg_data} field. */
-        @NativeType("char")
-        public byte cmsg_data(int index) { return CMsghdr.ncmsg_data(address(), index); }
+        public @NativeType("char") byte cmsg_data(int index) { return CMsghdr.ncmsg_data(address(), index); }
 
         /** Sets the specified value to the {@code cmsg_len} field. */
-        public CMsghdr.Buffer cmsg_len(@NativeType("socklen_t") int value) { CMsghdr.ncmsg_len(address(), value); return this; }
+        public CMsghdr.Buffer cmsg_len(@NativeType("size_t") long value) { CMsghdr.ncmsg_len(address(), value); return this; }
         /** Sets the specified value to the {@code cmsg_level} field. */
         public CMsghdr.Buffer cmsg_level(int value) { CMsghdr.ncmsg_level(address(), value); return this; }
         /** Sets the specified value to the {@code cmsg_type} field. */

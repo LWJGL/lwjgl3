@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -72,7 +71,7 @@ public class VkPhysicalDeviceFragmentShadingRatePropertiesKHR extends Struct<VkP
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
@@ -134,66 +133,51 @@ public class VkPhysicalDeviceFragmentShadingRatePropertiesKHR extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFragmentShadingRatePropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent2D} view of the {@code minFragmentShadingRateAttachmentTexelSize} field. */
     public VkExtent2D minFragmentShadingRateAttachmentTexelSize() { return nminFragmentShadingRateAttachmentTexelSize(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxFragmentShadingRateAttachmentTexelSize} field. */
     public VkExtent2D maxFragmentShadingRateAttachmentTexelSize() { return nmaxFragmentShadingRateAttachmentTexelSize(address()); }
     /** @return the value of the {@code maxFragmentShadingRateAttachmentTexelSizeAspectRatio} field. */
-    @NativeType("uint32_t")
-    public int maxFragmentShadingRateAttachmentTexelSizeAspectRatio() { return nmaxFragmentShadingRateAttachmentTexelSizeAspectRatio(address()); }
+    public @NativeType("uint32_t") int maxFragmentShadingRateAttachmentTexelSizeAspectRatio() { return nmaxFragmentShadingRateAttachmentTexelSizeAspectRatio(address()); }
     /** @return the value of the {@code primitiveFragmentShadingRateWithMultipleViewports} field. */
-    @NativeType("VkBool32")
-    public boolean primitiveFragmentShadingRateWithMultipleViewports() { return nprimitiveFragmentShadingRateWithMultipleViewports(address()) != 0; }
+    public @NativeType("VkBool32") boolean primitiveFragmentShadingRateWithMultipleViewports() { return nprimitiveFragmentShadingRateWithMultipleViewports(address()) != 0; }
     /** @return the value of the {@code layeredShadingRateAttachments} field. */
-    @NativeType("VkBool32")
-    public boolean layeredShadingRateAttachments() { return nlayeredShadingRateAttachments(address()) != 0; }
+    public @NativeType("VkBool32") boolean layeredShadingRateAttachments() { return nlayeredShadingRateAttachments(address()) != 0; }
     /** @return the value of the {@code fragmentShadingRateNonTrivialCombinerOps} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateNonTrivialCombinerOps() { return nfragmentShadingRateNonTrivialCombinerOps(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateNonTrivialCombinerOps() { return nfragmentShadingRateNonTrivialCombinerOps(address()) != 0; }
     /** @return a {@link VkExtent2D} view of the {@code maxFragmentSize} field. */
     public VkExtent2D maxFragmentSize() { return nmaxFragmentSize(address()); }
     /** @return the value of the {@code maxFragmentSizeAspectRatio} field. */
-    @NativeType("uint32_t")
-    public int maxFragmentSizeAspectRatio() { return nmaxFragmentSizeAspectRatio(address()); }
+    public @NativeType("uint32_t") int maxFragmentSizeAspectRatio() { return nmaxFragmentSizeAspectRatio(address()); }
     /** @return the value of the {@code maxFragmentShadingRateCoverageSamples} field. */
-    @NativeType("uint32_t")
-    public int maxFragmentShadingRateCoverageSamples() { return nmaxFragmentShadingRateCoverageSamples(address()); }
+    public @NativeType("uint32_t") int maxFragmentShadingRateCoverageSamples() { return nmaxFragmentShadingRateCoverageSamples(address()); }
     /** @return the value of the {@code maxFragmentShadingRateRasterizationSamples} field. */
-    @NativeType("VkSampleCountFlagBits")
-    public int maxFragmentShadingRateRasterizationSamples() { return nmaxFragmentShadingRateRasterizationSamples(address()); }
+    public @NativeType("VkSampleCountFlagBits") int maxFragmentShadingRateRasterizationSamples() { return nmaxFragmentShadingRateRasterizationSamples(address()); }
     /** @return the value of the {@code fragmentShadingRateWithShaderDepthStencilWrites} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateWithShaderDepthStencilWrites() { return nfragmentShadingRateWithShaderDepthStencilWrites(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateWithShaderDepthStencilWrites() { return nfragmentShadingRateWithShaderDepthStencilWrites(address()) != 0; }
     /** @return the value of the {@code fragmentShadingRateWithSampleMask} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateWithSampleMask() { return nfragmentShadingRateWithSampleMask(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateWithSampleMask() { return nfragmentShadingRateWithSampleMask(address()) != 0; }
     /** @return the value of the {@code fragmentShadingRateWithShaderSampleMask} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateWithShaderSampleMask() { return nfragmentShadingRateWithShaderSampleMask(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateWithShaderSampleMask() { return nfragmentShadingRateWithShaderSampleMask(address()) != 0; }
     /** @return the value of the {@code fragmentShadingRateWithConservativeRasterization} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateWithConservativeRasterization() { return nfragmentShadingRateWithConservativeRasterization(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateWithConservativeRasterization() { return nfragmentShadingRateWithConservativeRasterization(address()) != 0; }
     /** @return the value of the {@code fragmentShadingRateWithFragmentShaderInterlock} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateWithFragmentShaderInterlock() { return nfragmentShadingRateWithFragmentShaderInterlock(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateWithFragmentShaderInterlock() { return nfragmentShadingRateWithFragmentShaderInterlock(address()) != 0; }
     /** @return the value of the {@code fragmentShadingRateWithCustomSampleLocations} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateWithCustomSampleLocations() { return nfragmentShadingRateWithCustomSampleLocations(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateWithCustomSampleLocations() { return nfragmentShadingRateWithCustomSampleLocations(address()) != 0; }
     /** @return the value of the {@code fragmentShadingRateStrictMultiplyCombiner} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateStrictMultiplyCombiner() { return nfragmentShadingRateStrictMultiplyCombiner(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateStrictMultiplyCombiner() { return nfragmentShadingRateStrictMultiplyCombiner(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFragmentShadingRatePropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -209,7 +193,6 @@ public class VkPhysicalDeviceFragmentShadingRatePropertiesKHR extends Struct<VkP
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -239,7 +222,7 @@ public class VkPhysicalDeviceFragmentShadingRatePropertiesKHR extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceFragmentShadingRatePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFragmentShadingRatePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFragmentShadingRatePropertiesKHR(memAddress(container), container);
     }
 
@@ -277,7 +260,7 @@ public class VkPhysicalDeviceFragmentShadingRatePropertiesKHR extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFragmentShadingRatePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -336,43 +319,43 @@ public class VkPhysicalDeviceFragmentShadingRatePropertiesKHR extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #minFragmentShadingRateAttachmentTexelSize}. */
+    /** Unsafe version of {@link #minFragmentShadingRateAttachmentTexelSize() minFragmentShadingRateAttachmentTexelSize}. */
     public static VkExtent2D nminFragmentShadingRateAttachmentTexelSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.MINFRAGMENTSHADINGRATEATTACHMENTTEXELSIZE); }
-    /** Unsafe version of {@link #maxFragmentShadingRateAttachmentTexelSize}. */
+    /** Unsafe version of {@link #maxFragmentShadingRateAttachmentTexelSize() maxFragmentShadingRateAttachmentTexelSize}. */
     public static VkExtent2D nmaxFragmentShadingRateAttachmentTexelSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.MAXFRAGMENTSHADINGRATEATTACHMENTTEXELSIZE); }
-    /** Unsafe version of {@link #maxFragmentShadingRateAttachmentTexelSizeAspectRatio}. */
+    /** Unsafe version of {@link #maxFragmentShadingRateAttachmentTexelSizeAspectRatio() maxFragmentShadingRateAttachmentTexelSizeAspectRatio}. */
     public static int nmaxFragmentShadingRateAttachmentTexelSizeAspectRatio(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.MAXFRAGMENTSHADINGRATEATTACHMENTTEXELSIZEASPECTRATIO); }
-    /** Unsafe version of {@link #primitiveFragmentShadingRateWithMultipleViewports}. */
+    /** Unsafe version of {@link #primitiveFragmentShadingRateWithMultipleViewports() primitiveFragmentShadingRateWithMultipleViewports}. */
     public static int nprimitiveFragmentShadingRateWithMultipleViewports(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.PRIMITIVEFRAGMENTSHADINGRATEWITHMULTIPLEVIEWPORTS); }
-    /** Unsafe version of {@link #layeredShadingRateAttachments}. */
+    /** Unsafe version of {@link #layeredShadingRateAttachments() layeredShadingRateAttachments}. */
     public static int nlayeredShadingRateAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.LAYEREDSHADINGRATEATTACHMENTS); }
-    /** Unsafe version of {@link #fragmentShadingRateNonTrivialCombinerOps}. */
+    /** Unsafe version of {@link #fragmentShadingRateNonTrivialCombinerOps() fragmentShadingRateNonTrivialCombinerOps}. */
     public static int nfragmentShadingRateNonTrivialCombinerOps(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATENONTRIVIALCOMBINEROPS); }
-    /** Unsafe version of {@link #maxFragmentSize}. */
+    /** Unsafe version of {@link #maxFragmentSize() maxFragmentSize}. */
     public static VkExtent2D nmaxFragmentSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.MAXFRAGMENTSIZE); }
-    /** Unsafe version of {@link #maxFragmentSizeAspectRatio}. */
+    /** Unsafe version of {@link #maxFragmentSizeAspectRatio() maxFragmentSizeAspectRatio}. */
     public static int nmaxFragmentSizeAspectRatio(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.MAXFRAGMENTSIZEASPECTRATIO); }
-    /** Unsafe version of {@link #maxFragmentShadingRateCoverageSamples}. */
+    /** Unsafe version of {@link #maxFragmentShadingRateCoverageSamples() maxFragmentShadingRateCoverageSamples}. */
     public static int nmaxFragmentShadingRateCoverageSamples(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.MAXFRAGMENTSHADINGRATECOVERAGESAMPLES); }
-    /** Unsafe version of {@link #maxFragmentShadingRateRasterizationSamples}. */
+    /** Unsafe version of {@link #maxFragmentShadingRateRasterizationSamples() maxFragmentShadingRateRasterizationSamples}. */
     public static int nmaxFragmentShadingRateRasterizationSamples(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.MAXFRAGMENTSHADINGRATERASTERIZATIONSAMPLES); }
-    /** Unsafe version of {@link #fragmentShadingRateWithShaderDepthStencilWrites}. */
+    /** Unsafe version of {@link #fragmentShadingRateWithShaderDepthStencilWrites() fragmentShadingRateWithShaderDepthStencilWrites}. */
     public static int nfragmentShadingRateWithShaderDepthStencilWrites(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATEWITHSHADERDEPTHSTENCILWRITES); }
-    /** Unsafe version of {@link #fragmentShadingRateWithSampleMask}. */
+    /** Unsafe version of {@link #fragmentShadingRateWithSampleMask() fragmentShadingRateWithSampleMask}. */
     public static int nfragmentShadingRateWithSampleMask(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATEWITHSAMPLEMASK); }
-    /** Unsafe version of {@link #fragmentShadingRateWithShaderSampleMask}. */
+    /** Unsafe version of {@link #fragmentShadingRateWithShaderSampleMask() fragmentShadingRateWithShaderSampleMask}. */
     public static int nfragmentShadingRateWithShaderSampleMask(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATEWITHSHADERSAMPLEMASK); }
-    /** Unsafe version of {@link #fragmentShadingRateWithConservativeRasterization}. */
+    /** Unsafe version of {@link #fragmentShadingRateWithConservativeRasterization() fragmentShadingRateWithConservativeRasterization}. */
     public static int nfragmentShadingRateWithConservativeRasterization(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATEWITHCONSERVATIVERASTERIZATION); }
-    /** Unsafe version of {@link #fragmentShadingRateWithFragmentShaderInterlock}. */
+    /** Unsafe version of {@link #fragmentShadingRateWithFragmentShaderInterlock() fragmentShadingRateWithFragmentShaderInterlock}. */
     public static int nfragmentShadingRateWithFragmentShaderInterlock(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATEWITHFRAGMENTSHADERINTERLOCK); }
-    /** Unsafe version of {@link #fragmentShadingRateWithCustomSampleLocations}. */
+    /** Unsafe version of {@link #fragmentShadingRateWithCustomSampleLocations() fragmentShadingRateWithCustomSampleLocations}. */
     public static int nfragmentShadingRateWithCustomSampleLocations(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATEWITHCUSTOMSAMPLELOCATIONS); }
-    /** Unsafe version of {@link #fragmentShadingRateStrictMultiplyCombiner}. */
+    /** Unsafe version of {@link #fragmentShadingRateStrictMultiplyCombiner() fragmentShadingRateStrictMultiplyCombiner}. */
     public static int nfragmentShadingRateStrictMultiplyCombiner(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRatePropertiesKHR.FRAGMENTSHADINGRATESTRICTMULTIPLYCOMBINER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -424,59 +407,43 @@ public class VkPhysicalDeviceFragmentShadingRatePropertiesKHR extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.npNext(address()); }
         /** @return a {@link VkExtent2D} view of the {@code minFragmentShadingRateAttachmentTexelSize} field. */
         public VkExtent2D minFragmentShadingRateAttachmentTexelSize() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nminFragmentShadingRateAttachmentTexelSize(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxFragmentShadingRateAttachmentTexelSize} field. */
         public VkExtent2D maxFragmentShadingRateAttachmentTexelSize() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentShadingRateAttachmentTexelSize(address()); }
         /** @return the value of the {@code maxFragmentShadingRateAttachmentTexelSizeAspectRatio} field. */
-        @NativeType("uint32_t")
-        public int maxFragmentShadingRateAttachmentTexelSizeAspectRatio() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentShadingRateAttachmentTexelSizeAspectRatio(address()); }
+        public @NativeType("uint32_t") int maxFragmentShadingRateAttachmentTexelSizeAspectRatio() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentShadingRateAttachmentTexelSizeAspectRatio(address()); }
         /** @return the value of the {@code primitiveFragmentShadingRateWithMultipleViewports} field. */
-        @NativeType("VkBool32")
-        public boolean primitiveFragmentShadingRateWithMultipleViewports() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nprimitiveFragmentShadingRateWithMultipleViewports(address()) != 0; }
+        public @NativeType("VkBool32") boolean primitiveFragmentShadingRateWithMultipleViewports() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nprimitiveFragmentShadingRateWithMultipleViewports(address()) != 0; }
         /** @return the value of the {@code layeredShadingRateAttachments} field. */
-        @NativeType("VkBool32")
-        public boolean layeredShadingRateAttachments() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nlayeredShadingRateAttachments(address()) != 0; }
+        public @NativeType("VkBool32") boolean layeredShadingRateAttachments() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nlayeredShadingRateAttachments(address()) != 0; }
         /** @return the value of the {@code fragmentShadingRateNonTrivialCombinerOps} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateNonTrivialCombinerOps() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateNonTrivialCombinerOps(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateNonTrivialCombinerOps() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateNonTrivialCombinerOps(address()) != 0; }
         /** @return a {@link VkExtent2D} view of the {@code maxFragmentSize} field. */
         public VkExtent2D maxFragmentSize() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentSize(address()); }
         /** @return the value of the {@code maxFragmentSizeAspectRatio} field. */
-        @NativeType("uint32_t")
-        public int maxFragmentSizeAspectRatio() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentSizeAspectRatio(address()); }
+        public @NativeType("uint32_t") int maxFragmentSizeAspectRatio() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentSizeAspectRatio(address()); }
         /** @return the value of the {@code maxFragmentShadingRateCoverageSamples} field. */
-        @NativeType("uint32_t")
-        public int maxFragmentShadingRateCoverageSamples() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentShadingRateCoverageSamples(address()); }
+        public @NativeType("uint32_t") int maxFragmentShadingRateCoverageSamples() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentShadingRateCoverageSamples(address()); }
         /** @return the value of the {@code maxFragmentShadingRateRasterizationSamples} field. */
-        @NativeType("VkSampleCountFlagBits")
-        public int maxFragmentShadingRateRasterizationSamples() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentShadingRateRasterizationSamples(address()); }
+        public @NativeType("VkSampleCountFlagBits") int maxFragmentShadingRateRasterizationSamples() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nmaxFragmentShadingRateRasterizationSamples(address()); }
         /** @return the value of the {@code fragmentShadingRateWithShaderDepthStencilWrites} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateWithShaderDepthStencilWrites() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithShaderDepthStencilWrites(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateWithShaderDepthStencilWrites() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithShaderDepthStencilWrites(address()) != 0; }
         /** @return the value of the {@code fragmentShadingRateWithSampleMask} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateWithSampleMask() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithSampleMask(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateWithSampleMask() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithSampleMask(address()) != 0; }
         /** @return the value of the {@code fragmentShadingRateWithShaderSampleMask} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateWithShaderSampleMask() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithShaderSampleMask(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateWithShaderSampleMask() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithShaderSampleMask(address()) != 0; }
         /** @return the value of the {@code fragmentShadingRateWithConservativeRasterization} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateWithConservativeRasterization() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithConservativeRasterization(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateWithConservativeRasterization() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithConservativeRasterization(address()) != 0; }
         /** @return the value of the {@code fragmentShadingRateWithFragmentShaderInterlock} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateWithFragmentShaderInterlock() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithFragmentShaderInterlock(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateWithFragmentShaderInterlock() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithFragmentShaderInterlock(address()) != 0; }
         /** @return the value of the {@code fragmentShadingRateWithCustomSampleLocations} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateWithCustomSampleLocations() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithCustomSampleLocations(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateWithCustomSampleLocations() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateWithCustomSampleLocations(address()) != 0; }
         /** @return the value of the {@code fragmentShadingRateStrictMultiplyCombiner} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateStrictMultiplyCombiner() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateStrictMultiplyCombiner(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateStrictMultiplyCombiner() { return VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nfragmentShadingRateStrictMultiplyCombiner(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFragmentShadingRatePropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFragmentShadingRatePropertiesKHR.nsType(address(), value); return this; }

@@ -10,27 +10,24 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLDialog {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            ShowOpenFileDialog           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowOpenFileDialog"),
-            ShowSaveFileDialog           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowSaveFileDialog"),
-            ShowOpenFolderDialog         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowOpenFolderDialog"),
-            ShowFileDialogWithProperties = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowFileDialogWithProperties");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        void ShowOpenFileDialog(@FFMPointer long callback, @FFMNullable @FFMPointer long userdata, @FFMNullable @FFMPointer long window, @FFMNullable @FFMPointer long filters, int nfilters, @FFMNullable @FFMPointer long default_location, boolean allow_many);
+        void ShowSaveFileDialog(@FFMPointer long callback, @FFMNullable @FFMPointer long userdata, @FFMNullable @FFMPointer long window, @FFMNullable @FFMPointer long filters, int nfilters, @FFMNullable @FFMPointer long default_location);
+        void ShowOpenFolderDialog(@FFMPointer long callback, @FFMNullable @FFMPointer long userdata, @FFMNullable @FFMPointer long window, @FFMNullable @FFMPointer long default_location, boolean allow_many);
+        void ShowFileDialogWithProperties(@FFMUnsigned int type, @FFMPointer long callback, @FFMNullable @FFMPointer long userdata, @FFMUnsigned int props);
     }
 
     public static final String
@@ -56,15 +53,16 @@ public class SDLDialog {
 
     /** {@code void SDL_ShowOpenFileDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, SDL_DialogFileFilter const * filters, int nfilters, char const * default_location, bool allow_many)} */
     public static void nSDL_ShowOpenFileDialog(long callback, long userdata, long window, long filters, int nfilters, long default_location, boolean allow_many) {
-        long __functionAddress = Functions.ShowOpenFileDialog;
         if (CHECKS) {
-            if (filters != NULL) { Struct.validate(filters, nfilters, SDL_DialogFileFilter.SIZEOF, SDL_DialogFileFilter::validate); }
+            if (filters != NULL) {
+                Struct.validate(filters, nfilters, SDL_DialogFileFilter.SIZEOF, SDL_DialogFileFilter::validate);
+            }
         }
-        invokePPPPPV(callback, userdata, window, filters, nfilters, default_location, allow_many, __functionAddress);
+        $.ShowOpenFileDialog(callback, userdata, window, filters, nfilters, default_location, allow_many);
     }
 
     /** {@code void SDL_ShowOpenFileDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, SDL_DialogFileFilter const * filters, int nfilters, char const * default_location, bool allow_many)} */
-    public static void SDL_ShowOpenFileDialog(@NativeType("SDL_DialogFileCallback") SDL_DialogFileCallbackI callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @NativeType("char const *") @Nullable ByteBuffer default_location, @NativeType("bool") boolean allow_many) {
+    public static void SDL_ShowOpenFileDialog(SDL_DialogFileCallback callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @Nullable @NativeType("char const *") ByteBuffer default_location, @NativeType("bool") boolean allow_many) {
         if (CHECKS) {
             checkNT1Safe(default_location);
         }
@@ -72,11 +70,12 @@ public class SDLDialog {
     }
 
     /** {@code void SDL_ShowOpenFileDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, SDL_DialogFileFilter const * filters, int nfilters, char const * default_location, bool allow_many)} */
-    public static void SDL_ShowOpenFileDialog(@NativeType("SDL_DialogFileCallback") SDL_DialogFileCallbackI callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @NativeType("char const *") @Nullable CharSequence default_location, @NativeType("bool") boolean allow_many) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void SDL_ShowOpenFileDialog(SDL_DialogFileCallback callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @Nullable @NativeType("char const *") CharSequence default_location, @NativeType("bool") boolean allow_many) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(default_location, true);
-            long default_locationEncoded = default_location == null ? NULL : stack.getPointerAddress();
+            var default_locationEncoded = default_location == null ? NULL : stack.getPointerAddress();
             nSDL_ShowOpenFileDialog(callback.address(), userdata, window, memAddressSafe(filters), remainingSafe(filters), default_locationEncoded, allow_many);
         } finally {
             stack.setPointer(stackPointer);
@@ -87,15 +86,16 @@ public class SDLDialog {
 
     /** {@code void SDL_ShowSaveFileDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, SDL_DialogFileFilter const * filters, int nfilters, char const * default_location)} */
     public static void nSDL_ShowSaveFileDialog(long callback, long userdata, long window, long filters, int nfilters, long default_location) {
-        long __functionAddress = Functions.ShowSaveFileDialog;
         if (CHECKS) {
-            if (filters != NULL) { Struct.validate(filters, nfilters, SDL_DialogFileFilter.SIZEOF, SDL_DialogFileFilter::validate); }
+            if (filters != NULL) {
+                Struct.validate(filters, nfilters, SDL_DialogFileFilter.SIZEOF, SDL_DialogFileFilter::validate);
+            }
         }
-        invokePPPPPV(callback, userdata, window, filters, nfilters, default_location, __functionAddress);
+        $.ShowSaveFileDialog(callback, userdata, window, filters, nfilters, default_location);
     }
 
     /** {@code void SDL_ShowSaveFileDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, SDL_DialogFileFilter const * filters, int nfilters, char const * default_location)} */
-    public static void SDL_ShowSaveFileDialog(@NativeType("SDL_DialogFileCallback") SDL_DialogFileCallbackI callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @NativeType("char const *") @Nullable ByteBuffer default_location) {
+    public static void SDL_ShowSaveFileDialog(SDL_DialogFileCallback callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @Nullable @NativeType("char const *") ByteBuffer default_location) {
         if (CHECKS) {
             checkNT1Safe(default_location);
         }
@@ -103,11 +103,12 @@ public class SDLDialog {
     }
 
     /** {@code void SDL_ShowSaveFileDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, SDL_DialogFileFilter const * filters, int nfilters, char const * default_location)} */
-    public static void SDL_ShowSaveFileDialog(@NativeType("SDL_DialogFileCallback") SDL_DialogFileCallbackI callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @NativeType("char const *") @Nullable CharSequence default_location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void SDL_ShowSaveFileDialog(SDL_DialogFileCallback callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("SDL_DialogFileFilter const *") SDL_DialogFileFilter.@Nullable Buffer filters, @Nullable @NativeType("char const *") CharSequence default_location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(default_location, true);
-            long default_locationEncoded = default_location == null ? NULL : stack.getPointerAddress();
+            var default_locationEncoded = default_location == null ? NULL : stack.getPointerAddress();
             nSDL_ShowSaveFileDialog(callback.address(), userdata, window, memAddressSafe(filters), remainingSafe(filters), default_locationEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -117,26 +118,21 @@ public class SDLDialog {
     // --- [ SDL_ShowOpenFolderDialog ] ---
 
     /** {@code void SDL_ShowOpenFolderDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, char const * default_location, bool allow_many)} */
-    public static void nSDL_ShowOpenFolderDialog(long callback, long userdata, long window, long default_location, boolean allow_many) {
-        long __functionAddress = Functions.ShowOpenFolderDialog;
-        invokePPPPV(callback, userdata, window, default_location, allow_many, __functionAddress);
-    }
-
-    /** {@code void SDL_ShowOpenFolderDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, char const * default_location, bool allow_many)} */
-    public static void SDL_ShowOpenFolderDialog(@NativeType("SDL_DialogFileCallback") SDL_DialogFileCallbackI callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("char const *") @Nullable ByteBuffer default_location, @NativeType("bool") boolean allow_many) {
+    public static void SDL_ShowOpenFolderDialog(SDL_DialogFileCallback callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @Nullable @NativeType("char const *") ByteBuffer default_location, @NativeType("bool") boolean allow_many) {
         if (CHECKS) {
             checkNT1Safe(default_location);
         }
-        nSDL_ShowOpenFolderDialog(callback.address(), userdata, window, memAddressSafe(default_location), allow_many);
+        $.ShowOpenFolderDialog(callback.address(), userdata, window, memAddressSafe(default_location), allow_many);
     }
 
     /** {@code void SDL_ShowOpenFolderDialog(SDL_DialogFileCallback callback, void * userdata, SDL_Window * window, char const * default_location, bool allow_many)} */
-    public static void SDL_ShowOpenFolderDialog(@NativeType("SDL_DialogFileCallback") SDL_DialogFileCallbackI callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @NativeType("char const *") @Nullable CharSequence default_location, @NativeType("bool") boolean allow_many) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void SDL_ShowOpenFolderDialog(SDL_DialogFileCallback callback, @NativeType("void *") long userdata, @NativeType("SDL_Window *") long window, @Nullable @NativeType("char const *") CharSequence default_location, @NativeType("bool") boolean allow_many) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(default_location, true);
-            long default_locationEncoded = default_location == null ? NULL : stack.getPointerAddress();
-            nSDL_ShowOpenFolderDialog(callback.address(), userdata, window, default_locationEncoded, allow_many);
+            var default_locationEncoded = default_location == null ? NULL : stack.getPointerAddress();
+            $.ShowOpenFolderDialog(callback.address(), userdata, window, default_locationEncoded, allow_many);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -145,14 +141,8 @@ public class SDLDialog {
     // --- [ SDL_ShowFileDialogWithProperties ] ---
 
     /** {@code void SDL_ShowFileDialogWithProperties(SDL_FileDialogType type, SDL_DialogFileCallback callback, void * userdata, SDL_PropertiesID props)} */
-    public static void nSDL_ShowFileDialogWithProperties(int type, long callback, long userdata, int props) {
-        long __functionAddress = Functions.ShowFileDialogWithProperties;
-        invokePPV(type, callback, userdata, props, __functionAddress);
-    }
-
-    /** {@code void SDL_ShowFileDialogWithProperties(SDL_FileDialogType type, SDL_DialogFileCallback callback, void * userdata, SDL_PropertiesID props)} */
-    public static void SDL_ShowFileDialogWithProperties(@NativeType("SDL_FileDialogType") int type, @NativeType("SDL_DialogFileCallback") SDL_DialogFileCallbackI callback, @NativeType("void *") long userdata, @NativeType("SDL_PropertiesID") int props) {
-        nSDL_ShowFileDialogWithProperties(type, callback.address(), userdata, props);
+    public static void SDL_ShowFileDialogWithProperties(@NativeType("SDL_FileDialogType") int type, SDL_DialogFileCallback callback, @NativeType("void *") long userdata, @NativeType("SDL_PropertiesID") int props) {
+        $.ShowFileDialogWithProperties(type, callback.address(), userdata, props);
     }
 
 }

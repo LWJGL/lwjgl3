@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT extends Struct<V
         DYNAMICGENERATEDPIPELINELAYOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceGeneratedCommands} field. */
-    @NativeType("VkBool32")
-    public boolean deviceGeneratedCommands() { return ndeviceGeneratedCommands(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceGeneratedCommands() { return ndeviceGeneratedCommands(address()) != 0; }
     /** @return the value of the {@code dynamicGeneratedPipelineLayout} field. */
-    @NativeType("VkBool32")
-    public boolean dynamicGeneratedPipelineLayout() { return ndynamicGeneratedPipelineLayout(address()) != 0; }
+    public @NativeType("VkBool32") boolean dynamicGeneratedPipelineLayout() { return ndynamicGeneratedPipelineLayout(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT extends Struct<V
         pNext(pNext);
         deviceGeneratedCommands(deviceGeneratedCommands);
         dynamicGeneratedPipelineLayout(dynamicGeneratedPipelineLayout);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT extends Struct<V
 
     /** Returns a new {@code VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #deviceGeneratedCommands}. */
+    /** Unsafe version of {@link #deviceGeneratedCommands() deviceGeneratedCommands}. */
     public static int ndeviceGeneratedCommands(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.DEVICEGENERATEDCOMMANDS); }
-    /** Unsafe version of {@link #dynamicGeneratedPipelineLayout}. */
+    /** Unsafe version of {@link #dynamicGeneratedPipelineLayout() dynamicGeneratedPipelineLayout}. */
     public static int ndynamicGeneratedPipelineLayout(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.DYNAMICGENERATEDPIPELINELAYOUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code deviceGeneratedCommands} field. */
-        @NativeType("VkBool32")
-        public boolean deviceGeneratedCommands() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.ndeviceGeneratedCommands(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceGeneratedCommands() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.ndeviceGeneratedCommands(address()) != 0; }
         /** @return the value of the {@code dynamicGeneratedPipelineLayout} field. */
-        @NativeType("VkBool32")
-        public boolean dynamicGeneratedPipelineLayout() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.ndynamicGeneratedPipelineLayout(address()) != 0; }
+        public @NativeType("VkBool32") boolean dynamicGeneratedPipelineLayout() { return VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.ndynamicGeneratedPipelineLayout(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDeviceGeneratedCommandsFeaturesEXT.nsType(address(), value); return this; }

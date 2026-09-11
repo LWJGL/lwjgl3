@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class StdVideoEncodeH264WeightTableFlags extends Struct<StdVideoEncodeH26
         CHROMA_WEIGHT_L1_FLAG;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class StdVideoEncodeH264WeightTableFlags extends Struct<StdVideoEncodeH26
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264WeightTableFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code luma_weight_l0_flag} field. */
-    @NativeType("uint32_t")
-    public int luma_weight_l0_flag() { return nluma_weight_l0_flag(address()); }
+    public @NativeType("uint32_t") int luma_weight_l0_flag() { return nluma_weight_l0_flag(address()); }
     /** @return the value of the {@code chroma_weight_l0_flag} field. */
-    @NativeType("uint32_t")
-    public int chroma_weight_l0_flag() { return nchroma_weight_l0_flag(address()); }
+    public @NativeType("uint32_t") int chroma_weight_l0_flag() { return nchroma_weight_l0_flag(address()); }
     /** @return the value of the {@code luma_weight_l1_flag} field. */
-    @NativeType("uint32_t")
-    public int luma_weight_l1_flag() { return nluma_weight_l1_flag(address()); }
+    public @NativeType("uint32_t") int luma_weight_l1_flag() { return nluma_weight_l1_flag(address()); }
     /** @return the value of the {@code chroma_weight_l1_flag} field. */
-    @NativeType("uint32_t")
-    public int chroma_weight_l1_flag() { return nchroma_weight_l1_flag(address()); }
+    public @NativeType("uint32_t") int chroma_weight_l1_flag() { return nchroma_weight_l1_flag(address()); }
 
     /** Sets the specified value to the {@code luma_weight_l0_flag} field. */
     public StdVideoEncodeH264WeightTableFlags luma_weight_l0_flag(@NativeType("uint32_t") int value) { nluma_weight_l0_flag(address(), value); return this; }
@@ -111,7 +107,6 @@ public class StdVideoEncodeH264WeightTableFlags extends Struct<StdVideoEncodeH26
         chroma_weight_l0_flag(chroma_weight_l0_flag);
         luma_weight_l1_flag(luma_weight_l1_flag);
         chroma_weight_l1_flag(chroma_weight_l1_flag);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class StdVideoEncodeH264WeightTableFlags extends Struct<StdVideoEncodeH26
 
     /** Returns a new {@code StdVideoEncodeH264WeightTableFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264WeightTableFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264WeightTableFlags(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class StdVideoEncodeH264WeightTableFlags extends Struct<StdVideoEncodeH26
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264WeightTableFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class StdVideoEncodeH264WeightTableFlags extends Struct<StdVideoEncodeH26
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #luma_weight_l0_flag}. */
+    /** Unsafe version of {@link #luma_weight_l0_flag() luma_weight_l0_flag}. */
     public static int nluma_weight_l0_flag(long struct) { return memGetInt(struct + StdVideoEncodeH264WeightTableFlags.LUMA_WEIGHT_L0_FLAG); }
-    /** Unsafe version of {@link #chroma_weight_l0_flag}. */
+    /** Unsafe version of {@link #chroma_weight_l0_flag() chroma_weight_l0_flag}. */
     public static int nchroma_weight_l0_flag(long struct) { return memGetInt(struct + StdVideoEncodeH264WeightTableFlags.CHROMA_WEIGHT_L0_FLAG); }
-    /** Unsafe version of {@link #luma_weight_l1_flag}. */
+    /** Unsafe version of {@link #luma_weight_l1_flag() luma_weight_l1_flag}. */
     public static int nluma_weight_l1_flag(long struct) { return memGetInt(struct + StdVideoEncodeH264WeightTableFlags.LUMA_WEIGHT_L1_FLAG); }
-    /** Unsafe version of {@link #chroma_weight_l1_flag}. */
+    /** Unsafe version of {@link #chroma_weight_l1_flag() chroma_weight_l1_flag}. */
     public static int nchroma_weight_l1_flag(long struct) { return memGetInt(struct + StdVideoEncodeH264WeightTableFlags.CHROMA_WEIGHT_L1_FLAG); }
 
     /** Unsafe version of {@link #luma_weight_l0_flag(int) luma_weight_l0_flag}. */
@@ -300,17 +295,13 @@ public class StdVideoEncodeH264WeightTableFlags extends Struct<StdVideoEncodeH26
         }
 
         /** @return the value of the {@code luma_weight_l0_flag} field. */
-        @NativeType("uint32_t")
-        public int luma_weight_l0_flag() { return StdVideoEncodeH264WeightTableFlags.nluma_weight_l0_flag(address()); }
+        public @NativeType("uint32_t") int luma_weight_l0_flag() { return StdVideoEncodeH264WeightTableFlags.nluma_weight_l0_flag(address()); }
         /** @return the value of the {@code chroma_weight_l0_flag} field. */
-        @NativeType("uint32_t")
-        public int chroma_weight_l0_flag() { return StdVideoEncodeH264WeightTableFlags.nchroma_weight_l0_flag(address()); }
+        public @NativeType("uint32_t") int chroma_weight_l0_flag() { return StdVideoEncodeH264WeightTableFlags.nchroma_weight_l0_flag(address()); }
         /** @return the value of the {@code luma_weight_l1_flag} field. */
-        @NativeType("uint32_t")
-        public int luma_weight_l1_flag() { return StdVideoEncodeH264WeightTableFlags.nluma_weight_l1_flag(address()); }
+        public @NativeType("uint32_t") int luma_weight_l1_flag() { return StdVideoEncodeH264WeightTableFlags.nluma_weight_l1_flag(address()); }
         /** @return the value of the {@code chroma_weight_l1_flag} field. */
-        @NativeType("uint32_t")
-        public int chroma_weight_l1_flag() { return StdVideoEncodeH264WeightTableFlags.nchroma_weight_l1_flag(address()); }
+        public @NativeType("uint32_t") int chroma_weight_l1_flag() { return StdVideoEncodeH264WeightTableFlags.nchroma_weight_l1_flag(address()); }
 
         /** Sets the specified value to the {@code luma_weight_l0_flag} field. */
         public StdVideoEncodeH264WeightTableFlags.Buffer luma_weight_l0_flag(@NativeType("uint32_t") int value) { StdVideoEncodeH264WeightTableFlags.nluma_weight_l0_flag(address(), value); return this; }

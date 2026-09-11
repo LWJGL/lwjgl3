@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
         MODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceGroupPresentInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchainCount} field. */
-    @NativeType("uint32_t")
-    public int swapchainCount() { return nswapchainCount(address()); }
+    public @NativeType("uint32_t") int swapchainCount() { return nswapchainCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceMasks} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pDeviceMasks() { return npDeviceMasks(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceMasks() { return npDeviceMasks(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkDeviceGroupPresentModeFlagBitsKHR")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkDeviceGroupPresentModeFlagBitsKHR") int mode() { return nmode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceGroupPresentInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
         pNext(pNext);
         pDeviceMasks(pDeviceMasks);
         mode(mode);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
 
     /** Returns a new {@code VkDeviceGroupPresentInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceGroupPresentInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceGroupPresentInfoKHR(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
      * @param capacity the buffer capacity
      */
     public static VkDeviceGroupPresentInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceGroupPresentInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceGroupPresentInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #swapchainCount}. */
+    /** Unsafe version of {@link #swapchainCount() swapchainCount}. */
     public static int nswapchainCount(long struct) { return memGetInt(struct + VkDeviceGroupPresentInfoKHR.SWAPCHAINCOUNT); }
     /** Unsafe version of {@link #pDeviceMasks() pDeviceMasks}. */
     public static @Nullable IntBuffer npDeviceMasks(long struct) { return memIntBufferSafe(memGetAddress(struct + VkDeviceGroupPresentInfoKHR.PDEVICEMASKS), nswapchainCount(struct)); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkDeviceGroupPresentInfoKHR.MODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -266,7 +260,10 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
     /** Sets the specified value to the {@code swapchainCount} field of the specified {@code struct}. */
     public static void nswapchainCount(long struct, int value) { memPutInt(struct + VkDeviceGroupPresentInfoKHR.SWAPCHAINCOUNT, value); }
     /** Unsafe version of {@link #pDeviceMasks(IntBuffer) pDeviceMasks}. */
-    public static void npDeviceMasks(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkDeviceGroupPresentInfoKHR.PDEVICEMASKS, memAddressSafe(value)); nswapchainCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDeviceMasks(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkDeviceGroupPresentInfoKHR.PDEVICEMASKS, memAddressSafe(value));
+        nswapchainCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #mode(int) mode}. */
     public static void nmode(long struct, int value) { memPutInt(struct + VkDeviceGroupPresentInfoKHR.MODE, value); }
 
@@ -325,20 +322,15 @@ public class VkDeviceGroupPresentInfoKHR extends Struct<VkDeviceGroupPresentInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceGroupPresentInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceGroupPresentInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceGroupPresentInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceGroupPresentInfoKHR.npNext(address()); }
         /** @return the value of the {@code swapchainCount} field. */
-        @NativeType("uint32_t")
-        public int swapchainCount() { return VkDeviceGroupPresentInfoKHR.nswapchainCount(address()); }
+        public @NativeType("uint32_t") int swapchainCount() { return VkDeviceGroupPresentInfoKHR.nswapchainCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceMasks} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pDeviceMasks() { return VkDeviceGroupPresentInfoKHR.npDeviceMasks(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceMasks() { return VkDeviceGroupPresentInfoKHR.npDeviceMasks(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkDeviceGroupPresentModeFlagBitsKHR")
-        public int mode() { return VkDeviceGroupPresentInfoKHR.nmode(address()); }
+        public @NativeType("VkDeviceGroupPresentModeFlagBitsKHR") int mode() { return VkDeviceGroupPresentInfoKHR.nmode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceGroupPresentInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceGroupPresentInfoKHR.nsType(address(), value); return this; }

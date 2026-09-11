@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class XrHandTrackingAimStateFB extends Struct<XrHandTrackingAimStateFB> i
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -90,21 +89,19 @@ public class XrHandTrackingAimStateFB extends Struct<XrHandTrackingAimStateFB> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackingAimStateFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code status} field. */
-    @NativeType("XrHandTrackingAimFlagsFB")
-    public long status() { return nstatus(address()); }
+    public @NativeType("XrHandTrackingAimFlagsFB") long status() { return nstatus(address()); }
     /** @return a {@link XrPosef} view of the {@code aimPose} field. */
     public XrPosef aimPose() { return naimPose(address()); }
     /** @return the value of the {@code pinchStrengthIndex} field. */
@@ -130,7 +127,6 @@ public class XrHandTrackingAimStateFB extends Struct<XrHandTrackingAimStateFB> i
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -160,7 +156,7 @@ public class XrHandTrackingAimStateFB extends Struct<XrHandTrackingAimStateFB> i
 
     /** Returns a new {@code XrHandTrackingAimStateFB} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackingAimStateFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackingAimStateFB(memAddress(container), container);
     }
 
@@ -198,7 +194,7 @@ public class XrHandTrackingAimStateFB extends Struct<XrHandTrackingAimStateFB> i
      * @param capacity the buffer capacity
      */
     public static XrHandTrackingAimStateFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,21 +253,21 @@ public class XrHandTrackingAimStateFB extends Struct<XrHandTrackingAimStateFB> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackingAimStateFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackingAimStateFB.NEXT); }
-    /** Unsafe version of {@link #status}. */
+    /** Unsafe version of {@link #status() status}. */
     public static long nstatus(long struct) { return memGetLong(struct + XrHandTrackingAimStateFB.STATUS); }
-    /** Unsafe version of {@link #aimPose}. */
+    /** Unsafe version of {@link #aimPose() aimPose}. */
     public static XrPosef naimPose(long struct) { return XrPosef.create(struct + XrHandTrackingAimStateFB.AIMPOSE); }
-    /** Unsafe version of {@link #pinchStrengthIndex}. */
+    /** Unsafe version of {@link #pinchStrengthIndex() pinchStrengthIndex}. */
     public static float npinchStrengthIndex(long struct) { return memGetFloat(struct + XrHandTrackingAimStateFB.PINCHSTRENGTHINDEX); }
-    /** Unsafe version of {@link #pinchStrengthMiddle}. */
+    /** Unsafe version of {@link #pinchStrengthMiddle() pinchStrengthMiddle}. */
     public static float npinchStrengthMiddle(long struct) { return memGetFloat(struct + XrHandTrackingAimStateFB.PINCHSTRENGTHMIDDLE); }
-    /** Unsafe version of {@link #pinchStrengthRing}. */
+    /** Unsafe version of {@link #pinchStrengthRing() pinchStrengthRing}. */
     public static float npinchStrengthRing(long struct) { return memGetFloat(struct + XrHandTrackingAimStateFB.PINCHSTRENGTHRING); }
-    /** Unsafe version of {@link #pinchStrengthLittle}. */
+    /** Unsafe version of {@link #pinchStrengthLittle() pinchStrengthLittle}. */
     public static float npinchStrengthLittle(long struct) { return memGetFloat(struct + XrHandTrackingAimStateFB.PINCHSTRENGTHLITTLE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -323,14 +319,11 @@ public class XrHandTrackingAimStateFB extends Struct<XrHandTrackingAimStateFB> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackingAimStateFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackingAimStateFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHandTrackingAimStateFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHandTrackingAimStateFB.nnext(address()); }
         /** @return the value of the {@code status} field. */
-        @NativeType("XrHandTrackingAimFlagsFB")
-        public long status() { return XrHandTrackingAimStateFB.nstatus(address()); }
+        public @NativeType("XrHandTrackingAimFlagsFB") long status() { return XrHandTrackingAimStateFB.nstatus(address()); }
         /** @return a {@link XrPosef} view of the {@code aimPose} field. */
         public XrPosef aimPose() { return XrHandTrackingAimStateFB.naimPose(address()); }
         /** @return the value of the {@code pinchStrengthIndex} field. */

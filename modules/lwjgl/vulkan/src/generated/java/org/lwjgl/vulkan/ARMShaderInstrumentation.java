@@ -7,15 +7,31 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ARMShaderInstrumentation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int EnumeratePhysicalDeviceShaderInstrumentationMetricsARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pDescriptionCount, @FFMNullable @FFMPointer long pDescriptions);
+        int CreateShaderInstrumentationARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pInstrumentation);
+        void DestroyShaderInstrumentationARM(MemorySegment __functionAddress, @FFMPointer long device, long instrumentation, @FFMNullable @FFMPointer long pAllocator);
+        void CmdBeginShaderInstrumentationARM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long instrumentation);
+        void CmdEndShaderInstrumentationARM(MemorySegment __functionAddress, @FFMPointer long commandBuffer);
+        int GetShaderInstrumentationValuesARM(MemorySegment __functionAddress, @FFMPointer long device, long instrumentation, @FFMPointer long pMetricBlockCount, @FFMNullable @FFMPointer long pMetricValues, @FFMUnsigned int flags);
+        void ClearShaderInstrumentationMetricsARM(MemorySegment __functionAddress, @FFMPointer long device, long instrumentation);
+    }
 
     public static final int VK_ARM_SHADER_INSTRUMENTATION_SPEC_VERSION = 1;
 
@@ -41,16 +57,12 @@ public class ARMShaderInstrumentation {
 
     /** {@code VkResult vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(VkPhysicalDevice physicalDevice, uint32_t * pDescriptionCount, VkShaderInstrumentationMetricDescriptionARM * pDescriptions)} */
     public static int nvkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(VkPhysicalDevice physicalDevice, long pDescriptionCount, long pDescriptions) {
-        long __functionAddress = physicalDevice.getCapabilities().vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pDescriptionCount, pDescriptions, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM;
+        return $.EnumeratePhysicalDeviceShaderInstrumentationMetricsARM(__functionAddress, physicalDevice.address(), pDescriptionCount, pDescriptions);
     }
 
     /** {@code VkResult vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(VkPhysicalDevice physicalDevice, uint32_t * pDescriptionCount, VkShaderInstrumentationMetricDescriptionARM * pDescriptions)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pDescriptionCount, @NativeType("VkShaderInstrumentationMetricDescriptionARM *") VkShaderInstrumentationMetricDescriptionARM.@Nullable Buffer pDescriptions) {
+    public static @NativeType("VkResult") int vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pDescriptionCount, @NativeType("VkShaderInstrumentationMetricDescriptionARM *") VkShaderInstrumentationMetricDescriptionARM.@Nullable Buffer pDescriptions) {
         if (CHECKS) {
             check(pDescriptionCount, 1);
             checkSafe(pDescriptions, pDescriptionCount.get(pDescriptionCount.position()));
@@ -62,16 +74,12 @@ public class ARMShaderInstrumentation {
 
     /** {@code VkResult vkCreateShaderInstrumentationARM(VkDevice device, VkShaderInstrumentationCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkShaderInstrumentationARM * pInstrumentation)} */
     public static int nvkCreateShaderInstrumentationARM(VkDevice device, long pCreateInfo, long pAllocator, long pInstrumentation) {
-        long __functionAddress = device.getCapabilities().vkCreateShaderInstrumentationARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pInstrumentation, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateShaderInstrumentationARM;
+        return $.CreateShaderInstrumentationARM(__functionAddress, device.address(), pCreateInfo, pAllocator, pInstrumentation);
     }
 
     /** {@code VkResult vkCreateShaderInstrumentationARM(VkDevice device, VkShaderInstrumentationCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkShaderInstrumentationARM * pInstrumentation)} */
-    @NativeType("VkResult")
-    public static int vkCreateShaderInstrumentationARM(VkDevice device, @NativeType("VkShaderInstrumentationCreateInfoARM const *") VkShaderInstrumentationCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkShaderInstrumentationARM *") LongBuffer pInstrumentation) {
+    public static @NativeType("VkResult") int vkCreateShaderInstrumentationARM(VkDevice device, @NativeType("VkShaderInstrumentationCreateInfoARM const *") VkShaderInstrumentationCreateInfoARM pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkShaderInstrumentationARM *") LongBuffer pInstrumentation) {
         if (CHECKS) {
             check(pInstrumentation, 1);
         }
@@ -82,15 +90,12 @@ public class ARMShaderInstrumentation {
 
     /** {@code void vkDestroyShaderInstrumentationARM(VkDevice device, VkShaderInstrumentationARM instrumentation, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyShaderInstrumentationARM(VkDevice device, long instrumentation, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyShaderInstrumentationARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), instrumentation, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyShaderInstrumentationARM;
+        $.DestroyShaderInstrumentationARM(__functionAddress, device.address(), instrumentation, pAllocator);
     }
 
     /** {@code void vkDestroyShaderInstrumentationARM(VkDevice device, VkShaderInstrumentationARM instrumentation, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyShaderInstrumentationARM(VkDevice device, @NativeType("VkShaderInstrumentationARM") long instrumentation, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyShaderInstrumentationARM(VkDevice device, @NativeType("VkShaderInstrumentationARM") long instrumentation, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyShaderInstrumentationARM(device, instrumentation, memAddressSafe(pAllocator));
     }
 
@@ -98,38 +103,28 @@ public class ARMShaderInstrumentation {
 
     /** {@code void vkCmdBeginShaderInstrumentationARM(VkCommandBuffer commandBuffer, VkShaderInstrumentationARM instrumentation)} */
     public static void vkCmdBeginShaderInstrumentationARM(VkCommandBuffer commandBuffer, @NativeType("VkShaderInstrumentationARM") long instrumentation) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginShaderInstrumentationARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), instrumentation, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginShaderInstrumentationARM;
+        $.CmdBeginShaderInstrumentationARM(__functionAddress, commandBuffer.address(), instrumentation);
     }
 
     // --- [ vkCmdEndShaderInstrumentationARM ] ---
 
     /** {@code void vkCmdEndShaderInstrumentationARM(VkCommandBuffer commandBuffer)} */
     public static void vkCmdEndShaderInstrumentationARM(VkCommandBuffer commandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndShaderInstrumentationARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndShaderInstrumentationARM;
+        $.CmdEndShaderInstrumentationARM(__functionAddress, commandBuffer.address());
     }
 
     // --- [ vkGetShaderInstrumentationValuesARM ] ---
 
     /** {@code VkResult vkGetShaderInstrumentationValuesARM(VkDevice device, VkShaderInstrumentationARM instrumentation, uint32_t * pMetricBlockCount, void * pMetricValues, VkShaderInstrumentationValuesFlagsARM flags)} */
     public static int nvkGetShaderInstrumentationValuesARM(VkDevice device, long instrumentation, long pMetricBlockCount, long pMetricValues, int flags) {
-        long __functionAddress = device.getCapabilities().vkGetShaderInstrumentationValuesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), instrumentation, pMetricBlockCount, pMetricValues, flags, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetShaderInstrumentationValuesARM;
+        return $.GetShaderInstrumentationValuesARM(__functionAddress, device.address(), instrumentation, pMetricBlockCount, pMetricValues, flags);
     }
 
     /** {@code VkResult vkGetShaderInstrumentationValuesARM(VkDevice device, VkShaderInstrumentationARM instrumentation, uint32_t * pMetricBlockCount, void * pMetricValues, VkShaderInstrumentationValuesFlagsARM flags)} */
-    @NativeType("VkResult")
-    public static int vkGetShaderInstrumentationValuesARM(VkDevice device, @NativeType("VkShaderInstrumentationARM") long instrumentation, @NativeType("uint32_t *") IntBuffer pMetricBlockCount, @NativeType("void *") @Nullable ByteBuffer pMetricValues, @NativeType("VkShaderInstrumentationValuesFlagsARM") int flags) {
+    public static @NativeType("VkResult") int vkGetShaderInstrumentationValuesARM(VkDevice device, @NativeType("VkShaderInstrumentationARM") long instrumentation, @NativeType("uint32_t *") IntBuffer pMetricBlockCount, @Nullable @NativeType("void *") ByteBuffer pMetricValues, @NativeType("VkShaderInstrumentationValuesFlagsARM") int flags) {
         if (CHECKS) {
             check(pMetricBlockCount, 1);
             checkSafe(pMetricValues, 1);
@@ -141,46 +136,8 @@ public class ARMShaderInstrumentation {
 
     /** {@code void vkClearShaderInstrumentationMetricsARM(VkDevice device, VkShaderInstrumentationARM instrumentation)} */
     public static void vkClearShaderInstrumentationMetricsARM(VkDevice device, @NativeType("VkShaderInstrumentationARM") long instrumentation) {
-        long __functionAddress = device.getCapabilities().vkClearShaderInstrumentationMetricsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(device.address(), instrumentation, __functionAddress);
-    }
-
-    /** {@code VkResult vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(VkPhysicalDevice physicalDevice, uint32_t * pDescriptionCount, VkShaderInstrumentationMetricDescriptionARM * pDescriptions)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pDescriptionCount, @NativeType("VkShaderInstrumentationMetricDescriptionARM *") VkShaderInstrumentationMetricDescriptionARM.@Nullable Buffer pDescriptions) {
-        long __functionAddress = physicalDevice.getCapabilities().vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pDescriptionCount, 1);
-            checkSafe(pDescriptions, pDescriptionCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pDescriptionCount, memAddressSafe(pDescriptions), __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateShaderInstrumentationARM(VkDevice device, VkShaderInstrumentationCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkShaderInstrumentationARM * pInstrumentation)} */
-    @NativeType("VkResult")
-    public static int vkCreateShaderInstrumentationARM(VkDevice device, @NativeType("VkShaderInstrumentationCreateInfoARM const *") VkShaderInstrumentationCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkShaderInstrumentationARM *") long[] pInstrumentation) {
-        long __functionAddress = device.getCapabilities().vkCreateShaderInstrumentationARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pInstrumentation, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pInstrumentation, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetShaderInstrumentationValuesARM(VkDevice device, VkShaderInstrumentationARM instrumentation, uint32_t * pMetricBlockCount, void * pMetricValues, VkShaderInstrumentationValuesFlagsARM flags)} */
-    @NativeType("VkResult")
-    public static int vkGetShaderInstrumentationValuesARM(VkDevice device, @NativeType("VkShaderInstrumentationARM") long instrumentation, @NativeType("uint32_t *") int[] pMetricBlockCount, @NativeType("void *") @Nullable ByteBuffer pMetricValues, @NativeType("VkShaderInstrumentationValuesFlagsARM") int flags) {
-        long __functionAddress = device.getCapabilities().vkGetShaderInstrumentationValuesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pMetricBlockCount, 1);
-            checkSafe(pMetricValues, 1);
-        }
-        return callPJPPI(device.address(), instrumentation, pMetricBlockCount, memAddressSafe(pMetricValues), flags, __functionAddress);
+        var __functionAddress = device.capabilities().vkClearShaderInstrumentationMetricsARM;
+        $.ClearShaderInstrumentationMetricsARM(__functionAddress, device.address(), instrumentation);
     }
 
 }

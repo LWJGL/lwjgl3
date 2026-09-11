@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VmaAllocatorInfo extends Struct<VmaAllocatorInfo> implements Native
         DEVICE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -68,21 +67,19 @@ public class VmaAllocatorInfo extends Struct<VmaAllocatorInfo> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaAllocatorInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code instance} field. */
-    @NativeType("VkInstance")
-    public long instance() { return ninstance(address()); }
+    public @NativeType("VkInstance") long instance() { return ninstance(address()); }
     /** @return the value of the {@code physicalDevice} field. */
-    @NativeType("VkPhysicalDevice")
-    public long physicalDevice() { return nphysicalDevice(address()); }
+    public @NativeType("VkPhysicalDevice") long physicalDevice() { return nphysicalDevice(address()); }
     /** @return the value of the {@code device} field. */
-    @NativeType("VkDevice")
-    public long device() { return ndevice(address()); }
+    public @NativeType("VkDevice") long device() { return ndevice(address()); }
 
     // -----------------------------------
 
@@ -98,7 +95,7 @@ public class VmaAllocatorInfo extends Struct<VmaAllocatorInfo> implements Native
 
     /** Returns a new {@code VmaAllocatorInfo} instance allocated with {@link BufferUtils}. */
     public static VmaAllocatorInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaAllocatorInfo(memAddress(container), container);
     }
 
@@ -136,7 +133,7 @@ public class VmaAllocatorInfo extends Struct<VmaAllocatorInfo> implements Native
      * @param capacity the buffer capacity
      */
     public static VmaAllocatorInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,11 +192,11 @@ public class VmaAllocatorInfo extends Struct<VmaAllocatorInfo> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #instance}. */
+    /** Unsafe version of {@link #instance() instance}. */
     public static long ninstance(long struct) { return memGetAddress(struct + VmaAllocatorInfo.INSTANCE); }
-    /** Unsafe version of {@link #physicalDevice}. */
+    /** Unsafe version of {@link #physicalDevice() physicalDevice}. */
     public static long nphysicalDevice(long struct) { return memGetAddress(struct + VmaAllocatorInfo.PHYSICALDEVICE); }
-    /** Unsafe version of {@link #device}. */
+    /** Unsafe version of {@link #device() device}. */
     public static long ndevice(long struct) { return memGetAddress(struct + VmaAllocatorInfo.DEVICE); }
 
     // -----------------------------------
@@ -246,14 +243,11 @@ public class VmaAllocatorInfo extends Struct<VmaAllocatorInfo> implements Native
         }
 
         /** @return the value of the {@code instance} field. */
-        @NativeType("VkInstance")
-        public long instance() { return VmaAllocatorInfo.ninstance(address()); }
+        public @NativeType("VkInstance") long instance() { return VmaAllocatorInfo.ninstance(address()); }
         /** @return the value of the {@code physicalDevice} field. */
-        @NativeType("VkPhysicalDevice")
-        public long physicalDevice() { return VmaAllocatorInfo.nphysicalDevice(address()); }
+        public @NativeType("VkPhysicalDevice") long physicalDevice() { return VmaAllocatorInfo.nphysicalDevice(address()); }
         /** @return the value of the {@code device} field. */
-        @NativeType("VkDevice")
-        public long device() { return VmaAllocatorInfo.ndevice(address()); }
+        public @NativeType("VkDevice") long device() { return VmaAllocatorInfo.ndevice(address()); }
 
     }
 

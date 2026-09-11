@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceSubgroupProperties extends Struct<VkPhysicalDeviceS
         QUADOPERATIONSINALLSTAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceSubgroupProperties extends Struct<VkPhysicalDeviceS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceSubgroupProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code subgroupSize} field. */
-    @NativeType("uint32_t")
-    public int subgroupSize() { return nsubgroupSize(address()); }
+    public @NativeType("uint32_t") int subgroupSize() { return nsubgroupSize(address()); }
     /** @return the value of the {@code supportedStages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int supportedStages() { return nsupportedStages(address()); }
+    public @NativeType("VkShaderStageFlags") int supportedStages() { return nsupportedStages(address()); }
     /** @return the value of the {@code supportedOperations} field. */
-    @NativeType("VkSubgroupFeatureFlags")
-    public int supportedOperations() { return nsupportedOperations(address()); }
+    public @NativeType("VkSubgroupFeatureFlags") int supportedOperations() { return nsupportedOperations(address()); }
     /** @return the value of the {@code quadOperationsInAllStages} field. */
-    @NativeType("VkBool32")
-    public boolean quadOperationsInAllStages() { return nquadOperationsInAllStages(address()) != 0; }
+    public @NativeType("VkBool32") boolean quadOperationsInAllStages() { return nquadOperationsInAllStages(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceSubgroupProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDeviceSubgroupProperties extends Struct<VkPhysicalDeviceS
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDeviceSubgroupProperties extends Struct<VkPhysicalDeviceS
 
     /** Returns a new {@code VkPhysicalDeviceSubgroupProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceSubgroupProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceSubgroupProperties(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDeviceSubgroupProperties extends Struct<VkPhysicalDeviceS
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceSubgroupProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDeviceSubgroupProperties extends Struct<VkPhysicalDeviceS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceSubgroupProperties.PNEXT); }
-    /** Unsafe version of {@link #subgroupSize}. */
+    /** Unsafe version of {@link #subgroupSize() subgroupSize}. */
     public static int nsubgroupSize(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupProperties.SUBGROUPSIZE); }
-    /** Unsafe version of {@link #supportedStages}. */
+    /** Unsafe version of {@link #supportedStages() supportedStages}. */
     public static int nsupportedStages(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupProperties.SUPPORTEDSTAGES); }
-    /** Unsafe version of {@link #supportedOperations}. */
+    /** Unsafe version of {@link #supportedOperations() supportedOperations}. */
     public static int nsupportedOperations(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupProperties.SUPPORTEDOPERATIONS); }
-    /** Unsafe version of {@link #quadOperationsInAllStages}. */
+    /** Unsafe version of {@link #quadOperationsInAllStages() quadOperationsInAllStages}. */
     public static int nquadOperationsInAllStages(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupProperties.QUADOPERATIONSINALLSTAGES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDeviceSubgroupProperties extends Struct<VkPhysicalDeviceS
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceSubgroupProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceSubgroupProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceSubgroupProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceSubgroupProperties.npNext(address()); }
         /** @return the value of the {@code subgroupSize} field. */
-        @NativeType("uint32_t")
-        public int subgroupSize() { return VkPhysicalDeviceSubgroupProperties.nsubgroupSize(address()); }
+        public @NativeType("uint32_t") int subgroupSize() { return VkPhysicalDeviceSubgroupProperties.nsubgroupSize(address()); }
         /** @return the value of the {@code supportedStages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int supportedStages() { return VkPhysicalDeviceSubgroupProperties.nsupportedStages(address()); }
+        public @NativeType("VkShaderStageFlags") int supportedStages() { return VkPhysicalDeviceSubgroupProperties.nsupportedStages(address()); }
         /** @return the value of the {@code supportedOperations} field. */
-        @NativeType("VkSubgroupFeatureFlags")
-        public int supportedOperations() { return VkPhysicalDeviceSubgroupProperties.nsupportedOperations(address()); }
+        public @NativeType("VkSubgroupFeatureFlags") int supportedOperations() { return VkPhysicalDeviceSubgroupProperties.nsupportedOperations(address()); }
         /** @return the value of the {@code quadOperationsInAllStages} field. */
-        @NativeType("VkBool32")
-        public boolean quadOperationsInAllStages() { return VkPhysicalDeviceSubgroupProperties.nquadOperationsInAllStages(address()) != 0; }
+        public @NativeType("VkBool32") boolean quadOperationsInAllStages() { return VkPhysicalDeviceSubgroupProperties.nquadOperationsInAllStages(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceSubgroupProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceSubgroupProperties.nsType(address(), value); return this; }

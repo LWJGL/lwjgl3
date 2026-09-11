@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class VARJOViewOffset {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetViewOffsetVARJO(MemorySegment __functionAddress, @FFMPointer long session, float offset);
+    }
 
     public static final int XR_VARJO_view_offset_SPEC_VERSION = 1;
 
@@ -23,13 +33,9 @@ public class VARJOViewOffset {
     // --- [ xrSetViewOffsetVARJO ] ---
 
     /** {@code XrResult xrSetViewOffsetVARJO(XrSession session, float offset)} */
-    @NativeType("XrResult")
-    public static int xrSetViewOffsetVARJO(XrSession session, float offset) {
-        long __functionAddress = session.getCapabilities().xrSetViewOffsetVARJO;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), offset, __functionAddress);
+    public static @NativeType("XrResult") int xrSetViewOffsetVARJO(XrSession session, float offset) {
+        var __functionAddress = session.capabilities().xrSetViewOffsetVARJO;
+        return $.SetViewOffsetVARJO(__functionAddress, session.address(), offset);
     }
 
 }

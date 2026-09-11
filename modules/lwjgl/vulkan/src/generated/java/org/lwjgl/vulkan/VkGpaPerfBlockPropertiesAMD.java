@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkGpaPerfBlockPropertiesAMD extends Struct<VkGpaPerfBlockProperties
         MAXSTREAMINGCOUNTERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -84,33 +83,27 @@ public class VkGpaPerfBlockPropertiesAMD extends Struct<VkGpaPerfBlockProperties
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGpaPerfBlockPropertiesAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code blockType} field. */
-    @NativeType("VkGpaPerfBlockAMD")
-    public int blockType() { return nblockType(address()); }
+    public @NativeType("VkGpaPerfBlockAMD") int blockType() { return nblockType(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkGpaPerfBlockPropertiesFlagsAMD")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkGpaPerfBlockPropertiesFlagsAMD") int flags() { return nflags(address()); }
     /** @return the value of the {@code instanceCount} field. */
-    @NativeType("uint32_t")
-    public int instanceCount() { return ninstanceCount(address()); }
+    public @NativeType("uint32_t") int instanceCount() { return ninstanceCount(address()); }
     /** @return the value of the {@code maxEventID} field. */
-    @NativeType("uint32_t")
-    public int maxEventID() { return nmaxEventID(address()); }
+    public @NativeType("uint32_t") int maxEventID() { return nmaxEventID(address()); }
     /** @return the value of the {@code maxGlobalOnlyCounters} field. */
-    @NativeType("uint32_t")
-    public int maxGlobalOnlyCounters() { return nmaxGlobalOnlyCounters(address()); }
+    public @NativeType("uint32_t") int maxGlobalOnlyCounters() { return nmaxGlobalOnlyCounters(address()); }
     /** @return the value of the {@code maxGlobalSharedCounters} field. */
-    @NativeType("uint32_t")
-    public int maxGlobalSharedCounters() { return nmaxGlobalSharedCounters(address()); }
+    public @NativeType("uint32_t") int maxGlobalSharedCounters() { return nmaxGlobalSharedCounters(address()); }
     /** @return the value of the {@code maxStreamingCounters} field. */
-    @NativeType("uint32_t")
-    public int maxStreamingCounters() { return nmaxStreamingCounters(address()); }
+    public @NativeType("uint32_t") int maxStreamingCounters() { return nmaxStreamingCounters(address()); }
 
     /** Sets the specified value to the {@code blockType} field. */
     public VkGpaPerfBlockPropertiesAMD blockType(@NativeType("VkGpaPerfBlockAMD") int value) { nblockType(address(), value); return this; }
@@ -144,7 +137,6 @@ public class VkGpaPerfBlockPropertiesAMD extends Struct<VkGpaPerfBlockProperties
         maxGlobalOnlyCounters(maxGlobalOnlyCounters);
         maxGlobalSharedCounters(maxGlobalSharedCounters);
         maxStreamingCounters(maxStreamingCounters);
-
         return this;
     }
 
@@ -174,7 +166,7 @@ public class VkGpaPerfBlockPropertiesAMD extends Struct<VkGpaPerfBlockProperties
 
     /** Returns a new {@code VkGpaPerfBlockPropertiesAMD} instance allocated with {@link BufferUtils}. */
     public static VkGpaPerfBlockPropertiesAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGpaPerfBlockPropertiesAMD(memAddress(container), container);
     }
 
@@ -212,7 +204,7 @@ public class VkGpaPerfBlockPropertiesAMD extends Struct<VkGpaPerfBlockProperties
      * @param capacity the buffer capacity
      */
     public static VkGpaPerfBlockPropertiesAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,19 +263,19 @@ public class VkGpaPerfBlockPropertiesAMD extends Struct<VkGpaPerfBlockProperties
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #blockType}. */
+    /** Unsafe version of {@link #blockType() blockType}. */
     public static int nblockType(long struct) { return memGetInt(struct + VkGpaPerfBlockPropertiesAMD.BLOCKTYPE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkGpaPerfBlockPropertiesAMD.FLAGS); }
-    /** Unsafe version of {@link #instanceCount}. */
+    /** Unsafe version of {@link #instanceCount() instanceCount}. */
     public static int ninstanceCount(long struct) { return memGetInt(struct + VkGpaPerfBlockPropertiesAMD.INSTANCECOUNT); }
-    /** Unsafe version of {@link #maxEventID}. */
+    /** Unsafe version of {@link #maxEventID() maxEventID}. */
     public static int nmaxEventID(long struct) { return memGetInt(struct + VkGpaPerfBlockPropertiesAMD.MAXEVENTID); }
-    /** Unsafe version of {@link #maxGlobalOnlyCounters}. */
+    /** Unsafe version of {@link #maxGlobalOnlyCounters() maxGlobalOnlyCounters}. */
     public static int nmaxGlobalOnlyCounters(long struct) { return memGetInt(struct + VkGpaPerfBlockPropertiesAMD.MAXGLOBALONLYCOUNTERS); }
-    /** Unsafe version of {@link #maxGlobalSharedCounters}. */
+    /** Unsafe version of {@link #maxGlobalSharedCounters() maxGlobalSharedCounters}. */
     public static int nmaxGlobalSharedCounters(long struct) { return memGetInt(struct + VkGpaPerfBlockPropertiesAMD.MAXGLOBALSHAREDCOUNTERS); }
-    /** Unsafe version of {@link #maxStreamingCounters}. */
+    /** Unsafe version of {@link #maxStreamingCounters() maxStreamingCounters}. */
     public static int nmaxStreamingCounters(long struct) { return memGetInt(struct + VkGpaPerfBlockPropertiesAMD.MAXSTREAMINGCOUNTERS); }
 
     /** Unsafe version of {@link #blockType(int) blockType}. */
@@ -345,26 +337,19 @@ public class VkGpaPerfBlockPropertiesAMD extends Struct<VkGpaPerfBlockProperties
         }
 
         /** @return the value of the {@code blockType} field. */
-        @NativeType("VkGpaPerfBlockAMD")
-        public int blockType() { return VkGpaPerfBlockPropertiesAMD.nblockType(address()); }
+        public @NativeType("VkGpaPerfBlockAMD") int blockType() { return VkGpaPerfBlockPropertiesAMD.nblockType(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkGpaPerfBlockPropertiesFlagsAMD")
-        public int flags() { return VkGpaPerfBlockPropertiesAMD.nflags(address()); }
+        public @NativeType("VkGpaPerfBlockPropertiesFlagsAMD") int flags() { return VkGpaPerfBlockPropertiesAMD.nflags(address()); }
         /** @return the value of the {@code instanceCount} field. */
-        @NativeType("uint32_t")
-        public int instanceCount() { return VkGpaPerfBlockPropertiesAMD.ninstanceCount(address()); }
+        public @NativeType("uint32_t") int instanceCount() { return VkGpaPerfBlockPropertiesAMD.ninstanceCount(address()); }
         /** @return the value of the {@code maxEventID} field. */
-        @NativeType("uint32_t")
-        public int maxEventID() { return VkGpaPerfBlockPropertiesAMD.nmaxEventID(address()); }
+        public @NativeType("uint32_t") int maxEventID() { return VkGpaPerfBlockPropertiesAMD.nmaxEventID(address()); }
         /** @return the value of the {@code maxGlobalOnlyCounters} field. */
-        @NativeType("uint32_t")
-        public int maxGlobalOnlyCounters() { return VkGpaPerfBlockPropertiesAMD.nmaxGlobalOnlyCounters(address()); }
+        public @NativeType("uint32_t") int maxGlobalOnlyCounters() { return VkGpaPerfBlockPropertiesAMD.nmaxGlobalOnlyCounters(address()); }
         /** @return the value of the {@code maxGlobalSharedCounters} field. */
-        @NativeType("uint32_t")
-        public int maxGlobalSharedCounters() { return VkGpaPerfBlockPropertiesAMD.nmaxGlobalSharedCounters(address()); }
+        public @NativeType("uint32_t") int maxGlobalSharedCounters() { return VkGpaPerfBlockPropertiesAMD.nmaxGlobalSharedCounters(address()); }
         /** @return the value of the {@code maxStreamingCounters} field. */
-        @NativeType("uint32_t")
-        public int maxStreamingCounters() { return VkGpaPerfBlockPropertiesAMD.nmaxStreamingCounters(address()); }
+        public @NativeType("uint32_t") int maxStreamingCounters() { return VkGpaPerfBlockPropertiesAMD.nmaxStreamingCounters(address()); }
 
         /** Sets the specified value to the {@code blockType} field. */
         public VkGpaPerfBlockPropertiesAMD.Buffer blockType(@NativeType("VkGpaPerfBlockAMD") int value) { VkGpaPerfBlockPropertiesAMD.nblockType(address(), value); return this; }

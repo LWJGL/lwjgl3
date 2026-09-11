@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceExternalComputeQueuePropertiesNV extends Struct<VkP
         MAXEXTERNALQUEUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceExternalComputeQueuePropertiesNV extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceExternalComputeQueuePropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code externalDataSize} field. */
-    @NativeType("uint32_t")
-    public int externalDataSize() { return nexternalDataSize(address()); }
+    public @NativeType("uint32_t") int externalDataSize() { return nexternalDataSize(address()); }
     /** @return the value of the {@code maxExternalQueues} field. */
-    @NativeType("uint32_t")
-    public int maxExternalQueues() { return nmaxExternalQueues(address()); }
+    public @NativeType("uint32_t") int maxExternalQueues() { return nmaxExternalQueues(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceExternalComputeQueuePropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkPhysicalDeviceExternalComputeQueuePropertiesNV extends Struct<VkP
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceExternalComputeQueuePropertiesNV extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceExternalComputeQueuePropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceExternalComputeQueuePropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceExternalComputeQueuePropertiesNV(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkPhysicalDeviceExternalComputeQueuePropertiesNV extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceExternalComputeQueuePropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkPhysicalDeviceExternalComputeQueuePropertiesNV extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalComputeQueuePropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceExternalComputeQueuePropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #externalDataSize}. */
+    /** Unsafe version of {@link #externalDataSize() externalDataSize}. */
     public static int nexternalDataSize(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalComputeQueuePropertiesNV.EXTERNALDATASIZE); }
-    /** Unsafe version of {@link #maxExternalQueues}. */
+    /** Unsafe version of {@link #maxExternalQueues() maxExternalQueues}. */
     public static int nmaxExternalQueues(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalComputeQueuePropertiesNV.MAXEXTERNALQUEUES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkPhysicalDeviceExternalComputeQueuePropertiesNV extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.npNext(address()); }
         /** @return the value of the {@code externalDataSize} field. */
-        @NativeType("uint32_t")
-        public int externalDataSize() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.nexternalDataSize(address()); }
+        public @NativeType("uint32_t") int externalDataSize() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.nexternalDataSize(address()); }
         /** @return the value of the {@code maxExternalQueues} field. */
-        @NativeType("uint32_t")
-        public int maxExternalQueues() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.nmaxExternalQueues(address()); }
+        public @NativeType("uint32_t") int maxExternalQueues() { return VkPhysicalDeviceExternalComputeQueuePropertiesNV.nmaxExternalQueues(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceExternalComputeQueuePropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceExternalComputeQueuePropertiesNV.nsType(address(), value); return this; }

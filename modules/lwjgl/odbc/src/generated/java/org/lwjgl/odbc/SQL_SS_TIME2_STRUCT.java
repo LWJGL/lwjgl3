@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SQL_SS_TIME2_STRUCT extends Struct<SQL_SS_TIME2_STRUCT> implements 
         FRACTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -72,24 +71,21 @@ public class SQL_SS_TIME2_STRUCT extends Struct<SQL_SS_TIME2_STRUCT> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQL_SS_TIME2_STRUCT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code hour} field. */
-    @NativeType("SQLUSMALLINT")
-    public short hour() { return nhour(address()); }
+    public @NativeType("SQLUSMALLINT") short hour() { return nhour(address()); }
     /** @return the value of the {@code minute} field. */
-    @NativeType("SQLUSMALLINT")
-    public short minute() { return nminute(address()); }
+    public @NativeType("SQLUSMALLINT") short minute() { return nminute(address()); }
     /** @return the value of the {@code second} field. */
-    @NativeType("SQLUSMALLINT")
-    public short second() { return nsecond(address()); }
+    public @NativeType("SQLUSMALLINT") short second() { return nsecond(address()); }
     /** @return the value of the {@code fraction} field. */
-    @NativeType("SQLUINTEGER")
-    public int fraction() { return nfraction(address()); }
+    public @NativeType("SQLUINTEGER") int fraction() { return nfraction(address()); }
 
     /** Sets the specified value to the {@code hour} field. */
     public SQL_SS_TIME2_STRUCT hour(@NativeType("SQLUSMALLINT") short value) { nhour(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SQL_SS_TIME2_STRUCT extends Struct<SQL_SS_TIME2_STRUCT> implements 
         minute(minute);
         second(second);
         fraction(fraction);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SQL_SS_TIME2_STRUCT extends Struct<SQL_SS_TIME2_STRUCT> implements 
 
     /** Returns a new {@code SQL_SS_TIME2_STRUCT} instance allocated with {@link BufferUtils}. */
     public static SQL_SS_TIME2_STRUCT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQL_SS_TIME2_STRUCT(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SQL_SS_TIME2_STRUCT extends Struct<SQL_SS_TIME2_STRUCT> implements 
      * @param capacity the buffer capacity
      */
     public static SQL_SS_TIME2_STRUCT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class SQL_SS_TIME2_STRUCT extends Struct<SQL_SS_TIME2_STRUCT> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hour}. */
+    /** Unsafe version of {@link #hour() hour}. */
     public static short nhour(long struct) { return memGetShort(struct + SQL_SS_TIME2_STRUCT.HOUR); }
-    /** Unsafe version of {@link #minute}. */
+    /** Unsafe version of {@link #minute() minute}. */
     public static short nminute(long struct) { return memGetShort(struct + SQL_SS_TIME2_STRUCT.MINUTE); }
-    /** Unsafe version of {@link #second}. */
+    /** Unsafe version of {@link #second() second}. */
     public static short nsecond(long struct) { return memGetShort(struct + SQL_SS_TIME2_STRUCT.SECOND); }
-    /** Unsafe version of {@link #fraction}. */
+    /** Unsafe version of {@link #fraction() fraction}. */
     public static int nfraction(long struct) { return memGetInt(struct + SQL_SS_TIME2_STRUCT.FRACTION); }
 
     /** Unsafe version of {@link #hour(short) hour}. */
@@ -300,17 +295,13 @@ public class SQL_SS_TIME2_STRUCT extends Struct<SQL_SS_TIME2_STRUCT> implements 
         }
 
         /** @return the value of the {@code hour} field. */
-        @NativeType("SQLUSMALLINT")
-        public short hour() { return SQL_SS_TIME2_STRUCT.nhour(address()); }
+        public @NativeType("SQLUSMALLINT") short hour() { return SQL_SS_TIME2_STRUCT.nhour(address()); }
         /** @return the value of the {@code minute} field. */
-        @NativeType("SQLUSMALLINT")
-        public short minute() { return SQL_SS_TIME2_STRUCT.nminute(address()); }
+        public @NativeType("SQLUSMALLINT") short minute() { return SQL_SS_TIME2_STRUCT.nminute(address()); }
         /** @return the value of the {@code second} field. */
-        @NativeType("SQLUSMALLINT")
-        public short second() { return SQL_SS_TIME2_STRUCT.nsecond(address()); }
+        public @NativeType("SQLUSMALLINT") short second() { return SQL_SS_TIME2_STRUCT.nsecond(address()); }
         /** @return the value of the {@code fraction} field. */
-        @NativeType("SQLUINTEGER")
-        public int fraction() { return SQL_SS_TIME2_STRUCT.nfraction(address()); }
+        public @NativeType("SQLUINTEGER") int fraction() { return SQL_SS_TIME2_STRUCT.nfraction(address()); }
 
         /** Sets the specified value to the {@code hour} field. */
         public SQL_SS_TIME2_STRUCT.Buffer hour(@NativeType("SQLUSMALLINT") short value) { SQL_SS_TIME2_STRUCT.nhour(address(), value); return this; }

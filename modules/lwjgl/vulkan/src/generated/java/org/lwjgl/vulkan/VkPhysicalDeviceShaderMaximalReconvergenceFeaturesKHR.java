@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR extends Struc
         SHADERMAXIMALRECONVERGENCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderMaximalReconvergence} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMaximalReconvergence() { return nshaderMaximalReconvergence(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMaximalReconvergence() { return nshaderMaximalReconvergence(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR extends Struc
         sType(sType);
         pNext(pNext);
         shaderMaximalReconvergence(shaderMaximalReconvergence);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR extends Struc
 
     /** Returns a new {@code VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR extends Struc
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #shaderMaximalReconvergence}. */
+    /** Unsafe version of {@link #shaderMaximalReconvergence() shaderMaximalReconvergence}. */
     public static int nshaderMaximalReconvergence(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.SHADERMAXIMALRECONVERGENCE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR extends Struc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code shaderMaximalReconvergence} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMaximalReconvergence() { return VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.nshaderMaximalReconvergence(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMaximalReconvergence() { return VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.nshaderMaximalReconvergence(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderMaximalReconvergenceFeaturesKHR.nsType(address(), value); return this; }

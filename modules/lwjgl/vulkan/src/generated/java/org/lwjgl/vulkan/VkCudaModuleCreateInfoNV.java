@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
         PDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCudaModuleCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dataSize} field. */
-    @NativeType("size_t")
-    public long dataSize() { return ndataSize(address()); }
+    public @NativeType("size_t") long dataSize() { return ndataSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-    @NativeType("void const *")
-    public ByteBuffer pData() { return npData(address()); }
+    public @NativeType("void const *") ByteBuffer pData() { return npData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCudaModuleCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
         sType(sType);
         pNext(pNext);
         pData(pData);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
 
     /** Returns a new {@code VkCudaModuleCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkCudaModuleCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCudaModuleCreateInfoNV(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
      * @param capacity the buffer capacity
      */
     public static VkCudaModuleCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCudaModuleCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCudaModuleCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #dataSize}. */
+    /** Unsafe version of {@link #dataSize() dataSize}. */
     public static long ndataSize(long struct) { return memGetAddress(struct + VkCudaModuleCreateInfoNV.DATASIZE); }
     /** Unsafe version of {@link #pData() pData}. */
     public static ByteBuffer npData(long struct) { return memByteBuffer(memGetAddress(struct + VkCudaModuleCreateInfoNV.PDATA), (int)ndataSize(struct)); }
@@ -253,7 +248,10 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
     /** Sets the specified value to the {@code dataSize} field of the specified {@code struct}. */
     public static void ndataSize(long struct, long value) { memPutAddress(struct + VkCudaModuleCreateInfoNV.DATASIZE, value); }
     /** Unsafe version of {@link #pData(ByteBuffer) pData}. */
-    public static void npData(long struct, ByteBuffer value) { memPutAddress(struct + VkCudaModuleCreateInfoNV.PDATA, memAddress(value)); ndataSize(struct, value.remaining()); }
+    public static void npData(long struct, ByteBuffer value) {
+        memPutAddress(struct + VkCudaModuleCreateInfoNV.PDATA, memAddress(value));
+        ndataSize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkCudaModuleCreateInfoNV extends Struct<VkCudaModuleCreateInfoNV> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCudaModuleCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCudaModuleCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCudaModuleCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCudaModuleCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code dataSize} field. */
-        @NativeType("size_t")
-        public long dataSize() { return VkCudaModuleCreateInfoNV.ndataSize(address()); }
+        public @NativeType("size_t") long dataSize() { return VkCudaModuleCreateInfoNV.ndataSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-        @NativeType("void const *")
-        public ByteBuffer pData() { return VkCudaModuleCreateInfoNV.npData(address()); }
+        public @NativeType("void const *") ByteBuffer pData() { return VkCudaModuleCreateInfoNV.npData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCudaModuleCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkCudaModuleCreateInfoNV.nsType(address(), value); return this; }

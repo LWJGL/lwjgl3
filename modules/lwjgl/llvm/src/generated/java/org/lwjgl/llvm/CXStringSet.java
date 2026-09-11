@@ -34,7 +34,7 @@ public class CXStringSet extends Struct<CXStringSet> {
         COUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -62,18 +62,17 @@ public class CXStringSet extends Struct<CXStringSet> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXStringSet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXString.Buffer} view of the struct array pointed to by the {@code Strings} field. */
-    @NativeType("CXString *")
-    public CXString.Buffer Strings() { return nStrings(address()); }
+    public @NativeType("CXString *") CXString.Buffer Strings() { return nStrings(address()); }
     /** @return the value of the {@code Count} field. */
-    @NativeType("unsigned")
-    public int Count() { return nCount(address()); }
+    public @NativeType("unsigned") int Count() { return nCount(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class CXStringSet extends Struct<CXStringSet> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Strings}. */
+    /** Unsafe version of {@link #Strings() Strings}. */
     public static CXString.Buffer nStrings(long struct) { return CXString.create(memGetAddress(struct + CXStringSet.STRINGS), nCount(struct)); }
-    /** Unsafe version of {@link #Count}. */
+    /** Unsafe version of {@link #Count() Count}. */
     public static int nCount(long struct) { return memGetInt(struct + CXStringSet.COUNT); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class CXStringSet extends Struct<CXStringSet> {
         }
 
         /** @return a {@link CXString.Buffer} view of the struct array pointed to by the {@code Strings} field. */
-        @NativeType("CXString *")
-        public CXString.Buffer Strings() { return CXStringSet.nStrings(address()); }
+        public @NativeType("CXString *") CXString.Buffer Strings() { return CXStringSet.nStrings(address()); }
         /** @return the value of the {@code Count} field. */
-        @NativeType("unsigned")
-        public int Count() { return CXStringSet.nCount(address()); }
+        public @NativeType("unsigned") int Count() { return CXStringSet.nCount(address()); }
 
     }
 

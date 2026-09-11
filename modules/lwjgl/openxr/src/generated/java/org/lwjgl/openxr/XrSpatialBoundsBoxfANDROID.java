@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrSpatialBoundsBoxfANDROID extends Struct<XrSpatialBoundsBoxfANDROI
     static {
         XrBoxf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,24 +78,21 @@ public class XrSpatialBoundsBoxfANDROID extends Struct<XrSpatialBoundsBoxfANDROI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialBoundsBoxfANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrBoxf} view of the {@code box} field. */
     public XrBoxf box() { return nbox(address()); }
 
@@ -128,7 +124,6 @@ public class XrSpatialBoundsBoxfANDROID extends Struct<XrSpatialBoundsBoxfANDROI
         space(space);
         time(time);
         box(box);
-
         return this;
     }
 
@@ -158,7 +153,7 @@ public class XrSpatialBoundsBoxfANDROID extends Struct<XrSpatialBoundsBoxfANDROI
 
     /** Returns a new {@code XrSpatialBoundsBoxfANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialBoundsBoxfANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialBoundsBoxfANDROID(memAddress(container), container);
     }
 
@@ -196,7 +191,7 @@ public class XrSpatialBoundsBoxfANDROID extends Struct<XrSpatialBoundsBoxfANDROI
      * @param capacity the buffer capacity
      */
     public static XrSpatialBoundsBoxfANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +250,15 @@ public class XrSpatialBoundsBoxfANDROID extends Struct<XrSpatialBoundsBoxfANDROI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialBoundsBoxfANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialBoundsBoxfANDROID.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrSpatialBoundsBoxfANDROID.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSpatialBoundsBoxfANDROID.TIME); }
-    /** Unsafe version of {@link #box}. */
+    /** Unsafe version of {@link #box() box}. */
     public static XrBoxf nbox(long struct) { return XrBoxf.create(struct + XrSpatialBoundsBoxfANDROID.BOX); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrSpatialBoundsBoxfANDROID extends Struct<XrSpatialBoundsBoxfANDROI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialBoundsBoxfANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialBoundsBoxfANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialBoundsBoxfANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialBoundsBoxfANDROID.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrSpatialBoundsBoxfANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrSpatialBoundsBoxfANDROID.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSpatialBoundsBoxfANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSpatialBoundsBoxfANDROID.ntime(address()); }
         /** @return a {@link XrBoxf} view of the {@code box} field. */
         public XrBoxf box() { return XrSpatialBoundsBoxfANDROID.nbox(address()); }
 

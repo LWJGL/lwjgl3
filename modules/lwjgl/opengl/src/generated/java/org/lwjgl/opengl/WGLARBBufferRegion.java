@@ -5,12 +5,25 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLARBBufferRegion {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMPointer long CreateBufferRegionARB(MemorySegment __functionAddress, @FFMPointer long hdc, int layerPlane, @FFMUnsigned int type);
+        void DeleteBufferRegionARB(MemorySegment __functionAddress, @FFMPointer long region);
+        @FFMBooleanInt boolean SaveBufferRegionARB(MemorySegment __functionAddress, @FFMPointer long region, int x, int y, int width, int height);
+        @FFMBooleanInt boolean RestoreBufferRegionARB(MemorySegment __functionAddress, @FFMPointer long region, int x, int y, int width, int height, int xSrc, int ySrc);
+    }
 
     public static final int
         WGL_FRONT_COLOR_BUFFER_BIT_ARB = 0x1,
@@ -25,53 +38,33 @@ public class WGLARBBufferRegion {
     // --- [ wglCreateBufferRegionARB ] ---
 
     /** {@code HANDLE wglCreateBufferRegionARB(HDC hdc, int layerPlane, UINT type)} */
-    @NativeType("HANDLE")
-    public static long wglCreateBufferRegionARB(@NativeType("HDC") long hdc, int layerPlane, @NativeType("UINT") int type) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglCreateBufferRegionARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-        }
-        return callPP(hdc, layerPlane, type, __functionAddress);
+    public static @NativeType("HANDLE") long wglCreateBufferRegionARB(@NativeType("HDC") long hdc, int layerPlane, @NativeType("UINT") int type) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglCreateBufferRegionARB;
+        return $.CreateBufferRegionARB(__functionAddress, hdc, layerPlane, type);
     }
 
     // --- [ wglDeleteBufferRegionARB ] ---
 
     /** {@code VOID wglDeleteBufferRegionARB(HANDLE region)} */
-    @NativeType("VOID")
-    public static void wglDeleteBufferRegionARB(@NativeType("HANDLE") long region) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglDeleteBufferRegionARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(region);
-        }
-        callPV(region, __functionAddress);
+    public static @NativeType("VOID") void wglDeleteBufferRegionARB(@NativeType("HANDLE") long region) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglDeleteBufferRegionARB;
+        $.DeleteBufferRegionARB(__functionAddress, region);
     }
 
     // --- [ wglSaveBufferRegionARB ] ---
 
     /** {@code BOOL wglSaveBufferRegionARB(HANDLE region, int x, int y, int width, int height)} */
-    @NativeType("BOOL")
-    public static boolean wglSaveBufferRegionARB(@NativeType("HANDLE") long region, int x, int y, int width, int height) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglSaveBufferRegionARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(region);
-        }
-        return callPI(region, x, y, width, height, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglSaveBufferRegionARB(@NativeType("HANDLE") long region, int x, int y, int width, int height) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglSaveBufferRegionARB;
+        return $.SaveBufferRegionARB(__functionAddress, region, x, y, width, height);
     }
 
     // --- [ wglRestoreBufferRegionARB ] ---
 
     /** {@code BOOL wglRestoreBufferRegionARB(HANDLE region, int x, int y, int width, int height, int xSrc, int ySrc)} */
-    @NativeType("BOOL")
-    public static boolean wglRestoreBufferRegionARB(@NativeType("HANDLE") long region, int x, int y, int width, int height, int xSrc, int ySrc) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglRestoreBufferRegionARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(region);
-        }
-        return callPI(region, x, y, width, height, xSrc, ySrc, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglRestoreBufferRegionARB(@NativeType("HANDLE") long region, int x, int y, int width, int height, int xSrc, int ySrc) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglRestoreBufferRegionARB;
+        return $.RestoreBufferRegionARB(__functionAddress, region, x, y, width, height, xSrc, ySrc);
     }
 
 }

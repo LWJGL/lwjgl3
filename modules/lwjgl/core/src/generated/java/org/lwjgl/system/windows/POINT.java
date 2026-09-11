@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class POINT extends Struct<POINT> implements NativeResource {
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class POINT extends Struct<POINT> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public POINT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("LONG")
-    public int x() { return nx(address()); }
+    public @NativeType("LONG") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("LONG")
-    public int y() { return ny(address()); }
+    public @NativeType("LONG") int y() { return ny(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public POINT x(@NativeType("LONG") int value) { nx(address(), value); return this; }
@@ -89,7 +87,6 @@ public class POINT extends Struct<POINT> implements NativeResource {
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class POINT extends Struct<POINT> implements NativeResource {
 
     /** Returns a new {@code POINT} instance allocated with {@link BufferUtils}. */
     public static POINT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new POINT(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class POINT extends Struct<POINT> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static POINT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class POINT extends Struct<POINT> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + POINT.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + POINT.Y); }
 
     /** Unsafe version of {@link #x(int) x}. */
@@ -270,11 +267,9 @@ public class POINT extends Struct<POINT> implements NativeResource {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("LONG")
-        public int x() { return POINT.nx(address()); }
+        public @NativeType("LONG") int x() { return POINT.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("LONG")
-        public int y() { return POINT.ny(address()); }
+        public @NativeType("LONG") int y() { return POINT.ny(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public POINT.Buffer x(@NativeType("LONG") int value) { POINT.nx(address(), value); return this; }

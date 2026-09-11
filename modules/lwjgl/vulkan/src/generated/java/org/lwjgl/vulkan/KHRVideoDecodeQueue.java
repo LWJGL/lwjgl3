@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRVideoDecodeQueue {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDecodeVideoKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDecodeInfo);
+    }
 
     public static final int VK_KHR_VIDEO_DECODE_QUEUE_SPEC_VERSION = 8;
 
@@ -69,12 +80,11 @@ public class KHRVideoDecodeQueue {
 
     /** {@code void vkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer, VkVideoDecodeInfoKHR const * pDecodeInfo)} */
     public static void nvkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer, long pDecodeInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDecodeVideoKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdDecodeVideoKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkVideoDecodeInfoKHR.validate(pDecodeInfo);
         }
-        callPPV(commandBuffer.address(), pDecodeInfo, __functionAddress);
+        $.CmdDecodeVideoKHR(__functionAddress, commandBuffer.address(), pDecodeInfo);
     }
 
     /** {@code void vkCmdDecodeVideoKHR(VkCommandBuffer commandBuffer, VkVideoDecodeInfoKHR const * pDecodeInfo)} */

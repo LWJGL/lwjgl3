@@ -8,41 +8,31 @@ package org.lwjgl.util.zstd;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke ZSTD_freeFunction} */
-public abstract class ZSTDFreeFunction extends Callback implements ZSTDFreeFunctionI {
+@FunctionalInterface
+@NativeType("ZSTD_freeFunction")
+public interface ZSTDFreeFunction extends Callback {
 
-    /**
-     * Creates a {@code ZSTDFreeFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code ZSTDFreeFunction}
-     */
-    public static ZSTDFreeFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ZSTDFreeFunction> $ = ffmUpcall(ZSTDFreeFunction.class, Zstd.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ZSTDFreeFunction> binder() { return $; }
+
+    /** Creates a {@code ZSTDFreeFunction} instance from the specified function pointer. */
+    static ZSTDFreeFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ZSTDFreeFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ZSTDFreeFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ZSTDFreeFunction} instance that delegates to the specified {@code ZSTDFreeFunctionI} instance. */
-    public static ZSTDFreeFunction create(ZSTDFreeFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ZSTDFreeFunction} instance that delegates to the specified callback. */
+    static ZSTDFreeFunction create(ZSTDFreeFunction instance) { return $.container(instance, instance.address()); }
 
-    private static ZSTDFreeFunction create(ZSTDFreeFunctionI instance, long functionPointer) {
-        return instance instanceof ZSTDFreeFunction
-            ? (ZSTDFreeFunction)instance
-            : new ZSTDFreeFunction(functionPointer) {
-                @Override public void invoke(long opaque, long address) {
-                    instance.invoke(opaque, address);
-                }
-            };
-    }
-
-    protected ZSTDFreeFunction() {
-        super(DESCRIPTOR);
-    }
-
-    ZSTDFreeFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* ZSTD_freeFunction) (void * opaque, void * address)} */
+    void invoke(@FFMPointer @NativeType("void *") long opaque, @FFMPointer @NativeType("void *") long address);
 
 }

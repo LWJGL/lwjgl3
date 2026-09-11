@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class StdVideoH265ProfileTierLevelFlags extends Struct<StdVideoH265Profil
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -64,27 +63,23 @@ public class StdVideoH265ProfileTierLevelFlags extends Struct<StdVideoH265Profil
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265ProfileTierLevelFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code general_tier_flag} field. */
-    @NativeType("uint32_t")
-    public boolean general_tier_flag() { return ngeneral_tier_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean general_tier_flag() { return ngeneral_tier_flag(address()) != 0; }
     /** @return the value of the {@code general_progressive_source_flag} field. */
-    @NativeType("uint32_t")
-    public boolean general_progressive_source_flag() { return ngeneral_progressive_source_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean general_progressive_source_flag() { return ngeneral_progressive_source_flag(address()) != 0; }
     /** @return the value of the {@code general_interlaced_source_flag} field. */
-    @NativeType("uint32_t")
-    public boolean general_interlaced_source_flag() { return ngeneral_interlaced_source_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean general_interlaced_source_flag() { return ngeneral_interlaced_source_flag(address()) != 0; }
     /** @return the value of the {@code general_non_packed_constraint_flag} field. */
-    @NativeType("uint32_t")
-    public boolean general_non_packed_constraint_flag() { return ngeneral_non_packed_constraint_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean general_non_packed_constraint_flag() { return ngeneral_non_packed_constraint_flag(address()) != 0; }
     /** @return the value of the {@code general_frame_only_constraint_flag} field. */
-    @NativeType("uint32_t")
-    public boolean general_frame_only_constraint_flag() { return ngeneral_frame_only_constraint_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean general_frame_only_constraint_flag() { return ngeneral_frame_only_constraint_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code general_tier_flag} field. */
     public StdVideoH265ProfileTierLevelFlags general_tier_flag(@NativeType("uint32_t") boolean value) { ngeneral_tier_flag(address(), value ? 1 : 0); return this; }
@@ -110,7 +105,6 @@ public class StdVideoH265ProfileTierLevelFlags extends Struct<StdVideoH265Profil
         general_interlaced_source_flag(general_interlaced_source_flag);
         general_non_packed_constraint_flag(general_non_packed_constraint_flag);
         general_frame_only_constraint_flag(general_frame_only_constraint_flag);
-
         return this;
     }
 
@@ -140,7 +134,7 @@ public class StdVideoH265ProfileTierLevelFlags extends Struct<StdVideoH265Profil
 
     /** Returns a new {@code StdVideoH265ProfileTierLevelFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265ProfileTierLevelFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265ProfileTierLevelFlags(memAddress(container), container);
     }
 
@@ -178,7 +172,7 @@ public class StdVideoH265ProfileTierLevelFlags extends Struct<StdVideoH265Profil
      * @param capacity the buffer capacity
      */
     public static StdVideoH265ProfileTierLevelFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,15 +232,15 @@ public class StdVideoH265ProfileTierLevelFlags extends Struct<StdVideoH265Profil
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoH265ProfileTierLevelFlags.BITFIELD0); }
-    /** Unsafe version of {@link #general_tier_flag}. */
+    /** Unsafe version of {@link #general_tier_flag() general_tier_flag}. */
     public static int ngeneral_tier_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #general_progressive_source_flag}. */
+    /** Unsafe version of {@link #general_progressive_source_flag() general_progressive_source_flag}. */
     public static int ngeneral_progressive_source_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #general_interlaced_source_flag}. */
+    /** Unsafe version of {@link #general_interlaced_source_flag() general_interlaced_source_flag}. */
     public static int ngeneral_interlaced_source_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #general_non_packed_constraint_flag}. */
+    /** Unsafe version of {@link #general_non_packed_constraint_flag() general_non_packed_constraint_flag}. */
     public static int ngeneral_non_packed_constraint_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #general_frame_only_constraint_flag}. */
+    /** Unsafe version of {@link #general_frame_only_constraint_flag() general_frame_only_constraint_flag}. */
     public static int ngeneral_frame_only_constraint_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoH265ProfileTierLevelFlags.BITFIELD0, value); }
@@ -305,20 +299,15 @@ public class StdVideoH265ProfileTierLevelFlags extends Struct<StdVideoH265Profil
         }
 
         /** @return the value of the {@code general_tier_flag} field. */
-        @NativeType("uint32_t")
-        public boolean general_tier_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_tier_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean general_tier_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_tier_flag(address()) != 0; }
         /** @return the value of the {@code general_progressive_source_flag} field. */
-        @NativeType("uint32_t")
-        public boolean general_progressive_source_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_progressive_source_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean general_progressive_source_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_progressive_source_flag(address()) != 0; }
         /** @return the value of the {@code general_interlaced_source_flag} field. */
-        @NativeType("uint32_t")
-        public boolean general_interlaced_source_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_interlaced_source_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean general_interlaced_source_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_interlaced_source_flag(address()) != 0; }
         /** @return the value of the {@code general_non_packed_constraint_flag} field. */
-        @NativeType("uint32_t")
-        public boolean general_non_packed_constraint_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_non_packed_constraint_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean general_non_packed_constraint_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_non_packed_constraint_flag(address()) != 0; }
         /** @return the value of the {@code general_frame_only_constraint_flag} field. */
-        @NativeType("uint32_t")
-        public boolean general_frame_only_constraint_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_frame_only_constraint_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean general_frame_only_constraint_flag() { return StdVideoH265ProfileTierLevelFlags.ngeneral_frame_only_constraint_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code general_tier_flag} field. */
         public StdVideoH265ProfileTierLevelFlags.Buffer general_tier_flag(@NativeType("uint32_t") boolean value) { StdVideoH265ProfileTierLevelFlags.ngeneral_tier_flag(address(), value ? 1 : 0); return this; }

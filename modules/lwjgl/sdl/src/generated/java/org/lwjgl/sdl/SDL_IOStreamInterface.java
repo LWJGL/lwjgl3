@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,14 +46,14 @@ public class SDL_IOStreamInterface extends Struct<SDL_IOStreamInterface> impleme
         CLOSE;
 
     static {
-        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceSizeCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceSeekCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceReadCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceWriteCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceFlushCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceCloseCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceSizeCallback.$);
+        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceSeekCallback.$);
+        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceReadCallback.$);
+        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceWriteCallback.$);
+        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceFlushCallback.$);
+        java.util.Objects.requireNonNull(SDL_IOStreamInterfaceCloseCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -92,58 +91,52 @@ public class SDL_IOStreamInterface extends Struct<SDL_IOStreamInterface> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_IOStreamInterface(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code version} field. */
-    @NativeType("Uint32")
-    public int version() { return nversion(address()); }
+    public @NativeType("Uint32") int version() { return nversion(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("Sint64 (*) (void *)")
-    public SDL_IOStreamInterfaceSizeCallback size() { return nsize(address()); }
+    public @NativeType("Sint64 (*) (void *)") SDL_IOStreamInterfaceSizeCallback size() { return nsize(address()); }
     /** @return the value of the {@code seek} field. */
-    @NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)")
-    public SDL_IOStreamInterfaceSeekCallback seek() { return nseek(address()); }
+    public @NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)") SDL_IOStreamInterfaceSeekCallback seek() { return nseek(address()); }
     /** @return the value of the {@code read} field. */
-    @NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)")
-    public SDL_IOStreamInterfaceReadCallback read() { return nread(address()); }
+    public @NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceReadCallback read() { return nread(address()); }
     /** @return the value of the {@code write} field. */
-    @NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)")
-    public SDL_IOStreamInterfaceWriteCallback write() { return nwrite(address()); }
+    public @NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceWriteCallback write() { return nwrite(address()); }
     /** @return the value of the {@code flush} field. */
-    @NativeType("bool (*) (void *, SDL_IOStatus *)")
-    public SDL_IOStreamInterfaceFlushCallback flush() { return nflush(address()); }
+    public @NativeType("bool (*) (void *, SDL_IOStatus *)") SDL_IOStreamInterfaceFlushCallback flush() { return nflush(address()); }
     /** @return the value of the {@code close} field. */
-    @NativeType("bool (*) (void *)")
-    public SDL_IOStreamInterfaceCloseCallback close$() { return nclose$(address()); }
+    public @NativeType("bool (*) (void *)") SDL_IOStreamInterfaceCloseCallback close$() { return nclose$(address()); }
 
     /** Sets the specified value to the {@code version} field. */
     public SDL_IOStreamInterface version(@NativeType("Uint32") int value) { nversion(address(), value); return this; }
     /** Sets the specified value to the {@code size} field. */
-    public SDL_IOStreamInterface size(@NativeType("Sint64 (*) (void *)") SDL_IOStreamInterfaceSizeCallbackI value) { nsize(address(), value); return this; }
+    public SDL_IOStreamInterface size(@NativeType("Sint64 (*) (void *)") SDL_IOStreamInterfaceSizeCallback value) { nsize(address(), value); return this; }
     /** Sets the specified value to the {@code seek} field. */
-    public SDL_IOStreamInterface seek(@NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)") SDL_IOStreamInterfaceSeekCallbackI value) { nseek(address(), value); return this; }
+    public SDL_IOStreamInterface seek(@NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)") SDL_IOStreamInterfaceSeekCallback value) { nseek(address(), value); return this; }
     /** Sets the specified value to the {@code read} field. */
-    public SDL_IOStreamInterface read(@NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceReadCallbackI value) { nread(address(), value); return this; }
+    public SDL_IOStreamInterface read(@NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceReadCallback value) { nread(address(), value); return this; }
     /** Sets the specified value to the {@code write} field. */
-    public SDL_IOStreamInterface write(@NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceWriteCallbackI value) { nwrite(address(), value); return this; }
+    public SDL_IOStreamInterface write(@NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceWriteCallback value) { nwrite(address(), value); return this; }
     /** Sets the specified value to the {@code flush} field. */
-    public SDL_IOStreamInterface flush(@NativeType("bool (*) (void *, SDL_IOStatus *)") SDL_IOStreamInterfaceFlushCallbackI value) { nflush(address(), value); return this; }
+    public SDL_IOStreamInterface flush(@NativeType("bool (*) (void *, SDL_IOStatus *)") SDL_IOStreamInterfaceFlushCallback value) { nflush(address(), value); return this; }
     /** Sets the specified value to the {@code close} field. */
-    public SDL_IOStreamInterface close$(@NativeType("bool (*) (void *)") SDL_IOStreamInterfaceCloseCallbackI value) { nclose$(address(), value); return this; }
+    public SDL_IOStreamInterface close$(@NativeType("bool (*) (void *)") SDL_IOStreamInterfaceCloseCallback value) { nclose$(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public SDL_IOStreamInterface set(
         int version,
-        SDL_IOStreamInterfaceSizeCallbackI size,
-        SDL_IOStreamInterfaceSeekCallbackI seek,
-        SDL_IOStreamInterfaceReadCallbackI read,
-        SDL_IOStreamInterfaceWriteCallbackI write,
-        SDL_IOStreamInterfaceFlushCallbackI flush,
-        SDL_IOStreamInterfaceCloseCallbackI close$
+        SDL_IOStreamInterfaceSizeCallback size,
+        SDL_IOStreamInterfaceSeekCallback seek,
+        SDL_IOStreamInterfaceReadCallback read,
+        SDL_IOStreamInterfaceWriteCallback write,
+        SDL_IOStreamInterfaceFlushCallback flush,
+        SDL_IOStreamInterfaceCloseCallback close$
     ) {
         version(version);
         size(size);
@@ -152,7 +145,6 @@ public class SDL_IOStreamInterface extends Struct<SDL_IOStreamInterface> impleme
         write(write);
         flush(flush);
         close$(close$);
-
         return this;
     }
 
@@ -182,7 +174,7 @@ public class SDL_IOStreamInterface extends Struct<SDL_IOStreamInterface> impleme
 
     /** Returns a new {@code SDL_IOStreamInterface} instance allocated with {@link BufferUtils}. */
     public static SDL_IOStreamInterface create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_IOStreamInterface(memAddress(container), container);
     }
 
@@ -220,7 +212,7 @@ public class SDL_IOStreamInterface extends Struct<SDL_IOStreamInterface> impleme
      * @param capacity the buffer capacity
      */
     public static SDL_IOStreamInterface.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,35 +271,35 @@ public class SDL_IOStreamInterface extends Struct<SDL_IOStreamInterface> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + SDL_IOStreamInterface.VERSION); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static SDL_IOStreamInterfaceSizeCallback nsize(long struct) { return SDL_IOStreamInterfaceSizeCallback.create(memGetAddress(struct + SDL_IOStreamInterface.SIZE)); }
-    /** Unsafe version of {@link #seek}. */
+    /** Unsafe version of {@link #seek() seek}. */
     public static SDL_IOStreamInterfaceSeekCallback nseek(long struct) { return SDL_IOStreamInterfaceSeekCallback.create(memGetAddress(struct + SDL_IOStreamInterface.SEEK)); }
-    /** Unsafe version of {@link #read}. */
+    /** Unsafe version of {@link #read() read}. */
     public static SDL_IOStreamInterfaceReadCallback nread(long struct) { return SDL_IOStreamInterfaceReadCallback.create(memGetAddress(struct + SDL_IOStreamInterface.READ)); }
-    /** Unsafe version of {@link #write}. */
+    /** Unsafe version of {@link #write() write}. */
     public static SDL_IOStreamInterfaceWriteCallback nwrite(long struct) { return SDL_IOStreamInterfaceWriteCallback.create(memGetAddress(struct + SDL_IOStreamInterface.WRITE)); }
-    /** Unsafe version of {@link #flush}. */
+    /** Unsafe version of {@link #flush() flush}. */
     public static SDL_IOStreamInterfaceFlushCallback nflush(long struct) { return SDL_IOStreamInterfaceFlushCallback.create(memGetAddress(struct + SDL_IOStreamInterface.FLUSH)); }
-    /** Unsafe version of {@link #close$}. */
+    /** Unsafe version of {@link #close$() close$}. */
     public static SDL_IOStreamInterfaceCloseCallback nclose$(long struct) { return SDL_IOStreamInterfaceCloseCallback.create(memGetAddress(struct + SDL_IOStreamInterface.CLOSE)); }
 
     /** Unsafe version of {@link #version(int) version}. */
     public static void nversion(long struct, int value) { memPutInt(struct + SDL_IOStreamInterface.VERSION, value); }
-    /** Unsafe version of {@link #size(SDL_IOStreamInterfaceSizeCallbackI) size}. */
-    public static void nsize(long struct, SDL_IOStreamInterfaceSizeCallbackI value) { memPutAddress(struct + SDL_IOStreamInterface.SIZE, value.address()); }
-    /** Unsafe version of {@link #seek(SDL_IOStreamInterfaceSeekCallbackI) seek}. */
-    public static void nseek(long struct, SDL_IOStreamInterfaceSeekCallbackI value) { memPutAddress(struct + SDL_IOStreamInterface.SEEK, value.address()); }
-    /** Unsafe version of {@link #read(SDL_IOStreamInterfaceReadCallbackI) read}. */
-    public static void nread(long struct, SDL_IOStreamInterfaceReadCallbackI value) { memPutAddress(struct + SDL_IOStreamInterface.READ, value.address()); }
-    /** Unsafe version of {@link #write(SDL_IOStreamInterfaceWriteCallbackI) write}. */
-    public static void nwrite(long struct, SDL_IOStreamInterfaceWriteCallbackI value) { memPutAddress(struct + SDL_IOStreamInterface.WRITE, value.address()); }
-    /** Unsafe version of {@link #flush(SDL_IOStreamInterfaceFlushCallbackI) flush}. */
-    public static void nflush(long struct, SDL_IOStreamInterfaceFlushCallbackI value) { memPutAddress(struct + SDL_IOStreamInterface.FLUSH, value.address()); }
-    /** Unsafe version of {@link #close$(SDL_IOStreamInterfaceCloseCallbackI) close$}. */
-    public static void nclose$(long struct, SDL_IOStreamInterfaceCloseCallbackI value) { memPutAddress(struct + SDL_IOStreamInterface.CLOSE, value.address()); }
+    /** Unsafe version of {@link #size(SDL_IOStreamInterfaceSizeCallback) size}. */
+    public static void nsize(long struct, SDL_IOStreamInterfaceSizeCallback value) { memPutAddress(struct + SDL_IOStreamInterface.SIZE, value.address()); }
+    /** Unsafe version of {@link #seek(SDL_IOStreamInterfaceSeekCallback) seek}. */
+    public static void nseek(long struct, SDL_IOStreamInterfaceSeekCallback value) { memPutAddress(struct + SDL_IOStreamInterface.SEEK, value.address()); }
+    /** Unsafe version of {@link #read(SDL_IOStreamInterfaceReadCallback) read}. */
+    public static void nread(long struct, SDL_IOStreamInterfaceReadCallback value) { memPutAddress(struct + SDL_IOStreamInterface.READ, value.address()); }
+    /** Unsafe version of {@link #write(SDL_IOStreamInterfaceWriteCallback) write}. */
+    public static void nwrite(long struct, SDL_IOStreamInterfaceWriteCallback value) { memPutAddress(struct + SDL_IOStreamInterface.WRITE, value.address()); }
+    /** Unsafe version of {@link #flush(SDL_IOStreamInterfaceFlushCallback) flush}. */
+    public static void nflush(long struct, SDL_IOStreamInterfaceFlushCallback value) { memPutAddress(struct + SDL_IOStreamInterface.FLUSH, value.address()); }
+    /** Unsafe version of {@link #close$(SDL_IOStreamInterfaceCloseCallback) close$}. */
+    public static void nclose$(long struct, SDL_IOStreamInterfaceCloseCallback value) { memPutAddress(struct + SDL_IOStreamInterface.CLOSE, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -367,41 +359,34 @@ public class SDL_IOStreamInterface extends Struct<SDL_IOStreamInterface> impleme
         }
 
         /** @return the value of the {@code version} field. */
-        @NativeType("Uint32")
-        public int version() { return SDL_IOStreamInterface.nversion(address()); }
+        public @NativeType("Uint32") int version() { return SDL_IOStreamInterface.nversion(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("Sint64 (*) (void *)")
-        public SDL_IOStreamInterfaceSizeCallback size() { return SDL_IOStreamInterface.nsize(address()); }
+        public @NativeType("Sint64 (*) (void *)") SDL_IOStreamInterfaceSizeCallback size() { return SDL_IOStreamInterface.nsize(address()); }
         /** @return the value of the {@code seek} field. */
-        @NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)")
-        public SDL_IOStreamInterfaceSeekCallback seek() { return SDL_IOStreamInterface.nseek(address()); }
+        public @NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)") SDL_IOStreamInterfaceSeekCallback seek() { return SDL_IOStreamInterface.nseek(address()); }
         /** @return the value of the {@code read} field. */
-        @NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)")
-        public SDL_IOStreamInterfaceReadCallback read() { return SDL_IOStreamInterface.nread(address()); }
+        public @NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceReadCallback read() { return SDL_IOStreamInterface.nread(address()); }
         /** @return the value of the {@code write} field. */
-        @NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)")
-        public SDL_IOStreamInterfaceWriteCallback write() { return SDL_IOStreamInterface.nwrite(address()); }
+        public @NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceWriteCallback write() { return SDL_IOStreamInterface.nwrite(address()); }
         /** @return the value of the {@code flush} field. */
-        @NativeType("bool (*) (void *, SDL_IOStatus *)")
-        public SDL_IOStreamInterfaceFlushCallback flush() { return SDL_IOStreamInterface.nflush(address()); }
+        public @NativeType("bool (*) (void *, SDL_IOStatus *)") SDL_IOStreamInterfaceFlushCallback flush() { return SDL_IOStreamInterface.nflush(address()); }
         /** @return the value of the {@code close} field. */
-        @NativeType("bool (*) (void *)")
-        public SDL_IOStreamInterfaceCloseCallback close$() { return SDL_IOStreamInterface.nclose$(address()); }
+        public @NativeType("bool (*) (void *)") SDL_IOStreamInterfaceCloseCallback close$() { return SDL_IOStreamInterface.nclose$(address()); }
 
         /** Sets the specified value to the {@code version} field. */
         public SDL_IOStreamInterface.Buffer version(@NativeType("Uint32") int value) { SDL_IOStreamInterface.nversion(address(), value); return this; }
         /** Sets the specified value to the {@code size} field. */
-        public SDL_IOStreamInterface.Buffer size(@NativeType("Sint64 (*) (void *)") SDL_IOStreamInterfaceSizeCallbackI value) { SDL_IOStreamInterface.nsize(address(), value); return this; }
+        public SDL_IOStreamInterface.Buffer size(@NativeType("Sint64 (*) (void *)") SDL_IOStreamInterfaceSizeCallback value) { SDL_IOStreamInterface.nsize(address(), value); return this; }
         /** Sets the specified value to the {@code seek} field. */
-        public SDL_IOStreamInterface.Buffer seek(@NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)") SDL_IOStreamInterfaceSeekCallbackI value) { SDL_IOStreamInterface.nseek(address(), value); return this; }
+        public SDL_IOStreamInterface.Buffer seek(@NativeType("Sint64 (*) (void *, Sint64, SDL_IOWhence)") SDL_IOStreamInterfaceSeekCallback value) { SDL_IOStreamInterface.nseek(address(), value); return this; }
         /** Sets the specified value to the {@code read} field. */
-        public SDL_IOStreamInterface.Buffer read(@NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceReadCallbackI value) { SDL_IOStreamInterface.nread(address(), value); return this; }
+        public SDL_IOStreamInterface.Buffer read(@NativeType("size_t (*) (void *, void *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceReadCallback value) { SDL_IOStreamInterface.nread(address(), value); return this; }
         /** Sets the specified value to the {@code write} field. */
-        public SDL_IOStreamInterface.Buffer write(@NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceWriteCallbackI value) { SDL_IOStreamInterface.nwrite(address(), value); return this; }
+        public SDL_IOStreamInterface.Buffer write(@NativeType("size_t (*) (void *, void const *, size_t, SDL_IOStatus *)") SDL_IOStreamInterfaceWriteCallback value) { SDL_IOStreamInterface.nwrite(address(), value); return this; }
         /** Sets the specified value to the {@code flush} field. */
-        public SDL_IOStreamInterface.Buffer flush(@NativeType("bool (*) (void *, SDL_IOStatus *)") SDL_IOStreamInterfaceFlushCallbackI value) { SDL_IOStreamInterface.nflush(address(), value); return this; }
+        public SDL_IOStreamInterface.Buffer flush(@NativeType("bool (*) (void *, SDL_IOStatus *)") SDL_IOStreamInterfaceFlushCallback value) { SDL_IOStreamInterface.nflush(address(), value); return this; }
         /** Sets the specified value to the {@code close} field. */
-        public SDL_IOStreamInterface.Buffer close$(@NativeType("bool (*) (void *)") SDL_IOStreamInterfaceCloseCallbackI value) { SDL_IOStreamInterface.nclose$(address(), value); return this; }
+        public SDL_IOStreamInterface.Buffer close$(@NativeType("bool (*) (void *)") SDL_IOStreamInterfaceCloseCallback value) { SDL_IOStreamInterface.nclose$(address(), value); return this; }
 
     }
 

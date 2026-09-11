@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.linux.*;
 
 /**
  * <pre>{@code
@@ -44,7 +41,7 @@ public class VkWaylandSurfaceCreateInfoKHR extends Struct<VkWaylandSurfaceCreate
         SURFACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -78,27 +75,23 @@ public class VkWaylandSurfaceCreateInfoKHR extends Struct<VkWaylandSurfaceCreate
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkWaylandSurfaceCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkWaylandSurfaceCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkWaylandSurfaceCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code display} field. */
-    @NativeType("struct wl_display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("struct wl_display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code surface} field. */
-    @NativeType("struct wl_surface *")
-    public long surface() { return nsurface(address()); }
+    public @NativeType("struct wl_surface *") long surface() { return nsurface(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkWaylandSurfaceCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +119,6 @@ public class VkWaylandSurfaceCreateInfoKHR extends Struct<VkWaylandSurfaceCreate
         flags(flags);
         display(display);
         surface(surface);
-
         return this;
     }
 
@@ -156,7 +148,7 @@ public class VkWaylandSurfaceCreateInfoKHR extends Struct<VkWaylandSurfaceCreate
 
     /** Returns a new {@code VkWaylandSurfaceCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkWaylandSurfaceCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkWaylandSurfaceCreateInfoKHR(memAddress(container), container);
     }
 
@@ -194,7 +186,7 @@ public class VkWaylandSurfaceCreateInfoKHR extends Struct<VkWaylandSurfaceCreate
      * @param capacity the buffer capacity
      */
     public static VkWaylandSurfaceCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,15 +245,15 @@ public class VkWaylandSurfaceCreateInfoKHR extends Struct<VkWaylandSurfaceCreate
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkWaylandSurfaceCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkWaylandSurfaceCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkWaylandSurfaceCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + VkWaylandSurfaceCreateInfoKHR.DISPLAY); }
-    /** Unsafe version of {@link #surface}. */
+    /** Unsafe version of {@link #surface() surface}. */
     public static long nsurface(long struct) { return memGetAddress(struct + VkWaylandSurfaceCreateInfoKHR.SURFACE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -319,20 +311,15 @@ public class VkWaylandSurfaceCreateInfoKHR extends Struct<VkWaylandSurfaceCreate
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkWaylandSurfaceCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkWaylandSurfaceCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkWaylandSurfaceCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkWaylandSurfaceCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkWaylandSurfaceCreateFlagsKHR")
-        public int flags() { return VkWaylandSurfaceCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkWaylandSurfaceCreateFlagsKHR") int flags() { return VkWaylandSurfaceCreateInfoKHR.nflags(address()); }
         /** @return the value of the {@code display} field. */
-        @NativeType("struct wl_display *")
-        public long display() { return VkWaylandSurfaceCreateInfoKHR.ndisplay(address()); }
+        public @NativeType("struct wl_display *") long display() { return VkWaylandSurfaceCreateInfoKHR.ndisplay(address()); }
         /** @return the value of the {@code surface} field. */
-        @NativeType("struct wl_surface *")
-        public long surface() { return VkWaylandSurfaceCreateInfoKHR.nsurface(address()); }
+        public @NativeType("struct wl_surface *") long surface() { return VkWaylandSurfaceCreateInfoKHR.nsurface(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkWaylandSurfaceCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkWaylandSurfaceCreateInfoKHR.nsType(address(), value); return this; }

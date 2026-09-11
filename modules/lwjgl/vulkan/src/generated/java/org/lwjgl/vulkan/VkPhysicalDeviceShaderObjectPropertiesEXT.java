@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -43,7 +41,7 @@ public class VkPhysicalDeviceShaderObjectPropertiesEXT extends Struct<VkPhysical
         SHADERBINARYVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_UUID_SIZE),
@@ -75,27 +73,23 @@ public class VkPhysicalDeviceShaderObjectPropertiesEXT extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderObjectPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code shaderBinaryUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer shaderBinaryUUID() { return nshaderBinaryUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer shaderBinaryUUID() { return nshaderBinaryUUID(address()); }
     /** @return the value at the specified index of the {@code shaderBinaryUUID} field. */
-    @NativeType("uint8_t")
-    public byte shaderBinaryUUID(int index) { return nshaderBinaryUUID(address(), index); }
+    public @NativeType("uint8_t") byte shaderBinaryUUID(int index) { return nshaderBinaryUUID(address(), index); }
     /** @return the value of the {@code shaderBinaryVersion} field. */
-    @NativeType("uint32_t")
-    public int shaderBinaryVersion() { return nshaderBinaryVersion(address()); }
+    public @NativeType("uint32_t") int shaderBinaryVersion() { return nshaderBinaryVersion(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderObjectPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -111,7 +105,6 @@ public class VkPhysicalDeviceShaderObjectPropertiesEXT extends Struct<VkPhysical
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -141,7 +134,7 @@ public class VkPhysicalDeviceShaderObjectPropertiesEXT extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceShaderObjectPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderObjectPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderObjectPropertiesEXT(memAddress(container), container);
     }
 
@@ -179,7 +172,7 @@ public class VkPhysicalDeviceShaderObjectPropertiesEXT extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderObjectPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,17 +231,15 @@ public class VkPhysicalDeviceShaderObjectPropertiesEXT extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderObjectPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderObjectPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderBinaryUUID}. */
+    /** Unsafe version of {@link #shaderBinaryUUID() shaderBinaryUUID}. */
     public static ByteBuffer nshaderBinaryUUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceShaderObjectPropertiesEXT.SHADERBINARYUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #shaderBinaryUUID(int) shaderBinaryUUID}. */
-    public static byte nshaderBinaryUUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceShaderObjectPropertiesEXT.SHADERBINARYUUID + check(index, VK_UUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #shaderBinaryVersion}. */
+    public static byte nshaderBinaryUUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceShaderObjectPropertiesEXT.SHADERBINARYUUID + check(index, VK_UUID_SIZE) * 1); }
+    /** Unsafe version of {@link #shaderBinaryVersion() shaderBinaryVersion}. */
     public static int nshaderBinaryVersion(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderObjectPropertiesEXT.SHADERBINARYVERSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -300,20 +291,15 @@ public class VkPhysicalDeviceShaderObjectPropertiesEXT extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderObjectPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderObjectPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderObjectPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderObjectPropertiesEXT.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code shaderBinaryUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer shaderBinaryUUID() { return VkPhysicalDeviceShaderObjectPropertiesEXT.nshaderBinaryUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer shaderBinaryUUID() { return VkPhysicalDeviceShaderObjectPropertiesEXT.nshaderBinaryUUID(address()); }
         /** @return the value at the specified index of the {@code shaderBinaryUUID} field. */
-        @NativeType("uint8_t")
-        public byte shaderBinaryUUID(int index) { return VkPhysicalDeviceShaderObjectPropertiesEXT.nshaderBinaryUUID(address(), index); }
+        public @NativeType("uint8_t") byte shaderBinaryUUID(int index) { return VkPhysicalDeviceShaderObjectPropertiesEXT.nshaderBinaryUUID(address(), index); }
         /** @return the value of the {@code shaderBinaryVersion} field. */
-        @NativeType("uint32_t")
-        public int shaderBinaryVersion() { return VkPhysicalDeviceShaderObjectPropertiesEXT.nshaderBinaryVersion(address()); }
+        public @NativeType("uint32_t") int shaderBinaryVersion() { return VkPhysicalDeviceShaderObjectPropertiesEXT.nshaderBinaryVersion(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderObjectPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderObjectPropertiesEXT.nsType(address(), value); return this; }

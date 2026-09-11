@@ -146,29 +146,4 @@ public class ARBVertexAttrib64Bit {
     /** {@code void glVertexArrayVertexAttribLOffsetEXT(GLuint vaobj, GLuint buffer, GLuint index, GLint size, GLenum type, GLsizei stride, GLintptr offset)} */
     public static native void glVertexArrayVertexAttribLOffsetEXT(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int buffer, @NativeType("GLuint") int index, @NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("GLintptr") long offset);
 
-    /** {@code void glVertexAttribL1dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL1dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL1dv(index, v);
-    }
-
-    /** {@code void glVertexAttribL2dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL2dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL2dv(index, v);
-    }
-
-    /** {@code void glVertexAttribL3dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL3dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL3dv(index, v);
-    }
-
-    /** {@code void glVertexAttribL4dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL4dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL4dv(index, v);
-    }
-
-    /** {@code void glGetVertexAttribLdv(GLuint index, GLenum pname, GLdouble * params)} */
-    public static void glGetVertexAttribLdv(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLdouble *") double[] params) {
-        GL41C.glGetVertexAttribLdv(index, pname, params);
-    }
-
 }

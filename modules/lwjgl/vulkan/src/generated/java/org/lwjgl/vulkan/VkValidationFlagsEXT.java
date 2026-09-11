@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
         PDISABLEDVALIDATIONCHECKS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkValidationFlagsEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code disabledValidationCheckCount} field. */
-    @NativeType("uint32_t")
-    public int disabledValidationCheckCount() { return ndisabledValidationCheckCount(address()); }
+    public @NativeType("uint32_t") int disabledValidationCheckCount() { return ndisabledValidationCheckCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDisabledValidationChecks} field. */
-    @NativeType("VkValidationCheckEXT const *")
-    public IntBuffer pDisabledValidationChecks() { return npDisabledValidationChecks(address()); }
+    public @NativeType("VkValidationCheckEXT const *") IntBuffer pDisabledValidationChecks() { return npDisabledValidationChecks(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkValidationFlagsEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
         sType(sType);
         pNext(pNext);
         pDisabledValidationChecks(pDisabledValidationChecks);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
 
     /** Returns a new {@code VkValidationFlagsEXT} instance allocated with {@link BufferUtils}. */
     public static VkValidationFlagsEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkValidationFlagsEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
      * @param capacity the buffer capacity
      */
     public static VkValidationFlagsEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkValidationFlagsEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkValidationFlagsEXT.PNEXT); }
-    /** Unsafe version of {@link #disabledValidationCheckCount}. */
+    /** Unsafe version of {@link #disabledValidationCheckCount() disabledValidationCheckCount}. */
     public static int ndisabledValidationCheckCount(long struct) { return memGetInt(struct + VkValidationFlagsEXT.DISABLEDVALIDATIONCHECKCOUNT); }
     /** Unsafe version of {@link #pDisabledValidationChecks() pDisabledValidationChecks}. */
     public static IntBuffer npDisabledValidationChecks(long struct) { return memIntBuffer(memGetAddress(struct + VkValidationFlagsEXT.PDISABLEDVALIDATIONCHECKS), ndisabledValidationCheckCount(struct)); }
@@ -253,7 +248,10 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
     /** Sets the specified value to the {@code disabledValidationCheckCount} field of the specified {@code struct}. */
     public static void ndisabledValidationCheckCount(long struct, int value) { memPutInt(struct + VkValidationFlagsEXT.DISABLEDVALIDATIONCHECKCOUNT, value); }
     /** Unsafe version of {@link #pDisabledValidationChecks(IntBuffer) pDisabledValidationChecks}. */
-    public static void npDisabledValidationChecks(long struct, IntBuffer value) { memPutAddress(struct + VkValidationFlagsEXT.PDISABLEDVALIDATIONCHECKS, memAddress(value)); ndisabledValidationCheckCount(struct, value.remaining()); }
+    public static void npDisabledValidationChecks(long struct, IntBuffer value) {
+        memPutAddress(struct + VkValidationFlagsEXT.PDISABLEDVALIDATIONCHECKS, memAddress(value));
+        ndisabledValidationCheckCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkValidationFlagsEXT extends Struct<VkValidationFlagsEXT> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkValidationFlagsEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkValidationFlagsEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkValidationFlagsEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkValidationFlagsEXT.npNext(address()); }
         /** @return the value of the {@code disabledValidationCheckCount} field. */
-        @NativeType("uint32_t")
-        public int disabledValidationCheckCount() { return VkValidationFlagsEXT.ndisabledValidationCheckCount(address()); }
+        public @NativeType("uint32_t") int disabledValidationCheckCount() { return VkValidationFlagsEXT.ndisabledValidationCheckCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDisabledValidationChecks} field. */
-        @NativeType("VkValidationCheckEXT const *")
-        public IntBuffer pDisabledValidationChecks() { return VkValidationFlagsEXT.npDisabledValidationChecks(address()); }
+        public @NativeType("VkValidationCheckEXT const *") IntBuffer pDisabledValidationChecks() { return VkValidationFlagsEXT.npDisabledValidationChecks(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkValidationFlagsEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkValidationFlagsEXT.nsType(address(), value); return this; }

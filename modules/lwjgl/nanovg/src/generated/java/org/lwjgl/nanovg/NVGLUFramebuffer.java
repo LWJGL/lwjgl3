@@ -39,7 +39,7 @@ public class NVGLUFramebuffer extends Struct<NVGLUFramebuffer> {
         IMAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -71,21 +71,19 @@ public class NVGLUFramebuffer extends Struct<NVGLUFramebuffer> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NVGLUFramebuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code fbo} field. */
-    @NativeType("GLuint")
-    public int fbo() { return nfbo(address()); }
+    public @NativeType("GLuint") int fbo() { return nfbo(address()); }
     /** @return the value of the {@code rbo} field. */
-    @NativeType("GLuint")
-    public int rbo() { return nrbo(address()); }
+    public @NativeType("GLuint") int rbo() { return nrbo(address()); }
     /** @return the value of the {@code texture} field. */
-    @NativeType("GLuint")
-    public int texture() { return ntexture(address()); }
+    public @NativeType("GLuint") int texture() { return ntexture(address()); }
     /** @return the value of the {@code image} field. */
     public int image() { return nimage(address()); }
 
@@ -118,13 +116,13 @@ public class NVGLUFramebuffer extends Struct<NVGLUFramebuffer> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #fbo}. */
+    /** Unsafe version of {@link #fbo() fbo}. */
     public static int nfbo(long struct) { return memGetInt(struct + NVGLUFramebuffer.FBO); }
-    /** Unsafe version of {@link #rbo}. */
+    /** Unsafe version of {@link #rbo() rbo}. */
     public static int nrbo(long struct) { return memGetInt(struct + NVGLUFramebuffer.RBO); }
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static int ntexture(long struct) { return memGetInt(struct + NVGLUFramebuffer.TEXTURE); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static int nimage(long struct) { return memGetInt(struct + NVGLUFramebuffer.IMAGE); }
 
     // -----------------------------------
@@ -171,14 +169,11 @@ public class NVGLUFramebuffer extends Struct<NVGLUFramebuffer> {
         }
 
         /** @return the value of the {@code fbo} field. */
-        @NativeType("GLuint")
-        public int fbo() { return NVGLUFramebuffer.nfbo(address()); }
+        public @NativeType("GLuint") int fbo() { return NVGLUFramebuffer.nfbo(address()); }
         /** @return the value of the {@code rbo} field. */
-        @NativeType("GLuint")
-        public int rbo() { return NVGLUFramebuffer.nrbo(address()); }
+        public @NativeType("GLuint") int rbo() { return NVGLUFramebuffer.nrbo(address()); }
         /** @return the value of the {@code texture} field. */
-        @NativeType("GLuint")
-        public int texture() { return NVGLUFramebuffer.ntexture(address()); }
+        public @NativeType("GLuint") int texture() { return NVGLUFramebuffer.ntexture(address()); }
         /** @return the value of the {@code image} field. */
         public int image() { return NVGLUFramebuffer.nimage(address()); }
 

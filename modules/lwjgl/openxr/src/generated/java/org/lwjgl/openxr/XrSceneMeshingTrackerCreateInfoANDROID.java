@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSceneMeshingTrackerCreateInfoANDROID extends Struct<XrSceneMeshin
         ENABLENORMALS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSceneMeshingTrackerCreateInfoANDROID extends Struct<XrSceneMeshin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshingTrackerCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code semanticLabelSet} field. */
-    @NativeType("XrSceneMeshSemanticLabelSetANDROID")
-    public int semanticLabelSet() { return nsemanticLabelSet(address()); }
+    public @NativeType("XrSceneMeshSemanticLabelSetANDROID") int semanticLabelSet() { return nsemanticLabelSet(address()); }
     /** @return the value of the {@code enableNormals} field. */
-    @NativeType("XrBool32")
-    public boolean enableNormals() { return nenableNormals(address()) != 0; }
+    public @NativeType("XrBool32") boolean enableNormals() { return nenableNormals(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneMeshingTrackerCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSceneMeshingTrackerCreateInfoANDROID extends Struct<XrSceneMeshin
         next(next);
         semanticLabelSet(semanticLabelSet);
         enableNormals(enableNormals);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSceneMeshingTrackerCreateInfoANDROID extends Struct<XrSceneMeshin
 
     /** Returns a new {@code XrSceneMeshingTrackerCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshingTrackerCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshingTrackerCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSceneMeshingTrackerCreateInfoANDROID extends Struct<XrSceneMeshin
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshingTrackerCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrSceneMeshingTrackerCreateInfoANDROID extends Struct<XrSceneMeshin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMeshingTrackerCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMeshingTrackerCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #semanticLabelSet}. */
+    /** Unsafe version of {@link #semanticLabelSet() semanticLabelSet}. */
     public static int nsemanticLabelSet(long struct) { return memGetInt(struct + XrSceneMeshingTrackerCreateInfoANDROID.SEMANTICLABELSET); }
-    /** Unsafe version of {@link #enableNormals}. */
+    /** Unsafe version of {@link #enableNormals() enableNormals}. */
     public static int nenableNormals(long struct) { return memGetInt(struct + XrSceneMeshingTrackerCreateInfoANDROID.ENABLENORMALS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrSceneMeshingTrackerCreateInfoANDROID extends Struct<XrSceneMeshin
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMeshingTrackerCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMeshingTrackerCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneMeshingTrackerCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneMeshingTrackerCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code semanticLabelSet} field. */
-        @NativeType("XrSceneMeshSemanticLabelSetANDROID")
-        public int semanticLabelSet() { return XrSceneMeshingTrackerCreateInfoANDROID.nsemanticLabelSet(address()); }
+        public @NativeType("XrSceneMeshSemanticLabelSetANDROID") int semanticLabelSet() { return XrSceneMeshingTrackerCreateInfoANDROID.nsemanticLabelSet(address()); }
         /** @return the value of the {@code enableNormals} field. */
-        @NativeType("XrBool32")
-        public boolean enableNormals() { return XrSceneMeshingTrackerCreateInfoANDROID.nenableNormals(address()) != 0; }
+        public @NativeType("XrBool32") boolean enableNormals() { return XrSceneMeshingTrackerCreateInfoANDROID.nenableNormals(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneMeshingTrackerCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSceneMeshingTrackerCreateInfoANDROID.ntype(address(), value); return this; }

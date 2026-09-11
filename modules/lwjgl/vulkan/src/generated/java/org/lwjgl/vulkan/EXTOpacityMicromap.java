@@ -7,15 +7,38 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTOpacityMicromap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateMicromapEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pMicromap);
+        void DestroyMicromapEXT(MemorySegment __functionAddress, @FFMPointer long device, long micromap, @FFMNullable @FFMPointer long pAllocator);
+        void CmdBuildMicromapsEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int infoCount, @FFMPointer long pInfos);
+        int BuildMicromapsEXT(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMUnsigned int infoCount, @FFMPointer long pInfos);
+        int CopyMicromapEXT(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMPointer long pInfo);
+        int CopyMicromapToMemoryEXT(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMPointer long pInfo);
+        int CopyMemoryToMicromapEXT(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMPointer long pInfo);
+        int WriteMicromapsPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int micromapCount, @FFMPointer long pMicromaps, @FFMUnsigned int queryType, long dataSize, @FFMPointer long pData, long stride);
+        void CmdCopyMicromapEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdCopyMicromapToMemoryEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdCopyMemoryToMicromapEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdWriteMicromapsPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int micromapCount, @FFMPointer long pMicromaps, @FFMUnsigned int queryType, long queryPool, @FFMUnsigned int firstQuery);
+        void GetDeviceMicromapCompatibilityEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pVersionInfo, @FFMPointer long pCompatibility);
+        void GetMicromapBuildSizesEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int buildType, @FFMPointer long pBuildInfo, @FFMPointer long pSizeInfo);
+    }
 
     public static final int VK_EXT_OPACITY_MICROMAP_SPEC_VERSION = 2;
 
@@ -106,16 +129,12 @@ public class EXTOpacityMicromap {
 
     /** {@code VkResult vkCreateMicromapEXT(VkDevice device, VkMicromapCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkMicromapEXT * pMicromap)} */
     public static int nvkCreateMicromapEXT(VkDevice device, long pCreateInfo, long pAllocator, long pMicromap) {
-        long __functionAddress = device.getCapabilities().vkCreateMicromapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pMicromap, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateMicromapEXT;
+        return $.CreateMicromapEXT(__functionAddress, device.address(), pCreateInfo, pAllocator, pMicromap);
     }
 
     /** {@code VkResult vkCreateMicromapEXT(VkDevice device, VkMicromapCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkMicromapEXT * pMicromap)} */
-    @NativeType("VkResult")
-    public static int vkCreateMicromapEXT(VkDevice device, @NativeType("VkMicromapCreateInfoEXT const *") VkMicromapCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkMicromapEXT *") LongBuffer pMicromap) {
+    public static @NativeType("VkResult") int vkCreateMicromapEXT(VkDevice device, @NativeType("VkMicromapCreateInfoEXT const *") VkMicromapCreateInfoEXT pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkMicromapEXT *") LongBuffer pMicromap) {
         if (CHECKS) {
             check(pMicromap, 1);
         }
@@ -126,15 +145,12 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkDestroyMicromapEXT(VkDevice device, VkMicromapEXT micromap, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyMicromapEXT(VkDevice device, long micromap, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyMicromapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), micromap, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyMicromapEXT;
+        $.DestroyMicromapEXT(__functionAddress, device.address(), micromap, pAllocator);
     }
 
     /** {@code void vkDestroyMicromapEXT(VkDevice device, VkMicromapEXT micromap, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyMicromapEXT(VkDevice device, @NativeType("VkMicromapEXT") long micromap, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyMicromapEXT(VkDevice device, @NativeType("VkMicromapEXT") long micromap, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyMicromapEXT(device, micromap, memAddressSafe(pAllocator));
     }
 
@@ -142,11 +158,8 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkCmdBuildMicromapsEXT(VkCommandBuffer commandBuffer, uint32_t infoCount, VkMicromapBuildInfoEXT const * pInfos)} */
     public static void nvkCmdBuildMicromapsEXT(VkCommandBuffer commandBuffer, int infoCount, long pInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBuildMicromapsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), infoCount, pInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBuildMicromapsEXT;
+        $.CmdBuildMicromapsEXT(__functionAddress, commandBuffer.address(), infoCount, pInfos);
     }
 
     /** {@code void vkCmdBuildMicromapsEXT(VkCommandBuffer commandBuffer, uint32_t infoCount, VkMicromapBuildInfoEXT const * pInfos)} */
@@ -158,16 +171,12 @@ public class EXTOpacityMicromap {
 
     /** {@code VkResult vkBuildMicromapsEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, uint32_t infoCount, VkMicromapBuildInfoEXT const * pInfos)} */
     public static int nvkBuildMicromapsEXT(VkDevice device, long deferredOperation, int infoCount, long pInfos) {
-        long __functionAddress = device.getCapabilities().vkBuildMicromapsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), deferredOperation, infoCount, pInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBuildMicromapsEXT;
+        return $.BuildMicromapsEXT(__functionAddress, device.address(), deferredOperation, infoCount, pInfos);
     }
 
     /** {@code VkResult vkBuildMicromapsEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, uint32_t infoCount, VkMicromapBuildInfoEXT const * pInfos)} */
-    @NativeType("VkResult")
-    public static int vkBuildMicromapsEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkMicromapBuildInfoEXT const *") VkMicromapBuildInfoEXT.Buffer pInfos) {
+    public static @NativeType("VkResult") int vkBuildMicromapsEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkMicromapBuildInfoEXT const *") VkMicromapBuildInfoEXT.Buffer pInfos) {
         return nvkBuildMicromapsEXT(device, deferredOperation, pInfos.remaining(), pInfos.address());
     }
 
@@ -175,16 +184,12 @@ public class EXTOpacityMicromap {
 
     /** {@code VkResult vkCopyMicromapEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMicromapInfoEXT const * pInfo)} */
     public static int nvkCopyMicromapEXT(VkDevice device, long deferredOperation, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyMicromapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), deferredOperation, pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkCopyMicromapEXT;
+        return $.CopyMicromapEXT(__functionAddress, device.address(), deferredOperation, pInfo);
     }
 
     /** {@code VkResult vkCopyMicromapEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMicromapInfoEXT const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyMicromapEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMicromapInfoEXT const *") VkCopyMicromapInfoEXT pInfo) {
+    public static @NativeType("VkResult") int vkCopyMicromapEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMicromapInfoEXT const *") VkCopyMicromapInfoEXT pInfo) {
         return nvkCopyMicromapEXT(device, deferredOperation, pInfo.address());
     }
 
@@ -192,16 +197,12 @@ public class EXTOpacityMicromap {
 
     /** {@code VkResult vkCopyMicromapToMemoryEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMicromapToMemoryInfoEXT const * pInfo)} */
     public static int nvkCopyMicromapToMemoryEXT(VkDevice device, long deferredOperation, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyMicromapToMemoryEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), deferredOperation, pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkCopyMicromapToMemoryEXT;
+        return $.CopyMicromapToMemoryEXT(__functionAddress, device.address(), deferredOperation, pInfo);
     }
 
     /** {@code VkResult vkCopyMicromapToMemoryEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMicromapToMemoryInfoEXT const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyMicromapToMemoryEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMicromapToMemoryInfoEXT const *") VkCopyMicromapToMemoryInfoEXT pInfo) {
+    public static @NativeType("VkResult") int vkCopyMicromapToMemoryEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMicromapToMemoryInfoEXT const *") VkCopyMicromapToMemoryInfoEXT pInfo) {
         return nvkCopyMicromapToMemoryEXT(device, deferredOperation, pInfo.address());
     }
 
@@ -209,16 +210,12 @@ public class EXTOpacityMicromap {
 
     /** {@code VkResult vkCopyMemoryToMicromapEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMemoryToMicromapInfoEXT const * pInfo)} */
     public static int nvkCopyMemoryToMicromapEXT(VkDevice device, long deferredOperation, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyMemoryToMicromapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), deferredOperation, pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkCopyMemoryToMicromapEXT;
+        return $.CopyMemoryToMicromapEXT(__functionAddress, device.address(), deferredOperation, pInfo);
     }
 
     /** {@code VkResult vkCopyMemoryToMicromapEXT(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMemoryToMicromapInfoEXT const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyMemoryToMicromapEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMemoryToMicromapInfoEXT const *") VkCopyMemoryToMicromapInfoEXT pInfo) {
+    public static @NativeType("VkResult") int vkCopyMemoryToMicromapEXT(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMemoryToMicromapInfoEXT const *") VkCopyMemoryToMicromapInfoEXT pInfo) {
         return nvkCopyMemoryToMicromapEXT(device, deferredOperation, pInfo.address());
     }
 
@@ -226,16 +223,12 @@ public class EXTOpacityMicromap {
 
     /** {@code VkResult vkWriteMicromapsPropertiesEXT(VkDevice device, uint32_t micromapCount, VkMicromapEXT const * pMicromaps, VkQueryType queryType, size_t dataSize, void * pData, size_t stride)} */
     public static int nvkWriteMicromapsPropertiesEXT(VkDevice device, int micromapCount, long pMicromaps, int queryType, long dataSize, long pData, long stride) {
-        long __functionAddress = device.getCapabilities().vkWriteMicromapsPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPPI(device.address(), micromapCount, pMicromaps, queryType, dataSize, pData, stride, __functionAddress);
+        var __functionAddress = device.capabilities().vkWriteMicromapsPropertiesEXT;
+        return $.WriteMicromapsPropertiesEXT(__functionAddress, device.address(), micromapCount, pMicromaps, queryType, dataSize, pData, stride);
     }
 
     /** {@code VkResult vkWriteMicromapsPropertiesEXT(VkDevice device, uint32_t micromapCount, VkMicromapEXT const * pMicromaps, VkQueryType queryType, size_t dataSize, void * pData, size_t stride)} */
-    @NativeType("VkResult")
-    public static int vkWriteMicromapsPropertiesEXT(VkDevice device, @NativeType("VkMicromapEXT const *") LongBuffer pMicromaps, @NativeType("VkQueryType") int queryType, @NativeType("void *") ByteBuffer pData, @NativeType("size_t") long stride) {
+    public static @NativeType("VkResult") int vkWriteMicromapsPropertiesEXT(VkDevice device, @NativeType("VkMicromapEXT const *") LongBuffer pMicromaps, @NativeType("VkQueryType") int queryType, @NativeType("void *") ByteBuffer pData, @NativeType("size_t") long stride) {
         return nvkWriteMicromapsPropertiesEXT(device, pMicromaps.remaining(), memAddress(pMicromaps), queryType, pData.remaining(), memAddress(pData), stride);
     }
 
@@ -243,11 +236,8 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkCmdCopyMicromapEXT(VkCommandBuffer commandBuffer, VkCopyMicromapInfoEXT const * pInfo)} */
     public static void nvkCmdCopyMicromapEXT(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMicromapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMicromapEXT;
+        $.CmdCopyMicromapEXT(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdCopyMicromapEXT(VkCommandBuffer commandBuffer, VkCopyMicromapInfoEXT const * pInfo)} */
@@ -259,11 +249,8 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkCmdCopyMicromapToMemoryEXT(VkCommandBuffer commandBuffer, VkCopyMicromapToMemoryInfoEXT const * pInfo)} */
     public static void nvkCmdCopyMicromapToMemoryEXT(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMicromapToMemoryEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMicromapToMemoryEXT;
+        $.CmdCopyMicromapToMemoryEXT(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdCopyMicromapToMemoryEXT(VkCommandBuffer commandBuffer, VkCopyMicromapToMemoryInfoEXT const * pInfo)} */
@@ -275,11 +262,8 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkCmdCopyMemoryToMicromapEXT(VkCommandBuffer commandBuffer, VkCopyMemoryToMicromapInfoEXT const * pInfo)} */
     public static void nvkCmdCopyMemoryToMicromapEXT(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryToMicromapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryToMicromapEXT;
+        $.CmdCopyMemoryToMicromapEXT(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdCopyMemoryToMicromapEXT(VkCommandBuffer commandBuffer, VkCopyMemoryToMicromapInfoEXT const * pInfo)} */
@@ -291,11 +275,8 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkCmdWriteMicromapsPropertiesEXT(VkCommandBuffer commandBuffer, uint32_t micromapCount, VkMicromapEXT const * pMicromaps, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
     public static void nvkCmdWriteMicromapsPropertiesEXT(VkCommandBuffer commandBuffer, int micromapCount, long pMicromaps, int queryType, long queryPool, int firstQuery) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteMicromapsPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPJV(commandBuffer.address(), micromapCount, pMicromaps, queryType, queryPool, firstQuery, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdWriteMicromapsPropertiesEXT;
+        $.CmdWriteMicromapsPropertiesEXT(__functionAddress, commandBuffer.address(), micromapCount, pMicromaps, queryType, queryPool, firstQuery);
     }
 
     /** {@code void vkCmdWriteMicromapsPropertiesEXT(VkCommandBuffer commandBuffer, uint32_t micromapCount, VkMicromapEXT const * pMicromaps, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
@@ -307,12 +288,11 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkGetDeviceMicromapCompatibilityEXT(VkDevice device, VkMicromapVersionInfoEXT const * pVersionInfo, VkAccelerationStructureCompatibilityKHR * pCompatibility)} */
     public static void nvkGetDeviceMicromapCompatibilityEXT(VkDevice device, long pVersionInfo, long pCompatibility) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceMicromapCompatibilityEXT;
+        var __functionAddress = device.capabilities().vkGetDeviceMicromapCompatibilityEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkMicromapVersionInfoEXT.validate(pVersionInfo);
         }
-        callPPPV(device.address(), pVersionInfo, pCompatibility, __functionAddress);
+        $.GetDeviceMicromapCompatibilityEXT(__functionAddress, device.address(), pVersionInfo, pCompatibility);
     }
 
     /** {@code void vkGetDeviceMicromapCompatibilityEXT(VkDevice device, VkMicromapVersionInfoEXT const * pVersionInfo, VkAccelerationStructureCompatibilityKHR * pCompatibility)} */
@@ -327,57 +307,13 @@ public class EXTOpacityMicromap {
 
     /** {@code void vkGetMicromapBuildSizesEXT(VkDevice device, VkAccelerationStructureBuildTypeKHR buildType, VkMicromapBuildInfoEXT const * pBuildInfo, VkMicromapBuildSizesInfoEXT * pSizeInfo)} */
     public static void nvkGetMicromapBuildSizesEXT(VkDevice device, int buildType, long pBuildInfo, long pSizeInfo) {
-        long __functionAddress = device.getCapabilities().vkGetMicromapBuildSizesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), buildType, pBuildInfo, pSizeInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMicromapBuildSizesEXT;
+        $.GetMicromapBuildSizesEXT(__functionAddress, device.address(), buildType, pBuildInfo, pSizeInfo);
     }
 
     /** {@code void vkGetMicromapBuildSizesEXT(VkDevice device, VkAccelerationStructureBuildTypeKHR buildType, VkMicromapBuildInfoEXT const * pBuildInfo, VkMicromapBuildSizesInfoEXT * pSizeInfo)} */
     public static void vkGetMicromapBuildSizesEXT(VkDevice device, @NativeType("VkAccelerationStructureBuildTypeKHR") int buildType, @NativeType("VkMicromapBuildInfoEXT const *") VkMicromapBuildInfoEXT pBuildInfo, @NativeType("VkMicromapBuildSizesInfoEXT *") VkMicromapBuildSizesInfoEXT pSizeInfo) {
         nvkGetMicromapBuildSizesEXT(device, buildType, pBuildInfo.address(), pSizeInfo.address());
-    }
-
-    /** {@code VkResult vkCreateMicromapEXT(VkDevice device, VkMicromapCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkMicromapEXT * pMicromap)} */
-    @NativeType("VkResult")
-    public static int vkCreateMicromapEXT(VkDevice device, @NativeType("VkMicromapCreateInfoEXT const *") VkMicromapCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkMicromapEXT *") long[] pMicromap) {
-        long __functionAddress = device.getCapabilities().vkCreateMicromapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pMicromap, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pMicromap, __functionAddress);
-    }
-
-    /** {@code VkResult vkWriteMicromapsPropertiesEXT(VkDevice device, uint32_t micromapCount, VkMicromapEXT const * pMicromaps, VkQueryType queryType, size_t dataSize, void * pData, size_t stride)} */
-    @NativeType("VkResult")
-    public static int vkWriteMicromapsPropertiesEXT(VkDevice device, @NativeType("VkMicromapEXT const *") long[] pMicromaps, @NativeType("VkQueryType") int queryType, @NativeType("void *") ByteBuffer pData, @NativeType("size_t") long stride) {
-        long __functionAddress = device.getCapabilities().vkWriteMicromapsPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPPI(device.address(), pMicromaps.length, pMicromaps, queryType, (long)pData.remaining(), memAddress(pData), stride, __functionAddress);
-    }
-
-    /** {@code void vkCmdWriteMicromapsPropertiesEXT(VkCommandBuffer commandBuffer, uint32_t micromapCount, VkMicromapEXT const * pMicromaps, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
-    public static void vkCmdWriteMicromapsPropertiesEXT(VkCommandBuffer commandBuffer, @NativeType("VkMicromapEXT const *") long[] pMicromaps, @NativeType("VkQueryType") int queryType, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int firstQuery) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteMicromapsPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPJV(commandBuffer.address(), pMicromaps.length, pMicromaps, queryType, queryPool, firstQuery, __functionAddress);
-    }
-
-    /** {@code void vkGetDeviceMicromapCompatibilityEXT(VkDevice device, VkMicromapVersionInfoEXT const * pVersionInfo, VkAccelerationStructureCompatibilityKHR * pCompatibility)} */
-    public static void vkGetDeviceMicromapCompatibilityEXT(VkDevice device, @NativeType("VkMicromapVersionInfoEXT const *") VkMicromapVersionInfoEXT pVersionInfo, @NativeType("VkAccelerationStructureCompatibilityKHR *") int[] pCompatibility) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceMicromapCompatibilityEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCompatibility, 1);
-            VkMicromapVersionInfoEXT.validate(pVersionInfo.address());
-        }
-        callPPPV(device.address(), pVersionInfo.address(), pCompatibility, __functionAddress);
     }
 
 }

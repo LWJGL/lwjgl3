@@ -5,12 +5,22 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLXNVDelayBeforeSwap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        @FFMBooleanInt boolean DelayBeforeSwapNV(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long drawable, float seconds);
+    }
 
     protected GLXNVDelayBeforeSwap() {
         throw new UnsupportedOperationException();
@@ -19,15 +29,9 @@ public class GLXNVDelayBeforeSwap {
     // --- [ glXDelayBeforeSwapNV ] ---
 
     /** {@code Bool glXDelayBeforeSwapNV(Display * display, GLXDrawable drawable, GLfloat seconds)} */
-    @NativeType("Bool")
-    public static boolean glXDelayBeforeSwapNV(@NativeType("Display *") long display, @NativeType("GLXDrawable") long drawable, @NativeType("GLfloat") float seconds) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXDelayBeforeSwapNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(drawable);
-        }
-        return callPPI(display, drawable, seconds, __functionAddress) != 0;
+    public static @NativeType("Bool") boolean glXDelayBeforeSwapNV(@NativeType("Display *") long display, @NativeType("GLXDrawable") long drawable, @NativeType("GLfloat") float seconds) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXDelayBeforeSwapNV;
+        return $.DelayBeforeSwapNV(__functionAddress, display, drawable, seconds);
     }
 
 }

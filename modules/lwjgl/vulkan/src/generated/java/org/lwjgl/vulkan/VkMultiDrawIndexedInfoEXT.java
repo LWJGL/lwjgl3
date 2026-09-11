@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMultiDrawIndexedInfoEXT extends Struct<VkMultiDrawIndexedInfoEXT>
         VERTEXOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkMultiDrawIndexedInfoEXT extends Struct<VkMultiDrawIndexedInfoEXT>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMultiDrawIndexedInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code firstIndex} field. */
-    @NativeType("uint32_t")
-    public int firstIndex() { return nfirstIndex(address()); }
+    public @NativeType("uint32_t") int firstIndex() { return nfirstIndex(address()); }
     /** @return the value of the {@code indexCount} field. */
-    @NativeType("uint32_t")
-    public int indexCount() { return nindexCount(address()); }
+    public @NativeType("uint32_t") int indexCount() { return nindexCount(address()); }
     /** @return the value of the {@code vertexOffset} field. */
-    @NativeType("int32_t")
-    public int vertexOffset() { return nvertexOffset(address()); }
+    public @NativeType("int32_t") int vertexOffset() { return nvertexOffset(address()); }
 
     /** Sets the specified value to the {@code firstIndex} field. */
     public VkMultiDrawIndexedInfoEXT firstIndex(@NativeType("uint32_t") int value) { nfirstIndex(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkMultiDrawIndexedInfoEXT extends Struct<VkMultiDrawIndexedInfoEXT>
         firstIndex(firstIndex);
         indexCount(indexCount);
         vertexOffset(vertexOffset);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkMultiDrawIndexedInfoEXT extends Struct<VkMultiDrawIndexedInfoEXT>
 
     /** Returns a new {@code VkMultiDrawIndexedInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkMultiDrawIndexedInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMultiDrawIndexedInfoEXT(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkMultiDrawIndexedInfoEXT extends Struct<VkMultiDrawIndexedInfoEXT>
      * @param capacity the buffer capacity
      */
     public static VkMultiDrawIndexedInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkMultiDrawIndexedInfoEXT extends Struct<VkMultiDrawIndexedInfoEXT>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #firstIndex}. */
+    /** Unsafe version of {@link #firstIndex() firstIndex}. */
     public static int nfirstIndex(long struct) { return memGetInt(struct + VkMultiDrawIndexedInfoEXT.FIRSTINDEX); }
-    /** Unsafe version of {@link #indexCount}. */
+    /** Unsafe version of {@link #indexCount() indexCount}. */
     public static int nindexCount(long struct) { return memGetInt(struct + VkMultiDrawIndexedInfoEXT.INDEXCOUNT); }
-    /** Unsafe version of {@link #vertexOffset}. */
+    /** Unsafe version of {@link #vertexOffset() vertexOffset}. */
     public static int nvertexOffset(long struct) { return memGetInt(struct + VkMultiDrawIndexedInfoEXT.VERTEXOFFSET); }
 
     /** Unsafe version of {@link #firstIndex(int) firstIndex}. */
@@ -285,14 +281,11 @@ public class VkMultiDrawIndexedInfoEXT extends Struct<VkMultiDrawIndexedInfoEXT>
         }
 
         /** @return the value of the {@code firstIndex} field. */
-        @NativeType("uint32_t")
-        public int firstIndex() { return VkMultiDrawIndexedInfoEXT.nfirstIndex(address()); }
+        public @NativeType("uint32_t") int firstIndex() { return VkMultiDrawIndexedInfoEXT.nfirstIndex(address()); }
         /** @return the value of the {@code indexCount} field. */
-        @NativeType("uint32_t")
-        public int indexCount() { return VkMultiDrawIndexedInfoEXT.nindexCount(address()); }
+        public @NativeType("uint32_t") int indexCount() { return VkMultiDrawIndexedInfoEXT.nindexCount(address()); }
         /** @return the value of the {@code vertexOffset} field. */
-        @NativeType("int32_t")
-        public int vertexOffset() { return VkMultiDrawIndexedInfoEXT.nvertexOffset(address()); }
+        public @NativeType("int32_t") int vertexOffset() { return VkMultiDrawIndexedInfoEXT.nvertexOffset(address()); }
 
         /** Sets the specified value to the {@code firstIndex} field. */
         public VkMultiDrawIndexedInfoEXT.Buffer firstIndex(@NativeType("uint32_t") int value) { VkMultiDrawIndexedInfoEXT.nfirstIndex(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoReferenceIntraRefreshInfoKHR extends Struct<VkVideoReference
         DIRTYINTRAREFRESHREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoReferenceIntraRefreshInfoKHR extends Struct<VkVideoReference
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoReferenceIntraRefreshInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dirtyIntraRefreshRegions} field. */
-    @NativeType("uint32_t")
-    public int dirtyIntraRefreshRegions() { return ndirtyIntraRefreshRegions(address()); }
+    public @NativeType("uint32_t") int dirtyIntraRefreshRegions() { return ndirtyIntraRefreshRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoReferenceIntraRefreshInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkVideoReferenceIntraRefreshInfoKHR extends Struct<VkVideoReference
         sType(sType);
         pNext(pNext);
         dirtyIntraRefreshRegions(dirtyIntraRefreshRegions);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkVideoReferenceIntraRefreshInfoKHR extends Struct<VkVideoReference
 
     /** Returns a new {@code VkVideoReferenceIntraRefreshInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoReferenceIntraRefreshInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoReferenceIntraRefreshInfoKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkVideoReferenceIntraRefreshInfoKHR extends Struct<VkVideoReference
      * @param capacity the buffer capacity
      */
     public static VkVideoReferenceIntraRefreshInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkVideoReferenceIntraRefreshInfoKHR extends Struct<VkVideoReference
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoReferenceIntraRefreshInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoReferenceIntraRefreshInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #dirtyIntraRefreshRegions}. */
+    /** Unsafe version of {@link #dirtyIntraRefreshRegions() dirtyIntraRefreshRegions}. */
     public static int ndirtyIntraRefreshRegions(long struct) { return memGetInt(struct + VkVideoReferenceIntraRefreshInfoKHR.DIRTYINTRAREFRESHREGIONS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkVideoReferenceIntraRefreshInfoKHR extends Struct<VkVideoReference
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoReferenceIntraRefreshInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoReferenceIntraRefreshInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoReferenceIntraRefreshInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoReferenceIntraRefreshInfoKHR.npNext(address()); }
         /** @return the value of the {@code dirtyIntraRefreshRegions} field. */
-        @NativeType("uint32_t")
-        public int dirtyIntraRefreshRegions() { return VkVideoReferenceIntraRefreshInfoKHR.ndirtyIntraRefreshRegions(address()); }
+        public @NativeType("uint32_t") int dirtyIntraRefreshRegions() { return VkVideoReferenceIntraRefreshInfoKHR.ndirtyIntraRefreshRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoReferenceIntraRefreshInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoReferenceIntraRefreshInfoKHR.nsType(address(), value); return this; }

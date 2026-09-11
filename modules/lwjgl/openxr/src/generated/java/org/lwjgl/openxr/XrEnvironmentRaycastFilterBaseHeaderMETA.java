@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrEnvironmentRaycastFilterBaseHeaderMETA extends Struct<XrEnvironme
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrEnvironmentRaycastFilterBaseHeaderMETA extends Struct<XrEnvironme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentRaycastFilterBaseHeaderMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEnvironmentRaycastFilterBaseHeaderMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrEnvironmentRaycastFilterBaseHeaderMETA extends Struct<XrEnvironme
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrEnvironmentRaycastFilterBaseHeaderMETA extends Struct<XrEnvironme
 
     /** Returns a new {@code XrEnvironmentRaycastFilterBaseHeaderMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentRaycastFilterBaseHeaderMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentRaycastFilterBaseHeaderMETA(memAddress(container), container);
     }
 
@@ -162,7 +159,7 @@ public class XrEnvironmentRaycastFilterBaseHeaderMETA extends Struct<XrEnvironme
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentRaycastFilterBaseHeaderMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,9 +223,9 @@ public class XrEnvironmentRaycastFilterBaseHeaderMETA extends Struct<XrEnvironme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentRaycastFilterBaseHeaderMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentRaycastFilterBaseHeaderMETA.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -280,11 +277,9 @@ public class XrEnvironmentRaycastFilterBaseHeaderMETA extends Struct<XrEnvironme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentRaycastFilterBaseHeaderMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentRaycastFilterBaseHeaderMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEnvironmentRaycastFilterBaseHeaderMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEnvironmentRaycastFilterBaseHeaderMETA.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEnvironmentRaycastFilterBaseHeaderMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEnvironmentRaycastFilterBaseHeaderMETA.ntype(address(), value); return this; }

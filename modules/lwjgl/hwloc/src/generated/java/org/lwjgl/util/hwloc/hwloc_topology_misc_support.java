@@ -33,7 +33,7 @@ public class hwloc_topology_misc_support extends Struct<hwloc_topology_misc_supp
         IMPORTED_SUPPORT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1)
         );
 
@@ -59,15 +59,15 @@ public class hwloc_topology_misc_support extends Struct<hwloc_topology_misc_supp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_misc_support(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code imported_support} field. */
-    @NativeType("unsigned char")
-    public boolean imported_support() { return nimported_support(address()); }
+    public @NativeType("unsigned char") boolean imported_support() { return nimported_support(address()); }
 
     // -----------------------------------
 
@@ -98,7 +98,7 @@ public class hwloc_topology_misc_support extends Struct<hwloc_topology_misc_supp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #imported_support}. */
+    /** Unsafe version of {@link #imported_support() imported_support}. */
     public static boolean nimported_support(long struct) { return memGetByte(struct + hwloc_topology_misc_support.IMPORTED_SUPPORT) != 0; }
 
     // -----------------------------------
@@ -145,8 +145,7 @@ public class hwloc_topology_misc_support extends Struct<hwloc_topology_misc_supp
         }
 
         /** @return the value of the {@code imported_support} field. */
-        @NativeType("unsigned char")
-        public boolean imported_support() { return hwloc_topology_misc_support.nimported_support(address()); }
+        public @NativeType("unsigned char") boolean imported_support() { return hwloc_topology_misc_support.nimported_support(address()); }
 
     }
 

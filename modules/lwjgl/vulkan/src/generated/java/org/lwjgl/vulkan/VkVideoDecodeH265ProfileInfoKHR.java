@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre>{@code
@@ -40,7 +37,7 @@ public class VkVideoDecodeH265ProfileInfoKHR extends Struct<VkVideoDecodeH265Pro
         STDPROFILEIDC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -70,21 +67,19 @@ public class VkVideoDecodeH265ProfileInfoKHR extends Struct<VkVideoDecodeH265Pro
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoDecodeH265ProfileInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stdProfileIdc} field. */
-    @NativeType("StdVideoH265ProfileIdc")
-    public int stdProfileIdc() { return nstdProfileIdc(address()); }
+    public @NativeType("StdVideoH265ProfileIdc") int stdProfileIdc() { return nstdProfileIdc(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoDecodeH265ProfileInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -104,7 +99,6 @@ public class VkVideoDecodeH265ProfileInfoKHR extends Struct<VkVideoDecodeH265Pro
         sType(sType);
         pNext(pNext);
         stdProfileIdc(stdProfileIdc);
-
         return this;
     }
 
@@ -134,7 +128,7 @@ public class VkVideoDecodeH265ProfileInfoKHR extends Struct<VkVideoDecodeH265Pro
 
     /** Returns a new {@code VkVideoDecodeH265ProfileInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoDecodeH265ProfileInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoDecodeH265ProfileInfoKHR(memAddress(container), container);
     }
 
@@ -172,7 +166,7 @@ public class VkVideoDecodeH265ProfileInfoKHR extends Struct<VkVideoDecodeH265Pro
      * @param capacity the buffer capacity
      */
     public static VkVideoDecodeH265ProfileInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +225,11 @@ public class VkVideoDecodeH265ProfileInfoKHR extends Struct<VkVideoDecodeH265Pro
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoDecodeH265ProfileInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoDecodeH265ProfileInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #stdProfileIdc}. */
+    /** Unsafe version of {@link #stdProfileIdc() stdProfileIdc}. */
     public static int nstdProfileIdc(long struct) { return memGetInt(struct + VkVideoDecodeH265ProfileInfoKHR.STDPROFILEIDC); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -289,14 +283,11 @@ public class VkVideoDecodeH265ProfileInfoKHR extends Struct<VkVideoDecodeH265Pro
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoDecodeH265ProfileInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoDecodeH265ProfileInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoDecodeH265ProfileInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoDecodeH265ProfileInfoKHR.npNext(address()); }
         /** @return the value of the {@code stdProfileIdc} field. */
-        @NativeType("StdVideoH265ProfileIdc")
-        public int stdProfileIdc() { return VkVideoDecodeH265ProfileInfoKHR.nstdProfileIdc(address()); }
+        public @NativeType("StdVideoH265ProfileIdc") int stdProfileIdc() { return VkVideoDecodeH265ProfileInfoKHR.nstdProfileIdc(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoDecodeH265ProfileInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoDecodeH265ProfileInfoKHR.nsType(address(), value); return this; }

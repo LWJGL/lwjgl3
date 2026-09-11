@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -47,7 +49,7 @@ public class RMTPropertyValue extends Struct<RMTPropertyValue> implements Native
         F64;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(4),
             __member(4),
             __member(4),
@@ -69,6 +71,20 @@ public class RMTPropertyValue extends Struct<RMTPropertyValue> implements Native
         F64 = layout.offsetof(6);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final UnionBinder<FFM> $ = ffmUnion(FFM.class, Remotery.LazyInit.BINDER_CONFIG)
+        .m("Bool", uint32_t)
+        .m("S32", int32_t)
+        .m("U32", uint32_t)
+        .m("F32", float32)
+        .m("S64", int64_t)
+        .m("U64", uint64_t)
+        .m("F64", float64)
+        .build();
+
     protected RMTPropertyValue(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -85,33 +101,27 @@ public class RMTPropertyValue extends Struct<RMTPropertyValue> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RMTPropertyValue(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Bool} field. */
-    @NativeType("rmtBool")
-    public boolean Bool() { return nBool(address()) != 0; }
+    public @NativeType("rmtBool") boolean Bool() { return nBool(address()) != 0; }
     /** @return the value of the {@code S32} field. */
-    @NativeType("rmtS32")
-    public int S32() { return nS32(address()); }
+    public @NativeType("rmtS32") int S32() { return nS32(address()); }
     /** @return the value of the {@code U32} field. */
-    @NativeType("rmtU32")
-    public int U32() { return nU32(address()); }
+    public @NativeType("rmtU32") int U32() { return nU32(address()); }
     /** @return the value of the {@code F32} field. */
-    @NativeType("rmtF32")
-    public float F32() { return nF32(address()); }
+    public @NativeType("rmtF32") float F32() { return nF32(address()); }
     /** @return the value of the {@code S64} field. */
-    @NativeType("rmtS64")
-    public long S64() { return nS64(address()); }
+    public @NativeType("rmtS64") long S64() { return nS64(address()); }
     /** @return the value of the {@code U64} field. */
-    @NativeType("rmtU64")
-    public long U64() { return nU64(address()); }
+    public @NativeType("rmtU64") long U64() { return nU64(address()); }
     /** @return the value of the {@code F64} field. */
-    @NativeType("rmtF64")
-    public double F64() { return nF64(address()); }
+    public @NativeType("rmtF64") double F64() { return nF64(address()); }
 
     /** Sets the specified value to the {@code Bool} field. */
     public RMTPropertyValue Bool(@NativeType("rmtBool") boolean value) { nBool(address(), value ? 1 : 0); return this; }
@@ -154,7 +164,7 @@ public class RMTPropertyValue extends Struct<RMTPropertyValue> implements Native
 
     /** Returns a new {@code RMTPropertyValue} instance allocated with {@link BufferUtils}. */
     public static RMTPropertyValue create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RMTPropertyValue(memAddress(container), container);
     }
 
@@ -192,7 +202,7 @@ public class RMTPropertyValue extends Struct<RMTPropertyValue> implements Native
      * @param capacity the buffer capacity
      */
     public static RMTPropertyValue.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,19 +261,19 @@ public class RMTPropertyValue extends Struct<RMTPropertyValue> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Bool}. */
+    /** Unsafe version of {@link #Bool() Bool}. */
     public static int nBool(long struct) { return memGetInt(struct + RMTPropertyValue.BOOL); }
-    /** Unsafe version of {@link #S32}. */
+    /** Unsafe version of {@link #S32() S32}. */
     public static int nS32(long struct) { return memGetInt(struct + RMTPropertyValue.S32); }
-    /** Unsafe version of {@link #U32}. */
+    /** Unsafe version of {@link #U32() U32}. */
     public static int nU32(long struct) { return memGetInt(struct + RMTPropertyValue.U32); }
-    /** Unsafe version of {@link #F32}. */
+    /** Unsafe version of {@link #F32() F32}. */
     public static float nF32(long struct) { return memGetFloat(struct + RMTPropertyValue.F32); }
-    /** Unsafe version of {@link #S64}. */
+    /** Unsafe version of {@link #S64() S64}. */
     public static long nS64(long struct) { return memGetLong(struct + RMTPropertyValue.S64); }
-    /** Unsafe version of {@link #U64}. */
+    /** Unsafe version of {@link #U64() U64}. */
     public static long nU64(long struct) { return memGetLong(struct + RMTPropertyValue.U64); }
-    /** Unsafe version of {@link #F64}. */
+    /** Unsafe version of {@link #F64() F64}. */
     public static double nF64(long struct) { return memGetDouble(struct + RMTPropertyValue.F64); }
 
     /** Unsafe version of {@link #Bool(boolean) Bool}. */
@@ -325,26 +335,19 @@ public class RMTPropertyValue extends Struct<RMTPropertyValue> implements Native
         }
 
         /** @return the value of the {@code Bool} field. */
-        @NativeType("rmtBool")
-        public boolean Bool() { return RMTPropertyValue.nBool(address()) != 0; }
+        public @NativeType("rmtBool") boolean Bool() { return RMTPropertyValue.nBool(address()) != 0; }
         /** @return the value of the {@code S32} field. */
-        @NativeType("rmtS32")
-        public int S32() { return RMTPropertyValue.nS32(address()); }
+        public @NativeType("rmtS32") int S32() { return RMTPropertyValue.nS32(address()); }
         /** @return the value of the {@code U32} field. */
-        @NativeType("rmtU32")
-        public int U32() { return RMTPropertyValue.nU32(address()); }
+        public @NativeType("rmtU32") int U32() { return RMTPropertyValue.nU32(address()); }
         /** @return the value of the {@code F32} field. */
-        @NativeType("rmtF32")
-        public float F32() { return RMTPropertyValue.nF32(address()); }
+        public @NativeType("rmtF32") float F32() { return RMTPropertyValue.nF32(address()); }
         /** @return the value of the {@code S64} field. */
-        @NativeType("rmtS64")
-        public long S64() { return RMTPropertyValue.nS64(address()); }
+        public @NativeType("rmtS64") long S64() { return RMTPropertyValue.nS64(address()); }
         /** @return the value of the {@code U64} field. */
-        @NativeType("rmtU64")
-        public long U64() { return RMTPropertyValue.nU64(address()); }
+        public @NativeType("rmtU64") long U64() { return RMTPropertyValue.nU64(address()); }
         /** @return the value of the {@code F64} field. */
-        @NativeType("rmtF64")
-        public double F64() { return RMTPropertyValue.nF64(address()); }
+        public @NativeType("rmtF64") double F64() { return RMTPropertyValue.nF64(address()); }
 
         /** Sets the specified value to the {@code Bool} field. */
         public RMTPropertyValue.Buffer Bool(@NativeType("rmtBool") boolean value) { RMTPropertyValue.nBool(address(), value ? 1 : 0); return this; }

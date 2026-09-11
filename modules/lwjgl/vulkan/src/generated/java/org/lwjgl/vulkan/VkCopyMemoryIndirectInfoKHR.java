@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkCopyMemoryIndirectInfoKHR extends Struct<VkCopyMemoryIndirectInfo
     static {
         VkStridedDeviceAddressRangeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,27 +81,23 @@ public class VkCopyMemoryIndirectInfoKHR extends Struct<VkCopyMemoryIndirectInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyMemoryIndirectInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcCopyFlags} field. */
-    @NativeType("VkAddressCopyFlagsKHR")
-    public int srcCopyFlags() { return nsrcCopyFlags(address()); }
+    public @NativeType("VkAddressCopyFlagsKHR") int srcCopyFlags() { return nsrcCopyFlags(address()); }
     /** @return the value of the {@code dstCopyFlags} field. */
-    @NativeType("VkAddressCopyFlagsKHR")
-    public int dstCopyFlags() { return ndstCopyFlags(address()); }
+    public @NativeType("VkAddressCopyFlagsKHR") int dstCopyFlags() { return ndstCopyFlags(address()); }
     /** @return the value of the {@code copyCount} field. */
-    @NativeType("uint32_t")
-    public int copyCount() { return ncopyCount(address()); }
+    public @NativeType("uint32_t") int copyCount() { return ncopyCount(address()); }
     /** @return a {@link VkStridedDeviceAddressRangeKHR} view of the {@code copyAddressRange} field. */
     public VkStridedDeviceAddressRangeKHR copyAddressRange() { return ncopyAddressRange(address()); }
 
@@ -138,7 +133,6 @@ public class VkCopyMemoryIndirectInfoKHR extends Struct<VkCopyMemoryIndirectInfo
         dstCopyFlags(dstCopyFlags);
         copyCount(copyCount);
         copyAddressRange(copyAddressRange);
-
         return this;
     }
 
@@ -168,7 +162,7 @@ public class VkCopyMemoryIndirectInfoKHR extends Struct<VkCopyMemoryIndirectInfo
 
     /** Returns a new {@code VkCopyMemoryIndirectInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkCopyMemoryIndirectInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyMemoryIndirectInfoKHR(memAddress(container), container);
     }
 
@@ -206,7 +200,7 @@ public class VkCopyMemoryIndirectInfoKHR extends Struct<VkCopyMemoryIndirectInfo
      * @param capacity the buffer capacity
      */
     public static VkCopyMemoryIndirectInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +259,17 @@ public class VkCopyMemoryIndirectInfoKHR extends Struct<VkCopyMemoryIndirectInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCopyMemoryIndirectInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCopyMemoryIndirectInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #srcCopyFlags}. */
+    /** Unsafe version of {@link #srcCopyFlags() srcCopyFlags}. */
     public static int nsrcCopyFlags(long struct) { return memGetInt(struct + VkCopyMemoryIndirectInfoKHR.SRCCOPYFLAGS); }
-    /** Unsafe version of {@link #dstCopyFlags}. */
+    /** Unsafe version of {@link #dstCopyFlags() dstCopyFlags}. */
     public static int ndstCopyFlags(long struct) { return memGetInt(struct + VkCopyMemoryIndirectInfoKHR.DSTCOPYFLAGS); }
-    /** Unsafe version of {@link #copyCount}. */
+    /** Unsafe version of {@link #copyCount() copyCount}. */
     public static int ncopyCount(long struct) { return memGetInt(struct + VkCopyMemoryIndirectInfoKHR.COPYCOUNT); }
-    /** Unsafe version of {@link #copyAddressRange}. */
+    /** Unsafe version of {@link #copyAddressRange() copyAddressRange}. */
     public static VkStridedDeviceAddressRangeKHR ncopyAddressRange(long struct) { return VkStridedDeviceAddressRangeKHR.create(struct + VkCopyMemoryIndirectInfoKHR.COPYADDRESSRANGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -335,20 +329,15 @@ public class VkCopyMemoryIndirectInfoKHR extends Struct<VkCopyMemoryIndirectInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCopyMemoryIndirectInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCopyMemoryIndirectInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCopyMemoryIndirectInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCopyMemoryIndirectInfoKHR.npNext(address()); }
         /** @return the value of the {@code srcCopyFlags} field. */
-        @NativeType("VkAddressCopyFlagsKHR")
-        public int srcCopyFlags() { return VkCopyMemoryIndirectInfoKHR.nsrcCopyFlags(address()); }
+        public @NativeType("VkAddressCopyFlagsKHR") int srcCopyFlags() { return VkCopyMemoryIndirectInfoKHR.nsrcCopyFlags(address()); }
         /** @return the value of the {@code dstCopyFlags} field. */
-        @NativeType("VkAddressCopyFlagsKHR")
-        public int dstCopyFlags() { return VkCopyMemoryIndirectInfoKHR.ndstCopyFlags(address()); }
+        public @NativeType("VkAddressCopyFlagsKHR") int dstCopyFlags() { return VkCopyMemoryIndirectInfoKHR.ndstCopyFlags(address()); }
         /** @return the value of the {@code copyCount} field. */
-        @NativeType("uint32_t")
-        public int copyCount() { return VkCopyMemoryIndirectInfoKHR.ncopyCount(address()); }
+        public @NativeType("uint32_t") int copyCount() { return VkCopyMemoryIndirectInfoKHR.ncopyCount(address()); }
         /** @return a {@link VkStridedDeviceAddressRangeKHR} view of the {@code copyAddressRange} field. */
         public VkStridedDeviceAddressRangeKHR copyAddressRange() { return VkCopyMemoryIndirectInfoKHR.ncopyAddressRange(address()); }
 

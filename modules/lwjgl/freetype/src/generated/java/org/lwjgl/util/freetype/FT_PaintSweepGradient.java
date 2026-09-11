@@ -41,7 +41,7 @@ public class FT_PaintSweepGradient extends Struct<FT_PaintSweepGradient> {
         FT_ColorLine.createSafe(NULL);
         FT_Vector.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_ColorLine.SIZEOF, FT_ColorLine.ALIGNOF),
             __member(FT_Vector.SIZEOF, FT_Vector.ALIGNOF),
             __member(CLONG_SIZE),
@@ -73,7 +73,8 @@ public class FT_PaintSweepGradient extends Struct<FT_PaintSweepGradient> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintSweepGradient(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -84,11 +85,9 @@ public class FT_PaintSweepGradient extends Struct<FT_PaintSweepGradient> {
     /** @return a {@link FT_Vector} view of the {@code center} field. */
     public FT_Vector center() { return ncenter(address()); }
     /** @return the value of the {@code start_angle} field. */
-    @NativeType("FT_Fixed")
-    public long start_angle() { return nstart_angle(address()); }
+    public @NativeType("FT_Fixed") long start_angle() { return nstart_angle(address()); }
     /** @return the value of the {@code end_angle} field. */
-    @NativeType("FT_Fixed")
-    public long end_angle() { return nend_angle(address()); }
+    public @NativeType("FT_Fixed") long end_angle() { return nend_angle(address()); }
 
     // -----------------------------------
 
@@ -119,13 +118,13 @@ public class FT_PaintSweepGradient extends Struct<FT_PaintSweepGradient> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #colorline}. */
+    /** Unsafe version of {@link #colorline() colorline}. */
     public static FT_ColorLine ncolorline(long struct) { return FT_ColorLine.create(struct + FT_PaintSweepGradient.COLORLINE); }
-    /** Unsafe version of {@link #center}. */
+    /** Unsafe version of {@link #center() center}. */
     public static FT_Vector ncenter(long struct) { return FT_Vector.create(struct + FT_PaintSweepGradient.CENTER); }
-    /** Unsafe version of {@link #start_angle}. */
+    /** Unsafe version of {@link #start_angle() start_angle}. */
     public static long nstart_angle(long struct) { return memGetCLong(struct + FT_PaintSweepGradient.START_ANGLE); }
-    /** Unsafe version of {@link #end_angle}. */
+    /** Unsafe version of {@link #end_angle() end_angle}. */
     public static long nend_angle(long struct) { return memGetCLong(struct + FT_PaintSweepGradient.END_ANGLE); }
 
     // -----------------------------------
@@ -176,11 +175,9 @@ public class FT_PaintSweepGradient extends Struct<FT_PaintSweepGradient> {
         /** @return a {@link FT_Vector} view of the {@code center} field. */
         public FT_Vector center() { return FT_PaintSweepGradient.ncenter(address()); }
         /** @return the value of the {@code start_angle} field. */
-        @NativeType("FT_Fixed")
-        public long start_angle() { return FT_PaintSweepGradient.nstart_angle(address()); }
+        public @NativeType("FT_Fixed") long start_angle() { return FT_PaintSweepGradient.nstart_angle(address()); }
         /** @return the value of the {@code end_angle} field. */
-        @NativeType("FT_Fixed")
-        public long end_angle() { return FT_PaintSweepGradient.nend_angle(address()); }
+        public @NativeType("FT_Fixed") long end_angle() { return FT_PaintSweepGradient.nend_angle(address()); }
 
     }
 

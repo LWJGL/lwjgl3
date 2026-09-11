@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDPassthroughCameraState {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetPassthroughCameraStateANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long getInfo, @FFMPointer long cameraStateOutput);
+    }
 
     public static final int XR_ANDROID_passthrough_camera_state_SPEC_VERSION = 1;
 
@@ -37,16 +47,12 @@ public class ANDROIDPassthroughCameraState {
 
     /** {@code XrResult xrGetPassthroughCameraStateANDROID(XrSession session, XrPassthroughCameraStateGetInfoANDROID const * getInfo, XrPassthroughCameraStateANDROID * cameraStateOutput)} */
     public static int nxrGetPassthroughCameraStateANDROID(XrSession session, long getInfo, long cameraStateOutput) {
-        long __functionAddress = session.getCapabilities().xrGetPassthroughCameraStateANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), getInfo, cameraStateOutput, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetPassthroughCameraStateANDROID;
+        return $.GetPassthroughCameraStateANDROID(__functionAddress, session.address(), getInfo, cameraStateOutput);
     }
 
     /** {@code XrResult xrGetPassthroughCameraStateANDROID(XrSession session, XrPassthroughCameraStateGetInfoANDROID const * getInfo, XrPassthroughCameraStateANDROID * cameraStateOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetPassthroughCameraStateANDROID(XrSession session, @NativeType("XrPassthroughCameraStateGetInfoANDROID const *") XrPassthroughCameraStateGetInfoANDROID getInfo, @NativeType("XrPassthroughCameraStateANDROID *") IntBuffer cameraStateOutput) {
+    public static @NativeType("XrResult") int xrGetPassthroughCameraStateANDROID(XrSession session, @NativeType("XrPassthroughCameraStateGetInfoANDROID const *") XrPassthroughCameraStateGetInfoANDROID getInfo, @NativeType("XrPassthroughCameraStateANDROID *") IntBuffer cameraStateOutput) {
         if (CHECKS) {
             check(cameraStateOutput, 1);
         }

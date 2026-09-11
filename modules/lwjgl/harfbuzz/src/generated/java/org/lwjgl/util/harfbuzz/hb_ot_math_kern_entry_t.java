@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class hb_ot_math_kern_entry_t extends Struct<hb_ot_math_kern_entry_t> imp
         KERN_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class hb_ot_math_kern_entry_t extends Struct<hb_ot_math_kern_entry_t> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_ot_math_kern_entry_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code max_correction_height} field. */
-    @NativeType("hb_position_t")
-    public int max_correction_height() { return nmax_correction_height(address()); }
+    public @NativeType("hb_position_t") int max_correction_height() { return nmax_correction_height(address()); }
     /** @return the value of the {@code kern_value} field. */
-    @NativeType("hb_position_t")
-    public int kern_value() { return nkern_value(address()); }
+    public @NativeType("hb_position_t") int kern_value() { return nkern_value(address()); }
 
     /** Sets the specified value to the {@code max_correction_height} field. */
     public hb_ot_math_kern_entry_t max_correction_height(@NativeType("hb_position_t") int value) { nmax_correction_height(address(), value); return this; }
@@ -89,7 +87,6 @@ public class hb_ot_math_kern_entry_t extends Struct<hb_ot_math_kern_entry_t> imp
     ) {
         max_correction_height(max_correction_height);
         kern_value(kern_value);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class hb_ot_math_kern_entry_t extends Struct<hb_ot_math_kern_entry_t> imp
 
     /** Returns a new {@code hb_ot_math_kern_entry_t} instance allocated with {@link BufferUtils}. */
     public static hb_ot_math_kern_entry_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_ot_math_kern_entry_t(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class hb_ot_math_kern_entry_t extends Struct<hb_ot_math_kern_entry_t> imp
      * @param capacity the buffer capacity
      */
     public static hb_ot_math_kern_entry_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class hb_ot_math_kern_entry_t extends Struct<hb_ot_math_kern_entry_t> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #max_correction_height}. */
+    /** Unsafe version of {@link #max_correction_height() max_correction_height}. */
     public static int nmax_correction_height(long struct) { return memGetInt(struct + hb_ot_math_kern_entry_t.MAX_CORRECTION_HEIGHT); }
-    /** Unsafe version of {@link #kern_value}. */
+    /** Unsafe version of {@link #kern_value() kern_value}. */
     public static int nkern_value(long struct) { return memGetInt(struct + hb_ot_math_kern_entry_t.KERN_VALUE); }
 
     /** Unsafe version of {@link #max_correction_height(int) max_correction_height}. */
@@ -270,11 +267,9 @@ public class hb_ot_math_kern_entry_t extends Struct<hb_ot_math_kern_entry_t> imp
         }
 
         /** @return the value of the {@code max_correction_height} field. */
-        @NativeType("hb_position_t")
-        public int max_correction_height() { return hb_ot_math_kern_entry_t.nmax_correction_height(address()); }
+        public @NativeType("hb_position_t") int max_correction_height() { return hb_ot_math_kern_entry_t.nmax_correction_height(address()); }
         /** @return the value of the {@code kern_value} field. */
-        @NativeType("hb_position_t")
-        public int kern_value() { return hb_ot_math_kern_entry_t.nkern_value(address()); }
+        public @NativeType("hb_position_t") int kern_value() { return hb_ot_math_kern_entry_t.nkern_value(address()); }
 
         /** Sets the specified value to the {@code max_correction_height} field. */
         public hb_ot_math_kern_entry_t.Buffer max_correction_height(@NativeType("hb_position_t") int value) { hb_ot_math_kern_entry_t.nmax_correction_height(address(), value); return this; }

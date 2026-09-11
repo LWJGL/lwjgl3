@@ -7,15 +7,25 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MSFTCompositionLayerReprojection {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateReprojectionModesMSFT(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int viewConfigurationType, @FFMUnsigned int modeCapacityInput, @FFMPointer long modeCountOutput, @FFMNullable @FFMPointer long modes);
+    }
 
     public static final int XR_MSFT_composition_layer_reprojection_SPEC_VERSION = 1;
 
@@ -41,16 +51,12 @@ public class MSFTCompositionLayerReprojection {
 
     /** {@code XrResult xrEnumerateReprojectionModesMSFT(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, uint32_t modeCapacityInput, uint32_t * modeCountOutput, XrReprojectionModeMSFT * modes)} */
     public static int nxrEnumerateReprojectionModesMSFT(XrInstance instance, long systemId, int viewConfigurationType, int modeCapacityInput, long modeCountOutput, long modes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateReprojectionModesMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, viewConfigurationType, modeCapacityInput, modeCountOutput, modes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateReprojectionModesMSFT;
+        return $.EnumerateReprojectionModesMSFT(__functionAddress, instance.address(), systemId, viewConfigurationType, modeCapacityInput, modeCountOutput, modes);
     }
 
     /** {@code XrResult xrEnumerateReprojectionModesMSFT(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, uint32_t modeCapacityInput, uint32_t * modeCountOutput, XrReprojectionModeMSFT * modes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateReprojectionModesMSFT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t *") IntBuffer modeCountOutput, @NativeType("XrReprojectionModeMSFT *") @Nullable IntBuffer modes) {
+    public static @NativeType("XrResult") int xrEnumerateReprojectionModesMSFT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t *") IntBuffer modeCountOutput, @Nullable @NativeType("XrReprojectionModeMSFT *") IntBuffer modes) {
         if (CHECKS) {
             check(modeCountOutput, 1);
         }

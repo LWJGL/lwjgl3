@@ -7,15 +7,27 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class CL30 extends CL22 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int SetContextDestructorCallback(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long pfn_notify, @FFMNullable @FFMPointer long user_data);
+        @FFMPointer long CreateBufferWithProperties(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long properties, long flags, long size, @FFMNullable @FFMPointer long host_ptr, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long CreateImageWithProperties(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long properties, long flags, @FFMPointer long image_format, @FFMPointer long image_desc, @FFMNullable @FFMPointer long host_ptr, @FFMNullable @FFMPointer long errcode_ret);
+    }
 
     public static final int CL_VERSION_3_0 = 1;
 
@@ -91,32 +103,28 @@ public class CL30 extends CL22 {
     // --- [ CL_VERSION_MAJOR ] ---
 
     /** {@code uint32_t CL_VERSION_MAJOR(uint32_t version)} */
-    @NativeType("uint32_t")
-    public static int CL_VERSION_MAJOR(@NativeType("uint32_t") int version) {
+    public static @NativeType("uint32_t") int CL_VERSION_MAJOR(@NativeType("uint32_t") int version) {
         return version >>> (CL_VERSION_MINOR_BITS + CL_VERSION_PATCH_BITS);
     }
 
     // --- [ CL_VERSION_MINOR ] ---
 
     /** {@code uint32_t CL_VERSION_MINOR(uint32_t version)} */
-    @NativeType("uint32_t")
-    public static int CL_VERSION_MINOR(@NativeType("uint32_t") int version) {
+    public static @NativeType("uint32_t") int CL_VERSION_MINOR(@NativeType("uint32_t") int version) {
         return (version >>> CL_VERSION_PATCH_BITS) & CL_VERSION_MINOR_MASK;
     }
 
     // --- [ CL_VERSION_PATCH ] ---
 
     /** {@code uint32_t CL_VERSION_PATCH(uint32_t version)} */
-    @NativeType("uint32_t")
-    public static int CL_VERSION_PATCH(@NativeType("uint32_t") int version) {
+    public static @NativeType("uint32_t") int CL_VERSION_PATCH(@NativeType("uint32_t") int version) {
         return version & CL_VERSION_PATCH_MASK;
     }
 
     // --- [ CL_MAKE_VERSION ] ---
 
     /** {@code uint32_t CL_MAKE_VERSION(uint32_t major, uint32_t minor, uint32_t patch)} */
-    @NativeType("uint32_t")
-    public static int CL_MAKE_VERSION(@NativeType("uint32_t") int major, @NativeType("uint32_t") int minor, @NativeType("uint32_t") int patch) {
+    public static @NativeType("uint32_t") int CL_MAKE_VERSION(@NativeType("uint32_t") int major, @NativeType("uint32_t") int minor, @NativeType("uint32_t") int patch) {
         return ((major & CL_VERSION_MAJOR_MASK) << (CL_VERSION_MINOR_BITS + CL_VERSION_PATCH_BITS)) |
                ((minor & CL_VERSION_MINOR_MASK) << CL_VERSION_PATCH_BITS) |
                (patch & CL_VERSION_PATCH_MASK);
@@ -126,17 +134,12 @@ public class CL30 extends CL22 {
 
     /** {@code cl_int clSetContextDestructorCallback(cl_context context, void (*) (cl_context, void *) pfn_notify, void * user_data)} */
     public static int nclSetContextDestructorCallback(long context, long pfn_notify, long user_data) {
-        long __functionAddress = CL.getICD().clSetContextDestructorCallback;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPPI(context, pfn_notify, user_data, __functionAddress);
+        var __functionAddress = CL.getICD().clSetContextDestructorCallback;
+        return $.SetContextDestructorCallback(__functionAddress, context, pfn_notify, user_data);
     }
 
     /** {@code cl_int clSetContextDestructorCallback(cl_context context, void (*) (cl_context, void *) pfn_notify, void * user_data)} */
-    @NativeType("cl_int")
-    public static int clSetContextDestructorCallback(@NativeType("cl_context") long context, @NativeType("void (*) (cl_context, void *)") CLContextDestructorCallbackI pfn_notify, @NativeType("void *") long user_data) {
+    public static @NativeType("cl_int") int clSetContextDestructorCallback(@NativeType("cl_context") long context, @NativeType("void (*) (cl_context, void *)") CLContextDestructorCallback pfn_notify, @NativeType("void *") long user_data) {
         return nclSetContextDestructorCallback(context, pfn_notify.address(), user_data);
     }
 
@@ -144,17 +147,12 @@ public class CL30 extends CL22 {
 
     /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
     public static long nclCreateBufferWithProperties(long context, long properties, long flags, long size, long host_ptr, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBufferWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPJPPPP(context, properties, flags, size, host_ptr, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateBufferWithProperties;
+        return $.CreateBufferWithProperties(__functionAddress, context, properties, flags, size, host_ptr, errcode_ret);
     }
 
     /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("size_t") long size, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBufferWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("size_t") long size, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -163,8 +161,7 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ByteBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBufferWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ByteBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -173,8 +170,7 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ShortBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBufferWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ShortBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -183,8 +179,7 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") IntBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBufferWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") IntBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -193,8 +188,7 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") FloatBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBufferWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") FloatBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -203,8 +197,7 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") DoubleBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBufferWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") DoubleBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -216,17 +209,12 @@ public class CL30 extends CL22 {
 
     /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
     public static long nclCreateImageWithProperties(long context, long properties, long flags, long image_format, long image_desc, long host_ptr, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImageWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPJPPPPP(context, properties, flags, image_format, image_desc, host_ptr, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateImageWithProperties;
+        return $.CreateImageWithProperties(__functionAddress, context, properties, flags, image_format, image_desc, host_ptr, errcode_ret);
     }
 
     /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") @Nullable ByteBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImageWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @Nullable @NativeType("void *") ByteBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -235,8 +223,7 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") @Nullable ShortBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImageWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @Nullable @NativeType("void *") ShortBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -245,8 +232,7 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") @Nullable IntBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImageWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @Nullable @NativeType("void *") IntBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -255,130 +241,12 @@ public class CL30 extends CL22 {
     }
 
     /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") @Nullable LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") @Nullable FloatBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImageWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_mem_properties const *") LongBuffer properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @Nullable @NativeType("void *") FloatBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
         }
         return nclCreateImageWithProperties(context, memAddressSafe(properties), flags, image_format.address(), image_desc.address(), memAddressSafe(host_ptr), memAddressSafe(errcode_ret));
-    }
-
-    /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ByteBuffer host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBufferWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPP(context, properties, flags, (long)host_ptr.remaining(), memAddress(host_ptr), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") short[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBufferWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPP(context, properties, flags, Integer.toUnsignedLong(host_ptr.length) << 1, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") int[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBufferWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPP(context, properties, flags, Integer.toUnsignedLong(host_ptr.length) << 2, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") float[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBufferWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPP(context, properties, flags, Integer.toUnsignedLong(host_ptr.length) << 2, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBufferWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBufferWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("void *") double[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBufferWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPP(context, properties, flags, Integer.toUnsignedLong(host_ptr.length) << 3, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") @Nullable ByteBuffer host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImageWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPPP(context, properties, flags, image_format.address(), image_desc.address(), memAddressSafe(host_ptr), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") short @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImageWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPPP(context, properties, flags, image_format.address(), image_desc.address(), host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") int @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImageWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPPP(context, properties, flags, image_format.address(), image_desc.address(), host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImageWithProperties(cl_context context, cl_mem_properties const * properties, cl_mem_flags flags, cl_image_format const * image_format, cl_image_desc const * image_desc, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImageWithProperties(@NativeType("cl_context") long context, @NativeType("cl_mem_properties const *") long @Nullable [] properties, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_desc const *") CLImageDesc image_desc, @NativeType("void *") float @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImageWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPPPPP(context, properties, flags, image_format.address(), image_desc.address(), host_ptr, errcode_ret, __functionAddress);
     }
 
 }

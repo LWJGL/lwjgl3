@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkHostImageLayoutTransitionInfo extends Struct<VkHostImageLayoutTra
     static {
         VkImageSubresourceRange.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -82,27 +81,23 @@ public class VkHostImageLayoutTransitionInfo extends Struct<VkHostImageLayoutTra
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkHostImageLayoutTransitionInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code oldLayout} field. */
-    @NativeType("VkImageLayout")
-    public int oldLayout() { return noldLayout(address()); }
+    public @NativeType("VkImageLayout") int oldLayout() { return noldLayout(address()); }
     /** @return the value of the {@code newLayout} field. */
-    @NativeType("VkImageLayout")
-    public int newLayout() { return nnewLayout(address()); }
+    public @NativeType("VkImageLayout") int newLayout() { return nnewLayout(address()); }
     /** @return a {@link VkImageSubresourceRange} view of the {@code subresourceRange} field. */
     public VkImageSubresourceRange subresourceRange() { return nsubresourceRange(address()); }
 
@@ -138,7 +133,6 @@ public class VkHostImageLayoutTransitionInfo extends Struct<VkHostImageLayoutTra
         oldLayout(oldLayout);
         newLayout(newLayout);
         subresourceRange(subresourceRange);
-
         return this;
     }
 
@@ -168,7 +162,7 @@ public class VkHostImageLayoutTransitionInfo extends Struct<VkHostImageLayoutTra
 
     /** Returns a new {@code VkHostImageLayoutTransitionInfo} instance allocated with {@link BufferUtils}. */
     public static VkHostImageLayoutTransitionInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkHostImageLayoutTransitionInfo(memAddress(container), container);
     }
 
@@ -206,7 +200,7 @@ public class VkHostImageLayoutTransitionInfo extends Struct<VkHostImageLayoutTra
      * @param capacity the buffer capacity
      */
     public static VkHostImageLayoutTransitionInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +259,17 @@ public class VkHostImageLayoutTransitionInfo extends Struct<VkHostImageLayoutTra
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkHostImageLayoutTransitionInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkHostImageLayoutTransitionInfo.PNEXT); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + VkHostImageLayoutTransitionInfo.IMAGE); }
-    /** Unsafe version of {@link #oldLayout}. */
+    /** Unsafe version of {@link #oldLayout() oldLayout}. */
     public static int noldLayout(long struct) { return memGetInt(struct + VkHostImageLayoutTransitionInfo.OLDLAYOUT); }
-    /** Unsafe version of {@link #newLayout}. */
+    /** Unsafe version of {@link #newLayout() newLayout}. */
     public static int nnewLayout(long struct) { return memGetInt(struct + VkHostImageLayoutTransitionInfo.NEWLAYOUT); }
-    /** Unsafe version of {@link #subresourceRange}. */
+    /** Unsafe version of {@link #subresourceRange() subresourceRange}. */
     public static VkImageSubresourceRange nsubresourceRange(long struct) { return VkImageSubresourceRange.create(struct + VkHostImageLayoutTransitionInfo.SUBRESOURCERANGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -335,20 +329,15 @@ public class VkHostImageLayoutTransitionInfo extends Struct<VkHostImageLayoutTra
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkHostImageLayoutTransitionInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkHostImageLayoutTransitionInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkHostImageLayoutTransitionInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkHostImageLayoutTransitionInfo.npNext(address()); }
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return VkHostImageLayoutTransitionInfo.nimage(address()); }
+        public @NativeType("VkImage") long image() { return VkHostImageLayoutTransitionInfo.nimage(address()); }
         /** @return the value of the {@code oldLayout} field. */
-        @NativeType("VkImageLayout")
-        public int oldLayout() { return VkHostImageLayoutTransitionInfo.noldLayout(address()); }
+        public @NativeType("VkImageLayout") int oldLayout() { return VkHostImageLayoutTransitionInfo.noldLayout(address()); }
         /** @return the value of the {@code newLayout} field. */
-        @NativeType("VkImageLayout")
-        public int newLayout() { return VkHostImageLayoutTransitionInfo.nnewLayout(address()); }
+        public @NativeType("VkImageLayout") int newLayout() { return VkHostImageLayoutTransitionInfo.nnewLayout(address()); }
         /** @return a {@link VkImageSubresourceRange} view of the {@code subresourceRange} field. */
         public VkImageSubresourceRange subresourceRange() { return VkHostImageLayoutTransitionInfo.nsubresourceRange(address()); }
 

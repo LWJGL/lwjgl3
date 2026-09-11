@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre><code>
@@ -56,7 +54,7 @@ public class ktxVulkanDeviceInfo extends Struct<ktxVulkanDeviceInfo> implements 
         VkPhysicalDeviceMemoryProperties.createSafe(NULL);
         ktxVulkanFunctions.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -98,33 +96,27 @@ public class ktxVulkanDeviceInfo extends Struct<ktxVulkanDeviceInfo> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxVulkanDeviceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code instance} field. */
-    @NativeType("VkInstance")
-    public long instance() { return ninstance(address()); }
+    public @NativeType("VkInstance") long instance() { return ninstance(address()); }
     /** @return the value of the {@code physicalDevice} field. */
-    @NativeType("VkPhysicalDevice")
-    public long physicalDevice() { return nphysicalDevice(address()); }
+    public @NativeType("VkPhysicalDevice") long physicalDevice() { return nphysicalDevice(address()); }
     /** @return the value of the {@code device} field. */
-    @NativeType("VkDevice")
-    public long device() { return ndevice(address()); }
+    public @NativeType("VkDevice") long device() { return ndevice(address()); }
     /** @return the value of the {@code queue} field. */
-    @NativeType("VkQueue")
-    public long queue() { return nqueue(address()); }
+    public @NativeType("VkQueue") long queue() { return nqueue(address()); }
     /** @return the value of the {@code cmdBuffer} field. */
-    @NativeType("VkCommandBuffer")
-    public long cmdBuffer() { return ncmdBuffer(address()); }
+    public @NativeType("VkCommandBuffer") long cmdBuffer() { return ncmdBuffer(address()); }
     /** @return the value of the {@code cmdPool} field. */
-    @NativeType("VkCommandPool")
-    public long cmdPool() { return ncmdPool(address()); }
+    public @NativeType("VkCommandPool") long cmdPool() { return ncmdPool(address()); }
     /** @return a {@link VkAllocationCallbacks} view of the struct pointed to by the {@code pAllocator} field. */
-    @NativeType("VkAllocationCallbacks const *")
-    public @Nullable VkAllocationCallbacks pAllocator() { return npAllocator(address()); }
+    public @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator() { return npAllocator(address()); }
     /** @return a {@link VkPhysicalDeviceMemoryProperties} view of the {@code deviceMemoryProperties} field. */
     public VkPhysicalDeviceMemoryProperties deviceMemoryProperties() { return ndeviceMemoryProperties(address()); }
     /** @return a {@link ktxVulkanFunctions} view of the {@code vkFuncs} field. */
@@ -172,7 +164,6 @@ public class ktxVulkanDeviceInfo extends Struct<ktxVulkanDeviceInfo> implements 
         pAllocator(pAllocator);
         deviceMemoryProperties(deviceMemoryProperties);
         vkFuncs(vkFuncs);
-
         return this;
     }
 
@@ -202,7 +193,7 @@ public class ktxVulkanDeviceInfo extends Struct<ktxVulkanDeviceInfo> implements 
 
     /** Returns a new {@code ktxVulkanDeviceInfo} instance allocated with {@link BufferUtils}. */
     public static ktxVulkanDeviceInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxVulkanDeviceInfo(memAddress(container), container);
     }
 
@@ -240,7 +231,7 @@ public class ktxVulkanDeviceInfo extends Struct<ktxVulkanDeviceInfo> implements 
      * @param capacity the buffer capacity
      */
     public static ktxVulkanDeviceInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -299,23 +290,23 @@ public class ktxVulkanDeviceInfo extends Struct<ktxVulkanDeviceInfo> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #instance}. */
+    /** Unsafe version of {@link #instance() instance}. */
     public static long ninstance(long struct) { return memGetAddress(struct + ktxVulkanDeviceInfo.INSTANCE); }
-    /** Unsafe version of {@link #physicalDevice}. */
+    /** Unsafe version of {@link #physicalDevice() physicalDevice}. */
     public static long nphysicalDevice(long struct) { return memGetAddress(struct + ktxVulkanDeviceInfo.PHYSICALDEVICE); }
-    /** Unsafe version of {@link #device}. */
+    /** Unsafe version of {@link #device() device}. */
     public static long ndevice(long struct) { return memGetAddress(struct + ktxVulkanDeviceInfo.DEVICE); }
-    /** Unsafe version of {@link #queue}. */
+    /** Unsafe version of {@link #queue() queue}. */
     public static long nqueue(long struct) { return memGetAddress(struct + ktxVulkanDeviceInfo.QUEUE); }
-    /** Unsafe version of {@link #cmdBuffer}. */
+    /** Unsafe version of {@link #cmdBuffer() cmdBuffer}. */
     public static long ncmdBuffer(long struct) { return memGetAddress(struct + ktxVulkanDeviceInfo.CMDBUFFER); }
-    /** Unsafe version of {@link #cmdPool}. */
+    /** Unsafe version of {@link #cmdPool() cmdPool}. */
     public static long ncmdPool(long struct) { return memGetLong(struct + ktxVulkanDeviceInfo.CMDPOOL); }
-    /** Unsafe version of {@link #pAllocator}. */
+    /** Unsafe version of {@link #pAllocator() pAllocator}. */
     public static @Nullable VkAllocationCallbacks npAllocator(long struct) { return VkAllocationCallbacks.createSafe(memGetAddress(struct + ktxVulkanDeviceInfo.PALLOCATOR)); }
-    /** Unsafe version of {@link #deviceMemoryProperties}. */
+    /** Unsafe version of {@link #deviceMemoryProperties() deviceMemoryProperties}. */
     public static VkPhysicalDeviceMemoryProperties ndeviceMemoryProperties(long struct) { return VkPhysicalDeviceMemoryProperties.create(struct + ktxVulkanDeviceInfo.DEVICEMEMORYPROPERTIES); }
-    /** Unsafe version of {@link #vkFuncs}. */
+    /** Unsafe version of {@link #vkFuncs() vkFuncs}. */
     public static ktxVulkanFunctions nvkFuncs(long struct) { return ktxVulkanFunctions.create(struct + ktxVulkanDeviceInfo.VKFUNCS); }
 
     /** Unsafe version of {@link #instance(VkInstance) instance}. */
@@ -395,26 +386,19 @@ public class ktxVulkanDeviceInfo extends Struct<ktxVulkanDeviceInfo> implements 
         }
 
         /** @return the value of the {@code instance} field. */
-        @NativeType("VkInstance")
-        public long instance() { return ktxVulkanDeviceInfo.ninstance(address()); }
+        public @NativeType("VkInstance") long instance() { return ktxVulkanDeviceInfo.ninstance(address()); }
         /** @return the value of the {@code physicalDevice} field. */
-        @NativeType("VkPhysicalDevice")
-        public long physicalDevice() { return ktxVulkanDeviceInfo.nphysicalDevice(address()); }
+        public @NativeType("VkPhysicalDevice") long physicalDevice() { return ktxVulkanDeviceInfo.nphysicalDevice(address()); }
         /** @return the value of the {@code device} field. */
-        @NativeType("VkDevice")
-        public long device() { return ktxVulkanDeviceInfo.ndevice(address()); }
+        public @NativeType("VkDevice") long device() { return ktxVulkanDeviceInfo.ndevice(address()); }
         /** @return the value of the {@code queue} field. */
-        @NativeType("VkQueue")
-        public long queue() { return ktxVulkanDeviceInfo.nqueue(address()); }
+        public @NativeType("VkQueue") long queue() { return ktxVulkanDeviceInfo.nqueue(address()); }
         /** @return the value of the {@code cmdBuffer} field. */
-        @NativeType("VkCommandBuffer")
-        public long cmdBuffer() { return ktxVulkanDeviceInfo.ncmdBuffer(address()); }
+        public @NativeType("VkCommandBuffer") long cmdBuffer() { return ktxVulkanDeviceInfo.ncmdBuffer(address()); }
         /** @return the value of the {@code cmdPool} field. */
-        @NativeType("VkCommandPool")
-        public long cmdPool() { return ktxVulkanDeviceInfo.ncmdPool(address()); }
+        public @NativeType("VkCommandPool") long cmdPool() { return ktxVulkanDeviceInfo.ncmdPool(address()); }
         /** @return a {@link VkAllocationCallbacks} view of the struct pointed to by the {@code pAllocator} field. */
-        @NativeType("VkAllocationCallbacks const *")
-        public @Nullable VkAllocationCallbacks pAllocator() { return ktxVulkanDeviceInfo.npAllocator(address()); }
+        public @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator() { return ktxVulkanDeviceInfo.npAllocator(address()); }
         /** @return a {@link VkPhysicalDeviceMemoryProperties} view of the {@code deviceMemoryProperties} field. */
         public VkPhysicalDeviceMemoryProperties deviceMemoryProperties() { return ktxVulkanDeviceInfo.ndeviceMemoryProperties(address()); }
         /** @return a {@link ktxVulkanFunctions} view of the {@code vkFuncs} field. */

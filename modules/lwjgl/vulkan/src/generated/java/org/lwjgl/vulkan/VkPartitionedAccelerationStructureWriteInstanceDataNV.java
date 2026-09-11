@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
     static {
         VkTransformMatrixKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkTransformMatrixKHR.SIZEOF, VkTransformMatrixKHR.ALIGNOF),
             __array(4, 6),
             __member(4),
@@ -95,7 +94,8 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPartitionedAccelerationStructureWriteInstanceDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -104,31 +104,23 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
     /** @return a {@link VkTransformMatrixKHR} view of the {@code transform} field. */
     public VkTransformMatrixKHR transform() { return ntransform(address()); }
     /** @return a {@link FloatBuffer} view of the {@code explicitAABB} field. */
-    @NativeType("float[6]")
-    public FloatBuffer explicitAABB() { return nexplicitAABB(address()); }
+    public @NativeType("float[6]") FloatBuffer explicitAABB() { return nexplicitAABB(address()); }
     /** @return the value at the specified index of the {@code explicitAABB} field. */
     public float explicitAABB(int index) { return nexplicitAABB(address(), index); }
     /** @return the value of the {@code instanceID} field. */
-    @NativeType("uint32_t")
-    public int instanceID() { return ninstanceID(address()); }
+    public @NativeType("uint32_t") int instanceID() { return ninstanceID(address()); }
     /** @return the value of the {@code instanceMask} field. */
-    @NativeType("uint32_t")
-    public int instanceMask() { return ninstanceMask(address()); }
+    public @NativeType("uint32_t") int instanceMask() { return ninstanceMask(address()); }
     /** @return the value of the {@code instanceContributionToHitGroupIndex} field. */
-    @NativeType("uint32_t")
-    public int instanceContributionToHitGroupIndex() { return ninstanceContributionToHitGroupIndex(address()); }
+    public @NativeType("uint32_t") int instanceContributionToHitGroupIndex() { return ninstanceContributionToHitGroupIndex(address()); }
     /** @return the value of the {@code instanceFlags} field. */
-    @NativeType("VkPartitionedAccelerationStructureInstanceFlagsNV")
-    public int instanceFlags() { return ninstanceFlags(address()); }
+    public @NativeType("VkPartitionedAccelerationStructureInstanceFlagsNV") int instanceFlags() { return ninstanceFlags(address()); }
     /** @return the value of the {@code instanceIndex} field. */
-    @NativeType("uint32_t")
-    public int instanceIndex() { return ninstanceIndex(address()); }
+    public @NativeType("uint32_t") int instanceIndex() { return ninstanceIndex(address()); }
     /** @return the value of the {@code partitionIndex} field. */
-    @NativeType("uint32_t")
-    public int partitionIndex() { return npartitionIndex(address()); }
+    public @NativeType("uint32_t") int partitionIndex() { return npartitionIndex(address()); }
     /** @return the value of the {@code accelerationStructure} field. */
-    @NativeType("VkDeviceAddress")
-    public long accelerationStructure() { return naccelerationStructure(address()); }
+    public @NativeType("VkDeviceAddress") long accelerationStructure() { return naccelerationStructure(address()); }
 
     /** Copies the specified {@link VkTransformMatrixKHR} to the {@code transform} field. */
     public VkPartitionedAccelerationStructureWriteInstanceDataNV transform(VkTransformMatrixKHR value) { ntransform(address(), value); return this; }
@@ -174,7 +166,6 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
         instanceIndex(instanceIndex);
         partitionIndex(partitionIndex);
         accelerationStructure(accelerationStructure);
-
         return this;
     }
 
@@ -204,7 +195,7 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
 
     /** Returns a new {@code VkPartitionedAccelerationStructureWriteInstanceDataNV} instance allocated with {@link BufferUtils}. */
     public static VkPartitionedAccelerationStructureWriteInstanceDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPartitionedAccelerationStructureWriteInstanceDataNV(memAddress(container), container);
     }
 
@@ -242,7 +233,7 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
      * @param capacity the buffer capacity
      */
     public static VkPartitionedAccelerationStructureWriteInstanceDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,40 +292,38 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #transform}. */
+    /** Unsafe version of {@link #transform() transform}. */
     public static VkTransformMatrixKHR ntransform(long struct) { return VkTransformMatrixKHR.create(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.TRANSFORM); }
-    /** Unsafe version of {@link #explicitAABB}. */
+    /** Unsafe version of {@link #explicitAABB() explicitAABB}. */
     public static FloatBuffer nexplicitAABB(long struct) { return memFloatBuffer(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.EXPLICITAABB, 6); }
     /** Unsafe version of {@link #explicitAABB(int) explicitAABB}. */
-    public static float nexplicitAABB(long struct, int index) {
-        return memGetFloat(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.EXPLICITAABB + check(index, 6) * 4);
-    }
-    /** Unsafe version of {@link #instanceID}. */
+    public static float nexplicitAABB(long struct, int index) { return memGetFloat(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.EXPLICITAABB + check(index, 6) * 4); }
+    /** Unsafe version of {@link #instanceID() instanceID}. */
     public static int ninstanceID(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.INSTANCEID); }
-    /** Unsafe version of {@link #instanceMask}. */
+    /** Unsafe version of {@link #instanceMask() instanceMask}. */
     public static int ninstanceMask(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.INSTANCEMASK); }
-    /** Unsafe version of {@link #instanceContributionToHitGroupIndex}. */
+    /** Unsafe version of {@link #instanceContributionToHitGroupIndex() instanceContributionToHitGroupIndex}. */
     public static int ninstanceContributionToHitGroupIndex(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.INSTANCECONTRIBUTIONTOHITGROUPINDEX); }
-    /** Unsafe version of {@link #instanceFlags}. */
+    /** Unsafe version of {@link #instanceFlags() instanceFlags}. */
     public static int ninstanceFlags(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.INSTANCEFLAGS); }
-    /** Unsafe version of {@link #instanceIndex}. */
+    /** Unsafe version of {@link #instanceIndex() instanceIndex}. */
     public static int ninstanceIndex(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.INSTANCEINDEX); }
-    /** Unsafe version of {@link #partitionIndex}. */
+    /** Unsafe version of {@link #partitionIndex() partitionIndex}. */
     public static int npartitionIndex(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.PARTITIONINDEX); }
-    /** Unsafe version of {@link #accelerationStructure}. */
+    /** Unsafe version of {@link #accelerationStructure() accelerationStructure}. */
     public static long naccelerationStructure(long struct) { return memGetLong(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.ACCELERATIONSTRUCTURE); }
 
     /** Unsafe version of {@link #transform(VkTransformMatrixKHR) transform}. */
     public static void ntransform(long struct, VkTransformMatrixKHR value) { memCopy(value.address(), struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.TRANSFORM, VkTransformMatrixKHR.SIZEOF); }
     /** Unsafe version of {@link #explicitAABB(FloatBuffer) explicitAABB}. */
     public static void nexplicitAABB(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 6); }
+        if (CHECKS) {
+            checkGT(value, 6);
+        }
         memCopy(memAddress(value), struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.EXPLICITAABB, value.remaining() * 4);
     }
     /** Unsafe version of {@link #explicitAABB(int, float) explicitAABB}. */
-    public static void nexplicitAABB(long struct, int index, float value) {
-        memPutFloat(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.EXPLICITAABB + check(index, 6) * 4, value);
-    }
+    public static void nexplicitAABB(long struct, int index, float value) { memPutFloat(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.EXPLICITAABB + check(index, 6) * 4, value); }
     /** Unsafe version of {@link #instanceID(int) instanceID}. */
     public static void ninstanceID(long struct, int value) { memPutInt(struct + VkPartitionedAccelerationStructureWriteInstanceDataNV.INSTANCEID, value); }
     /** Unsafe version of {@link #instanceMask(int) instanceMask}. */
@@ -396,31 +385,23 @@ public class VkPartitionedAccelerationStructureWriteInstanceDataNV extends Struc
         /** @return a {@link VkTransformMatrixKHR} view of the {@code transform} field. */
         public VkTransformMatrixKHR transform() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ntransform(address()); }
         /** @return a {@link FloatBuffer} view of the {@code explicitAABB} field. */
-        @NativeType("float[6]")
-        public FloatBuffer explicitAABB() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.nexplicitAABB(address()); }
+        public @NativeType("float[6]") FloatBuffer explicitAABB() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.nexplicitAABB(address()); }
         /** @return the value at the specified index of the {@code explicitAABB} field. */
         public float explicitAABB(int index) { return VkPartitionedAccelerationStructureWriteInstanceDataNV.nexplicitAABB(address(), index); }
         /** @return the value of the {@code instanceID} field. */
-        @NativeType("uint32_t")
-        public int instanceID() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceID(address()); }
+        public @NativeType("uint32_t") int instanceID() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceID(address()); }
         /** @return the value of the {@code instanceMask} field. */
-        @NativeType("uint32_t")
-        public int instanceMask() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceMask(address()); }
+        public @NativeType("uint32_t") int instanceMask() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceMask(address()); }
         /** @return the value of the {@code instanceContributionToHitGroupIndex} field. */
-        @NativeType("uint32_t")
-        public int instanceContributionToHitGroupIndex() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceContributionToHitGroupIndex(address()); }
+        public @NativeType("uint32_t") int instanceContributionToHitGroupIndex() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceContributionToHitGroupIndex(address()); }
         /** @return the value of the {@code instanceFlags} field. */
-        @NativeType("VkPartitionedAccelerationStructureInstanceFlagsNV")
-        public int instanceFlags() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceFlags(address()); }
+        public @NativeType("VkPartitionedAccelerationStructureInstanceFlagsNV") int instanceFlags() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceFlags(address()); }
         /** @return the value of the {@code instanceIndex} field. */
-        @NativeType("uint32_t")
-        public int instanceIndex() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceIndex(address()); }
+        public @NativeType("uint32_t") int instanceIndex() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.ninstanceIndex(address()); }
         /** @return the value of the {@code partitionIndex} field. */
-        @NativeType("uint32_t")
-        public int partitionIndex() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.npartitionIndex(address()); }
+        public @NativeType("uint32_t") int partitionIndex() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.npartitionIndex(address()); }
         /** @return the value of the {@code accelerationStructure} field. */
-        @NativeType("VkDeviceAddress")
-        public long accelerationStructure() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.naccelerationStructure(address()); }
+        public @NativeType("VkDeviceAddress") long accelerationStructure() { return VkPartitionedAccelerationStructureWriteInstanceDataNV.naccelerationStructure(address()); }
 
         /** Copies the specified {@link VkTransformMatrixKHR} to the {@code transform} field. */
         public VkPartitionedAccelerationStructureWriteInstanceDataNV.Buffer transform(VkTransformMatrixKHR value) { VkPartitionedAccelerationStructureWriteInstanceDataNV.ntransform(address(), value); return this; }

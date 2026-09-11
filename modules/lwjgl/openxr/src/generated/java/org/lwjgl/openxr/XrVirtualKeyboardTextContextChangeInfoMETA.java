@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
         TEXTCONTEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,24 +68,21 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVirtualKeyboardTextContextChangeInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code textContext} field. */
-    @NativeType("char const *")
-    public ByteBuffer textContext() { return ntextContext(address()); }
+    public @NativeType("char const *") ByteBuffer textContext() { return ntextContext(address()); }
     /** @return the null-terminated string pointed to by the {@code textContext} field. */
-    @NativeType("char const *")
-    public String textContextString() { return ntextContextString(address()); }
+    public @NativeType("char const *") String textContextString() { return ntextContextString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVirtualKeyboardTextContextChangeInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -106,7 +102,6 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
         type(type);
         next(next);
         textContext(textContext);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
 
     /** Returns a new {@code XrVirtualKeyboardTextContextChangeInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrVirtualKeyboardTextContextChangeInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVirtualKeyboardTextContextChangeInfoMETA(memAddress(container), container);
     }
 
@@ -174,7 +169,7 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
      * @param capacity the buffer capacity
      */
     public static XrVirtualKeyboardTextContextChangeInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +228,13 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVirtualKeyboardTextContextChangeInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVirtualKeyboardTextContextChangeInfoMETA.NEXT); }
-    /** Unsafe version of {@link #textContext}. */
+    /** Unsafe version of {@link #textContext() textContext}. */
     public static ByteBuffer ntextContext(long struct) { return memByteBufferNT1(memGetAddress(struct + XrVirtualKeyboardTextContextChangeInfoMETA.TEXTCONTEXT)); }
-    /** Unsafe version of {@link #textContextString}. */
+    /** Unsafe version of {@link #textContextString() textContextString}. */
     public static String ntextContextString(long struct) { return memUTF8(memGetAddress(struct + XrVirtualKeyboardTextContextChangeInfoMETA.TEXTCONTEXT)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -248,7 +243,9 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
     public static void nnext(long struct, long value) { memPutAddress(struct + XrVirtualKeyboardTextContextChangeInfoMETA.NEXT, value); }
     /** Unsafe version of {@link #textContext(ByteBuffer) textContext}. */
     public static void ntextContext(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrVirtualKeyboardTextContextChangeInfoMETA.TEXTCONTEXT, memAddress(value));
     }
 
@@ -305,17 +302,13 @@ public class XrVirtualKeyboardTextContextChangeInfoMETA extends Struct<XrVirtual
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVirtualKeyboardTextContextChangeInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVirtualKeyboardTextContextChangeInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVirtualKeyboardTextContextChangeInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVirtualKeyboardTextContextChangeInfoMETA.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code textContext} field. */
-        @NativeType("char const *")
-        public ByteBuffer textContext() { return XrVirtualKeyboardTextContextChangeInfoMETA.ntextContext(address()); }
+        public @NativeType("char const *") ByteBuffer textContext() { return XrVirtualKeyboardTextContextChangeInfoMETA.ntextContext(address()); }
         /** @return the null-terminated string pointed to by the {@code textContext} field. */
-        @NativeType("char const *")
-        public String textContextString() { return XrVirtualKeyboardTextContextChangeInfoMETA.ntextContextString(address()); }
+        public @NativeType("char const *") String textContextString() { return XrVirtualKeyboardTextContextChangeInfoMETA.ntextContextString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVirtualKeyboardTextContextChangeInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrVirtualKeyboardTextContextChangeInfoMETA.ntype(address(), value); return this; }

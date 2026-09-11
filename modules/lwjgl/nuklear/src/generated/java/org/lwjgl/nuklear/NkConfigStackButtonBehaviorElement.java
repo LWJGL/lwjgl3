@@ -21,7 +21,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }}</pre>
  */
 @NativeType("struct nk_config_stack_button_behavior_element")
-class NkConfigStackButtonBehaviorElement extends Struct<NkConfigStackButtonBehaviorElement> {
+public class NkConfigStackButtonBehaviorElement extends Struct<NkConfigStackButtonBehaviorElement> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -35,7 +35,7 @@ class NkConfigStackButtonBehaviorElement extends Struct<NkConfigStackButtonBehav
         OLD_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -62,19 +62,18 @@ class NkConfigStackButtonBehaviorElement extends Struct<NkConfigStackButtonBehav
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackButtonBehaviorElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackButtonBehaviorElement(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pValues} field. */
-    @NativeType("enum nk_button_behavior *")
-    public IntBuffer pValues(int capacity) { return npValues(address(), capacity); }
+    public @NativeType("enum nk_button_behavior *") IntBuffer pValues(int capacity) { return npValues(address(), capacity); }
     /** @return the value of the {@code old_value} field. */
-    @NativeType("enum nk_button_behavior")
-    public int old_value() { return nold_value(address()); }
+    public @NativeType("enum nk_button_behavior") int old_value() { return nold_value(address()); }
 
     // -----------------------------------
 
@@ -107,7 +106,7 @@ class NkConfigStackButtonBehaviorElement extends Struct<NkConfigStackButtonBehav
 
     /** Unsafe version of {@link #pValues(int) pValues}. */
     public static IntBuffer npValues(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + NkConfigStackButtonBehaviorElement.PVALUES), capacity); }
-    /** Unsafe version of {@link #old_value}. */
+    /** Unsafe version of {@link #old_value() old_value}. */
     public static int nold_value(long struct) { return memGetInt(struct + NkConfigStackButtonBehaviorElement.OLD_VALUE); }
 
     // -----------------------------------
@@ -154,11 +153,9 @@ class NkConfigStackButtonBehaviorElement extends Struct<NkConfigStackButtonBehav
         }
 
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pValues} field. */
-        @NativeType("enum nk_button_behavior *")
-        public IntBuffer pValues(int capacity) { return NkConfigStackButtonBehaviorElement.npValues(address(), capacity); }
+        public @NativeType("enum nk_button_behavior *") IntBuffer pValues(int capacity) { return NkConfigStackButtonBehaviorElement.npValues(address(), capacity); }
         /** @return the value of the {@code old_value} field. */
-        @NativeType("enum nk_button_behavior")
-        public int old_value() { return NkConfigStackButtonBehaviorElement.nold_value(address()); }
+        public @NativeType("enum nk_button_behavior") int old_value() { return NkConfigStackButtonBehaviorElement.nold_value(address()); }
 
     }
 

@@ -10,43 +10,28 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLLog {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            SetLogPriorities            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetLogPriorities"),
-            SetLogPriority              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetLogPriority"),
-            GetLogPriority              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetLogPriority"),
-            ResetLogPriorities          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ResetLogPriorities"),
-            SetLogPriorityPrefix        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetLogPriorityPrefix"),
-            Log                         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_Log"),
-            LogTrace                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogTrace"),
-            LogVerbose                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogVerbose"),
-            LogDebug                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogDebug"),
-            LogInfo                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogInfo"),
-            LogWarn                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogWarn"),
-            LogError                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogError"),
-            LogCritical                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogCritical"),
-            LogMessage                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogMessage"),
-            LogMessageV                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_LogMessageV"),
-            GetDefaultLogOutputFunction = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDefaultLogOutputFunction"),
-            GetLogOutputFunction        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetLogOutputFunction"),
-            SetLogOutputFunction        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetLogOutputFunction");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        void SetLogPriorities(@FFMUnsigned int priority);
+        void SetLogPriority(int category, @FFMUnsigned int priority);
+        int GetLogPriority(int category);
+        void ResetLogPriorities();
+        boolean SetLogPriorityPrefix(@FFMUnsigned int priority, @FFMNullable @FFMPointer long prefix);
+        @FFMPointer long GetDefaultLogOutputFunction();
+        void GetLogOutputFunction(@FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long userdata);
+        void SetLogOutputFunction(@FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long userdata);
     }
 
     public static final int
@@ -90,60 +75,48 @@ public class SDLLog {
 
     /** {@code void SDL_SetLogPriorities(SDL_LogPriority priority)} */
     public static void SDL_SetLogPriorities(@NativeType("SDL_LogPriority") int priority) {
-        long __functionAddress = Functions.SetLogPriorities;
-        invokeV(priority, __functionAddress);
+        $.SetLogPriorities(priority);
     }
 
     // --- [ SDL_SetLogPriority ] ---
 
     /** {@code void SDL_SetLogPriority(int category, SDL_LogPriority priority)} */
     public static void SDL_SetLogPriority(int category, @NativeType("SDL_LogPriority") int priority) {
-        long __functionAddress = Functions.SetLogPriority;
-        invokeV(category, priority, __functionAddress);
+        $.SetLogPriority(category, priority);
     }
 
     // --- [ SDL_GetLogPriority ] ---
 
     /** {@code SDL_LogPriority SDL_GetLogPriority(int category)} */
-    @NativeType("SDL_LogPriority")
-    public static int SDL_GetLogPriority(int category) {
-        long __functionAddress = Functions.GetLogPriority;
-        return invokeI(category, __functionAddress);
+    public static @NativeType("SDL_LogPriority") int SDL_GetLogPriority(int category) {
+        return $.GetLogPriority(category);
     }
 
     // --- [ SDL_ResetLogPriorities ] ---
 
     /** {@code void SDL_ResetLogPriorities(void)} */
     public static void SDL_ResetLogPriorities() {
-        long __functionAddress = Functions.ResetLogPriorities;
-        invokeV(__functionAddress);
+        $.ResetLogPriorities();
     }
 
     // --- [ SDL_SetLogPriorityPrefix ] ---
 
     /** {@code bool SDL_SetLogPriorityPrefix(SDL_LogPriority priority, char const * prefix)} */
-    public static boolean nSDL_SetLogPriorityPrefix(int priority, long prefix) {
-        long __functionAddress = Functions.SetLogPriorityPrefix;
-        return invokePZ(priority, prefix, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetLogPriorityPrefix(SDL_LogPriority priority, char const * prefix)} */
-    @NativeType("bool")
-    public static boolean SDL_SetLogPriorityPrefix(@NativeType("SDL_LogPriority") int priority, @NativeType("char const *") @Nullable ByteBuffer prefix) {
+    public static @NativeType("bool") boolean SDL_SetLogPriorityPrefix(@NativeType("SDL_LogPriority") int priority, @Nullable @NativeType("char const *") ByteBuffer prefix) {
         if (CHECKS) {
             checkNT1Safe(prefix);
         }
-        return nSDL_SetLogPriorityPrefix(priority, memAddressSafe(prefix));
+        return $.SetLogPriorityPrefix(priority, memAddressSafe(prefix));
     }
 
     /** {@code bool SDL_SetLogPriorityPrefix(SDL_LogPriority priority, char const * prefix)} */
-    @NativeType("bool")
-    public static boolean SDL_SetLogPriorityPrefix(@NativeType("SDL_LogPriority") int priority, @NativeType("char const *") @Nullable CharSequence prefix) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_SetLogPriorityPrefix(@NativeType("SDL_LogPriority") int priority, @Nullable @NativeType("char const *") CharSequence prefix) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(prefix, true);
-            long prefixEncoded = prefix == null ? NULL : stack.getPointerAddress();
-            return nSDL_SetLogPriorityPrefix(priority, prefixEncoded);
+            var prefixEncoded = prefix == null ? NULL : stack.getPointerAddress();
+            return $.SetLogPriorityPrefix(priority, prefixEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -151,324 +124,99 @@ public class SDLLog {
 
     // --- [ SDL_Log ] ---
 
-    /** {@code void SDL_Log(char const * fmt)} */
-    public static void nSDL_Log(long fmt) {
-        long __functionAddress = Functions.Log;
-        invokePV(fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_Log(char const * fmt)} */
+    /** {@code void SDL_Log(char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_Log(@NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_Log(memAddress(fmt));
-    }
-
-    /** {@code void SDL_Log(char const * fmt)} */
-    public static void SDL_Log(@NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_Log(fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogTrace ] ---
 
-    /** {@code void SDL_LogTrace(int category, char const * fmt)} */
-    public static void nSDL_LogTrace(int category, long fmt) {
-        long __functionAddress = Functions.LogTrace;
-        invokePV(category, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogTrace(int category, char const * fmt)} */
+    /** {@code void SDL_LogTrace(int category, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogTrace(int category, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogTrace(category, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogTrace(int category, char const * fmt)} */
-    public static void SDL_LogTrace(int category, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogTrace(category, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogVerbose ] ---
 
-    /** {@code void SDL_LogVerbose(int category, char const * fmt)} */
-    public static void nSDL_LogVerbose(int category, long fmt) {
-        long __functionAddress = Functions.LogVerbose;
-        invokePV(category, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogVerbose(int category, char const * fmt)} */
+    /** {@code void SDL_LogVerbose(int category, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogVerbose(int category, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogVerbose(category, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogVerbose(int category, char const * fmt)} */
-    public static void SDL_LogVerbose(int category, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogVerbose(category, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogDebug ] ---
 
-    /** {@code void SDL_LogDebug(int category, char const * fmt)} */
-    public static void nSDL_LogDebug(int category, long fmt) {
-        long __functionAddress = Functions.LogDebug;
-        invokePV(category, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogDebug(int category, char const * fmt)} */
+    /** {@code void SDL_LogDebug(int category, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogDebug(int category, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogDebug(category, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogDebug(int category, char const * fmt)} */
-    public static void SDL_LogDebug(int category, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogDebug(category, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogInfo ] ---
 
-    /** {@code void SDL_LogInfo(int category, char const * fmt)} */
-    public static void nSDL_LogInfo(int category, long fmt) {
-        long __functionAddress = Functions.LogInfo;
-        invokePV(category, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogInfo(int category, char const * fmt)} */
+    /** {@code void SDL_LogInfo(int category, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogInfo(int category, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogInfo(category, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogInfo(int category, char const * fmt)} */
-    public static void SDL_LogInfo(int category, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogInfo(category, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogWarn ] ---
 
-    /** {@code void SDL_LogWarn(int category, char const * fmt)} */
-    public static void nSDL_LogWarn(int category, long fmt) {
-        long __functionAddress = Functions.LogWarn;
-        invokePV(category, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogWarn(int category, char const * fmt)} */
+    /** {@code void SDL_LogWarn(int category, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogWarn(int category, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogWarn(category, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogWarn(int category, char const * fmt)} */
-    public static void SDL_LogWarn(int category, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogWarn(category, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogError ] ---
 
-    /** {@code void SDL_LogError(int category, char const * fmt)} */
-    public static void nSDL_LogError(int category, long fmt) {
-        long __functionAddress = Functions.LogError;
-        invokePV(category, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogError(int category, char const * fmt)} */
+    /** {@code void SDL_LogError(int category, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogError(int category, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogError(category, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogError(int category, char const * fmt)} */
-    public static void SDL_LogError(int category, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogError(category, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogCritical ] ---
 
-    /** {@code void SDL_LogCritical(int category, char const * fmt)} */
-    public static void nSDL_LogCritical(int category, long fmt) {
-        long __functionAddress = Functions.LogCritical;
-        invokePV(category, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogCritical(int category, char const * fmt)} */
+    /** {@code void SDL_LogCritical(int category, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogCritical(int category, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogCritical(category, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogCritical(int category, char const * fmt)} */
-    public static void SDL_LogCritical(int category, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogCritical(category, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_LogMessage ] ---
 
-    /** {@code void SDL_LogMessage(int category, SDL_LogPriority priority, char const * fmt)} */
-    public static void nSDL_LogMessage(int category, int priority, long fmt) {
-        long __functionAddress = Functions.LogMessage;
-        invokePV(category, priority, fmt, __functionAddress);
-    }
-
-    /** {@code void SDL_LogMessage(int category, SDL_LogPriority priority, char const * fmt)} */
+    /** {@code void SDL_LogMessage(int category, SDL_LogPriority priority, char const * fmt, ...)} */
+    @UnboundVariadic
     public static void SDL_LogMessage(int category, @NativeType("SDL_LogPriority") int priority, @NativeType("char const *") ByteBuffer fmt) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogMessage(category, priority, memAddress(fmt));
-    }
-
-    /** {@code void SDL_LogMessage(int category, SDL_LogPriority priority, char const * fmt)} */
-    public static void SDL_LogMessage(int category, @NativeType("SDL_LogPriority") int priority, @NativeType("char const *") CharSequence fmt) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogMessage(category, priority, fmtEncoded);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    // --- [ SDL_LogMessageV ] ---
-
-    /** {@code void SDL_LogMessageV(int category, SDL_LogPriority priority, char const * fmt, va_list ap)} */
-    public static void nSDL_LogMessageV(int category, int priority, long fmt, long ap) {
-        long __functionAddress = Functions.LogMessageV;
-        if (CHECKS) {
-            check(ap);
-        }
-        invokePPV(category, priority, fmt, ap, __functionAddress);
-    }
-
-    /** {@code void SDL_LogMessageV(int category, SDL_LogPriority priority, char const * fmt, va_list ap)} */
-    public static void SDL_LogMessageV(int category, @NativeType("SDL_LogPriority") int priority, @NativeType("char const *") ByteBuffer fmt, @NativeType("va_list") long ap) {
-        if (CHECKS) {
-            checkNT1(fmt);
-        }
-        nSDL_LogMessageV(category, priority, memAddress(fmt), ap);
-    }
-
-    /** {@code void SDL_LogMessageV(int category, SDL_LogPriority priority, char const * fmt, va_list ap)} */
-    public static void SDL_LogMessageV(int category, @NativeType("SDL_LogPriority") int priority, @NativeType("char const *") CharSequence fmt, @NativeType("va_list") long ap) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(fmt, true);
-            long fmtEncoded = stack.getPointerAddress();
-            nSDL_LogMessageV(category, priority, fmtEncoded, ap);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        throw new UnsupportedOperationException();
     }
 
     // --- [ SDL_GetDefaultLogOutputFunction ] ---
 
     /** {@code SDL_LogOutputFunction SDL_GetDefaultLogOutputFunction(void)} */
-    @NativeType("SDL_LogOutputFunction")
-    public static long SDL_GetDefaultLogOutputFunction() {
-        long __functionAddress = Functions.GetDefaultLogOutputFunction;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_LogOutputFunction") long SDL_GetDefaultLogOutputFunction() {
+        return $.GetDefaultLogOutputFunction();
     }
 
     // --- [ SDL_GetLogOutputFunction ] ---
 
     /** {@code void SDL_GetLogOutputFunction(SDL_LogOutputFunction * callback, void ** userdata)} */
-    public static void nSDL_GetLogOutputFunction(long callback, long userdata) {
-        long __functionAddress = Functions.GetLogOutputFunction;
-        invokePPV(callback, userdata, __functionAddress);
-    }
-
-    /** {@code void SDL_GetLogOutputFunction(SDL_LogOutputFunction * callback, void ** userdata)} */
-    public static void SDL_GetLogOutputFunction(@NativeType("SDL_LogOutputFunction *") @Nullable PointerBuffer callback, @NativeType("void **") @Nullable PointerBuffer userdata) {
+    public static void SDL_GetLogOutputFunction(@Nullable @NativeType("SDL_LogOutputFunction *") PointerBuffer callback, @Nullable @NativeType("void **") PointerBuffer userdata) {
         if (CHECKS) {
             checkSafe(callback, 1);
             checkSafe(userdata, 1);
         }
-        nSDL_GetLogOutputFunction(memAddressSafe(callback), memAddressSafe(userdata));
+        $.GetLogOutputFunction(memAddressSafe(callback), memAddressSafe(userdata));
     }
 
     // --- [ SDL_SetLogOutputFunction ] ---
 
     /** {@code void SDL_SetLogOutputFunction(SDL_LogOutputFunction callback, void * userdata)} */
-    public static void nSDL_SetLogOutputFunction(long callback, long userdata) {
-        long __functionAddress = Functions.SetLogOutputFunction;
-        invokePPV(callback, userdata, __functionAddress);
-    }
-
-    /** {@code void SDL_SetLogOutputFunction(SDL_LogOutputFunction callback, void * userdata)} */
-    public static void SDL_SetLogOutputFunction(@NativeType("SDL_LogOutputFunction") @Nullable SDL_LogOutputFunctionI callback, @NativeType("void *") long userdata) {
-        nSDL_SetLogOutputFunction(memAddressSafe(callback), userdata);
+    public static void SDL_SetLogOutputFunction(@Nullable SDL_LogOutputFunction callback, @NativeType("void *") long userdata) {
+        $.SetLogOutputFunction(memAddressSafe(callback), userdata);
     }
 
 }

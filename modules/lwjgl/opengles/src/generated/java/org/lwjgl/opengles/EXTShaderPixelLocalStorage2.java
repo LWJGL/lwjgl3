@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTShaderPixelLocalStorage2 {
@@ -35,8 +33,7 @@ public class EXTShaderPixelLocalStorage2 {
     // --- [ glGetFramebufferPixelLocalStorageSizeEXT ] ---
 
     /** {@code GLsizei glGetFramebufferPixelLocalStorageSizeEXT(GLuint target)} */
-    @NativeType("GLsizei")
-    public static native int glGetFramebufferPixelLocalStorageSizeEXT(@NativeType("GLuint") int target);
+    public static native @NativeType("GLsizei") int glGetFramebufferPixelLocalStorageSizeEXT(@NativeType("GLuint") int target);
 
     // --- [ glClearPixelLocalStorageuiEXT ] ---
 
@@ -46,15 +43,6 @@ public class EXTShaderPixelLocalStorage2 {
     /** {@code void glClearPixelLocalStorageuiEXT(GLsizei offset, GLsizei n, GLuint const * values)} */
     public static void glClearPixelLocalStorageuiEXT(@NativeType("GLsizei") int offset, @NativeType("GLuint const *") IntBuffer values) {
         nglClearPixelLocalStorageuiEXT(offset, values.remaining(), memAddress(values));
-    }
-
-    /** {@code void glClearPixelLocalStorageuiEXT(GLsizei offset, GLsizei n, GLuint const * values)} */
-    public static void glClearPixelLocalStorageuiEXT(@NativeType("GLsizei") int offset, @NativeType("GLuint const *") int[] values) {
-        long __functionAddress = GLES.getICD().glClearPixelLocalStorageuiEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(offset, values.length, values, __functionAddress);
     }
 
 }

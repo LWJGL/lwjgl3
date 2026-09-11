@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrEventDataStartColocationAdvertisementCompleteMETA extends Struct<
     static {
         XrUuid.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -78,24 +77,21 @@ public class XrEventDataStartColocationAdvertisementCompleteMETA extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataStartColocationAdvertisementCompleteMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code advertisementRequestId} field. */
-    @NativeType("XrAsyncRequestIdFB")
-    public long advertisementRequestId() { return nadvertisementRequestId(address()); }
+    public @NativeType("XrAsyncRequestIdFB") long advertisementRequestId() { return nadvertisementRequestId(address()); }
     /** @return the value of the {@code result} field. */
-    @NativeType("XrResult")
-    public int result() { return nresult(address()); }
+    public @NativeType("XrResult") int result() { return nresult(address()); }
     /** @return a {@link XrUuid} view of the {@code advertisementUuid} field. */
     public XrUuid advertisementUuid() { return nadvertisementUuid(address()); }
 
@@ -113,7 +109,6 @@ public class XrEventDataStartColocationAdvertisementCompleteMETA extends Struct<
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrEventDataStartColocationAdvertisementCompleteMETA extends Struct<
 
     /** Returns a new {@code XrEventDataStartColocationAdvertisementCompleteMETA} instance allocated with {@link BufferUtils}. */
     public static XrEventDataStartColocationAdvertisementCompleteMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataStartColocationAdvertisementCompleteMETA(memAddress(container), container);
     }
 
@@ -186,7 +181,7 @@ public class XrEventDataStartColocationAdvertisementCompleteMETA extends Struct<
      * @param capacity the buffer capacity
      */
     public static XrEventDataStartColocationAdvertisementCompleteMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +245,15 @@ public class XrEventDataStartColocationAdvertisementCompleteMETA extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataStartColocationAdvertisementCompleteMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataStartColocationAdvertisementCompleteMETA.NEXT); }
-    /** Unsafe version of {@link #advertisementRequestId}. */
+    /** Unsafe version of {@link #advertisementRequestId() advertisementRequestId}. */
     public static long nadvertisementRequestId(long struct) { return memGetLong(struct + XrEventDataStartColocationAdvertisementCompleteMETA.ADVERTISEMENTREQUESTID); }
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + XrEventDataStartColocationAdvertisementCompleteMETA.RESULT); }
-    /** Unsafe version of {@link #advertisementUuid}. */
+    /** Unsafe version of {@link #advertisementUuid() advertisementUuid}. */
     public static XrUuid nadvertisementUuid(long struct) { return XrUuid.create(struct + XrEventDataStartColocationAdvertisementCompleteMETA.ADVERTISEMENTUUID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -310,17 +305,13 @@ public class XrEventDataStartColocationAdvertisementCompleteMETA extends Struct<
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataStartColocationAdvertisementCompleteMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataStartColocationAdvertisementCompleteMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataStartColocationAdvertisementCompleteMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataStartColocationAdvertisementCompleteMETA.nnext(address()); }
         /** @return the value of the {@code advertisementRequestId} field. */
-        @NativeType("XrAsyncRequestIdFB")
-        public long advertisementRequestId() { return XrEventDataStartColocationAdvertisementCompleteMETA.nadvertisementRequestId(address()); }
+        public @NativeType("XrAsyncRequestIdFB") long advertisementRequestId() { return XrEventDataStartColocationAdvertisementCompleteMETA.nadvertisementRequestId(address()); }
         /** @return the value of the {@code result} field. */
-        @NativeType("XrResult")
-        public int result() { return XrEventDataStartColocationAdvertisementCompleteMETA.nresult(address()); }
+        public @NativeType("XrResult") int result() { return XrEventDataStartColocationAdvertisementCompleteMETA.nresult(address()); }
         /** @return a {@link XrUuid} view of the {@code advertisementUuid} field. */
         public XrUuid advertisementUuid() { return XrEventDataStartColocationAdvertisementCompleteMETA.nadvertisementUuid(address()); }
 

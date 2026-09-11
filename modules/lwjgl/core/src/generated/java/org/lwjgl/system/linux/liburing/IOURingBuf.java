@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class IOURingBuf extends Struct<IOURingBuf> implements NativeResource {
         RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(2),
@@ -73,21 +72,19 @@ public class IOURingBuf extends Struct<IOURingBuf> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingBuf(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code addr} field. */
-    @NativeType("__u64")
-    public long addr() { return naddr(address()); }
+    public @NativeType("__u64") long addr() { return naddr(address()); }
     /** @return the value of the {@code len} field. */
-    @NativeType("__u32")
-    public int len() { return nlen(address()); }
+    public @NativeType("__u32") int len() { return nlen(address()); }
     /** @return the value of the {@code bid} field. */
-    @NativeType("__u16")
-    public short bid() { return nbid(address()); }
+    public @NativeType("__u16") short bid() { return nbid(address()); }
 
     /** Sets the specified value to the {@code addr} field. */
     public IOURingBuf addr(@NativeType("__u64") long value) { naddr(address(), value); return this; }
@@ -105,7 +102,6 @@ public class IOURingBuf extends Struct<IOURingBuf> implements NativeResource {
         addr(addr);
         len(len);
         bid(bid);
-
         return this;
     }
 
@@ -135,7 +131,7 @@ public class IOURingBuf extends Struct<IOURingBuf> implements NativeResource {
 
     /** Returns a new {@code IOURingBuf} instance allocated with {@link BufferUtils}. */
     public static IOURingBuf create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingBuf(memAddress(container), container);
     }
 
@@ -173,7 +169,7 @@ public class IOURingBuf extends Struct<IOURingBuf> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static IOURingBuf.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +228,11 @@ public class IOURingBuf extends Struct<IOURingBuf> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #addr}. */
+    /** Unsafe version of {@link #addr() addr}. */
     public static long naddr(long struct) { return memGetLong(struct + IOURingBuf.ADDR); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static int nlen(long struct) { return memGetInt(struct + IOURingBuf.LEN); }
-    /** Unsafe version of {@link #bid}. */
+    /** Unsafe version of {@link #bid() bid}. */
     public static short nbid(long struct) { return memGetShort(struct + IOURingBuf.BID); }
     static short nresv(long struct) { return memGetShort(struct + IOURingBuf.RESV); }
 
@@ -292,14 +288,11 @@ public class IOURingBuf extends Struct<IOURingBuf> implements NativeResource {
         }
 
         /** @return the value of the {@code addr} field. */
-        @NativeType("__u64")
-        public long addr() { return IOURingBuf.naddr(address()); }
+        public @NativeType("__u64") long addr() { return IOURingBuf.naddr(address()); }
         /** @return the value of the {@code len} field. */
-        @NativeType("__u32")
-        public int len() { return IOURingBuf.nlen(address()); }
+        public @NativeType("__u32") int len() { return IOURingBuf.nlen(address()); }
         /** @return the value of the {@code bid} field. */
-        @NativeType("__u16")
-        public short bid() { return IOURingBuf.nbid(address()); }
+        public @NativeType("__u16") short bid() { return IOURingBuf.nbid(address()); }
 
         /** Sets the specified value to the {@code addr} field. */
         public IOURingBuf.Buffer addr(@NativeType("__u64") long value) { IOURingBuf.naddr(address(), value); return this; }

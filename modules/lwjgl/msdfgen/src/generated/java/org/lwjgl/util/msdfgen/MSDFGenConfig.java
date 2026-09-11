@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class MSDFGenConfig extends Struct<MSDFGenConfig> implements NativeResour
         OVERLAP_SUPPORT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -61,7 +60,8 @@ public class MSDFGenConfig extends Struct<MSDFGenConfig> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSDFGenConfig(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -99,7 +99,7 @@ public class MSDFGenConfig extends Struct<MSDFGenConfig> implements NativeResour
 
     /** Returns a new {@code MSDFGenConfig} instance allocated with {@link BufferUtils}. */
     public static MSDFGenConfig create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSDFGenConfig(memAddress(container), container);
     }
 
@@ -137,7 +137,7 @@ public class MSDFGenConfig extends Struct<MSDFGenConfig> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static MSDFGenConfig.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +196,7 @@ public class MSDFGenConfig extends Struct<MSDFGenConfig> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #overlap_support}. */
+    /** Unsafe version of {@link #overlap_support() overlap_support}. */
     public static int noverlap_support(long struct) { return memGetInt(struct + MSDFGenConfig.OVERLAP_SUPPORT); }
 
     /** Unsafe version of {@link #overlap_support(int) overlap_support}. */

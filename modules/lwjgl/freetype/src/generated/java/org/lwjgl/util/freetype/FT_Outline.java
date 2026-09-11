@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class FT_Outline extends Struct<FT_Outline> implements NativeResource {
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(POINTER_SIZE),
@@ -80,27 +79,23 @@ public class FT_Outline extends Struct<FT_Outline> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Outline(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code n_contours} field. */
-    @NativeType("unsigned short")
-    public short n_contours() { return nn_contours(address()); }
+    public @NativeType("unsigned short") short n_contours() { return nn_contours(address()); }
     /** @return the value of the {@code n_points} field. */
-    @NativeType("unsigned short")
-    public short n_points() { return nn_points(address()); }
+    public @NativeType("unsigned short") short n_points() { return nn_points(address()); }
     /** @return a {@link FT_Vector.Buffer} view of the struct array pointed to by the {@code points} field. */
-    @NativeType("FT_Vector *")
-    public FT_Vector.Buffer points() { return npoints(address()); }
+    public @NativeType("FT_Vector *") FT_Vector.Buffer points() { return npoints(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code tags} field. */
-    @NativeType("unsigned char *")
-    public ByteBuffer tags() { return ntags(address()); }
+    public @NativeType("unsigned char *") ByteBuffer tags() { return ntags(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code contours} field. */
-    @NativeType("unsigned short *")
-    public ShortBuffer contours() { return ncontours(address()); }
+    public @NativeType("unsigned short *") ShortBuffer contours() { return ncontours(address()); }
     /** @return the value of the {@code flags} field. */
     public int flags() { return nflags(address()); }
 
@@ -118,7 +113,7 @@ public class FT_Outline extends Struct<FT_Outline> implements NativeResource {
 
     /** Returns a new {@code FT_Outline} instance allocated with {@link BufferUtils}. */
     public static FT_Outline create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Outline(memAddress(container), container);
     }
 
@@ -156,7 +151,7 @@ public class FT_Outline extends Struct<FT_Outline> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Outline.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,17 +210,17 @@ public class FT_Outline extends Struct<FT_Outline> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #n_contours}. */
+    /** Unsafe version of {@link #n_contours() n_contours}. */
     public static short nn_contours(long struct) { return memGetShort(struct + FT_Outline.N_CONTOURS); }
-    /** Unsafe version of {@link #n_points}. */
+    /** Unsafe version of {@link #n_points() n_points}. */
     public static short nn_points(long struct) { return memGetShort(struct + FT_Outline.N_POINTS); }
-    /** Unsafe version of {@link #points}. */
+    /** Unsafe version of {@link #points() points}. */
     public static FT_Vector.Buffer npoints(long struct) { return FT_Vector.create(memGetAddress(struct + FT_Outline.POINTS), Short.toUnsignedInt(nn_points(struct))); }
     /** Unsafe version of {@link #tags() tags}. */
     public static ByteBuffer ntags(long struct) { return memByteBuffer(memGetAddress(struct + FT_Outline.TAGS), Short.toUnsignedInt(nn_points(struct))); }
     /** Unsafe version of {@link #contours() contours}. */
     public static ShortBuffer ncontours(long struct) { return memShortBuffer(memGetAddress(struct + FT_Outline.CONTOURS), Short.toUnsignedInt(nn_contours(struct))); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + FT_Outline.FLAGS); }
 
     // -----------------------------------
@@ -272,20 +267,15 @@ public class FT_Outline extends Struct<FT_Outline> implements NativeResource {
         }
 
         /** @return the value of the {@code n_contours} field. */
-        @NativeType("unsigned short")
-        public short n_contours() { return FT_Outline.nn_contours(address()); }
+        public @NativeType("unsigned short") short n_contours() { return FT_Outline.nn_contours(address()); }
         /** @return the value of the {@code n_points} field. */
-        @NativeType("unsigned short")
-        public short n_points() { return FT_Outline.nn_points(address()); }
+        public @NativeType("unsigned short") short n_points() { return FT_Outline.nn_points(address()); }
         /** @return a {@link FT_Vector.Buffer} view of the struct array pointed to by the {@code points} field. */
-        @NativeType("FT_Vector *")
-        public FT_Vector.Buffer points() { return FT_Outline.npoints(address()); }
+        public @NativeType("FT_Vector *") FT_Vector.Buffer points() { return FT_Outline.npoints(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code tags} field. */
-        @NativeType("unsigned char *")
-        public ByteBuffer tags() { return FT_Outline.ntags(address()); }
+        public @NativeType("unsigned char *") ByteBuffer tags() { return FT_Outline.ntags(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code contours} field. */
-        @NativeType("unsigned short *")
-        public ShortBuffer contours() { return FT_Outline.ncontours(address()); }
+        public @NativeType("unsigned short *") ShortBuffer contours() { return FT_Outline.ncontours(address()); }
         /** @return the value of the {@code flags} field. */
         public int flags() { return FT_Outline.nflags(address()); }
 

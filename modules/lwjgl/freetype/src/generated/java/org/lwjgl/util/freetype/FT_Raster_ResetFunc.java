@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_Raster_ResetFunc} */
-public abstract class FT_Raster_ResetFunc extends Callback implements FT_Raster_ResetFuncI {
+@FunctionalInterface
+@NativeType("FT_Raster_ResetFunc")
+public interface FT_Raster_ResetFunc extends Callback {
 
-    /**
-     * Creates a {@code FT_Raster_ResetFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_Raster_ResetFunc}
-     */
-    public static FT_Raster_ResetFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_Raster_ResetFunc> $ = ffmUpcall(FT_Raster_ResetFunc.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_Raster_ResetFunc> binder() { return $; }
+
+    /** Creates a {@code FT_Raster_ResetFunc} instance from the specified function pointer. */
+    static FT_Raster_ResetFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_Raster_ResetFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_Raster_ResetFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_Raster_ResetFunc} instance that delegates to the specified {@code FT_Raster_ResetFuncI} instance. */
-    public static FT_Raster_ResetFunc create(FT_Raster_ResetFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_Raster_ResetFunc} instance that delegates to the specified callback. */
+    static FT_Raster_ResetFunc create(FT_Raster_ResetFunc instance) { return $.container(instance, instance.address()); }
 
-    private static FT_Raster_ResetFunc create(FT_Raster_ResetFuncI instance, long functionPointer) {
-        return instance instanceof FT_Raster_ResetFunc
-            ? (FT_Raster_ResetFunc)instance
-            : new FT_Raster_ResetFunc(functionPointer) {
-                @Override public void invoke(long raster, long pool_base, long pool_size) {
-                    instance.invoke(raster, pool_base, pool_size);
-                }
-            };
-    }
-
-    protected FT_Raster_ResetFunc() {
-        super(DESCRIPTOR);
-    }
-
-    FT_Raster_ResetFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* FT_Raster_ResetFunc) (FT_Raster raster, unsigned char * pool_base, unsigned long pool_size)} */
+    void invoke(@FFMPointer @NativeType("FT_Raster") long raster, @FFMPointer @NativeType("unsigned char *") long pool_base, @FFMCLong @FFMUnsigned @NativeType("unsigned long") long pool_size);
 
 }

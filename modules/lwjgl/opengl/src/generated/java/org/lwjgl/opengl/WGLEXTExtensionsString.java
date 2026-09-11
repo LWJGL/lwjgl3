@@ -7,13 +7,23 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLEXTExtensionsString {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMPointer long GetExtensionsStringEXT(MemorySegment __functionAddress);
+    }
 
     protected WGLEXTExtensionsString() {
         throw new UnsupportedOperationException();
@@ -23,17 +33,13 @@ public class WGLEXTExtensionsString {
 
     /** {@code char const * wglGetExtensionsStringEXT(void)} */
     public static long nwglGetExtensionsStringEXT() {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetExtensionsStringEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(__functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglGetExtensionsStringEXT;
+        return $.GetExtensionsStringEXT(__functionAddress);
     }
 
     /** {@code char const * wglGetExtensionsStringEXT(void)} */
-    @NativeType("char const *")
-    public static @Nullable String wglGetExtensionsStringEXT() {
-        long __result = nwglGetExtensionsStringEXT();
+    public static @Nullable @NativeType("char const *") String wglGetExtensionsStringEXT() {
+        var __result = nwglGetExtensionsStringEXT();
         return memASCIISafe(__result);
     }
 

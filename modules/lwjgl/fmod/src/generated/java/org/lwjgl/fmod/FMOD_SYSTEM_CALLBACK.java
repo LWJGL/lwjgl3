@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FMOD_SYSTEM_CALLBACK} */
-public abstract class FMOD_SYSTEM_CALLBACK extends Callback implements FMOD_SYSTEM_CALLBACKI {
+@FunctionalInterface
+@NativeType("FMOD_SYSTEM_CALLBACK")
+public interface FMOD_SYSTEM_CALLBACK extends Callback {
 
-    /**
-     * Creates a {@code FMOD_SYSTEM_CALLBACK} instance from the specified function pointer.
-     *
-     * @return the new {@code FMOD_SYSTEM_CALLBACK}
-     */
-    public static FMOD_SYSTEM_CALLBACK create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FMOD_SYSTEM_CALLBACK> $ = ffmUpcall(FMOD_SYSTEM_CALLBACK.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FMOD_SYSTEM_CALLBACK> binder() { return $; }
+
+    /** Creates a {@code FMOD_SYSTEM_CALLBACK} instance from the specified function pointer. */
+    static FMOD_SYSTEM_CALLBACK create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FMOD_SYSTEM_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FMOD_SYSTEM_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FMOD_SYSTEM_CALLBACK} instance that delegates to the specified {@code FMOD_SYSTEM_CALLBACKI} instance. */
-    public static FMOD_SYSTEM_CALLBACK create(FMOD_SYSTEM_CALLBACKI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FMOD_SYSTEM_CALLBACK} instance that delegates to the specified callback. */
+    static FMOD_SYSTEM_CALLBACK create(FMOD_SYSTEM_CALLBACK instance) { return $.container(instance, instance.address()); }
 
-    private static FMOD_SYSTEM_CALLBACK create(FMOD_SYSTEM_CALLBACKI instance, long functionPointer) {
-        return instance instanceof FMOD_SYSTEM_CALLBACK
-            ? (FMOD_SYSTEM_CALLBACK)instance
-            : new FMOD_SYSTEM_CALLBACK(functionPointer) {
-                @Override public int invoke(long system, int type, long commanddata1, long commanddata2, long userdata) {
-                    return instance.invoke(system, type, commanddata1, commanddata2, userdata);
-                }
-            };
-    }
-
-    protected FMOD_SYSTEM_CALLBACK() {
-        super(DESCRIPTOR);
-    }
-
-    FMOD_SYSTEM_CALLBACK(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code FMOD_RESULT (* FMOD_SYSTEM_CALLBACK) (FMOD_SYSTEM * system, FMOD_SYSTEM_CALLBACK_TYPE type, void * commanddata1, void * commanddata2, void * userdata)} */
+    @FFMUnsigned @NativeType("FMOD_RESULT") int invoke(@FFMPointer @NativeType("FMOD_SYSTEM *") long system, @NativeType("FMOD_SYSTEM_CALLBACK_TYPE") int type, @FFMPointer @NativeType("void *") long commanddata1, @FFMPointer @NativeType("void *") long commanddata2, @FFMPointer @NativeType("void *") long userdata);
 
 }

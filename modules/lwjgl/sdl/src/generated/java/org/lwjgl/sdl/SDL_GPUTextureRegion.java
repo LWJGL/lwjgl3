@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class SDL_GPUTextureRegion extends Struct<SDL_GPUTextureRegion> implement
         D;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -93,39 +92,31 @@ public class SDL_GPUTextureRegion extends Struct<SDL_GPUTextureRegion> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUTextureRegion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code texture} field. */
-    @NativeType("SDL_GPUTexture *")
-    public long texture() { return ntexture(address()); }
+    public @NativeType("SDL_GPUTexture *") long texture() { return ntexture(address()); }
     /** @return the value of the {@code mip_level} field. */
-    @NativeType("Uint32")
-    public int mip_level() { return nmip_level(address()); }
+    public @NativeType("Uint32") int mip_level() { return nmip_level(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("Uint32")
-    public int layer() { return nlayer(address()); }
+    public @NativeType("Uint32") int layer() { return nlayer(address()); }
     /** @return the value of the {@code x} field. */
-    @NativeType("Uint32")
-    public int x() { return nx(address()); }
+    public @NativeType("Uint32") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("Uint32")
-    public int y() { return ny(address()); }
+    public @NativeType("Uint32") int y() { return ny(address()); }
     /** @return the value of the {@code z} field. */
-    @NativeType("Uint32")
-    public int z() { return nz(address()); }
+    public @NativeType("Uint32") int z() { return nz(address()); }
     /** @return the value of the {@code w} field. */
-    @NativeType("Uint32")
-    public int w() { return nw(address()); }
+    public @NativeType("Uint32") int w() { return nw(address()); }
     /** @return the value of the {@code h} field. */
-    @NativeType("Uint32")
-    public int h() { return nh(address()); }
+    public @NativeType("Uint32") int h() { return nh(address()); }
     /** @return the value of the {@code d} field. */
-    @NativeType("Uint32")
-    public int d() { return nd(address()); }
+    public @NativeType("Uint32") int d() { return nd(address()); }
 
     /** Sets the specified value to the {@code texture} field. */
     public SDL_GPUTextureRegion texture(@NativeType("SDL_GPUTexture *") long value) { ntexture(address(), value); return this; }
@@ -167,7 +158,6 @@ public class SDL_GPUTextureRegion extends Struct<SDL_GPUTextureRegion> implement
         w(w);
         h(h);
         d(d);
-
         return this;
     }
 
@@ -197,7 +187,7 @@ public class SDL_GPUTextureRegion extends Struct<SDL_GPUTextureRegion> implement
 
     /** Returns a new {@code SDL_GPUTextureRegion} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUTextureRegion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUTextureRegion(memAddress(container), container);
     }
 
@@ -235,7 +225,7 @@ public class SDL_GPUTextureRegion extends Struct<SDL_GPUTextureRegion> implement
      * @param capacity the buffer capacity
      */
     public static SDL_GPUTextureRegion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -294,23 +284,23 @@ public class SDL_GPUTextureRegion extends Struct<SDL_GPUTextureRegion> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static long ntexture(long struct) { return memGetAddress(struct + SDL_GPUTextureRegion.TEXTURE); }
-    /** Unsafe version of {@link #mip_level}. */
+    /** Unsafe version of {@link #mip_level() mip_level}. */
     public static int nmip_level(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.MIP_LEVEL); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static int nlayer(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.LAYER); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static int nz(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.Z); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static int nh(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.H); }
-    /** Unsafe version of {@link #d}. */
+    /** Unsafe version of {@link #d() d}. */
     public static int nd(long struct) { return memGetInt(struct + SDL_GPUTextureRegion.D); }
 
     /** Unsafe version of {@link #texture(long) texture}. */
@@ -385,32 +375,23 @@ public class SDL_GPUTextureRegion extends Struct<SDL_GPUTextureRegion> implement
         }
 
         /** @return the value of the {@code texture} field. */
-        @NativeType("SDL_GPUTexture *")
-        public long texture() { return SDL_GPUTextureRegion.ntexture(address()); }
+        public @NativeType("SDL_GPUTexture *") long texture() { return SDL_GPUTextureRegion.ntexture(address()); }
         /** @return the value of the {@code mip_level} field. */
-        @NativeType("Uint32")
-        public int mip_level() { return SDL_GPUTextureRegion.nmip_level(address()); }
+        public @NativeType("Uint32") int mip_level() { return SDL_GPUTextureRegion.nmip_level(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("Uint32")
-        public int layer() { return SDL_GPUTextureRegion.nlayer(address()); }
+        public @NativeType("Uint32") int layer() { return SDL_GPUTextureRegion.nlayer(address()); }
         /** @return the value of the {@code x} field. */
-        @NativeType("Uint32")
-        public int x() { return SDL_GPUTextureRegion.nx(address()); }
+        public @NativeType("Uint32") int x() { return SDL_GPUTextureRegion.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("Uint32")
-        public int y() { return SDL_GPUTextureRegion.ny(address()); }
+        public @NativeType("Uint32") int y() { return SDL_GPUTextureRegion.ny(address()); }
         /** @return the value of the {@code z} field. */
-        @NativeType("Uint32")
-        public int z() { return SDL_GPUTextureRegion.nz(address()); }
+        public @NativeType("Uint32") int z() { return SDL_GPUTextureRegion.nz(address()); }
         /** @return the value of the {@code w} field. */
-        @NativeType("Uint32")
-        public int w() { return SDL_GPUTextureRegion.nw(address()); }
+        public @NativeType("Uint32") int w() { return SDL_GPUTextureRegion.nw(address()); }
         /** @return the value of the {@code h} field. */
-        @NativeType("Uint32")
-        public int h() { return SDL_GPUTextureRegion.nh(address()); }
+        public @NativeType("Uint32") int h() { return SDL_GPUTextureRegion.nh(address()); }
         /** @return the value of the {@code d} field. */
-        @NativeType("Uint32")
-        public int d() { return SDL_GPUTextureRegion.nd(address()); }
+        public @NativeType("Uint32") int d() { return SDL_GPUTextureRegion.nd(address()); }
 
         /** Sets the specified value to the {@code texture} field. */
         public SDL_GPUTextureRegion.Buffer texture(@NativeType("SDL_GPUTexture *") long value) { SDL_GPUTextureRegion.ntexture(address(), value); return this; }

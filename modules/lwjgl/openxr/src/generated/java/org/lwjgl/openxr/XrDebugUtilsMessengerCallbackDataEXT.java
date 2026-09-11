@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
         SESSIONLABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -93,48 +92,37 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDebugUtilsMessengerCallbackDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code messageId} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer messageId() { return nmessageId(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer messageId() { return nmessageId(address()); }
     /** @return the null-terminated string pointed to by the {@code messageId} field. */
-    @NativeType("char const *")
-    public @Nullable String messageIdString() { return nmessageIdString(address()); }
+    public @Nullable @NativeType("char const *") String messageIdString() { return nmessageIdString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code functionName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer functionName() { return nfunctionName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer functionName() { return nfunctionName(address()); }
     /** @return the null-terminated string pointed to by the {@code functionName} field. */
-    @NativeType("char const *")
-    public @Nullable String functionNameString() { return nfunctionNameString(address()); }
+    public @Nullable @NativeType("char const *") String functionNameString() { return nfunctionNameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code message} field. */
-    @NativeType("char const *")
-    public ByteBuffer message() { return nmessage(address()); }
+    public @NativeType("char const *") ByteBuffer message() { return nmessage(address()); }
     /** @return the null-terminated string pointed to by the {@code message} field. */
-    @NativeType("char const *")
-    public String messageString() { return nmessageString(address()); }
+    public @NativeType("char const *") String messageString() { return nmessageString(address()); }
     /** @return the value of the {@code objectCount} field. */
-    @NativeType("uint32_t")
-    public int objectCount() { return nobjectCount(address()); }
+    public @NativeType("uint32_t") int objectCount() { return nobjectCount(address()); }
     /** @return a {@link XrDebugUtilsObjectNameInfoEXT.Buffer} view of the struct array pointed to by the {@code objects} field. */
-    @NativeType("XrDebugUtilsObjectNameInfoEXT *")
-    public XrDebugUtilsObjectNameInfoEXT.@Nullable Buffer objects() { return nobjects(address()); }
+    public @NativeType("XrDebugUtilsObjectNameInfoEXT *") XrDebugUtilsObjectNameInfoEXT.@Nullable Buffer objects() { return nobjects(address()); }
     /** @return the value of the {@code sessionLabelCount} field. */
-    @NativeType("uint32_t")
-    public int sessionLabelCount() { return nsessionLabelCount(address()); }
+    public @NativeType("uint32_t") int sessionLabelCount() { return nsessionLabelCount(address()); }
     /** @return a {@link XrDebugUtilsLabelEXT.Buffer} view of the struct array pointed to by the {@code sessionLabels} field. */
-    @NativeType("XrDebugUtilsLabelEXT *")
-    public XrDebugUtilsLabelEXT.@Nullable Buffer sessionLabels() { return nsessionLabels(address()); }
+    public @NativeType("XrDebugUtilsLabelEXT *") XrDebugUtilsLabelEXT.@Nullable Buffer sessionLabels() { return nsessionLabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrDebugUtilsMessengerCallbackDataEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -178,7 +166,6 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
         objects(objects);
         sessionLabelCount(sessionLabelCount);
         sessionLabels(sessionLabels);
-
         return this;
     }
 
@@ -208,7 +195,7 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
 
     /** Returns a new {@code XrDebugUtilsMessengerCallbackDataEXT} instance allocated with {@link BufferUtils}. */
     public static XrDebugUtilsMessengerCallbackDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDebugUtilsMessengerCallbackDataEXT(memAddress(container), container);
     }
 
@@ -246,7 +233,7 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
      * @param capacity the buffer capacity
      */
     public static XrDebugUtilsMessengerCallbackDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -305,29 +292,29 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDebugUtilsMessengerCallbackDataEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.NEXT); }
-    /** Unsafe version of {@link #messageId}. */
+    /** Unsafe version of {@link #messageId() messageId}. */
     public static @Nullable ByteBuffer nmessageId(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.MESSAGEID)); }
-    /** Unsafe version of {@link #messageIdString}. */
+    /** Unsafe version of {@link #messageIdString() messageIdString}. */
     public static @Nullable String nmessageIdString(long struct) { return memUTF8Safe(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.MESSAGEID)); }
-    /** Unsafe version of {@link #functionName}. */
+    /** Unsafe version of {@link #functionName() functionName}. */
     public static @Nullable ByteBuffer nfunctionName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.FUNCTIONNAME)); }
-    /** Unsafe version of {@link #functionNameString}. */
+    /** Unsafe version of {@link #functionNameString() functionNameString}. */
     public static @Nullable String nfunctionNameString(long struct) { return memUTF8Safe(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.FUNCTIONNAME)); }
-    /** Unsafe version of {@link #message}. */
+    /** Unsafe version of {@link #message() message}. */
     public static ByteBuffer nmessage(long struct) { return memByteBufferNT1(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.MESSAGE)); }
-    /** Unsafe version of {@link #messageString}. */
+    /** Unsafe version of {@link #messageString() messageString}. */
     public static String nmessageString(long struct) { return memUTF8(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.MESSAGE)); }
-    /** Unsafe version of {@link #objectCount}. */
+    /** Unsafe version of {@link #objectCount() objectCount}. */
     public static int nobjectCount(long struct) { return memGetInt(struct + XrDebugUtilsMessengerCallbackDataEXT.OBJECTCOUNT); }
-    /** Unsafe version of {@link #objects}. */
+    /** Unsafe version of {@link #objects() objects}. */
     public static XrDebugUtilsObjectNameInfoEXT.@Nullable Buffer nobjects(long struct) { return XrDebugUtilsObjectNameInfoEXT.createSafe(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.OBJECTS), nobjectCount(struct)); }
-    /** Unsafe version of {@link #sessionLabelCount}. */
+    /** Unsafe version of {@link #sessionLabelCount() sessionLabelCount}. */
     public static int nsessionLabelCount(long struct) { return memGetInt(struct + XrDebugUtilsMessengerCallbackDataEXT.SESSIONLABELCOUNT); }
-    /** Unsafe version of {@link #sessionLabels}. */
+    /** Unsafe version of {@link #sessionLabels() sessionLabels}. */
     public static XrDebugUtilsLabelEXT.@Nullable Buffer nsessionLabels(long struct) { return XrDebugUtilsLabelEXT.createSafe(memGetAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.SESSIONLABELS), nsessionLabelCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -336,27 +323,43 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
     public static void nnext(long struct, long value) { memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.NEXT, value); }
     /** Unsafe version of {@link #messageId(ByteBuffer) messageId}. */
     public static void nmessageId(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.MESSAGEID, memAddressSafe(value));
     }
     /** Unsafe version of {@link #functionName(ByteBuffer) functionName}. */
     public static void nfunctionName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.FUNCTIONNAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #message(ByteBuffer) message}. */
     public static void nmessage(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.MESSAGE, memAddress(value));
     }
     /** Sets the specified value to the {@code objectCount} field of the specified {@code struct}. */
     public static void nobjectCount(long struct, int value) { memPutInt(struct + XrDebugUtilsMessengerCallbackDataEXT.OBJECTCOUNT, value); }
     /** Unsafe version of {@link #objects(XrDebugUtilsObjectNameInfoEXT.Buffer) objects}. */
-    public static void nobjects(long struct, XrDebugUtilsObjectNameInfoEXT.@Nullable Buffer value) { memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.OBJECTS, memAddressSafe(value)); if (value != null) { nobjectCount(struct, value.remaining()); } }
+    public static void nobjects(long struct, XrDebugUtilsObjectNameInfoEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.OBJECTS, memAddressSafe(value));
+        if (value != null) {
+            nobjectCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code sessionLabelCount} field of the specified {@code struct}. */
     public static void nsessionLabelCount(long struct, int value) { memPutInt(struct + XrDebugUtilsMessengerCallbackDataEXT.SESSIONLABELCOUNT, value); }
     /** Unsafe version of {@link #sessionLabels(XrDebugUtilsLabelEXT.Buffer) sessionLabels}. */
-    public static void nsessionLabels(long struct, XrDebugUtilsLabelEXT.@Nullable Buffer value) { memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.SESSIONLABELS, memAddressSafe(value)); if (value != null) { nsessionLabelCount(struct, value.remaining()); } }
+    public static void nsessionLabels(long struct, XrDebugUtilsLabelEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrDebugUtilsMessengerCallbackDataEXT.SESSIONLABELS, memAddressSafe(value));
+        if (value != null) {
+            nsessionLabelCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -411,41 +414,29 @@ public class XrDebugUtilsMessengerCallbackDataEXT extends Struct<XrDebugUtilsMes
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDebugUtilsMessengerCallbackDataEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDebugUtilsMessengerCallbackDataEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrDebugUtilsMessengerCallbackDataEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrDebugUtilsMessengerCallbackDataEXT.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code messageId} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer messageId() { return XrDebugUtilsMessengerCallbackDataEXT.nmessageId(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer messageId() { return XrDebugUtilsMessengerCallbackDataEXT.nmessageId(address()); }
         /** @return the null-terminated string pointed to by the {@code messageId} field. */
-        @NativeType("char const *")
-        public @Nullable String messageIdString() { return XrDebugUtilsMessengerCallbackDataEXT.nmessageIdString(address()); }
+        public @Nullable @NativeType("char const *") String messageIdString() { return XrDebugUtilsMessengerCallbackDataEXT.nmessageIdString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code functionName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer functionName() { return XrDebugUtilsMessengerCallbackDataEXT.nfunctionName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer functionName() { return XrDebugUtilsMessengerCallbackDataEXT.nfunctionName(address()); }
         /** @return the null-terminated string pointed to by the {@code functionName} field. */
-        @NativeType("char const *")
-        public @Nullable String functionNameString() { return XrDebugUtilsMessengerCallbackDataEXT.nfunctionNameString(address()); }
+        public @Nullable @NativeType("char const *") String functionNameString() { return XrDebugUtilsMessengerCallbackDataEXT.nfunctionNameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code message} field. */
-        @NativeType("char const *")
-        public ByteBuffer message() { return XrDebugUtilsMessengerCallbackDataEXT.nmessage(address()); }
+        public @NativeType("char const *") ByteBuffer message() { return XrDebugUtilsMessengerCallbackDataEXT.nmessage(address()); }
         /** @return the null-terminated string pointed to by the {@code message} field. */
-        @NativeType("char const *")
-        public String messageString() { return XrDebugUtilsMessengerCallbackDataEXT.nmessageString(address()); }
+        public @NativeType("char const *") String messageString() { return XrDebugUtilsMessengerCallbackDataEXT.nmessageString(address()); }
         /** @return the value of the {@code objectCount} field. */
-        @NativeType("uint32_t")
-        public int objectCount() { return XrDebugUtilsMessengerCallbackDataEXT.nobjectCount(address()); }
+        public @NativeType("uint32_t") int objectCount() { return XrDebugUtilsMessengerCallbackDataEXT.nobjectCount(address()); }
         /** @return a {@link XrDebugUtilsObjectNameInfoEXT.Buffer} view of the struct array pointed to by the {@code objects} field. */
-        @NativeType("XrDebugUtilsObjectNameInfoEXT *")
-        public XrDebugUtilsObjectNameInfoEXT.@Nullable Buffer objects() { return XrDebugUtilsMessengerCallbackDataEXT.nobjects(address()); }
+        public @NativeType("XrDebugUtilsObjectNameInfoEXT *") XrDebugUtilsObjectNameInfoEXT.@Nullable Buffer objects() { return XrDebugUtilsMessengerCallbackDataEXT.nobjects(address()); }
         /** @return the value of the {@code sessionLabelCount} field. */
-        @NativeType("uint32_t")
-        public int sessionLabelCount() { return XrDebugUtilsMessengerCallbackDataEXT.nsessionLabelCount(address()); }
+        public @NativeType("uint32_t") int sessionLabelCount() { return XrDebugUtilsMessengerCallbackDataEXT.nsessionLabelCount(address()); }
         /** @return a {@link XrDebugUtilsLabelEXT.Buffer} view of the struct array pointed to by the {@code sessionLabels} field. */
-        @NativeType("XrDebugUtilsLabelEXT *")
-        public XrDebugUtilsLabelEXT.@Nullable Buffer sessionLabels() { return XrDebugUtilsMessengerCallbackDataEXT.nsessionLabels(address()); }
+        public @NativeType("XrDebugUtilsLabelEXT *") XrDebugUtilsLabelEXT.@Nullable Buffer sessionLabels() { return XrDebugUtilsMessengerCallbackDataEXT.nsessionLabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrDebugUtilsMessengerCallbackDataEXT.Buffer type(@NativeType("XrStructureType") int value) { XrDebugUtilsMessengerCallbackDataEXT.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -61,7 +60,7 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
         PSPECIALIZATIONINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -113,57 +112,43 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkShaderCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkShaderCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code stage} field. */
-    @NativeType("VkShaderStageFlagBits")
-    public int stage() { return nstage(address()); }
+    public @NativeType("VkShaderStageFlagBits") int stage() { return nstage(address()); }
     /** @return the value of the {@code nextStage} field. */
-    @NativeType("VkShaderStageFlags")
-    public int nextStage() { return nnextStage(address()); }
+    public @NativeType("VkShaderStageFlags") int nextStage() { return nnextStage(address()); }
     /** @return the value of the {@code codeType} field. */
-    @NativeType("VkShaderCodeTypeEXT")
-    public int codeType() { return ncodeType(address()); }
+    public @NativeType("VkShaderCodeTypeEXT") int codeType() { return ncodeType(address()); }
     /** @return the value of the {@code codeSize} field. */
-    @NativeType("size_t")
-    public long codeSize() { return ncodeSize(address()); }
+    public @NativeType("size_t") long codeSize() { return ncodeSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pCode} field. */
-    @NativeType("void const *")
-    public ByteBuffer pCode() { return npCode(address()); }
+    public @NativeType("void const *") ByteBuffer pCode() { return npCode(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pName() { return npName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pName() { return npName(address()); }
     /** @return the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public @Nullable String pNameString() { return npNameString(address()); }
+    public @Nullable @NativeType("char const *") String pNameString() { return npNameString(address()); }
     /** @return the value of the {@code setLayoutCount} field. */
-    @NativeType("uint32_t")
-    public int setLayoutCount() { return nsetLayoutCount(address()); }
+    public @NativeType("uint32_t") int setLayoutCount() { return nsetLayoutCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSetLayouts} field. */
-    @NativeType("VkDescriptorSetLayout const *")
-    public @Nullable LongBuffer pSetLayouts() { return npSetLayouts(address()); }
+    public @Nullable @NativeType("VkDescriptorSetLayout const *") LongBuffer pSetLayouts() { return npSetLayouts(address()); }
     /** @return the value of the {@code pushConstantRangeCount} field. */
-    @NativeType("uint32_t")
-    public int pushConstantRangeCount() { return npushConstantRangeCount(address()); }
+    public @NativeType("uint32_t") int pushConstantRangeCount() { return npushConstantRangeCount(address()); }
     /** @return a {@link VkPushConstantRange.Buffer} view of the struct array pointed to by the {@code pPushConstantRanges} field. */
-    @NativeType("VkPushConstantRange const *")
-    public VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return npPushConstantRanges(address()); }
+    public @NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return npPushConstantRanges(address()); }
     /** @return a {@link VkSpecializationInfo} view of the struct pointed to by the {@code pSpecializationInfo} field. */
-    @NativeType("VkSpecializationInfo const *")
-    public @Nullable VkSpecializationInfo pSpecializationInfo() { return npSpecializationInfo(address()); }
+    public @Nullable @NativeType("VkSpecializationInfo const *") VkSpecializationInfo pSpecializationInfo() { return npSpecializationInfo(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkShaderCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -235,7 +220,6 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
         pushConstantRangeCount(pushConstantRangeCount);
         pPushConstantRanges(pPushConstantRanges);
         pSpecializationInfo(pSpecializationInfo);
-
         return this;
     }
 
@@ -265,7 +249,7 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
 
     /** Returns a new {@code VkShaderCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkShaderCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkShaderCreateInfoEXT(memAddress(container), container);
     }
 
@@ -303,7 +287,7 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
      * @param capacity the buffer capacity
      */
     public static VkShaderCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -362,35 +346,35 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkShaderCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkShaderCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkShaderCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static int nstage(long struct) { return memGetInt(struct + VkShaderCreateInfoEXT.STAGE); }
-    /** Unsafe version of {@link #nextStage}. */
+    /** Unsafe version of {@link #nextStage() nextStage}. */
     public static int nnextStage(long struct) { return memGetInt(struct + VkShaderCreateInfoEXT.NEXTSTAGE); }
-    /** Unsafe version of {@link #codeType}. */
+    /** Unsafe version of {@link #codeType() codeType}. */
     public static int ncodeType(long struct) { return memGetInt(struct + VkShaderCreateInfoEXT.CODETYPE); }
-    /** Unsafe version of {@link #codeSize}. */
+    /** Unsafe version of {@link #codeSize() codeSize}. */
     public static long ncodeSize(long struct) { return memGetAddress(struct + VkShaderCreateInfoEXT.CODESIZE); }
     /** Unsafe version of {@link #pCode() pCode}. */
     public static ByteBuffer npCode(long struct) { return memByteBuffer(memGetAddress(struct + VkShaderCreateInfoEXT.PCODE), (int)ncodeSize(struct)); }
-    /** Unsafe version of {@link #pName}. */
+    /** Unsafe version of {@link #pName() pName}. */
     public static @Nullable ByteBuffer npName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VkShaderCreateInfoEXT.PNAME)); }
-    /** Unsafe version of {@link #pNameString}. */
+    /** Unsafe version of {@link #pNameString() pNameString}. */
     public static @Nullable String npNameString(long struct) { return memUTF8Safe(memGetAddress(struct + VkShaderCreateInfoEXT.PNAME)); }
-    /** Unsafe version of {@link #setLayoutCount}. */
+    /** Unsafe version of {@link #setLayoutCount() setLayoutCount}. */
     public static int nsetLayoutCount(long struct) { return memGetInt(struct + VkShaderCreateInfoEXT.SETLAYOUTCOUNT); }
     /** Unsafe version of {@link #pSetLayouts() pSetLayouts}. */
     public static @Nullable LongBuffer npSetLayouts(long struct) { return memLongBufferSafe(memGetAddress(struct + VkShaderCreateInfoEXT.PSETLAYOUTS), nsetLayoutCount(struct)); }
-    /** Unsafe version of {@link #pushConstantRangeCount}. */
+    /** Unsafe version of {@link #pushConstantRangeCount() pushConstantRangeCount}. */
     public static int npushConstantRangeCount(long struct) { return memGetInt(struct + VkShaderCreateInfoEXT.PUSHCONSTANTRANGECOUNT); }
-    /** Unsafe version of {@link #pPushConstantRanges}. */
+    /** Unsafe version of {@link #pPushConstantRanges() pPushConstantRanges}. */
     public static VkPushConstantRange.@Nullable Buffer npPushConstantRanges(long struct) { return VkPushConstantRange.createSafe(memGetAddress(struct + VkShaderCreateInfoEXT.PPUSHCONSTANTRANGES), npushConstantRangeCount(struct)); }
-    /** Unsafe version of {@link #pSpecializationInfo}. */
+    /** Unsafe version of {@link #pSpecializationInfo() pSpecializationInfo}. */
     public static @Nullable VkSpecializationInfo npSpecializationInfo(long struct) { return VkSpecializationInfo.createSafe(memGetAddress(struct + VkShaderCreateInfoEXT.PSPECIALIZATIONINFO)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -408,20 +392,35 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
     /** Sets the specified value to the {@code codeSize} field of the specified {@code struct}. */
     public static void ncodeSize(long struct, long value) { memPutAddress(struct + VkShaderCreateInfoEXT.CODESIZE, value); }
     /** Unsafe version of {@link #pCode(ByteBuffer) pCode}. */
-    public static void npCode(long struct, ByteBuffer value) { memPutAddress(struct + VkShaderCreateInfoEXT.PCODE, memAddress(value)); ncodeSize(struct, value.remaining()); }
+    public static void npCode(long struct, ByteBuffer value) {
+        memPutAddress(struct + VkShaderCreateInfoEXT.PCODE, memAddress(value));
+        ncodeSize(struct, value.remaining());
+    }
     /** Unsafe version of {@link #pName(ByteBuffer) pName}. */
     public static void npName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + VkShaderCreateInfoEXT.PNAME, memAddressSafe(value));
     }
     /** Sets the specified value to the {@code setLayoutCount} field of the specified {@code struct}. */
     public static void nsetLayoutCount(long struct, int value) { memPutInt(struct + VkShaderCreateInfoEXT.SETLAYOUTCOUNT, value); }
     /** Unsafe version of {@link #pSetLayouts(LongBuffer) pSetLayouts}. */
-    public static void npSetLayouts(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkShaderCreateInfoEXT.PSETLAYOUTS, memAddressSafe(value)); if (value != null) { nsetLayoutCount(struct, value.remaining()); } }
+    public static void npSetLayouts(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkShaderCreateInfoEXT.PSETLAYOUTS, memAddressSafe(value));
+        if (value != null) {
+            nsetLayoutCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code pushConstantRangeCount} field of the specified {@code struct}. */
     public static void npushConstantRangeCount(long struct, int value) { memPutInt(struct + VkShaderCreateInfoEXT.PUSHCONSTANTRANGECOUNT, value); }
     /** Unsafe version of {@link #pPushConstantRanges(VkPushConstantRange.Buffer) pPushConstantRanges}. */
-    public static void npPushConstantRanges(long struct, VkPushConstantRange.@Nullable Buffer value) { memPutAddress(struct + VkShaderCreateInfoEXT.PPUSHCONSTANTRANGES, memAddressSafe(value)); if (value != null) { npushConstantRangeCount(struct, value.remaining()); } }
+    public static void npPushConstantRanges(long struct, VkPushConstantRange.@Nullable Buffer value) {
+        memPutAddress(struct + VkShaderCreateInfoEXT.PPUSHCONSTANTRANGES, memAddressSafe(value));
+        if (value != null) {
+            npushConstantRangeCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #pSpecializationInfo(VkSpecializationInfo) pSpecializationInfo}. */
     public static void npSpecializationInfo(long struct, @Nullable VkSpecializationInfo value) { memPutAddress(struct + VkShaderCreateInfoEXT.PSPECIALIZATIONINFO, memAddressSafe(value)); }
 
@@ -432,7 +431,7 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + VkShaderCreateInfoEXT.PCODE));
-        long pSpecializationInfo = memGetAddress(struct + VkShaderCreateInfoEXT.PSPECIALIZATIONINFO);
+        var pSpecializationInfo = memGetAddress(struct + VkShaderCreateInfoEXT.PSPECIALIZATIONINFO);
         if (pSpecializationInfo != NULL) {
             VkSpecializationInfo.validate(pSpecializationInfo);
         }
@@ -482,50 +481,35 @@ public class VkShaderCreateInfoEXT extends Struct<VkShaderCreateInfoEXT> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkShaderCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkShaderCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkShaderCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkShaderCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkShaderCreateFlagsEXT")
-        public int flags() { return VkShaderCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkShaderCreateFlagsEXT") int flags() { return VkShaderCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code stage} field. */
-        @NativeType("VkShaderStageFlagBits")
-        public int stage() { return VkShaderCreateInfoEXT.nstage(address()); }
+        public @NativeType("VkShaderStageFlagBits") int stage() { return VkShaderCreateInfoEXT.nstage(address()); }
         /** @return the value of the {@code nextStage} field. */
-        @NativeType("VkShaderStageFlags")
-        public int nextStage() { return VkShaderCreateInfoEXT.nnextStage(address()); }
+        public @NativeType("VkShaderStageFlags") int nextStage() { return VkShaderCreateInfoEXT.nnextStage(address()); }
         /** @return the value of the {@code codeType} field. */
-        @NativeType("VkShaderCodeTypeEXT")
-        public int codeType() { return VkShaderCreateInfoEXT.ncodeType(address()); }
+        public @NativeType("VkShaderCodeTypeEXT") int codeType() { return VkShaderCreateInfoEXT.ncodeType(address()); }
         /** @return the value of the {@code codeSize} field. */
-        @NativeType("size_t")
-        public long codeSize() { return VkShaderCreateInfoEXT.ncodeSize(address()); }
+        public @NativeType("size_t") long codeSize() { return VkShaderCreateInfoEXT.ncodeSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pCode} field. */
-        @NativeType("void const *")
-        public ByteBuffer pCode() { return VkShaderCreateInfoEXT.npCode(address()); }
+        public @NativeType("void const *") ByteBuffer pCode() { return VkShaderCreateInfoEXT.npCode(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pName() { return VkShaderCreateInfoEXT.npName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pName() { return VkShaderCreateInfoEXT.npName(address()); }
         /** @return the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public @Nullable String pNameString() { return VkShaderCreateInfoEXT.npNameString(address()); }
+        public @Nullable @NativeType("char const *") String pNameString() { return VkShaderCreateInfoEXT.npNameString(address()); }
         /** @return the value of the {@code setLayoutCount} field. */
-        @NativeType("uint32_t")
-        public int setLayoutCount() { return VkShaderCreateInfoEXT.nsetLayoutCount(address()); }
+        public @NativeType("uint32_t") int setLayoutCount() { return VkShaderCreateInfoEXT.nsetLayoutCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSetLayouts} field. */
-        @NativeType("VkDescriptorSetLayout const *")
-        public @Nullable LongBuffer pSetLayouts() { return VkShaderCreateInfoEXT.npSetLayouts(address()); }
+        public @Nullable @NativeType("VkDescriptorSetLayout const *") LongBuffer pSetLayouts() { return VkShaderCreateInfoEXT.npSetLayouts(address()); }
         /** @return the value of the {@code pushConstantRangeCount} field. */
-        @NativeType("uint32_t")
-        public int pushConstantRangeCount() { return VkShaderCreateInfoEXT.npushConstantRangeCount(address()); }
+        public @NativeType("uint32_t") int pushConstantRangeCount() { return VkShaderCreateInfoEXT.npushConstantRangeCount(address()); }
         /** @return a {@link VkPushConstantRange.Buffer} view of the struct array pointed to by the {@code pPushConstantRanges} field. */
-        @NativeType("VkPushConstantRange const *")
-        public VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return VkShaderCreateInfoEXT.npPushConstantRanges(address()); }
+        public @NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return VkShaderCreateInfoEXT.npPushConstantRanges(address()); }
         /** @return a {@link VkSpecializationInfo} view of the struct pointed to by the {@code pSpecializationInfo} field. */
-        @NativeType("VkSpecializationInfo const *")
-        public @Nullable VkSpecializationInfo pSpecializationInfo() { return VkShaderCreateInfoEXT.npSpecializationInfo(address()); }
+        public @Nullable @NativeType("VkSpecializationInfo const *") VkSpecializationInfo pSpecializationInfo() { return VkShaderCreateInfoEXT.npSpecializationInfo(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkShaderCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkShaderCreateInfoEXT.nsType(address(), value); return this; }

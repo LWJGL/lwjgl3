@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class LLVMOrcCSymbolAliasMapPair extends Struct<LLVMOrcCSymbolAliasMapPai
     static {
         LLVMOrcCSymbolAliasMapEntry.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(LLVMOrcCSymbolAliasMapEntry.SIZEOF, LLVMOrcCSymbolAliasMapEntry.ALIGNOF)
         );
@@ -67,15 +66,15 @@ public class LLVMOrcCSymbolAliasMapPair extends Struct<LLVMOrcCSymbolAliasMapPai
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOrcCSymbolAliasMapPair(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Name} field. */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-    public long Name() { return nName(address()); }
+    public @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Name() { return nName(address()); }
     /** @return a {@link LLVMOrcCSymbolAliasMapEntry} view of the {@code Entry} field. */
     public LLVMOrcCSymbolAliasMapEntry Entry() { return nEntry(address()); }
 
@@ -93,7 +92,6 @@ public class LLVMOrcCSymbolAliasMapPair extends Struct<LLVMOrcCSymbolAliasMapPai
     ) {
         Name(Name);
         Entry(Entry);
-
         return this;
     }
 
@@ -123,7 +121,7 @@ public class LLVMOrcCSymbolAliasMapPair extends Struct<LLVMOrcCSymbolAliasMapPai
 
     /** Returns a new {@code LLVMOrcCSymbolAliasMapPair} instance allocated with {@link BufferUtils}. */
     public static LLVMOrcCSymbolAliasMapPair create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOrcCSymbolAliasMapPair(memAddress(container), container);
     }
 
@@ -161,7 +159,7 @@ public class LLVMOrcCSymbolAliasMapPair extends Struct<LLVMOrcCSymbolAliasMapPai
      * @param capacity the buffer capacity
      */
     public static LLVMOrcCSymbolAliasMapPair.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,9 +218,9 @@ public class LLVMOrcCSymbolAliasMapPair extends Struct<LLVMOrcCSymbolAliasMapPai
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Name}. */
+    /** Unsafe version of {@link #Name() Name}. */
     public static long nName(long struct) { return memGetAddress(struct + LLVMOrcCSymbolAliasMapPair.NAME); }
-    /** Unsafe version of {@link #Entry}. */
+    /** Unsafe version of {@link #Entry() Entry}. */
     public static LLVMOrcCSymbolAliasMapEntry nEntry(long struct) { return LLVMOrcCSymbolAliasMapEntry.create(struct + LLVMOrcCSymbolAliasMapPair.ENTRY); }
 
     /** Unsafe version of {@link #Name(long) Name}. */
@@ -284,8 +282,7 @@ public class LLVMOrcCSymbolAliasMapPair extends Struct<LLVMOrcCSymbolAliasMapPai
         }
 
         /** @return the value of the {@code Name} field. */
-        @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-        public long Name() { return LLVMOrcCSymbolAliasMapPair.nName(address()); }
+        public @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Name() { return LLVMOrcCSymbolAliasMapPair.nName(address()); }
         /** @return a {@link LLVMOrcCSymbolAliasMapEntry} view of the {@code Entry} field. */
         public LLVMOrcCSymbolAliasMapEntry Entry() { return LLVMOrcCSymbolAliasMapPair.nEntry(address()); }
 

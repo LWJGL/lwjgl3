@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class NkBuffer extends Struct<NkBuffer> implements NativeResource {
         NkAllocator.createSafe(NULL);
         NkMemory.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(NkBufferMarker.SIZEOF, NkBufferMarker.ALIGNOF, 2),
             __member(NkAllocator.SIZEOF, NkAllocator.ALIGNOF),
             __member(4),
@@ -98,41 +97,33 @@ public class NkBuffer extends Struct<NkBuffer> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkBufferMarker}.Buffer view of the {@code marker} field. */
-    @NativeType("struct nk_buffer_marker[2]")
-    public NkBufferMarker.Buffer marker() { return nmarker(address()); }
+    public @NativeType("struct nk_buffer_marker[2]") NkBufferMarker.Buffer marker() { return nmarker(address()); }
     /** @return a {@link NkBufferMarker} view of the struct at the specified index of the {@code marker} field. */
-    @NativeType("struct nk_buffer_marker")
-    public NkBufferMarker marker(int index) { return nmarker(address(), index); }
+    public @NativeType("struct nk_buffer_marker") NkBufferMarker marker(int index) { return nmarker(address(), index); }
     /** @return a {@link NkAllocator} view of the {@code pool} field. */
-    @NativeType("struct nk_allocator")
-    public NkAllocator pool() { return npool(address()); }
+    public @NativeType("struct nk_allocator") NkAllocator pool() { return npool(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("enum nk_allocation_type")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum nk_allocation_type") int type() { return ntype(address()); }
     /** @return a {@link NkMemory} view of the {@code memory} field. */
-    @NativeType("struct nk_memory")
-    public NkMemory memory() { return nmemory(address()); }
+    public @NativeType("struct nk_memory") NkMemory memory() { return nmemory(address()); }
     /** @return the value of the {@code grow_factor} field. */
     public float grow_factor() { return ngrow_factor(address()); }
     /** @return the value of the {@code allocated} field. */
-    @NativeType("nk_size")
-    public long allocated() { return nallocated(address()); }
+    public @NativeType("nk_size") long allocated() { return nallocated(address()); }
     /** @return the value of the {@code needed} field. */
-    @NativeType("nk_size")
-    public long needed() { return nneeded(address()); }
+    public @NativeType("nk_size") long needed() { return nneeded(address()); }
     /** @return the value of the {@code calls} field. */
-    @NativeType("nk_size")
-    public long calls() { return ncalls(address()); }
+    public @NativeType("nk_size") long calls() { return ncalls(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("nk_size")
-    public long size() { return nsize(address()); }
+    public @NativeType("nk_size") long size() { return nsize(address()); }
 
     // -----------------------------------
 
@@ -148,7 +139,7 @@ public class NkBuffer extends Struct<NkBuffer> implements NativeResource {
 
     /** Returns a new {@code NkBuffer} instance allocated with {@link BufferUtils}. */
     public static NkBuffer create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkBuffer(memAddress(container), container);
     }
 
@@ -186,7 +177,7 @@ public class NkBuffer extends Struct<NkBuffer> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkBuffer.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,27 +236,25 @@ public class NkBuffer extends Struct<NkBuffer> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #marker}. */
+    /** Unsafe version of {@link #marker() marker}. */
     public static NkBufferMarker.Buffer nmarker(long struct) { return NkBufferMarker.create(struct + NkBuffer.MARKER, 2); }
     /** Unsafe version of {@link #marker(int) marker}. */
-    public static NkBufferMarker nmarker(long struct, int index) {
-        return NkBufferMarker.create(struct + NkBuffer.MARKER + check(index, 2) * NkBufferMarker.SIZEOF);
-    }
-    /** Unsafe version of {@link #pool}. */
+    public static NkBufferMarker nmarker(long struct, int index) { return NkBufferMarker.create(struct + NkBuffer.MARKER + check(index, 2) * NkBufferMarker.SIZEOF); }
+    /** Unsafe version of {@link #pool() pool}. */
     public static NkAllocator npool(long struct) { return NkAllocator.create(struct + NkBuffer.POOL); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkBuffer.TYPE); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static NkMemory nmemory(long struct) { return NkMemory.create(struct + NkBuffer.MEMORY); }
-    /** Unsafe version of {@link #grow_factor}. */
+    /** Unsafe version of {@link #grow_factor() grow_factor}. */
     public static float ngrow_factor(long struct) { return memGetFloat(struct + NkBuffer.GROW_FACTOR); }
-    /** Unsafe version of {@link #allocated}. */
+    /** Unsafe version of {@link #allocated() allocated}. */
     public static long nallocated(long struct) { return memGetAddress(struct + NkBuffer.ALLOCATED); }
-    /** Unsafe version of {@link #needed}. */
+    /** Unsafe version of {@link #needed() needed}. */
     public static long nneeded(long struct) { return memGetAddress(struct + NkBuffer.NEEDED); }
-    /** Unsafe version of {@link #calls}. */
+    /** Unsafe version of {@link #calls() calls}. */
     public static long ncalls(long struct) { return memGetAddress(struct + NkBuffer.CALLS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + NkBuffer.SIZE); }
 
     // -----------------------------------
@@ -312,34 +301,25 @@ public class NkBuffer extends Struct<NkBuffer> implements NativeResource {
         }
 
         /** @return a {@link NkBufferMarker}.Buffer view of the {@code marker} field. */
-        @NativeType("struct nk_buffer_marker[2]")
-        public NkBufferMarker.Buffer marker() { return NkBuffer.nmarker(address()); }
+        public @NativeType("struct nk_buffer_marker[2]") NkBufferMarker.Buffer marker() { return NkBuffer.nmarker(address()); }
         /** @return a {@link NkBufferMarker} view of the struct at the specified index of the {@code marker} field. */
-        @NativeType("struct nk_buffer_marker")
-        public NkBufferMarker marker(int index) { return NkBuffer.nmarker(address(), index); }
+        public @NativeType("struct nk_buffer_marker") NkBufferMarker marker(int index) { return NkBuffer.nmarker(address(), index); }
         /** @return a {@link NkAllocator} view of the {@code pool} field. */
-        @NativeType("struct nk_allocator")
-        public NkAllocator pool() { return NkBuffer.npool(address()); }
+        public @NativeType("struct nk_allocator") NkAllocator pool() { return NkBuffer.npool(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("enum nk_allocation_type")
-        public int type() { return NkBuffer.ntype(address()); }
+        public @NativeType("enum nk_allocation_type") int type() { return NkBuffer.ntype(address()); }
         /** @return a {@link NkMemory} view of the {@code memory} field. */
-        @NativeType("struct nk_memory")
-        public NkMemory memory() { return NkBuffer.nmemory(address()); }
+        public @NativeType("struct nk_memory") NkMemory memory() { return NkBuffer.nmemory(address()); }
         /** @return the value of the {@code grow_factor} field. */
         public float grow_factor() { return NkBuffer.ngrow_factor(address()); }
         /** @return the value of the {@code allocated} field. */
-        @NativeType("nk_size")
-        public long allocated() { return NkBuffer.nallocated(address()); }
+        public @NativeType("nk_size") long allocated() { return NkBuffer.nallocated(address()); }
         /** @return the value of the {@code needed} field. */
-        @NativeType("nk_size")
-        public long needed() { return NkBuffer.nneeded(address()); }
+        public @NativeType("nk_size") long needed() { return NkBuffer.nneeded(address()); }
         /** @return the value of the {@code calls} field. */
-        @NativeType("nk_size")
-        public long calls() { return NkBuffer.ncalls(address()); }
+        public @NativeType("nk_size") long calls() { return NkBuffer.ncalls(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("nk_size")
-        public long size() { return NkBuffer.nsize(address()); }
+        public @NativeType("nk_size") long size() { return NkBuffer.nsize(address()); }
 
     }
 

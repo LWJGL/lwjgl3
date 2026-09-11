@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
         REQUESTEDDATASOURCES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackingDataSourceInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestedDataSourceCount} field. */
-    @NativeType("uint32_t")
-    public int requestedDataSourceCount() { return nrequestedDataSourceCount(address()); }
+    public @NativeType("uint32_t") int requestedDataSourceCount() { return nrequestedDataSourceCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedDataSources} field. */
-    @NativeType("XrHandTrackingDataSourceEXT *")
-    public @Nullable IntBuffer requestedDataSources() { return nrequestedDataSources(address()); }
+    public @Nullable @NativeType("XrHandTrackingDataSourceEXT *") IntBuffer requestedDataSources() { return nrequestedDataSources(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandTrackingDataSourceInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
         type(type);
         next(next);
         requestedDataSources(requestedDataSources);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
 
     /** Returns a new {@code XrHandTrackingDataSourceInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackingDataSourceInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackingDataSourceInfoEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
      * @param capacity the buffer capacity
      */
     public static XrHandTrackingDataSourceInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackingDataSourceInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackingDataSourceInfoEXT.NEXT); }
-    /** Unsafe version of {@link #requestedDataSourceCount}. */
+    /** Unsafe version of {@link #requestedDataSourceCount() requestedDataSourceCount}. */
     public static int nrequestedDataSourceCount(long struct) { return memGetInt(struct + XrHandTrackingDataSourceInfoEXT.REQUESTEDDATASOURCECOUNT); }
     /** Unsafe version of {@link #requestedDataSources() requestedDataSources}. */
     public static @Nullable IntBuffer nrequestedDataSources(long struct) { return memIntBufferSafe(memGetAddress(struct + XrHandTrackingDataSourceInfoEXT.REQUESTEDDATASOURCES), nrequestedDataSourceCount(struct)); }
@@ -253,7 +248,10 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
     /** Sets the specified value to the {@code requestedDataSourceCount} field of the specified {@code struct}. */
     public static void nrequestedDataSourceCount(long struct, int value) { memPutInt(struct + XrHandTrackingDataSourceInfoEXT.REQUESTEDDATASOURCECOUNT, value); }
     /** Unsafe version of {@link #requestedDataSources(IntBuffer) requestedDataSources}. */
-    public static void nrequestedDataSources(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrHandTrackingDataSourceInfoEXT.REQUESTEDDATASOURCES, memAddressSafe(value)); nrequestedDataSourceCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nrequestedDataSources(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrHandTrackingDataSourceInfoEXT.REQUESTEDDATASOURCES, memAddressSafe(value));
+        nrequestedDataSourceCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class XrHandTrackingDataSourceInfoEXT extends Struct<XrHandTrackingDataSo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackingDataSourceInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackingDataSourceInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHandTrackingDataSourceInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHandTrackingDataSourceInfoEXT.nnext(address()); }
         /** @return the value of the {@code requestedDataSourceCount} field. */
-        @NativeType("uint32_t")
-        public int requestedDataSourceCount() { return XrHandTrackingDataSourceInfoEXT.nrequestedDataSourceCount(address()); }
+        public @NativeType("uint32_t") int requestedDataSourceCount() { return XrHandTrackingDataSourceInfoEXT.nrequestedDataSourceCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedDataSources} field. */
-        @NativeType("XrHandTrackingDataSourceEXT *")
-        public @Nullable IntBuffer requestedDataSources() { return XrHandTrackingDataSourceInfoEXT.nrequestedDataSources(address()); }
+        public @Nullable @NativeType("XrHandTrackingDataSourceEXT *") IntBuffer requestedDataSources() { return XrHandTrackingDataSourceInfoEXT.nrequestedDataSources(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandTrackingDataSourceInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrHandTrackingDataSourceInfoEXT.ntype(address(), value); return this; }

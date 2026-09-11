@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METAPassthroughPreferences {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetPassthroughPreferencesMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long preferences);
+    }
 
     public static final int XR_META_passthrough_preferences_SPEC_VERSION = 1;
 
@@ -18,7 +28,7 @@ public class METAPassthroughPreferences {
 
     public static final int XR_TYPE_PASSTHROUGH_PREFERENCES_META = 1000217000;
 
-    public static final int XR_PASSTHROUGH_PREFERENCE_DEFAULT_TO_ACTIVE_BIT_META = 0x1;
+    public static final long XR_PASSTHROUGH_PREFERENCE_DEFAULT_TO_ACTIVE_BIT_META = 0x1L;
 
     protected METAPassthroughPreferences() {
         throw new UnsupportedOperationException();
@@ -28,16 +38,12 @@ public class METAPassthroughPreferences {
 
     /** {@code XrResult xrGetPassthroughPreferencesMETA(XrSession session, XrPassthroughPreferencesMETA * preferences)} */
     public static int nxrGetPassthroughPreferencesMETA(XrSession session, long preferences) {
-        long __functionAddress = session.getCapabilities().xrGetPassthroughPreferencesMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), preferences, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetPassthroughPreferencesMETA;
+        return $.GetPassthroughPreferencesMETA(__functionAddress, session.address(), preferences);
     }
 
     /** {@code XrResult xrGetPassthroughPreferencesMETA(XrSession session, XrPassthroughPreferencesMETA * preferences)} */
-    @NativeType("XrResult")
-    public static int xrGetPassthroughPreferencesMETA(XrSession session, @NativeType("XrPassthroughPreferencesMETA *") XrPassthroughPreferencesMETA preferences) {
+    public static @NativeType("XrResult") int xrGetPassthroughPreferencesMETA(XrSession session, @NativeType("XrPassthroughPreferencesMETA *") XrPassthroughPreferencesMETA preferences) {
         return nxrGetPassthroughPreferencesMETA(session, preferences.address());
     }
 

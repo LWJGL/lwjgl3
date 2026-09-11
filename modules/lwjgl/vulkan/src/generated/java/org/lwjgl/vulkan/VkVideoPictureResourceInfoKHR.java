@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkVideoPictureResourceInfoKHR extends Struct<VkVideoPictureResource
         VkOffset2D.createSafe(NULL);
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkOffset2D.SIZEOF, VkOffset2D.ALIGNOF),
@@ -83,28 +82,25 @@ public class VkVideoPictureResourceInfoKHR extends Struct<VkVideoPictureResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoPictureResourceInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkOffset2D} view of the {@code codedOffset} field. */
     public VkOffset2D codedOffset() { return ncodedOffset(address()); }
     /** @return a {@link VkExtent2D} view of the {@code codedExtent} field. */
     public VkExtent2D codedExtent() { return ncodedExtent(address()); }
     /** @return the value of the {@code baseArrayLayer} field. */
-    @NativeType("uint32_t")
-    public int baseArrayLayer() { return nbaseArrayLayer(address()); }
+    public @NativeType("uint32_t") int baseArrayLayer() { return nbaseArrayLayer(address()); }
     /** @return the value of the {@code imageViewBinding} field. */
-    @NativeType("VkImageView")
-    public long imageViewBinding() { return nimageViewBinding(address()); }
+    public @NativeType("VkImageView") long imageViewBinding() { return nimageViewBinding(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoPictureResourceInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -140,7 +136,6 @@ public class VkVideoPictureResourceInfoKHR extends Struct<VkVideoPictureResource
         codedExtent(codedExtent);
         baseArrayLayer(baseArrayLayer);
         imageViewBinding(imageViewBinding);
-
         return this;
     }
 
@@ -170,7 +165,7 @@ public class VkVideoPictureResourceInfoKHR extends Struct<VkVideoPictureResource
 
     /** Returns a new {@code VkVideoPictureResourceInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoPictureResourceInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoPictureResourceInfoKHR(memAddress(container), container);
     }
 
@@ -208,7 +203,7 @@ public class VkVideoPictureResourceInfoKHR extends Struct<VkVideoPictureResource
      * @param capacity the buffer capacity
      */
     public static VkVideoPictureResourceInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,17 +262,17 @@ public class VkVideoPictureResourceInfoKHR extends Struct<VkVideoPictureResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoPictureResourceInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoPictureResourceInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #codedOffset}. */
+    /** Unsafe version of {@link #codedOffset() codedOffset}. */
     public static VkOffset2D ncodedOffset(long struct) { return VkOffset2D.create(struct + VkVideoPictureResourceInfoKHR.CODEDOFFSET); }
-    /** Unsafe version of {@link #codedExtent}. */
+    /** Unsafe version of {@link #codedExtent() codedExtent}. */
     public static VkExtent2D ncodedExtent(long struct) { return VkExtent2D.create(struct + VkVideoPictureResourceInfoKHR.CODEDEXTENT); }
-    /** Unsafe version of {@link #baseArrayLayer}. */
+    /** Unsafe version of {@link #baseArrayLayer() baseArrayLayer}. */
     public static int nbaseArrayLayer(long struct) { return memGetInt(struct + VkVideoPictureResourceInfoKHR.BASEARRAYLAYER); }
-    /** Unsafe version of {@link #imageViewBinding}. */
+    /** Unsafe version of {@link #imageViewBinding() imageViewBinding}. */
     public static long nimageViewBinding(long struct) { return memGetLong(struct + VkVideoPictureResourceInfoKHR.IMAGEVIEWBINDING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -337,21 +332,17 @@ public class VkVideoPictureResourceInfoKHR extends Struct<VkVideoPictureResource
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoPictureResourceInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoPictureResourceInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoPictureResourceInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoPictureResourceInfoKHR.npNext(address()); }
         /** @return a {@link VkOffset2D} view of the {@code codedOffset} field. */
         public VkOffset2D codedOffset() { return VkVideoPictureResourceInfoKHR.ncodedOffset(address()); }
         /** @return a {@link VkExtent2D} view of the {@code codedExtent} field. */
         public VkExtent2D codedExtent() { return VkVideoPictureResourceInfoKHR.ncodedExtent(address()); }
         /** @return the value of the {@code baseArrayLayer} field. */
-        @NativeType("uint32_t")
-        public int baseArrayLayer() { return VkVideoPictureResourceInfoKHR.nbaseArrayLayer(address()); }
+        public @NativeType("uint32_t") int baseArrayLayer() { return VkVideoPictureResourceInfoKHR.nbaseArrayLayer(address()); }
         /** @return the value of the {@code imageViewBinding} field. */
-        @NativeType("VkImageView")
-        public long imageViewBinding() { return VkVideoPictureResourceInfoKHR.nimageViewBinding(address()); }
+        public @NativeType("VkImageView") long imageViewBinding() { return VkVideoPictureResourceInfoKHR.nimageViewBinding(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoPictureResourceInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoPictureResourceInfoKHR.nsType(address(), value); return this; }

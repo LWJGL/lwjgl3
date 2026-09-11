@@ -8,41 +8,31 @@ package org.lwjgl.system.mimalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke mi_deferred_free_fun} */
-public abstract class mi_deferred_free_fun extends Callback implements mi_deferred_free_funI {
+@FunctionalInterface
+@NativeType("mi_deferred_free_fun")
+public interface mi_deferred_free_fun extends Callback {
 
-    /**
-     * Creates a {@code mi_deferred_free_fun} instance from the specified function pointer.
-     *
-     * @return the new {@code mi_deferred_free_fun}
-     */
-    public static mi_deferred_free_fun create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<mi_deferred_free_fun> $ = ffmUpcall(mi_deferred_free_fun.class, mimalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<mi_deferred_free_fun> binder() { return $; }
+
+    /** Creates a {@code mi_deferred_free_fun} instance from the specified function pointer. */
+    static mi_deferred_free_fun create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable mi_deferred_free_fun createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable mi_deferred_free_fun createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code mi_deferred_free_fun} instance that delegates to the specified {@code mi_deferred_free_funI} instance. */
-    public static mi_deferred_free_fun create(mi_deferred_free_funI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code mi_deferred_free_fun} instance that delegates to the specified callback. */
+    static mi_deferred_free_fun create(mi_deferred_free_fun instance) { return $.container(instance, instance.address()); }
 
-    private static mi_deferred_free_fun create(mi_deferred_free_funI instance, long functionPointer) {
-        return instance instanceof mi_deferred_free_fun
-            ? (mi_deferred_free_fun)instance
-            : new mi_deferred_free_fun(functionPointer) {
-                @Override public void invoke(boolean force, long heartbeat, long arg) {
-                    instance.invoke(force, heartbeat, arg);
-                }
-            };
-    }
-
-    protected mi_deferred_free_fun() {
-        super(DESCRIPTOR);
-    }
-
-    mi_deferred_free_fun(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* mi_deferred_free_fun) (bool force, unsigned long long heartbeat, void * arg)} */
+    void invoke(@NativeType("bool") boolean force, @NativeType("unsigned long long") long heartbeat, @FFMPointer @NativeType("void *") long arg);
 
 }

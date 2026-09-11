@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkRenderPassTileShadingCreateInfoQCOM extends Struct<VkRenderPassTi
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkRenderPassTileShadingCreateInfoQCOM extends Struct<VkRenderPassTi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassTileShadingCreateInfoQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkTileShadingRenderPassFlagsQCOM")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkTileShadingRenderPassFlagsQCOM") int flags() { return nflags(address()); }
     /** @return a {@link VkExtent2D} view of the {@code tileApronSize} field. */
     public VkExtent2D tileApronSize() { return ntileApronSize(address()); }
 
@@ -116,7 +113,6 @@ public class VkRenderPassTileShadingCreateInfoQCOM extends Struct<VkRenderPassTi
         pNext(pNext);
         flags(flags);
         tileApronSize(tileApronSize);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkRenderPassTileShadingCreateInfoQCOM extends Struct<VkRenderPassTi
 
     /** Returns a new {@code VkRenderPassTileShadingCreateInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassTileShadingCreateInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassTileShadingCreateInfoQCOM(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkRenderPassTileShadingCreateInfoQCOM extends Struct<VkRenderPassTi
      * @param capacity the buffer capacity
      */
     public static VkRenderPassTileShadingCreateInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkRenderPassTileShadingCreateInfoQCOM extends Struct<VkRenderPassTi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassTileShadingCreateInfoQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassTileShadingCreateInfoQCOM.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkRenderPassTileShadingCreateInfoQCOM.FLAGS); }
-    /** Unsafe version of {@link #tileApronSize}. */
+    /** Unsafe version of {@link #tileApronSize() tileApronSize}. */
     public static VkExtent2D ntileApronSize(long struct) { return VkExtent2D.create(struct + VkRenderPassTileShadingCreateInfoQCOM.TILEAPRONSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,14 +301,11 @@ public class VkRenderPassTileShadingCreateInfoQCOM extends Struct<VkRenderPassTi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassTileShadingCreateInfoQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassTileShadingCreateInfoQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassTileShadingCreateInfoQCOM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassTileShadingCreateInfoQCOM.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkTileShadingRenderPassFlagsQCOM")
-        public int flags() { return VkRenderPassTileShadingCreateInfoQCOM.nflags(address()); }
+        public @NativeType("VkTileShadingRenderPassFlagsQCOM") int flags() { return VkRenderPassTileShadingCreateInfoQCOM.nflags(address()); }
         /** @return a {@link VkExtent2D} view of the {@code tileApronSize} field. */
         public VkExtent2D tileApronSize() { return VkRenderPassTileShadingCreateInfoQCOM.ntileApronSize(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class SDL_VirtualJoystickSensorDesc extends Struct<SDL_VirtualJoystickSen
         RATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,15 +63,15 @@ public class SDL_VirtualJoystickSensorDesc extends Struct<SDL_VirtualJoystickSen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_VirtualJoystickSensorDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_SensorType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_SensorType") int type() { return ntype(address()); }
     /** @return the value of the {@code rate} field. */
     public float rate() { return nrate(address()); }
 
@@ -88,7 +87,6 @@ public class SDL_VirtualJoystickSensorDesc extends Struct<SDL_VirtualJoystickSen
     ) {
         type(type);
         rate(rate);
-
         return this;
     }
 
@@ -118,7 +116,7 @@ public class SDL_VirtualJoystickSensorDesc extends Struct<SDL_VirtualJoystickSen
 
     /** Returns a new {@code SDL_VirtualJoystickSensorDesc} instance allocated with {@link BufferUtils}. */
     public static SDL_VirtualJoystickSensorDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_VirtualJoystickSensorDesc(memAddress(container), container);
     }
 
@@ -156,7 +154,7 @@ public class SDL_VirtualJoystickSensorDesc extends Struct<SDL_VirtualJoystickSen
      * @param capacity the buffer capacity
      */
     public static SDL_VirtualJoystickSensorDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +213,9 @@ public class SDL_VirtualJoystickSensorDesc extends Struct<SDL_VirtualJoystickSen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_VirtualJoystickSensorDesc.TYPE); }
-    /** Unsafe version of {@link #rate}. */
+    /** Unsafe version of {@link #rate() rate}. */
     public static float nrate(long struct) { return memGetFloat(struct + SDL_VirtualJoystickSensorDesc.RATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -269,8 +267,7 @@ public class SDL_VirtualJoystickSensorDesc extends Struct<SDL_VirtualJoystickSen
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_SensorType")
-        public int type() { return SDL_VirtualJoystickSensorDesc.ntype(address()); }
+        public @NativeType("SDL_SensorType") int type() { return SDL_VirtualJoystickSensorDesc.ntype(address()); }
         /** @return the value of the {@code rate} field. */
         public float rate() { return SDL_VirtualJoystickSensorDesc.nrate(address()); }
 

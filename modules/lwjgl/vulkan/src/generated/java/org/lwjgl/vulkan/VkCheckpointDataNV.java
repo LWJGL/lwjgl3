@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkCheckpointDataNV extends Struct<VkCheckpointDataNV> implements Na
         PCHECKPOINTMARKER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkCheckpointDataNV extends Struct<VkCheckpointDataNV> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCheckpointDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stage} field. */
-    @NativeType("VkPipelineStageFlagBits")
-    public int stage() { return nstage(address()); }
+    public @NativeType("VkPipelineStageFlagBits") int stage() { return nstage(address()); }
     /** @return the value of the {@code pCheckpointMarker} field. */
-    @NativeType("void *")
-    public long pCheckpointMarker() { return npCheckpointMarker(address()); }
+    public @NativeType("void *") long pCheckpointMarker() { return npCheckpointMarker(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCheckpointDataNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkCheckpointDataNV extends Struct<VkCheckpointDataNV> implements Na
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkCheckpointDataNV extends Struct<VkCheckpointDataNV> implements Na
 
     /** Returns a new {@code VkCheckpointDataNV} instance allocated with {@link BufferUtils}. */
     public static VkCheckpointDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCheckpointDataNV(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkCheckpointDataNV extends Struct<VkCheckpointDataNV> implements Na
      * @param capacity the buffer capacity
      */
     public static VkCheckpointDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkCheckpointDataNV extends Struct<VkCheckpointDataNV> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCheckpointDataNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCheckpointDataNV.PNEXT); }
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static int nstage(long struct) { return memGetInt(struct + VkCheckpointDataNV.STAGE); }
-    /** Unsafe version of {@link #pCheckpointMarker}. */
+    /** Unsafe version of {@link #pCheckpointMarker() pCheckpointMarker}. */
     public static long npCheckpointMarker(long struct) { return memGetAddress(struct + VkCheckpointDataNV.PCHECKPOINTMARKER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkCheckpointDataNV extends Struct<VkCheckpointDataNV> implements Na
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCheckpointDataNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCheckpointDataNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkCheckpointDataNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkCheckpointDataNV.npNext(address()); }
         /** @return the value of the {@code stage} field. */
-        @NativeType("VkPipelineStageFlagBits")
-        public int stage() { return VkCheckpointDataNV.nstage(address()); }
+        public @NativeType("VkPipelineStageFlagBits") int stage() { return VkCheckpointDataNV.nstage(address()); }
         /** @return the value of the {@code pCheckpointMarker} field. */
-        @NativeType("void *")
-        public long pCheckpointMarker() { return VkCheckpointDataNV.npCheckpointMarker(address()); }
+        public @NativeType("void *") long pCheckpointMarker() { return VkCheckpointDataNV.npCheckpointMarker(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCheckpointDataNV.Buffer sType(@NativeType("VkStructureType") int value) { VkCheckpointDataNV.nsType(address(), value); return this; }

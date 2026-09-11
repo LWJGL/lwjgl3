@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSpatialContainerBoundsEXT extends Struct<XrSpatialContainerBounds
     static {
         XrExtent3Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrExtent3Df.SIZEOF, XrExtent3Df.ALIGNOF),
@@ -74,23 +73,21 @@ public class XrSpatialContainerBoundsEXT extends Struct<XrSpatialContainerBounds
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerBoundsEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrExtent3Df} view of the {@code bounds} field. */
     public XrExtent3Df bounds() { return nbounds(address()); }
     /** @return the value of the {@code infiniteBounds} field. */
-    @NativeType("XrBool32")
-    public boolean infiniteBounds() { return ninfiniteBounds(address()) != 0; }
+    public @NativeType("XrBool32") boolean infiniteBounds() { return ninfiniteBounds(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerBoundsEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -106,7 +103,6 @@ public class XrSpatialContainerBoundsEXT extends Struct<XrSpatialContainerBounds
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class XrSpatialContainerBoundsEXT extends Struct<XrSpatialContainerBounds
 
     /** Returns a new {@code XrSpatialContainerBoundsEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerBoundsEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerBoundsEXT(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class XrSpatialContainerBoundsEXT extends Struct<XrSpatialContainerBounds
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerBoundsEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +229,13 @@ public class XrSpatialContainerBoundsEXT extends Struct<XrSpatialContainerBounds
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerBoundsEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerBoundsEXT.NEXT); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static XrExtent3Df nbounds(long struct) { return XrExtent3Df.create(struct + XrSpatialContainerBoundsEXT.BOUNDS); }
-    /** Unsafe version of {@link #infiniteBounds}. */
+    /** Unsafe version of {@link #infiniteBounds() infiniteBounds}. */
     public static int ninfiniteBounds(long struct) { return memGetInt(struct + XrSpatialContainerBoundsEXT.INFINITEBOUNDS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,16 +287,13 @@ public class XrSpatialContainerBoundsEXT extends Struct<XrSpatialContainerBounds
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerBoundsEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerBoundsEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialContainerBoundsEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialContainerBoundsEXT.nnext(address()); }
         /** @return a {@link XrExtent3Df} view of the {@code bounds} field. */
         public XrExtent3Df bounds() { return XrSpatialContainerBoundsEXT.nbounds(address()); }
         /** @return the value of the {@code infiniteBounds} field. */
-        @NativeType("XrBool32")
-        public boolean infiniteBounds() { return XrSpatialContainerBoundsEXT.ninfiniteBounds(address()) != 0; }
+        public @NativeType("XrBool32") boolean infiniteBounds() { return XrSpatialContainerBoundsEXT.ninfiniteBounds(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerBoundsEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerBoundsEXT.ntype(address(), value); return this; }

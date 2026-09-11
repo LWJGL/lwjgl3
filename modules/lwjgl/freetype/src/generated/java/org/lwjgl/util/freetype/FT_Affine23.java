@@ -42,7 +42,7 @@ public class FT_Affine23 extends Struct<FT_Affine23> {
         DY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -78,30 +78,25 @@ public class FT_Affine23 extends Struct<FT_Affine23> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Affine23(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code xx} field. */
-    @NativeType("FT_Fixed")
-    public long xx() { return nxx(address()); }
+    public @NativeType("FT_Fixed") long xx() { return nxx(address()); }
     /** @return the value of the {@code xy} field. */
-    @NativeType("FT_Fixed")
-    public long xy() { return nxy(address()); }
+    public @NativeType("FT_Fixed") long xy() { return nxy(address()); }
     /** @return the value of the {@code dx} field. */
-    @NativeType("FT_Fixed")
-    public long dx() { return ndx(address()); }
+    public @NativeType("FT_Fixed") long dx() { return ndx(address()); }
     /** @return the value of the {@code yx} field. */
-    @NativeType("FT_Fixed")
-    public long yx() { return nyx(address()); }
+    public @NativeType("FT_Fixed") long yx() { return nyx(address()); }
     /** @return the value of the {@code yy} field. */
-    @NativeType("FT_Fixed")
-    public long yy() { return nyy(address()); }
+    public @NativeType("FT_Fixed") long yy() { return nyy(address()); }
     /** @return the value of the {@code dy} field. */
-    @NativeType("FT_Fixed")
-    public long dy() { return ndy(address()); }
+    public @NativeType("FT_Fixed") long dy() { return ndy(address()); }
 
     // -----------------------------------
 
@@ -132,17 +127,17 @@ public class FT_Affine23 extends Struct<FT_Affine23> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #xx}. */
+    /** Unsafe version of {@link #xx() xx}. */
     public static long nxx(long struct) { return memGetCLong(struct + FT_Affine23.XX); }
-    /** Unsafe version of {@link #xy}. */
+    /** Unsafe version of {@link #xy() xy}. */
     public static long nxy(long struct) { return memGetCLong(struct + FT_Affine23.XY); }
-    /** Unsafe version of {@link #dx}. */
+    /** Unsafe version of {@link #dx() dx}. */
     public static long ndx(long struct) { return memGetCLong(struct + FT_Affine23.DX); }
-    /** Unsafe version of {@link #yx}. */
+    /** Unsafe version of {@link #yx() yx}. */
     public static long nyx(long struct) { return memGetCLong(struct + FT_Affine23.YX); }
-    /** Unsafe version of {@link #yy}. */
+    /** Unsafe version of {@link #yy() yy}. */
     public static long nyy(long struct) { return memGetCLong(struct + FT_Affine23.YY); }
-    /** Unsafe version of {@link #dy}. */
+    /** Unsafe version of {@link #dy() dy}. */
     public static long ndy(long struct) { return memGetCLong(struct + FT_Affine23.DY); }
 
     // -----------------------------------
@@ -189,23 +184,17 @@ public class FT_Affine23 extends Struct<FT_Affine23> {
         }
 
         /** @return the value of the {@code xx} field. */
-        @NativeType("FT_Fixed")
-        public long xx() { return FT_Affine23.nxx(address()); }
+        public @NativeType("FT_Fixed") long xx() { return FT_Affine23.nxx(address()); }
         /** @return the value of the {@code xy} field. */
-        @NativeType("FT_Fixed")
-        public long xy() { return FT_Affine23.nxy(address()); }
+        public @NativeType("FT_Fixed") long xy() { return FT_Affine23.nxy(address()); }
         /** @return the value of the {@code dx} field. */
-        @NativeType("FT_Fixed")
-        public long dx() { return FT_Affine23.ndx(address()); }
+        public @NativeType("FT_Fixed") long dx() { return FT_Affine23.ndx(address()); }
         /** @return the value of the {@code yx} field. */
-        @NativeType("FT_Fixed")
-        public long yx() { return FT_Affine23.nyx(address()); }
+        public @NativeType("FT_Fixed") long yx() { return FT_Affine23.nyx(address()); }
         /** @return the value of the {@code yy} field. */
-        @NativeType("FT_Fixed")
-        public long yy() { return FT_Affine23.nyy(address()); }
+        public @NativeType("FT_Fixed") long yy() { return FT_Affine23.nyy(address()); }
         /** @return the value of the {@code dy} field. */
-        @NativeType("FT_Fixed")
-        public long dy() { return FT_Affine23.ndy(address()); }
+        public @NativeType("FT_Fixed") long dy() { return FT_Affine23.ndy(address()); }
 
     }
 

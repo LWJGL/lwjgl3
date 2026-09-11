@@ -7,15 +7,27 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBRenderModel {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateRenderModelPathsFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int pathCapacityInput, @FFMPointer long pathCountOutput, @FFMNullable @FFMPointer long paths);
+        int GetRenderModelPropertiesFB(MemorySegment __functionAddress, @FFMPointer long session, long path, @FFMPointer long properties);
+        int LoadRenderModelFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long buffer);
+    }
 
     public static final int XR_FB_render_model_SPEC_VERSION = 4;
 
@@ -35,9 +47,9 @@ public class FBRenderModel {
         XR_RENDER_MODEL_UNAVAILABLE_FB       = 1000119020,
         XR_ERROR_RENDER_MODEL_KEY_INVALID_FB = -1000119000;
 
-    public static final int
-        XR_RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_1_BIT_FB = 0x1,
-        XR_RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_2_BIT_FB = 0x2;
+    public static final long
+        XR_RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_1_BIT_FB = 0x1L,
+        XR_RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_2_BIT_FB = 0x2L;
 
     public static final long XR_NULL_RENDER_MODEL_KEY_FB = 0x0L;
 
@@ -49,16 +61,12 @@ public class FBRenderModel {
 
     /** {@code XrResult xrEnumerateRenderModelPathsFB(XrSession session, uint32_t pathCapacityInput, uint32_t * pathCountOutput, XrRenderModelPathInfoFB * paths)} */
     public static int nxrEnumerateRenderModelPathsFB(XrSession session, int pathCapacityInput, long pathCountOutput, long paths) {
-        long __functionAddress = session.getCapabilities().xrEnumerateRenderModelPathsFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), pathCapacityInput, pathCountOutput, paths, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateRenderModelPathsFB;
+        return $.EnumerateRenderModelPathsFB(__functionAddress, session.address(), pathCapacityInput, pathCountOutput, paths);
     }
 
     /** {@code XrResult xrEnumerateRenderModelPathsFB(XrSession session, uint32_t pathCapacityInput, uint32_t * pathCountOutput, XrRenderModelPathInfoFB * paths)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateRenderModelPathsFB(XrSession session, @NativeType("uint32_t *") IntBuffer pathCountOutput, @NativeType("XrRenderModelPathInfoFB *") XrRenderModelPathInfoFB.@Nullable Buffer paths) {
+    public static @NativeType("XrResult") int xrEnumerateRenderModelPathsFB(XrSession session, @NativeType("uint32_t *") IntBuffer pathCountOutput, @NativeType("XrRenderModelPathInfoFB *") XrRenderModelPathInfoFB.@Nullable Buffer paths) {
         if (CHECKS) {
             check(pathCountOutput, 1);
         }
@@ -69,16 +77,12 @@ public class FBRenderModel {
 
     /** {@code XrResult xrGetRenderModelPropertiesFB(XrSession session, XrPath path, XrRenderModelPropertiesFB * properties)} */
     public static int nxrGetRenderModelPropertiesFB(XrSession session, long path, long properties) {
-        long __functionAddress = session.getCapabilities().xrGetRenderModelPropertiesFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), path, properties, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetRenderModelPropertiesFB;
+        return $.GetRenderModelPropertiesFB(__functionAddress, session.address(), path, properties);
     }
 
     /** {@code XrResult xrGetRenderModelPropertiesFB(XrSession session, XrPath path, XrRenderModelPropertiesFB * properties)} */
-    @NativeType("XrResult")
-    public static int xrGetRenderModelPropertiesFB(XrSession session, @NativeType("XrPath") long path, @NativeType("XrRenderModelPropertiesFB *") XrRenderModelPropertiesFB properties) {
+    public static @NativeType("XrResult") int xrGetRenderModelPropertiesFB(XrSession session, @NativeType("XrPath") long path, @NativeType("XrRenderModelPropertiesFB *") XrRenderModelPropertiesFB properties) {
         return nxrGetRenderModelPropertiesFB(session, path, properties.address());
     }
 
@@ -86,16 +90,12 @@ public class FBRenderModel {
 
     /** {@code XrResult xrLoadRenderModelFB(XrSession session, XrRenderModelLoadInfoFB const * info, XrRenderModelBufferFB * buffer)} */
     public static int nxrLoadRenderModelFB(XrSession session, long info, long buffer) {
-        long __functionAddress = session.getCapabilities().xrLoadRenderModelFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), info, buffer, __functionAddress);
+        var __functionAddress = session.capabilities().xrLoadRenderModelFB;
+        return $.LoadRenderModelFB(__functionAddress, session.address(), info, buffer);
     }
 
     /** {@code XrResult xrLoadRenderModelFB(XrSession session, XrRenderModelLoadInfoFB const * info, XrRenderModelBufferFB * buffer)} */
-    @NativeType("XrResult")
-    public static int xrLoadRenderModelFB(XrSession session, @NativeType("XrRenderModelLoadInfoFB const *") XrRenderModelLoadInfoFB info, @NativeType("XrRenderModelBufferFB *") XrRenderModelBufferFB buffer) {
+    public static @NativeType("XrResult") int xrLoadRenderModelFB(XrSession session, @NativeType("XrRenderModelLoadInfoFB const *") XrRenderModelLoadInfoFB info, @NativeType("XrRenderModelBufferFB *") XrRenderModelBufferFB buffer) {
         return nxrLoadRenderModelFB(session, info.address(), buffer.address());
     }
 

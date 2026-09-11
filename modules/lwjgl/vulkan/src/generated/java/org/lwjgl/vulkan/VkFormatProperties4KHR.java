@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkFormatProperties4KHR extends Struct<VkFormatProperties4KHR> imple
         BUFFERFEATURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkFormatProperties4KHR extends Struct<VkFormatProperties4KHR> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFormatProperties4KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code linearTilingFeatures} field. */
-    @NativeType("VkFormatFeatureFlags4KHR")
-    public long linearTilingFeatures() { return nlinearTilingFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags4KHR") long linearTilingFeatures() { return nlinearTilingFeatures(address()); }
     /** @return the value of the {@code optimalTilingFeatures} field. */
-    @NativeType("VkFormatFeatureFlags4KHR")
-    public long optimalTilingFeatures() { return noptimalTilingFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags4KHR") long optimalTilingFeatures() { return noptimalTilingFeatures(address()); }
     /** @return the value of the {@code bufferFeatures} field. */
-    @NativeType("VkFormatFeatureFlags4KHR")
-    public long bufferFeatures() { return nbufferFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags4KHR") long bufferFeatures() { return nbufferFeatures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkFormatProperties4KHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkFormatProperties4KHR extends Struct<VkFormatProperties4KHR> imple
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkFormatProperties4KHR extends Struct<VkFormatProperties4KHR> imple
 
     /** Returns a new {@code VkFormatProperties4KHR} instance allocated with {@link BufferUtils}. */
     public static VkFormatProperties4KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFormatProperties4KHR(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkFormatProperties4KHR extends Struct<VkFormatProperties4KHR> imple
      * @param capacity the buffer capacity
      */
     public static VkFormatProperties4KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkFormatProperties4KHR extends Struct<VkFormatProperties4KHR> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFormatProperties4KHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFormatProperties4KHR.PNEXT); }
-    /** Unsafe version of {@link #linearTilingFeatures}. */
+    /** Unsafe version of {@link #linearTilingFeatures() linearTilingFeatures}. */
     public static long nlinearTilingFeatures(long struct) { return memGetLong(struct + VkFormatProperties4KHR.LINEARTILINGFEATURES); }
-    /** Unsafe version of {@link #optimalTilingFeatures}. */
+    /** Unsafe version of {@link #optimalTilingFeatures() optimalTilingFeatures}. */
     public static long noptimalTilingFeatures(long struct) { return memGetLong(struct + VkFormatProperties4KHR.OPTIMALTILINGFEATURES); }
-    /** Unsafe version of {@link #bufferFeatures}. */
+    /** Unsafe version of {@link #bufferFeatures() bufferFeatures}. */
     public static long nbufferFeatures(long struct) { return memGetLong(struct + VkFormatProperties4KHR.BUFFERFEATURES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkFormatProperties4KHR extends Struct<VkFormatProperties4KHR> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFormatProperties4KHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFormatProperties4KHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkFormatProperties4KHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkFormatProperties4KHR.npNext(address()); }
         /** @return the value of the {@code linearTilingFeatures} field. */
-        @NativeType("VkFormatFeatureFlags4KHR")
-        public long linearTilingFeatures() { return VkFormatProperties4KHR.nlinearTilingFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags4KHR") long linearTilingFeatures() { return VkFormatProperties4KHR.nlinearTilingFeatures(address()); }
         /** @return the value of the {@code optimalTilingFeatures} field. */
-        @NativeType("VkFormatFeatureFlags4KHR")
-        public long optimalTilingFeatures() { return VkFormatProperties4KHR.noptimalTilingFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags4KHR") long optimalTilingFeatures() { return VkFormatProperties4KHR.noptimalTilingFeatures(address()); }
         /** @return the value of the {@code bufferFeatures} field. */
-        @NativeType("VkFormatFeatureFlags4KHR")
-        public long bufferFeatures() { return VkFormatProperties4KHR.nbufferFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags4KHR") long bufferFeatures() { return VkFormatProperties4KHR.nbufferFeatures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkFormatProperties4KHR.Buffer sType(@NativeType("VkStructureType") int value) { VkFormatProperties4KHR.nsType(address(), value); return this; }

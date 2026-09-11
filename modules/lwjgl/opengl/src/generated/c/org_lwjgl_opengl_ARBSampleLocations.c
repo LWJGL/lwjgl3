@@ -6,28 +6,28 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glFramebufferSampleLocationsfvARBPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glNamedFramebufferSampleLocationsfvARBPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glEvaluateDepthValuesARBPROC) (void);
+typedef void (*glFramebufferSampleLocationsfvARBPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glNamedFramebufferSampleLocationsfvARBPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glEvaluateDepthValuesARBPROC) (void);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBSampleLocations_nglFramebufferSampleLocationsfvARB__IIIJ(JNIEnv *__env, jclass clazz, jint target, jint start, jint count, jlong vAddress) {
-    glFramebufferSampleLocationsfvARBPROC glFramebufferSampleLocationsfvARB = (glFramebufferSampleLocationsfvARBPROC)tlsGetFunction(1346);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBSampleLocations_nglFramebufferSampleLocationsfvARB(JNIEnv *__env, jclass clazz, jint target, jint start, jint count, jlong vAddress) {
+    glFramebufferSampleLocationsfvARBPROC glFramebufferSampleLocationsfvARB = (glFramebufferSampleLocationsfvARBPROC)tlsGetFunction(1350);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glFramebufferSampleLocationsfvARB(target, start, count, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBSampleLocations_nglNamedFramebufferSampleLocationsfvARB__IIIJ(JNIEnv *__env, jclass clazz, jint framebuffer, jint start, jint count, jlong vAddress) {
-    glNamedFramebufferSampleLocationsfvARBPROC glNamedFramebufferSampleLocationsfvARB = (glNamedFramebufferSampleLocationsfvARBPROC)tlsGetFunction(1347);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBSampleLocations_nglNamedFramebufferSampleLocationsfvARB(JNIEnv *__env, jclass clazz, jint framebuffer, jint start, jint count, jlong vAddress) {
+    glNamedFramebufferSampleLocationsfvARBPROC glNamedFramebufferSampleLocationsfvARB = (glNamedFramebufferSampleLocationsfvARBPROC)tlsGetFunction(1351);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glNamedFramebufferSampleLocationsfvARB(framebuffer, start, count, v);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBSampleLocations_glEvaluateDepthValuesARB(JNIEnv *__env, jclass clazz) {
-    glEvaluateDepthValuesARBPROC glEvaluateDepthValuesARB = (glEvaluateDepthValuesARBPROC)tlsGetFunction(1348);
+    glEvaluateDepthValuesARBPROC glEvaluateDepthValuesARB = (glEvaluateDepthValuesARBPROC)tlsGetFunction(1352);
     UNUSED_PARAM(clazz)
     glEvaluateDepthValuesARB();
 }

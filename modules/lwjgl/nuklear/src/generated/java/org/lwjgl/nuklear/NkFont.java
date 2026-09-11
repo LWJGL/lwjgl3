@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class NkFont extends Struct<NkFont> implements NativeResource {
         NkBakedFont.createSafe(NULL);
         NkHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(NkUserFont.SIZEOF, NkUserFont.ALIGNOF),
             __member(NkBakedFont.SIZEOF, NkBakedFont.ALIGNOF),
@@ -97,38 +96,31 @@ public class NkFont extends Struct<NkFont> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkFont(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkFont} view of the struct pointed to by the {@code next} field. */
-    @NativeType("struct nk_font *")
-    public @Nullable NkFont next() { return nnext(address()); }
+    public @Nullable @NativeType("struct nk_font *") NkFont next() { return nnext(address()); }
     /** @return a {@link NkUserFont} view of the {@code handle} field. */
-    @NativeType("struct nk_user_font")
-    public NkUserFont handle() { return nhandle(address()); }
+    public @NativeType("struct nk_user_font") NkUserFont handle() { return nhandle(address()); }
     /** @return a {@link NkBakedFont} view of the {@code info} field. */
-    @NativeType("struct nk_baked_font")
-    public NkBakedFont info() { return ninfo(address()); }
+    public @NativeType("struct nk_baked_font") NkBakedFont info() { return ninfo(address()); }
     /** @return the value of the {@code scale} field. */
     public float scale() { return nscale(address()); }
     /** @return a {@link NkFontGlyph} view of the struct pointed to by the {@code glyphs} field. */
-    @NativeType("struct nk_font_glyph *")
-    public @Nullable NkFontGlyph glyphs() { return nglyphs(address()); }
+    public @Nullable @NativeType("struct nk_font_glyph *") NkFontGlyph glyphs() { return nglyphs(address()); }
     /** @return a {@link NkFontGlyph} view of the struct pointed to by the {@code fallback} field. */
-    @NativeType("struct nk_font_glyph const *")
-    public @Nullable NkFontGlyph fallback() { return nfallback(address()); }
+    public @Nullable @NativeType("struct nk_font_glyph const *") NkFontGlyph fallback() { return nfallback(address()); }
     /** @return the value of the {@code fallback_codepoint} field. */
-    @NativeType("nk_rune")
-    public int fallback_codepoint() { return nfallback_codepoint(address()); }
+    public @NativeType("nk_rune") int fallback_codepoint() { return nfallback_codepoint(address()); }
     /** @return a {@link NkHandle} view of the {@code texture} field. */
-    @NativeType("nk_handle")
-    public NkHandle texture() { return ntexture(address()); }
+    public @NativeType("nk_handle") NkHandle texture() { return ntexture(address()); }
     /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code config} field. */
-    @NativeType("struct nk_font_config *")
-    public @Nullable NkFontConfig config() { return nconfig(address()); }
+    public @Nullable @NativeType("struct nk_font_config *") NkFontConfig config() { return nconfig(address()); }
 
     /** Sets the address of the specified {@link NkFont} to the {@code next} field. */
     public NkFont next(@Nullable @NativeType("struct nk_font *") NkFont value) { nnext(address(), value); return this; }
@@ -176,7 +168,6 @@ public class NkFont extends Struct<NkFont> implements NativeResource {
         fallback_codepoint(fallback_codepoint);
         texture(texture);
         config(config);
-
         return this;
     }
 
@@ -206,7 +197,7 @@ public class NkFont extends Struct<NkFont> implements NativeResource {
 
     /** Returns a new {@code NkFont} instance allocated with {@link BufferUtils}. */
     public static NkFont create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkFont(memAddress(container), container);
     }
 
@@ -244,7 +235,7 @@ public class NkFont extends Struct<NkFont> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkFont.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -303,23 +294,23 @@ public class NkFont extends Struct<NkFont> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static @Nullable NkFont nnext(long struct) { return NkFont.createSafe(memGetAddress(struct + NkFont.NEXT)); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static NkUserFont nhandle(long struct) { return NkUserFont.create(struct + NkFont.HANDLE); }
-    /** Unsafe version of {@link #info}. */
+    /** Unsafe version of {@link #info() info}. */
     public static NkBakedFont ninfo(long struct) { return NkBakedFont.create(struct + NkFont.INFO); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static float nscale(long struct) { return memGetFloat(struct + NkFont.SCALE); }
-    /** Unsafe version of {@link #glyphs}. */
+    /** Unsafe version of {@link #glyphs() glyphs}. */
     public static @Nullable NkFontGlyph nglyphs(long struct) { return NkFontGlyph.createSafe(memGetAddress(struct + NkFont.GLYPHS)); }
-    /** Unsafe version of {@link #fallback}. */
+    /** Unsafe version of {@link #fallback() fallback}. */
     public static @Nullable NkFontGlyph nfallback(long struct) { return NkFontGlyph.createSafe(memGetAddress(struct + NkFont.FALLBACK)); }
-    /** Unsafe version of {@link #fallback_codepoint}. */
+    /** Unsafe version of {@link #fallback_codepoint() fallback_codepoint}. */
     public static int nfallback_codepoint(long struct) { return memGetInt(struct + NkFont.FALLBACK_CODEPOINT); }
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static NkHandle ntexture(long struct) { return NkHandle.create(struct + NkFont.TEXTURE); }
-    /** Unsafe version of {@link #config}. */
+    /** Unsafe version of {@link #config() config}. */
     public static @Nullable NkFontConfig nconfig(long struct) { return NkFontConfig.createSafe(memGetAddress(struct + NkFont.CONFIG)); }
 
     /** Unsafe version of {@link #next(NkFont) next}. */
@@ -385,31 +376,23 @@ public class NkFont extends Struct<NkFont> implements NativeResource {
         }
 
         /** @return a {@link NkFont} view of the struct pointed to by the {@code next} field. */
-        @NativeType("struct nk_font *")
-        public @Nullable NkFont next() { return NkFont.nnext(address()); }
+        public @Nullable @NativeType("struct nk_font *") NkFont next() { return NkFont.nnext(address()); }
         /** @return a {@link NkUserFont} view of the {@code handle} field. */
-        @NativeType("struct nk_user_font")
-        public NkUserFont handle() { return NkFont.nhandle(address()); }
+        public @NativeType("struct nk_user_font") NkUserFont handle() { return NkFont.nhandle(address()); }
         /** @return a {@link NkBakedFont} view of the {@code info} field. */
-        @NativeType("struct nk_baked_font")
-        public NkBakedFont info() { return NkFont.ninfo(address()); }
+        public @NativeType("struct nk_baked_font") NkBakedFont info() { return NkFont.ninfo(address()); }
         /** @return the value of the {@code scale} field. */
         public float scale() { return NkFont.nscale(address()); }
         /** @return a {@link NkFontGlyph} view of the struct pointed to by the {@code glyphs} field. */
-        @NativeType("struct nk_font_glyph *")
-        public @Nullable NkFontGlyph glyphs() { return NkFont.nglyphs(address()); }
+        public @Nullable @NativeType("struct nk_font_glyph *") NkFontGlyph glyphs() { return NkFont.nglyphs(address()); }
         /** @return a {@link NkFontGlyph} view of the struct pointed to by the {@code fallback} field. */
-        @NativeType("struct nk_font_glyph const *")
-        public @Nullable NkFontGlyph fallback() { return NkFont.nfallback(address()); }
+        public @Nullable @NativeType("struct nk_font_glyph const *") NkFontGlyph fallback() { return NkFont.nfallback(address()); }
         /** @return the value of the {@code fallback_codepoint} field. */
-        @NativeType("nk_rune")
-        public int fallback_codepoint() { return NkFont.nfallback_codepoint(address()); }
+        public @NativeType("nk_rune") int fallback_codepoint() { return NkFont.nfallback_codepoint(address()); }
         /** @return a {@link NkHandle} view of the {@code texture} field. */
-        @NativeType("nk_handle")
-        public NkHandle texture() { return NkFont.ntexture(address()); }
+        public @NativeType("nk_handle") NkHandle texture() { return NkFont.ntexture(address()); }
         /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code config} field. */
-        @NativeType("struct nk_font_config *")
-        public @Nullable NkFontConfig config() { return NkFont.nconfig(address()); }
+        public @Nullable @NativeType("struct nk_font_config *") NkFontConfig config() { return NkFont.nconfig(address()); }
 
         /** Sets the address of the specified {@link NkFont} to the {@code next} field. */
         public NkFont.Buffer next(@Nullable @NativeType("struct nk_font *") NkFont value) { NkFont.nnext(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEventDataSpaceDiscoveryResultsAvailableMETA extends Struct<XrEven
         REQUESTID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrEventDataSpaceDiscoveryResultsAvailableMETA extends Struct<XrEven
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataSpaceDiscoveryResultsAvailableMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestId} field. */
-    @NativeType("XrAsyncRequestIdFB")
-    public long requestId() { return nrequestId(address()); }
+    public @NativeType("XrAsyncRequestIdFB") long requestId() { return nrequestId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataSpaceDiscoveryResultsAvailableMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrEventDataSpaceDiscoveryResultsAvailableMETA extends Struct<XrEven
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrEventDataSpaceDiscoveryResultsAvailableMETA extends Struct<XrEven
 
     /** Returns a new {@code XrEventDataSpaceDiscoveryResultsAvailableMETA} instance allocated with {@link BufferUtils}. */
     public static XrEventDataSpaceDiscoveryResultsAvailableMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataSpaceDiscoveryResultsAvailableMETA(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrEventDataSpaceDiscoveryResultsAvailableMETA extends Struct<XrEven
      * @param capacity the buffer capacity
      */
     public static XrEventDataSpaceDiscoveryResultsAvailableMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrEventDataSpaceDiscoveryResultsAvailableMETA extends Struct<XrEven
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataSpaceDiscoveryResultsAvailableMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataSpaceDiscoveryResultsAvailableMETA.NEXT); }
-    /** Unsafe version of {@link #requestId}. */
+    /** Unsafe version of {@link #requestId() requestId}. */
     public static long nrequestId(long struct) { return memGetLong(struct + XrEventDataSpaceDiscoveryResultsAvailableMETA.REQUESTID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class XrEventDataSpaceDiscoveryResultsAvailableMETA extends Struct<XrEven
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataSpaceDiscoveryResultsAvailableMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataSpaceDiscoveryResultsAvailableMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataSpaceDiscoveryResultsAvailableMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataSpaceDiscoveryResultsAvailableMETA.nnext(address()); }
         /** @return the value of the {@code requestId} field. */
-        @NativeType("XrAsyncRequestIdFB")
-        public long requestId() { return XrEventDataSpaceDiscoveryResultsAvailableMETA.nrequestId(address()); }
+        public @NativeType("XrAsyncRequestIdFB") long requestId() { return XrEventDataSpaceDiscoveryResultsAvailableMETA.nrequestId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataSpaceDiscoveryResultsAvailableMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataSpaceDiscoveryResultsAvailableMETA.ntype(address(), value); return this; }

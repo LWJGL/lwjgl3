@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrEventDataInteractionRenderModelsChangedEXT extends Struct<XrEvent
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrEventDataInteractionRenderModelsChangedEXT extends Struct<XrEvent
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataInteractionRenderModelsChangedEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataInteractionRenderModelsChangedEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -91,7 +89,6 @@ public class XrEventDataInteractionRenderModelsChangedEXT extends Struct<XrEvent
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -121,7 +118,7 @@ public class XrEventDataInteractionRenderModelsChangedEXT extends Struct<XrEvent
 
     /** Returns a new {@code XrEventDataInteractionRenderModelsChangedEXT} instance allocated with {@link BufferUtils}. */
     public static XrEventDataInteractionRenderModelsChangedEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataInteractionRenderModelsChangedEXT(memAddress(container), container);
     }
 
@@ -164,7 +161,7 @@ public class XrEventDataInteractionRenderModelsChangedEXT extends Struct<XrEvent
      * @param capacity the buffer capacity
      */
     public static XrEventDataInteractionRenderModelsChangedEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,9 +225,9 @@ public class XrEventDataInteractionRenderModelsChangedEXT extends Struct<XrEvent
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataInteractionRenderModelsChangedEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataInteractionRenderModelsChangedEXT.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -282,11 +279,9 @@ public class XrEventDataInteractionRenderModelsChangedEXT extends Struct<XrEvent
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataInteractionRenderModelsChangedEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataInteractionRenderModelsChangedEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataInteractionRenderModelsChangedEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataInteractionRenderModelsChangedEXT.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataInteractionRenderModelsChangedEXT.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataInteractionRenderModelsChangedEXT.ntype(address(), value); return this; }

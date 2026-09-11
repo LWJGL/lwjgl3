@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceFaultFeaturesKHR extends Struct<VkPhysicalDeviceFau
         DEVICEFAULTDEVICELOSTONMASKED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceFaultFeaturesKHR extends Struct<VkPhysicalDeviceFau
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFaultFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceFault} field. */
-    @NativeType("VkBool32")
-    public boolean deviceFault() { return ndeviceFault(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceFault() { return ndeviceFault(address()) != 0; }
     /** @return the value of the {@code deviceFaultVendorBinary} field. */
-    @NativeType("VkBool32")
-    public boolean deviceFaultVendorBinary() { return ndeviceFaultVendorBinary(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceFaultVendorBinary() { return ndeviceFaultVendorBinary(address()) != 0; }
     /** @return the value of the {@code deviceFaultReportMasked} field. */
-    @NativeType("VkBool32")
-    public boolean deviceFaultReportMasked() { return ndeviceFaultReportMasked(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceFaultReportMasked() { return ndeviceFaultReportMasked(address()) != 0; }
     /** @return the value of the {@code deviceFaultDeviceLostOnMasked} field. */
-    @NativeType("VkBool32")
-    public boolean deviceFaultDeviceLostOnMasked() { return ndeviceFaultDeviceLostOnMasked(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceFaultDeviceLostOnMasked() { return ndeviceFaultDeviceLostOnMasked(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFaultFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDeviceFaultFeaturesKHR extends Struct<VkPhysicalDeviceFau
         deviceFaultVendorBinary(deviceFaultVendorBinary);
         deviceFaultReportMasked(deviceFaultReportMasked);
         deviceFaultDeviceLostOnMasked(deviceFaultDeviceLostOnMasked);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDeviceFaultFeaturesKHR extends Struct<VkPhysicalDeviceFau
 
     /** Returns a new {@code VkPhysicalDeviceFaultFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFaultFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFaultFeaturesKHR(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDeviceFaultFeaturesKHR extends Struct<VkPhysicalDeviceFau
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFaultFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPhysicalDeviceFaultFeaturesKHR extends Struct<VkPhysicalDeviceFau
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFaultFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFaultFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #deviceFault}. */
+    /** Unsafe version of {@link #deviceFault() deviceFault}. */
     public static int ndeviceFault(long struct) { return memGetInt(struct + VkPhysicalDeviceFaultFeaturesKHR.DEVICEFAULT); }
-    /** Unsafe version of {@link #deviceFaultVendorBinary}. */
+    /** Unsafe version of {@link #deviceFaultVendorBinary() deviceFaultVendorBinary}. */
     public static int ndeviceFaultVendorBinary(long struct) { return memGetInt(struct + VkPhysicalDeviceFaultFeaturesKHR.DEVICEFAULTVENDORBINARY); }
-    /** Unsafe version of {@link #deviceFaultReportMasked}. */
+    /** Unsafe version of {@link #deviceFaultReportMasked() deviceFaultReportMasked}. */
     public static int ndeviceFaultReportMasked(long struct) { return memGetInt(struct + VkPhysicalDeviceFaultFeaturesKHR.DEVICEFAULTREPORTMASKED); }
-    /** Unsafe version of {@link #deviceFaultDeviceLostOnMasked}. */
+    /** Unsafe version of {@link #deviceFaultDeviceLostOnMasked() deviceFaultDeviceLostOnMasked}. */
     public static int ndeviceFaultDeviceLostOnMasked(long struct) { return memGetInt(struct + VkPhysicalDeviceFaultFeaturesKHR.DEVICEFAULTDEVICELOSTONMASKED); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPhysicalDeviceFaultFeaturesKHR extends Struct<VkPhysicalDeviceFau
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFaultFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFaultFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFaultFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFaultFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code deviceFault} field. */
-        @NativeType("VkBool32")
-        public boolean deviceFault() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFault(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceFault() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFault(address()) != 0; }
         /** @return the value of the {@code deviceFaultVendorBinary} field. */
-        @NativeType("VkBool32")
-        public boolean deviceFaultVendorBinary() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFaultVendorBinary(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceFaultVendorBinary() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFaultVendorBinary(address()) != 0; }
         /** @return the value of the {@code deviceFaultReportMasked} field. */
-        @NativeType("VkBool32")
-        public boolean deviceFaultReportMasked() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFaultReportMasked(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceFaultReportMasked() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFaultReportMasked(address()) != 0; }
         /** @return the value of the {@code deviceFaultDeviceLostOnMasked} field. */
-        @NativeType("VkBool32")
-        public boolean deviceFaultDeviceLostOnMasked() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFaultDeviceLostOnMasked(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceFaultDeviceLostOnMasked() { return VkPhysicalDeviceFaultFeaturesKHR.ndeviceFaultDeviceLostOnMasked(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFaultFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFaultFeaturesKHR.nsType(address(), value); return this; }

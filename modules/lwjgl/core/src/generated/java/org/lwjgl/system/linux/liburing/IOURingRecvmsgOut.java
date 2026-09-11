@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class IOURingRecvmsgOut extends Struct<IOURingRecvmsgOut> implements Nati
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class IOURingRecvmsgOut extends Struct<IOURingRecvmsgOut> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingRecvmsgOut(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code namelen} field. */
-    @NativeType("__u32")
-    public int namelen() { return nnamelen(address()); }
+    public @NativeType("__u32") int namelen() { return nnamelen(address()); }
     /** @return the value of the {@code controllen} field. */
-    @NativeType("__u32")
-    public int controllen() { return ncontrollen(address()); }
+    public @NativeType("__u32") int controllen() { return ncontrollen(address()); }
     /** @return the value of the {@code payloadlen} field. */
-    @NativeType("__u32")
-    public int payloadlen() { return npayloadlen(address()); }
+    public @NativeType("__u32") int payloadlen() { return npayloadlen(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code namelen} field. */
     public IOURingRecvmsgOut namelen(@NativeType("__u32") int value) { nnamelen(address(), value); return this; }
@@ -112,7 +108,6 @@ public class IOURingRecvmsgOut extends Struct<IOURingRecvmsgOut> implements Nati
         controllen(controllen);
         payloadlen(payloadlen);
         flags(flags);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class IOURingRecvmsgOut extends Struct<IOURingRecvmsgOut> implements Nati
 
     /** Returns a new {@code IOURingRecvmsgOut} instance allocated with {@link BufferUtils}. */
     public static IOURingRecvmsgOut create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingRecvmsgOut(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class IOURingRecvmsgOut extends Struct<IOURingRecvmsgOut> implements Nati
      * @param capacity the buffer capacity
      */
     public static IOURingRecvmsgOut.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class IOURingRecvmsgOut extends Struct<IOURingRecvmsgOut> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #namelen}. */
+    /** Unsafe version of {@link #namelen() namelen}. */
     public static int nnamelen(long struct) { return memGetInt(struct + IOURingRecvmsgOut.NAMELEN); }
-    /** Unsafe version of {@link #controllen}. */
+    /** Unsafe version of {@link #controllen() controllen}. */
     public static int ncontrollen(long struct) { return memGetInt(struct + IOURingRecvmsgOut.CONTROLLEN); }
-    /** Unsafe version of {@link #payloadlen}. */
+    /** Unsafe version of {@link #payloadlen() payloadlen}. */
     public static int npayloadlen(long struct) { return memGetInt(struct + IOURingRecvmsgOut.PAYLOADLEN); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingRecvmsgOut.FLAGS); }
 
     /** Unsafe version of {@link #namelen(int) namelen}. */
@@ -301,17 +296,13 @@ public class IOURingRecvmsgOut extends Struct<IOURingRecvmsgOut> implements Nati
         }
 
         /** @return the value of the {@code namelen} field. */
-        @NativeType("__u32")
-        public int namelen() { return IOURingRecvmsgOut.nnamelen(address()); }
+        public @NativeType("__u32") int namelen() { return IOURingRecvmsgOut.nnamelen(address()); }
         /** @return the value of the {@code controllen} field. */
-        @NativeType("__u32")
-        public int controllen() { return IOURingRecvmsgOut.ncontrollen(address()); }
+        public @NativeType("__u32") int controllen() { return IOURingRecvmsgOut.ncontrollen(address()); }
         /** @return the value of the {@code payloadlen} field. */
-        @NativeType("__u32")
-        public int payloadlen() { return IOURingRecvmsgOut.npayloadlen(address()); }
+        public @NativeType("__u32") int payloadlen() { return IOURingRecvmsgOut.npayloadlen(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingRecvmsgOut.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingRecvmsgOut.nflags(address()); }
 
         /** Sets the specified value to the {@code namelen} field. */
         public IOURingRecvmsgOut.Buffer namelen(@NativeType("__u32") int value) { IOURingRecvmsgOut.nnamelen(address(), value); return this; }

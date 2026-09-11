@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class XrCompositionLayerCubeKHR extends Struct<XrCompositionLayerCubeKHR>
     static {
         XrQuaternionf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -91,33 +90,27 @@ public class XrCompositionLayerCubeKHR extends Struct<XrCompositionLayerCubeKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerCubeKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerFlags")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerFlags") long layerFlags() { return nlayerFlags(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code eyeVisibility} field. */
-    @NativeType("XrEyeVisibility")
-    public int eyeVisibility() { return neyeVisibility(address()); }
+    public @NativeType("XrEyeVisibility") int eyeVisibility() { return neyeVisibility(address()); }
     /** @return the value of the {@code swapchain} field. */
-    @NativeType("XrSwapchain")
-    public long swapchain() { return nswapchain(address()); }
+    public @NativeType("XrSwapchain") long swapchain() { return nswapchain(address()); }
     /** @return the value of the {@code imageArrayIndex} field. */
-    @NativeType("uint32_t")
-    public int imageArrayIndex() { return nimageArrayIndex(address()); }
+    public @NativeType("uint32_t") int imageArrayIndex() { return nimageArrayIndex(address()); }
     /** @return a {@link XrQuaternionf} view of the {@code orientation} field. */
     public XrQuaternionf orientation() { return norientation(address()); }
 
@@ -161,7 +154,6 @@ public class XrCompositionLayerCubeKHR extends Struct<XrCompositionLayerCubeKHR>
         swapchain(swapchain);
         imageArrayIndex(imageArrayIndex);
         orientation(orientation);
-
         return this;
     }
 
@@ -191,7 +183,7 @@ public class XrCompositionLayerCubeKHR extends Struct<XrCompositionLayerCubeKHR>
 
     /** Returns a new {@code XrCompositionLayerCubeKHR} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerCubeKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerCubeKHR(memAddress(container), container);
     }
 
@@ -234,7 +226,7 @@ public class XrCompositionLayerCubeKHR extends Struct<XrCompositionLayerCubeKHR>
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerCubeKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -298,21 +290,21 @@ public class XrCompositionLayerCubeKHR extends Struct<XrCompositionLayerCubeKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerCubeKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerCubeKHR.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerCubeKHR.LAYERFLAGS); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrCompositionLayerCubeKHR.SPACE); }
-    /** Unsafe version of {@link #eyeVisibility}. */
+    /** Unsafe version of {@link #eyeVisibility() eyeVisibility}. */
     public static int neyeVisibility(long struct) { return memGetInt(struct + XrCompositionLayerCubeKHR.EYEVISIBILITY); }
-    /** Unsafe version of {@link #swapchain}. */
+    /** Unsafe version of {@link #swapchain() swapchain}. */
     public static long nswapchain(long struct) { return memGetAddress(struct + XrCompositionLayerCubeKHR.SWAPCHAIN); }
-    /** Unsafe version of {@link #imageArrayIndex}. */
+    /** Unsafe version of {@link #imageArrayIndex() imageArrayIndex}. */
     public static int nimageArrayIndex(long struct) { return memGetInt(struct + XrCompositionLayerCubeKHR.IMAGEARRAYINDEX); }
-    /** Unsafe version of {@link #orientation}. */
+    /** Unsafe version of {@link #orientation() orientation}. */
     public static XrQuaternionf norientation(long struct) { return XrQuaternionf.create(struct + XrCompositionLayerCubeKHR.ORIENTATION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -386,26 +378,19 @@ public class XrCompositionLayerCubeKHR extends Struct<XrCompositionLayerCubeKHR>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerCubeKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerCubeKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerCubeKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerCubeKHR.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerFlags")
-        public long layerFlags() { return XrCompositionLayerCubeKHR.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerFlags") long layerFlags() { return XrCompositionLayerCubeKHR.nlayerFlags(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrCompositionLayerCubeKHR.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrCompositionLayerCubeKHR.nspace(address()); }
         /** @return the value of the {@code eyeVisibility} field. */
-        @NativeType("XrEyeVisibility")
-        public int eyeVisibility() { return XrCompositionLayerCubeKHR.neyeVisibility(address()); }
+        public @NativeType("XrEyeVisibility") int eyeVisibility() { return XrCompositionLayerCubeKHR.neyeVisibility(address()); }
         /** @return the value of the {@code swapchain} field. */
-        @NativeType("XrSwapchain")
-        public long swapchain() { return XrCompositionLayerCubeKHR.nswapchain(address()); }
+        public @NativeType("XrSwapchain") long swapchain() { return XrCompositionLayerCubeKHR.nswapchain(address()); }
         /** @return the value of the {@code imageArrayIndex} field. */
-        @NativeType("uint32_t")
-        public int imageArrayIndex() { return XrCompositionLayerCubeKHR.nimageArrayIndex(address()); }
+        public @NativeType("uint32_t") int imageArrayIndex() { return XrCompositionLayerCubeKHR.nimageArrayIndex(address()); }
         /** @return a {@link XrQuaternionf} view of the {@code orientation} field. */
         public XrQuaternionf orientation() { return XrCompositionLayerCubeKHR.norientation(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
     static {
         StdVideoEncodeH265ReferenceInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH265ReferenceInfoFlags.SIZEOF, StdVideoEncodeH265ReferenceInfoFlags.ALIGNOF),
             __member(4),
             __member(4),
@@ -74,7 +73,8 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265ReferenceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -83,14 +83,11 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
     /** @return a {@link StdVideoEncodeH265ReferenceInfoFlags} view of the {@code flags} field. */
     public StdVideoEncodeH265ReferenceInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code pic_type} field. */
-    @NativeType("StdVideoH265PictureType")
-    public int pic_type() { return npic_type(address()); }
+    public @NativeType("StdVideoH265PictureType") int pic_type() { return npic_type(address()); }
     /** @return the value of the {@code PicOrderCntVal} field. */
-    @NativeType("int32_t")
-    public int PicOrderCntVal() { return nPicOrderCntVal(address()); }
+    public @NativeType("int32_t") int PicOrderCntVal() { return nPicOrderCntVal(address()); }
     /** @return the value of the {@code TemporalId} field. */
-    @NativeType("uint8_t")
-    public byte TemporalId() { return nTemporalId(address()); }
+    public @NativeType("uint8_t") byte TemporalId() { return nTemporalId(address()); }
 
     /** Copies the specified {@link StdVideoEncodeH265ReferenceInfoFlags} to the {@code flags} field. */
     public StdVideoEncodeH265ReferenceInfo flags(StdVideoEncodeH265ReferenceInfoFlags value) { nflags(address(), value); return this; }
@@ -114,7 +111,6 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
         pic_type(pic_type);
         PicOrderCntVal(PicOrderCntVal);
         TemporalId(TemporalId);
-
         return this;
     }
 
@@ -144,7 +140,7 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
 
     /** Returns a new {@code StdVideoEncodeH265ReferenceInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265ReferenceInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265ReferenceInfo(memAddress(container), container);
     }
 
@@ -182,7 +178,7 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265ReferenceInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +237,13 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH265ReferenceInfoFlags nflags(long struct) { return StdVideoEncodeH265ReferenceInfoFlags.create(struct + StdVideoEncodeH265ReferenceInfo.FLAGS); }
-    /** Unsafe version of {@link #pic_type}. */
+    /** Unsafe version of {@link #pic_type() pic_type}. */
     public static int npic_type(long struct) { return memGetInt(struct + StdVideoEncodeH265ReferenceInfo.PIC_TYPE); }
-    /** Unsafe version of {@link #PicOrderCntVal}. */
+    /** Unsafe version of {@link #PicOrderCntVal() PicOrderCntVal}. */
     public static int nPicOrderCntVal(long struct) { return memGetInt(struct + StdVideoEncodeH265ReferenceInfo.PICORDERCNTVAL); }
-    /** Unsafe version of {@link #TemporalId}. */
+    /** Unsafe version of {@link #TemporalId() TemporalId}. */
     public static byte nTemporalId(long struct) { return memGetByte(struct + StdVideoEncodeH265ReferenceInfo.TEMPORALID); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH265ReferenceInfoFlags) flags}. */
@@ -305,14 +301,11 @@ public class StdVideoEncodeH265ReferenceInfo extends Struct<StdVideoEncodeH265Re
         /** @return a {@link StdVideoEncodeH265ReferenceInfoFlags} view of the {@code flags} field. */
         public StdVideoEncodeH265ReferenceInfoFlags flags() { return StdVideoEncodeH265ReferenceInfo.nflags(address()); }
         /** @return the value of the {@code pic_type} field. */
-        @NativeType("StdVideoH265PictureType")
-        public int pic_type() { return StdVideoEncodeH265ReferenceInfo.npic_type(address()); }
+        public @NativeType("StdVideoH265PictureType") int pic_type() { return StdVideoEncodeH265ReferenceInfo.npic_type(address()); }
         /** @return the value of the {@code PicOrderCntVal} field. */
-        @NativeType("int32_t")
-        public int PicOrderCntVal() { return StdVideoEncodeH265ReferenceInfo.nPicOrderCntVal(address()); }
+        public @NativeType("int32_t") int PicOrderCntVal() { return StdVideoEncodeH265ReferenceInfo.nPicOrderCntVal(address()); }
         /** @return the value of the {@code TemporalId} field. */
-        @NativeType("uint8_t")
-        public byte TemporalId() { return StdVideoEncodeH265ReferenceInfo.nTemporalId(address()); }
+        public @NativeType("uint8_t") byte TemporalId() { return StdVideoEncodeH265ReferenceInfo.nTemporalId(address()); }
 
         /** Copies the specified {@link StdVideoEncodeH265ReferenceInfoFlags} to the {@code flags} field. */
         public StdVideoEncodeH265ReferenceInfo.Buffer flags(StdVideoEncodeH265ReferenceInfoFlags value) { StdVideoEncodeH265ReferenceInfo.nflags(address(), value); return this; }

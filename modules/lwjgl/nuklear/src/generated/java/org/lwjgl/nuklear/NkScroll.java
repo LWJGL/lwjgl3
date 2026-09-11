@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class NkScroll extends Struct<NkScroll> implements NativeResource {
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class NkScroll extends Struct<NkScroll> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkScroll(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("nk_uint")
-    public int x() { return nx(address()); }
+    public @NativeType("nk_uint") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("nk_uint")
-    public int y() { return ny(address()); }
+    public @NativeType("nk_uint") int y() { return ny(address()); }
 
     // -----------------------------------
 
@@ -92,7 +90,7 @@ public class NkScroll extends Struct<NkScroll> implements NativeResource {
 
     /** Returns a new {@code NkScroll} instance allocated with {@link BufferUtils}. */
     public static NkScroll create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkScroll(memAddress(container), container);
     }
 
@@ -130,7 +128,7 @@ public class NkScroll extends Struct<NkScroll> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkScroll.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -189,9 +187,9 @@ public class NkScroll extends Struct<NkScroll> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + NkScroll.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + NkScroll.Y); }
 
     // -----------------------------------
@@ -238,11 +236,9 @@ public class NkScroll extends Struct<NkScroll> implements NativeResource {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("nk_uint")
-        public int x() { return NkScroll.nx(address()); }
+        public @NativeType("nk_uint") int x() { return NkScroll.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("nk_uint")
-        public int y() { return NkScroll.ny(address()); }
+        public @NativeType("nk_uint") int y() { return NkScroll.ny(address()); }
 
     }
 

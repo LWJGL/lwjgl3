@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMYieldCallback extends Callback implements LLVMYieldCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (LLVMContextRef, void *)")
+public interface LLVMYieldCallback extends Callback {
 
-    /**
-     * Creates a {@code LLVMYieldCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMYieldCallback}
-     */
-    public static LLVMYieldCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMYieldCallback> $ = ffmUpcall(LLVMYieldCallback.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMYieldCallback> binder() { return $; }
+
+    /** Creates a {@code LLVMYieldCallback} instance from the specified function pointer. */
+    static LLVMYieldCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMYieldCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMYieldCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMYieldCallback} instance that delegates to the specified {@code LLVMYieldCallbackI} instance. */
-    public static LLVMYieldCallback create(LLVMYieldCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMYieldCallback} instance that delegates to the specified callback. */
+    static LLVMYieldCallback create(LLVMYieldCallback instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMYieldCallback create(LLVMYieldCallbackI instance, long functionPointer) {
-        return instance instanceof LLVMYieldCallback
-            ? (LLVMYieldCallback)instance
-            : new LLVMYieldCallback(functionPointer) {
-                @Override public void invoke(long Context, long OpaqueHandle) {
-                    instance.invoke(Context, OpaqueHandle);
-                }
-            };
-    }
-
-    protected LLVMYieldCallback() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMYieldCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (LLVMContextRef Context, void * OpaqueHandle)} */
+    void invoke(@FFMPointer @NativeType("LLVMContextRef") long Context, @FFMPointer @NativeType("void *") long OpaqueHandle);
 
 }

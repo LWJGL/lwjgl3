@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSceneComponentsGetInfoMSFT extends Struct<XrSceneComponentsGetInf
         COMPONENTTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSceneComponentsGetInfoMSFT extends Struct<XrSceneComponentsGetInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneComponentsGetInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code componentType} field. */
-    @NativeType("XrSceneComponentTypeMSFT")
-    public int componentType() { return ncomponentType(address()); }
+    public @NativeType("XrSceneComponentTypeMSFT") int componentType() { return ncomponentType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneComponentsGetInfoMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +107,6 @@ public class XrSceneComponentsGetInfoMSFT extends Struct<XrSceneComponentsGetInf
         type(type);
         next(next);
         componentType(componentType);
-
         return this;
     }
 
@@ -140,7 +136,7 @@ public class XrSceneComponentsGetInfoMSFT extends Struct<XrSceneComponentsGetInf
 
     /** Returns a new {@code XrSceneComponentsGetInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneComponentsGetInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneComponentsGetInfoMSFT(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class XrSceneComponentsGetInfoMSFT extends Struct<XrSceneComponentsGetInf
      * @param capacity the buffer capacity
      */
     public static XrSceneComponentsGetInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +233,11 @@ public class XrSceneComponentsGetInfoMSFT extends Struct<XrSceneComponentsGetInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneComponentsGetInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneComponentsGetInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #componentType}. */
+    /** Unsafe version of {@link #componentType() componentType}. */
     public static int ncomponentType(long struct) { return memGetInt(struct + XrSceneComponentsGetInfoMSFT.COMPONENTTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -295,14 +291,11 @@ public class XrSceneComponentsGetInfoMSFT extends Struct<XrSceneComponentsGetInf
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneComponentsGetInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneComponentsGetInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneComponentsGetInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneComponentsGetInfoMSFT.nnext(address()); }
         /** @return the value of the {@code componentType} field. */
-        @NativeType("XrSceneComponentTypeMSFT")
-        public int componentType() { return XrSceneComponentsGetInfoMSFT.ncomponentType(address()); }
+        public @NativeType("XrSceneComponentTypeMSFT") int componentType() { return XrSceneComponentsGetInfoMSFT.ncomponentType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneComponentsGetInfoMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneComponentsGetInfoMSFT.ntype(address(), value); return this; }

@@ -5,15 +5,31 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDebugUtils {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetDebugUtilsObjectNameEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long nameInfo);
+        int CreateDebugUtilsMessengerEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long createInfo, @FFMPointer long messenger);
+        int DestroyDebugUtilsMessengerEXT(MemorySegment __functionAddress, @FFMPointer long messenger);
+        int SubmitDebugUtilsMessageEXT(MemorySegment __functionAddress, @FFMPointer long instance, long messageSeverity, long messageTypes, @FFMPointer long callbackData);
+        int SessionBeginDebugUtilsLabelRegionEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long labelInfo);
+        int SessionEndDebugUtilsLabelRegionEXT(MemorySegment __functionAddress, @FFMPointer long session);
+        int SessionInsertDebugUtilsLabelEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long labelInfo);
+    }
 
     public static final int XR_EXT_debug_utils_SPEC_VERSION = 5;
 
@@ -27,17 +43,17 @@ public class EXTDebugUtils {
 
     public static final int XR_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT = 1000019000;
 
-    public static final int
-        XR_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT = 0x1,
-        XR_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT    = 0x10,
-        XR_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT = 0x100,
-        XR_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT   = 0x1000;
+    public static final long
+        XR_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT = 0x1L,
+        XR_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT    = 0x10L,
+        XR_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT = 0x100L,
+        XR_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT   = 0x1000L;
 
-    public static final int
-        XR_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT     = 0x1,
-        XR_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT  = 0x2,
-        XR_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT = 0x4,
-        XR_DEBUG_UTILS_MESSAGE_TYPE_CONFORMANCE_BIT_EXT = 0x8;
+    public static final long
+        XR_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT     = 0x1L,
+        XR_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT  = 0x2L,
+        XR_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT = 0x4L,
+        XR_DEBUG_UTILS_MESSAGE_TYPE_CONFORMANCE_BIT_EXT = 0x8L;
 
     protected EXTDebugUtils() {
         throw new UnsupportedOperationException();
@@ -47,16 +63,12 @@ public class EXTDebugUtils {
 
     /** {@code XrResult xrSetDebugUtilsObjectNameEXT(XrInstance instance, XrDebugUtilsObjectNameInfoEXT const * nameInfo)} */
     public static int nxrSetDebugUtilsObjectNameEXT(XrInstance instance, long nameInfo) {
-        long __functionAddress = instance.getCapabilities().xrSetDebugUtilsObjectNameEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(instance.address(), nameInfo, __functionAddress);
+        var __functionAddress = instance.capabilities().xrSetDebugUtilsObjectNameEXT;
+        return $.SetDebugUtilsObjectNameEXT(__functionAddress, instance.address(), nameInfo);
     }
 
     /** {@code XrResult xrSetDebugUtilsObjectNameEXT(XrInstance instance, XrDebugUtilsObjectNameInfoEXT const * nameInfo)} */
-    @NativeType("XrResult")
-    public static int xrSetDebugUtilsObjectNameEXT(XrInstance instance, @NativeType("XrDebugUtilsObjectNameInfoEXT const *") XrDebugUtilsObjectNameInfoEXT nameInfo) {
+    public static @NativeType("XrResult") int xrSetDebugUtilsObjectNameEXT(XrInstance instance, @NativeType("XrDebugUtilsObjectNameInfoEXT const *") XrDebugUtilsObjectNameInfoEXT nameInfo) {
         return nxrSetDebugUtilsObjectNameEXT(instance, nameInfo.address());
     }
 
@@ -64,17 +76,15 @@ public class EXTDebugUtils {
 
     /** {@code XrResult xrCreateDebugUtilsMessengerEXT(XrInstance instance, XrDebugUtilsMessengerCreateInfoEXT const * createInfo, XrDebugUtilsMessengerEXT * messenger)} */
     public static int nxrCreateDebugUtilsMessengerEXT(XrInstance instance, long createInfo, long messenger) {
-        long __functionAddress = instance.getCapabilities().xrCreateDebugUtilsMessengerEXT;
+        var __functionAddress = instance.capabilities().xrCreateDebugUtilsMessengerEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrDebugUtilsMessengerCreateInfoEXT.validate(createInfo);
         }
-        return callPPPI(instance.address(), createInfo, messenger, __functionAddress);
+        return $.CreateDebugUtilsMessengerEXT(__functionAddress, instance.address(), createInfo, messenger);
     }
 
     /** {@code XrResult xrCreateDebugUtilsMessengerEXT(XrInstance instance, XrDebugUtilsMessengerCreateInfoEXT const * createInfo, XrDebugUtilsMessengerEXT * messenger)} */
-    @NativeType("XrResult")
-    public static int xrCreateDebugUtilsMessengerEXT(XrInstance instance, @NativeType("XrDebugUtilsMessengerCreateInfoEXT const *") XrDebugUtilsMessengerCreateInfoEXT createInfo, @NativeType("XrDebugUtilsMessengerEXT *") PointerBuffer messenger) {
+    public static @NativeType("XrResult") int xrCreateDebugUtilsMessengerEXT(XrInstance instance, @NativeType("XrDebugUtilsMessengerCreateInfoEXT const *") XrDebugUtilsMessengerCreateInfoEXT createInfo, @NativeType("XrDebugUtilsMessengerEXT *") PointerBuffer messenger) {
         if (CHECKS) {
             check(messenger, 1);
         }
@@ -84,30 +94,24 @@ public class EXTDebugUtils {
     // --- [ xrDestroyDebugUtilsMessengerEXT ] ---
 
     /** {@code XrResult xrDestroyDebugUtilsMessengerEXT(XrDebugUtilsMessengerEXT messenger)} */
-    @NativeType("XrResult")
-    public static int xrDestroyDebugUtilsMessengerEXT(XrDebugUtilsMessengerEXT messenger) {
-        long __functionAddress = messenger.getCapabilities().xrDestroyDebugUtilsMessengerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(messenger.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyDebugUtilsMessengerEXT(XrDebugUtilsMessengerEXT messenger) {
+        var __functionAddress = messenger.capabilities().xrDestroyDebugUtilsMessengerEXT;
+        return $.DestroyDebugUtilsMessengerEXT(__functionAddress, messenger.address());
     }
 
     // --- [ xrSubmitDebugUtilsMessageEXT ] ---
 
     /** {@code XrResult xrSubmitDebugUtilsMessageEXT(XrInstance instance, XrDebugUtilsMessageSeverityFlagsEXT messageSeverity, XrDebugUtilsMessageTypeFlagsEXT messageTypes, XrDebugUtilsMessengerCallbackDataEXT const * callbackData)} */
     public static int nxrSubmitDebugUtilsMessageEXT(XrInstance instance, long messageSeverity, long messageTypes, long callbackData) {
-        long __functionAddress = instance.getCapabilities().xrSubmitDebugUtilsMessageEXT;
+        var __functionAddress = instance.capabilities().xrSubmitDebugUtilsMessageEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrDebugUtilsMessengerCallbackDataEXT.validate(callbackData);
         }
-        return callPJJPI(instance.address(), messageSeverity, messageTypes, callbackData, __functionAddress);
+        return $.SubmitDebugUtilsMessageEXT(__functionAddress, instance.address(), messageSeverity, messageTypes, callbackData);
     }
 
     /** {@code XrResult xrSubmitDebugUtilsMessageEXT(XrInstance instance, XrDebugUtilsMessageSeverityFlagsEXT messageSeverity, XrDebugUtilsMessageTypeFlagsEXT messageTypes, XrDebugUtilsMessengerCallbackDataEXT const * callbackData)} */
-    @NativeType("XrResult")
-    public static int xrSubmitDebugUtilsMessageEXT(XrInstance instance, @NativeType("XrDebugUtilsMessageSeverityFlagsEXT") long messageSeverity, @NativeType("XrDebugUtilsMessageTypeFlagsEXT") long messageTypes, @NativeType("XrDebugUtilsMessengerCallbackDataEXT const *") XrDebugUtilsMessengerCallbackDataEXT callbackData) {
+    public static @NativeType("XrResult") int xrSubmitDebugUtilsMessageEXT(XrInstance instance, @NativeType("XrDebugUtilsMessageSeverityFlagsEXT") long messageSeverity, @NativeType("XrDebugUtilsMessageTypeFlagsEXT") long messageTypes, @NativeType("XrDebugUtilsMessengerCallbackDataEXT const *") XrDebugUtilsMessengerCallbackDataEXT callbackData) {
         return nxrSubmitDebugUtilsMessageEXT(instance, messageSeverity, messageTypes, callbackData.address());
     }
 
@@ -115,47 +119,39 @@ public class EXTDebugUtils {
 
     /** {@code XrResult xrSessionBeginDebugUtilsLabelRegionEXT(XrSession session, XrDebugUtilsLabelEXT const * labelInfo)} */
     public static int nxrSessionBeginDebugUtilsLabelRegionEXT(XrSession session, long labelInfo) {
-        long __functionAddress = session.getCapabilities().xrSessionBeginDebugUtilsLabelRegionEXT;
+        var __functionAddress = session.capabilities().xrSessionBeginDebugUtilsLabelRegionEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrDebugUtilsLabelEXT.validate(labelInfo);
         }
-        return callPPI(session.address(), labelInfo, __functionAddress);
+        return $.SessionBeginDebugUtilsLabelRegionEXT(__functionAddress, session.address(), labelInfo);
     }
 
     /** {@code XrResult xrSessionBeginDebugUtilsLabelRegionEXT(XrSession session, XrDebugUtilsLabelEXT const * labelInfo)} */
-    @NativeType("XrResult")
-    public static int xrSessionBeginDebugUtilsLabelRegionEXT(XrSession session, @NativeType("XrDebugUtilsLabelEXT const *") XrDebugUtilsLabelEXT labelInfo) {
+    public static @NativeType("XrResult") int xrSessionBeginDebugUtilsLabelRegionEXT(XrSession session, @NativeType("XrDebugUtilsLabelEXT const *") XrDebugUtilsLabelEXT labelInfo) {
         return nxrSessionBeginDebugUtilsLabelRegionEXT(session, labelInfo.address());
     }
 
     // --- [ xrSessionEndDebugUtilsLabelRegionEXT ] ---
 
     /** {@code XrResult xrSessionEndDebugUtilsLabelRegionEXT(XrSession session)} */
-    @NativeType("XrResult")
-    public static int xrSessionEndDebugUtilsLabelRegionEXT(XrSession session) {
-        long __functionAddress = session.getCapabilities().xrSessionEndDebugUtilsLabelRegionEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrSessionEndDebugUtilsLabelRegionEXT(XrSession session) {
+        var __functionAddress = session.capabilities().xrSessionEndDebugUtilsLabelRegionEXT;
+        return $.SessionEndDebugUtilsLabelRegionEXT(__functionAddress, session.address());
     }
 
     // --- [ xrSessionInsertDebugUtilsLabelEXT ] ---
 
     /** {@code XrResult xrSessionInsertDebugUtilsLabelEXT(XrSession session, XrDebugUtilsLabelEXT const * labelInfo)} */
     public static int nxrSessionInsertDebugUtilsLabelEXT(XrSession session, long labelInfo) {
-        long __functionAddress = session.getCapabilities().xrSessionInsertDebugUtilsLabelEXT;
+        var __functionAddress = session.capabilities().xrSessionInsertDebugUtilsLabelEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrDebugUtilsLabelEXT.validate(labelInfo);
         }
-        return callPPI(session.address(), labelInfo, __functionAddress);
+        return $.SessionInsertDebugUtilsLabelEXT(__functionAddress, session.address(), labelInfo);
     }
 
     /** {@code XrResult xrSessionInsertDebugUtilsLabelEXT(XrSession session, XrDebugUtilsLabelEXT const * labelInfo)} */
-    @NativeType("XrResult")
-    public static int xrSessionInsertDebugUtilsLabelEXT(XrSession session, @NativeType("XrDebugUtilsLabelEXT const *") XrDebugUtilsLabelEXT labelInfo) {
+    public static @NativeType("XrResult") int xrSessionInsertDebugUtilsLabelEXT(XrSession session, @NativeType("XrDebugUtilsLabelEXT const *") XrDebugUtilsLabelEXT labelInfo) {
         return nxrSessionInsertDebugUtilsLabelEXT(session, labelInfo.address());
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class SPVParsedOperand extends Struct<SPVParsedOperand> implements Native
         FP_ENCODING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(4),
@@ -81,30 +80,25 @@ public class SPVParsedOperand extends Struct<SPVParsedOperand> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SPVParsedOperand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint16_t")
-    public short offset() { return noffset(address()); }
+    public @NativeType("uint16_t") short offset() { return noffset(address()); }
     /** @return the value of the {@code num_words} field. */
-    @NativeType("uint16_t")
-    public short num_words() { return nnum_words(address()); }
+    public @NativeType("uint16_t") short num_words() { return nnum_words(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("spv_operand_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("spv_operand_type_t") int type() { return ntype(address()); }
     /** @return the value of the {@code number_kind} field. */
-    @NativeType("spv_number_kind_t")
-    public int number_kind() { return nnumber_kind(address()); }
+    public @NativeType("spv_number_kind_t") int number_kind() { return nnumber_kind(address()); }
     /** @return the value of the {@code number_bit_width} field. */
-    @NativeType("uint32_t")
-    public int number_bit_width() { return nnumber_bit_width(address()); }
+    public @NativeType("uint32_t") int number_bit_width() { return nnumber_bit_width(address()); }
     /** @return the value of the {@code fp_encoding} field. */
-    @NativeType("spv_fp_encoding_t")
-    public int fp_encoding() { return nfp_encoding(address()); }
+    public @NativeType("spv_fp_encoding_t") int fp_encoding() { return nfp_encoding(address()); }
 
     /** Sets the specified value to the {@code offset} field. */
     public SPVParsedOperand offset(@NativeType("uint16_t") short value) { noffset(address(), value); return this; }
@@ -134,7 +128,6 @@ public class SPVParsedOperand extends Struct<SPVParsedOperand> implements Native
         number_kind(number_kind);
         number_bit_width(number_bit_width);
         fp_encoding(fp_encoding);
-
         return this;
     }
 
@@ -164,7 +157,7 @@ public class SPVParsedOperand extends Struct<SPVParsedOperand> implements Native
 
     /** Returns a new {@code SPVParsedOperand} instance allocated with {@link BufferUtils}. */
     public static SPVParsedOperand create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SPVParsedOperand(memAddress(container), container);
     }
 
@@ -202,7 +195,7 @@ public class SPVParsedOperand extends Struct<SPVParsedOperand> implements Native
      * @param capacity the buffer capacity
      */
     public static SPVParsedOperand.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +254,17 @@ public class SPVParsedOperand extends Struct<SPVParsedOperand> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static short noffset(long struct) { return memGetShort(struct + SPVParsedOperand.OFFSET); }
-    /** Unsafe version of {@link #num_words}. */
+    /** Unsafe version of {@link #num_words() num_words}. */
     public static short nnum_words(long struct) { return memGetShort(struct + SPVParsedOperand.NUM_WORDS); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SPVParsedOperand.TYPE); }
-    /** Unsafe version of {@link #number_kind}. */
+    /** Unsafe version of {@link #number_kind() number_kind}. */
     public static int nnumber_kind(long struct) { return memGetInt(struct + SPVParsedOperand.NUMBER_KIND); }
-    /** Unsafe version of {@link #number_bit_width}. */
+    /** Unsafe version of {@link #number_bit_width() number_bit_width}. */
     public static int nnumber_bit_width(long struct) { return memGetInt(struct + SPVParsedOperand.NUMBER_BIT_WIDTH); }
-    /** Unsafe version of {@link #fp_encoding}. */
+    /** Unsafe version of {@link #fp_encoding() fp_encoding}. */
     public static int nfp_encoding(long struct) { return memGetInt(struct + SPVParsedOperand.FP_ENCODING); }
 
     /** Unsafe version of {@link #offset(short) offset}. */
@@ -331,23 +324,17 @@ public class SPVParsedOperand extends Struct<SPVParsedOperand> implements Native
         }
 
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint16_t")
-        public short offset() { return SPVParsedOperand.noffset(address()); }
+        public @NativeType("uint16_t") short offset() { return SPVParsedOperand.noffset(address()); }
         /** @return the value of the {@code num_words} field. */
-        @NativeType("uint16_t")
-        public short num_words() { return SPVParsedOperand.nnum_words(address()); }
+        public @NativeType("uint16_t") short num_words() { return SPVParsedOperand.nnum_words(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("spv_operand_type_t")
-        public int type() { return SPVParsedOperand.ntype(address()); }
+        public @NativeType("spv_operand_type_t") int type() { return SPVParsedOperand.ntype(address()); }
         /** @return the value of the {@code number_kind} field. */
-        @NativeType("spv_number_kind_t")
-        public int number_kind() { return SPVParsedOperand.nnumber_kind(address()); }
+        public @NativeType("spv_number_kind_t") int number_kind() { return SPVParsedOperand.nnumber_kind(address()); }
         /** @return the value of the {@code number_bit_width} field. */
-        @NativeType("uint32_t")
-        public int number_bit_width() { return SPVParsedOperand.nnumber_bit_width(address()); }
+        public @NativeType("uint32_t") int number_bit_width() { return SPVParsedOperand.nnumber_bit_width(address()); }
         /** @return the value of the {@code fp_encoding} field. */
-        @NativeType("spv_fp_encoding_t")
-        public int fp_encoding() { return SPVParsedOperand.nfp_encoding(address()); }
+        public @NativeType("spv_fp_encoding_t") int fp_encoding() { return SPVParsedOperand.nfp_encoding(address()); }
 
         /** Sets the specified value to the {@code offset} field. */
         public SPVParsedOperand.Buffer offset(@NativeType("uint16_t") short value) { SPVParsedOperand.noffset(address(), value); return this; }

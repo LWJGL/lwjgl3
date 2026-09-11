@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
         PCONSTANTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -85,36 +84,29 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineShaderModuleCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code module} field. */
-    @NativeType("VkShaderModule")
-    public long module() { return nmodule(address()); }
+    public @NativeType("VkShaderModule") long module() { return nmodule(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public ByteBuffer pName() { return npName(address()); }
+    public @NativeType("char const *") ByteBuffer pName() { return npName(address()); }
     /** @return the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public String pNameString() { return npNameString(address()); }
+    public @NativeType("char const *") String pNameString() { return npNameString(address()); }
     /** @return a {@link VkSpecializationInfo} view of the struct pointed to by the {@code pSpecializationInfo} field. */
-    @NativeType("VkSpecializationInfo const *")
-    public @Nullable VkSpecializationInfo pSpecializationInfo() { return npSpecializationInfo(address()); }
+    public @Nullable @NativeType("VkSpecializationInfo const *") VkSpecializationInfo pSpecializationInfo() { return npSpecializationInfo(address()); }
     /** @return the value of the {@code constantCount} field. */
-    @NativeType("uint32_t")
-    public int constantCount() { return nconstantCount(address()); }
+    public @NativeType("uint32_t") int constantCount() { return nconstantCount(address()); }
     /** @return a {@link VkDataGraphPipelineConstantARM.Buffer} view of the struct array pointed to by the {@code pConstants} field. */
-    @NativeType("VkDataGraphPipelineConstantARM const *")
-    public VkDataGraphPipelineConstantARM.@Nullable Buffer pConstants() { return npConstants(address()); }
+    public @NativeType("VkDataGraphPipelineConstantARM const *") VkDataGraphPipelineConstantARM.@Nullable Buffer pConstants() { return npConstants(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineShaderModuleCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -150,7 +142,6 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
         pSpecializationInfo(pSpecializationInfo);
         constantCount(constantCount);
         pConstants(pConstants);
-
         return this;
     }
 
@@ -180,7 +171,7 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
 
     /** Returns a new {@code VkDataGraphPipelineShaderModuleCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineShaderModuleCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineShaderModuleCreateInfoARM(memAddress(container), container);
     }
 
@@ -218,7 +209,7 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineShaderModuleCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -277,21 +268,21 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #module}. */
+    /** Unsafe version of {@link #module() module}. */
     public static long nmodule(long struct) { return memGetLong(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.MODULE); }
-    /** Unsafe version of {@link #pName}. */
+    /** Unsafe version of {@link #pName() pName}. */
     public static ByteBuffer npName(long struct) { return memByteBufferNT1(memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PNAME)); }
-    /** Unsafe version of {@link #pNameString}. */
+    /** Unsafe version of {@link #pNameString() pNameString}. */
     public static String npNameString(long struct) { return memUTF8(memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PNAME)); }
-    /** Unsafe version of {@link #pSpecializationInfo}. */
+    /** Unsafe version of {@link #pSpecializationInfo() pSpecializationInfo}. */
     public static @Nullable VkSpecializationInfo npSpecializationInfo(long struct) { return VkSpecializationInfo.createSafe(memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PSPECIALIZATIONINFO)); }
-    /** Unsafe version of {@link #constantCount}. */
+    /** Unsafe version of {@link #constantCount() constantCount}. */
     public static int nconstantCount(long struct) { return memGetInt(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.CONSTANTCOUNT); }
-    /** Unsafe version of {@link #pConstants}. */
+    /** Unsafe version of {@link #pConstants() pConstants}. */
     public static VkDataGraphPipelineConstantARM.@Nullable Buffer npConstants(long struct) { return VkDataGraphPipelineConstantARM.createSafe(memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PCONSTANTS), nconstantCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,7 +293,9 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
     public static void nmodule(long struct, long value) { memPutLong(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.MODULE, value); }
     /** Unsafe version of {@link #pName(ByteBuffer) pName}. */
     public static void npName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PNAME, memAddress(value));
     }
     /** Unsafe version of {@link #pSpecializationInfo(VkSpecializationInfo) pSpecializationInfo}. */
@@ -310,7 +303,12 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
     /** Sets the specified value to the {@code constantCount} field of the specified {@code struct}. */
     public static void nconstantCount(long struct, int value) { memPutInt(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.CONSTANTCOUNT, value); }
     /** Unsafe version of {@link #pConstants(VkDataGraphPipelineConstantARM.Buffer) pConstants}. */
-    public static void npConstants(long struct, VkDataGraphPipelineConstantARM.@Nullable Buffer value) { memPutAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PCONSTANTS, memAddressSafe(value)); if (value != null) { nconstantCount(struct, value.remaining()); } }
+    public static void npConstants(long struct, VkDataGraphPipelineConstantARM.@Nullable Buffer value) {
+        memPutAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PCONSTANTS, memAddressSafe(value));
+        if (value != null) {
+            nconstantCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -319,7 +317,7 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PNAME));
-        long pSpecializationInfo = memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PSPECIALIZATIONINFO);
+        var pSpecializationInfo = memGetAddress(struct + VkDataGraphPipelineShaderModuleCreateInfoARM.PSPECIALIZATIONINFO);
         if (pSpecializationInfo != NULL) {
             VkSpecializationInfo.validate(pSpecializationInfo);
         }
@@ -369,29 +367,21 @@ public class VkDataGraphPipelineShaderModuleCreateInfoARM extends Struct<VkDataG
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineShaderModuleCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineShaderModuleCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code module} field. */
-        @NativeType("VkShaderModule")
-        public long module() { return VkDataGraphPipelineShaderModuleCreateInfoARM.nmodule(address()); }
+        public @NativeType("VkShaderModule") long module() { return VkDataGraphPipelineShaderModuleCreateInfoARM.nmodule(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public ByteBuffer pName() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npName(address()); }
+        public @NativeType("char const *") ByteBuffer pName() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npName(address()); }
         /** @return the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public String pNameString() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npNameString(address()); }
+        public @NativeType("char const *") String pNameString() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npNameString(address()); }
         /** @return a {@link VkSpecializationInfo} view of the struct pointed to by the {@code pSpecializationInfo} field. */
-        @NativeType("VkSpecializationInfo const *")
-        public @Nullable VkSpecializationInfo pSpecializationInfo() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npSpecializationInfo(address()); }
+        public @Nullable @NativeType("VkSpecializationInfo const *") VkSpecializationInfo pSpecializationInfo() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npSpecializationInfo(address()); }
         /** @return the value of the {@code constantCount} field. */
-        @NativeType("uint32_t")
-        public int constantCount() { return VkDataGraphPipelineShaderModuleCreateInfoARM.nconstantCount(address()); }
+        public @NativeType("uint32_t") int constantCount() { return VkDataGraphPipelineShaderModuleCreateInfoARM.nconstantCount(address()); }
         /** @return a {@link VkDataGraphPipelineConstantARM.Buffer} view of the struct array pointed to by the {@code pConstants} field. */
-        @NativeType("VkDataGraphPipelineConstantARM const *")
-        public VkDataGraphPipelineConstantARM.@Nullable Buffer pConstants() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npConstants(address()); }
+        public @NativeType("VkDataGraphPipelineConstantARM const *") VkDataGraphPipelineConstantARM.@Nullable Buffer pConstants() { return VkDataGraphPipelineShaderModuleCreateInfoARM.npConstants(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineShaderModuleCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineShaderModuleCreateInfoARM.nsType(address(), value); return this; }

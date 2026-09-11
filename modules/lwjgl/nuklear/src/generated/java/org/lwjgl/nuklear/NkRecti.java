@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class NkRecti extends Struct<NkRecti> implements NativeResource {
         H;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -73,7 +72,8 @@ public class NkRecti extends Struct<NkRecti> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkRecti(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,7 +108,6 @@ public class NkRecti extends Struct<NkRecti> implements NativeResource {
         y(y);
         w(w);
         h(h);
-
         return this;
     }
 
@@ -138,7 +137,7 @@ public class NkRecti extends Struct<NkRecti> implements NativeResource {
 
     /** Returns a new {@code NkRecti} instance allocated with {@link BufferUtils}. */
     public static NkRecti create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkRecti(memAddress(container), container);
     }
 
@@ -176,7 +175,7 @@ public class NkRecti extends Struct<NkRecti> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkRecti.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +234,13 @@ public class NkRecti extends Struct<NkRecti> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static short nx(long struct) { return memGetShort(struct + NkRecti.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static short ny(long struct) { return memGetShort(struct + NkRecti.Y); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static short nw(long struct) { return memGetShort(struct + NkRecti.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static short nh(long struct) { return memGetShort(struct + NkRecti.H); }
 
     /** Unsafe version of {@link #x(short) x}. */

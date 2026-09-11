@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR extends S
     static {
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent3D.SIZEOF, VkExtent3D.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR extends S
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent3D} view of the {@code optimalImageTransferGranularity} field. */
     public VkExtent3D optimalImageTransferGranularity() { return noptimalImageTransferGranularity(address()); }
 
@@ -99,7 +97,6 @@ public class VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR extends S
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR extends S
 
     /** Returns a new {@code VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR extends S
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +223,11 @@ public class VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR extends S
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #optimalImageTransferGranularity}. */
+    /** Unsafe version of {@link #optimalImageTransferGranularity() optimalImageTransferGranularity}. */
     public static VkExtent3D noptimalImageTransferGranularity(long struct) { return VkExtent3D.create(struct + VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.OPTIMALIMAGETRANSFERGRANULARITY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -282,11 +279,9 @@ public class VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR extends S
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.npNext(address()); }
         /** @return a {@link VkExtent3D} view of the {@code optimalImageTransferGranularity} field. */
         public VkExtent3D optimalImageTransferGranularity() { return VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR.noptimalImageTransferGranularity(address()); }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
         PDYNAMICSTATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineDynamicStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineDynamicStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineDynamicStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code dynamicStateCount} field. */
-    @NativeType("uint32_t")
-    public int dynamicStateCount() { return ndynamicStateCount(address()); }
+    public @NativeType("uint32_t") int dynamicStateCount() { return ndynamicStateCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDynamicStates} field. */
-    @NativeType("VkDynamicState const *")
-    public @Nullable IntBuffer pDynamicStates() { return npDynamicStates(address()); }
+    public @Nullable @NativeType("VkDynamicState const *") IntBuffer pDynamicStates() { return npDynamicStates(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineDynamicStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
         pNext(pNext);
         flags(flags);
         pDynamicStates(pDynamicStates);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
 
     /** Returns a new {@code VkPipelineDynamicStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineDynamicStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineDynamicStateCreateInfo(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
      * @param capacity the buffer capacity
      */
     public static VkPipelineDynamicStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,13 +242,13 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineDynamicStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineDynamicStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineDynamicStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #dynamicStateCount}. */
+    /** Unsafe version of {@link #dynamicStateCount() dynamicStateCount}. */
     public static int ndynamicStateCount(long struct) { return memGetInt(struct + VkPipelineDynamicStateCreateInfo.DYNAMICSTATECOUNT); }
     /** Unsafe version of {@link #pDynamicStates() pDynamicStates}. */
     public static @Nullable IntBuffer npDynamicStates(long struct) { return memIntBufferSafe(memGetAddress(struct + VkPipelineDynamicStateCreateInfo.PDYNAMICSTATES), ndynamicStateCount(struct)); }
@@ -268,7 +262,10 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
     /** Sets the specified value to the {@code dynamicStateCount} field of the specified {@code struct}. */
     public static void ndynamicStateCount(long struct, int value) { memPutInt(struct + VkPipelineDynamicStateCreateInfo.DYNAMICSTATECOUNT, value); }
     /** Unsafe version of {@link #pDynamicStates(IntBuffer) pDynamicStates}. */
-    public static void npDynamicStates(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkPipelineDynamicStateCreateInfo.PDYNAMICSTATES, memAddressSafe(value)); ndynamicStateCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDynamicStates(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkPipelineDynamicStateCreateInfo.PDYNAMICSTATES, memAddressSafe(value));
+        ndynamicStateCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -325,20 +322,15 @@ public class VkPipelineDynamicStateCreateInfo extends Struct<VkPipelineDynamicSt
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineDynamicStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineDynamicStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineDynamicStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineDynamicStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineDynamicStateCreateFlags")
-        public int flags() { return VkPipelineDynamicStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineDynamicStateCreateFlags") int flags() { return VkPipelineDynamicStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code dynamicStateCount} field. */
-        @NativeType("uint32_t")
-        public int dynamicStateCount() { return VkPipelineDynamicStateCreateInfo.ndynamicStateCount(address()); }
+        public @NativeType("uint32_t") int dynamicStateCount() { return VkPipelineDynamicStateCreateInfo.ndynamicStateCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDynamicStates} field. */
-        @NativeType("VkDynamicState const *")
-        public @Nullable IntBuffer pDynamicStates() { return VkPipelineDynamicStateCreateInfo.npDynamicStates(address()); }
+        public @Nullable @NativeType("VkDynamicState const *") IntBuffer pDynamicStates() { return VkPipelineDynamicStateCreateInfo.npDynamicStates(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineDynamicStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineDynamicStateCreateInfo.nsType(address(), value); return this; }

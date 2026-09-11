@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkImageViewSampleWeightCreateInfoQCOM extends Struct<VkImageViewSam
         VkOffset2D.createSafe(NULL);
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkOffset2D.SIZEOF, VkOffset2D.ALIGNOF),
@@ -79,25 +78,23 @@ public class VkImageViewSampleWeightCreateInfoQCOM extends Struct<VkImageViewSam
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewSampleWeightCreateInfoQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkOffset2D} view of the {@code filterCenter} field. */
     public VkOffset2D filterCenter() { return nfilterCenter(address()); }
     /** @return a {@link VkExtent2D} view of the {@code filterSize} field. */
     public VkExtent2D filterSize() { return nfilterSize(address()); }
     /** @return the value of the {@code numPhases} field. */
-    @NativeType("uint32_t")
-    public int numPhases() { return nnumPhases(address()); }
+    public @NativeType("uint32_t") int numPhases() { return nnumPhases(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageViewSampleWeightCreateInfoQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -129,7 +126,6 @@ public class VkImageViewSampleWeightCreateInfoQCOM extends Struct<VkImageViewSam
         filterCenter(filterCenter);
         filterSize(filterSize);
         numPhases(numPhases);
-
         return this;
     }
 
@@ -159,7 +155,7 @@ public class VkImageViewSampleWeightCreateInfoQCOM extends Struct<VkImageViewSam
 
     /** Returns a new {@code VkImageViewSampleWeightCreateInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkImageViewSampleWeightCreateInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewSampleWeightCreateInfoQCOM(memAddress(container), container);
     }
 
@@ -197,7 +193,7 @@ public class VkImageViewSampleWeightCreateInfoQCOM extends Struct<VkImageViewSam
      * @param capacity the buffer capacity
      */
     public static VkImageViewSampleWeightCreateInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,15 +252,15 @@ public class VkImageViewSampleWeightCreateInfoQCOM extends Struct<VkImageViewSam
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewSampleWeightCreateInfoQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewSampleWeightCreateInfoQCOM.PNEXT); }
-    /** Unsafe version of {@link #filterCenter}. */
+    /** Unsafe version of {@link #filterCenter() filterCenter}. */
     public static VkOffset2D nfilterCenter(long struct) { return VkOffset2D.create(struct + VkImageViewSampleWeightCreateInfoQCOM.FILTERCENTER); }
-    /** Unsafe version of {@link #filterSize}. */
+    /** Unsafe version of {@link #filterSize() filterSize}. */
     public static VkExtent2D nfilterSize(long struct) { return VkExtent2D.create(struct + VkImageViewSampleWeightCreateInfoQCOM.FILTERSIZE); }
-    /** Unsafe version of {@link #numPhases}. */
+    /** Unsafe version of {@link #numPhases() numPhases}. */
     public static int nnumPhases(long struct) { return memGetInt(struct + VkImageViewSampleWeightCreateInfoQCOM.NUMPHASES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -322,18 +318,15 @@ public class VkImageViewSampleWeightCreateInfoQCOM extends Struct<VkImageViewSam
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewSampleWeightCreateInfoQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewSampleWeightCreateInfoQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageViewSampleWeightCreateInfoQCOM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageViewSampleWeightCreateInfoQCOM.npNext(address()); }
         /** @return a {@link VkOffset2D} view of the {@code filterCenter} field. */
         public VkOffset2D filterCenter() { return VkImageViewSampleWeightCreateInfoQCOM.nfilterCenter(address()); }
         /** @return a {@link VkExtent2D} view of the {@code filterSize} field. */
         public VkExtent2D filterSize() { return VkImageViewSampleWeightCreateInfoQCOM.nfilterSize(address()); }
         /** @return the value of the {@code numPhases} field. */
-        @NativeType("uint32_t")
-        public int numPhases() { return VkImageViewSampleWeightCreateInfoQCOM.nnumPhases(address()); }
+        public @NativeType("uint32_t") int numPhases() { return VkImageViewSampleWeightCreateInfoQCOM.nnumPhases(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageViewSampleWeightCreateInfoQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkImageViewSampleWeightCreateInfoQCOM.nsType(address(), value); return this; }

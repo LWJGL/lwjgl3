@@ -7,15 +7,27 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVDeviceDiagnosticCheckpoints {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetCheckpointNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pCheckpointMarker);
+        void GetQueueCheckpointDataNV(MemorySegment __functionAddress, @FFMPointer long queue, @FFMPointer long pCheckpointDataCount, @FFMNullable @FFMPointer long pCheckpointData);
+        void GetQueueCheckpointData2NV(MemorySegment __functionAddress, @FFMPointer long queue, @FFMPointer long pCheckpointDataCount, @FFMNullable @FFMPointer long pCheckpointData);
+    }
 
     public static final int VK_NV_DEVICE_DIAGNOSTIC_CHECKPOINTS_SPEC_VERSION = 2;
 
@@ -35,22 +47,16 @@ public class NVDeviceDiagnosticCheckpoints {
 
     /** {@code void vkCmdSetCheckpointNV(VkCommandBuffer commandBuffer, void const * pCheckpointMarker)} */
     public static void vkCmdSetCheckpointNV(VkCommandBuffer commandBuffer, @NativeType("void const *") long pCheckpointMarker) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCheckpointNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pCheckpointMarker, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCheckpointNV;
+        $.CmdSetCheckpointNV(__functionAddress, commandBuffer.address(), pCheckpointMarker);
     }
 
     // --- [ vkGetQueueCheckpointDataNV ] ---
 
     /** {@code void vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t * pCheckpointDataCount, VkCheckpointDataNV * pCheckpointData)} */
     public static void nvkGetQueueCheckpointDataNV(VkQueue queue, long pCheckpointDataCount, long pCheckpointData) {
-        long __functionAddress = queue.getCapabilities().vkGetQueueCheckpointDataNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(queue.address(), pCheckpointDataCount, pCheckpointData, __functionAddress);
+        var __functionAddress = queue.capabilities().vkGetQueueCheckpointDataNV;
+        $.GetQueueCheckpointDataNV(__functionAddress, queue.address(), pCheckpointDataCount, pCheckpointData);
     }
 
     /** {@code void vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t * pCheckpointDataCount, VkCheckpointDataNV * pCheckpointData)} */
@@ -66,11 +72,8 @@ public class NVDeviceDiagnosticCheckpoints {
 
     /** {@code void vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t * pCheckpointDataCount, VkCheckpointData2NV * pCheckpointData)} */
     public static void nvkGetQueueCheckpointData2NV(VkQueue queue, long pCheckpointDataCount, long pCheckpointData) {
-        long __functionAddress = queue.getCapabilities().vkGetQueueCheckpointData2NV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(queue.address(), pCheckpointDataCount, pCheckpointData, __functionAddress);
+        var __functionAddress = queue.capabilities().vkGetQueueCheckpointData2NV;
+        $.GetQueueCheckpointData2NV(__functionAddress, queue.address(), pCheckpointDataCount, pCheckpointData);
     }
 
     /** {@code void vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t * pCheckpointDataCount, VkCheckpointData2NV * pCheckpointData)} */
@@ -80,28 +83,6 @@ public class NVDeviceDiagnosticCheckpoints {
             checkSafe(pCheckpointData, pCheckpointDataCount.get(pCheckpointDataCount.position()));
         }
         nvkGetQueueCheckpointData2NV(queue, memAddress(pCheckpointDataCount), memAddressSafe(pCheckpointData));
-    }
-
-    /** {@code void vkGetQueueCheckpointDataNV(VkQueue queue, uint32_t * pCheckpointDataCount, VkCheckpointDataNV * pCheckpointData)} */
-    public static void vkGetQueueCheckpointDataNV(VkQueue queue, @NativeType("uint32_t *") int[] pCheckpointDataCount, @NativeType("VkCheckpointDataNV *") VkCheckpointDataNV.@Nullable Buffer pCheckpointData) {
-        long __functionAddress = queue.getCapabilities().vkGetQueueCheckpointDataNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCheckpointDataCount, 1);
-            checkSafe(pCheckpointData, pCheckpointDataCount[0]);
-        }
-        callPPPV(queue.address(), pCheckpointDataCount, memAddressSafe(pCheckpointData), __functionAddress);
-    }
-
-    /** {@code void vkGetQueueCheckpointData2NV(VkQueue queue, uint32_t * pCheckpointDataCount, VkCheckpointData2NV * pCheckpointData)} */
-    public static void vkGetQueueCheckpointData2NV(VkQueue queue, @NativeType("uint32_t *") int[] pCheckpointDataCount, @NativeType("VkCheckpointData2NV *") VkCheckpointData2NV.@Nullable Buffer pCheckpointData) {
-        long __functionAddress = queue.getCapabilities().vkGetQueueCheckpointData2NV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCheckpointDataCount, 1);
-            checkSafe(pCheckpointData, pCheckpointDataCount[0]);
-        }
-        callPPPV(queue.address(), pCheckpointDataCount, memAddressSafe(pCheckpointData), __functionAddress);
     }
 
 }

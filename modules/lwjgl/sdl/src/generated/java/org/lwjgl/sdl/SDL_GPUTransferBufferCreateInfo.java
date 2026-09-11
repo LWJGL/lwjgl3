@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SDL_GPUTransferBufferCreateInfo extends Struct<SDL_GPUTransferBuffe
         PROPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class SDL_GPUTransferBufferCreateInfo extends Struct<SDL_GPUTransferBuffe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUTransferBufferCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code usage} field. */
-    @NativeType("SDL_GPUTransferBufferUsage")
-    public int usage() { return nusage(address()); }
+    public @NativeType("SDL_GPUTransferBufferUsage") int usage() { return nusage(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("Uint32")
-    public int size() { return nsize(address()); }
+    public @NativeType("Uint32") int size() { return nsize(address()); }
     /** @return the value of the {@code props} field. */
-    @NativeType("SDL_PropertiesID")
-    public int props() { return nprops(address()); }
+    public @NativeType("SDL_PropertiesID") int props() { return nprops(address()); }
 
     /** Sets the specified value to the {@code usage} field. */
     public SDL_GPUTransferBufferCreateInfo usage(@NativeType("SDL_GPUTransferBufferUsage") int value) { nusage(address(), value); return this; }
@@ -100,7 +97,6 @@ public class SDL_GPUTransferBufferCreateInfo extends Struct<SDL_GPUTransferBuffe
         usage(usage);
         size(size);
         props(props);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class SDL_GPUTransferBufferCreateInfo extends Struct<SDL_GPUTransferBuffe
 
     /** Returns a new {@code SDL_GPUTransferBufferCreateInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUTransferBufferCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUTransferBufferCreateInfo(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class SDL_GPUTransferBufferCreateInfo extends Struct<SDL_GPUTransferBuffe
      * @param capacity the buffer capacity
      */
     public static SDL_GPUTransferBufferCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class SDL_GPUTransferBufferCreateInfo extends Struct<SDL_GPUTransferBuffe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + SDL_GPUTransferBufferCreateInfo.USAGE); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + SDL_GPUTransferBufferCreateInfo.SIZE); }
-    /** Unsafe version of {@link #props}. */
+    /** Unsafe version of {@link #props() props}. */
     public static int nprops(long struct) { return memGetInt(struct + SDL_GPUTransferBufferCreateInfo.PROPS); }
 
     /** Unsafe version of {@link #usage(int) usage}. */
@@ -285,14 +281,11 @@ public class SDL_GPUTransferBufferCreateInfo extends Struct<SDL_GPUTransferBuffe
         }
 
         /** @return the value of the {@code usage} field. */
-        @NativeType("SDL_GPUTransferBufferUsage")
-        public int usage() { return SDL_GPUTransferBufferCreateInfo.nusage(address()); }
+        public @NativeType("SDL_GPUTransferBufferUsage") int usage() { return SDL_GPUTransferBufferCreateInfo.nusage(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("Uint32")
-        public int size() { return SDL_GPUTransferBufferCreateInfo.nsize(address()); }
+        public @NativeType("Uint32") int size() { return SDL_GPUTransferBufferCreateInfo.nsize(address()); }
         /** @return the value of the {@code props} field. */
-        @NativeType("SDL_PropertiesID")
-        public int props() { return SDL_GPUTransferBufferCreateInfo.nprops(address()); }
+        public @NativeType("SDL_PropertiesID") int props() { return SDL_GPUTransferBufferCreateInfo.nprops(address()); }
 
         /** Sets the specified value to the {@code usage} field. */
         public SDL_GPUTransferBufferCreateInfo.Buffer usage(@NativeType("SDL_GPUTransferBufferUsage") int value) { SDL_GPUTransferBufferCreateInfo.nusage(address(), value); return this; }

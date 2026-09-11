@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
     static {
         VkXYColorEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkXYColorEXT.SIZEOF, VkXYColorEXT.ALIGNOF),
@@ -98,18 +97,17 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkHdrMetadataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkXYColorEXT} view of the {@code displayPrimaryRed} field. */
     public VkXYColorEXT displayPrimaryRed() { return ndisplayPrimaryRed(address()); }
     /** @return a {@link VkXYColorEXT} view of the {@code displayPrimaryGreen} field. */
@@ -183,7 +181,6 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
         minLuminance(minLuminance);
         maxContentLightLevel(maxContentLightLevel);
         maxFrameAverageLightLevel(maxFrameAverageLightLevel);
-
         return this;
     }
 
@@ -213,7 +210,7 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
 
     /** Returns a new {@code VkHdrMetadataEXT} instance allocated with {@link BufferUtils}. */
     public static VkHdrMetadataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkHdrMetadataEXT(memAddress(container), container);
     }
 
@@ -251,7 +248,7 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
      * @param capacity the buffer capacity
      */
     public static VkHdrMetadataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -310,25 +307,25 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkHdrMetadataEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkHdrMetadataEXT.PNEXT); }
-    /** Unsafe version of {@link #displayPrimaryRed}. */
+    /** Unsafe version of {@link #displayPrimaryRed() displayPrimaryRed}. */
     public static VkXYColorEXT ndisplayPrimaryRed(long struct) { return VkXYColorEXT.create(struct + VkHdrMetadataEXT.DISPLAYPRIMARYRED); }
-    /** Unsafe version of {@link #displayPrimaryGreen}. */
+    /** Unsafe version of {@link #displayPrimaryGreen() displayPrimaryGreen}. */
     public static VkXYColorEXT ndisplayPrimaryGreen(long struct) { return VkXYColorEXT.create(struct + VkHdrMetadataEXT.DISPLAYPRIMARYGREEN); }
-    /** Unsafe version of {@link #displayPrimaryBlue}. */
+    /** Unsafe version of {@link #displayPrimaryBlue() displayPrimaryBlue}. */
     public static VkXYColorEXT ndisplayPrimaryBlue(long struct) { return VkXYColorEXT.create(struct + VkHdrMetadataEXT.DISPLAYPRIMARYBLUE); }
-    /** Unsafe version of {@link #whitePoint}. */
+    /** Unsafe version of {@link #whitePoint() whitePoint}. */
     public static VkXYColorEXT nwhitePoint(long struct) { return VkXYColorEXT.create(struct + VkHdrMetadataEXT.WHITEPOINT); }
-    /** Unsafe version of {@link #maxLuminance}. */
+    /** Unsafe version of {@link #maxLuminance() maxLuminance}. */
     public static float nmaxLuminance(long struct) { return memGetFloat(struct + VkHdrMetadataEXT.MAXLUMINANCE); }
-    /** Unsafe version of {@link #minLuminance}. */
+    /** Unsafe version of {@link #minLuminance() minLuminance}. */
     public static float nminLuminance(long struct) { return memGetFloat(struct + VkHdrMetadataEXT.MINLUMINANCE); }
-    /** Unsafe version of {@link #maxContentLightLevel}. */
+    /** Unsafe version of {@link #maxContentLightLevel() maxContentLightLevel}. */
     public static float nmaxContentLightLevel(long struct) { return memGetFloat(struct + VkHdrMetadataEXT.MAXCONTENTLIGHTLEVEL); }
-    /** Unsafe version of {@link #maxFrameAverageLightLevel}. */
+    /** Unsafe version of {@link #maxFrameAverageLightLevel() maxFrameAverageLightLevel}. */
     public static float nmaxFrameAverageLightLevel(long struct) { return memGetFloat(struct + VkHdrMetadataEXT.MAXFRAMEAVERAGELIGHTLEVEL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -396,11 +393,9 @@ public class VkHdrMetadataEXT extends Struct<VkHdrMetadataEXT> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkHdrMetadataEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkHdrMetadataEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkHdrMetadataEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkHdrMetadataEXT.npNext(address()); }
         /** @return a {@link VkXYColorEXT} view of the {@code displayPrimaryRed} field. */
         public VkXYColorEXT displayPrimaryRed() { return VkHdrMetadataEXT.ndisplayPrimaryRed(address()); }
         /** @return a {@link VkXYColorEXT} view of the {@code displayPrimaryGreen} field. */

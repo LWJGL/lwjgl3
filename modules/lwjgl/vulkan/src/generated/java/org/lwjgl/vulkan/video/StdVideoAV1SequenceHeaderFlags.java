@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class StdVideoAV1SequenceHeaderFlags extends Struct<StdVideoAV1SequenceHe
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -82,69 +81,51 @@ public class StdVideoAV1SequenceHeaderFlags extends Struct<StdVideoAV1SequenceHe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1SequenceHeaderFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code still_picture} field. */
-    @NativeType("uint32_t")
-    public boolean still_picture() { return nstill_picture(address()) != 0; }
+    public @NativeType("uint32_t") boolean still_picture() { return nstill_picture(address()) != 0; }
     /** @return the value of the {@code reduced_still_picture_header} field. */
-    @NativeType("uint32_t")
-    public boolean reduced_still_picture_header() { return nreduced_still_picture_header(address()) != 0; }
+    public @NativeType("uint32_t") boolean reduced_still_picture_header() { return nreduced_still_picture_header(address()) != 0; }
     /** @return the value of the {@code use_128x128_superblock} field. */
-    @NativeType("uint32_t")
-    public boolean use_128x128_superblock() { return nuse_128x128_superblock(address()) != 0; }
+    public @NativeType("uint32_t") boolean use_128x128_superblock() { return nuse_128x128_superblock(address()) != 0; }
     /** @return the value of the {@code enable_filter_intra} field. */
-    @NativeType("uint32_t")
-    public boolean enable_filter_intra() { return nenable_filter_intra(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_filter_intra() { return nenable_filter_intra(address()) != 0; }
     /** @return the value of the {@code enable_intra_edge_filter} field. */
-    @NativeType("uint32_t")
-    public boolean enable_intra_edge_filter() { return nenable_intra_edge_filter(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_intra_edge_filter() { return nenable_intra_edge_filter(address()) != 0; }
     /** @return the value of the {@code enable_interintra_compound} field. */
-    @NativeType("uint32_t")
-    public boolean enable_interintra_compound() { return nenable_interintra_compound(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_interintra_compound() { return nenable_interintra_compound(address()) != 0; }
     /** @return the value of the {@code enable_masked_compound} field. */
-    @NativeType("uint32_t")
-    public boolean enable_masked_compound() { return nenable_masked_compound(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_masked_compound() { return nenable_masked_compound(address()) != 0; }
     /** @return the value of the {@code enable_warped_motion} field. */
-    @NativeType("uint32_t")
-    public boolean enable_warped_motion() { return nenable_warped_motion(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_warped_motion() { return nenable_warped_motion(address()) != 0; }
     /** @return the value of the {@code enable_dual_filter} field. */
-    @NativeType("uint32_t")
-    public boolean enable_dual_filter() { return nenable_dual_filter(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_dual_filter() { return nenable_dual_filter(address()) != 0; }
     /** @return the value of the {@code enable_order_hint} field. */
-    @NativeType("uint32_t")
-    public boolean enable_order_hint() { return nenable_order_hint(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_order_hint() { return nenable_order_hint(address()) != 0; }
     /** @return the value of the {@code enable_jnt_comp} field. */
-    @NativeType("uint32_t")
-    public boolean enable_jnt_comp() { return nenable_jnt_comp(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_jnt_comp() { return nenable_jnt_comp(address()) != 0; }
     /** @return the value of the {@code enable_ref_frame_mvs} field. */
-    @NativeType("uint32_t")
-    public boolean enable_ref_frame_mvs() { return nenable_ref_frame_mvs(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_ref_frame_mvs() { return nenable_ref_frame_mvs(address()) != 0; }
     /** @return the value of the {@code frame_id_numbers_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean frame_id_numbers_present_flag() { return nframe_id_numbers_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean frame_id_numbers_present_flag() { return nframe_id_numbers_present_flag(address()) != 0; }
     /** @return the value of the {@code enable_superres} field. */
-    @NativeType("uint32_t")
-    public boolean enable_superres() { return nenable_superres(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_superres() { return nenable_superres(address()) != 0; }
     /** @return the value of the {@code enable_cdef} field. */
-    @NativeType("uint32_t")
-    public boolean enable_cdef() { return nenable_cdef(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_cdef() { return nenable_cdef(address()) != 0; }
     /** @return the value of the {@code enable_restoration} field. */
-    @NativeType("uint32_t")
-    public boolean enable_restoration() { return nenable_restoration(address()) != 0; }
+    public @NativeType("uint32_t") boolean enable_restoration() { return nenable_restoration(address()) != 0; }
     /** @return the value of the {@code film_grain_params_present} field. */
-    @NativeType("uint32_t")
-    public boolean film_grain_params_present() { return nfilm_grain_params_present(address()) != 0; }
+    public @NativeType("uint32_t") boolean film_grain_params_present() { return nfilm_grain_params_present(address()) != 0; }
     /** @return the value of the {@code timing_info_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean timing_info_present_flag() { return ntiming_info_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean timing_info_present_flag() { return ntiming_info_present_flag(address()) != 0; }
     /** @return the value of the {@code initial_display_delay_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean initial_display_delay_present_flag() { return ninitial_display_delay_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean initial_display_delay_present_flag() { return ninitial_display_delay_present_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code still_picture} field. */
     public StdVideoAV1SequenceHeaderFlags still_picture(@NativeType("uint32_t") boolean value) { nstill_picture(address(), value ? 1 : 0); return this; }
@@ -226,7 +207,6 @@ public class StdVideoAV1SequenceHeaderFlags extends Struct<StdVideoAV1SequenceHe
         film_grain_params_present(film_grain_params_present);
         timing_info_present_flag(timing_info_present_flag);
         initial_display_delay_present_flag(initial_display_delay_present_flag);
-
         return this;
     }
 
@@ -256,7 +236,7 @@ public class StdVideoAV1SequenceHeaderFlags extends Struct<StdVideoAV1SequenceHe
 
     /** Returns a new {@code StdVideoAV1SequenceHeaderFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1SequenceHeaderFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1SequenceHeaderFlags(memAddress(container), container);
     }
 
@@ -294,7 +274,7 @@ public class StdVideoAV1SequenceHeaderFlags extends Struct<StdVideoAV1SequenceHe
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1SequenceHeaderFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -354,43 +334,43 @@ public class StdVideoAV1SequenceHeaderFlags extends Struct<StdVideoAV1SequenceHe
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoAV1SequenceHeaderFlags.BITFIELD0); }
-    /** Unsafe version of {@link #still_picture}. */
+    /** Unsafe version of {@link #still_picture() still_picture}. */
     public static int nstill_picture(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #reduced_still_picture_header}. */
+    /** Unsafe version of {@link #reduced_still_picture_header() reduced_still_picture_header}. */
     public static int nreduced_still_picture_header(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #use_128x128_superblock}. */
+    /** Unsafe version of {@link #use_128x128_superblock() use_128x128_superblock}. */
     public static int nuse_128x128_superblock(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #enable_filter_intra}. */
+    /** Unsafe version of {@link #enable_filter_intra() enable_filter_intra}. */
     public static int nenable_filter_intra(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #enable_intra_edge_filter}. */
+    /** Unsafe version of {@link #enable_intra_edge_filter() enable_intra_edge_filter}. */
     public static int nenable_intra_edge_filter(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #enable_interintra_compound}. */
+    /** Unsafe version of {@link #enable_interintra_compound() enable_interintra_compound}. */
     public static int nenable_interintra_compound(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #enable_masked_compound}. */
+    /** Unsafe version of {@link #enable_masked_compound() enable_masked_compound}. */
     public static int nenable_masked_compound(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #enable_warped_motion}. */
+    /** Unsafe version of {@link #enable_warped_motion() enable_warped_motion}. */
     public static int nenable_warped_motion(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
-    /** Unsafe version of {@link #enable_dual_filter}. */
+    /** Unsafe version of {@link #enable_dual_filter() enable_dual_filter}. */
     public static int nenable_dual_filter(long struct) { return (nbitfield0(struct) & 0x00_00_01_00) >>> 8; }
-    /** Unsafe version of {@link #enable_order_hint}. */
+    /** Unsafe version of {@link #enable_order_hint() enable_order_hint}. */
     public static int nenable_order_hint(long struct) { return (nbitfield0(struct) & 0x00_00_02_00) >>> 9; }
-    /** Unsafe version of {@link #enable_jnt_comp}. */
+    /** Unsafe version of {@link #enable_jnt_comp() enable_jnt_comp}. */
     public static int nenable_jnt_comp(long struct) { return (nbitfield0(struct) & 0x00_00_04_00) >>> 10; }
-    /** Unsafe version of {@link #enable_ref_frame_mvs}. */
+    /** Unsafe version of {@link #enable_ref_frame_mvs() enable_ref_frame_mvs}. */
     public static int nenable_ref_frame_mvs(long struct) { return (nbitfield0(struct) & 0x00_00_08_00) >>> 11; }
-    /** Unsafe version of {@link #frame_id_numbers_present_flag}. */
+    /** Unsafe version of {@link #frame_id_numbers_present_flag() frame_id_numbers_present_flag}. */
     public static int nframe_id_numbers_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_10_00) >>> 12; }
-    /** Unsafe version of {@link #enable_superres}. */
+    /** Unsafe version of {@link #enable_superres() enable_superres}. */
     public static int nenable_superres(long struct) { return (nbitfield0(struct) & 0x00_00_20_00) >>> 13; }
-    /** Unsafe version of {@link #enable_cdef}. */
+    /** Unsafe version of {@link #enable_cdef() enable_cdef}. */
     public static int nenable_cdef(long struct) { return (nbitfield0(struct) & 0x00_00_40_00) >>> 14; }
-    /** Unsafe version of {@link #enable_restoration}. */
+    /** Unsafe version of {@link #enable_restoration() enable_restoration}. */
     public static int nenable_restoration(long struct) { return (nbitfield0(struct) & 0x00_00_80_00) >>> 15; }
-    /** Unsafe version of {@link #film_grain_params_present}. */
+    /** Unsafe version of {@link #film_grain_params_present() film_grain_params_present}. */
     public static int nfilm_grain_params_present(long struct) { return (nbitfield0(struct) & 0x00_01_00_00) >>> 16; }
-    /** Unsafe version of {@link #timing_info_present_flag}. */
+    /** Unsafe version of {@link #timing_info_present_flag() timing_info_present_flag}. */
     public static int ntiming_info_present_flag(long struct) { return (nbitfield0(struct) & 0x00_02_00_00) >>> 17; }
-    /** Unsafe version of {@link #initial_display_delay_present_flag}. */
+    /** Unsafe version of {@link #initial_display_delay_present_flag() initial_display_delay_present_flag}. */
     public static int ninitial_display_delay_present_flag(long struct) { return (nbitfield0(struct) & 0x00_04_00_00) >>> 18; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoAV1SequenceHeaderFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x00_00_1F_FF; }
@@ -481,62 +461,43 @@ public class StdVideoAV1SequenceHeaderFlags extends Struct<StdVideoAV1SequenceHe
         }
 
         /** @return the value of the {@code still_picture} field. */
-        @NativeType("uint32_t")
-        public boolean still_picture() { return StdVideoAV1SequenceHeaderFlags.nstill_picture(address()) != 0; }
+        public @NativeType("uint32_t") boolean still_picture() { return StdVideoAV1SequenceHeaderFlags.nstill_picture(address()) != 0; }
         /** @return the value of the {@code reduced_still_picture_header} field. */
-        @NativeType("uint32_t")
-        public boolean reduced_still_picture_header() { return StdVideoAV1SequenceHeaderFlags.nreduced_still_picture_header(address()) != 0; }
+        public @NativeType("uint32_t") boolean reduced_still_picture_header() { return StdVideoAV1SequenceHeaderFlags.nreduced_still_picture_header(address()) != 0; }
         /** @return the value of the {@code use_128x128_superblock} field. */
-        @NativeType("uint32_t")
-        public boolean use_128x128_superblock() { return StdVideoAV1SequenceHeaderFlags.nuse_128x128_superblock(address()) != 0; }
+        public @NativeType("uint32_t") boolean use_128x128_superblock() { return StdVideoAV1SequenceHeaderFlags.nuse_128x128_superblock(address()) != 0; }
         /** @return the value of the {@code enable_filter_intra} field. */
-        @NativeType("uint32_t")
-        public boolean enable_filter_intra() { return StdVideoAV1SequenceHeaderFlags.nenable_filter_intra(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_filter_intra() { return StdVideoAV1SequenceHeaderFlags.nenable_filter_intra(address()) != 0; }
         /** @return the value of the {@code enable_intra_edge_filter} field. */
-        @NativeType("uint32_t")
-        public boolean enable_intra_edge_filter() { return StdVideoAV1SequenceHeaderFlags.nenable_intra_edge_filter(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_intra_edge_filter() { return StdVideoAV1SequenceHeaderFlags.nenable_intra_edge_filter(address()) != 0; }
         /** @return the value of the {@code enable_interintra_compound} field. */
-        @NativeType("uint32_t")
-        public boolean enable_interintra_compound() { return StdVideoAV1SequenceHeaderFlags.nenable_interintra_compound(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_interintra_compound() { return StdVideoAV1SequenceHeaderFlags.nenable_interintra_compound(address()) != 0; }
         /** @return the value of the {@code enable_masked_compound} field. */
-        @NativeType("uint32_t")
-        public boolean enable_masked_compound() { return StdVideoAV1SequenceHeaderFlags.nenable_masked_compound(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_masked_compound() { return StdVideoAV1SequenceHeaderFlags.nenable_masked_compound(address()) != 0; }
         /** @return the value of the {@code enable_warped_motion} field. */
-        @NativeType("uint32_t")
-        public boolean enable_warped_motion() { return StdVideoAV1SequenceHeaderFlags.nenable_warped_motion(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_warped_motion() { return StdVideoAV1SequenceHeaderFlags.nenable_warped_motion(address()) != 0; }
         /** @return the value of the {@code enable_dual_filter} field. */
-        @NativeType("uint32_t")
-        public boolean enable_dual_filter() { return StdVideoAV1SequenceHeaderFlags.nenable_dual_filter(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_dual_filter() { return StdVideoAV1SequenceHeaderFlags.nenable_dual_filter(address()) != 0; }
         /** @return the value of the {@code enable_order_hint} field. */
-        @NativeType("uint32_t")
-        public boolean enable_order_hint() { return StdVideoAV1SequenceHeaderFlags.nenable_order_hint(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_order_hint() { return StdVideoAV1SequenceHeaderFlags.nenable_order_hint(address()) != 0; }
         /** @return the value of the {@code enable_jnt_comp} field. */
-        @NativeType("uint32_t")
-        public boolean enable_jnt_comp() { return StdVideoAV1SequenceHeaderFlags.nenable_jnt_comp(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_jnt_comp() { return StdVideoAV1SequenceHeaderFlags.nenable_jnt_comp(address()) != 0; }
         /** @return the value of the {@code enable_ref_frame_mvs} field. */
-        @NativeType("uint32_t")
-        public boolean enable_ref_frame_mvs() { return StdVideoAV1SequenceHeaderFlags.nenable_ref_frame_mvs(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_ref_frame_mvs() { return StdVideoAV1SequenceHeaderFlags.nenable_ref_frame_mvs(address()) != 0; }
         /** @return the value of the {@code frame_id_numbers_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean frame_id_numbers_present_flag() { return StdVideoAV1SequenceHeaderFlags.nframe_id_numbers_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean frame_id_numbers_present_flag() { return StdVideoAV1SequenceHeaderFlags.nframe_id_numbers_present_flag(address()) != 0; }
         /** @return the value of the {@code enable_superres} field. */
-        @NativeType("uint32_t")
-        public boolean enable_superres() { return StdVideoAV1SequenceHeaderFlags.nenable_superres(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_superres() { return StdVideoAV1SequenceHeaderFlags.nenable_superres(address()) != 0; }
         /** @return the value of the {@code enable_cdef} field. */
-        @NativeType("uint32_t")
-        public boolean enable_cdef() { return StdVideoAV1SequenceHeaderFlags.nenable_cdef(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_cdef() { return StdVideoAV1SequenceHeaderFlags.nenable_cdef(address()) != 0; }
         /** @return the value of the {@code enable_restoration} field. */
-        @NativeType("uint32_t")
-        public boolean enable_restoration() { return StdVideoAV1SequenceHeaderFlags.nenable_restoration(address()) != 0; }
+        public @NativeType("uint32_t") boolean enable_restoration() { return StdVideoAV1SequenceHeaderFlags.nenable_restoration(address()) != 0; }
         /** @return the value of the {@code film_grain_params_present} field. */
-        @NativeType("uint32_t")
-        public boolean film_grain_params_present() { return StdVideoAV1SequenceHeaderFlags.nfilm_grain_params_present(address()) != 0; }
+        public @NativeType("uint32_t") boolean film_grain_params_present() { return StdVideoAV1SequenceHeaderFlags.nfilm_grain_params_present(address()) != 0; }
         /** @return the value of the {@code timing_info_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean timing_info_present_flag() { return StdVideoAV1SequenceHeaderFlags.ntiming_info_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean timing_info_present_flag() { return StdVideoAV1SequenceHeaderFlags.ntiming_info_present_flag(address()) != 0; }
         /** @return the value of the {@code initial_display_delay_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean initial_display_delay_present_flag() { return StdVideoAV1SequenceHeaderFlags.ninitial_display_delay_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean initial_display_delay_present_flag() { return StdVideoAV1SequenceHeaderFlags.ninitial_display_delay_present_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code still_picture} field. */
         public StdVideoAV1SequenceHeaderFlags.Buffer still_picture(@NativeType("uint32_t") boolean value) { StdVideoAV1SequenceHeaderFlags.nstill_picture(address(), value ? 1 : 0); return this; }

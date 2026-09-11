@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrInputSourceLocalizedNameGetInfo extends Struct<XrInputSourceLocal
         WHICHCOMPONENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrInputSourceLocalizedNameGetInfo extends Struct<XrInputSourceLocal
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInputSourceLocalizedNameGetInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code sourcePath} field. */
-    @NativeType("XrPath")
-    public long sourcePath() { return nsourcePath(address()); }
+    public @NativeType("XrPath") long sourcePath() { return nsourcePath(address()); }
     /** @return the value of the {@code whichComponents} field. */
-    @NativeType("XrInputSourceLocalizedNameFlags")
-    public long whichComponents() { return nwhichComponents(address()); }
+    public @NativeType("XrInputSourceLocalizedNameFlags") long whichComponents() { return nwhichComponents(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInputSourceLocalizedNameGetInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrInputSourceLocalizedNameGetInfo extends Struct<XrInputSourceLocal
         next(next);
         sourcePath(sourcePath);
         whichComponents(whichComponents);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrInputSourceLocalizedNameGetInfo extends Struct<XrInputSourceLocal
 
     /** Returns a new {@code XrInputSourceLocalizedNameGetInfo} instance allocated with {@link BufferUtils}. */
     public static XrInputSourceLocalizedNameGetInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInputSourceLocalizedNameGetInfo(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrInputSourceLocalizedNameGetInfo extends Struct<XrInputSourceLocal
      * @param capacity the buffer capacity
      */
     public static XrInputSourceLocalizedNameGetInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrInputSourceLocalizedNameGetInfo extends Struct<XrInputSourceLocal
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInputSourceLocalizedNameGetInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInputSourceLocalizedNameGetInfo.NEXT); }
-    /** Unsafe version of {@link #sourcePath}. */
+    /** Unsafe version of {@link #sourcePath() sourcePath}. */
     public static long nsourcePath(long struct) { return memGetLong(struct + XrInputSourceLocalizedNameGetInfo.SOURCEPATH); }
-    /** Unsafe version of {@link #whichComponents}. */
+    /** Unsafe version of {@link #whichComponents() whichComponents}. */
     public static long nwhichComponents(long struct) { return memGetLong(struct + XrInputSourceLocalizedNameGetInfo.WHICHCOMPONENTS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrInputSourceLocalizedNameGetInfo extends Struct<XrInputSourceLocal
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInputSourceLocalizedNameGetInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInputSourceLocalizedNameGetInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrInputSourceLocalizedNameGetInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrInputSourceLocalizedNameGetInfo.nnext(address()); }
         /** @return the value of the {@code sourcePath} field. */
-        @NativeType("XrPath")
-        public long sourcePath() { return XrInputSourceLocalizedNameGetInfo.nsourcePath(address()); }
+        public @NativeType("XrPath") long sourcePath() { return XrInputSourceLocalizedNameGetInfo.nsourcePath(address()); }
         /** @return the value of the {@code whichComponents} field. */
-        @NativeType("XrInputSourceLocalizedNameFlags")
-        public long whichComponents() { return XrInputSourceLocalizedNameGetInfo.nwhichComponents(address()); }
+        public @NativeType("XrInputSourceLocalizedNameFlags") long whichComponents() { return XrInputSourceLocalizedNameGetInfo.nwhichComponents(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInputSourceLocalizedNameGetInfo.Buffer type(@NativeType("XrStructureType") int value) { XrInputSourceLocalizedNameGetInfo.ntype(address(), value); return this; }

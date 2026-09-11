@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class BGFXTransientIndexBuffer extends Struct<BGFXTransientIndexBuffer> i
         ISINDEX16;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -78,27 +77,23 @@ public class BGFXTransientIndexBuffer extends Struct<BGFXTransientIndexBuffer> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXTransientIndexBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("uint8_t *") ByteBuffer data() { return ndata(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code startIndex} field. */
-    @NativeType("uint32_t")
-    public int startIndex() { return nstartIndex(address()); }
+    public @NativeType("uint32_t") int startIndex() { return nstartIndex(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("bgfx_index_buffer_handle_t")
-    public short handle() { return nhandle(address()); }
+    public @NativeType("bgfx_index_buffer_handle_t") short handle() { return nhandle(address()); }
     /** @return the value of the {@code isIndex16} field. */
-    @NativeType("bool")
-    public boolean isIndex16() { return nisIndex16(address()); }
+    public @NativeType("bool") boolean isIndex16() { return nisIndex16(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
     public BGFXTransientIndexBuffer data(@NativeType("uint8_t *") ByteBuffer value) { ndata(address(), value); return this; }
@@ -120,7 +115,6 @@ public class BGFXTransientIndexBuffer extends Struct<BGFXTransientIndexBuffer> i
         startIndex(startIndex);
         handle(handle);
         isIndex16(isIndex16);
-
         return this;
     }
 
@@ -150,7 +144,7 @@ public class BGFXTransientIndexBuffer extends Struct<BGFXTransientIndexBuffer> i
 
     /** Returns a new {@code BGFXTransientIndexBuffer} instance allocated with {@link BufferUtils}. */
     public static BGFXTransientIndexBuffer create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXTransientIndexBuffer(memAddress(container), container);
     }
 
@@ -188,7 +182,7 @@ public class BGFXTransientIndexBuffer extends Struct<BGFXTransientIndexBuffer> i
      * @param capacity the buffer capacity
      */
     public static BGFXTransientIndexBuffer.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,17 +243,20 @@ public class BGFXTransientIndexBuffer extends Struct<BGFXTransientIndexBuffer> i
 
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + BGFXTransientIndexBuffer.DATA), nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + BGFXTransientIndexBuffer.SIZE); }
-    /** Unsafe version of {@link #startIndex}. */
+    /** Unsafe version of {@link #startIndex() startIndex}. */
     public static int nstartIndex(long struct) { return memGetInt(struct + BGFXTransientIndexBuffer.STARTINDEX); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static short nhandle(long struct) { return memGetShort(struct + BGFXTransientIndexBuffer.HANDLE); }
-    /** Unsafe version of {@link #isIndex16}. */
+    /** Unsafe version of {@link #isIndex16() isIndex16}. */
     public static boolean nisIndex16(long struct) { return memGetByte(struct + BGFXTransientIndexBuffer.ISINDEX16) != 0; }
 
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
-    public static void ndata(long struct, ByteBuffer value) { memPutAddress(struct + BGFXTransientIndexBuffer.DATA, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void ndata(long struct, ByteBuffer value) {
+        memPutAddress(struct + BGFXTransientIndexBuffer.DATA, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, int value) { memPutInt(struct + BGFXTransientIndexBuffer.SIZE, value); }
     /** Unsafe version of {@link #startIndex(int) startIndex}. */
@@ -322,20 +319,15 @@ public class BGFXTransientIndexBuffer extends Struct<BGFXTransientIndexBuffer> i
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer data() { return BGFXTransientIndexBuffer.ndata(address()); }
+        public @NativeType("uint8_t *") ByteBuffer data() { return BGFXTransientIndexBuffer.ndata(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return BGFXTransientIndexBuffer.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return BGFXTransientIndexBuffer.nsize(address()); }
         /** @return the value of the {@code startIndex} field. */
-        @NativeType("uint32_t")
-        public int startIndex() { return BGFXTransientIndexBuffer.nstartIndex(address()); }
+        public @NativeType("uint32_t") int startIndex() { return BGFXTransientIndexBuffer.nstartIndex(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("bgfx_index_buffer_handle_t")
-        public short handle() { return BGFXTransientIndexBuffer.nhandle(address()); }
+        public @NativeType("bgfx_index_buffer_handle_t") short handle() { return BGFXTransientIndexBuffer.nhandle(address()); }
         /** @return the value of the {@code isIndex16} field. */
-        @NativeType("bool")
-        public boolean isIndex16() { return BGFXTransientIndexBuffer.nisIndex16(address()); }
+        public @NativeType("bool") boolean isIndex16() { return BGFXTransientIndexBuffer.nisIndex16(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
         public BGFXTransientIndexBuffer.Buffer data(@NativeType("uint8_t *") ByteBuffer value) { BGFXTransientIndexBuffer.ndata(address(), value); return this; }

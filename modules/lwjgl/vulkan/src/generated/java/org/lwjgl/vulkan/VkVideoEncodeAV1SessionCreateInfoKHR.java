@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre>{@code
@@ -42,7 +39,7 @@ public class VkVideoEncodeAV1SessionCreateInfoKHR extends Struct<VkVideoEncodeAV
         MAXLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,24 +71,21 @@ public class VkVideoEncodeAV1SessionCreateInfoKHR extends Struct<VkVideoEncodeAV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1SessionCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code useMaxLevel} field. */
-    @NativeType("VkBool32")
-    public boolean useMaxLevel() { return nuseMaxLevel(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMaxLevel() { return nuseMaxLevel(address()) != 0; }
     /** @return the value of the {@code maxLevel} field. */
-    @NativeType("StdVideoAV1Level")
-    public int maxLevel() { return nmaxLevel(address()); }
+    public @NativeType("StdVideoAV1Level") int maxLevel() { return nmaxLevel(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeAV1SessionCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -115,7 +109,6 @@ public class VkVideoEncodeAV1SessionCreateInfoKHR extends Struct<VkVideoEncodeAV
         pNext(pNext);
         useMaxLevel(useMaxLevel);
         maxLevel(maxLevel);
-
         return this;
     }
 
@@ -145,7 +138,7 @@ public class VkVideoEncodeAV1SessionCreateInfoKHR extends Struct<VkVideoEncodeAV
 
     /** Returns a new {@code VkVideoEncodeAV1SessionCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1SessionCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1SessionCreateInfoKHR(memAddress(container), container);
     }
 
@@ -183,7 +176,7 @@ public class VkVideoEncodeAV1SessionCreateInfoKHR extends Struct<VkVideoEncodeAV
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1SessionCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +235,13 @@ public class VkVideoEncodeAV1SessionCreateInfoKHR extends Struct<VkVideoEncodeAV
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeAV1SessionCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeAV1SessionCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #useMaxLevel}. */
+    /** Unsafe version of {@link #useMaxLevel() useMaxLevel}. */
     public static int nuseMaxLevel(long struct) { return memGetInt(struct + VkVideoEncodeAV1SessionCreateInfoKHR.USEMAXLEVEL); }
-    /** Unsafe version of {@link #maxLevel}. */
+    /** Unsafe version of {@link #maxLevel() maxLevel}. */
     public static int nmaxLevel(long struct) { return memGetInt(struct + VkVideoEncodeAV1SessionCreateInfoKHR.MAXLEVEL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -304,17 +297,13 @@ public class VkVideoEncodeAV1SessionCreateInfoKHR extends Struct<VkVideoEncodeAV
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeAV1SessionCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeAV1SessionCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeAV1SessionCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeAV1SessionCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code useMaxLevel} field. */
-        @NativeType("VkBool32")
-        public boolean useMaxLevel() { return VkVideoEncodeAV1SessionCreateInfoKHR.nuseMaxLevel(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMaxLevel() { return VkVideoEncodeAV1SessionCreateInfoKHR.nuseMaxLevel(address()) != 0; }
         /** @return the value of the {@code maxLevel} field. */
-        @NativeType("StdVideoAV1Level")
-        public int maxLevel() { return VkVideoEncodeAV1SessionCreateInfoKHR.nmaxLevel(address()); }
+        public @NativeType("StdVideoAV1Level") int maxLevel() { return VkVideoEncodeAV1SessionCreateInfoKHR.nmaxLevel(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeAV1SessionCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeAV1SessionCreateInfoKHR.nsType(address(), value); return this; }

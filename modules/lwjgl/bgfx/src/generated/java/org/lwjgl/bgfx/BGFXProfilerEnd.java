@@ -8,41 +8,31 @@ package org.lwjgl.bgfx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class BGFXProfilerEnd extends Callback implements BGFXProfilerEndI {
+@FunctionalInterface
+@NativeType("void (*) (bgfx_callback_interface_t *)")
+public interface BGFXProfilerEnd extends Callback {
 
-    /**
-     * Creates a {@code BGFXProfilerEnd} instance from the specified function pointer.
-     *
-     * @return the new {@code BGFXProfilerEnd}
-     */
-    public static BGFXProfilerEnd create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<BGFXProfilerEnd> $ = ffmUpcall(BGFXProfilerEnd.class, BGFX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<BGFXProfilerEnd> binder() { return $; }
+
+    /** Creates a {@code BGFXProfilerEnd} instance from the specified function pointer. */
+    static BGFXProfilerEnd create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable BGFXProfilerEnd createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable BGFXProfilerEnd createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code BGFXProfilerEnd} instance that delegates to the specified {@code BGFXProfilerEndI} instance. */
-    public static BGFXProfilerEnd create(BGFXProfilerEndI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code BGFXProfilerEnd} instance that delegates to the specified callback. */
+    static BGFXProfilerEnd create(BGFXProfilerEnd instance) { return $.container(instance, instance.address()); }
 
-    private static BGFXProfilerEnd create(BGFXProfilerEndI instance, long functionPointer) {
-        return instance instanceof BGFXProfilerEnd
-            ? (BGFXProfilerEnd)instance
-            : new BGFXProfilerEnd(functionPointer) {
-                @Override public void invoke(long _this) {
-                    instance.invoke(_this);
-                }
-            };
-    }
-
-    protected BGFXProfilerEnd() {
-        super(DESCRIPTOR);
-    }
-
-    BGFXProfilerEnd(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (bgfx_callback_interface_t * _this)} */
+    void invoke(@FFMPointer @NativeType("bgfx_callback_interface_t *") long _this);
 
 }

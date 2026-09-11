@@ -7,15 +7,26 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBColorSpace {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateColorSpacesFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int colorSpaceCapacityInput, @FFMPointer long colorSpaceCountOutput, @FFMNullable @FFMPointer long colorSpaces);
+        int SetColorSpaceFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int colorSpace);
+    }
 
     public static final int XR_FB_color_space_SPEC_VERSION = 3;
 
@@ -43,16 +54,12 @@ public class FBColorSpace {
 
     /** {@code XrResult xrEnumerateColorSpacesFB(XrSession session, uint32_t colorSpaceCapacityInput, uint32_t * colorSpaceCountOutput, XrColorSpaceFB * colorSpaces)} */
     public static int nxrEnumerateColorSpacesFB(XrSession session, int colorSpaceCapacityInput, long colorSpaceCountOutput, long colorSpaces) {
-        long __functionAddress = session.getCapabilities().xrEnumerateColorSpacesFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), colorSpaceCapacityInput, colorSpaceCountOutput, colorSpaces, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateColorSpacesFB;
+        return $.EnumerateColorSpacesFB(__functionAddress, session.address(), colorSpaceCapacityInput, colorSpaceCountOutput, colorSpaces);
     }
 
     /** {@code XrResult xrEnumerateColorSpacesFB(XrSession session, uint32_t colorSpaceCapacityInput, uint32_t * colorSpaceCountOutput, XrColorSpaceFB * colorSpaces)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateColorSpacesFB(XrSession session, @NativeType("uint32_t *") IntBuffer colorSpaceCountOutput, @NativeType("XrColorSpaceFB *") @Nullable IntBuffer colorSpaces) {
+    public static @NativeType("XrResult") int xrEnumerateColorSpacesFB(XrSession session, @NativeType("uint32_t *") IntBuffer colorSpaceCountOutput, @Nullable @NativeType("XrColorSpaceFB *") IntBuffer colorSpaces) {
         if (CHECKS) {
             check(colorSpaceCountOutput, 1);
         }
@@ -62,13 +69,9 @@ public class FBColorSpace {
     // --- [ xrSetColorSpaceFB ] ---
 
     /** {@code XrResult xrSetColorSpaceFB(XrSession session, XrColorSpaceFB colorSpace)} */
-    @NativeType("XrResult")
-    public static int xrSetColorSpaceFB(XrSession session, @NativeType("XrColorSpaceFB") int colorSpace) {
-        long __functionAddress = session.getCapabilities().xrSetColorSpaceFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), colorSpace, __functionAddress);
+    public static @NativeType("XrResult") int xrSetColorSpaceFB(XrSession session, @NativeType("XrColorSpaceFB") int colorSpace) {
+        var __functionAddress = session.capabilities().xrSetColorSpaceFB;
+        return $.SetColorSpaceFB(__functionAddress, session.address(), colorSpace);
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XrGraphicsBindingOpenGLXcbKHR extends Struct<XrGraphicsBindingOpenG
         GLXCONTEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -89,36 +88,29 @@ public class XrGraphicsBindingOpenGLXcbKHR extends Struct<XrGraphicsBindingOpenG
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGraphicsBindingOpenGLXcbKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code connection} field. */
-    @NativeType("xcb_connection_t *")
-    public long connection() { return nconnection(address()); }
+    public @NativeType("xcb_connection_t *") long connection() { return nconnection(address()); }
     /** @return the value of the {@code screenNumber} field. */
-    @NativeType("uint32_t")
-    public int screenNumber() { return nscreenNumber(address()); }
+    public @NativeType("uint32_t") int screenNumber() { return nscreenNumber(address()); }
     /** @return the value of the {@code fbconfigid} field. */
-    @NativeType("xcb_glx_fbconfig_t")
-    public int fbconfigid() { return nfbconfigid(address()); }
+    public @NativeType("xcb_glx_fbconfig_t") int fbconfigid() { return nfbconfigid(address()); }
     /** @return the value of the {@code visualid} field. */
-    @NativeType("xcb_visualid_t")
-    public int visualid() { return nvisualid(address()); }
+    public @NativeType("xcb_visualid_t") int visualid() { return nvisualid(address()); }
     /** @return the value of the {@code glxDrawable} field. */
-    @NativeType("xcb_glx_drawable_t")
-    public int glxDrawable() { return nglxDrawable(address()); }
+    public @NativeType("xcb_glx_drawable_t") int glxDrawable() { return nglxDrawable(address()); }
     /** @return the value of the {@code glxContext} field. */
-    @NativeType("xcb_glx_context_t")
-    public int glxContext() { return nglxContext(address()); }
+    public @NativeType("xcb_glx_context_t") int glxContext() { return nglxContext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGraphicsBindingOpenGLXcbKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -158,7 +150,6 @@ public class XrGraphicsBindingOpenGLXcbKHR extends Struct<XrGraphicsBindingOpenG
         visualid(visualid);
         glxDrawable(glxDrawable);
         glxContext(glxContext);
-
         return this;
     }
 
@@ -188,7 +179,7 @@ public class XrGraphicsBindingOpenGLXcbKHR extends Struct<XrGraphicsBindingOpenG
 
     /** Returns a new {@code XrGraphicsBindingOpenGLXcbKHR} instance allocated with {@link BufferUtils}. */
     public static XrGraphicsBindingOpenGLXcbKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGraphicsBindingOpenGLXcbKHR(memAddress(container), container);
     }
 
@@ -226,7 +217,7 @@ public class XrGraphicsBindingOpenGLXcbKHR extends Struct<XrGraphicsBindingOpenG
      * @param capacity the buffer capacity
      */
     public static XrGraphicsBindingOpenGLXcbKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -285,21 +276,21 @@ public class XrGraphicsBindingOpenGLXcbKHR extends Struct<XrGraphicsBindingOpenG
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXcbKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLXcbKHR.NEXT); }
-    /** Unsafe version of {@link #connection}. */
+    /** Unsafe version of {@link #connection() connection}. */
     public static long nconnection(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLXcbKHR.CONNECTION); }
-    /** Unsafe version of {@link #screenNumber}. */
+    /** Unsafe version of {@link #screenNumber() screenNumber}. */
     public static int nscreenNumber(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXcbKHR.SCREENNUMBER); }
-    /** Unsafe version of {@link #fbconfigid}. */
+    /** Unsafe version of {@link #fbconfigid() fbconfigid}. */
     public static int nfbconfigid(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXcbKHR.FBCONFIGID); }
-    /** Unsafe version of {@link #visualid}. */
+    /** Unsafe version of {@link #visualid() visualid}. */
     public static int nvisualid(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXcbKHR.VISUALID); }
-    /** Unsafe version of {@link #glxDrawable}. */
+    /** Unsafe version of {@link #glxDrawable() glxDrawable}. */
     public static int nglxDrawable(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXcbKHR.GLXDRAWABLE); }
-    /** Unsafe version of {@link #glxContext}. */
+    /** Unsafe version of {@link #glxContext() glxContext}. */
     public static int nglxContext(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLXcbKHR.GLXCONTEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -372,29 +363,21 @@ public class XrGraphicsBindingOpenGLXcbKHR extends Struct<XrGraphicsBindingOpenG
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGraphicsBindingOpenGLXcbKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGraphicsBindingOpenGLXcbKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGraphicsBindingOpenGLXcbKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGraphicsBindingOpenGLXcbKHR.nnext(address()); }
         /** @return the value of the {@code connection} field. */
-        @NativeType("xcb_connection_t *")
-        public long connection() { return XrGraphicsBindingOpenGLXcbKHR.nconnection(address()); }
+        public @NativeType("xcb_connection_t *") long connection() { return XrGraphicsBindingOpenGLXcbKHR.nconnection(address()); }
         /** @return the value of the {@code screenNumber} field. */
-        @NativeType("uint32_t")
-        public int screenNumber() { return XrGraphicsBindingOpenGLXcbKHR.nscreenNumber(address()); }
+        public @NativeType("uint32_t") int screenNumber() { return XrGraphicsBindingOpenGLXcbKHR.nscreenNumber(address()); }
         /** @return the value of the {@code fbconfigid} field. */
-        @NativeType("xcb_glx_fbconfig_t")
-        public int fbconfigid() { return XrGraphicsBindingOpenGLXcbKHR.nfbconfigid(address()); }
+        public @NativeType("xcb_glx_fbconfig_t") int fbconfigid() { return XrGraphicsBindingOpenGLXcbKHR.nfbconfigid(address()); }
         /** @return the value of the {@code visualid} field. */
-        @NativeType("xcb_visualid_t")
-        public int visualid() { return XrGraphicsBindingOpenGLXcbKHR.nvisualid(address()); }
+        public @NativeType("xcb_visualid_t") int visualid() { return XrGraphicsBindingOpenGLXcbKHR.nvisualid(address()); }
         /** @return the value of the {@code glxDrawable} field. */
-        @NativeType("xcb_glx_drawable_t")
-        public int glxDrawable() { return XrGraphicsBindingOpenGLXcbKHR.nglxDrawable(address()); }
+        public @NativeType("xcb_glx_drawable_t") int glxDrawable() { return XrGraphicsBindingOpenGLXcbKHR.nglxDrawable(address()); }
         /** @return the value of the {@code glxContext} field. */
-        @NativeType("xcb_glx_context_t")
-        public int glxContext() { return XrGraphicsBindingOpenGLXcbKHR.nglxContext(address()); }
+        public @NativeType("xcb_glx_context_t") int glxContext() { return XrGraphicsBindingOpenGLXcbKHR.nglxContext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGraphicsBindingOpenGLXcbKHR.Buffer type(@NativeType("XrStructureType") int value) { XrGraphicsBindingOpenGLXcbKHR.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkOpticalFlowImageFormatInfoNV extends Struct<VkOpticalFlowImageFor
         USAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkOpticalFlowImageFormatInfoNV extends Struct<VkOpticalFlowImageFor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkOpticalFlowImageFormatInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VkOpticalFlowUsageFlagsNV")
-    public int usage() { return nusage(address()); }
+    public @NativeType("VkOpticalFlowUsageFlagsNV") int usage() { return nusage(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkOpticalFlowImageFormatInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkOpticalFlowImageFormatInfoNV extends Struct<VkOpticalFlowImageFor
         sType(sType);
         pNext(pNext);
         usage(usage);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkOpticalFlowImageFormatInfoNV extends Struct<VkOpticalFlowImageFor
 
     /** Returns a new {@code VkOpticalFlowImageFormatInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkOpticalFlowImageFormatInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkOpticalFlowImageFormatInfoNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkOpticalFlowImageFormatInfoNV extends Struct<VkOpticalFlowImageFor
      * @param capacity the buffer capacity
      */
     public static VkOpticalFlowImageFormatInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkOpticalFlowImageFormatInfoNV extends Struct<VkOpticalFlowImageFor
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkOpticalFlowImageFormatInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkOpticalFlowImageFormatInfoNV.PNEXT); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + VkOpticalFlowImageFormatInfoNV.USAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkOpticalFlowImageFormatInfoNV extends Struct<VkOpticalFlowImageFor
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkOpticalFlowImageFormatInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkOpticalFlowImageFormatInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkOpticalFlowImageFormatInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkOpticalFlowImageFormatInfoNV.npNext(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VkOpticalFlowUsageFlagsNV")
-        public int usage() { return VkOpticalFlowImageFormatInfoNV.nusage(address()); }
+        public @NativeType("VkOpticalFlowUsageFlagsNV") int usage() { return VkOpticalFlowImageFormatInfoNV.nusage(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkOpticalFlowImageFormatInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkOpticalFlowImageFormatInfoNV.nsType(address(), value); return this; }

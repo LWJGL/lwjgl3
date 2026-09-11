@@ -78,8 +78,7 @@ public class ARBTextureMultisample {
     }
 
     /** {@code void glGetMultisamplefv(GLenum pname, GLuint index, GLfloat * val)} */
-    @NativeType("void")
-    public static float glGetMultisamplef(@NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
+    public static @NativeType("void") float glGetMultisamplef(@NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
         return GL32C.glGetMultisamplef(pname, index);
     }
 
@@ -88,11 +87,6 @@ public class ARBTextureMultisample {
     /** {@code void glSampleMaski(GLuint index, GLbitfield mask)} */
     public static void glSampleMaski(@NativeType("GLuint") int index, @NativeType("GLbitfield") int mask) {
         GL32C.glSampleMaski(index, mask);
-    }
-
-    /** {@code void glGetMultisamplefv(GLenum pname, GLuint index, GLfloat * val)} */
-    public static void glGetMultisamplefv(@NativeType("GLenum") int pname, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] val) {
-        GL32C.glGetMultisamplefv(pname, index, val);
     }
 
 }

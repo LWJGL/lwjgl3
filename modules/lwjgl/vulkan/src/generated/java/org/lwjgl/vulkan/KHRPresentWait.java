@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRPresentWait {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int WaitForPresentKHR(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, long presentId, long timeout);
+    }
 
     public static final int VK_KHR_PRESENT_WAIT_SPEC_VERSION = 1;
 
@@ -25,13 +35,9 @@ public class KHRPresentWait {
     // --- [ vkWaitForPresentKHR ] ---
 
     /** {@code VkResult vkWaitForPresentKHR(VkDevice device, VkSwapchainKHR swapchain, uint64_t presentId, uint64_t timeout)} */
-    @NativeType("VkResult")
-    public static int vkWaitForPresentKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint64_t") long presentId, @NativeType("uint64_t") long timeout) {
-        long __functionAddress = device.getCapabilities().vkWaitForPresentKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJJJI(device.address(), swapchain, presentId, timeout, __functionAddress);
+    public static @NativeType("VkResult") int vkWaitForPresentKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint64_t") long presentId, @NativeType("uint64_t") long timeout) {
+        var __functionAddress = device.capabilities().vkWaitForPresentKHR;
+        return $.WaitForPresentKHR(__functionAddress, device.address(), swapchain, presentId, timeout);
     }
 
 }

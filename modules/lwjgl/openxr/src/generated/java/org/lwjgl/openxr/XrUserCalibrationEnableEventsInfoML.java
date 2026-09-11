@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrUserCalibrationEnableEventsInfoML extends Struct<XrUserCalibratio
         ENABLED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrUserCalibrationEnableEventsInfoML extends Struct<XrUserCalibratio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrUserCalibrationEnableEventsInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code enabled} field. */
-    @NativeType("XrBool32")
-    public boolean enabled() { return nenabled(address()) != 0; }
+    public @NativeType("XrBool32") boolean enabled() { return nenabled(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrUserCalibrationEnableEventsInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrUserCalibrationEnableEventsInfoML extends Struct<XrUserCalibratio
         type(type);
         next(next);
         enabled(enabled);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrUserCalibrationEnableEventsInfoML extends Struct<XrUserCalibratio
 
     /** Returns a new {@code XrUserCalibrationEnableEventsInfoML} instance allocated with {@link BufferUtils}. */
     public static XrUserCalibrationEnableEventsInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrUserCalibrationEnableEventsInfoML(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrUserCalibrationEnableEventsInfoML extends Struct<XrUserCalibratio
      * @param capacity the buffer capacity
      */
     public static XrUserCalibrationEnableEventsInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrUserCalibrationEnableEventsInfoML extends Struct<XrUserCalibratio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrUserCalibrationEnableEventsInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrUserCalibrationEnableEventsInfoML.NEXT); }
-    /** Unsafe version of {@link #enabled}. */
+    /** Unsafe version of {@link #enabled() enabled}. */
     public static int nenabled(long struct) { return memGetInt(struct + XrUserCalibrationEnableEventsInfoML.ENABLED); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrUserCalibrationEnableEventsInfoML extends Struct<XrUserCalibratio
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrUserCalibrationEnableEventsInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrUserCalibrationEnableEventsInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrUserCalibrationEnableEventsInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrUserCalibrationEnableEventsInfoML.nnext(address()); }
         /** @return the value of the {@code enabled} field. */
-        @NativeType("XrBool32")
-        public boolean enabled() { return XrUserCalibrationEnableEventsInfoML.nenabled(address()) != 0; }
+        public @NativeType("XrBool32") boolean enabled() { return XrUserCalibrationEnableEventsInfoML.nenabled(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrUserCalibrationEnableEventsInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrUserCalibrationEnableEventsInfoML.ntype(address(), value); return this; }

@@ -42,7 +42,7 @@ public class hwloc_topology_diff_obj_attr_s extends Struct<hwloc_topology_diff_o
     static {
         hwloc_topology_diff_obj_attr_u.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,26 +76,23 @@ public class hwloc_topology_diff_obj_attr_s extends Struct<hwloc_topology_diff_o
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_diff_obj_attr_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("hwloc_topology_diff_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("hwloc_topology_diff_type_t") int type() { return ntype(address()); }
     /** @return a {@link hwloc_topology_diff_u} view of the struct pointed to by the {@code next} field. */
-    @NativeType("struct hwloc_topology_diff_u *")
-    public @Nullable hwloc_topology_diff_u next() { return nnext(address()); }
+    public @Nullable @NativeType("struct hwloc_topology_diff_u *") hwloc_topology_diff_u next() { return nnext(address()); }
     /** @return the value of the {@code obj_depth} field. */
     public int obj_depth() { return nobj_depth(address()); }
     /** @return the value of the {@code obj_index} field. */
-    @NativeType("unsigned int")
-    public int obj_index() { return nobj_index(address()); }
+    public @NativeType("unsigned int") int obj_index() { return nobj_index(address()); }
     /** @return a {@link hwloc_topology_diff_obj_attr_u} view of the {@code diff} field. */
-    @NativeType("struct hwloc_topology_diff_obj_attr_u")
-    public hwloc_topology_diff_obj_attr_u diff() { return ndiff(address()); }
+    public @NativeType("struct hwloc_topology_diff_obj_attr_u") hwloc_topology_diff_obj_attr_u diff() { return ndiff(address()); }
 
     // -----------------------------------
 
@@ -126,15 +123,15 @@ public class hwloc_topology_diff_obj_attr_s extends Struct<hwloc_topology_diff_o
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_topology_diff_obj_attr_s.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static @Nullable hwloc_topology_diff_u nnext(long struct) { return hwloc_topology_diff_u.createSafe(memGetAddress(struct + hwloc_topology_diff_obj_attr_s.NEXT)); }
-    /** Unsafe version of {@link #obj_depth}. */
+    /** Unsafe version of {@link #obj_depth() obj_depth}. */
     public static int nobj_depth(long struct) { return memGetInt(struct + hwloc_topology_diff_obj_attr_s.OBJ_DEPTH); }
-    /** Unsafe version of {@link #obj_index}. */
+    /** Unsafe version of {@link #obj_index() obj_index}. */
     public static int nobj_index(long struct) { return memGetInt(struct + hwloc_topology_diff_obj_attr_s.OBJ_INDEX); }
-    /** Unsafe version of {@link #diff}. */
+    /** Unsafe version of {@link #diff() diff}. */
     public static hwloc_topology_diff_obj_attr_u ndiff(long struct) { return hwloc_topology_diff_obj_attr_u.create(struct + hwloc_topology_diff_obj_attr_s.DIFF); }
 
     // -----------------------------------
@@ -181,19 +178,15 @@ public class hwloc_topology_diff_obj_attr_s extends Struct<hwloc_topology_diff_o
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("hwloc_topology_diff_type_t")
-        public int type() { return hwloc_topology_diff_obj_attr_s.ntype(address()); }
+        public @NativeType("hwloc_topology_diff_type_t") int type() { return hwloc_topology_diff_obj_attr_s.ntype(address()); }
         /** @return a {@link hwloc_topology_diff_u} view of the struct pointed to by the {@code next} field. */
-        @NativeType("struct hwloc_topology_diff_u *")
-        public @Nullable hwloc_topology_diff_u next() { return hwloc_topology_diff_obj_attr_s.nnext(address()); }
+        public @Nullable @NativeType("struct hwloc_topology_diff_u *") hwloc_topology_diff_u next() { return hwloc_topology_diff_obj_attr_s.nnext(address()); }
         /** @return the value of the {@code obj_depth} field. */
         public int obj_depth() { return hwloc_topology_diff_obj_attr_s.nobj_depth(address()); }
         /** @return the value of the {@code obj_index} field. */
-        @NativeType("unsigned int")
-        public int obj_index() { return hwloc_topology_diff_obj_attr_s.nobj_index(address()); }
+        public @NativeType("unsigned int") int obj_index() { return hwloc_topology_diff_obj_attr_s.nobj_index(address()); }
         /** @return a {@link hwloc_topology_diff_obj_attr_u} view of the {@code diff} field. */
-        @NativeType("struct hwloc_topology_diff_obj_attr_u")
-        public hwloc_topology_diff_obj_attr_u diff() { return hwloc_topology_diff_obj_attr_s.ndiff(address()); }
+        public @NativeType("struct hwloc_topology_diff_obj_attr_u") hwloc_topology_diff_obj_attr_u diff() { return hwloc_topology_diff_obj_attr_s.ndiff(address()); }
 
     }
 

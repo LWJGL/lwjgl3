@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrHapticParametricPropertiesEXT extends Struct<XrHapticParametricPr
         MAXFREQUENCYHZ;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,24 +79,21 @@ public class XrHapticParametricPropertiesEXT extends Struct<XrHapticParametricPr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticParametricPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code idealFrameSubmissionRate} field. */
-    @NativeType("XrDuration")
-    public long idealFrameSubmissionRate() { return nidealFrameSubmissionRate(address()); }
+    public @NativeType("XrDuration") long idealFrameSubmissionRate() { return nidealFrameSubmissionRate(address()); }
     /** @return the value of the {@code minimumFirstFrameDuration} field. */
-    @NativeType("XrDuration")
-    public long minimumFirstFrameDuration() { return nminimumFirstFrameDuration(address()); }
+    public @NativeType("XrDuration") long minimumFirstFrameDuration() { return nminimumFirstFrameDuration(address()); }
     /** @return the value of the {@code minFrequencyHz} field. */
     public float minFrequencyHz() { return nminFrequencyHz(address()); }
     /** @return the value of the {@code maxFrequencyHz} field. */
@@ -133,7 +129,6 @@ public class XrHapticParametricPropertiesEXT extends Struct<XrHapticParametricPr
         minimumFirstFrameDuration(minimumFirstFrameDuration);
         minFrequencyHz(minFrequencyHz);
         maxFrequencyHz(maxFrequencyHz);
-
         return this;
     }
 
@@ -163,7 +158,7 @@ public class XrHapticParametricPropertiesEXT extends Struct<XrHapticParametricPr
 
     /** Returns a new {@code XrHapticParametricPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrHapticParametricPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticParametricPropertiesEXT(memAddress(container), container);
     }
 
@@ -201,7 +196,7 @@ public class XrHapticParametricPropertiesEXT extends Struct<XrHapticParametricPr
      * @param capacity the buffer capacity
      */
     public static XrHapticParametricPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,17 +255,17 @@ public class XrHapticParametricPropertiesEXT extends Struct<XrHapticParametricPr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHapticParametricPropertiesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHapticParametricPropertiesEXT.NEXT); }
-    /** Unsafe version of {@link #idealFrameSubmissionRate}. */
+    /** Unsafe version of {@link #idealFrameSubmissionRate() idealFrameSubmissionRate}. */
     public static long nidealFrameSubmissionRate(long struct) { return memGetLong(struct + XrHapticParametricPropertiesEXT.IDEALFRAMESUBMISSIONRATE); }
-    /** Unsafe version of {@link #minimumFirstFrameDuration}. */
+    /** Unsafe version of {@link #minimumFirstFrameDuration() minimumFirstFrameDuration}. */
     public static long nminimumFirstFrameDuration(long struct) { return memGetLong(struct + XrHapticParametricPropertiesEXT.MINIMUMFIRSTFRAMEDURATION); }
-    /** Unsafe version of {@link #minFrequencyHz}. */
+    /** Unsafe version of {@link #minFrequencyHz() minFrequencyHz}. */
     public static float nminFrequencyHz(long struct) { return memGetFloat(struct + XrHapticParametricPropertiesEXT.MINFREQUENCYHZ); }
-    /** Unsafe version of {@link #maxFrequencyHz}. */
+    /** Unsafe version of {@link #maxFrequencyHz() maxFrequencyHz}. */
     public static float nmaxFrequencyHz(long struct) { return memGetFloat(struct + XrHapticParametricPropertiesEXT.MAXFREQUENCYHZ); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrHapticParametricPropertiesEXT extends Struct<XrHapticParametricPr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHapticParametricPropertiesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHapticParametricPropertiesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHapticParametricPropertiesEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHapticParametricPropertiesEXT.nnext(address()); }
         /** @return the value of the {@code idealFrameSubmissionRate} field. */
-        @NativeType("XrDuration")
-        public long idealFrameSubmissionRate() { return XrHapticParametricPropertiesEXT.nidealFrameSubmissionRate(address()); }
+        public @NativeType("XrDuration") long idealFrameSubmissionRate() { return XrHapticParametricPropertiesEXT.nidealFrameSubmissionRate(address()); }
         /** @return the value of the {@code minimumFirstFrameDuration} field. */
-        @NativeType("XrDuration")
-        public long minimumFirstFrameDuration() { return XrHapticParametricPropertiesEXT.nminimumFirstFrameDuration(address()); }
+        public @NativeType("XrDuration") long minimumFirstFrameDuration() { return XrHapticParametricPropertiesEXT.nminimumFirstFrameDuration(address()); }
         /** @return the value of the {@code minFrequencyHz} field. */
         public float minFrequencyHz() { return XrHapticParametricPropertiesEXT.nminFrequencyHz(address()); }
         /** @return the value of the {@code maxFrequencyHz} field. */

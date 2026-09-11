@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
         PPOOLSIZES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorPoolCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDescriptorPoolCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDescriptorPoolCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code maxSets} field. */
-    @NativeType("uint32_t")
-    public int maxSets() { return nmaxSets(address()); }
+    public @NativeType("uint32_t") int maxSets() { return nmaxSets(address()); }
     /** @return the value of the {@code poolSizeCount} field. */
-    @NativeType("uint32_t")
-    public int poolSizeCount() { return npoolSizeCount(address()); }
+    public @NativeType("uint32_t") int poolSizeCount() { return npoolSizeCount(address()); }
     /** @return a {@link VkDescriptorPoolSize.Buffer} view of the struct array pointed to by the {@code pPoolSizes} field. */
-    @NativeType("VkDescriptorPoolSize const *")
-    public VkDescriptorPoolSize.@Nullable Buffer pPoolSizes() { return npPoolSizes(address()); }
+    public @NativeType("VkDescriptorPoolSize const *") VkDescriptorPoolSize.@Nullable Buffer pPoolSizes() { return npPoolSizes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDescriptorPoolCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -142,7 +136,6 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
         flags(flags);
         maxSets(maxSets);
         pPoolSizes(pPoolSizes);
-
         return this;
     }
 
@@ -172,7 +165,7 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
 
     /** Returns a new {@code VkDescriptorPoolCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorPoolCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorPoolCreateInfo(memAddress(container), container);
     }
 
@@ -210,7 +203,7 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
      * @param capacity the buffer capacity
      */
     public static VkDescriptorPoolCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,17 +262,17 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorPoolCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorPoolCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDescriptorPoolCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #maxSets}. */
+    /** Unsafe version of {@link #maxSets() maxSets}. */
     public static int nmaxSets(long struct) { return memGetInt(struct + VkDescriptorPoolCreateInfo.MAXSETS); }
-    /** Unsafe version of {@link #poolSizeCount}. */
+    /** Unsafe version of {@link #poolSizeCount() poolSizeCount}. */
     public static int npoolSizeCount(long struct) { return memGetInt(struct + VkDescriptorPoolCreateInfo.POOLSIZECOUNT); }
-    /** Unsafe version of {@link #pPoolSizes}. */
+    /** Unsafe version of {@link #pPoolSizes() pPoolSizes}. */
     public static VkDescriptorPoolSize.@Nullable Buffer npPoolSizes(long struct) { return VkDescriptorPoolSize.createSafe(memGetAddress(struct + VkDescriptorPoolCreateInfo.PPOOLSIZES), npoolSizeCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -293,7 +286,10 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
     /** Sets the specified value to the {@code poolSizeCount} field of the specified {@code struct}. */
     public static void npoolSizeCount(long struct, int value) { memPutInt(struct + VkDescriptorPoolCreateInfo.POOLSIZECOUNT, value); }
     /** Unsafe version of {@link #pPoolSizes(VkDescriptorPoolSize.Buffer) pPoolSizes}. */
-    public static void npPoolSizes(long struct, VkDescriptorPoolSize.@Nullable Buffer value) { memPutAddress(struct + VkDescriptorPoolCreateInfo.PPOOLSIZES, memAddressSafe(value)); npoolSizeCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPoolSizes(long struct, VkDescriptorPoolSize.@Nullable Buffer value) {
+        memPutAddress(struct + VkDescriptorPoolCreateInfo.PPOOLSIZES, memAddressSafe(value));
+        npoolSizeCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -350,23 +346,17 @@ public class VkDescriptorPoolCreateInfo extends Struct<VkDescriptorPoolCreateInf
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorPoolCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorPoolCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDescriptorPoolCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDescriptorPoolCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDescriptorPoolCreateFlags")
-        public int flags() { return VkDescriptorPoolCreateInfo.nflags(address()); }
+        public @NativeType("VkDescriptorPoolCreateFlags") int flags() { return VkDescriptorPoolCreateInfo.nflags(address()); }
         /** @return the value of the {@code maxSets} field. */
-        @NativeType("uint32_t")
-        public int maxSets() { return VkDescriptorPoolCreateInfo.nmaxSets(address()); }
+        public @NativeType("uint32_t") int maxSets() { return VkDescriptorPoolCreateInfo.nmaxSets(address()); }
         /** @return the value of the {@code poolSizeCount} field. */
-        @NativeType("uint32_t")
-        public int poolSizeCount() { return VkDescriptorPoolCreateInfo.npoolSizeCount(address()); }
+        public @NativeType("uint32_t") int poolSizeCount() { return VkDescriptorPoolCreateInfo.npoolSizeCount(address()); }
         /** @return a {@link VkDescriptorPoolSize.Buffer} view of the struct array pointed to by the {@code pPoolSizes} field. */
-        @NativeType("VkDescriptorPoolSize const *")
-        public VkDescriptorPoolSize.@Nullable Buffer pPoolSizes() { return VkDescriptorPoolCreateInfo.npPoolSizes(address()); }
+        public @NativeType("VkDescriptorPoolSize const *") VkDescriptorPoolSize.@Nullable Buffer pPoolSizes() { return VkDescriptorPoolCreateInfo.npPoolSizes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDescriptorPoolCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDescriptorPoolCreateInfo.nsType(address(), value); return this; }

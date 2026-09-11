@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -70,7 +69,7 @@ public class VkPhysicalDeviceFloatControlsProperties extends Struct<VkPhysicalDe
         SHADERROUNDINGMODERTZFLOAT64;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -132,69 +131,51 @@ public class VkPhysicalDeviceFloatControlsProperties extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFloatControlsProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code denormBehaviorIndependence} field. */
-    @NativeType("VkShaderFloatControlsIndependence")
-    public int denormBehaviorIndependence() { return ndenormBehaviorIndependence(address()); }
+    public @NativeType("VkShaderFloatControlsIndependence") int denormBehaviorIndependence() { return ndenormBehaviorIndependence(address()); }
     /** @return the value of the {@code roundingModeIndependence} field. */
-    @NativeType("VkShaderFloatControlsIndependence")
-    public int roundingModeIndependence() { return nroundingModeIndependence(address()); }
+    public @NativeType("VkShaderFloatControlsIndependence") int roundingModeIndependence() { return nroundingModeIndependence(address()); }
     /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSignedZeroInfNanPreserveFloat16() { return nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat16() { return nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
     /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSignedZeroInfNanPreserveFloat32() { return nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat32() { return nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
     /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSignedZeroInfNanPreserveFloat64() { return nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat64() { return nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
     /** @return the value of the {@code shaderDenormPreserveFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormPreserveFloat16() { return nshaderDenormPreserveFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormPreserveFloat16() { return nshaderDenormPreserveFloat16(address()) != 0; }
     /** @return the value of the {@code shaderDenormPreserveFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormPreserveFloat32() { return nshaderDenormPreserveFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormPreserveFloat32() { return nshaderDenormPreserveFloat32(address()) != 0; }
     /** @return the value of the {@code shaderDenormPreserveFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormPreserveFloat64() { return nshaderDenormPreserveFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormPreserveFloat64() { return nshaderDenormPreserveFloat64(address()) != 0; }
     /** @return the value of the {@code shaderDenormFlushToZeroFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormFlushToZeroFloat16() { return nshaderDenormFlushToZeroFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat16() { return nshaderDenormFlushToZeroFloat16(address()) != 0; }
     /** @return the value of the {@code shaderDenormFlushToZeroFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormFlushToZeroFloat32() { return nshaderDenormFlushToZeroFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat32() { return nshaderDenormFlushToZeroFloat32(address()) != 0; }
     /** @return the value of the {@code shaderDenormFlushToZeroFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormFlushToZeroFloat64() { return nshaderDenormFlushToZeroFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat64() { return nshaderDenormFlushToZeroFloat64(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTEFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTEFloat16() { return nshaderRoundingModeRTEFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat16() { return nshaderRoundingModeRTEFloat16(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTEFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTEFloat32() { return nshaderRoundingModeRTEFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat32() { return nshaderRoundingModeRTEFloat32(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTEFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTEFloat64() { return nshaderRoundingModeRTEFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat64() { return nshaderRoundingModeRTEFloat64(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTZFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTZFloat16() { return nshaderRoundingModeRTZFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat16() { return nshaderRoundingModeRTZFloat16(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTZFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTZFloat32() { return nshaderRoundingModeRTZFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat32() { return nshaderRoundingModeRTZFloat32(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTZFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTZFloat64() { return nshaderRoundingModeRTZFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat64() { return nshaderRoundingModeRTZFloat64(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFloatControlsProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -210,7 +191,6 @@ public class VkPhysicalDeviceFloatControlsProperties extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -240,7 +220,7 @@ public class VkPhysicalDeviceFloatControlsProperties extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceFloatControlsProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFloatControlsProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFloatControlsProperties(memAddress(container), container);
     }
 
@@ -278,7 +258,7 @@ public class VkPhysicalDeviceFloatControlsProperties extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFloatControlsProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -337,43 +317,43 @@ public class VkPhysicalDeviceFloatControlsProperties extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFloatControlsProperties.PNEXT); }
-    /** Unsafe version of {@link #denormBehaviorIndependence}. */
+    /** Unsafe version of {@link #denormBehaviorIndependence() denormBehaviorIndependence}. */
     public static int ndenormBehaviorIndependence(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.DENORMBEHAVIORINDEPENDENCE); }
-    /** Unsafe version of {@link #roundingModeIndependence}. */
+    /** Unsafe version of {@link #roundingModeIndependence() roundingModeIndependence}. */
     public static int nroundingModeIndependence(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.ROUNDINGMODEINDEPENDENCE); }
-    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat16}. */
+    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat16() shaderSignedZeroInfNanPreserveFloat16}. */
     public static int nshaderSignedZeroInfNanPreserveFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERSIGNEDZEROINFNANPRESERVEFLOAT16); }
-    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat32}. */
+    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat32() shaderSignedZeroInfNanPreserveFloat32}. */
     public static int nshaderSignedZeroInfNanPreserveFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERSIGNEDZEROINFNANPRESERVEFLOAT32); }
-    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat64}. */
+    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat64() shaderSignedZeroInfNanPreserveFloat64}. */
     public static int nshaderSignedZeroInfNanPreserveFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERSIGNEDZEROINFNANPRESERVEFLOAT64); }
-    /** Unsafe version of {@link #shaderDenormPreserveFloat16}. */
+    /** Unsafe version of {@link #shaderDenormPreserveFloat16() shaderDenormPreserveFloat16}. */
     public static int nshaderDenormPreserveFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERDENORMPRESERVEFLOAT16); }
-    /** Unsafe version of {@link #shaderDenormPreserveFloat32}. */
+    /** Unsafe version of {@link #shaderDenormPreserveFloat32() shaderDenormPreserveFloat32}. */
     public static int nshaderDenormPreserveFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERDENORMPRESERVEFLOAT32); }
-    /** Unsafe version of {@link #shaderDenormPreserveFloat64}. */
+    /** Unsafe version of {@link #shaderDenormPreserveFloat64() shaderDenormPreserveFloat64}. */
     public static int nshaderDenormPreserveFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERDENORMPRESERVEFLOAT64); }
-    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat16}. */
+    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat16() shaderDenormFlushToZeroFloat16}. */
     public static int nshaderDenormFlushToZeroFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERDENORMFLUSHTOZEROFLOAT16); }
-    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat32}. */
+    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat32() shaderDenormFlushToZeroFloat32}. */
     public static int nshaderDenormFlushToZeroFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERDENORMFLUSHTOZEROFLOAT32); }
-    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat64}. */
+    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat64() shaderDenormFlushToZeroFloat64}. */
     public static int nshaderDenormFlushToZeroFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERDENORMFLUSHTOZEROFLOAT64); }
-    /** Unsafe version of {@link #shaderRoundingModeRTEFloat16}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTEFloat16() shaderRoundingModeRTEFloat16}. */
     public static int nshaderRoundingModeRTEFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERROUNDINGMODERTEFLOAT16); }
-    /** Unsafe version of {@link #shaderRoundingModeRTEFloat32}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTEFloat32() shaderRoundingModeRTEFloat32}. */
     public static int nshaderRoundingModeRTEFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERROUNDINGMODERTEFLOAT32); }
-    /** Unsafe version of {@link #shaderRoundingModeRTEFloat64}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTEFloat64() shaderRoundingModeRTEFloat64}. */
     public static int nshaderRoundingModeRTEFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERROUNDINGMODERTEFLOAT64); }
-    /** Unsafe version of {@link #shaderRoundingModeRTZFloat16}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTZFloat16() shaderRoundingModeRTZFloat16}. */
     public static int nshaderRoundingModeRTZFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERROUNDINGMODERTZFLOAT16); }
-    /** Unsafe version of {@link #shaderRoundingModeRTZFloat32}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTZFloat32() shaderRoundingModeRTZFloat32}. */
     public static int nshaderRoundingModeRTZFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERROUNDINGMODERTZFLOAT32); }
-    /** Unsafe version of {@link #shaderRoundingModeRTZFloat64}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTZFloat64() shaderRoundingModeRTZFloat64}. */
     public static int nshaderRoundingModeRTZFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceFloatControlsProperties.SHADERROUNDINGMODERTZFLOAT64); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -425,62 +405,43 @@ public class VkPhysicalDeviceFloatControlsProperties extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFloatControlsProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFloatControlsProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFloatControlsProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFloatControlsProperties.npNext(address()); }
         /** @return the value of the {@code denormBehaviorIndependence} field. */
-        @NativeType("VkShaderFloatControlsIndependence")
-        public int denormBehaviorIndependence() { return VkPhysicalDeviceFloatControlsProperties.ndenormBehaviorIndependence(address()); }
+        public @NativeType("VkShaderFloatControlsIndependence") int denormBehaviorIndependence() { return VkPhysicalDeviceFloatControlsProperties.ndenormBehaviorIndependence(address()); }
         /** @return the value of the {@code roundingModeIndependence} field. */
-        @NativeType("VkShaderFloatControlsIndependence")
-        public int roundingModeIndependence() { return VkPhysicalDeviceFloatControlsProperties.nroundingModeIndependence(address()); }
+        public @NativeType("VkShaderFloatControlsIndependence") int roundingModeIndependence() { return VkPhysicalDeviceFloatControlsProperties.nroundingModeIndependence(address()); }
         /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSignedZeroInfNanPreserveFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
         /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSignedZeroInfNanPreserveFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
         /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSignedZeroInfNanPreserveFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
         /** @return the value of the {@code shaderDenormPreserveFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormPreserveFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormPreserveFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormPreserveFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormPreserveFloat16(address()) != 0; }
         /** @return the value of the {@code shaderDenormPreserveFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormPreserveFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormPreserveFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormPreserveFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormPreserveFloat32(address()) != 0; }
         /** @return the value of the {@code shaderDenormPreserveFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormPreserveFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormPreserveFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormPreserveFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormPreserveFloat64(address()) != 0; }
         /** @return the value of the {@code shaderDenormFlushToZeroFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormFlushToZeroFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormFlushToZeroFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormFlushToZeroFloat16(address()) != 0; }
         /** @return the value of the {@code shaderDenormFlushToZeroFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormFlushToZeroFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormFlushToZeroFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormFlushToZeroFloat32(address()) != 0; }
         /** @return the value of the {@code shaderDenormFlushToZeroFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormFlushToZeroFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormFlushToZeroFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderDenormFlushToZeroFloat64(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTEFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTEFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTEFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTEFloat16(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTEFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTEFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTEFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTEFloat32(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTEFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTEFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTEFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTEFloat64(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTZFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTZFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTZFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat16() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTZFloat16(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTZFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTZFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTZFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat32() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTZFloat32(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTZFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTZFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTZFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat64() { return VkPhysicalDeviceFloatControlsProperties.nshaderRoundingModeRTZFloat64(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFloatControlsProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFloatControlsProperties.nsType(address(), value); return this; }

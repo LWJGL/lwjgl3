@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkSamplerBorderColorComponentMappingCreateInfoEXT extends Struct<Vk
     static {
         VkComponentMapping.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkComponentMapping.SIZEOF, VkComponentMapping.ALIGNOF),
@@ -74,23 +73,21 @@ public class VkSamplerBorderColorComponentMappingCreateInfoEXT extends Struct<Vk
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSamplerBorderColorComponentMappingCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkComponentMapping} view of the {@code components} field. */
     public VkComponentMapping components() { return ncomponents(address()); }
     /** @return the value of the {@code srgb} field. */
-    @NativeType("VkBool32")
-    public boolean srgb() { return nsrgb(address()) != 0; }
+    public @NativeType("VkBool32") boolean srgb() { return nsrgb(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSamplerBorderColorComponentMappingCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -116,7 +113,6 @@ public class VkSamplerBorderColorComponentMappingCreateInfoEXT extends Struct<Vk
         pNext(pNext);
         components(components);
         srgb(srgb);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkSamplerBorderColorComponentMappingCreateInfoEXT extends Struct<Vk
 
     /** Returns a new {@code VkSamplerBorderColorComponentMappingCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkSamplerBorderColorComponentMappingCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSamplerBorderColorComponentMappingCreateInfoEXT(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkSamplerBorderColorComponentMappingCreateInfoEXT extends Struct<Vk
      * @param capacity the buffer capacity
      */
     public static VkSamplerBorderColorComponentMappingCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkSamplerBorderColorComponentMappingCreateInfoEXT extends Struct<Vk
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSamplerBorderColorComponentMappingCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSamplerBorderColorComponentMappingCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #components}. */
+    /** Unsafe version of {@link #components() components}. */
     public static VkComponentMapping ncomponents(long struct) { return VkComponentMapping.create(struct + VkSamplerBorderColorComponentMappingCreateInfoEXT.COMPONENTS); }
-    /** Unsafe version of {@link #srgb}. */
+    /** Unsafe version of {@link #srgb() srgb}. */
     public static int nsrgb(long struct) { return memGetInt(struct + VkSamplerBorderColorComponentMappingCreateInfoEXT.SRGB); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,16 +301,13 @@ public class VkSamplerBorderColorComponentMappingCreateInfoEXT extends Struct<Vk
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSamplerBorderColorComponentMappingCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSamplerBorderColorComponentMappingCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSamplerBorderColorComponentMappingCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSamplerBorderColorComponentMappingCreateInfoEXT.npNext(address()); }
         /** @return a {@link VkComponentMapping} view of the {@code components} field. */
         public VkComponentMapping components() { return VkSamplerBorderColorComponentMappingCreateInfoEXT.ncomponents(address()); }
         /** @return the value of the {@code srgb} field. */
-        @NativeType("VkBool32")
-        public boolean srgb() { return VkSamplerBorderColorComponentMappingCreateInfoEXT.nsrgb(address()) != 0; }
+        public @NativeType("VkBool32") boolean srgb() { return VkSamplerBorderColorComponentMappingCreateInfoEXT.nsrgb(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSamplerBorderColorComponentMappingCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSamplerBorderColorComponentMappingCreateInfoEXT.nsType(address(), value); return this; }

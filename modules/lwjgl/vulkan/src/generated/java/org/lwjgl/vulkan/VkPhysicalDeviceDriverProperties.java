@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK12.*;
 
 /**
@@ -48,7 +46,7 @@ public class VkPhysicalDeviceDriverProperties extends Struct<VkPhysicalDeviceDri
     static {
         VkConformanceVersion.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +82,27 @@ public class VkPhysicalDeviceDriverProperties extends Struct<VkPhysicalDeviceDri
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDriverProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code driverID} field. */
-    @NativeType("VkDriverId")
-    public int driverID() { return ndriverID(address()); }
+    public @NativeType("VkDriverId") int driverID() { return ndriverID(address()); }
     /** @return a {@link ByteBuffer} view of the {@code driverName} field. */
-    @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-    public ByteBuffer driverName() { return ndriverName(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") ByteBuffer driverName() { return ndriverName(address()); }
     /** @return the null-terminated string stored in the {@code driverName} field. */
-    @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-    public String driverNameString() { return ndriverNameString(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") String driverNameString() { return ndriverNameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code driverInfo} field. */
-    @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-    public ByteBuffer driverInfo() { return ndriverInfo(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") ByteBuffer driverInfo() { return ndriverInfo(address()); }
     /** @return the null-terminated string stored in the {@code driverInfo} field. */
-    @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-    public String driverInfoString() { return ndriverInfoString(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") String driverInfoString() { return ndriverInfoString(address()); }
     /** @return a {@link VkConformanceVersion} view of the {@code conformanceVersion} field. */
     public VkConformanceVersion conformanceVersion() { return nconformanceVersion(address()); }
 
@@ -128,7 +120,6 @@ public class VkPhysicalDeviceDriverProperties extends Struct<VkPhysicalDeviceDri
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -158,7 +149,7 @@ public class VkPhysicalDeviceDriverProperties extends Struct<VkPhysicalDeviceDri
 
     /** Returns a new {@code VkPhysicalDeviceDriverProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDriverProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDriverProperties(memAddress(container), container);
     }
 
@@ -196,7 +187,7 @@ public class VkPhysicalDeviceDriverProperties extends Struct<VkPhysicalDeviceDri
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDriverProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,21 +246,21 @@ public class VkPhysicalDeviceDriverProperties extends Struct<VkPhysicalDeviceDri
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDriverProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDriverProperties.PNEXT); }
-    /** Unsafe version of {@link #driverID}. */
+    /** Unsafe version of {@link #driverID() driverID}. */
     public static int ndriverID(long struct) { return memGetInt(struct + VkPhysicalDeviceDriverProperties.DRIVERID); }
-    /** Unsafe version of {@link #driverName}. */
+    /** Unsafe version of {@link #driverName() driverName}. */
     public static ByteBuffer ndriverName(long struct) { return memByteBuffer(struct + VkPhysicalDeviceDriverProperties.DRIVERNAME, VK_MAX_DRIVER_NAME_SIZE); }
-    /** Unsafe version of {@link #driverNameString}. */
+    /** Unsafe version of {@link #driverNameString() driverNameString}. */
     public static String ndriverNameString(long struct) { return memUTF8(struct + VkPhysicalDeviceDriverProperties.DRIVERNAME); }
-    /** Unsafe version of {@link #driverInfo}. */
+    /** Unsafe version of {@link #driverInfo() driverInfo}. */
     public static ByteBuffer ndriverInfo(long struct) { return memByteBuffer(struct + VkPhysicalDeviceDriverProperties.DRIVERINFO, VK_MAX_DRIVER_INFO_SIZE); }
-    /** Unsafe version of {@link #driverInfoString}. */
+    /** Unsafe version of {@link #driverInfoString() driverInfoString}. */
     public static String ndriverInfoString(long struct) { return memUTF8(struct + VkPhysicalDeviceDriverProperties.DRIVERINFO); }
-    /** Unsafe version of {@link #conformanceVersion}. */
+    /** Unsafe version of {@link #conformanceVersion() conformanceVersion}. */
     public static VkConformanceVersion nconformanceVersion(long struct) { return VkConformanceVersion.create(struct + VkPhysicalDeviceDriverProperties.CONFORMANCEVERSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -321,26 +312,19 @@ public class VkPhysicalDeviceDriverProperties extends Struct<VkPhysicalDeviceDri
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDriverProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDriverProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDriverProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDriverProperties.npNext(address()); }
         /** @return the value of the {@code driverID} field. */
-        @NativeType("VkDriverId")
-        public int driverID() { return VkPhysicalDeviceDriverProperties.ndriverID(address()); }
+        public @NativeType("VkDriverId") int driverID() { return VkPhysicalDeviceDriverProperties.ndriverID(address()); }
         /** @return a {@link ByteBuffer} view of the {@code driverName} field. */
-        @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-        public ByteBuffer driverName() { return VkPhysicalDeviceDriverProperties.ndriverName(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") ByteBuffer driverName() { return VkPhysicalDeviceDriverProperties.ndriverName(address()); }
         /** @return the null-terminated string stored in the {@code driverName} field. */
-        @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-        public String driverNameString() { return VkPhysicalDeviceDriverProperties.ndriverNameString(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") String driverNameString() { return VkPhysicalDeviceDriverProperties.ndriverNameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code driverInfo} field. */
-        @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-        public ByteBuffer driverInfo() { return VkPhysicalDeviceDriverProperties.ndriverInfo(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") ByteBuffer driverInfo() { return VkPhysicalDeviceDriverProperties.ndriverInfo(address()); }
         /** @return the null-terminated string stored in the {@code driverInfo} field. */
-        @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-        public String driverInfoString() { return VkPhysicalDeviceDriverProperties.ndriverInfoString(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") String driverInfoString() { return VkPhysicalDeviceDriverProperties.ndriverInfoString(address()); }
         /** @return a {@link VkConformanceVersion} view of the {@code conformanceVersion} field. */
         public VkConformanceVersion conformanceVersion() { return VkPhysicalDeviceDriverProperties.nconformanceVersion(address()); }
 

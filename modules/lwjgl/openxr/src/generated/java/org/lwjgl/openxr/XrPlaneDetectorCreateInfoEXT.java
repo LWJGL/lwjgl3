@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrPlaneDetectorCreateInfoEXT extends Struct<XrPlaneDetectorCreateIn
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrPlaneDetectorCreateInfoEXT extends Struct<XrPlaneDetectorCreateIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPlaneDetectorCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrPlaneDetectorFlagsEXT")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrPlaneDetectorFlagsEXT") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPlaneDetectorCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrPlaneDetectorCreateInfoEXT extends Struct<XrPlaneDetectorCreateIn
         type(type);
         next(next);
         flags(flags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrPlaneDetectorCreateInfoEXT extends Struct<XrPlaneDetectorCreateIn
 
     /** Returns a new {@code XrPlaneDetectorCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrPlaneDetectorCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPlaneDetectorCreateInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrPlaneDetectorCreateInfoEXT extends Struct<XrPlaneDetectorCreateIn
      * @param capacity the buffer capacity
      */
     public static XrPlaneDetectorCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrPlaneDetectorCreateInfoEXT extends Struct<XrPlaneDetectorCreateIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPlaneDetectorCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPlaneDetectorCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrPlaneDetectorCreateInfoEXT.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrPlaneDetectorCreateInfoEXT extends Struct<XrPlaneDetectorCreateIn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPlaneDetectorCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPlaneDetectorCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPlaneDetectorCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPlaneDetectorCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrPlaneDetectorFlagsEXT")
-        public long flags() { return XrPlaneDetectorCreateInfoEXT.nflags(address()); }
+        public @NativeType("XrPlaneDetectorFlagsEXT") long flags() { return XrPlaneDetectorCreateInfoEXT.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPlaneDetectorCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrPlaneDetectorCreateInfoEXT.ntype(address(), value); return this; }

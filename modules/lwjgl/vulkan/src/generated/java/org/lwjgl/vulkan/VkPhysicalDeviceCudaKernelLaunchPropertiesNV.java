@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceCudaKernelLaunchPropertiesNV extends Struct<VkPhysi
         COMPUTECAPABILITYMAJOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceCudaKernelLaunchPropertiesNV extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCudaKernelLaunchPropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code computeCapabilityMinor} field. */
-    @NativeType("uint32_t")
-    public int computeCapabilityMinor() { return ncomputeCapabilityMinor(address()); }
+    public @NativeType("uint32_t") int computeCapabilityMinor() { return ncomputeCapabilityMinor(address()); }
     /** @return the value of the {@code computeCapabilityMajor} field. */
-    @NativeType("uint32_t")
-    public int computeCapabilityMajor() { return ncomputeCapabilityMajor(address()); }
+    public @NativeType("uint32_t") int computeCapabilityMajor() { return ncomputeCapabilityMajor(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceCudaKernelLaunchPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkPhysicalDeviceCudaKernelLaunchPropertiesNV extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceCudaKernelLaunchPropertiesNV extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceCudaKernelLaunchPropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceCudaKernelLaunchPropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceCudaKernelLaunchPropertiesNV(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkPhysicalDeviceCudaKernelLaunchPropertiesNV extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceCudaKernelLaunchPropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkPhysicalDeviceCudaKernelLaunchPropertiesNV extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCudaKernelLaunchPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCudaKernelLaunchPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #computeCapabilityMinor}. */
+    /** Unsafe version of {@link #computeCapabilityMinor() computeCapabilityMinor}. */
     public static int ncomputeCapabilityMinor(long struct) { return memGetInt(struct + VkPhysicalDeviceCudaKernelLaunchPropertiesNV.COMPUTECAPABILITYMINOR); }
-    /** Unsafe version of {@link #computeCapabilityMajor}. */
+    /** Unsafe version of {@link #computeCapabilityMajor() computeCapabilityMajor}. */
     public static int ncomputeCapabilityMajor(long struct) { return memGetInt(struct + VkPhysicalDeviceCudaKernelLaunchPropertiesNV.COMPUTECAPABILITYMAJOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkPhysicalDeviceCudaKernelLaunchPropertiesNV extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.npNext(address()); }
         /** @return the value of the {@code computeCapabilityMinor} field. */
-        @NativeType("uint32_t")
-        public int computeCapabilityMinor() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.ncomputeCapabilityMinor(address()); }
+        public @NativeType("uint32_t") int computeCapabilityMinor() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.ncomputeCapabilityMinor(address()); }
         /** @return the value of the {@code computeCapabilityMajor} field. */
-        @NativeType("uint32_t")
-        public int computeCapabilityMajor() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.ncomputeCapabilityMajor(address()); }
+        public @NativeType("uint32_t") int computeCapabilityMajor() { return VkPhysicalDeviceCudaKernelLaunchPropertiesNV.ncomputeCapabilityMajor(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceCudaKernelLaunchPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCudaKernelLaunchPropertiesNV.nsType(address(), value); return this; }

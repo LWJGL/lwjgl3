@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -181,7 +180,6 @@ public class VkPhysicalDeviceDescriptorIndexingFeaturesEXT extends VkPhysicalDev
         descriptorBindingPartiallyBound(descriptorBindingPartiallyBound);
         descriptorBindingVariableDescriptorCount(descriptorBindingVariableDescriptorCount);
         runtimeDescriptorArray(runtimeDescriptorArray);
-
         return this;
     }
 
@@ -211,7 +209,7 @@ public class VkPhysicalDeviceDescriptorIndexingFeaturesEXT extends VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorIndexingFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorIndexingFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorIndexingFeaturesEXT(memAddress(container), container);
     }
 
@@ -249,7 +247,7 @@ public class VkPhysicalDeviceDescriptorIndexingFeaturesEXT extends VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorIndexingFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

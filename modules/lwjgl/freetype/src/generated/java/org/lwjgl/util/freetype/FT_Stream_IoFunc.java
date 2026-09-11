@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_Stream_IoFunc} */
-public abstract class FT_Stream_IoFunc extends Callback implements FT_Stream_IoFuncI {
+@FunctionalInterface
+@NativeType("FT_Stream_IoFunc")
+public interface FT_Stream_IoFunc extends Callback {
 
-    /**
-     * Creates a {@code FT_Stream_IoFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_Stream_IoFunc}
-     */
-    public static FT_Stream_IoFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_Stream_IoFunc> $ = ffmUpcall(FT_Stream_IoFunc.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_Stream_IoFunc> binder() { return $; }
+
+    /** Creates a {@code FT_Stream_IoFunc} instance from the specified function pointer. */
+    static FT_Stream_IoFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_Stream_IoFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_Stream_IoFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_Stream_IoFunc} instance that delegates to the specified {@code FT_Stream_IoFuncI} instance. */
-    public static FT_Stream_IoFunc create(FT_Stream_IoFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_Stream_IoFunc} instance that delegates to the specified callback. */
+    static FT_Stream_IoFunc create(FT_Stream_IoFunc instance) { return $.container(instance, instance.address()); }
 
-    private static FT_Stream_IoFunc create(FT_Stream_IoFuncI instance, long functionPointer) {
-        return instance instanceof FT_Stream_IoFunc
-            ? (FT_Stream_IoFunc)instance
-            : new FT_Stream_IoFunc(functionPointer) {
-                @Override public long invoke(long stream, long offset, long buffer, long count) {
-                    return instance.invoke(stream, offset, buffer, count);
-                }
-            };
-    }
-
-    protected FT_Stream_IoFunc() {
-        super(DESCRIPTOR);
-    }
-
-    FT_Stream_IoFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code unsigned long (* FT_Stream_IoFunc) (FT_Stream stream, unsigned long offset, unsigned char * buffer, unsigned long count)} */
+    @FFMCLong @FFMUnsigned @NativeType("unsigned long") long invoke(@FFMPointer @NativeType("FT_Stream") long stream, @FFMCLong @FFMUnsigned @NativeType("unsigned long") long offset, @FFMPointer @NativeType("unsigned char *") long buffer, @FFMCLong @FFMUnsigned @NativeType("unsigned long") long count);
 
 }

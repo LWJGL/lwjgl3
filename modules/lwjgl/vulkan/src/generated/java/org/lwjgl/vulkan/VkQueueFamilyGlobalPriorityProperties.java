@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK14.*;
 
 /**
@@ -43,7 +41,7 @@ public class VkQueueFamilyGlobalPriorityProperties extends Struct<VkQueueFamilyG
         PRIORITIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -75,27 +73,23 @@ public class VkQueueFamilyGlobalPriorityProperties extends Struct<VkQueueFamilyG
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyGlobalPriorityProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code priorityCount} field. */
-    @NativeType("uint32_t")
-    public int priorityCount() { return npriorityCount(address()); }
+    public @NativeType("uint32_t") int priorityCount() { return npriorityCount(address()); }
     /** @return a {@link IntBuffer} view of the {@code priorities} field. */
-    @NativeType("VkQueueGlobalPriority[VK_MAX_GLOBAL_PRIORITY_SIZE]")
-    public IntBuffer priorities() { return npriorities(address()); }
+    public @NativeType("VkQueueGlobalPriority[VK_MAX_GLOBAL_PRIORITY_SIZE]") IntBuffer priorities() { return npriorities(address()); }
     /** @return the value at the specified index of the {@code priorities} field. */
-    @NativeType("VkQueueGlobalPriority")
-    public int priorities(int index) { return npriorities(address(), index); }
+    public @NativeType("VkQueueGlobalPriority") int priorities(int index) { return npriorities(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueueFamilyGlobalPriorityProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -111,7 +105,6 @@ public class VkQueueFamilyGlobalPriorityProperties extends Struct<VkQueueFamilyG
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -141,7 +134,7 @@ public class VkQueueFamilyGlobalPriorityProperties extends Struct<VkQueueFamilyG
 
     /** Returns a new {@code VkQueueFamilyGlobalPriorityProperties} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyGlobalPriorityProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyGlobalPriorityProperties(memAddress(container), container);
     }
 
@@ -179,7 +172,7 @@ public class VkQueueFamilyGlobalPriorityProperties extends Struct<VkQueueFamilyG
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyGlobalPriorityProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,18 +231,16 @@ public class VkQueueFamilyGlobalPriorityProperties extends Struct<VkQueueFamilyG
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueueFamilyGlobalPriorityProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueueFamilyGlobalPriorityProperties.PNEXT); }
-    /** Unsafe version of {@link #priorityCount}. */
+    /** Unsafe version of {@link #priorityCount() priorityCount}. */
     public static int npriorityCount(long struct) { return memGetInt(struct + VkQueueFamilyGlobalPriorityProperties.PRIORITYCOUNT); }
-    /** Unsafe version of {@link #priorities}. */
+    /** Unsafe version of {@link #priorities() priorities}. */
     public static IntBuffer npriorities(long struct) { return memIntBuffer(struct + VkQueueFamilyGlobalPriorityProperties.PRIORITIES, npriorityCount(struct)); }
     /** Unsafe version of {@link #priorities(int) priorities}. */
-    public static int npriorities(long struct, int index) {
-        return memGetInt(struct + VkQueueFamilyGlobalPriorityProperties.PRIORITIES + check(index, VK_MAX_GLOBAL_PRIORITY_SIZE) * 4);
-    }
+    public static int npriorities(long struct, int index) { return memGetInt(struct + VkQueueFamilyGlobalPriorityProperties.PRIORITIES + check(index, VK_MAX_GLOBAL_PRIORITY_SIZE) * 4); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkQueueFamilyGlobalPriorityProperties.STYPE, value); }
@@ -300,20 +291,15 @@ public class VkQueueFamilyGlobalPriorityProperties extends Struct<VkQueueFamilyG
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueueFamilyGlobalPriorityProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueueFamilyGlobalPriorityProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkQueueFamilyGlobalPriorityProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkQueueFamilyGlobalPriorityProperties.npNext(address()); }
         /** @return the value of the {@code priorityCount} field. */
-        @NativeType("uint32_t")
-        public int priorityCount() { return VkQueueFamilyGlobalPriorityProperties.npriorityCount(address()); }
+        public @NativeType("uint32_t") int priorityCount() { return VkQueueFamilyGlobalPriorityProperties.npriorityCount(address()); }
         /** @return a {@link IntBuffer} view of the {@code priorities} field. */
-        @NativeType("VkQueueGlobalPriority[VK_MAX_GLOBAL_PRIORITY_SIZE]")
-        public IntBuffer priorities() { return VkQueueFamilyGlobalPriorityProperties.npriorities(address()); }
+        public @NativeType("VkQueueGlobalPriority[VK_MAX_GLOBAL_PRIORITY_SIZE]") IntBuffer priorities() { return VkQueueFamilyGlobalPriorityProperties.npriorities(address()); }
         /** @return the value at the specified index of the {@code priorities} field. */
-        @NativeType("VkQueueGlobalPriority")
-        public int priorities(int index) { return VkQueueFamilyGlobalPriorityProperties.npriorities(address(), index); }
+        public @NativeType("VkQueueGlobalPriority") int priorities(int index) { return VkQueueFamilyGlobalPriorityProperties.npriorities(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueueFamilyGlobalPriorityProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkQueueFamilyGlobalPriorityProperties.nsType(address(), value); return this; }

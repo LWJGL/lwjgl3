@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkImportMemoryHostPointerInfoEXT extends Struct<VkImportMemoryHostP
         PHOSTPOINTER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkImportMemoryHostPointerInfoEXT extends Struct<VkImportMemoryHostP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImportMemoryHostPointerInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code handleType} field. */
-    @NativeType("VkExternalMemoryHandleTypeFlagBits")
-    public int handleType() { return nhandleType(address()); }
+    public @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType() { return nhandleType(address()); }
     /** @return the value of the {@code pHostPointer} field. */
-    @NativeType("void *")
-    public long pHostPointer() { return npHostPointer(address()); }
+    public @NativeType("void *") long pHostPointer() { return npHostPointer(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImportMemoryHostPointerInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -114,7 +110,6 @@ public class VkImportMemoryHostPointerInfoEXT extends Struct<VkImportMemoryHostP
         pNext(pNext);
         handleType(handleType);
         pHostPointer(pHostPointer);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class VkImportMemoryHostPointerInfoEXT extends Struct<VkImportMemoryHostP
 
     /** Returns a new {@code VkImportMemoryHostPointerInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImportMemoryHostPointerInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImportMemoryHostPointerInfoEXT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class VkImportMemoryHostPointerInfoEXT extends Struct<VkImportMemoryHostP
      * @param capacity the buffer capacity
      */
     public static VkImportMemoryHostPointerInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class VkImportMemoryHostPointerInfoEXT extends Struct<VkImportMemoryHostP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImportMemoryHostPointerInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImportMemoryHostPointerInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #handleType}. */
+    /** Unsafe version of {@link #handleType() handleType}. */
     public static int nhandleType(long struct) { return memGetInt(struct + VkImportMemoryHostPointerInfoEXT.HANDLETYPE); }
-    /** Unsafe version of {@link #pHostPointer}. */
+    /** Unsafe version of {@link #pHostPointer() pHostPointer}. */
     public static long npHostPointer(long struct) { return memGetAddress(struct + VkImportMemoryHostPointerInfoEXT.PHOSTPOINTER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -312,17 +307,13 @@ public class VkImportMemoryHostPointerInfoEXT extends Struct<VkImportMemoryHostP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImportMemoryHostPointerInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImportMemoryHostPointerInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImportMemoryHostPointerInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImportMemoryHostPointerInfoEXT.npNext(address()); }
         /** @return the value of the {@code handleType} field. */
-        @NativeType("VkExternalMemoryHandleTypeFlagBits")
-        public int handleType() { return VkImportMemoryHostPointerInfoEXT.nhandleType(address()); }
+        public @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType() { return VkImportMemoryHostPointerInfoEXT.nhandleType(address()); }
         /** @return the value of the {@code pHostPointer} field. */
-        @NativeType("void *")
-        public long pHostPointer() { return VkImportMemoryHostPointerInfoEXT.npHostPointer(address()); }
+        public @NativeType("void *") long pHostPointer() { return VkImportMemoryHostPointerInfoEXT.npHostPointer(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImportMemoryHostPointerInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImportMemoryHostPointerInfoEXT.nsType(address(), value); return this; }

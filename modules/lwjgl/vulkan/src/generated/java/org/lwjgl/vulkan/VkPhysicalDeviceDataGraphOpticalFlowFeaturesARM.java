@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM extends Struct<VkPh
         DATAGRAPHOPTICALFLOW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM extends Struct<VkPh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dataGraphOpticalFlow} field. */
-    @NativeType("VkBool32")
-    public boolean dataGraphOpticalFlow() { return ndataGraphOpticalFlow(address()) != 0; }
+    public @NativeType("VkBool32") boolean dataGraphOpticalFlow() { return ndataGraphOpticalFlow(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM extends Struct<VkPh
         sType(sType);
         pNext(pNext);
         dataGraphOpticalFlow(dataGraphOpticalFlow);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM extends Struct<VkPh
 
     /** Returns a new {@code VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM extends Struct<VkPh
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM extends Struct<VkPh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.PNEXT); }
-    /** Unsafe version of {@link #dataGraphOpticalFlow}. */
+    /** Unsafe version of {@link #dataGraphOpticalFlow() dataGraphOpticalFlow}. */
     public static int ndataGraphOpticalFlow(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.DATAGRAPHOPTICALFLOW); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM extends Struct<VkPh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.npNext(address()); }
         /** @return the value of the {@code dataGraphOpticalFlow} field. */
-        @NativeType("VkBool32")
-        public boolean dataGraphOpticalFlow() { return VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.ndataGraphOpticalFlow(address()) != 0; }
+        public @NativeType("VkBool32") boolean dataGraphOpticalFlow() { return VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.ndataGraphOpticalFlow(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM.nsType(address(), value); return this; }

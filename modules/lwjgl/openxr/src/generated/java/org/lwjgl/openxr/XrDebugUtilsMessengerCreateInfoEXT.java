@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -23,7 +22,7 @@ import static org.lwjgl.system.MemoryStack.*;
  *     void const * next;
  *     XrDebugUtilsMessageSeverityFlagsEXT messageSeverities;
  *     XrDebugUtilsMessageTypeFlagsEXT messageTypes;
- *     {@link XrDebugUtilsMessengerCallbackEXTI PFN_xrDebugUtilsMessengerCallbackEXT} userCallback;
+ *     {@link XrDebugUtilsMessengerCallbackEXT PFN_xrDebugUtilsMessengerCallbackEXT} userCallback;
  *     void * userData;
  * }</code></pre>
  */
@@ -45,9 +44,9 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
         USERDATA;
 
     static {
-        java.util.Objects.requireNonNull(XrDebugUtilsMessengerCallbackEXTI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(XrDebugUtilsMessengerCallbackEXT.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -83,30 +82,25 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDebugUtilsMessengerCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code messageSeverities} field. */
-    @NativeType("XrDebugUtilsMessageSeverityFlagsEXT")
-    public long messageSeverities() { return nmessageSeverities(address()); }
+    public @NativeType("XrDebugUtilsMessageSeverityFlagsEXT") long messageSeverities() { return nmessageSeverities(address()); }
     /** @return the value of the {@code messageTypes} field. */
-    @NativeType("XrDebugUtilsMessageTypeFlagsEXT")
-    public long messageTypes() { return nmessageTypes(address()); }
+    public @NativeType("XrDebugUtilsMessageTypeFlagsEXT") long messageTypes() { return nmessageTypes(address()); }
     /** @return the value of the {@code userCallback} field. */
-    @NativeType("PFN_xrDebugUtilsMessengerCallbackEXT")
-    public XrDebugUtilsMessengerCallbackEXT userCallback() { return nuserCallback(address()); }
+    public @NativeType("PFN_xrDebugUtilsMessengerCallbackEXT") XrDebugUtilsMessengerCallbackEXT userCallback() { return nuserCallback(address()); }
     /** @return the value of the {@code userData} field. */
-    @NativeType("void *")
-    public long userData() { return nuserData(address()); }
+    public @NativeType("void *") long userData() { return nuserData(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrDebugUtilsMessengerCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -119,7 +113,7 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
     /** Sets the specified value to the {@code messageTypes} field. */
     public XrDebugUtilsMessengerCreateInfoEXT messageTypes(@NativeType("XrDebugUtilsMessageTypeFlagsEXT") long value) { nmessageTypes(address(), value); return this; }
     /** Sets the specified value to the {@code userCallback} field. */
-    public XrDebugUtilsMessengerCreateInfoEXT userCallback(@NativeType("PFN_xrDebugUtilsMessengerCallbackEXT") XrDebugUtilsMessengerCallbackEXTI value) { nuserCallback(address(), value); return this; }
+    public XrDebugUtilsMessengerCreateInfoEXT userCallback(@NativeType("PFN_xrDebugUtilsMessengerCallbackEXT") XrDebugUtilsMessengerCallbackEXT value) { nuserCallback(address(), value); return this; }
     /** Sets the specified value to the {@code userData} field. */
     public XrDebugUtilsMessengerCreateInfoEXT userData(@NativeType("void *") long value) { nuserData(address(), value); return this; }
 
@@ -129,7 +123,7 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
         long next,
         long messageSeverities,
         long messageTypes,
-        XrDebugUtilsMessengerCallbackEXTI userCallback,
+        XrDebugUtilsMessengerCallbackEXT userCallback,
         long userData
     ) {
         type(type);
@@ -138,7 +132,6 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
         messageTypes(messageTypes);
         userCallback(userCallback);
         userData(userData);
-
         return this;
     }
 
@@ -168,7 +161,7 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
 
     /** Returns a new {@code XrDebugUtilsMessengerCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrDebugUtilsMessengerCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDebugUtilsMessengerCreateInfoEXT(memAddress(container), container);
     }
 
@@ -206,7 +199,7 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
      * @param capacity the buffer capacity
      */
     public static XrDebugUtilsMessengerCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +258,17 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDebugUtilsMessengerCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDebugUtilsMessengerCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #messageSeverities}. */
+    /** Unsafe version of {@link #messageSeverities() messageSeverities}. */
     public static long nmessageSeverities(long struct) { return memGetLong(struct + XrDebugUtilsMessengerCreateInfoEXT.MESSAGESEVERITIES); }
-    /** Unsafe version of {@link #messageTypes}. */
+    /** Unsafe version of {@link #messageTypes() messageTypes}. */
     public static long nmessageTypes(long struct) { return memGetLong(struct + XrDebugUtilsMessengerCreateInfoEXT.MESSAGETYPES); }
-    /** Unsafe version of {@link #userCallback}. */
+    /** Unsafe version of {@link #userCallback() userCallback}. */
     public static XrDebugUtilsMessengerCallbackEXT nuserCallback(long struct) { return XrDebugUtilsMessengerCallbackEXT.create(memGetAddress(struct + XrDebugUtilsMessengerCreateInfoEXT.USERCALLBACK)); }
-    /** Unsafe version of {@link #userData}. */
+    /** Unsafe version of {@link #userData() userData}. */
     public static long nuserData(long struct) { return memGetAddress(struct + XrDebugUtilsMessengerCreateInfoEXT.USERDATA); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -286,8 +279,8 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
     public static void nmessageSeverities(long struct, long value) { memPutLong(struct + XrDebugUtilsMessengerCreateInfoEXT.MESSAGESEVERITIES, value); }
     /** Unsafe version of {@link #messageTypes(long) messageTypes}. */
     public static void nmessageTypes(long struct, long value) { memPutLong(struct + XrDebugUtilsMessengerCreateInfoEXT.MESSAGETYPES, value); }
-    /** Unsafe version of {@link #userCallback(XrDebugUtilsMessengerCallbackEXTI) userCallback}. */
-    public static void nuserCallback(long struct, XrDebugUtilsMessengerCallbackEXTI value) { memPutAddress(struct + XrDebugUtilsMessengerCreateInfoEXT.USERCALLBACK, value.address()); }
+    /** Unsafe version of {@link #userCallback(XrDebugUtilsMessengerCallbackEXT) userCallback}. */
+    public static void nuserCallback(long struct, XrDebugUtilsMessengerCallbackEXT value) { memPutAddress(struct + XrDebugUtilsMessengerCreateInfoEXT.USERCALLBACK, value.address()); }
     /** Unsafe version of {@link #userData(long) userData}. */
     public static void nuserData(long struct, long value) { memPutAddress(struct + XrDebugUtilsMessengerCreateInfoEXT.USERDATA, value); }
 
@@ -344,23 +337,17 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDebugUtilsMessengerCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDebugUtilsMessengerCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrDebugUtilsMessengerCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrDebugUtilsMessengerCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code messageSeverities} field. */
-        @NativeType("XrDebugUtilsMessageSeverityFlagsEXT")
-        public long messageSeverities() { return XrDebugUtilsMessengerCreateInfoEXT.nmessageSeverities(address()); }
+        public @NativeType("XrDebugUtilsMessageSeverityFlagsEXT") long messageSeverities() { return XrDebugUtilsMessengerCreateInfoEXT.nmessageSeverities(address()); }
         /** @return the value of the {@code messageTypes} field. */
-        @NativeType("XrDebugUtilsMessageTypeFlagsEXT")
-        public long messageTypes() { return XrDebugUtilsMessengerCreateInfoEXT.nmessageTypes(address()); }
+        public @NativeType("XrDebugUtilsMessageTypeFlagsEXT") long messageTypes() { return XrDebugUtilsMessengerCreateInfoEXT.nmessageTypes(address()); }
         /** @return the value of the {@code userCallback} field. */
-        @NativeType("PFN_xrDebugUtilsMessengerCallbackEXT")
-        public XrDebugUtilsMessengerCallbackEXT userCallback() { return XrDebugUtilsMessengerCreateInfoEXT.nuserCallback(address()); }
+        public @NativeType("PFN_xrDebugUtilsMessengerCallbackEXT") XrDebugUtilsMessengerCallbackEXT userCallback() { return XrDebugUtilsMessengerCreateInfoEXT.nuserCallback(address()); }
         /** @return the value of the {@code userData} field. */
-        @NativeType("void *")
-        public long userData() { return XrDebugUtilsMessengerCreateInfoEXT.nuserData(address()); }
+        public @NativeType("void *") long userData() { return XrDebugUtilsMessengerCreateInfoEXT.nuserData(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrDebugUtilsMessengerCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrDebugUtilsMessengerCreateInfoEXT.ntype(address(), value); return this; }
@@ -373,7 +360,7 @@ public class XrDebugUtilsMessengerCreateInfoEXT extends Struct<XrDebugUtilsMesse
         /** Sets the specified value to the {@code messageTypes} field. */
         public XrDebugUtilsMessengerCreateInfoEXT.Buffer messageTypes(@NativeType("XrDebugUtilsMessageTypeFlagsEXT") long value) { XrDebugUtilsMessengerCreateInfoEXT.nmessageTypes(address(), value); return this; }
         /** Sets the specified value to the {@code userCallback} field. */
-        public XrDebugUtilsMessengerCreateInfoEXT.Buffer userCallback(@NativeType("PFN_xrDebugUtilsMessengerCallbackEXT") XrDebugUtilsMessengerCallbackEXTI value) { XrDebugUtilsMessengerCreateInfoEXT.nuserCallback(address(), value); return this; }
+        public XrDebugUtilsMessengerCreateInfoEXT.Buffer userCallback(@NativeType("PFN_xrDebugUtilsMessengerCallbackEXT") XrDebugUtilsMessengerCallbackEXT value) { XrDebugUtilsMessengerCreateInfoEXT.nuserCallback(address(), value); return this; }
         /** Sets the specified value to the {@code userData} field. */
         public XrDebugUtilsMessengerCreateInfoEXT.Buffer userData(@NativeType("void *") long value) { XrDebugUtilsMessengerCreateInfoEXT.nuserData(address(), value); return this; }
 

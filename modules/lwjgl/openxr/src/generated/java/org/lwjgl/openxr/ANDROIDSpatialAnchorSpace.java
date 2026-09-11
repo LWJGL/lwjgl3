@@ -5,17 +5,27 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDSpatialAnchorSpace {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorSpaceANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long spatialContext, @FFMPointer long createInfo, @FFMPointer long anchorEntityId, @FFMPointer long anchorSpace);
+        int CreateSpatialAnchorSpaceFromIdANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long spatialContext, @FFMPointer long createInfo, @FFMPointer long anchorSpace);
+    }
 
     public static final int XR_ANDROID_spatial_anchor_space_SPEC_VERSION = 1;
 
@@ -33,17 +43,15 @@ public class ANDROIDSpatialAnchorSpace {
 
     /** {@code XrResult xrCreateSpatialAnchorSpaceANDROID(XrSession session, XrSpatialContextEXT spatialContext, XrSpatialAnchorCreateInfoEXT const * createInfo, XrSpatialEntityIdEXT * anchorEntityId, XrSpace * anchorSpace)} */
     public static int nxrCreateSpatialAnchorSpaceANDROID(XrSession session, XrSpatialContextEXT spatialContext, long createInfo, long anchorEntityId, long anchorSpace) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorSpaceANDROID;
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorSpaceANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorCreateInfoEXT.validate(createInfo);
         }
-        return callPPPPPI(session.address(), spatialContext.address(), createInfo, anchorEntityId, anchorSpace, __functionAddress);
+        return $.CreateSpatialAnchorSpaceANDROID(__functionAddress, session.address(), spatialContext.address(), createInfo, anchorEntityId, anchorSpace);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorSpaceANDROID(XrSession session, XrSpatialContextEXT spatialContext, XrSpatialAnchorCreateInfoEXT const * createInfo, XrSpatialEntityIdEXT * anchorEntityId, XrSpace * anchorSpace)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorSpaceANDROID(XrSession session, XrSpatialContextEXT spatialContext, @NativeType("XrSpatialAnchorCreateInfoEXT const *") XrSpatialAnchorCreateInfoEXT createInfo, @NativeType("XrSpatialEntityIdEXT *") LongBuffer anchorEntityId, @NativeType("XrSpace *") PointerBuffer anchorSpace) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorSpaceANDROID(XrSession session, XrSpatialContextEXT spatialContext, @NativeType("XrSpatialAnchorCreateInfoEXT const *") XrSpatialAnchorCreateInfoEXT createInfo, @NativeType("XrSpatialEntityIdEXT *") LongBuffer anchorEntityId, @NativeType("XrSpace *") PointerBuffer anchorSpace) {
         if (CHECKS) {
             check(anchorEntityId, 1);
             check(anchorSpace, 1);
@@ -55,16 +63,12 @@ public class ANDROIDSpatialAnchorSpace {
 
     /** {@code XrResult xrCreateSpatialAnchorSpaceFromIdANDROID(XrSession session, XrSpatialContextEXT spatialContext, XrSpatialAnchorSpaceFromIdCreateInfoANDROID const * createInfo, XrSpace * anchorSpace)} */
     public static int nxrCreateSpatialAnchorSpaceFromIdANDROID(XrSession session, XrSpatialContextEXT spatialContext, long createInfo, long anchorSpace) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorSpaceFromIdANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(session.address(), spatialContext.address(), createInfo, anchorSpace, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorSpaceFromIdANDROID;
+        return $.CreateSpatialAnchorSpaceFromIdANDROID(__functionAddress, session.address(), spatialContext.address(), createInfo, anchorSpace);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorSpaceFromIdANDROID(XrSession session, XrSpatialContextEXT spatialContext, XrSpatialAnchorSpaceFromIdCreateInfoANDROID const * createInfo, XrSpace * anchorSpace)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorSpaceFromIdANDROID(XrSession session, XrSpatialContextEXT spatialContext, @NativeType("XrSpatialAnchorSpaceFromIdCreateInfoANDROID const *") XrSpatialAnchorSpaceFromIdCreateInfoANDROID createInfo, @NativeType("XrSpace *") PointerBuffer anchorSpace) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorSpaceFromIdANDROID(XrSession session, XrSpatialContextEXT spatialContext, @NativeType("XrSpatialAnchorSpaceFromIdCreateInfoANDROID const *") XrSpatialAnchorSpaceFromIdCreateInfoANDROID createInfo, @NativeType("XrSpace *") PointerBuffer anchorSpace) {
         if (CHECKS) {
             check(anchorSpace, 1);
         }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkCommandBufferBeginInfo extends Struct<VkCommandBufferBeginInfo> i
         PINHERITANCEINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkCommandBufferBeginInfo extends Struct<VkCommandBufferBeginInfo> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandBufferBeginInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkCommandBufferUsageFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkCommandBufferUsageFlags") int flags() { return nflags(address()); }
     /** @return a {@link VkCommandBufferInheritanceInfo} view of the struct pointed to by the {@code pInheritanceInfo} field. */
-    @NativeType("VkCommandBufferInheritanceInfo const *")
-    public @Nullable VkCommandBufferInheritanceInfo pInheritanceInfo() { return npInheritanceInfo(address()); }
+    public @Nullable @NativeType("VkCommandBufferInheritanceInfo const *") VkCommandBufferInheritanceInfo pInheritanceInfo() { return npInheritanceInfo(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCommandBufferBeginInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -117,7 +113,6 @@ public class VkCommandBufferBeginInfo extends Struct<VkCommandBufferBeginInfo> i
         pNext(pNext);
         flags(flags);
         pInheritanceInfo(pInheritanceInfo);
-
         return this;
     }
 
@@ -147,7 +142,7 @@ public class VkCommandBufferBeginInfo extends Struct<VkCommandBufferBeginInfo> i
 
     /** Returns a new {@code VkCommandBufferBeginInfo} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferBeginInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferBeginInfo(memAddress(container), container);
     }
 
@@ -185,7 +180,7 @@ public class VkCommandBufferBeginInfo extends Struct<VkCommandBufferBeginInfo> i
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferBeginInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +239,13 @@ public class VkCommandBufferBeginInfo extends Struct<VkCommandBufferBeginInfo> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandBufferBeginInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandBufferBeginInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkCommandBufferBeginInfo.FLAGS); }
-    /** Unsafe version of {@link #pInheritanceInfo}. */
+    /** Unsafe version of {@link #pInheritanceInfo() pInheritanceInfo}. */
     public static @Nullable VkCommandBufferInheritanceInfo npInheritanceInfo(long struct) { return VkCommandBufferInheritanceInfo.createSafe(memGetAddress(struct + VkCommandBufferBeginInfo.PINHERITANCEINFO)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -306,17 +301,13 @@ public class VkCommandBufferBeginInfo extends Struct<VkCommandBufferBeginInfo> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandBufferBeginInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandBufferBeginInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandBufferBeginInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandBufferBeginInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkCommandBufferUsageFlags")
-        public int flags() { return VkCommandBufferBeginInfo.nflags(address()); }
+        public @NativeType("VkCommandBufferUsageFlags") int flags() { return VkCommandBufferBeginInfo.nflags(address()); }
         /** @return a {@link VkCommandBufferInheritanceInfo} view of the struct pointed to by the {@code pInheritanceInfo} field. */
-        @NativeType("VkCommandBufferInheritanceInfo const *")
-        public @Nullable VkCommandBufferInheritanceInfo pInheritanceInfo() { return VkCommandBufferBeginInfo.npInheritanceInfo(address()); }
+        public @Nullable @NativeType("VkCommandBufferInheritanceInfo const *") VkCommandBufferInheritanceInfo pInheritanceInfo() { return VkCommandBufferBeginInfo.npInheritanceInfo(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCommandBufferBeginInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkCommandBufferBeginInfo.nsType(address(), value); return this; }

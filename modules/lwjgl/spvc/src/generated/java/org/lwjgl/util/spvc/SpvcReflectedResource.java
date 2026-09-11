@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,27 +73,23 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcReflectedResource(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code id} field. */
-    @NativeType("spvc_variable_id")
-    public int id() { return nid(address()); }
+    public @NativeType("spvc_variable_id") int id() { return nid(address()); }
     /** @return the value of the {@code base_type_id} field. */
-    @NativeType("spvc_type_id")
-    public int base_type_id() { return nbase_type_id(address()); }
+    public @NativeType("spvc_type_id") int base_type_id() { return nbase_type_id(address()); }
     /** @return the value of the {@code type_id} field. */
-    @NativeType("spvc_type_id")
-    public int type_id() { return ntype_id(address()); }
+    public @NativeType("spvc_type_id") int type_id() { return ntype_id(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
 
     /** Sets the specified value to the {@code id} field. */
     public SpvcReflectedResource id(@NativeType("spvc_variable_id") int value) { nid(address(), value); return this; }
@@ -116,7 +111,6 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
         base_type_id(base_type_id);
         type_id(type_id);
         name(name);
-
         return this;
     }
 
@@ -146,7 +140,7 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
 
     /** Returns a new {@code SpvcReflectedResource} instance allocated with {@link BufferUtils}. */
     public static SpvcReflectedResource create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcReflectedResource(memAddress(container), container);
     }
 
@@ -184,7 +178,7 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
      * @param capacity the buffer capacity
      */
     public static SpvcReflectedResource.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,15 +237,15 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static int nid(long struct) { return memGetInt(struct + SpvcReflectedResource.ID); }
-    /** Unsafe version of {@link #base_type_id}. */
+    /** Unsafe version of {@link #base_type_id() base_type_id}. */
     public static int nbase_type_id(long struct) { return memGetInt(struct + SpvcReflectedResource.BASE_TYPE_ID); }
-    /** Unsafe version of {@link #type_id}. */
+    /** Unsafe version of {@link #type_id() type_id}. */
     public static int ntype_id(long struct) { return memGetInt(struct + SpvcReflectedResource.TYPE_ID); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + SpvcReflectedResource.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + SpvcReflectedResource.NAME)); }
 
     /** Unsafe version of {@link #id(int) id}. */
@@ -262,7 +256,9 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
     public static void ntype_id(long struct, int value) { memPutInt(struct + SpvcReflectedResource.TYPE_ID, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SpvcReflectedResource.NAME, memAddress(value));
     }
 
@@ -319,20 +315,15 @@ public class SpvcReflectedResource extends Struct<SpvcReflectedResource> impleme
         }
 
         /** @return the value of the {@code id} field. */
-        @NativeType("spvc_variable_id")
-        public int id() { return SpvcReflectedResource.nid(address()); }
+        public @NativeType("spvc_variable_id") int id() { return SpvcReflectedResource.nid(address()); }
         /** @return the value of the {@code base_type_id} field. */
-        @NativeType("spvc_type_id")
-        public int base_type_id() { return SpvcReflectedResource.nbase_type_id(address()); }
+        public @NativeType("spvc_type_id") int base_type_id() { return SpvcReflectedResource.nbase_type_id(address()); }
         /** @return the value of the {@code type_id} field. */
-        @NativeType("spvc_type_id")
-        public int type_id() { return SpvcReflectedResource.ntype_id(address()); }
+        public @NativeType("spvc_type_id") int type_id() { return SpvcReflectedResource.ntype_id(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return SpvcReflectedResource.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return SpvcReflectedResource.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return SpvcReflectedResource.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return SpvcReflectedResource.nnameString(address()); }
 
         /** Sets the specified value to the {@code id} field. */
         public SpvcReflectedResource.Buffer id(@NativeType("spvc_variable_id") int value) { SpvcReflectedResource.nid(address(), value); return this; }

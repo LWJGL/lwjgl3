@@ -38,7 +38,7 @@ public class hwloc_topology_diff_obj_attr_string_s extends Struct<hwloc_topology
         NEWVALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -70,33 +70,27 @@ public class hwloc_topology_diff_obj_attr_string_s extends Struct<hwloc_topology
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_diff_obj_attr_string_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("hwloc_topology_diff_obj_attr_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("hwloc_topology_diff_obj_attr_type_t") int type() { return ntype(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code oldvalue} field. */
-    @NativeType("char *")
-    public ByteBuffer oldvalue() { return noldvalue(address()); }
+    public @NativeType("char *") ByteBuffer oldvalue() { return noldvalue(address()); }
     /** @return the null-terminated string pointed to by the {@code oldvalue} field. */
-    @NativeType("char *")
-    public String oldvalueString() { return noldvalueString(address()); }
+    public @NativeType("char *") String oldvalueString() { return noldvalueString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code newvalue} field. */
-    @NativeType("char *")
-    public ByteBuffer newvalue() { return nnewvalue(address()); }
+    public @NativeType("char *") ByteBuffer newvalue() { return nnewvalue(address()); }
     /** @return the null-terminated string pointed to by the {@code newvalue} field. */
-    @NativeType("char *")
-    public String newvalueString() { return nnewvalueString(address()); }
+    public @NativeType("char *") String newvalueString() { return nnewvalueString(address()); }
 
     // -----------------------------------
 
@@ -127,19 +121,19 @@ public class hwloc_topology_diff_obj_attr_string_s extends Struct<hwloc_topology
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_topology_diff_obj_attr_string_s.TYPE); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + hwloc_topology_diff_obj_attr_string_s.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(memGetAddress(struct + hwloc_topology_diff_obj_attr_string_s.NAME)); }
-    /** Unsafe version of {@link #oldvalue}. */
+    /** Unsafe version of {@link #oldvalue() oldvalue}. */
     public static ByteBuffer noldvalue(long struct) { return memByteBufferNT1(memGetAddress(struct + hwloc_topology_diff_obj_attr_string_s.OLDVALUE)); }
-    /** Unsafe version of {@link #oldvalueString}. */
+    /** Unsafe version of {@link #oldvalueString() oldvalueString}. */
     public static String noldvalueString(long struct) { return memASCII(memGetAddress(struct + hwloc_topology_diff_obj_attr_string_s.OLDVALUE)); }
-    /** Unsafe version of {@link #newvalue}. */
+    /** Unsafe version of {@link #newvalue() newvalue}. */
     public static ByteBuffer nnewvalue(long struct) { return memByteBufferNT1(memGetAddress(struct + hwloc_topology_diff_obj_attr_string_s.NEWVALUE)); }
-    /** Unsafe version of {@link #newvalueString}. */
+    /** Unsafe version of {@link #newvalueString() newvalueString}. */
     public static String nnewvalueString(long struct) { return memASCII(memGetAddress(struct + hwloc_topology_diff_obj_attr_string_s.NEWVALUE)); }
 
     // -----------------------------------
@@ -186,26 +180,19 @@ public class hwloc_topology_diff_obj_attr_string_s extends Struct<hwloc_topology
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("hwloc_topology_diff_obj_attr_type_t")
-        public int type() { return hwloc_topology_diff_obj_attr_string_s.ntype(address()); }
+        public @NativeType("hwloc_topology_diff_obj_attr_type_t") int type() { return hwloc_topology_diff_obj_attr_string_s.ntype(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public ByteBuffer name() { return hwloc_topology_diff_obj_attr_string_s.nname(address()); }
+        public @NativeType("char *") ByteBuffer name() { return hwloc_topology_diff_obj_attr_string_s.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public String nameString() { return hwloc_topology_diff_obj_attr_string_s.nnameString(address()); }
+        public @NativeType("char *") String nameString() { return hwloc_topology_diff_obj_attr_string_s.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code oldvalue} field. */
-        @NativeType("char *")
-        public ByteBuffer oldvalue() { return hwloc_topology_diff_obj_attr_string_s.noldvalue(address()); }
+        public @NativeType("char *") ByteBuffer oldvalue() { return hwloc_topology_diff_obj_attr_string_s.noldvalue(address()); }
         /** @return the null-terminated string pointed to by the {@code oldvalue} field. */
-        @NativeType("char *")
-        public String oldvalueString() { return hwloc_topology_diff_obj_attr_string_s.noldvalueString(address()); }
+        public @NativeType("char *") String oldvalueString() { return hwloc_topology_diff_obj_attr_string_s.noldvalueString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code newvalue} field. */
-        @NativeType("char *")
-        public ByteBuffer newvalue() { return hwloc_topology_diff_obj_attr_string_s.nnewvalue(address()); }
+        public @NativeType("char *") ByteBuffer newvalue() { return hwloc_topology_diff_obj_attr_string_s.nnewvalue(address()); }
         /** @return the null-terminated string pointed to by the {@code newvalue} field. */
-        @NativeType("char *")
-        public String newvalueString() { return hwloc_topology_diff_obj_attr_string_s.nnewvalueString(address()); }
+        public @NativeType("char *") String newvalueString() { return hwloc_topology_diff_obj_attr_string_s.nnewvalueString(address()); }
 
     }
 

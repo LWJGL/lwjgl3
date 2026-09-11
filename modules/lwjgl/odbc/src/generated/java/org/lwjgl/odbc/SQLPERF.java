@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -98,7 +97,7 @@ public class SQLPERF extends Struct<SQLPERF> implements NativeResource {
         MSNETWORKSERVERTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -188,111 +187,79 @@ public class SQLPERF extends Struct<SQLPERF> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQLPERF(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code TimerResolution} field. */
-    @NativeType("DWORD")
-    public int TimerResolution() { return nTimerResolution(address()); }
+    public @NativeType("DWORD") int TimerResolution() { return nTimerResolution(address()); }
     /** @return the value of the {@code SQLidu} field. */
-    @NativeType("DWORD")
-    public int SQLidu() { return nSQLidu(address()); }
+    public @NativeType("DWORD") int SQLidu() { return nSQLidu(address()); }
     /** @return the value of the {@code SQLiduRows} field. */
-    @NativeType("DWORD")
-    public int SQLiduRows() { return nSQLiduRows(address()); }
+    public @NativeType("DWORD") int SQLiduRows() { return nSQLiduRows(address()); }
     /** @return the value of the {@code SQLSelects} field. */
-    @NativeType("DWORD")
-    public int SQLSelects() { return nSQLSelects(address()); }
+    public @NativeType("DWORD") int SQLSelects() { return nSQLSelects(address()); }
     /** @return the value of the {@code SQLSelectRows} field. */
-    @NativeType("DWORD")
-    public int SQLSelectRows() { return nSQLSelectRows(address()); }
+    public @NativeType("DWORD") int SQLSelectRows() { return nSQLSelectRows(address()); }
     /** @return the value of the {@code Transactions} field. */
-    @NativeType("DWORD")
-    public int Transactions() { return nTransactions(address()); }
+    public @NativeType("DWORD") int Transactions() { return nTransactions(address()); }
     /** @return the value of the {@code SQLPrepares} field. */
-    @NativeType("DWORD")
-    public int SQLPrepares() { return nSQLPrepares(address()); }
+    public @NativeType("DWORD") int SQLPrepares() { return nSQLPrepares(address()); }
     /** @return the value of the {@code ExecDirects} field. */
-    @NativeType("DWORD")
-    public int ExecDirects() { return nExecDirects(address()); }
+    public @NativeType("DWORD") int ExecDirects() { return nExecDirects(address()); }
     /** @return the value of the {@code SQLExecutes} field. */
-    @NativeType("DWORD")
-    public int SQLExecutes() { return nSQLExecutes(address()); }
+    public @NativeType("DWORD") int SQLExecutes() { return nSQLExecutes(address()); }
     /** @return the value of the {@code CursorOpens} field. */
-    @NativeType("DWORD")
-    public int CursorOpens() { return nCursorOpens(address()); }
+    public @NativeType("DWORD") int CursorOpens() { return nCursorOpens(address()); }
     /** @return the value of the {@code CursorSize} field. */
-    @NativeType("DWORD")
-    public int CursorSize() { return nCursorSize(address()); }
+    public @NativeType("DWORD") int CursorSize() { return nCursorSize(address()); }
     /** @return the value of the {@code CursorUsed} field. */
-    @NativeType("DWORD")
-    public int CursorUsed() { return nCursorUsed(address()); }
+    public @NativeType("DWORD") int CursorUsed() { return nCursorUsed(address()); }
     /** @return the value of the {@code PercentCursorUsed} field. */
-    @NativeType("LDOUBLE")
-    public double PercentCursorUsed() { return nPercentCursorUsed(address()); }
+    public @NativeType("LDOUBLE") double PercentCursorUsed() { return nPercentCursorUsed(address()); }
     /** @return the value of the {@code AvgFetchTime} field. */
-    @NativeType("LDOUBLE")
-    public double AvgFetchTime() { return nAvgFetchTime(address()); }
+    public @NativeType("LDOUBLE") double AvgFetchTime() { return nAvgFetchTime(address()); }
     /** @return the value of the {@code AvgCursorSize} field. */
-    @NativeType("LDOUBLE")
-    public double AvgCursorSize() { return nAvgCursorSize(address()); }
+    public @NativeType("LDOUBLE") double AvgCursorSize() { return nAvgCursorSize(address()); }
     /** @return the value of the {@code AvgCursorUsed} field. */
-    @NativeType("LDOUBLE")
-    public double AvgCursorUsed() { return nAvgCursorUsed(address()); }
+    public @NativeType("LDOUBLE") double AvgCursorUsed() { return nAvgCursorUsed(address()); }
     /** @return the value of the {@code SQLFetchTime} field. */
-    @NativeType("DWORD")
-    public int SQLFetchTime() { return nSQLFetchTime(address()); }
+    public @NativeType("DWORD") int SQLFetchTime() { return nSQLFetchTime(address()); }
     /** @return the value of the {@code SQLFetchCount} field. */
-    @NativeType("DWORD")
-    public int SQLFetchCount() { return nSQLFetchCount(address()); }
+    public @NativeType("DWORD") int SQLFetchCount() { return nSQLFetchCount(address()); }
     /** @return the value of the {@code CurrentStmtCount} field. */
-    @NativeType("DWORD")
-    public int CurrentStmtCount() { return nCurrentStmtCount(address()); }
+    public @NativeType("DWORD") int CurrentStmtCount() { return nCurrentStmtCount(address()); }
     /** @return the value of the {@code MaxOpenStmt} field. */
-    @NativeType("DWORD")
-    public int MaxOpenStmt() { return nMaxOpenStmt(address()); }
+    public @NativeType("DWORD") int MaxOpenStmt() { return nMaxOpenStmt(address()); }
     /** @return the value of the {@code SumOpenStmt} field. */
-    @NativeType("DWORD")
-    public int SumOpenStmt() { return nSumOpenStmt(address()); }
+    public @NativeType("DWORD") int SumOpenStmt() { return nSumOpenStmt(address()); }
     /** @return the value of the {@code CurrentConnectionCount} field. */
-    @NativeType("DWORD")
-    public int CurrentConnectionCount() { return nCurrentConnectionCount(address()); }
+    public @NativeType("DWORD") int CurrentConnectionCount() { return nCurrentConnectionCount(address()); }
     /** @return the value of the {@code MaxConnectionsOpened} field. */
-    @NativeType("DWORD")
-    public int MaxConnectionsOpened() { return nMaxConnectionsOpened(address()); }
+    public @NativeType("DWORD") int MaxConnectionsOpened() { return nMaxConnectionsOpened(address()); }
     /** @return the value of the {@code SumConnectionsOpened} field. */
-    @NativeType("DWORD")
-    public int SumConnectionsOpened() { return nSumConnectionsOpened(address()); }
+    public @NativeType("DWORD") int SumConnectionsOpened() { return nSumConnectionsOpened(address()); }
     /** @return the value of the {@code SumConnectiontime} field. */
-    @NativeType("DWORD")
-    public int SumConnectiontime() { return nSumConnectiontime(address()); }
+    public @NativeType("DWORD") int SumConnectiontime() { return nSumConnectiontime(address()); }
     /** @return the value of the {@code AvgTimeOpened} field. */
-    @NativeType("LDOUBLE")
-    public double AvgTimeOpened() { return nAvgTimeOpened(address()); }
+    public @NativeType("LDOUBLE") double AvgTimeOpened() { return nAvgTimeOpened(address()); }
     /** @return the value of the {@code ServerRndTrips} field. */
-    @NativeType("DWORD")
-    public int ServerRndTrips() { return nServerRndTrips(address()); }
+    public @NativeType("DWORD") int ServerRndTrips() { return nServerRndTrips(address()); }
     /** @return the value of the {@code BuffersSent} field. */
-    @NativeType("DWORD")
-    public int BuffersSent() { return nBuffersSent(address()); }
+    public @NativeType("DWORD") int BuffersSent() { return nBuffersSent(address()); }
     /** @return the value of the {@code BuffersRec} field. */
-    @NativeType("DWORD")
-    public int BuffersRec() { return nBuffersRec(address()); }
+    public @NativeType("DWORD") int BuffersRec() { return nBuffersRec(address()); }
     /** @return the value of the {@code BytesSent} field. */
-    @NativeType("DWORD")
-    public int BytesSent() { return nBytesSent(address()); }
+    public @NativeType("DWORD") int BytesSent() { return nBytesSent(address()); }
     /** @return the value of the {@code BytesRec} field. */
-    @NativeType("DWORD")
-    public int BytesRec() { return nBytesRec(address()); }
+    public @NativeType("DWORD") int BytesRec() { return nBytesRec(address()); }
     /** @return the value of the {@code msExecutionTime} field. */
-    @NativeType("DWORD")
-    public int msExecutionTime() { return nmsExecutionTime(address()); }
+    public @NativeType("DWORD") int msExecutionTime() { return nmsExecutionTime(address()); }
     /** @return the value of the {@code msNetWorkServerTime} field. */
-    @NativeType("DWORD")
-    public int msNetWorkServerTime() { return nmsNetWorkServerTime(address()); }
+    public @NativeType("DWORD") int msNetWorkServerTime() { return nmsNetWorkServerTime(address()); }
 
     /** Sets the specified value to the {@code TimerResolution} field. */
     public SQLPERF TimerResolution(@NativeType("DWORD") int value) { nTimerResolution(address(), value); return this; }
@@ -430,7 +397,6 @@ public class SQLPERF extends Struct<SQLPERF> implements NativeResource {
         BytesRec(BytesRec);
         msExecutionTime(msExecutionTime);
         msNetWorkServerTime(msNetWorkServerTime);
-
         return this;
     }
 
@@ -460,7 +426,7 @@ public class SQLPERF extends Struct<SQLPERF> implements NativeResource {
 
     /** Returns a new {@code SQLPERF} instance allocated with {@link BufferUtils}. */
     public static SQLPERF create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQLPERF(memAddress(container), container);
     }
 
@@ -498,7 +464,7 @@ public class SQLPERF extends Struct<SQLPERF> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SQLPERF.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -557,71 +523,71 @@ public class SQLPERF extends Struct<SQLPERF> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #TimerResolution}. */
+    /** Unsafe version of {@link #TimerResolution() TimerResolution}. */
     public static int nTimerResolution(long struct) { return memGetInt(struct + SQLPERF.TIMERRESOLUTION); }
-    /** Unsafe version of {@link #SQLidu}. */
+    /** Unsafe version of {@link #SQLidu() SQLidu}. */
     public static int nSQLidu(long struct) { return memGetInt(struct + SQLPERF.SQLIDU); }
-    /** Unsafe version of {@link #SQLiduRows}. */
+    /** Unsafe version of {@link #SQLiduRows() SQLiduRows}. */
     public static int nSQLiduRows(long struct) { return memGetInt(struct + SQLPERF.SQLIDUROWS); }
-    /** Unsafe version of {@link #SQLSelects}. */
+    /** Unsafe version of {@link #SQLSelects() SQLSelects}. */
     public static int nSQLSelects(long struct) { return memGetInt(struct + SQLPERF.SQLSELECTS); }
-    /** Unsafe version of {@link #SQLSelectRows}. */
+    /** Unsafe version of {@link #SQLSelectRows() SQLSelectRows}. */
     public static int nSQLSelectRows(long struct) { return memGetInt(struct + SQLPERF.SQLSELECTROWS); }
-    /** Unsafe version of {@link #Transactions}. */
+    /** Unsafe version of {@link #Transactions() Transactions}. */
     public static int nTransactions(long struct) { return memGetInt(struct + SQLPERF.TRANSACTIONS); }
-    /** Unsafe version of {@link #SQLPrepares}. */
+    /** Unsafe version of {@link #SQLPrepares() SQLPrepares}. */
     public static int nSQLPrepares(long struct) { return memGetInt(struct + SQLPERF.SQLPREPARES); }
-    /** Unsafe version of {@link #ExecDirects}. */
+    /** Unsafe version of {@link #ExecDirects() ExecDirects}. */
     public static int nExecDirects(long struct) { return memGetInt(struct + SQLPERF.EXECDIRECTS); }
-    /** Unsafe version of {@link #SQLExecutes}. */
+    /** Unsafe version of {@link #SQLExecutes() SQLExecutes}. */
     public static int nSQLExecutes(long struct) { return memGetInt(struct + SQLPERF.SQLEXECUTES); }
-    /** Unsafe version of {@link #CursorOpens}. */
+    /** Unsafe version of {@link #CursorOpens() CursorOpens}. */
     public static int nCursorOpens(long struct) { return memGetInt(struct + SQLPERF.CURSOROPENS); }
-    /** Unsafe version of {@link #CursorSize}. */
+    /** Unsafe version of {@link #CursorSize() CursorSize}. */
     public static int nCursorSize(long struct) { return memGetInt(struct + SQLPERF.CURSORSIZE); }
-    /** Unsafe version of {@link #CursorUsed}. */
+    /** Unsafe version of {@link #CursorUsed() CursorUsed}. */
     public static int nCursorUsed(long struct) { return memGetInt(struct + SQLPERF.CURSORUSED); }
-    /** Unsafe version of {@link #PercentCursorUsed}. */
+    /** Unsafe version of {@link #PercentCursorUsed() PercentCursorUsed}. */
     public static double nPercentCursorUsed(long struct) { return memGetDouble(struct + SQLPERF.PERCENTCURSORUSED); }
-    /** Unsafe version of {@link #AvgFetchTime}. */
+    /** Unsafe version of {@link #AvgFetchTime() AvgFetchTime}. */
     public static double nAvgFetchTime(long struct) { return memGetDouble(struct + SQLPERF.AVGFETCHTIME); }
-    /** Unsafe version of {@link #AvgCursorSize}. */
+    /** Unsafe version of {@link #AvgCursorSize() AvgCursorSize}. */
     public static double nAvgCursorSize(long struct) { return memGetDouble(struct + SQLPERF.AVGCURSORSIZE); }
-    /** Unsafe version of {@link #AvgCursorUsed}. */
+    /** Unsafe version of {@link #AvgCursorUsed() AvgCursorUsed}. */
     public static double nAvgCursorUsed(long struct) { return memGetDouble(struct + SQLPERF.AVGCURSORUSED); }
-    /** Unsafe version of {@link #SQLFetchTime}. */
+    /** Unsafe version of {@link #SQLFetchTime() SQLFetchTime}. */
     public static int nSQLFetchTime(long struct) { return memGetInt(struct + SQLPERF.SQLFETCHTIME); }
-    /** Unsafe version of {@link #SQLFetchCount}. */
+    /** Unsafe version of {@link #SQLFetchCount() SQLFetchCount}. */
     public static int nSQLFetchCount(long struct) { return memGetInt(struct + SQLPERF.SQLFETCHCOUNT); }
-    /** Unsafe version of {@link #CurrentStmtCount}. */
+    /** Unsafe version of {@link #CurrentStmtCount() CurrentStmtCount}. */
     public static int nCurrentStmtCount(long struct) { return memGetInt(struct + SQLPERF.CURRENTSTMTCOUNT); }
-    /** Unsafe version of {@link #MaxOpenStmt}. */
+    /** Unsafe version of {@link #MaxOpenStmt() MaxOpenStmt}. */
     public static int nMaxOpenStmt(long struct) { return memGetInt(struct + SQLPERF.MAXOPENSTMT); }
-    /** Unsafe version of {@link #SumOpenStmt}. */
+    /** Unsafe version of {@link #SumOpenStmt() SumOpenStmt}. */
     public static int nSumOpenStmt(long struct) { return memGetInt(struct + SQLPERF.SUMOPENSTMT); }
-    /** Unsafe version of {@link #CurrentConnectionCount}. */
+    /** Unsafe version of {@link #CurrentConnectionCount() CurrentConnectionCount}. */
     public static int nCurrentConnectionCount(long struct) { return memGetInt(struct + SQLPERF.CURRENTCONNECTIONCOUNT); }
-    /** Unsafe version of {@link #MaxConnectionsOpened}. */
+    /** Unsafe version of {@link #MaxConnectionsOpened() MaxConnectionsOpened}. */
     public static int nMaxConnectionsOpened(long struct) { return memGetInt(struct + SQLPERF.MAXCONNECTIONSOPENED); }
-    /** Unsafe version of {@link #SumConnectionsOpened}. */
+    /** Unsafe version of {@link #SumConnectionsOpened() SumConnectionsOpened}. */
     public static int nSumConnectionsOpened(long struct) { return memGetInt(struct + SQLPERF.SUMCONNECTIONSOPENED); }
-    /** Unsafe version of {@link #SumConnectiontime}. */
+    /** Unsafe version of {@link #SumConnectiontime() SumConnectiontime}. */
     public static int nSumConnectiontime(long struct) { return memGetInt(struct + SQLPERF.SUMCONNECTIONTIME); }
-    /** Unsafe version of {@link #AvgTimeOpened}. */
+    /** Unsafe version of {@link #AvgTimeOpened() AvgTimeOpened}. */
     public static double nAvgTimeOpened(long struct) { return memGetDouble(struct + SQLPERF.AVGTIMEOPENED); }
-    /** Unsafe version of {@link #ServerRndTrips}. */
+    /** Unsafe version of {@link #ServerRndTrips() ServerRndTrips}. */
     public static int nServerRndTrips(long struct) { return memGetInt(struct + SQLPERF.SERVERRNDTRIPS); }
-    /** Unsafe version of {@link #BuffersSent}. */
+    /** Unsafe version of {@link #BuffersSent() BuffersSent}. */
     public static int nBuffersSent(long struct) { return memGetInt(struct + SQLPERF.BUFFERSSENT); }
-    /** Unsafe version of {@link #BuffersRec}. */
+    /** Unsafe version of {@link #BuffersRec() BuffersRec}. */
     public static int nBuffersRec(long struct) { return memGetInt(struct + SQLPERF.BUFFERSREC); }
-    /** Unsafe version of {@link #BytesSent}. */
+    /** Unsafe version of {@link #BytesSent() BytesSent}. */
     public static int nBytesSent(long struct) { return memGetInt(struct + SQLPERF.BYTESSENT); }
-    /** Unsafe version of {@link #BytesRec}. */
+    /** Unsafe version of {@link #BytesRec() BytesRec}. */
     public static int nBytesRec(long struct) { return memGetInt(struct + SQLPERF.BYTESREC); }
-    /** Unsafe version of {@link #msExecutionTime}. */
+    /** Unsafe version of {@link #msExecutionTime() msExecutionTime}. */
     public static int nmsExecutionTime(long struct) { return memGetInt(struct + SQLPERF.MSEXECUTIONTIME); }
-    /** Unsafe version of {@link #msNetWorkServerTime}. */
+    /** Unsafe version of {@link #msNetWorkServerTime() msNetWorkServerTime}. */
     public static int nmsNetWorkServerTime(long struct) { return memGetInt(struct + SQLPERF.MSNETWORKSERVERTIME); }
 
     /** Unsafe version of {@link #TimerResolution(int) TimerResolution}. */
@@ -735,104 +701,71 @@ public class SQLPERF extends Struct<SQLPERF> implements NativeResource {
         }
 
         /** @return the value of the {@code TimerResolution} field. */
-        @NativeType("DWORD")
-        public int TimerResolution() { return SQLPERF.nTimerResolution(address()); }
+        public @NativeType("DWORD") int TimerResolution() { return SQLPERF.nTimerResolution(address()); }
         /** @return the value of the {@code SQLidu} field. */
-        @NativeType("DWORD")
-        public int SQLidu() { return SQLPERF.nSQLidu(address()); }
+        public @NativeType("DWORD") int SQLidu() { return SQLPERF.nSQLidu(address()); }
         /** @return the value of the {@code SQLiduRows} field. */
-        @NativeType("DWORD")
-        public int SQLiduRows() { return SQLPERF.nSQLiduRows(address()); }
+        public @NativeType("DWORD") int SQLiduRows() { return SQLPERF.nSQLiduRows(address()); }
         /** @return the value of the {@code SQLSelects} field. */
-        @NativeType("DWORD")
-        public int SQLSelects() { return SQLPERF.nSQLSelects(address()); }
+        public @NativeType("DWORD") int SQLSelects() { return SQLPERF.nSQLSelects(address()); }
         /** @return the value of the {@code SQLSelectRows} field. */
-        @NativeType("DWORD")
-        public int SQLSelectRows() { return SQLPERF.nSQLSelectRows(address()); }
+        public @NativeType("DWORD") int SQLSelectRows() { return SQLPERF.nSQLSelectRows(address()); }
         /** @return the value of the {@code Transactions} field. */
-        @NativeType("DWORD")
-        public int Transactions() { return SQLPERF.nTransactions(address()); }
+        public @NativeType("DWORD") int Transactions() { return SQLPERF.nTransactions(address()); }
         /** @return the value of the {@code SQLPrepares} field. */
-        @NativeType("DWORD")
-        public int SQLPrepares() { return SQLPERF.nSQLPrepares(address()); }
+        public @NativeType("DWORD") int SQLPrepares() { return SQLPERF.nSQLPrepares(address()); }
         /** @return the value of the {@code ExecDirects} field. */
-        @NativeType("DWORD")
-        public int ExecDirects() { return SQLPERF.nExecDirects(address()); }
+        public @NativeType("DWORD") int ExecDirects() { return SQLPERF.nExecDirects(address()); }
         /** @return the value of the {@code SQLExecutes} field. */
-        @NativeType("DWORD")
-        public int SQLExecutes() { return SQLPERF.nSQLExecutes(address()); }
+        public @NativeType("DWORD") int SQLExecutes() { return SQLPERF.nSQLExecutes(address()); }
         /** @return the value of the {@code CursorOpens} field. */
-        @NativeType("DWORD")
-        public int CursorOpens() { return SQLPERF.nCursorOpens(address()); }
+        public @NativeType("DWORD") int CursorOpens() { return SQLPERF.nCursorOpens(address()); }
         /** @return the value of the {@code CursorSize} field. */
-        @NativeType("DWORD")
-        public int CursorSize() { return SQLPERF.nCursorSize(address()); }
+        public @NativeType("DWORD") int CursorSize() { return SQLPERF.nCursorSize(address()); }
         /** @return the value of the {@code CursorUsed} field. */
-        @NativeType("DWORD")
-        public int CursorUsed() { return SQLPERF.nCursorUsed(address()); }
+        public @NativeType("DWORD") int CursorUsed() { return SQLPERF.nCursorUsed(address()); }
         /** @return the value of the {@code PercentCursorUsed} field. */
-        @NativeType("LDOUBLE")
-        public double PercentCursorUsed() { return SQLPERF.nPercentCursorUsed(address()); }
+        public @NativeType("LDOUBLE") double PercentCursorUsed() { return SQLPERF.nPercentCursorUsed(address()); }
         /** @return the value of the {@code AvgFetchTime} field. */
-        @NativeType("LDOUBLE")
-        public double AvgFetchTime() { return SQLPERF.nAvgFetchTime(address()); }
+        public @NativeType("LDOUBLE") double AvgFetchTime() { return SQLPERF.nAvgFetchTime(address()); }
         /** @return the value of the {@code AvgCursorSize} field. */
-        @NativeType("LDOUBLE")
-        public double AvgCursorSize() { return SQLPERF.nAvgCursorSize(address()); }
+        public @NativeType("LDOUBLE") double AvgCursorSize() { return SQLPERF.nAvgCursorSize(address()); }
         /** @return the value of the {@code AvgCursorUsed} field. */
-        @NativeType("LDOUBLE")
-        public double AvgCursorUsed() { return SQLPERF.nAvgCursorUsed(address()); }
+        public @NativeType("LDOUBLE") double AvgCursorUsed() { return SQLPERF.nAvgCursorUsed(address()); }
         /** @return the value of the {@code SQLFetchTime} field. */
-        @NativeType("DWORD")
-        public int SQLFetchTime() { return SQLPERF.nSQLFetchTime(address()); }
+        public @NativeType("DWORD") int SQLFetchTime() { return SQLPERF.nSQLFetchTime(address()); }
         /** @return the value of the {@code SQLFetchCount} field. */
-        @NativeType("DWORD")
-        public int SQLFetchCount() { return SQLPERF.nSQLFetchCount(address()); }
+        public @NativeType("DWORD") int SQLFetchCount() { return SQLPERF.nSQLFetchCount(address()); }
         /** @return the value of the {@code CurrentStmtCount} field. */
-        @NativeType("DWORD")
-        public int CurrentStmtCount() { return SQLPERF.nCurrentStmtCount(address()); }
+        public @NativeType("DWORD") int CurrentStmtCount() { return SQLPERF.nCurrentStmtCount(address()); }
         /** @return the value of the {@code MaxOpenStmt} field. */
-        @NativeType("DWORD")
-        public int MaxOpenStmt() { return SQLPERF.nMaxOpenStmt(address()); }
+        public @NativeType("DWORD") int MaxOpenStmt() { return SQLPERF.nMaxOpenStmt(address()); }
         /** @return the value of the {@code SumOpenStmt} field. */
-        @NativeType("DWORD")
-        public int SumOpenStmt() { return SQLPERF.nSumOpenStmt(address()); }
+        public @NativeType("DWORD") int SumOpenStmt() { return SQLPERF.nSumOpenStmt(address()); }
         /** @return the value of the {@code CurrentConnectionCount} field. */
-        @NativeType("DWORD")
-        public int CurrentConnectionCount() { return SQLPERF.nCurrentConnectionCount(address()); }
+        public @NativeType("DWORD") int CurrentConnectionCount() { return SQLPERF.nCurrentConnectionCount(address()); }
         /** @return the value of the {@code MaxConnectionsOpened} field. */
-        @NativeType("DWORD")
-        public int MaxConnectionsOpened() { return SQLPERF.nMaxConnectionsOpened(address()); }
+        public @NativeType("DWORD") int MaxConnectionsOpened() { return SQLPERF.nMaxConnectionsOpened(address()); }
         /** @return the value of the {@code SumConnectionsOpened} field. */
-        @NativeType("DWORD")
-        public int SumConnectionsOpened() { return SQLPERF.nSumConnectionsOpened(address()); }
+        public @NativeType("DWORD") int SumConnectionsOpened() { return SQLPERF.nSumConnectionsOpened(address()); }
         /** @return the value of the {@code SumConnectiontime} field. */
-        @NativeType("DWORD")
-        public int SumConnectiontime() { return SQLPERF.nSumConnectiontime(address()); }
+        public @NativeType("DWORD") int SumConnectiontime() { return SQLPERF.nSumConnectiontime(address()); }
         /** @return the value of the {@code AvgTimeOpened} field. */
-        @NativeType("LDOUBLE")
-        public double AvgTimeOpened() { return SQLPERF.nAvgTimeOpened(address()); }
+        public @NativeType("LDOUBLE") double AvgTimeOpened() { return SQLPERF.nAvgTimeOpened(address()); }
         /** @return the value of the {@code ServerRndTrips} field. */
-        @NativeType("DWORD")
-        public int ServerRndTrips() { return SQLPERF.nServerRndTrips(address()); }
+        public @NativeType("DWORD") int ServerRndTrips() { return SQLPERF.nServerRndTrips(address()); }
         /** @return the value of the {@code BuffersSent} field. */
-        @NativeType("DWORD")
-        public int BuffersSent() { return SQLPERF.nBuffersSent(address()); }
+        public @NativeType("DWORD") int BuffersSent() { return SQLPERF.nBuffersSent(address()); }
         /** @return the value of the {@code BuffersRec} field. */
-        @NativeType("DWORD")
-        public int BuffersRec() { return SQLPERF.nBuffersRec(address()); }
+        public @NativeType("DWORD") int BuffersRec() { return SQLPERF.nBuffersRec(address()); }
         /** @return the value of the {@code BytesSent} field. */
-        @NativeType("DWORD")
-        public int BytesSent() { return SQLPERF.nBytesSent(address()); }
+        public @NativeType("DWORD") int BytesSent() { return SQLPERF.nBytesSent(address()); }
         /** @return the value of the {@code BytesRec} field. */
-        @NativeType("DWORD")
-        public int BytesRec() { return SQLPERF.nBytesRec(address()); }
+        public @NativeType("DWORD") int BytesRec() { return SQLPERF.nBytesRec(address()); }
         /** @return the value of the {@code msExecutionTime} field. */
-        @NativeType("DWORD")
-        public int msExecutionTime() { return SQLPERF.nmsExecutionTime(address()); }
+        public @NativeType("DWORD") int msExecutionTime() { return SQLPERF.nmsExecutionTime(address()); }
         /** @return the value of the {@code msNetWorkServerTime} field. */
-        @NativeType("DWORD")
-        public int msNetWorkServerTime() { return SQLPERF.nmsNetWorkServerTime(address()); }
+        public @NativeType("DWORD") int msNetWorkServerTime() { return SQLPERF.nmsNetWorkServerTime(address()); }
 
         /** Sets the specified value to the {@code TimerResolution} field. */
         public SQLPERF.Buffer TimerResolution(@NativeType("DWORD") int value) { SQLPERF.nTimerResolution(address(), value); return this; }

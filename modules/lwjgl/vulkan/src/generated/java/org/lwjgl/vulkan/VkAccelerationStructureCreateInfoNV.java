@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkAccelerationStructureCreateInfoNV extends Struct<VkAccelerationSt
     static {
         VkAccelerationStructureInfoNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -74,21 +73,19 @@ public class VkAccelerationStructureCreateInfoNV extends Struct<VkAccelerationSt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code compactedSize} field. */
-    @NativeType("VkDeviceSize")
-    public long compactedSize() { return ncompactedSize(address()); }
+    public @NativeType("VkDeviceSize") long compactedSize() { return ncompactedSize(address()); }
     /** @return a {@link VkAccelerationStructureInfoNV} view of the {@code info} field. */
     public VkAccelerationStructureInfoNV info() { return ninfo(address()); }
 
@@ -118,7 +115,6 @@ public class VkAccelerationStructureCreateInfoNV extends Struct<VkAccelerationSt
         pNext(pNext);
         compactedSize(compactedSize);
         info(info);
-
         return this;
     }
 
@@ -148,7 +144,7 @@ public class VkAccelerationStructureCreateInfoNV extends Struct<VkAccelerationSt
 
     /** Returns a new {@code VkAccelerationStructureCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureCreateInfoNV(memAddress(container), container);
     }
 
@@ -186,7 +182,7 @@ public class VkAccelerationStructureCreateInfoNV extends Struct<VkAccelerationSt
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,13 +241,13 @@ public class VkAccelerationStructureCreateInfoNV extends Struct<VkAccelerationSt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #compactedSize}. */
+    /** Unsafe version of {@link #compactedSize() compactedSize}. */
     public static long ncompactedSize(long struct) { return memGetLong(struct + VkAccelerationStructureCreateInfoNV.COMPACTEDSIZE); }
-    /** Unsafe version of {@link #info}. */
+    /** Unsafe version of {@link #info() info}. */
     public static VkAccelerationStructureInfoNV ninfo(long struct) { return VkAccelerationStructureInfoNV.create(struct + VkAccelerationStructureCreateInfoNV.INFO); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -316,14 +312,11 @@ public class VkAccelerationStructureCreateInfoNV extends Struct<VkAccelerationSt
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code compactedSize} field. */
-        @NativeType("VkDeviceSize")
-        public long compactedSize() { return VkAccelerationStructureCreateInfoNV.ncompactedSize(address()); }
+        public @NativeType("VkDeviceSize") long compactedSize() { return VkAccelerationStructureCreateInfoNV.ncompactedSize(address()); }
         /** @return a {@link VkAccelerationStructureInfoNV} view of the {@code info} field. */
         public VkAccelerationStructureInfoNV info() { return VkAccelerationStructureCreateInfoNV.ninfo(address()); }
 

@@ -7,15 +7,35 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ARMTensors {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateTensorARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pTensor);
+        void DestroyTensorARM(MemorySegment __functionAddress, @FFMPointer long device, long tensor, @FFMNullable @FFMPointer long pAllocator);
+        int CreateTensorViewARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pView);
+        void DestroyTensorViewARM(MemorySegment __functionAddress, @FFMPointer long device, long tensorView, @FFMNullable @FFMPointer long pAllocator);
+        void GetTensorMemoryRequirementsARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        int BindTensorMemoryARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int bindInfoCount, @FFMPointer long pBindInfos);
+        void GetDeviceTensorMemoryRequirementsARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void CmdCopyTensorARM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyTensorInfo);
+        void GetPhysicalDeviceExternalTensorPropertiesARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pExternalTensorInfo, @FFMPointer long pExternalTensorProperties);
+        int GetTensorOpaqueCaptureDescriptorDataARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pData);
+        int GetTensorViewOpaqueCaptureDescriptorDataARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pData);
+    }
 
     public static final int VK_ARM_TENSORS_SPEC_VERSION = 2;
 
@@ -92,17 +112,15 @@ public class ARMTensors {
 
     /** {@code VkResult vkCreateTensorARM(VkDevice device, VkTensorCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkTensorARM * pTensor)} */
     public static int nvkCreateTensorARM(VkDevice device, long pCreateInfo, long pAllocator, long pTensor) {
-        long __functionAddress = device.getCapabilities().vkCreateTensorARM;
+        var __functionAddress = device.capabilities().vkCreateTensorARM;
         if (CHECKS) {
-            check(__functionAddress);
             VkTensorCreateInfoARM.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pTensor, __functionAddress);
+        return $.CreateTensorARM(__functionAddress, device.address(), pCreateInfo, pAllocator, pTensor);
     }
 
     /** {@code VkResult vkCreateTensorARM(VkDevice device, VkTensorCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkTensorARM * pTensor)} */
-    @NativeType("VkResult")
-    public static int vkCreateTensorARM(VkDevice device, @NativeType("VkTensorCreateInfoARM const *") VkTensorCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkTensorARM *") LongBuffer pTensor) {
+    public static @NativeType("VkResult") int vkCreateTensorARM(VkDevice device, @NativeType("VkTensorCreateInfoARM const *") VkTensorCreateInfoARM pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkTensorARM *") LongBuffer pTensor) {
         if (CHECKS) {
             check(pTensor, 1);
         }
@@ -113,15 +131,12 @@ public class ARMTensors {
 
     /** {@code void vkDestroyTensorARM(VkDevice device, VkTensorARM tensor, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyTensorARM(VkDevice device, long tensor, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyTensorARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), tensor, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyTensorARM;
+        $.DestroyTensorARM(__functionAddress, device.address(), tensor, pAllocator);
     }
 
     /** {@code void vkDestroyTensorARM(VkDevice device, VkTensorARM tensor, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyTensorARM(VkDevice device, @NativeType("VkTensorARM") long tensor, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyTensorARM(VkDevice device, @NativeType("VkTensorARM") long tensor, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyTensorARM(device, tensor, memAddressSafe(pAllocator));
     }
 
@@ -129,16 +144,12 @@ public class ARMTensors {
 
     /** {@code VkResult vkCreateTensorViewARM(VkDevice device, VkTensorViewCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkTensorViewARM * pView)} */
     public static int nvkCreateTensorViewARM(VkDevice device, long pCreateInfo, long pAllocator, long pView) {
-        long __functionAddress = device.getCapabilities().vkCreateTensorViewARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pView, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateTensorViewARM;
+        return $.CreateTensorViewARM(__functionAddress, device.address(), pCreateInfo, pAllocator, pView);
     }
 
     /** {@code VkResult vkCreateTensorViewARM(VkDevice device, VkTensorViewCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkTensorViewARM * pView)} */
-    @NativeType("VkResult")
-    public static int vkCreateTensorViewARM(VkDevice device, @NativeType("VkTensorViewCreateInfoARM const *") VkTensorViewCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkTensorViewARM *") LongBuffer pView) {
+    public static @NativeType("VkResult") int vkCreateTensorViewARM(VkDevice device, @NativeType("VkTensorViewCreateInfoARM const *") VkTensorViewCreateInfoARM pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkTensorViewARM *") LongBuffer pView) {
         if (CHECKS) {
             check(pView, 1);
         }
@@ -149,15 +160,12 @@ public class ARMTensors {
 
     /** {@code void vkDestroyTensorViewARM(VkDevice device, VkTensorViewARM tensorView, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyTensorViewARM(VkDevice device, long tensorView, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyTensorViewARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), tensorView, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyTensorViewARM;
+        $.DestroyTensorViewARM(__functionAddress, device.address(), tensorView, pAllocator);
     }
 
     /** {@code void vkDestroyTensorViewARM(VkDevice device, VkTensorViewARM tensorView, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyTensorViewARM(VkDevice device, @NativeType("VkTensorViewARM") long tensorView, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyTensorViewARM(VkDevice device, @NativeType("VkTensorViewARM") long tensorView, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyTensorViewARM(device, tensorView, memAddressSafe(pAllocator));
     }
 
@@ -165,11 +173,8 @@ public class ARMTensors {
 
     /** {@code void vkGetTensorMemoryRequirementsARM(VkDevice device, VkTensorMemoryRequirementsInfoARM const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetTensorMemoryRequirementsARM(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetTensorMemoryRequirementsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetTensorMemoryRequirementsARM;
+        $.GetTensorMemoryRequirementsARM(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetTensorMemoryRequirementsARM(VkDevice device, VkTensorMemoryRequirementsInfoARM const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -181,16 +186,12 @@ public class ARMTensors {
 
     /** {@code VkResult vkBindTensorMemoryARM(VkDevice device, uint32_t bindInfoCount, VkBindTensorMemoryInfoARM const * pBindInfos)} */
     public static int nvkBindTensorMemoryARM(VkDevice device, int bindInfoCount, long pBindInfos) {
-        long __functionAddress = device.getCapabilities().vkBindTensorMemoryARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), bindInfoCount, pBindInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBindTensorMemoryARM;
+        return $.BindTensorMemoryARM(__functionAddress, device.address(), bindInfoCount, pBindInfos);
     }
 
     /** {@code VkResult vkBindTensorMemoryARM(VkDevice device, uint32_t bindInfoCount, VkBindTensorMemoryInfoARM const * pBindInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindTensorMemoryARM(VkDevice device, @NativeType("VkBindTensorMemoryInfoARM const *") VkBindTensorMemoryInfoARM.Buffer pBindInfos) {
+    public static @NativeType("VkResult") int vkBindTensorMemoryARM(VkDevice device, @NativeType("VkBindTensorMemoryInfoARM const *") VkBindTensorMemoryInfoARM.Buffer pBindInfos) {
         return nvkBindTensorMemoryARM(device, pBindInfos.remaining(), pBindInfos.address());
     }
 
@@ -198,12 +199,11 @@ public class ARMTensors {
 
     /** {@code void vkGetDeviceTensorMemoryRequirementsARM(VkDevice device, VkDeviceTensorMemoryRequirementsARM const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetDeviceTensorMemoryRequirementsARM(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceTensorMemoryRequirementsARM;
+        var __functionAddress = device.capabilities().vkGetDeviceTensorMemoryRequirementsARM;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceTensorMemoryRequirementsARM.validate(pInfo);
         }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        $.GetDeviceTensorMemoryRequirementsARM(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetDeviceTensorMemoryRequirementsARM(VkDevice device, VkDeviceTensorMemoryRequirementsARM const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -215,12 +215,11 @@ public class ARMTensors {
 
     /** {@code void vkCmdCopyTensorARM(VkCommandBuffer commandBuffer, VkCopyTensorInfoARM const * pCopyTensorInfo)} */
     public static void nvkCmdCopyTensorARM(VkCommandBuffer commandBuffer, long pCopyTensorInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyTensorARM;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyTensorARM;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyTensorInfoARM.validate(pCopyTensorInfo);
         }
-        callPPV(commandBuffer.address(), pCopyTensorInfo, __functionAddress);
+        $.CmdCopyTensorARM(__functionAddress, commandBuffer.address(), pCopyTensorInfo);
     }
 
     /** {@code void vkCmdCopyTensorARM(VkCommandBuffer commandBuffer, VkCopyTensorInfoARM const * pCopyTensorInfo)} */
@@ -232,12 +231,11 @@ public class ARMTensors {
 
     /** {@code void vkGetPhysicalDeviceExternalTensorPropertiesARM(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalTensorInfoARM const * pExternalTensorInfo, VkExternalTensorPropertiesARM * pExternalTensorProperties)} */
     public static void nvkGetPhysicalDeviceExternalTensorPropertiesARM(VkPhysicalDevice physicalDevice, long pExternalTensorInfo, long pExternalTensorProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceExternalTensorPropertiesARM;
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceExternalTensorPropertiesARM;
         if (CHECKS) {
-            check(__functionAddress);
             VkPhysicalDeviceExternalTensorInfoARM.validate(pExternalTensorInfo);
         }
-        callPPPV(physicalDevice.address(), pExternalTensorInfo, pExternalTensorProperties, __functionAddress);
+        $.GetPhysicalDeviceExternalTensorPropertiesARM(__functionAddress, physicalDevice.address(), pExternalTensorInfo, pExternalTensorProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceExternalTensorPropertiesARM(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalTensorInfoARM const * pExternalTensorInfo, VkExternalTensorPropertiesARM * pExternalTensorProperties)} */
@@ -249,16 +247,12 @@ public class ARMTensors {
 
     /** {@code VkResult vkGetTensorOpaqueCaptureDescriptorDataARM(VkDevice device, VkTensorCaptureDescriptorDataInfoARM const * pInfo, void * pData)} */
     public static int nvkGetTensorOpaqueCaptureDescriptorDataARM(VkDevice device, long pInfo, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetTensorOpaqueCaptureDescriptorDataARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetTensorOpaqueCaptureDescriptorDataARM;
+        return $.GetTensorOpaqueCaptureDescriptorDataARM(__functionAddress, device.address(), pInfo, pData);
     }
 
     /** {@code VkResult vkGetTensorOpaqueCaptureDescriptorDataARM(VkDevice device, VkTensorCaptureDescriptorDataInfoARM const * pInfo, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetTensorOpaqueCaptureDescriptorDataARM(VkDevice device, @NativeType("VkTensorCaptureDescriptorDataInfoARM const *") VkTensorCaptureDescriptorDataInfoARM pInfo, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetTensorOpaqueCaptureDescriptorDataARM(VkDevice device, @NativeType("VkTensorCaptureDescriptorDataInfoARM const *") VkTensorCaptureDescriptorDataInfoARM pInfo, @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pData, 1);
         }
@@ -269,43 +263,16 @@ public class ARMTensors {
 
     /** {@code VkResult vkGetTensorViewOpaqueCaptureDescriptorDataARM(VkDevice device, VkTensorViewCaptureDescriptorDataInfoARM const * pInfo, void * pData)} */
     public static int nvkGetTensorViewOpaqueCaptureDescriptorDataARM(VkDevice device, long pInfo, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetTensorViewOpaqueCaptureDescriptorDataARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetTensorViewOpaqueCaptureDescriptorDataARM;
+        return $.GetTensorViewOpaqueCaptureDescriptorDataARM(__functionAddress, device.address(), pInfo, pData);
     }
 
     /** {@code VkResult vkGetTensorViewOpaqueCaptureDescriptorDataARM(VkDevice device, VkTensorViewCaptureDescriptorDataInfoARM const * pInfo, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetTensorViewOpaqueCaptureDescriptorDataARM(VkDevice device, @NativeType("VkTensorViewCaptureDescriptorDataInfoARM const *") VkTensorViewCaptureDescriptorDataInfoARM pInfo, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetTensorViewOpaqueCaptureDescriptorDataARM(VkDevice device, @NativeType("VkTensorViewCaptureDescriptorDataInfoARM const *") VkTensorViewCaptureDescriptorDataInfoARM pInfo, @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pData, 1);
         }
         return nvkGetTensorViewOpaqueCaptureDescriptorDataARM(device, pInfo.address(), memAddress(pData));
-    }
-
-    /** {@code VkResult vkCreateTensorARM(VkDevice device, VkTensorCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkTensorARM * pTensor)} */
-    @NativeType("VkResult")
-    public static int vkCreateTensorARM(VkDevice device, @NativeType("VkTensorCreateInfoARM const *") VkTensorCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkTensorARM *") long[] pTensor) {
-        long __functionAddress = device.getCapabilities().vkCreateTensorARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pTensor, 1);
-            VkTensorCreateInfoARM.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pTensor, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateTensorViewARM(VkDevice device, VkTensorViewCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkTensorViewARM * pView)} */
-    @NativeType("VkResult")
-    public static int vkCreateTensorViewARM(VkDevice device, @NativeType("VkTensorViewCreateInfoARM const *") VkTensorViewCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkTensorViewARM *") long[] pView) {
-        long __functionAddress = device.getCapabilities().vkCreateTensorViewARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pView, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pView, __functionAddress);
     }
 
 }

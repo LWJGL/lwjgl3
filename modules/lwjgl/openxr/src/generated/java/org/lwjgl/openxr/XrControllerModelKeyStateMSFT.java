@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrControllerModelKeyStateMSFT extends Struct<XrControllerModelKeySt
         MODELKEY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrControllerModelKeyStateMSFT extends Struct<XrControllerModelKeySt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrControllerModelKeyStateMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code modelKey} field. */
-    @NativeType("XrControllerModelKeyMSFT")
-    public long modelKey() { return nmodelKey(address()); }
+    public @NativeType("XrControllerModelKeyMSFT") long modelKey() { return nmodelKey(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrControllerModelKeyStateMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrControllerModelKeyStateMSFT extends Struct<XrControllerModelKeySt
         type(type);
         next(next);
         modelKey(modelKey);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrControllerModelKeyStateMSFT extends Struct<XrControllerModelKeySt
 
     /** Returns a new {@code XrControllerModelKeyStateMSFT} instance allocated with {@link BufferUtils}. */
     public static XrControllerModelKeyStateMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrControllerModelKeyStateMSFT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrControllerModelKeyStateMSFT extends Struct<XrControllerModelKeySt
      * @param capacity the buffer capacity
      */
     public static XrControllerModelKeyStateMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrControllerModelKeyStateMSFT extends Struct<XrControllerModelKeySt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrControllerModelKeyStateMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrControllerModelKeyStateMSFT.NEXT); }
-    /** Unsafe version of {@link #modelKey}. */
+    /** Unsafe version of {@link #modelKey() modelKey}. */
     public static long nmodelKey(long struct) { return memGetLong(struct + XrControllerModelKeyStateMSFT.MODELKEY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrControllerModelKeyStateMSFT extends Struct<XrControllerModelKeySt
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrControllerModelKeyStateMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrControllerModelKeyStateMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrControllerModelKeyStateMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrControllerModelKeyStateMSFT.nnext(address()); }
         /** @return the value of the {@code modelKey} field. */
-        @NativeType("XrControllerModelKeyMSFT")
-        public long modelKey() { return XrControllerModelKeyStateMSFT.nmodelKey(address()); }
+        public @NativeType("XrControllerModelKeyMSFT") long modelKey() { return XrControllerModelKeyStateMSFT.nmodelKey(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrControllerModelKeyStateMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrControllerModelKeyStateMSFT.ntype(address(), value); return this; }

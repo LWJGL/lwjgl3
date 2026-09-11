@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HTCAnchor {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorHTC(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long anchor);
+        int GetSpatialAnchorNameHTC(MemorySegment __functionAddress, @FFMPointer long anchor, @FFMPointer long name);
+    }
 
     public static final int XR_HTC_anchor_SPEC_VERSION = 1;
 
@@ -35,17 +46,15 @@ public class HTCAnchor {
 
     /** {@code XrResult xrCreateSpatialAnchorHTC(XrSession session, XrSpatialAnchorCreateInfoHTC const * createInfo, XrSpace * anchor)} */
     public static int nxrCreateSpatialAnchorHTC(XrSession session, long createInfo, long anchor) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorHTC;
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorHTC;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorCreateInfoHTC.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, anchor, __functionAddress);
+        return $.CreateSpatialAnchorHTC(__functionAddress, session.address(), createInfo, anchor);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorHTC(XrSession session, XrSpatialAnchorCreateInfoHTC const * createInfo, XrSpace * anchor)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorHTC(XrSession session, @NativeType("XrSpatialAnchorCreateInfoHTC const *") XrSpatialAnchorCreateInfoHTC createInfo, @NativeType("XrSpace *") PointerBuffer anchor) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorHTC(XrSession session, @NativeType("XrSpatialAnchorCreateInfoHTC const *") XrSpatialAnchorCreateInfoHTC createInfo, @NativeType("XrSpace *") PointerBuffer anchor) {
         if (CHECKS) {
             check(anchor, 1);
         }
@@ -56,16 +65,12 @@ public class HTCAnchor {
 
     /** {@code XrResult xrGetSpatialAnchorNameHTC(XrSpace anchor, XrSpatialAnchorNameHTC * name)} */
     public static int nxrGetSpatialAnchorNameHTC(XrSpace anchor, long name) {
-        long __functionAddress = anchor.getCapabilities().xrGetSpatialAnchorNameHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(anchor.address(), name, __functionAddress);
+        var __functionAddress = anchor.capabilities().xrGetSpatialAnchorNameHTC;
+        return $.GetSpatialAnchorNameHTC(__functionAddress, anchor.address(), name);
     }
 
     /** {@code XrResult xrGetSpatialAnchorNameHTC(XrSpace anchor, XrSpatialAnchorNameHTC * name)} */
-    @NativeType("XrResult")
-    public static int xrGetSpatialAnchorNameHTC(XrSpace anchor, @NativeType("XrSpatialAnchorNameHTC *") XrSpatialAnchorNameHTC name) {
+    public static @NativeType("XrResult") int xrGetSpatialAnchorNameHTC(XrSpace anchor, @NativeType("XrSpatialAnchorNameHTC *") XrSpatialAnchorNameHTC name) {
         return nxrGetSpatialAnchorNameHTC(anchor, name.address());
     }
 

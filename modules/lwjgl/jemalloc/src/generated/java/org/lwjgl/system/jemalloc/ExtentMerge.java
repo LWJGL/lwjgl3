@@ -8,41 +8,31 @@ package org.lwjgl.system.jemalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke extent_merge_t} */
-public abstract class ExtentMerge extends Callback implements ExtentMergeI {
+@FunctionalInterface
+@NativeType("extent_merge_t")
+public interface ExtentMerge extends Callback {
 
-    /**
-     * Creates a {@code ExtentMerge} instance from the specified function pointer.
-     *
-     * @return the new {@code ExtentMerge}
-     */
-    public static ExtentMerge create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ExtentMerge> $ = ffmUpcall(ExtentMerge.class, JEmalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ExtentMerge> binder() { return $; }
+
+    /** Creates a {@code ExtentMerge} instance from the specified function pointer. */
+    static ExtentMerge create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ExtentMerge createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ExtentMerge createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ExtentMerge} instance that delegates to the specified {@code ExtentMergeI} instance. */
-    public static ExtentMerge create(ExtentMergeI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ExtentMerge} instance that delegates to the specified callback. */
+    static ExtentMerge create(ExtentMerge instance) { return $.container(instance, instance.address()); }
 
-    private static ExtentMerge create(ExtentMergeI instance, long functionPointer) {
-        return instance instanceof ExtentMerge
-            ? (ExtentMerge)instance
-            : new ExtentMerge(functionPointer) {
-                @Override public boolean invoke(long extent_hooks, long addr_a, long size_a, long addr_b, long size_b, boolean committed, int arena_ind) {
-                    return instance.invoke(extent_hooks, addr_a, size_a, addr_b, size_b, committed, arena_ind);
-                }
-            };
-    }
-
-    protected ExtentMerge() {
-        super(DESCRIPTOR);
-    }
-
-    ExtentMerge(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code bool (* extent_merge_t) (extent_hooks_t * extent_hooks, void * addr_a, size_t size_a, void * addr_b, size_t size_b, bool committed, unsigned int arena_ind)} */
+    @NativeType("bool") boolean invoke(@FFMPointer @NativeType("extent_hooks_t *") long extent_hooks, @FFMPointer @NativeType("void *") long addr_a, @FFMPointer @NativeType("size_t") long size_a, @FFMPointer @NativeType("void *") long addr_b, @FFMPointer @NativeType("size_t") long size_b, @NativeType("bool") boolean committed, @NativeType("unsigned int") int arena_ind);
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,11 +39,11 @@ public class STBIIOCallbacks extends Struct<STBIIOCallbacks> implements NativeRe
         EOF;
 
     static {
-        java.util.Objects.requireNonNull(STBIReadCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(STBISkipCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(STBIEOFCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(STBIReadCallback.$);
+        java.util.Objects.requireNonNull(STBISkipCallback.$);
+        java.util.Objects.requireNonNull(STBIEOFCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -74,39 +73,36 @@ public class STBIIOCallbacks extends Struct<STBIIOCallbacks> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBIIOCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code read} field. */
-    @NativeType("int (*) (void *, char *, int)")
-    public STBIReadCallback read() { return nread(address()); }
+    public @NativeType("int (*) (void *, char *, int)") STBIReadCallback read() { return nread(address()); }
     /** @return the value of the {@code skip} field. */
-    @NativeType("void (*) (void *, int)")
-    public STBISkipCallback skip() { return nskip(address()); }
+    public @NativeType("void (*) (void *, int)") STBISkipCallback skip() { return nskip(address()); }
     /** @return the value of the {@code eof} field. */
-    @NativeType("int (*) (void *)")
-    public STBIEOFCallback eof() { return neof(address()); }
+    public @NativeType("int (*) (void *)") STBIEOFCallback eof() { return neof(address()); }
 
     /** Sets the specified value to the {@code read} field. */
-    public STBIIOCallbacks read(@NativeType("int (*) (void *, char *, int)") STBIReadCallbackI value) { nread(address(), value); return this; }
+    public STBIIOCallbacks read(@NativeType("int (*) (void *, char *, int)") STBIReadCallback value) { nread(address(), value); return this; }
     /** Sets the specified value to the {@code skip} field. */
-    public STBIIOCallbacks skip(@NativeType("void (*) (void *, int)") STBISkipCallbackI value) { nskip(address(), value); return this; }
+    public STBIIOCallbacks skip(@NativeType("void (*) (void *, int)") STBISkipCallback value) { nskip(address(), value); return this; }
     /** Sets the specified value to the {@code eof} field. */
-    public STBIIOCallbacks eof(@NativeType("int (*) (void *)") STBIEOFCallbackI value) { neof(address(), value); return this; }
+    public STBIIOCallbacks eof(@NativeType("int (*) (void *)") STBIEOFCallback value) { neof(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public STBIIOCallbacks set(
-        STBIReadCallbackI read,
-        STBISkipCallbackI skip,
-        STBIEOFCallbackI eof
+        STBIReadCallback read,
+        STBISkipCallback skip,
+        STBIEOFCallback eof
     ) {
         read(read);
         skip(skip);
         eof(eof);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class STBIIOCallbacks extends Struct<STBIIOCallbacks> implements NativeRe
 
     /** Returns a new {@code STBIIOCallbacks} instance allocated with {@link BufferUtils}. */
     public static STBIIOCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBIIOCallbacks(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class STBIIOCallbacks extends Struct<STBIIOCallbacks> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static STBIIOCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,19 +229,19 @@ public class STBIIOCallbacks extends Struct<STBIIOCallbacks> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #read}. */
+    /** Unsafe version of {@link #read() read}. */
     public static STBIReadCallback nread(long struct) { return STBIReadCallback.create(memGetAddress(struct + STBIIOCallbacks.READ)); }
-    /** Unsafe version of {@link #skip}. */
+    /** Unsafe version of {@link #skip() skip}. */
     public static STBISkipCallback nskip(long struct) { return STBISkipCallback.create(memGetAddress(struct + STBIIOCallbacks.SKIP)); }
-    /** Unsafe version of {@link #eof}. */
+    /** Unsafe version of {@link #eof() eof}. */
     public static STBIEOFCallback neof(long struct) { return STBIEOFCallback.create(memGetAddress(struct + STBIIOCallbacks.EOF)); }
 
-    /** Unsafe version of {@link #read(STBIReadCallbackI) read}. */
-    public static void nread(long struct, STBIReadCallbackI value) { memPutAddress(struct + STBIIOCallbacks.READ, value.address()); }
-    /** Unsafe version of {@link #skip(STBISkipCallbackI) skip}. */
-    public static void nskip(long struct, STBISkipCallbackI value) { memPutAddress(struct + STBIIOCallbacks.SKIP, value.address()); }
-    /** Unsafe version of {@link #eof(STBIEOFCallbackI) eof}. */
-    public static void neof(long struct, STBIEOFCallbackI value) { memPutAddress(struct + STBIIOCallbacks.EOF, value.address()); }
+    /** Unsafe version of {@link #read(STBIReadCallback) read}. */
+    public static void nread(long struct, STBIReadCallback value) { memPutAddress(struct + STBIIOCallbacks.READ, value.address()); }
+    /** Unsafe version of {@link #skip(STBISkipCallback) skip}. */
+    public static void nskip(long struct, STBISkipCallback value) { memPutAddress(struct + STBIIOCallbacks.SKIP, value.address()); }
+    /** Unsafe version of {@link #eof(STBIEOFCallback) eof}. */
+    public static void neof(long struct, STBIEOFCallback value) { memPutAddress(struct + STBIIOCallbacks.EOF, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -302,21 +298,18 @@ public class STBIIOCallbacks extends Struct<STBIIOCallbacks> implements NativeRe
         }
 
         /** @return the value of the {@code read} field. */
-        @NativeType("int (*) (void *, char *, int)")
-        public STBIReadCallback read() { return STBIIOCallbacks.nread(address()); }
+        public @NativeType("int (*) (void *, char *, int)") STBIReadCallback read() { return STBIIOCallbacks.nread(address()); }
         /** @return the value of the {@code skip} field. */
-        @NativeType("void (*) (void *, int)")
-        public STBISkipCallback skip() { return STBIIOCallbacks.nskip(address()); }
+        public @NativeType("void (*) (void *, int)") STBISkipCallback skip() { return STBIIOCallbacks.nskip(address()); }
         /** @return the value of the {@code eof} field. */
-        @NativeType("int (*) (void *)")
-        public STBIEOFCallback eof() { return STBIIOCallbacks.neof(address()); }
+        public @NativeType("int (*) (void *)") STBIEOFCallback eof() { return STBIIOCallbacks.neof(address()); }
 
         /** Sets the specified value to the {@code read} field. */
-        public STBIIOCallbacks.Buffer read(@NativeType("int (*) (void *, char *, int)") STBIReadCallbackI value) { STBIIOCallbacks.nread(address(), value); return this; }
+        public STBIIOCallbacks.Buffer read(@NativeType("int (*) (void *, char *, int)") STBIReadCallback value) { STBIIOCallbacks.nread(address(), value); return this; }
         /** Sets the specified value to the {@code skip} field. */
-        public STBIIOCallbacks.Buffer skip(@NativeType("void (*) (void *, int)") STBISkipCallbackI value) { STBIIOCallbacks.nskip(address(), value); return this; }
+        public STBIIOCallbacks.Buffer skip(@NativeType("void (*) (void *, int)") STBISkipCallback value) { STBIIOCallbacks.nskip(address(), value); return this; }
         /** Sets the specified value to the {@code eof} field. */
-        public STBIIOCallbacks.Buffer eof(@NativeType("int (*) (void *)") STBIEOFCallbackI value) { STBIIOCallbacks.neof(address(), value); return this; }
+        public STBIIOCallbacks.Buffer eof(@NativeType("int (*) (void *)") STBIEOFCallback value) { STBIIOCallbacks.neof(address(), value); return this; }
 
     }
 

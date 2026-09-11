@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE extends Struct<FMOD_DSP_LOUD
         CHANNELWEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, 32)
         );
 
@@ -61,15 +60,15 @@ public class FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE extends Struct<FMOD_DSP_LOUD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code channelweight} field. */
-    @NativeType("float[32]")
-    public FloatBuffer channelweight() { return nchannelweight(address()); }
+    public @NativeType("float[32]") FloatBuffer channelweight() { return nchannelweight(address()); }
     /** @return the value at the specified index of the {@code channelweight} field. */
     public float channelweight(int index) { return nchannelweight(address(), index); }
 
@@ -104,7 +103,7 @@ public class FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE extends Struct<FMOD_DSP_LOUD
 
     /** Returns a new {@code FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE(memAddress(container), container);
     }
 
@@ -142,7 +141,7 @@ public class FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE extends Struct<FMOD_DSP_LOUD
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,22 +200,20 @@ public class FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE extends Struct<FMOD_DSP_LOUD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #channelweight}. */
+    /** Unsafe version of {@link #channelweight() channelweight}. */
     public static FloatBuffer nchannelweight(long struct) { return memFloatBuffer(struct + FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.CHANNELWEIGHT, 32); }
     /** Unsafe version of {@link #channelweight(int) channelweight}. */
-    public static float nchannelweight(long struct, int index) {
-        return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.CHANNELWEIGHT + check(index, 32) * 4);
-    }
+    public static float nchannelweight(long struct, int index) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.CHANNELWEIGHT + check(index, 32) * 4); }
 
     /** Unsafe version of {@link #channelweight(FloatBuffer) channelweight}. */
     public static void nchannelweight(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 32); }
+        if (CHECKS) {
+            checkGT(value, 32);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.CHANNELWEIGHT, value.remaining() * 4);
     }
     /** Unsafe version of {@link #channelweight(int, float) channelweight}. */
-    public static void nchannelweight(long struct, int index, float value) {
-        memPutFloat(struct + FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.CHANNELWEIGHT + check(index, 32) * 4, value);
-    }
+    public static void nchannelweight(long struct, int index, float value) { memPutFloat(struct + FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.CHANNELWEIGHT + check(index, 32) * 4, value); }
 
     // -----------------------------------
 
@@ -262,8 +259,7 @@ public class FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE extends Struct<FMOD_DSP_LOUD
         }
 
         /** @return a {@link FloatBuffer} view of the {@code channelweight} field. */
-        @NativeType("float[32]")
-        public FloatBuffer channelweight() { return FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.nchannelweight(address()); }
+        public @NativeType("float[32]") FloatBuffer channelweight() { return FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.nchannelweight(address()); }
         /** @return the value at the specified index of the {@code channelweight} field. */
         public float channelweight(int index) { return FMOD_DSP_LOUDNESS_METER_WEIGHTING_TYPE.nchannelweight(address(), index); }
 

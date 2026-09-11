@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class StdVideoAV1TimingInfoFlags extends Struct<StdVideoAV1TimingInfoFlag
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,15 +63,15 @@ public class StdVideoAV1TimingInfoFlags extends Struct<StdVideoAV1TimingInfoFlag
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1TimingInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code equal_picture_interval} field. */
-    @NativeType("uint32_t")
-    public boolean equal_picture_interval() { return nequal_picture_interval(address()) != 0; }
+    public @NativeType("uint32_t") boolean equal_picture_interval() { return nequal_picture_interval(address()) != 0; }
 
     /** Sets the specified value to the {@code equal_picture_interval} field. */
     public StdVideoAV1TimingInfoFlags equal_picture_interval(@NativeType("uint32_t") boolean value) { nequal_picture_interval(address(), value ? 1 : 0); return this; }
@@ -103,7 +102,7 @@ public class StdVideoAV1TimingInfoFlags extends Struct<StdVideoAV1TimingInfoFlag
 
     /** Returns a new {@code StdVideoAV1TimingInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1TimingInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1TimingInfoFlags(memAddress(container), container);
     }
 
@@ -141,7 +140,7 @@ public class StdVideoAV1TimingInfoFlags extends Struct<StdVideoAV1TimingInfoFlag
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1TimingInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,7 +200,7 @@ public class StdVideoAV1TimingInfoFlags extends Struct<StdVideoAV1TimingInfoFlag
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoAV1TimingInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #equal_picture_interval}. */
+    /** Unsafe version of {@link #equal_picture_interval() equal_picture_interval}. */
     public static int nequal_picture_interval(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoAV1TimingInfoFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x7F_FF_FF_FF; }
@@ -256,8 +255,7 @@ public class StdVideoAV1TimingInfoFlags extends Struct<StdVideoAV1TimingInfoFlag
         }
 
         /** @return the value of the {@code equal_picture_interval} field. */
-        @NativeType("uint32_t")
-        public boolean equal_picture_interval() { return StdVideoAV1TimingInfoFlags.nequal_picture_interval(address()) != 0; }
+        public @NativeType("uint32_t") boolean equal_picture_interval() { return StdVideoAV1TimingInfoFlags.nequal_picture_interval(address()) != 0; }
 
         /** Sets the specified value to the {@code equal_picture_interval} field. */
         public StdVideoAV1TimingInfoFlags.Buffer equal_picture_interval(@NativeType("uint32_t") boolean value) { StdVideoAV1TimingInfoFlags.nequal_picture_interval(address(), value ? 1 : 0); return this; }

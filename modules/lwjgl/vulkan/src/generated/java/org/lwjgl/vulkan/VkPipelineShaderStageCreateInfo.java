@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
         PSPECIALIZATIONINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,36 +84,29 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineShaderStageCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineShaderStageCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineShaderStageCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code stage} field. */
-    @NativeType("VkShaderStageFlagBits")
-    public int stage() { return nstage(address()); }
+    public @NativeType("VkShaderStageFlagBits") int stage() { return nstage(address()); }
     /** @return the value of the {@code module} field. */
-    @NativeType("VkShaderModule")
-    public long module() { return nmodule(address()); }
+    public @NativeType("VkShaderModule") long module() { return nmodule(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public ByteBuffer pName() { return npName(address()); }
+    public @NativeType("char const *") ByteBuffer pName() { return npName(address()); }
     /** @return the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public String pNameString() { return npNameString(address()); }
+    public @NativeType("char const *") String pNameString() { return npNameString(address()); }
     /** @return a {@link VkSpecializationInfo} view of the struct pointed to by the {@code pSpecializationInfo} field. */
-    @NativeType("VkSpecializationInfo const *")
-    public @Nullable VkSpecializationInfo pSpecializationInfo() { return npSpecializationInfo(address()); }
+    public @Nullable @NativeType("VkSpecializationInfo const *") VkSpecializationInfo pSpecializationInfo() { return npSpecializationInfo(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineShaderStageCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -174,7 +166,6 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
         module(module);
         pName(pName);
         pSpecializationInfo(pSpecializationInfo);
-
         return this;
     }
 
@@ -204,7 +195,7 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
 
     /** Returns a new {@code VkPipelineShaderStageCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineShaderStageCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineShaderStageCreateInfo(memAddress(container), container);
     }
 
@@ -242,7 +233,7 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
      * @param capacity the buffer capacity
      */
     public static VkPipelineShaderStageCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,21 +292,21 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineShaderStageCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineShaderStageCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineShaderStageCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static int nstage(long struct) { return memGetInt(struct + VkPipelineShaderStageCreateInfo.STAGE); }
-    /** Unsafe version of {@link #module}. */
+    /** Unsafe version of {@link #module() module}. */
     public static long nmodule(long struct) { return memGetLong(struct + VkPipelineShaderStageCreateInfo.MODULE); }
-    /** Unsafe version of {@link #pName}. */
+    /** Unsafe version of {@link #pName() pName}. */
     public static ByteBuffer npName(long struct) { return memByteBufferNT1(memGetAddress(struct + VkPipelineShaderStageCreateInfo.PNAME)); }
-    /** Unsafe version of {@link #pNameString}. */
+    /** Unsafe version of {@link #pNameString() pNameString}. */
     public static String npNameString(long struct) { return memUTF8(memGetAddress(struct + VkPipelineShaderStageCreateInfo.PNAME)); }
-    /** Unsafe version of {@link #pSpecializationInfo}. */
+    /** Unsafe version of {@link #pSpecializationInfo() pSpecializationInfo}. */
     public static @Nullable VkSpecializationInfo npSpecializationInfo(long struct) { return VkSpecializationInfo.createSafe(memGetAddress(struct + VkPipelineShaderStageCreateInfo.PSPECIALIZATIONINFO)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -330,7 +321,9 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
     public static void nmodule(long struct, long value) { memPutLong(struct + VkPipelineShaderStageCreateInfo.MODULE, value); }
     /** Unsafe version of {@link #pName(ByteBuffer) pName}. */
     public static void npName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkPipelineShaderStageCreateInfo.PNAME, memAddress(value));
     }
     /** Unsafe version of {@link #pSpecializationInfo(VkSpecializationInfo) pSpecializationInfo}. */
@@ -343,7 +336,7 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + VkPipelineShaderStageCreateInfo.PNAME));
-        long pSpecializationInfo = memGetAddress(struct + VkPipelineShaderStageCreateInfo.PSPECIALIZATIONINFO);
+        var pSpecializationInfo = memGetAddress(struct + VkPipelineShaderStageCreateInfo.PSPECIALIZATIONINFO);
         if (pSpecializationInfo != NULL) {
             VkSpecializationInfo.validate(pSpecializationInfo);
         }
@@ -393,29 +386,21 @@ public class VkPipelineShaderStageCreateInfo extends Struct<VkPipelineShaderStag
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineShaderStageCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineShaderStageCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineShaderStageCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineShaderStageCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineShaderStageCreateFlags")
-        public int flags() { return VkPipelineShaderStageCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineShaderStageCreateFlags") int flags() { return VkPipelineShaderStageCreateInfo.nflags(address()); }
         /** @return the value of the {@code stage} field. */
-        @NativeType("VkShaderStageFlagBits")
-        public int stage() { return VkPipelineShaderStageCreateInfo.nstage(address()); }
+        public @NativeType("VkShaderStageFlagBits") int stage() { return VkPipelineShaderStageCreateInfo.nstage(address()); }
         /** @return the value of the {@code module} field. */
-        @NativeType("VkShaderModule")
-        public long module() { return VkPipelineShaderStageCreateInfo.nmodule(address()); }
+        public @NativeType("VkShaderModule") long module() { return VkPipelineShaderStageCreateInfo.nmodule(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public ByteBuffer pName() { return VkPipelineShaderStageCreateInfo.npName(address()); }
+        public @NativeType("char const *") ByteBuffer pName() { return VkPipelineShaderStageCreateInfo.npName(address()); }
         /** @return the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public String pNameString() { return VkPipelineShaderStageCreateInfo.npNameString(address()); }
+        public @NativeType("char const *") String pNameString() { return VkPipelineShaderStageCreateInfo.npNameString(address()); }
         /** @return a {@link VkSpecializationInfo} view of the struct pointed to by the {@code pSpecializationInfo} field. */
-        @NativeType("VkSpecializationInfo const *")
-        public @Nullable VkSpecializationInfo pSpecializationInfo() { return VkPipelineShaderStageCreateInfo.npSpecializationInfo(address()); }
+        public @Nullable @NativeType("VkSpecializationInfo const *") VkSpecializationInfo pSpecializationInfo() { return VkPipelineShaderStageCreateInfo.npSpecializationInfo(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineShaderStageCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineShaderStageCreateInfo.nsType(address(), value); return this; }

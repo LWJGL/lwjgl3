@@ -14,15 +14,14 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct hb_color_line_t {
  *     void * data;
- *     {@link hb_color_line_get_color_stops_func_tI hb_color_line_get_color_stops_func_t} get_color_stops;
+ *     {@link hb_color_line_get_color_stops_func_t hb_color_line_get_color_stops_func_t} get_color_stops;
  *     void * get_color_stops_user_data;
- *     {@link hb_color_line_get_extend_func_tI hb_color_line_get_extend_func_t} get_extend;
+ *     {@link hb_color_line_get_extend_func_t hb_color_line_get_extend_func_t} get_extend;
  *     void * get_extend_user_data;
  *     void * reserved0;
  *     void * reserved1;
@@ -61,10 +60,10 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
         RESERVED8;
 
     static {
-        java.util.Objects.requireNonNull(hb_color_line_get_color_stops_func_tI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(hb_color_line_get_extend_func_tI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(hb_color_line_get_color_stops_func_t.$);
+        java.util.Objects.requireNonNull(hb_color_line_get_extend_func_t.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -116,43 +115,41 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_color_line_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code data} field. */
-    @NativeType("void *")
-    public long data() { return ndata(address()); }
+    public @NativeType("void *") long data() { return ndata(address()); }
     /** @return the value of the {@code get_color_stops} field. */
     public hb_color_line_get_color_stops_func_t get_color_stops() { return nget_color_stops(address()); }
     /** @return the value of the {@code get_color_stops_user_data} field. */
-    @NativeType("void *")
-    public long get_color_stops_user_data() { return nget_color_stops_user_data(address()); }
+    public @NativeType("void *") long get_color_stops_user_data() { return nget_color_stops_user_data(address()); }
     /** @return the value of the {@code get_extend} field. */
     public hb_color_line_get_extend_func_t get_extend() { return nget_extend(address()); }
     /** @return the value of the {@code get_extend_user_data} field. */
-    @NativeType("void *")
-    public long get_extend_user_data() { return nget_extend_user_data(address()); }
+    public @NativeType("void *") long get_extend_user_data() { return nget_extend_user_data(address()); }
 
     /** Sets the specified value to the {@code data} field. */
     public hb_color_line_t data(@NativeType("void *") long value) { ndata(address(), value); return this; }
     /** Sets the specified value to the {@code get_color_stops} field. */
-    public hb_color_line_t get_color_stops(@NativeType("hb_color_line_get_color_stops_func_t") hb_color_line_get_color_stops_func_tI value) { nget_color_stops(address(), value); return this; }
+    public hb_color_line_t get_color_stops(hb_color_line_get_color_stops_func_t value) { nget_color_stops(address(), value); return this; }
     /** Sets the specified value to the {@code get_color_stops_user_data} field. */
     public hb_color_line_t get_color_stops_user_data(@NativeType("void *") long value) { nget_color_stops_user_data(address(), value); return this; }
     /** Sets the specified value to the {@code get_extend} field. */
-    public hb_color_line_t get_extend(@NativeType("hb_color_line_get_extend_func_t") hb_color_line_get_extend_func_tI value) { nget_extend(address(), value); return this; }
+    public hb_color_line_t get_extend(hb_color_line_get_extend_func_t value) { nget_extend(address(), value); return this; }
     /** Sets the specified value to the {@code get_extend_user_data} field. */
     public hb_color_line_t get_extend_user_data(@NativeType("void *") long value) { nget_extend_user_data(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public hb_color_line_t set(
         long data,
-        hb_color_line_get_color_stops_func_tI get_color_stops,
+        hb_color_line_get_color_stops_func_t get_color_stops,
         long get_color_stops_user_data,
-        hb_color_line_get_extend_func_tI get_extend,
+        hb_color_line_get_extend_func_t get_extend,
         long get_extend_user_data
     ) {
         data(data);
@@ -160,7 +157,6 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
         get_color_stops_user_data(get_color_stops_user_data);
         get_extend(get_extend);
         get_extend_user_data(get_extend_user_data);
-
         return this;
     }
 
@@ -190,7 +186,7 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
 
     /** Returns a new {@code hb_color_line_t} instance allocated with {@link BufferUtils}. */
     public static hb_color_line_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_color_line_t(memAddress(container), container);
     }
 
@@ -228,7 +224,7 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static hb_color_line_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,15 +283,15 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static long ndata(long struct) { return memGetAddress(struct + hb_color_line_t.DATA); }
-    /** Unsafe version of {@link #get_color_stops}. */
+    /** Unsafe version of {@link #get_color_stops() get_color_stops}. */
     public static hb_color_line_get_color_stops_func_t nget_color_stops(long struct) { return hb_color_line_get_color_stops_func_t.create(memGetAddress(struct + hb_color_line_t.GET_COLOR_STOPS)); }
-    /** Unsafe version of {@link #get_color_stops_user_data}. */
+    /** Unsafe version of {@link #get_color_stops_user_data() get_color_stops_user_data}. */
     public static long nget_color_stops_user_data(long struct) { return memGetAddress(struct + hb_color_line_t.GET_COLOR_STOPS_USER_DATA); }
-    /** Unsafe version of {@link #get_extend}. */
+    /** Unsafe version of {@link #get_extend() get_extend}. */
     public static hb_color_line_get_extend_func_t nget_extend(long struct) { return hb_color_line_get_extend_func_t.create(memGetAddress(struct + hb_color_line_t.GET_EXTEND)); }
-    /** Unsafe version of {@link #get_extend_user_data}. */
+    /** Unsafe version of {@link #get_extend_user_data() get_extend_user_data}. */
     public static long nget_extend_user_data(long struct) { return memGetAddress(struct + hb_color_line_t.GET_EXTEND_USER_DATA); }
     static long nreserved0(long struct) { return memGetAddress(struct + hb_color_line_t.RESERVED0); }
     static long nreserved1(long struct) { return memGetAddress(struct + hb_color_line_t.RESERVED1); }
@@ -309,12 +305,12 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
 
     /** Unsafe version of {@link #data(long) data}. */
     public static void ndata(long struct, long value) { memPutAddress(struct + hb_color_line_t.DATA, check(value)); }
-    /** Unsafe version of {@link #get_color_stops(hb_color_line_get_color_stops_func_tI) get_color_stops}. */
-    public static void nget_color_stops(long struct, hb_color_line_get_color_stops_func_tI value) { memPutAddress(struct + hb_color_line_t.GET_COLOR_STOPS, value.address()); }
+    /** Unsafe version of {@link #get_color_stops(hb_color_line_get_color_stops_func_t) get_color_stops}. */
+    public static void nget_color_stops(long struct, hb_color_line_get_color_stops_func_t value) { memPutAddress(struct + hb_color_line_t.GET_COLOR_STOPS, value.address()); }
     /** Unsafe version of {@link #get_color_stops_user_data(long) get_color_stops_user_data}. */
     public static void nget_color_stops_user_data(long struct, long value) { memPutAddress(struct + hb_color_line_t.GET_COLOR_STOPS_USER_DATA, value); }
-    /** Unsafe version of {@link #get_extend(hb_color_line_get_extend_func_tI) get_extend}. */
-    public static void nget_extend(long struct, hb_color_line_get_extend_func_tI value) { memPutAddress(struct + hb_color_line_t.GET_EXTEND, value.address()); }
+    /** Unsafe version of {@link #get_extend(hb_color_line_get_extend_func_t) get_extend}. */
+    public static void nget_extend(long struct, hb_color_line_get_extend_func_t value) { memPutAddress(struct + hb_color_line_t.GET_EXTEND, value.address()); }
     /** Unsafe version of {@link #get_extend_user_data(long) get_extend_user_data}. */
     public static void nget_extend_user_data(long struct, long value) { memPutAddress(struct + hb_color_line_t.GET_EXTEND_USER_DATA, value); }
     static void nreserved0(long struct, long value) { memPutAddress(struct + hb_color_line_t.RESERVED0, value); }
@@ -382,27 +378,24 @@ public class hb_color_line_t extends Struct<hb_color_line_t> implements NativeRe
         }
 
         /** @return the value of the {@code data} field. */
-        @NativeType("void *")
-        public long data() { return hb_color_line_t.ndata(address()); }
+        public @NativeType("void *") long data() { return hb_color_line_t.ndata(address()); }
         /** @return the value of the {@code get_color_stops} field. */
         public hb_color_line_get_color_stops_func_t get_color_stops() { return hb_color_line_t.nget_color_stops(address()); }
         /** @return the value of the {@code get_color_stops_user_data} field. */
-        @NativeType("void *")
-        public long get_color_stops_user_data() { return hb_color_line_t.nget_color_stops_user_data(address()); }
+        public @NativeType("void *") long get_color_stops_user_data() { return hb_color_line_t.nget_color_stops_user_data(address()); }
         /** @return the value of the {@code get_extend} field. */
         public hb_color_line_get_extend_func_t get_extend() { return hb_color_line_t.nget_extend(address()); }
         /** @return the value of the {@code get_extend_user_data} field. */
-        @NativeType("void *")
-        public long get_extend_user_data() { return hb_color_line_t.nget_extend_user_data(address()); }
+        public @NativeType("void *") long get_extend_user_data() { return hb_color_line_t.nget_extend_user_data(address()); }
 
         /** Sets the specified value to the {@code data} field. */
         public hb_color_line_t.Buffer data(@NativeType("void *") long value) { hb_color_line_t.ndata(address(), value); return this; }
         /** Sets the specified value to the {@code get_color_stops} field. */
-        public hb_color_line_t.Buffer get_color_stops(@NativeType("hb_color_line_get_color_stops_func_t") hb_color_line_get_color_stops_func_tI value) { hb_color_line_t.nget_color_stops(address(), value); return this; }
+        public hb_color_line_t.Buffer get_color_stops(hb_color_line_get_color_stops_func_t value) { hb_color_line_t.nget_color_stops(address(), value); return this; }
         /** Sets the specified value to the {@code get_color_stops_user_data} field. */
         public hb_color_line_t.Buffer get_color_stops_user_data(@NativeType("void *") long value) { hb_color_line_t.nget_color_stops_user_data(address(), value); return this; }
         /** Sets the specified value to the {@code get_extend} field. */
-        public hb_color_line_t.Buffer get_extend(@NativeType("hb_color_line_get_extend_func_t") hb_color_line_get_extend_func_tI value) { hb_color_line_t.nget_extend(address(), value); return this; }
+        public hb_color_line_t.Buffer get_extend(hb_color_line_get_extend_func_t value) { hb_color_line_t.nget_extend(address(), value); return this; }
         /** Sets the specified value to the {@code get_extend_user_data} field. */
         public hb_color_line_t.Buffer get_extend_user_data(@NativeType("void *") long value) { hb_color_line_t.nget_extend_user_data(address(), value); return this; }
 

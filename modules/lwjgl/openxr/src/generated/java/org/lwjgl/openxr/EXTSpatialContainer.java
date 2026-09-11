@@ -7,17 +7,33 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSpatialContainer {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialContainerEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long spatialContainer);
+        int DestroySpatialContainerEXT(MemorySegment __functionAddress, @FFMPointer long spatialContainer);
+        int CreateSpatialContainerSpaceEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+        int RequestSpatialContainerVisibleEXT(MemorySegment __functionAddress, @FFMPointer long spatialContainer, @FFMPointer long info);
+        int RequestSpatialContainerBoundsModeEXT(MemorySegment __functionAddress, @FFMPointer long spatialContainer, @FFMPointer long info);
+        int GetSpatialContainerBoundsEXT(MemorySegment __functionAddress, @FFMPointer long spatialContainer, @FFMNullable @FFMPointer long getInfo, @FFMPointer long bounds);
+        int GetSpatialContainerStateEXT(MemorySegment __functionAddress, @FFMPointer long spatialContainer, @FFMNullable @FFMPointer long getInfo, @FFMPointer long state);
+        int EnumerateSupportedSpatialContainerGraphicsPresentationsEXT(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int graphicsPresentationCapacityInput, @FFMPointer long graphicsPresentationCountOutput, @FFMNullable @FFMPointer long graphicsPresentations);
+    }
 
     public static final int XR_EXT_spatial_container_SPEC_VERSION = 1;
 
@@ -65,16 +81,12 @@ public class EXTSpatialContainer {
 
     /** {@code XrResult xrCreateSpatialContainerEXT(XrSession session, XrSpatialContainerCreateInfoEXT const * createInfo, XrSpatialContainerEXT * spatialContainer)} */
     public static int nxrCreateSpatialContainerEXT(XrSession session, long createInfo, long spatialContainer) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialContainerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, spatialContainer, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialContainerEXT;
+        return $.CreateSpatialContainerEXT(__functionAddress, session.address(), createInfo, spatialContainer);
     }
 
     /** {@code XrResult xrCreateSpatialContainerEXT(XrSession session, XrSpatialContainerCreateInfoEXT const * createInfo, XrSpatialContainerEXT * spatialContainer)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialContainerEXT(XrSession session, @NativeType("XrSpatialContainerCreateInfoEXT const *") XrSpatialContainerCreateInfoEXT createInfo, @NativeType("XrSpatialContainerEXT *") PointerBuffer spatialContainer) {
+    public static @NativeType("XrResult") int xrCreateSpatialContainerEXT(XrSession session, @NativeType("XrSpatialContainerCreateInfoEXT const *") XrSpatialContainerCreateInfoEXT createInfo, @NativeType("XrSpatialContainerEXT *") PointerBuffer spatialContainer) {
         if (CHECKS) {
             check(spatialContainer, 1);
         }
@@ -84,30 +96,24 @@ public class EXTSpatialContainer {
     // --- [ xrDestroySpatialContainerEXT ] ---
 
     /** {@code XrResult xrDestroySpatialContainerEXT(XrSpatialContainerEXT spatialContainer)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpatialContainerEXT(XrSpatialContainerEXT spatialContainer) {
-        long __functionAddress = spatialContainer.getCapabilities().xrDestroySpatialContainerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(spatialContainer.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpatialContainerEXT(XrSpatialContainerEXT spatialContainer) {
+        var __functionAddress = spatialContainer.capabilities().xrDestroySpatialContainerEXT;
+        return $.DestroySpatialContainerEXT(__functionAddress, spatialContainer.address());
     }
 
     // --- [ xrCreateSpatialContainerSpaceEXT ] ---
 
     /** {@code XrResult xrCreateSpatialContainerSpaceEXT(XrSession session, XrSpatialContainerSpaceCreateInfoEXT const * createInfo, XrSpace * space)} */
     public static int nxrCreateSpatialContainerSpaceEXT(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialContainerSpaceEXT;
+        var __functionAddress = session.capabilities().xrCreateSpatialContainerSpaceEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialContainerSpaceCreateInfoEXT.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        return $.CreateSpatialContainerSpaceEXT(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateSpatialContainerSpaceEXT(XrSession session, XrSpatialContainerSpaceCreateInfoEXT const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialContainerSpaceEXT(XrSession session, @NativeType("XrSpatialContainerSpaceCreateInfoEXT const *") XrSpatialContainerSpaceCreateInfoEXT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateSpatialContainerSpaceEXT(XrSession session, @NativeType("XrSpatialContainerSpaceCreateInfoEXT const *") XrSpatialContainerSpaceCreateInfoEXT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }
@@ -118,16 +124,12 @@ public class EXTSpatialContainer {
 
     /** {@code XrResult xrRequestSpatialContainerVisibleEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerVisibleRequestInfoEXT const * info)} */
     public static int nxrRequestSpatialContainerVisibleEXT(XrSpatialContainerEXT spatialContainer, long info) {
-        long __functionAddress = spatialContainer.getCapabilities().xrRequestSpatialContainerVisibleEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(spatialContainer.address(), info, __functionAddress);
+        var __functionAddress = spatialContainer.capabilities().xrRequestSpatialContainerVisibleEXT;
+        return $.RequestSpatialContainerVisibleEXT(__functionAddress, spatialContainer.address(), info);
     }
 
     /** {@code XrResult xrRequestSpatialContainerVisibleEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerVisibleRequestInfoEXT const * info)} */
-    @NativeType("XrResult")
-    public static int xrRequestSpatialContainerVisibleEXT(XrSpatialContainerEXT spatialContainer, @NativeType("XrSpatialContainerVisibleRequestInfoEXT const *") XrSpatialContainerVisibleRequestInfoEXT info) {
+    public static @NativeType("XrResult") int xrRequestSpatialContainerVisibleEXT(XrSpatialContainerEXT spatialContainer, @NativeType("XrSpatialContainerVisibleRequestInfoEXT const *") XrSpatialContainerVisibleRequestInfoEXT info) {
         return nxrRequestSpatialContainerVisibleEXT(spatialContainer, info.address());
     }
 
@@ -135,16 +137,12 @@ public class EXTSpatialContainer {
 
     /** {@code XrResult xrRequestSpatialContainerBoundsModeEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerBoundsModeRequestInfoEXT const * info)} */
     public static int nxrRequestSpatialContainerBoundsModeEXT(XrSpatialContainerEXT spatialContainer, long info) {
-        long __functionAddress = spatialContainer.getCapabilities().xrRequestSpatialContainerBoundsModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(spatialContainer.address(), info, __functionAddress);
+        var __functionAddress = spatialContainer.capabilities().xrRequestSpatialContainerBoundsModeEXT;
+        return $.RequestSpatialContainerBoundsModeEXT(__functionAddress, spatialContainer.address(), info);
     }
 
     /** {@code XrResult xrRequestSpatialContainerBoundsModeEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerBoundsModeRequestInfoEXT const * info)} */
-    @NativeType("XrResult")
-    public static int xrRequestSpatialContainerBoundsModeEXT(XrSpatialContainerEXT spatialContainer, @NativeType("XrSpatialContainerBoundsModeRequestInfoEXT const *") XrSpatialContainerBoundsModeRequestInfoEXT info) {
+    public static @NativeType("XrResult") int xrRequestSpatialContainerBoundsModeEXT(XrSpatialContainerEXT spatialContainer, @NativeType("XrSpatialContainerBoundsModeRequestInfoEXT const *") XrSpatialContainerBoundsModeRequestInfoEXT info) {
         return nxrRequestSpatialContainerBoundsModeEXT(spatialContainer, info.address());
     }
 
@@ -152,16 +150,12 @@ public class EXTSpatialContainer {
 
     /** {@code XrResult xrGetSpatialContainerBoundsEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerBoundsGetInfoEXT const * getInfo, XrSpatialContainerBoundsEXT * bounds)} */
     public static int nxrGetSpatialContainerBoundsEXT(XrSpatialContainerEXT spatialContainer, long getInfo, long bounds) {
-        long __functionAddress = spatialContainer.getCapabilities().xrGetSpatialContainerBoundsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(spatialContainer.address(), getInfo, bounds, __functionAddress);
+        var __functionAddress = spatialContainer.capabilities().xrGetSpatialContainerBoundsEXT;
+        return $.GetSpatialContainerBoundsEXT(__functionAddress, spatialContainer.address(), getInfo, bounds);
     }
 
     /** {@code XrResult xrGetSpatialContainerBoundsEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerBoundsGetInfoEXT const * getInfo, XrSpatialContainerBoundsEXT * bounds)} */
-    @NativeType("XrResult")
-    public static int xrGetSpatialContainerBoundsEXT(XrSpatialContainerEXT spatialContainer, @NativeType("XrSpatialContainerBoundsGetInfoEXT const *") @Nullable XrSpatialContainerBoundsGetInfoEXT getInfo, @NativeType("XrSpatialContainerBoundsEXT *") XrSpatialContainerBoundsEXT bounds) {
+    public static @NativeType("XrResult") int xrGetSpatialContainerBoundsEXT(XrSpatialContainerEXT spatialContainer, @Nullable @NativeType("XrSpatialContainerBoundsGetInfoEXT const *") XrSpatialContainerBoundsGetInfoEXT getInfo, @NativeType("XrSpatialContainerBoundsEXT *") XrSpatialContainerBoundsEXT bounds) {
         return nxrGetSpatialContainerBoundsEXT(spatialContainer, memAddressSafe(getInfo), bounds.address());
     }
 
@@ -169,16 +163,12 @@ public class EXTSpatialContainer {
 
     /** {@code XrResult xrGetSpatialContainerStateEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerStateGetInfoEXT const * getInfo, XrSpatialContainerStateEXT * state)} */
     public static int nxrGetSpatialContainerStateEXT(XrSpatialContainerEXT spatialContainer, long getInfo, long state) {
-        long __functionAddress = spatialContainer.getCapabilities().xrGetSpatialContainerStateEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(spatialContainer.address(), getInfo, state, __functionAddress);
+        var __functionAddress = spatialContainer.capabilities().xrGetSpatialContainerStateEXT;
+        return $.GetSpatialContainerStateEXT(__functionAddress, spatialContainer.address(), getInfo, state);
     }
 
     /** {@code XrResult xrGetSpatialContainerStateEXT(XrSpatialContainerEXT spatialContainer, XrSpatialContainerStateGetInfoEXT const * getInfo, XrSpatialContainerStateEXT * state)} */
-    @NativeType("XrResult")
-    public static int xrGetSpatialContainerStateEXT(XrSpatialContainerEXT spatialContainer, @NativeType("XrSpatialContainerStateGetInfoEXT const *") @Nullable XrSpatialContainerStateGetInfoEXT getInfo, @NativeType("XrSpatialContainerStateEXT *") XrSpatialContainerStateEXT state) {
+    public static @NativeType("XrResult") int xrGetSpatialContainerStateEXT(XrSpatialContainerEXT spatialContainer, @Nullable @NativeType("XrSpatialContainerStateGetInfoEXT const *") XrSpatialContainerStateGetInfoEXT getInfo, @NativeType("XrSpatialContainerStateEXT *") XrSpatialContainerStateEXT state) {
         return nxrGetSpatialContainerStateEXT(spatialContainer, memAddressSafe(getInfo), state.address());
     }
 
@@ -186,16 +176,12 @@ public class EXTSpatialContainer {
 
     /** {@code XrResult xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT(XrInstance instance, XrSystemId systemId, uint32_t graphicsPresentationCapacityInput, uint32_t * graphicsPresentationCountOutput, XrSpatialContainerGraphicsPresentationEXT * graphicsPresentations)} */
     public static int nxrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT(XrInstance instance, long systemId, int graphicsPresentationCapacityInput, long graphicsPresentationCountOutput, long graphicsPresentations) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, graphicsPresentationCapacityInput, graphicsPresentationCountOutput, graphicsPresentations, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT;
+        return $.EnumerateSupportedSpatialContainerGraphicsPresentationsEXT(__functionAddress, instance.address(), systemId, graphicsPresentationCapacityInput, graphicsPresentationCountOutput, graphicsPresentations);
     }
 
     /** {@code XrResult xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT(XrInstance instance, XrSystemId systemId, uint32_t graphicsPresentationCapacityInput, uint32_t * graphicsPresentationCountOutput, XrSpatialContainerGraphicsPresentationEXT * graphicsPresentations)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer graphicsPresentationCountOutput, @NativeType("XrSpatialContainerGraphicsPresentationEXT *") @Nullable IntBuffer graphicsPresentations) {
+    public static @NativeType("XrResult") int xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer graphicsPresentationCountOutput, @Nullable @NativeType("XrSpatialContainerGraphicsPresentationEXT *") IntBuffer graphicsPresentations) {
         if (CHECKS) {
             check(graphicsPresentationCountOutput, 1);
         }

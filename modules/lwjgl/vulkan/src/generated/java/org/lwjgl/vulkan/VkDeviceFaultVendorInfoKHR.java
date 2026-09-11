@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -40,7 +38,7 @@ public class VkDeviceFaultVendorInfoKHR extends Struct<VkDeviceFaultVendorInfoKH
         VENDORFAULTDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, VK_MAX_DESCRIPTION_SIZE),
             __member(8),
             __member(8)
@@ -70,24 +68,21 @@ public class VkDeviceFaultVendorInfoKHR extends Struct<VkDeviceFaultVendorInfoKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceFaultVendorInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
     /** @return the value of the {@code vendorFaultCode} field. */
-    @NativeType("uint64_t")
-    public long vendorFaultCode() { return nvendorFaultCode(address()); }
+    public @NativeType("uint64_t") long vendorFaultCode() { return nvendorFaultCode(address()); }
     /** @return the value of the {@code vendorFaultData} field. */
-    @NativeType("uint64_t")
-    public long vendorFaultData() { return nvendorFaultData(address()); }
+    public @NativeType("uint64_t") long vendorFaultData() { return nvendorFaultData(address()); }
 
     // -----------------------------------
 
@@ -103,7 +98,7 @@ public class VkDeviceFaultVendorInfoKHR extends Struct<VkDeviceFaultVendorInfoKH
 
     /** Returns a new {@code VkDeviceFaultVendorInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultVendorInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultVendorInfoKHR(memAddress(container), container);
     }
 
@@ -141,7 +136,7 @@ public class VkDeviceFaultVendorInfoKHR extends Struct<VkDeviceFaultVendorInfoKH
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultVendorInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -200,13 +195,13 @@ public class VkDeviceFaultVendorInfoKHR extends Struct<VkDeviceFaultVendorInfoKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkDeviceFaultVendorInfoKHR.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkDeviceFaultVendorInfoKHR.DESCRIPTION); }
-    /** Unsafe version of {@link #vendorFaultCode}. */
+    /** Unsafe version of {@link #vendorFaultCode() vendorFaultCode}. */
     public static long nvendorFaultCode(long struct) { return memGetLong(struct + VkDeviceFaultVendorInfoKHR.VENDORFAULTCODE); }
-    /** Unsafe version of {@link #vendorFaultData}. */
+    /** Unsafe version of {@link #vendorFaultData() vendorFaultData}. */
     public static long nvendorFaultData(long struct) { return memGetLong(struct + VkDeviceFaultVendorInfoKHR.VENDORFAULTDATA); }
 
     // -----------------------------------
@@ -253,17 +248,13 @@ public class VkDeviceFaultVendorInfoKHR extends Struct<VkDeviceFaultVendorInfoKH
         }
 
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkDeviceFaultVendorInfoKHR.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkDeviceFaultVendorInfoKHR.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkDeviceFaultVendorInfoKHR.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkDeviceFaultVendorInfoKHR.ndescriptionString(address()); }
         /** @return the value of the {@code vendorFaultCode} field. */
-        @NativeType("uint64_t")
-        public long vendorFaultCode() { return VkDeviceFaultVendorInfoKHR.nvendorFaultCode(address()); }
+        public @NativeType("uint64_t") long vendorFaultCode() { return VkDeviceFaultVendorInfoKHR.nvendorFaultCode(address()); }
         /** @return the value of the {@code vendorFaultData} field. */
-        @NativeType("uint64_t")
-        public long vendorFaultData() { return VkDeviceFaultVendorInfoKHR.nvendorFaultData(address()); }
+        public @NativeType("uint64_t") long vendorFaultData() { return VkDeviceFaultVendorInfoKHR.nvendorFaultData(address()); }
 
     }
 

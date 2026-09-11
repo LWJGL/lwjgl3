@@ -34,7 +34,7 @@ public class IOURingZCRXCtrlFlushRQ extends Struct<IOURingZCRXCtrlFlushRQ> {
         __RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(8, 6)
         );
 
@@ -60,7 +60,8 @@ public class IOURingZCRXCtrlFlushRQ extends Struct<IOURingZCRXCtrlFlushRQ> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXCtrlFlushRQ(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -96,17 +97,15 @@ public class IOURingZCRXCtrlFlushRQ extends Struct<IOURingZCRXCtrlFlushRQ> {
     // -----------------------------------
 
     static LongBuffer n__resv(long struct) { return memLongBuffer(struct + IOURingZCRXCtrlFlushRQ.__RESV, 6); }
-    static long n__resv(long struct, int index) {
-        return memGetLong(struct + IOURingZCRXCtrlFlushRQ.__RESV + check(index, 6) * 8);
-    }
+    static long n__resv(long struct, int index) { return memGetLong(struct + IOURingZCRXCtrlFlushRQ.__RESV + check(index, 6) * 8); }
 
     static void n__resv(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 6); }
+        if (CHECKS) {
+            checkGT(value, 6);
+        }
         memCopy(memAddress(value), struct + IOURingZCRXCtrlFlushRQ.__RESV, value.remaining() * 8);
     }
-    static void n__resv(long struct, int index, long value) {
-        memPutLong(struct + IOURingZCRXCtrlFlushRQ.__RESV + check(index, 6) * 8, value);
-    }
+    static void n__resv(long struct, int index, long value) { memPutLong(struct + IOURingZCRXCtrlFlushRQ.__RESV + check(index, 6) * 8, value); }
 
     // -----------------------------------
 

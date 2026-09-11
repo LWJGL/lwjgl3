@@ -5,15 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTAcquireDrmDisplay {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int AcquireDrmDisplayEXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, int drmFd, long display);
+        int GetDrmDisplayEXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, int drmFd, @FFMUnsigned int connectorId, @FFMPointer long display);
+    }
 
     public static final int VK_EXT_ACQUIRE_DRM_DISPLAY_SPEC_VERSION = 1;
 
@@ -26,44 +37,25 @@ public class EXTAcquireDrmDisplay {
     // --- [ vkAcquireDrmDisplayEXT ] ---
 
     /** {@code VkResult vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd, VkDisplayKHR display)} */
-    @NativeType("VkResult")
-    public static int vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, @NativeType("int32_t") int drmFd, @NativeType("VkDisplayKHR") long display) {
-        long __functionAddress = physicalDevice.getCapabilities().vkAcquireDrmDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(physicalDevice.address(), drmFd, display, __functionAddress);
+    public static @NativeType("VkResult") int vkAcquireDrmDisplayEXT(VkPhysicalDevice physicalDevice, @NativeType("int32_t") int drmFd, @NativeType("VkDisplayKHR") long display) {
+        var __functionAddress = physicalDevice.capabilities().vkAcquireDrmDisplayEXT;
+        return $.AcquireDrmDisplayEXT(__functionAddress, physicalDevice.address(), drmFd, display);
     }
 
     // --- [ vkGetDrmDisplayEXT ] ---
 
     /** {@code VkResult vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd, uint32_t connectorId, VkDisplayKHR * display)} */
     public static int nvkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, int drmFd, int connectorId, long display) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetDrmDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(physicalDevice.address(), drmFd, connectorId, display, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetDrmDisplayEXT;
+        return $.GetDrmDisplayEXT(__functionAddress, physicalDevice.address(), drmFd, connectorId, display);
     }
 
     /** {@code VkResult vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd, uint32_t connectorId, VkDisplayKHR * display)} */
-    @NativeType("VkResult")
-    public static int vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, @NativeType("int32_t") int drmFd, @NativeType("uint32_t") int connectorId, @NativeType("VkDisplayKHR *") LongBuffer display) {
+    public static @NativeType("VkResult") int vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, @NativeType("int32_t") int drmFd, @NativeType("uint32_t") int connectorId, @NativeType("VkDisplayKHR *") LongBuffer display) {
         if (CHECKS) {
             check(display, 1);
         }
         return nvkGetDrmDisplayEXT(physicalDevice, drmFd, connectorId, memAddress(display));
-    }
-
-    /** {@code VkResult vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, int32_t drmFd, uint32_t connectorId, VkDisplayKHR * display)} */
-    @NativeType("VkResult")
-    public static int vkGetDrmDisplayEXT(VkPhysicalDevice physicalDevice, @NativeType("int32_t") int drmFd, @NativeType("uint32_t") int connectorId, @NativeType("VkDisplayKHR *") long[] display) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetDrmDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display, 1);
-        }
-        return callPPI(physicalDevice.address(), drmFd, connectorId, display, __functionAddress);
     }
 
 }

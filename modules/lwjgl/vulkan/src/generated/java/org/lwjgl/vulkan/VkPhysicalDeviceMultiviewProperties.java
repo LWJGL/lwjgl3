@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceMultiviewProperties extends Struct<VkPhysicalDevice
         MAXMULTIVIEWINSTANCEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceMultiviewProperties extends Struct<VkPhysicalDevice
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMultiviewProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxMultiviewViewCount} field. */
-    @NativeType("uint32_t")
-    public int maxMultiviewViewCount() { return nmaxMultiviewViewCount(address()); }
+    public @NativeType("uint32_t") int maxMultiviewViewCount() { return nmaxMultiviewViewCount(address()); }
     /** @return the value of the {@code maxMultiviewInstanceIndex} field. */
-    @NativeType("uint32_t")
-    public int maxMultiviewInstanceIndex() { return nmaxMultiviewInstanceIndex(address()); }
+    public @NativeType("uint32_t") int maxMultiviewInstanceIndex() { return nmaxMultiviewInstanceIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMultiviewProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkPhysicalDeviceMultiviewProperties extends Struct<VkPhysicalDevice
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceMultiviewProperties extends Struct<VkPhysicalDevice
 
     /** Returns a new {@code VkPhysicalDeviceMultiviewProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMultiviewProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMultiviewProperties(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkPhysicalDeviceMultiviewProperties extends Struct<VkPhysicalDevice
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMultiviewProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkPhysicalDeviceMultiviewProperties extends Struct<VkPhysicalDevice
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMultiviewProperties.PNEXT); }
-    /** Unsafe version of {@link #maxMultiviewViewCount}. */
+    /** Unsafe version of {@link #maxMultiviewViewCount() maxMultiviewViewCount}. */
     public static int nmaxMultiviewViewCount(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewProperties.MAXMULTIVIEWVIEWCOUNT); }
-    /** Unsafe version of {@link #maxMultiviewInstanceIndex}. */
+    /** Unsafe version of {@link #maxMultiviewInstanceIndex() maxMultiviewInstanceIndex}. */
     public static int nmaxMultiviewInstanceIndex(long struct) { return memGetInt(struct + VkPhysicalDeviceMultiviewProperties.MAXMULTIVIEWINSTANCEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkPhysicalDeviceMultiviewProperties extends Struct<VkPhysicalDevice
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMultiviewProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMultiviewProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMultiviewProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMultiviewProperties.npNext(address()); }
         /** @return the value of the {@code maxMultiviewViewCount} field. */
-        @NativeType("uint32_t")
-        public int maxMultiviewViewCount() { return VkPhysicalDeviceMultiviewProperties.nmaxMultiviewViewCount(address()); }
+        public @NativeType("uint32_t") int maxMultiviewViewCount() { return VkPhysicalDeviceMultiviewProperties.nmaxMultiviewViewCount(address()); }
         /** @return the value of the {@code maxMultiviewInstanceIndex} field. */
-        @NativeType("uint32_t")
-        public int maxMultiviewInstanceIndex() { return VkPhysicalDeviceMultiviewProperties.nmaxMultiviewInstanceIndex(address()); }
+        public @NativeType("uint32_t") int maxMultiviewInstanceIndex() { return VkPhysicalDeviceMultiviewProperties.nmaxMultiviewInstanceIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMultiviewProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMultiviewProperties.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
         PAD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -82,27 +81,23 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingCloneBuffers(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code src_fd} field. */
-    @NativeType("__u32")
-    public int src_fd() { return nsrc_fd(address()); }
+    public @NativeType("__u32") int src_fd() { return nsrc_fd(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code src_off} field. */
-    @NativeType("__u32")
-    public int src_off() { return nsrc_off(address()); }
+    public @NativeType("__u32") int src_off() { return nsrc_off(address()); }
     /** @return the value of the {@code dst_off} field. */
-    @NativeType("__u32")
-    public int dst_off() { return ndst_off(address()); }
+    public @NativeType("__u32") int dst_off() { return ndst_off(address()); }
     /** @return the value of the {@code nr} field. */
-    @NativeType("__u32")
-    public int nr() { return nnr(address()); }
+    public @NativeType("__u32") int nr() { return nnr(address()); }
 
     /** Sets the specified value to the {@code src_fd} field. */
     public IOURingCloneBuffers src_fd(@NativeType("__u32") int value) { nsrc_fd(address(), value); return this; }
@@ -128,7 +123,6 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
         src_off(src_off);
         dst_off(dst_off);
         nr(nr);
-
         return this;
     }
 
@@ -158,7 +152,7 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
 
     /** Returns a new {@code IOURingCloneBuffers} instance allocated with {@link BufferUtils}. */
     public static IOURingCloneBuffers create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingCloneBuffers(memAddress(container), container);
     }
 
@@ -196,7 +190,7 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
      * @param capacity the buffer capacity
      */
     public static IOURingCloneBuffers.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,20 +249,18 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #src_fd}. */
+    /** Unsafe version of {@link #src_fd() src_fd}. */
     public static int nsrc_fd(long struct) { return memGetInt(struct + IOURingCloneBuffers.SRC_FD); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingCloneBuffers.FLAGS); }
-    /** Unsafe version of {@link #src_off}. */
+    /** Unsafe version of {@link #src_off() src_off}. */
     public static int nsrc_off(long struct) { return memGetInt(struct + IOURingCloneBuffers.SRC_OFF); }
-    /** Unsafe version of {@link #dst_off}. */
+    /** Unsafe version of {@link #dst_off() dst_off}. */
     public static int ndst_off(long struct) { return memGetInt(struct + IOURingCloneBuffers.DST_OFF); }
-    /** Unsafe version of {@link #nr}. */
+    /** Unsafe version of {@link #nr() nr}. */
     public static int nnr(long struct) { return memGetInt(struct + IOURingCloneBuffers.NR); }
     static IntBuffer npad(long struct) { return memIntBuffer(struct + IOURingCloneBuffers.PAD, 3); }
-    static int npad(long struct, int index) {
-        return memGetInt(struct + IOURingCloneBuffers.PAD + check(index, 3) * 4);
-    }
+    static int npad(long struct, int index) { return memGetInt(struct + IOURingCloneBuffers.PAD + check(index, 3) * 4); }
 
     /** Unsafe version of {@link #src_fd(int) src_fd}. */
     public static void nsrc_fd(long struct, int value) { memPutInt(struct + IOURingCloneBuffers.SRC_FD, value); }
@@ -281,12 +273,12 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
     /** Unsafe version of {@link #nr(int) nr}. */
     public static void nnr(long struct, int value) { memPutInt(struct + IOURingCloneBuffers.NR, value); }
     static void npad(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingCloneBuffers.PAD, value.remaining() * 4);
     }
-    static void npad(long struct, int index, int value) {
-        memPutInt(struct + IOURingCloneBuffers.PAD + check(index, 3) * 4, value);
-    }
+    static void npad(long struct, int index, int value) { memPutInt(struct + IOURingCloneBuffers.PAD + check(index, 3) * 4, value); }
 
     // -----------------------------------
 
@@ -332,20 +324,15 @@ public class IOURingCloneBuffers extends Struct<IOURingCloneBuffers> implements 
         }
 
         /** @return the value of the {@code src_fd} field. */
-        @NativeType("__u32")
-        public int src_fd() { return IOURingCloneBuffers.nsrc_fd(address()); }
+        public @NativeType("__u32") int src_fd() { return IOURingCloneBuffers.nsrc_fd(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingCloneBuffers.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingCloneBuffers.nflags(address()); }
         /** @return the value of the {@code src_off} field. */
-        @NativeType("__u32")
-        public int src_off() { return IOURingCloneBuffers.nsrc_off(address()); }
+        public @NativeType("__u32") int src_off() { return IOURingCloneBuffers.nsrc_off(address()); }
         /** @return the value of the {@code dst_off} field. */
-        @NativeType("__u32")
-        public int dst_off() { return IOURingCloneBuffers.ndst_off(address()); }
+        public @NativeType("__u32") int dst_off() { return IOURingCloneBuffers.ndst_off(address()); }
         /** @return the value of the {@code nr} field. */
-        @NativeType("__u32")
-        public int nr() { return IOURingCloneBuffers.nnr(address()); }
+        public @NativeType("__u32") int nr() { return IOURingCloneBuffers.nnr(address()); }
 
         /** Sets the specified value to the {@code src_fd} field. */
         public IOURingCloneBuffers.Buffer src_fd(@NativeType("__u32") int value) { IOURingCloneBuffers.nsrc_fd(address(), value); return this; }

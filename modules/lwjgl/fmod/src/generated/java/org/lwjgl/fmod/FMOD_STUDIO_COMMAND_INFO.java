@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
         OUTPUTHANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -89,18 +88,17 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_COMMAND_INFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code commandname} field. */
-    @NativeType("char const *")
-    public ByteBuffer commandname() { return ncommandname(address()); }
+    public @NativeType("char const *") ByteBuffer commandname() { return ncommandname(address()); }
     /** @return the null-terminated string pointed to by the {@code commandname} field. */
-    @NativeType("char const *")
-    public String commandnameString() { return ncommandnameString(address()); }
+    public @NativeType("char const *") String commandnameString() { return ncommandnameString(address()); }
     /** @return the value of the {@code parentcommandindex} field. */
     public int parentcommandindex() { return nparentcommandindex(address()); }
     /** @return the value of the {@code framenumber} field. */
@@ -108,17 +106,13 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
     /** @return the value of the {@code frametime} field. */
     public float frametime() { return nframetime(address()); }
     /** @return the value of the {@code instancetype} field. */
-    @NativeType("FMOD_STUDIO_INSTANCETYPE")
-    public int instancetype() { return ninstancetype(address()); }
+    public @NativeType("FMOD_STUDIO_INSTANCETYPE") int instancetype() { return ninstancetype(address()); }
     /** @return the value of the {@code outputtype} field. */
-    @NativeType("FMOD_STUDIO_INSTANCETYPE")
-    public int outputtype() { return noutputtype(address()); }
+    public @NativeType("FMOD_STUDIO_INSTANCETYPE") int outputtype() { return noutputtype(address()); }
     /** @return the value of the {@code instancehandle} field. */
-    @NativeType("unsigned int")
-    public int instancehandle() { return ninstancehandle(address()); }
+    public @NativeType("unsigned int") int instancehandle() { return ninstancehandle(address()); }
     /** @return the value of the {@code outputhandle} field. */
-    @NativeType("unsigned int")
-    public int outputhandle() { return noutputhandle(address()); }
+    public @NativeType("unsigned int") int outputhandle() { return noutputhandle(address()); }
 
     /** Sets the address of the specified encoded string to the {@code commandname} field. */
     public FMOD_STUDIO_COMMAND_INFO commandname(@NativeType("char const *") ByteBuffer value) { ncommandname(address(), value); return this; }
@@ -156,7 +150,6 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
         outputtype(outputtype);
         instancehandle(instancehandle);
         outputhandle(outputhandle);
-
         return this;
     }
 
@@ -186,7 +179,7 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
 
     /** Returns a new {@code FMOD_STUDIO_COMMAND_INFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_COMMAND_INFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_COMMAND_INFO(memAddress(container), container);
     }
 
@@ -224,7 +217,7 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_COMMAND_INFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,28 +276,30 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #commandname}. */
+    /** Unsafe version of {@link #commandname() commandname}. */
     public static ByteBuffer ncommandname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_STUDIO_COMMAND_INFO.COMMANDNAME)); }
-    /** Unsafe version of {@link #commandnameString}. */
+    /** Unsafe version of {@link #commandnameString() commandnameString}. */
     public static String ncommandnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_STUDIO_COMMAND_INFO.COMMANDNAME)); }
-    /** Unsafe version of {@link #parentcommandindex}. */
+    /** Unsafe version of {@link #parentcommandindex() parentcommandindex}. */
     public static int nparentcommandindex(long struct) { return memGetInt(struct + FMOD_STUDIO_COMMAND_INFO.PARENTCOMMANDINDEX); }
-    /** Unsafe version of {@link #framenumber}. */
+    /** Unsafe version of {@link #framenumber() framenumber}. */
     public static int nframenumber(long struct) { return memGetInt(struct + FMOD_STUDIO_COMMAND_INFO.FRAMENUMBER); }
-    /** Unsafe version of {@link #frametime}. */
+    /** Unsafe version of {@link #frametime() frametime}. */
     public static float nframetime(long struct) { return memGetFloat(struct + FMOD_STUDIO_COMMAND_INFO.FRAMETIME); }
-    /** Unsafe version of {@link #instancetype}. */
+    /** Unsafe version of {@link #instancetype() instancetype}. */
     public static int ninstancetype(long struct) { return memGetInt(struct + FMOD_STUDIO_COMMAND_INFO.INSTANCETYPE); }
-    /** Unsafe version of {@link #outputtype}. */
+    /** Unsafe version of {@link #outputtype() outputtype}. */
     public static int noutputtype(long struct) { return memGetInt(struct + FMOD_STUDIO_COMMAND_INFO.OUTPUTTYPE); }
-    /** Unsafe version of {@link #instancehandle}. */
+    /** Unsafe version of {@link #instancehandle() instancehandle}. */
     public static int ninstancehandle(long struct) { return memGetInt(struct + FMOD_STUDIO_COMMAND_INFO.INSTANCEHANDLE); }
-    /** Unsafe version of {@link #outputhandle}. */
+    /** Unsafe version of {@link #outputhandle() outputhandle}. */
     public static int noutputhandle(long struct) { return memGetInt(struct + FMOD_STUDIO_COMMAND_INFO.OUTPUTHANDLE); }
 
     /** Unsafe version of {@link #commandname(ByteBuffer) commandname}. */
     public static void ncommandname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_STUDIO_COMMAND_INFO.COMMANDNAME, memAddress(value));
     }
     /** Unsafe version of {@link #parentcommandindex(int) parentcommandindex}. */
@@ -375,11 +370,9 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code commandname} field. */
-        @NativeType("char const *")
-        public ByteBuffer commandname() { return FMOD_STUDIO_COMMAND_INFO.ncommandname(address()); }
+        public @NativeType("char const *") ByteBuffer commandname() { return FMOD_STUDIO_COMMAND_INFO.ncommandname(address()); }
         /** @return the null-terminated string pointed to by the {@code commandname} field. */
-        @NativeType("char const *")
-        public String commandnameString() { return FMOD_STUDIO_COMMAND_INFO.ncommandnameString(address()); }
+        public @NativeType("char const *") String commandnameString() { return FMOD_STUDIO_COMMAND_INFO.ncommandnameString(address()); }
         /** @return the value of the {@code parentcommandindex} field. */
         public int parentcommandindex() { return FMOD_STUDIO_COMMAND_INFO.nparentcommandindex(address()); }
         /** @return the value of the {@code framenumber} field. */
@@ -387,17 +380,13 @@ public class FMOD_STUDIO_COMMAND_INFO extends Struct<FMOD_STUDIO_COMMAND_INFO> i
         /** @return the value of the {@code frametime} field. */
         public float frametime() { return FMOD_STUDIO_COMMAND_INFO.nframetime(address()); }
         /** @return the value of the {@code instancetype} field. */
-        @NativeType("FMOD_STUDIO_INSTANCETYPE")
-        public int instancetype() { return FMOD_STUDIO_COMMAND_INFO.ninstancetype(address()); }
+        public @NativeType("FMOD_STUDIO_INSTANCETYPE") int instancetype() { return FMOD_STUDIO_COMMAND_INFO.ninstancetype(address()); }
         /** @return the value of the {@code outputtype} field. */
-        @NativeType("FMOD_STUDIO_INSTANCETYPE")
-        public int outputtype() { return FMOD_STUDIO_COMMAND_INFO.noutputtype(address()); }
+        public @NativeType("FMOD_STUDIO_INSTANCETYPE") int outputtype() { return FMOD_STUDIO_COMMAND_INFO.noutputtype(address()); }
         /** @return the value of the {@code instancehandle} field. */
-        @NativeType("unsigned int")
-        public int instancehandle() { return FMOD_STUDIO_COMMAND_INFO.ninstancehandle(address()); }
+        public @NativeType("unsigned int") int instancehandle() { return FMOD_STUDIO_COMMAND_INFO.ninstancehandle(address()); }
         /** @return the value of the {@code outputhandle} field. */
-        @NativeType("unsigned int")
-        public int outputhandle() { return FMOD_STUDIO_COMMAND_INFO.noutputhandle(address()); }
+        public @NativeType("unsigned int") int outputhandle() { return FMOD_STUDIO_COMMAND_INFO.noutputhandle(address()); }
 
         /** Sets the address of the specified encoded string to the {@code commandname} field. */
         public FMOD_STUDIO_COMMAND_INFO.Buffer commandname(@NativeType("char const *") ByteBuffer value) { FMOD_STUDIO_COMMAND_INFO.ncommandname(address(), value); return this; }

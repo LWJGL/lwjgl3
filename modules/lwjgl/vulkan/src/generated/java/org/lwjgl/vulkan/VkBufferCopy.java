@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkBufferCopy extends Struct<VkBufferCopy> implements NativeResource
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8)
@@ -68,21 +67,19 @@ public class VkBufferCopy extends Struct<VkBufferCopy> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBufferCopy(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code srcOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long srcOffset() { return nsrcOffset(address()); }
+    public @NativeType("VkDeviceSize") long srcOffset() { return nsrcOffset(address()); }
     /** @return the value of the {@code dstOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long dstOffset() { return ndstOffset(address()); }
+    public @NativeType("VkDeviceSize") long dstOffset() { return ndstOffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code srcOffset} field. */
     public VkBufferCopy srcOffset(@NativeType("VkDeviceSize") long value) { nsrcOffset(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkBufferCopy extends Struct<VkBufferCopy> implements NativeResource
         srcOffset(srcOffset);
         dstOffset(dstOffset);
         size(size);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkBufferCopy extends Struct<VkBufferCopy> implements NativeResource
 
     /** Returns a new {@code VkBufferCopy} instance allocated with {@link BufferUtils}. */
     public static VkBufferCopy create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBufferCopy(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkBufferCopy extends Struct<VkBufferCopy> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static VkBufferCopy.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkBufferCopy extends Struct<VkBufferCopy> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcOffset}. */
+    /** Unsafe version of {@link #srcOffset() srcOffset}. */
     public static long nsrcOffset(long struct) { return memGetLong(struct + VkBufferCopy.SRCOFFSET); }
-    /** Unsafe version of {@link #dstOffset}. */
+    /** Unsafe version of {@link #dstOffset() dstOffset}. */
     public static long ndstOffset(long struct) { return memGetLong(struct + VkBufferCopy.DSTOFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkBufferCopy.SIZE); }
 
     /** Unsafe version of {@link #srcOffset(long) srcOffset}. */
@@ -285,14 +281,11 @@ public class VkBufferCopy extends Struct<VkBufferCopy> implements NativeResource
         }
 
         /** @return the value of the {@code srcOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long srcOffset() { return VkBufferCopy.nsrcOffset(address()); }
+        public @NativeType("VkDeviceSize") long srcOffset() { return VkBufferCopy.nsrcOffset(address()); }
         /** @return the value of the {@code dstOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long dstOffset() { return VkBufferCopy.ndstOffset(address()); }
+        public @NativeType("VkDeviceSize") long dstOffset() { return VkBufferCopy.ndstOffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkBufferCopy.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkBufferCopy.nsize(address()); }
 
         /** Sets the specified value to the {@code srcOffset} field. */
         public VkBufferCopy.Buffer srcOffset(@NativeType("VkDeviceSize") long value) { VkBufferCopy.nsrcOffset(address(), value); return this; }

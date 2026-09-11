@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkExportMetalCommandQueueInfoEXT extends Struct<VkExportMetalComman
         MTLCOMMANDQUEUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class VkExportMetalCommandQueueInfoEXT extends Struct<VkExportMetalComman
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExportMetalCommandQueueInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code queue} field. */
-    @NativeType("VkQueue")
-    public long queue() { return nqueue(address()); }
+    public @NativeType("VkQueue") long queue() { return nqueue(address()); }
     /** @return the value of the {@code mtlCommandQueue} field. */
-    @NativeType("MTLCommandQueue_id")
-    public long mtlCommandQueue() { return nmtlCommandQueue(address()); }
+    public @NativeType("MTLCommandQueue_id") long mtlCommandQueue() { return nmtlCommandQueue(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExportMetalCommandQueueInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -114,7 +110,6 @@ public class VkExportMetalCommandQueueInfoEXT extends Struct<VkExportMetalComman
         pNext(pNext);
         queue(queue);
         mtlCommandQueue(mtlCommandQueue);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class VkExportMetalCommandQueueInfoEXT extends Struct<VkExportMetalComman
 
     /** Returns a new {@code VkExportMetalCommandQueueInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkExportMetalCommandQueueInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExportMetalCommandQueueInfoEXT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class VkExportMetalCommandQueueInfoEXT extends Struct<VkExportMetalComman
      * @param capacity the buffer capacity
      */
     public static VkExportMetalCommandQueueInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class VkExportMetalCommandQueueInfoEXT extends Struct<VkExportMetalComman
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExportMetalCommandQueueInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExportMetalCommandQueueInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #queue}. */
+    /** Unsafe version of {@link #queue() queue}. */
     public static long nqueue(long struct) { return memGetAddress(struct + VkExportMetalCommandQueueInfoEXT.QUEUE); }
-    /** Unsafe version of {@link #mtlCommandQueue}. */
+    /** Unsafe version of {@link #mtlCommandQueue() mtlCommandQueue}. */
     public static long nmtlCommandQueue(long struct) { return memGetAddress(struct + VkExportMetalCommandQueueInfoEXT.MTLCOMMANDQUEUE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -313,17 +308,13 @@ public class VkExportMetalCommandQueueInfoEXT extends Struct<VkExportMetalComman
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExportMetalCommandQueueInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExportMetalCommandQueueInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExportMetalCommandQueueInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExportMetalCommandQueueInfoEXT.npNext(address()); }
         /** @return the value of the {@code queue} field. */
-        @NativeType("VkQueue")
-        public long queue() { return VkExportMetalCommandQueueInfoEXT.nqueue(address()); }
+        public @NativeType("VkQueue") long queue() { return VkExportMetalCommandQueueInfoEXT.nqueue(address()); }
         /** @return the value of the {@code mtlCommandQueue} field. */
-        @NativeType("MTLCommandQueue_id")
-        public long mtlCommandQueue() { return VkExportMetalCommandQueueInfoEXT.nmtlCommandQueue(address()); }
+        public @NativeType("MTLCommandQueue_id") long mtlCommandQueue() { return VkExportMetalCommandQueueInfoEXT.nmtlCommandQueue(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExportMetalCommandQueueInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkExportMetalCommandQueueInfoEXT.nsType(address(), value); return this; }

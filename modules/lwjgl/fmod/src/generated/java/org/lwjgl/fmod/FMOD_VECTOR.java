@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class FMOD_VECTOR extends Struct<FMOD_VECTOR> implements NativeResource {
         Z;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,7 +67,8 @@ public class FMOD_VECTOR extends Struct<FMOD_VECTOR> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_VECTOR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -97,7 +97,6 @@ public class FMOD_VECTOR extends Struct<FMOD_VECTOR> implements NativeResource {
         x(x);
         y(y);
         z(z);
-
         return this;
     }
 
@@ -127,7 +126,7 @@ public class FMOD_VECTOR extends Struct<FMOD_VECTOR> implements NativeResource {
 
     /** Returns a new {@code FMOD_VECTOR} instance allocated with {@link BufferUtils}. */
     public static FMOD_VECTOR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_VECTOR(memAddress(container), container);
     }
 
@@ -165,7 +164,7 @@ public class FMOD_VECTOR extends Struct<FMOD_VECTOR> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FMOD_VECTOR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,11 +223,11 @@ public class FMOD_VECTOR extends Struct<FMOD_VECTOR> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + FMOD_VECTOR.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + FMOD_VECTOR.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static float nz(long struct) { return memGetFloat(struct + FMOD_VECTOR.Z); }
 
     /** Unsafe version of {@link #x(float) x}. */

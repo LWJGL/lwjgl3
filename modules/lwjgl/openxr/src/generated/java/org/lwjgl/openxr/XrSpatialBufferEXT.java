@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrSpatialBufferEXT extends Struct<XrSpatialBufferEXT> implements Na
         BUFFERTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class XrSpatialBufferEXT extends Struct<XrSpatialBufferEXT> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialBufferEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bufferId} field. */
-    @NativeType("XrSpatialBufferIdEXT")
-    public long bufferId() { return nbufferId(address()); }
+    public @NativeType("XrSpatialBufferIdEXT") long bufferId() { return nbufferId(address()); }
     /** @return the value of the {@code bufferType} field. */
-    @NativeType("XrSpatialBufferTypeEXT")
-    public int bufferType() { return nbufferType(address()); }
+    public @NativeType("XrSpatialBufferTypeEXT") int bufferType() { return nbufferType(address()); }
 
     /** Sets the specified value to the {@code bufferId} field. */
     public XrSpatialBufferEXT bufferId(@NativeType("XrSpatialBufferIdEXT") long value) { nbufferId(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrSpatialBufferEXT extends Struct<XrSpatialBufferEXT> implements Na
     ) {
         bufferId(bufferId);
         bufferType(bufferType);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrSpatialBufferEXT extends Struct<XrSpatialBufferEXT> implements Na
 
     /** Returns a new {@code XrSpatialBufferEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialBufferEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialBufferEXT(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class XrSpatialBufferEXT extends Struct<XrSpatialBufferEXT> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSpatialBufferEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class XrSpatialBufferEXT extends Struct<XrSpatialBufferEXT> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bufferId}. */
+    /** Unsafe version of {@link #bufferId() bufferId}. */
     public static long nbufferId(long struct) { return memGetLong(struct + XrSpatialBufferEXT.BUFFERID); }
-    /** Unsafe version of {@link #bufferType}. */
+    /** Unsafe version of {@link #bufferType() bufferType}. */
     public static int nbufferType(long struct) { return memGetInt(struct + XrSpatialBufferEXT.BUFFERTYPE); }
 
     /** Unsafe version of {@link #bufferId(long) bufferId}. */
@@ -270,11 +267,9 @@ public class XrSpatialBufferEXT extends Struct<XrSpatialBufferEXT> implements Na
         }
 
         /** @return the value of the {@code bufferId} field. */
-        @NativeType("XrSpatialBufferIdEXT")
-        public long bufferId() { return XrSpatialBufferEXT.nbufferId(address()); }
+        public @NativeType("XrSpatialBufferIdEXT") long bufferId() { return XrSpatialBufferEXT.nbufferId(address()); }
         /** @return the value of the {@code bufferType} field. */
-        @NativeType("XrSpatialBufferTypeEXT")
-        public int bufferType() { return XrSpatialBufferEXT.nbufferType(address()); }
+        public @NativeType("XrSpatialBufferTypeEXT") int bufferType() { return XrSpatialBufferEXT.nbufferType(address()); }
 
         /** Sets the specified value to the {@code bufferId} field. */
         public XrSpatialBufferEXT.Buffer bufferId(@NativeType("XrSpatialBufferIdEXT") long value) { XrSpatialBufferEXT.nbufferId(address(), value); return this; }

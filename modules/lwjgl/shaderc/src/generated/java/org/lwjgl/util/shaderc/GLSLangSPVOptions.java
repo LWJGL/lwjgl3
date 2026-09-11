@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class GLSLangSPVOptions extends Struct<GLSLangSPVOptions> implements Nati
         OPTIMIZE_ALLOW_EXPANDED_ID_BOUND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -97,42 +96,33 @@ public class GLSLangSPVOptions extends Struct<GLSLangSPVOptions> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLSLangSPVOptions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code generate_debug_info} field. */
-    @NativeType("bool")
-    public boolean generate_debug_info() { return ngenerate_debug_info(address()); }
+    public @NativeType("bool") boolean generate_debug_info() { return ngenerate_debug_info(address()); }
     /** @return the value of the {@code strip_debug_info} field. */
-    @NativeType("bool")
-    public boolean strip_debug_info() { return nstrip_debug_info(address()); }
+    public @NativeType("bool") boolean strip_debug_info() { return nstrip_debug_info(address()); }
     /** @return the value of the {@code disable_optimizer} field. */
-    @NativeType("bool")
-    public boolean disable_optimizer() { return ndisable_optimizer(address()); }
+    public @NativeType("bool") boolean disable_optimizer() { return ndisable_optimizer(address()); }
     /** @return the value of the {@code optimize_size} field. */
-    @NativeType("bool")
-    public boolean optimize_size() { return noptimize_size(address()); }
+    public @NativeType("bool") boolean optimize_size() { return noptimize_size(address()); }
     /** @return the value of the {@code disassemble} field. */
-    @NativeType("bool")
-    public boolean disassemble() { return ndisassemble(address()); }
+    public @NativeType("bool") boolean disassemble() { return ndisassemble(address()); }
     /** @return the value of the {@code validate} field. */
-    @NativeType("bool")
-    public boolean validate() { return nvalidate(address()); }
+    public @NativeType("bool") boolean validate() { return nvalidate(address()); }
     /** @return the value of the {@code emit_nonsemantic_shader_debug_info} field. */
-    @NativeType("bool")
-    public boolean emit_nonsemantic_shader_debug_info() { return nemit_nonsemantic_shader_debug_info(address()); }
+    public @NativeType("bool") boolean emit_nonsemantic_shader_debug_info() { return nemit_nonsemantic_shader_debug_info(address()); }
     /** @return the value of the {@code emit_nonsemantic_shader_debug_source} field. */
-    @NativeType("bool")
-    public boolean emit_nonsemantic_shader_debug_source() { return nemit_nonsemantic_shader_debug_source(address()); }
+    public @NativeType("bool") boolean emit_nonsemantic_shader_debug_source() { return nemit_nonsemantic_shader_debug_source(address()); }
     /** @return the value of the {@code compile_only} field. */
-    @NativeType("bool")
-    public boolean compile_only() { return ncompile_only(address()); }
+    public @NativeType("bool") boolean compile_only() { return ncompile_only(address()); }
     /** @return the value of the {@code optimize_allow_expanded_id_bound} field. */
-    @NativeType("bool")
-    public boolean optimize_allow_expanded_id_bound() { return noptimize_allow_expanded_id_bound(address()); }
+    public @NativeType("bool") boolean optimize_allow_expanded_id_bound() { return noptimize_allow_expanded_id_bound(address()); }
 
     /** Sets the specified value to the {@code generate_debug_info} field. */
     public GLSLangSPVOptions generate_debug_info(@NativeType("bool") boolean value) { ngenerate_debug_info(address(), value); return this; }
@@ -178,7 +168,6 @@ public class GLSLangSPVOptions extends Struct<GLSLangSPVOptions> implements Nati
         emit_nonsemantic_shader_debug_source(emit_nonsemantic_shader_debug_source);
         compile_only(compile_only);
         optimize_allow_expanded_id_bound(optimize_allow_expanded_id_bound);
-
         return this;
     }
 
@@ -208,7 +197,7 @@ public class GLSLangSPVOptions extends Struct<GLSLangSPVOptions> implements Nati
 
     /** Returns a new {@code GLSLangSPVOptions} instance allocated with {@link BufferUtils}. */
     public static GLSLangSPVOptions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLSLangSPVOptions(memAddress(container), container);
     }
 
@@ -246,7 +235,7 @@ public class GLSLangSPVOptions extends Struct<GLSLangSPVOptions> implements Nati
      * @param capacity the buffer capacity
      */
     public static GLSLangSPVOptions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -305,25 +294,25 @@ public class GLSLangSPVOptions extends Struct<GLSLangSPVOptions> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #generate_debug_info}. */
+    /** Unsafe version of {@link #generate_debug_info() generate_debug_info}. */
     public static boolean ngenerate_debug_info(long struct) { return memGetByte(struct + GLSLangSPVOptions.GENERATE_DEBUG_INFO) != 0; }
-    /** Unsafe version of {@link #strip_debug_info}. */
+    /** Unsafe version of {@link #strip_debug_info() strip_debug_info}. */
     public static boolean nstrip_debug_info(long struct) { return memGetByte(struct + GLSLangSPVOptions.STRIP_DEBUG_INFO) != 0; }
-    /** Unsafe version of {@link #disable_optimizer}. */
+    /** Unsafe version of {@link #disable_optimizer() disable_optimizer}. */
     public static boolean ndisable_optimizer(long struct) { return memGetByte(struct + GLSLangSPVOptions.DISABLE_OPTIMIZER) != 0; }
-    /** Unsafe version of {@link #optimize_size}. */
+    /** Unsafe version of {@link #optimize_size() optimize_size}. */
     public static boolean noptimize_size(long struct) { return memGetByte(struct + GLSLangSPVOptions.OPTIMIZE_SIZE) != 0; }
-    /** Unsafe version of {@link #disassemble}. */
+    /** Unsafe version of {@link #disassemble() disassemble}. */
     public static boolean ndisassemble(long struct) { return memGetByte(struct + GLSLangSPVOptions.DISASSEMBLE) != 0; }
-    /** Unsafe version of {@link #validate}. */
+    /** Unsafe version of {@link #validate() validate}. */
     public static boolean nvalidate(long struct) { return memGetByte(struct + GLSLangSPVOptions.VALIDATE) != 0; }
-    /** Unsafe version of {@link #emit_nonsemantic_shader_debug_info}. */
+    /** Unsafe version of {@link #emit_nonsemantic_shader_debug_info() emit_nonsemantic_shader_debug_info}. */
     public static boolean nemit_nonsemantic_shader_debug_info(long struct) { return memGetByte(struct + GLSLangSPVOptions.EMIT_NONSEMANTIC_SHADER_DEBUG_INFO) != 0; }
-    /** Unsafe version of {@link #emit_nonsemantic_shader_debug_source}. */
+    /** Unsafe version of {@link #emit_nonsemantic_shader_debug_source() emit_nonsemantic_shader_debug_source}. */
     public static boolean nemit_nonsemantic_shader_debug_source(long struct) { return memGetByte(struct + GLSLangSPVOptions.EMIT_NONSEMANTIC_SHADER_DEBUG_SOURCE) != 0; }
-    /** Unsafe version of {@link #compile_only}. */
+    /** Unsafe version of {@link #compile_only() compile_only}. */
     public static boolean ncompile_only(long struct) { return memGetByte(struct + GLSLangSPVOptions.COMPILE_ONLY) != 0; }
-    /** Unsafe version of {@link #optimize_allow_expanded_id_bound}. */
+    /** Unsafe version of {@link #optimize_allow_expanded_id_bound() optimize_allow_expanded_id_bound}. */
     public static boolean noptimize_allow_expanded_id_bound(long struct) { return memGetByte(struct + GLSLangSPVOptions.OPTIMIZE_ALLOW_EXPANDED_ID_BOUND) != 0; }
 
     /** Unsafe version of {@link #generate_debug_info(boolean) generate_debug_info}. */
@@ -391,35 +380,25 @@ public class GLSLangSPVOptions extends Struct<GLSLangSPVOptions> implements Nati
         }
 
         /** @return the value of the {@code generate_debug_info} field. */
-        @NativeType("bool")
-        public boolean generate_debug_info() { return GLSLangSPVOptions.ngenerate_debug_info(address()); }
+        public @NativeType("bool") boolean generate_debug_info() { return GLSLangSPVOptions.ngenerate_debug_info(address()); }
         /** @return the value of the {@code strip_debug_info} field. */
-        @NativeType("bool")
-        public boolean strip_debug_info() { return GLSLangSPVOptions.nstrip_debug_info(address()); }
+        public @NativeType("bool") boolean strip_debug_info() { return GLSLangSPVOptions.nstrip_debug_info(address()); }
         /** @return the value of the {@code disable_optimizer} field. */
-        @NativeType("bool")
-        public boolean disable_optimizer() { return GLSLangSPVOptions.ndisable_optimizer(address()); }
+        public @NativeType("bool") boolean disable_optimizer() { return GLSLangSPVOptions.ndisable_optimizer(address()); }
         /** @return the value of the {@code optimize_size} field. */
-        @NativeType("bool")
-        public boolean optimize_size() { return GLSLangSPVOptions.noptimize_size(address()); }
+        public @NativeType("bool") boolean optimize_size() { return GLSLangSPVOptions.noptimize_size(address()); }
         /** @return the value of the {@code disassemble} field. */
-        @NativeType("bool")
-        public boolean disassemble() { return GLSLangSPVOptions.ndisassemble(address()); }
+        public @NativeType("bool") boolean disassemble() { return GLSLangSPVOptions.ndisassemble(address()); }
         /** @return the value of the {@code validate} field. */
-        @NativeType("bool")
-        public boolean validate() { return GLSLangSPVOptions.nvalidate(address()); }
+        public @NativeType("bool") boolean validate() { return GLSLangSPVOptions.nvalidate(address()); }
         /** @return the value of the {@code emit_nonsemantic_shader_debug_info} field. */
-        @NativeType("bool")
-        public boolean emit_nonsemantic_shader_debug_info() { return GLSLangSPVOptions.nemit_nonsemantic_shader_debug_info(address()); }
+        public @NativeType("bool") boolean emit_nonsemantic_shader_debug_info() { return GLSLangSPVOptions.nemit_nonsemantic_shader_debug_info(address()); }
         /** @return the value of the {@code emit_nonsemantic_shader_debug_source} field. */
-        @NativeType("bool")
-        public boolean emit_nonsemantic_shader_debug_source() { return GLSLangSPVOptions.nemit_nonsemantic_shader_debug_source(address()); }
+        public @NativeType("bool") boolean emit_nonsemantic_shader_debug_source() { return GLSLangSPVOptions.nemit_nonsemantic_shader_debug_source(address()); }
         /** @return the value of the {@code compile_only} field. */
-        @NativeType("bool")
-        public boolean compile_only() { return GLSLangSPVOptions.ncompile_only(address()); }
+        public @NativeType("bool") boolean compile_only() { return GLSLangSPVOptions.ncompile_only(address()); }
         /** @return the value of the {@code optimize_allow_expanded_id_bound} field. */
-        @NativeType("bool")
-        public boolean optimize_allow_expanded_id_bound() { return GLSLangSPVOptions.noptimize_allow_expanded_id_bound(address()); }
+        public @NativeType("bool") boolean optimize_allow_expanded_id_bound() { return GLSLangSPVOptions.noptimize_allow_expanded_id_bound(address()); }
 
         /** Sets the specified value to the {@code generate_debug_info} field. */
         public GLSLangSPVOptions.Buffer generate_debug_info(@NativeType("bool") boolean value) { GLSLangSPVOptions.ngenerate_debug_info(address(), value); return this; }

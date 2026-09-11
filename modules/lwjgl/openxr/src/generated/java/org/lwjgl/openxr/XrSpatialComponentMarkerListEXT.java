@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
         MARKERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentMarkerListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code markerCount} field. */
-    @NativeType("uint32_t")
-    public int markerCount() { return nmarkerCount(address()); }
+    public @NativeType("uint32_t") int markerCount() { return nmarkerCount(address()); }
     /** @return a {@link XrSpatialMarkerDataEXT.Buffer} view of the struct array pointed to by the {@code markers} field. */
-    @NativeType("XrSpatialMarkerDataEXT *")
-    public XrSpatialMarkerDataEXT.Buffer markers() { return nmarkers(address()); }
+    public @NativeType("XrSpatialMarkerDataEXT *") XrSpatialMarkerDataEXT.Buffer markers() { return nmarkers(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentMarkerListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
         type(type);
         next(next);
         markers(markers);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
 
     /** Returns a new {@code XrSpatialComponentMarkerListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentMarkerListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentMarkerListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentMarkerListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentMarkerListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentMarkerListEXT.NEXT); }
-    /** Unsafe version of {@link #markerCount}. */
+    /** Unsafe version of {@link #markerCount() markerCount}. */
     public static int nmarkerCount(long struct) { return memGetInt(struct + XrSpatialComponentMarkerListEXT.MARKERCOUNT); }
-    /** Unsafe version of {@link #markers}. */
+    /** Unsafe version of {@link #markers() markers}. */
     public static XrSpatialMarkerDataEXT.Buffer nmarkers(long struct) { return XrSpatialMarkerDataEXT.create(memGetAddress(struct + XrSpatialComponentMarkerListEXT.MARKERS), nmarkerCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
     /** Sets the specified value to the {@code markerCount} field of the specified {@code struct}. */
     public static void nmarkerCount(long struct, int value) { memPutInt(struct + XrSpatialComponentMarkerListEXT.MARKERCOUNT, value); }
     /** Unsafe version of {@link #markers(XrSpatialMarkerDataEXT.Buffer) markers}. */
-    public static void nmarkers(long struct, XrSpatialMarkerDataEXT.Buffer value) { memPutAddress(struct + XrSpatialComponentMarkerListEXT.MARKERS, value.address()); nmarkerCount(struct, value.remaining()); }
+    public static void nmarkers(long struct, XrSpatialMarkerDataEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialComponentMarkerListEXT.MARKERS, value.address());
+        nmarkerCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentMarkerListEXT extends Struct<XrSpatialComponentMa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentMarkerListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentMarkerListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentMarkerListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentMarkerListEXT.nnext(address()); }
         /** @return the value of the {@code markerCount} field. */
-        @NativeType("uint32_t")
-        public int markerCount() { return XrSpatialComponentMarkerListEXT.nmarkerCount(address()); }
+        public @NativeType("uint32_t") int markerCount() { return XrSpatialComponentMarkerListEXT.nmarkerCount(address()); }
         /** @return a {@link XrSpatialMarkerDataEXT.Buffer} view of the struct array pointed to by the {@code markers} field. */
-        @NativeType("XrSpatialMarkerDataEXT *")
-        public XrSpatialMarkerDataEXT.Buffer markers() { return XrSpatialComponentMarkerListEXT.nmarkers(address()); }
+        public @NativeType("XrSpatialMarkerDataEXT *") XrSpatialMarkerDataEXT.Buffer markers() { return XrSpatialComponentMarkerListEXT.nmarkers(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentMarkerListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentMarkerListEXT.ntype(address(), value); return this; }

@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre>{@code
@@ -43,7 +41,7 @@ public class XrVulkanGraphicsDeviceGetInfoKHR extends Struct<XrVulkanGraphicsDev
         VULKANINSTANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -75,24 +73,21 @@ public class XrVulkanGraphicsDeviceGetInfoKHR extends Struct<XrVulkanGraphicsDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVulkanGraphicsDeviceGetInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code systemId} field. */
-    @NativeType("XrSystemId")
-    public long systemId() { return nsystemId(address()); }
+    public @NativeType("XrSystemId") long systemId() { return nsystemId(address()); }
     /** @return the value of the {@code vulkanInstance} field. */
-    @NativeType("VkInstance")
-    public long vulkanInstance() { return nvulkanInstance(address()); }
+    public @NativeType("VkInstance") long vulkanInstance() { return nvulkanInstance(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVulkanGraphicsDeviceGetInfoKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -116,7 +111,6 @@ public class XrVulkanGraphicsDeviceGetInfoKHR extends Struct<XrVulkanGraphicsDev
         next(next);
         systemId(systemId);
         vulkanInstance(vulkanInstance);
-
         return this;
     }
 
@@ -146,7 +140,7 @@ public class XrVulkanGraphicsDeviceGetInfoKHR extends Struct<XrVulkanGraphicsDev
 
     /** Returns a new {@code XrVulkanGraphicsDeviceGetInfoKHR} instance allocated with {@link BufferUtils}. */
     public static XrVulkanGraphicsDeviceGetInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVulkanGraphicsDeviceGetInfoKHR(memAddress(container), container);
     }
 
@@ -184,7 +178,7 @@ public class XrVulkanGraphicsDeviceGetInfoKHR extends Struct<XrVulkanGraphicsDev
      * @param capacity the buffer capacity
      */
     public static XrVulkanGraphicsDeviceGetInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +237,13 @@ public class XrVulkanGraphicsDeviceGetInfoKHR extends Struct<XrVulkanGraphicsDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVulkanGraphicsDeviceGetInfoKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVulkanGraphicsDeviceGetInfoKHR.NEXT); }
-    /** Unsafe version of {@link #systemId}. */
+    /** Unsafe version of {@link #systemId() systemId}. */
     public static long nsystemId(long struct) { return memGetLong(struct + XrVulkanGraphicsDeviceGetInfoKHR.SYSTEMID); }
-    /** Unsafe version of {@link #vulkanInstance}. */
+    /** Unsafe version of {@link #vulkanInstance() vulkanInstance}. */
     public static long nvulkanInstance(long struct) { return memGetAddress(struct + XrVulkanGraphicsDeviceGetInfoKHR.VULKANINSTANCE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -314,17 +308,13 @@ public class XrVulkanGraphicsDeviceGetInfoKHR extends Struct<XrVulkanGraphicsDev
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVulkanGraphicsDeviceGetInfoKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVulkanGraphicsDeviceGetInfoKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVulkanGraphicsDeviceGetInfoKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVulkanGraphicsDeviceGetInfoKHR.nnext(address()); }
         /** @return the value of the {@code systemId} field. */
-        @NativeType("XrSystemId")
-        public long systemId() { return XrVulkanGraphicsDeviceGetInfoKHR.nsystemId(address()); }
+        public @NativeType("XrSystemId") long systemId() { return XrVulkanGraphicsDeviceGetInfoKHR.nsystemId(address()); }
         /** @return the value of the {@code vulkanInstance} field. */
-        @NativeType("VkInstance")
-        public long vulkanInstance() { return XrVulkanGraphicsDeviceGetInfoKHR.nvulkanInstance(address()); }
+        public @NativeType("VkInstance") long vulkanInstance() { return XrVulkanGraphicsDeviceGetInfoKHR.nvulkanInstance(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVulkanGraphicsDeviceGetInfoKHR.Buffer type(@NativeType("XrStructureType") int value) { XrVulkanGraphicsDeviceGetInfoKHR.ntype(address(), value); return this; }

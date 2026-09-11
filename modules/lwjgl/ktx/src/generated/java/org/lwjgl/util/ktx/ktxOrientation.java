@@ -37,7 +37,7 @@ public class ktxOrientation extends Struct<ktxOrientation> {
         Z;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -67,21 +67,19 @@ public class ktxOrientation extends Struct<ktxOrientation> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxOrientation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("ktxOrientationX")
-    public int x() { return nx(address()); }
+    public @NativeType("ktxOrientationX") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("ktxOrientationY")
-    public int y() { return ny(address()); }
+    public @NativeType("ktxOrientationY") int y() { return ny(address()); }
     /** @return the value of the {@code z} field. */
-    @NativeType("ktxOrientationZ")
-    public int z() { return nz(address()); }
+    public @NativeType("ktxOrientationZ") int z() { return nz(address()); }
 
     // -----------------------------------
 
@@ -112,11 +110,11 @@ public class ktxOrientation extends Struct<ktxOrientation> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + ktxOrientation.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + ktxOrientation.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static int nz(long struct) { return memGetInt(struct + ktxOrientation.Z); }
 
     // -----------------------------------
@@ -163,14 +161,11 @@ public class ktxOrientation extends Struct<ktxOrientation> {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("ktxOrientationX")
-        public int x() { return ktxOrientation.nx(address()); }
+        public @NativeType("ktxOrientationX") int x() { return ktxOrientation.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("ktxOrientationY")
-        public int y() { return ktxOrientation.ny(address()); }
+        public @NativeType("ktxOrientationY") int y() { return ktxOrientation.ny(address()); }
         /** @return the value of the {@code z} field. */
-        @NativeType("ktxOrientationZ")
-        public int z() { return ktxOrientation.nz(address()); }
+        public @NativeType("ktxOrientationZ") int z() { return ktxOrientation.nz(address()); }
 
     }
 

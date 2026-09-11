@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataDisplayRefreshRateChangedFB extends Struct<XrEventDataDi
         TODISPLAYREFRESHRATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,18 +71,17 @@ public class XrEventDataDisplayRefreshRateChangedFB extends Struct<XrEventDataDi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataDisplayRefreshRateChangedFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code fromDisplayRefreshRate} field. */
     public float fromDisplayRefreshRate() { return nfromDisplayRefreshRate(address()); }
     /** @return the value of the {@code toDisplayRefreshRate} field. */
@@ -103,7 +101,6 @@ public class XrEventDataDisplayRefreshRateChangedFB extends Struct<XrEventDataDi
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class XrEventDataDisplayRefreshRateChangedFB extends Struct<XrEventDataDi
 
     /** Returns a new {@code XrEventDataDisplayRefreshRateChangedFB} instance allocated with {@link BufferUtils}. */
     public static XrEventDataDisplayRefreshRateChangedFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataDisplayRefreshRateChangedFB(memAddress(container), container);
     }
 
@@ -176,7 +173,7 @@ public class XrEventDataDisplayRefreshRateChangedFB extends Struct<XrEventDataDi
      * @param capacity the buffer capacity
      */
     public static XrEventDataDisplayRefreshRateChangedFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +237,13 @@ public class XrEventDataDisplayRefreshRateChangedFB extends Struct<XrEventDataDi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataDisplayRefreshRateChangedFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataDisplayRefreshRateChangedFB.NEXT); }
-    /** Unsafe version of {@link #fromDisplayRefreshRate}. */
+    /** Unsafe version of {@link #fromDisplayRefreshRate() fromDisplayRefreshRate}. */
     public static float nfromDisplayRefreshRate(long struct) { return memGetFloat(struct + XrEventDataDisplayRefreshRateChangedFB.FROMDISPLAYREFRESHRATE); }
-    /** Unsafe version of {@link #toDisplayRefreshRate}. */
+    /** Unsafe version of {@link #toDisplayRefreshRate() toDisplayRefreshRate}. */
     public static float ntoDisplayRefreshRate(long struct) { return memGetFloat(struct + XrEventDataDisplayRefreshRateChangedFB.TODISPLAYREFRESHRATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -298,11 +295,9 @@ public class XrEventDataDisplayRefreshRateChangedFB extends Struct<XrEventDataDi
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataDisplayRefreshRateChangedFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataDisplayRefreshRateChangedFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataDisplayRefreshRateChangedFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataDisplayRefreshRateChangedFB.nnext(address()); }
         /** @return the value of the {@code fromDisplayRefreshRate} field. */
         public float fromDisplayRefreshRate() { return XrEventDataDisplayRefreshRateChangedFB.nfromDisplayRefreshRate(address()); }
         /** @return the value of the {@code toDisplayRefreshRate} field. */

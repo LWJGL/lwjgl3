@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSenseDataProviderCreateInfoLightEstimationBD extends Struct<XrSen
         CREATEFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrSenseDataProviderCreateInfoLightEstimationBD extends Struct<XrSen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSenseDataProviderCreateInfoLightEstimationBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("XrLightEstimationCreateFlagsBD")
-    public long createFlags() { return ncreateFlags(address()); }
+    public @NativeType("XrLightEstimationCreateFlagsBD") long createFlags() { return ncreateFlags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSenseDataProviderCreateInfoLightEstimationBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSenseDataProviderCreateInfoLightEstimationBD extends Struct<XrSen
         type(type);
         next(next);
         createFlags(createFlags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSenseDataProviderCreateInfoLightEstimationBD extends Struct<XrSen
 
     /** Returns a new {@code XrSenseDataProviderCreateInfoLightEstimationBD} instance allocated with {@link BufferUtils}. */
     public static XrSenseDataProviderCreateInfoLightEstimationBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSenseDataProviderCreateInfoLightEstimationBD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSenseDataProviderCreateInfoLightEstimationBD extends Struct<XrSen
      * @param capacity the buffer capacity
      */
     public static XrSenseDataProviderCreateInfoLightEstimationBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSenseDataProviderCreateInfoLightEstimationBD extends Struct<XrSen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSenseDataProviderCreateInfoLightEstimationBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSenseDataProviderCreateInfoLightEstimationBD.NEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static long ncreateFlags(long struct) { return memGetLong(struct + XrSenseDataProviderCreateInfoLightEstimationBD.CREATEFLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSenseDataProviderCreateInfoLightEstimationBD extends Struct<XrSen
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSenseDataProviderCreateInfoLightEstimationBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSenseDataProviderCreateInfoLightEstimationBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSenseDataProviderCreateInfoLightEstimationBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSenseDataProviderCreateInfoLightEstimationBD.nnext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("XrLightEstimationCreateFlagsBD")
-        public long createFlags() { return XrSenseDataProviderCreateInfoLightEstimationBD.ncreateFlags(address()); }
+        public @NativeType("XrLightEstimationCreateFlagsBD") long createFlags() { return XrSenseDataProviderCreateInfoLightEstimationBD.ncreateFlags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSenseDataProviderCreateInfoLightEstimationBD.Buffer type(@NativeType("XrStructureType") int value) { XrSenseDataProviderCreateInfoLightEstimationBD.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
         EVTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -81,7 +80,8 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XGenericEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -90,14 +90,11 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code extension} field. */
     public int extension() { return nextension(address()); }
     /** @return the value of the {@code evtype} field. */
@@ -131,7 +128,6 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
         display(display);
         extension(extension);
         evtype(evtype);
-
         return this;
     }
 
@@ -161,7 +157,7 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
 
     /** Returns a new {@code XGenericEvent} instance allocated with {@link BufferUtils}. */
     public static XGenericEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XGenericEvent(memAddress(container), container);
     }
 
@@ -199,7 +195,7 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static XGenericEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,17 +254,17 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XGenericEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XGenericEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XGenericEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XGenericEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XGenericEvent.DISPLAY); }
-    /** Unsafe version of {@link #extension}. */
+    /** Unsafe version of {@link #extension() extension}. */
     public static int nextension(long struct) { return memGetInt(struct + XGenericEvent.EXTENSION); }
-    /** Unsafe version of {@link #evtype}. */
+    /** Unsafe version of {@link #evtype() evtype}. */
     public static int nevtype(long struct) { return memGetInt(struct + XGenericEvent.EVTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -339,14 +335,11 @@ public class XGenericEvent extends Struct<XGenericEvent> implements NativeResour
         /** @return the value of the {@code type} field. */
         public int type() { return XGenericEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XGenericEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XGenericEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XGenericEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XGenericEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XGenericEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XGenericEvent.ndisplay(address()); }
         /** @return the value of the {@code extension} field. */
         public int extension() { return XGenericEvent.nextension(address()); }
         /** @return the value of the {@code evtype} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceTileShadingPropertiesQCOM extends Struct<VkPhysical
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,24 +81,21 @@ public class VkPhysicalDeviceTileShadingPropertiesQCOM extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceTileShadingPropertiesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxApronSize} field. */
-    @NativeType("uint32_t")
-    public int maxApronSize() { return nmaxApronSize(address()); }
+    public @NativeType("uint32_t") int maxApronSize() { return nmaxApronSize(address()); }
     /** @return the value of the {@code preferNonCoherent} field. */
-    @NativeType("VkBool32")
-    public boolean preferNonCoherent() { return npreferNonCoherent(address()) != 0; }
+    public @NativeType("VkBool32") boolean preferNonCoherent() { return npreferNonCoherent(address()) != 0; }
     /** @return a {@link VkExtent2D} view of the {@code tileGranularity} field. */
     public VkExtent2D tileGranularity() { return ntileGranularity(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxTileShadingRate} field. */
@@ -119,7 +115,6 @@ public class VkPhysicalDeviceTileShadingPropertiesQCOM extends Struct<VkPhysical
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +144,7 @@ public class VkPhysicalDeviceTileShadingPropertiesQCOM extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceTileShadingPropertiesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceTileShadingPropertiesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceTileShadingPropertiesQCOM(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class VkPhysicalDeviceTileShadingPropertiesQCOM extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceTileShadingPropertiesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +241,17 @@ public class VkPhysicalDeviceTileShadingPropertiesQCOM extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingPropertiesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceTileShadingPropertiesQCOM.PNEXT); }
-    /** Unsafe version of {@link #maxApronSize}. */
+    /** Unsafe version of {@link #maxApronSize() maxApronSize}. */
     public static int nmaxApronSize(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingPropertiesQCOM.MAXAPRONSIZE); }
-    /** Unsafe version of {@link #preferNonCoherent}. */
+    /** Unsafe version of {@link #preferNonCoherent() preferNonCoherent}. */
     public static int npreferNonCoherent(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingPropertiesQCOM.PREFERNONCOHERENT); }
-    /** Unsafe version of {@link #tileGranularity}. */
+    /** Unsafe version of {@link #tileGranularity() tileGranularity}. */
     public static VkExtent2D ntileGranularity(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceTileShadingPropertiesQCOM.TILEGRANULARITY); }
-    /** Unsafe version of {@link #maxTileShadingRate}. */
+    /** Unsafe version of {@link #maxTileShadingRate() maxTileShadingRate}. */
     public static VkExtent2D nmaxTileShadingRate(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceTileShadingPropertiesQCOM.MAXTILESHADINGRATE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,17 +303,13 @@ public class VkPhysicalDeviceTileShadingPropertiesQCOM extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceTileShadingPropertiesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceTileShadingPropertiesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceTileShadingPropertiesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceTileShadingPropertiesQCOM.npNext(address()); }
         /** @return the value of the {@code maxApronSize} field. */
-        @NativeType("uint32_t")
-        public int maxApronSize() { return VkPhysicalDeviceTileShadingPropertiesQCOM.nmaxApronSize(address()); }
+        public @NativeType("uint32_t") int maxApronSize() { return VkPhysicalDeviceTileShadingPropertiesQCOM.nmaxApronSize(address()); }
         /** @return the value of the {@code preferNonCoherent} field. */
-        @NativeType("VkBool32")
-        public boolean preferNonCoherent() { return VkPhysicalDeviceTileShadingPropertiesQCOM.npreferNonCoherent(address()) != 0; }
+        public @NativeType("VkBool32") boolean preferNonCoherent() { return VkPhysicalDeviceTileShadingPropertiesQCOM.npreferNonCoherent(address()) != 0; }
         /** @return a {@link VkExtent2D} view of the {@code tileGranularity} field. */
         public VkExtent2D tileGranularity() { return VkPhysicalDeviceTileShadingPropertiesQCOM.ntileGranularity(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxTileShadingRate} field. */

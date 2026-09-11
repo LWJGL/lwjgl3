@@ -8,42 +8,32 @@ package org.lwjgl.opengl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLDEBUGPROCAMD} */
-public abstract class GLDebugMessageAMDCallback extends Callback implements GLDebugMessageAMDCallbackI {
+@FunctionalInterface
+@NativeType("GLDEBUGPROCAMD")
+public interface GLDebugMessageAMDCallback extends Callback {
 
-    /**
-     * Creates a {@code GLDebugMessageAMDCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLDebugMessageAMDCallback}
-     */
-    public static GLDebugMessageAMDCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLDebugMessageAMDCallback> $ = ffmUpcall(GLDebugMessageAMDCallback.class, GL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLDebugMessageAMDCallback> binder() { return $; }
+
+    /** Creates a {@code GLDebugMessageAMDCallback} instance from the specified function pointer. */
+    static GLDebugMessageAMDCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLDebugMessageAMDCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLDebugMessageAMDCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLDebugMessageAMDCallback} instance that delegates to the specified {@code GLDebugMessageAMDCallbackI} instance. */
-    public static GLDebugMessageAMDCallback create(GLDebugMessageAMDCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLDebugMessageAMDCallback} instance that delegates to the specified callback. */
+    static GLDebugMessageAMDCallback create(GLDebugMessageAMDCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLDebugMessageAMDCallback create(GLDebugMessageAMDCallbackI instance, long functionPointer) {
-        return instance instanceof GLDebugMessageAMDCallback
-            ? (GLDebugMessageAMDCallback)instance
-            : new GLDebugMessageAMDCallback(functionPointer) {
-                @Override public void invoke(int id, int category, int severity, int length, long message, long userParam) {
-                    instance.invoke(id, category, severity, length, message, userParam);
-                }
-            };
-    }
-
-    protected GLDebugMessageAMDCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLDebugMessageAMDCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLDEBUGPROCAMD) (GLuint id, GLenum category, GLenum severity, GLsizei length, GLchar const * message, void * userParam)} */
+    void invoke(@NativeType("GLuint") int id, @NativeType("GLenum") int category, @NativeType("GLenum") int severity, @NativeType("GLsizei") int length, @FFMPointer @NativeType("GLchar const *") long message, @FFMPointer @NativeType("void *") long userParam);
 
     /**
      * Converts the specified {@link GLDebugMessageAMDCallback} arguments to a String.

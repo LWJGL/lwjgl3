@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class QCOMTileMemoryHeap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBindTileMemoryQCOM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pTileMemoryBindInfo);
+    }
 
     public static final int VK_QCOM_TILE_MEMORY_HEAP_SPEC_VERSION = 1;
 
@@ -42,15 +52,12 @@ public class QCOMTileMemoryHeap {
 
     /** {@code void vkCmdBindTileMemoryQCOM(VkCommandBuffer commandBuffer, VkTileMemoryBindInfoQCOM const * pTileMemoryBindInfo)} */
     public static void nvkCmdBindTileMemoryQCOM(VkCommandBuffer commandBuffer, long pTileMemoryBindInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindTileMemoryQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pTileMemoryBindInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindTileMemoryQCOM;
+        $.CmdBindTileMemoryQCOM(__functionAddress, commandBuffer.address(), pTileMemoryBindInfo);
     }
 
     /** {@code void vkCmdBindTileMemoryQCOM(VkCommandBuffer commandBuffer, VkTileMemoryBindInfoQCOM const * pTileMemoryBindInfo)} */
-    public static void vkCmdBindTileMemoryQCOM(VkCommandBuffer commandBuffer, @NativeType("VkTileMemoryBindInfoQCOM const *") @Nullable VkTileMemoryBindInfoQCOM pTileMemoryBindInfo) {
+    public static void vkCmdBindTileMemoryQCOM(VkCommandBuffer commandBuffer, @Nullable @NativeType("VkTileMemoryBindInfoQCOM const *") VkTileMemoryBindInfoQCOM pTileMemoryBindInfo) {
         nvkCmdBindTileMemoryQCOM(commandBuffer, memAddressSafe(pTileMemoryBindInfo));
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -90,7 +89,7 @@ public class RENDERDOC_API_1_7_0 extends Struct<RENDERDOC_API_1_7_0> implements 
         SETCOMMANDANNOTATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -172,99 +171,71 @@ public class RENDERDOC_API_1_7_0 extends Struct<RENDERDOC_API_1_7_0> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RENDERDOC_API_1_7_0(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code GetAPIVersion} field. */
-    @NativeType("void *")
-    public long GetAPIVersion() { return nGetAPIVersion(address()); }
+    public @NativeType("void *") long GetAPIVersion() { return nGetAPIVersion(address()); }
     /** @return the value of the {@code SetCaptureOptionU32} field. */
-    @NativeType("void *")
-    public long SetCaptureOptionU32() { return nSetCaptureOptionU32(address()); }
+    public @NativeType("void *") long SetCaptureOptionU32() { return nSetCaptureOptionU32(address()); }
     /** @return the value of the {@code SetCaptureOptionF32} field. */
-    @NativeType("void *")
-    public long SetCaptureOptionF32() { return nSetCaptureOptionF32(address()); }
+    public @NativeType("void *") long SetCaptureOptionF32() { return nSetCaptureOptionF32(address()); }
     /** @return the value of the {@code GetCaptureOptionU32} field. */
-    @NativeType("void *")
-    public long GetCaptureOptionU32() { return nGetCaptureOptionU32(address()); }
+    public @NativeType("void *") long GetCaptureOptionU32() { return nGetCaptureOptionU32(address()); }
     /** @return the value of the {@code GetCaptureOptionF32} field. */
-    @NativeType("void *")
-    public long GetCaptureOptionF32() { return nGetCaptureOptionF32(address()); }
+    public @NativeType("void *") long GetCaptureOptionF32() { return nGetCaptureOptionF32(address()); }
     /** @return the value of the {@code SetFocusToggleKeys} field. */
-    @NativeType("void *")
-    public long SetFocusToggleKeys() { return nSetFocusToggleKeys(address()); }
+    public @NativeType("void *") long SetFocusToggleKeys() { return nSetFocusToggleKeys(address()); }
     /** @return the value of the {@code SetCaptureKeys} field. */
-    @NativeType("void *")
-    public long SetCaptureKeys() { return nSetCaptureKeys(address()); }
+    public @NativeType("void *") long SetCaptureKeys() { return nSetCaptureKeys(address()); }
     /** @return the value of the {@code GetOverlayBits} field. */
-    @NativeType("void *")
-    public long GetOverlayBits() { return nGetOverlayBits(address()); }
+    public @NativeType("void *") long GetOverlayBits() { return nGetOverlayBits(address()); }
     /** @return the value of the {@code MaskOverlayBits} field. */
-    @NativeType("void *")
-    public long MaskOverlayBits() { return nMaskOverlayBits(address()); }
+    public @NativeType("void *") long MaskOverlayBits() { return nMaskOverlayBits(address()); }
     /** @return the value of the {@code RemoveHooks} field. */
-    @NativeType("void *")
-    public long RemoveHooks() { return nRemoveHooks(address()); }
+    public @NativeType("void *") long RemoveHooks() { return nRemoveHooks(address()); }
     /** @return the value of the {@code UnloadCrashHandler} field. */
-    @NativeType("void *")
-    public long UnloadCrashHandler() { return nUnloadCrashHandler(address()); }
+    public @NativeType("void *") long UnloadCrashHandler() { return nUnloadCrashHandler(address()); }
     /** @return the value of the {@code SetCaptureFilePathTemplate} field. */
-    @NativeType("void *")
-    public long SetCaptureFilePathTemplate() { return nSetCaptureFilePathTemplate(address()); }
+    public @NativeType("void *") long SetCaptureFilePathTemplate() { return nSetCaptureFilePathTemplate(address()); }
     /** @return the value of the {@code GetCaptureFilePathTemplate} field. */
-    @NativeType("void *")
-    public long GetCaptureFilePathTemplate() { return nGetCaptureFilePathTemplate(address()); }
+    public @NativeType("void *") long GetCaptureFilePathTemplate() { return nGetCaptureFilePathTemplate(address()); }
     /** @return the value of the {@code GetNumCaptures} field. */
-    @NativeType("void *")
-    public long GetNumCaptures() { return nGetNumCaptures(address()); }
+    public @NativeType("void *") long GetNumCaptures() { return nGetNumCaptures(address()); }
     /** @return the value of the {@code GetCapture} field. */
-    @NativeType("void *")
-    public long GetCapture() { return nGetCapture(address()); }
+    public @NativeType("void *") long GetCapture() { return nGetCapture(address()); }
     /** @return the value of the {@code TriggerCapture} field. */
-    @NativeType("void *")
-    public long TriggerCapture() { return nTriggerCapture(address()); }
+    public @NativeType("void *") long TriggerCapture() { return nTriggerCapture(address()); }
     /** @return the value of the {@code IsTargetControlConnected} field. */
-    @NativeType("void *")
-    public long IsTargetControlConnected() { return nIsTargetControlConnected(address()); }
+    public @NativeType("void *") long IsTargetControlConnected() { return nIsTargetControlConnected(address()); }
     /** @return the value of the {@code LaunchReplayUI} field. */
-    @NativeType("void *")
-    public long LaunchReplayUI() { return nLaunchReplayUI(address()); }
+    public @NativeType("void *") long LaunchReplayUI() { return nLaunchReplayUI(address()); }
     /** @return the value of the {@code SetActiveWindow} field. */
-    @NativeType("void *")
-    public long SetActiveWindow() { return nSetActiveWindow(address()); }
+    public @NativeType("void *") long SetActiveWindow() { return nSetActiveWindow(address()); }
     /** @return the value of the {@code StartFrameCapture} field. */
-    @NativeType("void *")
-    public long StartFrameCapture() { return nStartFrameCapture(address()); }
+    public @NativeType("void *") long StartFrameCapture() { return nStartFrameCapture(address()); }
     /** @return the value of the {@code IsFrameCapturing} field. */
-    @NativeType("void *")
-    public long IsFrameCapturing() { return nIsFrameCapturing(address()); }
+    public @NativeType("void *") long IsFrameCapturing() { return nIsFrameCapturing(address()); }
     /** @return the value of the {@code EndFrameCapture} field. */
-    @NativeType("void *")
-    public long EndFrameCapture() { return nEndFrameCapture(address()); }
+    public @NativeType("void *") long EndFrameCapture() { return nEndFrameCapture(address()); }
     /** @return the value of the {@code TriggerMultiFrameCapture} field. */
-    @NativeType("void *")
-    public long TriggerMultiFrameCapture() { return nTriggerMultiFrameCapture(address()); }
+    public @NativeType("void *") long TriggerMultiFrameCapture() { return nTriggerMultiFrameCapture(address()); }
     /** @return the value of the {@code SetCaptureFileComments} field. */
-    @NativeType("void *")
-    public long SetCaptureFileComments() { return nSetCaptureFileComments(address()); }
+    public @NativeType("void *") long SetCaptureFileComments() { return nSetCaptureFileComments(address()); }
     /** @return the value of the {@code DiscardFrameCapture} field. */
-    @NativeType("void *")
-    public long DiscardFrameCapture() { return nDiscardFrameCapture(address()); }
+    public @NativeType("void *") long DiscardFrameCapture() { return nDiscardFrameCapture(address()); }
     /** @return the value of the {@code ShowReplayUI} field. */
-    @NativeType("void *")
-    public long ShowReplayUI() { return nShowReplayUI(address()); }
+    public @NativeType("void *") long ShowReplayUI() { return nShowReplayUI(address()); }
     /** @return the value of the {@code SetCaptureTitle} field. */
-    @NativeType("void *")
-    public long SetCaptureTitle() { return nSetCaptureTitle(address()); }
+    public @NativeType("void *") long SetCaptureTitle() { return nSetCaptureTitle(address()); }
     /** @return the value of the {@code SetObjectAnnotation} field. */
-    @NativeType("void *")
-    public long SetObjectAnnotation() { return nSetObjectAnnotation(address()); }
+    public @NativeType("void *") long SetObjectAnnotation() { return nSetObjectAnnotation(address()); }
     /** @return the value of the {@code SetCommandAnnotation} field. */
-    @NativeType("void *")
-    public long SetCommandAnnotation() { return nSetCommandAnnotation(address()); }
+    public @NativeType("void *") long SetCommandAnnotation() { return nSetCommandAnnotation(address()); }
 
     // -----------------------------------
 
@@ -280,7 +251,7 @@ public class RENDERDOC_API_1_7_0 extends Struct<RENDERDOC_API_1_7_0> implements 
 
     /** Returns a new {@code RENDERDOC_API_1_7_0} instance allocated with {@link BufferUtils}. */
     public static RENDERDOC_API_1_7_0 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RENDERDOC_API_1_7_0(memAddress(container), container);
     }
 
@@ -318,7 +289,7 @@ public class RENDERDOC_API_1_7_0 extends Struct<RENDERDOC_API_1_7_0> implements 
      * @param capacity the buffer capacity
      */
     public static RENDERDOC_API_1_7_0.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -377,63 +348,63 @@ public class RENDERDOC_API_1_7_0 extends Struct<RENDERDOC_API_1_7_0> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #GetAPIVersion}. */
+    /** Unsafe version of {@link #GetAPIVersion() GetAPIVersion}. */
     public static long nGetAPIVersion(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.GETAPIVERSION); }
-    /** Unsafe version of {@link #SetCaptureOptionU32}. */
+    /** Unsafe version of {@link #SetCaptureOptionU32() SetCaptureOptionU32}. */
     public static long nSetCaptureOptionU32(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETCAPTUREOPTIONU32); }
-    /** Unsafe version of {@link #SetCaptureOptionF32}. */
+    /** Unsafe version of {@link #SetCaptureOptionF32() SetCaptureOptionF32}. */
     public static long nSetCaptureOptionF32(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETCAPTUREOPTIONF32); }
-    /** Unsafe version of {@link #GetCaptureOptionU32}. */
+    /** Unsafe version of {@link #GetCaptureOptionU32() GetCaptureOptionU32}. */
     public static long nGetCaptureOptionU32(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.GETCAPTUREOPTIONU32); }
-    /** Unsafe version of {@link #GetCaptureOptionF32}. */
+    /** Unsafe version of {@link #GetCaptureOptionF32() GetCaptureOptionF32}. */
     public static long nGetCaptureOptionF32(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.GETCAPTUREOPTIONF32); }
-    /** Unsafe version of {@link #SetFocusToggleKeys}. */
+    /** Unsafe version of {@link #SetFocusToggleKeys() SetFocusToggleKeys}. */
     public static long nSetFocusToggleKeys(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETFOCUSTOGGLEKEYS); }
-    /** Unsafe version of {@link #SetCaptureKeys}. */
+    /** Unsafe version of {@link #SetCaptureKeys() SetCaptureKeys}. */
     public static long nSetCaptureKeys(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETCAPTUREKEYS); }
-    /** Unsafe version of {@link #GetOverlayBits}. */
+    /** Unsafe version of {@link #GetOverlayBits() GetOverlayBits}. */
     public static long nGetOverlayBits(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.GETOVERLAYBITS); }
-    /** Unsafe version of {@link #MaskOverlayBits}. */
+    /** Unsafe version of {@link #MaskOverlayBits() MaskOverlayBits}. */
     public static long nMaskOverlayBits(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.MASKOVERLAYBITS); }
-    /** Unsafe version of {@link #RemoveHooks}. */
+    /** Unsafe version of {@link #RemoveHooks() RemoveHooks}. */
     public static long nRemoveHooks(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.REMOVEHOOKS); }
-    /** Unsafe version of {@link #UnloadCrashHandler}. */
+    /** Unsafe version of {@link #UnloadCrashHandler() UnloadCrashHandler}. */
     public static long nUnloadCrashHandler(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.UNLOADCRASHHANDLER); }
-    /** Unsafe version of {@link #SetCaptureFilePathTemplate}. */
+    /** Unsafe version of {@link #SetCaptureFilePathTemplate() SetCaptureFilePathTemplate}. */
     public static long nSetCaptureFilePathTemplate(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETCAPTUREFILEPATHTEMPLATE); }
-    /** Unsafe version of {@link #GetCaptureFilePathTemplate}. */
+    /** Unsafe version of {@link #GetCaptureFilePathTemplate() GetCaptureFilePathTemplate}. */
     public static long nGetCaptureFilePathTemplate(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.GETCAPTUREFILEPATHTEMPLATE); }
-    /** Unsafe version of {@link #GetNumCaptures}. */
+    /** Unsafe version of {@link #GetNumCaptures() GetNumCaptures}. */
     public static long nGetNumCaptures(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.GETNUMCAPTURES); }
-    /** Unsafe version of {@link #GetCapture}. */
+    /** Unsafe version of {@link #GetCapture() GetCapture}. */
     public static long nGetCapture(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.GETCAPTURE); }
-    /** Unsafe version of {@link #TriggerCapture}. */
+    /** Unsafe version of {@link #TriggerCapture() TriggerCapture}. */
     public static long nTriggerCapture(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.TRIGGERCAPTURE); }
-    /** Unsafe version of {@link #IsTargetControlConnected}. */
+    /** Unsafe version of {@link #IsTargetControlConnected() IsTargetControlConnected}. */
     public static long nIsTargetControlConnected(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.ISTARGETCONTROLCONNECTED); }
-    /** Unsafe version of {@link #LaunchReplayUI}. */
+    /** Unsafe version of {@link #LaunchReplayUI() LaunchReplayUI}. */
     public static long nLaunchReplayUI(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.LAUNCHREPLAYUI); }
-    /** Unsafe version of {@link #SetActiveWindow}. */
+    /** Unsafe version of {@link #SetActiveWindow() SetActiveWindow}. */
     public static long nSetActiveWindow(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETACTIVEWINDOW); }
-    /** Unsafe version of {@link #StartFrameCapture}. */
+    /** Unsafe version of {@link #StartFrameCapture() StartFrameCapture}. */
     public static long nStartFrameCapture(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.STARTFRAMECAPTURE); }
-    /** Unsafe version of {@link #IsFrameCapturing}. */
+    /** Unsafe version of {@link #IsFrameCapturing() IsFrameCapturing}. */
     public static long nIsFrameCapturing(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.ISFRAMECAPTURING); }
-    /** Unsafe version of {@link #EndFrameCapture}. */
+    /** Unsafe version of {@link #EndFrameCapture() EndFrameCapture}. */
     public static long nEndFrameCapture(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.ENDFRAMECAPTURE); }
-    /** Unsafe version of {@link #TriggerMultiFrameCapture}. */
+    /** Unsafe version of {@link #TriggerMultiFrameCapture() TriggerMultiFrameCapture}. */
     public static long nTriggerMultiFrameCapture(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.TRIGGERMULTIFRAMECAPTURE); }
-    /** Unsafe version of {@link #SetCaptureFileComments}. */
+    /** Unsafe version of {@link #SetCaptureFileComments() SetCaptureFileComments}. */
     public static long nSetCaptureFileComments(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETCAPTUREFILECOMMENTS); }
-    /** Unsafe version of {@link #DiscardFrameCapture}. */
+    /** Unsafe version of {@link #DiscardFrameCapture() DiscardFrameCapture}. */
     public static long nDiscardFrameCapture(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.DISCARDFRAMECAPTURE); }
-    /** Unsafe version of {@link #ShowReplayUI}. */
+    /** Unsafe version of {@link #ShowReplayUI() ShowReplayUI}. */
     public static long nShowReplayUI(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SHOWREPLAYUI); }
-    /** Unsafe version of {@link #SetCaptureTitle}. */
+    /** Unsafe version of {@link #SetCaptureTitle() SetCaptureTitle}. */
     public static long nSetCaptureTitle(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETCAPTURETITLE); }
-    /** Unsafe version of {@link #SetObjectAnnotation}. */
+    /** Unsafe version of {@link #SetObjectAnnotation() SetObjectAnnotation}. */
     public static long nSetObjectAnnotation(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETOBJECTANNOTATION); }
-    /** Unsafe version of {@link #SetCommandAnnotation}. */
+    /** Unsafe version of {@link #SetCommandAnnotation() SetCommandAnnotation}. */
     public static long nSetCommandAnnotation(long struct) { return memGetAddress(struct + RENDERDOC_API_1_7_0.SETCOMMANDANNOTATION); }
 
     // -----------------------------------
@@ -480,92 +451,63 @@ public class RENDERDOC_API_1_7_0 extends Struct<RENDERDOC_API_1_7_0> implements 
         }
 
         /** @return the value of the {@code GetAPIVersion} field. */
-        @NativeType("void *")
-        public long GetAPIVersion() { return RENDERDOC_API_1_7_0.nGetAPIVersion(address()); }
+        public @NativeType("void *") long GetAPIVersion() { return RENDERDOC_API_1_7_0.nGetAPIVersion(address()); }
         /** @return the value of the {@code SetCaptureOptionU32} field. */
-        @NativeType("void *")
-        public long SetCaptureOptionU32() { return RENDERDOC_API_1_7_0.nSetCaptureOptionU32(address()); }
+        public @NativeType("void *") long SetCaptureOptionU32() { return RENDERDOC_API_1_7_0.nSetCaptureOptionU32(address()); }
         /** @return the value of the {@code SetCaptureOptionF32} field. */
-        @NativeType("void *")
-        public long SetCaptureOptionF32() { return RENDERDOC_API_1_7_0.nSetCaptureOptionF32(address()); }
+        public @NativeType("void *") long SetCaptureOptionF32() { return RENDERDOC_API_1_7_0.nSetCaptureOptionF32(address()); }
         /** @return the value of the {@code GetCaptureOptionU32} field. */
-        @NativeType("void *")
-        public long GetCaptureOptionU32() { return RENDERDOC_API_1_7_0.nGetCaptureOptionU32(address()); }
+        public @NativeType("void *") long GetCaptureOptionU32() { return RENDERDOC_API_1_7_0.nGetCaptureOptionU32(address()); }
         /** @return the value of the {@code GetCaptureOptionF32} field. */
-        @NativeType("void *")
-        public long GetCaptureOptionF32() { return RENDERDOC_API_1_7_0.nGetCaptureOptionF32(address()); }
+        public @NativeType("void *") long GetCaptureOptionF32() { return RENDERDOC_API_1_7_0.nGetCaptureOptionF32(address()); }
         /** @return the value of the {@code SetFocusToggleKeys} field. */
-        @NativeType("void *")
-        public long SetFocusToggleKeys() { return RENDERDOC_API_1_7_0.nSetFocusToggleKeys(address()); }
+        public @NativeType("void *") long SetFocusToggleKeys() { return RENDERDOC_API_1_7_0.nSetFocusToggleKeys(address()); }
         /** @return the value of the {@code SetCaptureKeys} field. */
-        @NativeType("void *")
-        public long SetCaptureKeys() { return RENDERDOC_API_1_7_0.nSetCaptureKeys(address()); }
+        public @NativeType("void *") long SetCaptureKeys() { return RENDERDOC_API_1_7_0.nSetCaptureKeys(address()); }
         /** @return the value of the {@code GetOverlayBits} field. */
-        @NativeType("void *")
-        public long GetOverlayBits() { return RENDERDOC_API_1_7_0.nGetOverlayBits(address()); }
+        public @NativeType("void *") long GetOverlayBits() { return RENDERDOC_API_1_7_0.nGetOverlayBits(address()); }
         /** @return the value of the {@code MaskOverlayBits} field. */
-        @NativeType("void *")
-        public long MaskOverlayBits() { return RENDERDOC_API_1_7_0.nMaskOverlayBits(address()); }
+        public @NativeType("void *") long MaskOverlayBits() { return RENDERDOC_API_1_7_0.nMaskOverlayBits(address()); }
         /** @return the value of the {@code RemoveHooks} field. */
-        @NativeType("void *")
-        public long RemoveHooks() { return RENDERDOC_API_1_7_0.nRemoveHooks(address()); }
+        public @NativeType("void *") long RemoveHooks() { return RENDERDOC_API_1_7_0.nRemoveHooks(address()); }
         /** @return the value of the {@code UnloadCrashHandler} field. */
-        @NativeType("void *")
-        public long UnloadCrashHandler() { return RENDERDOC_API_1_7_0.nUnloadCrashHandler(address()); }
+        public @NativeType("void *") long UnloadCrashHandler() { return RENDERDOC_API_1_7_0.nUnloadCrashHandler(address()); }
         /** @return the value of the {@code SetCaptureFilePathTemplate} field. */
-        @NativeType("void *")
-        public long SetCaptureFilePathTemplate() { return RENDERDOC_API_1_7_0.nSetCaptureFilePathTemplate(address()); }
+        public @NativeType("void *") long SetCaptureFilePathTemplate() { return RENDERDOC_API_1_7_0.nSetCaptureFilePathTemplate(address()); }
         /** @return the value of the {@code GetCaptureFilePathTemplate} field. */
-        @NativeType("void *")
-        public long GetCaptureFilePathTemplate() { return RENDERDOC_API_1_7_0.nGetCaptureFilePathTemplate(address()); }
+        public @NativeType("void *") long GetCaptureFilePathTemplate() { return RENDERDOC_API_1_7_0.nGetCaptureFilePathTemplate(address()); }
         /** @return the value of the {@code GetNumCaptures} field. */
-        @NativeType("void *")
-        public long GetNumCaptures() { return RENDERDOC_API_1_7_0.nGetNumCaptures(address()); }
+        public @NativeType("void *") long GetNumCaptures() { return RENDERDOC_API_1_7_0.nGetNumCaptures(address()); }
         /** @return the value of the {@code GetCapture} field. */
-        @NativeType("void *")
-        public long GetCapture() { return RENDERDOC_API_1_7_0.nGetCapture(address()); }
+        public @NativeType("void *") long GetCapture() { return RENDERDOC_API_1_7_0.nGetCapture(address()); }
         /** @return the value of the {@code TriggerCapture} field. */
-        @NativeType("void *")
-        public long TriggerCapture() { return RENDERDOC_API_1_7_0.nTriggerCapture(address()); }
+        public @NativeType("void *") long TriggerCapture() { return RENDERDOC_API_1_7_0.nTriggerCapture(address()); }
         /** @return the value of the {@code IsTargetControlConnected} field. */
-        @NativeType("void *")
-        public long IsTargetControlConnected() { return RENDERDOC_API_1_7_0.nIsTargetControlConnected(address()); }
+        public @NativeType("void *") long IsTargetControlConnected() { return RENDERDOC_API_1_7_0.nIsTargetControlConnected(address()); }
         /** @return the value of the {@code LaunchReplayUI} field. */
-        @NativeType("void *")
-        public long LaunchReplayUI() { return RENDERDOC_API_1_7_0.nLaunchReplayUI(address()); }
+        public @NativeType("void *") long LaunchReplayUI() { return RENDERDOC_API_1_7_0.nLaunchReplayUI(address()); }
         /** @return the value of the {@code SetActiveWindow} field. */
-        @NativeType("void *")
-        public long SetActiveWindow() { return RENDERDOC_API_1_7_0.nSetActiveWindow(address()); }
+        public @NativeType("void *") long SetActiveWindow() { return RENDERDOC_API_1_7_0.nSetActiveWindow(address()); }
         /** @return the value of the {@code StartFrameCapture} field. */
-        @NativeType("void *")
-        public long StartFrameCapture() { return RENDERDOC_API_1_7_0.nStartFrameCapture(address()); }
+        public @NativeType("void *") long StartFrameCapture() { return RENDERDOC_API_1_7_0.nStartFrameCapture(address()); }
         /** @return the value of the {@code IsFrameCapturing} field. */
-        @NativeType("void *")
-        public long IsFrameCapturing() { return RENDERDOC_API_1_7_0.nIsFrameCapturing(address()); }
+        public @NativeType("void *") long IsFrameCapturing() { return RENDERDOC_API_1_7_0.nIsFrameCapturing(address()); }
         /** @return the value of the {@code EndFrameCapture} field. */
-        @NativeType("void *")
-        public long EndFrameCapture() { return RENDERDOC_API_1_7_0.nEndFrameCapture(address()); }
+        public @NativeType("void *") long EndFrameCapture() { return RENDERDOC_API_1_7_0.nEndFrameCapture(address()); }
         /** @return the value of the {@code TriggerMultiFrameCapture} field. */
-        @NativeType("void *")
-        public long TriggerMultiFrameCapture() { return RENDERDOC_API_1_7_0.nTriggerMultiFrameCapture(address()); }
+        public @NativeType("void *") long TriggerMultiFrameCapture() { return RENDERDOC_API_1_7_0.nTriggerMultiFrameCapture(address()); }
         /** @return the value of the {@code SetCaptureFileComments} field. */
-        @NativeType("void *")
-        public long SetCaptureFileComments() { return RENDERDOC_API_1_7_0.nSetCaptureFileComments(address()); }
+        public @NativeType("void *") long SetCaptureFileComments() { return RENDERDOC_API_1_7_0.nSetCaptureFileComments(address()); }
         /** @return the value of the {@code DiscardFrameCapture} field. */
-        @NativeType("void *")
-        public long DiscardFrameCapture() { return RENDERDOC_API_1_7_0.nDiscardFrameCapture(address()); }
+        public @NativeType("void *") long DiscardFrameCapture() { return RENDERDOC_API_1_7_0.nDiscardFrameCapture(address()); }
         /** @return the value of the {@code ShowReplayUI} field. */
-        @NativeType("void *")
-        public long ShowReplayUI() { return RENDERDOC_API_1_7_0.nShowReplayUI(address()); }
+        public @NativeType("void *") long ShowReplayUI() { return RENDERDOC_API_1_7_0.nShowReplayUI(address()); }
         /** @return the value of the {@code SetCaptureTitle} field. */
-        @NativeType("void *")
-        public long SetCaptureTitle() { return RENDERDOC_API_1_7_0.nSetCaptureTitle(address()); }
+        public @NativeType("void *") long SetCaptureTitle() { return RENDERDOC_API_1_7_0.nSetCaptureTitle(address()); }
         /** @return the value of the {@code SetObjectAnnotation} field. */
-        @NativeType("void *")
-        public long SetObjectAnnotation() { return RENDERDOC_API_1_7_0.nSetObjectAnnotation(address()); }
+        public @NativeType("void *") long SetObjectAnnotation() { return RENDERDOC_API_1_7_0.nSetObjectAnnotation(address()); }
         /** @return the value of the {@code SetCommandAnnotation} field. */
-        @NativeType("void *")
-        public long SetCommandAnnotation() { return RENDERDOC_API_1_7_0.nSetCommandAnnotation(address()); }
+        public @NativeType("void *") long SetCommandAnnotation() { return RENDERDOC_API_1_7_0.nSetCommandAnnotation(address()); }
 
     }
 

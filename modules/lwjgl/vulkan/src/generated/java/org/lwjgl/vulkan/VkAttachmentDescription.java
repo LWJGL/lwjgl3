@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class VkAttachmentDescription extends Struct<VkAttachmentDescription> imp
         FINALLAYOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -92,39 +91,31 @@ public class VkAttachmentDescription extends Struct<VkAttachmentDescription> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAttachmentDescription(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkAttachmentDescriptionFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkAttachmentDescriptionFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code samples} field. */
-    @NativeType("VkSampleCountFlagBits")
-    public int samples() { return nsamples(address()); }
+    public @NativeType("VkSampleCountFlagBits") int samples() { return nsamples(address()); }
     /** @return the value of the {@code loadOp} field. */
-    @NativeType("VkAttachmentLoadOp")
-    public int loadOp() { return nloadOp(address()); }
+    public @NativeType("VkAttachmentLoadOp") int loadOp() { return nloadOp(address()); }
     /** @return the value of the {@code storeOp} field. */
-    @NativeType("VkAttachmentStoreOp")
-    public int storeOp() { return nstoreOp(address()); }
+    public @NativeType("VkAttachmentStoreOp") int storeOp() { return nstoreOp(address()); }
     /** @return the value of the {@code stencilLoadOp} field. */
-    @NativeType("VkAttachmentLoadOp")
-    public int stencilLoadOp() { return nstencilLoadOp(address()); }
+    public @NativeType("VkAttachmentLoadOp") int stencilLoadOp() { return nstencilLoadOp(address()); }
     /** @return the value of the {@code stencilStoreOp} field. */
-    @NativeType("VkAttachmentStoreOp")
-    public int stencilStoreOp() { return nstencilStoreOp(address()); }
+    public @NativeType("VkAttachmentStoreOp") int stencilStoreOp() { return nstencilStoreOp(address()); }
     /** @return the value of the {@code initialLayout} field. */
-    @NativeType("VkImageLayout")
-    public int initialLayout() { return ninitialLayout(address()); }
+    public @NativeType("VkImageLayout") int initialLayout() { return ninitialLayout(address()); }
     /** @return the value of the {@code finalLayout} field. */
-    @NativeType("VkImageLayout")
-    public int finalLayout() { return nfinalLayout(address()); }
+    public @NativeType("VkImageLayout") int finalLayout() { return nfinalLayout(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public VkAttachmentDescription flags(@NativeType("VkAttachmentDescriptionFlags") int value) { nflags(address(), value); return this; }
@@ -166,7 +157,6 @@ public class VkAttachmentDescription extends Struct<VkAttachmentDescription> imp
         stencilStoreOp(stencilStoreOp);
         initialLayout(initialLayout);
         finalLayout(finalLayout);
-
         return this;
     }
 
@@ -196,7 +186,7 @@ public class VkAttachmentDescription extends Struct<VkAttachmentDescription> imp
 
     /** Returns a new {@code VkAttachmentDescription} instance allocated with {@link BufferUtils}. */
     public static VkAttachmentDescription create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAttachmentDescription(memAddress(container), container);
     }
 
@@ -234,7 +224,7 @@ public class VkAttachmentDescription extends Struct<VkAttachmentDescription> imp
      * @param capacity the buffer capacity
      */
     public static VkAttachmentDescription.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -293,23 +283,23 @@ public class VkAttachmentDescription extends Struct<VkAttachmentDescription> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkAttachmentDescription.FLAGS); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkAttachmentDescription.FORMAT); }
-    /** Unsafe version of {@link #samples}. */
+    /** Unsafe version of {@link #samples() samples}. */
     public static int nsamples(long struct) { return memGetInt(struct + VkAttachmentDescription.SAMPLES); }
-    /** Unsafe version of {@link #loadOp}. */
+    /** Unsafe version of {@link #loadOp() loadOp}. */
     public static int nloadOp(long struct) { return memGetInt(struct + VkAttachmentDescription.LOADOP); }
-    /** Unsafe version of {@link #storeOp}. */
+    /** Unsafe version of {@link #storeOp() storeOp}. */
     public static int nstoreOp(long struct) { return memGetInt(struct + VkAttachmentDescription.STOREOP); }
-    /** Unsafe version of {@link #stencilLoadOp}. */
+    /** Unsafe version of {@link #stencilLoadOp() stencilLoadOp}. */
     public static int nstencilLoadOp(long struct) { return memGetInt(struct + VkAttachmentDescription.STENCILLOADOP); }
-    /** Unsafe version of {@link #stencilStoreOp}. */
+    /** Unsafe version of {@link #stencilStoreOp() stencilStoreOp}. */
     public static int nstencilStoreOp(long struct) { return memGetInt(struct + VkAttachmentDescription.STENCILSTOREOP); }
-    /** Unsafe version of {@link #initialLayout}. */
+    /** Unsafe version of {@link #initialLayout() initialLayout}. */
     public static int ninitialLayout(long struct) { return memGetInt(struct + VkAttachmentDescription.INITIALLAYOUT); }
-    /** Unsafe version of {@link #finalLayout}. */
+    /** Unsafe version of {@link #finalLayout() finalLayout}. */
     public static int nfinalLayout(long struct) { return memGetInt(struct + VkAttachmentDescription.FINALLAYOUT); }
 
     /** Unsafe version of {@link #flags(int) flags}. */
@@ -375,32 +365,23 @@ public class VkAttachmentDescription extends Struct<VkAttachmentDescription> imp
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkAttachmentDescriptionFlags")
-        public int flags() { return VkAttachmentDescription.nflags(address()); }
+        public @NativeType("VkAttachmentDescriptionFlags") int flags() { return VkAttachmentDescription.nflags(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkAttachmentDescription.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkAttachmentDescription.nformat(address()); }
         /** @return the value of the {@code samples} field. */
-        @NativeType("VkSampleCountFlagBits")
-        public int samples() { return VkAttachmentDescription.nsamples(address()); }
+        public @NativeType("VkSampleCountFlagBits") int samples() { return VkAttachmentDescription.nsamples(address()); }
         /** @return the value of the {@code loadOp} field. */
-        @NativeType("VkAttachmentLoadOp")
-        public int loadOp() { return VkAttachmentDescription.nloadOp(address()); }
+        public @NativeType("VkAttachmentLoadOp") int loadOp() { return VkAttachmentDescription.nloadOp(address()); }
         /** @return the value of the {@code storeOp} field. */
-        @NativeType("VkAttachmentStoreOp")
-        public int storeOp() { return VkAttachmentDescription.nstoreOp(address()); }
+        public @NativeType("VkAttachmentStoreOp") int storeOp() { return VkAttachmentDescription.nstoreOp(address()); }
         /** @return the value of the {@code stencilLoadOp} field. */
-        @NativeType("VkAttachmentLoadOp")
-        public int stencilLoadOp() { return VkAttachmentDescription.nstencilLoadOp(address()); }
+        public @NativeType("VkAttachmentLoadOp") int stencilLoadOp() { return VkAttachmentDescription.nstencilLoadOp(address()); }
         /** @return the value of the {@code stencilStoreOp} field. */
-        @NativeType("VkAttachmentStoreOp")
-        public int stencilStoreOp() { return VkAttachmentDescription.nstencilStoreOp(address()); }
+        public @NativeType("VkAttachmentStoreOp") int stencilStoreOp() { return VkAttachmentDescription.nstencilStoreOp(address()); }
         /** @return the value of the {@code initialLayout} field. */
-        @NativeType("VkImageLayout")
-        public int initialLayout() { return VkAttachmentDescription.ninitialLayout(address()); }
+        public @NativeType("VkImageLayout") int initialLayout() { return VkAttachmentDescription.ninitialLayout(address()); }
         /** @return the value of the {@code finalLayout} field. */
-        @NativeType("VkImageLayout")
-        public int finalLayout() { return VkAttachmentDescription.nfinalLayout(address()); }
+        public @NativeType("VkImageLayout") int finalLayout() { return VkAttachmentDescription.nfinalLayout(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public VkAttachmentDescription.Buffer flags(@NativeType("VkAttachmentDescriptionFlags") int value) { VkAttachmentDescription.nflags(address(), value); return this; }

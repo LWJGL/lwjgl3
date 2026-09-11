@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrSceneComponentLocationMSFT extends Struct<XrSceneComponentLocatio
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class XrSceneComponentLocationMSFT extends Struct<XrSceneComponentLocatio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneComponentLocationMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrSpaceLocationFlags")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrSpaceLocationFlags") long flags() { return nflags(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
 
@@ -92,7 +91,6 @@ public class XrSceneComponentLocationMSFT extends Struct<XrSceneComponentLocatio
     ) {
         flags(flags);
         pose(pose);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class XrSceneComponentLocationMSFT extends Struct<XrSceneComponentLocatio
 
     /** Returns a new {@code XrSceneComponentLocationMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneComponentLocationMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneComponentLocationMSFT(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class XrSceneComponentLocationMSFT extends Struct<XrSceneComponentLocatio
      * @param capacity the buffer capacity
      */
     public static XrSceneComponentLocationMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class XrSceneComponentLocationMSFT extends Struct<XrSceneComponentLocatio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrSceneComponentLocationMSFT.FLAGS); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrSceneComponentLocationMSFT.POSE); }
 
     /** Unsafe version of {@link #flags(long) flags}. */
@@ -273,8 +271,7 @@ public class XrSceneComponentLocationMSFT extends Struct<XrSceneComponentLocatio
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrSpaceLocationFlags")
-        public long flags() { return XrSceneComponentLocationMSFT.nflags(address()); }
+        public @NativeType("XrSpaceLocationFlags") long flags() { return XrSceneComponentLocationMSFT.nflags(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrSceneComponentLocationMSFT.npose(address()); }
 

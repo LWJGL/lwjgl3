@@ -7,15 +7,30 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVDeviceGeneratedCommands {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetGeneratedCommandsMemoryRequirementsNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void CmdPreprocessGeneratedCommandsNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pGeneratedCommandsInfo);
+        void CmdExecuteGeneratedCommandsNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean isPreprocessed, @FFMPointer long pGeneratedCommandsInfo);
+        void CmdBindPipelineShaderGroupNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int pipelineBindPoint, long pipeline, @FFMUnsigned int groupIndex);
+        int CreateIndirectCommandsLayoutNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pIndirectCommandsLayout);
+        void DestroyIndirectCommandsLayoutNV(MemorySegment __functionAddress, @FFMPointer long device, long indirectCommandsLayout, @FFMNullable @FFMPointer long pAllocator);
+    }
 
     public static final int VK_NV_DEVICE_GENERATED_COMMANDS_SPEC_VERSION = 3;
 
@@ -66,11 +81,8 @@ public class NVDeviceGeneratedCommands {
 
     /** {@code void vkGetGeneratedCommandsMemoryRequirementsNV(VkDevice device, VkGeneratedCommandsMemoryRequirementsInfoNV const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetGeneratedCommandsMemoryRequirementsNV(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetGeneratedCommandsMemoryRequirementsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetGeneratedCommandsMemoryRequirementsNV;
+        $.GetGeneratedCommandsMemoryRequirementsNV(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetGeneratedCommandsMemoryRequirementsNV(VkDevice device, VkGeneratedCommandsMemoryRequirementsInfoNV const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -82,12 +94,11 @@ public class NVDeviceGeneratedCommands {
 
     /** {@code void vkCmdPreprocessGeneratedCommandsNV(VkCommandBuffer commandBuffer, VkGeneratedCommandsInfoNV const * pGeneratedCommandsInfo)} */
     public static void nvkCmdPreprocessGeneratedCommandsNV(VkCommandBuffer commandBuffer, long pGeneratedCommandsInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPreprocessGeneratedCommandsNV;
+        var __functionAddress = commandBuffer.capabilities().vkCmdPreprocessGeneratedCommandsNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkGeneratedCommandsInfoNV.validate(pGeneratedCommandsInfo);
         }
-        callPPV(commandBuffer.address(), pGeneratedCommandsInfo, __functionAddress);
+        $.CmdPreprocessGeneratedCommandsNV(__functionAddress, commandBuffer.address(), pGeneratedCommandsInfo);
     }
 
     /** {@code void vkCmdPreprocessGeneratedCommandsNV(VkCommandBuffer commandBuffer, VkGeneratedCommandsInfoNV const * pGeneratedCommandsInfo)} */
@@ -99,12 +110,11 @@ public class NVDeviceGeneratedCommands {
 
     /** {@code void vkCmdExecuteGeneratedCommandsNV(VkCommandBuffer commandBuffer, VkBool32 isPreprocessed, VkGeneratedCommandsInfoNV const * pGeneratedCommandsInfo)} */
     public static void nvkCmdExecuteGeneratedCommandsNV(VkCommandBuffer commandBuffer, int isPreprocessed, long pGeneratedCommandsInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdExecuteGeneratedCommandsNV;
+        var __functionAddress = commandBuffer.capabilities().vkCmdExecuteGeneratedCommandsNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkGeneratedCommandsInfoNV.validate(pGeneratedCommandsInfo);
         }
-        callPPV(commandBuffer.address(), isPreprocessed, pGeneratedCommandsInfo, __functionAddress);
+        $.CmdExecuteGeneratedCommandsNV(__functionAddress, commandBuffer.address(), isPreprocessed != 0, pGeneratedCommandsInfo);
     }
 
     /** {@code void vkCmdExecuteGeneratedCommandsNV(VkCommandBuffer commandBuffer, VkBool32 isPreprocessed, VkGeneratedCommandsInfoNV const * pGeneratedCommandsInfo)} */
@@ -116,28 +126,23 @@ public class NVDeviceGeneratedCommands {
 
     /** {@code void vkCmdBindPipelineShaderGroupNV(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipeline pipeline, uint32_t groupIndex)} */
     public static void vkCmdBindPipelineShaderGroupNV(VkCommandBuffer commandBuffer, @NativeType("VkPipelineBindPoint") int pipelineBindPoint, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int groupIndex) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindPipelineShaderGroupNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), pipelineBindPoint, pipeline, groupIndex, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindPipelineShaderGroupNV;
+        $.CmdBindPipelineShaderGroupNV(__functionAddress, commandBuffer.address(), pipelineBindPoint, pipeline, groupIndex);
     }
 
     // --- [ vkCreateIndirectCommandsLayoutNV ] ---
 
     /** {@code VkResult vkCreateIndirectCommandsLayoutNV(VkDevice device, VkIndirectCommandsLayoutCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectCommandsLayoutNV * pIndirectCommandsLayout)} */
     public static int nvkCreateIndirectCommandsLayoutNV(VkDevice device, long pCreateInfo, long pAllocator, long pIndirectCommandsLayout) {
-        long __functionAddress = device.getCapabilities().vkCreateIndirectCommandsLayoutNV;
+        var __functionAddress = device.capabilities().vkCreateIndirectCommandsLayoutNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkIndirectCommandsLayoutCreateInfoNV.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pIndirectCommandsLayout, __functionAddress);
+        return $.CreateIndirectCommandsLayoutNV(__functionAddress, device.address(), pCreateInfo, pAllocator, pIndirectCommandsLayout);
     }
 
     /** {@code VkResult vkCreateIndirectCommandsLayoutNV(VkDevice device, VkIndirectCommandsLayoutCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectCommandsLayoutNV * pIndirectCommandsLayout)} */
-    @NativeType("VkResult")
-    public static int vkCreateIndirectCommandsLayoutNV(VkDevice device, @NativeType("VkIndirectCommandsLayoutCreateInfoNV const *") VkIndirectCommandsLayoutCreateInfoNV pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkIndirectCommandsLayoutNV *") LongBuffer pIndirectCommandsLayout) {
+    public static @NativeType("VkResult") int vkCreateIndirectCommandsLayoutNV(VkDevice device, @NativeType("VkIndirectCommandsLayoutCreateInfoNV const *") VkIndirectCommandsLayoutCreateInfoNV pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkIndirectCommandsLayoutNV *") LongBuffer pIndirectCommandsLayout) {
         if (CHECKS) {
             check(pIndirectCommandsLayout, 1);
         }
@@ -148,28 +153,13 @@ public class NVDeviceGeneratedCommands {
 
     /** {@code void vkDestroyIndirectCommandsLayoutNV(VkDevice device, VkIndirectCommandsLayoutNV indirectCommandsLayout, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyIndirectCommandsLayoutNV(VkDevice device, long indirectCommandsLayout, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyIndirectCommandsLayoutNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), indirectCommandsLayout, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyIndirectCommandsLayoutNV;
+        $.DestroyIndirectCommandsLayoutNV(__functionAddress, device.address(), indirectCommandsLayout, pAllocator);
     }
 
     /** {@code void vkDestroyIndirectCommandsLayoutNV(VkDevice device, VkIndirectCommandsLayoutNV indirectCommandsLayout, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyIndirectCommandsLayoutNV(VkDevice device, @NativeType("VkIndirectCommandsLayoutNV") long indirectCommandsLayout, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyIndirectCommandsLayoutNV(VkDevice device, @NativeType("VkIndirectCommandsLayoutNV") long indirectCommandsLayout, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyIndirectCommandsLayoutNV(device, indirectCommandsLayout, memAddressSafe(pAllocator));
-    }
-
-    /** {@code VkResult vkCreateIndirectCommandsLayoutNV(VkDevice device, VkIndirectCommandsLayoutCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectCommandsLayoutNV * pIndirectCommandsLayout)} */
-    @NativeType("VkResult")
-    public static int vkCreateIndirectCommandsLayoutNV(VkDevice device, @NativeType("VkIndirectCommandsLayoutCreateInfoNV const *") VkIndirectCommandsLayoutCreateInfoNV pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkIndirectCommandsLayoutNV *") long[] pIndirectCommandsLayout) {
-        long __functionAddress = device.getCapabilities().vkCreateIndirectCommandsLayoutNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pIndirectCommandsLayout, 1);
-            VkIndirectCommandsLayoutCreateInfoNV.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pIndirectCommandsLayout, __functionAddress);
     }
 
 }

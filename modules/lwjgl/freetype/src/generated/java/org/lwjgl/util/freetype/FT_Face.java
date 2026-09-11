@@ -98,7 +98,7 @@ public class FT_Face extends Struct<FT_Face> {
         FT_BBox.createSafe(NULL);
         FT_List.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -184,79 +184,59 @@ public class FT_Face extends Struct<FT_Face> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Face(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_faces} field. */
-    @NativeType("FT_Long")
-    public long num_faces() { return nnum_faces(address()); }
+    public @NativeType("FT_Long") long num_faces() { return nnum_faces(address()); }
     /** @return the value of the {@code face_index} field. */
-    @NativeType("FT_Long")
-    public long face_index() { return nface_index(address()); }
+    public @NativeType("FT_Long") long face_index() { return nface_index(address()); }
     /** @return the value of the {@code face_flags} field. */
-    @NativeType("FT_Long")
-    public long face_flags() { return nface_flags(address()); }
+    public @NativeType("FT_Long") long face_flags() { return nface_flags(address()); }
     /** @return the value of the {@code style_flags} field. */
-    @NativeType("FT_Long")
-    public long style_flags() { return nstyle_flags(address()); }
+    public @NativeType("FT_Long") long style_flags() { return nstyle_flags(address()); }
     /** @return the value of the {@code num_glyphs} field. */
-    @NativeType("FT_Long")
-    public long num_glyphs() { return nnum_glyphs(address()); }
+    public @NativeType("FT_Long") long num_glyphs() { return nnum_glyphs(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code family_name} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer family_name() { return nfamily_name(address()); }
+    public @NativeType("FT_String *") ByteBuffer family_name() { return nfamily_name(address()); }
     /** @return the null-terminated string pointed to by the {@code family_name} field. */
-    @NativeType("FT_String *")
-    public String family_nameString() { return nfamily_nameString(address()); }
+    public @NativeType("FT_String *") String family_nameString() { return nfamily_nameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code style_name} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer style_name() { return nstyle_name(address()); }
+    public @NativeType("FT_String *") ByteBuffer style_name() { return nstyle_name(address()); }
     /** @return the null-terminated string pointed to by the {@code style_name} field. */
-    @NativeType("FT_String *")
-    public String style_nameString() { return nstyle_nameString(address()); }
+    public @NativeType("FT_String *") String style_nameString() { return nstyle_nameString(address()); }
     /** @return the value of the {@code num_fixed_sizes} field. */
-    @NativeType("FT_Int")
-    public int num_fixed_sizes() { return nnum_fixed_sizes(address()); }
+    public @NativeType("FT_Int") int num_fixed_sizes() { return nnum_fixed_sizes(address()); }
     /** @return a {@link FT_Bitmap_Size.Buffer} view of the struct array pointed to by the {@code available_sizes} field. */
-    @NativeType("FT_Bitmap_Size *")
-    public FT_Bitmap_Size.@Nullable Buffer available_sizes() { return navailable_sizes(address()); }
+    public @NativeType("FT_Bitmap_Size *") FT_Bitmap_Size.@Nullable Buffer available_sizes() { return navailable_sizes(address()); }
     /** @return the value of the {@code num_charmaps} field. */
-    @NativeType("FT_Int")
-    public int num_charmaps() { return nnum_charmaps(address()); }
+    public @NativeType("FT_Int") int num_charmaps() { return nnum_charmaps(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code charmaps} field. */
-    @NativeType("FT_CharMap *")
-    public PointerBuffer charmaps() { return ncharmaps(address()); }
+    public @NativeType("FT_CharMap *") PointerBuffer charmaps() { return ncharmaps(address()); }
     /** @return a {@link FT_Generic} view of the {@code generic} field. */
     public FT_Generic generic() { return ngeneric(address()); }
     /** @return a {@link FT_BBox} view of the {@code bbox} field. */
     public FT_BBox bbox() { return nbbox(address()); }
     /** @return the value of the {@code units_per_EM} field. */
-    @NativeType("FT_UShort")
-    public short units_per_EM() { return nunits_per_EM(address()); }
+    public @NativeType("FT_UShort") short units_per_EM() { return nunits_per_EM(address()); }
     /** @return the value of the {@code ascender} field. */
-    @NativeType("FT_Short")
-    public short ascender() { return nascender(address()); }
+    public @NativeType("FT_Short") short ascender() { return nascender(address()); }
     /** @return the value of the {@code descender} field. */
-    @NativeType("FT_Short")
-    public short descender() { return ndescender(address()); }
+    public @NativeType("FT_Short") short descender() { return ndescender(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("FT_Short")
-    public short height() { return nheight(address()); }
+    public @NativeType("FT_Short") short height() { return nheight(address()); }
     /** @return the value of the {@code max_advance_width} field. */
-    @NativeType("FT_Short")
-    public short max_advance_width() { return nmax_advance_width(address()); }
+    public @NativeType("FT_Short") short max_advance_width() { return nmax_advance_width(address()); }
     /** @return the value of the {@code max_advance_height} field. */
-    @NativeType("FT_Short")
-    public short max_advance_height() { return nmax_advance_height(address()); }
+    public @NativeType("FT_Short") short max_advance_height() { return nmax_advance_height(address()); }
     /** @return the value of the {@code underline_position} field. */
-    @NativeType("FT_Short")
-    public short underline_position() { return nunderline_position(address()); }
+    public @NativeType("FT_Short") short underline_position() { return nunderline_position(address()); }
     /** @return the value of the {@code underline_thickness} field. */
-    @NativeType("FT_Short")
-    public short underline_thickness() { return nunderline_thickness(address()); }
+    public @NativeType("FT_Short") short underline_thickness() { return nunderline_thickness(address()); }
     /** @return a {@link FT_GlyphSlot} view of the struct pointed to by the {@code glyph} field. */
     public @Nullable FT_GlyphSlot glyph() { return nglyph(address()); }
     /** @return a {@link FT_Size} view of the struct pointed to by the {@code size} field. */
@@ -293,57 +273,57 @@ public class FT_Face extends Struct<FT_Face> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_faces}. */
+    /** Unsafe version of {@link #num_faces() num_faces}. */
     public static long nnum_faces(long struct) { return memGetCLong(struct + FT_Face.NUM_FACES); }
-    /** Unsafe version of {@link #face_index}. */
+    /** Unsafe version of {@link #face_index() face_index}. */
     public static long nface_index(long struct) { return memGetCLong(struct + FT_Face.FACE_INDEX); }
-    /** Unsafe version of {@link #face_flags}. */
+    /** Unsafe version of {@link #face_flags() face_flags}. */
     public static long nface_flags(long struct) { return memGetCLong(struct + FT_Face.FACE_FLAGS); }
-    /** Unsafe version of {@link #style_flags}. */
+    /** Unsafe version of {@link #style_flags() style_flags}. */
     public static long nstyle_flags(long struct) { return memGetCLong(struct + FT_Face.STYLE_FLAGS); }
-    /** Unsafe version of {@link #num_glyphs}. */
+    /** Unsafe version of {@link #num_glyphs() num_glyphs}. */
     public static long nnum_glyphs(long struct) { return memGetCLong(struct + FT_Face.NUM_GLYPHS); }
-    /** Unsafe version of {@link #family_name}. */
+    /** Unsafe version of {@link #family_name() family_name}. */
     public static ByteBuffer nfamily_name(long struct) { return memByteBufferNT1(memGetAddress(struct + FT_Face.FAMILY_NAME)); }
-    /** Unsafe version of {@link #family_nameString}. */
+    /** Unsafe version of {@link #family_nameString() family_nameString}. */
     public static String nfamily_nameString(long struct) { return memUTF8(memGetAddress(struct + FT_Face.FAMILY_NAME)); }
-    /** Unsafe version of {@link #style_name}. */
+    /** Unsafe version of {@link #style_name() style_name}. */
     public static ByteBuffer nstyle_name(long struct) { return memByteBufferNT1(memGetAddress(struct + FT_Face.STYLE_NAME)); }
-    /** Unsafe version of {@link #style_nameString}. */
+    /** Unsafe version of {@link #style_nameString() style_nameString}. */
     public static String nstyle_nameString(long struct) { return memUTF8(memGetAddress(struct + FT_Face.STYLE_NAME)); }
-    /** Unsafe version of {@link #num_fixed_sizes}. */
+    /** Unsafe version of {@link #num_fixed_sizes() num_fixed_sizes}. */
     public static int nnum_fixed_sizes(long struct) { return memGetInt(struct + FT_Face.NUM_FIXED_SIZES); }
-    /** Unsafe version of {@link #available_sizes}. */
+    /** Unsafe version of {@link #available_sizes() available_sizes}. */
     public static FT_Bitmap_Size.@Nullable Buffer navailable_sizes(long struct) { return FT_Bitmap_Size.createSafe(memGetAddress(struct + FT_Face.AVAILABLE_SIZES), nnum_fixed_sizes(struct)); }
-    /** Unsafe version of {@link #num_charmaps}. */
+    /** Unsafe version of {@link #num_charmaps() num_charmaps}. */
     public static int nnum_charmaps(long struct) { return memGetInt(struct + FT_Face.NUM_CHARMAPS); }
     /** Unsafe version of {@link #charmaps() charmaps}. */
     public static PointerBuffer ncharmaps(long struct) { return memPointerBuffer(memGetAddress(struct + FT_Face.CHARMAPS), nnum_charmaps(struct)); }
-    /** Unsafe version of {@link #generic}. */
+    /** Unsafe version of {@link #generic() generic}. */
     public static FT_Generic ngeneric(long struct) { return FT_Generic.create(struct + FT_Face.GENERIC); }
-    /** Unsafe version of {@link #bbox}. */
+    /** Unsafe version of {@link #bbox() bbox}. */
     public static FT_BBox nbbox(long struct) { return FT_BBox.create(struct + FT_Face.BBOX); }
-    /** Unsafe version of {@link #units_per_EM}. */
+    /** Unsafe version of {@link #units_per_EM() units_per_EM}. */
     public static short nunits_per_EM(long struct) { return memGetShort(struct + FT_Face.UNITS_PER_EM); }
-    /** Unsafe version of {@link #ascender}. */
+    /** Unsafe version of {@link #ascender() ascender}. */
     public static short nascender(long struct) { return memGetShort(struct + FT_Face.ASCENDER); }
-    /** Unsafe version of {@link #descender}. */
+    /** Unsafe version of {@link #descender() descender}. */
     public static short ndescender(long struct) { return memGetShort(struct + FT_Face.DESCENDER); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static short nheight(long struct) { return memGetShort(struct + FT_Face.HEIGHT); }
-    /** Unsafe version of {@link #max_advance_width}. */
+    /** Unsafe version of {@link #max_advance_width() max_advance_width}. */
     public static short nmax_advance_width(long struct) { return memGetShort(struct + FT_Face.MAX_ADVANCE_WIDTH); }
-    /** Unsafe version of {@link #max_advance_height}. */
+    /** Unsafe version of {@link #max_advance_height() max_advance_height}. */
     public static short nmax_advance_height(long struct) { return memGetShort(struct + FT_Face.MAX_ADVANCE_HEIGHT); }
-    /** Unsafe version of {@link #underline_position}. */
+    /** Unsafe version of {@link #underline_position() underline_position}. */
     public static short nunderline_position(long struct) { return memGetShort(struct + FT_Face.UNDERLINE_POSITION); }
-    /** Unsafe version of {@link #underline_thickness}. */
+    /** Unsafe version of {@link #underline_thickness() underline_thickness}. */
     public static short nunderline_thickness(long struct) { return memGetShort(struct + FT_Face.UNDERLINE_THICKNESS); }
-    /** Unsafe version of {@link #glyph}. */
+    /** Unsafe version of {@link #glyph() glyph}. */
     public static @Nullable FT_GlyphSlot nglyph(long struct) { return FT_GlyphSlot.createSafe(memGetAddress(struct + FT_Face.GLYPH)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static @Nullable FT_Size nsize(long struct) { return FT_Size.createSafe(memGetAddress(struct + FT_Face.SIZE)); }
-    /** Unsafe version of {@link #charmap}. */
+    /** Unsafe version of {@link #charmap() charmap}. */
     public static @Nullable FT_CharMap ncharmap(long struct) { return FT_CharMap.createSafe(memGetAddress(struct + FT_Face.CHARMAP)); }
     static long ndriver(long struct) { return memGetAddress(struct + FT_Face.DRIVER); }
     static @Nullable FT_Memory nmemory(long struct) { return FT_Memory.createSafe(memGetAddress(struct + FT_Face.MEMORY)); }
@@ -397,72 +377,51 @@ public class FT_Face extends Struct<FT_Face> {
         }
 
         /** @return the value of the {@code num_faces} field. */
-        @NativeType("FT_Long")
-        public long num_faces() { return FT_Face.nnum_faces(address()); }
+        public @NativeType("FT_Long") long num_faces() { return FT_Face.nnum_faces(address()); }
         /** @return the value of the {@code face_index} field. */
-        @NativeType("FT_Long")
-        public long face_index() { return FT_Face.nface_index(address()); }
+        public @NativeType("FT_Long") long face_index() { return FT_Face.nface_index(address()); }
         /** @return the value of the {@code face_flags} field. */
-        @NativeType("FT_Long")
-        public long face_flags() { return FT_Face.nface_flags(address()); }
+        public @NativeType("FT_Long") long face_flags() { return FT_Face.nface_flags(address()); }
         /** @return the value of the {@code style_flags} field. */
-        @NativeType("FT_Long")
-        public long style_flags() { return FT_Face.nstyle_flags(address()); }
+        public @NativeType("FT_Long") long style_flags() { return FT_Face.nstyle_flags(address()); }
         /** @return the value of the {@code num_glyphs} field. */
-        @NativeType("FT_Long")
-        public long num_glyphs() { return FT_Face.nnum_glyphs(address()); }
+        public @NativeType("FT_Long") long num_glyphs() { return FT_Face.nnum_glyphs(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code family_name} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer family_name() { return FT_Face.nfamily_name(address()); }
+        public @NativeType("FT_String *") ByteBuffer family_name() { return FT_Face.nfamily_name(address()); }
         /** @return the null-terminated string pointed to by the {@code family_name} field. */
-        @NativeType("FT_String *")
-        public String family_nameString() { return FT_Face.nfamily_nameString(address()); }
+        public @NativeType("FT_String *") String family_nameString() { return FT_Face.nfamily_nameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code style_name} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer style_name() { return FT_Face.nstyle_name(address()); }
+        public @NativeType("FT_String *") ByteBuffer style_name() { return FT_Face.nstyle_name(address()); }
         /** @return the null-terminated string pointed to by the {@code style_name} field. */
-        @NativeType("FT_String *")
-        public String style_nameString() { return FT_Face.nstyle_nameString(address()); }
+        public @NativeType("FT_String *") String style_nameString() { return FT_Face.nstyle_nameString(address()); }
         /** @return the value of the {@code num_fixed_sizes} field. */
-        @NativeType("FT_Int")
-        public int num_fixed_sizes() { return FT_Face.nnum_fixed_sizes(address()); }
+        public @NativeType("FT_Int") int num_fixed_sizes() { return FT_Face.nnum_fixed_sizes(address()); }
         /** @return a {@link FT_Bitmap_Size.Buffer} view of the struct array pointed to by the {@code available_sizes} field. */
-        @NativeType("FT_Bitmap_Size *")
-        public FT_Bitmap_Size.@Nullable Buffer available_sizes() { return FT_Face.navailable_sizes(address()); }
+        public @NativeType("FT_Bitmap_Size *") FT_Bitmap_Size.@Nullable Buffer available_sizes() { return FT_Face.navailable_sizes(address()); }
         /** @return the value of the {@code num_charmaps} field. */
-        @NativeType("FT_Int")
-        public int num_charmaps() { return FT_Face.nnum_charmaps(address()); }
+        public @NativeType("FT_Int") int num_charmaps() { return FT_Face.nnum_charmaps(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code charmaps} field. */
-        @NativeType("FT_CharMap *")
-        public PointerBuffer charmaps() { return FT_Face.ncharmaps(address()); }
+        public @NativeType("FT_CharMap *") PointerBuffer charmaps() { return FT_Face.ncharmaps(address()); }
         /** @return a {@link FT_Generic} view of the {@code generic} field. */
         public FT_Generic generic() { return FT_Face.ngeneric(address()); }
         /** @return a {@link FT_BBox} view of the {@code bbox} field. */
         public FT_BBox bbox() { return FT_Face.nbbox(address()); }
         /** @return the value of the {@code units_per_EM} field. */
-        @NativeType("FT_UShort")
-        public short units_per_EM() { return FT_Face.nunits_per_EM(address()); }
+        public @NativeType("FT_UShort") short units_per_EM() { return FT_Face.nunits_per_EM(address()); }
         /** @return the value of the {@code ascender} field. */
-        @NativeType("FT_Short")
-        public short ascender() { return FT_Face.nascender(address()); }
+        public @NativeType("FT_Short") short ascender() { return FT_Face.nascender(address()); }
         /** @return the value of the {@code descender} field. */
-        @NativeType("FT_Short")
-        public short descender() { return FT_Face.ndescender(address()); }
+        public @NativeType("FT_Short") short descender() { return FT_Face.ndescender(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("FT_Short")
-        public short height() { return FT_Face.nheight(address()); }
+        public @NativeType("FT_Short") short height() { return FT_Face.nheight(address()); }
         /** @return the value of the {@code max_advance_width} field. */
-        @NativeType("FT_Short")
-        public short max_advance_width() { return FT_Face.nmax_advance_width(address()); }
+        public @NativeType("FT_Short") short max_advance_width() { return FT_Face.nmax_advance_width(address()); }
         /** @return the value of the {@code max_advance_height} field. */
-        @NativeType("FT_Short")
-        public short max_advance_height() { return FT_Face.nmax_advance_height(address()); }
+        public @NativeType("FT_Short") short max_advance_height() { return FT_Face.nmax_advance_height(address()); }
         /** @return the value of the {@code underline_position} field. */
-        @NativeType("FT_Short")
-        public short underline_position() { return FT_Face.nunderline_position(address()); }
+        public @NativeType("FT_Short") short underline_position() { return FT_Face.nunderline_position(address()); }
         /** @return the value of the {@code underline_thickness} field. */
-        @NativeType("FT_Short")
-        public short underline_thickness() { return FT_Face.nunderline_thickness(address()); }
+        public @NativeType("FT_Short") short underline_thickness() { return FT_Face.nunderline_thickness(address()); }
         /** @return a {@link FT_GlyphSlot} view of the struct pointed to by the {@code glyph} field. */
         public @Nullable FT_GlyphSlot glyph() { return FT_Face.nglyph(address()); }
         /** @return a {@link FT_Size} view of the struct pointed to by the {@code size} field. */

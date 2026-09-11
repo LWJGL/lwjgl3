@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI extends Struc
         CLUSTERSHADINGRATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code clusterShadingRate} field. */
-    @NativeType("VkBool32")
-    public boolean clusterShadingRate() { return nclusterShadingRate(address()) != 0; }
+    public @NativeType("VkBool32") boolean clusterShadingRate() { return nclusterShadingRate(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI extends Struc
         sType(sType);
         pNext(pNext);
         clusterShadingRate(clusterShadingRate);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI extends Struc
 
     /** Returns a new {@code VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI extends Struc
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.PNEXT); }
-    /** Unsafe version of {@link #clusterShadingRate}. */
+    /** Unsafe version of {@link #clusterShadingRate() clusterShadingRate}. */
     public static int nclusterShadingRate(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.CLUSTERSHADINGRATE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI extends Struc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.npNext(address()); }
         /** @return the value of the {@code clusterShadingRate} field. */
-        @NativeType("VkBool32")
-        public boolean clusterShadingRate() { return VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.nclusterShadingRate(address()) != 0; }
+        public @NativeType("VkBool32") boolean clusterShadingRate() { return VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.nclusterShadingRate(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceClusterCullingShaderVrsFeaturesHUAWEI.nsType(address(), value); return this; }

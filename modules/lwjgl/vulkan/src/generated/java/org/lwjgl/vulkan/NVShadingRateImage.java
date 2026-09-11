@@ -7,13 +7,27 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVShadingRateImage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBindShadingRateImageNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long imageView, @FFMUnsigned int imageLayout);
+        void CmdSetViewportShadingRatePaletteNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstViewport, @FFMUnsigned int viewportCount, @FFMPointer long pShadingRatePalettes);
+        void CmdSetCoarseSampleOrderNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int sampleOrderType, @FFMUnsigned int customSampleOrderCount, @FFMNullable @FFMPointer long pCustomSampleOrders);
+    }
 
     public static final int VK_NV_SHADING_RATE_IMAGE_SPEC_VERSION = 3;
 
@@ -65,23 +79,19 @@ public class NVShadingRateImage {
 
     /** {@code void vkCmdBindShadingRateImageNV(VkCommandBuffer commandBuffer, VkImageView imageView, VkImageLayout imageLayout)} */
     public static void vkCmdBindShadingRateImageNV(VkCommandBuffer commandBuffer, @NativeType("VkImageView") long imageView, @NativeType("VkImageLayout") int imageLayout) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindShadingRateImageNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), imageView, imageLayout, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindShadingRateImageNV;
+        $.CmdBindShadingRateImageNV(__functionAddress, commandBuffer.address(), imageView, imageLayout);
     }
 
     // --- [ vkCmdSetViewportShadingRatePaletteNV ] ---
 
     /** {@code void vkCmdSetViewportShadingRatePaletteNV(VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount, VkShadingRatePaletteNV const * pShadingRatePalettes)} */
     public static void nvkCmdSetViewportShadingRatePaletteNV(VkCommandBuffer commandBuffer, int firstViewport, int viewportCount, long pShadingRatePalettes) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetViewportShadingRatePaletteNV;
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetViewportShadingRatePaletteNV;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pShadingRatePalettes, viewportCount, VkShadingRatePaletteNV.SIZEOF, VkShadingRatePaletteNV::validate);
         }
-        callPPV(commandBuffer.address(), firstViewport, viewportCount, pShadingRatePalettes, __functionAddress);
+        $.CmdSetViewportShadingRatePaletteNV(__functionAddress, commandBuffer.address(), firstViewport, viewportCount, pShadingRatePalettes);
     }
 
     /** {@code void vkCmdSetViewportShadingRatePaletteNV(VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount, VkShadingRatePaletteNV const * pShadingRatePalettes)} */
@@ -93,12 +103,13 @@ public class NVShadingRateImage {
 
     /** {@code void vkCmdSetCoarseSampleOrderNV(VkCommandBuffer commandBuffer, VkCoarseSampleOrderTypeNV sampleOrderType, uint32_t customSampleOrderCount, VkCoarseSampleOrderCustomNV const * pCustomSampleOrders)} */
     public static void nvkCmdSetCoarseSampleOrderNV(VkCommandBuffer commandBuffer, int sampleOrderType, int customSampleOrderCount, long pCustomSampleOrders) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoarseSampleOrderNV;
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCoarseSampleOrderNV;
         if (CHECKS) {
-            check(__functionAddress);
-            if (pCustomSampleOrders != NULL) { Struct.validate(pCustomSampleOrders, customSampleOrderCount, VkCoarseSampleOrderCustomNV.SIZEOF, VkCoarseSampleOrderCustomNV::validate); }
+            if (pCustomSampleOrders != NULL) {
+                Struct.validate(pCustomSampleOrders, customSampleOrderCount, VkCoarseSampleOrderCustomNV.SIZEOF, VkCoarseSampleOrderCustomNV::validate);
+            }
         }
-        callPPV(commandBuffer.address(), sampleOrderType, customSampleOrderCount, pCustomSampleOrders, __functionAddress);
+        $.CmdSetCoarseSampleOrderNV(__functionAddress, commandBuffer.address(), sampleOrderType, customSampleOrderCount, pCustomSampleOrders);
     }
 
     /** {@code void vkCmdSetCoarseSampleOrderNV(VkCommandBuffer commandBuffer, VkCoarseSampleOrderTypeNV sampleOrderType, uint32_t customSampleOrderCount, VkCoarseSampleOrderCustomNV const * pCustomSampleOrders)} */

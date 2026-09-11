@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
         SPATIALREFERENCEIMAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialImageTrackingDatabaseCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spatialReferenceImageCount} field. */
-    @NativeType("uint32_t")
-    public int spatialReferenceImageCount() { return nspatialReferenceImageCount(address()); }
+    public @NativeType("uint32_t") int spatialReferenceImageCount() { return nspatialReferenceImageCount(address()); }
     /** @return a {@link XrSpatialReferenceImageEXT.Buffer} view of the struct array pointed to by the {@code spatialReferenceImages} field. */
-    @NativeType("XrSpatialReferenceImageEXT const *")
-    public XrSpatialReferenceImageEXT.Buffer spatialReferenceImages() { return nspatialReferenceImages(address()); }
+    public @NativeType("XrSpatialReferenceImageEXT const *") XrSpatialReferenceImageEXT.Buffer spatialReferenceImages() { return nspatialReferenceImages(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialImageTrackingDatabaseCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
         type(type);
         next(next);
         spatialReferenceImages(spatialReferenceImages);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
 
     /** Returns a new {@code XrSpatialImageTrackingDatabaseCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialImageTrackingDatabaseCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialImageTrackingDatabaseCreateInfoEXT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
      * @param capacity the buffer capacity
      */
     public static XrSpatialImageTrackingDatabaseCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #spatialReferenceImageCount}. */
+    /** Unsafe version of {@link #spatialReferenceImageCount() spatialReferenceImageCount}. */
     public static int nspatialReferenceImageCount(long struct) { return memGetInt(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.SPATIALREFERENCEIMAGECOUNT); }
-    /** Unsafe version of {@link #spatialReferenceImages}. */
+    /** Unsafe version of {@link #spatialReferenceImages() spatialReferenceImages}. */
     public static XrSpatialReferenceImageEXT.Buffer nspatialReferenceImages(long struct) { return XrSpatialReferenceImageEXT.create(memGetAddress(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.SPATIALREFERENCEIMAGES), nspatialReferenceImageCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -257,7 +252,10 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
     /** Sets the specified value to the {@code spatialReferenceImageCount} field of the specified {@code struct}. */
     public static void nspatialReferenceImageCount(long struct, int value) { memPutInt(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.SPATIALREFERENCEIMAGECOUNT, value); }
     /** Unsafe version of {@link #spatialReferenceImages(XrSpatialReferenceImageEXT.Buffer) spatialReferenceImages}. */
-    public static void nspatialReferenceImages(long struct, XrSpatialReferenceImageEXT.Buffer value) { memPutAddress(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.SPATIALREFERENCEIMAGES, value.address()); nspatialReferenceImageCount(struct, value.remaining()); }
+    public static void nspatialReferenceImages(long struct, XrSpatialReferenceImageEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.SPATIALREFERENCEIMAGES, value.address());
+        nspatialReferenceImageCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -266,7 +264,7 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
      */
     public static void validate(long struct) {
         int spatialReferenceImageCount = nspatialReferenceImageCount(struct);
-        long spatialReferenceImages = memGetAddress(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.SPATIALREFERENCEIMAGES);
+        var spatialReferenceImages = memGetAddress(struct + XrSpatialImageTrackingDatabaseCreateInfoEXT.SPATIALREFERENCEIMAGES);
         check(spatialReferenceImages);
         validate(spatialReferenceImages, spatialReferenceImageCount, XrSpatialReferenceImageEXT.SIZEOF, XrSpatialReferenceImageEXT::validate);
     }
@@ -315,17 +313,13 @@ public class XrSpatialImageTrackingDatabaseCreateInfoEXT extends Struct<XrSpatia
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code spatialReferenceImageCount} field. */
-        @NativeType("uint32_t")
-        public int spatialReferenceImageCount() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.nspatialReferenceImageCount(address()); }
+        public @NativeType("uint32_t") int spatialReferenceImageCount() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.nspatialReferenceImageCount(address()); }
         /** @return a {@link XrSpatialReferenceImageEXT.Buffer} view of the struct array pointed to by the {@code spatialReferenceImages} field. */
-        @NativeType("XrSpatialReferenceImageEXT const *")
-        public XrSpatialReferenceImageEXT.Buffer spatialReferenceImages() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.nspatialReferenceImages(address()); }
+        public @NativeType("XrSpatialReferenceImageEXT const *") XrSpatialReferenceImageEXT.Buffer spatialReferenceImages() { return XrSpatialImageTrackingDatabaseCreateInfoEXT.nspatialReferenceImages(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialImageTrackingDatabaseCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialImageTrackingDatabaseCreateInfoEXT.ntype(address(), value); return this; }

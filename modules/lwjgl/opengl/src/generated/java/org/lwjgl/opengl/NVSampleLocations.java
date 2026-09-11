@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVSampleLocations {
@@ -59,23 +57,5 @@ public class NVSampleLocations {
 
     /** {@code void glResolveDepthValuesNV(void)} */
     public static native void glResolveDepthValuesNV();
-
-    /** {@code void glFramebufferSampleLocationsfvNV(GLenum target, GLuint start, GLsizei count, GLfloat const * v)} */
-    public static void glFramebufferSampleLocationsfvNV(@NativeType("GLenum") int target, @NativeType("GLuint") int start, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glFramebufferSampleLocationsfvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, start, v.length >> 1, v, __functionAddress);
-    }
-
-    /** {@code void glNamedFramebufferSampleLocationsfvNV(GLuint framebuffer, GLuint start, GLsizei count, GLfloat const * v)} */
-    public static void glNamedFramebufferSampleLocationsfvNV(@NativeType("GLuint") int framebuffer, @NativeType("GLuint") int start, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glNamedFramebufferSampleLocationsfvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(framebuffer, start, v.length >> 1, v, __functionAddress);
-    }
 
 }

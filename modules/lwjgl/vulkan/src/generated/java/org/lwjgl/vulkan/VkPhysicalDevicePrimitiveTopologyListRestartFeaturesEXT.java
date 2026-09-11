@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT extends Str
         PRIMITIVETOPOLOGYPATCHLISTRESTART;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT extends Str
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code primitiveTopologyListRestart} field. */
-    @NativeType("VkBool32")
-    public boolean primitiveTopologyListRestart() { return nprimitiveTopologyListRestart(address()) != 0; }
+    public @NativeType("VkBool32") boolean primitiveTopologyListRestart() { return nprimitiveTopologyListRestart(address()) != 0; }
     /** @return the value of the {@code primitiveTopologyPatchListRestart} field. */
-    @NativeType("VkBool32")
-    public boolean primitiveTopologyPatchListRestart() { return nprimitiveTopologyPatchListRestart(address()) != 0; }
+    public @NativeType("VkBool32") boolean primitiveTopologyPatchListRestart() { return nprimitiveTopologyPatchListRestart(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT extends Str
         pNext(pNext);
         primitiveTopologyListRestart(primitiveTopologyListRestart);
         primitiveTopologyPatchListRestart(primitiveTopologyPatchListRestart);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT extends Str
 
     /** Returns a new {@code VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT extends Str
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT extends Str
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #primitiveTopologyListRestart}. */
+    /** Unsafe version of {@link #primitiveTopologyListRestart() primitiveTopologyListRestart}. */
     public static int nprimitiveTopologyListRestart(long struct) { return memGetInt(struct + VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.PRIMITIVETOPOLOGYLISTRESTART); }
-    /** Unsafe version of {@link #primitiveTopologyPatchListRestart}. */
+    /** Unsafe version of {@link #primitiveTopologyPatchListRestart() primitiveTopologyPatchListRestart}. */
     public static int nprimitiveTopologyPatchListRestart(long struct) { return memGetInt(struct + VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.PRIMITIVETOPOLOGYPATCHLISTRESTART); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT extends Str
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code primitiveTopologyListRestart} field. */
-        @NativeType("VkBool32")
-        public boolean primitiveTopologyListRestart() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.nprimitiveTopologyListRestart(address()) != 0; }
+        public @NativeType("VkBool32") boolean primitiveTopologyListRestart() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.nprimitiveTopologyListRestart(address()) != 0; }
         /** @return the value of the {@code primitiveTopologyPatchListRestart} field. */
-        @NativeType("VkBool32")
-        public boolean primitiveTopologyPatchListRestart() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.nprimitiveTopologyPatchListRestart(address()) != 0; }
+        public @NativeType("VkBool32") boolean primitiveTopologyPatchListRestart() { return VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.nprimitiveTopologyPatchListRestart(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePrimitiveTopologyListRestartFeaturesEXT.nsType(address(), value); return this; }

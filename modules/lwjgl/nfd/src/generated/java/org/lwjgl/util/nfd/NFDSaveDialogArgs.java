@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
     static {
         NFDWindowHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE),
@@ -80,33 +79,27 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NFDSaveDialogArgs(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NFDFilterItem.Buffer} view of the struct array pointed to by the {@code filterList} field. */
-    @NativeType("nfdfilteritem_t const *")
-    public NFDFilterItem.@Nullable Buffer filterList() { return nfilterList(address()); }
+    public @NativeType("nfdfilteritem_t const *") NFDFilterItem.@Nullable Buffer filterList() { return nfilterList(address()); }
     /** @return the value of the {@code filterCount} field. */
-    @NativeType("nfdfiltersize_t")
-    public int filterCount() { return nfilterCount(address()); }
+    public @NativeType("nfdfiltersize_t") int filterCount() { return nfilterCount(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code defaultPath} field. */
-    @NativeType("nfdchar_t const *")
-    public @Nullable ByteBuffer defaultPath() { return ndefaultPath(address()); }
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer defaultPath() { return ndefaultPath(address()); }
     /** @return the null-terminated string pointed to by the {@code defaultPath} field. */
-    @NativeType("nfdchar_t const *")
-    public @Nullable String defaultPathString() { return ndefaultPathString(address()); }
+    public @Nullable @NativeType("nfdchar_t const *") String defaultPathString() { return ndefaultPathString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code defaultName} field. */
-    @NativeType("nfdchar_t const *")
-    public @Nullable ByteBuffer defaultName() { return ndefaultName(address()); }
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer defaultName() { return ndefaultName(address()); }
     /** @return the null-terminated string pointed to by the {@code defaultName} field. */
-    @NativeType("nfdchar_t const *")
-    public @Nullable String defaultNameString() { return ndefaultNameString(address()); }
+    public @Nullable @NativeType("nfdchar_t const *") String defaultNameString() { return ndefaultNameString(address()); }
     /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
-    @NativeType("nfdwindowhandle_t")
-    public NFDWindowHandle parentWindow() { return nparentWindow(address()); }
+    public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return nparentWindow(address()); }
 
     /** Sets the address of the specified {@link NFDFilterItem.Buffer} to the {@code filterList} field. */
     public NFDSaveDialogArgs filterList(@NativeType("nfdfilteritem_t const *") NFDFilterItem.@Nullable Buffer value) { nfilterList(address(), value); return this; }
@@ -130,7 +123,6 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
         defaultPath(defaultPath);
         defaultName(defaultName);
         parentWindow(parentWindow);
-
         return this;
     }
 
@@ -160,7 +152,7 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
 
     /** Returns a new {@code NFDSaveDialogArgs} instance allocated with {@link BufferUtils}. */
     public static NFDSaveDialogArgs create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NFDSaveDialogArgs(memAddress(container), container);
     }
 
@@ -198,7 +190,7 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
      * @param capacity the buffer capacity
      */
     public static NFDSaveDialogArgs.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,33 +249,40 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #filterList}. */
+    /** Unsafe version of {@link #filterList() filterList}. */
     public static NFDFilterItem.@Nullable Buffer nfilterList(long struct) { return NFDFilterItem.createSafe(memGetAddress(struct + NFDSaveDialogArgs.FILTERLIST), nfilterCount(struct)); }
-    /** Unsafe version of {@link #filterCount}. */
+    /** Unsafe version of {@link #filterCount() filterCount}. */
     public static int nfilterCount(long struct) { return memGetInt(struct + NFDSaveDialogArgs.FILTERCOUNT); }
-    /** Unsafe version of {@link #defaultPath}. */
+    /** Unsafe version of {@link #defaultPath() defaultPath}. */
     public static @Nullable ByteBuffer ndefaultPath(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDSaveDialogArgs.DEFAULTPATH)); }
-    /** Unsafe version of {@link #defaultPathString}. */
+    /** Unsafe version of {@link #defaultPathString() defaultPathString}. */
     public static @Nullable String ndefaultPathString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDSaveDialogArgs.DEFAULTPATH)); }
-    /** Unsafe version of {@link #defaultName}. */
+    /** Unsafe version of {@link #defaultName() defaultName}. */
     public static @Nullable ByteBuffer ndefaultName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDSaveDialogArgs.DEFAULTNAME)); }
-    /** Unsafe version of {@link #defaultNameString}. */
+    /** Unsafe version of {@link #defaultNameString() defaultNameString}. */
     public static @Nullable String ndefaultNameString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDSaveDialogArgs.DEFAULTNAME)); }
-    /** Unsafe version of {@link #parentWindow}. */
+    /** Unsafe version of {@link #parentWindow() parentWindow}. */
     public static NFDWindowHandle nparentWindow(long struct) { return NFDWindowHandle.create(struct + NFDSaveDialogArgs.PARENTWINDOW); }
 
     /** Unsafe version of {@link #filterList(NFDFilterItem.Buffer) filterList}. */
-    public static void nfilterList(long struct, NFDFilterItem.@Nullable Buffer value) { memPutAddress(struct + NFDSaveDialogArgs.FILTERLIST, memAddressSafe(value)); nfilterCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nfilterList(long struct, NFDFilterItem.@Nullable Buffer value) {
+        memPutAddress(struct + NFDSaveDialogArgs.FILTERLIST, memAddressSafe(value));
+        nfilterCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code filterCount} field of the specified {@code struct}. */
     public static void nfilterCount(long struct, int value) { memPutInt(struct + NFDSaveDialogArgs.FILTERCOUNT, value); }
     /** Unsafe version of {@link #defaultPath(ByteBuffer) defaultPath}. */
     public static void ndefaultPath(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + NFDSaveDialogArgs.DEFAULTPATH, memAddressSafe(value));
     }
     /** Unsafe version of {@link #defaultName(ByteBuffer) defaultName}. */
     public static void ndefaultName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + NFDSaveDialogArgs.DEFAULTNAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #parentWindow(NFDWindowHandle) parentWindow}. */
@@ -297,7 +296,7 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
     public static void validate(long struct) {
         int filterCount = nfilterCount(struct);
         if (filterCount != 0) {
-            long filterList = memGetAddress(struct + NFDSaveDialogArgs.FILTERLIST);
+            var filterList = memGetAddress(struct + NFDSaveDialogArgs.FILTERLIST);
             check(filterList);
             validate(filterList, filterCount, NFDFilterItem.SIZEOF, NFDFilterItem::validate);
         }
@@ -347,26 +346,19 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
         }
 
         /** @return a {@link NFDFilterItem.Buffer} view of the struct array pointed to by the {@code filterList} field. */
-        @NativeType("nfdfilteritem_t const *")
-        public NFDFilterItem.@Nullable Buffer filterList() { return NFDSaveDialogArgs.nfilterList(address()); }
+        public @NativeType("nfdfilteritem_t const *") NFDFilterItem.@Nullable Buffer filterList() { return NFDSaveDialogArgs.nfilterList(address()); }
         /** @return the value of the {@code filterCount} field. */
-        @NativeType("nfdfiltersize_t")
-        public int filterCount() { return NFDSaveDialogArgs.nfilterCount(address()); }
+        public @NativeType("nfdfiltersize_t") int filterCount() { return NFDSaveDialogArgs.nfilterCount(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code defaultPath} field. */
-        @NativeType("nfdchar_t const *")
-        public @Nullable ByteBuffer defaultPath() { return NFDSaveDialogArgs.ndefaultPath(address()); }
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer defaultPath() { return NFDSaveDialogArgs.ndefaultPath(address()); }
         /** @return the null-terminated string pointed to by the {@code defaultPath} field. */
-        @NativeType("nfdchar_t const *")
-        public @Nullable String defaultPathString() { return NFDSaveDialogArgs.ndefaultPathString(address()); }
+        public @Nullable @NativeType("nfdchar_t const *") String defaultPathString() { return NFDSaveDialogArgs.ndefaultPathString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code defaultName} field. */
-        @NativeType("nfdchar_t const *")
-        public @Nullable ByteBuffer defaultName() { return NFDSaveDialogArgs.ndefaultName(address()); }
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer defaultName() { return NFDSaveDialogArgs.ndefaultName(address()); }
         /** @return the null-terminated string pointed to by the {@code defaultName} field. */
-        @NativeType("nfdchar_t const *")
-        public @Nullable String defaultNameString() { return NFDSaveDialogArgs.ndefaultNameString(address()); }
+        public @Nullable @NativeType("nfdchar_t const *") String defaultNameString() { return NFDSaveDialogArgs.ndefaultNameString(address()); }
         /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
-        @NativeType("nfdwindowhandle_t")
-        public NFDWindowHandle parentWindow() { return NFDSaveDialogArgs.nparentWindow(address()); }
+        public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return NFDSaveDialogArgs.nparentWindow(address()); }
 
         /** Sets the address of the specified {@link NFDFilterItem.Buffer} to the {@code filterList} field. */
         public NFDSaveDialogArgs.Buffer filterList(@NativeType("nfdfilteritem_t const *") NFDFilterItem.@Nullable Buffer value) { NFDSaveDialogArgs.nfilterList(address(), value); return this; }

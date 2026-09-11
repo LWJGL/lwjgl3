@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrCameraCapabilityImageResolutionAndFrameRateBD extends Struct<XrCa
     static {
         XrExtent2Di.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrExtent2Di.SIZEOF, XrExtent2Di.ALIGNOF),
@@ -74,23 +73,21 @@ public class XrCameraCapabilityImageResolutionAndFrameRateBD extends Struct<XrCa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraCapabilityImageResolutionAndFrameRateBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrExtent2Di} view of the {@code resolution} field. */
     public XrExtent2Di resolution() { return nresolution(address()); }
     /** @return the value of the {@code frameRate} field. */
-    @NativeType("uint32_t")
-    public int frameRate() { return nframeRate(address()); }
+    public @NativeType("uint32_t") int frameRate() { return nframeRate(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraCapabilityImageResolutionAndFrameRateBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -116,7 +113,6 @@ public class XrCameraCapabilityImageResolutionAndFrameRateBD extends Struct<XrCa
         next(next);
         resolution(resolution);
         frameRate(frameRate);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class XrCameraCapabilityImageResolutionAndFrameRateBD extends Struct<XrCa
 
     /** Returns a new {@code XrCameraCapabilityImageResolutionAndFrameRateBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraCapabilityImageResolutionAndFrameRateBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraCapabilityImageResolutionAndFrameRateBD(memAddress(container), container);
     }
 
@@ -189,7 +185,7 @@ public class XrCameraCapabilityImageResolutionAndFrameRateBD extends Struct<XrCa
      * @param capacity the buffer capacity
      */
     public static XrCameraCapabilityImageResolutionAndFrameRateBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,13 +249,13 @@ public class XrCameraCapabilityImageResolutionAndFrameRateBD extends Struct<XrCa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraCapabilityImageResolutionAndFrameRateBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraCapabilityImageResolutionAndFrameRateBD.NEXT); }
-    /** Unsafe version of {@link #resolution}. */
+    /** Unsafe version of {@link #resolution() resolution}. */
     public static XrExtent2Di nresolution(long struct) { return XrExtent2Di.create(struct + XrCameraCapabilityImageResolutionAndFrameRateBD.RESOLUTION); }
-    /** Unsafe version of {@link #frameRate}. */
+    /** Unsafe version of {@link #frameRate() frameRate}. */
     public static int nframeRate(long struct) { return memGetInt(struct + XrCameraCapabilityImageResolutionAndFrameRateBD.FRAMERATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -315,16 +311,13 @@ public class XrCameraCapabilityImageResolutionAndFrameRateBD extends Struct<XrCa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraCapabilityImageResolutionAndFrameRateBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraCapabilityImageResolutionAndFrameRateBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCameraCapabilityImageResolutionAndFrameRateBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCameraCapabilityImageResolutionAndFrameRateBD.nnext(address()); }
         /** @return a {@link XrExtent2Di} view of the {@code resolution} field. */
         public XrExtent2Di resolution() { return XrCameraCapabilityImageResolutionAndFrameRateBD.nresolution(address()); }
         /** @return the value of the {@code frameRate} field. */
-        @NativeType("uint32_t")
-        public int frameRate() { return XrCameraCapabilityImageResolutionAndFrameRateBD.nframeRate(address()); }
+        public @NativeType("uint32_t") int frameRate() { return XrCameraCapabilityImageResolutionAndFrameRateBD.nframeRate(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraCapabilityImageResolutionAndFrameRateBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraCapabilityImageResolutionAndFrameRateBD.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkAccelerationStructureVersionInfoKHR extends Struct<VkAcceleration
         PVERSIONDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkAccelerationStructureVersionInfoKHR extends Struct<VkAcceleration
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureVersionInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pVersionData} field. */
-    @NativeType("uint8_t const *")
-    public ByteBuffer pVersionData(int capacity) { return npVersionData(address(), capacity); }
+    public @NativeType("uint8_t const *") ByteBuffer pVersionData(int capacity) { return npVersionData(address(), capacity); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureVersionInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkAccelerationStructureVersionInfoKHR extends Struct<VkAcceleration
         sType(sType);
         pNext(pNext);
         pVersionData(pVersionData);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkAccelerationStructureVersionInfoKHR extends Struct<VkAcceleration
 
     /** Returns a new {@code VkAccelerationStructureVersionInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureVersionInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureVersionInfoKHR(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkAccelerationStructureVersionInfoKHR extends Struct<VkAcceleration
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureVersionInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,9 +226,9 @@ public class VkAccelerationStructureVersionInfoKHR extends Struct<VkAcceleration
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureVersionInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureVersionInfoKHR.PNEXT); }
     /** Unsafe version of {@link #pVersionData(int) pVersionData}. */
     public static ByteBuffer npVersionData(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + VkAccelerationStructureVersionInfoKHR.PVERSIONDATA), capacity); }
@@ -297,14 +293,11 @@ public class VkAccelerationStructureVersionInfoKHR extends Struct<VkAcceleration
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureVersionInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureVersionInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureVersionInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureVersionInfoKHR.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pVersionData} field. */
-        @NativeType("uint8_t const *")
-        public ByteBuffer pVersionData(int capacity) { return VkAccelerationStructureVersionInfoKHR.npVersionData(address(), capacity); }
+        public @NativeType("uint8_t const *") ByteBuffer pVersionData(int capacity) { return VkAccelerationStructureVersionInfoKHR.npVersionData(address(), capacity); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureVersionInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureVersionInfoKHR.nsType(address(), value); return this; }

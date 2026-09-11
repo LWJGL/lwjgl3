@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -36,7 +38,7 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE)
         );
@@ -47,6 +49,15 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
         X = layout.offsetof(0);
         Y = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, FreeType.LazyInit.BINDER_CONFIG)
+        .m("x", clong)
+        .m("y", clong)
+        .build();
 
     protected FT_Vector(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -64,18 +75,17 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Vector(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("FT_Pos")
-    public long x() { return nx(address()); }
+    public @NativeType("FT_Pos") long x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("FT_Pos")
-    public long y() { return ny(address()); }
+    public @NativeType("FT_Pos") long y() { return ny(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public FT_Vector x(@NativeType("FT_Pos") long value) { nx(address(), value); return this; }
@@ -89,7 +99,6 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -119,7 +128,7 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
 
     /** Returns a new {@code FT_Vector} instance allocated with {@link BufferUtils}. */
     public static FT_Vector create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Vector(memAddress(container), container);
     }
 
@@ -157,7 +166,7 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Vector.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +225,9 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static long nx(long struct) { return memGetCLong(struct + FT_Vector.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static long ny(long struct) { return memGetCLong(struct + FT_Vector.Y); }
 
     /** Unsafe version of {@link #x(long) x}. */
@@ -270,11 +279,9 @@ public class FT_Vector extends Struct<FT_Vector> implements NativeResource {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("FT_Pos")
-        public long x() { return FT_Vector.nx(address()); }
+        public @NativeType("FT_Pos") long x() { return FT_Vector.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("FT_Pos")
-        public long y() { return FT_Vector.ny(address()); }
+        public @NativeType("FT_Pos") long y() { return FT_Vector.ny(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public FT_Vector.Buffer x(@NativeType("FT_Pos") long value) { FT_Vector.nx(address(), value); return this; }

@@ -5,15 +5,29 @@
  */
 package org.lwjgl.opengl;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLXEXTImportContext {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        @FFMPointer long GetCurrentDisplayEXT(MemorySegment __functionAddress);
+        int QueryContextInfoEXT(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long context, int attribute, @FFMPointer long value);
+        @FFMCLong @FFMUnsigned long GetContextIDEXT(MemorySegment __functionAddress, @FFMPointer long context);
+        @FFMPointer long ImportContextEXT(MemorySegment __functionAddress, @FFMPointer long display, @FFMCLong @FFMUnsigned long contextID);
+        void FreeContextEXT(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long context);
+    }
 
     public static final int
         GLX_SHARE_CONTEXT_EXT = 0x800A,
@@ -27,26 +41,17 @@ public class GLXEXTImportContext {
     // --- [ glXGetCurrentDisplayEXT ] ---
 
     /** {@code Display * glXGetCurrentDisplayEXT(void)} */
-    @NativeType("Display *")
-    public static long glXGetCurrentDisplayEXT() {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(__functionAddress);
+    public static @NativeType("Display *") long glXGetCurrentDisplayEXT() {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentDisplayEXT;
+        return $.GetCurrentDisplayEXT(__functionAddress);
     }
 
     // --- [ glXQueryContextInfoEXT ] ---
 
     /** {@code int glXQueryContextInfoEXT(Display * display, GLXContext context, int attribute, int * value)} */
     public static int nglXQueryContextInfoEXT(long display, long context, int attribute, long value) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXQueryContextInfoEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(context);
-        }
-        return callPPPI(display, context, attribute, value, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXQueryContextInfoEXT;
+        return $.QueryContextInfoEXT(__functionAddress, display, context, attribute, value);
     }
 
     /** {@code int glXQueryContextInfoEXT(Display * display, GLXContext context, int attribute, int * value)} */
@@ -60,52 +65,25 @@ public class GLXEXTImportContext {
     // --- [ glXGetContextIDEXT ] ---
 
     /** {@code GLXContextID glXGetContextIDEXT(GLXContext const context)} */
-    @NativeType("GLXContextID")
-    public static long glXGetContextIDEXT(@NativeType("GLXContext const") long context) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetContextIDEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPN(context, __functionAddress);
+    public static @NativeType("GLXContextID") long glXGetContextIDEXT(@NativeType("GLXContext const") long context) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetContextIDEXT;
+        return $.GetContextIDEXT(__functionAddress, context);
     }
 
     // --- [ glXImportContextEXT ] ---
 
     /** {@code GLXContext glXImportContextEXT(Display * display, GLXContextID contextID)} */
-    @NativeType("GLXContext")
-    public static long glXImportContextEXT(@NativeType("Display *") long display, @NativeType("GLXContextID") long contextID) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXImportContextEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-        }
-        return callPNP(display, contextID, __functionAddress);
+    public static @NativeType("GLXContext") long glXImportContextEXT(@NativeType("Display *") long display, @NativeType("GLXContextID") long contextID) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXImportContextEXT;
+        return $.ImportContextEXT(__functionAddress, display, contextID);
     }
 
     // --- [ glXFreeContextEXT ] ---
 
     /** {@code void glXFreeContextEXT(Display * display, GLXContext context)} */
     public static void glXFreeContextEXT(@NativeType("Display *") long display, @NativeType("GLXContext") long context) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXFreeContextEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(context);
-        }
-        callPPV(display, context, __functionAddress);
-    }
-
-    /** {@code int glXQueryContextInfoEXT(Display * display, GLXContext context, int attribute, int * value)} */
-    public static int glXQueryContextInfoEXT(@NativeType("Display *") long display, @NativeType("GLXContext") long context, int attribute, @NativeType("int *") int[] value) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXQueryContextInfoEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(context);
-            check(value, 1);
-        }
-        return callPPPI(display, context, attribute, value, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXFreeContextEXT;
+        $.FreeContextEXT(__functionAddress, display, context);
     }
 
 }

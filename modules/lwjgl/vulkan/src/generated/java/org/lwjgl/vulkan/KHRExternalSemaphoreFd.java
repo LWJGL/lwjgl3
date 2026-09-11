@@ -5,15 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalSemaphoreFd {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int ImportSemaphoreFdKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pImportSemaphoreFdInfo);
+        int GetSemaphoreFdKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pGetFdInfo, @FFMPointer long pFd);
+    }
 
     public static final int VK_KHR_EXTERNAL_SEMAPHORE_FD_SPEC_VERSION = 1;
 
@@ -31,16 +42,12 @@ public class KHRExternalSemaphoreFd {
 
     /** {@code VkResult vkImportSemaphoreFdKHR(VkDevice device, VkImportSemaphoreFdInfoKHR const * pImportSemaphoreFdInfo)} */
     public static int nvkImportSemaphoreFdKHR(VkDevice device, long pImportSemaphoreFdInfo) {
-        long __functionAddress = device.getCapabilities().vkImportSemaphoreFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pImportSemaphoreFdInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkImportSemaphoreFdKHR;
+        return $.ImportSemaphoreFdKHR(__functionAddress, device.address(), pImportSemaphoreFdInfo);
     }
 
     /** {@code VkResult vkImportSemaphoreFdKHR(VkDevice device, VkImportSemaphoreFdInfoKHR const * pImportSemaphoreFdInfo)} */
-    @NativeType("VkResult")
-    public static int vkImportSemaphoreFdKHR(VkDevice device, @NativeType("VkImportSemaphoreFdInfoKHR const *") VkImportSemaphoreFdInfoKHR pImportSemaphoreFdInfo) {
+    public static @NativeType("VkResult") int vkImportSemaphoreFdKHR(VkDevice device, @NativeType("VkImportSemaphoreFdInfoKHR const *") VkImportSemaphoreFdInfoKHR pImportSemaphoreFdInfo) {
         return nvkImportSemaphoreFdKHR(device, pImportSemaphoreFdInfo.address());
     }
 
@@ -48,31 +55,16 @@ public class KHRExternalSemaphoreFd {
 
     /** {@code VkResult vkGetSemaphoreFdKHR(VkDevice device, VkSemaphoreGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
     public static int nvkGetSemaphoreFdKHR(VkDevice device, long pGetFdInfo, long pFd) {
-        long __functionAddress = device.getCapabilities().vkGetSemaphoreFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pGetFdInfo, pFd, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetSemaphoreFdKHR;
+        return $.GetSemaphoreFdKHR(__functionAddress, device.address(), pGetFdInfo, pFd);
     }
 
     /** {@code VkResult vkGetSemaphoreFdKHR(VkDevice device, VkSemaphoreGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
-    @NativeType("VkResult")
-    public static int vkGetSemaphoreFdKHR(VkDevice device, @NativeType("VkSemaphoreGetFdInfoKHR const *") VkSemaphoreGetFdInfoKHR pGetFdInfo, @NativeType("int *") IntBuffer pFd) {
+    public static @NativeType("VkResult") int vkGetSemaphoreFdKHR(VkDevice device, @NativeType("VkSemaphoreGetFdInfoKHR const *") VkSemaphoreGetFdInfoKHR pGetFdInfo, @NativeType("int *") IntBuffer pFd) {
         if (CHECKS) {
             check(pFd, 1);
         }
         return nvkGetSemaphoreFdKHR(device, pGetFdInfo.address(), memAddress(pFd));
-    }
-
-    /** {@code VkResult vkGetSemaphoreFdKHR(VkDevice device, VkSemaphoreGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
-    @NativeType("VkResult")
-    public static int vkGetSemaphoreFdKHR(VkDevice device, @NativeType("VkSemaphoreGetFdInfoKHR const *") VkSemaphoreGetFdInfoKHR pGetFdInfo, @NativeType("int *") int[] pFd) {
-        long __functionAddress = device.getCapabilities().vkGetSemaphoreFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFd, 1);
-        }
-        return callPPPI(device.address(), pGetFdInfo.address(), pFd, __functionAddress);
     }
 
 }

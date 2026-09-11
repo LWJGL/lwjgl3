@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class CXIdxEntityInfo extends Struct<CXIdxEntityInfo> implements NativeRe
     static {
         CXCursor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -90,41 +89,33 @@ public class CXIdxEntityInfo extends Struct<CXIdxEntityInfo> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxEntityInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code kind} field. */
-    @NativeType("CXIdxEntityKind")
-    public int kind() { return nkind(address()); }
+    public @NativeType("CXIdxEntityKind") int kind() { return nkind(address()); }
     /** @return the value of the {@code templateKind} field. */
-    @NativeType("CXIdxEntityCXXTemplateKind")
-    public int templateKind() { return ntemplateKind(address()); }
+    public @NativeType("CXIdxEntityCXXTemplateKind") int templateKind() { return ntemplateKind(address()); }
     /** @return the value of the {@code lang} field. */
-    @NativeType("CXIdxEntityLanguage")
-    public int lang() { return nlang(address()); }
+    public @NativeType("CXIdxEntityLanguage") int lang() { return nlang(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code USR} field. */
-    @NativeType("char const *")
-    public ByteBuffer USR() { return nUSR(address()); }
+    public @NativeType("char const *") ByteBuffer USR() { return nUSR(address()); }
     /** @return the null-terminated string pointed to by the {@code USR} field. */
-    @NativeType("char const *")
-    public String USRString() { return nUSRString(address()); }
+    public @NativeType("char const *") String USRString() { return nUSRString(address()); }
     /** @return a {@link CXCursor} view of the {@code cursor} field. */
     public CXCursor cursor() { return ncursor(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code attributes} field. */
-    @NativeType("CXIdxAttrInfo const * const *")
-    public PointerBuffer attributes() { return nattributes(address()); }
+    public @NativeType("CXIdxAttrInfo const * const *") PointerBuffer attributes() { return nattributes(address()); }
     /** @return the value of the {@code numAttributes} field. */
-    @NativeType("unsigned")
-    public int numAttributes() { return nnumAttributes(address()); }
+    public @NativeType("unsigned") int numAttributes() { return nnumAttributes(address()); }
 
     // -----------------------------------
 
@@ -140,7 +131,7 @@ public class CXIdxEntityInfo extends Struct<CXIdxEntityInfo> implements NativeRe
 
     /** Returns a new {@code CXIdxEntityInfo} instance allocated with {@link BufferUtils}. */
     public static CXIdxEntityInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXIdxEntityInfo(memAddress(container), container);
     }
 
@@ -178,7 +169,7 @@ public class CXIdxEntityInfo extends Struct<CXIdxEntityInfo> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static CXIdxEntityInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,25 +228,25 @@ public class CXIdxEntityInfo extends Struct<CXIdxEntityInfo> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + CXIdxEntityInfo.KIND); }
-    /** Unsafe version of {@link #templateKind}. */
+    /** Unsafe version of {@link #templateKind() templateKind}. */
     public static int ntemplateKind(long struct) { return memGetInt(struct + CXIdxEntityInfo.TEMPLATEKIND); }
-    /** Unsafe version of {@link #lang}. */
+    /** Unsafe version of {@link #lang() lang}. */
     public static int nlang(long struct) { return memGetInt(struct + CXIdxEntityInfo.LANG); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + CXIdxEntityInfo.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + CXIdxEntityInfo.NAME)); }
-    /** Unsafe version of {@link #USR}. */
+    /** Unsafe version of {@link #USR() USR}. */
     public static ByteBuffer nUSR(long struct) { return memByteBufferNT1(memGetAddress(struct + CXIdxEntityInfo.USR)); }
-    /** Unsafe version of {@link #USRString}. */
+    /** Unsafe version of {@link #USRString() USRString}. */
     public static String nUSRString(long struct) { return memUTF8(memGetAddress(struct + CXIdxEntityInfo.USR)); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static CXCursor ncursor(long struct) { return CXCursor.create(struct + CXIdxEntityInfo.CURSOR); }
     /** Unsafe version of {@link #attributes() attributes}. */
     public static PointerBuffer nattributes(long struct) { return memPointerBuffer(memGetAddress(struct + CXIdxEntityInfo.ATTRIBUTES), nnumAttributes(struct)); }
-    /** Unsafe version of {@link #numAttributes}. */
+    /** Unsafe version of {@link #numAttributes() numAttributes}. */
     public static int nnumAttributes(long struct) { return memGetInt(struct + CXIdxEntityInfo.NUMATTRIBUTES); }
 
     // -----------------------------------
@@ -302,34 +293,25 @@ public class CXIdxEntityInfo extends Struct<CXIdxEntityInfo> implements NativeRe
         }
 
         /** @return the value of the {@code kind} field. */
-        @NativeType("CXIdxEntityKind")
-        public int kind() { return CXIdxEntityInfo.nkind(address()); }
+        public @NativeType("CXIdxEntityKind") int kind() { return CXIdxEntityInfo.nkind(address()); }
         /** @return the value of the {@code templateKind} field. */
-        @NativeType("CXIdxEntityCXXTemplateKind")
-        public int templateKind() { return CXIdxEntityInfo.ntemplateKind(address()); }
+        public @NativeType("CXIdxEntityCXXTemplateKind") int templateKind() { return CXIdxEntityInfo.ntemplateKind(address()); }
         /** @return the value of the {@code lang} field. */
-        @NativeType("CXIdxEntityLanguage")
-        public int lang() { return CXIdxEntityInfo.nlang(address()); }
+        public @NativeType("CXIdxEntityLanguage") int lang() { return CXIdxEntityInfo.nlang(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return CXIdxEntityInfo.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return CXIdxEntityInfo.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return CXIdxEntityInfo.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return CXIdxEntityInfo.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code USR} field. */
-        @NativeType("char const *")
-        public ByteBuffer USR() { return CXIdxEntityInfo.nUSR(address()); }
+        public @NativeType("char const *") ByteBuffer USR() { return CXIdxEntityInfo.nUSR(address()); }
         /** @return the null-terminated string pointed to by the {@code USR} field. */
-        @NativeType("char const *")
-        public String USRString() { return CXIdxEntityInfo.nUSRString(address()); }
+        public @NativeType("char const *") String USRString() { return CXIdxEntityInfo.nUSRString(address()); }
         /** @return a {@link CXCursor} view of the {@code cursor} field. */
         public CXCursor cursor() { return CXIdxEntityInfo.ncursor(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code attributes} field. */
-        @NativeType("CXIdxAttrInfo const * const *")
-        public PointerBuffer attributes() { return CXIdxEntityInfo.nattributes(address()); }
+        public @NativeType("CXIdxAttrInfo const * const *") PointerBuffer attributes() { return CXIdxEntityInfo.nattributes(address()); }
         /** @return the value of the {@code numAttributes} field. */
-        @NativeType("unsigned")
-        public int numAttributes() { return CXIdxEntityInfo.nnumAttributes(address()); }
+        public @NativeType("unsigned") int numAttributes() { return CXIdxEntityInfo.nnumAttributes(address()); }
 
     }
 

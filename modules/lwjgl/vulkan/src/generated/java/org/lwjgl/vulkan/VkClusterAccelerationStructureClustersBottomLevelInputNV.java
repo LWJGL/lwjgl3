@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkClusterAccelerationStructureClustersBottomLevelInputNV extends St
         MAXCLUSTERCOUNTPERACCELERATIONSTRUCTURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkClusterAccelerationStructureClustersBottomLevelInputNV extends St
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureClustersBottomLevelInputNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxTotalClusterCount} field. */
-    @NativeType("uint32_t")
-    public int maxTotalClusterCount() { return nmaxTotalClusterCount(address()); }
+    public @NativeType("uint32_t") int maxTotalClusterCount() { return nmaxTotalClusterCount(address()); }
     /** @return the value of the {@code maxClusterCountPerAccelerationStructure} field. */
-    @NativeType("uint32_t")
-    public int maxClusterCountPerAccelerationStructure() { return nmaxClusterCountPerAccelerationStructure(address()); }
+    public @NativeType("uint32_t") int maxClusterCountPerAccelerationStructure() { return nmaxClusterCountPerAccelerationStructure(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkClusterAccelerationStructureClustersBottomLevelInputNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkClusterAccelerationStructureClustersBottomLevelInputNV extends St
         pNext(pNext);
         maxTotalClusterCount(maxTotalClusterCount);
         maxClusterCountPerAccelerationStructure(maxClusterCountPerAccelerationStructure);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkClusterAccelerationStructureClustersBottomLevelInputNV extends St
 
     /** Returns a new {@code VkClusterAccelerationStructureClustersBottomLevelInputNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureClustersBottomLevelInputNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureClustersBottomLevelInputNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkClusterAccelerationStructureClustersBottomLevelInputNV extends St
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureClustersBottomLevelInputNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkClusterAccelerationStructureClustersBottomLevelInputNV extends St
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkClusterAccelerationStructureClustersBottomLevelInputNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkClusterAccelerationStructureClustersBottomLevelInputNV.PNEXT); }
-    /** Unsafe version of {@link #maxTotalClusterCount}. */
+    /** Unsafe version of {@link #maxTotalClusterCount() maxTotalClusterCount}. */
     public static int nmaxTotalClusterCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureClustersBottomLevelInputNV.MAXTOTALCLUSTERCOUNT); }
-    /** Unsafe version of {@link #maxClusterCountPerAccelerationStructure}. */
+    /** Unsafe version of {@link #maxClusterCountPerAccelerationStructure() maxClusterCountPerAccelerationStructure}. */
     public static int nmaxClusterCountPerAccelerationStructure(long struct) { return memGetInt(struct + VkClusterAccelerationStructureClustersBottomLevelInputNV.MAXCLUSTERCOUNTPERACCELERATIONSTRUCTURE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkClusterAccelerationStructureClustersBottomLevelInputNV extends St
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.npNext(address()); }
         /** @return the value of the {@code maxTotalClusterCount} field. */
-        @NativeType("uint32_t")
-        public int maxTotalClusterCount() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.nmaxTotalClusterCount(address()); }
+        public @NativeType("uint32_t") int maxTotalClusterCount() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.nmaxTotalClusterCount(address()); }
         /** @return the value of the {@code maxClusterCountPerAccelerationStructure} field. */
-        @NativeType("uint32_t")
-        public int maxClusterCountPerAccelerationStructure() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.nmaxClusterCountPerAccelerationStructure(address()); }
+        public @NativeType("uint32_t") int maxClusterCountPerAccelerationStructure() { return VkClusterAccelerationStructureClustersBottomLevelInputNV.nmaxClusterCountPerAccelerationStructure(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkClusterAccelerationStructureClustersBottomLevelInputNV.Buffer sType(@NativeType("VkStructureType") int value) { VkClusterAccelerationStructureClustersBottomLevelInputNV.nsType(address(), value); return this; }

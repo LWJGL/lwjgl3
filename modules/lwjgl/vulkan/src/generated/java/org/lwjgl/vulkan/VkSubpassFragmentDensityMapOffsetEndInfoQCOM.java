@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -69,7 +67,6 @@ public class VkSubpassFragmentDensityMapOffsetEndInfoQCOM extends VkRenderPassFr
         sType(sType);
         pNext(pNext);
         pFragmentDensityOffsets(pFragmentDensityOffsets);
-
         return this;
     }
 
@@ -99,7 +96,7 @@ public class VkSubpassFragmentDensityMapOffsetEndInfoQCOM extends VkRenderPassFr
 
     /** Returns a new {@code VkSubpassFragmentDensityMapOffsetEndInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkSubpassFragmentDensityMapOffsetEndInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubpassFragmentDensityMapOffsetEndInfoQCOM(memAddress(container), container);
     }
 
@@ -137,7 +134,7 @@ public class VkSubpassFragmentDensityMapOffsetEndInfoQCOM extends VkRenderPassFr
      * @param capacity the buffer capacity
      */
     public static VkSubpassFragmentDensityMapOffsetEndInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

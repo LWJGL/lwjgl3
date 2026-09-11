@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
         PVALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -85,33 +84,27 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPushConstantsInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code stageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stageFlags() { return nstageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int stageFlags() { return nstageFlags(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pValues} field. */
-    @NativeType("void const *")
-    public ByteBuffer pValues() { return npValues(address()); }
+    public @NativeType("void const *") ByteBuffer pValues() { return npValues(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPushConstantsInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -147,7 +140,6 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
         stageFlags(stageFlags);
         offset(offset);
         pValues(pValues);
-
         return this;
     }
 
@@ -177,7 +169,7 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
 
     /** Returns a new {@code VkPushConstantsInfo} instance allocated with {@link BufferUtils}. */
     public static VkPushConstantsInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPushConstantsInfo(memAddress(container), container);
     }
 
@@ -215,7 +207,7 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
      * @param capacity the buffer capacity
      */
     public static VkPushConstantsInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,17 +266,17 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPushConstantsInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPushConstantsInfo.PNEXT); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkPushConstantsInfo.LAYOUT); }
-    /** Unsafe version of {@link #stageFlags}. */
+    /** Unsafe version of {@link #stageFlags() stageFlags}. */
     public static int nstageFlags(long struct) { return memGetInt(struct + VkPushConstantsInfo.STAGEFLAGS); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + VkPushConstantsInfo.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + VkPushConstantsInfo.SIZE); }
     /** Unsafe version of {@link #pValues() pValues}. */
     public static ByteBuffer npValues(long struct) { return memByteBuffer(memGetAddress(struct + VkPushConstantsInfo.PVALUES), nsize(struct)); }
@@ -302,7 +294,10 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, int value) { memPutInt(struct + VkPushConstantsInfo.SIZE, value); }
     /** Unsafe version of {@link #pValues(ByteBuffer) pValues}. */
-    public static void npValues(long struct, ByteBuffer value) { memPutAddress(struct + VkPushConstantsInfo.PVALUES, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void npValues(long struct, ByteBuffer value) {
+        memPutAddress(struct + VkPushConstantsInfo.PVALUES, memAddress(value));
+        nsize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -357,26 +352,19 @@ public class VkPushConstantsInfo extends Struct<VkPushConstantsInfo> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPushConstantsInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPushConstantsInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPushConstantsInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPushConstantsInfo.npNext(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkPushConstantsInfo.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkPushConstantsInfo.nlayout(address()); }
         /** @return the value of the {@code stageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stageFlags() { return VkPushConstantsInfo.nstageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int stageFlags() { return VkPushConstantsInfo.nstageFlags(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return VkPushConstantsInfo.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return VkPushConstantsInfo.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return VkPushConstantsInfo.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return VkPushConstantsInfo.nsize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pValues} field. */
-        @NativeType("void const *")
-        public ByteBuffer pValues() { return VkPushConstantsInfo.npValues(address()); }
+        public @NativeType("void const *") ByteBuffer pValues() { return VkPushConstantsInfo.npValues(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPushConstantsInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPushConstantsInfo.nsType(address(), value); return this; }

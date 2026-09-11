@@ -82,7 +82,7 @@ public class PS_Private extends Struct<PS_Private> {
         MIN_FEATURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(1),
@@ -156,114 +156,81 @@ public class PS_Private extends Struct<PS_Private> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public PS_Private(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code unique_id} field. */
-    @NativeType("FT_Int")
-    public int unique_id() { return nunique_id(address()); }
+    public @NativeType("FT_Int") int unique_id() { return nunique_id(address()); }
     /** @return the value of the {@code lenIV} field. */
-    @NativeType("FT_Int")
-    public int lenIV() { return nlenIV(address()); }
+    public @NativeType("FT_Int") int lenIV() { return nlenIV(address()); }
     /** @return the value of the {@code num_blue_values} field. */
-    @NativeType("FT_Byte")
-    public byte num_blue_values() { return nnum_blue_values(address()); }
+    public @NativeType("FT_Byte") byte num_blue_values() { return nnum_blue_values(address()); }
     /** @return the value of the {@code num_other_blues} field. */
-    @NativeType("FT_Byte")
-    public byte num_other_blues() { return nnum_other_blues(address()); }
+    public @NativeType("FT_Byte") byte num_other_blues() { return nnum_other_blues(address()); }
     /** @return the value of the {@code num_family_blues} field. */
-    @NativeType("FT_Byte")
-    public byte num_family_blues() { return nnum_family_blues(address()); }
+    public @NativeType("FT_Byte") byte num_family_blues() { return nnum_family_blues(address()); }
     /** @return the value of the {@code num_family_other_blues} field. */
-    @NativeType("FT_Byte")
-    public byte num_family_other_blues() { return nnum_family_other_blues(address()); }
+    public @NativeType("FT_Byte") byte num_family_other_blues() { return nnum_family_other_blues(address()); }
     /** @return a {@link ShortBuffer} view of the {@code blue_values} field. */
-    @NativeType("FT_Short[14]")
-    public ShortBuffer blue_values() { return nblue_values(address()); }
+    public @NativeType("FT_Short[14]") ShortBuffer blue_values() { return nblue_values(address()); }
     /** @return the value at the specified index of the {@code blue_values} field. */
-    @NativeType("FT_Short")
-    public short blue_values(int index) { return nblue_values(address(), index); }
+    public @NativeType("FT_Short") short blue_values(int index) { return nblue_values(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code other_blues} field. */
-    @NativeType("FT_Short[10]")
-    public ShortBuffer other_blues() { return nother_blues(address()); }
+    public @NativeType("FT_Short[10]") ShortBuffer other_blues() { return nother_blues(address()); }
     /** @return the value at the specified index of the {@code other_blues} field. */
-    @NativeType("FT_Short")
-    public short other_blues(int index) { return nother_blues(address(), index); }
+    public @NativeType("FT_Short") short other_blues(int index) { return nother_blues(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code family_blues} field. */
-    @NativeType("FT_Short[14]")
-    public ShortBuffer family_blues() { return nfamily_blues(address()); }
+    public @NativeType("FT_Short[14]") ShortBuffer family_blues() { return nfamily_blues(address()); }
     /** @return the value at the specified index of the {@code family_blues} field. */
-    @NativeType("FT_Short")
-    public short family_blues(int index) { return nfamily_blues(address(), index); }
+    public @NativeType("FT_Short") short family_blues(int index) { return nfamily_blues(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code family_other_blues} field. */
-    @NativeType("FT_Short[10]")
-    public ShortBuffer family_other_blues() { return nfamily_other_blues(address()); }
+    public @NativeType("FT_Short[10]") ShortBuffer family_other_blues() { return nfamily_other_blues(address()); }
     /** @return the value at the specified index of the {@code family_other_blues} field. */
-    @NativeType("FT_Short")
-    public short family_other_blues(int index) { return nfamily_other_blues(address(), index); }
+    public @NativeType("FT_Short") short family_other_blues(int index) { return nfamily_other_blues(address(), index); }
     /** @return the value of the {@code blue_scale} field. */
-    @NativeType("FT_Fixed")
-    public long blue_scale() { return nblue_scale(address()); }
+    public @NativeType("FT_Fixed") long blue_scale() { return nblue_scale(address()); }
     /** @return the value of the {@code blue_shift} field. */
-    @NativeType("FT_Int")
-    public int blue_shift() { return nblue_shift(address()); }
+    public @NativeType("FT_Int") int blue_shift() { return nblue_shift(address()); }
     /** @return the value of the {@code blue_fuzz} field. */
-    @NativeType("FT_Int")
-    public int blue_fuzz() { return nblue_fuzz(address()); }
+    public @NativeType("FT_Int") int blue_fuzz() { return nblue_fuzz(address()); }
     /** @return a {@link ShortBuffer} view of the {@code standard_width} field. */
-    @NativeType("FT_UShort[1]")
-    public ShortBuffer standard_width() { return nstandard_width(address()); }
+    public @NativeType("FT_UShort[1]") ShortBuffer standard_width() { return nstandard_width(address()); }
     /** @return the value at the specified index of the {@code standard_width} field. */
-    @NativeType("FT_UShort")
-    public short standard_width(int index) { return nstandard_width(address(), index); }
+    public @NativeType("FT_UShort") short standard_width(int index) { return nstandard_width(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code standard_height} field. */
-    @NativeType("FT_UShort[1]")
-    public ShortBuffer standard_height() { return nstandard_height(address()); }
+    public @NativeType("FT_UShort[1]") ShortBuffer standard_height() { return nstandard_height(address()); }
     /** @return the value at the specified index of the {@code standard_height} field. */
-    @NativeType("FT_UShort")
-    public short standard_height(int index) { return nstandard_height(address(), index); }
+    public @NativeType("FT_UShort") short standard_height(int index) { return nstandard_height(address(), index); }
     /** @return the value of the {@code num_snap_widths} field. */
-    @NativeType("FT_Byte")
-    public byte num_snap_widths() { return nnum_snap_widths(address()); }
+    public @NativeType("FT_Byte") byte num_snap_widths() { return nnum_snap_widths(address()); }
     /** @return the value of the {@code num_snap_heights} field. */
-    @NativeType("FT_Byte")
-    public byte num_snap_heights() { return nnum_snap_heights(address()); }
+    public @NativeType("FT_Byte") byte num_snap_heights() { return nnum_snap_heights(address()); }
     /** @return the value of the {@code force_bold} field. */
-    @NativeType("FT_Bool")
-    public boolean force_bold() { return nforce_bold(address()); }
+    public @NativeType("FT_Bool") boolean force_bold() { return nforce_bold(address()); }
     /** @return the value of the {@code round_stem_up} field. */
-    @NativeType("FT_Bool")
-    public boolean round_stem_up() { return nround_stem_up(address()); }
+    public @NativeType("FT_Bool") boolean round_stem_up() { return nround_stem_up(address()); }
     /** @return a {@link ShortBuffer} view of the {@code snap_widths} field. */
-    @NativeType("FT_Short[13]")
-    public ShortBuffer snap_widths() { return nsnap_widths(address()); }
+    public @NativeType("FT_Short[13]") ShortBuffer snap_widths() { return nsnap_widths(address()); }
     /** @return the value at the specified index of the {@code snap_widths} field. */
-    @NativeType("FT_Short")
-    public short snap_widths(int index) { return nsnap_widths(address(), index); }
+    public @NativeType("FT_Short") short snap_widths(int index) { return nsnap_widths(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code snap_heights} field. */
-    @NativeType("FT_Short[13]")
-    public ShortBuffer snap_heights() { return nsnap_heights(address()); }
+    public @NativeType("FT_Short[13]") ShortBuffer snap_heights() { return nsnap_heights(address()); }
     /** @return the value at the specified index of the {@code snap_heights} field. */
-    @NativeType("FT_Short")
-    public short snap_heights(int index) { return nsnap_heights(address(), index); }
+    public @NativeType("FT_Short") short snap_heights(int index) { return nsnap_heights(address(), index); }
     /** @return the value of the {@code expansion_factor} field. */
-    @NativeType("FT_Fixed")
-    public long expansion_factor() { return nexpansion_factor(address()); }
+    public @NativeType("FT_Fixed") long expansion_factor() { return nexpansion_factor(address()); }
     /** @return the value of the {@code language_group} field. */
-    @NativeType("FT_Long")
-    public long language_group() { return nlanguage_group(address()); }
+    public @NativeType("FT_Long") long language_group() { return nlanguage_group(address()); }
     /** @return the value of the {@code password} field. */
-    @NativeType("FT_Long")
-    public long password() { return npassword(address()); }
+    public @NativeType("FT_Long") long password() { return npassword(address()); }
     /** @return a {@link ShortBuffer} view of the {@code min_feature} field. */
-    @NativeType("FT_Short[2]")
-    public ShortBuffer min_feature() { return nmin_feature(address()); }
+    public @NativeType("FT_Short[2]") ShortBuffer min_feature() { return nmin_feature(address()); }
     /** @return the value at the specified index of the {@code min_feature} field. */
-    @NativeType("FT_Short")
-    public short min_feature(int index) { return nmin_feature(address(), index); }
+    public @NativeType("FT_Short") short min_feature(int index) { return nmin_feature(address(), index); }
 
     // -----------------------------------
 
@@ -294,92 +261,74 @@ public class PS_Private extends Struct<PS_Private> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #unique_id}. */
+    /** Unsafe version of {@link #unique_id() unique_id}. */
     public static int nunique_id(long struct) { return memGetInt(struct + PS_Private.UNIQUE_ID); }
-    /** Unsafe version of {@link #lenIV}. */
+    /** Unsafe version of {@link #lenIV() lenIV}. */
     public static int nlenIV(long struct) { return memGetInt(struct + PS_Private.LENIV); }
-    /** Unsafe version of {@link #num_blue_values}. */
+    /** Unsafe version of {@link #num_blue_values() num_blue_values}. */
     public static byte nnum_blue_values(long struct) { return memGetByte(struct + PS_Private.NUM_BLUE_VALUES); }
-    /** Unsafe version of {@link #num_other_blues}. */
+    /** Unsafe version of {@link #num_other_blues() num_other_blues}. */
     public static byte nnum_other_blues(long struct) { return memGetByte(struct + PS_Private.NUM_OTHER_BLUES); }
-    /** Unsafe version of {@link #num_family_blues}. */
+    /** Unsafe version of {@link #num_family_blues() num_family_blues}. */
     public static byte nnum_family_blues(long struct) { return memGetByte(struct + PS_Private.NUM_FAMILY_BLUES); }
-    /** Unsafe version of {@link #num_family_other_blues}. */
+    /** Unsafe version of {@link #num_family_other_blues() num_family_other_blues}. */
     public static byte nnum_family_other_blues(long struct) { return memGetByte(struct + PS_Private.NUM_FAMILY_OTHER_BLUES); }
-    /** Unsafe version of {@link #blue_values}. */
+    /** Unsafe version of {@link #blue_values() blue_values}. */
     public static ShortBuffer nblue_values(long struct) { return memShortBuffer(struct + PS_Private.BLUE_VALUES, 14); }
     /** Unsafe version of {@link #blue_values(int) blue_values}. */
-    public static short nblue_values(long struct, int index) {
-        return memGetShort(struct + PS_Private.BLUE_VALUES + check(index, 14) * 2);
-    }
-    /** Unsafe version of {@link #other_blues}. */
+    public static short nblue_values(long struct, int index) { return memGetShort(struct + PS_Private.BLUE_VALUES + check(index, 14) * 2); }
+    /** Unsafe version of {@link #other_blues() other_blues}. */
     public static ShortBuffer nother_blues(long struct) { return memShortBuffer(struct + PS_Private.OTHER_BLUES, 10); }
     /** Unsafe version of {@link #other_blues(int) other_blues}. */
-    public static short nother_blues(long struct, int index) {
-        return memGetShort(struct + PS_Private.OTHER_BLUES + check(index, 10) * 2);
-    }
-    /** Unsafe version of {@link #family_blues}. */
+    public static short nother_blues(long struct, int index) { return memGetShort(struct + PS_Private.OTHER_BLUES + check(index, 10) * 2); }
+    /** Unsafe version of {@link #family_blues() family_blues}. */
     public static ShortBuffer nfamily_blues(long struct) { return memShortBuffer(struct + PS_Private.FAMILY_BLUES, 14); }
     /** Unsafe version of {@link #family_blues(int) family_blues}. */
-    public static short nfamily_blues(long struct, int index) {
-        return memGetShort(struct + PS_Private.FAMILY_BLUES + check(index, 14) * 2);
-    }
-    /** Unsafe version of {@link #family_other_blues}. */
+    public static short nfamily_blues(long struct, int index) { return memGetShort(struct + PS_Private.FAMILY_BLUES + check(index, 14) * 2); }
+    /** Unsafe version of {@link #family_other_blues() family_other_blues}. */
     public static ShortBuffer nfamily_other_blues(long struct) { return memShortBuffer(struct + PS_Private.FAMILY_OTHER_BLUES, 10); }
     /** Unsafe version of {@link #family_other_blues(int) family_other_blues}. */
-    public static short nfamily_other_blues(long struct, int index) {
-        return memGetShort(struct + PS_Private.FAMILY_OTHER_BLUES + check(index, 10) * 2);
-    }
-    /** Unsafe version of {@link #blue_scale}. */
+    public static short nfamily_other_blues(long struct, int index) { return memGetShort(struct + PS_Private.FAMILY_OTHER_BLUES + check(index, 10) * 2); }
+    /** Unsafe version of {@link #blue_scale() blue_scale}. */
     public static long nblue_scale(long struct) { return memGetCLong(struct + PS_Private.BLUE_SCALE); }
-    /** Unsafe version of {@link #blue_shift}. */
+    /** Unsafe version of {@link #blue_shift() blue_shift}. */
     public static int nblue_shift(long struct) { return memGetInt(struct + PS_Private.BLUE_SHIFT); }
-    /** Unsafe version of {@link #blue_fuzz}. */
+    /** Unsafe version of {@link #blue_fuzz() blue_fuzz}. */
     public static int nblue_fuzz(long struct) { return memGetInt(struct + PS_Private.BLUE_FUZZ); }
-    /** Unsafe version of {@link #standard_width}. */
+    /** Unsafe version of {@link #standard_width() standard_width}. */
     public static ShortBuffer nstandard_width(long struct) { return memShortBuffer(struct + PS_Private.STANDARD_WIDTH, 1); }
     /** Unsafe version of {@link #standard_width(int) standard_width}. */
-    public static short nstandard_width(long struct, int index) {
-        return memGetShort(struct + PS_Private.STANDARD_WIDTH + check(index, 1) * 2);
-    }
-    /** Unsafe version of {@link #standard_height}. */
+    public static short nstandard_width(long struct, int index) { return memGetShort(struct + PS_Private.STANDARD_WIDTH + check(index, 1) * 2); }
+    /** Unsafe version of {@link #standard_height() standard_height}. */
     public static ShortBuffer nstandard_height(long struct) { return memShortBuffer(struct + PS_Private.STANDARD_HEIGHT, 1); }
     /** Unsafe version of {@link #standard_height(int) standard_height}. */
-    public static short nstandard_height(long struct, int index) {
-        return memGetShort(struct + PS_Private.STANDARD_HEIGHT + check(index, 1) * 2);
-    }
-    /** Unsafe version of {@link #num_snap_widths}. */
+    public static short nstandard_height(long struct, int index) { return memGetShort(struct + PS_Private.STANDARD_HEIGHT + check(index, 1) * 2); }
+    /** Unsafe version of {@link #num_snap_widths() num_snap_widths}. */
     public static byte nnum_snap_widths(long struct) { return memGetByte(struct + PS_Private.NUM_SNAP_WIDTHS); }
-    /** Unsafe version of {@link #num_snap_heights}. */
+    /** Unsafe version of {@link #num_snap_heights() num_snap_heights}. */
     public static byte nnum_snap_heights(long struct) { return memGetByte(struct + PS_Private.NUM_SNAP_HEIGHTS); }
-    /** Unsafe version of {@link #force_bold}. */
+    /** Unsafe version of {@link #force_bold() force_bold}. */
     public static boolean nforce_bold(long struct) { return memGetByte(struct + PS_Private.FORCE_BOLD) != 0; }
-    /** Unsafe version of {@link #round_stem_up}. */
+    /** Unsafe version of {@link #round_stem_up() round_stem_up}. */
     public static boolean nround_stem_up(long struct) { return memGetByte(struct + PS_Private.ROUND_STEM_UP) != 0; }
-    /** Unsafe version of {@link #snap_widths}. */
+    /** Unsafe version of {@link #snap_widths() snap_widths}. */
     public static ShortBuffer nsnap_widths(long struct) { return memShortBuffer(struct + PS_Private.SNAP_WIDTHS, 13); }
     /** Unsafe version of {@link #snap_widths(int) snap_widths}. */
-    public static short nsnap_widths(long struct, int index) {
-        return memGetShort(struct + PS_Private.SNAP_WIDTHS + check(index, 13) * 2);
-    }
-    /** Unsafe version of {@link #snap_heights}. */
+    public static short nsnap_widths(long struct, int index) { return memGetShort(struct + PS_Private.SNAP_WIDTHS + check(index, 13) * 2); }
+    /** Unsafe version of {@link #snap_heights() snap_heights}. */
     public static ShortBuffer nsnap_heights(long struct) { return memShortBuffer(struct + PS_Private.SNAP_HEIGHTS, 13); }
     /** Unsafe version of {@link #snap_heights(int) snap_heights}. */
-    public static short nsnap_heights(long struct, int index) {
-        return memGetShort(struct + PS_Private.SNAP_HEIGHTS + check(index, 13) * 2);
-    }
-    /** Unsafe version of {@link #expansion_factor}. */
+    public static short nsnap_heights(long struct, int index) { return memGetShort(struct + PS_Private.SNAP_HEIGHTS + check(index, 13) * 2); }
+    /** Unsafe version of {@link #expansion_factor() expansion_factor}. */
     public static long nexpansion_factor(long struct) { return memGetCLong(struct + PS_Private.EXPANSION_FACTOR); }
-    /** Unsafe version of {@link #language_group}. */
+    /** Unsafe version of {@link #language_group() language_group}. */
     public static long nlanguage_group(long struct) { return memGetCLong(struct + PS_Private.LANGUAGE_GROUP); }
-    /** Unsafe version of {@link #password}. */
+    /** Unsafe version of {@link #password() password}. */
     public static long npassword(long struct) { return memGetCLong(struct + PS_Private.PASSWORD); }
-    /** Unsafe version of {@link #min_feature}. */
+    /** Unsafe version of {@link #min_feature() min_feature}. */
     public static ShortBuffer nmin_feature(long struct) { return memShortBuffer(struct + PS_Private.MIN_FEATURE, 2); }
     /** Unsafe version of {@link #min_feature(int) min_feature}. */
-    public static short nmin_feature(long struct, int index) {
-        return memGetShort(struct + PS_Private.MIN_FEATURE + check(index, 2) * 2);
-    }
+    public static short nmin_feature(long struct, int index) { return memGetShort(struct + PS_Private.MIN_FEATURE + check(index, 2) * 2); }
 
     // -----------------------------------
 
@@ -425,107 +374,73 @@ public class PS_Private extends Struct<PS_Private> {
         }
 
         /** @return the value of the {@code unique_id} field. */
-        @NativeType("FT_Int")
-        public int unique_id() { return PS_Private.nunique_id(address()); }
+        public @NativeType("FT_Int") int unique_id() { return PS_Private.nunique_id(address()); }
         /** @return the value of the {@code lenIV} field. */
-        @NativeType("FT_Int")
-        public int lenIV() { return PS_Private.nlenIV(address()); }
+        public @NativeType("FT_Int") int lenIV() { return PS_Private.nlenIV(address()); }
         /** @return the value of the {@code num_blue_values} field. */
-        @NativeType("FT_Byte")
-        public byte num_blue_values() { return PS_Private.nnum_blue_values(address()); }
+        public @NativeType("FT_Byte") byte num_blue_values() { return PS_Private.nnum_blue_values(address()); }
         /** @return the value of the {@code num_other_blues} field. */
-        @NativeType("FT_Byte")
-        public byte num_other_blues() { return PS_Private.nnum_other_blues(address()); }
+        public @NativeType("FT_Byte") byte num_other_blues() { return PS_Private.nnum_other_blues(address()); }
         /** @return the value of the {@code num_family_blues} field. */
-        @NativeType("FT_Byte")
-        public byte num_family_blues() { return PS_Private.nnum_family_blues(address()); }
+        public @NativeType("FT_Byte") byte num_family_blues() { return PS_Private.nnum_family_blues(address()); }
         /** @return the value of the {@code num_family_other_blues} field. */
-        @NativeType("FT_Byte")
-        public byte num_family_other_blues() { return PS_Private.nnum_family_other_blues(address()); }
+        public @NativeType("FT_Byte") byte num_family_other_blues() { return PS_Private.nnum_family_other_blues(address()); }
         /** @return a {@link ShortBuffer} view of the {@code blue_values} field. */
-        @NativeType("FT_Short[14]")
-        public ShortBuffer blue_values() { return PS_Private.nblue_values(address()); }
+        public @NativeType("FT_Short[14]") ShortBuffer blue_values() { return PS_Private.nblue_values(address()); }
         /** @return the value at the specified index of the {@code blue_values} field. */
-        @NativeType("FT_Short")
-        public short blue_values(int index) { return PS_Private.nblue_values(address(), index); }
+        public @NativeType("FT_Short") short blue_values(int index) { return PS_Private.nblue_values(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code other_blues} field. */
-        @NativeType("FT_Short[10]")
-        public ShortBuffer other_blues() { return PS_Private.nother_blues(address()); }
+        public @NativeType("FT_Short[10]") ShortBuffer other_blues() { return PS_Private.nother_blues(address()); }
         /** @return the value at the specified index of the {@code other_blues} field. */
-        @NativeType("FT_Short")
-        public short other_blues(int index) { return PS_Private.nother_blues(address(), index); }
+        public @NativeType("FT_Short") short other_blues(int index) { return PS_Private.nother_blues(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code family_blues} field. */
-        @NativeType("FT_Short[14]")
-        public ShortBuffer family_blues() { return PS_Private.nfamily_blues(address()); }
+        public @NativeType("FT_Short[14]") ShortBuffer family_blues() { return PS_Private.nfamily_blues(address()); }
         /** @return the value at the specified index of the {@code family_blues} field. */
-        @NativeType("FT_Short")
-        public short family_blues(int index) { return PS_Private.nfamily_blues(address(), index); }
+        public @NativeType("FT_Short") short family_blues(int index) { return PS_Private.nfamily_blues(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code family_other_blues} field. */
-        @NativeType("FT_Short[10]")
-        public ShortBuffer family_other_blues() { return PS_Private.nfamily_other_blues(address()); }
+        public @NativeType("FT_Short[10]") ShortBuffer family_other_blues() { return PS_Private.nfamily_other_blues(address()); }
         /** @return the value at the specified index of the {@code family_other_blues} field. */
-        @NativeType("FT_Short")
-        public short family_other_blues(int index) { return PS_Private.nfamily_other_blues(address(), index); }
+        public @NativeType("FT_Short") short family_other_blues(int index) { return PS_Private.nfamily_other_blues(address(), index); }
         /** @return the value of the {@code blue_scale} field. */
-        @NativeType("FT_Fixed")
-        public long blue_scale() { return PS_Private.nblue_scale(address()); }
+        public @NativeType("FT_Fixed") long blue_scale() { return PS_Private.nblue_scale(address()); }
         /** @return the value of the {@code blue_shift} field. */
-        @NativeType("FT_Int")
-        public int blue_shift() { return PS_Private.nblue_shift(address()); }
+        public @NativeType("FT_Int") int blue_shift() { return PS_Private.nblue_shift(address()); }
         /** @return the value of the {@code blue_fuzz} field. */
-        @NativeType("FT_Int")
-        public int blue_fuzz() { return PS_Private.nblue_fuzz(address()); }
+        public @NativeType("FT_Int") int blue_fuzz() { return PS_Private.nblue_fuzz(address()); }
         /** @return a {@link ShortBuffer} view of the {@code standard_width} field. */
-        @NativeType("FT_UShort[1]")
-        public ShortBuffer standard_width() { return PS_Private.nstandard_width(address()); }
+        public @NativeType("FT_UShort[1]") ShortBuffer standard_width() { return PS_Private.nstandard_width(address()); }
         /** @return the value at the specified index of the {@code standard_width} field. */
-        @NativeType("FT_UShort")
-        public short standard_width(int index) { return PS_Private.nstandard_width(address(), index); }
+        public @NativeType("FT_UShort") short standard_width(int index) { return PS_Private.nstandard_width(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code standard_height} field. */
-        @NativeType("FT_UShort[1]")
-        public ShortBuffer standard_height() { return PS_Private.nstandard_height(address()); }
+        public @NativeType("FT_UShort[1]") ShortBuffer standard_height() { return PS_Private.nstandard_height(address()); }
         /** @return the value at the specified index of the {@code standard_height} field. */
-        @NativeType("FT_UShort")
-        public short standard_height(int index) { return PS_Private.nstandard_height(address(), index); }
+        public @NativeType("FT_UShort") short standard_height(int index) { return PS_Private.nstandard_height(address(), index); }
         /** @return the value of the {@code num_snap_widths} field. */
-        @NativeType("FT_Byte")
-        public byte num_snap_widths() { return PS_Private.nnum_snap_widths(address()); }
+        public @NativeType("FT_Byte") byte num_snap_widths() { return PS_Private.nnum_snap_widths(address()); }
         /** @return the value of the {@code num_snap_heights} field. */
-        @NativeType("FT_Byte")
-        public byte num_snap_heights() { return PS_Private.nnum_snap_heights(address()); }
+        public @NativeType("FT_Byte") byte num_snap_heights() { return PS_Private.nnum_snap_heights(address()); }
         /** @return the value of the {@code force_bold} field. */
-        @NativeType("FT_Bool")
-        public boolean force_bold() { return PS_Private.nforce_bold(address()); }
+        public @NativeType("FT_Bool") boolean force_bold() { return PS_Private.nforce_bold(address()); }
         /** @return the value of the {@code round_stem_up} field. */
-        @NativeType("FT_Bool")
-        public boolean round_stem_up() { return PS_Private.nround_stem_up(address()); }
+        public @NativeType("FT_Bool") boolean round_stem_up() { return PS_Private.nround_stem_up(address()); }
         /** @return a {@link ShortBuffer} view of the {@code snap_widths} field. */
-        @NativeType("FT_Short[13]")
-        public ShortBuffer snap_widths() { return PS_Private.nsnap_widths(address()); }
+        public @NativeType("FT_Short[13]") ShortBuffer snap_widths() { return PS_Private.nsnap_widths(address()); }
         /** @return the value at the specified index of the {@code snap_widths} field. */
-        @NativeType("FT_Short")
-        public short snap_widths(int index) { return PS_Private.nsnap_widths(address(), index); }
+        public @NativeType("FT_Short") short snap_widths(int index) { return PS_Private.nsnap_widths(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code snap_heights} field. */
-        @NativeType("FT_Short[13]")
-        public ShortBuffer snap_heights() { return PS_Private.nsnap_heights(address()); }
+        public @NativeType("FT_Short[13]") ShortBuffer snap_heights() { return PS_Private.nsnap_heights(address()); }
         /** @return the value at the specified index of the {@code snap_heights} field. */
-        @NativeType("FT_Short")
-        public short snap_heights(int index) { return PS_Private.nsnap_heights(address(), index); }
+        public @NativeType("FT_Short") short snap_heights(int index) { return PS_Private.nsnap_heights(address(), index); }
         /** @return the value of the {@code expansion_factor} field. */
-        @NativeType("FT_Fixed")
-        public long expansion_factor() { return PS_Private.nexpansion_factor(address()); }
+        public @NativeType("FT_Fixed") long expansion_factor() { return PS_Private.nexpansion_factor(address()); }
         /** @return the value of the {@code language_group} field. */
-        @NativeType("FT_Long")
-        public long language_group() { return PS_Private.nlanguage_group(address()); }
+        public @NativeType("FT_Long") long language_group() { return PS_Private.nlanguage_group(address()); }
         /** @return the value of the {@code password} field. */
-        @NativeType("FT_Long")
-        public long password() { return PS_Private.npassword(address()); }
+        public @NativeType("FT_Long") long password() { return PS_Private.npassword(address()); }
         /** @return a {@link ShortBuffer} view of the {@code min_feature} field. */
-        @NativeType("FT_Short[2]")
-        public ShortBuffer min_feature() { return PS_Private.nmin_feature(address()); }
+        public @NativeType("FT_Short[2]") ShortBuffer min_feature() { return PS_Private.nmin_feature(address()); }
         /** @return the value at the specified index of the {@code min_feature} field. */
-        @NativeType("FT_Short")
-        public short min_feature(int index) { return PS_Private.nmin_feature(address(), index); }
+        public @NativeType("FT_Short") short min_feature(int index) { return PS_Private.nmin_feature(address(), index); }
 
     }
 

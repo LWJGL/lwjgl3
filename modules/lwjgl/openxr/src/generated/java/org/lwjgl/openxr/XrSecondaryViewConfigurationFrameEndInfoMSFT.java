@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
         VIEWCONFIGURATIONLAYERSINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSecondaryViewConfigurationFrameEndInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewConfigurationCount} field. */
-    @NativeType("uint32_t")
-    public int viewConfigurationCount() { return nviewConfigurationCount(address()); }
+    public @NativeType("uint32_t") int viewConfigurationCount() { return nviewConfigurationCount(address()); }
     /** @return a {@link XrSecondaryViewConfigurationLayerInfoMSFT.Buffer} view of the struct array pointed to by the {@code viewConfigurationLayersInfo} field. */
-    @NativeType("XrSecondaryViewConfigurationLayerInfoMSFT const *")
-    public XrSecondaryViewConfigurationLayerInfoMSFT.Buffer viewConfigurationLayersInfo() { return nviewConfigurationLayersInfo(address()); }
+    public @NativeType("XrSecondaryViewConfigurationLayerInfoMSFT const *") XrSecondaryViewConfigurationLayerInfoMSFT.Buffer viewConfigurationLayersInfo() { return nviewConfigurationLayersInfo(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSecondaryViewConfigurationFrameEndInfoMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
         type(type);
         next(next);
         viewConfigurationLayersInfo(viewConfigurationLayersInfo);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
 
     /** Returns a new {@code XrSecondaryViewConfigurationFrameEndInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSecondaryViewConfigurationFrameEndInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSecondaryViewConfigurationFrameEndInfoMSFT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
      * @param capacity the buffer capacity
      */
     public static XrSecondaryViewConfigurationFrameEndInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #viewConfigurationCount}. */
+    /** Unsafe version of {@link #viewConfigurationCount() viewConfigurationCount}. */
     public static int nviewConfigurationCount(long struct) { return memGetInt(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.VIEWCONFIGURATIONCOUNT); }
-    /** Unsafe version of {@link #viewConfigurationLayersInfo}. */
+    /** Unsafe version of {@link #viewConfigurationLayersInfo() viewConfigurationLayersInfo}. */
     public static XrSecondaryViewConfigurationLayerInfoMSFT.Buffer nviewConfigurationLayersInfo(long struct) { return XrSecondaryViewConfigurationLayerInfoMSFT.create(memGetAddress(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.VIEWCONFIGURATIONLAYERSINFO), nviewConfigurationCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
     /** Sets the specified value to the {@code viewConfigurationCount} field of the specified {@code struct}. */
     public static void nviewConfigurationCount(long struct, int value) { memPutInt(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.VIEWCONFIGURATIONCOUNT, value); }
     /** Unsafe version of {@link #viewConfigurationLayersInfo(XrSecondaryViewConfigurationLayerInfoMSFT.Buffer) viewConfigurationLayersInfo}. */
-    public static void nviewConfigurationLayersInfo(long struct, XrSecondaryViewConfigurationLayerInfoMSFT.Buffer value) { memPutAddress(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.VIEWCONFIGURATIONLAYERSINFO, value.address()); nviewConfigurationCount(struct, value.remaining()); }
+    public static void nviewConfigurationLayersInfo(long struct, XrSecondaryViewConfigurationLayerInfoMSFT.Buffer value) {
+        memPutAddress(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.VIEWCONFIGURATIONLAYERSINFO, value.address());
+        nviewConfigurationCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -262,7 +260,7 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
      */
     public static void validate(long struct) {
         int viewConfigurationCount = nviewConfigurationCount(struct);
-        long viewConfigurationLayersInfo = memGetAddress(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.VIEWCONFIGURATIONLAYERSINFO);
+        var viewConfigurationLayersInfo = memGetAddress(struct + XrSecondaryViewConfigurationFrameEndInfoMSFT.VIEWCONFIGURATIONLAYERSINFO);
         check(viewConfigurationLayersInfo);
         validate(viewConfigurationLayersInfo, viewConfigurationCount, XrSecondaryViewConfigurationLayerInfoMSFT.SIZEOF, XrSecondaryViewConfigurationLayerInfoMSFT::validate);
     }
@@ -311,17 +309,13 @@ public class XrSecondaryViewConfigurationFrameEndInfoMSFT extends Struct<XrSecon
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.nnext(address()); }
         /** @return the value of the {@code viewConfigurationCount} field. */
-        @NativeType("uint32_t")
-        public int viewConfigurationCount() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.nviewConfigurationCount(address()); }
+        public @NativeType("uint32_t") int viewConfigurationCount() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.nviewConfigurationCount(address()); }
         /** @return a {@link XrSecondaryViewConfigurationLayerInfoMSFT.Buffer} view of the struct array pointed to by the {@code viewConfigurationLayersInfo} field. */
-        @NativeType("XrSecondaryViewConfigurationLayerInfoMSFT const *")
-        public XrSecondaryViewConfigurationLayerInfoMSFT.Buffer viewConfigurationLayersInfo() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.nviewConfigurationLayersInfo(address()); }
+        public @NativeType("XrSecondaryViewConfigurationLayerInfoMSFT const *") XrSecondaryViewConfigurationLayerInfoMSFT.Buffer viewConfigurationLayersInfo() { return XrSecondaryViewConfigurationFrameEndInfoMSFT.nviewConfigurationLayersInfo(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSecondaryViewConfigurationFrameEndInfoMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSecondaryViewConfigurationFrameEndInfoMSFT.ntype(address(), value); return this; }

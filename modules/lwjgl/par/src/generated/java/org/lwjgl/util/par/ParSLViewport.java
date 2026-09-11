@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -41,7 +43,7 @@ public class ParSLViewport extends Struct<ParSLViewport> implements NativeResour
         BOTTOM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -56,6 +58,17 @@ public class ParSLViewport extends Struct<ParSLViewport> implements NativeResour
         RIGHT = layout.offsetof(2);
         BOTTOM = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, ParShapes.LazyInit.BINDER_CONFIG)
+        .m("left", float32)
+        .m("top", float32)
+        .m("right", float32)
+        .m("bottom", float32)
+        .build();
 
     protected ParSLViewport(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -73,7 +86,8 @@ public class ParSLViewport extends Struct<ParSLViewport> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParSLViewport(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,7 +122,6 @@ public class ParSLViewport extends Struct<ParSLViewport> implements NativeResour
         top(top);
         right(right);
         bottom(bottom);
-
         return this;
     }
 
@@ -138,7 +151,7 @@ public class ParSLViewport extends Struct<ParSLViewport> implements NativeResour
 
     /** Returns a new {@code ParSLViewport} instance allocated with {@link BufferUtils}. */
     public static ParSLViewport create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ParSLViewport(memAddress(container), container);
     }
 
@@ -176,7 +189,7 @@ public class ParSLViewport extends Struct<ParSLViewport> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static ParSLViewport.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +248,13 @@ public class ParSLViewport extends Struct<ParSLViewport> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #left}. */
+    /** Unsafe version of {@link #left() left}. */
     public static float nleft(long struct) { return memGetFloat(struct + ParSLViewport.LEFT); }
-    /** Unsafe version of {@link #top}. */
+    /** Unsafe version of {@link #top() top}. */
     public static float ntop(long struct) { return memGetFloat(struct + ParSLViewport.TOP); }
-    /** Unsafe version of {@link #right}. */
+    /** Unsafe version of {@link #right() right}. */
     public static float nright(long struct) { return memGetFloat(struct + ParSLViewport.RIGHT); }
-    /** Unsafe version of {@link #bottom}. */
+    /** Unsafe version of {@link #bottom() bottom}. */
     public static float nbottom(long struct) { return memGetFloat(struct + ParSLViewport.BOTTOM); }
 
     /** Unsafe version of {@link #left(float) left}. */

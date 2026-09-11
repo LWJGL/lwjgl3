@@ -7,17 +7,53 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class VK11 extends VK10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int EnumerateInstanceVersion(MemorySegment __functionAddress, @FFMPointer long pApiVersion);
+        int BindBufferMemory2(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int bindInfoCount, @FFMPointer long pBindInfos);
+        int BindImageMemory2(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int bindInfoCount, @FFMPointer long pBindInfos);
+        void GetDeviceGroupPeerMemoryFeatures(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int heapIndex, @FFMUnsigned int localDeviceIndex, @FFMUnsigned int remoteDeviceIndex, @FFMPointer long pPeerMemoryFeatures);
+        void CmdSetDeviceMask(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int deviceMask);
+        int EnumeratePhysicalDeviceGroups(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long pPhysicalDeviceGroupCount, @FFMNullable @FFMPointer long pPhysicalDeviceGroupProperties);
+        void GetImageMemoryRequirements2(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetBufferMemoryRequirements2(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetImageSparseMemoryRequirements2(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pSparseMemoryRequirementCount, @FFMNullable @FFMPointer long pSparseMemoryRequirements);
+        void GetPhysicalDeviceFeatures2(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pFeatures);
+        void GetPhysicalDeviceProperties2(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pProperties);
+        void GetPhysicalDeviceFormatProperties2(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int format, @FFMPointer long pFormatProperties);
+        int GetPhysicalDeviceImageFormatProperties2(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pImageFormatInfo, @FFMPointer long pImageFormatProperties);
+        void GetPhysicalDeviceQueueFamilyProperties2(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pQueueFamilyPropertyCount, @FFMNullable @FFMPointer long pQueueFamilyProperties);
+        void GetPhysicalDeviceMemoryProperties2(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pMemoryProperties);
+        void GetPhysicalDeviceSparseImageFormatProperties2(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pFormatInfo, @FFMPointer long pPropertyCount, @FFMNullable @FFMPointer long pProperties);
+        void TrimCommandPool(MemorySegment __functionAddress, @FFMPointer long device, long commandPool, @FFMUnsigned int flags);
+        void GetDeviceQueue2(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pQueueInfo, @FFMPointer long pQueue);
+        void GetPhysicalDeviceExternalBufferProperties(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pExternalBufferInfo, @FFMPointer long pExternalBufferProperties);
+        void GetPhysicalDeviceExternalFenceProperties(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pExternalFenceInfo, @FFMPointer long pExternalFenceProperties);
+        void GetPhysicalDeviceExternalSemaphoreProperties(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pExternalSemaphoreInfo, @FFMPointer long pExternalSemaphoreProperties);
+        void CmdDispatchBase(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int baseGroupX, @FFMUnsigned int baseGroupY, @FFMUnsigned int baseGroupZ, @FFMUnsigned int groupCountX, @FFMUnsigned int groupCountY, @FFMUnsigned int groupCountZ);
+        int CreateDescriptorUpdateTemplate(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pDescriptorUpdateTemplate);
+        void DestroyDescriptorUpdateTemplate(MemorySegment __functionAddress, @FFMPointer long device, long descriptorUpdateTemplate, @FFMNullable @FFMPointer long pAllocator);
+        void UpdateDescriptorSetWithTemplate(MemorySegment __functionAddress, @FFMPointer long device, long descriptorSet, long descriptorUpdateTemplate, @FFMNullable @FFMPointer long pData);
+        void GetDescriptorSetLayoutSupport(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMPointer long pSupport);
+        int CreateSamplerYcbcrConversion(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pYcbcrConversion);
+        void DestroySamplerYcbcrConversion(MemorySegment __functionAddress, @FFMPointer long device, long ycbcrConversion, @FFMNullable @FFMPointer long pAllocator);
+    }
 
     public static final int
         VK_STRUCTURE_TYPE_RENDER_PASS_MULTIVIEW_CREATE_INFO                     = 1000053000,
@@ -280,16 +316,12 @@ public class VK11 extends VK10 {
 
     /** {@code VkResult vkEnumerateInstanceVersion(uint32_t * pApiVersion)} */
     public static int nvkEnumerateInstanceVersion(long pApiVersion) {
-        long __functionAddress = VK.getGlobalCommands().vkEnumerateInstanceVersion;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(pApiVersion, __functionAddress);
+        var __functionAddress = VK.getGlobalCommands().vkEnumerateInstanceVersion;
+        return $.EnumerateInstanceVersion(__functionAddress, pApiVersion);
     }
 
     /** {@code VkResult vkEnumerateInstanceVersion(uint32_t * pApiVersion)} */
-    @NativeType("VkResult")
-    public static int vkEnumerateInstanceVersion(@NativeType("uint32_t *") IntBuffer pApiVersion) {
+    public static @NativeType("VkResult") int vkEnumerateInstanceVersion(@NativeType("uint32_t *") IntBuffer pApiVersion) {
         if (CHECKS) {
             check(pApiVersion, 1);
         }
@@ -300,16 +332,12 @@ public class VK11 extends VK10 {
 
     /** {@code VkResult vkBindBufferMemory2(VkDevice device, uint32_t bindInfoCount, VkBindBufferMemoryInfo const * pBindInfos)} */
     public static int nvkBindBufferMemory2(VkDevice device, int bindInfoCount, long pBindInfos) {
-        long __functionAddress = device.getCapabilities().vkBindBufferMemory2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), bindInfoCount, pBindInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBindBufferMemory2;
+        return $.BindBufferMemory2(__functionAddress, device.address(), bindInfoCount, pBindInfos);
     }
 
     /** {@code VkResult vkBindBufferMemory2(VkDevice device, uint32_t bindInfoCount, VkBindBufferMemoryInfo const * pBindInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindBufferMemory2(VkDevice device, @NativeType("VkBindBufferMemoryInfo const *") VkBindBufferMemoryInfo.Buffer pBindInfos) {
+    public static @NativeType("VkResult") int vkBindBufferMemory2(VkDevice device, @NativeType("VkBindBufferMemoryInfo const *") VkBindBufferMemoryInfo.Buffer pBindInfos) {
         return nvkBindBufferMemory2(device, pBindInfos.remaining(), pBindInfos.address());
     }
 
@@ -317,16 +345,12 @@ public class VK11 extends VK10 {
 
     /** {@code VkResult vkBindImageMemory2(VkDevice device, uint32_t bindInfoCount, VkBindImageMemoryInfo const * pBindInfos)} */
     public static int nvkBindImageMemory2(VkDevice device, int bindInfoCount, long pBindInfos) {
-        long __functionAddress = device.getCapabilities().vkBindImageMemory2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), bindInfoCount, pBindInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBindImageMemory2;
+        return $.BindImageMemory2(__functionAddress, device.address(), bindInfoCount, pBindInfos);
     }
 
     /** {@code VkResult vkBindImageMemory2(VkDevice device, uint32_t bindInfoCount, VkBindImageMemoryInfo const * pBindInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindImageMemory2(VkDevice device, @NativeType("VkBindImageMemoryInfo const *") VkBindImageMemoryInfo.Buffer pBindInfos) {
+    public static @NativeType("VkResult") int vkBindImageMemory2(VkDevice device, @NativeType("VkBindImageMemoryInfo const *") VkBindImageMemoryInfo.Buffer pBindInfos) {
         return nvkBindImageMemory2(device, pBindInfos.remaining(), pBindInfos.address());
     }
 
@@ -334,11 +358,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t heapIndex, uint32_t localDeviceIndex, uint32_t remoteDeviceIndex, VkPeerMemoryFeatureFlags * pPeerMemoryFeatures)} */
     public static void nvkGetDeviceGroupPeerMemoryFeatures(VkDevice device, int heapIndex, int localDeviceIndex, int remoteDeviceIndex, long pPeerMemoryFeatures) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceGroupPeerMemoryFeatures;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(device.address(), heapIndex, localDeviceIndex, remoteDeviceIndex, pPeerMemoryFeatures, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceGroupPeerMemoryFeatures;
+        $.GetDeviceGroupPeerMemoryFeatures(__functionAddress, device.address(), heapIndex, localDeviceIndex, remoteDeviceIndex, pPeerMemoryFeatures);
     }
 
     /** {@code void vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t heapIndex, uint32_t localDeviceIndex, uint32_t remoteDeviceIndex, VkPeerMemoryFeatureFlags * pPeerMemoryFeatures)} */
@@ -353,27 +374,20 @@ public class VK11 extends VK10 {
 
     /** {@code void vkCmdSetDeviceMask(VkCommandBuffer commandBuffer, uint32_t deviceMask)} */
     public static void vkCmdSetDeviceMask(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int deviceMask) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDeviceMask;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), deviceMask, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDeviceMask;
+        $.CmdSetDeviceMask(__functionAddress, commandBuffer.address(), deviceMask);
     }
 
     // --- [ vkEnumeratePhysicalDeviceGroups ] ---
 
     /** {@code VkResult vkEnumeratePhysicalDeviceGroups(VkInstance instance, uint32_t * pPhysicalDeviceGroupCount, VkPhysicalDeviceGroupProperties * pPhysicalDeviceGroupProperties)} */
     public static int nvkEnumeratePhysicalDeviceGroups(VkInstance instance, long pPhysicalDeviceGroupCount, long pPhysicalDeviceGroupProperties) {
-        long __functionAddress = instance.getCapabilities().vkEnumeratePhysicalDeviceGroups;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), pPhysicalDeviceGroupCount, pPhysicalDeviceGroupProperties, __functionAddress);
+        var __functionAddress = instance.capabilities().vkEnumeratePhysicalDeviceGroups;
+        return $.EnumeratePhysicalDeviceGroups(__functionAddress, instance.address(), pPhysicalDeviceGroupCount, pPhysicalDeviceGroupProperties);
     }
 
     /** {@code VkResult vkEnumeratePhysicalDeviceGroups(VkInstance instance, uint32_t * pPhysicalDeviceGroupCount, VkPhysicalDeviceGroupProperties * pPhysicalDeviceGroupProperties)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceGroups(VkInstance instance, @NativeType("uint32_t *") IntBuffer pPhysicalDeviceGroupCount, @NativeType("VkPhysicalDeviceGroupProperties *") VkPhysicalDeviceGroupProperties.@Nullable Buffer pPhysicalDeviceGroupProperties) {
+    public static @NativeType("VkResult") int vkEnumeratePhysicalDeviceGroups(VkInstance instance, @NativeType("uint32_t *") IntBuffer pPhysicalDeviceGroupCount, @NativeType("VkPhysicalDeviceGroupProperties *") VkPhysicalDeviceGroupProperties.@Nullable Buffer pPhysicalDeviceGroupProperties) {
         if (CHECKS) {
             check(pPhysicalDeviceGroupCount, 1);
             checkSafe(pPhysicalDeviceGroupProperties, pPhysicalDeviceGroupCount.get(pPhysicalDeviceGroupCount.position()));
@@ -385,11 +399,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetImageMemoryRequirements2(VkDevice device, VkImageMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetImageMemoryRequirements2(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetImageMemoryRequirements2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageMemoryRequirements2;
+        $.GetImageMemoryRequirements2(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetImageMemoryRequirements2(VkDevice device, VkImageMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -401,11 +412,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetBufferMemoryRequirements2(VkDevice device, VkBufferMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetBufferMemoryRequirements2(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetBufferMemoryRequirements2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetBufferMemoryRequirements2;
+        $.GetBufferMemoryRequirements2(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetBufferMemoryRequirements2(VkDevice device, VkBufferMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -417,11 +425,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetImageSparseMemoryRequirements2(VkDevice device, VkImageSparseMemoryRequirementsInfo2 const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
     public static void nvkGetImageSparseMemoryRequirements2(VkDevice device, long pInfo, long pSparseMemoryRequirementCount, long pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetImageSparseMemoryRequirements2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPV(device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageSparseMemoryRequirements2;
+        $.GetImageSparseMemoryRequirements2(__functionAddress, device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements);
     }
 
     /** {@code void vkGetImageSparseMemoryRequirements2(VkDevice device, VkImageSparseMemoryRequirementsInfo2 const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
@@ -437,11 +442,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceFeatures2 * pFeatures)} */
     public static void nvkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice, long pFeatures) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceFeatures2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), pFeatures, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceFeatures2;
+        $.GetPhysicalDeviceFeatures2(__functionAddress, physicalDevice.address(), pFeatures);
     }
 
     /** {@code void vkGetPhysicalDeviceFeatures2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceFeatures2 * pFeatures)} */
@@ -453,11 +455,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceProperties2 * pProperties)} */
     public static void nvkGetPhysicalDeviceProperties2(VkPhysicalDevice physicalDevice, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceProperties2;
+        $.GetPhysicalDeviceProperties2(__functionAddress, physicalDevice.address(), pProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceProperties2 * pProperties)} */
@@ -469,11 +468,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDevice, VkFormat format, VkFormatProperties2 * pFormatProperties)} */
     public static void nvkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDevice, int format, long pFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceFormatProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), format, pFormatProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceFormatProperties2;
+        $.GetPhysicalDeviceFormatProperties2(__functionAddress, physicalDevice.address(), format, pFormatProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceFormatProperties2(VkPhysicalDevice physicalDevice, VkFormat format, VkFormatProperties2 * pFormatProperties)} */
@@ -485,16 +481,12 @@ public class VK11 extends VK10 {
 
     /** {@code VkResult vkGetPhysicalDeviceImageFormatProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceImageFormatInfo2 const * pImageFormatInfo, VkImageFormatProperties2 * pImageFormatProperties)} */
     public static int nvkGetPhysicalDeviceImageFormatProperties2(VkPhysicalDevice physicalDevice, long pImageFormatInfo, long pImageFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceImageFormatProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pImageFormatInfo, pImageFormatProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceImageFormatProperties2;
+        return $.GetPhysicalDeviceImageFormatProperties2(__functionAddress, physicalDevice.address(), pImageFormatInfo, pImageFormatProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceImageFormatProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceImageFormatInfo2 const * pImageFormatInfo, VkImageFormatProperties2 * pImageFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceImageFormatProperties2(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceImageFormatInfo2 const *") VkPhysicalDeviceImageFormatInfo2 pImageFormatInfo, @NativeType("VkImageFormatProperties2 *") VkImageFormatProperties2 pImageFormatProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceImageFormatProperties2(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceImageFormatInfo2 const *") VkPhysicalDeviceImageFormatInfo2 pImageFormatInfo, @NativeType("VkImageFormatProperties2 *") VkImageFormatProperties2 pImageFormatProperties) {
         return nvkGetPhysicalDeviceImageFormatProperties2(physicalDevice, pImageFormatInfo.address(), pImageFormatProperties.address());
     }
 
@@ -502,11 +494,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyProperties2(VkPhysicalDevice physicalDevice, uint32_t * pQueueFamilyPropertyCount, VkQueueFamilyProperties2 * pQueueFamilyProperties)} */
     public static void nvkGetPhysicalDeviceQueueFamilyProperties2(VkPhysicalDevice physicalDevice, long pQueueFamilyPropertyCount, long pQueueFamilyProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(physicalDevice.address(), pQueueFamilyPropertyCount, pQueueFamilyProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyProperties2;
+        $.GetPhysicalDeviceQueueFamilyProperties2(__functionAddress, physicalDevice.address(), pQueueFamilyPropertyCount, pQueueFamilyProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyProperties2(VkPhysicalDevice physicalDevice, uint32_t * pQueueFamilyPropertyCount, VkQueueFamilyProperties2 * pQueueFamilyProperties)} */
@@ -522,11 +511,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceMemoryProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2 * pMemoryProperties)} */
     public static void nvkGetPhysicalDeviceMemoryProperties2(VkPhysicalDevice physicalDevice, long pMemoryProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceMemoryProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), pMemoryProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceMemoryProperties2;
+        $.GetPhysicalDeviceMemoryProperties2(__functionAddress, physicalDevice.address(), pMemoryProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceMemoryProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2 * pMemoryProperties)} */
@@ -538,11 +524,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceSparseImageFormatProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSparseImageFormatInfo2 const * pFormatInfo, uint32_t * pPropertyCount, VkSparseImageFormatProperties2 * pProperties)} */
     public static void nvkGetPhysicalDeviceSparseImageFormatProperties2(VkPhysicalDevice physicalDevice, long pFormatInfo, long pPropertyCount, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSparseImageFormatProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPV(physicalDevice.address(), pFormatInfo, pPropertyCount, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSparseImageFormatProperties2;
+        $.GetPhysicalDeviceSparseImageFormatProperties2(__functionAddress, physicalDevice.address(), pFormatInfo, pPropertyCount, pProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceSparseImageFormatProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSparseImageFormatInfo2 const * pFormatInfo, uint32_t * pPropertyCount, VkSparseImageFormatProperties2 * pProperties)} */
@@ -558,22 +541,16 @@ public class VK11 extends VK10 {
 
     /** {@code void vkTrimCommandPool(VkDevice device, VkCommandPool commandPool, VkCommandPoolTrimFlags flags)} */
     public static void vkTrimCommandPool(VkDevice device, @NativeType("VkCommandPool") long commandPool, @NativeType("VkCommandPoolTrimFlags") int flags) {
-        long __functionAddress = device.getCapabilities().vkTrimCommandPool;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(device.address(), commandPool, flags, __functionAddress);
+        var __functionAddress = device.capabilities().vkTrimCommandPool;
+        $.TrimCommandPool(__functionAddress, device.address(), commandPool, flags);
     }
 
     // --- [ vkGetDeviceQueue2 ] ---
 
     /** {@code void vkGetDeviceQueue2(VkDevice device, VkDeviceQueueInfo2 const * pQueueInfo, VkQueue * pQueue)} */
     public static void nvkGetDeviceQueue2(VkDevice device, long pQueueInfo, long pQueue) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceQueue2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pQueueInfo, pQueue, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceQueue2;
+        $.GetDeviceQueue2(__functionAddress, device.address(), pQueueInfo, pQueue);
     }
 
     /** {@code void vkGetDeviceQueue2(VkDevice device, VkDeviceQueueInfo2 const * pQueueInfo, VkQueue * pQueue)} */
@@ -588,11 +565,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceExternalBufferProperties(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalBufferInfo const * pExternalBufferInfo, VkExternalBufferProperties * pExternalBufferProperties)} */
     public static void nvkGetPhysicalDeviceExternalBufferProperties(VkPhysicalDevice physicalDevice, long pExternalBufferInfo, long pExternalBufferProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceExternalBufferProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(physicalDevice.address(), pExternalBufferInfo, pExternalBufferProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceExternalBufferProperties;
+        $.GetPhysicalDeviceExternalBufferProperties(__functionAddress, physicalDevice.address(), pExternalBufferInfo, pExternalBufferProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceExternalBufferProperties(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalBufferInfo const * pExternalBufferInfo, VkExternalBufferProperties * pExternalBufferProperties)} */
@@ -604,11 +578,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceExternalFenceProperties(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalFenceInfo const * pExternalFenceInfo, VkExternalFenceProperties * pExternalFenceProperties)} */
     public static void nvkGetPhysicalDeviceExternalFenceProperties(VkPhysicalDevice physicalDevice, long pExternalFenceInfo, long pExternalFenceProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceExternalFenceProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(physicalDevice.address(), pExternalFenceInfo, pExternalFenceProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceExternalFenceProperties;
+        $.GetPhysicalDeviceExternalFenceProperties(__functionAddress, physicalDevice.address(), pExternalFenceInfo, pExternalFenceProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceExternalFenceProperties(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalFenceInfo const * pExternalFenceInfo, VkExternalFenceProperties * pExternalFenceProperties)} */
@@ -620,11 +591,8 @@ public class VK11 extends VK10 {
 
     /** {@code void vkGetPhysicalDeviceExternalSemaphoreProperties(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalSemaphoreInfo const * pExternalSemaphoreInfo, VkExternalSemaphoreProperties * pExternalSemaphoreProperties)} */
     public static void nvkGetPhysicalDeviceExternalSemaphoreProperties(VkPhysicalDevice physicalDevice, long pExternalSemaphoreInfo, long pExternalSemaphoreProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceExternalSemaphoreProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(physicalDevice.address(), pExternalSemaphoreInfo, pExternalSemaphoreProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceExternalSemaphoreProperties;
+        $.GetPhysicalDeviceExternalSemaphoreProperties(__functionAddress, physicalDevice.address(), pExternalSemaphoreInfo, pExternalSemaphoreProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceExternalSemaphoreProperties(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalSemaphoreInfo const * pExternalSemaphoreInfo, VkExternalSemaphoreProperties * pExternalSemaphoreProperties)} */
@@ -636,28 +604,23 @@ public class VK11 extends VK10 {
 
     /** {@code void vkCmdDispatchBase(VkCommandBuffer commandBuffer, uint32_t baseGroupX, uint32_t baseGroupY, uint32_t baseGroupZ, uint32_t groupCountX, uint32_t groupCountY, uint32_t groupCountZ)} */
     public static void vkCmdDispatchBase(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int baseGroupX, @NativeType("uint32_t") int baseGroupY, @NativeType("uint32_t") int baseGroupZ, @NativeType("uint32_t") int groupCountX, @NativeType("uint32_t") int groupCountY, @NativeType("uint32_t") int groupCountZ) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDispatchBase;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), baseGroupX, baseGroupY, baseGroupZ, groupCountX, groupCountY, groupCountZ, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDispatchBase;
+        $.CmdDispatchBase(__functionAddress, commandBuffer.address(), baseGroupX, baseGroupY, baseGroupZ, groupCountX, groupCountY, groupCountZ);
     }
 
     // --- [ vkCreateDescriptorUpdateTemplate ] ---
 
     /** {@code VkResult vkCreateDescriptorUpdateTemplate(VkDevice device, VkDescriptorUpdateTemplateCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDescriptorUpdateTemplate * pDescriptorUpdateTemplate)} */
     public static int nvkCreateDescriptorUpdateTemplate(VkDevice device, long pCreateInfo, long pAllocator, long pDescriptorUpdateTemplate) {
-        long __functionAddress = device.getCapabilities().vkCreateDescriptorUpdateTemplate;
+        var __functionAddress = device.capabilities().vkCreateDescriptorUpdateTemplate;
         if (CHECKS) {
-            check(__functionAddress);
             VkDescriptorUpdateTemplateCreateInfo.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pDescriptorUpdateTemplate, __functionAddress);
+        return $.CreateDescriptorUpdateTemplate(__functionAddress, device.address(), pCreateInfo, pAllocator, pDescriptorUpdateTemplate);
     }
 
     /** {@code VkResult vkCreateDescriptorUpdateTemplate(VkDevice device, VkDescriptorUpdateTemplateCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDescriptorUpdateTemplate * pDescriptorUpdateTemplate)} */
-    @NativeType("VkResult")
-    public static int vkCreateDescriptorUpdateTemplate(VkDevice device, @NativeType("VkDescriptorUpdateTemplateCreateInfo const *") VkDescriptorUpdateTemplateCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDescriptorUpdateTemplate *") LongBuffer pDescriptorUpdateTemplate) {
+    public static @NativeType("VkResult") int vkCreateDescriptorUpdateTemplate(VkDevice device, @NativeType("VkDescriptorUpdateTemplateCreateInfo const *") VkDescriptorUpdateTemplateCreateInfo pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkDescriptorUpdateTemplate *") LongBuffer pDescriptorUpdateTemplate) {
         if (CHECKS) {
             check(pDescriptorUpdateTemplate, 1);
         }
@@ -668,15 +631,12 @@ public class VK11 extends VK10 {
 
     /** {@code void vkDestroyDescriptorUpdateTemplate(VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyDescriptorUpdateTemplate(VkDevice device, long descriptorUpdateTemplate, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyDescriptorUpdateTemplate;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), descriptorUpdateTemplate, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyDescriptorUpdateTemplate;
+        $.DestroyDescriptorUpdateTemplate(__functionAddress, device.address(), descriptorUpdateTemplate, pAllocator);
     }
 
     /** {@code void vkDestroyDescriptorUpdateTemplate(VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyDescriptorUpdateTemplate(VkDevice device, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyDescriptorUpdateTemplate(VkDevice device, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyDescriptorUpdateTemplate(device, descriptorUpdateTemplate, memAddressSafe(pAllocator));
     }
 
@@ -684,23 +644,19 @@ public class VK11 extends VK10 {
 
     /** {@code void vkUpdateDescriptorSetWithTemplate(VkDevice device, VkDescriptorSet descriptorSet, VkDescriptorUpdateTemplate descriptorUpdateTemplate, void const * pData)} */
     public static void vkUpdateDescriptorSetWithTemplate(VkDevice device, @NativeType("VkDescriptorSet") long descriptorSet, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @NativeType("void const *") long pData) {
-        long __functionAddress = device.getCapabilities().vkUpdateDescriptorSetWithTemplate;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(device.address(), descriptorSet, descriptorUpdateTemplate, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkUpdateDescriptorSetWithTemplate;
+        $.UpdateDescriptorSetWithTemplate(__functionAddress, device.address(), descriptorSet, descriptorUpdateTemplate, pData);
     }
 
     // --- [ vkGetDescriptorSetLayoutSupport ] ---
 
     /** {@code void vkGetDescriptorSetLayoutSupport(VkDevice device, VkDescriptorSetLayoutCreateInfo const * pCreateInfo, VkDescriptorSetLayoutSupport * pSupport)} */
     public static void nvkGetDescriptorSetLayoutSupport(VkDevice device, long pCreateInfo, long pSupport) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetLayoutSupport;
+        var __functionAddress = device.capabilities().vkGetDescriptorSetLayoutSupport;
         if (CHECKS) {
-            check(__functionAddress);
             VkDescriptorSetLayoutCreateInfo.validate(pCreateInfo);
         }
-        callPPPV(device.address(), pCreateInfo, pSupport, __functionAddress);
+        $.GetDescriptorSetLayoutSupport(__functionAddress, device.address(), pCreateInfo, pSupport);
     }
 
     /** {@code void vkGetDescriptorSetLayoutSupport(VkDevice device, VkDescriptorSetLayoutCreateInfo const * pCreateInfo, VkDescriptorSetLayoutSupport * pSupport)} */
@@ -712,16 +668,12 @@ public class VK11 extends VK10 {
 
     /** {@code VkResult vkCreateSamplerYcbcrConversion(VkDevice device, VkSamplerYcbcrConversionCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSamplerYcbcrConversion * pYcbcrConversion)} */
     public static int nvkCreateSamplerYcbcrConversion(VkDevice device, long pCreateInfo, long pAllocator, long pYcbcrConversion) {
-        long __functionAddress = device.getCapabilities().vkCreateSamplerYcbcrConversion;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pYcbcrConversion, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateSamplerYcbcrConversion;
+        return $.CreateSamplerYcbcrConversion(__functionAddress, device.address(), pCreateInfo, pAllocator, pYcbcrConversion);
     }
 
     /** {@code VkResult vkCreateSamplerYcbcrConversion(VkDevice device, VkSamplerYcbcrConversionCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSamplerYcbcrConversion * pYcbcrConversion)} */
-    @NativeType("VkResult")
-    public static int vkCreateSamplerYcbcrConversion(VkDevice device, @NativeType("VkSamplerYcbcrConversionCreateInfo const *") VkSamplerYcbcrConversionCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSamplerYcbcrConversion *") LongBuffer pYcbcrConversion) {
+    public static @NativeType("VkResult") int vkCreateSamplerYcbcrConversion(VkDevice device, @NativeType("VkSamplerYcbcrConversionCreateInfo const *") VkSamplerYcbcrConversionCreateInfo pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkSamplerYcbcrConversion *") LongBuffer pYcbcrConversion) {
         if (CHECKS) {
             check(pYcbcrConversion, 1);
         }
@@ -732,105 +684,13 @@ public class VK11 extends VK10 {
 
     /** {@code void vkDestroySamplerYcbcrConversion(VkDevice device, VkSamplerYcbcrConversion ycbcrConversion, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroySamplerYcbcrConversion(VkDevice device, long ycbcrConversion, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroySamplerYcbcrConversion;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), ycbcrConversion, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroySamplerYcbcrConversion;
+        $.DestroySamplerYcbcrConversion(__functionAddress, device.address(), ycbcrConversion, pAllocator);
     }
 
     /** {@code void vkDestroySamplerYcbcrConversion(VkDevice device, VkSamplerYcbcrConversion ycbcrConversion, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroySamplerYcbcrConversion(VkDevice device, @NativeType("VkSamplerYcbcrConversion") long ycbcrConversion, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroySamplerYcbcrConversion(VkDevice device, @NativeType("VkSamplerYcbcrConversion") long ycbcrConversion, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroySamplerYcbcrConversion(device, ycbcrConversion, memAddressSafe(pAllocator));
-    }
-
-    /** {@code VkResult vkEnumerateInstanceVersion(uint32_t * pApiVersion)} */
-    @NativeType("VkResult")
-    public static int vkEnumerateInstanceVersion(@NativeType("uint32_t *") int[] pApiVersion) {
-        long __functionAddress = VK.getGlobalCommands().vkEnumerateInstanceVersion;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pApiVersion, 1);
-        }
-        return callPI(pApiVersion, __functionAddress);
-    }
-
-    /** {@code void vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, uint32_t heapIndex, uint32_t localDeviceIndex, uint32_t remoteDeviceIndex, VkPeerMemoryFeatureFlags * pPeerMemoryFeatures)} */
-    public static void vkGetDeviceGroupPeerMemoryFeatures(VkDevice device, @NativeType("uint32_t") int heapIndex, @NativeType("uint32_t") int localDeviceIndex, @NativeType("uint32_t") int remoteDeviceIndex, @NativeType("VkPeerMemoryFeatureFlags *") int[] pPeerMemoryFeatures) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceGroupPeerMemoryFeatures;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPeerMemoryFeatures, 1);
-        }
-        callPPV(device.address(), heapIndex, localDeviceIndex, remoteDeviceIndex, pPeerMemoryFeatures, __functionAddress);
-    }
-
-    /** {@code VkResult vkEnumeratePhysicalDeviceGroups(VkInstance instance, uint32_t * pPhysicalDeviceGroupCount, VkPhysicalDeviceGroupProperties * pPhysicalDeviceGroupProperties)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceGroups(VkInstance instance, @NativeType("uint32_t *") int[] pPhysicalDeviceGroupCount, @NativeType("VkPhysicalDeviceGroupProperties *") VkPhysicalDeviceGroupProperties.@Nullable Buffer pPhysicalDeviceGroupProperties) {
-        long __functionAddress = instance.getCapabilities().vkEnumeratePhysicalDeviceGroups;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPhysicalDeviceGroupCount, 1);
-            checkSafe(pPhysicalDeviceGroupProperties, pPhysicalDeviceGroupCount[0]);
-        }
-        return callPPPI(instance.address(), pPhysicalDeviceGroupCount, memAddressSafe(pPhysicalDeviceGroupProperties), __functionAddress);
-    }
-
-    /** {@code void vkGetImageSparseMemoryRequirements2(VkDevice device, VkImageSparseMemoryRequirementsInfo2 const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
-    public static void vkGetImageSparseMemoryRequirements2(VkDevice device, @NativeType("VkImageSparseMemoryRequirementsInfo2 const *") VkImageSparseMemoryRequirementsInfo2 pInfo, @NativeType("uint32_t *") int[] pSparseMemoryRequirementCount, @NativeType("VkSparseImageMemoryRequirements2 *") VkSparseImageMemoryRequirements2.@Nullable Buffer pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetImageSparseMemoryRequirements2;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSparseMemoryRequirementCount, 1);
-            checkSafe(pSparseMemoryRequirements, pSparseMemoryRequirementCount[0]);
-        }
-        callPPPPV(device.address(), pInfo.address(), pSparseMemoryRequirementCount, memAddressSafe(pSparseMemoryRequirements), __functionAddress);
-    }
-
-    /** {@code void vkGetPhysicalDeviceQueueFamilyProperties2(VkPhysicalDevice physicalDevice, uint32_t * pQueueFamilyPropertyCount, VkQueueFamilyProperties2 * pQueueFamilyProperties)} */
-    public static void vkGetPhysicalDeviceQueueFamilyProperties2(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pQueueFamilyPropertyCount, @NativeType("VkQueueFamilyProperties2 *") VkQueueFamilyProperties2.@Nullable Buffer pQueueFamilyProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pQueueFamilyPropertyCount, 1);
-            checkSafe(pQueueFamilyProperties, pQueueFamilyPropertyCount[0]);
-        }
-        callPPPV(physicalDevice.address(), pQueueFamilyPropertyCount, memAddressSafe(pQueueFamilyProperties), __functionAddress);
-    }
-
-    /** {@code void vkGetPhysicalDeviceSparseImageFormatProperties2(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSparseImageFormatInfo2 const * pFormatInfo, uint32_t * pPropertyCount, VkSparseImageFormatProperties2 * pProperties)} */
-    public static void vkGetPhysicalDeviceSparseImageFormatProperties2(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceSparseImageFormatInfo2 const *") VkPhysicalDeviceSparseImageFormatInfo2 pFormatInfo, @NativeType("uint32_t *") int[] pPropertyCount, @NativeType("VkSparseImageFormatProperties2 *") VkSparseImageFormatProperties2.@Nullable Buffer pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSparseImageFormatProperties2;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPropertyCount, 1);
-            checkSafe(pProperties, pPropertyCount[0]);
-        }
-        callPPPPV(physicalDevice.address(), pFormatInfo.address(), pPropertyCount, memAddressSafe(pProperties), __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateDescriptorUpdateTemplate(VkDevice device, VkDescriptorUpdateTemplateCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDescriptorUpdateTemplate * pDescriptorUpdateTemplate)} */
-    @NativeType("VkResult")
-    public static int vkCreateDescriptorUpdateTemplate(VkDevice device, @NativeType("VkDescriptorUpdateTemplateCreateInfo const *") VkDescriptorUpdateTemplateCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDescriptorUpdateTemplate *") long[] pDescriptorUpdateTemplate) {
-        long __functionAddress = device.getCapabilities().vkCreateDescriptorUpdateTemplate;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pDescriptorUpdateTemplate, 1);
-            VkDescriptorUpdateTemplateCreateInfo.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pDescriptorUpdateTemplate, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateSamplerYcbcrConversion(VkDevice device, VkSamplerYcbcrConversionCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSamplerYcbcrConversion * pYcbcrConversion)} */
-    @NativeType("VkResult")
-    public static int vkCreateSamplerYcbcrConversion(VkDevice device, @NativeType("VkSamplerYcbcrConversionCreateInfo const *") VkSamplerYcbcrConversionCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSamplerYcbcrConversion *") long[] pYcbcrConversion) {
-        long __functionAddress = device.getCapabilities().vkCreateSamplerYcbcrConversion;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pYcbcrConversion, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pYcbcrConversion, __functionAddress);
     }
 
 }

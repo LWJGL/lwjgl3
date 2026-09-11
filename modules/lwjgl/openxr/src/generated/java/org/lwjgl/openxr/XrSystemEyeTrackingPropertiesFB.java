@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemEyeTrackingPropertiesFB extends Struct<XrSystemEyeTrackingP
         SUPPORTSEYETRACKING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemEyeTrackingPropertiesFB extends Struct<XrSystemEyeTrackingP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemEyeTrackingPropertiesFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsEyeTracking} field. */
-    @NativeType("XrBool32")
-    public boolean supportsEyeTracking() { return nsupportsEyeTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsEyeTracking() { return nsupportsEyeTracking(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemEyeTrackingPropertiesFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemEyeTrackingPropertiesFB extends Struct<XrSystemEyeTrackingP
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemEyeTrackingPropertiesFB extends Struct<XrSystemEyeTrackingP
 
     /** Returns a new {@code XrSystemEyeTrackingPropertiesFB} instance allocated with {@link BufferUtils}. */
     public static XrSystemEyeTrackingPropertiesFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemEyeTrackingPropertiesFB(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemEyeTrackingPropertiesFB extends Struct<XrSystemEyeTrackingP
      * @param capacity the buffer capacity
      */
     public static XrSystemEyeTrackingPropertiesFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemEyeTrackingPropertiesFB extends Struct<XrSystemEyeTrackingP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemEyeTrackingPropertiesFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemEyeTrackingPropertiesFB.NEXT); }
-    /** Unsafe version of {@link #supportsEyeTracking}. */
+    /** Unsafe version of {@link #supportsEyeTracking() supportsEyeTracking}. */
     public static int nsupportsEyeTracking(long struct) { return memGetInt(struct + XrSystemEyeTrackingPropertiesFB.SUPPORTSEYETRACKING); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemEyeTrackingPropertiesFB extends Struct<XrSystemEyeTrackingP
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemEyeTrackingPropertiesFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemEyeTrackingPropertiesFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemEyeTrackingPropertiesFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemEyeTrackingPropertiesFB.nnext(address()); }
         /** @return the value of the {@code supportsEyeTracking} field. */
-        @NativeType("XrBool32")
-        public boolean supportsEyeTracking() { return XrSystemEyeTrackingPropertiesFB.nsupportsEyeTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsEyeTracking() { return XrSystemEyeTrackingPropertiesFB.nsupportsEyeTracking(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemEyeTrackingPropertiesFB.Buffer type(@NativeType("XrStructureType") int value) { XrSystemEyeTrackingPropertiesFB.ntype(address(), value); return this; }

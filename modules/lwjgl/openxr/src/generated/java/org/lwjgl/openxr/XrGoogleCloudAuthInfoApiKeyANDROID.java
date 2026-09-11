@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
         APIKEY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,24 +68,21 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGoogleCloudAuthInfoApiKeyANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code apiKey} field. */
-    @NativeType("char const *")
-    public ByteBuffer apiKey() { return napiKey(address()); }
+    public @NativeType("char const *") ByteBuffer apiKey() { return napiKey(address()); }
     /** @return the null-terminated string pointed to by the {@code apiKey} field. */
-    @NativeType("char const *")
-    public String apiKeyString() { return napiKeyString(address()); }
+    public @NativeType("char const *") String apiKeyString() { return napiKeyString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGoogleCloudAuthInfoApiKeyANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -106,7 +102,6 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
         type(type);
         next(next);
         apiKey(apiKey);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
 
     /** Returns a new {@code XrGoogleCloudAuthInfoApiKeyANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGoogleCloudAuthInfoApiKeyANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGoogleCloudAuthInfoApiKeyANDROID(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
      * @param capacity the buffer capacity
      */
     public static XrGoogleCloudAuthInfoApiKeyANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +238,13 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGoogleCloudAuthInfoApiKeyANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGoogleCloudAuthInfoApiKeyANDROID.NEXT); }
-    /** Unsafe version of {@link #apiKey}. */
+    /** Unsafe version of {@link #apiKey() apiKey}. */
     public static ByteBuffer napiKey(long struct) { return memByteBufferNT1(memGetAddress(struct + XrGoogleCloudAuthInfoApiKeyANDROID.APIKEY)); }
-    /** Unsafe version of {@link #apiKeyString}. */
+    /** Unsafe version of {@link #apiKeyString() apiKeyString}. */
     public static String napiKeyString(long struct) { return memUTF8(memGetAddress(struct + XrGoogleCloudAuthInfoApiKeyANDROID.APIKEY)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -258,7 +253,9 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
     public static void nnext(long struct, long value) { memPutAddress(struct + XrGoogleCloudAuthInfoApiKeyANDROID.NEXT, value); }
     /** Unsafe version of {@link #apiKey(ByteBuffer) apiKey}. */
     public static void napiKey(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrGoogleCloudAuthInfoApiKeyANDROID.APIKEY, memAddress(value));
     }
 
@@ -315,17 +312,13 @@ public class XrGoogleCloudAuthInfoApiKeyANDROID extends Struct<XrGoogleCloudAuth
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGoogleCloudAuthInfoApiKeyANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGoogleCloudAuthInfoApiKeyANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGoogleCloudAuthInfoApiKeyANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGoogleCloudAuthInfoApiKeyANDROID.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code apiKey} field. */
-        @NativeType("char const *")
-        public ByteBuffer apiKey() { return XrGoogleCloudAuthInfoApiKeyANDROID.napiKey(address()); }
+        public @NativeType("char const *") ByteBuffer apiKey() { return XrGoogleCloudAuthInfoApiKeyANDROID.napiKey(address()); }
         /** @return the null-terminated string pointed to by the {@code apiKey} field. */
-        @NativeType("char const *")
-        public String apiKeyString() { return XrGoogleCloudAuthInfoApiKeyANDROID.napiKeyString(address()); }
+        public @NativeType("char const *") String apiKeyString() { return XrGoogleCloudAuthInfoApiKeyANDROID.napiKeyString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGoogleCloudAuthInfoApiKeyANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrGoogleCloudAuthInfoApiKeyANDROID.ntype(address(), value); return this; }
