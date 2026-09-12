@@ -21,11 +21,28 @@
             <property name="clang-target" value="amd64" if:set="build.arch.x64"/>
             <property name="clang-target" value="aarch64" if:set="build.arch.arm64"/>
 
+            <local name="msvc_x64"/>
+            <condition property="msvc_x64" value="true">
+                <and>
+                    <not><isset property="useClang"/></not>
+                    <isset property="build.arch.x64"/>
+                </and>
+            </condition>
+            <local name="clang_x64"/>
+            <condition property="clang_x64" value="true">
+                <and>
+                    <isset property="useClang"/>
+                    <isset property="build.arch.x64"/>
+                </and>
+            </condition>
+
             <mkdir dir="@{dest}"/>
             <apply executable="${compiler}" dest="@{dest}" skipemptyfilesets="true" failonerror="true" relative="@{relative}" parallel="true" taskname="Compiler">
                 <arg line="/c /EHsc /O2 /GR- /Gw /MT @{flags} /nologo /DNDEBUG /DLWJGL_WINDOWS /DLWJGL_${build.arch}"/>
                 <arg line="/GL /MP" unless:set="useClang"/>
                 <arg line="-flto -fwhole-program-vtables --target=${clang-target}-pc-windows-msvc" if:set="useClang"/>
+                <arg value="/arch:SSE4.2" if:set="msvc_x64"/>
+                <arg value="/clang:-march=x86-64-v2" if:set="clang_x64"/>
 
                 <arg value="/Fo@{dest}\"/>
 

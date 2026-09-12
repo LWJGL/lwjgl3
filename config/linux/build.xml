@@ -37,7 +37,7 @@
             <apply dir="@{dest}" executable="${gcc}" dest="@{dest}" skipemptyfilesets="true" failonerror="true" parallel="true" taskname="Compiler">
                 <arg line="-c -std=gnu11" unless:set="cpp"/>
                 <arg line="-c -std=gnu++2a" if:set="cpp"/>
-                <arg line="-m64" if:set="build.arch.x64"/>
+                <arg line="-m64 -march=x86-64-v2" if:set="build.arch.x64"/>
                 <arg line="-mcpu=powerpc64le" if:set="build.arch.ppc64le"/>
                 <arg line="-march=rv64g" if:set="build.arch.riscv64"/>
                 <arg line="-O3 -flto=auto -fPIC @{flags} -pthread -DNDEBUG -DLWJGL_LINUX -DLWJGL_${build.arch}"/>
