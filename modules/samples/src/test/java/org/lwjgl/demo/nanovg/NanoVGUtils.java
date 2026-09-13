@@ -6,7 +6,6 @@ package org.lwjgl.demo.nanovg;
 
 import org.lwjgl.*;
 import org.lwjgl.opengl.*;
-import org.lwjgl.system.*;
 
 import java.io.*;
 import java.net.*;
@@ -22,7 +21,7 @@ import static org.lwjgl.stb.STBImageWrite.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
-class NanoVGUtils {
+final class NanoVGUtils {
 
     private static final int GPU_QUERY_COUNT = 5;
 
@@ -56,20 +55,20 @@ class NanoVGUtils {
     }
 
     static int stopGPUTimer(GPUtimer timer, FloatBuffer times, int maxTimes) {
-        int n = 0;
+        var n = 0;
         if (!timer.supported) {
             return 0;
         }
 
         glEndQuery(GL_TIME_ELAPSED);
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer available = stack.ints(1);
+        try (var stack = stackPush()) {
+            var available = stack.ints(1);
             while (available.get(0) != 0 && timer.ret <= timer.cur) {
                 // check for results if there are any
                 glGetQueryObjectiv(timer.queries.get(timer.ret % GPU_QUERY_COUNT), GL_QUERY_RESULT_AVAILABLE, available);
                 if (available.get(0) != 0) {
-                    LongBuffer timeElapsed = stack.mallocLong(1);
+                    var timeElapsed = stack.mallocLong(1);
                     glGetQueryObjectui64v(timer.queries.get(timer.ret % GPU_QUERY_COUNT), GL_QUERY_RESULT, timeElapsed);
                     timer.ret++;
                     if (n < maxTimes) {
@@ -83,7 +82,7 @@ class NanoVGUtils {
     }
 
     static void saveScreenShotGL(int w, int h, boolean premult, String name) {
-        ByteBuffer image = memAlloc(w * h * 4);
+        var image = memAlloc(w * h * 4);
 
         // TODO: Make this work for GLES
         glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, image);
@@ -98,11 +97,11 @@ class NanoVGUtils {
     }
 
     static void premultiplyAlpha(ByteBuffer image, int w, int h, int stride) {
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) {
-                int i = y * stride + x * 4;
+        for (var y = 0; y < h; y++) {
+            for (var x = 0; x < w; x++) {
+                var i = y * stride + x * 4;
 
-                float alpha = (image.get(i + 3) & 0xFF) / 255.0f;
+                var alpha = (image.get(i + 3) & 0xFF) / 255.0f;
                 image.put(i + 0, (byte)round(((image.get(i + 0) & 0xFF) * alpha)));
                 image.put(i + 1, (byte)round(((image.get(i + 1) & 0xFF) * alpha)));
                 image.put(i + 2, (byte)round(((image.get(i + 2) & 0xFF) * alpha)));
@@ -110,14 +109,12 @@ class NanoVGUtils {
         }
     }
 
-    private static int mini(int a, int b) { return a < b ? a : b; }
-
     static void unpremultiplyAlpha(ByteBuffer image, int w, int h, int stride) {
         int x, y;
 
         // Unpremultiply
         for (y = 0; y < h; y++) {
-            int row = y * stride;
+            var row = y * stride;
             for (x = 0; x < w; x++) {
                 int r = image.get(row + 0) & 0xFF,
                     g = image.get(row + 1) & 0xFF,
@@ -125,9 +122,9 @@ class NanoVGUtils {
                     a = image.get(row + 3) & 0xFF;
 
                 if (a != 0) {
-                    image.put(row + 0, (byte)mini(r * 255 / a, 255));
-                    image.put(row + 1, (byte)mini(g * 255 / a, 255));
-                    image.put(row + 2, (byte)mini(b * 255 / a, 255));
+                    image.put(row + 0, (byte)min(r * 255 / a, 255));
+                    image.put(row + 1, (byte)min(g * 255 / a, 255));
+                    image.put(row + 2, (byte)min(b * 255 / a, 255));
                 }
 
                 row += 4;
@@ -136,7 +133,7 @@ class NanoVGUtils {
 
         // Defringe
         for (y = 0; y < h; y++) {
-            int row = y * stride;
+            var row = y * stride;
             for (x = 0; x < w; x++) {
                 int r = 0, g = 0, b = 0, a = image.get(row + 3) & 0xFF, n = 0;
                 if (a == 0) {
@@ -178,7 +175,7 @@ class NanoVGUtils {
     static void setAlpha(ByteBuffer image, int w, int h, int stride, byte a) {
         int x, y;
         for (y = 0; y < h; y++) {
-            int row = y * stride;
+            var row = y * stride;
             for (x = 0; x < w; x++) {
                 image.put(row + x * 4 + 3, a);
             }
@@ -188,10 +185,10 @@ class NanoVGUtils {
     static void flipHorizontal(ByteBuffer image, int w, int h, int stride) {
         int i = 0, j = h - 1, k;
         while (i < j) {
-            int ri = i * stride;
-            int rj = j * stride;
+            var ri = i * stride;
+            var rj = j * stride;
             for (k = 0; k < w * 4; k++) {
-                byte t = image.get(ri + k);
+                var t = image.get(ri + k);
                 image.put(ri + k, image.get(rj + k));
                 image.put(rj + k, t);
             }
@@ -201,19 +198,19 @@ class NanoVGUtils {
     }
 
     static ByteBuffer downloadSVG(String spec) {
-        ByteBuffer buffer = memAlloc(128 * 1024);
+        var buffer = memAlloc(128 * 1024);
         try {
-            URL url = new URL(spec);
+            var url = URI.create(spec).toURL();
 
-            HttpURLConnection con = (HttpURLConnection) url.openConnection();
+            var con = (HttpURLConnection)url.openConnection();
             con.setRequestProperty("Accept-Encoding", "gzip");
             con.setRequestProperty("User-Agent", "LWJGL SVGDemo");
-            InputStream is = con.getInputStream();
+            var is = con.getInputStream();
             if ("gzip".equals(con.getContentEncoding())) {
                 is = new GZIPInputStream(is);
             }
 
-            try (ReadableByteChannel rbc = Channels.newChannel(is)) {
+            try (var rbc = Channels.newChannel(is)) {
                 int c;
                 while ((c = rbc.read(buffer)) != -1) {
                     if (c == 0) {
@@ -226,9 +223,8 @@ class NanoVGUtils {
             throw new RuntimeException(e);
         }
         buffer.put((byte)0);
-        buffer.flip();
 
-        return buffer;
+        return buffer.flip();
     }
 
 }

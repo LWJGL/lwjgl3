@@ -42,12 +42,12 @@ val GLFWNativeGLX = "GLFWNativeGLX".nativeClass(Module.GLFW, nativeSubPath = "li
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW OpenGL path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW OpenGL path override not set: Could not resolve the shared library path.");
             return;

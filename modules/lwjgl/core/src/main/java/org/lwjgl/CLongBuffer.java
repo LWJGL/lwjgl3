@@ -8,8 +8,9 @@ import org.jspecify.annotations.*;
 import org.lwjgl.system.*;
 
 import java.nio.*;
+import java.util.*;
 
-import static org.lwjgl.system.CheckIntrinsics.*;
+import static java.util.Objects.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -37,7 +38,7 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
      * @throws IllegalArgumentException If the {@code capacity} is a negative integer
      */
     public static CLongBuffer allocateDirect(int capacity) {
-        ByteBuffer source = BufferUtils.createByteBuffer(BufferUtils.getAllocationSize(capacity, CLONG_SHIFT));
+        var source = BufferUtils.createByteBuffer(BufferUtils.getAllocationSize(capacity, CLONG_SHIFT));
         return new CLongBuffer(memAddress(source), source, -1, 0, capacity, capacity);
     }
 
@@ -57,7 +58,7 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
      * @param source the source buffer
      */
     public static CLongBuffer create(ByteBuffer source) {
-        int capacity = source.remaining() >> CLONG_SHIFT;
+        var capacity = source.remaining() >> CLONG_SHIFT;
         return new CLongBuffer(memAddress(source), source, -1, 0, capacity, capacity);
     }
 
@@ -76,13 +77,7 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
         return CLONG_SIZE;
     }
 
-    /**
-     * Relative <i>get</i> method. Reads the long at this buffer's current position, and then increments the position.
-     *
-     * @return the long at the buffer's current position
-     *
-     * @throws BufferUnderflowException If the buffer's current position is not smaller than its limit
-     */
+    /** @see LongBuffer#get() */
     public long get() {
         return memGetCLong(address + Integer.toUnsignedLong(nextGetIndex()) * CLONG_SIZE);
     }
@@ -104,17 +99,7 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
         }
     }
 
-    /**
-     * Relative <i>put</i> method&nbsp;&nbsp;<i>(optional operation)</i>.
-     *
-     * <p>Writes the specified long into this buffer at the current position, and then increments the position.</p>
-     *
-     * @param p the long to be written
-     *
-     * @return This buffer
-     *
-     * @throws BufferOverflowException If this buffer's current position is not smaller than its limit
-     */
+    /** @see LongBuffer#put(long) */
     public CLongBuffer put(long p) {
         memPutCLong(address + Integer.toUnsignedLong(nextPutIndex()) * CLONG_SIZE, p);
         return this;
@@ -138,15 +123,7 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
         }
     }
 
-    /**
-     * Absolute <i>get</i> method. Reads the long at the specified {@code index}.
-     *
-     * @param index the index from which the long will be read
-     *
-     * @return the long at the specified {@code index}
-     *
-     * @throws IndexOutOfBoundsException If {@code index} is negative or not smaller than the buffer's limit
-     */
+    /** @see LongBuffer#get(int) */
     public long get(int index) {
         return memGetCLong(address + check(index, limit) * CLONG_SIZE);
     }
@@ -162,18 +139,7 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
         return memGetCLong(memAddress0(source) + index);
     }
 
-    /**
-     * Absolute <i>put</i> method&nbsp;&nbsp;<i>(optional operation)</i>.
-     *
-     * <p>Writes the specified long into this buffer at the specified {@code index}.</p>
-     *
-     * @param index the index at which the long will be written
-     * @param p     the long value to be written
-     *
-     * @return This buffer
-     *
-     * @throws IndexOutOfBoundsException If {@code index} is negative or not smaller than the buffer's limit
-     */
+    /** @see LongBuffer#put(int, long) */
     public CLongBuffer put(int index, long p) {
         memPutCLong(address + check(index, limit) * CLONG_SIZE, p);
         return this;
@@ -193,134 +159,93 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
 
     // -- Bulk get operations --
 
-    /**
-     * Relative bulk <i>get</i> method.
-     *
-     * <p>This method transfers longs from this buffer into the specified destination array. An invocation of this method of the form {@code src.get(a)}
-     * behaves in exactly the same way as the invocation
-     *
-     * <pre>
-     *     src.get(a, 0, a.length) </pre>
-     *
-     * @return This buffer
-     *
-     * @throws BufferUnderflowException If there are fewer than {@code length} longs remaining in this buffer
-     */
+    /** @see LongBuffer#get(long[]) */
     public CLongBuffer get(long[] dst) {
         return get(dst, 0, dst.length);
     }
 
-    /**
-     * Relative bulk <i>get</i> method.
-     *
-     * <p>This method transfers longs from this buffer into the specified destination array. If there are fewer longs remaining in the buffer than are
-     * required to satisfy the request, that is, if {@code length}&nbsp;{@code &gt;}&nbsp;{@code remaining()}, then no longs are transferred and a
-     * {@link BufferUnderflowException} is thrown.
-     *
-     * <p>Otherwise, this method copies {@code length} longs from this buffer into the specified array, starting at the current position of this buffer and
-     * at the specified offset in the array. The position of this buffer is then incremented by {@code length}.
-     *
-     * <p>In other words, an invocation of this method of the form {@code src.get(dst,&nbsp;off,&nbsp;len)} has exactly the same effect as the loop</p>
-     *
-     * <pre>
-     *     for (int i = off; i &lt; off + len; i++)
-     *         dst[i] = src.get(); </pre>
-     *
-     * <p>except that it first checks that there are sufficient longs in this buffer and it is potentially much more efficient. </p>
-     *
-     * @param dst    the array into which longs are to be written
-     * @param offset the offset within the array of the first long to be written; must be non-negative and no larger than {@code dst.length}
-     * @param length the maximum number of longs to be written to the specified array; must be non-negative and no larger than {@code dst.length - offset}
-     *
-     * @return This buffer
-     *
-     * @throws BufferUnderflowException  If there are fewer than {@code length} longs remaining in this buffer
-     * @throws IndexOutOfBoundsException If the preconditions on the {@code offset} and {@code length} parameters do not hold
-     */
+    /** @see LongBuffer#get(long[], int, int) */
     public CLongBuffer get(long[] dst, int offset, int length) {
-        if (CLONG_SIZE == 8) {
-            memLongBuffer(address(), remaining()).get(dst, offset, length);
-            position(position() + length);
-        } else {
-            get32(dst, offset, length);
+        checkFromIndexSize(offset, length, dst.length);
+        var pos = position();
+        if (limit() - pos < length) {
+            throw new BufferUnderflowException();
         }
+
+        getArray(pos, dst, offset, length);
+
+        return position(pos + length);
+    }
+
+    /** @see LongBuffer#get(int, long[]) */
+    public CLongBuffer get(int index, long[] dst) {
+        return get(index, dst, 0, dst.length);
+    }
+
+    /** @see LongBuffer#get(int, long[], int, int) */
+    public CLongBuffer get(int index, long[] dst, int offset, int length) {
+        checkFromIndexSize(index, length, limit());
+        checkFromIndexSize(offset, length, dst.length);
+
+        getArray(index, dst, offset, length);
 
         return this;
     }
 
-    private void get32(long[] dst, int offset, int length) {
-        checkFromIndexSize(offset, length, dst.length);
-        if (remaining() < length) {
-            throw new BufferUnderflowException();
-        }
-        for (int i = offset, end = offset + length; i < end; i++) {
-            dst[i] = get();
+    private void getArray(int index, long[] dst, int offset, int length) {
+        if (CLONG_SIZE == 8) {
+            memCopy(address + Integer.toUnsignedLong(index) * CLONG_SIZE, dst, offset, length);
+        } else {
+            var end = offset + length;
+            for (int i = offset, j = index; i < end; i++, j++) {
+                dst[i] = memGetCLong(address + Integer.toUnsignedLong(j) * CLONG_SIZE);
+            }
         }
     }
 
-    /**
-     * Relative bulk <i>put</i> method&nbsp;&nbsp;<i>(optional operation)</i>.
-     *
-     * <p>This method transfers the entire content of the specified source long array into this buffer. An invocation of this method of the form
-     * {@code dst.put(a)} behaves in exactly the same way as the invocation</p>
-     *
-     * <pre>
-     *     dst.put(a, 0, a.length) </pre>
-     *
-     * @return This buffer
-     *
-     * @throws BufferOverflowException If there is insufficient space in this buffer
-     */
+    // -- Bulk put operations --
+
+    /** See {@link LongBuffer#put(long[])}. */
     public CLongBuffer put(long[] src) {
         return put(src, 0, src.length);
     }
 
-    /**
-     * Relative bulk <i>put</i> method&nbsp;&nbsp;<i>(optional operation)</i>.
-     *
-     * <p>This method transfers longs into this buffer from the specified source array. If there are more longs to be copied from the array than remain
-     * in this buffer, that is, if {@code length}&nbsp;{@code &gt;}&nbsp;{@code remaining()}, then no longs are transferred and a
-     * {@link BufferOverflowException} is thrown.
-     *
-     * <p>Otherwise, this method copies {@code length} longs from the specified array into this buffer, starting at the specified offset in the array and
-     * at the current position of this buffer. The position of this buffer is then incremented by {@code length}.</p>
-     *
-     * <p>In other words, an invocation of this method of the form {@code dst.put(src,&nbsp;off,&nbsp;len)} has exactly the same effect as the loop</p>
-     *
-     * <pre>
-     *     for (int i = off; i &lt; off + len; i++)
-     *         dst.put(a[i]); </pre>
-     *
-     * <p>except that it first checks that there is sufficient space in this buffer and it is potentially much more efficient.</p>
-     *
-     * @param src    the array from which longs are to be read
-     * @param offset the offset within the array of the first long to be read; must be non-negative and no larger than {@code array.length}
-     * @param length the number of longs to be read from the specified array; must be non-negative and no larger than {@code array.length - offset}
-     *
-     * @return This buffer
-     *
-     * @throws BufferOverflowException   If there is insufficient space in this buffer
-     * @throws IndexOutOfBoundsException If the preconditions on the {@code offset} and {@code length} parameters do not hold
-     */
+    /** See {@link LongBuffer#put(long[], int, int)}. */
     public CLongBuffer put(long[] src, int offset, int length) {
-        if (CLONG_SIZE == 8) {
-            memLongBuffer(address(), remaining()).put(src, offset, length);
-            position(position() + length);
-        } else {
-            put32(src, offset, length);
+        checkFromIndexSize(offset, length, src.length);
+        var pos = position();
+        if (limit() - pos < length) {
+            throw new BufferOverflowException();
         }
+
+        putArray(pos, src, offset, length);
+
+        return position(pos + length);
+    }
+
+    /** See {@link LongBuffer#put(int, long[])}. */
+    public CLongBuffer put(int index, long[] src) {
+        return put(index, src, 0, src.length);
+    }
+
+    /** See {@link LongBuffer#put(int, long[], int, int)}. */
+    public CLongBuffer put(int index, long[] src, int offset, int length) {
+        checkFromIndexSize(index, length, limit());
+        checkFromIndexSize(offset, length, src.length);
+
+        putArray(index, src, offset, length);
 
         return this;
     }
 
-    private void put32(long[] src, int offset, int length) {
-        checkFromIndexSize(offset, length, src.length);
-        if (remaining() < length) {
-            throw new BufferOverflowException();
-        }
-        int end = offset + length;
-        for (int i = offset; i < end; i++) {
-            put(src[i]);
+    private void putArray(int index, long[] src, int offset, int length) {
+        if (CLONG_SIZE == 8) {
+            memCopy(src, address + Integer.toUnsignedLong(index) * CLONG_SIZE, offset, length);
+        } else {
+            var end = offset + length;
+            for (int i = offset, j = index; i < end; i++, j++) {
+                memPutCLong(address + Integer.toUnsignedLong(j) * CLONG_SIZE, src[i]);
+            }
         }
     }
 
@@ -336,9 +261,9 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
      * @return the current hash code of this buffer
      */
     public int hashCode() {
-        int h = 1;
-        int p = position();
-        for (int i = limit() - 1; i >= p; i--) {
+        var h = 1;
+        var p = position();
+        for (var i = limit() - 1; i >= p; i--) {
             h = 31 * h + (int)get(i);
         }
         return h;
@@ -358,23 +283,21 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
      *
      * <p>A long buffer is not equal to any other type of object.</p>
      *
-     * @param ob the object to which this buffer is to be compared
+     * @param o the object to which this buffer is to be compared
      *
-     * @return {@code true} if, and only if, this buffer is equal to the
-     * given object
+     * @return {@code true} if, and only if, this buffer is equal to the given object
      */
-    public boolean equals(Object ob) {
-        if (!(ob instanceof CLongBuffer)) {
+    public boolean equals(@Nullable Object o) {
+        if (!(o instanceof CLongBuffer that)) {
             return false;
         }
-        CLongBuffer that = (CLongBuffer)ob;
         if (this.remaining() != that.remaining()) {
             return false;
         }
-        int p = this.position();
+        var p = this.position();
         for (int i = this.limit() - 1, j = that.limit() - 1; i >= p; i--, j--) {
-            long v1 = this.get(i);
-            long v2 = that.get(j);
+            var v1 = this.get(i);
+            var v2 = that.get(j);
             if (v1 != v2) {
                 return false;
             }
@@ -394,10 +317,10 @@ public class CLongBuffer extends CustomBuffer<CLongBuffer> implements Comparable
      */
     @Override
     public int compareTo(CLongBuffer that) {
-        int n = this.position() + Math.min(this.remaining(), that.remaining());
+        var n = this.position() + Math.min(this.remaining(), that.remaining());
         for (int i = this.position(), j = that.position(); i < n; i++, j++) {
-            long v1 = this.get(i);
-            long v2 = that.get(j);
+            var v1 = this.get(i);
+            var v2 = that.get(j);
             if (v1 == v2) {
                 continue;
             }

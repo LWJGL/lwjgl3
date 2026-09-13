@@ -17,8 +17,8 @@ import static org.lwjgl.system.MemoryUtil.*;
 /** Base class of struct custom buffers. */
 public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffer<T, SELF>> extends CustomBuffer<SELF> implements Iterable<T> {
 
-    protected StructBuffer(ByteBuffer container, int remaining) {
-        super(memAddress(container), container, -1, 0, remaining, remaining);
+    protected StructBuffer(ByteBuffer container, int capacity) {
+        super(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
     protected StructBuffer(long address, @Nullable ByteBuffer container, int mark, int position, int limit, int capacity) {
@@ -41,7 +41,7 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
      * @throws java.nio.BufferUnderflowException If the buffer's current position is not smaller than its limit
      */
     public T get() {
-        T factory = getElementFactory();
+        var factory = getElementFactory();
         return factory.create(address + Integer.toUnsignedLong(nextGetIndex()) * factory.sizeof(), container);
     }
 
@@ -53,7 +53,7 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
      * @throws java.nio.BufferUnderflowException If the buffer's current position is not smaller than its limit
      */
     public SELF get(T value) {
-        int sizeof = getElementFactory().sizeof();
+        var sizeof = getElementFactory().sizeof();
         memCopy(address + Integer.toUnsignedLong(nextGetIndex()) * sizeof, value.address(), sizeof);
         return self();
     }
@@ -71,7 +71,7 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
      * @throws java.nio.ReadOnlyBufferException If this buffer is read-only
      */
     public SELF put(T value) {
-        int sizeof = getElementFactory().sizeof();
+        var sizeof = getElementFactory().sizeof();
         memCopy(value.address(), address + Integer.toUnsignedLong(nextPutIndex()) * sizeof, sizeof);
         return self();
     }
@@ -89,7 +89,7 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
      * @throws IndexOutOfBoundsException If {@code index} is negative or not smaller than the buffer's limit
      */
     public T get(int index) {
-        T factory = getElementFactory();
+        var factory = getElementFactory();
         return factory.create(address + Integer.toUnsignedLong(check(index, limit)) * factory.sizeof(), container);
     }
 
@@ -103,7 +103,7 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
      * @throws IndexOutOfBoundsException If {@code index} is negative or not smaller than the buffer's limit
      */
     public SELF get(int index, T value) {
-        int sizeof = getElementFactory().sizeof();
+        var sizeof = getElementFactory().sizeof();
         memCopy(address + Checks.check(index, limit) * sizeof, value.address(), sizeof);
         return self();
     }
@@ -122,7 +122,7 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
      * @throws java.nio.ReadOnlyBufferException If this buffer is read-only
      */
     public SELF put(int index, T value) {
-        int sizeof = getElementFactory().sizeof();
+        var sizeof = getElementFactory().sizeof();
         memCopy(value.address(), address + Checks.check(index, limit) * sizeof, sizeof);
         return self();
     }
@@ -168,14 +168,14 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
     // as escaping when this happens, even if the iterator instance is not escaping and scalar replaced. This
     // is not a problem on Graal. Also, see JDK-8166840.
     private static class StructIterator<T extends Struct<T>> implements Iterator<T> {
-        private long address;
+        private final long address;
 
-        private @Nullable ByteBuffer container;
+        private final @Nullable ByteBuffer container;
 
-        private T factory;
+        private final T factory;
 
-        private int index;
-        private int fence;
+        private       int index;
+        private final int fence;
 
         StructIterator(long address, @Nullable ByteBuffer container, T factory, int position, int limit) {
             this.address = address;
@@ -198,9 +198,9 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
 
         @Override public void forEachRemaining(Consumer<? super T> action) {
             Objects.requireNonNull(action);
-            int i = index;
+            var i = index;
             try {
-                for (int sizeof = factory.sizeof(); i < fence; i++) {
+                for (var sizeof = factory.sizeof(); i < fence; i++) {
                     action.accept(factory.create(address + Integer.toUnsignedLong(i) * sizeof, container));
                 }
             } finally {
@@ -212,9 +212,9 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
     @Override
     public void forEach(Consumer<? super T> action) {
         Objects.requireNonNull(action);
-        T factory = getElementFactory();
+        var factory = getElementFactory();
         for (int i = position, fence = limit, sizeof = factory.sizeof(); i < fence; i++) {
-            action.accept(factory.create(address + Integer.toUnsignedLong(i) * sizeof(), container));
+            action.accept(factory.create(address + Integer.toUnsignedLong(i) * sizeof, container));
         }
     }
 
@@ -224,14 +224,14 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
     }
 
     private static class StructSpliterator<T extends Struct<T>> implements Spliterator<T> {
-        private long address;
+        private final long address;
 
-        private @Nullable ByteBuffer container;
+        private final @Nullable ByteBuffer container;
 
-        private T factory;
+        private final T factory;
 
-        private int index;
-        private int fence;
+        private       int index;
+        private final int fence;
 
         StructSpliterator(long address, @Nullable ByteBuffer container, T factory, int position, int limit) {
             this.address = address;
@@ -270,15 +270,15 @@ public abstract class StructBuffer<T extends Struct<T>, SELF extends StructBuffe
 
         @Override
         public int characteristics() {
-            return Spliterator.ORDERED | Spliterator.IMMUTABLE | Spliterator.NONNULL | Spliterator.SIZED | Spliterator.SUBSIZED;
+            return ORDERED | IMMUTABLE | NONNULL | SIZED | SUBSIZED;
         }
 
         @Override
         public void forEachRemaining(Consumer<? super T> action) {
             Objects.requireNonNull(action);
-            int i = index;
+            var i = index;
             try {
-                for (int sizeof = factory.sizeof(); i < fence; i++) {
+                for (var sizeof = factory.sizeof(); i < fence; i++) {
                     action.accept(factory.create(address + Integer.toUnsignedLong(i) * sizeof, container));
                 }
             } finally {

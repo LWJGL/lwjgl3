@@ -8,7 +8,6 @@ import org.lwjgl.bgfx.*;
 import org.lwjgl.glfw.*;
 import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.bgfx.BGFX.*;
@@ -27,9 +26,9 @@ public final class HelloBGFX {
 
     private HelloBGFX() { }
 
-    public static void main(String[] args) {
-        int width  = 1024;
-        int height = 480;
+    static void main() {
+        var width  = 1024;
+        var height = 480;
 
         GLFWErrorCallback.createThrow().set();
         if (!glfwInit()) {
@@ -42,25 +41,23 @@ public final class HelloBGFX {
             glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
         }
 
-        long window = glfwCreateWindow(width, height, "25-C99", 0, 0);
+        var window = glfwCreateWindow(width, height, "25-C99", 0, 0);
         if (window == NULL) {
             throw new RuntimeException("Error creating GLFW window");
         }
 
-        glfwSetKeyCallback(window, (windowHnd, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (windowHnd, key, _, action, _) -> {
             if (action != GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(windowHnd, true);
-                    break;
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(windowHnd, true);
             }
         });
 
-        try (MemoryStack stack = stackPush()) {
-            BGFXInit init = BGFXInit.malloc(stack);
+        try (var stack = stackPush()) {
+            var init = BGFXInit.malloc(stack);
             bgfx_init_ctor(init);
             init
                 .resolution(it -> it
@@ -69,8 +66,7 @@ public final class HelloBGFX {
                     .reset(BGFX_RESET_VSYNC));
 
             switch (Platform.get()) {
-                case FREEBSD:
-                case LINUX:
+                case FREEBSD, LINUX -> {
                     if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
                         init.platformData()
                             .ndt(GLFWNativeWayland.glfwGetWaylandDisplay())
@@ -81,15 +77,9 @@ public final class HelloBGFX {
                             .ndt(GLFWNativeX11.glfwGetX11Display())
                             .nwh(GLFWNativeX11.glfwGetX11Window(window));
                     }
-                    break;
-                case MACOSX:
-                    init.platformData()
-                        .nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
-                    break;
-                case WINDOWS:
-                    init.platformData()
-                        .nwh(GLFWNativeWin32.glfwGetWin32Window(window));
-                    break;
+                }
+                case MACOSX -> init.platformData().nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
+                case WINDOWS -> init.platformData().nwh(GLFWNativeWin32.glfwGetWin32Window(window));
             }
 
             if (!bgfx_init(init)) {
@@ -104,7 +94,7 @@ public final class HelloBGFX {
 
         bgfx_set_view_clear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x303030ff, 1.0f, 0);
 
-        ByteBuffer logo = Logo.createLogo();
+        var logo = Logo.createLogo();
 
         while (!glfwWindowShouldClose(window)) {
             glfwPollEvents();

@@ -78,7 +78,7 @@ public final class GL {
         }
     }
 
-    private GL() {}
+    private GL() { }
 
     /** Ensures that the lwjgl_opengl shared library has been loaded. */
     static void initialize() {
@@ -89,9 +89,9 @@ public final class GL {
     public static void create() {
         SharedLibrary GL = null;
 
-        String contextAPI = Configuration.OPENGL_CONTEXT_API.get();
+        var contextAPI = Configuration.OPENGL_CONTEXT_API.get();
 
-        boolean tryEGL = "EGL".equals(contextAPI) || (contextAPI == null && isWayland());
+        var tryEGL = "EGL".equals(contextAPI) || (contextAPI == null && isWayland());
         if (tryEGL) {
             GL = loadEGL();
         } else if ("OSMesa".equals(contextAPI)) {
@@ -118,21 +118,17 @@ public final class GL {
     }
 
     private static boolean isWayland() {
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                // The following matches the test GLFW does to enable the Wayland backend.
-                if ("wayland".equals(System.getenv("XDG_SESSION_TYPE")) && System.getenv("WAYLAND_DISPLAY") != null) {
-                    return true;
-                }
-        }
-        return false;
+        return switch (Platform.get()) {
+            // The following matches the test GLFW does to enable the Wayland backend.
+            case FREEBSD, LINUX -> "wayland".equals(System.getenv("XDG_SESSION_TYPE")) && System.getenv("WAYLAND_DISPLAY") != null;
+            default -> false;
+        };
     }
 
     private static @Nullable SharedLibrary loadNative() {
         try {
             return Library.loadNative(GL.class, "org.lwjgl.opengl", Configuration.OPENGL_LIBRARY_NAME, Configuration.OPENGL_LIBRARY_NAME_DEFAULTS());
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             apiLog("[GL] Failed to initialize context management based on native OpenGL platform API");
             return null;
         }
@@ -141,7 +137,7 @@ public final class GL {
     private static @Nullable SharedLibrary loadEGL() {
         try {
             return Library.loadNative(GL.class, "org.lwjgl.opengl", Configuration.EGL_LIBRARY_NAME, Configuration.EGL_LIBRARY_NAME_DEFAULTS());
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             apiLog("[GL] Failed to initialize context management based on EGL");
             return null;
         }
@@ -150,7 +146,7 @@ public final class GL {
     private static @Nullable SharedLibrary loadOSMesa() {
         try {
             return Library.loadNative(GL.class, "org.lwjgl.opengl", Configuration.OPENGL_OSMESA_LIBRARY_NAME, Configuration.OPENGL_OSMESA_LIBRARY_NAME_DEFAULTS());
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             apiLog("[GL] Failed to initialize context management based on OSMesa");
             return null;
         }
@@ -171,20 +167,17 @@ public final class GL {
                 private final long GetProcAddress;
 
                 {
-                    long GetProcAddress = NULL;
-
-                    switch (Platform.get()) {
-                        case FREEBSD:
-                        case LINUX:
-                            GetProcAddress = library.getFunctionAddress("glXGetProcAddress");
-                            if (GetProcAddress == NULL) {
-                                GetProcAddress = library.getFunctionAddress("glXGetProcAddressARB");
+                    var GetProcAddress = switch (Platform.get()) {
+                        case FREEBSD, LINUX -> {
+                            var address = library.getFunctionAddress("glXGetProcAddress");
+                            if (address == NULL) {
+                                address = library.getFunctionAddress("glXGetProcAddressARB");
                             }
-                            break;
-                        case WINDOWS:
-                            GetProcAddress = library.getFunctionAddress("wglGetProcAddress");
-                            break;
-                    }
+                            yield address;
+                        }
+                        case WINDOWS -> library.getFunctionAddress("wglGetProcAddress");
+                        default -> NULL;
+                    };
                     if (GetProcAddress == NULL) {
                         GetProcAddress = library.getFunctionAddress("eglGetProcAddress");
                     }
@@ -197,7 +190,7 @@ public final class GL {
 
                 @Override
                 public long getFunctionAddress(ByteBuffer functionName) {
-                    long address = GetProcAddress == NULL ? NULL : callPP(memAddress(functionName), GetProcAddress);
+                    var address = GetProcAddress == NULL ? NULL : callPP(memAddress(functionName), GetProcAddress);
                     if (address == NULL) {
                         address = library.getFunctionAddress(functionName);
                         if (address == NULL && DEBUG_FUNCTIONS) {
@@ -239,8 +232,8 @@ public final class GL {
         capabilitiesWGL = null;
         capabilitiesGLX = null;
 
-        if (functionProvider instanceof NativeResource) {
-            ((NativeResource)functionProvider).free();
+        if (functionProvider instanceof NativeResource resource) {
+            resource.free();
         }
         functionProvider = null;
     }
@@ -273,9 +266,10 @@ public final class GL {
     private static GLCapabilities checkCapabilities(@Nullable GLCapabilities caps) {
         if (CHECKS && caps == null) {
             throw new IllegalStateException(
-                "No GLCapabilities instance set for the current thread. Possible solutions:\n" +
-                "\ta) Call GL.createCapabilities() after making a context current in the current thread.\n" +
-                "\tb) Call GL.setCapabilities() if a GLCapabilities instance already exists for the current context."
+                """
+                No GLCapabilities instance set for the current thread. Possible solutions:
+                \ta) Call GL.createCapabilities() after making a context current in the current thread.
+                \tb) Call GL.setCapabilities() if a GLCapabilities instance already exists for the current context."""
             );
         }
         //noinspection ConstantConditions
@@ -318,7 +312,7 @@ public final class GL {
     }
 
     private static GLXCapabilities initCapabilitiesGLX(boolean client) {
-        long display = nXOpenDisplay(NULL);
+        var display = nXOpenDisplay(NULL);
         try {
             return createCapabilitiesGLX(display, client ? -1 : XDefaultScreen(display));
         } finally {
@@ -387,22 +381,22 @@ public final class GL {
      */
     @SuppressWarnings("AssignmentToMethodParameter")
     public static GLCapabilities createCapabilities(boolean forwardCompatible, @Nullable IntFunction<PointerBuffer> bufferFactory) {
-        FunctionProvider functionProvider = GL.functionProvider;
+        var functionProvider = GL.functionProvider;
         if (functionProvider == null) {
             throw new IllegalStateException("OpenGL library has not been loaded.");
         }
 
         // We don't have a current ContextCapabilities when this method is called
         // so we have to use the native bindings directly.
-        long GetError    = functionProvider.getFunctionAddress("glGetError");
-        long GetString   = functionProvider.getFunctionAddress("glGetString");
-        long GetIntegerv = functionProvider.getFunctionAddress("glGetIntegerv");
+        var GetError    = functionProvider.getFunctionAddress("glGetError");
+        var GetString   = functionProvider.getFunctionAddress("glGetString");
+        var GetIntegerv = functionProvider.getFunctionAddress("glGetIntegerv");
 
         if (GetError == NULL || GetString == NULL || GetIntegerv == NULL) {
             throw new IllegalStateException("Core OpenGL functions could not be found. Make sure that the OpenGL library has been loaded correctly.");
         }
 
-        int errorCode = callI(GetError);
+        var errorCode = callI(GetError);
         if (errorCode != GL_NO_ERROR) {
             apiLog(String.format("An OpenGL context was in an error state before the creation of its capabilities instance. Error: 0x%X", errorCode));
         }
@@ -410,8 +404,8 @@ public final class GL {
         int majorVersion;
         int minorVersion;
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer version = stack.ints(0);
+        try (var stack = stackPush()) {
+            var version = stack.ints(0);
 
             // Try the 3.0+ version query first
             callPV(GL_MAJOR_VERSION, memAddress(version), GetIntegerv);
@@ -421,12 +415,12 @@ public final class GL {
                 minorVersion = version.get(0);
             } else {
                 // Fallback to the string query.
-                String versionString = memUTF8Safe(callP(GL_VERSION, GetString));
+                var versionString = memUTF8Safe(callP(GL_VERSION, GetString));
                 if (versionString == null || callI(GetError) != GL_NO_ERROR) {
                     throw new IllegalStateException("There is no OpenGL context current in the current thread.");
                 }
 
-                APIVersion apiVersion = apiParseVersion(versionString);
+                var apiVersion = apiParseVersion(versionString);
 
                 majorVersion = apiVersion.major;
                 minorVersion = apiVersion.minor;
@@ -446,12 +440,12 @@ public final class GL {
 
         Set<String> supportedExtensions = new HashSet<>(512);
 
-        int maxMajor = min(majorVersion, GL_VERSIONS.length);
+        var maxMajor = min(majorVersion, GL_VERSIONS.length);
         if (MAX_VERSION != null) {
             maxMajor = min(MAX_VERSION.major, maxMajor);
         }
-        for (int M = 1; M <= maxMajor; M++) {
-            int maxMinor = GL_VERSIONS[M - 1];
+        for (var M = 1; M <= maxMajor; M++) {
+            var maxMinor = GL_VERSIONS[M - 1];
             if (M == majorVersion) {
                 maxMinor = min(minorVersion, maxMinor);
             }
@@ -459,30 +453,30 @@ public final class GL {
                 maxMinor = min(MAX_VERSION.minor, maxMinor);
             }
 
-            for (int m = M == 1 ? 1 : 0; m <= maxMinor; m++) {
+            for (var m = M == 1 ? 1 : 0; m <= maxMinor; m++) {
                 supportedExtensions.add("OpenGL" + M + m);
             }
         }
 
         if (majorVersion < 3) {
             // Parse EXTENSIONS string
-            String extensionsString = memASCIISafe(callP(GL_EXTENSIONS, GetString));
+            var extensionsString = memASCIISafe(callP(GL_EXTENSIONS, GetString));
             if (extensionsString != null) {
-                StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+                var tokenizer = new StringTokenizer(extensionsString);
                 while (tokenizer.hasMoreTokens()) {
                     supportedExtensions.add(tokenizer.nextToken());
                 }
             }
         } else {
             // Use indexed EXTENSIONS
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer pi = stack.ints(0);
+            try (var stack = stackPush()) {
+                var pi = stack.ints(0);
 
                 callPV(GL_NUM_EXTENSIONS, memAddress(pi), GetIntegerv);
-                int extensionCount = pi.get(0);
+                var extensionCount = pi.get(0);
 
-                long GetStringi = apiGetFunctionAddress(functionProvider, "glGetStringi");
-                for (int i = 0; i < extensionCount; i++) {
+                var GetStringi = apiGetFunctionAddress(functionProvider, "glGetStringi");
+                for (var i = 0; i < extensionCount; i++) {
                     supportedExtensions.add(memASCII(callP(GL_EXTENSIONS, i, GetStringi)));
                 }
 
@@ -512,7 +506,7 @@ public final class GL {
         }
         apiFilterExtensions(supportedExtensions, Configuration.OPENGL_EXTENSION_FILTER);
 
-        GLCapabilities caps = new GLCapabilities(functionProvider, supportedExtensions, forwardCompatible, bufferFactory == null
+        var caps = new GLCapabilities(functionProvider, supportedExtensions, forwardCompatible, bufferFactory == null
             ? BufferUtils::createPointerBuffer
             : bufferFactory);
 
@@ -523,18 +517,18 @@ public final class GL {
 
     /** Creates a dummy context and retrieves the WGL capabilities. */
     private static WGLCapabilities createCapabilitiesWGLDummy() {
-        long hdc = wglGetCurrentDC(); // just use the current context if one exists
+        var hdc = wglGetCurrentDC(); // just use the current context if one exists
         if (hdc != NULL) {
             return createCapabilitiesWGL(hdc);
         }
 
-        short classAtom = 0;
-        long  hwnd      = NULL;
-        long  hglrc     = NULL;
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        var classAtom = (short)0;
+        var hwnd      = NULL;
+        var hglrc     = NULL;
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
 
-            WNDCLASSEX wc = WNDCLASSEX.calloc(stack)
+            var wc = WNDCLASSEX.calloc(stack)
                 .cbSize(WNDCLASSEX.SIZEOF)
                 .style(CS_HREDRAW | CS_VREDRAW)
                 .hInstance(WindowsLibrary.HINSTANCE)
@@ -563,12 +557,12 @@ public final class GL {
 
             hdc = check(GetDC(hwnd));
 
-            PIXELFORMATDESCRIPTOR pfd = PIXELFORMATDESCRIPTOR.calloc(stack)
+            var pfd = PIXELFORMATDESCRIPTOR.calloc(stack)
                 .nSize((short)PIXELFORMATDESCRIPTOR.SIZEOF)
                 .nVersion((short)1)
                 .dwFlags(PFD_SUPPORT_OPENGL); // we don't care about anything else
 
-            int pixelFormat = ChoosePixelFormat(pi, hdc, pfd);
+            var pixelFormat = ChoosePixelFormat(pi, hdc, pfd);
             if (pixelFormat == 0) {
                 windowsThrowException("Failed to choose an OpenGL-compatible pixel format", pi);
             }
@@ -609,7 +603,7 @@ public final class GL {
      * <p>This method may only be used on Windows.</p>
      */
     public static WGLCapabilities createCapabilitiesWGL() {
-        long hdc = wglGetCurrentDC();
+        var hdc = wglGetCurrentDC();
         if (hdc == NULL) {
             throw new IllegalStateException("Failed to retrieve the device context of the current OpenGL context");
         }
@@ -623,14 +617,14 @@ public final class GL {
      * @param hdc the device context handle ({@code HDC})
      */
     private static WGLCapabilities createCapabilitiesWGL(long hdc) {
-        FunctionProvider functionProvider = GL.functionProvider;
+        var functionProvider = GL.functionProvider;
         if (functionProvider == null) {
             throw new IllegalStateException("OpenGL library has not been loaded.");
         }
 
         String extensionsString = null;
 
-        long wglGetExtensionsString = functionProvider.getFunctionAddress("wglGetExtensionsStringARB");
+        var wglGetExtensionsString = functionProvider.getFunctionAddress("wglGetExtensionsStringARB");
         if (wglGetExtensionsString != NULL) {
             extensionsString = memASCII(callPP(hdc, wglGetExtensionsString));
         } else {
@@ -643,7 +637,7 @@ public final class GL {
         Set<String> supportedExtensions = new HashSet<>(32);
 
         if (extensionsString != null) {
-            StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+            var tokenizer = new StringTokenizer(extensionsString);
             while (tokenizer.hasMoreTokens()) {
                 supportedExtensions.add(tokenizer.nextToken());
             }
@@ -674,7 +668,7 @@ public final class GL {
      * @param screen  the screen index
      */
     public static GLXCapabilities createCapabilitiesGLX(long display, int screen) {
-        FunctionProvider functionProvider = GL.functionProvider;
+        var functionProvider = GL.functionProvider;
         if (functionProvider == null) {
             throw new IllegalStateException("OpenGL library has not been loaded.");
         }
@@ -682,9 +676,9 @@ public final class GL {
         int majorVersion;
         int minorVersion;
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer piMajor = stack.ints(0);
-            IntBuffer piMinor = stack.ints(0);
+        try (var stack = stackPush()) {
+            var piMajor = stack.ints(0);
+            var piMinor = stack.ints(0);
 
             if (!glXQueryVersion(display, piMajor, piMinor)) {
                 throw new IllegalStateException("Failed to query GLX version");
@@ -703,9 +697,9 @@ public final class GL {
             {1, 2, 3, 4}
         };
 
-        for (int major = 1; major <= GLX_VERSIONS.length; major++) {
-            int[] minors = GLX_VERSIONS[major - 1];
-            for (int minor : minors) {
+        for (var major = 1; major <= GLX_VERSIONS.length; major++) {
+            var minors = GLX_VERSIONS[major - 1];
+            for (var minor : minors) {
                 if (major < majorVersion || (major == majorVersion && minor <= minorVersion)) {
                     supportedExtensions.add("GLX" + major + minor);
                 }
@@ -716,15 +710,15 @@ public final class GL {
             String extensionsString;
 
             if (screen == -1) {
-                long glXGetClientString = functionProvider.getFunctionAddress("glXGetClientString");
+                var glXGetClientString = functionProvider.getFunctionAddress("glXGetClientString");
                 extensionsString = memASCIISafe(callPP(display, GLX_EXTENSIONS, glXGetClientString));
             } else {
-                long glXQueryExtensionsString = functionProvider.getFunctionAddress("glXQueryExtensionsString");
+                var glXQueryExtensionsString = functionProvider.getFunctionAddress("glXQueryExtensionsString");
                 extensionsString = memASCIISafe(callPP(display, screen, glXQueryExtensionsString));
             }
 
             if (extensionsString != null) {
-                StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+                var tokenizer = new StringTokenizer(extensionsString);
                 while (tokenizer.hasMoreTokens()) {
                     supportedExtensions.add(tokenizer.nextToken());
                 }

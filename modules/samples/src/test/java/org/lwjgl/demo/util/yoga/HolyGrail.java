@@ -59,13 +59,13 @@ public final class HolyGrail {
             glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
         }
 
-        long window = glfwCreateWindow(width, height, "Holy Grail layout with Yoga", NULL, NULL);
+        var window = glfwCreateWindow(width, height, "Holy Grail layout with Yoga", NULL, NULL);
         if (window == NULL) {
             throw new RuntimeException("Failed to create the GLFW window");
         }
 
         // Center window
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
         glfwSetWindowPos(
             window,
             (vidmode.width() - width) / 2,
@@ -139,13 +139,11 @@ public final class HolyGrail {
         }
 
         switch (key) {
-            case GLFW_KEY_ESCAPE:
-                glfwSetWindowShouldClose(window, true);
-                break;
-            case GLFW_KEY_D:
+            case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+            case GLFW_KEY_D -> {
                 YGNodeStyleSetDirection(root, YGNodeStyleGetDirection(root) == YGDirectionRTL ? YGDirectionLTR : YGDirectionRTL);
                 YGNodeCalculateLayout(root, width, height, YGFlexDirectionColumn);
-                break;
+            }
         }
     }
 
@@ -212,10 +210,10 @@ public final class HolyGrail {
             ((color >> 8) & 255) / 255.0f
         );
 
-        float l = YGNodeLayoutGetLeft(node);
-        float t = YGNodeLayoutGetTop(node);
-        float w = YGNodeLayoutGetWidth(node);
-        float h = YGNodeLayoutGetHeight(node);
+        var l = YGNodeLayoutGetLeft(node);
+        var t = YGNodeLayoutGetTop(node);
+        var w = YGNodeLayoutGetWidth(node);
+        var h = YGNodeLayoutGetHeight(node);
 
         glBegin(GL_QUADS);
         glVertex2f(l, t);
@@ -259,7 +257,7 @@ public final class HolyGrail {
         Objects.requireNonNull(glfwSetErrorCallback(null)).free();
     }
 
-    public static void main(String[] args) {
+    static void main() {
         new HolyGrail().run();
     }
 

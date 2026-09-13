@@ -6,7 +6,6 @@ package org.lwjgl.demo.openal;
 
 import org.lwjgl.openal.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.openal.AL10.*;
@@ -20,24 +19,23 @@ import static org.lwjgl.system.MemoryUtil.*;
  *
  * @author Brian Matzon <brian@matzon.dk>
  */
-public class OpenALInfo {
+public final class OpenALInfo {
 
     /** Creates an instance of OpenALInfo */
-    public OpenALInfo() {
-    }
+    private OpenALInfo() { }
 
-    public static void main(String[] args) {
-        long device = alcOpenDevice(args.length == 0 ? null : args[0]);
+    static void main(String[] args) {
+        var device = alcOpenDevice(args.length == 0 ? null : args[0]);
         if (device == NULL) {
             throw new IllegalStateException("Failed to open an OpenAL device.");
         }
 
-        ALCCapabilities deviceCaps = ALC.createCapabilities(device);
+        var deviceCaps = ALC.createCapabilities(device);
 
-        long context = alcCreateContext(device, (IntBuffer)null);
+        var context = alcCreateContext(device, null);
         checkALCError(device);
 
-        boolean useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
+        var useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
         if (!useTLC) {
             if (!alcMakeContextCurrent(context)) {
                 throw new IllegalStateException();
@@ -87,16 +85,16 @@ public class OpenALInfo {
 
         System.out.println("ALC device specifier: " + alcGetString(device, ALC_DEVICE_SPECIFIER));
 
-        int majorVersion = alcGetInteger(device, ALC_MAJOR_VERSION);
-        int minorVersion = alcGetInteger(device, ALC_MINOR_VERSION);
+        var majorVersion = alcGetInteger(device, ALC_MAJOR_VERSION);
+        var minorVersion = alcGetInteger(device, ALC_MINOR_VERSION);
         checkALCError(device);
 
         System.out.println("ALC version: " + majorVersion + "." + minorVersion);
 
         System.out.println("ALC extensions:");
-        String[] extensions = Objects.requireNonNull(alcGetString(device, ALC_EXTENSIONS)).split(" ");
+        var extensions = Objects.requireNonNull(alcGetString(device, ALC_EXTENSIONS)).split(" ");
         checkALCError(device);
-        for (String extension : extensions) {
+        for (var extension : extensions) {
             if (extension.trim().isEmpty()) {
                 continue;
             }
@@ -109,8 +107,8 @@ public class OpenALInfo {
         System.out.println("OpenAL renderer string: " + alGetString(AL_RENDERER));
         System.out.println("OpenAL version string: " + alGetString(AL_VERSION));
         System.out.println("AL extensions:");
-        String[] extensions = Objects.requireNonNull(alGetString(AL_EXTENSIONS)).split(" ");
-        for (String extension : extensions) {
+        var extensions = Objects.requireNonNull(alGetString(AL_EXTENSIONS)).split(" ");
+        for (var extension : extensions) {
             if (extension.trim().isEmpty()) {
                 continue;
             }
@@ -120,19 +118,19 @@ public class OpenALInfo {
     }
 
     private static void printEFXInfo(long device) {
-        int efxMajor = alcGetInteger(device, ALC_EFX_MAJOR_VERSION);
-        int efxMinor = alcGetInteger(device, ALC_EFX_MINOR_VERSION);
+        var efxMajor = alcGetInteger(device, ALC_EFX_MAJOR_VERSION);
+        var efxMinor = alcGetInteger(device, ALC_EFX_MINOR_VERSION);
         if (alcGetError(device) == ALC_NO_ERROR) {
             System.out.println("EFX version: " + efxMajor + "." + efxMinor);
         }
 
-        int auxSends = alcGetInteger(device, ALC_MAX_AUXILIARY_SENDS);
+        var auxSends = alcGetInteger(device, ALC_MAX_AUXILIARY_SENDS);
         if (alcGetError(device) == ALC_NO_ERROR) {
             System.out.println("Max auxiliary sends: " + auxSends);
         }
 
         System.out.println("Supported filters: ");
-        HashMap<String, Integer> filters = new HashMap<>();
+        var filters = new HashMap<String, Integer>();
         filters.put("Low-pass", AL_FILTER_LOWPASS);
         filters.put("High-pass", AL_FILTER_HIGHPASS);
         filters.put("Band-pass", AL_FILTER_BANDPASS);
@@ -142,7 +140,7 @@ public class OpenALInfo {
             .forEach(entry -> System.out.println("    " + entry.getKey()));
 
         System.out.println("Supported effects: ");
-        HashMap<String, Integer> effects = new HashMap<>();
+        var effects = new HashMap<String, Integer>();
         effects.put("EAX Reverb", AL_EFFECT_EAXREVERB);
         effects.put("Reverb", AL_EFFECT_REVERB);
         effects.put("Chorus", AL_EFFECT_CHORUS);
@@ -163,22 +161,22 @@ public class OpenALInfo {
     }
 
     private static void printDevices(int which, String kind) {
-        List<String> devices = Objects.requireNonNull(ALUtil.getStringList(NULL, which));
+        var devices = Objects.requireNonNull(ALUtil.getStringList(NULL, which));
         System.out.println("Available " + kind + " devices: ");
-        for (String d : devices) {
+        for (var d : devices) {
             System.out.println("    " + d);
         }
     }
 
     static void checkALCError(long device) {
-        int err = alcGetError(device);
+        var err = alcGetError(device);
         if (err != ALC_NO_ERROR) {
             throw new RuntimeException(alcGetString(device, err));
         }
     }
 
     static void checkALError() {
-        int err = alGetError();
+        var err = alGetError();
         if (err != AL_NO_ERROR) {
             throw new RuntimeException(alGetString(err));
         }

@@ -24,17 +24,17 @@ public class RPMallocTest {
     public void testInitThread() {
         rpmalloc_initialize(null);
 
-        Thread[]      threads = new Thread[8];
-        CyclicBarrier barrier = new CyclicBarrier(threads.length);
+        var threads = new Thread[8];
+        var barrier = new CyclicBarrier(threads.length);
 
-        for (int i = 0; i < threads.length; i++) {
-            Thread t = threads[i] = new Thread(() -> {
+        for (var i = 0; i < threads.length; i++) {
+            var t = threads[i] = new Thread(() -> {
                 try {
                     barrier.await();
-                } catch (Exception ignored) {
+                } catch (Exception _) {
                 }
 
-                for (int j = 0; j < 100; j++) {
+                for (var j = 0; j < 100; j++) {
                     rpmalloc_thread_initialize();
                     rpfree(rpmalloc(8));
                     rpmalloc_thread_finalize();
@@ -43,10 +43,10 @@ public class RPMallocTest {
             t.start();
         }
 
-        for (Thread thread : threads) {
+        for (var thread : threads) {
             try {
                 thread.join(0);
-            } catch (InterruptedException ignored) {
+            } catch (InterruptedException _) {
             }
         }
 

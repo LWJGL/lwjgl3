@@ -35,8 +35,8 @@ public class VkDevice extends DispatchableHandleDevice {
     /**
      * Creates a {@code VkDevice} instance for the specified native handle.
      *
-     * <p>If {@code apiVersion} is 0, the Vulkan version supported by the {@code VkDevice} will be determined by querying the {@link VkPhysicalDeviceProperties}
-     * of the specified physical device. Otherwise, the specified {@code apiVersion} will be used.</p>
+     * <p>If {@code apiVersion} is 0, the Vulkan version supported by the {@code VkDevice} will be determined by querying the
+     * {@link VkPhysicalDeviceProperties} of the specified physical device. Otherwise, the specified {@code apiVersion} will be used.</p>
      *
      * @param handle         the native {@code VkDevice} handle
      * @param physicalDevice the physical device used to create the {@code VkDevice}
@@ -55,9 +55,9 @@ public class VkDevice extends DispatchableHandleDevice {
 
     private static VKCapabilitiesDevice getDeviceCapabilities(long handle, VkPhysicalDevice physicalDevice, VkDeviceCreateInfo ci, int apiVersion) {
         long GetDeviceProcAddr;
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             if (apiVersion == 0) {
-                VkPhysicalDeviceProperties props = VkPhysicalDeviceProperties.calloc(stack);
+                var props = VkPhysicalDeviceProperties.calloc(stack);
                 vkGetPhysicalDeviceProperties(physicalDevice, props);
                 apiVersion = min(
                     props.apiVersion(),
@@ -69,7 +69,7 @@ public class VkDevice extends DispatchableHandleDevice {
         }
 
         return new VKCapabilitiesDevice(functionName -> {
-            long address = callPPP(handle, memAddress(functionName), GetDeviceProcAddr);
+            var address = callPPP(handle, memAddress(functionName), GetDeviceProcAddr);
             if (address == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("VK device", functionName);
             }

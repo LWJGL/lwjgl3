@@ -7,7 +7,6 @@
 
 package org.lwjgl.util.yoga;
 
-import org.lwjgl.system.*;
 import org.testng.annotations.*;
 
 import static org.lwjgl.system.MemoryStack.*;
@@ -20,15 +19,15 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testDirectionDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        assertEquals(node.getStyleDirection(), YogaDirection.INHERIT);
-        assertEquals(node.getLayoutDirection(), YogaDirection.INHERIT);
+        assertEquals(YogaDirection.INHERIT, node.getStyleDirection());
+        assertEquals(YogaDirection.INHERIT, node.getLayoutDirection());
     }
 
     @Test
     public void testDirectionAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setDirection(YogaDirection.LTR);
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
@@ -38,7 +37,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testDirectionAffectsLayout() {
-        YogaNode node =
+        var node =
             style().direction(YogaDirection.RTL).width(200).children(style().widthPercent(40)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
@@ -47,21 +46,21 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexDirectionDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaFlexDirection.COLUMN.value, node.getFlexDirection());
     }
 
     @Test
     public void testFlexDirectionAssignment() {
-        YogaNode node = style().flexDirection(YogaFlexDirection.COLUMN_REVERSE).node();
+        var node = style().flexDirection(YogaFlexDirection.COLUMN_REVERSE).node();
 
         assertEquals(YogaFlexDirection.COLUMN_REVERSE.value, node.getFlexDirection());
     }
 
     @Test
     public void testFlexDirectionAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .flexDirection(YogaFlexDirection.ROW_REVERSE)
                 .width(200)
@@ -74,14 +73,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testJustifyContentDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaJustify.FLEX_START, node.getJustifyContent());
     }
 
     @Test
     public void testJustifyContentAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setJustifyContent(YogaJustify.SPACE_EVENLY);
 
         assertEquals(YogaJustify.SPACE_EVENLY, node.getJustifyContent());
@@ -89,7 +88,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testJustifyContentAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .justifyContent(YogaJustify.CENTER)
                 .height(200)
@@ -102,14 +101,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testAlignItemsDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaAlign.STRETCH, node.getAlignItems());
     }
 
     @Test
     public void testAlignItemsAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setAlignItems(YogaAlign.SPACE_AROUND);
 
         assertEquals(YogaAlign.SPACE_AROUND, node.getAlignItems());
@@ -117,7 +116,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testAlignItemsAffectsLayout() {
-        YogaNode node =
+        var node =
             style().alignItems(YogaAlign.CENTER).height(200).children(style().widthPercent(40)).node();
         node.calculateLayout(200, UNDEFINED);
 
@@ -126,14 +125,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testAlignSelfDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaAlign.AUTO, node.getAlignSelf());
     }
 
     @Test
     public void testAlignSelfAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setAlignSelf(YogaAlign.FLEX_END);
 
         assertEquals(YogaAlign.FLEX_END, node.getAlignSelf());
@@ -141,7 +140,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testAlignSelfAffectsLayout() {
-        YogaNode node =
+        var node =
             style().height(200).children(style().alignSelf(YogaAlign.CENTER).widthPercent(40)).node();
         node.calculateLayout(200, UNDEFINED);
 
@@ -150,14 +149,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testAlignContentDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaAlign.FLEX_START, node.getAlignContent());
     }
 
     @Test
     public void testAlignContentAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setAlignContent(YogaAlign.BASELINE);
 
         assertEquals(YogaAlign.BASELINE, node.getAlignContent());
@@ -165,7 +164,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testAlignContentAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .alignContent(YogaAlign.SPACE_AROUND)
                 .flexWrap(YogaWrap.WRAP)
@@ -182,14 +181,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPositionTypeDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaPositionType.RELATIVE, node.getPositionType());
     }
 
     @Test
     public void testPositionTypeAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setPositionType(YogaPositionType.ABSOLUTE);
 
         assertEquals(YogaPositionType.ABSOLUTE, node.getPositionType());
@@ -197,7 +196,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPositionTypeAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .height(200)
                 .children(
@@ -210,7 +209,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testWrapAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .width(200)
                 .height(200)
@@ -224,14 +223,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testOverflowDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaOverflow.VISIBLE, node.getOverflow());
     }
 
     @Test
     public void testOverflowAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setOverflow(YogaOverflow.SCROLL);
 
         assertEquals(YogaOverflow.SCROLL, node.getOverflow());
@@ -241,14 +240,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testDisplayDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(YogaDisplay.FLEX, node.getDisplay());
     }
 
     @Test
     public void testDisplayAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setDisplay(YogaDisplay.NONE);
 
         assertEquals(YogaDisplay.NONE, node.getDisplay());
@@ -256,7 +255,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testDisplayAffectsLayout() {
-        YogaNode node =
+        var node =
             style().children(style().flexGrow(1).display(YogaDisplay.NONE), style().flexGrow(1)).node();
         node.calculateLayout(200, 200);
 
@@ -265,7 +264,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexAffectsLayoutGrowing() {
-        YogaNode node = style().height(200).children(style().height(100).flex(1.25f)).node();
+        var node = style().height(200).children(style().height(100).flex(1.25f)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(200, node.getChildAt(0).getLayoutHeight(), 0);
@@ -273,7 +272,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexAffectsLayoutShrinking() {
-        YogaNode node = style().height(200).children(style().height(300).flex(1.25f)).node();
+        var node = style().height(200).children(style().height(300).flex(1.25f)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(200, node.getChildAt(0).getLayoutHeight(), 0);
@@ -281,14 +280,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexGrowDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(0, node.getFlexGrow(), 0);
     }
 
     @Test
     public void testFlexGrowAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setFlexGrow(2.5f);
 
         assertEquals(2.5f, node.getFlexGrow(), 0);
@@ -296,7 +295,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexGrowAffectsLayout() {
-        YogaNode node =
+        var node =
             style().height(200).children(style().height(50).flexGrow(1), style().height(50)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
@@ -305,14 +304,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexShrinkDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(0, node.getFlexShrink(), 0);
     }
 
     @Test
     public void testFlexShrinkAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setFlexShrink(2.5f);
 
         assertEquals(2.5f, node.getFlexShrink(), 0);
@@ -320,7 +319,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexShrinkAffectsLayout() {
-        YogaNode node =
+        var node =
             style().height(200).children(style().height(150).flexShrink(1), style().height(150)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
@@ -329,20 +328,20 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexBasisDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             assertEquals(YogaValue.AUTO, node.getFlexBasis(v));
         }
     }
 
     @Test
     public void testFlexBasisAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
 
             node.setFlexBasis(50);
             assertEquals(YogaValue.create(stack, 50, YogaUnit.POINT), node.getFlexBasis(v));
@@ -357,7 +356,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexBasisAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .height(200)
                 .children(style().flexBasis(150).flexShrink(1), style().flexBasis(150).flexShrink(1))
@@ -369,7 +368,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testFlexBasisPercentAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .height(200)
                 .children(style().flexBasisPercent(60), style().flexBasisPercent(40))
@@ -381,10 +380,10 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMarginDefault() {
-        YogaNode node = createNode();
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
-            for (YogaEdge edge : YogaEdge.values()) {
+        var node = createNode();
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
+            for (var edge : YogaEdge.values()) {
                 assertEquals(YogaValue.UNDEFINED, node.getMargin(edge, v));
             }
         }
@@ -392,11 +391,11 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMarginAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
-            for (YogaEdge edge : YogaEdge.values()) {
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
+            for (var edge : YogaEdge.values()) {
                 node.setMargin(edge, 25);
                 assertEquals(YogaValue.create(stack, 25, YogaUnit.POINT), node.getMargin(edge, v));
 
@@ -411,11 +410,11 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testNegativeMarginAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
-            for (YogaEdge edge : YogaEdge.values()) {
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
+            for (var edge : YogaEdge.values()) {
                 node.setMargin(edge, -25);
                 assertEquals(YogaValue.create(stack, -25, YogaUnit.POINT), node.getMargin(edge, v));
 
@@ -430,7 +429,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMarginPointAffectsLayout() {
-        YogaNode node = style().margin(YogaEdge.TOP, 42).node();
+        var node = style().margin(YogaEdge.TOP, 42).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(42, node.getLayoutY(), 0);
@@ -438,7 +437,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMarginPercentAffectsLayout() {
-        YogaNode node =
+        var node =
             style().height(200).children(style().flexGrow(1).marginPercent(YogaEdge.TOP, 20)).node();
         node.calculateLayout(200, 200);
 
@@ -447,7 +446,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMarginAutoAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .width(200)
                 .flexDirection(YogaFlexDirection.ROW)
@@ -460,10 +459,10 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPaddingDefault() {
-        YogaNode node = createNode();
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
-            for (YogaEdge edge : YogaEdge.values()) {
+        var node = createNode();
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
+            for (var edge : YogaEdge.values()) {
                 assertEquals(YogaValue.UNDEFINED, node.getPadding(edge, v));
             }
         }
@@ -471,10 +470,10 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPaddingAssignment() {
-        YogaNode node = createNode();
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
-            for (YogaEdge edge : YogaEdge.values()) {
+        var node = createNode();
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
+            for (var edge : YogaEdge.values()) {
                 node.setPadding(edge, 25);
                 assertEquals(YogaValue.create(stack, 25, YogaUnit.POINT), node.getPadding(edge, v));
 
@@ -486,7 +485,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPaddingPointAffectsLayout() {
-        YogaNode node = style().padding(YogaEdge.TOP, 42).children(style()).node();
+        var node = style().padding(YogaEdge.TOP, 42).children(style()).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(42, node.getChildAt(0).getLayoutY(), 0);
@@ -494,7 +493,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPaddingPercentAffectsLayout() {
-        YogaNode node =
+        var node =
             style().height(200).paddingPercent(YogaEdge.TOP, 20).children(style().flexGrow(1)).node();
         node.calculateLayout(200, 200);
 
@@ -503,16 +502,16 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testBorderDefault() {
-        YogaNode node = createNode();
-        for (YogaEdge edge : YogaEdge.values()) {
+        var node = createNode();
+        for (var edge : YogaEdge.values()) {
             assertEquals(UNDEFINED, node.getBorder(edge));
         }
     }
 
     @Test
     public void testBorderAssignment() {
-        YogaNode node = createNode();
-        for (YogaEdge edge : YogaEdge.values()) {
+        var node = createNode();
+        for (var edge : YogaEdge.values()) {
             node.setBorder(edge, 2.5f);
             assertEquals(2.5f, node.getBorder(edge), 0);
         }
@@ -520,7 +519,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testBorderAffectsLayout() {
-        YogaNode node = style().border(YogaEdge.TOP, 42).children(style()).node();
+        var node = style().border(YogaEdge.TOP, 42).children(style()).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(42, node.getChildAt(0).getLayoutY(), 0);
@@ -528,11 +527,11 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPositionDefault() {
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
 
-            YogaNode node = createNode();
-            for (YogaEdge edge : YogaEdge.values()) {
+            var node = createNode();
+            for (var edge : YogaEdge.values()) {
                 assertEquals(YogaValue.UNDEFINED, node.getPosition(edge, v));
             }
         }
@@ -540,11 +539,11 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPositionAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
-            for (YogaEdge edge : YogaEdge.values()) {
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
+            for (var edge : YogaEdge.values()) {
                 node.setPosition(edge, 25);
                 assertEquals(YogaValue.create(stack, 25, YogaUnit.POINT), node.getPosition(edge, v));
 
@@ -556,7 +555,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPositionAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .height(100)
                 .children(
@@ -572,7 +571,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testPositionPercentAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .width(100)
                 .children(
@@ -588,19 +587,19 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testWidthDefault() {
-        YogaNode node = createNode();
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        var node = createNode();
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             assertEquals(YogaValue.AUTO, node.getWidth(v));
         }
     }
 
     @Test
     public void testWidthAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             node.setWidth(123);
             assertEquals(YogaValue.create(stack, 123, YogaUnit.POINT), node.getWidth(v));
 
@@ -611,7 +610,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testWidthAffectsLayout() {
-        YogaNode node = style().width(123).node();
+        var node = style().width(123).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(123, node.getLayoutWidth(), 0);
@@ -619,7 +618,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testWidthPercentAffectsLayout() {
-        YogaNode node = style().widthPercent(75).node();
+        var node = style().widthPercent(75).node();
         node.calculateLayout(200, UNDEFINED);
 
         assertEquals(150, node.getLayoutWidth(), 0);
@@ -629,20 +628,20 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testHeightDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             assertEquals(YogaValue.AUTO, node.getHeight(v));
         }
     }
 
     @Test
     public void testHeightAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             node.setHeight(123);
             assertEquals(YogaValue.create(stack, 123, YogaUnit.POINT), node.getHeight(v));
 
@@ -653,7 +652,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testHeightAffectsLayout() {
-        YogaNode node = style().height(123).node();
+        var node = style().height(123).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(123, node.getLayoutHeight(), 0);
@@ -661,7 +660,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testHeightPercentAffectsLayout() {
-        YogaNode node = style().heightPercent(75).node();
+        var node = style().heightPercent(75).node();
         node.calculateLayout(UNDEFINED, 200);
 
         assertEquals(150, node.getLayoutHeight(), 0);
@@ -671,20 +670,20 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMinWidthDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             assertEquals(YogaValue.UNDEFINED, node.getMinWidth(v));
         }
     }
 
     @Test
     public void testMinWidthAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             node.setMinWidth(123);
             assertEquals(YogaValue.create(stack, 123, YogaUnit.POINT), node.getMinWidth(v));
 
@@ -695,7 +694,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMinWidthAffectsLayout() {
-        YogaNode node = style().minWidth(123).node();
+        var node = style().minWidth(123).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(123, node.getLayoutWidth(), 0);
@@ -703,7 +702,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMinWidthPercentAffectsLayout() {
-        YogaNode node = style().minWidthPercent(120).node();
+        var node = style().minWidthPercent(120).node();
         node.calculateLayout(200, UNDEFINED);
 
         assertEquals(240, node.getLayoutWidth(), 0);
@@ -711,20 +710,20 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMinHeightDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             assertEquals(YogaValue.UNDEFINED, node.getMinHeight(v));
         }
     }
 
     @Test
     public void testMinHeightAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             node.setMinHeight(123);
             assertEquals(YogaValue.create(stack, 123, YogaUnit.POINT), node.getMinHeight(v));
 
@@ -735,7 +734,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMinHeightAffectsLayout() {
-        YogaNode node = style().minHeight(123).node();
+        var node = style().minHeight(123).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(123, node.getLayoutHeight(), 0);
@@ -743,7 +742,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMinHeightPercentAffectsLayout() {
-        YogaNode node = style().minHeightPercent(120).node();
+        var node = style().minHeightPercent(120).node();
         node.calculateLayout(UNDEFINED, 200);
 
         assertEquals(240, node.getLayoutHeight(), 0);
@@ -751,20 +750,20 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMaxWidthDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             assertEquals(YogaValue.UNDEFINED, node.getMaxWidth(v));
         }
     }
 
     @Test
     public void testMaxWidthAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             node.setMaxWidth(123);
             assertEquals(YogaValue.create(stack, 123, YogaUnit.POINT), node.getMaxWidth(v));
 
@@ -775,7 +774,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMaxWidthAffectsLayout() {
-        YogaNode node = style().width(200).children(style().maxWidth(123)).node();
+        var node = style().width(200).children(style().maxWidth(123)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(123, node.getChildAt(0).getLayoutWidth(), 0);
@@ -783,7 +782,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMaxWidthPercentAffectsLayout() {
-        YogaNode node = style().width(200).children(style().maxWidthPercent(80)).node();
+        var node = style().width(200).children(style().maxWidthPercent(80)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(160, node.getChildAt(0).getLayoutWidth(), 0);
@@ -791,20 +790,20 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMaxHeightDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             assertEquals(YogaValue.UNDEFINED, node.getMaxHeight(v));
         }
     }
 
     @Test
     public void testMaxHeightAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
             node.setMaxHeight(123);
             assertEquals(YogaValue.create(stack, 123, YogaUnit.POINT), node.getMaxHeight(v));
 
@@ -815,7 +814,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMaxHeightAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .height(200)
                 .flexDirection(YogaFlexDirection.ROW)
@@ -828,7 +827,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testMaxHeightPercentAffectsLayout() {
-        YogaNode node =
+        var node =
             style()
                 .flexDirection(YogaFlexDirection.ROW)
                 .height(200)
@@ -841,14 +840,14 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void testAspectRatioDefault() {
-        YogaNode node = createNode();
+        var node = createNode();
 
         assertEquals(UNDEFINED, node.getAspectRatio());
     }
 
     @Test
     public void testAspectRatioAssignment() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setAspectRatio(2.75f);
 
         assertEquals(2.75f, node.getAspectRatio(), 0);
@@ -856,7 +855,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void aspectRatioAffectsLayoutWithGivenWidth() {
-        YogaNode node = style().children(style().width(300).aspectRatio(1.5f)).node();
+        var node = style().children(style().width(300).aspectRatio(1.5f)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(200, node.getChildAt(0).getLayoutHeight(), 0);
@@ -864,7 +863,7 @@ public class YogaNodeStylePropertiesTest {
 
     @Test
     public void aspectRatioAffectsLayoutWithGivenHeight() {
-        YogaNode node = style().children(style().height(300).aspectRatio(1.5f)).node();
+        var node = style().children(style().height(300).aspectRatio(1.5f)).node();
         node.calculateLayout(UNDEFINED, UNDEFINED);
 
         assertEquals(450, node.getChildAt(0).getLayoutWidth(), 0);
@@ -876,17 +875,17 @@ public class YogaNodeStylePropertiesTest {
 
     private static class StyledNode {
 
-        private YogaNode mNode = createNode();
+        private final YogaNode mNode = createNode();
 
         YogaNode node() {
             return mNode;
         }
 
         StyledNode children(StyledNode... children) {
-            for (int i = mNode.getChildCount(); --i >= 0; ) {
+            for (var i = mNode.getChildCount(); --i >= 0; ) {
                 mNode.removeChildAt(i);
             }
-            for (int i = 0; i < children.length; i++) {
+            for (var i = 0; i < children.length; i++) {
                 mNode.addChildAt(children[i].node(), i);
             }
             return this;

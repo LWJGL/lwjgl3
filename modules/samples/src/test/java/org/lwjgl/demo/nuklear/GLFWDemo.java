@@ -43,8 +43,8 @@ public class GLFWDemo {
 
     static {
         ALLOCATOR = NkAllocator.create()
-            .alloc((handle, old, size) -> nmemAllocChecked(size))
-            .mfree((handle, ptr) -> nmemFree(ptr));
+            .alloc((_, _, size) -> nmemAllocChecked(size))
+            .mfree((_, ptr) -> nmemFree(ptr));
 
         VERTEX_LAYOUT = NkDrawVertexLayoutElement.create(4)
             .position(0).attribute(NK_VERTEX_POSITION).format(NK_FORMAT_FLOAT).offset(0)
@@ -54,7 +54,7 @@ public class GLFWDemo {
             .flip();
     }
 
-    public static void main(String[] args) {
+    static void main() {
         new GLFWDemo().run();
     }
 
@@ -70,11 +70,11 @@ public class GLFWDemo {
         display_width,
         display_height;
 
-    private NkContext  ctx          = NkContext.create();
-    private NkUserFont default_font = NkUserFont.create();
+    private final NkContext  ctx          = NkContext.create();
+    private final NkUserFont default_font = NkUserFont.create();
 
-    private NkBuffer          cmds         = NkBuffer.create();
-    private NkDrawNullTexture null_texture = NkDrawNullTexture.create();
+    private final NkBuffer          cmds         = NkBuffer.create();
+    private final NkDrawNullTexture null_texture = NkDrawNullTexture.create();
 
     private int vbo, vao, ebo;
     private int prog;
@@ -110,8 +110,8 @@ public class GLFWDemo {
         }
         glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
 
-        int WINDOW_WIDTH  = 640;
-        int WINDOW_HEIGHT = 640;
+        var WINDOW_WIDTH  = 640;
+        var WINDOW_HEIGHT = 640;
 
         win = glfwCreateWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "GLFW Nuklear Demo", NULL, NULL);
         if (win == NULL) {
@@ -119,56 +119,56 @@ public class GLFWDemo {
         }
 
         glfwMakeContextCurrent(win);
-        GLCapabilities caps      = GL.createCapabilities();
-        Callback       debugProc = GLUtil.setupDebugMessageCallback();
+        var caps      = GL.createCapabilities();
+        var debugProc = GLUtil.setupDebugMessageCallback();
 
         if (caps.OpenGL43) {
-            GL43.glDebugMessageControl(GL43.GL_DEBUG_SOURCE_API, GL43.GL_DEBUG_TYPE_OTHER, GL43.GL_DEBUG_SEVERITY_NOTIFICATION, (IntBuffer)null, false);
+            GL43.glDebugMessageControl(GL43.GL_DEBUG_SOURCE_API, GL43.GL_DEBUG_TYPE_OTHER, GL43.GL_DEBUG_SEVERITY_NOTIFICATION, null, false);
         } else if (caps.GL_KHR_debug) {
             KHRDebug.glDebugMessageControl(
                 KHRDebug.GL_DEBUG_SOURCE_API,
                 KHRDebug.GL_DEBUG_TYPE_OTHER,
                 KHRDebug.GL_DEBUG_SEVERITY_NOTIFICATION,
-                (IntBuffer)null,
+                null,
                 false
             );
         } else if (caps.GL_ARB_debug_output) {
-            glDebugMessageControlARB(GL_DEBUG_SOURCE_API_ARB, GL_DEBUG_TYPE_OTHER_ARB, GL_DEBUG_SEVERITY_LOW_ARB, (IntBuffer)null, false);
+            glDebugMessageControlARB(GL_DEBUG_SOURCE_API_ARB, GL_DEBUG_TYPE_OTHER_ARB, GL_DEBUG_SEVERITY_LOW_ARB, null, false);
         }
 
-        NkContext ctx = setupWindow(win);
+        var ctx = setupWindow(win);
 
-        int BITMAP_W = 1024;
-        int BITMAP_H = 1024;
+        var BITMAP_W = 1024;
+        var BITMAP_H = 1024;
 
-        int FONT_HEIGHT = 18;
-        int fontTexID   = glGenTextures();
+        var FONT_HEIGHT = 18;
+        var fontTexID   = glGenTextures();
 
-        STBTTFontinfo          fontInfo = STBTTFontinfo.create();
-        STBTTPackedchar.Buffer cdata    = STBTTPackedchar.create(95);
+        var fontInfo = STBTTFontinfo.create();
+        var cdata    = STBTTPackedchar.create(95);
 
         float scale;
         float descent;
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             stbtt_InitFont(fontInfo, ttf);
             scale = stbtt_ScaleForPixelHeight(fontInfo, FONT_HEIGHT);
 
-            IntBuffer d = stack.mallocInt(1);
+            var d = stack.mallocInt(1);
             stbtt_GetFontVMetrics(fontInfo, null, d, null);
             descent = d.get(0) * scale;
 
-            ByteBuffer bitmap = memAlloc(BITMAP_W * BITMAP_H);
+            var bitmap = memAlloc(BITMAP_W * BITMAP_H);
 
-            STBTTPackContext pc = STBTTPackContext.malloc(stack);
+            var pc = STBTTPackContext.malloc(stack);
             stbtt_PackBegin(pc, bitmap, BITMAP_W, BITMAP_H, 0, 1, NULL);
             stbtt_PackSetOversampling(pc, 4, 4);
             stbtt_PackFontRange(pc, ttf, 0, FONT_HEIGHT, 32, cdata);
             stbtt_PackEnd(pc);
 
             // Convert R8 to RGBA8
-            ByteBuffer texture = memAlloc(BITMAP_W * BITMAP_H * 4);
-            for (int i = 0; i < bitmap.capacity(); i++) {
+            var texture = memAlloc(BITMAP_W * BITMAP_H * 4);
+            for (var i = 0; i < bitmap.capacity(); i++) {
                 texture.putInt((bitmap.get(i) << 24) | 0x00FFFFFF);
             }
             texture.flip();
@@ -183,19 +183,19 @@ public class GLFWDemo {
         }
 
         default_font
-            .width((handle, h, text, len) -> {
+            .width((_, _, text, len) -> {
                 float text_width = 0;
-                try (MemoryStack stack = stackPush()) {
-                    IntBuffer unicode = stack.mallocInt(1);
+                try (var stack = stackPush()) {
+                    var unicode = stack.mallocInt(1);
 
-                    int glyph_len = nnk_utf_decode(text, memAddress(unicode), len);
-                    int text_len  = glyph_len;
+                    var glyph_len = nnk_utf_decode(text, memAddress(unicode), len);
+                    var text_len  = glyph_len;
 
                     if (glyph_len == 0) {
                         return 0;
                     }
 
-                    IntBuffer advance = stack.mallocInt(1);
+                    var advance = stack.mallocInt(1);
                     while (text_len <= len && glyph_len != 0) {
                         if (unicode.get(0) == NK_UTF_INVALID) {
                             break;
@@ -213,18 +213,18 @@ public class GLFWDemo {
                 return text_width;
             })
             .height(FONT_HEIGHT)
-            .query((handle, font_height, glyph, codepoint, next_codepoint) -> {
-                try (MemoryStack stack = stackPush()) {
-                    FloatBuffer x = stack.floats(0.0f);
-                    FloatBuffer y = stack.floats(0.0f);
+            .query((_, _, glyph, codepoint, _) -> {
+                try (var stack = stackPush()) {
+                    var x = stack.floats(0.0f);
+                    var y = stack.floats(0.0f);
 
-                    STBTTAlignedQuad q       = STBTTAlignedQuad.malloc(stack);
-                    IntBuffer        advance = stack.mallocInt(1);
+                    var q       = STBTTAlignedQuad.malloc(stack);
+                    var advance = stack.mallocInt(1);
 
                     stbtt_GetPackedQuad(cdata, BITMAP_W, BITMAP_H, codepoint - 32, x, y, q, false);
                     stbtt_GetCodepointHMetrics(fontInfo, codepoint, advance, null);
 
-                    NkUserFontGlyph ufg = NkUserFontGlyph.create(glyph);
+                    var ufg = NkUserFontGlyph.create(glyph);
 
                     ufg.width(q.x1() - q.x0());
                     ufg.height(q.y1() - q.y0());
@@ -247,14 +247,14 @@ public class GLFWDemo {
             demo.layout(ctx, 50, 50);
             calc.layout(ctx, 300, 50);
 
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer width  = stack.mallocInt(1);
-                IntBuffer height = stack.mallocInt(1);
+            try (var stack = stackPush()) {
+                var width  = stack.mallocInt(1);
+                var height = stack.mallocInt(1);
 
                 glfwGetWindowSize(win, width, height);
                 glViewport(0, 0, width.get(0), height.get(0));
 
-                NkColorf bg = demo.background;
+                var bg = demo.background;
                 glClearColor(bg.r(), bg.g(), bg.b(), bg.a());
             }
             glClear(GL_COLOR_BUFFER_BIT);
@@ -280,30 +280,34 @@ public class GLFWDemo {
     }
 
     private void setupContext() {
-        String NK_SHADER_VERSION = Platform.get() == Platform.MACOSX ? "#version 150\n" : "#version 300 es\n";
-        String vertex_shader =
+        var NK_SHADER_VERSION = Platform.get() == Platform.MACOSX ? "#version 150\n" : "#version 300 es\n";
+        var vertex_shader =
             NK_SHADER_VERSION +
-            "uniform mat4 ProjMtx;\n" +
-            "in vec2 Position;\n" +
-            "in vec2 TexCoord;\n" +
-            "in vec4 Color;\n" +
-            "out vec2 Frag_UV;\n" +
-            "out vec4 Frag_Color;\n" +
-            "void main() {\n" +
-            "   Frag_UV = TexCoord;\n" +
-            "   Frag_Color = Color;\n" +
-            "   gl_Position = ProjMtx * vec4(Position.xy, 0, 1);\n" +
-            "}\n";
-        String fragment_shader =
+            """
+            uniform mat4 ProjMtx;
+            in vec2 Position;
+            in vec2 TexCoord;
+            in vec4 Color;
+            out vec2 Frag_UV;
+            out vec4 Frag_Color;
+            void main() {
+               Frag_UV = TexCoord;
+               Frag_Color = Color;
+               gl_Position = ProjMtx * vec4(Position.xy, 0, 1);
+            }
+            """;
+        var fragment_shader =
             NK_SHADER_VERSION +
-            "precision mediump float;\n" +
-            "uniform sampler2D Texture;\n" +
-            "in vec2 Frag_UV;\n" +
-            "in vec4 Frag_Color;\n" +
-            "out vec4 Out_Color;\n" +
-            "void main(){\n" +
-            "   Out_Color = Frag_Color * texture(Texture, Frag_UV.st);\n" +
-            "}\n";
+            """
+            precision mediump float;
+            uniform sampler2D Texture;
+            in vec2 Frag_UV;
+            in vec4 Frag_Color;
+            out vec4 Out_Color;
+            void main(){
+               Out_Color = Frag_Color * texture(Texture, Frag_UV.st);
+            }
+            """;
 
         nk_buffer_init(cmds, ALLOCATOR, BUFFER_INITIAL_SIZE);
         prog = glCreateProgram();
@@ -328,9 +332,9 @@ public class GLFWDemo {
 
         uniform_tex = glGetUniformLocation(prog, "Texture");
         uniform_proj = glGetUniformLocation(prog, "ProjMtx");
-        int attrib_pos = glGetAttribLocation(prog, "Position");
-        int attrib_uv  = glGetAttribLocation(prog, "TexCoord");
-        int attrib_col = glGetAttribLocation(prog, "Color");
+        var attrib_pos = glGetAttribLocation(prog, "Position");
+        var attrib_uv  = glGetAttribLocation(prog, "TexCoord");
+        var attrib_col = glGetAttribLocation(prog, "Color");
 
         {
             // buffer setup
@@ -353,13 +357,13 @@ public class GLFWDemo {
 
         {
             // null texture setup
-            int nullTexID = glGenTextures();
+            var nullTexID = glGenTextures();
 
             null_texture.texture().id(nullTexID);
             null_texture.uv().set(0.5f, 0.5f);
 
             glBindTexture(GL_TEXTURE_2D, nullTexID);
-            try (MemoryStack stack = stackPush()) {
+            try (var stack = stackPush()) {
                 glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 1, 1, 0, GL_RGBA, GL_UNSIGNED_INT_8_8_8_8_REV, stack.ints(0xFFFFFFFF));
             }
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -373,59 +377,37 @@ public class GLFWDemo {
     }
 
     private NkContext setupWindow(long win) {
-        glfwSetScrollCallback(win, (window, xoffset, yoffset) -> {
-            try (MemoryStack stack = stackPush()) {
-                NkVec2 scroll = NkVec2.malloc(stack)
+        glfwSetScrollCallback(win, (_, xoffset, yoffset) -> {
+            try (var stack = stackPush()) {
+                var scroll = NkVec2.malloc(stack)
                     .x((float)xoffset)
                     .y((float)yoffset);
                 nk_input_scroll(ctx, scroll);
             }
         });
-        glfwSetCharCallback(win, (window, codepoint) -> nk_input_unicode(ctx, codepoint));
-        glfwSetKeyCallback(win, (window, key, scancode, action, mods) -> {
-            boolean press = action == GLFW_PRESS;
+        glfwSetCharCallback(win, (_, codepoint) -> nk_input_unicode(ctx, codepoint));
+        glfwSetKeyCallback(win, (window, key, _, action, _) -> {
+            var press = action == GLFW_PRESS;
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
-                case GLFW_KEY_DELETE:
-                    nk_input_key(ctx, NK_KEY_DEL, press);
-                    break;
-                case GLFW_KEY_ENTER:
-                    nk_input_key(ctx, NK_KEY_ENTER, press);
-                    break;
-                case GLFW_KEY_TAB:
-                    nk_input_key(ctx, NK_KEY_TAB, press);
-                    break;
-                case GLFW_KEY_BACKSPACE:
-                    nk_input_key(ctx, NK_KEY_BACKSPACE, press);
-                    break;
-                case GLFW_KEY_UP:
-                    nk_input_key(ctx, NK_KEY_UP, press);
-                    break;
-                case GLFW_KEY_DOWN:
-                    nk_input_key(ctx, NK_KEY_DOWN, press);
-                    break;
-                case GLFW_KEY_HOME:
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+                case GLFW_KEY_DELETE -> nk_input_key(ctx, NK_KEY_DEL, press);
+                case GLFW_KEY_ENTER -> nk_input_key(ctx, NK_KEY_ENTER, press);
+                case GLFW_KEY_TAB -> nk_input_key(ctx, NK_KEY_TAB, press);
+                case GLFW_KEY_BACKSPACE -> nk_input_key(ctx, NK_KEY_BACKSPACE, press);
+                case GLFW_KEY_UP -> nk_input_key(ctx, NK_KEY_UP, press);
+                case GLFW_KEY_DOWN -> nk_input_key(ctx, NK_KEY_DOWN, press);
+                case GLFW_KEY_HOME -> {
                     nk_input_key(ctx, NK_KEY_TEXT_START, press);
                     nk_input_key(ctx, NK_KEY_SCROLL_START, press);
-                    break;
-                case GLFW_KEY_END:
+                }
+                case GLFW_KEY_END -> {
                     nk_input_key(ctx, NK_KEY_TEXT_END, press);
                     nk_input_key(ctx, NK_KEY_SCROLL_END, press);
-                    break;
-                case GLFW_KEY_PAGE_DOWN:
-                    nk_input_key(ctx, NK_KEY_SCROLL_DOWN, press);
-                    break;
-                case GLFW_KEY_PAGE_UP:
-                    nk_input_key(ctx, NK_KEY_SCROLL_UP, press);
-                    break;
-                case GLFW_KEY_LEFT_SHIFT:
-                case GLFW_KEY_RIGHT_SHIFT:
-                    nk_input_key(ctx, NK_KEY_SHIFT, press);
-                    break;
-                case GLFW_KEY_LEFT_CONTROL:
-                case GLFW_KEY_RIGHT_CONTROL:
+                }
+                case GLFW_KEY_PAGE_DOWN -> nk_input_key(ctx, NK_KEY_SCROLL_DOWN, press);
+                case GLFW_KEY_PAGE_UP -> nk_input_key(ctx, NK_KEY_SCROLL_UP, press);
+                case GLFW_KEY_LEFT_SHIFT, GLFW_KEY_RIGHT_SHIFT -> nk_input_key(ctx, NK_KEY_SHIFT, press);
+                case GLFW_KEY_LEFT_CONTROL, GLFW_KEY_RIGHT_CONTROL -> {
                     if (press) {
                         nk_input_key(ctx, NK_KEY_COPY, glfwGetKey(window, GLFW_KEY_C) == GLFW_PRESS);
                         nk_input_key(ctx, NK_KEY_PASTE, glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS);
@@ -444,52 +426,46 @@ public class GLFWDemo {
                         nk_input_key(ctx, NK_KEY_CUT, false);
                         nk_input_key(ctx, NK_KEY_SHIFT, false);
                     }
-                    break;
+                }
             }
         });
-        glfwSetCursorPosCallback(win, (window, xpos, ypos) -> nk_input_motion(ctx, (int)xpos, (int)ypos));
-        glfwSetMouseButtonCallback(win, (window, button, action, mods) -> {
-            try (MemoryStack stack = stackPush()) {
-                DoubleBuffer cx = stack.mallocDouble(1);
-                DoubleBuffer cy = stack.mallocDouble(1);
+        glfwSetCursorPosCallback(win, (_, xpos, ypos) -> nk_input_motion(ctx, (int)xpos, (int)ypos));
+        glfwSetMouseButtonCallback(win, (window, button, action, _) -> {
+            try (var stack = stackPush()) {
+                var cx = stack.mallocDouble(1);
+                var cy = stack.mallocDouble(1);
 
                 glfwGetCursorPos(window, cx, cy);
 
-                int x = (int)cx.get(0);
-                int y = (int)cy.get(0);
+                var x = (int)cx.get(0);
+                var y = (int)cy.get(0);
 
-                int nkButton;
-                switch (button) {
-                    case GLFW_MOUSE_BUTTON_RIGHT:
-                        nkButton = NK_BUTTON_RIGHT;
-                        break;
-                    case GLFW_MOUSE_BUTTON_MIDDLE:
-                        nkButton = NK_BUTTON_MIDDLE;
-                        break;
-                    default:
-                        nkButton = NK_BUTTON_LEFT;
-                }
+                var nkButton = switch (button) {
+                    case GLFW_MOUSE_BUTTON_RIGHT -> NK_BUTTON_RIGHT;
+                    case GLFW_MOUSE_BUTTON_MIDDLE -> NK_BUTTON_MIDDLE;
+                    default -> NK_BUTTON_LEFT;
+                };
                 nk_input_button(ctx, nkButton, x, y, action == GLFW_PRESS);
             }
         });
 
         nk_init(ctx, ALLOCATOR, null);
         ctx.clip()
-            .copy((handle, text, len) -> {
+            .copy((_, text, len) -> {
                 if (len == 0) {
                     return;
                 }
 
-                try (MemoryStack stack = stackPush()) {
-                    ByteBuffer str = stack.malloc(len + 1);
+                try (var stack = stackPush()) {
+                    var str = stack.malloc(len + 1);
                     memCopy(text, memAddress(str), len);
                     str.put(len, (byte)0);
 
                     glfwSetClipboardString(win, str);
                 }
             })
-            .paste((handle, edit) -> {
-                long text = nglfwGetClipboardString(win);
+            .paste((_, edit) -> {
+                var text = nglfwGetClipboardString(win);
                 if (text != NULL) {
                     nnk_textedit_paste(edit, text, nnk_strlen(text));
                 }
@@ -500,9 +476,9 @@ public class GLFWDemo {
     }
 
     private void newFrame() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer w = stack.mallocInt(1);
-            IntBuffer h = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var w = stack.mallocInt(1);
+            var h = stack.mallocInt(1);
 
             glfwGetWindowSize(win, w, h);
             width = w.get(0);
@@ -516,12 +492,12 @@ public class GLFWDemo {
         nk_input_begin(ctx);
         glfwPollEvents();
 
-        NkMouse mouse = ctx.input().mouse();
+        var mouse = ctx.input().mouse();
         if (mouse.grab()) {
             glfwSetInputMode(win, GLFW_CURSOR, GLFW_CURSOR_HIDDEN);
         } else if (mouse.grabbed()) {
-            float prevX = mouse.prev().x();
-            float prevY = mouse.prev().y();
+            var prevX = mouse.prev().x();
+            var prevY = mouse.prev().y();
             glfwSetCursorPos(win, prevX, prevY);
             mouse.pos().x(prevX);
             mouse.pos().y(prevY);
@@ -533,7 +509,7 @@ public class GLFWDemo {
     }
 
     private void render(int AA, int max_vertex_buffer, int max_element_buffer) {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             // setup global state
             glEnable(GL_BLEND);
             glBlendEquation(GL_FUNC_ADD);
@@ -567,11 +543,11 @@ public class GLFWDemo {
             glBufferData(GL_ELEMENT_ARRAY_BUFFER, max_element_buffer, GL_STREAM_DRAW);
 
             // load draw vertices & elements directly into vertex + element buffer
-            ByteBuffer vertices = Objects.requireNonNull(glMapBuffer(GL_ARRAY_BUFFER, GL_WRITE_ONLY, max_vertex_buffer, null));
-            ByteBuffer elements = Objects.requireNonNull(glMapBuffer(GL_ELEMENT_ARRAY_BUFFER, GL_WRITE_ONLY, max_element_buffer, null));
-            try (MemoryStack stack = stackPush()) {
+            var vertices = Objects.requireNonNull(glMapBuffer(GL_ARRAY_BUFFER, GL_WRITE_ONLY, max_vertex_buffer, null));
+            var elements = Objects.requireNonNull(glMapBuffer(GL_ELEMENT_ARRAY_BUFFER, GL_WRITE_ONLY, max_element_buffer, null));
+            try (var stack = stackPush()) {
                 // fill convert configuration
-                NkConvertConfig config = NkConvertConfig.calloc(stack)
+                var config = NkConvertConfig.calloc(stack)
                     .vertex_layout(VERTEX_LAYOUT)
                     .vertex_size(20)
                     .vertex_alignment(4)
@@ -584,8 +560,8 @@ public class GLFWDemo {
                     .line_AA(AA);
 
                 // setup buffers to load vertices and elements
-                NkBuffer vbuf = NkBuffer.malloc(stack);
-                NkBuffer ebuf = NkBuffer.malloc(stack);
+                var vbuf = NkBuffer.malloc(stack);
+                var ebuf = NkBuffer.malloc(stack);
 
                 nk_buffer_init_fixed(vbuf, vertices/*, max_vertex_buffer*/);
                 nk_buffer_init_fixed(ebuf, elements/*, max_element_buffer*/);
@@ -595,11 +571,11 @@ public class GLFWDemo {
             glUnmapBuffer(GL_ARRAY_BUFFER);
 
             // iterate over and execute each draw command
-            float fb_scale_x = (float)display_width / (float)width;
-            float fb_scale_y = (float)display_height / (float)height;
+            var fb_scale_x = (float)display_width / width;
+            var fb_scale_y = (float)display_height / height;
 
-            long offset = NULL;
-            for (NkDrawCommand cmd = nk__draw_begin(ctx, cmds); cmd != null; cmd = nk__draw_next(cmd, cmds, ctx)) {
+            var offset = NULL;
+            for (var cmd = nk__draw_begin(ctx, cmds); cmd != null; cmd = nk__draw_next(cmd, cmds, ctx)) {
                 if (cmd.elem_count() == 0) {
                     continue;
                 }
@@ -611,7 +587,7 @@ public class GLFWDemo {
                     (int)(cmd.clip_rect().h() * fb_scale_y)
                 );
                 glDrawElements(GL_TRIANGLES, cmd.elem_count(), GL_UNSIGNED_SHORT, offset);
-                offset += cmd.elem_count() * 2;
+                offset += cmd.elem_count() * 2L;
             }
             nk_clear(ctx);
             nk_buffer_clear(cmds);

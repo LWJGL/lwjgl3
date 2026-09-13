@@ -54,7 +54,7 @@ class MemoryBackendFFM27 extends MemoryBackendFFM26 {
             if (nullTerminated) {
                 VIRTUAL_MEMORY.set(ValueLayout.JAVA_BYTE, target + length, (byte)0);
             }
-        } catch (IndexOutOfBoundsException e) {
+        } catch (IndexOutOfBoundsException _) {
             throw new BufferOverflowException();
         }
 

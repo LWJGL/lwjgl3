@@ -19,7 +19,6 @@ import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.jni.JNINativeInterface.*;
 
-@NullMarked
 class MemoryBackendUnsafe implements MemoryBackend {
 
     protected static final jdk.internal.misc.Unsafe UNSAFE;
@@ -62,8 +61,8 @@ class MemoryBackendUnsafe implements MemoryBackend {
         var bb = ByteBuffer.allocateDirect(0).order(NATIVE_ORDER);
 
         BUFFER_BYTE = bb.getClass();
-        BUFFER_SHORT = bb.asShortBuffer().getClass();
         BUFFER_CHAR = bb.asCharBuffer().getClass();
+        BUFFER_SHORT = bb.asShortBuffer().getClass();
         BUFFER_INT = bb.asIntBuffer().getClass();
         BUFFER_LONG = bb.asLongBuffer().getClass();
         BUFFER_FLOAT = bb.asFloatBuffer().getClass();
@@ -171,29 +170,21 @@ class MemoryBackendUnsafe implements MemoryBackend {
     }
 
     @Override public final long getAddress(Buffer buffer) {
-        int elementShift;
-        if (buffer instanceof ByteBuffer) {
-            elementShift = 0;
-        } else if (buffer instanceof ShortBuffer || buffer instanceof CharBuffer) {
-            elementShift = 1;
-        } else if (buffer instanceof IntBuffer || buffer instanceof FloatBuffer) {
-            elementShift = 2;
-        } else {
-            elementShift = 3;
-        }
+        var elementShift = switch (buffer) {
+            case ByteBuffer _ -> 0;
+            case ShortBuffer _, CharBuffer _ -> 1;
+            case IntBuffer _, FloatBuffer _ -> 2;
+            case LongBuffer _, DoubleBuffer _ -> 3;
+        };
         return address(buffer.position(), elementShift, getAddress0(buffer));
     }
     @Override public final long getAddress(Buffer buffer, int position) {
-        int elementShift;
-        if (buffer instanceof ByteBuffer) {
-            elementShift = 0;
-        } else if (buffer instanceof ShortBuffer || buffer instanceof CharBuffer) {
-            elementShift = 1;
-        } else if (buffer instanceof IntBuffer || buffer instanceof FloatBuffer) {
-            elementShift = 2;
-        } else {
-            elementShift = 3;
-        }
+        var elementShift = switch (buffer) {
+            case ByteBuffer _ -> 0;
+            case ShortBuffer _, CharBuffer _ -> 1;
+            case IntBuffer _, FloatBuffer _ -> 2;
+            case LongBuffer _, DoubleBuffer _ -> 3;
+        };
         return address(position, elementShift, getAddress0(buffer));
     }
 
@@ -717,24 +708,6 @@ class MemoryBackendUnsafe implements MemoryBackend {
         }
         return text.getBytes(UTF_8);
     }
-
-    @Override public final ByteBuffer allocateUTF8(String text, boolean nullTerminated, MemoryAllocator allocator) {
-        return allocateUTF8(getUTF8Bytes(text), nullTerminated, allocator);
-    }
-    protected final ByteBuffer allocateUTF8(byte[] bytes, boolean nullTerminated, MemoryAllocator allocator) {
-        var length = memLengthNT1(bytes, nullTerminated);
-        var target = allocator.malloc(length);
-        if (CHECKS && target == NULL) {
-            throw new OutOfMemoryError();
-        }
-
-        memcpy(bytes, target, Unsafe.ARRAY_BYTE_BASE_OFFSET, bytes.length);
-        if (nullTerminated) {
-            UNSAFE.putByte(null, target + bytes.length, (byte)0);
-        }
-
-        return wrapBufferByte(target, length);
-    }
     private static boolean isCompactStringASCII(byte[] bytes) {
         var i = 0;
 
@@ -755,6 +728,23 @@ class MemoryBackendUnsafe implements MemoryBackend {
         return true;
     }
 
+    @Override public final ByteBuffer allocateUTF8(String text, boolean nullTerminated, MemoryAllocator allocator) {
+        return allocateUTF8(getUTF8Bytes(text), nullTerminated, allocator);
+    }
+    private ByteBuffer allocateUTF8(byte[] bytes, boolean nullTerminated, MemoryAllocator allocator) {
+        var length = memLengthNT1(bytes, nullTerminated);
+        var target = allocator.malloc(length);
+        if (CHECKS && target == NULL) {
+            throw new OutOfMemoryError();
+        }
+
+        memcpy(bytes, target, Unsafe.ARRAY_BYTE_BASE_OFFSET, bytes.length);
+        if (nullTerminated) {
+            UNSAFE.putByte(null, target + bytes.length, (byte)0);
+        }
+
+        return wrapBufferByte(target, length);
+    }
 
     @Override public final int putStringUTF8(String text, boolean nullTerminated, long target, int maxLength) {
         var bytes = getUTF8Bytes(text);

@@ -4,8 +4,7 @@
  */
 package org.lwjgl.demo.fmod;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
+import java.nio.*;
 
 import static org.lwjgl.fmod.FMOD.*;
 import static org.lwjgl.fmod.FMODStudio.*;
@@ -13,17 +12,19 @@ import static org.lwjgl.fmod.FSBank.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
-public class HelloFMOD {
+public final class HelloFMOD {
 
-    public static void main(String[] args) {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+    private HelloFMOD() { }
+
+    static void main() {
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
             // Test FMOD Core
             {
                 check(FMOD_System_Create(pp, FMOD_VERSION));
 
-                long fmod = pp.get(0);
+                var fmod = pp.get(0);
 
                 check(FMOD_System_Init(fmod, 2, 0, NULL));
                 check(FMOD_System_Release(fmod));
@@ -33,7 +34,7 @@ public class HelloFMOD {
             {
                 check(FMOD_Studio_System_Create(pp, FMOD_VERSION));
 
-                long studio = pp.get(0);
+                var studio = pp.get(0);
 
                 check(FMOD_Studio_System_Initialize(studio, 2, 0, 0, NULL));
                 check(FMOD_Studio_System_Release(studio));
@@ -41,7 +42,7 @@ public class HelloFMOD {
 
             // Test FSBank
             {
-                check(FSBank_Init(FSBANK_FSBVERSION_FSB5, FSBANK_INIT_NORMAL, 1, (String)null));
+                check(FSBank_Init(FSBANK_FSBVERSION_FSB5, FSBANK_INIT_NORMAL, 1, (ByteBuffer)null));
 
                 check(FSBank_Release());
             }

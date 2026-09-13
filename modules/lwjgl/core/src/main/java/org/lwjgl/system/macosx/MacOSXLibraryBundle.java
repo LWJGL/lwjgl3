@@ -17,16 +17,16 @@ import static org.lwjgl.system.macosx.CoreFoundation.*;
 /** Implements a {@link SharedLibrary} on the macOS using {@code CFBundle}. */
 public class MacOSXLibraryBundle extends MacOSXLibrary {
 
-    public MacOSXLibraryBundle(String name, long bundleRef) {
-        super(name, bundleRef);
+    public MacOSXLibraryBundle(String name, long address) {
+        super(name, address);
     }
 
     public static MacOSXLibraryBundle getWithIdentifier(String bundleID) {
-        long filePath = NULL;
-        try (MemoryStack stack = stackPush()) {
+        var filePath = NULL;
+        try (var stack = stackPush()) {
             filePath = CString2CFString(stack.UTF8(bundleID), kCFStringEncodingUTF8);
 
-            long bundleRef = CFBundleGetBundleWithIdentifier(filePath);
+            var bundleRef = CFBundleGetBundleWithIdentifier(filePath);
             if (bundleRef == NULL) {
                 throw new UnsatisfiedLinkError("Failed to retrieve bundle with identifier: " + bundleID);
             }
@@ -41,13 +41,13 @@ public class MacOSXLibraryBundle extends MacOSXLibrary {
     }
 
     public static MacOSXLibraryBundle create(String path) {
-        long filePath = NULL;
-        long url      = NULL;
-        try (MemoryStack stack = stackPush()) {
+        var filePath = NULL;
+        var url      = NULL;
+        try (var stack = stackPush()) {
             filePath = CString2CFString(stack.UTF8(path), kCFStringEncodingUTF8);
             url = check(CFURLCreateWithFileSystemPath(NULL, filePath, kCFURLPOSIXPathStyle, true));
 
-            long bundleRef = CFBundleCreate(NULL, url);
+            var bundleRef = CFBundleCreate(NULL, url);
             if (bundleRef == NULL) {
                 throw new UnsatisfiedLinkError("Failed to create bundle: " + path);
             }
@@ -70,7 +70,7 @@ public class MacOSXLibraryBundle extends MacOSXLibrary {
 
     @Override
     public long getFunctionAddress(ByteBuffer functionName) {
-        long nameRef = CString2CFString(functionName, kCFStringEncodingASCII);
+        var nameRef = CString2CFString(functionName, kCFStringEncodingASCII);
         try {
             return CFBundleGetFunctionPointerForName(address(), nameRef);
         } finally {

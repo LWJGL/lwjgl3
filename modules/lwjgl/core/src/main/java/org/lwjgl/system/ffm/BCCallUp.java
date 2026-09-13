@@ -138,15 +138,14 @@ final class BCCallUp extends BCCall {
                 featureFlags |= FF_TYPE_CONVERSION.mask;
                 resLayout = ValueLayout.JAVA_INT;
             } else if (needsBinder(type)) {
-                var binder = config.binders.get(type).binder();
-                if (binder instanceof UpcallBinder) {
-                    throw new IllegalStateException("Upcalls can only be returned as raw pointer values");
-                }
+                var groupLayout = switch (config.binders.get(type).binder()) {
+                    case GroupBinder<?, ?> groupBinder -> groupBinder.layout();
+                    case UpcallBinder<?> _ -> throw new IllegalStateException("Upcalls can only be returned as raw pointer values");
+                };
 
                 binders.putIfAbsent(type, binders.size());
                 featureFlags |= FF_BINDER.mask;
 
-                var groupLayout = ((GroupBinder<?, ?>)binder).layout();
                 if (method.isAnnotationPresent(FFMByValue.class)) {
                     featureFlags |= FF_BY_VALUE.mask;
                     resLayout = groupLayout;

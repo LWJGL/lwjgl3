@@ -27,7 +27,7 @@ public final class HelloNFD {
     private HelloNFD() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         int    mod;
         String modDescr;
         if (Platform.get() == Platform.MACOSX) {
@@ -43,42 +43,39 @@ public final class HelloNFD {
             throw new IllegalStateException("Unable to initialize GLFW");
         }
 
-        long window = glfwCreateWindow(300, 300, "Hello NativeFileDialog!", NULL, NULL);
+        var window = glfwCreateWindow(300, 300, "Hello NativeFileDialog!", NULL, NULL);
         if (window == NULL) {
             throw new RuntimeException("Failed to create the GLFW window");
         }
 
-        int  handleType;
-        long handleWindow;
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
+        int handleType;
+        var handleWindow = switch (Platform.get()) {
+            case FREEBSD, LINUX -> {
                 handleType = NFD_WINDOW_HANDLE_TYPE_X11;
-                handleWindow = glfwGetX11Window(window);
-                break;
-            case MACOSX:
+                yield glfwGetX11Window(window);
+            }
+            case MACOSX -> {
                 handleType = NFD_WINDOW_HANDLE_TYPE_COCOA;
-                handleWindow = glfwGetCocoaWindow(window);
-                break;
-            case WINDOWS:
+                yield glfwGetCocoaWindow(window);
+            }
+            case WINDOWS -> {
                 handleType = NFD_WINDOW_HANDLE_TYPE_WINDOWS;
-                handleWindow = glfwGetWin32Window(window);
-                break;
-            default:
+                yield glfwGetWin32Window(window);
+            }
+            default -> {
                 handleType = NFD_WINDOW_HANDLE_TYPE_UNSET;
-                handleWindow = NULL;
-        }
+                yield NULL;
+            }
+        };
 
-        glfwSetKeyCallback(window, (windowHnd, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (windowHnd, key, _, action, mods) -> {
             if (action == GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(windowHnd, true);
-                    break;
-                case GLFW_KEY_O:
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(windowHnd, true);
+                case GLFW_KEY_O -> {
                     if ((mods & mod) != 0) {
                         if ((mods & GLFW_MOD_ALT) != 0) {
                             if ((mods & GLFW_MOD_SHIFT) != 0) {
@@ -92,17 +89,17 @@ public final class HelloNFD {
                             openSingle(handleType, handleWindow);
                         }
                     }
-                    break;
-                case GLFW_KEY_S:
+                }
+                case GLFW_KEY_S -> {
                     if ((mods & mod) != 0) {
                         save(handleType, handleWindow);
                     }
-                    break;
+                }
             }
         });
 
         // Center window
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
         glfwSetWindowPos(
             window,
             (vidmode.width() - 300) / 2,
@@ -141,8 +138,8 @@ public final class HelloNFD {
     }
 
     private static void openSingle(int handleType, long handleWindow) {
-        try (MemoryStack stack = stackPush()) {
-            NFDFilterItem.Buffer filters = NFDFilterItem.malloc(2);
+        try (var stack = stackPush()) {
+            var filters = NFDFilterItem.malloc(2);
             filters.get(0)
                 .name(stack.UTF8("Images"))
                 .spec(stack.UTF8("png,jpg"));
@@ -150,7 +147,7 @@ public final class HelloNFD {
                 .name(stack.UTF8("Documents"))
                 .spec(stack.UTF8("doc,pdf,txt"));
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
             checkResult(
                 NFD_OpenDialog_With(pp, NFDOpenDialogArgs.calloc(stack)
                     .filterList(filters)
@@ -163,8 +160,8 @@ public final class HelloNFD {
     }
 
     private static void openMulti(int handleType, long handleWindow) {
-        try (MemoryStack stack = stackPush()) {
-            NFDFilterItem.Buffer filters = NFDFilterItem.malloc(2);
+        try (var stack = stackPush()) {
+            var filters = NFDFilterItem.malloc(2);
             filters.get(0)
                 .name(stack.UTF8("Images"))
                 .spec(stack.UTF8("png,jpg"));
@@ -172,22 +169,22 @@ public final class HelloNFD {
                 .name(stack.UTF8("Documents"))
                 .spec(stack.UTF8("doc,pdf,txt"));
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
 
-            int result = NFD_OpenDialogMultiple_With(pp, NFDOpenDialogArgs.calloc(stack)
+            var result = NFD_OpenDialogMultiple_With(pp, NFDOpenDialogArgs.calloc(stack)
                 .filterList(filters)
                 .parentWindow(it -> it
                     .type(handleType)
                     .handle(handleWindow)));
 
             switch (result) {
-                case NFD_OKAY:
-                    long pathSet = pp.get(0);
+                case NFD_OKAY -> {
+                    var pathSet = pp.get(0);
 
-                    NFDPathSetEnum psEnum = NFDPathSetEnum.calloc(stack);
+                    var psEnum = NFDPathSetEnum.calloc(stack);
                     NFD_PathSet_GetEnum(pathSet, psEnum);
 
-                    int i = 0;
+                    var i = 0;
                     while (NFD_PathSet_EnumNext(psEnum, pp) == NFD_OKAY && pp.get(0) != NULL) {
                         System.out.format("Path %d: %s\n", i++, pp.getStringUTF8(0));
                         NFD_PathSet_FreePath(pp.get(0));
@@ -195,19 +192,17 @@ public final class HelloNFD {
 
                     NFD_PathSet_FreeEnum(psEnum);
                     NFD_PathSet_Free(pathSet);
-                    break;
-                case NFD_CANCEL:
-                    System.out.println("User pressed cancel.");
-                    break;
-                default: // NFD_ERROR
+                }
+                case NFD_CANCEL -> System.out.println("User pressed cancel.");
+                default -> // NFD_ERROR
                     System.err.format("Error: %s\n", NFD_GetError());
             }
         }
     }
 
     private static void openFolder(int handleType, long handleWindow) {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer outPath = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var outPath = stack.mallocPointer(1);
             checkResult(
                 NFD_PickFolder_With(outPath, NFDPickFolderArgs.calloc(stack)
                     .parentWindow(it -> it
@@ -219,22 +214,22 @@ public final class HelloNFD {
     }
 
     private static void openFolderMultiple(int handleType, long handleWindow) {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
-            int result = NFD_PickFolderMultiple_With(pp, NFDPickFolderArgs.calloc(stack)
+            var result = NFD_PickFolderMultiple_With(pp, NFDPickFolderArgs.calloc(stack)
                 .parentWindow(it -> it
                     .type(handleType)
                     .handle(handleWindow)));
 
             switch (result) {
-                case NFD_OKAY:
-                    long pathSet = pp.get(0);
+                case NFD_OKAY -> {
+                    var pathSet = pp.get(0);
 
-                    NFDPathSetEnum psEnum = NFDPathSetEnum.calloc(stack);
+                    var psEnum = NFDPathSetEnum.calloc(stack);
                     NFD_PathSet_GetEnum(pathSet, psEnum);
 
-                    int i = 0;
+                    var i = 0;
                     while (NFD_PathSet_EnumNext(psEnum, pp) == NFD_OKAY && pp.get(0) != NULL) {
                         System.out.format("Path %d: %s\n", i++, pp.getStringUTF8(0));
                         NFD_PathSet_FreePath(pp.get(0));
@@ -242,19 +237,17 @@ public final class HelloNFD {
 
                     NFD_PathSet_FreeEnum(psEnum);
                     NFD_PathSet_Free(pathSet);
-                    break;
-                case NFD_CANCEL:
-                    System.out.println("User pressed cancel.");
-                    break;
-                default: // NFD_ERROR
+                }
+                case NFD_CANCEL -> System.out.println("User pressed cancel.");
+                default -> // NFD_ERROR
                     System.err.format("Error: %s\n", NFD_GetError());
             }
         }
     }
 
     private static void save(int handleType, long handleWindow) {
-        try (MemoryStack stack = stackPush()) {
-            NFDFilterItem.Buffer filters = NFDFilterItem.malloc(2);
+        try (var stack = stackPush()) {
+            var filters = NFDFilterItem.malloc(2);
             filters.get(0)
                 .name(stack.UTF8("Documents"))
                 .spec(stack.UTF8("doc,pdf,txt"));
@@ -262,7 +255,7 @@ public final class HelloNFD {
                 .name(stack.UTF8("Images"))
                 .spec(stack.UTF8("png,jpg"));
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
             checkResult(
                 NFD_SaveDialog_With(pp, NFDSaveDialogArgs.calloc(stack)
                     .filterList(filters)
@@ -277,15 +270,13 @@ public final class HelloNFD {
 
     private static void checkResult(int result, PointerBuffer path) {
         switch (result) {
-            case NFD_OKAY:
+            case NFD_OKAY -> {
                 System.out.println("Success!");
                 System.out.println(path.getStringUTF8(0));
                 NFD_FreePath(path.get(0));
-                break;
-            case NFD_CANCEL:
-                System.out.println("User pressed cancel.");
-                break;
-            default: // NFD_ERROR
+            }
+            case NFD_CANCEL -> System.out.println("User pressed cancel.");
+            default -> // NFD_ERROR
                 System.err.format("Error: %s\n", NFD_GetError());
         }
     }

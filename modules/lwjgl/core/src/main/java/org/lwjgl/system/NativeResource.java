@@ -10,6 +10,7 @@ package org.lwjgl.system;
  *
  * <p>This interface extends {@link AutoCloseable}, which means that implementations may be used as resources in try-with-resources statements.</p>
  */
+@FunctionalInterface
 public interface NativeResource extends AutoCloseable {
 
     /** Frees any native resources held by this object. */

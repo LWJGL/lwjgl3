@@ -19,7 +19,9 @@ import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.system.ffm.FFMCharset.Type.*;
 import static org.testng.Assert.*;
 
-public class CustomKernel32 {
+public final class CustomKernel32 {
+
+    private CustomKernel32() { }
 
     @FFMCharset(UTF16)
     public interface MyKernel32Bindings {
@@ -68,7 +70,7 @@ public class CustomKernel32 {
             .build()
     );
 
-    public static void main(String[] ignored) {
+    static void main(String[] ignored) {
         try (var stack = stackPush()) {
             var LastError = stack.allocate(Linker.Option.captureStateLayout());
 
@@ -88,7 +90,7 @@ public class CustomKernel32 {
 
                 var length = KERNEL32.GetModuleFileName(LastError, process, lpFileName, 512);
                 assertEquals(
-                    new String(lpFileName.asSlice(0L, length * 2).toArray(ValueLayout.JAVA_BYTE), StandardCharsets.UTF_16LE),
+                    new String(lpFileName.asSlice(0L, length * 2L).toArray(ValueLayout.JAVA_BYTE), StandardCharsets.UTF_16LE),
                     moduleFileNameRef
                 );
                 check(LastError);

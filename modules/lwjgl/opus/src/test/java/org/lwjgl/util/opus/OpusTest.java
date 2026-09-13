@@ -4,7 +4,6 @@
  */
 package org.lwjgl.util.opus;
 
-import org.lwjgl.system.*;
 import org.testng.annotations.*;
 
 import java.nio.*;
@@ -22,7 +21,7 @@ import static org.testng.Assert.*;
 public class OpusTest {
 
     private static ByteBuffer mapChannels(ByteBuffer mapping) {
-        for (int i = 0; i < mapping.remaining(); i++) {
+        for (var i = 0; i < mapping.remaining(); i++) {
             mapping.put(mapping.position() + i, (byte)i);
         }
         return mapping;
@@ -32,10 +31,10 @@ public class OpusTest {
      * Bindings of encode/decode functions depend on internal codec state. This method tests if LWJGL reads the channel count from the correct struct offsets.
      */
     public void testChannels() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer error = stack.callocInt(1);
+        try (var stack = stackPush()) {
+            var error = stack.callocInt(1);
 
-            int application = OPUS_APPLICATION_AUDIO;
+            var application = OPUS_APPLICATION_AUDIO;
 
             testChannels(opus_encoder_create(48000, 1, application, error), error, 8, 1, Opus::opus_encoder_destroy);
             testChannels(opus_encoder_create(48000, 2, application, error), error, 8, 2, Opus::opus_encoder_destroy);
@@ -58,7 +57,7 @@ public class OpusTest {
                 error, 8 + memGetInt(st) + memGetInt(st + 4), 9, OpusProjection::opus_projection_decoder_destroy
             );
 
-            long mode = opus_custom_mode_create(48000, 64, error);
+            var mode = opus_custom_mode_create(48000, 64, error);
             check(error);
             testChannels(opus_custom_encoder_create(mode, 1, error), error, POINTER_SIZE, 1, OpusCustom::opus_custom_encoder_destroy);
             testChannels(opus_custom_encoder_create(mode, 2, error), error, POINTER_SIZE, 2, OpusCustom::opus_custom_encoder_destroy);
@@ -90,11 +89,11 @@ public class OpusTest {
     }
 
     public void testEncoderCTL() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer error = stack.callocInt(1);
-            IntBuffer pi    = stack.callocInt(1);
+        try (var stack = stackPush()) {
+            var error = stack.callocInt(1);
+            var pi    = stack.callocInt(1);
 
-            long st = opus_encoder_create(48000, 2, OPUS_APPLICATION_AUDIO, error);
+            var st = opus_encoder_create(48000, 2, OPUS_APPLICATION_AUDIO, error);
             check(error);
 
             pi.put(0, -1);
@@ -117,13 +116,13 @@ public class OpusTest {
     }
 
     public void testProjectionEncoderCTL() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer error = stack.callocInt(1);
+        try (var stack = stackPush()) {
+            var error = stack.callocInt(1);
 
-            IntBuffer pi0 = stack.callocInt(1);
-            IntBuffer pi1 = stack.callocInt(1);
+            var pi0 = stack.callocInt(1);
+            var pi1 = stack.callocInt(1);
 
-            long st = opus_projection_ambisonics_encoder_create(48000, 16, 3, pi0, pi1, OPUS_APPLICATION_AUDIO, error);
+            var st = opus_projection_ambisonics_encoder_create(48000, 16, 3, pi0, pi1, OPUS_APPLICATION_AUDIO, error);
             check(error);
 
             check(opus_projection_encoder_ctl(st, OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE(pi0)));
@@ -134,11 +133,11 @@ public class OpusTest {
     }
 
     public void testDecoderCTL() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer error = stack.callocInt(1);
-            IntBuffer pi    = stack.callocInt(1);
+        try (var stack = stackPush()) {
+            var error = stack.callocInt(1);
+            var pi    = stack.callocInt(1);
 
-            long st = opus_decoder_create(48000, 2, error);
+            var st = opus_decoder_create(48000, 2, error);
             check(error);
 
             check(opus_decoder_ctl(st, OPUS_RESET_STATE));

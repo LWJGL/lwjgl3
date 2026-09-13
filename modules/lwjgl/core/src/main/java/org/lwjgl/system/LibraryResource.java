@@ -6,8 +6,6 @@ package org.lwjgl.system;
 
 import org.jspecify.annotations.*;
 
-import java.net.*;
-import java.nio.channels.*;
 import java.nio.file.*;
 import java.util.function.*;
 
@@ -27,7 +25,7 @@ public final class LibraryResource {
         Library.initialize();
     }
 
-    private LibraryResource() {}
+    private LibraryResource() { }
 
     /** Calls {@link #load(Class, String, String)} using {@code LibraryResource.class} as the context parameter. */
     public static Path load(String module, String name) {
@@ -45,7 +43,6 @@ public final class LibraryResource {
      *
      * @throws IllegalStateException if the resource could not be found
      */
-    @SuppressWarnings("try")
     public static Path load(Class<?> context, String module, String name) {
         return load(context, module, name, false, true);
     }
@@ -63,12 +60,10 @@ public final class LibraryResource {
      *
      * @throws IllegalStateException if the resource could not be found
      */
-    @SuppressWarnings("try")
     public static Path load(Class<?> context, String module, String name, boolean bundledWithLWJGL) {
         return load(context, module, name, bundledWithLWJGL, true);
     }
 
-    @SuppressWarnings("try")
     private static Path load(Class<?> context, String module, String name, boolean bundledWithLWJGL, boolean printError) {
         if (DEBUG) {
             DEBUG_STREAM.print(
@@ -79,7 +74,7 @@ public final class LibraryResource {
         }
 
         // METHOD 1: absolute path
-        Path path = Paths.get(name);
+        var path = Paths.get(name);
         if (path.isAbsolute()) {
             if (!Files.exists(path)) {
                 if (printError) {
@@ -92,7 +87,7 @@ public final class LibraryResource {
         }
 
         // METHOD 2: org.lwjgl.librarypath
-        URL resourceURL = Library.findResource(context, module, name, bundledWithLWJGL);
+        var resourceURL = Library.findResource(context, module, name, bundledWithLWJGL);
         if (resourceURL == null) {
             path = loadFromLibraryPath(module, name, bundledWithLWJGL);
             if (path != null) {
@@ -101,7 +96,7 @@ public final class LibraryResource {
         } else {
             boolean debugLoader = Configuration.DEBUG_LOADER.get(false);
             try {
-                String regular = Library.getRegularFilePath(resourceURL);
+                var regular = Library.getRegularFilePath(resourceURL);
                 if (regular != null) {
                     apiLogMore("Loaded from classpath: " + regular);
                     return Paths.get(regular);
@@ -113,7 +108,7 @@ public final class LibraryResource {
                     apiLogMore("Using SharedLibraryLoader...");
                 }
                 // Extract from classpath and try org.lwjgl.librarypath
-                try (FileChannel ignored = SharedLibraryLoader.load(name, name, resourceURL, null)) {
+                try (var _ = SharedLibraryLoader.load(name, name, resourceURL, null)) {
                     path = loadFromLibraryPath(module, name, bundledWithLWJGL);
                     if (path != null) {
                         return path;
@@ -127,7 +122,7 @@ public final class LibraryResource {
         }
 
         // METHOD 3: java.library.path
-        String paths = System.getProperty(Library.JAVA_LIBRARY_PATH);
+        var paths = System.getProperty(Library.JAVA_LIBRARY_PATH);
         if (paths != null) {
             path = load(module, name, bundledWithLWJGL, Library.JAVA_LIBRARY_PATH, paths);
             if (path != null) {
@@ -142,7 +137,7 @@ public final class LibraryResource {
     }
 
     private static @Nullable Path loadFromLibraryPath(String module, String libName, boolean bundledWithLWJGL) {
-        String paths = Configuration.LIBRARY_PATH.get();
+        var paths = Configuration.LIBRARY_PATH.get();
         if (paths == null) {
             return null;
         }
@@ -150,7 +145,7 @@ public final class LibraryResource {
     }
 
     private static @Nullable Path load(String module, String name, boolean bundledWithLWJGL, String property, String paths) {
-        Path resource = Library.findFile(paths, module, name, bundledWithLWJGL);
+        var resource = Library.findFile(paths, module, name, bundledWithLWJGL);
         if (resource == null) {
             apiLogMore(name + " not found in " + property + "=" + paths);
             return null;
@@ -177,8 +172,8 @@ public final class LibraryResource {
 
     /**
      * Loads a library resource using {@link #load(Class, String, String) load} with the name specified by {@code name}. If {@code name} is not set,
-     * {@code load} will be called with the names specified by {@code defaultNames}. The first successful will be returned. If the resource could
-     * not be found, the {@code fallback} will be called.
+     * {@code load} will be called with the names specified by {@code defaultNames}. The first successful will be returned. If the resource could not be found,
+     * the {@code fallback} will be called.
      *
      * @param name         a {@link Configuration} that specifies the resource name
      * @param fallback     fallback to use if everything else fails
@@ -193,7 +188,7 @@ public final class LibraryResource {
             throw new IllegalArgumentException("No default names specified.");
         }
 
-        String resourceName = name.get();
+        var resourceName = name.get();
         if (resourceName != null) {
             return load(context, module, resourceName);
         }
@@ -205,10 +200,10 @@ public final class LibraryResource {
         try {
             return load(context, module, defaultNames[0], false, false); // try first
         } catch (Throwable t) {
-            for (int i = 1; i < defaultNames.length; i++) { // try alternatives
+            for (var i = 1; i < defaultNames.length; i++) { // try alternatives
                 try {
                     return load(context, module, defaultNames[i], false, fallback == null && i == defaultNames.length - 1);
-                } catch (Throwable ignored) {
+                } catch (Throwable _) {
                 }
             }
             if (fallback != null) {
@@ -220,9 +215,10 @@ public final class LibraryResource {
 
     private static void printError() {
         Library.printError(
-            "[LWJGL] Failed to load a library resource. Possible solutions:\n" +
-            "\ta) Add the directory that contains the resource to -Djava.library.path or -Dorg.lwjgl.librarypath.\n" +
-            "\tb) Add the JAR that contains the resource to the classpath."
+            """
+            [LWJGL] Failed to load a library resource. Possible solutions:
+            \ta) Add the directory that contains the resource to -Djava.library.path or -Dorg.lwjgl.librarypath.
+            \tb) Add the JAR that contains the resource to the classpath."""
         );
     }
 

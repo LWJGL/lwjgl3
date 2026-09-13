@@ -12,7 +12,6 @@ import java.nio.*;
 import java.nio.channels.*;
 import java.nio.file.*;
 
-import static org.lwjgl.BufferUtils.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public final class IOUtil {
@@ -21,10 +20,9 @@ public final class IOUtil {
     }
 
     private static ByteBuffer resizeBuffer(ByteBuffer buffer, int newCapacity) {
-        ByteBuffer newBuffer = BufferUtils.createByteBuffer(newCapacity);
-        buffer.flip();
-        newBuffer.put(buffer);
-        return newBuffer;
+        return BufferUtils
+            .createByteBuffer(newCapacity)
+            .put(buffer.flip());
     }
 
     /**
@@ -40,9 +38,9 @@ public final class IOUtil {
     public static ByteBuffer ioResourceToByteBuffer(String resource, int bufferSize) throws IOException {
         ByteBuffer buffer;
 
-        Path path = resource.startsWith("http") ? null : Paths.get(resource);
+        var path = resource.startsWith("http") ? null : Paths.get(resource);
         if (path != null && Files.isReadable(path)) {
-            try (SeekableByteChannel fc = Files.newByteChannel(path)) {
+            try (var fc = Files.newByteChannel(path)) {
                 buffer = BufferUtils.createByteBuffer((int)fc.size() + 1);
                 while (fc.read(buffer) != -1) {
                     ;
@@ -50,15 +48,15 @@ public final class IOUtil {
             }
         } else {
             try (
-                InputStream source = resource.startsWith("http")
-                    ? new URL(resource).openStream()
+                var source = resource.startsWith("http")
+                    ? URI.create(resource).toURL().openStream()
                     : IOUtil.class.getClassLoader().getResourceAsStream(resource);
-                ReadableByteChannel rbc = Channels.newChannel(source)
+                var rbc = Channels.newChannel(source)
             ) {
-                buffer = createByteBuffer(bufferSize);
+                buffer = BufferUtils.createByteBuffer(bufferSize);
 
                 while (true) {
-                    int bytes = rbc.read(buffer);
+                    var bytes = rbc.read(buffer);
                     if (bytes == -1) {
                         break;
                     }
@@ -69,8 +67,7 @@ public final class IOUtil {
             }
         }
 
-        buffer.flip();
-        return memSlice(buffer);
+        return memSlice(buffer.flip());
     }
 
 }

@@ -4,10 +4,8 @@
  */
 package org.lwjgl.util.par;
 
-import org.lwjgl.system.*;
 import org.testng.annotations.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.system.MemoryStack.*;
@@ -24,7 +22,7 @@ public class ParTest {
         assertNull(par_shapes_create_cylinder(1, 3)); // bad
         par_shapes_free_mesh(Objects.requireNonNull(par_shapes_create_cylinder(3, 1))); // good
 
-        ParShapesMesh m = Objects.requireNonNull(par_shapes_create_cylinder(5, 6));
+        var m = Objects.requireNonNull(par_shapes_create_cylinder(5, 6));
         assertEquals(m.npoints(), 42);
         par_shapes_free_mesh(m);
 
@@ -56,11 +54,11 @@ public class ParTest {
     }
 
     public void testMerge() {
-        ParShapesMesh a = Objects.requireNonNull(par_shapes_create_klein_bottle(10, 20));
-        ParShapesMesh b = Objects.requireNonNull(par_shapes_create_plane(3, 3));
+        var a = Objects.requireNonNull(par_shapes_create_klein_bottle(10, 20));
+        var b = Objects.requireNonNull(par_shapes_create_plane(3, 3));
 
-        int npts  = a.npoints();
-        int ntris = a.ntriangles();
+        var npts  = a.npoints();
+        var ntris = a.ntriangles();
 
         par_shapes_merge(a, b);
 
@@ -89,13 +87,13 @@ public class ParTest {
         a = Objects.requireNonNull(par_shapes_create_cylinder(20, 3));
         b = Objects.requireNonNull(par_shapes_create_cylinder(4, 3));
 
-        FloatBuffer axis1 = memAllocFloat(3);
+        var axis1 = memAllocFloat(3);
         axis1
             .put(0, 0.0f)
             .put(1, 1.0f)
             .put(2, 0.0f);
 
-        FloatBuffer axis2 = memAllocFloat(3);
+        var axis2 = memAllocFloat(3);
         axis2
             .put(0, 0.0f)
             .put(1, 0.0f)
@@ -124,15 +122,15 @@ public class ParTest {
     public void testMiscShapes() {
         // create an orientable disk in 3-space
 
-        int slices = 32;
+        var slices = 32;
 
-        FloatBuffer normal = memAllocFloat(3);
+        var normal = memAllocFloat(3);
         normal
             .put(0, 0.0f)
             .put(1, 0.0f)
             .put(2, 1.0f);
 
-        FloatBuffer center = memAllocFloat(3);
+        var center = memAllocFloat(3);
         center
             .put(0, 0.0f)
             .put(1, 0.0f)
@@ -169,7 +167,7 @@ public class ParTest {
         a = Objects.requireNonNull(par_shapes_create_disk(2.0f, slices, center, normal));
         b = Objects.requireNonNull(par_shapes_create_rock(1, 2));
 
-        FloatBuffer aabb = memAllocFloat(6);
+        var aabb = memAllocFloat(6);
         par_shapes_compute_aabb(b, aabb);
 
         par_shapes_translate(b, 0, -aabb.get(1) / 2, 0);
@@ -198,11 +196,11 @@ public class ParTest {
 
         // create a rounded cylinder via composition
 
-        FloatBuffer O          = memAllocFloat(3);
-        FloatBuffer I          = memAllocFloat(3);
-        FloatBuffer J          = memAllocFloat(3);
-        FloatBuffer K          = memAllocFloat(3);
-        FloatBuffer top_center = memAllocFloat(3);
+        var O          = memAllocFloat(3);
+        var I          = memAllocFloat(3);
+        var J          = memAllocFloat(3);
+        var K          = memAllocFloat(3);
+        var top_center = memAllocFloat(3);
 
         O
             .put(0, 0.0f)
@@ -229,12 +227,12 @@ public class ParTest {
             .put(1, 1.2f)
             .put(2, 0.0f);
 
-        int tess = 30;
+        var tess = 30;
 
         a = Objects.requireNonNull(par_shapes_create_disk(2.5f, tess, O, J));
         b = Objects.requireNonNull(par_shapes_create_cylinder(tess, 3));
-        ParShapesMesh c = Objects.requireNonNull(par_shapes_create_torus(15, tess, 0.1f));
-        ParShapesMesh d = Objects.requireNonNull(par_shapes_create_disk(1, tess, top_center, J));
+        var c = Objects.requireNonNull(par_shapes_create_torus(15, tess, 0.1f));
+        var d = Objects.requireNonNull(par_shapes_create_disk(1, tess, top_center, J));
 
         par_shapes_rotate(c, (float)(Math.PI / tess), K);
         par_shapes_translate(c, 0, 0, 1);
@@ -262,35 +260,36 @@ public class ParTest {
     }
 
     public void testLSystems() {
-        String program =
-            "sx 2 sy 2" +
-            " ry 90 rx 90" +
-            " shape tube rx 15  call rlimb rx -15" +
-            " shape tube rx -15 call llimb rx 15" +
-            " shape tube ry 15  call rlimb ry -15" +
-            " shape tube ry 15  call llimb ry -15" +
-            " rule rlimb" +
-            "     sx 0.925 sy 0.925 tz 1 rx 1.2" +
-            "     call rlimb2" +
-            " rule rlimb2.1" +
-            "     shape connect" +
-            "     call rlimb" +
-            " rule rlimb2.1" +
-            "     rx 15  shape tube call rlimb rx -15" +
-            "     rx -15 shape tube call llimb rx 15" +
-            " rule rlimb.1" +
-            "     call llimb" +
-            " rule llimb.1" +
-            "     call rlimb" +
-            " rule llimb.10" +
-            "     sx 0.925 sy 0.925" +
-            "     tz 1" +
-            "     rx -1.2" +
-            "     shape connect" +
-            "     call llimb";
+        var program =
+            """
+            sx 2 sy 2
+            ry 90 rx 90
+            shape tube rx 15  call rlimb rx -15
+            shape tube rx -15 call llimb rx 15
+            shape tube ry 15  call rlimb ry -15
+            shape tube ry 15  call llimb ry -15
+            rule rlimb
+                sx 0.925 sy 0.925 tz 1 rx 1.2
+                call rlimb2
+            rule rlimb2.1
+                shape connect
+                call rlimb
+            rule rlimb2.1
+                rx 15  shape tube call rlimb rx -15
+                rx -15 shape tube call llimb rx 15
+            rule rlimb.1
+                call llimb
+            rule llimb.1
+                call rlimb
+            rule llimb.10
+                sx 0.925 sy 0.925
+                tz 1
+                rx -1.2
+                shape connect
+                call llimb""";
 
-        FloatBuffer O = memAllocFloat(3);
-        FloatBuffer J = memAllocFloat(3);
+        var O = memAllocFloat(3);
+        var J = memAllocFloat(3);
 
         O
             .put(0, 0.0f)
@@ -302,8 +301,8 @@ public class ParTest {
             .put(1, 1.0f)
             .put(2, 0.0f);
 
-        ParShapesMesh mesh = Objects.requireNonNull(par_shapes_create_lsystem(program, 5, 60, null, NULL));
-        ParShapesMesh disk = Objects.requireNonNull(par_shapes_create_disk(10, 30, O, J));
+        var mesh = Objects.requireNonNull(par_shapes_create_lsystem(program, 5, 60, null, NULL));
+        var disk = Objects.requireNonNull(par_shapes_create_disk(10, 30, O, J));
 
         par_shapes_merge(mesh, disk);
 
@@ -314,14 +313,14 @@ public class ParTest {
         memFree(O);
     }
 
-    public static void testStreamlines() {
-        try (MemoryStack stack = stackPush()) {
-            ParSLConfig config = ParSLConfig.calloc(stack)
+    public void testStreamlines() {
+        try (var stack = stackPush()) {
+            var config = ParSLConfig.calloc(stack)
                 .thickness(3.0f);
 
-            long ctx = parsl_create_context(config);
+            var ctx = parsl_create_context(config);
 
-            ParSLMesh mesh = Objects.requireNonNull(
+            var mesh = Objects.requireNonNull(
                 parsl_mesh_from_lines(ctx, ParSLSpineList.calloc(stack)
                     .vertices(ParSLPosition.malloc(3, stack)
                         .apply(0, it -> it.x(0.0f).y(0.0f))

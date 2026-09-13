@@ -4,11 +4,8 @@
  */
 package org.lwjgl.demo.util.lmdb;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
 import org.lwjgl.util.lmdb.*;
 
-import java.io.*;
 import java.util.*;
 
 import static org.lwjgl.demo.util.lmdb.LMDBUtil.*;
@@ -22,14 +19,14 @@ public final class LMDBDemo {
     private LMDBDemo() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         System.out.println("MDB_VERSION_STRING = " + MDB_VERSION_STRING);
 
-        File dir = createDatabaseDirectory("lmdb");
+        var dir = createDatabaseDirectory("lmdb");
 
         long env;
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             E(mdb_env_create(pp));
             env = pp.get(0);
         }
@@ -39,7 +36,7 @@ public final class LMDBDemo {
             E(mdb_env_open(env, dir.getPath(), 0, 0664));
 
             // Open database
-            int dbi = openDatabase(env);
+            var dbi = openDatabase(env);
 
             // Put a value
             put(env, dbi, 1, "LWJGL");
@@ -60,11 +57,11 @@ public final class LMDBDemo {
 
     private static void put(long env, int dbi, int key, String value) {
         transaction(env, (stack, txn) -> {
-            MDBVal kv = MDBVal.calloc(stack)
+            var kv = MDBVal.calloc(stack)
                 .mv_data(stack.malloc(4).putInt(0, key));
 
             // value is encoded to the MDBVal struct
-            MDBVal dv = MDBVal.calloc(stack)
+            var dv = MDBVal.calloc(stack)
                 .mv_data(stack.UTF8(value, false));
 
             // the encoded text is copied to the database
@@ -76,11 +73,11 @@ public final class LMDBDemo {
 
     private static void putZeroCopy(long env, int dbi, int key, String value) {
         transaction(env, (stack, txn) -> {
-            MDBVal kv = MDBVal.calloc(stack)
+            var kv = MDBVal.calloc(stack)
                 .mv_data(stack.malloc(4).putInt(0, key));
 
             // request enough bytes for the UTF8 encoded value
-            MDBVal dv = MDBVal.calloc(stack)
+            var dv = MDBVal.calloc(stack)
                 .mv_size(memLengthUTF8(value, false));
 
             // no copy, LMDB updates dv.mv_data with a pointer to the database
@@ -94,10 +91,10 @@ public final class LMDBDemo {
 
     private static String get(long env, int dbi, int key) {
         return transaction(env, (stack, txn) -> {
-            MDBVal kv = MDBVal.calloc(stack)
+            var kv = MDBVal.calloc(stack)
                 .mv_data(stack.malloc(4).putInt(0, key));
 
-            MDBVal dv = MDBVal.calloc(stack);
+            var dv = MDBVal.calloc(stack);
 
             E(mdb_get(txn, dbi, kv, dv));
             return memUTF8(Objects.requireNonNull(dv.mv_data()));

@@ -18,14 +18,14 @@ import static org.testng.Assert.*;
 public class StackTest {
 
     public void testPushPop() {
-        MemoryStack stack = stackGet();
+        var stack = stackGet();
 
-        int size = stack.getSize();
+        var size = stack.getSize();
 
         assertEquals(stack.getPointer(), size);
         assertEquals(stack.getFrameIndex(), 0);
 
-        try (MemoryStack frame = stack.push()) {
+        try (var frame = stack.push()) {
             frame.malloc(8);
             assertEquals(frame.getPointer(), size - 8);
             assertEquals(frame.getFrameIndex(), 1);
@@ -36,18 +36,18 @@ public class StackTest {
     }
 
     public void testAlignment() {
-        MemoryStack stack = stackGet();
+        var stack = stackGet();
 
-        int size = stack.getSize();
+        var size = stack.getSize();
 
         assertEquals(stack.getPointer(), size);
 
-        for (int i = 0; i < 32; i++) {
-            int pot = 1 << i;
+        for (var i = 0; i < 32; i++) {
+            var pot = 1 << i;
             if (size <= pot) {
                 break;
             }
-            try (MemoryStack frame = stack.push()) {
+            try (var frame = stack.push()) {
                 frame.nmalloc(1);
                 assertEquals(frame.nmalloc(pot, pot) & (pot - 1), 0);
             }
@@ -55,29 +55,29 @@ public class StackTest {
     }
 
     public void testExternalMemory() {
-        ByteBuffer buffer = memAlloc(32);
-        for (int i = 0; i < 8; i++) {
+        var buffer = memAlloc(32);
+        for (var i = 0; i < 8; i++) {
             buffer.putInt(i * 4, i);
         }
 
         @SuppressWarnings("resource")
-        MemoryStack stack = MemoryStack.create(buffer);
+        var stack = MemoryStack.create(buffer);
 
-        try (MemoryStack frame = stack.push()) {
-            IntBuffer pi = frame.mallocInt(8);
-            for (int i = 0; i < pi.capacity(); i++) {
+        try (var frame = stack.push()) {
+            var pi = frame.mallocInt(8);
+            for (var i = 0; i < pi.capacity(); i++) {
                 assertEquals(pi.get(i), i);
             }
         }
 
-        try (MemoryStack frame = stack.push()) {
-            IntBuffer pi = frame.callocInt(8);
-            for (int i = 0; i < pi.capacity(); i++) {
+        try (var frame = stack.push()) {
+            var pi = frame.callocInt(8);
+            for (var i = 0; i < pi.capacity(); i++) {
                 assertEquals(pi.get(i), 0);
             }
         }
 
-        for (int i = 0; i < 8; i++) {
+        for (var i = 0; i < 8; i++) {
             assertEquals(buffer.get(i * 4), 0);
         }
 
@@ -90,7 +90,7 @@ public class StackTest {
         }
 
         expectThrows(OutOfMemoryError.class, () -> {
-            try (MemoryStack stack = MemoryStack.create(8).push()) {
+            try (var stack = MemoryStack.create(8).push()) {
                 stack.malloc(8);
                 stack.malloc(1);
             }
@@ -103,7 +103,7 @@ public class StackTest {
         }
 
         expectThrows(StackOverflowError.class, () -> {
-            MemoryStack stack = MemoryStack.create();
+            var stack = MemoryStack.create();
 
             // Test growing of the stack frame array,
             // the Java stack should overflow before we have any issues

@@ -8,8 +8,6 @@ import org.lwjgl.system.*;
 import org.openjdk.jmh.annotations.*;
 import org.openjdk.jmh.infra.*;
 
-import java.nio.*;
-
 import static org.lwjgl.system.MemoryStack.*;
 
 /** Measures the cost of the {@link MemoryStack} thread-local lookup. */
@@ -22,16 +20,16 @@ public class MemoryStackTest {
 
     @Benchmark
     public void stackParam(Blackhole bh, ThreadState state) {
-        try (MemoryStack stack = state.stack.push()) {
-            FloatBuffer fp = stack.mallocFloat(1);
+        try (var stack = state.stack.push()) {
+            var fp = stack.mallocFloat(1);
             bh.consume(fp.get(0));
         }
     }
 
     @Benchmark
     public void stackTL(Blackhole bh) {
-        try (MemoryStack stack = stackPush()) {
-            FloatBuffer fp = stack.mallocFloat(1);
+        try (var stack = stackPush()) {
+            var fp = stack.mallocFloat(1);
             bh.consume(fp.get(0));
         }
     }

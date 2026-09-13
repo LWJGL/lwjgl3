@@ -1,6 +1,6 @@
 -version
 -api-version 2.4
--jvm-target 1.8
+-jvm-target 25
 -progressive
 -Xdisable-default-scripting-plugin
 -Xno-call-assertions

@@ -4,7 +4,6 @@
  */
 package org.lwjgl.demo.util.spng;
 
-import org.lwjgl.system.*;
 import org.lwjgl.util.spng.*;
 
 import java.nio.*;
@@ -14,30 +13,30 @@ import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.util.spng.SPNG.*;
 
-public class WritePNG {
+public final class WritePNG {
 
     private WritePNG() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         // A forward decleration for easier cleanup
         ByteBuffer pixels = null;
 
         // Create a new context that can encode PNG images instead of decode them
-        long context = spng_ctx_new(SPNG_CTX_ENCODER);
+        var context = spng_ctx_new(SPNG_CTX_ENCODER);
         if (context == NULL) {
             throw new RuntimeException("Failed to create spng context");
         }
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             // Set SPNG to encode to an internal buffer
-            int result = spng_set_option(context, SPNG_ENCODE_TO_BUFFER, 1);
+            var result = spng_set_option(context, SPNG_ENCODE_TO_BUFFER, 1);
             if (result != SPNG_OK) {
                 throw new RuntimeException("Failed to set options: " + spng_strerror(result));
             }
 
             // Setup an IHDR chunk that defines the basic properites of the PNG file
-            spng_ihdr header = spng_ihdr.calloc(stack)
+            var header = spng_ihdr.calloc(stack)
                 .width(1024)
                 .height(1024)
                 .color_type(SPNG_COLOR_TYPE_TRUECOLOR_ALPHA)
@@ -51,8 +50,8 @@ public class WritePNG {
 
             // Generate some "graphics".
             pixels = memAlloc(1024 * 1024 * 4);
-            Random random = new Random(0x123456789ABCDEFL);
-            for (int i = 0; i < pixels.capacity(); i += 4) {
+            var random = new Random(0x123456789ABCDEFL);
+            for (var i = 0; i < pixels.capacity(); i += 4) {
                 pixels.putInt(i, random.nextInt() | 0xFF000000);
             }
 
@@ -63,9 +62,9 @@ public class WritePNG {
             }
 
             // Get the buffer of the file, it is the format used on disk
-            IntBuffer pi = stack.mallocInt(1);
+            var pi = stack.mallocInt(1);
 
-            ByteBuffer buffer = spng_get_png_buffer(context, pi);
+            var buffer = spng_get_png_buffer(context, pi);
             result = pi.get(0);
             if (result != SPNG_OK || buffer == null) {
                 throw new RuntimeException("Failed to get buffer: " + spng_strerror(result));

@@ -4,6 +4,7 @@
  */
 package org.lwjgl.demo.vulkan;
 
+import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.glfw.*;
 import org.lwjgl.system.*;
@@ -266,13 +267,13 @@ public final class HelloVulkan {
     private LongBuffer framebuffers;
 
     private HelloVulkan() {
-        for (int i = 0; i < textures.length; i++) {
+        for (var i = 0; i < textures.length; i++) {
             textures[i] = new TextureObject();
         }
     }
 
     private final VkDebugUtilsMessengerCallbackEXT dbgFunc = VkDebugUtilsMessengerCallbackEXT.create(
-        (messageSeverity, messageTypes, pCallbackData, pUserData) -> {
+        (messageSeverity, messageTypes, pCallbackData, _) -> {
             String severity;
             if ((messageSeverity & VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT) != 0) {
                 severity = "VERBOSE";
@@ -297,7 +298,7 @@ public final class HelloVulkan {
                 type = "UNKNOWN";
             }
 
-            VkDebugUtilsMessengerCallbackDataEXT data = VkDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
+            var data = VkDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
             System.err.format(
                 "%s %s: [%s]\n\t%s\n",
                 type, severity, data.pMessageIdNameString(), data.pMessageString()
@@ -334,12 +335,12 @@ public final class HelloVulkan {
     /**
      * Return true if all layer names specified in {@code check_names} can be found in given {@code layer} properties.
      */
-    private static PointerBuffer demo_check_layers(MemoryStack stack, VkLayerProperties.Buffer available, String... layers) {
-        PointerBuffer required = stack.mallocPointer(layers.length);
-        for (int i = 0; i < layers.length; i++) {
-            boolean found = false;
+    private static @Nullable PointerBuffer demo_check_layers(MemoryStack stack, VkLayerProperties.Buffer available, String... layers) {
+        var required = stack.mallocPointer(layers.length);
+        for (var i = 0; i < layers.length; i++) {
+            var found = false;
 
-            for (int j = 0; j < available.capacity(); j++) {
+            for (var j = 0; j < available.capacity(); j++) {
                 available.position(j);
                 if (layers[i].equals(available.layerNameString())) {
                     found = true;
@@ -359,13 +360,13 @@ public final class HelloVulkan {
     }
 
     private void demo_init_vk() {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             PointerBuffer requiredLayers = null;
             if (VALIDATE) {
                 check(vkEnumerateInstanceLayerProperties(ip, null));
 
                 if (ip.get(0) > 0) {
-                    VkLayerProperties.Buffer availableLayers = VkLayerProperties.malloc(ip.get(0), stack);
+                    var availableLayers = VkLayerProperties.malloc(ip.get(0), stack);
                     check(vkEnumerateInstanceLayerProperties(ip, availableLayers));
 
                     // VulkanSDK 1.1.106+
@@ -399,22 +400,22 @@ public final class HelloVulkan {
                 }
             }
 
-            PointerBuffer required_extensions = glfwGetRequiredInstanceExtensions();
+            var required_extensions = glfwGetRequiredInstanceExtensions();
             if (required_extensions == null) {
                 throw new IllegalStateException("glfwGetRequiredInstanceExtensions failed to find the platform surface extensions.");
             }
 
-            for (int i = 0; i < required_extensions.capacity(); i++) {
+            for (var i = 0; i < required_extensions.capacity(); i++) {
                 extension_names.put(required_extensions.get(i));
             }
 
-            check(vkEnumerateInstanceExtensionProperties((String)null, ip, null));
+            check(vkEnumerateInstanceExtensionProperties((ByteBuffer)null, ip, null));
 
             if (ip.get(0) != 0) {
-                VkExtensionProperties.Buffer instance_extensions = VkExtensionProperties.malloc(ip.get(0), stack);
-                check(vkEnumerateInstanceExtensionProperties((String)null, ip, instance_extensions));
+                var instance_extensions = VkExtensionProperties.malloc(ip.get(0), stack);
+                check(vkEnumerateInstanceExtensionProperties((ByteBuffer)null, ip, instance_extensions));
 
-                for (int i = 0; i < ip.get(0); i++) {
+                for (var i = 0; i < ip.get(0); i++) {
                     instance_extensions.position(i);
                     if (VK_EXT_DEBUG_UTILS_EXTENSION_NAME.equals(instance_extensions.extensionNameString())) {
                         if (VALIDATE) {
@@ -424,9 +425,9 @@ public final class HelloVulkan {
                 }
             }
 
-            ByteBuffer APP_SHORT_NAME = stack.UTF8("tri");
+            var APP_SHORT_NAME = stack.UTF8("tri");
 
-            VkApplicationInfo app = VkApplicationInfo.malloc(stack)
+            var app = VkApplicationInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .pApplicationName(APP_SHORT_NAME)
@@ -436,7 +437,7 @@ public final class HelloVulkan {
                 .apiVersion(VK.getInstanceVersionSupported());
 
             extension_names.flip();
-            VkInstanceCreateInfo inst_info = VkInstanceCreateInfo.malloc(stack)
+            var inst_info = VkInstanceCreateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0)
@@ -468,13 +469,12 @@ public final class HelloVulkan {
                 inst_info.pNext(dbgCreateInfo);
             }
 
-            int err = vkCreateInstance(inst_info, null, pp);
-            if (err == VK_ERROR_INCOMPATIBLE_DRIVER) {
-                throw new IllegalStateException("Cannot find a compatible Vulkan installable client driver (ICD).");
-            } else if (err == VK_ERROR_EXTENSION_NOT_PRESENT) {
-                throw new IllegalStateException("Cannot find a specified extension library. Make sure your layers path is set appropriately.");
-            } else if (err != 0) {
-                throw new IllegalStateException("vkCreateInstance failed. Do you have a compatible Vulkan installable client driver (ICD) installed?");
+            var err = vkCreateInstance(inst_info, null, pp);
+            switch (err) {
+                case VK_SUCCESS -> {}
+                case VK_ERROR_INCOMPATIBLE_DRIVER -> throw new IllegalStateException("Cannot find a compatible Vulkan installable client driver (ICD).");
+                case VK_ERROR_EXTENSION_NOT_PRESENT -> throw new IllegalStateException("Cannot find a specified extension library. Make sure your layers path is set appropriately.");
+                default -> throw new IllegalStateException("vkCreateInstance failed. Do you have a compatible Vulkan installable client driver (ICD) installed?");
             }
 
             inst = new VkInstance(pp.get(0), inst_info);
@@ -483,7 +483,7 @@ public final class HelloVulkan {
             check(vkEnumeratePhysicalDevices(inst, ip, null));
 
             if (ip.get(0) > 0) {
-                PointerBuffer physical_devices = stack.mallocPointer(ip.get(0));
+                var physical_devices = stack.mallocPointer(ip.get(0));
                 check(vkEnumeratePhysicalDevices(inst, ip, physical_devices));
 
                 /* For tri demo we just grab the first physical device */
@@ -493,14 +493,14 @@ public final class HelloVulkan {
             }
 
             /* Look for device extensions */
-            boolean swapchainExtFound = false;
-            check(vkEnumerateDeviceExtensionProperties(gpu, (String)null, ip, null));
+            var swapchainExtFound = false;
+            check(vkEnumerateDeviceExtensionProperties(gpu, (ByteBuffer)null, ip, null));
 
             if (ip.get(0) > 0) {
-                try (VkExtensionProperties.Buffer device_extensions = VkExtensionProperties.malloc(ip.get(0))) {
-                    check(vkEnumerateDeviceExtensionProperties(gpu, (String)null, ip, device_extensions));
+                try (var device_extensions = VkExtensionProperties.malloc(ip.get(0))) {
+                    check(vkEnumerateDeviceExtensionProperties(gpu, (ByteBuffer)null, ip, device_extensions));
 
-                    for (int i = 0; i < ip.get(0); i++) {
+                    for (var i = 0; i < ip.get(0); i++) {
                         device_extensions.position(i);
                         if (VK_KHR_SWAPCHAIN_EXTENSION_NAME.equals(device_extensions.extensionNameString())) {
                             swapchainExtFound = true;
@@ -517,13 +517,9 @@ public final class HelloVulkan {
             if (VALIDATE) {
                 err = vkCreateDebugUtilsMessengerEXT(inst, dbgCreateInfo, null, lp);
                 switch (err) {
-                    case VK_SUCCESS:
-                        msg_callback = lp.get(0);
-                        break;
-                    case VK_ERROR_OUT_OF_HOST_MEMORY:
-                        throw new IllegalStateException("CreateDebugReportCallback: out of host memory");
-                    default:
-                        throw new IllegalStateException("CreateDebugReportCallback: unknown failure");
+                    case VK_SUCCESS -> msg_callback = lp.get(0);
+                    case VK_ERROR_OUT_OF_HOST_MEMORY -> throw new IllegalStateException("CreateDebugReportCallback: out of host memory");
+                    default -> throw new IllegalStateException("CreateDebugReportCallback: unknown failure");
                 }
             }
 
@@ -559,9 +555,9 @@ public final class HelloVulkan {
             throw new IllegalStateException("Cannot create a window in which to draw!");
         }
 
-        glfwSetWindowRefreshCallback(window, window -> demo_draw());
+        glfwSetWindowRefreshCallback(window, _ -> demo_draw());
 
-        glfwSetFramebufferSizeCallback(window, (window, width, height) -> {
+        glfwSetFramebufferSizeCallback(window, (_, width, height) -> {
             this.width = width;
             this.height = height;
 
@@ -570,7 +566,7 @@ public final class HelloVulkan {
             }
         });
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, _) -> {
             if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE) {
                 glfwSetWindowShouldClose(window, true);
             }
@@ -578,21 +574,21 @@ public final class HelloVulkan {
     }
 
     private void demo_init_device() {
-        try (MemoryStack stack = stackPush()) {
-            VkDeviceQueueCreateInfo.Buffer queue = VkDeviceQueueCreateInfo.malloc(1, stack)
+        try (var stack = stackPush()) {
+            var queue = VkDeviceQueueCreateInfo.malloc(1, stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0)
                 .queueFamilyIndex(graphics_queue_node_index)
                 .pQueuePriorities(stack.floats(0.0f));
 
-            VkPhysicalDeviceFeatures features = VkPhysicalDeviceFeatures.calloc(stack);
+            var features = VkPhysicalDeviceFeatures.calloc(stack);
             if (gpu_features.shaderClipDistance()) {
                 features.shaderClipDistance(true);
             }
 
             extension_names.flip();
-            VkDeviceCreateInfo device = VkDeviceCreateInfo.malloc(stack)
+            var device = VkDeviceCreateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0)
@@ -612,12 +608,12 @@ public final class HelloVulkan {
         glfwCreateWindowSurface(inst, window, null, lp);
         surface = lp.get(0);
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             // Iterate over each queue to learn whether it supports presenting:
-            IntBuffer supportsPresent = stack.mallocInt(queue_props.capacity());
-            int       graphicsQueueNodeIndex;
-            int       presentQueueNodeIndex;
-            for (int i = 0; i < supportsPresent.capacity(); i++) {
+            var supportsPresent = stack.mallocInt(queue_props.capacity());
+            int graphicsQueueNodeIndex;
+            int presentQueueNodeIndex;
+            for (var i = 0; i < supportsPresent.capacity(); i++) {
                 supportsPresent.position(i);
                 vkGetPhysicalDeviceSurfaceSupportKHR(gpu, i, surface, supportsPresent);
             }
@@ -626,7 +622,7 @@ public final class HelloVulkan {
             // families, try to find one that supports both
             graphicsQueueNodeIndex = Integer.MAX_VALUE;
             presentQueueNodeIndex = Integer.MAX_VALUE;
-            for (int i = 0; i < supportsPresent.capacity(); i++) {
+            for (var i = 0; i < supportsPresent.capacity(); i++) {
                 if ((queue_props.get(i).queueFlags() & VK_QUEUE_GRAPHICS_BIT) != 0) {
                     if (graphicsQueueNodeIndex == Integer.MAX_VALUE) {
                         graphicsQueueNodeIndex = i;
@@ -642,7 +638,7 @@ public final class HelloVulkan {
             if (presentQueueNodeIndex == Integer.MAX_VALUE) {
                 // If didn't find a queue that supports both graphics and present, then
                 // find a separate present queue.
-                for (int i = 0; i < supportsPresent.capacity(); ++i) {
+                for (var i = 0; i < supportsPresent.capacity(); ++i) {
                     if (supportsPresent.get(i) == VK_TRUE) {
                         presentQueueNodeIndex = i;
                         break;
@@ -674,7 +670,7 @@ public final class HelloVulkan {
             // Get the list of VkFormat's that are supported:
             check(vkGetPhysicalDeviceSurfaceFormatsKHR(gpu, surface, ip, null));
 
-            VkSurfaceFormatKHR.Buffer surfFormats = VkSurfaceFormatKHR.malloc(ip.get(0), stack);
+            var surfFormats = VkSurfaceFormatKHR.malloc(ip.get(0), stack);
             check(vkGetPhysicalDeviceSurfaceFormatsKHR(gpu, surface, ip, surfFormats));
 
             // If the format list includes just one entry of VK_FORMAT_UNDEFINED,
@@ -693,16 +689,12 @@ public final class HelloVulkan {
         }
     }
 
-    private static class SwapchainBuffers {
-        long            image;
-        VkCommandBuffer cmd;
-        long            view;
-    }
+    private record SwapchainBuffers(long image, long view) {}
 
     private void demo_set_image_layout(long image, int aspectMask, int old_image_layout, int new_image_layout, int srcAccessMask) {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             if (setup_cmd == null) {
-                VkCommandBufferAllocateInfo cmd = VkCommandBufferAllocateInfo.malloc(stack)
+                var cmd = VkCommandBufferAllocateInfo.malloc(stack)
                     .sType$Default()
                     .pNext(NULL)
                     .commandPool(cmd_pool)
@@ -712,7 +704,7 @@ public final class HelloVulkan {
                 check(vkAllocateCommandBuffers(device, cmd, pp));
                 setup_cmd = new VkCommandBuffer(pp.get(0), device);
 
-                VkCommandBufferBeginInfo cmd_buf_info = VkCommandBufferBeginInfo.malloc(stack)
+                var cmd_buf_info = VkCommandBufferBeginInfo.malloc(stack)
                     .sType$Default()
                     .pNext(NULL)
                     .flags(0)
@@ -720,7 +712,7 @@ public final class HelloVulkan {
                 check(vkBeginCommandBuffer(setup_cmd, cmd_buf_info));
             }
 
-            VkImageMemoryBarrier.Buffer image_memory_barrier = VkImageMemoryBarrier.malloc(1, stack)
+            var image_memory_barrier = VkImageMemoryBarrier.malloc(1, stack)
                 .sType$Default()
                 .pNext(NULL)
                 .srcAccessMask(srcAccessMask)
@@ -737,56 +729,53 @@ public final class HelloVulkan {
                     .baseArrayLayer(0)
                     .layerCount(1));
 
-            int src_stages  = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
-            int dest_stages = VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
+            var src_stages  = VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
+            var dest_stages = VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
 
             if (srcAccessMask == VK_ACCESS_HOST_WRITE_BIT) {
                 src_stages = VK_PIPELINE_STAGE_HOST_BIT;
             }
 
             switch (new_image_layout) {
-                case VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL:
+                case VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL -> {
                     image_memory_barrier.dstAccessMask(VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
-                    break;
-                case VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL:
+                }
+                case VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL -> {
                     image_memory_barrier.dstAccessMask(VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT);
                     dest_stages = VK_PIPELINE_STAGE_EARLY_FRAGMENT_TESTS_BIT;
-                    break;
-                case VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL:
+                }
+                case VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL -> {
                     /* Make sure any Copy or CPU writes to image are flushed */
                     image_memory_barrier.dstAccessMask(VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_INPUT_ATTACHMENT_READ_BIT);
                     dest_stages = VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
-                    break;
-                case VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL:
+                }
+                case VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL -> {
                     image_memory_barrier.srcAccessMask(VK_ACCESS_MEMORY_READ_BIT);
                     /* Make sure anything that was copying from this image has completed */
                     image_memory_barrier.dstAccessMask(VK_ACCESS_TRANSFER_READ_BIT);
                     dest_stages = VK_PIPELINE_STAGE_TRANSFER_BIT;
-                    break;
-                case VK_IMAGE_LAYOUT_PRESENT_SRC_KHR:
-                    image_memory_barrier.dstAccessMask(VK_ACCESS_MEMORY_READ_BIT);
-                    break;
+                }
+                case VK_IMAGE_LAYOUT_PRESENT_SRC_KHR -> image_memory_barrier.dstAccessMask(VK_ACCESS_MEMORY_READ_BIT);
             }
-
 
             vkCmdPipelineBarrier(setup_cmd, src_stages, dest_stages, 0, null, null, image_memory_barrier);
         }
     }
 
     private void demo_prepare_buffers() {
-        long oldSwapchain = swapchain;
+        var oldSwapchain = swapchain;
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             // Check the surface capabilities and formats
-            VkSurfaceCapabilitiesKHR surfCapabilities = VkSurfaceCapabilitiesKHR.malloc(stack);
+            var surfCapabilities = VkSurfaceCapabilitiesKHR.malloc(stack);
             check(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(gpu, surface, surfCapabilities));
 
             check(vkGetPhysicalDeviceSurfacePresentModesKHR(gpu, surface, ip, null));
 
-            IntBuffer presentModes = stack.mallocInt(ip.get(0));
+            var presentModes = stack.mallocInt(ip.get(0));
             check(vkGetPhysicalDeviceSurfacePresentModesKHR(gpu, surface, ip, presentModes));
 
-            VkExtent2D swapchainExtent = VkExtent2D.malloc(stack);
+            var swapchainExtent = VkExtent2D.malloc(stack);
             // width and height are either both 0xFFFFFFFF, or both not 0xFFFFFFFF.
             if (surfCapabilities.currentExtent().width() == 0xFFFFFFFF) {
                 // If the surface size is undefined, the size is set to the size
@@ -813,12 +802,12 @@ public final class HelloVulkan {
                 height = surfCapabilities.currentExtent().height();
             }
 
-            int swapchainPresentMode = VK_PRESENT_MODE_FIFO_KHR;
+            var swapchainPresentMode = VK_PRESENT_MODE_FIFO_KHR;
 
             // Determine the number of VkImage's to use in the swap chain.
             // Application desires to only acquire 1 image at a time (which is
             // "surfCapabilities.minImageCount").
-            int desiredNumOfSwapchainImages = surfCapabilities.minImageCount();
+            var desiredNumOfSwapchainImages = surfCapabilities.minImageCount();
             // If maxImageCount is 0, we can ask for as many images as we want;
             // otherwise we're limited to maxImageCount
             if ((surfCapabilities.maxImageCount() > 0) &&
@@ -834,7 +823,7 @@ public final class HelloVulkan {
                 preTransform = surfCapabilities.currentTransform();
             }
 
-            VkSwapchainCreateInfoKHR swapchain = VkSwapchainCreateInfoKHR.calloc(stack)
+            var swapchain = VkSwapchainCreateInfoKHR.calloc(stack)
                 .sType$Default()
                 .surface(surface)
                 .minImageCount(desiredNumOfSwapchainImages)
@@ -864,20 +853,19 @@ public final class HelloVulkan {
             check(vkGetSwapchainImagesKHR(device, this.swapchain, ip, null));
             swapchainImageCount = ip.get(0);
 
-            LongBuffer swapchainImages = stack.mallocLong(swapchainImageCount);
+            var swapchainImages = stack.mallocLong(swapchainImageCount);
             check(vkGetSwapchainImagesKHR(device, this.swapchain, ip, swapchainImages));
 
             buffers = new SwapchainBuffers[swapchainImageCount];
 
-            for (int i = 0; i < swapchainImageCount; i++) {
-                buffers[i] = new SwapchainBuffers();
-                buffers[i].image = swapchainImages.get(i);
+            for (var i = 0; i < swapchainImageCount; i++) {
+                var image = swapchainImages.get(i);
 
-                VkImageViewCreateInfo color_attachment_view = VkImageViewCreateInfo.malloc(stack)
+                var color_attachment_view = VkImageViewCreateInfo.malloc(stack)
                     .sType$Default()
                     .pNext(NULL)
                     .flags(0)
-                    .image(buffers[i].image)
+                    .image(image)
                     .viewType(VK_IMAGE_VIEW_TYPE_2D)
                     .format(format)
                     .components(it -> it
@@ -893,7 +881,7 @@ public final class HelloVulkan {
                         .layerCount(1));
 
                 check(vkCreateImageView(device, color_attachment_view, null, lp));
-                buffers[i].view = lp.get(0);
+                buffers[i] = new SwapchainBuffers(image, lp.get(0));
             }
 
             current_buffer = 0;
@@ -910,7 +898,7 @@ public final class HelloVulkan {
 
     private boolean memory_type_from_properties(int typeBits, int requirements_mask, VkMemoryAllocateInfo mem_alloc) {
         // Search memtypes to find first index with those properties
-        for (int i = 0; i < VK_MAX_MEMORY_TYPES; i++) {
+        for (var i = 0; i < VK_MAX_MEMORY_TYPES; i++) {
             if ((typeBits & 1) == 1) {
                 // Type is available, does it match user properties?
                 if ((memory_properties.memoryTypes().get(i).propertyFlags() & requirements_mask) == requirements_mask) {
@@ -927,8 +915,8 @@ public final class HelloVulkan {
     private void demo_prepare_depth() {
         depth.format = VK_FORMAT_D16_UNORM;
 
-        try (MemoryStack stack = stackPush()) {
-            VkImageCreateInfo image = VkImageCreateInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var image = VkImageCreateInfo.calloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .imageType(VK_IMAGE_TYPE_2D)
@@ -948,16 +936,16 @@ public final class HelloVulkan {
             depth.image = lp.get(0);
 
             /* get memory requirements for this object */
-            VkMemoryRequirements mem_reqs = VkMemoryRequirements.malloc(stack);
+            var mem_reqs = VkMemoryRequirements.malloc(stack);
             vkGetImageMemoryRequirements(device, depth.image, mem_reqs);
 
             /* select memory size and type */
-            VkMemoryAllocateInfo mem_alloc = VkMemoryAllocateInfo.malloc(stack)
+            var mem_alloc = VkMemoryAllocateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .allocationSize(mem_reqs.size())
                 .memoryTypeIndex(0);
-            boolean pass = memory_type_from_properties(mem_reqs.memoryTypeBits(),
+            var pass = memory_type_from_properties(mem_reqs.memoryTypeBits(),
                 0, /* No requirements */
                 mem_alloc);
             assert (pass);
@@ -975,7 +963,7 @@ public final class HelloVulkan {
                 0);
 
             /* create image view */
-            VkImageViewCreateInfo view = VkImageViewCreateInfo.calloc(stack)
+            var view = VkImageViewCreateInfo.calloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0)
@@ -1010,18 +998,18 @@ public final class HelloVulkan {
         TextureObject tex_obj, int tiling,
         int usage, int required_props
     ) {
-        int tex_format = VK_FORMAT_B8G8R8A8_UNORM;
+        var tex_format = VK_FORMAT_B8G8R8A8_UNORM;
 
-        int tex_width  = 2;
-        int tex_height = 2;
+        var tex_width  = 2;
+        var tex_height = 2;
 
         boolean pass;
 
         tex_obj.tex_width = tex_width;
         tex_obj.tex_height = tex_height;
 
-        try (MemoryStack stack = stackPush()) {
-            VkImageCreateInfo image_create_info = VkImageCreateInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var image_create_info = VkImageCreateInfo.calloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .imageType(VK_IMAGE_TYPE_2D)
@@ -1041,9 +1029,9 @@ public final class HelloVulkan {
             check(vkCreateImage(device, image_create_info, null, lp));
             tex_obj.image = lp.get(0);
 
-            VkMemoryRequirements mem_reqs = VkMemoryRequirements.malloc(stack);
+            var mem_reqs = VkMemoryRequirements.malloc(stack);
             vkGetImageMemoryRequirements(device, tex_obj.image, mem_reqs);
-            VkMemoryAllocateInfo mem_alloc = VkMemoryAllocateInfo.malloc(stack)
+            var mem_alloc = VkMemoryAllocateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .allocationSize(mem_reqs.size())
@@ -1059,19 +1047,19 @@ public final class HelloVulkan {
             check(vkBindImageMemory(device, tex_obj.image, tex_obj.mem, 0));
 
             if ((required_props & VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT) != 0) {
-                VkImageSubresource subres = VkImageSubresource.malloc(stack)
+                var subres = VkImageSubresource.malloc(stack)
                     .aspectMask(VK_IMAGE_ASPECT_COLOR_BIT)
                     .mipLevel(0)
                     .arrayLayer(0);
 
-                VkSubresourceLayout layout = VkSubresourceLayout.malloc(stack);
+                var layout = VkSubresourceLayout.malloc(stack);
                 vkGetImageSubresourceLayout(device, tex_obj.image, subres, layout);
 
                 check(vkMapMemory(device, tex_obj.mem, 0, mem_alloc.allocationSize(), 0, pp));
 
-                for (int y = 0; y < tex_height; y++) {
-                    IntBuffer row = memIntBuffer(pp.get(0) + layout.rowPitch() * y, tex_width);
-                    for (int x = 0; x < tex_width; x++) {
+                for (var y = 0; y < tex_height; y++) {
+                    var row = memIntBuffer(pp.get(0) + layout.rowPitch() * y, tex_width);
+                    for (var x = 0; x < tex_width; x++) {
                         row.put(x, tex_colors[(x & 1) ^ (y & 1)]);
                     }
                 }
@@ -1099,8 +1087,8 @@ public final class HelloVulkan {
 
         check(vkEndCommandBuffer(setup_cmd));
 
-        try (MemoryStack stack = stackPush()) {
-            VkSubmitInfo submit_info = VkSubmitInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var submit_info = VkSubmitInfo.calloc(stack)
                 .sType$Default()
                 .pCommandBuffers(pp.put(0, setup_cmd));
 
@@ -1114,15 +1102,15 @@ public final class HelloVulkan {
     }
 
     private void demo_prepare_textures() {
-        int tex_format = VK_FORMAT_B8G8R8A8_UNORM;
+        var tex_format = VK_FORMAT_B8G8R8A8_UNORM;
 
         int[][] tex_colors = {{0xffff0000, 0xff00ff00}};
 
-        try (MemoryStack stack = stackPush()) {
-            VkFormatProperties props = VkFormatProperties.malloc(stack);
+        try (var stack = stackPush()) {
+            var props = VkFormatProperties.malloc(stack);
             vkGetPhysicalDeviceFormatProperties(gpu, tex_format, props);
 
-            for (int i = 0; i < DEMO_TEXTURE_COUNT; i++) {
+            for (var i = 0; i < DEMO_TEXTURE_COUNT; i++) {
                 if ((props.linearTilingFeatures() & VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT) != 0 && !USE_STAGING_BUFFER) {
                     /* Device can texture using linear textures */
                     demo_prepare_texture_image(
@@ -1131,7 +1119,7 @@ public final class HelloVulkan {
                         VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
                 } else if ((props.optimalTilingFeatures() & VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT) != 0) {
                     /* Must use staging buffer to copy linear texture to optimized */
-                    TextureObject staging_texture = new TextureObject();
+                    var staging_texture = new TextureObject();
 
                     demo_prepare_texture_image(
                         tex_colors[i], staging_texture, VK_IMAGE_TILING_LINEAR,
@@ -1156,7 +1144,7 @@ public final class HelloVulkan {
                         VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL,
                         0);
 
-                    VkImageCopy.Buffer copy_region = VkImageCopy.malloc(1, stack)
+                    var copy_region = VkImageCopy.malloc(1, stack)
                         .srcSubresource(it -> it
                             .aspectMask(VK_IMAGE_ASPECT_COLOR_BIT)
                             .mipLevel(0)
@@ -1200,7 +1188,7 @@ public final class HelloVulkan {
                     throw new IllegalStateException("No support for B8G8R8A8_UNORM as texture image format");
                 }
 
-                VkSamplerCreateInfo sampler = VkSamplerCreateInfo.calloc(stack)
+                var sampler = VkSamplerCreateInfo.calloc(stack)
                     .sType$Default()
                     .pNext(NULL)
                     .magFilter(VK_FILTER_NEAREST)
@@ -1222,7 +1210,7 @@ public final class HelloVulkan {
                 check(vkCreateSampler(device, sampler, null, lp));
                 textures[i].sampler = lp.get(0);
 
-                VkImageViewCreateInfo view = VkImageViewCreateInfo.malloc(stack)
+                var view = VkImageViewCreateInfo.malloc(stack)
                     .sType$Default()
                     .pNext(NULL)
                     .image(VK_NULL_HANDLE)
@@ -1266,8 +1254,8 @@ public final class HelloVulkan {
             {0.0f, 1.0f, 1.0f, 0.5f, 1.0f},
         };
 
-        try (MemoryStack stack = stackPush()) {
-            VkBufferCreateInfo buf_info = VkBufferCreateInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var buf_info = VkBufferCreateInfo.calloc(stack)
                 .sType$Default()
                 .size(/*sizeof(vb)*/ vb.length * vb[0].length * 4)
                 .usage(VK_BUFFER_USAGE_VERTEX_BUFFER_BIT)
@@ -1276,20 +1264,20 @@ public final class HelloVulkan {
             check(vkCreateBuffer(device, buf_info, null, lp));
             vertices.buf = lp.get(0);
 
-            VkMemoryRequirements mem_reqs = VkMemoryRequirements.malloc(stack);
+            var mem_reqs = VkMemoryRequirements.malloc(stack);
             vkGetBufferMemoryRequirements(device, vertices.buf, mem_reqs);
 
-            VkMemoryAllocateInfo mem_alloc = VkMemoryAllocateInfo.calloc(stack)
+            var mem_alloc = VkMemoryAllocateInfo.calloc(stack)
                 .sType$Default()
                 .allocationSize(mem_reqs.size());
-            boolean pass = memory_type_from_properties(mem_reqs.memoryTypeBits(), VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, mem_alloc);
+            var pass = memory_type_from_properties(mem_reqs.memoryTypeBits(), VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, mem_alloc);
             assert (pass);
 
             check(vkAllocateMemory(device, mem_alloc, null, lp));
             vertices.mem = lp.get(0);
 
             check(vkMapMemory(device, vertices.mem, 0, mem_alloc.allocationSize(), 0, pp));
-            FloatBuffer data = pp.getFloatBuffer(0, ((int)mem_alloc.allocationSize()) >> 2);
+            var data = pp.getFloatBuffer(0, ((int)mem_alloc.allocationSize()) >> 2);
             data
                 .put(vb[0])
                 .put(vb[1])
@@ -1326,8 +1314,8 @@ public final class HelloVulkan {
     }
 
     private void demo_prepare_descriptor_layout() {
-        try (MemoryStack stack = stackPush()) {
-            VkDescriptorSetLayoutCreateInfo descriptor_layout = VkDescriptorSetLayoutCreateInfo.malloc(stack)
+        try (var stack = stackPush()) {
+            var descriptor_layout = VkDescriptorSetLayoutCreateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0)
@@ -1339,11 +1327,11 @@ public final class HelloVulkan {
                         .stageFlags(VK_SHADER_STAGE_FRAGMENT_BIT)
                 );
 
-            LongBuffer layouts = stack.mallocLong(1);
+            var layouts = stack.mallocLong(1);
             check(vkCreateDescriptorSetLayout(device, descriptor_layout, null, layouts));
             desc_layout = layouts.get(0);
 
-            VkPipelineLayoutCreateInfo pPipelineLayoutCreateInfo = VkPipelineLayoutCreateInfo.calloc(stack)
+            var pPipelineLayoutCreateInfo = VkPipelineLayoutCreateInfo.calloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .pSetLayouts(layouts);
@@ -1354,8 +1342,8 @@ public final class HelloVulkan {
     }
 
     private void demo_prepare_render_pass() {
-        try (MemoryStack stack = stackPush()) {
-            VkAttachmentDescription.Buffer attachments = VkAttachmentDescription.malloc(2, stack);
+        try (var stack = stackPush()) {
+            var attachments = VkAttachmentDescription.malloc(2, stack);
             attachments.get(0)
                 .flags(0)
                 .format(format)
@@ -1377,7 +1365,7 @@ public final class HelloVulkan {
                 .initialLayout(VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
                 .finalLayout(VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL);
 
-            VkSubpassDescription.Buffer subpass = VkSubpassDescription.calloc(1, stack)
+            var subpass = VkSubpassDescription.calloc(1, stack)
                 .pipelineBindPoint(VK_PIPELINE_BIND_POINT_GRAPHICS)
                 .colorAttachmentCount(1)
                 .pColorAttachments(
@@ -1391,7 +1379,7 @@ public final class HelloVulkan {
                         .layout(VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL)
                 );
 
-            VkRenderPassCreateInfo rp_info = VkRenderPassCreateInfo.calloc(stack)
+            var rp_info = VkRenderPassCreateInfo.calloc(stack)
                 .sType$Default()
                 .pAttachments(attachments)
                 .pSubpasses(subpass);
@@ -1402,20 +1390,19 @@ public final class HelloVulkan {
     }
 
     private long demo_prepare_shader_module(byte[] code) {
-        try (MemoryStack stack = stackPush()) {
-            ByteBuffer pCode = memAlloc(code.length).put(code);
-            pCode.flip();
+        try (var stack = stackPush()) {
+            var pCode = memAlloc(code.length).put(0, code);
+            try {
+                var moduleCreateInfo = VkShaderModuleCreateInfo.malloc(stack)
+                    .sType$Default()
+                    .pNext(NULL)
+                    .flags(0)
+                    .pCode(pCode);
 
-            VkShaderModuleCreateInfo moduleCreateInfo = VkShaderModuleCreateInfo.malloc(stack)
-                .sType$Default()
-                .pNext(NULL)
-                .flags(0)
-                .pCode(pCode);
-
-            check(vkCreateShaderModule(device, moduleCreateInfo, null, lp));
-
-            memFree(pCode);
-
+                check(vkCreateShaderModule(device, moduleCreateInfo, null, lp));
+            } finally {
+                memFree(pCode);
+            }
             return lp.get(0);
         }
     }
@@ -1425,13 +1412,13 @@ public final class HelloVulkan {
         long frag_shader_module;
         long pipelineCache;
 
-        try (MemoryStack stack = stackPush()) {
-            VkGraphicsPipelineCreateInfo.Buffer pipeline = VkGraphicsPipelineCreateInfo.calloc(1, stack);
+        try (var stack = stackPush()) {
+            var pipeline = VkGraphicsPipelineCreateInfo.calloc(1, stack);
 
             // Two stages: vs and fs
-            ByteBuffer main = stack.UTF8("main");
+            var main = stack.UTF8("main");
 
-            VkPipelineShaderStageCreateInfo.Buffer shaderStages = VkPipelineShaderStageCreateInfo.calloc(2, stack);
+            var shaderStages = VkPipelineShaderStageCreateInfo.calloc(2, stack);
             shaderStages.get(0)
                 .sType$Default()
                 .stage(VK_SHADER_STAGE_VERTEX_BIT)
@@ -1443,7 +1430,7 @@ public final class HelloVulkan {
                 .module(frag_shader_module = demo_prepare_shader_module(fragShaderCode))
                 .pName(main);
 
-            VkPipelineDepthStencilStateCreateInfo ds = VkPipelineDepthStencilStateCreateInfo.calloc(stack)
+            var ds = VkPipelineDepthStencilStateCreateInfo.calloc(stack)
                 .sType$Default()
                 .depthTestEnable(true)
                 .depthWriteEnable(true)
@@ -1503,7 +1490,7 @@ public final class HelloVulkan {
                 .layout(pipeline_layout)
                 .renderPass(render_pass);
 
-            VkPipelineCacheCreateInfo pipelineCacheCI = VkPipelineCacheCreateInfo.calloc(stack)
+            var pipelineCacheCI = VkPipelineCacheCreateInfo.calloc(stack)
                 .sType$Default();
 
             check(vkCreatePipelineCache(device, pipelineCacheCI, null, lp));
@@ -1520,8 +1507,8 @@ public final class HelloVulkan {
     }
 
     private void demo_prepare_descriptor_pool() {
-        try (MemoryStack stack = stackPush()) {
-            VkDescriptorPoolCreateInfo descriptor_pool = VkDescriptorPoolCreateInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var descriptor_pool = VkDescriptorPoolCreateInfo.calloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .maxSets(1)
@@ -1537,9 +1524,9 @@ public final class HelloVulkan {
     }
 
     private void demo_prepare_descriptor_set() {
-        try (MemoryStack stack = stackPush()) {
-            LongBuffer layouts = stack.longs(desc_layout);
-            VkDescriptorSetAllocateInfo alloc_info = VkDescriptorSetAllocateInfo.malloc(stack)
+        try (var stack = stackPush()) {
+            var layouts = stack.longs(desc_layout);
+            var alloc_info = VkDescriptorSetAllocateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .descriptorPool(desc_pool)
@@ -1548,15 +1535,15 @@ public final class HelloVulkan {
             check(vkAllocateDescriptorSets(device, alloc_info, lp));
             desc_set = lp.get(0);
 
-            VkDescriptorImageInfo.Buffer tex_descs = VkDescriptorImageInfo.calloc(DEMO_TEXTURE_COUNT, stack);
-            for (int i = 0; i < DEMO_TEXTURE_COUNT; i++) {
+            var tex_descs = VkDescriptorImageInfo.calloc(DEMO_TEXTURE_COUNT, stack);
+            for (var i = 0; i < DEMO_TEXTURE_COUNT; i++) {
                 tex_descs.get(i)
                     .sampler(textures[i].sampler)
                     .imageView(textures[i].view)
                     .imageLayout(VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
             }
 
-            VkWriteDescriptorSet.Buffer write = VkWriteDescriptorSet.calloc(1, stack)
+            var write = VkWriteDescriptorSet.calloc(1, stack)
                 .sType$Default()
                 .dstSet(desc_set)
                 .descriptorType(VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER)
@@ -1568,10 +1555,10 @@ public final class HelloVulkan {
     }
 
     private void demo_prepare_framebuffers() {
-        try (MemoryStack stack = stackPush()) {
-            LongBuffer attachments = stack.longs(0, depth.view);
+        try (var stack = stackPush()) {
+            var attachments = stack.longs(0, depth.view);
 
-            VkFramebufferCreateInfo fb_info = VkFramebufferCreateInfo.malloc(stack)
+            var fb_info = VkFramebufferCreateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0)
@@ -1583,8 +1570,8 @@ public final class HelloVulkan {
 
             framebuffers = memAllocLong(swapchainImageCount);
 
-            for (int i = 0; i < swapchainImageCount; i++) {
-                attachments.put(0, buffers[i].view);
+            for (var i = 0; i < swapchainImageCount; i++) {
+                attachments.put(0, buffers[i].view());
                 check(vkCreateFramebuffer(device, fb_info, null, lp));
                 framebuffers.put(i, lp.get(0));
             }
@@ -1592,8 +1579,8 @@ public final class HelloVulkan {
     }
 
     private void demo_prepare() {
-        try (MemoryStack stack = stackPush()) {
-            VkCommandPoolCreateInfo cmd_pool_info = VkCommandPoolCreateInfo.malloc(stack)
+        try (var stack = stackPush()) {
+            var cmd_pool_info = VkCommandPoolCreateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT)
@@ -1603,7 +1590,7 @@ public final class HelloVulkan {
 
             cmd_pool = lp.get(0);
 
-            VkCommandBufferAllocateInfo cmd = VkCommandBufferAllocateInfo.malloc(stack)
+            var cmd = VkCommandBufferAllocateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .commandPool(cmd_pool)
@@ -1630,8 +1617,8 @@ public final class HelloVulkan {
     }
 
     private void demo_draw_build_cmd() {
-        try (MemoryStack stack = stackPush()) {
-            VkCommandBufferBeginInfo cmd_buf_info = VkCommandBufferBeginInfo.malloc(stack)
+        try (var stack = stackPush()) {
+            var cmd_buf_info = VkCommandBufferBeginInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0)
@@ -1639,7 +1626,7 @@ public final class HelloVulkan {
 
             check(vkBeginCommandBuffer(draw_cmd, cmd_buf_info));
 
-            VkClearValue.Buffer clear_values = VkClearValue.malloc(2, stack);
+            var clear_values = VkClearValue.malloc(2, stack);
             clear_values.get(0).color()
                 .float32(0, 0.2f)
                 .float32(1, 0.2f)
@@ -1649,7 +1636,7 @@ public final class HelloVulkan {
                 .depth(depthStencil)
                 .stencil(0);
 
-            VkRenderPassBeginInfo rp_begin = VkRenderPassBeginInfo.malloc(stack)
+            var rp_begin = VkRenderPassBeginInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .renderPass(render_pass)
@@ -1665,7 +1652,7 @@ public final class HelloVulkan {
 
             // We can use LAYOUT_UNDEFINED as a wildcard here because we don't care what
             // happens to the previous contents of the image
-            VkImageMemoryBarrier.Buffer image_memory_barrier = VkImageMemoryBarrier.malloc(1, stack)
+            var image_memory_barrier = VkImageMemoryBarrier.malloc(1, stack)
                 .sType$Default()
                 .pNext(NULL)
                 .srcAccessMask(0)
@@ -1674,7 +1661,7 @@ public final class HelloVulkan {
                 .newLayout(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
                 .srcQueueFamilyIndex(VK_QUEUE_FAMILY_IGNORED)
                 .dstQueueFamilyIndex(VK_QUEUE_FAMILY_IGNORED)
-                .image(buffers[current_buffer].image)
+                .image(buffers[current_buffer].image())
                 .subresourceRange(it -> it
                     .aspectMask(VK_IMAGE_ASPECT_COLOR_BIT)
                     .baseMipLevel(0)
@@ -1690,14 +1677,14 @@ public final class HelloVulkan {
             lp.put(0, desc_set);
             vkCmdBindDescriptorSets(draw_cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline_layout, 0, lp, null);
 
-            VkViewport.Buffer viewport = VkViewport.calloc(1, stack)
+            var viewport = VkViewport.calloc(1, stack)
                 .height(height)
                 .width(width)
                 .minDepth(0.0f)
                 .maxDepth(1.0f);
             vkCmdSetViewport(draw_cmd, 0, viewport);
 
-            VkRect2D.Buffer scissor = VkRect2D.calloc(1, stack)
+            var scissor = VkRect2D.calloc(1, stack)
                 .extent(it -> it
                     .width(width)
                     .height(height))
@@ -1707,13 +1694,13 @@ public final class HelloVulkan {
             vkCmdSetScissor(draw_cmd, 0, scissor);
 
             lp.put(0, 0);
-            LongBuffer pBuffers = stack.longs(vertices.buf);
+            var pBuffers = stack.longs(vertices.buf);
             vkCmdBindVertexBuffers(draw_cmd, VERTEX_BUFFER_BIND_ID, pBuffers, lp);
 
             vkCmdDraw(draw_cmd, 3, 1, 0, 0);
             vkCmdEndRenderPass(draw_cmd);
 
-            VkImageMemoryBarrier.Buffer prePresentBarrier = VkImageMemoryBarrier.malloc(1, stack)
+            var prePresentBarrier = VkImageMemoryBarrier.malloc(1, stack)
                 .sType$Default()
                 .pNext(NULL)
                 .srcAccessMask(VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT)
@@ -1722,7 +1709,7 @@ public final class HelloVulkan {
                 .newLayout(VK_IMAGE_LAYOUT_PRESENT_SRC_KHR)
                 .srcQueueFamilyIndex(VK_QUEUE_FAMILY_IGNORED)
                 .dstQueueFamilyIndex(VK_QUEUE_FAMILY_IGNORED)
-                .image(buffers[current_buffer].image)
+                .image(buffers[current_buffer].image())
                 .subresourceRange(it -> it
                     .aspectMask(VK_IMAGE_ASPECT_COLOR_BIT)
                     .baseMipLevel(0)
@@ -1737,36 +1724,38 @@ public final class HelloVulkan {
     }
 
     private void demo_draw() {
-        try (MemoryStack stack = stackPush()) {
-            VkSemaphoreCreateInfo semaphoreCreateInfo = VkSemaphoreCreateInfo.malloc(stack)
+        try (var stack = stackPush()) {
+            var semaphoreCreateInfo = VkSemaphoreCreateInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .flags(0);
 
             check(vkCreateSemaphore(device, semaphoreCreateInfo, null, lp));
-            long imageAcquiredSemaphore = lp.get(0);
+            var imageAcquiredSemaphore = lp.get(0);
 
             check(vkCreateSemaphore(device, semaphoreCreateInfo, null, lp));
-            long drawCompleteSemaphore = lp.get(0);
+            var drawCompleteSemaphore = lp.get(0);
 
             // Get the index of the next available swapchain image:
-            int err = vkAcquireNextImageKHR(device, swapchain, ~0L,
+            var err = vkAcquireNextImageKHR(device, swapchain, ~0L,
                 imageAcquiredSemaphore,
                 NULL, // TODO: Show use of fence
                 ip);
-            if (err == VK_ERROR_OUT_OF_DATE_KHR) {
-                // demo->swapchain is out of date (e.g. the window was resized) and
-                // must be recreated:
-                demo_resize();
-                demo_draw();
-                vkDestroySemaphore(device, drawCompleteSemaphore, null);
-                vkDestroySemaphore(device, imageAcquiredSemaphore, null);
-                return;
-            } else if (err == VK_SUBOPTIMAL_KHR) {
-                // demo->swapchain is not as optimal as it could be, but the platform's
-                // presentation engine will still present the image correctly.
-            } else {
-                check(err);
+            switch (err) {
+                case VK_ERROR_OUT_OF_DATE_KHR -> {
+                    // demo->swapchain is out of date (e.g. the window was resized) and
+                    // must be recreated:
+                    demo_resize();
+                    demo_draw();
+                    vkDestroySemaphore(device, drawCompleteSemaphore, null);
+                    vkDestroySemaphore(device, imageAcquiredSemaphore, null);
+                    return;
+                }
+                case VK_SUBOPTIMAL_KHR -> {
+                    // demo->swapchain is not as optimal as it could be, but the platform's
+                    // presentation engine will still present the image correctly.
+                }
+                default -> check(err);
             }
             current_buffer = ip.get(0);
 
@@ -1778,8 +1767,8 @@ public final class HelloVulkan {
             // okay to render to the image.
 
             demo_draw_build_cmd();
-            LongBuffer lp2 = stack.mallocLong(1);
-            VkSubmitInfo submit_info = VkSubmitInfo.malloc(stack)
+            var lp2 = stack.mallocLong(1);
+            var submit_info = VkSubmitInfo.malloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .waitSemaphoreCount(1)
@@ -1790,7 +1779,7 @@ public final class HelloVulkan {
 
             check(vkQueueSubmit(queue, submit_info, VK_NULL_HANDLE));
 
-            VkPresentInfoKHR present = VkPresentInfoKHR.calloc(stack)
+            var present = VkPresentInfoKHR.calloc(stack)
                 .sType$Default()
                 .pNext(NULL)
                 .pWaitSemaphores(lp2)
@@ -1799,15 +1788,17 @@ public final class HelloVulkan {
                 .pImageIndices(ip.put(0, current_buffer));
 
             err = vkQueuePresentKHR(queue, present);
-            if (err == VK_ERROR_OUT_OF_DATE_KHR) {
-                // demo->swapchain is out of date (e.g. the window was resized) and
-                // must be recreated:
-                demo_resize();
-            } else if (err == VK_SUBOPTIMAL_KHR) {
-                // demo->swapchain is not as optimal as it could be, but the platform's
-                // presentation engine will still present the image correctly.
-            } else {
-                check(err);
+            switch (err) {
+                case VK_ERROR_OUT_OF_DATE_KHR -> {
+                    // demo->swapchain is out of date (e.g. the window was resized) and
+                    // must be recreated:
+                    demo_resize();
+                }
+                case VK_SUBOPTIMAL_KHR -> {
+                    // demo->swapchain is not as optimal as it could be, but the platform's
+                    // presentation engine will still present the image correctly.
+                }
+                default -> check(err);
             }
 
             check(vkQueueWaitIdle(queue));
@@ -1823,7 +1814,7 @@ public final class HelloVulkan {
         //
         // First, perform part of the demo_cleanup() function:
 
-        for (int i = 0; i < swapchainImageCount; i++) {
+        for (var i = 0; i < swapchainImageCount; i++) {
             vkDestroyFramebuffer(device, framebuffers.get(i), null);
         }
         memFree(framebuffers);
@@ -1844,15 +1835,15 @@ public final class HelloVulkan {
         vkDestroyBuffer(device, vertices.buf, null);
         vkFreeMemory(device, vertices.mem, null);
 
-        for (int i = 0; i < DEMO_TEXTURE_COUNT; i++) {
+        for (var i = 0; i < DEMO_TEXTURE_COUNT; i++) {
             vkDestroyImageView(device, textures[i].view, null);
             vkDestroyImage(device, textures[i].image, null);
             vkFreeMemory(device, textures[i].mem, null);
             vkDestroySampler(device, textures[i].sampler, null);
         }
 
-        for (int i = 0; i < swapchainImageCount; i++) {
-            vkDestroyImageView(device, buffers[i].view, null);
+        for (var i = 0; i < swapchainImageCount; i++) {
+            vkDestroyImageView(device, buffers[i].view(), null);
         }
 
         vkDestroyImageView(device, depth.view, null);
@@ -1867,8 +1858,8 @@ public final class HelloVulkan {
     }
 
     private void demo_run() {
-        int  c = 0;
-        long t = System.nanoTime();
+        var c = 0;
+        var t = System.nanoTime();
         while (!glfwWindowShouldClose(window)) {
             glfwPollEvents();
 
@@ -1896,7 +1887,7 @@ public final class HelloVulkan {
     }
 
     private void demo_cleanup() {
-        for (int i = 0; i < swapchainImageCount; i++) {
+        for (var i = 0; i < swapchainImageCount; i++) {
             vkDestroyFramebuffer(device, framebuffers.get(i), null);
         }
         memFree(framebuffers);
@@ -1920,15 +1911,15 @@ public final class HelloVulkan {
         vertices.vi_bindings.free();
         vertices.vi_attrs.free();
 
-        for (int i = 0; i < DEMO_TEXTURE_COUNT; i++) {
+        for (var i = 0; i < DEMO_TEXTURE_COUNT; i++) {
             vkDestroyImageView(device, textures[i].view, null);
             vkDestroyImage(device, textures[i].image, null);
             vkFreeMemory(device, textures[i].mem, null);
             vkDestroySampler(device, textures[i].sampler, null);
         }
 
-        for (int i = 0; i < swapchainImageCount; i++) {
-            vkDestroyImageView(device, buffers[i].view, null);
+        for (var i = 0; i < swapchainImageCount; i++) {
+            vkDestroyImageView(device, buffers[i].view(), null);
         }
 
         vkDestroyImageView(device, depth.view, null);
@@ -1977,7 +1968,7 @@ public final class HelloVulkan {
         demo_cleanup();
     }
 
-    public static void main(String[] args) {
+    static void main() {
         new HelloVulkan().run();
     }
 }

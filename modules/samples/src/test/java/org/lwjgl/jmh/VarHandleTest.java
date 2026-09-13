@@ -6,7 +6,6 @@ package org.lwjgl.jmh;
 
 import org.openjdk.jmh.annotations.*;
 
-import java.lang.invoke.*;
 import java.nio.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
@@ -28,12 +27,12 @@ public class VarHandleTest {
 
     @Benchmark
     public float array() {
-        for (int i = 0; i < 16; i++) {
+        for (var i = 0; i < 16; i++) {
             arrayF[i] = 0.0f;
         }
 
-        float s = 0.0f;
-        for (int i = 0; i < 16; i++) {
+        var s = 0.0f;
+        for (var i = 0; i < 16; i++) {
             s += arrayF[i];
         }
 
@@ -57,12 +56,12 @@ public class VarHandleTest {
 
     @Benchmark
     public float bb() {
-        for (int i = 0; i < 16; i++) {
+        for (var i = 0; i < 16; i++) {
             bb.putFloat(i * 4, 0.0f);
         }
 
-        float s = 0.0f;
-        for (int i = 0; i < 16; i++) {
+        var s = 0.0f;
+        for (var i = 0; i < 16; i++) {
             s += bb.getFloat(i * 4);
         }
 
@@ -71,12 +70,12 @@ public class VarHandleTest {
 
     @Benchmark
     public float bbF() {
-        for (int i = 0; i < 16; i++) {
+        for (var i = 0; i < 16; i++) {
             bbF.put(i, 0.0f);
         }
 
-        float s = 0.0f;
-        for (int i = 0; i < 16; i++) {
+        var s = 0.0f;
+        for (var i = 0; i < 16; i++) {
             s += bbF.get(i);
         }
 
@@ -99,12 +98,12 @@ public class VarHandleTest {
 
     @Benchmark
     public float dbb() {
-        for (int i = 0; i < 16; i++) {
+        for (var i = 0; i < 16; i++) {
             dbb.putFloat(i * 4, 0.0f);
         }
 
-        float s = 0.0f;
-        for (int i = 0; i < 16; i++) {
+        var s = 0.0f;
+        for (var i = 0; i < 16; i++) {
             s += dbb.getFloat(i * 4);
         }
 
@@ -113,12 +112,12 @@ public class VarHandleTest {
 
     @Benchmark
     public float dbbF() {
-        for (int i = 0; i < 16; i++) {
+        for (var i = 0; i < 16; i++) {
             dbbF.put(i, 0.0f);
         }
 
-        float s = 0.0f;
-        for (int i = 0; i < 16; i++) {
+        var s = 0.0f;
+        for (var i = 0; i < 16; i++) {
             s += dbbF.get(i);
         }
 
@@ -141,12 +140,12 @@ public class VarHandleTest {
 
     @Benchmark
     public float dbbUnsafe() {
-        for (int i = 0; i < 16; i++) {
+        for (var i = 0; i < 16; i++) {
             memPutFloat(memAddress(dbb) + i * 4, 0.0f);
         }
 
-        float s = 0.0f;
-        for (int i = 0; i < 16; i++) {
+        var s = 0.0f;
+        for (var i = 0; i < 16; i++) {
             s += memGetFloat(memAddress(dbb) + i * 4);
         }
 

@@ -47,8 +47,7 @@ public interface Pointer {
     /** Default {@link Pointer} implementation. */
     abstract class Default implements Pointer {
 
-        // Removed final due to JDK-8139758. TODO: Restore if the fix is backported to JDK 8.
-        protected long address;
+        protected final long address;
 
         protected Default(long address) {
             if (CHECKS && address == NULL) {
@@ -63,16 +62,7 @@ public interface Pointer {
         }
 
         public boolean equals(@Nullable Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (!(o instanceof Pointer)) {
-                return false;
-            }
-
-            Pointer other = (Pointer)o;
-
-            return this.address == other.address();
+            return this == o || (o instanceof Pointer other && this.address == other.address());
         }
 
         public int hashCode() {

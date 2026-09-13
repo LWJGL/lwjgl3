@@ -9,26 +9,41 @@ Defines global properties and useful macros.
 This script is included in /build.xml and /config/update-dependencies.xml.
 -->
 <project name="definitions" basedir="../" xmlns:if="ant:if" xmlns:unless="ant:unless">
+    <fail message="LWJGL requires Ant version 1.10.9 or higher.">
+        <condition>
+            <not><antversion atleast="1.10.9"/></not>
+        </condition>
+    </fail>
+    <fail message="JDK 25 or newer is required.">
+        <condition>
+            <not><javaversion atleast="25"/></not>
+        </condition>
+    </fail>
+    <condition property="jdk27">
+        <javaversion atleast="27"/>
+    </condition>
+
+    <property name="lib" location="bin/libs" relative="true"/>
     <property name="bin.ant" location="bin/classes/ant" relative="true"/>
 
-    <!-- Compile custom Ant tasks -->
+    <!-- Compile custom Ant tasks before any project dependencies are available. -->
     <mkdir dir="bin/classes/ant"/>
     <javac
-        sourcepath="" debug="yes" source="8" target="8" encoding="UTF-8" includeantruntime="false" nowarn="true"
+        sourcepath="" debug="yes" release="25" encoding="UTF-8" includeantruntime="false" nowarn="true"
 
-        destdir="bin/classes/ant"
-        classpath="${ant.core.lib}"
+        destdir="${bin.ant}"
 
         srcdir="modules/ant/src/main/java"
         includes="org/lwjgl/**"
 
         taskname="javac: Custom Ant Tasks"
-    />
+    >
+        <classpath path="${ant.core.lib}"/>
+    </javac>
 
     <!-- Define custom Ant tasks -->
     <taskdef name="logLevel" classname="org.lwjgl.SetLogLevel" classpath="${bin.ant}"/>
     <taskdef name="bindingConfig" classname="org.lwjgl.BindingConfig" classpath="${bin.ant}"/>
-    <taskdef name="detectJDKVersion" classname="org.lwjgl.DetectJDKVersion" classpath="${bin.ant}"/>
 
     <property environment="env"/>
 
@@ -120,7 +135,6 @@ This script is included in /build.xml and /config/update-dependencies.xml.
     -->
     <property name="build.output" location="${env.LWJGL_BUILD_OUTPUT}" relative="false" if:set="env.LWJGL_BUILD_OUTPUT"/>
 
-    <property name="lib" location="bin/libs" relative="true"/>
     <property name="kotlinc" location="${lib}/java/kotlinc" relative="true"/>
 
     <property name="module.lwjgl" location="modules/lwjgl" relative="true"/>
@@ -141,6 +155,8 @@ This script is included in /build.xml and /config/update-dependencies.xml.
 
     <property name="release" location="bin/RELEASE" relative="true"/>
 
+    <property name="jni.headers" location="${java.home}/include"/>
+
     <!--
         Offline build flag. This is useful when working offline, or when custom binary dependencies
         are used (so they are not overridden). Set to one of true/on/yes to enable.
@@ -149,18 +165,10 @@ This script is included in /build.xml and /config/update-dependencies.xml.
         <isset property="env.LWJGL_BUILD_OFFLINE"/>
     </condition>
 
-    <condition property="platform.freebsd">
-        <os name="FreeBSD"/>
-    </condition>
-    <condition property="platform.linux">
-        <os name="Linux"/>
-    </condition>
-    <condition property="platform.macos">
-        <os name="Mac OS X"/>
-    </condition>
-    <condition property="platform.windows">
-        <os family="Windows"/>
-    </condition>
+    <condition property="platform.freebsd"><os name="FreeBSD"/></condition>
+    <condition property="platform.linux">  <os name="Linux"/></condition>
+    <condition property="platform.macos">  <os name="Mac OS X"/></condition>
+    <condition property="platform.windows"><os family="Windows"/></condition>
 
     <property name="platform" value="freebsd" if:set="platform.freebsd"/>
     <property name="platform" value="linux" if:set="platform.linux"/>
@@ -172,24 +180,6 @@ This script is included in /build.xml and /config/update-dependencies.xml.
     <property name="platform.remote" value="${platform}"/>
 
     <property name="lib.native" location="${lib}/native/${platform}/${build.arch}" relative="true"/>
-
-    <detectJDKVersion/>
-
-    <!-- May be set in the ant command line to test multi-release implementations. -->
-    <condition property="core.java26"><isset property="core.java27"/></condition>
-    <condition property="core.java25"><isset property="core.java26"/></condition>
-    <condition property="core.java21"><isset property="core.java25"/></condition>
-    <condition property="core.java17"><isset property="core.java21"/></condition>
-    <condition property="core.java11"><isset property="core.java17"/></condition>
-
-    <property name="jni.headers" location="${java.home}/include" if:set="jdk11"/>
-    <property name="jni.headers" location="${java.home}/../include" unless:set="jdk11"/>
-    <condition property="set-boot-class-path">
-        <and>
-            <isset property="jdk11"/>
-            <isset property="env.JAVA8_HOME"/>
-        </and>
-    </condition>
 
     <!-- Different location per platform/architecture. This is intentional. -->
     <property name="bin.native" location="bin/${platform}/${build.arch}" relative="true"/>
@@ -214,33 +204,31 @@ This script is included in /build.xml and /config/update-dependencies.xml.
             </classpath>
 
             <arg line="-kotlin-home ${kotlinc}"/>
-            <arg line='-jdk-home "${env.JAVA8_HOME}"' if:set="env.JAVA8_HOME"/>
             <arg value="@config/cli/kotlinc.args"/>
         </java>
     </presetdef>
 
-    <presetdef name="lwjgl.javac">
-        <javac sourcepath="" debug="yes" source="8" target="8" encoding="UTF-8" includeantruntime="false">
-            <compilerarg line='--boot-class-path "${env.JAVA8_HOME}/jre/lib/rt.jar"' if:set="set-boot-class-path"/>
-            <compilerarg line="-proc:full" if:set="jdk11"/>
-            <compilerarg value="-Xlint:all" unless:set="jdk21"/>
-            <compilerarg line="-Xlint:all,-options" if:set="jdk21"/>
+    <presetdef name="lwjgl.javac.internal">
+        <javac sourcepath="" debug="yes" source="25" target="25" encoding="UTF-8" includeantruntime="false">
+            <compilerarg line='--system "${env.JAVA25_HOME}"' if:set="env.JAVA25_HOME"/>
+            <compilerarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
+            <compilerarg line="-proc:full"/>
+            <compilerarg line="-Xlint:all,-restricted"/>
             <compilerarg value="-XDignore.symbol.file"/> <!-- Suppresses internal API (e.g. Unsafe) usage warnings -->
         </javac>
     </presetdef>
 
-    <presetdef name="lwjgl.javac11">
-        <javac sourcepath="" debug="yes" encoding="UTF-8" includeantruntime="false">
-            <compilerarg line="--release 11"/>
-            <compilerarg value="-proc:full"/>
-            <compilerarg value="-Xlint:all"/>
-            <compilerarg value="-XDignore.symbol.file"/>
+    <presetdef name="lwjgl.javac">
+        <javac sourcepath="" debug="yes" source="25" target="25" encoding="UTF-8" includeantruntime="false">
+            <compilerarg line="-proc:full"/>
+            <compilerarg line="-Xlint:all,-restricted"/>
+            <compilerarg value="-XDignore.symbol.file"/> <!-- Suppresses internal API (e.g. Unsafe) usage warnings -->
         </javac>
     </presetdef>
 
-    <presetdef name="lwjgl.javac25">
-        <javac sourcepath="" debug="yes" encoding="UTF-8" includeantruntime="false">
-            <compilerarg line='--source 25 --target 25 --system "${env.JAVA_HOME}"'/>
+    <presetdef name="lwjgl.javac27.internal">
+        <javac sourcepath="" debug="yes" source="27" target="27" encoding="UTF-8" includeantruntime="false">
+            <compilerarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
             <compilerarg line="-proc:full"/>
             <compilerarg value="-Xlint:all,-restricted"/>
             <compilerarg value="-XDignore.symbol.file"/>
@@ -248,8 +236,7 @@ This script is included in /build.xml and /config/update-dependencies.xml.
     </presetdef>
 
     <presetdef name="lwjgl.javac27">
-        <javac sourcepath="" debug="yes" encoding="UTF-8" includeantruntime="false">
-            <compilerarg line='--source 27 --target 27 --system "${env.JAVA_HOME}"'/>
+        <javac sourcepath="" debug="yes" release="27" encoding="UTF-8" includeantruntime="false">
             <compilerarg line="-proc:full"/>
             <compilerarg value="-Xlint:all,-restricted"/>
             <compilerarg value="-XDignore.symbol.file"/>

@@ -18,12 +18,12 @@ import static org.testng.AssertJUnit.assertEquals;
 public class YGDimensionTest {
     @Test
     public void test_wrap_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(100f);
         root_child0.setHeight(100f);
         root.addChildAt(root_child0, 0);
@@ -56,15 +56,15 @@ public class YGDimensionTest {
 
     @Test
     public void test_wrap_grandchild() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);

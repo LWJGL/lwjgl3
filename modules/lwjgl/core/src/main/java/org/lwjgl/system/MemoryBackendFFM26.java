@@ -12,7 +12,6 @@ import static java.nio.charset.StandardCharsets.*;
 import static org.lwjgl.system.APIUtil.*;
 
 // No new API used, can build in core25 module
-@NullMarked
 class MemoryBackendFFM26 extends MemoryBackendFFM {
 
     static {

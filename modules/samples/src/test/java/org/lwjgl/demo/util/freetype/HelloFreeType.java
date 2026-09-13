@@ -4,31 +4,28 @@
  */
 package org.lwjgl.demo.util.freetype;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
-
-import java.nio.*;
-
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.util.freetype.FreeType.*;
 
-public class HelloFreeType {
+public final class HelloFreeType {
 
-    public static void main(String[] args) {
+    private HelloFreeType() { }
+
+    static void main() {
         // For now just verify that the FreeType library loads correctly
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
-            int err = FT_Init_FreeType(pp);
+            var err = FT_Init_FreeType(pp);
             if (err != FT_Err_Ok) {
                 throw new IllegalStateException("Failed to initialize FreeType: " + FT_Error_String(err));
             }
 
-            long library = pp.get(0);
+            var library = pp.get(0);
 
-            IntBuffer major = stack.mallocInt(1);
-            IntBuffer minor = stack.mallocInt(1);
-            IntBuffer patch = stack.mallocInt(1);
+            var major = stack.mallocInt(1);
+            var minor = stack.mallocInt(1);
+            var patch = stack.mallocInt(1);
 
             FT_Library_Version(library, major, minor, patch);
             System.out.println("Loaded FreeType " + major.get(0) + "." + minor.get(0) + "." + patch.get(0));

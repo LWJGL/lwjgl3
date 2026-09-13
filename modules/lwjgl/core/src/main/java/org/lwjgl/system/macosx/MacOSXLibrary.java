@@ -11,13 +11,13 @@ import static org.lwjgl.system.APIUtil.*;
 /** Implements a {@link SharedLibrary} on the macOS. */
 public abstract class MacOSXLibrary extends SharedLibrary.Default {
 
-    protected MacOSXLibrary(String name, long handle) {
-        super(name, handle);
+    protected MacOSXLibrary(String name, long address) {
+        super(name, address);
     }
 
     public static MacOSXLibrary getWithIdentifier(String bundleID) {
         apiLog("Loading library: " + bundleID);
-        MacOSXLibraryBundle lib = MacOSXLibraryBundle.getWithIdentifier(bundleID);
+        var lib = MacOSXLibraryBundle.getWithIdentifier(bundleID);
         apiLogMore("Success");
         return lib;
     }

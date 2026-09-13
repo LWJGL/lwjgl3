@@ -4,12 +4,7 @@
  */
 package org.lwjgl.demo.util.lmdb;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
 import org.lwjgl.util.lmdb.*;
-
-import java.io.*;
-import java.nio.*;
 
 import static org.lwjgl.demo.util.lmdb.LMDBUtil.*;
 import static org.lwjgl.system.MemoryStack.*;
@@ -19,8 +14,7 @@ import static org.lwjgl.util.lmdb.LMDB.*;
  * Benchmarks inserting 1m sequential int:int pairs.
  *
  * <p>The database files are deleted between benchmark iterations. This is meant to
- * test the custom patch for incremental growth (ITS#8324) on Windows. It is roughly
- * 25x faster on Windows 10, Ryzen 1800X, Samsung 960 EVO.</p>
+ * test the custom patch for incremental growth (ITS#8324) on Windows. It is roughly 25x faster on Windows 10, Ryzen 1800X, Samsung 960 EVO.</p>
  */
 public final class AppendOnlyBench {
 
@@ -31,11 +25,11 @@ public final class AppendOnlyBench {
         // This is necessary because of the horrible mdb_strerror implementation on Windows.
         // This loop is very likely to JIT compile the method, making the stack size required
         // to call it small enough for the mdb_strerror hack to work.
-        for (int i = 0; i < 10000; i++) {
+        for (var i = 0; i < 10000; i++) {
             mdb_strerror(0);
         }
 
-        for (int i = 0; i < 10000; i++) {
+        for (var i = 0; i < 10000; i++) {
             System.nanoTime();
         }
     }
@@ -43,18 +37,18 @@ public final class AppendOnlyBench {
     private AppendOnlyBench() {
     }
 
-    public static void main(String[] args) {
-        for (int i = 0; i < BENCH_ITERS; i++) {
+    static void main() {
+        for (var i = 0; i < BENCH_ITERS; i++) {
             bench0C();
         }
     }
 
     private static void bench() {
-        File dir = createDatabaseDirectory("lmdb");
+        var dir = createDatabaseDirectory("lmdb");
 
         long env;
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             E(mdb_env_create(pp));
             env = pp.get(0);
         }
@@ -66,23 +60,23 @@ public final class AppendOnlyBench {
             mdb_env_set_mapsize(env, 64 * 1024 * 1024);
 
             // Open database
-            int dbi = openDatabase(env);
+            var dbi = openDatabase(env);
 
-            long t = System.nanoTime();
+            var t = System.nanoTime();
             transaction(env, (stack, txn) -> {
-                MDBVal     kv = MDBVal.calloc(stack);
-                ByteBuffer kd = stack.malloc(4);
+                var kv = MDBVal.calloc(stack);
+                var kd = stack.malloc(4);
                 kv.mv_data(kd);
 
-                MDBVal     dv = MDBVal.calloc(stack);
-                ByteBuffer dd = stack.malloc(4);
+                var dv = MDBVal.calloc(stack);
+                var dd = stack.malloc(4);
                 dv.mv_data(dd);
 
-                PointerBuffer pp = stack.mallocPointer(1);
+                var pp = stack.mallocPointer(1);
                 E(mdb_cursor_open(txn, dbi, pp));
-                long cursor = pp.get(0);
+                var cursor = pp.get(0);
                 try {
-                    for (int i = 0; i < BENCH_PAIRS; i++) {
+                    for (var i = 0; i < BENCH_PAIRS; i++) {
                         kd.putInt(0, i);
                         dd.putInt(0, i);
 
@@ -105,11 +99,11 @@ public final class AppendOnlyBench {
     }
 
     private static void bench0C() {
-        File dir = createDatabaseDirectory("lmdb");
+        var dir = createDatabaseDirectory("lmdb");
 
         long env;
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             E(mdb_env_create(pp));
             env = pp.get(0);
         }
@@ -121,22 +115,22 @@ public final class AppendOnlyBench {
             mdb_env_set_mapsize(env, 64 * 1024 * 1024);
 
             // Open database
-            int dbi = openDatabase(env);
+            var dbi = openDatabase(env);
 
-            long t = System.nanoTime();
+            var t = System.nanoTime();
             transaction(env, (stack, txn) -> {
-                MDBVal     kv = MDBVal.calloc(stack);
-                ByteBuffer kd = stack.malloc(4);
+                var kv = MDBVal.calloc(stack);
+                var kd = stack.malloc(4);
                 kv.mv_data(kd);
 
-                MDBVal dv = MDBVal.calloc(stack);
+                var dv = MDBVal.calloc(stack);
                 dv.mv_size(4);
 
-                PointerBuffer pp = stack.mallocPointer(1);
+                var pp = stack.mallocPointer(1);
                 E(mdb_cursor_open(txn, dbi, pp));
-                long cursor = pp.get(0);
+                var cursor = pp.get(0);
                 try {
-                    for (int i = 0; i < BENCH_PAIRS; i++) {
+                    for (var i = 0; i < BENCH_PAIRS; i++) {
                         kd.putInt(0, i);
 
                         E(mdb_cursor_put(cursor, kv, dv, MDB_RESERVE));

@@ -4,12 +4,9 @@
  */
 package org.lwjgl.demo.opencl;
 
-import org.lwjgl.*;
 import org.lwjgl.glfw.*;
 import org.lwjgl.opencl.*;
-import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 import java.util.concurrent.*;
 
@@ -77,7 +74,7 @@ public final class CLGLInteropDemo {
     private CLGLInteropDemo() {
     }
 
-    public static void main(String... args) {
+    static void main(String... args) {
         parseArgs(args);
 
         glfwSetErrorCallback(GLFWErrorCallback.createPrint());
@@ -95,28 +92,28 @@ public final class CLGLInteropDemo {
             glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
         }
         glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GLFW_TRUE);
-        boolean debugGL = params.contains("debugGL");
+        var debugGL = params.contains("debugGL");
         if (debugGL) {
             glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
         }
 
         List<Long> platforms;
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
             checkCLError(clGetPlatformIDs(null, pi));
             if (pi.get(0) == 0) {
                 throw new IllegalStateException("No OpenCL platforms found.");
             }
 
-            PointerBuffer platformIDs = stack.mallocPointer(pi.get(0));
-            checkCLError(clGetPlatformIDs(platformIDs, (IntBuffer)null));
+            var platformIDs = stack.mallocPointer(pi.get(0));
+            checkCLError(clGetPlatformIDs(platformIDs, null));
 
             platforms = new ArrayList<>(platformIDs.capacity());
 
-            for (int i = 0; i < platformIDs.capacity(); i++) {
-                long           platform = platformIDs.get(i);
-                CLCapabilities caps     = CL.createPlatformCapabilities(platform);
+            for (var i = 0; i < platformIDs.capacity(); i++) {
+                var platform = platformIDs.get(i);
+                var caps     = CL.createPlatformCapabilities(platform);
                 if (caps.cl_khr_gl_sharing || caps.cl_APPLE_gl_sharing) {
                     platforms.add(platform);
                 }
@@ -129,9 +126,9 @@ public final class CLGLInteropDemo {
 
         platforms.sort((p1, p2) -> {
             // Prefer platforms that support GPU devices
-            boolean gpu1 = !getDevices(p1, CL_DEVICE_TYPE_GPU).isEmpty();
-            boolean gpu2 = !getDevices(p2, CL_DEVICE_TYPE_GPU).isEmpty();
-            int     cmp  = gpu1 == gpu2 ? 0 : (gpu1 ? -1 : 1);
+            var gpu1 = !getDevices(p1, CL_DEVICE_TYPE_GPU).isEmpty();
+            var gpu2 = !getDevices(p2, CL_DEVICE_TYPE_GPU).isEmpty();
+            var cmp  = gpu1 == gpu2 ? 0 : (gpu1 ? -1 : 1);
             if (cmp != 0) {
                 return cmp;
             }
@@ -139,8 +136,8 @@ public final class CLGLInteropDemo {
             return getPlatformInfoStringUTF8(p1, CL_PLATFORM_VENDOR).compareTo(getPlatformInfoStringUTF8(p2, CL_PLATFORM_VENDOR));
         });
 
-        long           platform     = platforms.get(0);
-        CLCapabilities platformCaps = CL.createPlatformCapabilities(platform);
+        long platform     = platforms.getFirst();
+        var  platformCaps = CL.createPlatformCapabilities(platform);
 
         String platformID;
         if (platformCaps.cl_khr_icd) {
@@ -149,10 +146,10 @@ public final class CLGLInteropDemo {
             platformID = getPlatformInfoStringUTF8(platform, CL_PLATFORM_VENDOR);
         }
 
-        boolean hasCPU = false;
-        boolean hasGPU = false;
-        for (Long device : getDevices(platform, CL_DEVICE_TYPE_ALL)) {
-            long type = getDeviceInfoLong(device, CL_DEVICE_TYPE);
+        var hasCPU = false;
+        var hasGPU = false;
+        for (var device : getDevices(platform, CL_DEVICE_TYPE_ALL)) {
+            var type = getDeviceInfoLong(device, CL_DEVICE_TYPE);
             if (type == CL_DEVICE_TYPE_CPU) {
                 hasCPU = true;
             } else if (type == CL_DEVICE_TYPE_GPU) {
@@ -160,17 +157,17 @@ public final class CLGLInteropDemo {
             }
         }
 
-        Thread[]     threads = new Thread[hasCPU && hasGPU ? 2 : 1];
-        GLFWWindow[] windows = new GLFWWindow[threads.length];
+        var threads = new Thread[hasCPU && hasGPU ? 2 : 1];
+        var windows = new GLFWWindow[threads.length];
 
-        CountDownLatch latch   = new CountDownLatch(windows.length);
-        CyclicBarrier  barrier = new CyclicBarrier(windows.length + 1);
+        var latch   = new CountDownLatch(windows.length);
+        var barrier = new CyclicBarrier(windows.length + 1);
 
-        for (int i = 0; i < threads.length; i++) {
-            long deviceType = i == 1 || !hasGPU ? CL_DEVICE_TYPE_CPU : CL_DEVICE_TYPE_GPU;
+        for (var i = 0; i < threads.length; i++) {
+            var deviceType = i == 1 || !hasGPU ? CL_DEVICE_TYPE_CPU : CL_DEVICE_TYPE_GPU;
 
-            String     ID     = platformID + " - " + (deviceType == CL_DEVICE_TYPE_CPU ? "CPU" : "GPU");
-            GLFWWindow window = new GLFWWindow(glfwCreateWindow(initWidth, initHeight, ID, NULL, NULL), ID, new CountDownLatch(1));
+            var ID     = platformID + " - " + (deviceType == CL_DEVICE_TYPE_CPU ? "CPU" : "GPU");
+            var window = new GLFWWindow(glfwCreateWindow(initWidth, initHeight, ID, NULL, NULL), ID, new CountDownLatch(1));
             glfwSetWindowPos(window.handle, 200 + initWidth * i + 32 * i, 200);
 
             windows[i] = window;
@@ -205,8 +202,8 @@ public final class CLGLInteropDemo {
             e.printStackTrace();
         }
 
-        for (int i = 0; i < windows.length; i++) {
-            glfwShowWindow(windows[i].handle);
+        for (var window : windows) {
+            glfwShowWindow(window.handle);
         }
 
         System.out.println("GAME ON!");
@@ -214,7 +211,7 @@ public final class CLGLInteropDemo {
         while (latch.getCount() != 0) {
             glfwPollEvents();
 
-            for (int i = 0; i < windows.length; i++) {
+            for (var i = 0; i < windows.length; i++) {
                 if (windows[i] != null && windows[i].signal.getCount() == 0) {
                     windows[i].destroy();
                     windows[i] = null;
@@ -230,14 +227,14 @@ public final class CLGLInteropDemo {
     }
 
     private static void parseArgs(String... args) {
-        for (int i = 0; i < args.length; i++) {
-            String arg = args[i];
+        for (var i = 0; i < args.length; i++) {
+            var arg = args[i];
 
             if (arg.charAt(0) != '-' && arg.charAt(0) != '/') {
                 throw new IllegalArgumentException("Invalid command-line argument: " + args[i]);
             }
 
-            String param = arg.substring(1);
+            var param = arg.substring(1);
 
             if ("forceCPU".equalsIgnoreCase(param)) {
                 params.add("forceCPU");
@@ -274,20 +271,20 @@ public final class CLGLInteropDemo {
 
     private static List<Long> getDevices(long platform, long deviceType) {
         List<Long> devices;
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi      = stack.mallocInt(1);
-            int       errcode = clGetDeviceIDs(platform, deviceType, null, pi);
+        try (var stack = stackPush()) {
+            var pi      = stack.mallocInt(1);
+            var errcode = clGetDeviceIDs(platform, deviceType, null, pi);
             if (errcode == CL_DEVICE_NOT_FOUND) {
                 devices = Collections.emptyList();
             } else {
                 checkCLError(errcode);
 
-                PointerBuffer deviceIDs = stack.mallocPointer(pi.get(0));
-                checkCLError(clGetDeviceIDs(platform, deviceType, deviceIDs, (IntBuffer)null));
+                var deviceIDs = stack.mallocPointer(pi.get(0));
+                checkCLError(clGetDeviceIDs(platform, deviceType, deviceIDs, null));
 
                 devices = new ArrayList<>(deviceIDs.capacity());
 
-                for (int i = 0; i < deviceIDs.capacity(); i++) {
+                for (var i = 0; i < deviceIDs.capacity(); i++) {
                     devices.add(deviceIDs.get(i));
                 }
             }
@@ -296,7 +293,7 @@ public final class CLGLInteropDemo {
         return devices;
     }
 
-    static class GLFWWindow {
+    public static final class GLFWWindow {
 
         final long handle;
 
@@ -304,13 +301,6 @@ public final class CLGLInteropDemo {
 
         /** Used to signal that the rendering thread has completed. */
         final CountDownLatch signal;
-
-        GLFWWindowSizeCallback      windowsizefun;
-        GLFWFramebufferSizeCallback framebuffersizefun;
-        GLFWKeyCallback             keyfun;
-        GLFWMouseButtonCallback     mousebuttonfun;
-        GLFWCursorPosCallback       cursorposfun;
-        GLFWScrollCallback          scrollfun;
 
         private GLFWWindow(long handle, String ID, CountDownLatch signal) {
             this.handle = handle;

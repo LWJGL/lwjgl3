@@ -4,12 +4,9 @@
  */
 package org.lwjgl.demo.util.lmdb;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
 import org.lwjgl.util.lmdb.*;
 
 import java.io.*;
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.system.MemoryStack.*;
@@ -63,8 +60,8 @@ public final class MTest {
         );
     }
 
-    public static void main(String[] args) {
-        File dir = new File("testdb");
+    static void main() {
+        var dir = new File("testdb");
         dir.mkdir();
         dir.deleteOnExit();
         new File(dir, "data.mdb").deleteOnExit();
@@ -74,33 +71,33 @@ public final class MTest {
             key = MDBVal.calloc(),
             data = MDBVal.calloc();
 
-        MDBStat mst = MDBStat.calloc();
+        var mst = MDBStat.calloc();
 
-        ByteBuffer sval = memCalloc(32);
+        var sval = memCalloc(32);
 
-        Random rand = new Random();
+        var rand = new Random();
 
-        int count = (rand.nextInt(Integer.MAX_VALUE) % 12) + 64;
+        var count = (rand.nextInt(Integer.MAX_VALUE) % 12) + 64;
 
-        IntBuffer values = memAllocInt(count);
+        var values = memAllocInt(count);
 
-        for (int i = 0; i < count; i++) {
+        for (var i = 0; i < count; i++) {
             values.put(i, rand.nextInt(Integer.MAX_VALUE) % 1024);
         }
 
-        PointerBuffer pp = memAllocPointer(1);
+        var pp = memAllocPointer(1);
 
         E(mdb_env_create(pp));
-        long env = pp.get(0);
+        var env = pp.get(0);
         E(mdb_env_set_maxreaders(env, 1));
         E(mdb_env_set_mapsize(env, 10485760));
         E(mdb_env_open(env, dir.getPath(), 0 /*| MDB_NOSYNC | MDB_NOLOCK | MDB_NOMEMINIT*/, 0664));
 
         E(mdb_txn_begin(env, NULL, 0, pp));
-        long txn = pp.get(0);
-        int  dbi;
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer ip = stack.mallocInt(1);
+        var txn = pp.get(0);
+        int dbi;
+        try (var stack = stackPush()) {
+            var ip = stack.mallocInt(1);
 
             E(mdb_dbi_open(txn, (CharSequence)null, 0, ip));
             dbi = ip.get(0);
@@ -111,9 +108,9 @@ public final class MTest {
         sval.clear();
 
         System.out.printf("Adding %d values\n", count);
-        int j = 0;
-        for (int i = 0; i < count; i++) {
-            String s = String.format("%03x %d foo bar", values.get(i), values.get(i));
+        var j = 0;
+        for (var i = 0; i < count; i++) {
+            var s = String.format("%03x %d foo bar", values.get(i), values.get(i));
             memASCII(s, false, sval);
             /* Set <data> in each iteration, since MDB_NOOVERWRITE may modify it */
             sval.limit(s.length());
@@ -132,8 +129,8 @@ public final class MTest {
         E(mdb_txn_begin(env, NULL, MDB_RDONLY, pp));
         txn = pp.get(0);
         E(mdb_cursor_open(txn, dbi, pp));
-        long cursor = pp.get(0);
-        int  rc;
+        var cursor = pp.get(0);
+        int rc;
         while ((rc = mdb_cursor_get(cursor, key, data, MDB_NEXT)) == 0) {
             print_p(key, data);
         }
@@ -142,7 +139,7 @@ public final class MTest {
         mdb_txn_abort(txn);
 
         j = 0;
-        for (int i = count - 1; i > -1; i -= (rand.nextInt(Integer.MAX_VALUE) % 5)) {
+        for (var i = count - 1; i > -1; i -= (rand.nextInt(Integer.MAX_VALUE) % 5)) {
             j++;
             E(mdb_txn_begin(env, NULL, 0, pp));
             txn = pp.get(0);
@@ -188,8 +185,8 @@ public final class MTest {
         E(mdb_txn_begin(env, NULL, 0, pp));
         txn = pp.get(0);
         E(mdb_cursor_open(txn, dbi, pp));
-        long cur2 = pp.get(0);
-        for (int i = 0; i < 50; i++) {
+        var cur2 = pp.get(0);
+        for (var i = 0; i < 50; i++) {
             if (RES(MDB_NOTFOUND, mdb_cursor_get(cur2, key, data, MDB_NEXT))) {
                 break;
             }

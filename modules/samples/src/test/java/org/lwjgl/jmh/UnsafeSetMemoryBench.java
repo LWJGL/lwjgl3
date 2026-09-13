@@ -5,10 +5,12 @@ import sun.misc.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
 
+@SuppressWarnings("removal")
 @State(Scope.Benchmark)
 public class UnsafeSetMemoryBench {
 
-    private static final Unsafe UNSAFE = getUnsafeInstance();
+    @SuppressWarnings("UseOfSunClasses")
+    private static final Unsafe UNSAFE = Bench.getUnsafeInstance();
 
     private static final int MAX_SIZE = 1024; // big enough for all tests
 
@@ -29,29 +31,6 @@ public class UnsafeSetMemoryBench {
         long lastByteIndex = length - 1L;
         UNSAFE.setMemory(buffer, lastByteIndex + (length & 1L), (byte)0);
         UNSAFE.putByte(buffer + lastByteIndex, (byte)0);
-    }
-
-    private static Unsafe getUnsafeInstance() {
-        java.lang.reflect.Field[] fields = Unsafe.class.getDeclaredFields();
-        for (java.lang.reflect.Field field : fields) {
-            if (!field.getType().equals(Unsafe.class)) {
-                continue;
-            }
-
-            int modifiers = field.getModifiers();
-            if (!(java.lang.reflect.Modifier.isStatic(modifiers) && java.lang.reflect.Modifier.isFinal(modifiers))) {
-                continue;
-            }
-
-            field.setAccessible(true);
-            try {
-                return (Unsafe)field.get(null);
-            } catch (IllegalAccessException e) {
-                // ignore
-            }
-            break;
-        }
-        throw new UnsupportedOperationException();
     }
 
 }

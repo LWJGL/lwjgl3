@@ -121,8 +121,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @param buffer the backing memory buffer
      */
     public static MemoryStack create(ByteBuffer buffer) {
-        long address = memAddress(buffer);
-        int  size    = buffer.remaining();
+        var address = memAddress(buffer);
+        var size    = buffer.remaining();
         return Configuration.DEBUG_STACK.get(false)
             ? new DebugMemoryStack(buffer, address, size)
             : new MemoryStack(buffer, address, size);
@@ -198,11 +198,11 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Stores the method that pushed a frame and checks if it is the same method when the frame is popped. */
     private static class DebugMemoryStack extends MemoryStack {
 
-        private @Nullable Object[] debugFrames;
+        private StackWalker.@Nullable StackFrame[] debugFrames;
 
         DebugMemoryStack(@Nullable ByteBuffer buffer, long address, int size) {
             super(buffer, address, size);
-            debugFrames = new Object[DEFAULT_STACK_FRAMES];
+            debugFrames = new StackWalker.StackFrame[DEFAULT_STACK_FRAMES];
         }
 
         @Override
@@ -222,8 +222,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
 
         @Override
         public MemoryStack pop() {
-            Object pushed = Objects.requireNonNull(debugFrames[frameIndex - 1]);
-            Object popped = stackWalkCheckPop(MemoryStack.class, pushed);
+            var pushed = Objects.requireNonNull(debugFrames[frameIndex - 1]);
+            var popped = stackWalkCheckPop(MemoryStack.class, pushed);
             if (popped != null) {
                 reportAsymmetricPop(pushed, popped);
             }
@@ -239,7 +239,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
             super.pop();
         }
 
-        private static void reportAsymmetricPop(Object pushed, Object popped) {
+        private static void reportAsymmetricPop(StackWalker.StackFrame pushed, StackWalker.StackFrame popped) {
             DEBUG_STREAM.format(
                 "[LWJGL] Asymmetric pop detected:\n\tPUSHED: %s\n\tPOPPED: %s\n\tTHREAD: %s\n",
                 pushed,
@@ -342,7 +342,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      */
     public long nmalloc(int alignment, int size) {
         // Align address to the specified alignment
-        long address = (pointer - size) & -Integer.toUnsignedLong(alignment);
+        var address = (pointer - size) & -Integer.toUnsignedLong(alignment);
 
         if (CHECKS && address < this.address) {
             throw new OutOfMemoryError("Out of stack space.");
@@ -363,8 +363,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @return the memory address on the stack for the requested allocation
      */
     public long ncalloc(int alignment, int num, int size) {
-        int  bytes   = num * size;
-        long address = nmalloc(alignment, bytes);
+        var bytes   = num * size;
+        var address = nmalloc(alignment, bytes);
         memSet(address, 0, bytes);
         return address;
     }
@@ -410,7 +410,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
 
     /** Unsafe version of {@link #bytes(byte)}. */
     public long nbyte(byte value) {
-        long a = nmalloc(1, 1);
+        var a = nmalloc(1, 1);
         memPutByte(a, value);
         return a;
     }
@@ -423,11 +423,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #malloc}. */
     public ByteBuffer bytes(byte x, byte y, byte z, byte w) { return malloc(1, 4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #malloc}. */
-    public ByteBuffer bytes(byte... values) {
-        ByteBuffer buffer = malloc(1, values.length).put(values);
-        buffer.flip();
-        return buffer;
-    }
+    public ByteBuffer bytes(byte... values) { return malloc(1, values.length).put(0, values); }
 
     // -------------------------------------------------
 
@@ -435,15 +431,15 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public ShortBuffer mallocShort(int size) { return BACKEND.wrapBufferShort(nmalloc(2, size << 1), size); }
     /** Short version of {@link #calloc(int)}. */
     public ShortBuffer callocShort(int size) {
-        int  bytes   = size * 2;
-        long address = nmalloc(2, bytes);
+        var bytes   = size * 2;
+        var address = nmalloc(2, bytes);
         memSet(address, 0, bytes);
         return BACKEND.wrapBufferShort(address, size);
     }
 
     /** Unsafe version of {@link #shorts(short)}. */
     public long nshort(short value) {
-        long a = nmalloc(2, 2);
+        var a = nmalloc(2, 2);
         memPutShort(a, value);
         return a;
     }
@@ -456,11 +452,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #mallocShort}. */
     public ShortBuffer shorts(short x, short y, short z, short w) { return mallocShort(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocShort}. */
-    public ShortBuffer shorts(short... values) {
-        ShortBuffer buffer = mallocShort(values.length).put(values);
-        buffer.flip();
-        return buffer;
-    }
+    public ShortBuffer shorts(short... values) { return mallocShort(values.length).put(0, values); }
 
     // -------------------------------------------------
 
@@ -468,15 +460,15 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public IntBuffer mallocInt(int size) { return BACKEND.wrapBufferInt(nmalloc(4, size << 2), size); }
     /** Int version of {@link #calloc(int)}. */
     public IntBuffer callocInt(int size) {
-        int  bytes   = size * 4;
-        long address = nmalloc(4, bytes);
+        var bytes   = size * 4;
+        var address = nmalloc(4, bytes);
         memSet(address, 0, bytes);
         return BACKEND.wrapBufferInt(address, size);
     }
 
     /** Unsafe version of {@link #ints(int)}. */
     public long nint(int value) {
-        long a = nmalloc(4, 4);
+        var a = nmalloc(4, 4);
         memPutInt(a, value);
         return a;
     }
@@ -489,11 +481,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #mallocInt}. */
     public IntBuffer ints(int x, int y, int z, int w) { return mallocInt(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocInt}. */
-    public IntBuffer ints(int... values) {
-        IntBuffer buffer = mallocInt(values.length).put(values);
-        buffer.flip();
-        return buffer;
-    }
+    public IntBuffer ints(int... values) { return mallocInt(values.length).put(0, values); }
 
     // -------------------------------------------------
 
@@ -501,15 +489,15 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public LongBuffer mallocLong(int size) { return BACKEND.wrapBufferLong(nmalloc(8, size << 3), size); }
     /** Long version of {@link #calloc(int)}. */
     public LongBuffer callocLong(int size) {
-        int  bytes   = size * 8;
-        long address = nmalloc(8, bytes);
+        var bytes   = size * 8;
+        var address = nmalloc(8, bytes);
         memSet(address, 0, bytes);
         return BACKEND.wrapBufferLong(address, size);
     }
 
     /** Unsafe version of {@link #longs(long)}. */
     public long nlong(long value) {
-        long a = nmalloc(8, 8);
+        var a = nmalloc(8, 8);
         memPutLong(a, value);
         return a;
     }
@@ -522,11 +510,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #mallocLong}. */
     public LongBuffer longs(long x, long y, long z, long w) { return mallocLong(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocLong}. */
-    public LongBuffer longs(long... more) {
-        LongBuffer buffer = mallocLong(more.length).put(more);
-        buffer.flip();
-        return buffer;
-    }
+    public LongBuffer longs(long... more) { return mallocLong(more.length).put(0, more); }
 
     // -------------------------------------------------
 
@@ -534,15 +518,15 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public CLongBuffer mallocCLong(int size) { return CLongBuffer.create(nmalloc(CLONG_SIZE, size << CLONG_SHIFT), size); }
     /** CLong version of {@link #calloc(int)}. */
     public CLongBuffer callocCLong(int size) {
-        int  bytes   = size * CLONG_SIZE;
-        long address = nmalloc(CLONG_SIZE, bytes);
+        var bytes   = size * CLONG_SIZE;
+        var address = nmalloc(CLONG_SIZE, bytes);
         memSet(address, 0, bytes);
         return CLongBuffer.create(address, size);
     }
 
     /** Unsafe version of {@link #clongs(long)}. */
     public long nclong(long value) {
-        long a = nmalloc(CLONG_SIZE, CLONG_SIZE);
+        var a = nmalloc(CLONG_SIZE, CLONG_SIZE);
         memPutCLong(a, value);
         return a;
     }
@@ -555,11 +539,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #mallocCLong}. */
     public CLongBuffer clongs(long x, long y, long z, long w) { return mallocCLong(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocCLong}. */
-    public CLongBuffer clongs(long... values) {
-        CLongBuffer buffer = mallocCLong(values.length).put(values);
-        buffer.flip();
-        return buffer;
-    }
+    public CLongBuffer clongs(long... values) { return mallocCLong(values.length).put(0, values); }
 
     // -------------------------------------------------
 
@@ -567,15 +547,15 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public FloatBuffer mallocFloat(int size) { return BACKEND.wrapBufferFloat(nmalloc(4, size << 2), size); }
     /** Float version of {@link #calloc(int)}. */
     public FloatBuffer callocFloat(int size) {
-        int  bytes   = size * 4;
-        long address = nmalloc(4, bytes);
+        var bytes   = size * 4;
+        var address = nmalloc(4, bytes);
         memSet(address, 0, bytes);
         return BACKEND.wrapBufferFloat(address, size);
     }
 
     /** Unsafe version of {@link #floats(float)}. */
     public long nfloat(float value) {
-        long a = nmalloc(4, 4);
+        var a = nmalloc(4, 4);
         memPutFloat(a, value);
         return a;
     }
@@ -588,11 +568,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #mallocFloat}. */
     public FloatBuffer floats(float x, float y, float z, float w) { return mallocFloat(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocFloat}. */
-    public FloatBuffer floats(float... values) {
-        FloatBuffer buffer = mallocFloat(values.length).put(values);
-        buffer.flip();
-        return buffer;
-    }
+    public FloatBuffer floats(float... values) { return mallocFloat(values.length).put(0, values); }
 
     // -------------------------------------------------
 
@@ -600,15 +576,15 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public DoubleBuffer mallocDouble(int size) { return BACKEND.wrapBufferDouble(nmalloc(8, size << 3), size); }
     /** Double version of {@link #calloc(int)}. */
     public DoubleBuffer callocDouble(int size) {
-        int  bytes   = size * 8;
-        long address = nmalloc(8, bytes);
+        var bytes   = size * 8;
+        var address = nmalloc(8, bytes);
         memSet(address, 0, bytes);
         return BACKEND.wrapBufferDouble(address, size);
     }
 
     /** Unsafe version of {@link #doubles(double)}. */
     public long ndouble(double value) {
-        long a = nmalloc(8, 8);
+        var a = nmalloc(8, 8);
         memPutDouble(a, value);
         return a;
     }
@@ -621,11 +597,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #mallocDouble}. */
     public DoubleBuffer doubles(double x, double y, double z, double w) { return mallocDouble(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocDouble}. */
-    public DoubleBuffer doubles(double... values) {
-        DoubleBuffer buffer = mallocDouble(values.length).put(values);
-        buffer.flip();
-        return buffer;
-    }
+    public DoubleBuffer doubles(double... values) { return mallocDouble(values.length).put(0, values); }
 
     // -------------------------------------------------
 
@@ -633,15 +605,15 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public PointerBuffer mallocPointer(int size) { return PointerBuffer.create(nmalloc(POINTER_SIZE, size << POINTER_SHIFT), size); }
     /** Pointer version of {@link #calloc(int)}. */
     public PointerBuffer callocPointer(int size) {
-        int  bytes   = size * POINTER_SIZE;
-        long address = nmalloc(POINTER_SIZE, bytes);
+        var bytes   = size * POINTER_SIZE;
+        var address = nmalloc(POINTER_SIZE, bytes);
         memSet(address, 0, bytes);
         return PointerBuffer.create(address, size);
     }
 
     /** Unsafe version of {@link #pointers(long)}. */
     public long npointer(long value) {
-        long a = nmalloc(POINTER_SIZE, POINTER_SIZE);
+        var a = nmalloc(POINTER_SIZE, POINTER_SIZE);
         memPutAddress(a, value);
         return a;
     }
@@ -654,15 +626,11 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     /** Four value version of {@link #mallocPointer}. */
     public PointerBuffer pointers(long x, long y, long z, long w) { return mallocPointer(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocPointer}. */
-    public PointerBuffer pointers(long... values) {
-        PointerBuffer buffer = mallocPointer(values.length).put(values);
-        buffer.flip();
-        return buffer;
-    }
+    public PointerBuffer pointers(long... values) { return mallocPointer(values.length).put(0, values); }
 
     /** Unsafe version of {@link #pointers(Pointer)}. */
     public long npointer(Pointer value) {
-        long a = nmalloc(POINTER_SIZE, POINTER_SIZE);
+        var a = nmalloc(POINTER_SIZE, POINTER_SIZE);
         memPutAddress(a, value.address());
         return a;
     }
@@ -676,8 +644,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     public PointerBuffer pointers(Pointer x, Pointer y, Pointer z, Pointer w) { return mallocPointer(4).put(0, x).put(1, y).put(2, z).put(3, w); }
     /** Vararg version of {@link #mallocPointer}. */
     public PointerBuffer pointers(Pointer... values) {
-        PointerBuffer buffer = mallocPointer(values.length);
-        for (int i = 0; i < values.length; i++) {
+        var buffer = mallocPointer(values.length);
+        for (var i = 0; i < values.length; i++) {
             buffer.put(i, values[i]);
         }
         return buffer;
@@ -685,7 +653,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
 
     /** Unsafe version of {@link #pointers(Buffer)}. */
     public long npointer(Buffer value) {
-        long a = nmalloc(POINTER_SIZE, POINTER_SIZE);
+        var a = nmalloc(POINTER_SIZE, POINTER_SIZE);
         memPutAddress(a, memAddress(value));
         return a;
     }
@@ -717,8 +685,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     }
     /** Vararg version of {@link #mallocPointer}. */
     public PointerBuffer pointers(Buffer... values) {
-        PointerBuffer buffer = mallocPointer(values.length);
-        for (int i = 0; i < values.length; i++) {
+        var buffer = mallocPointer(values.length);
+        for (var i = 0; i < values.length; i++) {
             buffer.put(i, memAddress(values[i]));
         }
         return buffer;
@@ -735,12 +703,12 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @return a {@link PointerBuffer} containing the buffer's element addresses
      */
     public PointerBuffer pointersOfElements(CustomBuffer<?> buffer) {
-        int  remaining = buffer.remaining();
-        long addr      = buffer.address();
+        var  remaining = buffer.remaining();
+        var  addr      = buffer.address();
         long sizeof    = buffer.sizeof();
 
-        PointerBuffer pointerBuffer = mallocPointer(remaining);
-        for (int i = 0; i < remaining; i++) {
+        var pointerBuffer = mallocPointer(remaining);
+        for (var i = 0; i < remaining; i++) {
             pointerBuffer.put(i, addr + sizeof * i);
         }
 
@@ -770,10 +738,10 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
      */
     public ByteBuffer ASCII(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthASCII(text, nullTerminated);
-        long target = nmalloc(POINTER_SIZE, length);
-        if (text instanceof String) {
-            BACKEND.putStringASCII((String)text, nullTerminated, target);
+        var length = memLengthASCII(text, nullTerminated);
+        var target = nmalloc(POINTER_SIZE, length);
+        if (text instanceof String s) {
+            BACKEND.putStringASCII(s, nullTerminated, target);
         } else {
             BACKEND.putStringASCII(text, nullTerminated, target);
         }
@@ -790,10 +758,10 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
      */
     public int nASCII(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthASCII(text, nullTerminated);
-        long target = nmalloc(POINTER_SIZE, length);
-        if (text instanceof String) {
-            BACKEND.putStringASCII((String)text, nullTerminated, target);
+        var length = memLengthASCII(text, nullTerminated);
+        var target = nmalloc(POINTER_SIZE, length);
+        if (text instanceof String s) {
+            BACKEND.putStringASCII(s, nullTerminated, target);
         } else {
             BACKEND.putStringASCII(text, nullTerminated, target);
         }
@@ -840,13 +808,13 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
      */
     public ByteBuffer UTF8(CharSequence text, boolean nullTerminated) {
-        return text instanceof String
-            ? BACKEND.allocateUTF8((String)text, nullTerminated, allocator)
+        return text instanceof String s
+            ? BACKEND.allocateUTF8(s, nullTerminated, allocator)
             : allocateUTF8(text, nullTerminated);
     }
     private ByteBuffer allocateUTF8(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthUTF8(text, nullTerminated);
-        long target = nmalloc(POINTER_SIZE, length);
+        var length = memLengthUTF8(text, nullTerminated);
+        var target = nmalloc(POINTER_SIZE, length);
         BACKEND.putStringUTF8(text, nullTerminated, target);
         return BACKEND.wrapBufferByte(target, length);
     }
@@ -863,16 +831,16 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
      */
     public int nUTF8(CharSequence text, boolean nullTerminated) {
-        if (text instanceof String) {
+        if (text instanceof String s) {
             return BACKEND
-                .allocateUTF8((String)text, nullTerminated, allocator)
+                .allocateUTF8(s, nullTerminated, allocator)
                 .remaining();
         }
         return nallocateUTF8(text, nullTerminated);
     }
     private int nallocateUTF8(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthUTF8(text, nullTerminated);
-        long target = nmalloc(POINTER_SIZE, length);
+        var length = memLengthUTF8(text, nullTerminated);
+        var target = nmalloc(POINTER_SIZE, length);
         BACKEND.putStringUTF8(text, nullTerminated, target);
         return length;
     }
@@ -913,10 +881,10 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
      */
     public ByteBuffer UTF16(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthUTF16(text, nullTerminated);
-        long target = nmalloc(POINTER_SIZE, length);
-        if (text instanceof String) {
-            BACKEND.putStringUTF16((String)text, nullTerminated, target);
+        var length = memLengthUTF16(text, nullTerminated);
+        var target = nmalloc(POINTER_SIZE, length);
+        if (text instanceof String s) {
+            BACKEND.putStringUTF16(s, nullTerminated, target);
         } else {
             BACKEND.putStringUTF16(text, nullTerminated, target);
         }
@@ -933,10 +901,10 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
      */
     public int nUTF16(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthUTF16(text, nullTerminated);
-        long target = nmalloc(POINTER_SIZE, length);
-        if (text instanceof String) {
-            BACKEND.putStringUTF16((String)text, nullTerminated, target);
+        var length = memLengthUTF16(text, nullTerminated);
+        var target = nmalloc(POINTER_SIZE, length);
+        if (text instanceof String s) {
+            BACKEND.putStringUTF16(s, nullTerminated, target);
         } else {
             BACKEND.putStringUTF16(text, nullTerminated, target);
         }

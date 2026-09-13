@@ -3138,12 +3138,12 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setHarfBuzzPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("FreeType path override for HarfBuzz not set: function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("FreeType path override for HarfBuzz not set: Could not resolve the shared library path.");
             return;

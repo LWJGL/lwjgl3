@@ -26,8 +26,8 @@ import static org.lwjgl.system.APIUtil.*;
  * {@link Configuration#LIBRARY_PATH}.
  * </p>
  *
- * @author Mario Zechner (https://github.com/badlogic)
- * @author Nathan Sweet (https://github.com/NathanSweet)
+ * @author Mario Zechner (<a href="https://github.com/badlogic">badlogic</a>)
+ * @author Nathan Sweet (<a href="https://github.com/NathanSweet">NathanSweet</a>)
  * @see Configuration#SHARED_LIBRARY_EXTRACT_DIRECTORY
  * @see Configuration#SHARED_LIBRARY_EXTRACT_PATH
  */
@@ -35,9 +35,9 @@ final class SharedLibraryLoader {
 
     private static final Lock EXTRACT_PATH_LOCK = new ReentrantLock();
 
-    private static @Nullable Path extractPath;
+    private static final HashSet<Path> extractPaths = new HashSet<>(4);
 
-    private static HashSet<Path> extractPaths = new HashSet<>(4);
+    private static @Nullable Path extractPath;
 
     private static boolean checkedLoad;
 
@@ -66,7 +66,7 @@ final class SharedLibraryLoader {
                 } else {
                     extractedFile = getExtractPath(filename, resource, load);
 
-                    Path parent = extractedFile.getParent();
+                    var parent = extractedFile.getParent();
                     // Do not store unless System::load has been tested for this path. (see JDK-8195129, /tmp mounted with noexec)
                     // This means that in the worst case org.lwjgl.librarypath will contain multiple directories.
                     //
@@ -96,10 +96,10 @@ final class SharedLibraryLoader {
         }
         extractPaths.add(extractPath);
 
-        String newLibPath = extractPath.toAbsolutePath().toString();
+        var newLibPath = extractPath.toAbsolutePath().toString();
 
         // Prepend the path in which the libraries were extracted to org.lwjgl.librarypath
-        String libPath = Configuration.LIBRARY_PATH.get();
+        var libPath = Configuration.LIBRARY_PATH.get();
         if (libPath != null && !libPath.isEmpty()) {
             newLibPath += File.pathSeparator + libPath;
         }
@@ -118,7 +118,7 @@ final class SharedLibraryLoader {
     private static Path getExtractPath(String filename, URL resource, @Nullable Consumer<String> load) {
         Path root, file;
 
-        String override = Configuration.SHARED_LIBRARY_EXTRACT_PATH.get();
+        var override = Configuration.SHARED_LIBRARY_EXTRACT_PATH.get();
         if (override != null) {
             file = (root = Paths.get(override)).resolve(filename);
             if (canWrite(root, file, resource, load)) {
@@ -127,8 +127,8 @@ final class SharedLibraryLoader {
             apiLogMore("The path " + override + " is not accessible. Trying other paths.");
         }
 
-        String version = Version.getVersion().replace(' ', '-');
-        String arch    = Platform.getArchitecture().name().toLowerCase();
+        var version = Version.getVersion().replace(' ', '-');
+        var arch    = Platform.getArchitecture().name().toLowerCase();
 
         // Temp directory with username in path
         file = (root = Paths.get(System.getProperty("java.io.tmpdir")))
@@ -137,7 +137,7 @@ final class SharedLibraryLoader {
             return file;
         }
 
-        Path lwjgl_version_filename = Paths.get("." + Configuration.SHARED_LIBRARY_EXTRACT_DIRECTORY.get("lwjgl"), version, arch, filename);
+        var lwjgl_version_filename = Paths.get("." + Configuration.SHARED_LIBRARY_EXTRACT_DIRECTORY.get("lwjgl"), version, arch, filename);
 
         // Working directory
         file = (root = Paths.get("").toAbsolutePath()).resolve(lwjgl_version_filename);
@@ -153,7 +153,7 @@ final class SharedLibraryLoader {
 
         if (Platform.get() == Platform.WINDOWS) {
             // C:\Windows\Temp
-            String env = System.getenv("SystemRoot");
+            var env = System.getenv("SystemRoot");
             if (env != null) {
                 file = (root = Paths.get(env, "Temp")).resolve(lwjgl_version_filename);
                 if (canWrite(root, file, resource, load)) {
@@ -179,7 +179,7 @@ final class SharedLibraryLoader {
             if (canWrite(root, file, resource, load)) {
                 return file;
             }
-        } catch (IOException ignored) {
+        } catch (IOException _) {
         }
 
         throw new RuntimeException("Failed to find an appropriate directory to extract the native library");
@@ -198,8 +198,8 @@ final class SharedLibraryLoader {
     private static FileChannel extract(Path file, URL resource) throws IOException {
         if (Files.exists(file)) {
             try (
-                InputStream source = resource.openStream();
-                InputStream target = Files.newInputStream(file)
+                var source = resource.openStream();
+                var target = Files.newInputStream(file)
             ) {
                 if (crc(source) == crc(target)) {
                     if (Configuration.DEBUG_LOADER.get(false)) {
@@ -212,13 +212,12 @@ final class SharedLibraryLoader {
 
         // If file doesn't exist or the CRC doesn't match, extract it to the temp dir.
         apiLogMore("Extracting: " + resource.getPath());
-        //noinspection FieldAccessNotGuarded (already inside the lock)
         if (extractPath == null) {
             apiLogMore("        to: " + file);
         }
 
         Files.createDirectories(file.getParent());
-        try (InputStream source = resource.openStream()) {
+        try (var source = resource.openStream()) {
             Files.copy(source, file, StandardCopyOption.REPLACE_EXISTING);
         }
 
@@ -234,7 +233,7 @@ final class SharedLibraryLoader {
         // Wait for other processes (usually antivirus software) to unlock the extracted file
         // before attempting to load it.
         try {
-            FileChannel fc = FileChannel.open(file);
+            var fc = FileChannel.open(file);
 
             if (fc.tryLock(0L, Long.MAX_VALUE, true) == null) {
                 if (Configuration.DEBUG_LOADER.get(false)) {
@@ -259,9 +258,9 @@ final class SharedLibraryLoader {
      * @return the CRC
      */
     private static long crc(InputStream input) throws IOException {
-        CRC32 crc = new CRC32();
+        var crc = new CRC32();
 
-        byte[] buffer = new byte[8 * 1024];
+        var buffer = new byte[8 * 1024];
         for (int n; (n = input.read(buffer)) != -1; ) {
             crc.update(buffer, 0, n);
         }
@@ -279,7 +278,6 @@ final class SharedLibraryLoader {
      *
      * @return true if the file is writable
      */
-    @SuppressWarnings("try")
     private static boolean canWrite(Path root, Path file, URL resource, @Nullable Consumer<String> load) {
         Path testFile;
         if (Files.exists(file)) {
@@ -292,7 +290,7 @@ final class SharedLibraryLoader {
         } else {
             try {
                 Files.createDirectories(file.getParent());
-            } catch (IOException ignored) {
+            } catch (IOException _) {
                 return false;
             }
             testFile = file;
@@ -310,7 +308,7 @@ final class SharedLibraryLoader {
                 // 3. On Linux, when there is a GLIBC incompatibility.
                 //
                 // Test for this here and try other paths if it fails.
-                try (FileChannel ignored = extract(file, resource)) {
+                try (var _ = extract(file, resource)) {
                     try {
                         load.accept(file.toAbsolutePath().toString());
                     } catch (Throwable t) {
@@ -324,7 +322,7 @@ final class SharedLibraryLoader {
             }
 
             return true;
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             if (file == testFile) {
                 canWriteCleanup(root, file);
             }
@@ -338,9 +336,9 @@ final class SharedLibraryLoader {
             Files.deleteIfExists(file);
 
             // delete empty directories from parent down to root (exclusive)
-            Path parent = file.getParent();
+            var parent = file.getParent();
             while (!Files.isSameFile(parent, root)) {
-                try (Stream<Path> dir = Files.list(parent)) {
+                try (var dir = Files.list(parent)) {
                     if (dir.findAny().isPresent()) {
                         break;
                     }
@@ -348,7 +346,7 @@ final class SharedLibraryLoader {
                 Files.delete(parent);
                 parent = parent.getParent();
             }
-        } catch (IOException ignored) {
+        } catch (IOException _) {
         }
     }
 

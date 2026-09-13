@@ -35,7 +35,7 @@ public class SDLWindow implements Window {
 
     @Override
     public PointerBuffer getRequiredExtensions() {
-        PointerBuffer sdlRequiredExtensions = SDL_Vulkan_GetInstanceExtensions();
+        var sdlRequiredExtensions = SDL_Vulkan_GetInstanceExtensions();
         if (sdlRequiredExtensions == null) {
             throw new RuntimeException("sdlRequiredExtensions returned null");
         }
@@ -47,8 +47,8 @@ public class SDLWindow implements Window {
         if (instance == null) {
             return MemoryUtil.NULL;
         }
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            LongBuffer pl = stack.mallocLong(1);
+        try (var stack = MemoryStack.stackPush()) {
+            var pl = stack.mallocLong(1);
             if (!SDL_Vulkan_CreateSurface(handle, instance.getHandle(), null, pl)) {
                 throw new IllegalStateException(SDL_GetError());
             }
@@ -58,9 +58,9 @@ public class SDLWindow implements Window {
 
     @Override
     public Vector2i getExtent() {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            IntBuffer width  = stack.mallocInt(1);
-            IntBuffer height = stack.mallocInt(1);
+        try (var stack = MemoryStack.stackPush()) {
+            var width  = stack.mallocInt(1);
+            var height = stack.mallocInt(1);
             SDL_GetWindowSize(handle, width, height);
             return new Vector2i(width.get(0), height.get(0));
         }
@@ -68,16 +68,17 @@ public class SDLWindow implements Window {
 
     @Override
     public void mainLoop(Demo app) {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            SDL_Event event = SDL_Event.calloc(stack);
+        try (var stack = MemoryStack.stackPush()) {
+            var event = SDL_Event.calloc(stack);
 
             mainLoop:
             while (true) {
                 while (SDL_PollEvent(event)) {
                     switch (event.type()) {
-                        case SDL_EVENT_QUIT:
+                        case SDL_EVENT_QUIT -> {
                             break mainLoop;
-                        case SDL_EVENT_KEY_UP:
+                        }
+                        case SDL_EVENT_KEY_UP -> {
                             if (event.key().key() == SDLK_ESCAPE) {
                                 SDL_PushEvent(SDL_Event.calloc(stack)
                                     .type(SDL_EVENT_QUIT)
@@ -85,10 +86,8 @@ public class SDLWindow implements Window {
                                         .timestamp(SDL_GetTicksNS()))
                                 );
                             }
-                            break;
-                        case SDL_EVENT_WINDOW_RESIZED:
-                            app.resize();
-                            break;
+                        }
+                        case SDL_EVENT_WINDOW_RESIZED -> app.resize();
                     }
                 }
                 app.update();

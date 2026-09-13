@@ -7,9 +7,7 @@ package org.lwjgl.demo.vulkan.khronos;
 import org.joml.*;
 import org.lwjgl.*;
 import org.lwjgl.glfw.*;
-import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.glfw.GLFW.*;
@@ -42,22 +40,20 @@ public class GLFWWindow implements Window {
         // Create the window
         handle = glfwCreateWindow(width, height, title, NULL, NULL);
 
-        glfwSetKeyCallback(handle, (windowHnd, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(handle, (windowHnd, key, _, action, _) -> {
             if (action != GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(windowHnd, true);
-                    break;
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(windowHnd, true);
             }
         });
     }
 
     @Override
     public PointerBuffer getRequiredExtensions() {
-        PointerBuffer requiredExtensions = glfwGetRequiredInstanceExtensions();
+        var requiredExtensions = glfwGetRequiredInstanceExtensions();
         if (requiredExtensions == null) {
             throw new RuntimeException("glfwGetRequiredInstanceExtensions returned null");
         }
@@ -69,10 +65,10 @@ public class GLFWWindow implements Window {
         if (instance == null) {
             return NULL;
         }
-        try (MemoryStack stack = stackPush()) {
-            LongBuffer pl = stack.mallocLong(1);
+        try (var stack = stackPush()) {
+            var pl = stack.mallocLong(1);
 
-            int result = glfwCreateWindowSurface(instance.getHandle(), handle, null, pl);
+            var result = glfwCreateWindowSurface(instance.getHandle(), handle, null, pl);
             if (result != VK_SUCCESS) {
                 return NULL;
             }
@@ -83,9 +79,9 @@ public class GLFWWindow implements Window {
 
     @Override
     public Vector2i getExtent() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pw = stack.mallocInt(1);
-            IntBuffer ph = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pw = stack.mallocInt(1);
+            var ph = stack.mallocInt(1);
 
             glfwGetWindowSize(handle, pw, ph);
 
@@ -96,7 +92,7 @@ public class GLFWWindow implements Window {
     @Override
     public void mainLoop(Demo app) {
         glfwSetWindowSizeCallback(handle, GLFWWindowSizeCallback
-            .create((window, w, h) -> app.resize()));
+            .create((_, _, _) -> app.resize()));
 
         while (!glfwWindowShouldClose(handle)) {
             glfwPollEvents();

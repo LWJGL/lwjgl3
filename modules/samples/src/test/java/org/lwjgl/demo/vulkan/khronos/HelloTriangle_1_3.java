@@ -4,7 +4,6 @@
  */
 package org.lwjgl.demo.vulkan.khronos;
 
-import org.joml.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 import org.lwjgl.vulkan.*;
@@ -44,11 +43,13 @@ import static org.lwjgl.vulkan.VK13.*;
  * limitations under the License.
  */
 
-/** Simple Vulkan demo.
+/**
+ * Simple Vulkan demo.
  *
  * <p>Similar to {@link HelloTriangle}, but uses modern features. Requires Vulkan 1.3 or higher.</p>
  *
- * <p>Ported from <a href="https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/api/hello_triangle_1_3">hello_triangle_1_3</a> in Vulkan-Samples.</p>
+ * <p>Ported from <a href="https://github.com/KhronosGroup/Vulkan-Samples/tree/main/samples/api/hello_triangle_1_3">hello_triangle_1_3</a> in
+ * Vulkan-Samples.</p>
  */
 public class HelloTriangle_1_3 extends Demo {
 
@@ -98,8 +99,7 @@ public class HelloTriangle_1_3 extends Demo {
         long pipeline = VK_NULL_HANDLE;
 
         /**
-         * The pipeline layout for resources.
-         * Not used in this sample, but we still need to provide a dummy one.
+         * The pipeline layout for resources. Not used in this sample, but we still need to provide a dummy one.
          */
         // VkPipelineLayout
         long pipeline_layout = VK_NULL_HANDLE;
@@ -124,11 +124,11 @@ public class HelloTriangle_1_3 extends Demo {
     }
 
     private static boolean validate_extensions(PointerBuffer required, VkExtensionProperties.Buffer available) {
-        for (int i = 0; i < required.capacity(); ++i) {
-            String extension_name = memUTF8(required.get(i));
+        for (var i = 0; i < required.capacity(); ++i) {
+            var extension_name = memUTF8(required.get(i));
 
-            boolean found = false;
-            for (VkExtensionProperties available_extension : available) {
+            var found = false;
+            for (var available_extension : available) {
                 if (available_extension.extensionNameString().equals(extension_name)) {
                     found = true;
                     break;
@@ -147,7 +147,7 @@ public class HelloTriangle_1_3 extends Demo {
 
         if (VK_DEBUG) {
             context.debug_callback = VkDebugUtilsMessengerCallbackEXT.create(
-                (messageSeverity, messageTypes, pCallbackData, pUserData) -> {
+                (messageSeverity, messageTypes, pCallbackData, _) -> {
                     String severity;
                     if ((messageSeverity & VK_DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT) != 0) {
                         severity = "VERBOSE";
@@ -172,7 +172,7 @@ public class HelloTriangle_1_3 extends Demo {
                         type = "UNKNOWN";
                     }
 
-                    VkDebugUtilsMessengerCallbackDataEXT data = VkDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
+                    var data = VkDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
                     System.err.format(
                         "%s %s: [%s]\n\t%s\n",
                         type, severity, data.pMessageIdNameString(), data.pMessageString()
@@ -190,23 +190,23 @@ public class HelloTriangle_1_3 extends Demo {
             );
         }
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer instance_extension_count = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var instance_extension_count = stack.mallocInt(1);
             VK_CHECK(vkEnumerateInstanceExtensionProperties((ByteBuffer)null, instance_extension_count, null));
 
-            boolean has_debug_utils                   = false;
-            boolean portability_enumeration_available = false;
+            var has_debug_utils                   = false;
+            var portability_enumeration_available = false;
 
             PointerBuffer required_instance_extensions;
-            try (VkExtensionProperties.Buffer available_instance_extensions = VkExtensionProperties.calloc(instance_extension_count.get(0))) {
+            try (var available_instance_extensions = VkExtensionProperties.calloc(instance_extension_count.get(0))) {
                 VK_CHECK(vkEnumerateInstanceExtensionProperties((ByteBuffer)null, instance_extension_count, available_instance_extensions));
 
-                List<String> required_instance_extensions_strings = new ArrayList<>();
+                var required_instance_extensions_strings = new ArrayList<String>();
 
                 if (VK_DEBUG) {
                     // Validation layers help find wrong api usage, we enable them by default in this sample but should be disabled in release builds of applications
                     // For this we use the debug utils extension if it is supported
-                    for (VkExtensionProperties ext : available_instance_extensions) {
+                    for (var ext : available_instance_extensions) {
                         if (ext.extensionNameString().equals(VK_EXT_DEBUG_UTILS_EXTENSION_NAME)) {
                             has_debug_utils = true;
                             required_instance_extensions_strings.add(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
@@ -219,9 +219,9 @@ public class HelloTriangle_1_3 extends Demo {
                     }
                 }
 
-                if (Platform.get().equals(Platform.MACOSX)) {
+                if (Platform.get() == Platform.MACOSX) {
                     required_instance_extensions_strings.add(VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME);
-                    for (VkExtensionProperties ext : available_instance_extensions) {
+                    for (var ext : available_instance_extensions) {
                         if (ext.extensionNameString().equals(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME)) {
                             required_instance_extensions_strings.add(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
                             portability_enumeration_available = true;
@@ -232,7 +232,7 @@ public class HelloTriangle_1_3 extends Demo {
 
                 required_instance_extensions = stack.mallocPointer(requiredExtensions.capacity() + required_instance_extensions_strings.size());
                 required_instance_extensions.put(requiredExtensions);
-                for (String string : required_instance_extensions_strings) {
+                for (var string : required_instance_extensions_strings) {
                     required_instance_extensions.put(stack.ASCII(string));
                 }
                 required_instance_extensions.flip();
@@ -242,18 +242,18 @@ public class HelloTriangle_1_3 extends Demo {
                 }
             }
 
-            PointerBuffer requested_instance_layers = stack.mallocPointer(1);
+            var requested_instance_layers = stack.mallocPointer(1);
             if (VK_DEBUG) {
-                String validationLayer = "VK_LAYER_KHRONOS_validation";
+                var validationLayer = "VK_LAYER_KHRONOS_validation";
 
-                IntBuffer instance_layer_count = stack.mallocInt(1);
+                var instance_layer_count = stack.mallocInt(1);
                 VK_CHECK(vkEnumerateInstanceLayerProperties(instance_layer_count, null));
 
-                boolean validationLayerFound = false;
-                try (VkLayerProperties.Buffer supported_instance_layers = VkLayerProperties.calloc(instance_layer_count.get(0))) {
+                var validationLayerFound = false;
+                try (var supported_instance_layers = VkLayerProperties.calloc(instance_layer_count.get(0))) {
                     VK_CHECK(vkEnumerateInstanceLayerProperties(instance_layer_count, supported_instance_layers));
 
-                    for (VkLayerProperties lp : supported_instance_layers) {
+                    for (var lp : supported_instance_layers) {
                         if (lp.layerNameString().equals(validationLayer)) {
                             validationLayerFound = true;
                             break;
@@ -270,13 +270,13 @@ public class HelloTriangle_1_3 extends Demo {
             }
             requested_instance_layers.flip();
 
-            VkApplicationInfo app = VkApplicationInfo.calloc(stack)
+            var app = VkApplicationInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_APPLICATION_INFO)
                 .pApplicationName(stack.UTF8("Hello Triangle V1.3"))
                 .pEngineName(stack.UTF8("Vulkan Samples"))
                 .apiVersion(VK_MAKE_VERSION(1, 3, 0));
 
-            VkInstanceCreateInfo instance_info = VkInstanceCreateInfo.calloc(stack)
+            var instance_info = VkInstanceCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO)
                 .pApplicationInfo(app)
                 .ppEnabledLayerNames(requested_instance_layers)
@@ -297,14 +297,14 @@ public class HelloTriangle_1_3 extends Demo {
                 instance_info.flags(instance_info.flags() | VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR);
             }
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
 
             // Create the Vulkan instance
             VK_CHECK(vkCreateInstance(instance_info, null, pp));
             context.instance = new VkInstance(pp.get(0), instance_info);
 
             if (VK_DEBUG && has_debug_utils) {
-                LongBuffer pl = stack.mallocLong(1);
+                var pl = stack.mallocLong(1);
                 VK_CHECK(vkCreateDebugUtilsMessengerEXT(context.instance, debug_messenger_create_info, null, pl));
                 dbg_msg_callback_pointer = pl.get(0);
             }
@@ -314,23 +314,23 @@ public class HelloTriangle_1_3 extends Demo {
     private void init_device() {
         System.out.println("Initializing Vulkan device.");
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
 
             VK_CHECK(vkEnumeratePhysicalDevices(context.instance, pi, null));
-            int gpu_count = pi.get(0);
+            var gpu_count = pi.get(0);
 
             if (gpu_count < 1) {
                 throw new RuntimeException("No physical device found.");
             }
 
-            PointerBuffer physical_devices = stack.mallocPointer(gpu_count);
+            var physical_devices = stack.mallocPointer(gpu_count);
             VK_CHECK(vkEnumeratePhysicalDevices(context.instance, pi, physical_devices));
 
-            for (int i = 0; i < gpu_count; i++) {
-                VkPhysicalDevice device = new VkPhysicalDevice(physical_devices.get(i), context.instance);
+            for (var i = 0; i < gpu_count; i++) {
+                var device = new VkPhysicalDevice(physical_devices.get(i), context.instance);
 
-                VkPhysicalDeviceProperties gpu_props = VkPhysicalDeviceProperties.calloc(stack);
+                var gpu_props = VkPhysicalDeviceProperties.calloc(stack);
                 vkGetPhysicalDeviceProperties(device, gpu_props);
 
                 if (gpu_props.apiVersion() < VK_API_VERSION_1_3) {
@@ -339,20 +339,20 @@ public class HelloTriangle_1_3 extends Demo {
                 }
 
                 vkGetPhysicalDeviceQueueFamilyProperties(device, pi, null);
-                int queue_family_count = pi.get(0);
+                var queue_family_count = pi.get(0);
 
-                VkQueueFamilyProperties.Buffer queue_family_properties = VkQueueFamilyProperties.calloc(queue_family_count, stack);
+                var queue_family_properties = VkQueueFamilyProperties.calloc(queue_family_count, stack);
                 vkGetPhysicalDeviceQueueFamilyProperties(device, pi, queue_family_properties);
 
                 // Iterate over each queue to learn whether it supports presenting:
-                IntBuffer supportsPresent = stack.mallocInt(queue_family_properties.capacity());
+                var supportsPresent = stack.mallocInt(queue_family_properties.capacity());
 
-                for (int j = 0; j < supportsPresent.capacity(); j++) {
+                for (var j = 0; j < supportsPresent.capacity(); j++) {
                     supportsPresent.position(j);
                     vkGetPhysicalDeviceSurfaceSupportKHR(device, j, context.surface, supportsPresent);
                 }
 
-                for (int j = 0; j < supportsPresent.capacity(); j++) {
+                for (var j = 0; j < supportsPresent.capacity(); j++) {
                     if ((queue_family_properties.get(j).queueFlags() & VK_QUEUE_GRAPHICS_BIT) != 0) {
                         if (supportsPresent.get(j) == VK_TRUE) {
                             context.graphics_queue_index = j;
@@ -371,12 +371,11 @@ public class HelloTriangle_1_3 extends Demo {
                 throw new RuntimeException("Failed to find a suitable GPU with Vulkan 1.3 support.");
             }
 
-            boolean swapchainExtFound = false;
-            VK_CHECK(vkEnumerateDeviceExtensionProperties(context.gpu, (String)null, pi, null));
-            int device_extension_count = pi.get(0);
+            VK_CHECK(vkEnumerateDeviceExtensionProperties(context.gpu, (ByteBuffer)null, pi, null));
+            var device_extension_count = pi.get(0);
 
             PointerBuffer required_device_extensions;
-            try (VkExtensionProperties.Buffer device_extensions = VkExtensionProperties.calloc(device_extension_count)) {
+            try (var device_extensions = VkExtensionProperties.calloc(device_extension_count)) {
                 VK_CHECK(vkEnumerateDeviceExtensionProperties(context.gpu, (ByteBuffer)null, pi, device_extensions));
 
                 // Since this sample has visual output, the device needs to support the swapchain extension
@@ -385,9 +384,9 @@ public class HelloTriangle_1_3 extends Demo {
                     throw new RuntimeException("Required device extensions are missing.");
                 }
 
-                if (Platform.get().equals(Platform.MACOSX)) {
+                if (Platform.get() == Platform.MACOSX) {
                     // VK_KHR_portability_subset must be enabled if present in the implementation (e.g on macOS/iOS with beta extensions enabled)
-                    for (VkExtensionProperties extension : device_extensions) {
+                    for (var extension : device_extensions) {
                         if (extension.extensionNameString().equals(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME)) {
                             required_device_extensions = stack.pointers(
                                 required_device_extensions.get(0),
@@ -398,14 +397,14 @@ public class HelloTriangle_1_3 extends Demo {
                 }
             }
 
-            VkPhysicalDeviceExtendedDynamicStateFeaturesEXT query_extended_dynamic_state_features = VkPhysicalDeviceExtendedDynamicStateFeaturesEXT.calloc(stack)
+            var query_extended_dynamic_state_features = VkPhysicalDeviceExtendedDynamicStateFeaturesEXT.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT);
 
-            VkPhysicalDeviceVulkan13Features query_vulkan13_features = VkPhysicalDeviceVulkan13Features.calloc(stack)
+            var query_vulkan13_features = VkPhysicalDeviceVulkan13Features.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES)
                 .pNext(query_extended_dynamic_state_features.address());
 
-            VkPhysicalDeviceFeatures2 query_device_features2 = VkPhysicalDeviceFeatures2.calloc(stack)
+            var query_device_features2 = VkPhysicalDeviceFeatures2.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2)
                 .pNext(query_vulkan13_features.address());
 
@@ -422,32 +421,32 @@ public class HelloTriangle_1_3 extends Demo {
                 throw new RuntimeException("Extended Dynamic State feature is missing");
             }
 
-            VkPhysicalDeviceExtendedDynamicStateFeaturesEXT enable_extended_dynamic_state_features = VkPhysicalDeviceExtendedDynamicStateFeaturesEXT.calloc(stack)
+            var enable_extended_dynamic_state_features = VkPhysicalDeviceExtendedDynamicStateFeaturesEXT.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT)
                 .extendedDynamicState(true);
 
-            VkPhysicalDeviceVulkan13Features enable_vulkan13_features = VkPhysicalDeviceVulkan13Features.calloc(stack)
+            var enable_vulkan13_features = VkPhysicalDeviceVulkan13Features.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_3_FEATURES)
                 .pNext(enable_extended_dynamic_state_features.address())
                 .synchronization2(true)
                 .dynamicRendering(true);
 
-            VkPhysicalDeviceFeatures2 enable_device_features2 = VkPhysicalDeviceFeatures2.calloc(stack)
+            var enable_device_features2 = VkPhysicalDeviceFeatures2.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2)
                 .pNext(enable_vulkan13_features.address());
 
-            VkDeviceQueueCreateInfo.Buffer queue_info = VkDeviceQueueCreateInfo.calloc(1, stack)
+            var queue_info = VkDeviceQueueCreateInfo.calloc(1, stack)
                 .sType(VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO)
                 .queueFamilyIndex(context.graphics_queue_index)
                 .pQueuePriorities(stack.floats(1.0f));
 
-            VkDeviceCreateInfo device_info = VkDeviceCreateInfo.calloc(stack)
+            var device_info = VkDeviceCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO)
                 .pNext(enable_device_features2.address())
                 .pQueueCreateInfos(queue_info)
                 .ppEnabledExtensionNames(required_device_extensions);
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
 
             VK_CHECK(vkCreateDevice(context.gpu, device_info, null, pp));
             context.device = new VkDevice(pp.get(0), context.gpu, device_info);
@@ -467,26 +466,26 @@ public class HelloTriangle_1_3 extends Demo {
 
         long buffer_size = vertices.length * Float.BYTES;
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             // Create the vertex buffer
-            VkBufferCreateInfo vertex_buffer_info = VkBufferCreateInfo.calloc(stack)
+            var vertex_buffer_info = VkBufferCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO)
                 .flags(0)
                 .size(buffer_size)
                 .usage(VK_BUFFER_USAGE_VERTEX_BUFFER_BIT)
                 .sharingMode(VK_SHARING_MODE_EXCLUSIVE);
 
-            LongBuffer pl = stack.mallocLong(1);
+            var pl = stack.mallocLong(1);
 
             VK_CHECK(vkCreateBuffer(context.device, vertex_buffer_info, null, pl));
             context.vertex_buffer = pl.get(0);
 
             // Get memory requirements
-            VkMemoryRequirements mem_reqs = VkMemoryRequirements.calloc(stack);
+            var mem_reqs = VkMemoryRequirements.calloc(stack);
             vkGetBufferMemoryRequirements(context.device, context.vertex_buffer, mem_reqs);
 
             // Allocate memory for the buffer
-            VkMemoryAllocateInfo alloc_info = VkMemoryAllocateInfo.calloc(stack)
+            var alloc_info = VkMemoryAllocateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO)
                 .allocationSize(mem_reqs.size())
                 .memoryTypeIndex(find_memory_type(context.gpu, mem_reqs.memoryTypeBits(), VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT));
@@ -497,23 +496,22 @@ public class HelloTriangle_1_3 extends Demo {
             // Bind the buffer with the allocated memory
             VK_CHECK(vkBindBufferMemory(context.device, context.vertex_buffer, context.vertex_buffer_memory, 0));
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
 
             // Map the memory and copy the vertex data
             VK_CHECK(vkMapMemory(context.device, context.vertex_buffer_memory, 0, buffer_size, 0, pp));
 
-            FloatBuffer vertex_buffer = pp.getFloatBuffer(0, (int)buffer_size);
-            vertex_buffer.put(vertices);
+            pp.getFloatBuffer(0, (int)buffer_size).put(0, vertices);
             vkUnmapMemory(context.device, context.vertex_buffer_memory);
         }
     }
 
     private static int find_memory_type(VkPhysicalDevice physical_device, int type_filter, int properties) {
-        try (MemoryStack stack = stackPush()) {
-            VkPhysicalDeviceMemoryProperties memory_properties = VkPhysicalDeviceMemoryProperties.calloc(stack);
+        try (var stack = stackPush()) {
+            var memory_properties = VkPhysicalDeviceMemoryProperties.calloc(stack);
             vkGetPhysicalDeviceMemoryProperties(physical_device, memory_properties);
 
-            for (int i = 0; i < memory_properties.memoryTypeCount(); i++) {
+            for (var i = 0; i < memory_properties.memoryTypeCount(); i++) {
                 if ((type_filter & 1 << i) != 0) {
                     if ((memory_properties.memoryTypes(i).propertyFlags() & properties) == properties) {
                         return i;
@@ -525,17 +523,17 @@ public class HelloTriangle_1_3 extends Demo {
     }
 
     private void init_per_frame(PerFrame per_frame) {
-        try (MemoryStack stack = stackPush()) {
-            VkFenceCreateInfo info = VkFenceCreateInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var info = VkFenceCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_FENCE_CREATE_INFO)
                 .flags(VK_FENCE_CREATE_SIGNALED_BIT);
 
-            LongBuffer pl = stack.mallocLong(1);
+            var pl = stack.mallocLong(1);
 
             VK_CHECK(vkCreateFence(context.device, info, null, pl));
             per_frame.queue_submit_fence = pl.get(0);
 
-            VkCommandPoolCreateInfo cmd_pool_info = VkCommandPoolCreateInfo.calloc(stack)
+            var cmd_pool_info = VkCommandPoolCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO)
                 .flags(VK_COMMAND_POOL_CREATE_TRANSIENT_BIT)
                 .queueFamilyIndex(context.graphics_queue_index);
@@ -543,13 +541,13 @@ public class HelloTriangle_1_3 extends Demo {
             VK_CHECK(vkCreateCommandPool(context.device, cmd_pool_info, null, pl));
             per_frame.primary_command_pool = pl.get(0);
 
-            VkCommandBufferAllocateInfo cmd_buf_info = VkCommandBufferAllocateInfo.calloc(stack)
+            var cmd_buf_info = VkCommandBufferAllocateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO)
                 .commandPool(per_frame.primary_command_pool)
                 .level(VK_COMMAND_BUFFER_LEVEL_PRIMARY)
                 .commandBufferCount(1);
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
 
             VK_CHECK(vkAllocateCommandBuffers(context.device, cmd_buf_info, pp));
             per_frame.primary_command_buffer = new VkCommandBuffer(pp.get(0), context.device);
@@ -591,18 +589,18 @@ public class HelloTriangle_1_3 extends Demo {
     private void init_swapchain() {
         System.out.println("Initializing Swap chain.");
 
-        try (MemoryStack stack = stackPush()) {
-            VkSurfaceCapabilitiesKHR surface_properties = VkSurfaceCapabilitiesKHR.calloc(stack);
+        try (var stack = stackPush()) {
+            var surface_properties = VkSurfaceCapabilitiesKHR.calloc(stack);
             VK_CHECK(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(context.gpu, context.surface, surface_properties));
 
-            VkSurfaceFormatKHR format = VkSurfaceFormatKHR.malloc(stack);
+            var format = VkSurfaceFormatKHR.malloc(stack);
             select_surface_format(context.gpu, context.surface, format);
 
-            VkExtent2D swapchain_size = VkExtent2D.calloc(stack);
+            var swapchain_size = VkExtent2D.calloc(stack);
 
             if (surface_properties.currentExtent().width() == 0xFFFFFFFF) {
-                swapchain_size.width(context.swapchain_dimensions.width);
-                swapchain_size.height(context.swapchain_dimensions.height);
+                swapchain_size.width(context.swapchain_dimensions.width());
+                swapchain_size.height(context.swapchain_dimensions.height());
 
                 if (swapchain_size.width() < surface_properties.minImageExtent().width()) {
                     swapchain_size.width(surface_properties.minImageExtent().width());
@@ -617,11 +615,10 @@ public class HelloTriangle_1_3 extends Demo {
                 }
             } else {
                 swapchain_size = surface_properties.currentExtent();
-                context.swapchain_dimensions.width = surface_properties.currentExtent().width();
-                context.swapchain_dimensions.height = surface_properties.currentExtent().height();
+                context.swapchain_dimensions = new SwapchainDimensions(surface_properties.currentExtent().width(), surface_properties.currentExtent().height(), context.swapchain_dimensions.format());
             }
 
-            int desired_swapchain_images = surface_properties.minImageCount();
+            var desired_swapchain_images = surface_properties.minImageCount();
             if (surface_properties.maxImageCount() > 0 && desired_swapchain_images > surface_properties.maxImageCount()) {
                 desired_swapchain_images = surface_properties.maxImageCount();
             }
@@ -633,9 +630,9 @@ public class HelloTriangle_1_3 extends Demo {
                 pre_transform = surface_properties.currentTransform();
             }
 
-            long old_swapchain = context.swapchain;
+            var old_swapchain = context.swapchain;
 
-            int composite = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
+            var composite = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
             if ((surface_properties.supportedCompositeAlpha() & VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR) != 0) {
                 composite = VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR;
             } else if ((surface_properties.supportedCompositeAlpha() & VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR) != 0) {
@@ -646,7 +643,7 @@ public class HelloTriangle_1_3 extends Demo {
                 composite = VK_COMPOSITE_ALPHA_POST_MULTIPLIED_BIT_KHR;
             }
 
-            VkSwapchainCreateInfoKHR info = VkSwapchainCreateInfoKHR.calloc(stack)
+            var info = VkSwapchainCreateInfoKHR.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR)
                 .surface(context.surface)
                 .minImageCount(desired_swapchain_images)
@@ -662,7 +659,7 @@ public class HelloTriangle_1_3 extends Demo {
                 .clipped(true)
                 .oldSwapchain(old_swapchain);
 
-            LongBuffer pl = stack.mallocLong(1);
+            var pl = stack.mallocLong(1);
 
             VK_CHECK(vkCreateSwapchainKHR(context.device, info, null, pl));
             context.swapchain = pl.get(0);
@@ -672,7 +669,7 @@ public class HelloTriangle_1_3 extends Demo {
                     vkDestroyImageView(context.device, image_view, null);
                 }
 
-                for (PerFrame per_frame : context.per_frame) {
+                for (var per_frame : context.per_frame) {
                     teardown_per_frame(per_frame);
                 }
 
@@ -681,18 +678,18 @@ public class HelloTriangle_1_3 extends Demo {
 
             context.swapchain_dimensions = new SwapchainDimensions(swapchain_size.width(), swapchain_size.height(), format.format());
 
-            IntBuffer pi = stack.mallocInt(1);
+            var pi = stack.mallocInt(1);
 
             VK_CHECK(vkGetSwapchainImagesKHR(context.device, context.swapchain, pi, null));
-            int image_count = pi.get(0);
+            var image_count = pi.get(0);
 
-            LongBuffer swapchain_images = stack.mallocLong(image_count);
+            var swapchain_images = stack.mallocLong(image_count);
             VK_CHECK(vkGetSwapchainImagesKHR(context.device, context.swapchain, pi, swapchain_images));
 
             context.per_frame.clear();
 
-            for (int i = 0; i < image_count; i++) {
-                PerFrame perFrame = new PerFrame();
+            for (var i = 0; i < image_count; i++) {
+                var perFrame = new PerFrame();
                 init_per_frame(perFrame);
                 context.per_frame.add(perFrame);
             }
@@ -700,10 +697,10 @@ public class HelloTriangle_1_3 extends Demo {
             context.swapchain_images.clear();
             context.swapchain_image_views.clear();
 
-            for (int i = 0; i < image_count; i++) {
-                long image = swapchain_images.get(i);
+            for (var i = 0; i < image_count; i++) {
+                var image = swapchain_images.get(i);
 
-                VkImageViewCreateInfo color_attachment_view = VkImageViewCreateInfo.calloc(stack)
+                var color_attachment_view = VkImageViewCreateInfo.calloc(stack)
                     .sType(VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO)
                     .flags(0)
                     .image(image)
@@ -725,13 +722,13 @@ public class HelloTriangle_1_3 extends Demo {
     }
 
     private long load_shader_module(long spv) {
-        try (MemoryStack stack = stackPush()) {
-            VkShaderModuleCreateInfo module_info = VkShaderModuleCreateInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var module_info = VkShaderModuleCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO)
                 .flags(0)
                 .pCode(Objects.requireNonNull(shaderc_result_get_bytes((spv))));
 
-            LongBuffer pl = stack.mallocLong(1);
+            var pl = stack.mallocLong(1);
             VK_CHECK(vkCreateShaderModule(context.device, module_info, null, pl));
             return pl.get(0);
         } finally {
@@ -742,21 +739,21 @@ public class HelloTriangle_1_3 extends Demo {
     private void init_pipeline() {
         System.out.println("Initializing Render pipeline.");
 
-        try (MemoryStack stack = stackPush()) {
-            VkPipelineLayoutCreateInfo layout_info = VkPipelineLayoutCreateInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var layout_info = VkPipelineLayoutCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO);
 
-            LongBuffer pl = stack.mallocLong(1);
+            var pl = stack.mallocLong(1);
 
             VK_CHECK(vkCreatePipelineLayout(context.device, layout_info, null, pl));
             context.pipeline_layout = pl.get(0);
 
-            VkVertexInputBindingDescription.Buffer binding_description = VkVertexInputBindingDescription.calloc(1, stack)
+            var binding_description = VkVertexInputBindingDescription.calloc(1, stack)
                 .binding(0)
                 .stride(Float.BYTES * 5)
                 .inputRate(VK_VERTEX_INPUT_RATE_VERTEX);
 
-            VkVertexInputAttributeDescription.Buffer attribute_descriptions = VkVertexInputAttributeDescription.calloc(2, stack);
+            var attribute_descriptions = VkVertexInputAttributeDescription.calloc(2, stack);
 
             attribute_descriptions.get(0)
                 .location(0)
@@ -770,17 +767,17 @@ public class HelloTriangle_1_3 extends Demo {
                 .format(VK_FORMAT_R32G32B32_SFLOAT)
                 .offset(Float.BYTES * 2);
 
-            VkPipelineVertexInputStateCreateInfo vertex_input = VkPipelineVertexInputStateCreateInfo.calloc(stack)
+            var vertex_input = VkPipelineVertexInputStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO)
                 .pVertexBindingDescriptions(binding_description)
                 .pVertexAttributeDescriptions(attribute_descriptions);
 
-            VkPipelineInputAssemblyStateCreateInfo input_assembly = VkPipelineInputAssemblyStateCreateInfo.calloc(stack)
+            var input_assembly = VkPipelineInputAssemblyStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_INPUT_ASSEMBLY_STATE_CREATE_INFO)
                 .topology(VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST)
                 .primitiveRestartEnable(false);
 
-            VkPipelineRasterizationStateCreateInfo raster = VkPipelineRasterizationStateCreateInfo.calloc(stack)
+            var raster = VkPipelineRasterizationStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_CREATE_INFO)
                 .depthClampEnable(false)
                 .rasterizerDiscardEnable(false)
@@ -788,28 +785,28 @@ public class HelloTriangle_1_3 extends Demo {
                 .depthBiasEnable(false)
                 .lineWidth(1.0f);
 
-            VkPipelineColorBlendAttachmentState.Buffer blend_attachment = VkPipelineColorBlendAttachmentState.calloc(1, stack)
+            var blend_attachment = VkPipelineColorBlendAttachmentState.calloc(1, stack)
                 .colorWriteMask(VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT);
 
-            VkPipelineColorBlendStateCreateInfo blend = VkPipelineColorBlendStateCreateInfo.calloc(stack)
+            var blend = VkPipelineColorBlendStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO)
                 .attachmentCount(1)
                 .pAttachments(blend_attachment);
 
-            VkPipelineViewportStateCreateInfo viewport = VkPipelineViewportStateCreateInfo.calloc(stack)
+            var viewport = VkPipelineViewportStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_VIEWPORT_STATE_CREATE_INFO)
                 .viewportCount(1)
                 .scissorCount(1);
 
-            VkPipelineDepthStencilStateCreateInfo depth_stencil = VkPipelineDepthStencilStateCreateInfo.calloc(stack)
+            var depth_stencil = VkPipelineDepthStencilStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO)
                 .depthCompareOp(VK_COMPARE_OP_ALWAYS);
 
-            VkPipelineMultisampleStateCreateInfo multisample = VkPipelineMultisampleStateCreateInfo.calloc(stack)
+            var multisample = VkPipelineMultisampleStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO)
                 .rasterizationSamples(VK_SAMPLE_COUNT_1_BIT);
 
-            VkPipelineDynamicStateCreateInfo dynamic_state_info = VkPipelineDynamicStateCreateInfo.calloc(stack)
+            var dynamic_state_info = VkPipelineDynamicStateCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO)
                 .pDynamicStates(stack.ints(VK_DYNAMIC_STATE_VIEWPORT,
                     VK_DYNAMIC_STATE_SCISSOR,
@@ -817,16 +814,16 @@ public class HelloTriangle_1_3 extends Demo {
                     VK_DYNAMIC_STATE_FRONT_FACE,
                     VK_DYNAMIC_STATE_PRIMITIVE_TOPOLOGY));
 
-            VkPipelineShaderStageCreateInfo.Buffer shader_stages = VkPipelineShaderStageCreateInfo.calloc(2, stack);
+            var shader_stages = VkPipelineShaderStageCreateInfo.calloc(2, stack);
 
             long vert_shader_module;
             long frag_shader_module;
 
-            ByteBuffer main = stack.UTF8("main");
+            var main = stack.UTF8("main");
 
             // LWJGL: compile at runtime with shaderc
-            long compiler = shaderc_compiler_initialize();
-            long options  = shaderc_compile_options_initialize();
+            var compiler = shaderc_compiler_initialize();
+            var options  = shaderc_compile_options_initialize();
             try {
                 shader_stages.get(0)
                     .sType(VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO)
@@ -844,12 +841,12 @@ public class HelloTriangle_1_3 extends Demo {
                 shaderc_compiler_release(compiler);
             }
 
-            VkPipelineRenderingCreateInfo pipeline_rendering_info = VkPipelineRenderingCreateInfo.calloc(stack)
+            var pipeline_rendering_info = VkPipelineRenderingCreateInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO)
                 .colorAttachmentCount(1)
-                .pColorAttachmentFormats(stack.ints(context.swapchain_dimensions.format));
+                .pColorAttachmentFormats(stack.ints(context.swapchain_dimensions.format()));
 
-            VkGraphicsPipelineCreateInfo.Buffer pipe = VkGraphicsPipelineCreateInfo.calloc(1, stack)
+            var pipe = VkGraphicsPipelineCreateInfo.calloc(1, stack)
                 .sType(VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO)
                 .pNext(pipeline_rendering_info.address())
                 .stageCount(2)
@@ -875,22 +872,21 @@ public class HelloTriangle_1_3 extends Demo {
     }
 
     private int acquire_next_swapchain_image(IntBuffer image) {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             long acquire_semaphore;
             if (context.recycled_semaphores.isEmpty()) {
-                VkSemaphoreCreateInfo info = VkSemaphoreCreateInfo.calloc(stack)
+                var info = VkSemaphoreCreateInfo.calloc(stack)
                     .sType(VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO);
 
-                LongBuffer pl = stack.mallocLong(1);
+                var pl = stack.mallocLong(1);
 
                 VK_CHECK(vkCreateSemaphore(context.device, info, null, pl));
                 acquire_semaphore = pl.get(0);
             } else {
-                acquire_semaphore = context.recycled_semaphores
-                    .remove(context.recycled_semaphores.size() - 1);
+                acquire_semaphore = context.recycled_semaphores.removeLast();
             }
 
-            int res = vkAcquireNextImageKHR(context.device, context.swapchain, Long.MAX_VALUE, acquire_semaphore, VK_NULL_HANDLE, image);
+            var res = vkAcquireNextImageKHR(context.device, context.swapchain, Long.MAX_VALUE, acquire_semaphore, VK_NULL_HANDLE, image);
 
             if (res != VK_SUCCESS) {
                 /*
@@ -907,7 +903,7 @@ public class HelloTriangle_1_3 extends Demo {
                 return res;
             }
 
-            int index = image.get(0);
+            var index = image.get(0);
 
             if (context.per_frame.get(index).queue_submit_fence != VK_NULL_HANDLE) {
                 vkWaitForFences(context.device, context.per_frame.get(index).queue_submit_fence, true, Long.MAX_VALUE);
@@ -918,7 +914,7 @@ public class HelloTriangle_1_3 extends Demo {
                 vkResetCommandPool(context.device, context.per_frame.get(index).primary_command_pool, 0);
             }
 
-            long old_semaphore = context.per_frame.get(index).swapchain_acquire_semaphore;
+            var old_semaphore = context.per_frame.get(index).swapchain_acquire_semaphore;
 
             if (old_semaphore != VK_NULL_HANDLE) {
                 context.recycled_semaphores.add(old_semaphore);
@@ -931,10 +927,10 @@ public class HelloTriangle_1_3 extends Demo {
     }
 
     private void render_triangle(int swapchain_index) {
-        try (MemoryStack stack = stackPush()) {
-            VkCommandBuffer cmd = context.per_frame.get(swapchain_index).primary_command_buffer;
+        try (var stack = stackPush()) {
+            var cmd = context.per_frame.get(swapchain_index).primary_command_buffer;
 
-            VkCommandBufferBeginInfo begin_info = VkCommandBufferBeginInfo.calloc(stack)
+            var begin_info = VkCommandBufferBeginInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO)
                 .flags(VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT);
 
@@ -951,16 +947,16 @@ public class HelloTriangle_1_3 extends Demo {
                 VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT
             );
 
-            VkClearColorValue clear_color = VkClearColorValue.calloc(stack)
+            var clear_color = VkClearColorValue.calloc(stack)
                 .float32(0, 0.01f)
                 .float32(1, 0.01f)
                 .float32(2, 0.33f)
                 .float32(3, 1.0f);
 
-            VkClearValue clear_value = VkClearValue.calloc(stack)
+            var clear_value = VkClearValue.calloc(stack)
                 .color(clear_color);
 
-            VkRenderingAttachmentInfo.Buffer color_attachment = VkRenderingAttachmentInfo.calloc(1, stack)
+            var color_attachment = VkRenderingAttachmentInfo.calloc(1, stack)
                 .sType(VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO)
                 .imageView(context.swapchain_image_views.get(swapchain_index))
                 .imageLayout(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL)
@@ -968,18 +964,18 @@ public class HelloTriangle_1_3 extends Demo {
                 .storeOp(VK_ATTACHMENT_STORE_OP_STORE)
                 .clearValue(clear_value);
 
-            VkOffset2D render_offset = VkOffset2D.calloc(stack)
+            var render_offset = VkOffset2D.calloc(stack)
                 .set(0, 0);
 
-            VkExtent2D render_extent = VkExtent2D.calloc(stack)
-                .width(context.swapchain_dimensions.width)
-                .height(context.swapchain_dimensions.height);
+            var render_extent = VkExtent2D.calloc(stack)
+                .width(context.swapchain_dimensions.width())
+                .height(context.swapchain_dimensions.height());
 
-            VkRect2D rendering_rect = VkRect2D.calloc(stack)
+            var rendering_rect = VkRect2D.calloc(stack)
                 .offset(render_offset)
                 .extent(render_extent);
 
-            VkRenderingInfo rendering_info = VkRenderingInfo.calloc(stack)
+            var rendering_info = VkRenderingInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_RENDERING_INFO_KHR)
                 .renderArea(rendering_rect)
                 .layerCount(1)
@@ -989,19 +985,19 @@ public class HelloTriangle_1_3 extends Demo {
 
             vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, context.pipeline);
 
-            VkViewport.Buffer vp = VkViewport.calloc(1, stack)
-                .width(context.swapchain_dimensions.width)
-                .height(context.swapchain_dimensions.height)
+            var vp = VkViewport.calloc(1, stack)
+                .width(context.swapchain_dimensions.width())
+                .height(context.swapchain_dimensions.height())
                 .minDepth(0.0f)
                 .maxDepth(1.0f);
 
             vkCmdSetViewport(cmd, 0, vp);
 
-            VkExtent2D scissor_extent = VkExtent2D.calloc(stack)
-                .width(context.swapchain_dimensions.width)
-                .height(context.swapchain_dimensions.height);
+            var scissor_extent = VkExtent2D.calloc(stack)
+                .width(context.swapchain_dimensions.width())
+                .height(context.swapchain_dimensions.height());
 
-            VkRect2D.Buffer scissor = VkRect2D.calloc(1, stack)
+            var scissor = VkRect2D.calloc(1, stack)
                 .extent(scissor_extent);
 
             vkCmdSetScissor(cmd, 0, scissor);
@@ -1012,7 +1008,7 @@ public class HelloTriangle_1_3 extends Demo {
 
             vkCmdSetPrimitiveTopology(cmd, VK_PRIMITIVE_TOPOLOGY_TRIANGLE_LIST);
 
-            LongBuffer pl = stack.mallocLong(1);
+            var pl = stack.mallocLong(1);
 
             vkCmdBindVertexBuffers(cmd, 0, stack.longs(context.vertex_buffer), pl.put(0, 0));
 
@@ -1033,11 +1029,11 @@ public class HelloTriangle_1_3 extends Demo {
 
             VK_CHECK(vkEndCommandBuffer(cmd));
 
-            IntBuffer     pi = stack.mallocInt(1);
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pi = stack.mallocInt(1);
+            var pp = stack.mallocPointer(1);
 
             if (context.per_frame.get(swapchain_index).swapchain_release_semaphore == VK_NULL_HANDLE) {
-                VkSemaphoreCreateInfo semaphore_info = VkSemaphoreCreateInfo.calloc(stack)
+                var semaphore_info = VkSemaphoreCreateInfo.calloc(stack)
                     .sType(VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO);
 
 
@@ -1045,7 +1041,7 @@ public class HelloTriangle_1_3 extends Demo {
                 context.per_frame.get(swapchain_index).swapchain_release_semaphore = pl.get(0);
             }
 
-            VkSubmitInfo info = VkSubmitInfo.calloc(stack)
+            var info = VkSubmitInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_SUBMIT_INFO)
                 .waitSemaphoreCount(1)
                 .pWaitSemaphores(pl.put(0, context.per_frame.get(swapchain_index).swapchain_acquire_semaphore))
@@ -1058,8 +1054,8 @@ public class HelloTriangle_1_3 extends Demo {
     }
 
     private int present_image(int index) {
-        try (MemoryStack stack = stackPush()) {
-            VkPresentInfoKHR present = VkPresentInfoKHR.calloc(stack)
+        try (var stack = stackPush()) {
+            var present = VkPresentInfoKHR.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_PRESENT_INFO_KHR)
                 .pWaitSemaphores(stack.longs(context.per_frame.get(index).swapchain_release_semaphore))
                 .swapchainCount(1)
@@ -1080,15 +1076,15 @@ public class HelloTriangle_1_3 extends Demo {
         long srcStage,
         long dstStage
     ) {
-        try (MemoryStack stack = stackPush()) {
-            VkImageSubresourceRange subresource_range = VkImageSubresourceRange.calloc(stack)
+        try (var stack = stackPush()) {
+            var subresource_range = VkImageSubresourceRange.calloc(stack)
                 .aspectMask(VK_IMAGE_ASPECT_COLOR_BIT)
                 .baseMipLevel(0)
                 .levelCount(1)
                 .baseArrayLayer(0)
                 .layerCount(1);
 
-            VkImageMemoryBarrier2.Buffer image_barrier = VkImageMemoryBarrier2.calloc(1, stack)
+            var image_barrier = VkImageMemoryBarrier2.calloc(1, stack)
                 .sType(VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2)
                 .srcStageMask(srcStage)
                 .srcAccessMask(srcAccessMask)
@@ -1101,7 +1097,7 @@ public class HelloTriangle_1_3 extends Demo {
                 .image(image)
                 .subresourceRange(subresource_range);
 
-            VkDependencyInfo dependency_info = VkDependencyInfo.calloc(stack)
+            var dependency_info = VkDependencyInfo.calloc(stack)
                 .sType(VK_STRUCTURE_TYPE_DEPENDENCY_INFO)
                 .dependencyFlags(0)
                 .pImageMemoryBarriers(image_barrier);
@@ -1117,7 +1113,7 @@ public class HelloTriangle_1_3 extends Demo {
             vkDeviceWaitIdle(context.device);
         }
 
-        for (PerFrame per_frame : context.per_frame) {
+        for (var per_frame : context.per_frame) {
             teardown_per_frame(per_frame);
         }
 
@@ -1184,9 +1180,8 @@ public class HelloTriangle_1_3 extends Demo {
         vk_instance = new Instance(context.instance);
 
         context.surface = window.create_surface(vk_instance);
-        Vector2i extent = window.getExtent();
-        context.swapchain_dimensions.width = extent.x;
-        context.swapchain_dimensions.height = extent.y;
+        var extent = window.getExtent();
+        context.swapchain_dimensions = new SwapchainDimensions(extent.x, extent.y, context.swapchain_dimensions.format());
 
         if (context.surface == NULL) {
             throw new RuntimeException("Failed to create window surface.");
@@ -1207,10 +1202,10 @@ public class HelloTriangle_1_3 extends Demo {
 
     @Override
     public void update() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer index = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var index = stack.mallocInt(1);
 
-            int res = acquire_next_swapchain_image(index);
+            var res = acquire_next_swapchain_image(index);
 
             if (res == VK_SUBOPTIMAL_KHR || res == VK_ERROR_OUT_OF_DATE_KHR) {
                 if (!resize()) {
@@ -1227,12 +1222,14 @@ public class HelloTriangle_1_3 extends Demo {
             render_triangle(index.get(0));
             res = present_image(index.get(0));
 
-            if (res == VK_SUBOPTIMAL_KHR || res == VK_ERROR_OUT_OF_DATE_KHR) {
-                if (!resize()) {
-                    System.err.println("Resize failed");
+            switch (res) {
+                case VK_SUCCESS -> {}
+                case VK_SUBOPTIMAL_KHR, VK_ERROR_OUT_OF_DATE_KHR -> {
+                    if (!resize()) {
+                        System.err.println("Resize failed");
+                    }
                 }
-            } else if (res != VK_SUCCESS) {
-                System.err.println("Failed to present swapchain image.");
+                default -> System.err.println("Failed to present swapchain image.");
             }
         }
     }
@@ -1244,13 +1241,13 @@ public class HelloTriangle_1_3 extends Demo {
             return false;
         }
 
-        try (MemoryStack stack = stackPush()) {
-            VkSurfaceCapabilitiesKHR surface_properties = VkSurfaceCapabilitiesKHR.calloc(stack);
+        try (var stack = stackPush()) {
+            var surface_properties = VkSurfaceCapabilitiesKHR.calloc(stack);
             VK_CHECK(vkGetPhysicalDeviceSurfaceCapabilitiesKHR(context.gpu, context.surface, surface_properties));
 
             // Only rebuild the swapchain if the dimensions have changed
-            if (surface_properties.currentExtent().width() == context.swapchain_dimensions.width &&
-                surface_properties.currentExtent().height() == context.swapchain_dimensions.height) {
+            if (surface_properties.currentExtent().width() == context.swapchain_dimensions.width() &&
+                surface_properties.currentExtent().height() == context.swapchain_dimensions.height()) {
                 return false;
             }
 
@@ -1261,16 +1258,16 @@ public class HelloTriangle_1_3 extends Demo {
         }
     }
 
-    public static void main(String[] args) {
-        int    width  = 1280;
-        int    height = 720;
-        String title  = "Vulkan Samples: Hello Triangle - VK 1.3";
+    static void main() {
+        var width  = 1280;
+        var height = 720;
+        var title  = "Vulkan Samples: Hello Triangle - VK 1.3";
 
         try (
-            Window window = "GLFW".equalsIgnoreCase(System.getProperty("window", "SDL"))
+            var window = "GLFW".equalsIgnoreCase(System.getProperty("window", "SDL"))
                 ? new GLFWWindow(width, height, title)
                 : new SDLWindow(width, height, title);
-            HelloTriangle_1_3 app = new HelloTriangle_1_3()
+            var app = new HelloTriangle_1_3()
         ) {
             app.prepare(window);
             window.mainLoop(app);

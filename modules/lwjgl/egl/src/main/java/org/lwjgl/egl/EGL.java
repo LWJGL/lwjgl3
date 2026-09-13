@@ -76,7 +76,7 @@ public final class EGL {
 
                 @Override
                 public long getFunctionAddress(ByteBuffer functionName) {
-                    long address = callPP(memAddress(functionName), eglGetProcAddress);
+                    var address = callPP(memAddress(functionName), eglGetProcAddress);
                     if (address == NULL) {
                         address = library.getFunctionAddress(functionName);
                         if (address == NULL && Checks.DEBUG_FUNCTIONS) {
@@ -116,8 +116,8 @@ public final class EGL {
 
         caps = null;
 
-        if (functionProvider instanceof NativeResource) {
-            ((NativeResource)functionProvider).free();
+        if (functionProvider instanceof NativeResource resource) {
+            resource.free();
         }
         functionProvider = null;
     }
@@ -145,26 +145,26 @@ public final class EGL {
     }
 
     private static EGLCapabilities createClientCapabilities() {
-        FunctionProvider functionProvider = EGL.functionProvider;
+        var functionProvider = EGL.functionProvider;
         if (functionProvider == null) {
             throw new IllegalStateException("EGL library has not been loaded.");
         }
 
         Set<String> supportedExtensions = new HashSet<>(32);
 
-        long QueryString = functionProvider.getFunctionAddress("eglQueryString");
+        var QueryString = functionProvider.getFunctionAddress("eglQueryString");
 
         // Available on EGL 1.5 or EGL_EXT_client_extensions
-        long extensionsString = callPP(EGL_NO_DISPLAY, EGL_EXTENSIONS, QueryString);
+        var extensionsString = callPP(EGL_NO_DISPLAY, EGL_EXTENSIONS, QueryString);
         if (extensionsString == NULL) {
             callI(functionProvider.getFunctionAddress("eglGetError")); // clear error
         } else {
             // Available on EGL 1.5 only
-            String versionString = memASCIISafe(callPP(EGL_NO_DISPLAY, EGL_VERSION, QueryString));
+            var versionString = memASCIISafe(callPP(EGL_NO_DISPLAY, EGL_VERSION, QueryString));
             if (versionString == null) {
                 callI(functionProvider.getFunctionAddress("eglGetError")); // clear error
             } else {
-                APIVersion version = apiParseVersion(versionString);
+                var version = apiParseVersion(versionString);
                 addEGLVersions(version.major, version.minor, supportedExtensions);
             }
         }
@@ -183,11 +183,11 @@ public final class EGL {
      * @return the {@link EGLCapabilities instance}
      */
     public static EGLCapabilities createDisplayCapabilities(long dpy) {
-        String versionString = eglQueryString(dpy, EGL_VERSION);
+        var versionString = eglQueryString(dpy, EGL_VERSION);
         if (versionString == null) {
             throw new IllegalArgumentException("Invalid EGLDisplay handle specified.");
         }
-        APIVersion version = apiParseVersion(versionString);
+        var version = apiParseVersion(versionString);
         return createDisplayCapabilities(dpy, version.major, version.minor);
     }
 
@@ -203,7 +203,7 @@ public final class EGL {
      * @return the {@link EGLCapabilities instance}
      */
     public static EGLCapabilities createDisplayCapabilities(long dpy, int majorVersion, int minorVersion) {
-        FunctionProvider functionProvider = EGL.functionProvider;
+        var functionProvider = EGL.functionProvider;
         if (functionProvider == null) {
             throw new IllegalStateException("EGL library has not been loaded.");
         }
@@ -213,7 +213,7 @@ public final class EGL {
         // Add EGL versions
         addEGLVersions(majorVersion, minorVersion, supportedExtensions);
         // Parse display EGL_EXTENSIONS string
-        String extensionsString = eglQueryString(dpy, EGL_EXTENSIONS);
+        var extensionsString = eglQueryString(dpy, EGL_EXTENSIONS);
         if (extensionsString != null) {
             addExtensions(extensionsString, supportedExtensions);
         }
@@ -222,12 +222,12 @@ public final class EGL {
     }
 
     private static void addEGLVersions(int MAJOR, int MINOR, Set<String> supportedExtensions) {
-        int[][] versions = new int[][] {
+        var versions = new int[][] {
             {0, 1, 2, 3, 4, 5} // 10, 11, 12, 13, 14, 15
         };
 
-        for (int M = 1; M <= min(MAJOR, versions.length); M++) {
-            for (int m : versions[M - 1]) {
+        for (var M = 1; M <= min(MAJOR, versions.length); M++) {
+            for (var m : versions[M - 1]) {
                 if (M == MAJOR && MINOR < m) {
                     break;
                 }
@@ -238,11 +238,10 @@ public final class EGL {
     }
 
     private static void addExtensions(String extensionsString, Set<String> supportedExtensions) {
-        StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+        var tokenizer = new StringTokenizer(extensionsString);
         while (tokenizer.hasMoreTokens()) {
             supportedExtensions.add(tokenizer.nextToken());
         }
     }
-
 
 }

@@ -7,33 +7,32 @@
 
 package org.lwjgl.util.yoga;
 
-import org.lwjgl.system.*;
 import org.testng.annotations.*;
 
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.util.yoga.YogaConfig.*;
 import static org.lwjgl.util.yoga.YogaNode.*;
-import static org.testng.AssertJUnit.assertEquals;
 import static org.testng.AssertJUnit.*;
+import static org.testng.AssertJUnit.assertEquals;
 
 public class YogaNodeTest {
     @Test
     public void testBaseline() {
-        YogaNode root = createNode();
+        var root = createNode();
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setWidth(100);
         root.setHeight(100);
 
-        YogaNode child1 = createNode();
+        var child1 = createNode();
         child1.setWidth(40);
         child1.setHeight(40);
         root.addChildAt(child1, 0);
 
-        YogaNode child2 = createNode();
+        var child2 = createNode();
         child2.setWidth(40);
         child2.setHeight(40);
-        child2.setBaselineFunction((node, width, height) -> 0);
+        child2.setBaselineFunction((_, _, _) -> 0);
         root.addChildAt(child2, 1);
 
         root.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
@@ -46,8 +45,8 @@ public class YogaNodeTest {
 
     @Test
     public void testMeasure() {
-        YogaNode node = createNode();
-        node.setMeasureFunction((it, width, widthMode, height, heightMode, __result) -> __result
+        var node = createNode();
+        node.setMeasureFunction((_, _, _, _, _, __result) -> __result
             .width(200)
             .height(100));
         node.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
@@ -59,8 +58,8 @@ public class YogaNodeTest {
 
     @Test
     public void testMeasureFloat() {
-        YogaNode node = createNode();
-        node.setMeasureFunction((it, width, widthMode, height, heightMode, __result) -> __result
+        var node = createNode();
+        node.setMeasureFunction((_, _, _, _, _, __result) -> __result
             .width(200.5f)
             .height(100.5f));
         node.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
@@ -72,8 +71,8 @@ public class YogaNodeTest {
 
     @Test
     public void testMeasureFloatMin() {
-        YogaNode node = createNode();
-        node.setMeasureFunction((it, width, widthMode, height, heightMode, __result) -> __result
+        var node = createNode();
+        node.setMeasureFunction((_, _, _, _, _, __result) -> __result
             .width(Float.MIN_VALUE)
             .height(Float.MIN_VALUE));
         node.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
@@ -85,9 +84,9 @@ public class YogaNodeTest {
 
     @Test
     public void testMeasureFloatBigNumber() {
-        YogaNode    node      = createNode();
-        final float bigNumber = (float)10E5;
-        node.setMeasureFunction((it, width, widthMode, height, heightMode, __result) -> __result
+        var       node      = createNode();
+        final var bigNumber = (float)10E5;
+        node.setMeasureFunction((_, _, _, _, _, __result) -> __result
             .width(bigNumber)
             .height(bigNumber));
         node.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
@@ -99,13 +98,13 @@ public class YogaNodeTest {
 
     @Test
     public void testCopyStyle() {
-        try (MemoryStack stack = stackPush()) {
-            YGValue v = YGValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YGValue.malloc(stack);
 
-            YogaNode node0 = createNode();
+            var node0 = createNode();
             assertTrue(YogaConstants.isUndefined(node0.getMaxHeight(v)));
 
-            YogaNode node1 = createNode();
+            var node1 = createNode();
             node1.setMaxHeight(100);
 
             node0.copyStyle(node1);
@@ -115,7 +114,7 @@ public class YogaNodeTest {
 
     @Test
     public void testLayoutMargin() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setWidth(100);
         node.setHeight(100);
         node.setMargin(YogaEdge.START, 1);
@@ -132,7 +131,7 @@ public class YogaNodeTest {
 
     @Test
     public void testLayoutPadding() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setWidth(100);
         node.setHeight(100);
         node.setPadding(YogaEdge.START, 1);
@@ -149,7 +148,7 @@ public class YogaNodeTest {
 
     @Test
     public void testLayoutBorder() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setWidth(100);
         node.setHeight(100);
         node.setBorder(YogaEdge.START, 1);
@@ -166,15 +165,15 @@ public class YogaNodeTest {
 
     @Test
     public void testUseWebDefaults() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
         config.setUseWebDefaults(true);
-        YogaNode node = createNode(config);
+        var node = createNode(config);
         assertEquals(YogaFlexDirection.ROW.getValue(), node.getFlexDirection());
     }
 
     @Test
     public void testPercentPaddingOnRoot() {
-        YogaNode node = createNode();
+        var node = createNode();
         node.setPaddingPercent(YogaEdge.ALL, 10);
         node.calculateLayout(50, 50);
 
@@ -186,12 +185,12 @@ public class YogaNodeTest {
 
     @Test
     public void testDefaultEdgeValues() {
-        YogaNode node = createNode();
+        var node = createNode();
 
-        try (MemoryStack stack = stackPush()) {
-            YogaValue v = YogaValue.malloc(stack);
+        try (var stack = stackPush()) {
+            var v = YogaValue.malloc(stack);
 
-            for (YogaEdge edge : YogaEdge.values()) {
+            for (var edge : YogaEdge.values()) {
                 assertEquals(YogaUnit.UNDEFINED, node.getMargin(edge, v).unit());
                 assertEquals(YogaUnit.UNDEFINED, node.getPadding(edge, v).unit());
                 assertEquals(YogaUnit.UNDEFINED, node.getPosition(edge, v).unit());
@@ -202,20 +201,20 @@ public class YogaNodeTest {
 
     @Test
     public void initiallyHasNewLayout() {
-        YogaNode root = createNode();
+        var root = createNode();
         assertTrue(root.hasNewLayout());
     }
 
     @Test
     public void initialLayoutCanBeMarkedSeen() {
-        YogaNode root = createNode();
+        var root = createNode();
         root.markLayoutSeen();
         assertFalse(root.hasNewLayout());
     }
 
     @Test
     public void calculatingLayoutMarksLayoutAsUnseen() {
-        YogaNode root = createNode();
+        var root = createNode();
         root.markLayoutSeen();
         root.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
         assertTrue(root.hasNewLayout());
@@ -223,7 +222,7 @@ public class YogaNodeTest {
 
     @Test
     public void calculatedLayoutCanBeMarkedSeen() {
-        YogaNode root = createNode();
+        var root = createNode();
         root.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
         root.markLayoutSeen();
         assertFalse(root.hasNewLayout());
@@ -231,7 +230,7 @@ public class YogaNodeTest {
 
     @Test
     public void recalculatingLayoutDoesMarkAsUnseen() {
-        YogaNode root = createNode();
+        var root = createNode();
         root.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
         root.markLayoutSeen();
         root.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
@@ -240,7 +239,7 @@ public class YogaNodeTest {
 
     @Test
     public void resetAlsoResetsLayoutSeen() {
-        YogaNode root = createNode();
+        var root = createNode();
         root.markLayoutSeen();
         root.reset();
         assertTrue(root.hasNewLayout());
@@ -248,19 +247,19 @@ public class YogaNodeTest {
 
     @Test
     public void directionIsPassedThrough() {
-        YogaNode root = createNode();
+        var root = createNode();
 
         root.setDirection(YogaDirection.RTL);
         root.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
 
-        assertEquals(root.getLayoutDirection(), YogaDirection.RTL);
+        assertEquals(YogaDirection.RTL, root.getLayoutDirection());
     }
 
     @Test
     public void testResetApiShouldResetAllLayoutOutputs() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
         config.setErrata(YogaErrata.STRETCH_FLEX_BASIS);
-        YogaNode node = createNode(config);
+        var node = createNode(config);
         node.setWidth(100);
         node.setHeight(100);
         node.setMargin(YogaEdge.START, 1);
@@ -277,10 +276,10 @@ public class YogaNodeTest {
         node.setBorder(YogaEdge.BOTTOM, 4);
         node.setDirection(YogaDirection.RTL);
         node.markLayoutSeen();
-        node.setMeasureFunction((it, width, widthMode, height, heightMode, __result) -> __result
+        node.setMeasureFunction((_, _, _, _, _, __result) -> __result
             .width(100)
             .height(100));
-        node.setBaselineFunction((node1, width, height) -> height);
+        node.setBaselineFunction((_, _, height) -> height);
 
         node.calculateLayout(YogaConstants.UNDEFINED, YogaConstants.UNDEFINED);
 
@@ -300,7 +299,7 @@ public class YogaNodeTest {
         assertEquals(0, (int)node.getLayoutBorder(YogaEdge.RIGHT));
         assertEquals(0, (int)node.getLayoutBorder(YogaEdge.TOP));
         assertEquals(0, (int)node.getLayoutBorder(YogaEdge.BOTTOM));
-        assertEquals(node.getLayoutDirection(), YogaDirection.INHERIT);
+        assertEquals(YogaDirection.INHERIT, node.getLayoutDirection());
         assertTrue(node.hasNewLayout());
         assertFalse(node.isMeasureDefined());
         assertFalse(node.isBaselineDefined());

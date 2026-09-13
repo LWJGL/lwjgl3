@@ -147,7 +147,7 @@ public class Mandelbrot {
         this.window = window;
         this.maxIterations = maxIterations;
 
-        IntBuffer size = BufferUtils.createIntBuffer(2);
+        var size = BufferUtils.createIntBuffer(2);
 
         nglfwGetWindowSize(window.handle, memAddress(size), memAddress(size) + 4);
         ww = size.get(0);
@@ -158,7 +158,7 @@ public class Mandelbrot {
         fbh = size.get(1);
 
         glfwMakeContextCurrent(window.handle);
-        GLCapabilities glCaps = GL.createCapabilities();
+        var glCaps = GL.createCapabilities();
         if (!glCaps.OpenGL30) {
             throw new RuntimeException("OpenGL 3.0 is required to run this demo.");
         }
@@ -172,7 +172,7 @@ public class Mandelbrot {
         try {
             // Find devices with GL sharing support
             {
-                long device = getDevice(platform, platformCaps, deviceType);
+                var device = getDevice(platform, platformCaps, deviceType);
                 if (device == NULL) {
                     device = getDevice(platform, platformCaps, CL_DEVICE_TYPE_CPU);
                 }
@@ -186,7 +186,7 @@ public class Mandelbrot {
             }
 
             // Create the context
-            PointerBuffer ctxProps = BufferUtils.createPointerBuffer(7);
+            var ctxProps = BufferUtils.createPointerBuffer(7);
             switch (Platform.get()) {
                 case WINDOWS:
                     ctxProps
@@ -229,7 +229,7 @@ public class Mandelbrot {
 
             // create command queues for every GPU, setup colormap and init kernels
 
-            IntBuffer colorMapBuffer = BufferUtils.createIntBuffer(32 * 2);
+            var colorMapBuffer = BufferUtils.createIntBuffer(32 * 2);
             initColorMap(colorMapBuffer, 32, Color.BLUE, Color.GREEN, Color.RED);
 
             clColorMap = clCreateBuffer(clContext, CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR, colorMapBuffer, errcode_ret);
@@ -274,7 +274,7 @@ public class Mandelbrot {
             vbo = glGenBuffers();
             glBindBuffer(GL_ARRAY_BUFFER, vbo);
 
-            try (MemoryStack stack = stackPush()) {
+            try (var stack = stackPush()) {
                 glBufferData(GL_ARRAY_BUFFER, stack.floats(
                     0.0f, 0.0f, 0.0f, 0.0f,
                     1.0f, 0.0f, 1.0f, 0.0f,
@@ -285,40 +285,42 @@ public class Mandelbrot {
 
             vsh = glCreateShader(GL_VERTEX_SHADER);
             glShaderSource(vsh,
-                "#version 150\n" +
-                "\n" +
-                "uniform mat4 projection;\n" +
-                "\n" +
-                "uniform vec2 size;\n" +
-                "\n" +
-                "in vec2 posIN;\n" +
-                "in vec2 texIN;\n" +
-                "\n" +
-                "out vec2 texCoord;\n" +
-                "\n" +
-                "void main(void) {\n" +
-                "\tgl_Position = projection * vec4(posIN * size, 0.0, 1.0);\n" +
-                "\ttexCoord = texIN;\n" +
-                "}");
+                """
+                #version 150
+                
+                uniform mat4 projection;
+                
+                uniform vec2 size;
+                
+                in vec2 posIN;
+                in vec2 texIN;
+                
+                out vec2 texCoord;
+                
+                void main(void) {
+                \tgl_Position = projection * vec4(posIN * size, 0.0, 1.0);
+                \ttexCoord = texIN;
+                }""");
             glCompileShader(vsh);
-            String log = glGetShaderInfoLog(vsh, glGetShaderi(vsh, GL_INFO_LOG_LENGTH));
+            var log = glGetShaderInfoLog(vsh, glGetShaderi(vsh, GL_INFO_LOG_LENGTH));
             if (!log.isEmpty()) {
                 log(String.format("VERTEX SHADER LOG: %s", log));
             }
 
             fsh = glCreateShader(GL_FRAGMENT_SHADER);
             glShaderSource(fsh,
-                "#version 150\n" +
-                "\n" +
-                "uniform isampler2D mandelbrot;\n" +
-                "\n" +
-                "in vec2 texCoord;\n" +
-                "\n" +
-                "out vec4 fragColor;\n" +
-                "\n" +
-                "void main(void) {\n" +
-                "\tfragColor = texture(mandelbrot, texCoord) / 255.0;\n" +
-                "}");
+                """
+                #version 150
+                
+                uniform isampler2D mandelbrot;
+                
+                in vec2 texCoord;
+                
+                out vec4 fragColor;
+                
+                void main(void) {
+                \tfragColor = texture(mandelbrot, texCoord) / 255.0;
+                }""");
             glCompileShader(fsh);
             log = glGetShaderInfoLog(fsh, glGetShaderi(fsh, GL_INFO_LOG_LENGTH));
             if (!log.isEmpty()) {
@@ -334,8 +336,8 @@ public class Mandelbrot {
                 log(String.format("PROGRAM LOG: %s", log));
             }
 
-            int posIN = glGetAttribLocation(glProgram, "posIN");
-            int texIN = glGetAttribLocation(glProgram, "texIN");
+            var posIN = glGetAttribLocation(glProgram, "posIN");
+            var texIN = glGetAttribLocation(glProgram, "texIN");
 
             glVertexAttribPointer(posIN, 2, GL_FLOAT, false, 4 * 4, 0);
             glVertexAttribPointer(texIN, 2, GL_FLOAT, false, 4 * 4, 2 * 4);
@@ -454,11 +456,11 @@ public class Mandelbrot {
                 return;
             }
 
-            double scrollX = mouseX - ww * 0.5;
-            double scrollY = mouseY - wh * 0.5;
+            var scrollX = mouseX - ww * 0.5;
+            var scrollY = mouseY - wh * 0.5;
 
-            double zoomX = transformX(scrollX);
-            double zoomY = transformY(scrollY);
+            var zoomX = transformX(scrollX);
+            var zoomY = transformY(scrollY);
 
             zoom *= (1.0 - yoffset * (ctrlDown ? 0.25 : 0.05));
 
@@ -468,17 +470,17 @@ public class Mandelbrot {
     }
 
     private static long getDevice(long platform, CLCapabilities platformCaps, long deviceType) {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
             checkCLError(clGetDeviceIDs(platform, deviceType, null, pi));
 
-            PointerBuffer devices = stack.mallocPointer(pi.get(0));
-            checkCLError(clGetDeviceIDs(platform, deviceType, devices, (IntBuffer)null));
+            var devices = stack.mallocPointer(pi.get(0));
+            checkCLError(clGetDeviceIDs(platform, deviceType, devices, null));
 
-            for (int i = 0; i < devices.capacity(); i++) {
-                long device = devices.get(i);
+            for (var i = 0; i < devices.capacity(); i++) {
+                var device = devices.get(i);
 
-                CLCapabilities caps = CL.createDeviceCapabilities(device, platformCaps);
+                var caps = CL.createDeviceCapabilities(device, platformCaps);
                 if (!(caps.cl_khr_gl_sharing || caps.cl_APPLE_gl_sharing)) {
                     continue;
                 }
@@ -495,7 +497,7 @@ public class Mandelbrot {
     }
 
     void renderLoop() {
-        long startTime = System.currentTimeMillis() + 5000;
+        var  startTime = System.currentTimeMillis() + 5000;
         long fps       = 0;
 
         while (!glfwWindowShouldClose(window.handle)) {
@@ -516,7 +518,7 @@ public class Mandelbrot {
             if (startTime > System.currentTimeMillis()) {
                 fps++;
             } else {
-                long timeUsed = 5000 + (startTime - System.currentTimeMillis());
+                var timeUsed = 5000 + (startTime - System.currentTimeMillis());
                 startTime = System.currentTimeMillis() + 5000;
                 log(String.format(
                     "%s: %d frames in 5 seconds = %.2f",
@@ -542,7 +544,7 @@ public class Mandelbrot {
             return;
         }
 
-        int errcode = release.invoke(object);
+        var errcode = release.invoke(object);
         checkCLError(errcode);
     }
 
@@ -601,13 +603,13 @@ public class Mandelbrot {
     }
 
     private void computeCL(boolean is64bit) {
-        double minX = transformX(-ww * 0.5) + offsetX;
-        double maxX = transformX(ww * 0.5) + offsetX;
-        double minY = transformY(-wh * 0.5) + offsetY;
-        double maxY = transformY(wh * 0.5) + offsetY;
+        var minX = transformX(-ww * 0.5) + offsetX;
+        var maxX = transformX(ww * 0.5) + offsetX;
+        var minY = transformY(-wh * 0.5) + offsetY;
+        var maxY = transformY(wh * 0.5) + offsetY;
 
-        double rangeX = maxX - minX;
-        double rangeY = maxY - minY;
+        var rangeX = maxX - minX;
+        var rangeY = maxY - minY;
 
         kernel2DGlobalWorkSize.put(0, ww).put(1, wh);
 
@@ -630,7 +632,7 @@ public class Mandelbrot {
         }
 
         // acquire GL objects, and enqueue a kernel with a probe from the list
-        int errcode = clEnqueueAcquireGLObjects(clQueue, clTexture, null, null);
+        var errcode = clEnqueueAcquireGLObjects(clQueue, clTexture, null, null);
         checkCLError(errcode);
 
         errcode = clEnqueueNDRangeKernel(clQueue, clKernel, 2,
@@ -669,7 +671,7 @@ public class Mandelbrot {
                 glFenceFromCLEvent = NULL;
             }
 
-            int errcode = clReleaseEvent(clEvent);
+            var errcode = clReleaseEvent(clEvent);
             clEvent = NULL;
             checkCLError(errcode);
         }
@@ -684,12 +686,12 @@ public class Mandelbrot {
 
     private void buildProgram() {
         if (clProgram != NULL) {
-            int errcode = clReleaseProgram(clProgram);
+            var errcode = clReleaseProgram(clProgram);
             checkCLError(errcode);
         }
 
-        PointerBuffer strings = BufferUtils.createPointerBuffer(1);
-        PointerBuffer lengths = BufferUtils.createPointerBuffer(1);
+        var strings = BufferUtils.createPointerBuffer(1);
+        var lengths = BufferUtils.createPointerBuffer(1);
 
         strings.put(0, source);
         lengths.put(0, source.remaining());
@@ -697,10 +699,10 @@ public class Mandelbrot {
         clProgram = clCreateProgramWithSource(clContext, strings, lengths, errcode_ret);
         checkCLError(errcode_ret);
 
-        CountDownLatch latch = new CountDownLatch(1);
+        var latch = new CountDownLatch(1);
 
         // disable 64bit floating point math if not available
-        StringBuilder options = new StringBuilder("-D USE_TEXTURE");
+        var options = new StringBuilder("-D USE_TEXTURE");
         if (doublePrecision && isDoubleFPAvailable(deviceCaps)) {
             //cl_khr_fp64
             options.append(" -D DOUBLE_FP");
@@ -714,13 +716,13 @@ public class Mandelbrot {
         log("OpenCL COMPILER OPTIONS: " + options);
 
         CLProgramCallback buildCallback;
-        int errcode = clBuildProgram(clProgram, device, options, buildCallback = CLProgramCallback.create((program, user_data) -> {
+        var errcode = clBuildProgram(clProgram, device, options, buildCallback = CLProgramCallback.create((program, user_data) -> {
             log(String.format(
                 "The cl_program [0x%X] was built %s",
                 program,
                 getProgramBuildInfoInt(program, device, CL_PROGRAM_BUILD_STATUS) == CL_SUCCESS ? "successfully" : "unsuccessfully"
             ));
-            String log = getProgramBuildInfoStringASCII(program, device, CL_PROGRAM_BUILD_LOG);
+            var log = getProgramBuildInfoStringASCII(program, device, CL_PROGRAM_BUILD_LOG);
             if (!log.isEmpty()) {
                 log(String.format("BUILD LOG:\n----\n%s\n-----", log));
             }
@@ -767,7 +769,7 @@ public class Mandelbrot {
 
         glUniform2f(sizeUniform, ww, wh);
 
-        FloatBuffer projectionMatrix = BufferUtils.createFloatBuffer(4 * 4);
+        var projectionMatrix = BufferUtils.createFloatBuffer(4 * 4);
         glOrtho(0.0f, ww, 0.0f, wh, 0.0f, 1.0f, projectionMatrix);
         glUniformMatrix4fv(projectionUniform, false, projectionMatrix);
 
@@ -832,29 +834,29 @@ public class Mandelbrot {
     }
 
     private static void initColorMap(IntBuffer colorMap, int stepSize, Color... colors) {
-        for (int n = 0; n < colors.length - 1; n++) {
-            Color color = colors[n];
+        for (var n = 0; n < colors.length - 1; n++) {
+            var color = colors[n];
 
-            int r0 = color.getRed();
-            int g0 = color.getGreen();
-            int b0 = color.getBlue();
+            var r0 = color.getRed();
+            var g0 = color.getGreen();
+            var b0 = color.getBlue();
 
             color = colors[n + 1];
 
-            int r1 = color.getRed();
-            int g1 = color.getGreen();
-            int b1 = color.getBlue();
+            var r1 = color.getRed();
+            var g1 = color.getGreen();
+            var b1 = color.getBlue();
 
-            int deltaR = r1 - r0;
-            int deltaG = g1 - g0;
-            int deltaB = b1 - b0;
+            var deltaR = r1 - r0;
+            var deltaG = g1 - g0;
+            var deltaB = b1 - b0;
 
-            for (int step = 0; step < stepSize; step++) {
-                float alpha = (float)step / (stepSize - 1);
+            for (var step = 0; step < stepSize; step++) {
+                var alpha = (float)step / (stepSize - 1);
 
-                int r = (int)(r0 + alpha * deltaR);
-                int g = (int)(g0 + alpha * deltaG);
-                int b = (int)(b0 + alpha * deltaB);
+                var r = (int)(r0 + alpha * deltaR);
+                var g = (int)(g0 + alpha * deltaG);
+                var b = (int)(b0 + alpha * deltaB);
 
                 colorMap.put((r << 0) | (g << 8) | (b << 16));
             }

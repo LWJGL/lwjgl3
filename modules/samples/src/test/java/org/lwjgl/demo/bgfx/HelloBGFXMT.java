@@ -53,15 +53,13 @@ public final class HelloBGFXMT implements AutoCloseable {
             throw new RuntimeException("Error creating GLFW window");
         }
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, _) -> {
             if (action == GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
             }
         });
     }
@@ -75,20 +73,20 @@ public final class HelloBGFXMT implements AutoCloseable {
         Objects.requireNonNull(glfwSetErrorCallback(null)).free();
     }
 
-    public static void main(String[] args) {
-        int width  = 1024;
-        int height = 480;
-        try (HelloBGFXMT bgfx = new HelloBGFXMT(width, height)) {
+    static void main() {
+        var width  = 1024;
+        var height = 480;
+        try (var bgfx = new HelloBGFXMT(width, height)) {
             bgfx.runEventLoop(width, height);
         }
     }
 
     private void runEventLoop(int width, int height) {
-        AtomicBoolean hasError = new AtomicBoolean();
+        var hasError = new AtomicBoolean();
 
-        CountDownLatch graphicsLatch = new CountDownLatch(1);
-        Thread graphicsThread = new Thread(() -> {
-            try (GraphicsRenderer graphicsRenderer = new GraphicsRenderer(window, width, height)) {
+        var graphicsLatch = new CountDownLatch(1);
+        var graphicsThread = new Thread(() -> {
+            try (var graphicsRenderer = new GraphicsRenderer(window, width, height)) {
                 graphicsLatch.countDown();
 
                 while (!glfwWindowShouldClose(window)) {
@@ -131,8 +129,8 @@ public final class HelloBGFXMT implements AutoCloseable {
         private final ByteBuffer logo;
 
         GraphicsRenderer(long window, int width, int height) {
-            try (MemoryStack stack = stackPush()) {
-                BGFXInit init = BGFXInit.malloc(stack);
+            try (var stack = stackPush()) {
+                var init = BGFXInit.malloc(stack);
                 bgfx_init_ctor(init);
                 init
                     //.type(BGFX_RENDERER_TYPE_OPENGL)
@@ -142,8 +140,7 @@ public final class HelloBGFXMT implements AutoCloseable {
                         .reset(BGFX_RESET_VSYNC));
 
                 switch (Platform.get()) {
-                    case FREEBSD:
-                    case LINUX:
+                    case FREEBSD, LINUX -> {
                         if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
                             init.platformData()
                                 .ndt(GLFWNativeWayland.glfwGetWaylandDisplay())
@@ -154,15 +151,9 @@ public final class HelloBGFXMT implements AutoCloseable {
                                 .ndt(GLFWNativeX11.glfwGetX11Display())
                                 .nwh(GLFWNativeX11.glfwGetX11Window(window));
                         }
-                        break;
-                    case MACOSX:
-                        init.platformData()
-                            .nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
-                        break;
-                    case WINDOWS:
-                        init.platformData()
-                            .nwh(GLFWNativeWin32.glfwGetWin32Window(window));
-                        break;
+                    }
+                    case MACOSX -> init.platformData().nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
+                    case WINDOWS -> init.platformData().nwh(GLFWNativeWin32.glfwGetWin32Window(window));
                 }
 
                 if (!bgfx_init(init)) {

@@ -8,7 +8,6 @@ import org.lwjgl.system.*;
 import org.lwjgl.system.jawt.*;
 
 import java.awt.*;
-import java.lang.reflect.*;
 import java.util.regex.*;
 
 import static org.lwjgl.glfw.GLFWNativeCocoa.*;
@@ -23,8 +22,8 @@ final class EmbeddedFrameUtil {
     private static final JAWT awt;
 
     static {
-        Pattern p = Pattern.compile("^(?:1[.])?([1-9][0-9]*)[.-]");
-        Matcher m = p.matcher(System.getProperty("java.version"));
+        var p = Pattern.compile("^(?:1[.])?([1-9][0-9]*)[.-]");
+        var m = p.matcher(System.getProperty("java.version"));
 
         if (!m.find()) {
             throw new IllegalStateException("Failed to parse java.version");
@@ -43,39 +42,27 @@ final class EmbeddedFrameUtil {
     }
 
     private static String getEmbeddedFrameImpl() {
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                return "sun.awt.X11.XEmbeddedFrame";
-            case MACOSX:
-                return "sun.lwawt.macosx.CViewEmbeddedFrame";
-            case WINDOWS:
-                return "sun.awt.windows.WEmbeddedFrame";
-            default:
-                throw new IllegalStateException();
-        }
+        return switch (Platform.get()) {
+            case FREEBSD, LINUX -> "sun.awt.X11.XEmbeddedFrame";
+            case MACOSX -> "sun.lwawt.macosx.CViewEmbeddedFrame";
+            case WINDOWS -> "sun.awt.windows.WEmbeddedFrame";
+        };
     }
 
     private static long getEmbeddedFrameHandle(long window) {
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                return glfwGetX11Window(window);
-            case MACOSX:
-                return glfwGetCocoaView(window);
-            case WINDOWS:
-                return glfwGetWin32Window(window);
-            default:
-                throw new IllegalStateException();
-        }
+        return switch (Platform.get()) {
+            case FREEBSD, LINUX -> glfwGetX11Window(window);
+            case MACOSX -> glfwGetCocoaView(window);
+            case WINDOWS -> glfwGetWin32Window(window);
+        };
     }
 
     static Frame embeddedFrameCreate(long window) {
         if (JAVA_VERSION < 9) {
             try {
                 @SuppressWarnings("unchecked")
-                Class<? extends Frame> EmdeddedFrame = (Class<? extends Frame>)Class.forName(getEmbeddedFrameImpl());
-                Constructor<? extends Frame> c = EmdeddedFrame.getConstructor(long.class);
+                var EmdeddedFrame = (Class<? extends Frame>)Class.forName(getEmbeddedFrameImpl());
+                var c = EmdeddedFrame.getConstructor(long.class);
 
                 return c.newInstance(getEmbeddedFrameHandle(window));
             } catch (Exception e) {
@@ -104,7 +91,7 @@ final class EmbeddedFrameUtil {
     static void embeddedFrameSetBounds(Frame embeddedFrame, int x, int y, int width, int height) {
         if (JAVA_VERSION < 9) {
             try {
-                Method setLocationPrivate = embeddedFrame
+                var setLocationPrivate = embeddedFrame
                     .getClass()
                     .getSuperclass()
                     .getDeclaredMethod("setBoundsPrivate", int.class, int.class, int.class, int.class);

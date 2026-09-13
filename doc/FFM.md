@@ -25,8 +25,6 @@ This backend is implemented using the new runtime bindings generator in the core
   - Use `Configuration.FFM_UPCALL_ARENA` to change the implicit arena type.
   - The `ffmScoped*` methods can be used to specify a user managed arena for upcall allocation, which is highly recommended. The caller closes this arena; `Callback.free()` still removes the callback from LWJGL's registry.
 
-If an application faces unexpected compatibility or performance issues with the FFM backend, LWJGL publishes an additional core module artifact that is missing the FFM backend. The coordinates are `org.lwjgl:lwjgl:<version>:unsafe`, so simply add the `unsafe` classifier to the core module dependency to revert back to the JNI/Unsafe backend.
-
 ## Known issues with the bindings generator
 
 * The entire API is in preview and subject to change.
@@ -93,6 +91,6 @@ Upcalls and structs/unions require the definition of a binder instance for each 
 
 ### Examples
 
-* For complete demos, see the `modules/samples/src/test/java25/org/lwjgl/demo` package.
-* For benchmarks, see the `modules/samples/src/test/java25/org/lwjgl/jmh` package.
-* For struct/union examples, see the `modules/lwjgl/core25/src/test/java/org/lwjgl/system/ffm/StructTest.java` unit test.
+* For complete demos, see the `modules/samples/src/test/java/org/lwjgl/demo` package.
+* For benchmarks, see the `modules/samples/src/test/java/org/lwjgl/jmh` package.
+* For struct/union examples, see the `modules/lwjgl/core/src/test/java/org/lwjgl/system/ffm` unit test.

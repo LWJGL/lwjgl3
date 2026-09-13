@@ -65,7 +65,7 @@ public final class GLES {
         }
     }
 
-    private GLES() {}
+    private GLES() { }
 
     /** Ensures that the lwjgl_opengles shared library has been loaded. */
     static void initialize() {
@@ -87,14 +87,13 @@ public final class GLES {
     }
 
     private static @Nullable SharedLibrary getContextProvider() {
-        SharedLibrary GL = null;
+        var contextAPI = Configuration.OPENGLES_CONTEXT_API.get();
 
-        String contextAPI = Configuration.OPENGLES_CONTEXT_API.get();
-        if ("native".equals(contextAPI)) {
-            GL = loadNative();
-        } else if ("OSMesa".equals(contextAPI)) {
-            GL = loadOSMesa();
-        }
+        SharedLibrary GL = switch (contextAPI) {
+            case "native" -> loadNative();
+            case "OSMesa" -> loadOSMesa();
+            case null, default -> null;
+        };
 
         if (GL == null) {
             GL = loadEGL();
@@ -112,20 +111,17 @@ public final class GLES {
             private final long GetProcAddress;
 
             {
-                long GetProcAddress = NULL;
-
-                switch (Platform.get()) {
-                    case FREEBSD:
-                    case LINUX:
-                        GetProcAddress = library.getFunctionAddress("glXGetProcAddress");
-                        if (GetProcAddress == NULL) {
-                            GetProcAddress = library.getFunctionAddress("glXGetProcAddressARB");
+                var GetProcAddress = switch (Platform.get()) {
+                    case FREEBSD, LINUX -> {
+                        var address = library.getFunctionAddress("glXGetProcAddress");
+                        if (address == NULL) {
+                            address = library.getFunctionAddress("glXGetProcAddressARB");
                         }
-                        break;
-                    case WINDOWS:
-                        GetProcAddress = library.getFunctionAddress("wglGetProcAddress");
-                        break;
-                }
+                        yield address;
+                    }
+                    case WINDOWS -> library.getFunctionAddress("wglGetProcAddress");
+                    default -> NULL;
+                };
                 if (GetProcAddress == NULL) {
                     GetProcAddress = library.getFunctionAddress("eglGetProcAddress");
                 }
@@ -138,7 +134,7 @@ public final class GLES {
 
             @Override
             public long getFunctionAddress(ByteBuffer functionName) {
-                long address = GetProcAddress == NULL ? NULL : callPP(memAddress(functionName), GetProcAddress);
+                var address = GetProcAddress == NULL ? NULL : callPP(memAddress(functionName), GetProcAddress);
                 if (address == NULL) {
                     address = library.getFunctionAddress(functionName);
                 }
@@ -150,7 +146,7 @@ public final class GLES {
     private static @Nullable SharedLibrary loadEGL() {
         try {
             return Library.loadNative(GLES.class, "org.lwjgl.opengles", Configuration.EGL_LIBRARY_NAME, Configuration.EGL_LIBRARY_NAME_DEFAULTS());
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             apiLog("[GLES] Failed to initialize context management based on EGL");
             return null;
         }
@@ -159,7 +155,7 @@ public final class GLES {
     private static @Nullable SharedLibrary loadNative() {
         try {
             return Library.loadNative(GLES.class, "org.lwjgl.opengles", Configuration.OPENGL_LIBRARY_NAME, Configuration.OPENGL_LIBRARY_NAME_DEFAULTS());
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             apiLog("[GLES] Failed to initialize context management based on native OpenGL platform API");
             return null;
         }
@@ -168,14 +164,14 @@ public final class GLES {
     private static @Nullable SharedLibrary loadOSMesa() {
         try {
             return Library.loadNative(GLES.class, "org.lwjgl.opengles", Configuration.OPENGL_OSMESA_LIBRARY_NAME, Configuration.OPENGL_OSMESA_LIBRARY_NAME_DEFAULTS());
-        } catch (Throwable ignored) {
+        } catch (Throwable _) {
             apiLog("[GLES] Failed to initialize context management based on OSMesa");
             return null;
         }
     }
 
     private static void create(SharedLibrary GLES) {
-        SharedLibrary contextProvider = getContextProvider();
+        var contextProvider = getContextProvider();
         if (contextProvider == null) {
             GLES.free();
             throw new IllegalStateException("There is no OpenGL ES context management API available.");
@@ -184,7 +180,7 @@ public final class GLES {
         SharedLibrary provider = new SharedLibrary.Delegate(GLES) {
             @Override
             public long getFunctionAddress(ByteBuffer functionName) {
-                long address = contextProvider.getFunctionAddress(functionName);
+                var address = contextProvider.getFunctionAddress(functionName);
                 if (address == NULL) {
                     address = library.getFunctionAddress(functionName);
                     if (address == NULL && DEBUG_FUNCTIONS) {
@@ -231,8 +227,8 @@ public final class GLES {
 
         ThreadLocalUtil.setFunctionMissingAddresses(0);
 
-        if (functionProvider instanceof NativeResource) {
-            ((NativeResource)functionProvider).free();
+        if (functionProvider instanceof NativeResource resource) {
+            resource.free();
         }
         functionProvider = null;
     }
@@ -265,9 +261,10 @@ public final class GLES {
     private static GLESCapabilities checkCapabilities(@Nullable GLESCapabilities caps) {
         if (caps == null) {
             throw new IllegalStateException(
-                "No GLESCapabilities instance set for the current thread. Possible solutions:\n" +
-                "\ta) Call GLES.createCapabilities() after making a context current in the current thread.\n" +
-                "\tb) Call GLES.setCapabilities() if a GLESCapabilities instance already exists for the current context."
+                """
+                No GLESCapabilities instance set for the current thread. Possible solutions:
+                \ta) Call GLES.createCapabilities() after making a context current in the current thread.
+                \tb) Call GLES.setCapabilities() if a GLESCapabilities instance already exists for the current context."""
             );
         }
         return caps;
@@ -299,16 +296,16 @@ public final class GLES {
      * @throws IllegalStateException if no OpenGL ES context is current in the current thread
      */
     public static GLESCapabilities createCapabilities(@Nullable IntFunction<PointerBuffer> bufferFactory) {
-        FunctionProvider functionProvider = GLES.functionProvider;
+        var functionProvider = GLES.functionProvider;
         if (functionProvider == null) {
             throw new IllegalStateException("OpenGL ES library not been loaded.");
         }
 
         // We don't have a current GLESCapabilities when this method is called
         // so we have to use the native bindings directly.
-        long GetError    = functionProvider.getFunctionAddress("glGetError");
-        long GetString   = functionProvider.getFunctionAddress("glGetString");
-        long GetIntegerv = functionProvider.getFunctionAddress("glGetIntegerv");
+        var GetError    = functionProvider.getFunctionAddress("glGetError");
+        var GetString   = functionProvider.getFunctionAddress("glGetString");
+        var GetIntegerv = functionProvider.getFunctionAddress("glGetIntegerv");
 
         if (GetError == NULL || GetString == NULL || GetIntegerv == NULL) {
             throw new IllegalStateException(
@@ -316,7 +313,7 @@ public final class GLES {
             );
         }
 
-        int errorCode = callI(GetError);
+        var errorCode = callI(GetError);
         if (errorCode != GL_NO_ERROR) {
             apiLog(String.format("An OpenGL ES context was in an error state before the creation of its capabilities instance. Error: [0x%X]", errorCode));
         }
@@ -324,8 +321,8 @@ public final class GLES {
         int majorVersion;
         int minorVersion;
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.ints(0);
+        try (var stack = stackPush()) {
+            var pi = stack.ints(0);
 
             // Try the 3.0+ version query first
             callPV(GL_MAJOR_VERSION, memAddress(pi), GetIntegerv);
@@ -335,12 +332,12 @@ public final class GLES {
                 minorVersion = pi.get(0);
             } else {
                 // Fallback to the string query.
-                String versionString = memUTF8Safe(callP(GL_VERSION, GetString));
+                var versionString = memUTF8Safe(callP(GL_VERSION, GetString));
                 if (versionString == null || callI(GetError) != GL_NO_ERROR) {
                     throw new IllegalStateException("There is no OpenGL ES context current in the current thread.");
                 }
 
-                APIVersion version = apiParseVersion(versionString);
+                var version = apiParseVersion(versionString);
 
                 majorVersion = version.major;
                 minorVersion = version.minor;
@@ -359,12 +356,12 @@ public final class GLES {
 
         Set<String> supportedExtensions = new HashSet<>(128);
 
-        int maxMajor = min(majorVersion, GL_VERSIONS.length);
+        var maxMajor = min(majorVersion, GL_VERSIONS.length);
         if (MAX_VERSION != null) {
             maxMajor = min(MAX_VERSION.major, maxMajor);
         }
-        for (int M = 2; M <= maxMajor; M++) {
-            int maxMinor = GL_VERSIONS[M - 1];
+        for (var M = 2; M <= maxMajor; M++) {
+            var maxMinor = GL_VERSIONS[M - 1];
             if (M == majorVersion) {
                 maxMinor = min(minorVersion, maxMinor);
             }
@@ -372,16 +369,16 @@ public final class GLES {
                 maxMinor = min(MAX_VERSION.minor, maxMinor);
             }
 
-            for (int m = 0; m <= maxMinor; m++) {
+            for (var m = 0; m <= maxMinor; m++) {
                 supportedExtensions.add("GLES" + M + m);
             }
         }
 
         if (majorVersion < 3) {
             // Parse EXTENSIONS string
-            String extensionsString = memASCIISafe(callP(GL_EXTENSIONS, GetString));
+            var extensionsString = memASCIISafe(callP(GL_EXTENSIONS, GetString));
             if (extensionsString != null) {
-                StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+                var tokenizer = new StringTokenizer(extensionsString);
                 while (tokenizer.hasMoreTokens()) {
                     supportedExtensions.add(tokenizer.nextToken());
                 }
@@ -390,21 +387,21 @@ public final class GLES {
             // Use indexed EXTENSIONS
             int extensionCount;
 
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer pi = stack.ints(0);
+            try (var stack = stackPush()) {
+                var pi = stack.ints(0);
 
                 callPV(GL_NUM_EXTENSIONS, memAddress(pi), GetIntegerv);
                 extensionCount = pi.get(0);
             }
 
-            long GetStringi = apiGetFunctionAddress(functionProvider, "glGetStringi");
-            for (int i = 0; i < extensionCount; i++) {
+            var GetStringi = apiGetFunctionAddress(functionProvider, "glGetStringi");
+            for (var i = 0; i < extensionCount; i++) {
                 supportedExtensions.add(memASCII(callP(GL_EXTENSIONS, i, GetStringi)));
             }
         }
         apiFilterExtensions(supportedExtensions, Configuration.OPENGLES_EXTENSION_FILTER);
 
-        GLESCapabilities caps = new GLESCapabilities(functionProvider, supportedExtensions, bufferFactory == null ? BufferUtils::createPointerBuffer : bufferFactory);
+        var caps = new GLESCapabilities(functionProvider, supportedExtensions, bufferFactory == null ? BufferUtils::createPointerBuffer : bufferFactory);
 
         setCapabilities(caps);
 

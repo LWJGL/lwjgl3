@@ -4,16 +4,17 @@
  */
 package org.lwjgl.demo.util.ktx;
 
-import org.lwjgl.util.ktx.KTX;
 import org.lwjgl.util.ktx.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.util.ktx.KTX.*;
 import static org.testng.Assert.*;
 
-public class HelloKTX {
+public final class HelloKTX {
 
-    public static void main(String[] args) {
+    private HelloKTX() { }
+
+    static void main() {
         // For now just verify that both ktx and ktx_read load correctly
         System.out.println("KTX_ETC1S_DEFAULT_COMPRESSION_LEVEL = " + KTX_ETC1S_DEFAULT_COMPRESSION_LEVEL);
 

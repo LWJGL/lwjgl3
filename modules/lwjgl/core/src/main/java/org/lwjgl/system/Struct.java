@@ -101,7 +101,7 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
     }
 
     protected static long __checkMalloc(int elements, int elementSize) {
-        long bytes = (elements & 0xFFFF_FFFFL) * elementSize;
+        var bytes = (elements & 0xFFFF_FFFFL) * elementSize;
         if (DEBUG) {
             if (elements < 0) {
                 throw new IllegalArgumentException("Invalid number of elements");
@@ -138,7 +138,7 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
      * @param SIZEOF the size of each struct, in bytes
      */
     public static void validate(long array, int count, int SIZEOF, StructValidation validation) {
-        for (int i = 0; i < count; i++) {
+        for (var i = 0; i < count; i++) {
             validation.validate(array + Integer.toUnsignedLong(i) * SIZEOF);
         }
     }
@@ -175,8 +175,8 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
     protected static class Layout extends Member {
         final Member[] members;
 
-        Layout(int size, int alignment, boolean forceAlignment, Member[] members) {
-            super(size, alignment, forceAlignment);
+        Layout(int size, int alignment, boolean forcedAlignment, Member[] members) {
+            super(size, alignment, forcedAlignment);
             this.members = members;
         }
 
@@ -219,16 +219,16 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
     protected static Layout __union(int packAlignment, int alignas, Member... members) {
         List<Member> union = new ArrayList<>(members.length);
 
-        int size      = 0;
-        int alignment = alignas;
-        for (Member m : members) {
+        var size      = 0;
+        var alignment = alignas;
+        for (var m : members) {
             size = max(size, m.size);
             alignment = max(alignment, m.getAlignment(packAlignment));
 
             m.offset = 0;
             union.add(m);
-            if (m instanceof Layout) {
-                addNestedMembers(m, union, 0);
+            if (m instanceof Layout layout) {
+                addNestedMembers(layout, union, 0);
             }
         }
 
@@ -242,10 +242,10 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
     protected static Layout __struct(int packAlignment, int alignas, Member... members) {
         List<Member> struct = new ArrayList<>(members.length);
 
-        int size      = 0;
-        int alignment = alignas;
-        for (Member m : members) {
-            int memberAlignment = m.getAlignment(packAlignment);
+        var size      = 0;
+        var alignment = alignas;
+        for (var m : members) {
+            var memberAlignment = m.getAlignment(packAlignment);
 
             m.offset = align(size, memberAlignment);
 
@@ -253,8 +253,8 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
             alignment = max(alignment, memberAlignment);
 
             struct.add(m);
-            if (m instanceof Layout) {
-                addNestedMembers(m, struct, m.offset);
+            if (m instanceof Layout layout) {
+                addNestedMembers(layout, struct, m.offset);
             }
         }
 
@@ -264,10 +264,8 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
         return new Layout(size, alignment, alignas != 0, struct.toArray(new Member[0]));
     }
 
-    private static void addNestedMembers(Member nested, List<Member> members, int offset) {
-        Layout layout = (Layout)nested;
-
-        for (Member m : layout.members) {
+    private static void addNestedMembers(Layout layout, List<Member> members, int offset) {
+        for (var m : layout.members) {
             m.offset += offset;
             members.add(m);
         }

@@ -18,19 +18,19 @@ import static org.testng.AssertJUnit.assertEquals;
 public class YGFlexTest {
     @Test
     public void test_flex_basis_flex_grow_column() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexGrow(1f);
         root_child0.setFlexBasis(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexGrow(1f);
         root.addChildAt(root_child1, 1);
         root.setDirection(YogaDirection.LTR);
@@ -72,21 +72,21 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_shrink_flex_grow_row() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(500f);
         root.setHeight(500f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexShrink(1f);
         root_child0.setWidth(500f);
         root_child0.setHeight(100f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexShrink(1f);
         root_child1.setWidth(500f);
         root_child1.setHeight(100f);
@@ -130,21 +130,21 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_shrink_flex_grow_child_flex_shrink_other_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(500f);
         root.setHeight(500f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexShrink(1f);
         root_child0.setWidth(500f);
         root_child0.setHeight(100f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexGrow(1f);
         root_child1.setFlexShrink(1f);
         root_child1.setWidth(500f);
@@ -189,20 +189,20 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_basis_flex_grow_row() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexGrow(1f);
         root_child0.setFlexBasis(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexGrow(1f);
         root.addChildAt(root_child1, 1);
         root.setDirection(YogaDirection.LTR);
@@ -244,19 +244,19 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_basis_flex_shrink_column() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexShrink(1f);
         root_child0.setFlexBasis(100f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexBasis(50f);
         root.addChildAt(root_child1, 1);
         root.setDirection(YogaDirection.LTR);
@@ -298,20 +298,20 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_basis_flex_shrink_row() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexShrink(1f);
         root_child0.setFlexBasis(100f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexBasis(50f);
         root.addChildAt(root_child1, 1);
         root.setDirection(YogaDirection.LTR);
@@ -353,24 +353,24 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_shrink_to_zero() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setHeight(75f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexShrink(1f);
         root_child1.setWidth(50f);
         root_child1.setHeight(50f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child2 = createNode(config);
+        var root_child2 = createNode(config);
         root_child2.setWidth(50f);
         root_child2.setHeight(50f);
         root.addChildAt(root_child2, 2);
@@ -423,25 +423,25 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_basis_overrides_main_size() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexGrow(1f);
         root_child0.setFlexBasis(50f);
         root_child0.setHeight(20f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexGrow(1f);
         root_child1.setHeight(10f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child2 = createNode(config);
+        var root_child2 = createNode(config);
         root_child2.setFlexGrow(1f);
         root_child2.setHeight(10f);
         root.addChildAt(root_child2, 2);
@@ -494,17 +494,17 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_grow_shrink_at_most() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexGrow(1f);
         root_child0_child0.setFlexShrink(1f);
         root_child0.addChildAt(root_child0_child0, 0);
@@ -547,23 +547,23 @@ public class YGFlexTest {
 
     @Test
     public void test_flex_grow_less_than_factor_one() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(200f);
         root.setHeight(500f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexGrow(0.2f);
         root_child0.setFlexBasis(40f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexGrow(0.2f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child2 = createNode(config);
+        var root_child2 = createNode(config);
         root_child2.setFlexGrow(0.4f);
         root.addChildAt(root_child2, 2);
         root.setDirection(YogaDirection.LTR);

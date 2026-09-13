@@ -531,13 +531,9 @@ public interface Mapping<L extends MemoryLayout> {
 
         Pointer(MemoryLayout targetLayout) {
             var name = targetLayout.name().orElseThrow();
-            this(name + (name.endsWith("*") ? "*" : " *"), targetLayout);
-        }
-
-        private Pointer(String name, MemoryLayout targetLayout) {
             this(ValueLayout.ADDRESS
                 .withTargetLayout(targetLayout)
-                .withName(name));
+                .withName(name + (name.endsWith("*") ? "*" : " *")));
         }
 
         @Override public Pointer withByteAlignment(long byteAlignment) { return new Pointer(layout.withByteAlignment(byteAlignment)); }
@@ -556,12 +552,8 @@ public interface Mapping<L extends MemoryLayout> {
         }
 
         public Sequence(String name, DataMapping<?> elementMapping, long elementCount) {
-            this(name, elementMapping.layout(), elementCount);
-        }
-
-        private Sequence(String name, MemoryLayout elementLayout, long elementCount) {
             this(MemoryLayout
-                .sequenceLayout(elementCount, elementLayout)
+                .sequenceLayout(elementCount, elementMapping.layout())
                 .withName(name)
             );
         }

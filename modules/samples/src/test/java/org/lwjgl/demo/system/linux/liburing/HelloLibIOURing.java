@@ -7,10 +7,10 @@ package org.lwjgl.demo.system.linux.liburing;
 import org.lwjgl.system.*;
 import org.lwjgl.system.linux.*;
 import org.lwjgl.system.linux.liburing.*;
-import sun.misc.*;
 
 import java.io.*;
-import java.lang.reflect.*;
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import static java.lang.Math.*;
@@ -28,27 +28,26 @@ import static org.lwjgl.system.linux.liburing.LibIOURing.*;
  *
  * <p>This sample simply reads a file repeatedly to a pre-allocated buffer. It is not representative of real workloads, nor does it do a good job of showcasing
  * io_uring's advantages. However it does demonstrate a working io_uring I/O loop with advanced features, like {@code IORING_REGISTER_BUFFERS},
- * {@code IORING_REGISTER_FILES} and {@code IOSQE_ASYNC}. It is also configured with {@code IORING_SETUP_SQPOLL} (submission queue polling from a kernel
- * thread, IRQ-driven completion), which means zero syscalls in the I/O loop.</p>
+ * {@code IORING_REGISTER_FILES} and {@code IOSQE_ASYNC}. It is also configured with {@code IORING_SETUP_SQPOLL} (submission queue polling from a kernel thread,
+ * IRQ-driven completion), which means zero syscalls in the I/O loop.</p>
  *
- * <p>This implementation works correctly on x86 but may fail on other architectures because of Java 8 limitations. Users are advised to replace the Unsafe
- * fences/accesses below with Java 9+ VarHandle methods that match the appropriate atomicity/ordering semantics. Alternative, the high-level liburing
- * interface may be used, which handles memory ordering constraints internally (see {@link HelloLibURing}).</p>
+ * <p>This implementation uses a {@link VarHandle} to implement the appropriate atomicity/ordering semantics. Alternative, the high-level liburing interface
+ * may be used, which handles memory ordering constraints internally (see {@link HelloLibURing}).</p>
  */
-public class HelloLibIOURing {
+public final class HelloLibIOURing {
 
-    private static Unsafe UNSAFE = getUnsafeInstance();
+    private HelloLibIOURing() { }
 
-    public static void main(String[] args) throws IOException {
-        String filePath = args.length == 0 ? "modules/lwjgl/vulkan/src/templates/kotlin/vulkan/templates/VK10.kt" : args[0];
+    static void main(String[] args) {
+        var filePath = args.length == 0 ? "modules/lwjgl/vulkan/src/templates/kotlin/vulkan/templates/VK10.kt" : args[0];
 
-        File f = new File(filePath);
+        var f = new File(filePath);
         System.out.println("Reading: " + f.getAbsolutePath());
         if (args.length == 0) {
             System.out.println("\tUse 'ant demo -Dclass=org.lwjgl.demo.system.linux.liburing.HelloLibIOURing -Dargs=<path>' to cat a different file.");
         }
 
-        int fileLength = (int)f.length();
+        var fileLength = (int)f.length();
 
         benchInit(filePath, fileLength);
 
@@ -59,49 +58,26 @@ public class HelloLibIOURing {
         benchIOURing(filePath, fileLength);
     }
 
-    private static sun.misc.Unsafe getUnsafeInstance() {
-        Field[] fields = sun.misc.Unsafe.class.getDeclaredFields();
-
-        for (Field field : fields) {
-            if (!field.getType().equals(sun.misc.Unsafe.class)) {
-                continue;
-            }
-
-            int modifiers = field.getModifiers();
-            if (!(Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers))) {
-                continue;
-            }
-
-            try {
-                field.setAccessible(true);
-                return (sun.misc.Unsafe)field.get(null);
-            } catch (Exception ignored) {
-            }
-            break;
-        }
-
-        throw new UnsupportedOperationException();
-    }
+    private static final VarHandle VH_JAVA_INT = ValueLayout.JAVA_INT.varHandle();
 
     private static class SubmissionRing {
-        private final long head;
-        private final long tail;
-        private final long flags;
+        private final MemorySegment tail;
+        private final MemorySegment flags;
 
         private final int ringMask;
 
         private final IntBuffer array;
 
         SubmissionRing(long address, IOURingParams params) {
-            head = address + params.sq_off().head();
-            tail = address + params.sq_off().tail();
-            flags = address + params.sq_off().flags();
+            tail = MemorySegment.ofAddress(address + params.sq_off().tail()).reinterpret(ValueLayout.JAVA_INT.byteSize());
+            flags = MemorySegment.ofAddress(address + params.sq_off().flags()).reinterpret(ValueLayout.JAVA_INT.byteSize());
+
             ringMask = memGetInt(address + params.sq_off().ring_mask());
             array = memIntBuffer(address + params.sq_off().array(), memGetInt(address + params.sq_off().ring_entries()));
         }
 
         int getTail() {
-            return memGetInt(tail);
+            return (int)VH_JAVA_INT.get(tail);
         }
 
         int getIndex(int index) {
@@ -113,37 +89,38 @@ public class HelloLibIOURing {
         }
 
         void updateTail(int tail) {
-            memPutInt(this.tail, tail);
-            UNSAFE.storeFence(); // TODO: atomic_store_release(sqring->tail, tail);
+            // atomic_store_release(sqring->tail, tail);
+            VH_JAVA_INT.setRelease(this.tail, 0L, tail);
         }
 
         boolean needsWakeup() {
-            // TODO: unsigned flags = atomic_load_relaxed(sq_ring->flags);
-            return (UNSAFE.getIntVolatile(null, flags) & IORING_SQ_NEED_WAKEUP) != 0;
+            // unsigned flags = atomic_load_relaxed(sq_ring->flags);
+            return ((int)VH_JAVA_INT.getOpaque(flags, 0L) & IORING_SQ_NEED_WAKEUP) != 0;
         }
     }
 
     private static class CompletionRing {
-        private final long head;
-        private final long tail;
+        private final MemorySegment head;
+        private final MemorySegment tail;
 
         private final int ringMask;
 
         private final IOURingCQE.Buffer completionRingEntries;
 
         CompletionRing(long address, IOURingParams params) {
-            head = address + params.cq_off().head();
-            tail = address + params.cq_off().tail();
+            head = MemorySegment.ofAddress(address + params.cq_off().head()).reinterpret(ValueLayout.JAVA_INT.byteSize());
+            tail = MemorySegment.ofAddress(address + params.cq_off().tail()).reinterpret(ValueLayout.JAVA_INT.byteSize());
+
             ringMask = memGetInt(address + params.cq_off().ring_mask());
             completionRingEntries = IOURingCQE.create(address + params.cq_off().cqes(), memGetInt(address + params.cq_off().ring_entries()));
         }
 
         int getHead() {
-            return memGetInt(head);
+            return (int)VH_JAVA_INT.get(head, 0L);
         }
 
         int getTail() {
-            return memGetInt(tail);
+            return (int)VH_JAVA_INT.get(tail, 0L);
         }
 
         IOURingCQE getEntry(int index) {
@@ -162,10 +139,10 @@ public class HelloLibIOURing {
         private int registeredFiles;
 
         IOURingContainer(MemoryStack stack) {
-            try (MemoryStack frame = stack.push()) {
-                IntBuffer errno = frame.mallocInt(1);
+            try (var frame = stack.push()) {
+                var errno = frame.mallocInt(1);
 
-                IOURingParams params = IOURingParams.calloc(frame);
+                var params = IOURingParams.calloc(frame);
                 params.flags(IORING_SETUP_CQSIZE | IORING_SETUP_SQPOLL);
                 params.sq_thread_idle(1000);
                 params.cq_entries(QUEUE_DEPTH);
@@ -190,9 +167,9 @@ public class HelloLibIOURing {
                 printFeature(params, "IORING_FEAT_RSRC_TAGS", IORING_FEAT_RSRC_TAGS);
                 System.out.println("------------------");*/
 
-                int submissionRingSize        = params.sq_off().array() + params.sq_entries() * Integer.BYTES;
-                int submissionRingEntriesSize = params.sq_entries() * IOURingSQE.SIZEOF;
-                int completionRingSize        = params.cq_off().cqes() + params.cq_entries() * IOURingCQE.SIZEOF;
+                var submissionRingSize        = params.sq_off().array() + params.sq_entries() * Integer.BYTES;
+                var submissionRingEntriesSize = params.sq_entries() * IOURingSQE.SIZEOF;
+                var completionRingSize        = params.cq_off().cqes() + params.cq_entries() * IOURingCQE.SIZEOF;
 
                 if ((params.features() & IORING_FEAT_SINGLE_MMAP) != 0) {
                     if (submissionRingSize < completionRingSize) {
@@ -201,9 +178,9 @@ public class HelloLibIOURing {
                     completionRingSize = submissionRingSize;
                 }
 
-                long submissionRingAddress        = NULL;
-                long submissionRingEntriesAddress = NULL;
-                long completionRingAddress        = NULL;
+                var submissionRingAddress        = NULL;
+                var submissionRingEntriesAddress = NULL;
+                var completionRingAddress        = NULL;
 
                 try {
                     submissionRingAddress = mmap(errno, NULL, submissionRingSize, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, ringFD, IORING_OFF_SQ_RING);
@@ -250,7 +227,7 @@ public class HelloLibIOURing {
         }
 
         public void registerFile(int fileFD) {
-            try (MemoryStack stack = stackPush()) {
+            try (var stack = stackPush()) {
                 int  opcode;
                 long arg;
                 if (registeredFiles == 0) {
@@ -265,9 +242,9 @@ public class HelloLibIOURing {
                         .address();
                 }
 
-                IntBuffer errno = stack.mallocInt(1);
+                var errno = stack.mallocInt(1);
 
-                int ret = io_uring_register(errno, ringFD, opcode, arg, 1);
+                var ret = io_uring_register(errno, ringFD, opcode, arg, 1);
                 if (ret == -1) {
                     throw new IllegalStateException("Failed to register file: " + strerror(errno.get(0)));
                 }
@@ -275,7 +252,7 @@ public class HelloLibIOURing {
         }
 
         public void enter(int flags, IntBuffer errno) {
-            int result = io_uring_enter(errno, ringFD, 0, 0, flags, NULL);
+            var result = io_uring_enter(errno, ringFD, 0, 0, flags, NULL);
             if (result == -1) {
                 throw new IllegalStateException("Failed io_uring_enter: " + strerror(errno.get(0)));
             }
@@ -283,8 +260,8 @@ public class HelloLibIOURing {
 
         @Override
         public void close() {
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer errno = stack.mallocInt(1);
+            try (var stack = stackPush()) {
+                var errno = stack.mallocInt(1);
                 if (UNISTD.close(errno, ringFD) != 0) {
                     System.err.println("Failed to close io_ring fd: " + strerror(errno.get(0)));
                 }
@@ -293,16 +270,16 @@ public class HelloLibIOURing {
     }
 
     private static void benchIOURing(String filePath, int fileLength) {
-        ByteBuffer buffer = memAlignedAlloc(PAGE_SIZE, fileLength);
+        var buffer = memAlignedAlloc(PAGE_SIZE, fileLength);
 
         try (
-            MemoryStack stack = stackPush();
-            IOURingContainer container = new IOURingContainer(stack)
+            var stack = stackPush();
+            var container = new IOURingContainer(stack)
         ) {
-            IntBuffer errno = stack.mallocInt(1);
+            var errno = stack.mallocInt(1);
 
-            try (MemoryStack frame = stackPush()) {
-                IOVec.Buffer IOVECS = IOVec.malloc(1, frame);
+            try (var frame = stackPush()) {
+                var IOVECS = IOVec.malloc(1, frame);
                 IOVECS.get(0)
                     .iov_base(buffer)
                     .iov_len(buffer.capacity());
@@ -317,12 +294,12 @@ public class HelloLibIOURing {
                 throw new IllegalStateException();
             }
 
-            for (int i = 0; i < WARMUP_ITERS; i++) {
+            for (var i = 0; i < WARMUP_ITERS; i++) {
                 benchIOURingInner(filePath, fileLength, container, errno, buffer);
             }
 
-            long t = System.nanoTime();
-            for (int i = 0; i < BENCH_ITERS; i++) {
+            var t = System.nanoTime();
+            for (var i = 0; i < BENCH_ITERS; i++) {
                 benchIOURingInner(filePath, fileLength, container, errno, buffer);
             }
             t = System.nanoTime() - t;
@@ -337,18 +314,18 @@ public class HelloLibIOURing {
     }
 
     private static void benchIOURingInner(String filePath, int fileLength, IOURingContainer container, IntBuffer errno, ByteBuffer buffer) {
-        int fileFD = open(errno, filePath, O_RDONLY, 0);
+        var fileFD = open(errno, filePath, O_RDONLY, 0);
         if (fileFD < 0) {
             throw new IllegalStateException("Failed to open file: " + strerror(errno.get(0)));
         }
         container.registerFile(fileFD);
 
-        SubmissionRing    submissionRing        = container.submissionRing;
-        IOURingSQE.Buffer submissionRingEntries = container.submissionRingEntries;
-        CompletionRing    completionRing        = container.completionRing;
+        var submissionRing        = container.submissionRing;
+        var submissionRingEntries = container.submissionRingEntries;
+        var completionRing        = container.completionRing;
 
-        int offset    = 0;
-        int submitted = 0;
+        var offset    = 0;
+        var submitted = 0;
         while (true) {
             // submit
             {
@@ -356,14 +333,14 @@ public class HelloLibIOURing {
                     container.enter(IORING_ENTER_SQ_WAIT, errno);
                 }
 
-                int tail     = submissionRing.getTail();
-                int tailInit = tail;
+                var tail     = submissionRing.getTail();
+                var tailInit = tail;
                 while (offset < fileLength && submitted < QUEUE_DEPTH) {
-                    int bytesToRead = min(fileLength - offset, BLOCK_SIZE);
+                    var bytesToRead = min(fileLength - offset, BLOCK_SIZE);
 
-                    long addr = memAddress(buffer) + offset;
+                    var addr = memAddress(buffer) + offset;
 
-                    int index = submissionRing.getIndex(tail);
+                    var index = submissionRing.getIndex(tail);
                     submissionRingEntries.get(index)
                         .flags((byte)(IOSQE_FIXED_FILE | IOSQE_ASYNC))
                         .fd(0)
@@ -393,18 +370,18 @@ public class HelloLibIOURing {
 
             // reap
             {
-                int head     = completionRing.getHead();
-                int headInit = head;
+                var head     = completionRing.getHead();
+                var headInit = head;
                 while (submitted != 0) {
-                    UNSAFE.loadFence(); // TODO: atomic_load_acquire(cqring->tail)
-                    if (head == completionRing.getTail()) {
+                    // atomic_load_acquire(cqring->tail)
+                    if (head == (int)VH_JAVA_INT.getAcquire(completionRing.tail, 0L)) {
                         //Thread.yield();
                         break;
                     }
 
-                    IOURingCQE cqe = completionRing.getEntry(head);
+                    var cqe = completionRing.getEntry(head);
 
-                    int result = cqe.res(); // result of read(2) call
+                    var result = cqe.res(); // result of read(2) call
                     if (result < 0) {
                         throw new IllegalStateException("Submission " + head + " failed: " + abs(cqe.res()));
                     }
@@ -414,8 +391,8 @@ public class HelloLibIOURing {
                 }
 
                 if (headInit < head) {
-                    memPutInt(completionRing.head, head);
-                    UNSAFE.storeFence(); // TODO: atomic_store_release(cqring->head, head);
+                    // atomic_store_release(cqring->head, head);
+                    VH_JAVA_INT.setRelease(completionRing.head, 0L, head);
                 }
             }
         }

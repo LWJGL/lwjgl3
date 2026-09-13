@@ -35,9 +35,11 @@ implementation is the only consistent one.
  */
 
 /** Compares the performance of different ways to access memory via MemorySegment with the equivalent Unsafe baseline. */
+@SuppressWarnings("removal")
 @State(Scope.Benchmark)
 public class FFMUnsafeTest {
 
+    @SuppressWarnings("UseOfSunClasses")
     private static final Unsafe UNSAFE = Bench.getUnsafeInstance();
 
     private static final MemorySegment VIRTUAL_MEMORY = MemorySegment

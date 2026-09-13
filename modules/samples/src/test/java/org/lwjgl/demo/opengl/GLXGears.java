@@ -7,7 +7,6 @@ package org.lwjgl.demo.opengl;
 import org.joml.*;
 import org.lwjgl.*;
 import org.lwjgl.opengl.*;
-import org.lwjgl.system.*;
 
 import java.io.*;
 import java.nio.*;
@@ -42,9 +41,9 @@ public class GLXGears {
         P   = new Matrix4d(),
         MVP = new Matrix4d();
     private final Matrix4x3d
-        V   = new Matrix4x3d(),
-        M   = new Matrix4x3d(),
-        MV  = new Matrix4x3d();
+        V  = new Matrix4x3d(),
+        M  = new Matrix4x3d(),
+        MV = new Matrix4x3d();
 
     private final Matrix3d normal = new Matrix3d();
     private final Vector3d light  = new Vector3d();
@@ -66,7 +65,7 @@ public class GLXGears {
         System.err.println("GL_RENDERER: " + glGetString(GL_RENDERER));
         System.err.println("GL_VERSION: " + glGetString(GL_VERSION));
 
-        GLCapabilities caps = GL.getCapabilities();
+        var caps = GL.getCapabilities();
         if (!caps.OpenGL20) {
             throw new IllegalStateException("This demo requires OpenGL 2.0 or higher.");
         }
@@ -77,8 +76,8 @@ public class GLXGears {
         P.setFrustum(-1.0, 1.0, -1.0, 1.0, 5.0, 100.0);
 
         try {
-            ByteBuffer vs = ioResourceToByteBuffer("demo/gears/gears.vert", 4096);
-            ByteBuffer fs = ioResourceToByteBuffer("demo/gears/gears.frag", 4096);
+            var vs = ioResourceToByteBuffer("demo/gears/gears.vert", 4096);
+            var fs = ioResourceToByteBuffer("demo/gears/gears.frag", 4096);
 
             int version;
             if (caps.OpenGL33) {
@@ -103,7 +102,7 @@ public class GLXGears {
         normals = glGetAttribLocation(program, "in_Normal");
 
         if (caps.OpenGL30) {
-            int vao = glGenVertexArrays();
+            var vao = glGenVertexArrays();
             glBindVertexArray(vao); // bind and forget
         }
         glEnableVertexAttribArray(positions);
@@ -121,7 +120,7 @@ public class GLXGears {
     }
 
     public void setSize(int width, int height) {
-        float h = height / (float)width;
+        var h = height / (float)width;
 
         glViewport(0, 0, width, height);
         if (h < 1.0f) {
@@ -135,32 +134,36 @@ public class GLXGears {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         // VIEW
-        V.translation(0.0, 0.0, -distance)
-         .rotateX(20.0f * PI / 180)
-         .rotateY(30.0f * PI / 180);
+        V
+            .translation(0.0, 0.0, -distance)
+            .rotateX(20.0f * PI / 180)
+            .rotateY(30.0f * PI / 180);
         //V.rotateZ(0.0f * PI / 180);
 
         // LIGHT
         glUniform3fv(u_LIGHT, V.transformDirection(light.set(5.0, 5.0, 10.0)).normalize().get(vec3f));
 
         // GEAR 1
-        M.translation(-3.0, -2.0, 0.0)
-         .rotateZ(angle * PI / 180);
+        M
+            .translation(-3.0, -2.0, 0.0)
+            .rotateZ(angle * PI / 180);
         drawGear(gear1);
 
         // GEAR 2
-        M.translation(3.1, -2.0, 0.0)
-         .rotateZ((-2.0 * angle - 9.0) * PI / 180);
+        M
+            .translation(3.1, -2.0, 0.0)
+            .rotateZ((-2.0 * angle - 9.0) * PI / 180);
         drawGear(gear2);
 
         // GEAR 3
-        M.translation(-3.1, 4.2, 0.0)
-         .rotateZ((-2.0 * angle - 25.0) * PI / 180);
+        M
+            .translation(-3.1, 4.2, 0.0)
+            .rotateZ((-2.0 * angle - 25.0) * PI / 180);
         drawGear(gear3);
 
         count++;
 
-        double theTime = System.currentTimeMillis() / 1000.0;
+        var theTime = System.currentTimeMillis() / 1000.0;
         if (theTime >= startTime + 1.0) {
             System.out.format("%d fps\n", count);
             startTime = theTime;
@@ -171,14 +174,14 @@ public class GLXGears {
     private void drawGear(Gear gear) {
         glUniformMatrix3fv(u_NORMAL, false, V.mul(M, MV).normal(normal).get(mat3f));
         glUniformMatrix4fv(u_MVP, false, P.mul(MV, MVP).get(mat4f));
-        glUniform4fv(u_COLOR, gear.color);
+        glUniform4fv(u_COLOR, gear.color());
 
         gear.bind(positions, normals);
-        glDrawArrays(GL_TRIANGLES, 0, gear.vertexCount);
+        glDrawArrays(GL_TRIANGLES, 0, gear.vertexCount());
     }
 
     private static void printShaderInfoLog(int obj) {
-        int infologLength = glGetShaderi(obj, GL_INFO_LOG_LENGTH);
+        var infologLength = glGetShaderi(obj, GL_INFO_LOG_LENGTH);
         if (infologLength > 0) {
             glGetShaderInfoLog(obj);
             System.out.format("%s\n", glGetShaderInfoLog(obj));
@@ -186,7 +189,7 @@ public class GLXGears {
     }
 
     private static void printProgramInfoLog(int obj) {
-        int infologLength = glGetProgrami(obj, GL_INFO_LOG_LENGTH);
+        var infologLength = glGetProgrami(obj, GL_INFO_LOG_LENGTH);
         if (infologLength > 0) {
             glGetProgramInfoLog(obj);
             System.out.format("%s\n", glGetProgramInfoLog(obj));
@@ -194,8 +197,8 @@ public class GLXGears {
     }
 
     private static void compileShader(int version, int shader, ByteBuffer code) {
-        try (MemoryStack stack = stackPush()) {
-            ByteBuffer header = stack.ASCII("#version " + version + "\n#line 0\n", false);
+        try (var stack = stackPush()) {
+            var header = stack.ASCII("#version " + version + "\n#line 0\n", false);
 
             glShaderSource(
                 shader,
@@ -213,13 +216,13 @@ public class GLXGears {
     }
 
     private static int compileShaders(int version, ByteBuffer vs, ByteBuffer fs) {
-        int v = glCreateShader(GL_VERTEX_SHADER);
-        int f = glCreateShader(GL_FRAGMENT_SHADER);
+        var v = glCreateShader(GL_VERTEX_SHADER);
+        var f = glCreateShader(GL_FRAGMENT_SHADER);
 
         compileShader(version, v, vs);
         compileShader(version, f, fs);
 
-        int p = glCreateProgram();
+        var p = glCreateProgram();
         glAttachShader(p, v);
         glAttachShader(p, f);
         glLinkProgram(p);
@@ -233,28 +236,29 @@ public class GLXGears {
         return p;
     }
 
-    private static class Gear {
+    private record Gear(
+        FloatBuffer color,
 
-        final FloatBuffer color;
+        int positionVBO,
+        int normalVBO,
 
-        final int positionVBO;
-        final int normalVBO;
-
-        final int vertexCount;
+        int vertexCount
+    ) {
 
         private Gear(
             double inner_radius, double outer_radius, double width, int teeth, double tooth_depth,
             float[] color
         ) {
-            this.color = BufferUtils.createFloatBuffer(4);
-            this.color.put(color).flip();
+            var colorBuffer = BufferUtils.createFloatBuffer(4).put(0, color);
 
-            positionVBO = glGenBuffers();
-            normalVBO = glGenBuffers();
+            var positionVBO = glGenBuffers();
+            var normalVBO = glGenBuffers();
 
-            vertexCount = new Builder()
+            var vertexCount = new Builder()
                 .build(inner_radius, outer_radius, width, teeth, tooth_depth)
                 .updateVBO(positionVBO, normalVBO);
+
+            this(colorBuffer, positionVBO, normalVBO, vertexCount);
         }
 
         private static class Builder {
@@ -290,7 +294,7 @@ public class GLXGears {
 
                 /* draw front face */
                 quadCount = 0;
-                for (int i = 0; i <= teeth; i++) {
+                for (var i = 0; i <= teeth; i++) {
                     angle = i * 2.0 * PI / teeth;
                     vertex3f(r0 * cos(angle), r0 * sin(angle), width * 0.5);
                     vertex3f(r1 * cos(angle), r1 * sin(angle), width * 0.5);
@@ -302,7 +306,7 @@ public class GLXGears {
 
                 /* draw front sides of teeth */
                 da = 2.0 * PI / teeth / 4.0;
-                for (int i = 0; i < teeth; i++) {
+                for (var i = 0; i < teeth; i++) {
                     angle = i * 2.0 * PI / teeth;
 
                     quadCount = 0;
@@ -317,7 +321,7 @@ public class GLXGears {
 
                 /* draw back face */
                 quadCount = 0;
-                for (int i = 0; i <= teeth; i++) {
+                for (var i = 0; i <= teeth; i++) {
                     angle = i * 2.0 * PI / teeth;
                     vertex3f(r1 * cos(angle), r1 * sin(angle), -width * 0.5);
                     vertex3f(r0 * cos(angle), r0 * sin(angle), -width * 0.5);
@@ -329,7 +333,7 @@ public class GLXGears {
 
                 /* draw back sides of teeth */
                 da = 2.0 * PI / teeth / 4.0;
-                for (int i = 0; i < teeth; i++) {
+                for (var i = 0; i < teeth; i++) {
                     angle = i * 2.0 * PI / teeth;
 
                     quadCount = 0;
@@ -342,7 +346,7 @@ public class GLXGears {
 
                 /* draw outward faces of teeth */
                 quadCount = 0;
-                for (int i = 0; i < teeth; i++) {
+                for (var i = 0; i < teeth; i++) {
                     angle = i * 2.0 * PI / teeth;
 
                     vertex3f(r1 * cos(angle), r1 * sin(angle), width * 0.5);
@@ -374,7 +378,7 @@ public class GLXGears {
 
                 /* draw inside radius cylinder */
                 quadCount = 0;
-                for (int i = 0; i <= teeth; i++) {
+                for (var i = 0; i <= teeth; i++) {
                     angle = (i == teeth ? 0 : i) * 2.0 * PI / teeth; // Map 2*PI to 0 to get an exact hash below
                     normal3f(-cos(angle), -sin(angle), 0.0);
                     vertex3f(r0 * cos(angle), r0 * sin(angle), -width * 0.5);
@@ -382,9 +386,9 @@ public class GLXGears {
                 }
 
                 /* Emulate glShadeModel(GL_SMOOTH) for inside radius cylinder */
-                Map<Vector3f, Vector3f> smoothMap = new HashMap<>(teeth * 2);
+                var smoothMap = new HashMap<Vector3f, Vector3f>(teeth * 2);
                 // Sum normals around same position
-                for (int i = vertexCount - teeth * 6; i < vertexCount; i++) {
+                for (var i = vertexCount - teeth * 6; i < vertexCount; i++) {
                     float
                         x = normals.get(i * 3),
                         y = normals.get(i * 3 + 1),
@@ -394,15 +398,15 @@ public class GLXGears {
                         positions.get(i * 3),
                         positions.get(i * 3 + 1),
                         positions.get(i * 3 + 2)
-                    ), (key, normal) -> normal == null
+                    ), (_, normal) -> normal == null
                         ? new Vector3f(x, y, z)
                         : normal.add(x, y, z));
                 }
                 // Normalize
                 smoothMap.values().forEach(Vector3f::normalize);
                 // Apply smooth normals
-                for (int i = vertexCount - teeth * 6; i < vertexCount; i++) {
-                    Vector3f normal = smoothMap.get(new Vector3f(
+                for (var i = vertexCount - teeth * 6; i < vertexCount; i++) {
+                    var normal = smoothMap.get(new Vector3f(
                         positions.get(i * 3),
                         positions.get(i * 3 + 1),
                         positions.get(i * 3 + 2)

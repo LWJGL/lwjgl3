@@ -10,6 +10,7 @@ import org.lwjgl.util.tinyexr.*;
 
 import java.io.*;
 import java.nio.*;
+import java.util.*;
 
 import static org.lwjgl.demo.util.IOUtil.*;
 import static org.lwjgl.util.tinyexr.TinyEXR.*;
@@ -19,8 +20,8 @@ public final class HelloTinyEXR {
     private HelloTinyEXR() {
     }
 
-    public static void main(String[] args) {
-        String filename = args.length == 0 ? "https://github.com/syoyo/tinyexr/raw/release/asakusa.exr" : args[0];
+    static void main(String[] args) {
+        var filename = args.length == 0 ? "https://github.com/syoyo/tinyexr/raw/release/asakusa.exr" : args[0];
 
         ByteBuffer memory;
         try {
@@ -30,11 +31,11 @@ public final class HelloTinyEXR {
         }
 
         int result;
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            EXRHeader  header  = EXRHeader.malloc(stack);
-            EXRVersion version = EXRVersion.malloc(stack);
+        try (var stack = MemoryStack.stackPush()) {
+            var header  = EXRHeader.malloc(stack);
+            var version = EXRVersion.malloc(stack);
 
-            PointerBuffer err = stack.mallocPointer(1);
+            var err = stack.mallocPointer(1);
 
             result = ParseEXRVersionFromMemory(version, memory);
             if (result < 0) {
@@ -83,7 +84,7 @@ public final class HelloTinyEXR {
             System.out.println("Requested pixel types : " + header.requested_pixel_types().remaining());
             System.out.println("Name : " + header.nameString());
 
-            EXRImage image = EXRImage.malloc(stack);
+            var image = EXRImage.malloc(stack);
             InitEXRImage(image);
 
             result = LoadEXRImageFromMemory(image, header, memory, err);
@@ -95,7 +96,7 @@ public final class HelloTinyEXR {
 
             System.out.println("Level x: " + image.level_x());
             System.out.println("Level y: " + image.level_y());
-            System.out.println("Images: " + image.images().remaining());
+            System.out.println("Images: " + Objects.requireNonNull(image.images()).remaining());
             System.out.println("Width: " + image.width());
             System.out.println("Height: " + image.height());
             System.out.println("Number of channels: " + image.num_channels());
@@ -108,7 +109,7 @@ public final class HelloTinyEXR {
 
     private static void check(int result, PointerBuffer err) {
         if (result < 0) {
-            String msg = err.getStringASCII(0);
+            var msg = err.getStringASCII(0);
             nFreeEXRErrorMessage(err.get(0));
             throw new IllegalStateException("EXR error: " + result + " | " + msg);
         }

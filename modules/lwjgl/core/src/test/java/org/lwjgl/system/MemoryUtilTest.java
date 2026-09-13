@@ -26,7 +26,7 @@ public class MemoryUtilTest {
             throw new SkipException("This test may not run with checks disabled.");
         }
 
-        long address = nmemAllocChecked(0);
+        var address = nmemAllocChecked(0);
         assertNotEquals(address, NULL);
         nmemFree(address);
 
@@ -65,29 +65,29 @@ public class MemoryUtilTest {
     }
 
     public void testMemSet() {
-        for (int size = 2; size <= (1 << 16); size <<= 1) {
-            for (int offset = -1; offset <= 1; offset++) {
-                ByteBuffer buffer = memAlloc(size + offset);
-                for (int i = 0; i < buffer.capacity(); i++) {
+        for (var size = 2; size <= (1 << 16); size <<= 1) {
+            for (var offset = -1; offset <= 1; offset++) {
+                var buffer = memAlloc(size + offset);
+                for (var i = 0; i < buffer.capacity(); i++) {
                     buffer.put(i, (byte)0);
                 }
                 memSet(memAddress(buffer), 0x7F, buffer.capacity());
-                for (int i = 0; i < buffer.capacity(); i++) {
+                for (var i = 0; i < buffer.capacity(); i++) {
                     assertEquals(buffer.get(i), 0x7F);
                 }
                 memFree(buffer);
             }
 
-            for (int misalignment = 1; misalignment < 8; misalignment++) {
-                ByteBuffer aligned = memAlloc(size + 8);
-                for (int i = 0; i < aligned.capacity(); i++) {
+            for (var misalignment = 1; misalignment < 8; misalignment++) {
+                var aligned = memAlloc(size + 8);
+                for (var i = 0; i < aligned.capacity(); i++) {
                     aligned.put(i, (byte)0);
                 }
 
-                ByteBuffer buffer = memSlice(aligned, misalignment, size);
+                var buffer = memSlice(aligned, misalignment, size);
                 memSet(memAddress(buffer), 0x7F, buffer.capacity());
                 assertEquals(aligned.get(misalignment - 1), 0);
-                for (int i = 0; i < buffer.capacity(); i++) {
+                for (var i = 0; i < buffer.capacity(); i++) {
                     assertEquals(buffer.get(i), 0x7F);
                 }
                 assertEquals(aligned.get(misalignment + size), 0);
@@ -98,12 +98,12 @@ public class MemoryUtilTest {
     }
 
     public void testMemSetMisaligned() {
-        long ref = nmemAlloc(16);
-        long mem = nmemAlloc(16);
+        var ref = nmemAlloc(16);
+        var mem = nmemAlloc(16);
 
-        ByteBuffer buffer = memByteBuffer(ref, 16);
-        for (int i = 0; i < 16; i++) {
-            for (int j = 1; j <= (16 - i); j++) {
+        var buffer = memByteBuffer(ref, 16);
+        for (var i = 0; i < 16; i++) {
+            for (var j = 1; j <= (16 - i); j++) {
                 // cannot trust the memSet in nmemCalloc yet
                 memSetReference(ref, 0, 16);
                 memSetReference(mem, 0, 16);
@@ -112,7 +112,7 @@ public class MemoryUtilTest {
                 memSetReference(ref + i, 0xFF, j);
                 memSet(mem + i, 0xFF, j);
 
-                for (int k = 0; k < 16; k++) {
+                for (var k = 0; k < 16; k++) {
                     assertEquals(memGetByte(mem + k), memGetByte(ref + k));
                 }
 
@@ -133,44 +133,44 @@ public class MemoryUtilTest {
     }
 
     private static void memSetReference(long m, int value, int bytes) {
-        byte b = (byte)(value & 0xFF);
-        for (int i = 0; i < bytes; i++) {
+        var b = (byte)(value & 0xFF);
+        for (var i = 0; i < bytes; i++) {
             memPutByte(m + i, b);
             assertEquals(memGetByte(m + i), b);
         }
     }
 
     public void testMemCopy() {
-        ByteBuffer src = BufferUtils.createByteBuffer(32);
-        ByteBuffer dst = BufferUtils.createByteBuffer(32);
+        var src = BufferUtils.createByteBuffer(32);
+        var dst = BufferUtils.createByteBuffer(32);
 
-        for (int i = 0; i < src.capacity(); i++) {
+        for (var i = 0; i < src.capacity(); i++) {
             src.put(i, (byte)i);
         }
 
         memCopy(src, dst);
 
-        for (int i = 0; i < src.capacity(); i++) {
+        for (var i = 0; i < src.capacity(); i++) {
             assertEquals(src.get(i), dst.get(i));
         }
     }
 
     public void testMemCopyMisaligned() {
-        long src = nmemCalloc(1, 16);
-        for (int i = 0; i < 16; i++) {
+        var src = nmemCalloc(1, 16);
+        for (var i = 0; i < 16; i++) {
             memPutByte(src + i, (byte)i);
         }
 
-        for (int i = 0; i < 16; i++) {
-            for (int j = 0; j <= (16 - i); j++) {
-                long ref = nmemCalloc(1, 16);
-                long mem = nmemCalloc(1, 16);
+        for (var i = 0; i < 16; i++) {
+            for (var j = 0; j <= (16 - i); j++) {
+                var ref = nmemCalloc(1, 16);
+                var mem = nmemCalloc(1, 16);
 
                 // test misaligned memcpys
                 memCopyReference(src + i, ref + i, j);
                 memCopy(src + i, mem + i, j);
 
-                for (int k = 0; k < 16; k++) {
+                for (var k = 0; k < 16; k++) {
                     assertEquals(memGetByte(mem + k), memGetByte(ref + k));
                 }
 
@@ -183,62 +183,62 @@ public class MemoryUtilTest {
     }
 
     private static void memCopyReference(long src, long dst, int bytes) {
-        for (int i = 0; i < bytes; i++) {
+        for (var i = 0; i < bytes; i++) {
             memPutByte(dst + i, memGetByte(src + i));
         }
     }
 
     public void testJNINewBuffer() {
-        ByteBuffer buffer = BufferUtils.createByteBuffer(32);
-        for (int i = 0; i < buffer.capacity(); i++) {
+        var buffer = BufferUtils.createByteBuffer(32);
+        for (var i = 0; i < buffer.capacity(); i++) {
             buffer.put(i, (byte)i);
         }
 
-        long address = GetDirectBufferAddress(buffer);
+        var address = GetDirectBufferAddress(buffer);
         assertTrue(address != NULL);
 
-        ByteBuffer view = Objects.requireNonNull(NewDirectByteBuffer(address + 8, 16));
+        var view = Objects.requireNonNull(NewDirectByteBuffer(address + 8, 16));
         assertEquals(view.order(), ByteOrder.BIG_ENDIAN);
-        for (int i = 0; i < view.capacity(); i++) {
+        for (var i = 0; i < view.capacity(); i++) {
             assertEquals(view.get(i), buffer.get(i + 8));
         }
     }
 
     public void testAddress() {
-        ByteBuffer buffer = BufferUtils.createByteBuffer(32);
-        for (int i = 0; i < buffer.capacity(); i++) {
+        var buffer = BufferUtils.createByteBuffer(32);
+        for (var i = 0; i < buffer.capacity(); i++) {
             buffer.put(i, (byte)i);
         }
 
-        long address = memAddress(buffer);
+        var address = memAddress(buffer);
         assertTrue(address != NULL);
 
         buffer.position(8);
         buffer.limit(8 + 16);
 
-        FloatBuffer floatView = memSlice(buffer).asFloatBuffer();
+        var floatView = memSlice(buffer).asFloatBuffer();
 
         assertEquals(address + 8, memAddress(floatView));
     }
 
     public void testDirectAccess() {
-        ByteBuffer buffer = BufferUtils.createByteBuffer(40);
+        var buffer = BufferUtils.createByteBuffer(40);
 
-        long address = memAddress(buffer);
+        var address = memAddress(buffer);
 
-        for (int i = 0; i < buffer.capacity(); i++) {
+        for (var i = 0; i < buffer.capacity(); i++) {
             buffer.put(i, (byte)i);
         }
 
-        for (int i = 0; i < buffer.capacity(); i++) {
+        for (var i = 0; i < buffer.capacity(); i++) {
             assertEquals(memGetByte(address + i), buffer.get(i));
         }
 
-        for (int i = 0; i < buffer.capacity(); i++) {
+        for (var i = 0; i < buffer.capacity(); i++) {
             memPutByte(address + i, (byte)-i);
         }
 
-        for (int i = 0; i < buffer.capacity(); i++) {
+        for (var i = 0; i < buffer.capacity(); i++) {
             assertEquals(-i, buffer.get(i));
         }
 
@@ -260,74 +260,74 @@ public class MemoryUtilTest {
     }
 
     public void testNewBuffer() {
-        ByteBuffer buffer = BufferUtils.createByteBuffer(32);
-        for (int i = 0; i < buffer.capacity(); i++) {
+        var buffer = BufferUtils.createByteBuffer(32);
+        for (var i = 0; i < buffer.capacity(); i++) {
             buffer.put(i, (byte)i);
         }
 
-        long address = memAddress(buffer);
+        var address = memAddress(buffer);
         assertTrue(address != NULL);
 
-        ByteBuffer view = memByteBuffer(address + 8, 16);
+        var view = memByteBuffer(address + 8, 16);
         assertEquals(view.order(), ByteOrder.nativeOrder());
-        for (int i = 0; i < view.capacity(); i++) {
+        for (var i = 0; i < view.capacity(); i++) {
             assertEquals(view.get(i), buffer.get(i + 8));
         }
 
-        ShortBuffer sb = memShortBuffer(address, 16);
+        var sb = memShortBuffer(address, 16);
         assertEquals(sb.capacity(), 16);
-        for (int i = 0; i < sb.capacity(); i++) {
+        for (var i = 0; i < sb.capacity(); i++) {
             assertEquals(buffer.getShort(i << 1), sb.get(i));
         }
 
-        IntBuffer ib = memIntBuffer(address, 8);
+        var ib = memIntBuffer(address, 8);
         assertEquals(ib.capacity(), 8);
-        for (int i = 0; i < ib.capacity(); i++) {
+        for (var i = 0; i < ib.capacity(); i++) {
             assertEquals(buffer.getInt(i << 2), ib.get(i));
         }
 
-        LongBuffer lb = memLongBuffer(address, 4);
+        var lb = memLongBuffer(address, 4);
         assertEquals(lb.capacity(), 4);
-        for (int i = 0; i < lb.capacity(); i++) {
+        for (var i = 0; i < lb.capacity(); i++) {
             assertEquals(buffer.getLong(i << 3), lb.get(i));
         }
 
-        FloatBuffer fb = memFloatBuffer(address, 8);
+        var fb = memFloatBuffer(address, 8);
         assertEquals(fb.capacity(), 8);
-        for (int i = 0; i < fb.capacity(); i++) {
+        for (var i = 0; i < fb.capacity(); i++) {
             assertEquals(buffer.getFloat(i << 2), fb.get(i));
         }
 
-        DoubleBuffer db = memDoubleBuffer(address, 4);
+        var db = memDoubleBuffer(address, 4);
         assertEquals(db.capacity(), 4);
-        for (int i = 0; i < db.capacity(); i++) {
+        for (var i = 0; i < db.capacity(); i++) {
             assertEquals(buffer.getDouble(i << 3), db.get(i));
         }
     }
 
     public void testViewBuffer() {
-        IntBuffer ib = BufferUtils.createIntBuffer(10);
+        var ib = BufferUtils.createIntBuffer(10);
         ib.position(2);
         ib.limit(8);
 
-        ByteBuffer bb = memByteBuffer(ib);
+        var bb = memByteBuffer(ib);
         assertEquals(bb.position(), 0);
         assertEquals(bb.limit(), 6 * Integer.BYTES);
         assertEquals(bb.remaining(), ib.remaining() * Integer.BYTES);
 
-        for (int i = 0; i < ib.remaining(); i++) {
+        for (var i = 0; i < ib.remaining(); i++) {
             assertEquals(bb.getInt(i * Integer.BYTES), 0);
         }
         memSet(ib, 0xFFFFFFFF);
-        for (int i = 0; i < ib.remaining(); i++) {
+        for (var i = 0; i < ib.remaining(); i++) {
             assertEquals(bb.getInt(i * Integer.BYTES), 0xFFFFFFFF);
         }
         memSet(bb, 0x0);
-        for (int i = 0; i < ib.remaining(); i++) {
+        for (var i = 0; i < ib.remaining(); i++) {
             assertEquals(ib.get(2 + i), 0x0);
         }
 
-        DoubleBuffer db = memDoubleBuffer(memAddress(ib), (0x0FFF_FFFF - 1));
+        var db = memDoubleBuffer(memAddress(ib), (0x0FFF_FFFF - 1));
         assertEquals(memByteBuffer(db).remaining(), (0x0FFF_FFFF - 1) << 3);
     }
 
@@ -356,8 +356,8 @@ public class MemoryUtilTest {
         buffer.position(8);
         buffer.limit(16);
 
-        T ref = duplicate.apply(buffer);
-        T dup = memDuplicate.apply(buffer);
+        var ref = duplicate.apply(buffer);
+        var dup = memDuplicate.apply(buffer);
 
         assertEquals(order.apply(dup), order.apply(ref));
         assertEquals(memAddress.apply(dup), memAddress.apply(ref));
@@ -390,8 +390,8 @@ public class MemoryUtilTest {
         buffer.position(8);
         buffer.limit(16);
 
-        T ref = slice.apply(buffer);
-        T dup = memSlice.apply(buffer);
+        var ref = slice.apply(buffer);
+        var dup = memSlice.apply(buffer);
 
         assertEquals(order.apply(dup), order.apply(ref));
         assertEquals(memAddress.apply(dup), memAddress.apply(ref));
@@ -450,8 +450,8 @@ public class MemoryUtilTest {
     ) {
         buffer.position(4);
 
-        T ref = sliceRef(buffer, 4, 12, duplicate, slice);
-        T dup = memSlice.apply(buffer, 4, 12);
+        var ref = sliceRef(buffer, 4, 12, duplicate, slice);
+        var dup = memSlice.apply(buffer, 4, 12);
 
         assertEquals(order.apply(dup), order.apply(ref));
         assertEquals(memAddress.apply(dup), memAddress.apply(ref));
@@ -472,8 +472,8 @@ public class MemoryUtilTest {
         buffer.position(4);
         buffer.limit(8);
 
-        T ref = sliceRef(buffer, 2, 8, duplicate, slice);
-        T dup = memSlice.apply(buffer, 2, 8);
+        var ref = sliceRef(buffer, 2, 8, duplicate, slice);
+        var dup = memSlice.apply(buffer, 2, 8);
 
         assertEquals(order.apply(dup), order.apply(ref));
         assertEquals(memAddress.apply(dup), memAddress.apply(ref));
@@ -487,9 +487,9 @@ public class MemoryUtilTest {
     }
 
     private static <T extends Buffer> T sliceRef(T buffer, int offset, int capacity, Function<T, T> duplicate, Function<T, T> slice) {
-        T copy = duplicate.apply(buffer);
+        var copy = duplicate.apply(buffer);
 
-        int position = buffer.position() + offset;
+        var position = buffer.position() + offset;
         copy.limit(position + capacity);
         copy.position(position);
 
@@ -513,7 +513,7 @@ public class MemoryUtilTest {
     }
 
     private static void testTextDecoding(TextEncoder encoder, Function<ByteBuffer, String> decoder, TextDecoder decoderUnsafe, int bpc) {
-        ByteBuffer encoded = encoder.apply("one two three", true);
+        var encoded = encoder.apply("one two three", true);
 
         assertEquals(encoded.position(), 0);
         assertEquals(encoded.remaining(), 14 * bpc);
@@ -546,7 +546,7 @@ public class MemoryUtilTest {
 
     public void testUTF8() {
         // null-termination
-        ByteBuffer bytes = memUTF8("");
+        var bytes = memUTF8("");
         try {
             assertNotNull(bytes);
             assertEquals(bytes.remaining(), 1);
@@ -564,7 +564,7 @@ public class MemoryUtilTest {
         }
 
         // encode null returns null
-        assertNull(memUTF8Safe((String)null));
+        assertNull(memUTF8Safe((CharSequence)null));
         assertNull(memUTF8Safe(null, false));
 
         // decode null/NULL returns null
@@ -576,14 +576,14 @@ public class MemoryUtilTest {
             //noinspection ConstantConditions
             memUTF8(null, 0);
             fail();
-        } catch (NullPointerException ignored) {
+        } catch (NullPointerException _) {
         }
 
         try {
             //noinspection ConstantConditions
             memUTF8(null, 0, 0);
             fail();
-        } catch (NullPointerException ignored) {
+        } catch (NullPointerException _) {
         }
 
         // decode non-null/NULL with length 0 returns empty string
@@ -596,7 +596,7 @@ public class MemoryUtilTest {
 
         // test boundary conditions
 
-        CharBuffer chars = BufferUtils.createCharBuffer(2);
+        var chars = BufferUtils.createCharBuffer(2);
 
         testUTF8(bytes, chars, Character.MIN_CODE_POINT, 1);
         testUTF8(bytes, chars, 0x00000080, 2);
@@ -633,7 +633,7 @@ public class MemoryUtilTest {
     }
 
     private static void testUTF8(ByteBuffer buffer, CharBuffer chars, int cp, int bytes) {
-        char[] cpChars = Character.toChars(cp);
+        var cpChars = Character.toChars(cp);
 
         chars.clear();
         chars.put(cpChars);
@@ -652,11 +652,11 @@ public class MemoryUtilTest {
             new String(cpChars)
         );
 
-        ByteBuffer encoded = memUTF8(new String(cpChars), false);
+        var encoded = memUTF8(new String(cpChars), false);
         try {
             // test encoding
             assertEquals(encoded.remaining(), bytes);
-            for (int i = 0; i < encoded.remaining(); i++) {
+            for (var i = 0; i < encoded.remaining(); i++) {
                 assertEquals(
                     encoded.get(i),
                     buffer.get(i)

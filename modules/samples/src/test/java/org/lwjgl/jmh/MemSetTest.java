@@ -13,9 +13,11 @@ import java.util.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.libc.LibCString.*;
 
+@SuppressWarnings("removal")
 @State(Scope.Benchmark)
 public class MemSetTest {
 
+    @SuppressWarnings("UseOfSunClasses")
     private static final Unsafe UNSAFE = Bench.getUnsafeInstance();
 
     private static final int ARRAY_COUNT = 2048;
@@ -30,13 +32,13 @@ public class MemSetTest {
 
     @Setup
     public void setup() {
-        Random rand = new Random(7);
+        var rand = new Random(7);
 
         arrays = new byte[ARRAY_COUNT][];
         buffers = memAllocPointer(ARRAY_COUNT);
         offsets = new int[ARRAY_COUNT];
-        for (int i = 0; i < ARRAY_COUNT; i++) {
-            int len = 8 + rand.nextInt(MAX_SIZE - 7);
+        for (var i = 0; i < ARRAY_COUNT; i++) {
+            var len = 8 + rand.nextInt(MAX_SIZE - 7);
 
             arrays[i] = new byte[len];
             buffers.put(i, nmemAlloc(len));
@@ -46,7 +48,7 @@ public class MemSetTest {
 
     @TearDown
     public void tearDown() {
-        for (int i = 0; i < buffers.capacity(); i++) {
+        for (var i = 0; i < buffers.capacity(); i++) {
             nmemFree(buffers.get(i));
         }
         buffers.free();
@@ -54,16 +56,16 @@ public class MemSetTest {
 
     @Benchmark
     public void offheap_LWJGL() {
-        for (int i = 0; i < buffers.capacity(); i++) {
-            int offset = offsets[i];
+        for (var i = 0; i < buffers.capacity(); i++) {
+            var offset = offsets[i];
             memSet(buffers.get(i) + offset, value, arrays[i].length - offset);
         }
     }
 
     @Benchmark
     public void offheap_baseline() {
-        for (int i = 0; i < buffers.capacity(); i++) {
-            int offset = offsets[i];
+        for (var i = 0; i < buffers.capacity(); i++) {
+            var offset = offsets[i];
 
             // Much better performance on JDK 23+
             //UNSAFE.setMemory(null, buffers.get(i) + offset, arrays[i].length - offset, value);
@@ -71,11 +73,11 @@ public class MemSetTest {
             // On x64, set/copyMemory have degraded performance with even byte counts (>2x slower).
             // Workaround by setting all but the last byte with setMemory, then setting the last byte separately.
             // Does not hurt on non-x64.
-            long trg = buffers.get(i) + offset;
+            var trg = buffers.get(i) + offset;
 
-            int bytes = arrays[i].length - offset;
+            var bytes = arrays[i].length - offset;
 
-            int lastByteIndex = bytes - 1;
+            var lastByteIndex = bytes - 1;
             UNSAFE.setMemory(null, trg, lastByteIndex + (bytes & 1), value);
             UNSAFE.putByte(null, trg + lastByteIndex, value);
         }
@@ -83,17 +85,17 @@ public class MemSetTest {
 
     @Benchmark
     public void offheap_libc() {
-        for (int i = 0; i < buffers.capacity(); i++) {
-            int offset = offsets[i];
+        for (var i = 0; i < buffers.capacity(); i++) {
+            var offset = offsets[i];
             nmemset(buffers.get(i) + offset, value, arrays[i].length - offset);
         }
     }
 
     @Benchmark
     public void array_baseline() {
-        for (int i = 0; i < arrays.length; i++) {
-            byte[] array  = arrays[i];
-            int    offset = offsets[i];
+        for (var i = 0; i < arrays.length; i++) {
+            var array  = arrays[i];
+            var offset = offsets[i];
             Arrays.fill(array, offset, array.length, value);
         }
     }

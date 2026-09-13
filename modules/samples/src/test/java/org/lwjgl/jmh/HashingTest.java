@@ -26,8 +26,8 @@ public class HashingTest {
     public void setup() {
         buffer = memAlignedAlloc(16, length);
 
-        Random rand = new Random(13);
-        for (int i = 0; i < buffer.capacity(); i++) {
+        var rand = new Random(13);
+        for (var i = 0; i < buffer.capacity(); i++) {
             buffer.put(i, (byte)(rand.nextInt() & 0xFF));
         }
 
@@ -43,9 +43,9 @@ public class HashingTest {
     public long java() {
         //return buffer.hashCode();
 
-        long h = 0L;
+        var h = 0L;
 
-        long a = memAddress(buffer);
+        var a = memAddress(buffer);
 
         int i = 0, len = buffer.remaining();
         for (; i + 8 <= len; i += 8) {
@@ -94,12 +94,12 @@ public class HashingTest {
     private static long XXH64Java(long input, int length, long seed) {
         long h64;
 
-        int p = 0;
+        var p = 0;
         if (32 <= length) {
-            long v1 = seed + PRIME64_1 + PRIME64_2;
-            long v2 = seed + PRIME64_2;
-            long v3 = seed + 0;
-            long v4 = seed - PRIME64_1;
+            var v1 = seed + PRIME64_1 + PRIME64_2;
+            var v2 = seed + PRIME64_2;
+            var v3 = seed + 0;
+            var v4 = seed - PRIME64_1;
 
             do {
                 v1 = XXH64_round(v1, memGetLong(input + p + 0));
@@ -141,7 +141,7 @@ public class HashingTest {
 
     @SuppressWarnings("fallthrough")
     private static long XXH64_finalize(long h64, long ptr, int length) {
-        long p = ptr;
+        var p = ptr;
 
         switch (length & 31) {
             case 24:
@@ -271,7 +271,7 @@ public class HashingTest {
     }
 
     private static long PROCESS8_64(long p, long h64) {
-        long k1 = XXH64_round(0, memGetLong(p));
+        var k1 = XXH64_round(0, memGetLong(p));
         h64 ^= k1;
         return Long.rotateLeft(h64, 27) * PRIME64_1 + PRIME64_4;
     }

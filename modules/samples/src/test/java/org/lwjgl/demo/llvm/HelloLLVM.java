@@ -19,25 +19,29 @@ import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.testng.Assert.*;
 
-public class HelloLLVM {
+public final class HelloLLVM {
 
-    public static void main(String[] args) {
+    private HelloLLVM() { }
+
+    static void main() {
         try {
+            //noinspection ResultOfMethodCallIgnored
             LLVMCore.getLibrary();
         } catch (UnsatisfiedLinkError e) {
             throw new IllegalStateException(
-                "Please configure the LLVM shared libraries path with:\n" +
-                "\t-Dorg.lwjgl.llvm.libname=<LLVM shared library path> or\n" +
-                "\t-Dorg.lwjgl.librarypath=<path that contains LLVM shared libraries>", e);
+                """
+                Please configure the LLVM shared libraries path with:
+                \t-Dorg.lwjgl.llvm.libname=<LLVM shared library path> or
+                \t-Dorg.lwjgl.librarypath=<path that contains LLVM shared libraries>""", e);
         }
 
-        long module = LLVMModuleCreateWithName("LWJGL");
+        var module = LLVMModuleCreateWithName("LWJGL");
         if (LLVMCore.Functions.SetSourceFileName != NULL) { // LLVM 7+
             LLVMSetSourceFileName(module, "lwjgl.c");
         }
 
-        try (MemoryStack stack = stackPush()) {
-            long functionType = LLVMFunctionType(
+        try (var stack = stackPush()) {
+            var functionType = LLVMFunctionType(
                 LLVMInt32Type(),
                 stack.pointers(
                     LLVMInt32Type(),
@@ -45,14 +49,14 @@ public class HelloLLVM {
                 ),
                 false
             );
-            long sum = LLVMAddFunction(module, "sum", functionType);
+            var sum = LLVMAddFunction(module, "sum", functionType);
 
-            long builder = LLVMCreateBuilder();
+            var builder = LLVMCreateBuilder();
             try {
-                long entry = LLVMAppendBasicBlock(sum, "entry");
+                var entry = LLVMAppendBasicBlock(sum, "entry");
                 LLVMPositionBuilderAtEnd(builder, entry);
 
-                long tmp = LLVMBuildAdd(
+                var tmp = LLVMBuildAdd(
                     builder,
                     LLVMGetParam(sum, 0),
                     LLVMGetParam(sum, 1),
@@ -63,7 +67,7 @@ public class HelloLLVM {
                 LLVMDisposeBuilder(builder);
             }
 
-            PointerBuffer error = stack.callocPointer(1);
+            var error = stack.callocPointer(1);
 
             check(LLVMVerifyModule(module, LLVMReturnStatusAction, error), error);
 
@@ -76,7 +80,7 @@ public class HelloLLVM {
             System.out.println(LLVMPrintModuleToString(module));
 
             // Test execution engines
-            PointerBuffer pp = stack.callocPointer(1);
+            var pp = stack.callocPointer(1);
 
             testExecutionEngineInterpreter(module, sum, pp, error, stack);
             testExecutionEngineMCJIT(module, "sum", pp, error);
@@ -91,19 +95,19 @@ public class HelloLLVM {
 
         check(LLVMCreateInterpreterForModule(pp, module, error), error);
 
-        long interpreter = pp.get(0);
+        var interpreter = pp.get(0);
 
         // Test
-        ThreadLocalRandom rand = ThreadLocalRandom.current();
-        for (int i = 0; i < 100; i++) {
-            int x = rand.nextInt();
-            int y = rand.nextInt();
+        var rand = ThreadLocalRandom.current();
+        for (var i = 0; i < 100; i++) {
+            var x = rand.nextInt();
+            var y = rand.nextInt();
 
-            long gvX = LLVMCreateGenericValueOfInt(LLVMInt32Type(), x, false);
-            long gvY = LLVMCreateGenericValueOfInt(LLVMInt32Type(), y, false);
+            var gvX = LLVMCreateGenericValueOfInt(LLVMInt32Type(), x, false);
+            var gvY = LLVMCreateGenericValueOfInt(LLVMInt32Type(), y, false);
 
             long gvResult;
-            try (MemoryStack frame = stack.push()) {
+            try (var frame = stack.push()) {
                 gvResult = LLVMRunFunction(interpreter, sum, frame.pointers(gvX, gvY));
             }
 
@@ -130,17 +134,17 @@ public class HelloLLVM {
 
         check(LLVMCreateExecutionEngineForModule(pp, module, error), error);
 
-        long engine = pp.get(0);
+        var engine = pp.get(0);
 
-        long functionAddress = LLVMGetFunctionAddress(engine, functionName);
+        var functionAddress = LLVMGetFunctionAddress(engine, functionName);
 
         // Test
-        ThreadLocalRandom rand = ThreadLocalRandom.current();
-        for (int i = 0; i < 100; i++) {
-            int x = rand.nextInt();
-            int y = rand.nextInt();
+        var rand = ThreadLocalRandom.current();
+        for (var i = 0; i < 100; i++) {
+            var x = rand.nextInt();
+            var y = rand.nextInt();
 
-            int result = JNI.invokeI(x, y, functionAddress);
+            var result = JNI.invokeI(x, y, functionAddress);
 
             assertEquals(result, x + y);
         }
@@ -152,7 +156,7 @@ public class HelloLLVM {
 
     private static void check(boolean result, PointerBuffer error) {
         if (error.get(0) != NULL) {
-            String message = error.getStringUTF8(0);
+            var message = error.getStringUTF8(0);
             if (!message.isEmpty()) {
                 System.err.println("Error: " + message);
             }
@@ -172,7 +176,7 @@ public class HelloLLVM {
     public static void LLVMInitializeAllDisassemblers() { LLVMInitialize("Disassembler"); }
 
     private static void LLVMInitialize(String type) {
-        for (String target : new String[] {
+        for (var target : new String[] {
             "AArch64",
             "AMDGPU",
             "ARM",
@@ -182,13 +186,13 @@ public class HelloLLVM {
             "WebAssembly",
             "X86"
         }) {
-            String functionName = "LLVMInitialize" + target + type;
+            var functionName = "LLVMInitialize" + target + type;
             if (LLVMCore.getLibrary().getFunctionAddress(functionName) == NULL) {
                 continue;
             }
 
             try {
-                Method m = Class
+                var m = Class
                     .forName("org.lwjgl.llvm.LLVMTarget" + target)
                     .getDeclaredMethod(functionName);
 
@@ -196,7 +200,7 @@ public class HelloLLVM {
                     continue;
                 }
 
-                int modifiers = m.getModifiers();
+                var modifiers = m.getModifiers();
                 if (!(Modifier.isPublic(modifiers) && Modifier.isStatic(modifiers))) {
                     continue;
                 }

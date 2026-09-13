@@ -3,10 +3,12 @@ package org.lwjgl.jmh;
 import org.openjdk.jmh.annotations.*;
 import sun.misc.*;
 
+@SuppressWarnings("removal")
 @State(Scope.Benchmark)
 public class UnsafeCopyMemoryBench {
 
-    private static final Unsafe UNSAFE = getUnsafeInstance();
+    @SuppressWarnings("UseOfSunClasses")
+    private static final Unsafe UNSAFE = Bench.getUnsafeInstance();
 
     private static final int MAX_SIZE = 1024; // big enough for all tests
 
@@ -42,7 +44,7 @@ public class UnsafeCopyMemoryBench {
     public void t0_unsafe_workaround() {
         // On x64, copyMemory has degraded performance when byte count is a multiple of 4.
         // Workaround by copying all but the last byte with copyMemory, then copying the last byte separately.
-        long lastByteIndex = length - 1L;
+        var lastByteIndex = length - 1L;
         UNSAFE.copyMemory(null, f, null, t, lastByteIndex + (length & 1L));
         UNSAFE.putByte(null, t + lastByteIndex, UNSAFE.getByte(null, f + lastByteIndex));
     }
@@ -70,29 +72,6 @@ public class UnsafeCopyMemoryBench {
     //@Benchmark
     public void t1_array_4_object() {
         System.arraycopy(fo, 0, to, 0, length >> OOP_SHIFT);
-    }
-
-    private static Unsafe getUnsafeInstance() {
-        java.lang.reflect.Field[] fields = Unsafe.class.getDeclaredFields();
-        for (java.lang.reflect.Field field : fields) {
-            if (!field.getType().equals(Unsafe.class)) {
-                continue;
-            }
-
-            int modifiers = field.getModifiers();
-            if (!(java.lang.reflect.Modifier.isStatic(modifiers) && java.lang.reflect.Modifier.isFinal(modifiers))) {
-                continue;
-            }
-
-            field.setAccessible(true);
-            try {
-                return (Unsafe)field.get(null);
-            } catch (IllegalAccessException e) {
-                // ignore
-            }
-            break;
-        }
-        throw new UnsupportedOperationException();
     }
 
 }

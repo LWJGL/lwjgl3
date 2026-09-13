@@ -13,7 +13,7 @@ public interface FunctionProviderLocal extends FunctionProvider {
 
     /** {@link CharSequence} version of {@link #getFunctionAddress(long, ByteBuffer)}. */
     default long getFunctionAddress(long handle, CharSequence functionName) {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             return getFunctionAddress(handle, stack.ASCII(functionName));
         }
     }

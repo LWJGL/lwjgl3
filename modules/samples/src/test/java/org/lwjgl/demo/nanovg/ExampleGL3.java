@@ -6,9 +6,7 @@ package org.lwjgl.demo.nanovg;
 
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
-import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static java.lang.Math.*;
@@ -45,7 +43,8 @@ import static org.lwjgl.system.MemoryUtil.*;
  * OpenGL 3.0+ demo.
  *
  * <p>This is a Java port of
- * <a href="https://github.com/memononen/nanovg/blob/master/example/example_gl3.c">https://github.com/memononen/nanovg/blob/master/example/example_gl3.c</a>.</p>
+ * <a
+ * href="https://github.com/memononen/nanovg/blob/master/example/example_gl3.c">https://github.com/memononen/nanovg/blob/master/example/example_gl3.c</a>.</p>
  */
 public final class ExampleGL3 extends Demo {
 
@@ -65,7 +64,7 @@ public final class ExampleGL3 extends Demo {
     private static float contentScaleX;
     private static float contentScaleY;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         GLFWErrorCallback.createPrint().set();
         if (!glfwInit()) {
             throw new RuntimeException("Failed to init GLFW.");
@@ -79,18 +78,18 @@ public final class ExampleGL3 extends Demo {
         }
         glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);
 
-        boolean DEMO_MSAA = args.length != 0 && "msaa".equalsIgnoreCase(args[0]);
+        var DEMO_MSAA = args.length != 0 && "msaa".equalsIgnoreCase(args[0]);
         if (DEMO_MSAA) {
             glfwWindowHint(GLFW_SAMPLES, 8);
         }
 
-        long window = glfwCreateWindow(1000, 600, "NanoVG (OpenGL 3)", NULL, NULL);
+        var window = glfwCreateWindow(1000, 600, "NanoVG (OpenGL 3)", NULL, NULL);
         if (window == NULL) {
             glfwTerminate();
             throw new RuntimeException();
         }
 
-        glfwSetKeyCallback(window, (windowHandle, keyCode, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (windowHandle, keyCode, _, action, _) -> {
             if (keyCode == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
                 glfwSetWindowShouldClose(windowHandle, true);
             }
@@ -105,25 +104,25 @@ public final class ExampleGL3 extends Demo {
             }
         });
 
-        glfwSetCursorPosCallback(window, (handle, xpos, ypos) -> {
+        glfwSetCursorPosCallback(window, (_, xpos, ypos) -> {
             cursorX = (int)xpos;
             cursorY = (int)ypos;
         });
 
-        glfwSetFramebufferSizeCallback(window, (handle, w, h) -> {
+        glfwSetFramebufferSizeCallback(window, (_, w, h) -> {
             framebufferWidth = w;
             framebufferHeight = h;
         });
-        glfwSetWindowContentScaleCallback(window, (handle, xscale, yscale) -> {
+        glfwSetWindowContentScaleCallback(window, (_, xscale, yscale) -> {
             contentScaleX = xscale;
             contentScaleY = yscale;
         });
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer   fw = stack.mallocInt(1);
-            IntBuffer   fh = stack.mallocInt(1);
-            FloatBuffer sx = stack.mallocFloat(1);
-            FloatBuffer sy = stack.mallocFloat(1);
+        try (var stack = stackPush()) {
+            var fw = stack.mallocInt(1);
+            var fh = stack.mallocInt(1);
+            var sx = stack.mallocFloat(1);
+            var sy = stack.mallocFloat(1);
 
             glfwGetFramebufferSize(window, fw, fh);
             framebufferWidth = fw.get(0);
@@ -138,42 +137,42 @@ public final class ExampleGL3 extends Demo {
         GL.createCapabilities();
         glfwSwapInterval(0);
 
-        long vg = nvgCreate(DEMO_MSAA ? 0 : NVG_ANTIALIAS);
+        var vg = nvgCreate(DEMO_MSAA ? 0 : NVG_ANTIALIAS);
         if (vg == NULL) {
             throw new RuntimeException("Could not init nanovg.");
         }
 
-        DemoData data = new DemoData();
+        var data = new DemoData();
         if (loadDemoData(vg, data) == -1) {
             throw new RuntimeException();
         }
 
-        GPUtimer gpuTimer = new GPUtimer();
+        var gpuTimer = new GPUtimer();
 
-        PerfGraph fps      = new PerfGraph();
-        PerfGraph cpuGraph = new PerfGraph();
-        PerfGraph gpuGraph = new PerfGraph();
+        var fps      = new PerfGraph();
+        var cpuGraph = new PerfGraph();
+        var gpuGraph = new PerfGraph();
 
-        initGraph(fps, GRAPH_RENDER_FPS, "Frame Time");
-        initGraph(cpuGraph, GRAPH_RENDER_MS, "CPU Time");
-        initGraph(gpuGraph, GRAPH_RENDER_MS, "GPU Time");
+        initGraph(fps, GraphStyle.FPS, "Frame Time");
+        initGraph(cpuGraph, GraphStyle.MS, "CPU Time");
+        initGraph(gpuGraph, GraphStyle.MS, "GPU Time");
 
         initGPUTimer(gpuTimer);
 
         glfwSetTime(0);
-        double prevt = glfwGetTime();
+        var prevt = glfwGetTime();
 
         while (!glfwWindowShouldClose(window)) {
-            double t  = glfwGetTime();
-            double dt = t - prevt;
+            var t  = glfwGetTime();
+            var dt = t - prevt;
             prevt = t;
             updateGraph(fps, (float)dt);
 
             startGPUTimer(gpuTimer);
 
             // Effective dimensions on hi-dpi devices.
-            int width  = (int)(framebufferWidth / contentScaleX);
-            int height = (int)(framebufferHeight / contentScaleY);
+            var width  = (int)(framebufferWidth / contentScaleX);
+            var height = (int)(framebufferHeight / contentScaleY);
 
             // Update and render
             glViewport(0, 0, framebufferWidth, framebufferHeight);
@@ -196,14 +195,14 @@ public final class ExampleGL3 extends Demo {
             nvgEndFrame(vg);
 
             // Measure the CPU time taken excluding swap buffers (as the swap may wait for GPU)
-            double cpuTime = glfwGetTime() - t;
+            var cpuTime = glfwGetTime() - t;
 
             updateGraph(fps, (float)dt);
             updateGraph(cpuGraph, (float)cpuTime);
 
             // We may get multiple results.
-            int n = stopGPUTimer(gpuTimer, gpuTimes, 3);
-            for (int i = 0; i < n; i++) {
+            var n = stopGPUTimer(gpuTimer, gpuTimes, 3);
+            for (var i = 0; i < n; i++) {
                 updateGraph(gpuGraph, gpuTimes.get(i));
             }
 

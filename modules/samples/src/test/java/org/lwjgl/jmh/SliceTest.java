@@ -51,7 +51,7 @@ public class SliceTest {
     @Benchmark
     @CompilerControl(CompilerControl.Mode.DONT_INLINE)
     public void offsetBaseline() {
-        ByteBuffer copy = buffer.duplicate();
+        var copy = buffer.duplicate();
         copy.limit(80);
         copy.position(10);
 
@@ -62,8 +62,8 @@ public class SliceTest {
     @Benchmark
     @CompilerControl(CompilerControl.Mode.DONT_INLINE)
     public void offsetMutating() {
-        int limit    = buffer.limit();
-        int position = buffer.position();
+        var limit    = buffer.limit();
+        var position = buffer.position();
 
         try {
             buffer.limit(position + (10 + 80));

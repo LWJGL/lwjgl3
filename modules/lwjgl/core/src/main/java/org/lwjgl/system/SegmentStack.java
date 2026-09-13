@@ -153,11 +153,11 @@ public class SegmentStack extends Pointer.Default implements StackAllocator<Segm
     /** Stores the method that pushed a frame and checks if it is the same method when the frame is popped. */
     private static class DebugMemoryStack extends SegmentStack {
 
-        private @Nullable Object[] debugFrames;
+        private StackWalker.@Nullable StackFrame[] debugFrames;
 
         DebugMemoryStack(MemorySegment container) {
             super(container);
-            debugFrames = new Object[DEFAULT_STACK_FRAMES];
+            debugFrames = new StackWalker.StackFrame[DEFAULT_STACK_FRAMES];
         }
 
         @Override
@@ -194,7 +194,7 @@ public class SegmentStack extends Pointer.Default implements StackAllocator<Segm
             super.pop();
         }
 
-        private static void reportAsymmetricPop(Object pushed, Object popped) {
+        private static void reportAsymmetricPop(StackWalker.StackFrame pushed, StackWalker.StackFrame popped) {
             DEBUG_STREAM.format(
                 "[LWJGL] Asymmetric pop detected:\n\tPUSHED: %s\n\tPOPPED: %s\n\tTHREAD: %s\n",
                 pushed,

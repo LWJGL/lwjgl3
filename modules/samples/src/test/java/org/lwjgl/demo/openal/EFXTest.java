@@ -8,8 +8,6 @@ import org.lwjgl.*;
 import org.lwjgl.openal.*;
 import org.lwjgl.stb.*;
 
-import java.nio.*;
-
 import static org.lwjgl.demo.openal.OpenALInfo.*;
 import static org.lwjgl.openal.AL11.*;
 import static org.lwjgl.openal.ALC10.*;
@@ -25,43 +23,33 @@ import static org.lwjgl.system.MemoryUtil.*;
  */
 public final class EFXTest {
 
-    public static void main(String[] args) throws Exception {
+    private EFXTest() { }
+
+    static void main(String[] args) throws Exception {
         silentTests(args);
         playbackTest(args);
         efxUtilTest(args);
     }
 
     /**
-     * Runs a series of API calls similar to the tutorials in the Effects Extension Guide of the
-     * OpenAL SDK. Nothing is played in this method.
+     * Runs a series of API calls similar to the tutorials in the Effects Extension Guide of the OpenAL SDK. Nothing is played in this method.
      */
     private static void silentTests(String[] args) throws Exception {
-        long device = alcOpenDevice(args.length == 0 ? null : args[0]);
+        var device = alcOpenDevice(args.length == 0 ? null : args[0]);
         if (device == NULL) {
             throw new IllegalStateException("Failed to open an OpenAL device.");
         }
 
-        ALCCapabilities deviceCaps = ALC.createCapabilities(device);
+        var deviceCaps = ALC.createCapabilities(device);
 
         // Create context (only necessary if LWJGL context isn't sufficient, done as example)
-        IntBuffer contextAttribList = BufferUtils.createIntBuffer(16);
+        var context = alcCreateContext(device, BufferUtils.createIntBuffer(16)
+            .put(ALC_REFRESH).put(60)
+            .put(ALC_SYNC).put(ALC_FALSE)
+            .put(ALC_MAX_AUXILIARY_SENDS).put(2) // ALC_MAX_AUXILIARY_SENDS won't go above compile-time max. Set to compile-time max if greater.
+            .put(0).flip());
 
-        contextAttribList.put(ALC_REFRESH);
-        contextAttribList.put(60);
-
-        contextAttribList.put(ALC_SYNC);
-        contextAttribList.put(ALC_FALSE);
-
-        // ALC_MAX_AUXILIARY_SENDS won't go above compile-time max. Set to compile-time max if greater.
-        contextAttribList.put(ALC_MAX_AUXILIARY_SENDS);
-        contextAttribList.put(2);
-
-        contextAttribList.put(0);
-        contextAttribList.flip();
-
-        long context = alcCreateContext(device, contextAttribList);
-
-        boolean useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
+        var useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
         if (!useTLC) {
             if (!alcMakeContextCurrent(context)) {
                 throw new IllegalStateException();
@@ -71,18 +59,18 @@ public final class EFXTest {
 
         // Query EFX ALC values
         System.out.println("AL_VERSION: " + alGetString(AL_VERSION));
-        int efxMajor = alcGetInteger(device, ALC_EFX_MAJOR_VERSION);
+        var efxMajor = alcGetInteger(device, ALC_EFX_MAJOR_VERSION);
         System.out.println("ALC_EFX_MAJOR_VERSION: " + efxMajor);
 
-        int efxMinor = alcGetInteger(device, ALC_EFX_MINOR_VERSION);
+        var efxMinor = alcGetInteger(device, ALC_EFX_MINOR_VERSION);
         System.out.println("ALC_EFX_MINOR_VERSION: " + efxMinor);
 
-        int auxSends = alcGetInteger(device, ALC_MAX_AUXILIARY_SENDS);
+        var auxSends = alcGetInteger(device, ALC_MAX_AUXILIARY_SENDS);
         System.out.println("ALC_MAX_AUXILIARY_SENDS: " + auxSends);
 
         // Try to create 4 Auxiliary Effect Slots
-        int   numAuxSlots;
-        int[] auxEffectSlots = new int[4]; // try more to test
+        int numAuxSlots;
+        var auxEffectSlots = new int[4]; // try more to test
         alGetError();
         for (numAuxSlots = 0; numAuxSlots < 4; numAuxSlots++) {
             auxEffectSlots[numAuxSlots] = alGenAuxiliaryEffectSlots();
@@ -93,8 +81,8 @@ public final class EFXTest {
         System.out.println("Created " + numAuxSlots + " aux effect slots.");
 
         // Try to create 2 Effects
-        int   numEffects;
-        int[] effects = new int[2];
+        int numEffects;
+        var effects = new int[2];
         for (numEffects = 0; numEffects < 2; numEffects++) {
             effects[numEffects] = alGenEffects();
             if (alGetError() != AL_NO_ERROR) {
@@ -133,7 +121,7 @@ public final class EFXTest {
 
         // Try to create a Filter
         alGetError();
-        int filter = alGenFilters();
+        var filter = alGenFilters();
         if (alGetError() != AL_NO_ERROR) {
             throw new Exception("Failed to create filter.");
         }
@@ -159,10 +147,10 @@ public final class EFXTest {
         System.out.println("Successfully loaded effect into effect slot.");
 
         // Configure Source Auxiliary Effect Slot Sends
-        int source = alGenSources();
+        var source = alGenSources();
         // Set Source Send 0 to feed auxEffectSlots[0] without filtering
         alSource3i(source, AL_AUXILIARY_SEND_FILTER, auxEffectSlots[0], 0, AL_FILTER_NULL);
-        int error = alGetError();
+        var error = alGetError();
         if (error != AL_NO_ERROR) {
             throw new Exception("Failed to configure Source Send 0");
         }
@@ -232,9 +220,9 @@ public final class EFXTest {
         }
 
         // Cleanup
-        IntBuffer auxEffectSlotsBuf = (IntBuffer)BufferUtils.createIntBuffer(auxEffectSlots.length).put(auxEffectSlots).rewind();
+        var auxEffectSlotsBuf = BufferUtils.createIntBuffer(auxEffectSlots.length).put(0, auxEffectSlots);
         alDeleteAuxiliaryEffectSlots(auxEffectSlotsBuf);
-        IntBuffer effectsBuf = (IntBuffer)BufferUtils.createIntBuffer(effects.length).put(effects).rewind();
+        var effectsBuf = BufferUtils.createIntBuffer(effects.length).put(0, effects);
         alDeleteEffects(effectsBuf);
         alDeleteFilters(filter);
 
@@ -251,12 +239,12 @@ public final class EFXTest {
 
     /** Plays a sound with various effects applied to it. */
     private static void playbackTest(String[] args) throws Exception {
-        long device = alcOpenDevice(args.length == 0 ? null : args[0]);
+        var device = alcOpenDevice(args.length == 0 ? null : args[0]);
         if (device == NULL) {
             throw new IllegalStateException("Failed to open an OpenAL device.");
         }
 
-        ALCCapabilities deviceCaps = ALC.createCapabilities(device);
+        var deviceCaps = ALC.createCapabilities(device);
         // Query for Effect Extension
         if (!deviceCaps.ALC_EXT_EFX) {
             alcCloseDevice(device);
@@ -264,9 +252,9 @@ public final class EFXTest {
         }
         System.out.println("EXTEfx found.");
 
-        long context = alcCreateContext(device, (IntBuffer)null);
+        var context = alcCreateContext(device, null);
 
-        boolean useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
+        var useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
         if (!useTLC) {
             if (!alcMakeContextCurrent(context)) {
                 throw new IllegalStateException();
@@ -275,11 +263,11 @@ public final class EFXTest {
         AL.createCapabilities(deviceCaps);
 
         // Create a source and buffer audio data
-        int source = alGenSources();
-        int buffer = alGenBuffers();
+        var source = alGenSources();
+        var buffer = alGenBuffers();
 
-        try (STBVorbisInfo info = STBVorbisInfo.malloc()) {
-            ShortBuffer pcm = ALCDemo.readVorbis("demo/footsteps.ogg", 32 * 1024, info);
+        try (var info = STBVorbisInfo.malloc()) {
+            var pcm = ALCDemo.readVorbis("demo/footsteps.ogg", 32 * 1024, info);
             alBufferData(buffer, AL_FORMAT_MONO16, pcm, info.sample_rate());
         }
         alSourcei(source, AL_BUFFER, buffer);
@@ -290,8 +278,8 @@ public final class EFXTest {
         Thread.sleep(7500);
 
         // Add reverb effect
-        int effectSlot   = alGenAuxiliaryEffectSlots();
-        int reverbEffect = alGenEffects();
+        var effectSlot   = alGenAuxiliaryEffectSlots();
+        var reverbEffect = alGenEffects();
         alEffecti(reverbEffect, AL_EFFECT_TYPE, AL_EFFECT_REVERB);
         alEffectf(reverbEffect, AL_REVERB_DECAY_TIME, 5.0f);
         alAuxiliaryEffectSloti(effectSlot, AL_EFFECTSLOT_EFFECT, reverbEffect);
@@ -302,7 +290,7 @@ public final class EFXTest {
         Thread.sleep(7500);
 
         // Add low-pass filter directly to source
-        int filter = alGenFilters();
+        var filter = alGenFilters();
         alFilteri(filter, AL_FILTER_TYPE, AL_FILTER_LOWPASS);
         alFilterf(filter, AL_LOWPASS_GAIN, 0.5f);
         alFilterf(filter, AL_LOWPASS_GAINHF, 0.5f);
@@ -327,7 +315,7 @@ public final class EFXTest {
         alDeleteFilters(filter);
 
         // Echo effect
-        int echoEffect = alGenEffects();
+        var echoEffect = alGenEffects();
         alEffecti(echoEffect, AL_EFFECT_TYPE, AL_EFFECT_ECHO);
         //EXTEfx.alEffectf(echoEffect, EXTEfx.AL_ECHO_DELAY, 5.0f);
         alAuxiliaryEffectSloti(effectSlot, AL_EFFECTSLOT_EFFECT, echoEffect);
@@ -350,12 +338,12 @@ public final class EFXTest {
 
     /** Checks OpenAL for every EFX 1.0 effect and filter and prints the result to the console. */
     private static void efxUtilTest(String[] args) throws Exception {
-        long device = alcOpenDevice(args.length == 0 ? null : args[0]);
+        var device = alcOpenDevice(args.length == 0 ? null : args[0]);
         if (device == NULL) {
             throw new IllegalStateException("Failed to open an OpenAL device.");
         }
 
-        ALCCapabilities deviceCaps = ALC.createCapabilities(device);
+        var deviceCaps = ALC.createCapabilities(device);
         // Query for Effect Extension
         if (!deviceCaps.ALC_EXT_EFX) {
             alcCloseDevice(device);
@@ -363,9 +351,9 @@ public final class EFXTest {
         }
         System.out.println("EXTEfx found.");
 
-        long context = alcCreateContext(device, (IntBuffer)null);
+        var context = alcCreateContext(device, null);
 
-        boolean useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
+        var useTLC = deviceCaps.ALC_EXT_thread_local_context && alcSetThreadContext(context);
         if (!useTLC) {
             if (!alcMakeContextCurrent(context)) {
                 throw new IllegalStateException();

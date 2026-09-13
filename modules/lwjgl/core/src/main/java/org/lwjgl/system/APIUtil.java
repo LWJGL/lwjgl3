@@ -19,7 +19,6 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.function.*;
 import java.util.regex.*;
-import java.util.stream.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
@@ -44,34 +43,31 @@ public final class APIUtil {
     private static final Pattern API_VERSION_PATTERN;
 
     static {
-        String PREFIX         = "[^\\d\\n\\r]*";
-        String VERSION        = "(\\d+)[.](\\d+)(?:[.](\\S+))?";
-        String IMPLEMENTATION = "(?:\\s+(.+?))?\\s*";
+        var PREFIX         = "[^\\d\\n\\r]*";
+        var VERSION        = "(\\d+)[.](\\d+)(?:[.](\\S+))?";
+        var IMPLEMENTATION = "(?:\\s+(.+?))?\\s*";
 
         API_VERSION_PATTERN = Pattern.compile("^" + PREFIX + VERSION + IMPLEMENTATION + "$", Pattern.DOTALL);
     }
 
     @SuppressWarnings({"unchecked", "UseOfSystemOutOrSystemErr"})
     private static PrintStream getDebugStream() {
-        PrintStream debugStream = System.err;
-
-        Object state = Configuration.DEBUG_STREAM.get();
-        if (state instanceof String) {
-            try {
-                Supplier<PrintStream> factory = (Supplier<PrintStream>)Class.forName((String)state)
-                    .getDeclaredConstructor()
-                    .newInstance();
-                debugStream = factory.get();
-            } catch (Exception e) {
-                e.printStackTrace();
+        return switch (Configuration.DEBUG_STREAM.get()) {
+            case String className -> {
+                try {
+                    var factory = (Supplier<PrintStream>)Class.forName(className)
+                        .getDeclaredConstructor()
+                        .newInstance();
+                    yield factory.get();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    yield System.err;
+                }
             }
-        } else if (state instanceof Supplier<?>) {
-            debugStream = ((Supplier<PrintStream>)state).get();
-        } else if (state instanceof PrintStream) {
-            debugStream = (PrintStream)state;
-        }
-
-        return debugStream;
+            case Supplier<?> supplier -> ((Supplier<PrintStream>)supplier).get();
+            case PrintStream printStream -> printStream;
+            case null, default -> System.err;
+        };
     }
 
     private APIUtil() {
@@ -101,14 +97,14 @@ public final class APIUtil {
 
     public static void apiLogMissing(String api, ByteBuffer functionName) {
         if (DEBUG) {
-            String function = memASCII(functionName, functionName.remaining() - 1);
+            var function = memASCII(functionName, functionName.remaining() - 1);
             DEBUG_STREAM.print("[LWJGL] Failed to locate address for " + api + " function " + function + "\n");
         }
     }
 
     public static String apiFindLibrary(String start, String name) {
-        String libName = Platform.get().mapLibraryName(name);
-        try (Stream<Path> paths = Files.find(
+        var libName = Platform.get().mapLibraryName(name);
+        try (var paths = Files.find(
             Paths.get(start).toAbsolutePath(),
             Integer.MAX_VALUE,
             (path, attributes) -> attributes.isRegularFile() && path.getFileName().toString().equals(libName)
@@ -117,7 +113,7 @@ public final class APIUtil {
                 .findFirst()
                 .map(Path::toString)
                 .orElse(name);
-        } catch (IOException e) {
+        } catch (IOException _) {
             return name;
         }
     }
@@ -138,7 +134,7 @@ public final class APIUtil {
     }
 
     public static long apiGetFunctionAddress(FunctionProvider provider, String functionName) {
-        long a = provider.getFunctionAddress(functionName);
+        var a = provider.getFunctionAddress(functionName);
         if (a == NULL) {
             requiredFunctionMissing(functionName);
         }
@@ -151,7 +147,7 @@ public final class APIUtil {
     }
 
     public static long apiGetFunctionAddressOptional(SharedLibrary library, String functionName) {
-        long a = library.getFunctionAddress(functionName);
+        var a = library.getFunctionAddress(functionName);
         if (DEBUG_FUNCTIONS && a == NULL) {
             optionalFunctionMissing(library, functionName);
         }
@@ -212,7 +208,7 @@ public final class APIUtil {
 
         @Override
         public String toString() {
-            StringBuilder sb = new StringBuilder(16);
+            var sb = new StringBuilder(16);
             sb.append(major).append('.').append(minor);
             if (revision != null) {
                 sb.append('.').append(revision);
@@ -269,18 +265,12 @@ public final class APIUtil {
      * @param option the option to query
      */
     public static @Nullable APIVersion apiParseVersion(Configuration<?> option) {
-        APIVersion version;
-
-        Object state = option.get();
-        if (state instanceof String) {
-            version = apiParseVersion((String)state);
-        } else if (state instanceof APIVersion) {
-            version = (APIVersion)state;
-        } else {
-            version = null;
-        }
-
-        return version;
+        return switch (option.get()) {
+            case String version -> apiParseVersion(version);
+            case APIVersion version -> version;
+            case null,
+                 default -> null;
+        };
     }
 
     /**
@@ -295,7 +285,7 @@ public final class APIUtil {
      * @return the parsed {@link APIVersion}
      */
     public static APIVersion apiParseVersion(String version) {
-        Matcher matcher = API_VERSION_PATTERN.matcher(version);
+        var matcher = API_VERSION_PATTERN.matcher(version);
         if (!matcher.matches()) {
             throw new IllegalArgumentException(String.format("Malformed API version string [%s]", version));
         }
@@ -309,35 +299,35 @@ public final class APIUtil {
     }
 
     public static void apiFilterExtensions(Set<String> extensions, Configuration<Object> option) {
-        Object value = option.get();
-        if (value == null) {
-            return;
-        }
-
-        if (value instanceof String) {
-            String s = (String)value;
-            if (s.indexOf('.') != -1) { // classpath
-                try {
-                    @SuppressWarnings("unchecked") Predicate<String> predicate = (Predicate<String>)Class.forName(s)
-                        .getDeclaredConstructor()
-                        .newInstance();
-                    extensions.removeIf(predicate);
-                } catch (Exception e) {
-                    throw new RuntimeException(e);
-                }
-            } else {
-                for (String extension : s.split(",")) {
-                    extensions.remove(extension);
+        var value = option.get();
+        switch (value) {
+            case null -> {
+            }
+            case String s -> {
+                if (s.indexOf('.') != -1) { // classpath
+                    try {
+                        @SuppressWarnings("unchecked") var predicate = (Predicate<String>)Class.forName(s)
+                            .getDeclaredConstructor()
+                            .newInstance();
+                        extensions.removeIf(predicate);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                } else {
+                    for (var extension : s.split(",")) {
+                        extensions.remove(extension);
+                    }
                 }
             }
-        } else if (value instanceof List<?>) {
-            @SuppressWarnings("unchecked") List<String> list = (List<String>)value;
-            extensions.removeAll(list);
-        } else if (value instanceof Predicate<?>) {
-            @SuppressWarnings("unchecked") Predicate<String> predicate = (Predicate<String>)value;
-            extensions.removeIf(predicate);
-        } else {
-            throw new IllegalStateException("Unsupported " + option.getProperty() + " value specified.");
+            case List<?> _ -> {
+                @SuppressWarnings("unchecked") var list = (List<String>)value;
+                extensions.removeAll(list);
+            }
+            case Predicate<?> _ -> {
+                @SuppressWarnings("unchecked") var predicate = (Predicate<String>)value;
+                extensions.removeIf(predicate);
+            }
+            default -> throw new IllegalStateException("Unsupported " + option.getProperty() + " value specified.");
         }
     }
 
@@ -367,10 +357,10 @@ public final class APIUtil {
             target = new HashMap<>(64);
         }
 
-        int TOKEN_MODIFIERS = Modifier.PUBLIC | Modifier.STATIC | Modifier.FINAL;
+        var TOKEN_MODIFIERS = Modifier.PUBLIC | Modifier.STATIC | Modifier.FINAL;
 
-        for (Class<?> tokenClass : tokenClasses) {
-            for (Field field : tokenClass.getDeclaredFields()) {
+        for (var tokenClass : tokenClasses) {
+            for (var field : tokenClass.getDeclaredFields()) {
                 // Get only <public static final int> fields.
                 if ((field.getModifiers() & TOKEN_MODIFIERS) == TOKEN_MODIFIERS && field.getType() == int.class) {
                     try {
@@ -379,9 +369,9 @@ public final class APIUtil {
                             continue;
                         }
 
-                        String name = target.get(value);
+                        var name = target.get(value);
                         target.put(value, name == null ? field.getName() : name + "|" + field.getName());
-                    } catch (IllegalAccessException e) {
+                    } catch (IllegalAccessException _) {
                         // Ignore
                     }
                 }
@@ -402,9 +392,9 @@ public final class APIUtil {
      * @return the pointer array address on the stack
      */
     public static long apiArray(MemoryStack stack, long... addresses) {
-        PointerBuffer pointers = memPointerBuffer(stack.nmalloc(POINTER_SIZE, addresses.length << POINTER_SHIFT), addresses.length);
+        var pointers = memPointerBuffer(stack.nmalloc(POINTER_SIZE, addresses.length << POINTER_SHIFT), addresses.length);
 
-        for (long address : addresses) {
+        for (var address : addresses) {
             pointers.put(address);
         }
 
@@ -420,9 +410,9 @@ public final class APIUtil {
      * @return the pointer array address on the stack
      */
     public static long apiArray(MemoryStack stack, ByteBuffer... buffers) {
-        PointerBuffer pointers = memPointerBuffer(stack.nmalloc(POINTER_SIZE, buffers.length << POINTER_SHIFT), buffers.length);
+        var pointers = memPointerBuffer(stack.nmalloc(POINTER_SIZE, buffers.length << POINTER_SHIFT), buffers.length);
 
-        for (ByteBuffer buffer : buffers) {
+        for (var buffer : buffers) {
             pointers.put(buffer);
         }
 
@@ -439,10 +429,10 @@ public final class APIUtil {
      * @return the pointer array address on the stack
      */
     public static long apiArrayp(MemoryStack stack, ByteBuffer... buffers) {
-        long pointers = apiArray(stack, buffers);
+        var pointers = apiArray(stack, buffers);
 
-        PointerBuffer lengths = stack.mallocPointer(buffers.length);
-        for (ByteBuffer buffer : buffers) {
+        var lengths = stack.mallocPointer(buffers.length);
+        for (var buffer : buffers) {
             lengths.put(buffer.remaining());
         }
 
@@ -466,9 +456,9 @@ public final class APIUtil {
      * @return the pointer array address on the stack
      */
     public static long apiArray(MemoryStack stack, Encoder encoder, CharSequence... strings) {
-        PointerBuffer pointers = stack.mallocPointer(strings.length);
+        var pointers = stack.mallocPointer(strings.length);
 
-        for (CharSequence s : strings) {
+        for (var s : strings) {
             pointers.put(encoder.encode(s, true));
         }
 
@@ -489,11 +479,11 @@ public final class APIUtil {
      */
     public static long apiArrayi(MemoryStack stack, Encoder encoder, CharSequence... strings) {
         // Alignment rules guarantee these two will be contiguous
-        PointerBuffer pointers = stack.mallocPointer(strings.length);
-        IntBuffer     lengths  = stack.mallocInt(strings.length);
+        var pointers = stack.mallocPointer(strings.length);
+        var lengths  = stack.mallocInt(strings.length);
 
-        for (CharSequence s : strings) {
-            ByteBuffer buffer = encoder.encode(s, false);
+        for (var s : strings) {
+            var buffer = encoder.encode(s, false);
 
             pointers.put(buffer);
             lengths.put(buffer.capacity());
@@ -516,11 +506,11 @@ public final class APIUtil {
      * @return the pointer array address on the stack
      */
     public static long apiArrayp(MemoryStack stack, Encoder encoder, CharSequence... strings) {
-        PointerBuffer pointers = stack.mallocPointer(strings.length);
-        PointerBuffer lengths  = stack.mallocPointer(strings.length);
+        var pointers = stack.mallocPointer(strings.length);
+        var lengths  = stack.mallocPointer(strings.length);
 
-        for (CharSequence s : strings) {
-            ByteBuffer buffer = encoder.encode(s, false);
+        for (var s : strings) {
+            var buffer = encoder.encode(s, false);
 
             pointers.put(buffer);
             lengths.put(buffer.capacity());
@@ -536,7 +526,7 @@ public final class APIUtil {
      * @param length   the pointer array length
      */
     public static void apiArrayFree(long pointers, int length) {
-        for (int i = length; --i >= 0; ) {
+        for (var i = length; --i >= 0; ) {
             nmemFree(memGetAddress(pointers + Integer.toUnsignedLong(i) * POINTER_SIZE));
         }
     }

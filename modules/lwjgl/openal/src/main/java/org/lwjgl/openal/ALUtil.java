@@ -6,7 +6,6 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.openal.ALC10.*;
@@ -25,19 +24,19 @@ public final class ALUtil {
      * @param token        the information to query. One of:<br>{@link ALC11#ALC_ALL_DEVICES_SPECIFIER}, {@link ALC11#ALC_CAPTURE_DEVICE_SPECIFIER}
      */
     public static @Nullable List<String> getStringList(long deviceHandle, int token) {
-        long __result = nalcGetString(deviceHandle, token);
+        var __result = nalcGetString(deviceHandle, token);
         if (__result == NULL) {
             return null;
         }
 
-        ByteBuffer buffer = memByteBuffer(__result, Integer.MAX_VALUE - 8);
+        var buffer = memByteBuffer(__result, Integer.MAX_VALUE - 8);
 
         List<String> strings = new ArrayList<>();
 
-        int offset = 0;
+        var offset = 0;
         while (true) {
             if (buffer.get() == 0) {
-                int limit = buffer.position() - 1;
+                var limit = buffer.position() - 1;
                 if (limit == offset) { // Previous char was also a \0 == end of list.
                     break;
                 }

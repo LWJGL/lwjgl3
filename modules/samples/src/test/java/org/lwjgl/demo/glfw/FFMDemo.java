@@ -4,7 +4,6 @@
  */
 package org.lwjgl.demo.glfw;
 
-import org.jspecify.annotations.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.*;
 import org.lwjgl.system.ffm.*;
@@ -184,22 +183,23 @@ public final class FFMDemo {
             var vsh = gl.CreateShader(GL_VERTEX_SHADER);
 
             var header = stack.allocateFrom("#version 120\n#line 0\n", StandardCharsets.ISO_8859_1);
-            var code = stack.allocateFrom("""
-                    uniform mat4 u_MVP;
-                    uniform mat3 u_NORMAL;
-                    
-                    uniform vec3 u_LIGHT;
-                    
-                    attribute vec3 in_Position;
-                    attribute vec3 in_Normal;
-                    
-                    varying float v_Shade;
-                    
-                    void main() {
-                        vec3 normal = normalize(u_NORMAL * in_Normal);
-                        v_Shade = max(dot(normal, u_LIGHT), 0.0);
-                        gl_Position = u_MVP * vec4(in_Position, 1.0);
-                    }""",
+            var code = stack.allocateFrom(
+                """
+                uniform mat4 u_MVP;
+                uniform mat3 u_NORMAL;
+                
+                uniform vec3 u_LIGHT;
+                
+                attribute vec3 in_Position;
+                attribute vec3 in_Normal;
+                
+                varying float v_Shade;
+                
+                void main() {
+                    vec3 normal = normalize(u_NORMAL * in_Normal);
+                    v_Shade = max(dot(normal, u_LIGHT), 0.0);
+                    gl_Position = u_MVP * vec4(in_Position, 1.0);
+                }""",
                 StandardCharsets.UTF_8
             );
 

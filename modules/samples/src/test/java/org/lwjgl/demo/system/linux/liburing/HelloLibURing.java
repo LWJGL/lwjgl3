@@ -4,7 +4,6 @@
  */
 package org.lwjgl.demo.system.linux.liburing;
 
-import org.lwjgl.*;
 import org.lwjgl.system.*;
 import org.lwjgl.system.linux.*;
 import org.lwjgl.system.linux.liburing.*;
@@ -27,21 +26,23 @@ import static org.lwjgl.system.linux.liburing.LibURing.*;
  *
  * <p>This sample simply reads a file repeatedly to a pre-allocated buffer. It is not representative of real workloads, nor does it do a good job of showcasing
  * liburing's advantages. However it does demonstrate a working liburing I/O loop with advanced features, like {@code IORING_REGISTER_BUFFERS},
- * {@code IORING_REGISTER_FILES} and {@code IOSQE_ASYNC}. It is also configured with {@code IORING_SETUP_SQPOLL} (submission queue polling from a kernel
- * thread, IRQ-driven completion), which means zero syscalls in the I/O loop.</p>
+ * {@code IORING_REGISTER_FILES} and {@code IOSQE_ASYNC}. It is also configured with {@code IORING_SETUP_SQPOLL} (submission queue polling from a kernel thread,
+ * IRQ-driven completion), which means zero syscalls in the I/O loop.</p>
  */
-public class HelloLibURing {
+public final class HelloLibURing {
 
-    public static void main(String[] args) throws IOException {
-        String filePath = args.length == 0 ? "modules/lwjgl/vulkan/src/templates/kotlin/vulkan/templates/VK10.kt" : args[0];
+    private HelloLibURing() { }
 
-        File f = new File(filePath);
+    static void main(String[] args) throws IOException {
+        var filePath = args.length == 0 ? "modules/lwjgl/vulkan/src/templates/kotlin/vulkan/templates/VK10.kt" : args[0];
+
+        var f = new File(filePath);
         System.out.println("Reading: " + f.getAbsolutePath());
         if (args.length == 0) {
             System.out.println("\tUse 'ant demo -Dclass=org.lwjgl.demo.system.linux.liburing.HelloLibURing -Dargs=<path>' to cat a different file.");
         }
 
-        int fileLength = (int)f.length();
+        var fileLength = (int)f.length();
 
         benchInit(filePath, fileLength);
 
@@ -60,13 +61,13 @@ public class HelloLibURing {
         LibURingContainer(MemoryStack stack) {
             uring = IOURing.malloc();
 
-            try (MemoryStack frame = stack.push()) {
-                IOURingParams params = IOURingParams.calloc(frame);
+            try (var frame = stack.push()) {
+                var params = IOURingParams.calloc(frame);
                 params.flags(IORING_SETUP_CQSIZE | IORING_SETUP_SQPOLL);
                 params.sq_thread_idle(1000);
                 params.cq_entries(QUEUE_DEPTH);
 
-                int init = io_uring_queue_init_params(QUEUE_DEPTH, uring, params);
+                var init = io_uring_queue_init_params(QUEUE_DEPTH, uring, params);
                 if (init != 0) {
                     throw new IllegalStateException("Failed io_uring_queue_init_params: " + strerror(-init));
                 }
@@ -93,7 +94,7 @@ public class HelloLibURing {
         }
 
         public void registerFile(int fileFD) {
-            try (MemoryStack stack = stackPush()) {
+            try (var stack = stackPush()) {
                 int errno;
                 if (registeredFiles == 0) {
                     errno = io_uring_register_files(uring, stack.ints(fileFD));
@@ -115,21 +116,21 @@ public class HelloLibURing {
     }
 
     private static void benchLibURing(String filePath, int fileLength) {
-        ByteBuffer buffer = memAlignedAlloc(PAGE_SIZE, fileLength);
+        var buffer = memAlignedAlloc(PAGE_SIZE, fileLength);
 
         try (
-            MemoryStack stack = stackPush();
-            LibURingContainer container = new LibURingContainer(stack)
+            var stack = stackPush();
+            var container = new LibURingContainer(stack)
         ) {
-            IntBuffer errno = stack.mallocInt(1);
+            var errno = stack.mallocInt(1);
 
-            try (MemoryStack frame = stack.push()) {
-                IOVec.Buffer IOVECS = IOVec.malloc(1, frame);
+            try (var frame = stack.push()) {
+                var IOVECS = IOVec.malloc(1, frame);
                 IOVECS.get(0)
                     .iov_base(buffer)
                     .iov_len(buffer.capacity());
 
-                int register = io_uring_register_buffers(container.uring, IOVECS);
+                var register = io_uring_register_buffers(container.uring, IOVECS);
                 if (register != 0) {
                     throw new IllegalStateException("Failed to register buffers: " + strerror(-register));
                 }
@@ -140,18 +141,18 @@ public class HelloLibURing {
                 throw new IllegalStateException();
             }
 
-            for (int i = 0; i < WARMUP_ITERS; i++) {
+            for (var i = 0; i < WARMUP_ITERS; i++) {
                 benchLibURingInner(filePath, fileLength, container, errno, buffer);
             }
 
-            long t = System.nanoTime();
-            for (int i = 0; i < BENCH_ITERS; i++) {
+            var t = System.nanoTime();
+            for (var i = 0; i < BENCH_ITERS; i++) {
                 benchLibURingInner(filePath, fileLength, container, errno, buffer);
             }
             t = System.nanoTime() - t;
             System.out.println("liburing:\n\t" + (t / BENCH_ITERS));
 
-            int unregister = io_uring_unregister_buffers(container.uring);
+            var unregister = io_uring_unregister_buffers(container.uring);
             if (unregister != 0) {
                 System.err.println("Failed to unregister buffers: " + strerror(-unregister));
             }
@@ -161,14 +162,14 @@ public class HelloLibURing {
     }
 
     private static void benchLibURingInner(String filePath, int fileLength, LibURingContainer container, IntBuffer errno, ByteBuffer buffer) {
-        int fileFD = open(errno, filePath, O_RDONLY, 0);
+        var fileFD = open(errno, filePath, O_RDONLY, 0);
         if (fileFD < 0) {
             throw new IllegalStateException("Failed to open file: " + errno.get(0));
         }
         container.registerFile(fileFD);
 
-        int offset    = 0;
-        int submitted = 0;
+        var offset    = 0;
+        var submitted = 0;
         while (true) {
             // submit
             {
@@ -177,9 +178,9 @@ public class HelloLibURing {
                 }
 
                 while (offset < fileLength && submitted < QUEUE_DEPTH) {
-                    ByteBuffer block = memSlice(buffer, offset, min(fileLength - offset, BLOCK_SIZE));
+                    var block = memSlice(buffer, offset, min(fileLength - offset, BLOCK_SIZE));
 
-                    IOURingSQE sqe = io_uring_get_sqe(container.uring);
+                    var sqe = io_uring_get_sqe(container.uring);
                     if (sqe == null) {
                         break;
                     }
@@ -188,7 +189,7 @@ public class HelloLibURing {
                     io_uring_sqe_set_flags(sqe, IOSQE_FIXED_FILE | IOSQE_ASYNC);
                     io_uring_sqe_set_data(sqe, memAddress(block));
 
-                    int submit = io_uring_submit(container.uring);
+                    var submit = io_uring_submit(container.uring);
                     if (submit < 1) {
                         throw new IllegalStateException("Failed io_uring_submit: " + strerror(-submit));
                     }
@@ -206,17 +207,17 @@ public class HelloLibURing {
             {
                 while (submitted != 0) {
                     IOURingCQE cqe;
-                    try (MemoryStack stack = stackPush()) {
-                        PointerBuffer pp = stack.mallocPointer(1);
+                    try (var stack = stackPush()) {
+                        var pp = stack.mallocPointer(1);
 
-                        int wait = io_uring_wait_cqe(container.uring, pp);
+                        var wait = io_uring_wait_cqe(container.uring, pp);
                         if (wait != 0) {
                             throw new IllegalStateException("Failed io_uring_wait_cqe: " + strerror(-wait));
                         }
                         cqe = IOURingCQE.create(pp.get(0));
                     }
 
-                    int result = cqe.res(); // result of read(2) call
+                    var result = cqe.res(); // result of read(2) call
                     if (result < 0) {
                         throw new IllegalStateException("Submission failed: " + strerror(-result));
                     }
@@ -236,4 +237,5 @@ public class HelloLibURing {
             System.err.println("Failed to close file fd: " + strerror(errno.get(0)));
         }
     }
+
 }

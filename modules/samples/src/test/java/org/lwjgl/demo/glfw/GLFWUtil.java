@@ -6,9 +6,6 @@ package org.lwjgl.demo.glfw;
 
 import org.jspecify.annotations.*;
 import org.lwjgl.glfw.*;
-import org.lwjgl.system.*;
-
-import java.nio.*;
 
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.system.MemoryStack.*;
@@ -31,9 +28,9 @@ public final class GLFWUtil {
         @Nullable GLFWWindowSizeCallbackI windowSizeCB,
         @Nullable GLFWFramebufferSizeCallbackI framebufferSizeCB
     ) {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer w = stack.mallocInt(1);
-            IntBuffer h = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var w = stack.mallocInt(1);
+            var h = stack.mallocInt(1);
 
             if (windowSizeCB != null) {
                 glfwGetWindowSize(window, w, h);

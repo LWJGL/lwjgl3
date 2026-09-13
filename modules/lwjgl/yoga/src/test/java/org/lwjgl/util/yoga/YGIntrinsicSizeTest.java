@@ -24,26 +24,19 @@ public class YGIntrinsicSizeTest {
     @BeforeClass
     private void setup() {
         intrinsicMeasureFunction = YGMeasureFunc.create((node, width, widthMode, height, heightMode, __result) -> {
-            String text = (String)YogaNode.create(node).getData();
+            var text = (String)YogaNode.create(node).getData();
 
-            float measuredWidth;
-            float measuredHeight;
+            var measuredWidth = switch (widthMode) {
+                case YGMeasureModeExactly -> width;
+                case YGMeasureModeAtMost -> min(text.length() * widthPerChar, width);
+                default -> text.length() * widthPerChar;
+            };
 
-            if (widthMode == YGMeasureModeExactly) {
-                measuredWidth = width;
-            } else if (widthMode == YGMeasureModeAtMost) {
-                measuredWidth = min(text.length() * widthPerChar, width);
-            } else {
-                measuredWidth = text.length() * widthPerChar;
-            }
-
-            if (heightMode == YGMeasureModeExactly) {
-                measuredHeight = height;
-            } else if (heightMode == YGMeasureModeAtMost) {
-                measuredHeight = min(calculateHeight(text, max(measuredWidth, getWidestWordWidth(text))), height);
-            } else {
-                measuredHeight = calculateHeight(text, max(measuredWidth, getWidestWordWidth(text)));
-            }
+            var measuredHeight = switch (heightMode) {
+                case YGMeasureModeExactly -> height;
+                case YGMeasureModeAtMost -> min(calculateHeight(text, max(measuredWidth, getWidestWordWidth(text))), height);
+                default -> calculateHeight(text, max(measuredWidth, getWidestWordWidth(text)));
+            };
 
             __result
                 .width(measuredWidth)
@@ -58,15 +51,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_long_word() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaNode.YogaAlign.FLEX_START);
         root.setPositionType(YogaNode.YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root.addChildAt(root_child0, 0);
         root_child0.setData("LoremipsumdolorsitametconsecteturadipiscingelitSedeleifasdfettortoracauctorFuscerhoncusipsumtemporerosaliquamconsequatPraesentsoda");
@@ -100,15 +93,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_no_width_no_height() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaNode.YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root.addChildAt(root_child0, 0);
         root_child0.setData("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifasd et tortor ac auctor. Integer at volutpat libero, sed elementum dui interdum id. Aliquam consectetur massa vel neque aliquet, quis consequat risus fringilla. Fusce rhoncus ipsum tempor eros aliquam, vel tempus metus ullamcorper. Nam at nulla sed tellus vestibulum fringilla vel sit amet ligula. Proin velit lectus, euismod sit amet quam vel ultricies dolor, vitae finibus lorem ipsum. Pellentesque molestie at mi sit amet dictum. Donec vehicula lacinia felis sit amet consectetur. Praesent sodales enim sapien, sed varius ipsum pellentesque vel. Aenean eu mi eu justo tincidunt finibus vel sit amet ipsum. Sed bibasdum purus vel ipsum sagittis, quis fermentum dolor lobortis. Etiam vulputate eleifasd lectus vel varius. Phasellus imperdiet lectus sit amet ipsum egestas, ut bibasdum ipsum malesuada. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Sed mollis eros sit amet elit porttitor, vel venenatis turpis venenatis. Nulla tempus tortor at eros efficitur, sit amet dapibus ipsum malesuada. Ut at mauris sed nunc malesuada convallis. Duis id sem vel magna varius eleifasd vel at est. Donec eget orci a ipsum tempor lobortis. Sed at consectetur ipsum.");
@@ -142,15 +135,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_no_width_no_height_long_word_in_paragraph() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root.addChildAt(root_child0, 0);
         root_child0.setData("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed eleifasd et tortor ac auctor. Integer at volutpat libero, sed elementum dui interdum id. Aliquam consectetur massa vel neque aliquet, quis consequat risus fringilla. Fusce rhoncus ipsum tempor eros aliquam, vel tempus metus ullamcorper. Nam at nulla sed tellus vestibulum fringilla vel sit amet ligula. Proin velit lectus, euismod sit amet quam vel ultricies dolor, vitae finibus loremipsumloremipsumloremipsumloremipsumloremipsumloremipsumloremipsumloremipsumloremipsumloremipsumloremipsumloremipsumloremipsumlorem Pellentesque molestie at mi sit amet dictum. Donec vehicula lacinia felis sit amet consectetur. Praesent sodales enim sapien, sed varius ipsum pellentesque vel. Aenean eu mi eu justo tincidunt finibus vel sit amet ipsum. Sed bibasdum purus vel ipsum sagittis, quis fermentum dolor lobortis. Etiam vulputate eleifasd lectus vel varius. Phasellus imperdiet lectus sit amet ipsum egestas, ut bibasdum ipsum malesuada. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Sed mollis eros sit amet elit porttitor, vel venenatis turpis venenatis. Nulla tempus tortor at eros efficitur, sit amet dapibus ipsum malesuada. Ut at mauris sed nunc malesuada convallis. Duis id sem vel magna varius eleifasd vel at est. Donec eget orci a ipsum tempor lobortis. Sed at consectetur ipsum.");
@@ -184,15 +177,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_fixed_width() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setWidth(100f);
         root.addChildAt(root_child0, 0);
@@ -227,15 +220,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_no_width_fixed_height() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setHeight(20f);
         root.addChildAt(root_child0, 0);
@@ -270,15 +263,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_fixed_width_fixed_height() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setWidth(50f);
         root_child0.setHeight(20f);
@@ -314,15 +307,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_max_width_max_height() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setMaxWidth(50f);
         root_child0.setMaxHeight(20f);
@@ -358,15 +351,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_max_width() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setMaxWidth(100f);
         root.addChildAt(root_child0, 0);
@@ -401,15 +394,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_fixed_width_shorter_text() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setWidth(100f);
         root.addChildAt(root_child0, 0);
@@ -444,15 +437,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_fixed_height_shorter_text() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setHeight(100f);
         root.addChildAt(root_child0, 0);
@@ -487,15 +480,15 @@ public class YGIntrinsicSizeTest {
 
     @Test
     public void test_contains_inner_text_max_height() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(2000f);
         root.setHeight(2000f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setMaxHeight(20f);
         root.addChildAt(root_child0, 0);
@@ -532,11 +525,11 @@ public class YGIntrinsicSizeTest {
     private static final float heightPerChar = 10;
 
     static float getWidestWordWidth(String text) {
-        int widestWordLength = 0;
+        var widestWordLength = 0;
 
-        String[] words = text.split(" ");
-        for (String word : words) {
-            int wordLength = word.length();
+        var words = text.split(" ");
+        for (var word : words) {
+            var wordLength = word.length();
             if (widestWordLength < wordLength) {
                 widestWordLength = wordLength;
             }
@@ -550,12 +543,12 @@ public class YGIntrinsicSizeTest {
             return heightPerChar;
         }
 
-        String[] words = text.split(" ");
+        var words = text.split(" ");
 
         float lines             = 1;
         float currentLineLength = 0;
-        for (String word : words) {
-            float wordWidth = word.length() * widthPerChar;
+        for (var word : words) {
+            var wordWidth = word.length() * widthPerChar;
             if (wordWidth > measuredWidth) {
                 if (currentLineLength > 0) {
                     lines++;

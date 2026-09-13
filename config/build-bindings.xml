@@ -125,22 +125,14 @@ This script is included in /config/build-definitions.xml.
     </macrodef>
 
     <macrodef name="forEachModule">
-        <attribute name="core8" default="false"/>
+        <attribute name="baseOnly" default="false"/>
         <element name="body" implicit="yes"/>
         <sequential>
             <sequential>
                 <local name="module"/><property name="module" value="core"/>
                 <body/>
             </sequential>
-            <sequential unless:true="@{core8}" if:set="jdk11">
-                <local name="module"/><property name="module" value="core11"/>
-                <body/>
-            </sequential>
-            <sequential unless:true="@{core8}" if:set="jdk25">
-                <local name="module"/><property name="module" value="core25"/>
-                <body/>
-            </sequential>
-            <sequential unless:true="@{core8}" if:set="jdk27">
+            <sequential unless:true="@{baseOnly}" if:set="jdk27">
                 <local name="module"/><property name="module" value="core27"/>
                 <body/>
             </sequential>

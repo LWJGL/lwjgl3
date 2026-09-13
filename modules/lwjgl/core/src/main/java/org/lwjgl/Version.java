@@ -6,7 +6,7 @@ package org.lwjgl;
 
 import org.jspecify.annotations.*;
 
-import java.io.*;
+import java.lang.module.*;
 import java.net.*;
 import java.util.*;
 import java.util.jar.*;
@@ -28,12 +28,12 @@ public final class Version {
         '.' + VERSION_MINOR +
         '.' + VERSION_REVISION + BUILD_TYPE.postfix;
 
-    private static final String version = versionPlain + VersionImpl.find();
+    private static final String version = versionPlain + find();
 
     private Version() {
     }
 
-    public static void main(String[] args) {
+    public static void main() {
         System.out.println(version);
         System.err.println(versionPlain);
     }
@@ -59,8 +59,43 @@ public final class Version {
         }
     }
 
-    static String createImplementation(String specVersion, String implVersion) {
-        String build = "+" + (implVersion.startsWith("build ") && 6 < implVersion.length() ? implVersion.substring(6) : implVersion);
+    private static String find() {
+        var org_lwjgl = Version.class.getPackage();
+
+        var specVersion = org_lwjgl.getSpecificationVersion();
+        var implVersion = org_lwjgl.getImplementationVersion();
+        if (specVersion != null && implVersion != null) {
+            return createImplementation(specVersion, implVersion);
+        }
+
+        var module = Version.class.getModule();
+        if ("org.lwjgl".equals(module.getName())) {
+            var moduleVersion = module.getDescriptor()
+                .version()
+                .map(ModuleDescriptor.Version::toString)
+                .orElse(null);
+
+            if (moduleVersion != null) {
+                var plusIndex = moduleVersion.indexOf('+');
+                if (plusIndex != -1) {
+                    return createImplementation(
+                        moduleVersion.substring(0, plusIndex),
+                        moduleVersion.substring(plusIndex + 1)
+                    );
+                }
+            }
+        }
+
+        var version = findImplementationFromManifest();
+        if (version != null) {
+            return version;
+        }
+
+        return "-snapshot";
+    }
+
+    private static String createImplementation(String specVersion, String implVersion) {
+        var build = "+" + (implVersion.startsWith("build ") && 6 < implVersion.length() ? implVersion.substring(6) : implVersion);
 
         if (specVersion.contains("SNAPSHOT") || specVersion.contains("snapshot")) {
             return "-snapshot" + build;
@@ -69,30 +104,30 @@ public final class Version {
         return build;
     }
 
-    static @Nullable String findImplementationFromManifest() {
-        ClassLoader classLoader = Version.class.getClassLoader();
+    private static @Nullable String findImplementationFromManifest() {
+        var classLoader = Version.class.getClassLoader();
 
-        URL url = classLoader.getResource("org/lwjgl/Version.class");
+        var url = classLoader.getResource("org/lwjgl/Version.class");
         if (url != null) {
-            String classURL = url.toString();
+            var classURL = url.toString();
             try {
                 if (classURL.startsWith("jar:")) { // running on standard JDK
-                    URL manifest = Version.class.getResource("/" + JarFile.MANIFEST_NAME);
+                    var manifest = Version.class.getResource("/" + JarFile.MANIFEST_NAME);
 
-                    String version = readImplementationFromManifest(Objects.requireNonNull(manifest));
+                    var version = readImplementationFromManifest(Objects.requireNonNull(manifest));
                     if (version != null) {
                         return version;
                     }
                 } else if (classURL.startsWith("resource:")) { // running on GraalVM native image
-                    Enumeration<URL> e = classLoader.getResources(JarFile.MANIFEST_NAME);
+                    var e = classLoader.getResources(JarFile.MANIFEST_NAME);
                     while (e.hasMoreElements()) {
-                        String version = readImplementationFromManifest(e.nextElement());
+                        var version = readImplementationFromManifest(e.nextElement());
                         if (version != null) {
                             return version;
                         }
                     }
                 }
-            } catch (Exception ignored) {
+            } catch (Exception _) {
             }
         }
 
@@ -100,8 +135,8 @@ public final class Version {
     }
 
     private static @Nullable String readImplementationFromManifest(URL url) {
-        try (InputStream stream = url.openStream()) {
-            Attributes attribs = new Manifest(stream).getMainAttributes();
+        try (var stream = url.openStream()) {
+            var attribs = new Manifest(stream).getMainAttributes();
 
             // make sure this is the manifest from lwjgl.jar
             if (!"lwjgl".equals(attribs.getValue(Attributes.Name.IMPLEMENTATION_TITLE))) {
@@ -111,14 +146,14 @@ public final class Version {
                 return null;
             }
 
-            String specVersion = attribs.getValue(Attributes.Name.SPECIFICATION_VERSION);
-            String implVersion = attribs.getValue(Attributes.Name.IMPLEMENTATION_VERSION);
+            var specVersion = attribs.getValue(Attributes.Name.SPECIFICATION_VERSION);
+            var implVersion = attribs.getValue(Attributes.Name.IMPLEMENTATION_VERSION);
             if (specVersion == null || implVersion == null) {
                 return null;
             }
 
             return createImplementation(specVersion, implVersion);
-        } catch (Exception ignored) {
+        } catch (Exception _) {
             return null;
         }
     }

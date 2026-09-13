@@ -11,8 +11,7 @@ import java.lang.foreign.*;
 import static java.nio.charset.StandardCharsets.*;
 import static org.lwjgl.system.APIUtil.*;
 
-@NullMarked
-class MemoryBackendUnsafeLegacy26 extends MemoryBackendUnsafeLegacy25 {
+class MemoryBackendUnsafeLegacy26 extends MemoryBackendUnsafeLegacy {
 
     protected static final MemorySegment VIRTUAL_MEMORY = MemorySegment
         .ofAddress(0L)
@@ -39,6 +38,7 @@ class MemoryBackendUnsafeLegacy26 extends MemoryBackendUnsafeLegacy25 {
     // ----------------------------------------------
     // ----------------------------------------------
 
+    @SuppressWarnings("removal")
     static final class CL32 extends MemoryBackendUnsafeLegacy26 {
         @Override public long getCLong(long ptr)                      { return UNSAFE.getInt(null, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return getIntUnaligned(ptr); }

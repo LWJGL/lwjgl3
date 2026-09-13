@@ -14,7 +14,7 @@ public interface FunctionProvider {
 
     /** {@link CharSequence} version of {@link #getFunctionAddress(ByteBuffer)}. */
     default long getFunctionAddress(CharSequence functionName) {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             return getFunctionAddress(stack.ASCII(functionName));
         }
     }

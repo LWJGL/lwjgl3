@@ -22,7 +22,7 @@ import static org.lwjgl.stb.STBImageResize.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
-public class SVGDemo {
+public final class SVGDemo {
 
     private final NSVGImage svg;
 
@@ -46,7 +46,7 @@ public class SVGDemo {
     private Callback debugProc;
 
     private SVGDemo(ByteBuffer svgData) {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
+        try (var stack = stackPush()) {
             svg = nsvgParse(svgData, stack.ASCII("px"), 96.0f);
             if (svg == null) {
                 throw new IllegalStateException("Failed to parse SVG.");
@@ -59,7 +59,7 @@ public class SVGDemo {
         this.svgHeight = (int)svg.height();
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String spec;
         if (args.length == 0) {
             System.out.println("Use 'ant demo -Dclass=org.lwjgl.demo.nanovg.SVGDemo -Dargs=<url>' to load a different image.\n");
@@ -69,9 +69,9 @@ public class SVGDemo {
         }
 
         System.out.print("Downloading SVG image...");
-        long t = System.nanoTime();
+        var t = System.nanoTime();
 
-        ByteBuffer svgData = downloadSVG(spec);
+        var svgData = downloadSVG(spec);
 
         System.out.format("%dms\n", (System.nanoTime() - t) / 1000 / 1000);
 
@@ -94,7 +94,7 @@ public class SVGDemo {
 
     private void init() {
         System.out.print("Creating window...");
-        long t = System.nanoTime();
+        var t = System.nanoTime();
 
         GLFWErrorCallback.createPrint().set();
         if (!glfwInit()) {
@@ -108,15 +108,15 @@ public class SVGDemo {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
         glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);
 
-        long        monitor = glfwGetPrimaryMonitor();
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
+        var monitor = glfwGetPrimaryMonitor();
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
 
-        int ww = min(svgWidth + 32, vidmode.width());
-        int wh = min(svgHeight + 32, vidmode.height());
+        var ww = min(svgWidth + 32, vidmode.width());
+        var wh = min(svgHeight + 32, vidmode.height());
         if (Platform.get() != Platform.MACOSX) {
-            try (MemoryStack stack = stackPush()) {
-                FloatBuffer sx = stack.mallocFloat(1);
-                FloatBuffer sy = stack.mallocFloat(1);
+            try (var stack = stackPush()) {
+                var sx = stack.mallocFloat(1);
+                var sy = stack.mallocFloat(1);
 
                 glfwGetMonitorContentScale(monitor, sx, sy);
 
@@ -130,24 +130,23 @@ public class SVGDemo {
             throw new RuntimeException("Failed to create the GLFW window");
         }
 
-        glfwSetWindowRefreshCallback(window, window -> render());
-        glfwSetWindowSizeCallback(window, (window, width, height) -> {
+        glfwSetWindowRefreshCallback(window, _ -> render());
+        glfwSetWindowSizeCallback(window, (_, width, height) -> {
             windowWidth = width;
             windowHeight = height;
         });
-        glfwSetFramebufferSizeCallback(window, (window, width, height) -> {
+        glfwSetFramebufferSizeCallback(window, (_, width, height) -> {
             framebufferWidth = width;
             framebufferHeight = height;
 
             glViewport(0, 0, width, height);
         });
-        glfwSetWindowContentScaleCallback(window, (window, xscale, yscale) -> createTexture(xscale, yscale));
+        glfwSetWindowContentScaleCallback(window, (_, xscale, yscale) -> createTexture(xscale, yscale));
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, _) -> {
             switch (key) {
-                case GLFW_KEY_LEFT_CONTROL:
-                case GLFW_KEY_RIGHT_CONTROL:
-                    ctrlDown = action != GLFW_RELEASE;
+                case GLFW_KEY_LEFT_CONTROL,
+                     GLFW_KEY_RIGHT_CONTROL -> ctrlDown = action != GLFW_RELEASE;
             }
 
             if (action == GLFW_RELEASE) {
@@ -155,27 +154,21 @@ public class SVGDemo {
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
-                case GLFW_KEY_KP_ADD:
-                case GLFW_KEY_EQUAL:
-                    setScale(scale + 1);
-                    break;
-                case GLFW_KEY_KP_SUBTRACT:
-                case GLFW_KEY_MINUS:
-                    setScale(scale - 1);
-                    break;
-                case GLFW_KEY_0:
-                case GLFW_KEY_KP_0:
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+                case GLFW_KEY_KP_ADD,
+                     GLFW_KEY_EQUAL -> setScale(scale + 1);
+                case GLFW_KEY_KP_SUBTRACT,
+                     GLFW_KEY_MINUS -> setScale(scale - 1);
+                case GLFW_KEY_0,
+                     GLFW_KEY_KP_0 -> {
                     if (ctrlDown) {
                         setScale(0);
                     }
-                    break;
+                }
             }
         });
 
-        glfwSetScrollCallback(window, (window, xoffset, yoffset) -> {
+        glfwSetScrollCallback(window, (_, _, yoffset) -> {
             if (ctrlDown) {
                 setScale(scale + (int)yoffset);
             }
@@ -191,11 +184,11 @@ public class SVGDemo {
         t = System.nanoTime() - t;
         System.out.format("%dms\n", t / 1000 / 1000);
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer   pw = stack.mallocInt(1);
-            IntBuffer   ph = stack.mallocInt(1);
-            FloatBuffer sx = stack.mallocFloat(1);
-            FloatBuffer sy = stack.mallocFloat(1);
+        try (var stack = stackPush()) {
+            var pw = stack.mallocInt(1);
+            var ph = stack.mallocInt(1);
+            var sx = stack.mallocFloat(1);
+            var sy = stack.mallocFloat(1);
 
             glfwGetWindowSize(window, pw, ph);
             windowWidth = pw.get(0);
@@ -229,18 +222,18 @@ public class SVGDemo {
             glDeleteTextures(texID);
         }
 
-        long rast = nsvgCreateRasterizer();
+        var rast = nsvgCreateRasterizer();
         if (rast == NULL) {
             throw new IllegalStateException("Failed to create SVG rasterizer.");
         }
 
-        int width  = (int)(svgWidth * contentScaleX);
-        int height = (int)(svgHeight * contentScaleY);
+        var width  = (int)(svgWidth * contentScaleX);
+        var height = (int)(svgHeight * contentScaleY);
 
-        ByteBuffer image = memAlloc(width * height * 4);
+        var image = memAlloc(width * height * 4);
 
         System.out.format("Rasterizing image %d x %d...", width, height);
-        long t = System.nanoTime();
+        var t = System.nanoTime();
         nsvgRasterize(rast, svg, 0, 0, min(contentScaleX, contentScaleY), image, width, height, width * 4);
         t = System.nanoTime() - t;
         System.out.format("%dms\n", t / 1000 / 1000);
@@ -262,15 +255,15 @@ public class SVGDemo {
 
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, image);
 
-        ByteBuffer input_pixels = image;
-        int        input_w      = width;
-        int        input_h      = height;
-        int        mipmapLevel  = 0;
+        var input_pixels = image;
+        var input_w      = width;
+        var input_h      = height;
+        var mipmapLevel  = 0;
         while (1 < input_w || 1 < input_h) {
-            int output_w = max(1, input_w >> 1);
-            int output_h = max(1, input_h >> 1);
+            var output_w = max(1, input_w >> 1);
+            var output_h = max(1, input_h >> 1);
 
-            ByteBuffer output_pixels = stbir_resize_uint8_srgb(
+            var output_pixels = stbir_resize_uint8_srgb(
                 input_pixels, input_w, input_h, input_w * 4,
                 null, output_w, output_h, output_w * 4,
                 STBIR_RGBA_PM
@@ -309,7 +302,7 @@ public class SVGDemo {
     private void render() {
         glClear(GL_COLOR_BUFFER_BIT);
 
-        float scaleFactor = 1.0f + scale * 0.1f;
+        var scaleFactor = 1.0f + scale * 0.1f;
 
         glMatrixMode(GL_PROJECTION);
         glLoadIdentity();

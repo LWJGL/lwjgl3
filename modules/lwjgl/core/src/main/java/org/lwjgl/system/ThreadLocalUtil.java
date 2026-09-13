@@ -114,49 +114,17 @@ public final class ThreadLocalUtil {
     private static long FUNCTION_MISSING_ABORT_TABLE = NULL;
 
     static {
-        int JNI_VERSION = GetVersion();
+        var reservedCount = 4;
 
-        int reservedCount;
-        switch (JNI_VERSION) {
-            case JNI_VERSION_1_1:
-                reservedCount = 12;
-                break;
-            default:
-                reservedCount = 4;
-        }
-
-        int jniCallCount;
-        switch (JNI_VERSION) {
-            case JNI_VERSION_1_1:
-                jniCallCount = 208;
-                break;
-            case JNI_VERSION_1_2:
-                jniCallCount = 225;
-                break;
-            case JNI_VERSION_1_4:
-                jniCallCount = 228;
-                break;
-            case JNI_VERSION_1_6:
-            case JNI_VERSION_1_8:
-                jniCallCount = 229;
-                break;
-            case JNI_VERSION_9:
-            case JNI_VERSION_10:
-                jniCallCount = 230;
-                break;
-            case JNI_VERSION_19:
-            case JNI_VERSION_20:
-            case JNI_VERSION_21:
-                jniCallCount = 231;
-                break;
-            case JNI_VERSION_24:
-                jniCallCount = 232;
-                break;
-            default:
-                jniCallCount = 232;
+        var jniCallCount = switch (GetVersion()) {
+            case JNI_VERSION_24 -> 232;
+            default -> {
                 DEBUG_STREAM
                     .println("[LWJGL] [ThreadLocalUtil] Unsupported JNI version detected, this may result in a crash. Please inform LWJGL developers.");
-        }
+                yield 232;
+            }
+        };
+
         JNI_NATIVE_INTERFACE_FUNCTION_COUNT = reservedCount + Configuration.JNI_NATIVE_INTERFACE_FUNCTION_COUNT.get(jniCallCount);
     }
 
@@ -171,8 +139,8 @@ public final class ThreadLocalUtil {
 
     public static void setCapabilities(long capabilities) {
         // Get thread's JNIEnv
-        long env_pp = getThreadJNIEnv();
-        long env_p  = memGetAddress(env_pp);
+        var env_pp = getThreadJNIEnv();
+        var env_p  = memGetAddress(env_pp);
 
         if (capabilities == NULL) {
             if (env_p != JNI_NATIVE_INTERFACE) {
@@ -189,9 +157,9 @@ public final class ThreadLocalUtil {
 
     // Ensures FUNCTION_MISSING_ABORT will be called even if no context is current,
     public static void setFunctionMissingAddresses(int functionCount) {
-        long ptr = JNI_NATIVE_INTERFACE + CAPABILITIES_OFFSET;
+        var ptr = JNI_NATIVE_INTERFACE + CAPABILITIES_OFFSET;
 
-        long currentTable = memGetAddress(ptr);
+        var currentTable = memGetAddress(ptr);
         if (functionCount == 0) {
             if (currentTable == FUNCTION_MISSING_ABORT_TABLE && FUNCTION_MISSING_ABORT_TABLE != NULL) {
                 FUNCTION_MISSING_ABORT_TABLE = NULL;
@@ -213,7 +181,7 @@ public final class ThreadLocalUtil {
             }
 
             FUNCTION_MISSING_ABORT_TABLE = getAllocator().malloc(Integer.toUnsignedLong(functionCount) * POINTER_SIZE);
-            for (int i = 0; i < functionCount; i++) {
+            for (var i = 0; i < functionCount; i++) {
                 memPutAddress(FUNCTION_MISSING_ABORT_TABLE + Integer.toUnsignedLong(i) * POINTER_SIZE, FUNCTION_MISSING_ABORT);
             }
 
@@ -222,7 +190,7 @@ public final class ThreadLocalUtil {
     }
 
     public static PointerBuffer setupAddressBuffer(PointerBuffer addresses) {
-        for (int i = addresses.position(); i < addresses.limit(); i++) {
+        for (var i = addresses.position(); i < addresses.limit(); i++) {
             if (addresses.get(i) == NULL) {
                 addresses.put(i, FUNCTION_MISSING_ABORT);
             }
@@ -231,7 +199,7 @@ public final class ThreadLocalUtil {
     }
 
     public static boolean areCapabilitiesDifferent(PointerBuffer ref, PointerBuffer caps) {
-        for (int i = 0; i < ref.remaining(); i++) {
+        for (var i = 0; i < ref.remaining(); i++) {
             if (ref.get(i) != caps.get(i) && caps.get(i) != NULL) {
                 return true;
             }

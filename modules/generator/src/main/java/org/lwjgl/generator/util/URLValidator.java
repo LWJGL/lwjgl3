@@ -6,11 +6,9 @@ package org.lwjgl.generator.util;
 
 import java.io.*;
 import java.net.*;
-import java.nio.charset.*;
 import java.nio.file.*;
 import java.util.*;
 import java.util.regex.*;
-import java.util.stream.*;
 
 public final class URLValidator {
 
@@ -18,18 +16,19 @@ public final class URLValidator {
 
     private static final Set<URL> LINKS = new HashSet<>();
 
-    private URLValidator() {}
+    private URLValidator() { }
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         HttpURLConnection.setFollowRedirects(false);
 
         if (0 < args.length) {
             parseDirectory(Paths.get("modules/lwjgl", args[0], "src/generated/java/org/lwjgl"));
         } else {
-            try (Stream<Path> modules = Files.list(Paths.get("modules/lwjgl"))) {
+            try (var modules = Files.list(Paths.get("modules/lwjgl"))) {
                 modules
-                    .filter(it -> Files.isDirectory(it))
-                    .forEach(it -> parseDirectory(it.resolve("src/generated/java/org/lwjgl")));
+                    .map(it -> it.resolve("src/generated/java/org/lwjgl"))
+                    .filter(Files::isDirectory)
+                    .forEach(URLValidator::parseDirectory);
             }
         }
 
@@ -43,9 +42,9 @@ public final class URLValidator {
     }
 
     public static void checkURL(URL url) {
-        String[] location = new String[1];
+        var location = new String[1];
 
-        int status = checkURL(url, "HEAD", location);
+        var status = checkURL(url, "HEAD", location);
         if (status == HttpURLConnection.HTTP_FORBIDDEN) {
             status = checkURL(url, "GET", location);
         }
@@ -64,7 +63,7 @@ public final class URLValidator {
 
     public static int checkURL(URL url, String method, String[] location) {
         try {
-            HttpURLConnection cnx = (HttpURLConnection)url.openConnection();
+            var cnx = (HttpURLConnection)url.openConnection();
 
             cnx.setRequestProperty(
                 "User-Agent",
@@ -85,7 +84,7 @@ public final class URLValidator {
     }
 
     private static void parseDirectory(Path path) {
-        try (Stream<Path> files = Files.list(path)) {
+        try (var files = Files.list(path)) {
             files
                 .forEach((it) -> {
                     try {
@@ -106,12 +105,12 @@ public final class URLValidator {
     }
 
     private static void parseFile(Path path) throws IOException {
-        String source = new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
+        var source = Files.readString(path);
 
-        Matcher matcher = LINK.matcher(source);
+        var matcher = LINK.matcher(source);
         while (matcher.find()) {
             try {
-                LINKS.add(new URL(matcher.group(1)));
+                LINKS.add(URI.create(matcher.group(1)).toURL());
             } catch (MalformedURLException e) {
                 System.err.println("Malformed URL: " + matcher.group(1) + " (" + path + ")");
             }

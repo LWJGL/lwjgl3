@@ -4,8 +4,6 @@
  */
 package org.lwjgl.demo.util.lz4;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
 import org.lwjgl.util.lz4.*;
 
 import java.io.*;
@@ -19,12 +17,14 @@ import static org.lwjgl.util.lz4.LZ4.*;
 import static org.lwjgl.util.lz4.LZ4Frame.*;
 import static org.lwjgl.util.lz4.LZ4HC.*;
 
-public class HelloLZ4 {
+public final class HelloLZ4 {
 
     private static final int BENCH_WARMUP = 16;
     private static final int BENCH_ITERS  = 128;
 
-    public static void main(String[] args) {
+    private HelloLZ4() { }
+
+    static void main(String[] args) {
         ByteBuffer uncompressed;
         try {
             String filePath;
@@ -40,16 +40,16 @@ public class HelloLZ4 {
             throw new RuntimeException(e);
         }
 
-        byte[] uncompressedArray = new byte[uncompressed.remaining()];
+        var uncompressedArray = new byte[uncompressed.remaining()];
         uncompressed.get(uncompressedArray);
         uncompressed.clear();
 
-        for (int i = 0; i < 128000; i++) {
+        for (var i = 0; i < 128000; i++) {
             System.nanoTime();
         }
 
-        ByteBuffer compressed   = memAlloc(LZ4_compressBound(uncompressed.remaining()));
-        ByteBuffer compressedHC = memAlloc(compressed.capacity());
+        var compressed   = memAlloc(LZ4_compressBound(uncompressed.remaining()));
+        var compressedHC = memAlloc(compressed.capacity());
 
         long compressedSize = LZ4_compress_default(uncompressed, compressed);
         compressed.limit((int)compressedSize);
@@ -59,13 +59,13 @@ public class HelloLZ4 {
         compressedHC.limit((int)compressedSize);
         compressedHC = compressedHC.slice();
 
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        try (GZIPOutputStream dos = new GZIPOutputStream(baos)) {
+        var baos = new ByteArrayOutputStream();
+        try (var dos = new GZIPOutputStream(baos)) {
             dos.write(uncompressedArray);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        byte[] compressedArray = baos.toByteArray();
+        var compressedArray = baos.toByteArray();
 
         System.out.format("Using LZ4 %s\n\n", LZ4_versionString());
 
@@ -75,7 +75,7 @@ public class HelloLZ4 {
         System.out.format("\tLZ4(HC) : %f (%d bytes)\n", (uncompressed.remaining() / (float)compressedHC.remaining()), compressedHC.remaining());
         System.out.format("\tGZip    : %f (%d bytes)\n", (uncompressedArray.length / (float)compressedArray.length), compressedArray.length);
 
-        long time = benchLZ4Compression(uncompressed);
+        var time = benchLZ4Compression(uncompressed);
         System.out.format("\nCompression   LZ4(simple): %d MB/s (%d us/file)\n", getThroughput(uncompressed.remaining(), time), time / 1_000);
 
         time = benchLZ4CompressionAdvanced(uncompressed);
@@ -109,7 +109,7 @@ public class HelloLZ4 {
     }
 
     private static void verifyDecompressed(ByteBuffer uncompressed, ByteBuffer compressed) {
-        ByteBuffer decompressed = memAlloc(uncompressed.remaining() + 1024);
+        var decompressed = memAlloc(uncompressed.remaining() + 1024);
 
         try {
             long decompressedSize = LZ4_decompress_safe(compressed, decompressed);
@@ -118,7 +118,7 @@ public class HelloLZ4 {
                 throw new IllegalStateException(String.format("Decompressed size %d != uncompressed size %d", decompressedSize, uncompressed.remaining()));
             }
 
-            for (int i = 0; i < uncompressed.remaining(); i++) {
+            for (var i = 0; i < uncompressed.remaining(); i++) {
                 if (decompressed.get(i) != uncompressed.get(i)) {
                     throw new IllegalStateException("Decompressed != uncompressed at: " + i);
                 }
@@ -135,16 +135,16 @@ public class HelloLZ4 {
     // LZ4 Simple API
 
     private static long benchLZ4Compression(ByteBuffer uncompressed) {
-        ByteBuffer compressed = memAlloc(LZ4_compressBound(uncompressed.remaining()));
+        var compressed = memAlloc(LZ4_compressBound(uncompressed.remaining()));
         try {
             // warmup
-            long compressedSize = benchLZ4Compression(uncompressed, compressed, BENCH_WARMUP);
+            var compressedSize = benchLZ4Compression(uncompressed, compressed, BENCH_WARMUP);
 
             compressed.limit((int)compressedSize);
             verifyDecompressed(uncompressed, compressed.slice());
             compressed.limit(compressed.capacity());
 
-            long t = System.nanoTime();
+            var t = System.nanoTime();
             benchLZ4Compression(uncompressed, compressed, BENCH_ITERS);
             t = System.nanoTime() - t;
 
@@ -155,8 +155,8 @@ public class HelloLZ4 {
     }
 
     private static long benchLZ4Compression(ByteBuffer uncompressed, ByteBuffer compressed, int iterations) {
-        long size = 0L;
-        for (int i = 0; i < iterations; i++) {
+        var size = 0L;
+        for (var i = 0; i < iterations; i++) {
             size |= LZ4_compress_default(uncompressed, compressed);
         }
         return size;
@@ -165,16 +165,16 @@ public class HelloLZ4 {
     // LZ4 Advanced API
 
     private static long benchLZ4CompressionAdvanced(ByteBuffer uncompressed) {
-        ByteBuffer compressed = memAlloc(LZ4_compressBound(uncompressed.remaining()));
+        var compressed = memAlloc(LZ4_compressBound(uncompressed.remaining()));
         try {
             // warmup
-            long compressedSize = benchLZ4CompressionAdvanced(uncompressed, compressed, BENCH_WARMUP);
+            var compressedSize = benchLZ4CompressionAdvanced(uncompressed, compressed, BENCH_WARMUP);
 
             compressed.limit((int)compressedSize);
             //verifyDecompressed(uncompressed, compressed);
             compressed.limit(compressed.capacity());
 
-            long t = System.nanoTime();
+            var t = System.nanoTime();
             benchLZ4CompressionAdvanced(uncompressed, compressed, BENCH_ITERS);
             t = System.nanoTime() - t;
 
@@ -191,13 +191,13 @@ public class HelloLZ4 {
     private static long benchLZ4CompressionAdvanced(ByteBuffer uncompressed, ByteBuffer compressed, int iterations) {
         long size = 0;
 
-        long cctx = NULL;
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        var cctx = NULL;
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             checkLZ4F(LZ4F_createCompressionContext(pp, LZ4F_VERSION));
 
             cctx = pp.get(0);
-            for (int i = 0; i < iterations; i++) {
+            for (var i = 0; i < iterations; i++) {
                 size = checkLZ4F(LZ4F_compressBegin(cctx, compressed, LZ4FPreferences.calloc(stack)
                     .frameInfo(LZ4FFrameInfo.calloc(stack)
                         .blockChecksumFlag(LZ4F_blockChecksumEnabled)
@@ -219,16 +219,16 @@ public class HelloLZ4 {
     // LZ4HC
 
     private static long benchLZ4HCCompression(ByteBuffer uncompressed) {
-        ByteBuffer compressed = memAlloc(LZ4_compressBound(uncompressed.remaining()));
+        var compressed = memAlloc(LZ4_compressBound(uncompressed.remaining()));
         try {
             // warmup
-            long compressedSize = benchLZ4HCCompression(uncompressed, compressed, BENCH_WARMUP);
+            var compressedSize = benchLZ4HCCompression(uncompressed, compressed, BENCH_WARMUP);
 
             compressed.limit((int)compressedSize);
             verifyDecompressed(uncompressed, compressed.slice());
             compressed.limit(compressed.capacity());
 
-            long t = System.nanoTime();
+            var t = System.nanoTime();
             benchLZ4HCCompression(uncompressed, compressed, BENCH_ITERS);
             t = System.nanoTime() - t;
 
@@ -239,8 +239,8 @@ public class HelloLZ4 {
     }
 
     private static long benchLZ4HCCompression(ByteBuffer uncompressed, ByteBuffer compressed, int iterations) {
-        long size = 0L;
-        for (int i = 0; i < iterations; i++) {
+        var size = 0L;
+        for (var i = 0; i < iterations; i++) {
             size |= LZ4_compress_HC(uncompressed, compressed, LZ4HC_CLEVEL_DEFAULT);
         }
         return size;
@@ -249,12 +249,12 @@ public class HelloLZ4 {
     // GZIP
 
     private static long benchGZIPCompression(byte[] uncompressed) {
-        ByteArrayOutputStream compressed = new ByteArrayOutputStream();
+        var compressed = new ByteArrayOutputStream();
 
         // warmup
         benchGZIPCompression(uncompressed, compressed, BENCH_WARMUP);
 
-        long t = System.nanoTime();
+        var t = System.nanoTime();
         benchGZIPCompression(uncompressed, compressed, BENCH_ITERS);
         t = System.nanoTime() - t;
 
@@ -262,8 +262,8 @@ public class HelloLZ4 {
     }
 
     private static void benchGZIPCompression(byte[] uncompressed, ByteArrayOutputStream compressed, int iterations) {
-        for (int i = 0; i < iterations; i++) {
-            try (GZIPOutputStream dos = new GZIPOutputStream(compressed)) {
+        for (var i = 0; i < iterations; i++) {
+            try (var dos = new GZIPOutputStream(compressed)) {
                 dos.write(uncompressed);
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -283,7 +283,7 @@ public class HelloLZ4 {
         // warmup
         benchLZ4Decompression(compressed, decompressed, BENCH_WARMUP);
 
-        long t = System.nanoTime();
+        var t = System.nanoTime();
         benchLZ4Decompression(compressed, decompressed, BENCH_ITERS);
         t = System.nanoTime() - t;
 
@@ -293,7 +293,7 @@ public class HelloLZ4 {
     private static void benchLZ4Decompression(ByteBuffer compressed, ByteBuffer decompressed, int iterations) {
         //long dctx = LZ4_createDCtx();
         try {
-            for (int i = 0; i < iterations; i++) {
+            for (var i = 0; i < iterations; i++) {
                 checkLZ4F(LZ4_decompress_safe(compressed, decompressed));
             }
         } finally {
@@ -307,7 +307,7 @@ public class HelloLZ4 {
         // warmup
         benchGZIPDecompression(compressed, decompressed, BENCH_WARMUP);
 
-        long t = System.nanoTime();
+        var t = System.nanoTime();
         benchGZIPDecompression(compressed, decompressed, BENCH_ITERS);
         t = System.nanoTime() - t;
 
@@ -315,10 +315,10 @@ public class HelloLZ4 {
     }
 
     private static void benchGZIPDecompression(byte[] compressed, byte[] decompressed, int iterations) {
-        ByteArrayInputStream bais = new ByteArrayInputStream(compressed);
-        for (int i = 0; i < iterations; i++) {
-            try (GZIPInputStream dis = new GZIPInputStream(bais)) {
-                int bytes = 0;
+        var bais = new ByteArrayInputStream(compressed);
+        for (var i = 0; i < iterations; i++) {
+            try (var dis = new GZIPInputStream(bais)) {
+                var bytes = 0;
                 do {
                     bytes += dis.read(decompressed, bytes, decompressed.length - bytes);
                 } while (bytes < decompressed.length);

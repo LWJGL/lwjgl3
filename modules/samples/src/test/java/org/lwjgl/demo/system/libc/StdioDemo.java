@@ -66,7 +66,7 @@ public final class StdioDemo {
 
             check(stdio.sscanf(word + " 42", "%7s%d", input, number));
             assertEquals(word, input.getString(0L, StandardCharsets.UTF_8));
-            assertEquals(42, number.get(ValueLayout.JAVA_INT, 0L));
+            assertEquals(number.get(ValueLayout.JAVA_INT, 0L), 42);
 
             check(stdio.fprintf(stdout, "Hello %d|%d|%g world and your word: %0s!\n", 42, 7, 3.14, word));
             check(fflush(stdout));

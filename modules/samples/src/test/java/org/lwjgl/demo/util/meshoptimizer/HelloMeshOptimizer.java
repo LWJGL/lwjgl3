@@ -17,26 +17,28 @@ import static org.lwjgl.util.meshoptimizer.MeshOptimizer.*;
 import static org.lwjgl.util.par.ParShapes.*;
 import static org.testng.Assert.*;
 
-public class HelloMeshOptimizer {
+public final class HelloMeshOptimizer {
 
-    public static void main(String[] args) {
-        ParShapesMesh mesh = Objects.requireNonNull(par_shapes_create_torus(32, 32, 1.0f));
+    private HelloMeshOptimizer() { }
+
+    static void main() {
+        var mesh = Objects.requireNonNull(par_shapes_create_torus(32, 32, 1.0f));
 
         System.out.println("BEFORE:");
         System.out.println("-------");
         printStats(mesh);
 
-        IntBuffer indexBuffer = mesh.triangles(mesh.ntriangles() * 3);
+        var indexBuffer = mesh.triangles(mesh.ntriangles() * 3);
 
-        FloatBuffer vertexBuffer = mesh.points(mesh.npoints() * 3);
-        FloatBuffer normalBuffer = Objects.requireNonNull(mesh.normals(mesh.npoints() * 3));
+        var vertexBuffer = mesh.points(mesh.npoints() * 3);
+        var normalBuffer = Objects.requireNonNull(mesh.normals(mesh.npoints() * 3));
 
         nmeshopt_setAllocator(
             MemoryUtil.getAllocator(true).getMalloc(),
             MemoryUtil.getAllocator(true).getFree()
         );
 
-        MeshoptStream.Buffer streams = MeshoptStream.create(2)
+        var streams = MeshoptStream.create(2)
             .apply(0, it -> it
                 .data(memByteBuffer(vertexBuffer))
                 .size(4 * 3)
@@ -46,9 +48,9 @@ public class HelloMeshOptimizer {
                 .size(4 * 3)
                 .stride(4 * 3));
 
-        IntBuffer remap = memAllocInt(mesh.npoints());
+        var remap = memAllocInt(mesh.npoints());
 
-        int uniqueVertices = (int)meshopt_generateVertexRemapMulti(remap, indexBuffer, mesh.npoints(), streams);
+        var uniqueVertices = (int)meshopt_generateVertexRemapMulti(remap, indexBuffer, mesh.npoints(), streams);
 
         remap(vertexBuffer, indexBuffer, normalBuffer, remap);
 
@@ -83,8 +85,8 @@ public class HelloMeshOptimizer {
     }
 
     private static void printStats(ParShapesMesh mesh) {
-        try (MemoryStack stack = stackPush()) {
-            MeshoptVertexCacheStatistics vcache = meshopt_analyzeVertexCache(
+        try (var stack = stackPush()) {
+            var vcache = meshopt_analyzeVertexCache(
                 mesh.triangles(mesh.ntriangles() * 3),
                 mesh.npoints(),
                 32, 32, 32, // NVIDIA
@@ -95,7 +97,7 @@ public class HelloMeshOptimizer {
             System.out.println("ACMR: " + vcache.acmr());
             System.out.println("ATVR: " + vcache.atvr());
 
-            MeshoptOverdrawStatistics overdraw = meshopt_analyzeOverdraw(
+            var overdraw = meshopt_analyzeOverdraw(
                 mesh.triangles(mesh.ntriangles() * 3),
                 mesh.points(mesh.npoints() * 3),
                 mesh.npoints(),

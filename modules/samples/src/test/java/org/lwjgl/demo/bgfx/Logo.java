@@ -273,14 +273,11 @@ final class Logo {
     }
 
     static ByteBuffer createLogo() {
-        ByteBuffer logo = BufferUtils.createByteBuffer(RAW_DATA.length);
-
-        for (int b : RAW_DATA) {
+        var logo = BufferUtils.createByteBuffer(RAW_DATA.length);
+        for (var b : RAW_DATA) {
             logo.put((byte)b);
         }
-        logo.flip();
-
-        return logo;
+        return logo.flip();
     }
 
 }

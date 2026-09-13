@@ -20,7 +20,7 @@ public final class JAWTDemo {
     private JAWTDemo() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         if (Platform.get() == Platform.MACOSX) {
             throw new UnsupportedOperationException("This demo cannot run on macOS.");
         }
@@ -30,10 +30,10 @@ public final class JAWTDemo {
             throw new IllegalStateException("Unable to initialize glfw");
         }
 
-        LWJGLCanvas canvas = new LWJGLCanvas();
+        var canvas = new LWJGLCanvas();
         canvas.setSize(640, 480);
 
-        JFrame frame = new JFrame("JAWT Demo");
+        var frame = new JFrame("JAWT Demo");
 
         frame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         frame.addWindowListener(new WindowAdapter() {
@@ -58,7 +58,7 @@ public final class JAWTDemo {
 
         frame.setLayout(new BorderLayout());
         frame.add(canvas, BorderLayout.CENTER);
-        frame.add(new JTextField(), BorderLayout.SOUTH);
+        frame.add(new JTextField(), BorderLayout.PAGE_END);
 
         frame.pack();
         frame.setVisible(true);

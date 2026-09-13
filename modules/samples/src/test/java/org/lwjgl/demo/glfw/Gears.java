@@ -9,7 +9,6 @@ import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.demo.glfw.GLFWUtil.*;
@@ -33,7 +32,7 @@ public class Gears {
 
     private GLXGears gears;
 
-    public static void main(String[] args) {
+    static void main() {
         new Gears().run();
     }
 
@@ -61,9 +60,9 @@ public class Gears {
 
     private void init() {
         allocator = GLFWAllocator.calloc()
-            .allocate((size, user) -> nmemAllocChecked(size))
-            .reallocate((block, size, user) -> nmemReallocChecked(block, size))
-            .deallocate((block, user) -> nmemFree(block));
+            .allocate((size, _) -> nmemAllocChecked(size))
+            .reallocate((block, size, _) -> nmemReallocChecked(block, size))
+            .deallocate((block, _) -> nmemFree(block));
 
         glfwInitAllocator(allocator);
 
@@ -81,10 +80,10 @@ public class Gears {
             glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
         }
 
-        int WIDTH  = 300;
-        int HEIGHT = 300;
+        var WIDTH  = 300;
+        var HEIGHT = 300;
 
-        long window = glfwCreateWindow(WIDTH, HEIGHT, "GLFW Gears Demo", NULL, NULL);
+        var window = glfwCreateWindow(WIDTH, HEIGHT, "GLFW Gears Demo", NULL, NULL);
         if (window == NULL) {
             throw new RuntimeException("Failed to create the GLFW window");
         }
@@ -107,9 +106,9 @@ public class Gears {
         glfwSetWindowSizeLimits(window, WIDTH, HEIGHT, GLFW_DONT_CARE, GLFW_DONT_CARE);
         //glfwSetWindowAspectRatio(window, 1, 1);
 
-        long monitor = glfwGetPrimaryMonitor();
+        var monitor = glfwGetPrimaryMonitor();
 
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
         // Center window
         glfwSetWindowPos(
             window,
@@ -117,23 +116,19 @@ public class Gears {
             (vidmode.height() - HEIGHT) / 2
         );
 
-        glfwSetKeyCallback(window, (windowHnd, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (windowHnd, key, _, action, _) -> {
             if (action != GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(windowHnd, true);
-                    break;
-                case GLFW_KEY_A:
-                    glfwRequestWindowAttention(windowHnd);
-                    break;
-                case GLFW_KEY_F:
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(windowHnd, true);
+                case GLFW_KEY_A -> glfwRequestWindowAttention(windowHnd);
+                case GLFW_KEY_F -> {
                     if (glfwGetWindowMonitor(windowHnd) == NULL) {
-                        try (MemoryStack s = stackPush()) {
-                            IntBuffer a = s.ints(0);
-                            IntBuffer b = s.ints(0);
+                        try (var s = stackPush()) {
+                            var a = s.ints(0);
+                            var b = s.ints(0);
 
                             glfwGetWindowPos(windowHnd, a, b);
                             xpos = a.get(0);
@@ -146,27 +141,19 @@ public class Gears {
                         glfwSetWindowMonitor(windowHnd, monitor, 0, 0, vidmode.width(), vidmode.height(), vidmode.refreshRate());
                         glfwSwapInterval(1);
                     }
-                    break;
-                case GLFW_KEY_G:
-                    glfwSetInputMode(windowHnd, GLFW_CURSOR, glfwGetInputMode(windowHnd, GLFW_CURSOR) == GLFW_CURSOR_NORMAL
-                        ? GLFW_CURSOR_DISABLED
-                        : GLFW_CURSOR_NORMAL
-                    );
-                    break;
-                case GLFW_KEY_O:
-                    glfwSetWindowOpacity(window, glfwGetWindowOpacity(window) == 1.0f ? 0.5f : 1.0f);
-                    break;
-                case GLFW_KEY_R:
-                    glfwSetWindowAttrib(windowHnd, GLFW_RESIZABLE, 1 - glfwGetWindowAttrib(windowHnd, GLFW_RESIZABLE));
-                    break;
-                case GLFW_KEY_U:
-                    glfwSetWindowAttrib(windowHnd, GLFW_DECORATED, 1 - glfwGetWindowAttrib(windowHnd, GLFW_DECORATED));
-                    break;
-                case GLFW_KEY_W:
+                }
+                case GLFW_KEY_G -> glfwSetInputMode(windowHnd, GLFW_CURSOR, glfwGetInputMode(windowHnd, GLFW_CURSOR) == GLFW_CURSOR_NORMAL
+                    ? GLFW_CURSOR_DISABLED
+                    : GLFW_CURSOR_NORMAL
+                );
+                case GLFW_KEY_O -> glfwSetWindowOpacity(window, glfwGetWindowOpacity(window) == 1.0f ? 0.5f : 1.0f);
+                case GLFW_KEY_R -> glfwSetWindowAttrib(windowHnd, GLFW_RESIZABLE, 1 - glfwGetWindowAttrib(windowHnd, GLFW_RESIZABLE));
+                case GLFW_KEY_U -> glfwSetWindowAttrib(windowHnd, GLFW_DECORATED, 1 - glfwGetWindowAttrib(windowHnd, GLFW_DECORATED));
+                case GLFW_KEY_W -> {
                     if (glfwGetWindowMonitor(windowHnd) != NULL) {
                         glfwSetWindowMonitor(windowHnd, NULL, xpos, ypos, width, height, 0);
                     }
-                    break;
+                }
             }
         });
 
@@ -193,9 +180,9 @@ public class Gears {
     }
 
     private void loop() {
-        long lastUpdate = System.currentTimeMillis();
+        var lastUpdate = System.currentTimeMillis();
 
-        int frames = 0;
+        var frames = 0;
         while (!glfwWindowShouldClose(window)) {
             glfwPollEvents();
 
@@ -206,9 +193,9 @@ public class Gears {
 
             frames++;
 
-            long time = System.currentTimeMillis();
+            var time = System.currentTimeMillis();
 
-            int UPDATE_EVERY = 5; // seconds
+            var UPDATE_EVERY = 5; // seconds
             if (UPDATE_EVERY * 1000L <= time - lastUpdate) {
                 lastUpdate = time;
 

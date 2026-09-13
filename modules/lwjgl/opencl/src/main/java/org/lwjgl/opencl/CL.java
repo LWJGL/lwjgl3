@@ -5,7 +5,6 @@
 package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
-import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import java.nio.*;
@@ -43,25 +42,18 @@ public final class CL {
         }
     }
 
-    private CL() {}
+    private CL() { }
 
     /** Loads the OpenCL native library, using the default library name. */
     public static void create() {
-        SharedLibrary CL;
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                CL = Library.loadNative(CL.class, "org.lwjgl.opencl", Configuration.OPENCL_LIBRARY_NAME, "libOpenCL.so.1", "OpenCL");
-                break;
-            case WINDOWS:
-                CL = Library.loadNative(CL.class, "org.lwjgl.opencl", Configuration.OPENCL_LIBRARY_NAME, "OpenCL");
-                break;
-            case MACOSX:
-                CL = Library.loadNative(CL.class, "org.lwjgl.opencl", Configuration.OPENCL_LIBRARY_NAME, "/System/Library/Frameworks/OpenCL.framework/Versions/Current/OpenCL");
-                break;
-            default:
-                throw new IllegalStateException();
-        }
+        var CL = switch (Platform.get()) {
+            case FREEBSD, LINUX -> Library.loadNative(CL.class, "org.lwjgl.opencl", Configuration.OPENCL_LIBRARY_NAME,
+                "libOpenCL.so.1", "OpenCL");
+            case WINDOWS -> Library.loadNative(CL.class, "org.lwjgl.opencl", Configuration.OPENCL_LIBRARY_NAME,
+                "OpenCL");
+            case MACOSX -> Library.loadNative(CL.class, "org.lwjgl.opencl", Configuration.OPENCL_LIBRARY_NAME,
+                "/System/Library/Frameworks/OpenCL.framework/Versions/Current/OpenCL");
+        };
         create(CL);
     }
 
@@ -96,24 +88,24 @@ public final class CL {
             when the ICD is used. clGetExtensionFunctionAddressForPlatform will be used only if there is just 1 platform available and that platform
             supports OpenCL 1.2 or higher.
             */
-            long platform = NULL;
+            var platform = NULL;
             if (clGetExtensionFunctionAddressForPlatform != NULL) {
-                long clGetPlatformIDs = library.getFunctionAddress("clGetPlatformIDs");
+                var clGetPlatformIDs = library.getFunctionAddress("clGetPlatformIDs");
                 if (clGetPlatformIDs == NULL) {
                     throw new IllegalStateException("A core OpenCL function is missing. Make sure that OpenCL is available.");
                 }
 
-                try (MemoryStack stack = stackPush()) {
-                    IntBuffer pi = stack.ints(0);
+                try (var stack = stackPush()) {
+                    var pi = stack.ints(0);
                     callPPI(0, NULL, memAddress(pi), clGetPlatformIDs);
 
-                    int platforms = pi.get(0);
+                    var platforms = pi.get(0);
 
                     if (platforms == 1) {
-                        PointerBuffer pp = stack.pointers(0);
+                        var pp = stack.pointers(0);
 
                         callPPI(1, memAddress(pp), NULL, clGetPlatformIDs);
-                        long cl_platform_id = pp.get(0);
+                        var cl_platform_id = pp.get(0);
                         if (supportsOpenCL12(stack, cl_platform_id)) {
                             platform = cl_platform_id;
                         }
@@ -126,36 +118,36 @@ public final class CL {
         }
 
         private boolean supportsOpenCL12(MemoryStack stack, long platform) {
-            long clGetPlatformInfo = library.getFunctionAddress("clGetPlatformInfo");
+            var clGetPlatformInfo = library.getFunctionAddress("clGetPlatformInfo");
             if (clGetPlatformInfo == NULL) {
                 return false;
             }
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
 
-            int errcode = callPPPPI(platform, CL_PLATFORM_VERSION, 0L, NULL, memAddress(pp), clGetPlatformInfo);
+            var errcode = callPPPPI(platform, CL_PLATFORM_VERSION, 0L, NULL, memAddress(pp), clGetPlatformInfo);
             if (errcode != CL_SUCCESS) {
                 return false;
             }
 
-            int bytes = (int)pp.get(0);
+            var bytes = (int)pp.get(0);
 
-            ByteBuffer version = stack.malloc(bytes);
+            var version = stack.malloc(bytes);
 
             errcode = callPPPPI(platform, CL_PLATFORM_VERSION, (long)bytes, memAddress(version), NULL, clGetPlatformInfo);
             if (errcode != CL_SUCCESS) {
                 return false;
             }
 
-            APIVersion apiVersion = apiParseVersion(memASCII(version, bytes - 1));
+            var apiVersion = apiParseVersion(memASCII(version, bytes - 1));
             return 1 < apiVersion.major || 2 <= apiVersion.minor;
         }
 
         @Override
         public long getFunctionAddress(ByteBuffer functionName) {
-            long nameEncoded = memAddress(functionName);
+            var nameEncoded = memAddress(functionName);
 
-            long address = platform == NULL
+            var address = platform == NULL
                 ? callPP(nameEncoded, clGetExtensionFunctionAddress)
                 : callPPP(platform, nameEncoded, clGetExtensionFunctionAddressForPlatform);
 
@@ -171,7 +163,7 @@ public final class CL {
 
         @Override
         public long getFunctionAddress(long handle, ByteBuffer functionName) {
-            long address = callPPP(handle, memAddress(functionName), clGetExtensionFunctionAddressForPlatform);
+            var address = callPPP(handle, memAddress(functionName), clGetExtensionFunctionAddressForPlatform);
             return address != NULL ? address : getFunctionAddress(functionName);
         }
     }
@@ -206,8 +198,8 @@ public final class CL {
             return;
         }
 
-        if (functionProvider instanceof NativeResource) {
-            ((NativeResource)functionProvider).free();
+        if (functionProvider instanceof NativeResource resource) {
+            resource.free();
         }
         functionProvider = null;
         icd = null;
@@ -243,30 +235,30 @@ public final class CL {
         Set<String> supportedExtensions = new HashSet<>(32);
 
         // Parse PLATFORM_EXTENSIONS string
-        CL.addExtensions(getPlatformInfoStringASCII(cl_platform_id, CL_PLATFORM_EXTENSIONS), supportedExtensions);
+        addExtensions(getPlatformInfoStringASCII(cl_platform_id, CL_PLATFORM_EXTENSIONS), supportedExtensions);
 
         // Enumerate devices
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
 
             checkCLError(nclGetDeviceIDs(cl_platform_id, CL_DEVICE_TYPE_ALL, 0, NULL, memAddress(pi)));
-            int num_devices = pi.get(0);
+            var num_devices = pi.get(0);
             if (num_devices != 0) {
-                PointerBuffer pp = stack.mallocPointer(num_devices);
+                var pp = stack.mallocPointer(num_devices);
 
                 checkCLError(nclGetDeviceIDs(cl_platform_id, CL_DEVICE_TYPE_ALL, num_devices, memAddress(pp), NULL));
 
                 // Add device extensions to the set
-                for (int i = 0; i < num_devices; i++) {
-                    String extensionsString = getDeviceInfoStringASCII(pp.get(i), CL_DEVICE_EXTENSIONS);
-                    CL.addExtensions(extensionsString, supportedExtensions);
+                for (var i = 0; i < num_devices; i++) {
+                    var extensionsString = getDeviceInfoStringASCII(pp.get(i), CL_DEVICE_EXTENSIONS);
+                    addExtensions(extensionsString, supportedExtensions);
                 }
             }
         }
 
         // Parse PLATFORM_VERSION string
-        APIVersion version = apiParseVersion(getPlatformInfoStringASCII(cl_platform_id, CL_PLATFORM_VERSION));
-        CL.addCLVersions(version.major, version.minor, supportedExtensions);
+        var version = apiParseVersion(getPlatformInfoStringASCII(cl_platform_id, CL_PLATFORM_VERSION));
+        addCLVersions(version.major, version.minor, supportedExtensions);
 
         apiFilterExtensions(supportedExtensions, Configuration.OPENCL_EXTENSION_FILTER);
 
@@ -286,25 +278,25 @@ public final class CL {
         Set<String> supportedExtensions = new HashSet<>(32);
 
         // Parse DEVICE_EXTENSIONS string
-        String extensionsString = getDeviceInfoStringASCII(cl_device_id, CL_DEVICE_EXTENSIONS);
-        CL.addExtensions(extensionsString, supportedExtensions);
+        var extensionsString = getDeviceInfoStringASCII(cl_device_id, CL_DEVICE_EXTENSIONS);
+        addExtensions(extensionsString, supportedExtensions);
 
         // Parse DEVICE_VERSION string
-        APIVersion version = apiParseVersion(getDeviceInfoStringASCII(cl_device_id, CL_DEVICE_VERSION));
-        CL.addCLVersions(version.major, version.minor, supportedExtensions);
+        var version = apiParseVersion(getDeviceInfoStringASCII(cl_device_id, CL_DEVICE_VERSION));
+        addCLVersions(version.major, version.minor, supportedExtensions);
 
         return new CLCapabilities(platformCapabilities, supportedExtensions);
     }
 
-    static void addExtensions(String extensionsString, Set<String> supportedExtensions) {
-        StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+    private static void addExtensions(String extensionsString, Set<String> supportedExtensions) {
+        var tokenizer = new StringTokenizer(extensionsString);
         while (tokenizer.hasMoreTokens()) {
             supportedExtensions.add(tokenizer.nextToken());
         }
     }
 
     /** Must be called after addExtensions. */
-    static void addCLVersions(int MAJOR, int MINOR, Set<String> supportedExtensions) {
+    private static void addCLVersions(int MAJOR, int MINOR, Set<String> supportedExtensions) {
         addCLVersions(
             MAJOR, MINOR, supportedExtensions, "",
             new int[][] {
@@ -326,8 +318,8 @@ public final class CL {
     }
 
     private static void addCLVersions(int MAJOR, int MINOR, Set<String> supportedExtensions, String postfix, int[][] versions) {
-        for (int M = 1; M <= min(MAJOR, versions.length); M++) {
-            for (int m : versions[M - 1]) {
+        for (var M = 1; M <= min(MAJOR, versions.length); M++) {
+            for (var m : versions[M - 1]) {
                 if (M == MAJOR && MINOR < m) {
                     break;
                 }
@@ -339,12 +331,12 @@ public final class CL {
 
 
     private static String getPlatformInfoStringASCII(long cl_platform_id, int param_name) {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             checkCLError(clGetPlatformInfo(cl_platform_id, param_name, (ByteBuffer)null, pp));
-            int bytes = (int)pp.get(0);
+            var bytes = (int)pp.get(0);
 
-            ByteBuffer buffer = stack.malloc(bytes);
+            var buffer = stack.malloc(bytes);
             checkCLError(clGetPlatformInfo(cl_platform_id, param_name, buffer, null));
 
             return memASCII(buffer, bytes - 1);
@@ -352,12 +344,12 @@ public final class CL {
     }
 
     private static String getDeviceInfoStringASCII(long cl_device_id, int param_name) {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             checkCLError(clGetDeviceInfo(cl_device_id, param_name, (ByteBuffer)null, pp));
-            int bytes = (int)pp.get(0);
+            var bytes = (int)pp.get(0);
 
-            ByteBuffer buffer = stack.malloc(bytes);
+            var buffer = stack.malloc(bytes);
             checkCLError(clGetDeviceInfo(cl_device_id, param_name, buffer, null));
 
             return memASCII(buffer, bytes - 1);

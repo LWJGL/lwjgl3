@@ -47,9 +47,9 @@ public class InlineTest {
         // so that the following loops produce zero garbage on Hotspot, while using as little as possible
         // of the available MaxInlineLevel budget. Graal does a much better job, without workarounds.
 
-        try (MemoryStack frame = stack.push()) {
-            STBTTAlignedQuad.Buffer q = STBTTAlignedQuad.malloc(10, frame);
-            for (STBTTAlignedQuad el : q) {
+        try (var frame = stack.push()) {
+            var q = STBTTAlignedQuad.malloc(10, frame);
+            for (var el : q) {
                 bh.consume(el.address());
             }
         }

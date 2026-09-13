@@ -141,22 +141,22 @@ final class BCCallDown extends BCCall {
                     featureFlags |= FF_TYPE_CONVERSION.mask;
                 }
             } else if (needsBinder(type)) {
-                var binder = config.binders.get(type).binder();
-                if (allocatorClass == null && binder instanceof UpcallBinder<?>) {
-                    throw new IllegalStateException("An Arena parameter is required for parameter #" + i + ": " + type);
-                }
+                var argLayout = switch (config.binders.get(type).binder()) {
+                    case GroupBinder<?, ?> groupBinder -> parameter.isAnnotationPresent(FFMByValue.class)
+                        ? groupBinder.layout()
+                        : ValueLayout.ADDRESS.withTargetLayout(groupBinder.layout());
+                    case UpcallBinder<?> _ -> {
+                        if (allocatorClass == null) {
+                            throw new IllegalStateException("An Arena parameter is required for parameter #" + i + ": " + type);
+                        }
+                        yield ValueLayout.ADDRESS;
+                    }
+                };
 
                 binders.putIfAbsent(type, binders.size());
                 featureFlags |= FF_BINDER.mask;
 
-                if (binder instanceof GroupBinder<?, ?> groupBinder) {
-                    var groupLayout = groupBinder.layout();
-                    argLayouts.add(parameter.isAnnotationPresent(FFMByValue.class)
-                        ? groupLayout
-                        : ValueLayout.ADDRESS.withTargetLayout(groupLayout));
-                } else {
-                    argLayouts.add(ValueLayout.ADDRESS);
-                }
+                argLayouts.add(argLayout);
 
                 continue;
             }
@@ -202,15 +202,14 @@ final class BCCallDown extends BCCall {
                 }
                 injectReturnParameters(argLayouts, returnAnnotation, returnOutputAnnotation);
             } else if (needsBinder(type)) {
-                var binder = config.binders.get(type).binder();
-                if (binder instanceof UpcallBinder) {
-                    throw new IllegalStateException("Upcalls can only be returned as raw pointer values");
-                }
+                var groupLayout = switch (config.binders.get(type).binder()) {
+                    case GroupBinder<?, ?> groupBinder -> groupBinder.layout();
+                    case UpcallBinder<?> _ -> throw new IllegalStateException("Upcalls can only be returned as raw pointer values");
+                };
 
                 binders.putIfAbsent(type, binders.size());
                 featureFlags |= FF_BINDER.mask;
 
-                var groupLayout = ((GroupBinder<?, ?>)binder).layout();
                 if (method.isAnnotationPresent(FFMByValue.class)) {
                     if (allocatorClass == null) {
                         throw new IllegalStateException("A SegmentAllocator/Arena parameter is required for return value");
@@ -469,8 +468,7 @@ final class BCCallDown extends BCCall {
                                     bcb.l2i();
                                 }
                             } else if (needsBinder(type)) {
-                                var binder = config.binders.get(type).binder();
-                                switch (binder) {
+                                switch (config.binders.get(type).binder()) {
                                     case GroupBinder<?, ?> _ -> {
                                         if (isNullable(config, parameter)) {
                                             bcb
@@ -495,7 +493,6 @@ final class BCCallDown extends BCCall {
                                             buildUpcallBinderAllocation(bcb, type, slot);
                                         }
                                     }
-                                    default -> throw new IllegalStateException("Unsupported binder type: " + binder.getClass());
                                 }
                             } else {
                                 // FFMBooleanInt is handled implicitly, boolean parameters use iload anyway

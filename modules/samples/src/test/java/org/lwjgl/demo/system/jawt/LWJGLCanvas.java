@@ -4,17 +4,13 @@
  */
 package org.lwjgl.demo.system.jawt;
 
-import org.lwjgl.*;
 import org.lwjgl.demo.opengl.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.*;
-import org.lwjgl.system.jawt.JAWT;
 import org.lwjgl.system.jawt.*;
-import org.lwjgl.system.linux.*;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.glfw.GLFW.*;
@@ -146,26 +142,25 @@ public class LWJGLCanvas extends Canvas {
         }
 
         // Lock the drawing surface
-        int lock = JAWT_DrawingSurface_Lock(ds, ds.Lock());
+        var lock = JAWT_DrawingSurface_Lock(ds, ds.Lock());
         if ((lock & JAWT_LOCK_ERROR) != 0) {
             throw new IllegalStateException("ds->Lock() failed");
         }
 
         try {
             // Get the drawing surface info
-            JAWTDrawingSurfaceInfo dsi = JAWT_DrawingSurface_GetDrawingSurfaceInfo(ds, ds.GetDrawingSurfaceInfo());
+            var dsi = JAWT_DrawingSurface_GetDrawingSurfaceInfo(ds, ds.GetDrawingSurfaceInfo());
             if (dsi == null) {
                 throw new IllegalStateException("ds->GetDrawingSurfaceInfo() failed");
             }
 
             try {
                 switch (Platform.get()) {
-                    case FREEBSD:
-                    case LINUX:
+                    case FREEBSD, LINUX -> {
                         // Get the platform-specific drawing info
-                        JAWTX11DrawingSurfaceInfo dsi_x11 = JAWTX11DrawingSurfaceInfo.create(dsi.platformInfo());
+                        var dsi_x11 = JAWTX11DrawingSurfaceInfo.create(dsi.platformInfo());
 
-                        long drawable = dsi_x11.drawable();
+                        var drawable = dsi_x11.drawable();
                         if (drawable == NULL) {
                             break;
                         }
@@ -185,12 +180,12 @@ public class LWJGLCanvas extends Canvas {
 
                         glXMakeCurrent(dsi_x11.display(), NULL, NULL);
                         GL.setCapabilities(null);
-                        break;
-                    case WINDOWS:
+                    }
+                    case WINDOWS -> {
                         // Get the platform-specific drawing info
-                        JAWTWin32DrawingSurfaceInfo dsi_win = JAWTWin32DrawingSurfaceInfo.create(dsi.platformInfo());
+                        var dsi_win = JAWTWin32DrawingSurfaceInfo.create(dsi.platformInfo());
 
-                        long hdc = dsi_win.hdc();
+                        var hdc = dsi_win.hdc();
                         if (hdc == NULL) {
                             break;
                         }
@@ -204,9 +199,9 @@ public class LWJGLCanvas extends Canvas {
                             GL.setCapabilities(caps);
                         }
 
-                        try (MemoryStack stack = stackPush()) {
-                            IntBuffer pw = stack.mallocInt(1);
-                            IntBuffer ph = stack.mallocInt(1);
+                        try (var stack = stackPush()) {
+                            var pw = stack.mallocInt(1);
+                            var ph = stack.mallocInt(1);
 
                             glfwGetFramebufferSize(context, pw, ph);
 
@@ -216,7 +211,7 @@ public class LWJGLCanvas extends Canvas {
 
                         glfwMakeContextCurrent(NULL);
                         GL.setCapabilities(null);
-                        break;
+                    }
                 }
             } finally {
                 // Free the drawing surface info
@@ -255,14 +250,14 @@ public class LWJGLCanvas extends Canvas {
 
     // Simplest possible context creation.
     private void createContextGLX(JAWTX11DrawingSurfaceInfo dsi_x11) {
-        long display  = dsi_x11.display();
-        long drawable = dsi_x11.drawable();
+        var display  = dsi_x11.display();
+        var drawable = dsi_x11.drawable();
 
-        PointerBuffer configs = Objects.requireNonNull(glXGetFBConfigs(display, 0));
+        var configs = Objects.requireNonNull(glXGetFBConfigs(display, 0));
 
-        long config = NULL;
-        for (int i = 0; i < configs.remaining(); i++) {
-            XVisualInfo vi = glXGetVisualFromFBConfig(display, configs.get(i));
+        var config = NULL;
+        for (var i = 0; i < configs.remaining(); i++) {
+            var vi = glXGetVisualFromFBConfig(display, configs.get(i));
             if (vi == null) {
                 continue;
             }

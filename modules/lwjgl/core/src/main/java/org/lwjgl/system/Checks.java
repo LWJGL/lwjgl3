@@ -9,8 +9,8 @@ import org.lwjgl.*;
 
 import java.nio.*;
 
+import static java.util.Objects.*;
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.CheckIntrinsics.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 /**

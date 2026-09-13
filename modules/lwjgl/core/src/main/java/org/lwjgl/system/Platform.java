@@ -15,7 +15,7 @@ import static org.lwjgl.system.APIUtil.*;
 public enum Platform {
 
     FREEBSD("FreeBSD", "freebsd") {
-        private final Pattern SO = Pattern.compile("(?:^|/)lib\\w+[.]so(?:[.]\\d+)*$");
+        private static final Pattern SO = Pattern.compile("(?:^|/)lib\\w+[.]so(?:[.]\\d+)*$");
 
         @Override
         String mapLibraryName(String name) {
@@ -27,7 +27,7 @@ public enum Platform {
         }
     },
     LINUX("Linux", "linux") {
-        private final Pattern SO = Pattern.compile("(?:^|/)lib\\w+[.]so(?:[.]\\d+)*$");
+        private static final Pattern SO = Pattern.compile("(?:^|/)lib\\w+[.]so(?:[.]\\d+)*$");
 
         @Override
         String mapLibraryName(String name) {
@@ -40,7 +40,7 @@ public enum Platform {
     },
     // TODO: Rename to MACOS in LWJGL 4
     MACOSX("macOS", "macos") {
-        private final Pattern DYLIB = Pattern.compile("(?:^|/)lib\\w+(?:[.]\\d+)*[.]dylib$");
+        private static final Pattern DYLIB = Pattern.compile("(?:^|/)lib\\w+(?:[.]\\d+)*[.]dylib$");
 
         @Override
         String mapLibraryName(String name) {
@@ -72,25 +72,25 @@ public enum Platform {
         static final Architecture current;
 
         static {
-            String osArch = System.getProperty("os.arch");
+            var osArch = System.getProperty("os.arch");
             if (!(osArch.contains("64") || osArch.startsWith("armv8"))) {
                 throw new IllegalStateException("LWJGL supports 64-bit architectures only");
             }
 
             if (osArch.startsWith("arm") || osArch.startsWith("aarch")) {
-                current = Architecture.ARM64;
+                current = ARM64;
             } else if (osArch.startsWith("ppc")) {
                 if (!"ppc64le".equals(osArch)) {
                     throw new UnsupportedOperationException("Only PowerPC 64 LE is supported.");
                 }
-                current = Architecture.PPC64LE;
+                current = PPC64LE;
             } else if (osArch.startsWith("riscv")) {
                 if (!"riscv64".equals(osArch)) {
                     throw new UnsupportedOperationException("Only RISC-V 64 is supported.");
                 }
-                current = Architecture.RISCV64;
+                current = RISCV64;
             } else {
-                current = Architecture.X64;
+                current = X64;
             }
         }
 
@@ -113,23 +113,18 @@ public enum Platform {
     private static final Function<String, String> bundledLibraryPathMapper;
 
     static {
-        String javaVersion = System.getProperty("java.version");
-        Matcher matcher = Pattern
+        var javaVersion = System.getProperty("java.version");
+        var matcher = Pattern
             .compile("^([1-9][0-9]*)(?:(?:\\.0)*\\.[1-9][0-9]*)*(?:-[a-zA-Z0-9]+)?")
             .matcher(javaVersion);
 
         if (!matcher.find()) {
-            if (javaVersion.startsWith("1.")) {
-                if (!javaVersion.startsWith("1.8.")) {
-                    throw new UnsupportedOperationException("JDK 8 or newer is required.");
-                }
-            }
             throw new IllegalStateException("Failed to parse java.version: " + javaVersion);
         }
 
-        JAVA_VERSION = Math.max(8, Integer.parseInt(matcher.group(1)));
+        JAVA_VERSION = Integer.parseInt(matcher.group(1));
 
-        String osName = System.getProperty("os.name");
+        var osName = System.getProperty("os.name");
         if (osName.startsWith("Windows")) {
             current = WINDOWS;
         } else if (osName.startsWith("FreeBSD")) {
@@ -197,31 +192,27 @@ public enum Platform {
         Function<String, String> defaultMapper,
         Function<String, String> legacyMapper
     ) {
-        if (mapper == null || "default".equals(mapper)) {
-            return defaultMapper;
-        }
-
-        if ("legacy".equals(mapper)) {
-            return legacyMapper;
-        }
-
-        if (mapper instanceof Function) {
-            return (Function<String, String>)mapper;
-        }
-
-        String className = mapper.toString();
-        try {
-            return (Function<String, String>)Class
-                .forName(className)
-                .getConstructor()
-                .newInstance();
-        } catch (Throwable t) {
-            if (Checks.DEBUG) {
-                t.printStackTrace(DEBUG_STREAM);
+        return switch (mapper) {
+            case null -> defaultMapper;
+            case String s when "default".equals(s) -> defaultMapper;
+            case String s when "legacy".equals(s) -> legacyMapper;
+            case Function<?, ?> function -> (Function<String, String>)function;
+            default -> {
+                var className = mapper.toString();
+                try {
+                    yield (Function<String, String>)Class
+                        .forName(className)
+                        .getConstructor()
+                        .newInstance();
+                } catch (Throwable t) {
+                    if (Checks.DEBUG) {
+                        t.printStackTrace(DEBUG_STREAM);
+                    }
+                    apiLog(String.format("Warning: Failed to instantiate bundled library mapper: %s. Using the default.", className));
+                    yield defaultMapper;
+                }
             }
-            apiLog(String.format("Warning: Failed to instantiate bundled library mapper: %s. Using the default.", className));
-            return defaultMapper;
-        }
+        };
     }
 
 }

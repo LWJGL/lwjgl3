@@ -18,14 +18,14 @@ import static org.testng.AssertJUnit.assertEquals;
 public class YGAlignItemsTest {
     @Test
     public void test_align_items_stretch() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
         root.setDirection(YogaDirection.LTR);
@@ -57,15 +57,15 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_items_center() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(10f);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
@@ -98,15 +98,15 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_items_flex_start() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_START);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(10f);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
@@ -139,15 +139,15 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_items_flex_end() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_END);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(10f);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
@@ -180,21 +180,21 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
@@ -237,26 +237,26 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(50f);
         root_child1_child0.setHeight(10f);
         root_child1.addChildAt(root_child1_child0, 0);
@@ -309,43 +309,43 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child_multiline() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(60f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexDirection(YogaFlexDirection.ROW);
         root_child1.setWrap(YogaWrap.WRAP);
         root_child1.setWidth(50f);
         root_child1.setHeight(25f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(25f);
         root_child1_child0.setHeight(20f);
         root_child1.addChildAt(root_child1_child0, 0);
 
-        YogaNode root_child1_child1 = createNode(config);
+        var root_child1_child1 = createNode(config);
         root_child1_child1.setWidth(25f);
         root_child1_child1.setHeight(10f);
         root_child1.addChildAt(root_child1_child1, 1);
 
-        YogaNode root_child1_child2 = createNode(config);
+        var root_child1_child2 = createNode(config);
         root_child1_child2.setWidth(25f);
         root_child1_child2.setHeight(20f);
         root_child1.addChildAt(root_child1_child2, 2);
 
-        YogaNode root_child1_child3 = createNode(config);
+        var root_child1_child3 = createNode(config);
         root_child1_child3.setWidth(25f);
         root_child1_child3.setHeight(10f);
         root_child1.addChildAt(root_child1_child3, 3);
@@ -428,44 +428,44 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child_multiline_override() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(60f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexDirection(YogaFlexDirection.ROW);
         root_child1.setWrap(YogaWrap.WRAP);
         root_child1.setWidth(50f);
         root_child1.setHeight(25f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(25f);
         root_child1_child0.setHeight(20f);
         root_child1.addChildAt(root_child1_child0, 0);
 
-        YogaNode root_child1_child1 = createNode(config);
+        var root_child1_child1 = createNode(config);
         root_child1_child1.setAlignSelf(YogaAlign.BASELINE);
         root_child1_child1.setWidth(25f);
         root_child1_child1.setHeight(10f);
         root_child1.addChildAt(root_child1_child1, 1);
 
-        YogaNode root_child1_child2 = createNode(config);
+        var root_child1_child2 = createNode(config);
         root_child1_child2.setWidth(25f);
         root_child1_child2.setHeight(20f);
         root_child1.addChildAt(root_child1_child2, 2);
 
-        YogaNode root_child1_child3 = createNode(config);
+        var root_child1_child3 = createNode(config);
         root_child1_child3.setAlignSelf(YogaAlign.BASELINE);
         root_child1_child3.setWidth(25f);
         root_child1_child3.setHeight(10f);
@@ -549,43 +549,43 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child_multiline_no_override_on_secondline() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(60f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setFlexDirection(YogaFlexDirection.ROW);
         root_child1.setWrap(YogaWrap.WRAP);
         root_child1.setWidth(50f);
         root_child1.setHeight(25f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(25f);
         root_child1_child0.setHeight(20f);
         root_child1.addChildAt(root_child1_child0, 0);
 
-        YogaNode root_child1_child1 = createNode(config);
+        var root_child1_child1 = createNode(config);
         root_child1_child1.setWidth(25f);
         root_child1_child1.setHeight(10f);
         root_child1.addChildAt(root_child1_child1, 1);
 
-        YogaNode root_child1_child2 = createNode(config);
+        var root_child1_child2 = createNode(config);
         root_child1_child2.setWidth(25f);
         root_child1_child2.setHeight(20f);
         root_child1.addChildAt(root_child1_child2, 2);
 
-        YogaNode root_child1_child3 = createNode(config);
+        var root_child1_child3 = createNode(config);
         root_child1_child3.setAlignSelf(YogaAlign.BASELINE);
         root_child1_child3.setWidth(25f);
         root_child1_child3.setHeight(10f);
@@ -669,27 +669,27 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child_top() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPosition(YogaEdge.TOP, 10f);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(50f);
         root_child1_child0.setHeight(10f);
         root_child1.addChildAt(root_child1_child0, 0);
@@ -742,27 +742,27 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child_top2() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setPosition(YogaEdge.TOP, 5f);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(50f);
         root_child1_child0.setHeight(10f);
         root_child1.addChildAt(root_child1_child0, 0);
@@ -815,31 +815,31 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_double_nested_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setWidth(50f);
         root_child0_child0.setHeight(20f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(50f);
         root_child1_child0.setHeight(15f);
         root_child1.addChildAt(root_child1_child0, 0);
@@ -902,20 +902,20 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_column() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
@@ -958,16 +958,16 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child_margin() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 5f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 5f);
@@ -976,12 +976,12 @@ public class YGAlignItemsTest {
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setMargin(YogaEdge.LEFT, 1f);
         root_child1_child0.setMargin(YogaEdge.TOP, 1f);
         root_child1_child0.setMargin(YogaEdge.RIGHT, 1f);
@@ -1038,9 +1038,9 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_child_padding() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
@@ -1051,12 +1051,12 @@ public class YGAlignItemsTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setPadding(YogaEdge.LEFT, 5);
         root_child1.setPadding(YogaEdge.TOP, 5);
         root_child1.setPadding(YogaEdge.RIGHT, 5);
@@ -1065,7 +1065,7 @@ public class YGAlignItemsTest {
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(50f);
         root_child1_child0.setHeight(10f);
         root_child1.addChildAt(root_child1_child0, 0);
@@ -1118,9 +1118,9 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_multiline() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
@@ -1128,32 +1128,32 @@ public class YGAlignItemsTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(20f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(50f);
         root_child1_child0.setHeight(10f);
         root_child1.addChildAt(root_child1_child0, 0);
 
-        YogaNode root_child2 = createNode(config);
+        var root_child2 = createNode(config);
         root_child2.setWidth(50f);
         root_child2.setHeight(20f);
         root.addChildAt(root_child2, 2);
 
-        YogaNode root_child2_child0 = createNode(config);
+        var root_child2_child0 = createNode(config);
         root_child2_child0.setWidth(50f);
         root_child2_child0.setHeight(10f);
         root_child2.addChildAt(root_child2_child0, 0);
 
-        YogaNode root_child3 = createNode(config);
+        var root_child3 = createNode(config);
         root_child3.setWidth(50f);
         root_child3.setHeight(50f);
         root.addChildAt(root_child3, 3);
@@ -1237,41 +1237,41 @@ public class YGAlignItemsTest {
     @Test
     @Ignore
     public void test_align_baseline_multiline_column() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWrap(YogaWrap.WRAP);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(30f);
         root_child1.setHeight(50f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(20f);
         root_child1_child0.setHeight(20f);
         root_child1.addChildAt(root_child1_child0, 0);
 
-        YogaNode root_child2 = createNode(config);
+        var root_child2 = createNode(config);
         root_child2.setWidth(40f);
         root_child2.setHeight(70f);
         root.addChildAt(root_child2, 2);
 
-        YogaNode root_child2_child0 = createNode(config);
+        var root_child2_child0 = createNode(config);
         root_child2_child0.setWidth(10f);
         root_child2_child0.setHeight(10f);
         root_child2.addChildAt(root_child2_child0, 0);
 
-        YogaNode root_child3 = createNode(config);
+        var root_child3 = createNode(config);
         root_child3.setWidth(50f);
         root_child3.setHeight(20f);
         root.addChildAt(root_child3, 3);
@@ -1355,41 +1355,41 @@ public class YGAlignItemsTest {
     @Test
     @Ignore
     public void test_align_baseline_multiline_column2() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWrap(YogaWrap.WRAP);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(30f);
         root_child1.setHeight(50f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(20f);
         root_child1_child0.setHeight(20f);
         root_child1.addChildAt(root_child1_child0, 0);
 
-        YogaNode root_child2 = createNode(config);
+        var root_child2 = createNode(config);
         root_child2.setWidth(40f);
         root_child2.setHeight(70f);
         root.addChildAt(root_child2, 2);
 
-        YogaNode root_child2_child0 = createNode(config);
+        var root_child2_child0 = createNode(config);
         root_child2_child0.setWidth(10f);
         root_child2_child0.setHeight(10f);
         root_child2.addChildAt(root_child2_child0, 0);
 
-        YogaNode root_child3 = createNode(config);
+        var root_child3 = createNode(config);
         root_child3.setWidth(50f);
         root_child3.setHeight(20f);
         root.addChildAt(root_child3, 3);
@@ -1472,9 +1472,9 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_baseline_multiline_row_and_column() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setFlexDirection(YogaFlexDirection.ROW);
         root.setAlignItems(YogaAlign.BASELINE);
         root.setPositionType(YogaPositionType.ABSOLUTE);
@@ -1482,32 +1482,32 @@ public class YGAlignItemsTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(50f);
         root.addChildAt(root_child1, 1);
 
-        YogaNode root_child1_child0 = createNode(config);
+        var root_child1_child0 = createNode(config);
         root_child1_child0.setWidth(50f);
         root_child1_child0.setHeight(10f);
         root_child1.addChildAt(root_child1_child0, 0);
 
-        YogaNode root_child2 = createNode(config);
+        var root_child2 = createNode(config);
         root_child2.setWidth(50f);
         root_child2.setHeight(20f);
         root.addChildAt(root_child2, 2);
 
-        YogaNode root_child2_child0 = createNode(config);
+        var root_child2_child0 = createNode(config);
         root_child2_child0.setWidth(50f);
         root_child2_child0.setHeight(10f);
         root_child2.addChildAt(root_child2_child0, 0);
 
-        YogaNode root_child3 = createNode(config);
+        var root_child3 = createNode(config);
         root_child3.setWidth(50f);
         root_child3.setHeight(20f);
         root.addChildAt(root_child3, 3);
@@ -1590,20 +1590,20 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_items_center_child_with_margin_bigger_than_parent() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setJustifyContent(YogaJustify.CENTER);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(52f);
         root.setHeight(52f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setAlignItems(YogaAlign.CENTER);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setMargin(YogaEdge.LEFT, 10f);
         root_child0_child0.setMargin(YogaEdge.RIGHT, 10f);
         root_child0_child0.setWidth(52f);
@@ -1648,20 +1648,20 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_items_flex_end_child_with_margin_bigger_than_parent() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setJustifyContent(YogaJustify.CENTER);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(52f);
         root.setHeight(52f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setAlignItems(YogaAlign.FLEX_END);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setMargin(YogaEdge.LEFT, 10f);
         root_child0_child0.setMargin(YogaEdge.RIGHT, 10f);
         root_child0_child0.setWidth(52f);
@@ -1706,20 +1706,20 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_items_center_child_without_margin_bigger_than_parent() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setJustifyContent(YogaJustify.CENTER);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(52f);
         root.setHeight(52f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setAlignItems(YogaAlign.CENTER);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setWidth(72f);
         root_child0_child0.setHeight(72f);
         root_child0.addChildAt(root_child0_child0, 0);
@@ -1762,20 +1762,20 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_items_flex_end_child_without_margin_bigger_than_parent() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setJustifyContent(YogaJustify.CENTER);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(52f);
         root.setHeight(52f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setAlignItems(YogaAlign.FLEX_END);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setWidth(72f);
         root_child0_child0.setHeight(72f);
         root_child0.addChildAt(root_child0_child0, 0);
@@ -1818,26 +1818,26 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_center_should_size_based_on_content() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setMargin(YogaEdge.TOP, 20f);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setJustifyContent(YogaJustify.CENTER);
         root_child0.setFlexShrink(1f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexGrow(1f);
         root_child0_child0.setFlexShrink(1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setWidth(20f);
         root_child0_child0_child0.setHeight(20f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -1890,25 +1890,25 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_stretch_should_size_based_on_parent() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setMargin(YogaEdge.TOP, 20f);
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setJustifyContent(YogaJustify.CENTER);
         root_child0.setFlexShrink(1f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexGrow(1f);
         root_child0_child0.setFlexShrink(1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setWidth(20f);
         root_child0_child0_child0.setHeight(20f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -1961,23 +1961,23 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_flex_start_with_shrinking_children() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(500f);
         root.setHeight(500f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setAlignItems(YogaAlign.FLEX_START);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexGrow(1f);
         root_child0_child0.setFlexShrink(1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setFlexGrow(1f);
         root_child0_child0_child0.setFlexShrink(1f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -2030,22 +2030,22 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_flex_start_with_stretching_children() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(500f);
         root.setHeight(500f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexGrow(1f);
         root_child0_child0.setFlexShrink(1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setFlexGrow(1f);
         root_child0_child0_child0.setFlexShrink(1f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -2098,23 +2098,23 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_flex_start_with_shrinking_children_with_stretch() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(500f);
         root.setHeight(500f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setAlignItems(YogaAlign.FLEX_START);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexGrow(1f);
         root_child0_child0.setFlexShrink(1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setFlexGrow(1f);
         root_child0_child0_child0.setFlexShrink(1f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -2167,23 +2167,23 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_flex_end_with_row_reverse() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setAlignItems(YogaAlign.FLEX_END);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWrap(YogaWrap.WRAP);
         root.setWidth(100f);
         root.setHeight(75f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 3f);
         root_child0.setMargin(YogaEdge.RIGHT, 5f);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(50f);
         root.addChildAt(root_child1, 1);
@@ -2226,22 +2226,22 @@ public class YGAlignItemsTest {
 
     @Test
     public void test_align_stretch_with_row_reverse() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWrap(YogaWrap.WRAP);
         root.setWidth(100f);
         root.setHeight(75f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 3f);
         root_child0.setMargin(YogaEdge.RIGHT, 5f);
         root_child0.setWidth(50f);
         root_child0.setHeight(50f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child1 = createNode(config);
+        var root_child1 = createNode(config);
         root_child1.setWidth(50f);
         root_child1.setHeight(50f);
         root.addChildAt(root_child1, 1);

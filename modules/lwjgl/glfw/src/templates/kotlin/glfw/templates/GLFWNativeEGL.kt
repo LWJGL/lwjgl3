@@ -47,12 +47,12 @@ val GLFWNativeEGL = "GLFWNativeEGL".nativeClass(Module.GLFW, nativeSubPath = "eg
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setEGLPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW EGL path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW EGL path override not set: Could not resolve the shared library path.");
             return;
@@ -86,12 +86,12 @@ val GLFWNativeEGL = "GLFWNativeEGL".nativeClass(Module.GLFW, nativeSubPath = "eg
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setGLESPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW OpenGL ES path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW OpenGL ES path override not set: Could not resolve the shared library path.");
             return;

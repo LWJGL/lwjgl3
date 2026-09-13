@@ -4,7 +4,6 @@
  */
 package org.lwjgl.demo.util.par;
 
-import org.lwjgl.*;
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.*;
@@ -77,10 +76,10 @@ public final class ParShapesDemo {
         GL.createCapabilities();
         debugCB = GLUtil.setupDebugMessageCallback();
         if (debugCB != null && GL.getCapabilities().OpenGL43) {
-            GL43.glDebugMessageControl(GL43.GL_DEBUG_SOURCE_API, GL43.GL_DEBUG_TYPE_OTHER, GL43.GL_DEBUG_SEVERITY_NOTIFICATION, (IntBuffer)null, false);
+            GL43.glDebugMessageControl(GL43.GL_DEBUG_SOURCE_API, GL43.GL_DEBUG_TYPE_OTHER, GL43.GL_DEBUG_SEVERITY_NOTIFICATION, null, false);
         }
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, mods) -> {
             if (action != GLFW_RELEASE) {
                 return;
             }
@@ -94,7 +93,7 @@ public final class ParShapesDemo {
                 scale = 1;
             }
             switch (key) {
-                case GLFW_KEY_DOWN:
+                case GLFW_KEY_DOWN -> {
                     if (slices > 3) {
                         slices -= scale;
                         if (slices < 3) {
@@ -102,12 +101,12 @@ public final class ParShapesDemo {
                         }
                         updateMesh();
                     }
-                    break;
-                case GLFW_KEY_UP:
+                }
+                case GLFW_KEY_UP -> {
                     slices += scale;
                     updateMesh();
-                    break;
-                case GLFW_KEY_LEFT:
+                }
+                case GLFW_KEY_LEFT -> {
                     if (stacks > 1) {
                         stacks -= scale;
                         if (stacks < 1) {
@@ -115,64 +114,51 @@ public final class ParShapesDemo {
                         }
                         updateMesh();
                     }
-                    break;
-                case GLFW_KEY_RIGHT:
+                }
+                case GLFW_KEY_RIGHT -> {
                     stacks += scale;
                     updateMesh();
-                    break;
-                case GLFW_KEY_PAGE_DOWN:
+                }
+                case GLFW_KEY_PAGE_DOWN -> {
                     seed--;
                     updateMesh();
-                    break;
-                case GLFW_KEY_PAGE_UP:
+                }
+                case GLFW_KEY_PAGE_UP -> {
                     seed++;
                     updateMesh();
-                    break;
-                case GLFW_KEY_KP_SUBTRACT:
+                }
+                case GLFW_KEY_KP_SUBTRACT -> {
                     if (subdivisions > 1) {
                         subdivisions--;
                         updateMesh();
                     }
-                    break;
-                case GLFW_KEY_KP_ADD:
+                }
+                case GLFW_KEY_KP_ADD -> {
                     subdivisions++;
                     updateMesh();
-                    break;
-                case GLFW_KEY_0:
-                case GLFW_KEY_1:
-                case GLFW_KEY_2:
-                case GLFW_KEY_3:
-                case GLFW_KEY_4:
-                case GLFW_KEY_5:
-                case GLFW_KEY_6:
-                case GLFW_KEY_7:
-                case GLFW_KEY_8:
-                case GLFW_KEY_9:
-                    updateMesh(key);
-                    break;
-                case GLFW_KEY_E:
+                }
+                case GLFW_KEY_0, GLFW_KEY_1, GLFW_KEY_2, GLFW_KEY_3, GLFW_KEY_4, GLFW_KEY_5, GLFW_KEY_6, GLFW_KEY_7, GLFW_KEY_8, GLFW_KEY_9 -> updateMesh(key);
+                case GLFW_KEY_E -> {
                     if (mesh != null) {
                         exportMesh();
                     }
-                    break;
-                case GLFW_KEY_W:
+                }
+                case GLFW_KEY_W -> {
                     wireframe = !wireframe;
                     updateHUD();
-                    break;
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
+                }
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
             }
         });
 
-        glfwSetFramebufferSizeCallback(window, (window, width, height) -> {
+        glfwSetFramebufferSizeCallback(window, (_, width, height) -> {
             this.width = width;
             this.height = height;
             updateViewport(width, height);
         });
 
         // center window
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
         glfwSetWindowPos(
             window,
             (vidmode.width() - width) / 2,
@@ -203,34 +189,38 @@ public final class ParShapesDemo {
 
         updateMesh(GLFW_KEY_0);
 
-        int vshader = glCreateShader(GL_VERTEX_SHADER);
+        var vshader = glCreateShader(GL_VERTEX_SHADER);
         glShaderSource(vshader,
-            "#version 110\n" +
-            "\n" +
-            "attribute vec3 position;\n" +
-            "attribute vec3 normal;\n" +
-            "\n" +
-            "varying vec3 viewNormal;\n" +
-            "\n" +
-            "void main(void) {\n" +
-            "  viewNormal = gl_NormalMatrix * normal;\n" +
-            "  gl_Position = gl_ModelViewProjectionMatrix * vec4(position, 1.0);\n" +
-            "}\n"
+            """
+            #version 110
+            
+            attribute vec3 position;
+            attribute vec3 normal;
+            
+            varying vec3 viewNormal;
+            
+            void main(void) {
+              viewNormal = gl_NormalMatrix * normal;
+              gl_Position = gl_ModelViewProjectionMatrix * vec4(position, 1.0);
+            }
+            """
         );
         glCompileShader(vshader);
         if (glGetShaderi(vshader, GL_COMPILE_STATUS) == GL_FALSE) {
             throw new IllegalStateException(glGetShaderInfoLog(vshader));
         }
 
-        int fshader = glCreateShader(GL_FRAGMENT_SHADER);
+        var fshader = glCreateShader(GL_FRAGMENT_SHADER);
         glShaderSource(fshader,
-            "#version 110\n" +
-            "\n" +
-            "varying vec3 viewNormal;\n" +
-            "\n" +
-            "void main(void) {\n" +
-            "  gl_FragColor = vec4(normalize(viewNormal), 1.0);\n" +
-            "}\n"
+            """
+            #version 110
+            
+            varying vec3 viewNormal;
+            
+            void main(void) {
+              gl_FragColor = vec4(normalize(viewNormal), 1.0);
+            }
+            """
         );
         glCompileShader(fshader);
         if (glGetShaderi(fshader, GL_COMPILE_STATUS) == GL_FALSE) {
@@ -259,14 +249,14 @@ public final class ParShapesDemo {
         glMatrixMode(GL_PROJECTION);
         glLoadIdentity();
 
-        double fovY  = 45.0;
-        double zNear = 0.01;
-        double zFar  = 100.0;
+        var fovY  = 45.0;
+        var zNear = 0.01;
+        var zFar  = 100.0;
 
-        double aspect = (double)width / (double)height;
+        var aspect = (double)width / height;
 
-        double fH = Math.tan(fovY / 360 * Math.PI) * zNear;
-        double fW = fH * aspect;
+        var fH = Math.tan(fovY / 360 * Math.PI) * zNear;
+        var fW = fH * aspect;
         glFrustum(-fW, fW, -fH, fH, zNear, zFar);
 
         glMatrixMode(GL_MODELVIEW);
@@ -284,75 +274,63 @@ public final class ParShapesDemo {
             mesh = null;
         }
 
-        switch (key) {
-            case GLFW_KEY_0:
-                mesh = par_shapes_create_parametric_sphere(slices, stacks);
-                break;
-            case GLFW_KEY_1:
-                mesh = par_shapes_create_hemisphere(slices, stacks);
-                break;
-            case GLFW_KEY_2:
-                mesh = par_shapes_create_cylinder(slices, stacks);
-                break;
-            case GLFW_KEY_3:
-                mesh = par_shapes_create_cone(slices, stacks);
-                break;
-            case GLFW_KEY_4:
-                mesh = par_shapes_create_parametric_disk(slices, stacks);
-                break;
-            case GLFW_KEY_5:
-                mesh = par_shapes_create_torus(slices, stacks, 0.25f);
-                break;
-            case GLFW_KEY_6:
-                mesh = par_shapes_create_trefoil_knot(slices, stacks, 1.0f);
-                break;
-            case GLFW_KEY_7:
-                mesh = par_shapes_create_klein_bottle(slices, stacks);
-                if (mesh != null) {
-                    par_shapes_scale(mesh, 0.1f, 0.1f, 0.1f);
+        mesh = switch (key) {
+            case GLFW_KEY_0 -> par_shapes_create_parametric_sphere(slices, stacks);
+            case GLFW_KEY_1 -> par_shapes_create_hemisphere(slices, stacks);
+            case GLFW_KEY_2 -> par_shapes_create_cylinder(slices, stacks);
+            case GLFW_KEY_3 -> par_shapes_create_cone(slices, stacks);
+            case GLFW_KEY_4 -> par_shapes_create_parametric_disk(slices, stacks);
+            case GLFW_KEY_5 -> par_shapes_create_torus(slices, stacks, 0.25f);
+            case GLFW_KEY_6 -> par_shapes_create_trefoil_knot(slices, stacks, 1.0f);
+            case GLFW_KEY_7 -> {
+                var shape = par_shapes_create_klein_bottle(slices, stacks);
+                if (shape != null) {
+                    par_shapes_scale(shape, 0.1f, 0.1f, 0.1f);
                 }
-                break;
-            case GLFW_KEY_8:
-                String program =
-                    "sx 2 sy 2\n" +
-                    "ry 90 rx 90\n" +
-                    "shape tube rx 15  call rlimb rx -15\n" +
-                    "shape tube rx -15 call llimb rx 15\n" +
-                    "shape tube ry 15  call rlimb ry -15\n" +
-                    "shape tube ry 15  call llimb ry -15\n" +
-                    "rule rlimb\n" +
-                    "    sx 0.925 sy 0.925 tz 1 rx 1.2\n" +
-                    "    call rlimb2\n" +
-                    "rule rlimb2.1\n" +
-                    "    shape connect\n" +
-                    "    call rlimb\n" +
-                    "rule rlimb2.1\n" +
-                    "    rx 15  shape tube call rlimb rx -15\n" +
-                    "    rx -15 shape tube call llimb rx 15\n" +
-                    "rule rlimb.1\n" +
-                    "    call llimb\n" +
-                    "rule llimb.1\n" +
-                    "    call rlimb\n" +
-                    "rule llimb.10\n" +
-                    "    sx 0.925 sy 0.925\n" +
-                    "    tz 1\n" +
-                    "    rx -1.2\n" +
-                    "    shape connect\n" +
-                    "    call llimb";
+                yield shape;
+            }
+            case GLFW_KEY_8 -> {
+                var program =
+                    """
+                    sx 2 sy 2
+                    ry 90 rx 90
+                    shape tube rx 15  call rlimb rx -15
+                    shape tube rx -15 call llimb rx 15
+                    shape tube ry 15  call rlimb ry -15
+                    shape tube ry 15  call llimb ry -15
+                    rule rlimb
+                        sx 0.925 sy 0.925 tz 1 rx 1.2
+                        call rlimb2
+                    rule rlimb2.1
+                        shape connect
+                        call rlimb
+                    rule rlimb2.1
+                        rx 15  shape tube call rlimb rx -15
+                        rx -15 shape tube call llimb rx 15
+                    rule rlimb.1
+                        call llimb
+                    rule llimb.1
+                        call rlimb
+                    rule llimb.10
+                        sx 0.925 sy 0.925
+                        tz 1
+                        rx -1.2
+                        shape connect
+                        call llimb""";
 
-                mesh = par_shapes_create_lsystem(program, slices, 60, null, NULL);
-                if (mesh != null) {
-                    par_shapes_scale(mesh, 0.05f, 0.05f, 0.05f);
-                    par_shapes_translate(mesh, 0.0f, -1.0f, 0.0f);
+                var shape = par_shapes_create_lsystem(program, slices, 60, null, NULL);
+                if (shape != null) {
+                    par_shapes_scale(shape, 0.05f, 0.05f, 0.05f);
+                    par_shapes_translate(shape, 0.0f, -1.0f, 0.0f);
                 }
-                break;
-            case GLFW_KEY_9:
-                mesh = par_shapes_create_rock(seed, subdivisions);
-                break;
-        }
+                yield shape;
+            }
+            case GLFW_KEY_9 -> par_shapes_create_rock(seed, subdivisions);
+            default -> null;
+        };
 
         if (mesh != null) {
-            int vc = mesh.npoints();
+            var vc = mesh.npoints();
 
             glBindBuffer(GL_ARRAY_BUFFER, vbo);
             glBufferData(GL_ARRAY_BUFFER, vc * (3 + 3 + 2) * 4, GL_STATIC_DRAW);
@@ -360,13 +338,13 @@ public final class ParShapesDemo {
             glBufferSubData(GL_ARRAY_BUFFER, vc * (0 + 0) * 4, mesh.points(vc * 3));
             glVertexAttribPointer(0, 3, GL_FLOAT, false, 0, vc * (0 + 0) * 4);
 
-            FloatBuffer normals = mesh.normals(vc * 3);
+            var normals = mesh.normals(vc * 3);
             if (hasNormals = normals != null) {
                 glBufferSubData(GL_ARRAY_BUFFER, vc * (3 + 0) * 4, normals);
                 glVertexAttribPointer(1, 3, GL_FLOAT, false, 0, vc * (3 + 0) * 4);
             }
 
-            int tc = mesh.ntriangles();
+            var tc = mesh.ntriangles();
 
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ibo);
             glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.triangles(tc * 3), GL_STATIC_DRAW);
@@ -376,8 +354,8 @@ public final class ParShapesDemo {
     }
 
     private void updateHUD() {
-        ByteBuffer color  = memAlloc(4);
-        ByteBuffer buffer = memAlloc(1024 * 60);
+        var color  = memAlloc(4);
+        var buffer = memAlloc(1024 * 60);
 
         setColor(color, 255, 255, 255, 0);
         String[] meshes = {
@@ -393,7 +371,7 @@ public final class ParShapesDemo {
             "Rock"
         };
 
-        for (int i = 0; i < meshes.length; i++) {
+        for (var i = 0; i < meshes.length; i++) {
             if (i == meshKey - GLFW_KEY_0) {
                 setColor(color, 255, 0, 255, 255);
             } else {
@@ -418,9 +396,9 @@ public final class ParShapesDemo {
             "(-/+) Subdivisions:"
         };
 
-        int alignment = stb_easy_font_width(controls[4]);
+        var alignment = stb_easy_font_width(controls[4]);
 
-        int y = height / 2 - controls.length * 10 - 4;
+        var y = height / 2 - controls.length * 10 - 4;
 
         setColor(color, 255, 255, 0, 255);
         y = print(alignment - stb_easy_font_width(controls[0]), y, controls[0], color, buffer);
@@ -444,7 +422,7 @@ public final class ParShapesDemo {
         print(alignment - stb_easy_font_width(controls[5]), y, controls[5] + " " + subdivisions, color, buffer);
 
         if (mesh == null) {
-            String msg = "Error in mesh generation!";
+            var msg = "Error in mesh generation!";
 
             setColor(color, 255, 0, 0, 255);
             print(
@@ -476,7 +454,7 @@ public final class ParShapesDemo {
     }
 
     private static int print(int x, int y, String text, ByteBuffer color, ByteBuffer buffer) {
-        int quads = stb_easy_font_print(x, y, text, color, buffer);
+        var quads = stb_easy_font_print(x, y, text, color, buffer);
         buffer.position(buffer.position() + quads * (4 * 4 * 4));
         return y + 10;
     }
@@ -580,28 +558,27 @@ public final class ParShapesDemo {
     }
 
     private void exportMesh() {
-        try (MemoryStack stack = stackPush()) {
-            NFDFilterItem.Buffer filter = NFDFilterItem.malloc(1, stack);
+        try (var stack = stackPush()) {
+            var filter = NFDFilterItem.malloc(1, stack);
             filter.get(0)
                 .name(stack.UTF8("Wavefront Object"))
                 .spec(stack.UTF8("obj"));
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
 
-            int result = NFD_SaveDialog(pp, filter, null, "mesh.obj");
+            var result = NFD_SaveDialog(pp, filter, null, "mesh.obj");
             switch (result) {
-                case NFD_OKAY:
-                    long path = pp.get(0);
+                case NFD_OKAY -> {
+                    var path = pp.get(0);
                     npar_shapes_export(mesh.address(), path);
                     NFD_FreePath(path);
-                    break;
-                case NFD_ERROR:
-                    System.err.format("Error: %s\n", NFD_GetError());
+                }
+                case NFD_ERROR -> System.err.format("Error: %s\n", NFD_GetError());
             }
         }
     }
 
-    public static void main(String[] args) {
+    static void main() {
         new ParShapesDemo().run();
     }
 

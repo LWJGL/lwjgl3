@@ -13,9 +13,11 @@ import java.util.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.libc.LibCString.*;
 
+@SuppressWarnings("removal")
 @State(Scope.Benchmark)
 public class MemCpyRandomTest {
 
+    @SuppressWarnings("UseOfSunClasses")
     private static final Unsafe UNSAFE = Bench.getUnsafeInstance();
 
     private static final int ARRAY_COUNT = 512;
@@ -30,7 +32,7 @@ public class MemCpyRandomTest {
 
     @Setup
     public void setup() {
-        Random rand = new Random(7);
+        var rand = new Random(7);
 
         arraySRC = new byte[ARRAY_COUNT][];
         arrayTRG = new byte[ARRAY_COUNT][];
@@ -40,8 +42,8 @@ public class MemCpyRandomTest {
 
         offsets = new int[ARRAY_COUNT];
 
-        for (int i = 0; i < ARRAY_COUNT; i++) {
-            int len = 8 + rand.nextInt(MAX_SIZE - 8);
+        for (var i = 0; i < ARRAY_COUNT; i++) {
+            var len = 8 + rand.nextInt(MAX_SIZE - 8);
 
             arraySRC[i] = new byte[len];
             arrayTRG[i] = new byte[len];
@@ -55,10 +57,10 @@ public class MemCpyRandomTest {
 
     @TearDown
     public void tearDown() {
-        for (int i = 0; i < bufferTRG.capacity(); i++) {
+        for (var i = 0; i < bufferTRG.capacity(); i++) {
             nmemFree(bufferTRG.get(i));
         }
-        for (int i = 0; i < bufferSRC.capacity(); i++) {
+        for (var i = 0; i < bufferSRC.capacity(); i++) {
             nmemFree(bufferSRC.get(i));
         }
         bufferTRG.free();
@@ -67,16 +69,16 @@ public class MemCpyRandomTest {
 
     @Benchmark
     public void offheap_LWJGL() {
-        for (int i = 0; i < ARRAY_COUNT; i++) {
-            int o = offsets[i];
+        for (var i = 0; i < ARRAY_COUNT; i++) {
+            var o = offsets[i];
             memCopy(bufferSRC.get(i) + o, bufferTRG.get(i) + o, arraySRC[i].length - o);
         }
     }
 
     @Benchmark
     public void offheap_baseline() {
-        for (int i = 0; i < ARRAY_COUNT; i++) {
-            int o = offsets[i];
+        for (var i = 0; i < ARRAY_COUNT; i++) {
+            var o = offsets[i];
 
             // Much better performance on JDK 23+
             //UNSAFE.copyMemory(null, bufferSRC.get(i) + o, null, bufferTRG.get(i) + o, arraySRC[i].length - o);
@@ -85,12 +87,12 @@ public class MemCpyRandomTest {
             // Workaround by setting all but the last byte with setMemory, then setting the last byte separately.
             // Does not hurt on non-x64.
 
-            long f = bufferSRC.get(i) + o;
-            long t = bufferTRG.get(i) + o;
+            var f = bufferSRC.get(i) + o;
+            var t = bufferTRG.get(i) + o;
 
-            int length = arraySRC[i].length - o;
+            var length = arraySRC[i].length - o;
 
-            long lastByteIndex = length - 1L;
+            var lastByteIndex = length - 1L;
             UNSAFE.copyMemory(null, f + o, null, t + o, lastByteIndex + (length & 1L));
             UNSAFE.putByte(null, t + o + lastByteIndex, UNSAFE.getByte(null, f + o + lastByteIndex));
         }
@@ -98,16 +100,16 @@ public class MemCpyRandomTest {
 
     @Benchmark
     public void offheap_libc() {
-        for (int i = 0; i < ARRAY_COUNT; i++) {
-            int o = offsets[i];
+        for (var i = 0; i < ARRAY_COUNT; i++) {
+            var o = offsets[i];
             nmemcpy(bufferTRG.get(i) + o, bufferSRC.get(i) + o, arraySRC[i].length - o);
         }
     }
 
     @Benchmark
     public void array_baseline() {
-        for (int i = 0; i < ARRAY_COUNT; i++) {
-            int o = offsets[i];
+        for (var i = 0; i < ARRAY_COUNT; i++) {
+            var o = offsets[i];
             System.arraycopy(arraySRC[i], o, arrayTRG[i], o, arraySRC[i].length - o);
         }
     }

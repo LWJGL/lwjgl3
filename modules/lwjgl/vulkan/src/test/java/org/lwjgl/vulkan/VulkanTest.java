@@ -4,7 +4,6 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
 import org.testng.annotations.*;
 
 import static org.lwjgl.system.MemoryStack.*;
@@ -15,8 +14,8 @@ import static org.testng.Assert.*;
 public class VulkanTest {
 
     public void testParse() {
-        try (MemoryStack stack = stackPush()) {
-            VkAccelerationStructureInstanceKHR struct = VkAccelerationStructureInstanceKHR.calloc(stack);
+        try (var stack = stackPush()) {
+            var struct = VkAccelerationStructureInstanceKHR.calloc(stack);
 
             // first bitfield
             assertEquals(VkAccelerationStructureInstanceKHR.nbitfield0(struct.address()), 0);
@@ -49,13 +48,13 @@ public class VulkanTest {
     }
 
     public void testPNext() {
-        try (MemoryStack stack = stackPush()) {
-            VkDeviceCreateInfo base = VkDeviceCreateInfo.calloc(stack);
+        try (var stack = stackPush()) {
+            var base = VkDeviceCreateInfo.calloc(stack);
 
-            VkPhysicalDeviceDescriptorIndexingFeatures a = VkPhysicalDeviceDescriptorIndexingFeatures.calloc(stack);
-            VkPhysicalDevice8BitStorageFeatures        b = VkPhysicalDevice8BitStorageFeatures.calloc(stack);
-            VkPhysicalDevice16BitStorageFeatures       c = VkPhysicalDevice16BitStorageFeatures.calloc(stack);
-            VkPhysicalDeviceDynamicRenderingFeatures   d = VkPhysicalDeviceDynamicRenderingFeatures.calloc(stack);
+            var a = VkPhysicalDeviceDescriptorIndexingFeatures.calloc(stack);
+            var b = VkPhysicalDevice8BitStorageFeatures.calloc(stack);
+            var c = VkPhysicalDevice16BitStorageFeatures.calloc(stack);
+            var d = VkPhysicalDeviceDynamicRenderingFeatures.calloc(stack);
 
             // Approach 1: call pNext in reverse order, final order is base -> a -> b -> c -> d
             // This is the LWJGL-recommended/idiomatic approach.

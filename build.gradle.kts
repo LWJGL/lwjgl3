@@ -79,14 +79,7 @@ enum class Module(
     vararg val platforms: Platforms,
     val custom: CustomArtifacts? = null
 ) {
-    CORE("lwjgl", "LWJGL", "The LWJGL core library.", *Platforms.ALL, custom = CustomArtifacts(listOf("unsafe")) {
-        artifact(CORE.artifact("unsafe")) {
-            classifier = "unsafe"
-        }
-        artifact(CORE.artifact("unsafe-sources")) {
-            classifier = "unsafe-sources"
-        }
-    }),
+    CORE("lwjgl", "LWJGL", "The LWJGL core library.", *Platforms.ALL),
     ASSIMP(
         "lwjgl-assimp", "LWJGL - Assimp bindings",
         "A portable Open Source library to import various well-known 3D model formats in a uniform manner.",

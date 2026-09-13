@@ -6,9 +6,7 @@ package org.lwjgl.demo.glfw;
 
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
-import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 import java.util.concurrent.*;
 
@@ -36,7 +34,7 @@ public final class Threads {
     private Threads() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         GLFWErrorCallback.createPrint().set();
         if (!glfwInit()) {
             throw new IllegalStateException("Failed to initialize GLFW.");
@@ -49,24 +47,24 @@ public final class Threads {
         }
 
         int scaleX;
-        try (MemoryStack s = stackPush()) {
-            FloatBuffer px = s.mallocFloat(1);
+        try (var s = stackPush()) {
+            var px = s.mallocFloat(1);
 
             glfwGetMonitorContentScale(glfwGetPrimaryMonitor(), px, null);
 
             scaleX = (int)px.get(0);
         }
 
-        CountDownLatch quit = new CountDownLatch(1);
+        var quit = new CountDownLatch(1);
 
-        GLFWThread[] threads = new GLFWThread[titles.length];
-        for (int i = 0; i < titles.length; i++) {
-            long window = glfwCreateWindow(200, 200, titles[i], NULL, NULL);
+        var threads = new GLFWThread[titles.length];
+        for (var i = 0; i < titles.length; i++) {
+            var window = glfwCreateWindow(200, 200, titles[i], NULL, NULL);
             if (window == NULL) {
                 throw new IllegalStateException("Failed to create GLFW window.");
             }
 
-            glfwSetKeyCallback(window, (windowHnd, key, scancode, action, mods) -> {
+            glfwSetKeyCallback(window, (windowHnd, key, _, action, _) -> {
                 if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE) {
                     glfwSetWindowShouldClose(windowHnd, true);
                 }
@@ -82,7 +80,7 @@ public final class Threads {
         while (true) {
             glfwWaitEvents();
 
-            for (int i = 0; i < titles.length; i++) {
+            for (var i = 0; i < titles.length; i++) {
                 if (glfwWindowShouldClose(threads[i].window)) {
                     quit.countDown();
                     break out;
@@ -90,17 +88,17 @@ public final class Threads {
             }
         }
 
-        for (int i = 0; i < threads.length; i++) {
+        for (var thread : threads) {
             try {
-                threads[i].join();
+                thread.join();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }
 
-        for (int i = 0; i < threads.length; i++) {
-            glfwFreeCallbacks(threads[i].window);
-            glfwDestroyWindow(threads[i].window);
+        for (var thread : threads) {
+            glfwFreeCallbacks(thread.window);
+            glfwDestroyWindow(thread.window);
         }
 
         glfwTerminate();
@@ -138,7 +136,7 @@ public final class Threads {
             glfwSwapInterval(1);
 
             while (quit.getCount() != 0) {
-                float v = (float)Math.abs(Math.sin(glfwGetTime() * 2f));
+                var v = (float)Math.abs(Math.sin(glfwGetTime() * 2f));
                 glClearColor(r * v, g * v, b * v, 0f);
                 glClear(GL_COLOR_BUFFER_BIT);
                 glfwSwapBuffers(window);

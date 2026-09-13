@@ -401,7 +401,6 @@ private fun readFile(file: Path) = Files.newByteChannel(file).use {
     } while (bytesRead < bytesTotal)
 
     buffer.flip()
-    buffer
 }
 
 private fun <T> generateOutput(

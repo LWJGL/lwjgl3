@@ -10,13 +10,9 @@ The LWJGL core.
 * `modules/lwjgl/core/src/generated/c`
 * `modules/lwjgl/core/src/generated/java`
 * `modules/lwjgl/core/src/test/java`
-* `modules/lwjgl/core11/src/main/java` (multi-release - JDK 11+)
-* `modules/lwjgl/core17/src/main/java` (multi-release - JDK 17+)
-* `modules/lwjgl/core25/src/main/java` (multi-release - JDK 25+)
+* `modules/lwjgl/core27/src/main/java` (multi-release - JDK 27+)
 
-Module dependencies: n/a (but the Generator has to execute successfully first)  
-Compile dependencies: n/a  
-Test dependencies: TestNG, JCommander
+The generator must run before compilation. Core uses JSpecify at compile time and TestNG for tests.
 
 ### Bindings
 A module per LWJGL binding.
@@ -55,8 +51,8 @@ Compile dependencies: Kotlin runtime
 
 # INSTALLATION
 Requirements:
-* JDK 8 or newer
-* Ant 1.9.3 or newer
+* JDK 25 or newer
+* Ant 1.10.9 or newer
 
 Step-by-step:
 

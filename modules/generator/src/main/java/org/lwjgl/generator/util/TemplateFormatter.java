@@ -13,7 +13,7 @@ import java.io.*;
 import java.util.*;
 import java.util.regex.*;
 
-public class TemplateFormatter {
+public final class TemplateFormatter {
 
     final JRadioButton radioConst;
     final JRadioButton radioFunc;
@@ -31,7 +31,7 @@ public class TemplateFormatter {
         } catch (Exception ignored) {
         }
 
-        JFrame frame = new JFrame("Template Formatter");
+        var frame = new JFrame("Template Formatter");
         frame.getContentPane().setLayout(new BorderLayout(4, 4));
 
         // Settings
@@ -43,13 +43,13 @@ public class TemplateFormatter {
         prefix = new JTextField("", 4);
         prefixTypes = new JCheckBox("Prefix types", false);
 
-        ButtonGroup radioGroup = new ButtonGroup();
+        var radioGroup = new ButtonGroup();
 
         radioGroup.add(radioConst);
         radioGroup.add(radioFunc);
         radioGroup.add(radioDoc);
 
-        JPanel radioPane = new JPanel(new FlowLayout());
+        var radioPane = new JPanel(new FlowLayout());
         radioPane.add(radioConst);
         radioPane.add(radioFunc);
         radioPane.add(radioDoc);
@@ -57,11 +57,11 @@ public class TemplateFormatter {
         radioPane.add(prefix);
         radioPane.add(prefixTypes);
 
-        frame.getContentPane().add(radioPane, BorderLayout.NORTH);
+        frame.getContentPane().add(radioPane, BorderLayout.PAGE_START);
 
         // Text areas
 
-        Font font = new Font(Font.MONOSPACED, Font.PLAIN, 14);
+        var font = new Font(Font.MONOSPACED, Font.PLAIN, 14);
 
         input = new JTextArea(32, 64);
         input.setFont(font);
@@ -87,7 +87,7 @@ public class TemplateFormatter {
         // Config and show
 
         try {
-            ClassLoader cl = getClass().getClassLoader();
+            var cl = getClass().getClassLoader();
             frame.setIconImages(Arrays.asList(
                 ImageIO.read(Objects.requireNonNull(cl.getResource("lwjgl16.png"))),
                 ImageIO.read(Objects.requireNonNull(cl.getResource("lwjgl32.png")))
@@ -101,7 +101,8 @@ public class TemplateFormatter {
         frame.setVisible(true);
     }
 
-    public static void main(String[] args) {
+    static void main() {
+        //noinspection ResultOfObjectAllocationIgnored
         new TemplateFormatter();
     }
 
@@ -134,7 +135,7 @@ public class TemplateFormatter {
     }
 
     private void format() {
-        String inputText = input.getText().trim();
+        var inputText = input.getText().trim();
         if (inputText.isEmpty()) {
             output.setBackground(Color.LIGHT_GRAY);
             output.setText("");
@@ -174,11 +175,11 @@ public class TemplateFormatter {
         } catch (Exception e) {
             e.printStackTrace();
 
-            StringWriter writer = new StringWriter();
+            var writer = new StringWriter();
             e.printStackTrace(new PrintWriter(writer));
 
             output.setBackground(Color.ORANGE);
-            output.setText("** ERROR **\n\n" + writer.toString());
+            output.setText("** ERROR **\n\n" + writer);
         }
     }
 
@@ -191,7 +192,7 @@ public class TemplateFormatter {
     // ---[ CONSTANT FORMATTING ]----
 
     private static String formatConstants(String input, String prefix) {
-        String constants = formatConstantsGL(input, prefix);
+        var constants = formatConstantsGL(input, prefix);
         if (constants.isEmpty()) {
             constants = formatConstantsEnum(input, prefix);
         }
@@ -216,10 +217,10 @@ public class TemplateFormatter {
     );
 
     private static String formatConstantsGL(String input, String prefix) {
-        StringBuilder builder = new StringBuilder(input.length());
+        var builder = new StringBuilder(input.length());
 
-        Matcher blockMatcher = BLOCK_PATTERN.matcher(input);
-        int     blockCount   = 0;
+        var blockMatcher = BLOCK_PATTERN.matcher(input);
+        var blockCount   = 0;
         while (blockMatcher.find()) {
             if (0 < blockCount++) {
                 builder.append('\n');
@@ -227,9 +228,9 @@ public class TemplateFormatter {
 
             builder.append("    IntConstant(\n");
 
-            Matcher constantMatcher = CONSTANT_PATTERN.matcher(blockMatcher.group(3));
+            var constantMatcher = CONSTANT_PATTERN.matcher(blockMatcher.group(3));
 
-            int constCount = 0;
+            var constCount = 0;
             while (constantMatcher.find()) {
                 if (0 < constCount++) {
                     builder.append(",\n");
@@ -238,10 +239,10 @@ public class TemplateFormatter {
                 builder.append("        \"");
                 builder.append(strip(constantMatcher.group(1), prefix + '_'));
 
-                String value = constantMatcher.group(2);
+                var value = constantMatcher.group(2);
 
                 try {
-                    String intValue = value.endsWith("L") ? value.substring(0, value.length() - (value.endsWith("UL") ? 2 : 1)) : value;
+                    var intValue = value.endsWith("L") ? value.substring(0, value.length() - (value.endsWith("UL") ? 2 : 1)) : value;
 
                     validateInteger(intValue);
                     if (intValue.startsWith("0x")) {
@@ -268,11 +269,11 @@ public class TemplateFormatter {
     private static final Pattern ENUM_VALUE_PATTERN = Pattern.compile("\\s*(\\w+)\\s*=\\s*(" + CONSTANT_VALUE + ")\\s*,?");
 
     private static String formatConstantsEnum(String input, String prefix) {
-        StringBuilder builder = new StringBuilder(input.length());
+        var builder = new StringBuilder(input.length());
 
-        Matcher enumMatcher = ENUM_PATTERN.matcher(input);
+        var enumMatcher = ENUM_PATTERN.matcher(input);
 
-        int blockCount = 0;
+        var blockCount = 0;
         while (enumMatcher.find()) {
             if (0 < blockCount++) {
                 builder.append('\n');
@@ -280,9 +281,9 @@ public class TemplateFormatter {
 
             builder.append("    EnumConstant(\n");
 
-            Matcher constantMatcher = ENUM_VALUE_PATTERN.matcher(enumMatcher.group(2));
+            var constantMatcher = ENUM_VALUE_PATTERN.matcher(enumMatcher.group(2));
 
-            int    constCount = 0;
+            var    constCount = 0;
             String lastValue  = null;
             while (constantMatcher.find()) {
                 if (0 < constCount++) {
@@ -294,12 +295,12 @@ public class TemplateFormatter {
                     .append(strip(constantMatcher.group(1), prefix + '_'))
                     .append("\".enum");
 
-                String value = constantMatcher.group(2);
+                var value = constantMatcher.group(2);
 
                 try {
-                    String intValue = value.endsWith("L") ? value.substring(0, value.length() - (value.endsWith("UL") ? 2 : 1)) : value;
+                    var intValue = value.endsWith("L") ? value.substring(0, value.length() - (value.endsWith("UL") ? 2 : 1)) : value;
 
-                    int i = validateInteger(intValue).intValue();
+                    var i = validateInteger(intValue).intValue();
                     if (lastValue != null && (Long.decode(lastValue).intValue() + 1) == i) {
                         // contiguous value
                     } else {
@@ -330,7 +331,7 @@ public class TemplateFormatter {
     }
 
     private static Long validateInteger(String intValue) {
-        Long l = Long.decode(intValue);
+        var l = Long.decode(intValue);
         if ((1L << 32) - 1 < l) {
             throw new NumberFormatException("long value");
         }
@@ -380,7 +381,7 @@ public class TemplateFormatter {
             builder.append(paramMatcher.group(2).trim()).append('_');
         }
         // type
-        String type = paramMatcher.group(3);
+        var type = paramMatcher.group(3);
 
         if (!prefix.isEmpty() && !type.substring(0, prefix.length()).equalsIgnoreCase(prefix)) {
             builder.append(prefix);
@@ -389,21 +390,21 @@ public class TemplateFormatter {
     }
 
     private static String formatFunctions(String input, String prefix, boolean prefixTypes) {
-        StringBuilder builder = new StringBuilder(input.length());
+        var builder = new StringBuilder(input.length());
 
-        Matcher funcMatcher = FUNCTION_PATTERN.matcher(input);
+        var funcMatcher = FUNCTION_PATTERN.matcher(input);
 
-        int funcCount = 0;
+        var funcCount = 0;
         while (funcMatcher.find()) {
             if (0 < funcCount++) {
                 builder.append("\n\n");
             }
 
-            String function = funcMatcher.group();
+            var function = funcMatcher.group();
 
-            Matcher paramMatcher = PARAM_PATTERN.matcher(function);
+            var paramMatcher = PARAM_PATTERN.matcher(function);
 
-            int paramCount = -1;
+            var paramCount = -1;
             while (paramMatcher.find()) {
                 if (paramCount == -1) {
                     // Return type + function name
@@ -456,7 +457,7 @@ public class TemplateFormatter {
     }
 
     private static void writePointer(StringBuilder builder, Matcher paramMatcher) {
-        int indirections = 0;
+        var indirections = 0;
 
         if (paramMatcher.group(5) != null) {
             indirections += paramMatcher.group(5).length();
@@ -465,9 +466,7 @@ public class TemplateFormatter {
             indirections++;
         }
 
-        for (int i = 0; i < indirections; i++) {
-            builder.append(".p");
-        }
+        builder.repeat(".p", indirections);
     }
 
     // ---[ DOCUMENTATION FORMATTING ]----
@@ -476,20 +475,20 @@ public class TemplateFormatter {
     private static final Pattern WHITESPACE = Pattern.compile("\\s+|$");
 
     private static String formatDocumentation(String input) {
-        StringBuilder builder = new StringBuilder(input.length());
+        var builder = new StringBuilder(input.length());
 
-        String[] paragraphs = PARAGRAPH.split(input);
-        for (String paragraph : paragraphs) {
-            if (builder.length() != 0) {
+        var paragraphs = PARAGRAPH.split(input);
+        for (var paragraph : paragraphs) {
+            if (!builder.isEmpty()) {
                 builder.append("\n\n");
             }
 
-            Matcher matcher = WHITESPACE.matcher(paragraph);
+            var matcher = WHITESPACE.matcher(paragraph);
 
-            int lineLen   = 8;
-            int lastMatch = 0;
+            var lineLen   = 8;
+            var lastMatch = 0;
             while (matcher.find()) {
-                int wordLen = matcher.start() - lastMatch;
+                var wordLen = matcher.start() - lastMatch;
 
                 if (160 < lineLen + wordLen + 1) {
                     builder.append("\n");

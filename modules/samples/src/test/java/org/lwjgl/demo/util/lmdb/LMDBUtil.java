@@ -4,11 +4,10 @@
  */
 package org.lwjgl.demo.util.lmdb;
 
-import org.lwjgl.*;
+import org.jspecify.annotations.*;
 import org.lwjgl.system.*;
 
 import java.io.*;
-import java.nio.*;
 
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
@@ -21,7 +20,7 @@ final class LMDBUtil {
     }
 
     static File createDatabaseDirectory(String directory) {
-        File dir = new File(directory);
+        var dir = new File(directory);
 
         dir.mkdir();
         dir.deleteOnExit();
@@ -33,7 +32,7 @@ final class LMDBUtil {
     }
 
     static void deleteDatabaseDirectory(String directory) {
-        File dir = new File(directory);
+        var dir = new File(directory);
 
         new File(dir, "data.mdb").delete();
         new File(dir, "lock.mdb").delete();
@@ -49,17 +48,17 @@ final class LMDBUtil {
 
     @FunctionalInterface
     interface Transaction<T> {
-        T exec(MemoryStack stack, long txn);
+        @Nullable T exec(MemoryStack stack, long txn);
     }
 
     static <T> T transaction(long env, Transaction<T> transaction) {
         T ret;
 
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
             E(mdb_txn_begin(env, NULL, 0, pp));
-            long txn = pp.get(0);
+            var txn = pp.get(0);
 
             int err;
             try {
@@ -77,7 +76,7 @@ final class LMDBUtil {
 
     static int openDatabase(long env) {
         return transaction(env, (stack, txn) -> {
-            IntBuffer ip = stack.mallocInt(1);
+            var ip = stack.mallocInt(1);
 
             E(mdb_dbi_open(txn, (CharSequence)null, MDB_INTEGERKEY, ip));
             return ip.get(0);

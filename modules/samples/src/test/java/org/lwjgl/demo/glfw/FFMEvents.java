@@ -358,8 +358,8 @@ public final class FFMEvents {
         return modState.toString();
     }
 
-    private static void printEvent(String format, long window, Object... args) {
-        printEvent("Window", format, window, args);
+    private static void printEvent(String format, long object, Object... args) {
+        printEvent("Window", format, object, args);
     }
 
     private static void printEvent(String type, String format, long object, Object... args) {

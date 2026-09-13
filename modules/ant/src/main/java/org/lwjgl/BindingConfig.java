@@ -9,7 +9,6 @@ import org.apache.tools.ant.*;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
-import java.util.stream.*;
 
 import static java.lang.String.*;
 
@@ -34,16 +33,16 @@ public class BindingConfig extends Task {
             }
         }
 
-        Project LWJGL = getProject();
+        var LWJGL = getProject();
 
-        ArrayList<String> modules = new ArrayList<>(64);
+        var modules = new ArrayList<String>(64);
         modules.add("core");
 
-        ArrayList<String> bindings = new ArrayList<>(64);
+        var bindings = new ArrayList<String>(64);
         bindings.add("-Dbinding.DISABLE_CHECKS=" + LWJGL.getProperty("binding.DISABLE_CHECKS"));
 
-        for (Map.Entry<String, Object> p : LWJGL.getProperties().entrySet()) {
-            String name = p.getKey();
+        for (var p : LWJGL.getProperties().entrySet()) {
+            var name = p.getKey();
             if (name.startsWith("binding.") && "true".equals(p.getValue())) {
                 modules.add(name.substring(8));
                 bindings.add("-D" + name + "=true");
@@ -54,27 +53,21 @@ public class BindingConfig extends Task {
         LWJGL.setProperty("generator.bindings", join(" ", bindings));
         LWJGL.setProperty("module.list", join(",", modules));
 
-        ArrayList<String> classes   = new ArrayList<>(modules.size() + 1);
-        ArrayList<String> templates = new ArrayList<>(modules.size());
-        ArrayList<String> sources   = new ArrayList<>(modules.size() * 2);
+        var classes   = new ArrayList<String>(modules.size() + 1);
+        var templates = new ArrayList<String>(modules.size());
+        var sources   = new ArrayList<String>(modules.size() * 2);
 
         classes.add("bin/libs/java/jspecify.jar");
         if (LWJGL.getProperty("core.java27") != null) {
             classes.add("bin/classes/lwjgl/core/META-INF/versions/27");
         }
-        if (LWJGL.getProperty("core.java25") != null) {
-            classes.add("bin/classes/lwjgl/core/META-INF/versions/25");
-        }
-        if (LWJGL.getProperty("core.java11") != null) {
-            classes.add("bin/classes/lwjgl/core/META-INF/versions/11");
-        }
 
         modules.forEach(it -> {
-            LWJGL.setProperty("module." + it + ".path", it.equals("core") ? "org/lwjgl" : "org/lwjgl/" + it);
+            LWJGL.setProperty("module." + it + ".path", "core".equals(it) ? "org/lwjgl" : "org/lwjgl/" + it);
 
             classes.add("bin/classes/lwjgl/" + it);
 
-            String src = "modules/lwjgl/" + it + "/src";
+            var src = "modules/lwjgl/" + it + "/src";
 
             templates.add(src + "/templates/kotlin");
             sources.add(src + "/generated/java");

@@ -20,13 +20,13 @@ public class FreeBSDLibrary extends SharedLibrary.Default {
         this(name, loadLibrary(name));
     }
 
-    public FreeBSDLibrary(String name, long handle) {
-        super(name, handle);
+    public FreeBSDLibrary(String name, long address) {
+        super(name, address);
     }
 
     private static long loadLibrary(String name) {
         long handle;
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             handle = dlopen(stack.UTF8(name), RTLD_LAZY | RTLD_LOCAL);
         }
         if (handle == NULL) {

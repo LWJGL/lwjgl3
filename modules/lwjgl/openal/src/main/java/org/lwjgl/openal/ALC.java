@@ -53,23 +53,14 @@ public final class ALC {
         }
     }
 
-    private ALC() {}
+    private ALC() { }
 
     /** Loads the OpenAL native library, using the default library name. */
     public static void create() {
-        String libName;
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-            case MACOSX:
-                libName = "openal";
-                break;
-            case WINDOWS:
-                libName = "OpenAL";
-                break;
-            default:
-                throw new IllegalStateException();
-        }
+        var libName = switch (Platform.get()) {
+            case FREEBSD, LINUX, MACOSX -> "openal";
+            case WINDOWS -> "OpenAL";
+        };
 
         create(Configuration.OPENAL_LIBRARY_NAME.get(Platform.mapLibraryNameBundled(libName)));
     }
@@ -87,7 +78,7 @@ public final class ALC {
 
         @Override
         public long getFunctionAddress(ByteBuffer functionName) {
-            long address = library.getFunctionAddress(functionName);
+            var address = library.getFunctionAddress(functionName);
             if (address == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("ALC core", functionName);
             }
@@ -96,7 +87,7 @@ public final class ALC {
 
         @Override
         public long getFunctionAddress(long handle, ByteBuffer functionName) {
-            long address = invokePPP(handle, memAddress(functionName), alcGetProcAddress);
+            var address = invokePPP(handle, memAddress(functionName), alcGetProcAddress);
             if (address == NULL) {
                 address = library.getFunctionAddress(functionName);
             }
@@ -114,7 +105,7 @@ public final class ALC {
      * @param libName the native library name
      */
     public static void create(String libName) {
-        SharedLibrary OPENAL = Library.loadNative(ALC.class, "org.lwjgl.openal", libName, true);
+        var OPENAL = Library.loadNative(ALC.class, "org.lwjgl.openal", libName, true);
         try {
             create(new SharedLibraryAL(OPENAL));
         } catch (RuntimeException e) {
@@ -150,8 +141,8 @@ public final class ALC {
 
         router = null;
 
-        if (functionProvider instanceof NativeResource) {
-            ((NativeResource)functionProvider).free();
+        if (functionProvider instanceof NativeResource resource) {
+            resource.free();
         }
         functionProvider = null;
     }
@@ -165,7 +156,7 @@ public final class ALC {
 
     /** Returns the {@link FunctionProviderLocal} for the OpenAL native library. */
     public static FunctionProviderLocal getFunctionProvider() {
-        return check(ALC.functionProvider);
+        return check(functionProvider);
     }
 
     /**
@@ -189,7 +180,7 @@ public final class ALC {
      * @throws IllegalStateException if OpenAL has not been loaded.
      */
     public static ALCCapabilities getCapabilities() {
-        ALCCapabilities caps = capabilitiesTLS.get();
+        var caps = capabilitiesTLS.get();
         if (caps == null) {
             caps = router;
         }
@@ -229,13 +220,13 @@ public final class ALC {
      * @return the {@code ALCCapabilities} instance
      */
     public static ALCCapabilities createCapabilities(long device, @Nullable IntFunction<PointerBuffer> bufferFactory) {
-        FunctionProviderLocal functionProvider = getFunctionProvider();
+        var functionProvider = getFunctionProvider();
 
         // We don't have an ALCCapabilities instance when this method is called
         // so we have to use the native bindings directly.
-        long GetIntegerv        = functionProvider.getFunctionAddress("alcGetIntegerv");
-        long GetString          = functionProvider.getFunctionAddress("alcGetString");
-        long IsExtensionPresent = functionProvider.getFunctionAddress("alcIsExtensionPresent");
+        var GetIntegerv        = functionProvider.getFunctionAddress("alcGetIntegerv");
+        var GetString          = functionProvider.getFunctionAddress("alcGetString");
+        var IsExtensionPresent = functionProvider.getFunctionAddress("alcIsExtensionPresent");
 
         if (GetIntegerv == NULL || GetString == NULL || IsExtensionPresent == NULL) {
             throw new IllegalStateException("Core ALC functions could not be found. Make sure that OpenAL has been loaded.");
@@ -244,8 +235,8 @@ public final class ALC {
         int majorVersion;
         int minorVersion;
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer version = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var version = stack.mallocInt(1);
 
             invokePPV(device, ALC_MAJOR_VERSION, 1, memAddress(version), GetIntegerv);
             majorVersion = version.get(0);
@@ -260,9 +251,9 @@ public final class ALC {
 
         Set<String> supportedExtensions = new HashSet<>(16);
 
-        for (int major = 1; major <= ALC_VERSIONS.length; major++) {
-            int[] minors = ALC_VERSIONS[major - 1];
-            for (int minor : minors) {
+        for (var major = 1; major <= ALC_VERSIONS.length; major++) {
+            var minors = ALC_VERSIONS[major - 1];
+            for (var minor : minors) {
                 if (major < majorVersion || (major == majorVersion && minor <= minorVersion)) {
                     supportedExtensions.add("OpenALC" + major + minor);
                 }
@@ -270,12 +261,12 @@ public final class ALC {
         }
 
         // Parse EXTENSIONS string
-        String extensionsString = memASCIISafe(invokePP(device, ALC_EXTENSIONS, GetString));
+        var extensionsString = memASCIISafe(invokePP(device, ALC_EXTENSIONS, GetString));
         if (extensionsString != null) {
-            StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+            var tokenizer = new StringTokenizer(extensionsString);
             while (tokenizer.hasMoreTokens()) {
-                String extName = tokenizer.nextToken();
-                try (MemoryStack stack = stackPush()) {
+                var extName = tokenizer.nextToken();
+                try (var stack = stackPush()) {
                     if (invokePPZ(device, memAddress(stack.ASCII(extName, true)), IsExtensionPresent)) {
                         supportedExtensions.add(extName);
                     }
@@ -284,7 +275,7 @@ public final class ALC {
         }
         apiFilterExtensions(supportedExtensions, Configuration.OPENAL_EXTENSION_FILTER);
 
-        ALCCapabilities caps = new ALCCapabilities(functionProvider, device, supportedExtensions, bufferFactory == null ? BufferUtils::createPointerBuffer : bufferFactory);
+        var caps = new ALCCapabilities(functionProvider, device, supportedExtensions, bufferFactory == null ? BufferUtils::createPointerBuffer : bufferFactory);
         if (device != NULL) {
             setCapabilities(caps);
         }
@@ -293,7 +284,7 @@ public final class ALC {
     }
 
     static ALCCapabilities getICD() {
-        ALCCapabilities caps = icd == null ? null : icd.get();
+        var caps = icd == null ? null : icd.get();
         if (caps == null) {
             caps = router;
         }
@@ -302,7 +293,7 @@ public final class ALC {
 
     /** Function pointer provider. */
     private interface ICD {
-        default void set(@Nullable ALCCapabilities caps) {}
+        default void set(@Nullable ALCCapabilities caps) { }
         @Nullable ALCCapabilities get();
     }
 
@@ -337,7 +328,7 @@ public final class ALC {
             static final ALCCapabilities caps;
 
             static {
-                ALCCapabilities tempCaps = ICDStatic.tempCaps;
+                var tempCaps = ICDStatic.tempCaps;
                 if (tempCaps == null) {
                     throw new IllegalStateException("No ALCCapabilities instance has been set");
                 }

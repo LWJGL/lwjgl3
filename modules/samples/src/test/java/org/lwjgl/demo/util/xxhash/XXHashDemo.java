@@ -4,7 +4,6 @@
  */
 package org.lwjgl.demo.util.xxhash;
 
-import org.lwjgl.system.*;
 import org.lwjgl.util.xxhash.*;
 
 import java.io.*;
@@ -22,20 +21,20 @@ public final class XXHashDemo {
     private XXHashDemo() {
     }
 
-    public static void main(String[] args) {
-        ByteBuffer buffer = memAlloc(128);
+    static void main() {
+        var buffer = memAlloc(128);
 
-        Random rand = new Random(13);
-        for (int i = 0; i < buffer.capacity(); i++) {
+        var rand = new Random(13);
+        for (var i = 0; i < buffer.capacity(); i++) {
             buffer.put(i, (byte)(rand.nextInt() & 0xFF));
         }
 
-        int SEED = 7;
+        var SEED = 7;
 
         // simple functions
-        int        hash32  = XXH32(buffer, SEED);
-        long       hash64  = XXH64(buffer, SEED);
-        XXH128Hash hash128 = XXH128(buffer, SEED, XXH128Hash.create());
+        var hash32  = XXH32(buffer, SEED);
+        var hash64  = XXH64(buffer, SEED);
+        var hash128 = XXH128(buffer, SEED, XXH128Hash.create());
 
         assertEquals(hash32, 0xC5C8C208);
         assertEquals(hash64, 0x656D889F290F0BCCL);
@@ -48,10 +47,10 @@ public final class XXHashDemo {
         System.out.format("test %d-bit hash = 0x%X%X\n", 128, hash128.high64(), hash128.low64());
 
         // streaming hash with advanced functions
-        String resource = "lwjgl32.png";
+        var resource = "lwjgl32.png";
         try {
             // Allocate and free using the API
-            XXH64State state = Objects.requireNonNull(XXH64_createState());
+            var state = Objects.requireNonNull(XXH64_createState());
             try {
                 hash64 = streamingHash(buffer, resource, state, SEED);
                 System.out.format("streaming 64-bit hash: 0x%X (%s, malloc)\n", hash64, resource);
@@ -60,7 +59,7 @@ public final class XXHashDemo {
             }
 
             // Using stack allocation
-            try (MemoryStack stack = stackPush()) {
+            try (var stack = stackPush()) {
                 state = XXH64State.malloc(stack);
                 hash64 = streamingHash(buffer, resource, state, SEED);
                 System.out.format("streaming 64-bit hash: 0x%X (%s, stack)\n", hash64, resource);
@@ -76,12 +75,12 @@ public final class XXHashDemo {
         // init
         XXH64_reset(state, SEED);
         try (
-            InputStream stream = Objects.requireNonNull(XXHashDemo.class.getClassLoader().getResourceAsStream(resource));
-            ReadableByteChannel rbc = Channels.newChannel(stream)
+            var stream = Objects.requireNonNull(XXHashDemo.class.getClassLoader().getResourceAsStream(resource));
+            var rbc = Channels.newChannel(stream)
         ) {
             while (true) {
                 buffer.clear();
-                int bytes = rbc.read(buffer);
+                var bytes = rbc.read(buffer);
                 if (bytes == -1) {
                     break;
                 }

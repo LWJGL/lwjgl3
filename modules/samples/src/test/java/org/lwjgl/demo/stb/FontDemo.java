@@ -9,7 +9,6 @@ import org.lwjgl.opengl.*;
 import org.lwjgl.system.*;
 
 import java.io.*;
-import java.nio.*;
 import java.util.*;
 import java.util.regex.*;
 
@@ -38,7 +37,7 @@ abstract class FontDemo {
 
     private boolean ctrlDown;
 
-    private int fontHeight;
+    private final int fontHeight;
 
     private int   scale;
     private int   lineOffset;
@@ -58,11 +57,11 @@ abstract class FontDemo {
         int lc;
 
         try {
-            ByteBuffer source = ioResourceToByteBuffer(filePath, 4 * 1024);
-            t = memUTF8(source).replaceAll("\t", "    "); // Replace tabs
+            var source = ioResourceToByteBuffer(filePath, 4 * 1024);
+            t = memUTF8(source).replace("\t", "    "); // Replace tabs
 
             lc = 0;
-            Matcher m = Pattern.compile("^.*$", Pattern.MULTILINE).matcher(t);
+            var m = Pattern.compile("^.*$", Pattern.MULTILINE).matcher(t);
             while (m.find()) {
                 lc++;
             }
@@ -129,8 +128,8 @@ abstract class FontDemo {
 
     private void windowSizeChanged(long window, int width, int height) {
         if (Platform.get() != Platform.MACOSX) {
-            width /= contentScaleX;
-            height /= contentScaleY;
+            width = (int)(width / contentScaleX);
+            height = (int)(height / contentScaleY);
         }
 
         this.ww = width;
@@ -141,7 +140,7 @@ abstract class FontDemo {
         glOrtho(0.0, width, height, 0.0, -1.0, 1.0);
         glMatrixMode(GL_MODELVIEW);
 
-        FontDemo.this.setLineOffset(lineOffset);
+        setLineOffset(lineOffset);
     }
 
     private static void framebufferSizeChanged(long window, int width, int height) {
@@ -159,13 +158,13 @@ abstract class FontDemo {
         glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
         glfwWindowHint(GLFW_OPENGL_DEBUG_CONTEXT, GLFW_TRUE);
 
-        long monitor = glfwGetPrimaryMonitor();
+        var monitor = glfwGetPrimaryMonitor();
 
         int framebufferW;
         int framebufferH;
-        try (MemoryStack s = stackPush()) {
-            FloatBuffer px = s.mallocFloat(1);
-            FloatBuffer py = s.mallocFloat(1);
+        try (var s = stackPush()) {
+            var px = s.mallocFloat(1);
+            var py = s.mallocFloat(1);
 
             glfwGetMonitorContentScale(monitor, px, py);
 
@@ -189,11 +188,10 @@ abstract class FontDemo {
         glfwSetWindowSizeCallback(window, this::windowSizeChanged);
         glfwSetFramebufferSizeCallback(window, FontDemo::framebufferSizeChanged);
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, _) -> {
             switch (key) {
-                case GLFW_KEY_LEFT_CONTROL:
-                case GLFW_KEY_RIGHT_CONTROL:
-                    ctrlDown = action != GLFW_RELEASE;
+                case GLFW_KEY_LEFT_CONTROL,
+                     GLFW_KEY_RIGHT_CONTROL -> ctrlDown = action != GLFW_RELEASE;
             }
 
             if (action == GLFW_RELEASE) {
@@ -201,45 +199,24 @@ abstract class FontDemo {
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
-                case GLFW_KEY_PAGE_UP:
-                    setLineOffset(lineOffset - wh / FontDemo.this.lineHeight);
-                    break;
-                case GLFW_KEY_PAGE_DOWN:
-                    setLineOffset(lineOffset + wh / FontDemo.this.lineHeight);
-                    break;
-                case GLFW_KEY_HOME:
-                    setLineOffset(0);
-                    break;
-                case GLFW_KEY_END:
-                    setLineOffset(lineCount - wh / FontDemo.this.lineHeight);
-                    break;
-                case GLFW_KEY_KP_ADD:
-                case GLFW_KEY_EQUAL:
-                    setScale(scale + 1);
-                    break;
-                case GLFW_KEY_KP_SUBTRACT:
-                case GLFW_KEY_MINUS:
-                    setScale(scale - 1);
-                    break;
-                case GLFW_KEY_0:
-                case GLFW_KEY_KP_0:
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+                case GLFW_KEY_PAGE_UP -> setLineOffset(lineOffset - wh / lineHeight);
+                case GLFW_KEY_PAGE_DOWN -> setLineOffset(lineOffset + wh / lineHeight);
+                case GLFW_KEY_HOME -> setLineOffset(0);
+                case GLFW_KEY_END -> setLineOffset(lineCount - wh / lineHeight);
+                case GLFW_KEY_KP_ADD, GLFW_KEY_EQUAL -> setScale(scale + 1);
+                case GLFW_KEY_KP_SUBTRACT, GLFW_KEY_MINUS -> setScale(scale - 1);
+                case GLFW_KEY_0, GLFW_KEY_KP_0 -> {
                     if (ctrlDown) {
                         setScale(0);
                     }
-                    break;
-                case GLFW_KEY_B:
-                    lineBBEnabled = !lineBBEnabled;
-                    break;
-                case GLFW_KEY_K:
-                    kerningEnabled = !kerningEnabled;
-                    break;
+                }
+                case GLFW_KEY_B -> lineBBEnabled = !lineBBEnabled;
+                case GLFW_KEY_K -> kerningEnabled = !kerningEnabled;
             }
         });
 
-        glfwSetScrollCallback(window, (window, xoffset, yoffset) -> {
+        glfwSetScrollCallback(window, (_, _, yoffset) -> {
             if (ctrlDown) {
                 setScale(scale + (int)round(yoffset));
             } else {
@@ -248,7 +225,7 @@ abstract class FontDemo {
         });
 
         // Center window
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
 
         glfwSetWindowPos(
             window,
@@ -278,7 +255,7 @@ abstract class FontDemo {
     }
 
     private void setLineOffset(int offset) {
-        lineOffset = max(0, min(offset, lineCount - (int)(wh / lineHeight)));
+        lineOffset = clamp(offset, 0, lineCount - (int)(wh / lineHeight));
     }
 
     protected abstract void loop();

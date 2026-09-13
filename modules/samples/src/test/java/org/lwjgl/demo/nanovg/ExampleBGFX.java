@@ -8,7 +8,6 @@ import org.lwjgl.bgfx.*;
 import org.lwjgl.glfw.*;
 import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static java.lang.Math.*;
@@ -26,7 +25,8 @@ import static org.lwjgl.system.MemoryUtil.*;
  * bgfx demo.
  *
  * <p>This is a Java port of
- * <a href="https://github.com/memononen/nanovg/blob/master/example/example_gl2.c">https://github.com/memononen/nanovg/blob/master/example/example_gl2.c</a>.</p>
+ * <a
+ * href="https://github.com/memononen/nanovg/blob/master/example/example_gl2.c">https://github.com/memononen/nanovg/blob/master/example/example_gl2.c</a>.</p>
  */
 public final class ExampleBGFX extends Demo {
 
@@ -46,7 +46,7 @@ public final class ExampleBGFX extends Demo {
     private static float contentScaleX;
     private static float contentScaleY;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         GLFWErrorCallback.createPrint().set();
         if (!glfwInit()) {
             throw new RuntimeException("Failed to init GLFW.");
@@ -55,13 +55,13 @@ public final class ExampleBGFX extends Demo {
         glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
         glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);
 
-        long window = glfwCreateWindow(1000, 600, "NanoVG (bgfx)", NULL, NULL);
+        var window = glfwCreateWindow(1000, 600, "NanoVG (bgfx)", NULL, NULL);
         if (window == NULL) {
             glfwTerminate();
             throw new RuntimeException();
         }
 
-        glfwSetKeyCallback(window, (windowHandle, keyCode, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (windowHandle, keyCode, _, action, _) -> {
             if (keyCode == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
                 glfwSetWindowShouldClose(windowHandle, true);
             }
@@ -76,14 +76,14 @@ public final class ExampleBGFX extends Demo {
             }
         });
 
-        glfwSetCursorPosCallback(window, (handle, xpos, ypos) -> {
+        glfwSetCursorPosCallback(window, (_, xpos, ypos) -> {
             cursorX = (int)xpos;
             cursorY = (int)ypos;
         });
 
-        boolean DEMO_MSAA = args.length != 0 && "msaa".equalsIgnoreCase(args[0]);
+        var DEMO_MSAA = args.length != 0 && "msaa".equalsIgnoreCase(args[0]);
 
-        glfwSetFramebufferSizeCallback(window, (handle, w, h) -> {
+        glfwSetFramebufferSizeCallback(window, (_, w, h) -> {
             framebufferWidth = w;
             framebufferHeight = h;
             bgfx_reset(
@@ -92,16 +92,16 @@ public final class ExampleBGFX extends Demo {
                 BGFX_TEXTURE_FORMAT_UNKNOWN
             );
         });
-        glfwSetWindowContentScaleCallback(window, (handle, xscale, yscale) -> {
+        glfwSetWindowContentScaleCallback(window, (_, xscale, yscale) -> {
             contentScaleX = xscale;
             contentScaleY = yscale;
         });
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer   fw = stack.mallocInt(1);
-            IntBuffer   fh = stack.mallocInt(1);
-            FloatBuffer sx = stack.mallocFloat(1);
-            FloatBuffer sy = stack.mallocFloat(1);
+        try (var stack = stackPush()) {
+            var fw = stack.mallocInt(1);
+            var fh = stack.mallocInt(1);
+            var sx = stack.mallocFloat(1);
+            var sy = stack.mallocFloat(1);
 
             glfwGetFramebufferSize(window, fw, fh);
             framebufferWidth = fw.get(0);
@@ -111,27 +111,27 @@ public final class ExampleBGFX extends Demo {
             contentScaleX = sx.get(0);
             contentScaleY = sy.get(0);
 
-            BGFXInit init = BGFXInit.malloc(stack);
+            var init = BGFXInit.malloc(stack);
             bgfx_init_ctor(init);
             init
                 .callback(BGFXCallbackInterface.calloc()
                     .vtbl(BGFXCallbackVtbl.calloc()
-                        .fatal((_this, _filePath, _line, _code, _str) -> { throw new UnsupportedOperationException(); })
-                        .trace_vargs((_this, _filePath, _line, _format, _argList) -> { throw new UnsupportedOperationException(); })
-                        .profiler_begin((_this, _name, _abgr, _filePath, _line) -> { throw new UnsupportedOperationException(); })
-                        .profiler_begin_literal((_this, _name, _abgr, _filePath, _line) -> { throw new UnsupportedOperationException(); })
-                        .profiler_end(_this -> { throw new UnsupportedOperationException(); })
-                        .cache_read_size((_this, _id) -> 0)
-                        .cache_read((_this, _id, _data, _size) -> false)
-                        .cache_write((_this, _id, _data, _size) -> { /* intentionally empty */ })
-                        .screen_shot((_this, _filePath, _width, _height, _pitch, _format, _data, _size, _yflip) -> {
-                            ByteBuffer image = memByteBuffer(_data, _size);
+                        .fatal((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
+                        .trace_vargs((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
+                        .profiler_begin((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
+                        .profiler_begin_literal((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
+                        .profiler_end(_ -> { throw new UnsupportedOperationException(); })
+                        .cache_read_size((_, _) -> 0)
+                        .cache_read((_, _, _, _) -> false)
+                        .cache_write((_, _, _, _) -> { /* intentionally empty */ })
+                        .screen_shot((_, _filePath, _width, _height, _pitch, _, _data, _size, _yflip) -> {
+                            var image = memByteBuffer(_data, _size);
 
                             // convert BGRA to RGBA
-                            for (int y = 0; y < _height; y++) {
-                                int index = y * _pitch;
-                                for (int x = 0; x < _width; x++) {
-                                    byte b = image.get(index);
+                            for (var y = 0; y < _height; y++) {
+                                var index = y * _pitch;
+                                for (var x = 0; x < _width; x++) {
+                                    var b = image.get(index);
                                     image.put(index, image.get(index + 2));
                                     image.put(index + 2, b);
                                     index += 4;
@@ -149,9 +149,9 @@ public final class ExampleBGFX extends Demo {
 
                             nstbi_write_png(_filePath, _width, _height, 4, _data, _pitch);
                         })
-                        .capture_begin((_this, _width, _height, _pitch, _format, _yflip) -> { throw new UnsupportedOperationException(); })
-                        .capture_frame((_this, _data, _size) -> { throw new UnsupportedOperationException(); })
-                        .capture_end(_this -> { throw new UnsupportedOperationException(); })
+                        .capture_begin((_, _, _, _, _, _) -> { throw new UnsupportedOperationException(); })
+                        .capture_frame((_, _, _) -> { throw new UnsupportedOperationException(); })
+                        .capture_end(_ -> { throw new UnsupportedOperationException(); })
                     )
                 )
                 //.type(BGFX_RENDERER_TYPE_DIRECT3D12)
@@ -161,8 +161,7 @@ public final class ExampleBGFX extends Demo {
                     .reset(DEMO_MSAA ? BGFX_RESET_MSAA_X8 : BGFX_RESET_NONE));
 
             switch (Platform.get()) {
-                case FREEBSD:
-                case LINUX:
+                case FREEBSD, LINUX -> {
                     if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
                         init.platformData()
                             .ndt(GLFWNativeWayland.glfwGetWaylandDisplay())
@@ -173,15 +172,9 @@ public final class ExampleBGFX extends Demo {
                             .ndt(GLFWNativeX11.glfwGetX11Display())
                             .nwh(GLFWNativeX11.glfwGetX11Window(window));
                     }
-                    break;
-                case MACOSX:
-                    init.platformData()
-                        .nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
-                    break;
-                case WINDOWS:
-                    init.platformData()
-                        .nwh(GLFWNativeWin32.glfwGetWin32Window(window));
-                    break;
+                }
+                case MACOSX -> init.platformData().nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
+                case WINDOWS -> init.platformData().nwh(GLFWNativeWin32.glfwGetWin32Window(window));
             }
 
             if (!bgfx_init(init)) {
@@ -191,25 +184,25 @@ public final class ExampleBGFX extends Demo {
         }
         bgfx_set_view_mode(0, BGFX_VIEW_MODE_SEQUENTIAL);
 
-        long vg = nvgCreate(!DEMO_MSAA, 0);
+        var vg = nvgCreate(!DEMO_MSAA, 0);
         if (vg == NULL) {
             throw new RuntimeException("Could not init nanovg.");
         }
 
-        DemoData data = new DemoData();
+        var data = new DemoData();
         if (loadDemoData(vg, data) == -1) {
             throw new RuntimeException();
         }
 
-        PerfGraph fps = new PerfGraph();
-        initGraph(fps, GRAPH_RENDER_FPS, "Frame Time");
+        var fps = new PerfGraph();
+        initGraph(fps, GraphStyle.FPS, "Frame Time");
 
         glfwSetTime(0);
-        double prevt = glfwGetTime();
+        var prevt = glfwGetTime();
 
         while (!glfwWindowShouldClose(window)) {
-            double t  = glfwGetTime();
-            double dt = t - prevt;
+            var t  = glfwGetTime();
+            var dt = t - prevt;
             prevt = t;
             updateGraph(fps, (float)dt);
 
@@ -223,8 +216,8 @@ public final class ExampleBGFX extends Demo {
             );
 
             // Effective dimensions on hi-dpi devices.
-            int width  = (int)(framebufferWidth / contentScaleX);
-            int height = (int)(framebufferHeight / contentScaleY);
+            var width  = (int)(framebufferWidth / contentScaleX);
+            var height = (int)(framebufferHeight / contentScaleY);
 
             nvgBeginFrame(vg, width, height, max(contentScaleX, contentScaleY));
 

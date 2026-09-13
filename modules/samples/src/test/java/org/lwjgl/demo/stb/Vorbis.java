@@ -117,18 +117,18 @@ public final class Vorbis implements AutoCloseable {
         if (window == NULL) {
             throw new RuntimeException("Failed to create the GLFW window");
         }
-        try (MemoryStack s = stackPush()) {
-            IntBuffer pw = s.mallocInt(1);
-            IntBuffer ph = s.mallocInt(1);
+        try (var s = stackPush()) {
+            var pw = s.mallocInt(1);
+            var ph = s.mallocInt(1);
 
             glfwGetFramebufferSize(window, pw, ph);
             changedFramebufferSize(window, pw.get(0), ph.get(0));
         }
 
         // Center window
-        long monitor = glfwGetPrimaryMonitor();
+        var monitor = glfwGetPrimaryMonitor();
 
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(monitor));
         glfwSetWindowPos(
             window,
             (vidmode.width() - (int)(clientW * scaleX)) / 2,
@@ -137,31 +137,21 @@ public final class Vorbis implements AutoCloseable {
 
         glfwSetFramebufferSizeCallback(window, this::changedFramebufferSize);
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, _) -> {
             if (action == GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
-                case GLFW_KEY_HOME:
-                    track.rewind();
-                    break;
-                case GLFW_KEY_LEFT:
-                    track.skip(-1);
-                    break;
-                case GLFW_KEY_RIGHT:
-                    track.skip(1);
-                    break;
-                case GLFW_KEY_SPACE:
-                    paused.set(!paused.get());
-                    break;
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+                case GLFW_KEY_HOME -> track.rewind();
+                case GLFW_KEY_LEFT -> track.skip(-1);
+                case GLFW_KEY_RIGHT -> track.skip(1);
+                case GLFW_KEY_SPACE -> paused.set(!paused.get());
             }
         });
 
-        glfwSetMouseButtonCallback(window, (window, button, action, mods) -> {
+        glfwSetMouseButtonCallback(window, (_, button, action, _) -> {
             if (button != GLFW_MOUSE_BUTTON_LEFT) {
                 return;
             }
@@ -174,7 +164,7 @@ public final class Vorbis implements AutoCloseable {
             seek(track, cursorX, cursorY);
         });
 
-        glfwSetCursorPosCallback(window, (window, xpos, ypos) -> {
+        glfwSetCursorPosCallback(window, (_, xpos, ypos) -> {
             cursorX = (xpos / scaleX - clientW * 0.5);
             cursorY = (ypos / scaleY - clientH * 0.5);
 
@@ -188,9 +178,9 @@ public final class Vorbis implements AutoCloseable {
         this.framebufferW = width;
         this.framebufferH = height;
 
-        try (MemoryStack s = stackPush()) {
-            FloatBuffer px = s.mallocFloat(1);
-            FloatBuffer py = s.mallocFloat(1);
+        try (var s = stackPush()) {
+            var px = s.mallocFloat(1);
+            var py = s.mallocFloat(1);
 
             glfwGetWindowContentScale(window, px, py);
 
@@ -217,7 +207,7 @@ public final class Vorbis implements AutoCloseable {
         Objects.requireNonNull(glfwSetErrorCallback(null)).free();
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String filePath;
         if (args.length == 0) {
             System.out.println("Use 'ant demo -Dclass=org.lwjgl.demo.stb.Vorbis -Dargs=<path>' to load a different Ogg Vorbis file.\n");
@@ -226,17 +216,17 @@ public final class Vorbis implements AutoCloseable {
             filePath = args[0];
         }
 
-        try (Vorbis vorbis = new Vorbis(filePath)) {
+        try (var vorbis = new Vorbis(filePath)) {
             vorbis.runEventLoop();
         }
     }
 
     private void runEventLoop() {
-        AtomicBoolean hasError = new AtomicBoolean();
+        var hasError = new AtomicBoolean();
 
-        CountDownLatch audioLatch = new CountDownLatch(1);
-        Thread audioThread = new Thread(() -> {
-            try (AudioRenderer audioRenderer = new AudioRenderer(track)) {
+        var audioLatch = new CountDownLatch(1);
+        var audioThread = new Thread(() -> {
+            try (var audioRenderer = new AudioRenderer(track)) {
                 progressUpdater = audioRenderer.getProgressUpdater();
 
                 if (!audioRenderer.play()) {
@@ -262,21 +252,21 @@ public final class Vorbis implements AutoCloseable {
         });
         audioThread.start();
 
-        CountDownLatch graphicsLatch = new CountDownLatch(1);
-        Thread graphicsThread = new Thread(new Runnable() {
+        var graphicsLatch = new CountDownLatch(1);
+        var graphicsThread = new Thread(new Runnable() {
             int sampleIndexLast = -1;
 
             @Override
             public void run() {
                 glfwMakeContextCurrent(window);
-                try (GraphicsRenderer graphicsRenderer = new GraphicsRenderer()) {
+                try (var graphicsRenderer = new GraphicsRenderer()) {
                     try {
                         audioLatch.await();
                     } catch (InterruptedException e) {
                         throw new IllegalStateException(e);
                     }
 
-                    glfwSetWindowRefreshCallback(window, window -> {
+                    glfwSetWindowRefreshCallback(window, _ -> {
                         if (clientW != 0 && clientH != 0) {
                             // This is called on the UI thread, but rendering happens asynchronously in
                             // the rendering thread. The UI thread blocks here, until the next v-sync
@@ -291,14 +281,14 @@ public final class Vorbis implements AutoCloseable {
                     progressUpdater.makeCurrent(true);
                     while (!glfwWindowShouldClose(window)) {
                         progressUpdater.updateProgress();
-                        int sampleIndexCurr = sampleIndex.get();
+                        var sampleIndexCurr = sampleIndex.get();
                         if (sampleIndexCurr == sampleIndexLast || clientW == 0 || clientH == 0) {
                             sleep(1000 / 60);
                             continue;
                         }
                         sampleIndexLast = sampleIndexCurr;
 
-                        float progress = sampleIndex.get() / (float)(track.samplesLength);
+                        var progress = sampleIndex.get() / (float)(track.samplesLength);
                         graphicsRenderer.render(
                             framebufferW, framebufferH,
                             clientW, clientH,
@@ -375,14 +365,14 @@ public final class Vorbis implements AutoCloseable {
                 throw new RuntimeException(e);
             }
 
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer error = stack.mallocInt(1);
+            try (var stack = stackPush()) {
+                var error = stack.mallocInt(1);
                 handle = stb_vorbis_open_memory(encodedAudio, error, null);
                 if (handle == NULL) {
                     throw new RuntimeException("Failed to open Ogg Vorbis file. Error: " + error.get(0));
                 }
 
-                STBVorbisInfo info = STBVorbisInfo.malloc(stack);
+                var info = STBVorbisInfo.malloc(stack);
                 print(info);
                 this.channels = info.channels();
                 this.sampleRate = info.sample_rate();
@@ -413,7 +403,7 @@ public final class Vorbis implements AutoCloseable {
         }
 
         void skip(int direction) {
-            seek(min(max(0, stb_vorbis_get_sample_offset(handle) + direction * sampleRate), samplesLength));
+            seek(clamp(stb_vorbis_get_sample_offset(handle) + direction * sampleRate, 0, samplesLength));
         }
 
         void skipTo(float offset0to1) {
@@ -475,23 +465,18 @@ public final class Vorbis implements AutoCloseable {
         AudioRenderer(VorbisTrack track) {
             this.track = track;
 
-            switch (track.channels) {
-                case 1:
-                    this.format = AL_FORMAT_MONO16;
-                    break;
-                case 2:
-                    this.format = AL_FORMAT_STEREO16;
-                    break;
-                default:
-                    throw new UnsupportedOperationException("Unsupported number of channels: " + track.channels);
-            }
+            this.format = switch (track.channels) {
+                case 1 -> AL_FORMAT_MONO16;
+                case 2 -> AL_FORMAT_STEREO16;
+                default -> throw new UnsupportedOperationException("Unsupported number of channels: " + track.channels);
+            };
 
             device = alcOpenDevice((ByteBuffer)null);
             if (device == NULL) {
                 throw new IllegalStateException("Failed to open the default device.");
             }
 
-            context = alcCreateContext(device, (IntBuffer)null);
+            context = alcCreateContext(device, null);
             if (context == NULL) {
                 throw new IllegalStateException("Failed to create an OpenAL context.");
             }
@@ -500,7 +485,7 @@ public final class Vorbis implements AutoCloseable {
 
             alcSetThreadContext(context);
 
-            ALCCapabilities deviceCaps = ALC.createCapabilities(device);
+            var deviceCaps = ALC.createCapabilities(device);
             AL.createCapabilities(deviceCaps);
 
             source = alGenSources();
@@ -524,11 +509,11 @@ public final class Vorbis implements AutoCloseable {
         }
 
         private int stream(int buffer) {
-            int samples = 0;
+            var samples = 0;
 
             while (samples < BUFFER_SIZE) {
                 pcm.position(samples);
-                int samplesPerChannel = track.getSamples(pcm);
+                var samplesPerChannel = track.getSamples(pcm);
                 if (samplesPerChannel == 0) {
                     break;
                 }
@@ -547,7 +532,7 @@ public final class Vorbis implements AutoCloseable {
         }
 
         boolean play() {
-            for (int i = 0; i < buffers.limit(); i++) {
+            for (var i = 0; i < buffers.limit(); i++) {
                 if (stream(buffers.get(i)) == 0) {
                     return false;
                 }
@@ -560,15 +545,15 @@ public final class Vorbis implements AutoCloseable {
         }
 
         boolean update(boolean loop) {
-            int processed = alGetSourcei(source, AL_BUFFERS_PROCESSED);
+            var processed = alGetSourcei(source, AL_BUFFERS_PROCESSED);
 
-            for (int i = 0; i < processed; i++) {
+            for (var i = 0; i < processed; i++) {
                 bufferOffset += BUFFER_SIZE / track.channels;
 
-                int buffer = alSourceUnqueueBuffers(source);
+                var buffer = alSourceUnqueueBuffers(source);
 
                 if (stream(buffer) == 0) {
-                    boolean shouldExit = true;
+                    var shouldExit = true;
 
                     if (loop) {
                         track.rewind();
@@ -682,10 +667,10 @@ public final class Vorbis implements AutoCloseable {
             glColor3f(169f / 255f, 183f / 255f, 198f / 255f); // Text color
 
             // Progress text
-            int minutes = (int)floor(progressTime / 60.0);
-            int seconds = (int)floor(progressTime - minutes * 60.0);
-            int millis  = (int)floor((progressTime - minutes * 60.0 - seconds) * 100.0);
-            int quads   = stb_easy_font_print(clientW * 0.5f - 21, clientH * 0.5f - 4, String.format("%02d:%02d.%02d", minutes, seconds, millis), null, charBuffer);
+            var minutes = (int)floor(progressTime / 60.0);
+            var seconds = (int)floor(progressTime - minutes * 60.0);
+            var millis  = (int)floor((progressTime - minutes * 60.0 - seconds) * 100.0);
+            var quads   = stb_easy_font_print(clientW * 0.5f - 21, clientH * 0.5f - 4, String.format("%02d:%02d.%02d", minutes, seconds, millis), null, charBuffer);
             glDrawArrays(GL_QUADS, 0, quads * 4);
 
             // HUD

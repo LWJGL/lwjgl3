@@ -81,7 +81,7 @@ public final class TruetypeOversample {
     private TruetypeOversample() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         new TruetypeOversample().run("STB Truetype Oversample Demo");
     }
 
@@ -89,14 +89,14 @@ public final class TruetypeOversample {
         font_tex = glGenTextures();
         chardata = STBTTPackedchar.malloc(6 * 128);
 
-        try (STBTTPackContext pc = STBTTPackContext.malloc()) {
-            ByteBuffer ttf = ioResourceToByteBuffer("demo/FiraSans.ttf", 512 * 1024);
+        try (var pc = STBTTPackContext.malloc()) {
+            var ttf = ioResourceToByteBuffer("demo/FiraSans.ttf", 512 * 1024);
 
-            ByteBuffer bitmap = BufferUtils.createByteBuffer(BITMAP_W * BITMAP_H);
+            var bitmap = BufferUtils.createByteBuffer(BITMAP_W * BITMAP_H);
 
             stbtt_PackBegin(pc, bitmap, BITMAP_W, BITMAP_H, 0, 1, NULL);
-            for (int i = 0; i < 2; i++) {
-                int p = (i * 3 + 0) * 128 + 32;
+            for (var i = 0; i < 2; i++) {
+                var p = (i * 3 + 0) * 128 + 32;
                 chardata.limit(p + 95);
                 chardata.position(p);
                 stbtt_PackSetOversampling(pc, 1, 1);
@@ -168,7 +168,7 @@ public final class TruetypeOversample {
         glBindTexture(GL_TEXTURE_2D, font_tex);
 
         glBegin(GL_QUADS);
-        for (int i = 0; i < text.length(); i++) {
+        for (var i = 0; i < text.length(); i++) {
             stbtt_GetPackedQuad(chardata, BITMAP_W, BITMAP_H, text.charAt(i), xb, yb, q, font == 0 && integer_align);
             drawBoxTC(
                 q.x0(), q.y0(), q.x1(), q.y1(),
@@ -179,7 +179,7 @@ public final class TruetypeOversample {
     }
 
     private void draw_world() {
-        int sfont = sf[font];
+        var sfont = sf[font];
 
         float x = 20;
 
@@ -300,33 +300,25 @@ public final class TruetypeOversample {
         glfwSetWindowSizeCallback(window, this::windowSizeChanged);
         glfwSetFramebufferSizeCallback(window, this::framebufferSizeChanged);
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, _) -> {
             if (action == GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
-                case GLFW_KEY_O:
-                    font = (font + 1) % 3 + (font / 3) * 3;
-                    break;
-                case GLFW_KEY_S:
-                    font = (font + 3) % 6;
-                    break;
-                case GLFW_KEY_T:
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+                case GLFW_KEY_O -> font = (font + 1) % 3 + (font / 3) * 3;
+                case GLFW_KEY_S -> font = (font + 3) % 6;
+                case GLFW_KEY_T -> {
                     translating = !translating;
                     translate_t = 0.0f;
-                    break;
-                case GLFW_KEY_R:
+                }
+                case GLFW_KEY_R -> {
                     rotating = !rotating;
                     rotate_t = 0.0f;
-                    break;
-                case GLFW_KEY_P:
-                    integer_align = !integer_align;
-                    break;
-                case GLFW_KEY_G:
+                }
+                case GLFW_KEY_P -> integer_align = !integer_align;
+                case GLFW_KEY_G -> {
                     if (!supportsSRGB) {
                         break;
                     }
@@ -337,18 +329,14 @@ public final class TruetypeOversample {
                     } else {
                         glDisable(GL30.GL_FRAMEBUFFER_SRGB);
                     }
-                    break;
-                case GLFW_KEY_V:
-                    show_tex = !show_tex;
-                    break;
-                case GLFW_KEY_B:
-                    black_on_white = !black_on_white;
-                    break;
+                }
+                case GLFW_KEY_V -> show_tex = !show_tex;
+                case GLFW_KEY_B -> black_on_white = !black_on_white;
             }
         });
 
         // Center window
-        GLFWVidMode vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
+        var vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
 
         glfwSetWindowPos(
             window,
@@ -367,7 +355,7 @@ public final class TruetypeOversample {
         glfwInvoke(window, this::windowSizeChanged, this::framebufferSizeChanged);
 
         // Detect sRGB support
-        GLCapabilities caps = GL.getCapabilities();
+        var caps = GL.getCapabilities();
         supportsSRGB = caps.OpenGL30 || caps.GL_ARB_framebuffer_sRGB || caps.GL_EXT_framebuffer_sRGB;
     }
 
@@ -376,12 +364,12 @@ public final class TruetypeOversample {
             createWindow(title);
             load_fonts();
 
-            long time = System.nanoTime();
+            var time = System.nanoTime();
             while (!glfwWindowShouldClose(window)) {
                 glfwPollEvents();
 
-                long  t  = System.nanoTime();
-                float dt = (float)((t - time) / 1000000000.0);
+                var t  = System.nanoTime();
+                var dt = (float)((t - time) / 1000000000.0);
                 time = t;
 
                 loopmode(dt);

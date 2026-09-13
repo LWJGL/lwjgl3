@@ -5,6 +5,7 @@
 package org.lwjgl.demo.openxr;
 
 import org.joml.*;
+import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.openxr.*;
 import org.lwjgl.system.*;
@@ -13,8 +14,8 @@ import org.lwjgl.vulkan.*;
 import java.io.*;
 import java.lang.reflect.*;
 import java.nio.*;
-import java.util.Random;
 import java.util.*;
+import java.util.Random;
 import java.util.function.*;
 
 import static org.joml.Math.*;
@@ -40,7 +41,7 @@ public class HelloOpenXRVK {
     private static final int INDEX_SIZE = 2;
     private static final int INDEX_TYPE = VK_INDEX_TYPE_UINT16;
 
-    private static class BigModel {
+    private static final class BigModel {
 
         static final int NUM_CUBES = 500;
 
@@ -48,35 +49,24 @@ public class HelloOpenXRVK {
         static final int NUM_INDICES  = NUM_CUBES * 6 * 6;
     }
 
-    private static class SwapchainImage {
-        final long colorImage;
-        final long colorImageView;
-        final long framebuffer;
+    private record SwapchainImage(
+        long colorImage,
+        long colorImageView,
+        long framebuffer) { }
 
-        SwapchainImage(long colorImage, long colorImageView, long framebuffer) {
-            this.colorImage = colorImage;
-            this.colorImageView = colorImageView;
-            this.framebuffer = framebuffer;
-        }
-    }
-
-    private static class SwapchainWrapper {
-
-        final XrSwapchain swapchain;
-
-        final int width, height, numSamples;
-
-        final long depthImage;
-        final long depthImageView;
-        final long depthImageMemory;
-
-        final SwapchainImage[] images;
-
-        final long fence;
-
-        final VkCommandBuffer commandBuffer;
-
-        SwapchainWrapper(
+    private record SwapchainWrapper(
+        XrSwapchain swapchain,
+        int width,
+        int height,
+        int numSamples,
+        long depthImage,
+        long depthImageView,
+        long depthImageMemory,
+        SwapchainImage[] images,
+        long fence,
+        VkCommandBuffer commandBuffer
+    ) {
+        static SwapchainWrapper create(
             XrSwapchain swapchain, int width, int height, int numSamples,
             long depthImage, long depthImageView, long depthImageMemory, SwapchainImage[] images,
             long fence, VkCommandBuffer commandBuffer
@@ -84,15 +74,12 @@ public class HelloOpenXRVK {
             if (swapchain == null) {
                 throw new NullPointerException("swapchain");
             }
-            this.swapchain = swapchain;
             if (width <= 0) {
                 throw new IllegalArgumentException("width is " + width);
             }
-            this.width = width;
             if (height <= 0) {
                 throw new IllegalArgumentException("height is " + height);
             }
-            this.height = height;
 
             if (numSamples <= 0) {
                 throw new IllegalArgumentException("numSamples is " + numSamples);
@@ -101,8 +88,8 @@ public class HelloOpenXRVK {
             if (images == null) {
                 throw new IllegalArgumentException("images are null");
             }
-            this.numSamples = numSamples;
-            for (SwapchainImage image : images) {
+
+            for (var image : images) {
                 if (image == null) {
                     throw new IllegalArgumentException("An image is null");
                 }
@@ -117,30 +104,29 @@ public class HelloOpenXRVK {
                     throw new IllegalArgumentException("A framebuffer is 0");
                 }
             }
-            this.images = images;
 
             if (depthImage == 0) {
                 throw new IllegalArgumentException("The depth image is 0");
             }
-            this.depthImage = depthImage;
             if (depthImageView == 0) {
                 throw new IllegalArgumentException("The depth image view is 0");
             }
-            this.depthImageView = depthImageView;
             if (depthImageMemory == 0) {
                 throw new IllegalArgumentException("The depth image memory is 0");
             }
-            this.depthImageMemory = depthImageMemory;
 
             if (fence == 0) {
                 throw new IllegalArgumentException("Fence is 0");
             }
-            this.fence = fence;
 
             if (commandBuffer == null) {
                 throw new NullPointerException("commandBuffer");
             }
-            this.commandBuffer = commandBuffer;
+
+            return new SwapchainWrapper(
+                swapchain, width, height, numSamples, depthImage, depthImageView, depthImageMemory,
+                images, fence, commandBuffer
+            );
         }
     }
 
@@ -152,8 +138,8 @@ public class HelloOpenXRVK {
         }
     }
 
-    public static void main(String[] args) {
-        HelloOpenXRVK classInstance = new HelloOpenXRVK();
+    static void main() {
+        var classInstance = new HelloOpenXRVK();
         classInstance.start();
     }
 
@@ -236,57 +222,57 @@ public class HelloOpenXRVK {
     }
 
     private void createXrInstance() {
-        try (MemoryStack stack = stackPush()) {
-            boolean hasCoreValidationLayer = false;
+        try (var stack = stackPush()) {
+            var hasCoreValidationLayer = false;
 
-            IntBuffer pi = stack.callocInt(1);
+            var pi = stack.callocInt(1);
             xrCheck(xrEnumerateApiLayerProperties(pi, null), "EnumerateApiLayerProperties");
-            int numLayers = pi.get(0);
+            var numLayers = pi.get(0);
 
-            XrApiLayerProperties.Buffer pLayers = XRHelper.prepareApiLayerProperties(stack, numLayers);
+            var pLayers = XRHelper.prepareApiLayerProperties(stack, numLayers);
             xrCheck(xrEnumerateApiLayerProperties(pi, pLayers), "EnumerateApiLayerProperties");
             System.out.println(numLayers + " XR layers are available:");
-            for (int index = 0; index < numLayers; index++) {
-                XrApiLayerProperties layer = pLayers.get(index);
+            for (var index = 0; index < numLayers; index++) {
+                var layer = pLayers.get(index);
 
-                String layerName = layer.layerNameString();
+                var layerName = layer.layerNameString();
                 System.out.println(layerName);
-                if (layerName.equals("XR_APILAYER_LUNARG_core_validation")) {
+                if ("XR_APILAYER_LUNARG_core_validation".equals(layerName)) {
                     hasCoreValidationLayer = true;
                 }
             }
             System.out.println("-----------");
 
             xrCheck(xrEnumerateInstanceExtensionProperties((ByteBuffer)null, pi, null), "EnumerateInstanceExtensionProperties");
-            int numExtensions = pi.get(0);
+            var numExtensions = pi.get(0);
 
-            XrExtensionProperties.Buffer properties = XRHelper.prepareExtensionProperties(stack, numExtensions);
+            var properties = XRHelper.prepareExtensionProperties(stack, numExtensions);
             xrCheck(xrEnumerateInstanceExtensionProperties((ByteBuffer)null, pi, properties), "EnumerateInstanceExtensionProperties");
 
             System.out.printf("OpenXR loaded with %d extensions:%n", numExtensions);
             System.out.println("~~~~~~~~~~~~~~~~~~");
 
             missingXrDebug = true;
-            boolean missingVulkan = true;
+            var missingVulkan = true;
 
-            PointerBuffer extensions = stack.mallocPointer(numExtensions);
-            for (int i = 0; i < numExtensions; i++) {
-                XrExtensionProperties prop = properties.get(i);
+            var extensions = stack.mallocPointer(numExtensions);
+            for (var i = 0; i < numExtensions; i++) {
+                var prop = properties.get(i);
                 extensions.put(i, prop.extensionName());
 
-                String extensionName = prop.extensionNameString();
+                var extensionName = prop.extensionNameString();
                 System.out.println(extensionName);
-                if (extensionName.equals(KHRVulkanEnable.XR_KHR_VULKAN_ENABLE_EXTENSION_NAME)) {
+                if (extensionName.equals(XR_KHR_VULKAN_ENABLE_EXTENSION_NAME)) {
                     missingVulkan = false;
                 }
-                if (extensionName.equals("XR_EXT_debug_utils")) {
+                if ("XR_EXT_debug_utils".equals(extensionName)) {
                     missingXrDebug = false;
                 }
             }
             System.out.println("~~~~~~~~~~~~~~~~~~");
 
             if (missingVulkan) {
-                throw new IllegalStateException("OpenXR library does not provide required extension: " + KHRVulkanEnable.XR_KHR_VULKAN_ENABLE_EXTENSION_NAME);
+                throw new IllegalStateException("OpenXR library does not provide required extension: " + XR_KHR_VULKAN_ENABLE_EXTENSION_NAME);
             }
 
             PointerBuffer wantedExtensions;
@@ -308,7 +294,7 @@ public class HelloOpenXRVK {
                 wantedLayers = null;
             }
 
-            XrInstanceCreateInfo createInfo = XrInstanceCreateInfo.malloc(stack)
+            var createInfo = XrInstanceCreateInfo.malloc(stack)
                 .type$Default()
                 .next(NULL)
                 .createFlags(0)
@@ -319,7 +305,7 @@ public class HelloOpenXRVK {
                 .enabledExtensionNames(wantedExtensions);
 
             System.out.println("Create instance...");
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
             xrCheck(xrCreateInstance(createInfo, pp), "CreateInstance");
             xrInstance = new XrInstance(pp.get(0), createInfo);
             System.out.println("Created instance");
@@ -327,12 +313,12 @@ public class HelloOpenXRVK {
     }
 
     private void initXrSystem() {
-        try (MemoryStack stack = stackPush()) {
-            XrSystemGetInfo giSystem = XrSystemGetInfo.calloc(stack)
+        try (var stack = stackPush()) {
+            var giSystem = XrSystemGetInfo.calloc(stack)
                 .type$Default()
                 .formFactor(XR_FORM_FACTOR_HEAD_MOUNTED_DISPLAY);
 
-            LongBuffer pl = stack.callocLong(1);
+            var pl = stack.callocLong(1);
             System.out.println("xrInstance is " + xrInstance + " and giSystem is " + giSystem);
             xrCheck(xrGetSystem(xrInstance, giSystem, pl), "GetSystem");
             xrSystemId = pl.get(0);
@@ -342,9 +328,9 @@ public class HelloOpenXRVK {
     }
 
     private void initXrActions() {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
-            LongBuffer    lp = stack.mallocLong(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
+            var lp = stack.mallocLong(1);
 
             xrCheck(xrCreateActionSet(
                 xrInstance,
@@ -387,9 +373,9 @@ public class HelloOpenXRVK {
             this.xrHandClickAction = new XrAction(pp.get(0), xrActionSet);
 
             xrCheck(xrStringToPath(xrInstance, stack.UTF8("/interaction_profiles/khr/simple_controller"), lp), "StringToPath");
-            long interactionProfile = lp.get(0);
+            var interactionProfile = lp.get(0);
 
-            XrActionSuggestedBinding.Buffer suggestedBindings = XrActionSuggestedBinding.calloc(4, stack);
+            var suggestedBindings = XrActionSuggestedBinding.calloc(4, stack);
 
             xrCheck(xrStringToPath(xrInstance, stack.UTF8("/user/hand/left/input/grip/pose"), lp), "StringToPath");
             suggestedBindings.get(0)
@@ -451,18 +437,18 @@ public class HelloOpenXRVK {
     }
 
     private void initVk() {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
-            IntBuffer     pi = stack.mallocInt(1);
-            LongBuffer    pl = stack.mallocLong(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
+            var pi = stack.mallocInt(1);
+            var pl = stack.mallocLong(1);
 
-            XrGraphicsRequirementsVulkanKHR graphicsRequirements = XrGraphicsRequirementsVulkanKHR.calloc(stack)
+            var graphicsRequirements = XrGraphicsRequirementsVulkanKHR.calloc(stack)
                 .type$Default();
 
             xrCheck(xrGetVulkanGraphicsRequirementsKHR(xrInstance, xrSystemId, graphicsRequirements), "GetVulkanGraphicsRequirements");
 
-            long minApiVersion = graphicsRequirements.minApiVersionSupported();
-            long maxApiVersion = graphicsRequirements.maxApiVersionSupported();
+            var minApiVersion = graphicsRequirements.minApiVersionSupported();
+            var maxApiVersion = graphicsRequirements.maxApiVersionSupported();
 
             long minVkMajor = XR_VERSION_MAJOR(minApiVersion);
             long minVkMinor = XR_VERSION_MINOR(minApiVersion);
@@ -471,7 +457,7 @@ public class HelloOpenXRVK {
             System.out.println("Minimum Vulkan API version: " + minVkMajor + "." + minVkMinor + "." + minVkPatch);
             System.out.println("Maximum Vulkan API version: " + XR_VERSION_MAJOR(maxApiVersion) + "." + XR_VERSION_MINOR(maxApiVersion) + "." + XR_VERSION_PATCH(maxApiVersion));
 
-            VkInstanceCreateInfo ciInstance = VkInstanceCreateInfo.calloc(stack)
+            var ciInstance = VkInstanceCreateInfo.calloc(stack)
                 .sType$Default()
                 .pApplicationInfo(VkApplicationInfo.calloc(stack)
                     .sType$Default()
@@ -481,38 +467,38 @@ public class HelloOpenXRVK {
 
             xrCheck(xrGetVulkanInstanceExtensionsKHR(xrInstance, xrSystemId, pi, null), "GetVulkanInstanceExtensions");
 
-            ByteBuffer pXrVkInstanceExtensions = stack.calloc(pi.get(0));
+            var pXrVkInstanceExtensions = stack.calloc(pi.get(0));
             xrCheck(xrGetVulkanInstanceExtensionsKHR(xrInstance, xrSystemId, pi, pXrVkInstanceExtensions), "GetVulkanInstanceExtensions");
 
             // NOTE: The call to memAddress is important because LWJGL doesn't expect byte buffers to end with the null char
-            String[]    requiredInstanceExtensionsArray = memUTF8(memAddress(pXrVkInstanceExtensions)).split(" ");
+            var         requiredInstanceExtensionsArray = memUTF8(memAddress(pXrVkInstanceExtensions)).split(" ");
             Set<String> requiredInstanceExtensions      = new HashSet<>(requiredInstanceExtensionsArray.length);
             Collections.addAll(requiredInstanceExtensions, requiredInstanceExtensionsArray);
 
             vkCheck(vkEnumerateInstanceExtensionProperties((ByteBuffer)null, pi, null), "EnumerateInstanceExtensionProperties");
-            int numExtensions = pi.get(0);
+            var numExtensions = pi.get(0);
 
-            VkExtensionProperties.Buffer pExtensionProps = VkExtensionProperties.calloc(numExtensions, stack);
+            var pExtensionProps = VkExtensionProperties.calloc(numExtensions, stack);
             vkCheck(vkEnumerateInstanceExtensionProperties((ByteBuffer)null, pi, pExtensionProps), "EnumerateInstanceExtensionProperties");
 
-            Set<String> availableInstanceExtensions = new HashSet<>(numExtensions);
-            for (int index = 0; index < numExtensions; index++) {
+            var availableInstanceExtensions = new HashSet<String>(numExtensions);
+            for (var index = 0; index < numExtensions; index++) {
                 availableInstanceExtensions.add(pExtensionProps.get(index).extensionNameString());
             }
 
-            boolean hasExtDebugUtils = availableInstanceExtensions.contains(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
+            var hasExtDebugUtils = availableInstanceExtensions.contains(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
             System.out.println("Available Vulkan instance extensions:");
-            for (String extension : availableInstanceExtensions) {
+            for (var extension : availableInstanceExtensions) {
                 System.out.println(extension);
             }
             System.out.println("-----------");
 
-            Set<String> chosenInstanceExtensions = new HashSet<>(requiredInstanceExtensions.size() + 1);
+            var chosenInstanceExtensions = new HashSet<String>(requiredInstanceExtensions.size() + 1);
             if (hasExtDebugUtils) {
                 chosenInstanceExtensions.add(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
             }
             System.out.println(requiredInstanceExtensions.size() + " Vulkan instance extensions are required for OpenXR:");
-            for (String extension : requiredInstanceExtensions) {
+            for (var extension : requiredInstanceExtensions) {
                 if (availableInstanceExtensions.contains(extension)) {
                     System.out.println(extension);
                     chosenInstanceExtensions.add(extension);
@@ -523,27 +509,27 @@ public class HelloOpenXRVK {
             }
             System.out.println("--------------");
 
-            PointerBuffer ppExtensionNames = stack.callocPointer(chosenInstanceExtensions.size());
+            var ppExtensionNames = stack.callocPointer(chosenInstanceExtensions.size());
 
-            int instanceExtensionIndex = 0;
-            for (String extension : chosenInstanceExtensions) {
+            var instanceExtensionIndex = 0;
+            for (var extension : chosenInstanceExtensions) {
                 ppExtensionNames.put(instanceExtensionIndex, stack.UTF8(extension));
                 instanceExtensionIndex++;
             }
             ciInstance.ppEnabledExtensionNames(ppExtensionNames);
 
             vkCheck(vkEnumerateInstanceLayerProperties(pi, null), "EnumerateInstanceLayerProperties");
-            int propertyCount = pi.get(0);
+            var propertyCount = pi.get(0);
 
-            VkLayerProperties.Buffer layerProps = VkLayerProperties.calloc(propertyCount, stack);
+            var layerProps = VkLayerProperties.calloc(propertyCount, stack);
             vkCheck(vkEnumerateInstanceLayerProperties(pi, layerProps), "EnumerateInstanceLayerProperties");
 
-            boolean hasValidationLayer = false;
+            var hasValidationLayer = false;
             System.out.println("Available vulkan layers:");
-            for (int index = 0; index < propertyCount; index++) {
-                VkLayerProperties layerProp = layerProps.get(index);
+            for (var index = 0; index < propertyCount; index++) {
+                var layerProp = layerProps.get(index);
 
-                String layerName = layerProp.layerNameString();
+                var layerName = layerProp.layerNameString();
                 System.out.println(layerName);
                 if (layerName.equals(VK_LAYER_LUNARG_STANDARD_VALIDATION)) {
                     hasValidationLayer = true;
@@ -553,7 +539,7 @@ public class HelloOpenXRVK {
 
             if (hasValidationLayer) {
                 System.out.println("Enabling vulkan validation layer");
-                PointerBuffer ppLayers = stack.callocPointer(1);
+                var ppLayers = stack.callocPointer(1);
                 ppLayers.put(0, stack.UTF8(VK_LAYER_LUNARG_STANDARD_VALIDATION));
                 ciInstance.ppEnabledLayerNames(ppLayers);
             } else {
@@ -564,7 +550,7 @@ public class HelloOpenXRVK {
             vkInstance = new VkInstance(pp.get(0), ciInstance);
 
             if (hasExtDebugUtils) {
-                VkDebugUtilsMessengerCreateInfoEXT ciDebugUtils = VkDebugUtilsMessengerCreateInfoEXT.calloc(stack)
+                var ciDebugUtils = VkDebugUtilsMessengerCreateInfoEXT.calloc(stack)
                     .sType$Default()
                     .messageSeverity(
                         VK_DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT |
@@ -575,8 +561,8 @@ public class HelloOpenXRVK {
                         VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT |
                         VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT
                     )
-                    .pfnUserCallback((messageSeverity, messageTypes, pCallbackData, userData) -> {
-                        VkDebugUtilsMessengerCallbackDataEXT callbackData = VkDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
+                    .pfnUserCallback((_, _, pCallbackData, _) -> {
+                        var callbackData = VkDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
                         System.out.println("DebugUtils: " + callbackData.pMessageString());
                         return 0;
                     });
@@ -589,29 +575,29 @@ public class HelloOpenXRVK {
             vkPhysicalDevice = new VkPhysicalDevice(pp.get(0), vkInstance);
 
             xrCheck(xrGetVulkanDeviceExtensionsKHR(xrInstance, xrSystemId, pi, null), "GetVulkanDeviceExtensions");
-            ByteBuffer pXrDeviceExtensions = stack.calloc(pi.get(0));
+            var pXrDeviceExtensions = stack.calloc(pi.get(0));
 
             xrCheck(xrGetVulkanDeviceExtensionsKHR(xrInstance, xrSystemId, pi, pXrDeviceExtensions), "GetVulkanDeviceExtensions");
             // NOTE: The memAddress call is important because LWJGL doesn't expect byte buffers to contain the 0 char
-            String[] requiredDeviceExtensions = memUTF8(memAddress(pXrDeviceExtensions)).split(" ");
+            var requiredDeviceExtensions = memUTF8(memAddress(pXrDeviceExtensions)).split(" ");
 
             vkCheck(vkEnumerateDeviceExtensionProperties(vkPhysicalDevice, (ByteBuffer)null, pi, null), "EnumerateDeviceExtensionProperties");
-            int numDeviceExtensions = pi.get(0);
+            var numDeviceExtensions = pi.get(0);
 
-            VkExtensionProperties.Buffer pAvailableDeviceExtensions = VkExtensionProperties.calloc(numDeviceExtensions, stack);
+            var pAvailableDeviceExtensions = VkExtensionProperties.calloc(numDeviceExtensions, stack);
             vkCheck(vkEnumerateDeviceExtensionProperties(vkPhysicalDevice, (ByteBuffer)null, pi, pAvailableDeviceExtensions), "enumerateDeviceExtensionProperties");
 
             // Collect the available extensions in a set for easier lookup
-            Set<String> availableDeviceExtensions = new HashSet<>(numDeviceExtensions);
-            for (int index = 0; index < numDeviceExtensions; index++) {
+            var availableDeviceExtensions = new HashSet<String>(numDeviceExtensions);
+            for (var index = 0; index < numDeviceExtensions; index++) {
                 availableDeviceExtensions.add(pAvailableDeviceExtensions.get(index).extensionNameString());
             }
 
-            Set<String> chosenDeviceExtensions = new HashSet<>(requiredDeviceExtensions.length);
+            var chosenDeviceExtensions = new HashSet<String>(requiredDeviceExtensions.length);
 
             // Enumerate available device extensions
             System.out.println(requiredDeviceExtensions.length + " Vulkan device extensions are required for OpenXR:");
-            for (String extension : requiredDeviceExtensions) {
+            for (var extension : requiredDeviceExtensions) {
                 if (availableDeviceExtensions.contains(extension)) {
                     System.out.println(extension);
                     chosenDeviceExtensions.add(extension);
@@ -622,22 +608,22 @@ public class HelloOpenXRVK {
             }
             System.out.println("-------------");
 
-            VkPhysicalDeviceProperties pPhysicalProperties = VkPhysicalDeviceProperties.calloc(stack);
+            var pPhysicalProperties = VkPhysicalDeviceProperties.calloc(stack);
             vkGetPhysicalDeviceProperties(vkPhysicalDevice, pPhysicalProperties);
             System.out.println("The OpenXR runtime chose physical device " + pPhysicalProperties.deviceNameString());
 
             vkGetPhysicalDeviceQueueFamilyProperties(vkPhysicalDevice, pi, null);
-            int queueFamilyCount = pi.get(0);
+            var queueFamilyCount = pi.get(0);
 
-            VkQueueFamilyProperties.Buffer pQueueFamilies = VkQueueFamilyProperties.calloc(queueFamilyCount, stack);
+            var pQueueFamilies = VkQueueFamilyProperties.calloc(queueFamilyCount, stack);
             vkGetPhysicalDeviceQueueFamilyProperties(vkPhysicalDevice, pi, pQueueFamilies);
             System.out.println("Found " + queueFamilyCount + " queue families");
 
-            int suitableQueueFamilyIndex = -1;
-            for (int index = 0; index < queueFamilyCount; index++) {
-                VkQueueFamilyProperties familyProps = pQueueFamilies.get(index);
+            var suitableQueueFamilyIndex = -1;
+            for (var index = 0; index < queueFamilyCount; index++) {
+                var familyProps = pQueueFamilies.get(index);
 
-                int flags = familyProps.queueFlags();
+                var flags = familyProps.queueFlags();
                 if ((flags & VK_QUEUE_GRAPHICS_BIT) != 0) {
                     suitableQueueFamilyIndex = index;
                 }
@@ -651,20 +637,20 @@ public class HelloOpenXRVK {
             // We only use 1 queue
             vkQueueIndex = 0;
 
-            VkDeviceQueueCreateInfo.Buffer cipDeviceQueue = VkDeviceQueueCreateInfo.calloc(1, stack);
+            var cipDeviceQueue = VkDeviceQueueCreateInfo.calloc(1, stack);
             cipDeviceQueue.get(0)
                 .sType$Default()
                 .queueFamilyIndex(suitableQueueFamilyIndex)
                 .pQueuePriorities(stack.floats(1.0f));
 
-            VkDeviceCreateInfo ciDevice = VkDeviceCreateInfo.calloc(stack)
+            var ciDevice = VkDeviceCreateInfo.calloc(stack)
                 .sType$Default()
                 .pQueueCreateInfos(cipDeviceQueue);
 
-            PointerBuffer ppDeviceExtensions = stack.callocPointer(chosenDeviceExtensions.size());
+            var ppDeviceExtensions = stack.callocPointer(chosenDeviceExtensions.size());
 
-            int deviceExtensionIndex = 0;
-            for (String extension : chosenDeviceExtensions) {
+            var deviceExtensionIndex = 0;
+            for (var extension : chosenDeviceExtensions) {
                 ppDeviceExtensions.put(deviceExtensionIndex, stack.UTF8(extension));
                 deviceExtensionIndex++;
             }
@@ -688,8 +674,8 @@ public class HelloOpenXRVK {
         }
 
         if (vkGraphicsPipelines != null) {
-            for (int pipelineIndex = 0; pipelineIndex < vkGraphicsPipelines.length; pipelineIndex++) {
-                long graphicsPipeline = vkGraphicsPipelines[pipelineIndex];
+            for (var pipelineIndex = 0; pipelineIndex < vkGraphicsPipelines.length; pipelineIndex++) {
+                var graphicsPipeline = vkGraphicsPipelines[pipelineIndex];
                 if (graphicsPipeline != 0 && (pipelineIndex == 0 || graphicsPipeline != vkGraphicsPipelines[pipelineIndex - 1])) {
                     vkDestroyPipeline(vkDevice, graphicsPipeline, null);
                 }
@@ -723,8 +709,8 @@ public class HelloOpenXRVK {
     }
 
     private void createXrVkSession() {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.callocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.callocPointer(1);
 
             xrCheck(xrCreateSession(
                 xrInstance,
@@ -745,7 +731,7 @@ public class HelloOpenXRVK {
             System.out.println("Session is " + xrVkSession);
 
             if (!missingXrDebug) {
-                XrDebugUtilsMessengerCreateInfoEXT ciDebugUtils = XrDebugUtilsMessengerCreateInfoEXT.calloc(stack)
+                var ciDebugUtils = XrDebugUtilsMessengerCreateInfoEXT.calloc(stack)
                     .type$Default()
                     .messageSeverities(
                         XR_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT |
@@ -758,8 +744,8 @@ public class HelloOpenXRVK {
                         XR_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT |
                         XR_DEBUG_UTILS_MESSAGE_TYPE_CONFORMANCE_BIT_EXT
                     )
-                    .userCallback((messageSeverity, messageTypes, pCallbackData, userData) -> {
-                        XrDebugUtilsMessengerCallbackDataEXT callbackData = XrDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
+                    .userCallback((_, _, pCallbackData, _) -> {
+                        var callbackData = XrDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
                         System.out.println("XR Debug Utils: " + callbackData.messageString());
                         return 0;
                     });
@@ -789,12 +775,12 @@ public class HelloOpenXRVK {
     }
 
     private int chooseMemoryTypeIndex(VkMemoryRequirements requirements, int requiredPropertyBits, MemoryStack stack) {
-        VkPhysicalDeviceMemoryProperties memoryProps = VkPhysicalDeviceMemoryProperties.calloc(stack);
+        var memoryProps = VkPhysicalDeviceMemoryProperties.calloc(stack);
         vkGetPhysicalDeviceMemoryProperties(vkPhysicalDevice, memoryProps);
 
-        for (int memoryTypeIndex = 0; memoryTypeIndex < memoryProps.memoryTypeCount(); memoryTypeIndex++) {
-            boolean allowedByResource   = (requirements.memoryTypeBits() & (1 << memoryTypeIndex)) != 0;
-            boolean hasNeededProperties = (memoryProps.memoryTypes(memoryTypeIndex).propertyFlags() & requiredPropertyBits) == requiredPropertyBits;
+        for (var memoryTypeIndex = 0; memoryTypeIndex < memoryProps.memoryTypeCount(); memoryTypeIndex++) {
+            var allowedByResource   = (requirements.memoryTypeBits() & (1 << memoryTypeIndex)) != 0;
+            var hasNeededProperties = (memoryProps.memoryTypes(memoryTypeIndex).propertyFlags() & requiredPropertyBits) == requiredPropertyBits;
 
             if (allowedByResource && hasNeededProperties) {
                 return memoryTypeIndex;
@@ -808,33 +794,11 @@ public class HelloOpenXRVK {
         {-1, -1, 0}, {1, -1, 0}, {1, 1, 0}, {-1, 1, 0}
     };
 
-    private static class CubePlane {
-
-        final float constantX, constantY, constantZ;
-        final float factorX, factorY, factorZ;
-        final int offsetX, offsetY, offsetZ;
-        final int colorIndex;
-
-        CubePlane(
-            float constantX, float constantY, float constantZ,
-            float factorX, float factorY, float factorZ,
-            int offsetX, int offsetY, int offsetZ, int colorIndex
-        ) {
-            this.constantX = constantX;
-            this.constantY = constantY;
-            this.constantZ = constantZ;
-
-            this.factorX = factorX;
-            this.factorY = factorY;
-            this.factorZ = factorZ;
-
-            this.offsetX = offsetX;
-            this.offsetY = offsetY;
-            this.offsetZ = offsetZ;
-
-            this.colorIndex = colorIndex;
-        }
-    }
+    private record CubePlane(
+        float constantX, float constantY, float constantZ,
+        float factorX, float factorY, float factorZ,
+        int offsetX, int offsetY, int offsetZ,
+        int colorIndex) { }
 
     private static final CubePlane[] CUBE_PLANES = {
         // Bottom
@@ -870,30 +834,30 @@ public class HelloOpenXRVK {
     };
 
     private static void putVertexData(ByteBuffer dest) {
-        Random random = new Random(87234);
-        for (int cubeIndex = 0; cubeIndex < BigModel.NUM_CUBES; cubeIndex++) {
-            float midX = 60f * random.nextFloat() - 30f;
-            float midY = 60f * random.nextFloat() - 30f;
-            float midZ = 60f * random.nextFloat() - 30f;
+        var random = new Random(87234);
+        for (var cubeIndex = 0; cubeIndex < BigModel.NUM_CUBES; cubeIndex++) {
+            var midX = 60f * random.nextFloat() - 30f;
+            var midY = 60f * random.nextFloat() - 30f;
+            var midZ = 60f * random.nextFloat() - 30f;
 
             // Each side has its own color
-            float[] red   = new float[6];
-            float[] green = new float[6];
-            float[] blue  = new float[6];
+            var red   = new float[6];
+            var green = new float[6];
+            var blue  = new float[6];
 
-            for (int side = 0; side < 6; side++) {
+            for (var side = 0; side < 6; side++) {
                 red[side] = random.nextFloat();
                 green[side] = random.nextFloat();
                 blue[side] = random.nextFloat();
             }
 
-            float size = 1.5f;
+            var size = 1.5f;
 
-            for (CubePlane plane : CUBE_PLANES) {
-                for (float[] offsets : QUAD_OFFSETS) {
-                    float cornerX = midX + size * (plane.constantX + offsets[plane.offsetX] * plane.factorX);
-                    float cornerY = midY + size * (plane.constantY + offsets[plane.offsetY] * plane.factorY);
-                    float cornerZ = midZ + size * (plane.constantZ + offsets[plane.offsetZ] * plane.factorZ);
+            for (var plane : CUBE_PLANES) {
+                for (var offsets : QUAD_OFFSETS) {
+                    var cornerX = midX + size * (plane.constantX + offsets[plane.offsetX] * plane.factorX);
+                    var cornerY = midY + size * (plane.constantY + offsets[plane.offsetY] * plane.factorY);
+                    var cornerZ = midZ + size * (plane.constantZ + offsets[plane.offsetZ] * plane.factorZ);
                     dest.putFloat(cornerX);
                     dest.putFloat(cornerY);
                     dest.putFloat(cornerZ);
@@ -905,12 +869,12 @@ public class HelloOpenXRVK {
         }
 
         // 1 more cube for the small model
-        float size = 0.15f;
-        for (CubePlane plane : CUBE_PLANES) {
-            for (float[] offsets : QUAD_OFFSETS) {
-                float cornerX = size * (plane.constantX + offsets[plane.offsetX] * plane.factorX);
-                float cornerY = size * (plane.constantY + offsets[plane.offsetY] * plane.factorY);
-                float cornerZ = size * (plane.constantZ + offsets[plane.offsetZ] * plane.factorZ);
+        var size = 0.15f;
+        for (var plane : CUBE_PLANES) {
+            for (var offsets : QUAD_OFFSETS) {
+                var cornerX = size * (plane.constantX + offsets[plane.offsetX] * plane.factorX);
+                var cornerY = size * (plane.constantY + offsets[plane.offsetY] * plane.factorY);
+                var cornerZ = size * (plane.constantZ + offsets[plane.offsetZ] * plane.factorZ);
                 dest.putFloat(cornerX);
                 dest.putFloat(cornerY);
                 dest.putFloat(cornerZ);
@@ -922,13 +886,13 @@ public class HelloOpenXRVK {
     }
 
     private static void putIndexData(ByteBuffer dest) {
-        int vertexIndex = 0;
+        var vertexIndex = 0;
 
-        for (int cubeCounter = 0; cubeCounter < BigModel.NUM_CUBES; cubeCounter++) {
-            for (int quadCounter = 0; quadCounter < 6; quadCounter++) {
+        for (var cubeCounter = 0; cubeCounter < BigModel.NUM_CUBES; cubeCounter++) {
+            for (var quadCounter = 0; quadCounter < 6; quadCounter++) {
 
                 int[] indexOffsets = {0, 1, 2, 2, 3, 0};
-                for (int indexOffset : indexOffsets) {
+                for (var indexOffset : indexOffsets) {
                     if (INDEX_SIZE == 4) {
                         dest.putInt(vertexIndex + indexOffset);
                     } else if (INDEX_SIZE == 2) {
@@ -944,22 +908,22 @@ public class HelloOpenXRVK {
     }
 
     private void createBuffers() {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.callocPointer(1);
-            LongBuffer    pl = stack.callocLong(1);
+        try (var stack = stackPush()) {
+            var pp = stack.callocPointer(1);
+            var pl = stack.callocLong(1);
 
-            int bigVertexSize = BigModel.NUM_VERTICES * VERTEX_SIZE;
-            int bigIndexSize  = BigModel.NUM_INDICES * INDEX_SIZE;
+            var bigVertexSize = BigModel.NUM_VERTICES * VERTEX_SIZE;
+            var bigIndexSize  = BigModel.NUM_INDICES * INDEX_SIZE;
 
             // The small model only needs 1 cube
-            int smallVertexSize = 6 * 4 * VERTEX_SIZE;
+            var smallVertexSize = 6 * 4 * VERTEX_SIZE;
             // We can just reuse the indices of the big model because the ones for the small model should be a substring of it
 
-            int totalVertexSize = bigVertexSize + smallVertexSize;
+            var totalVertexSize = bigVertexSize + smallVertexSize;
 
-            long sharedBuffer = createBuffer(totalVertexSize + bigIndexSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT);
+            var sharedBuffer = createBuffer(totalVertexSize + bigIndexSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT);
 
-            VkMemoryRequirements sharedMemRequirements = VkMemoryRequirements.calloc(stack);
+            var sharedMemRequirements = VkMemoryRequirements.calloc(stack);
             vkGetBufferMemoryRequirements(vkDevice, sharedBuffer, sharedMemRequirements);
 
             vkCheck(vkAllocateMemory(
@@ -971,10 +935,10 @@ public class HelloOpenXRVK {
                 null,
                 pl
             ), "AllocateMemory");
-            long sharedMemory = pl.get(0);
+            var sharedMemory = pl.get(0);
 
             vkCheck(vkMapMemory(vkDevice, sharedMemory, 0, VK_WHOLE_SIZE, 0, pp), "MapMemory");
-            ByteBuffer sharedData = memByteBuffer(pp.get(0), totalVertexSize + bigIndexSize);
+            var sharedData = memByteBuffer(pp.get(0), totalVertexSize + bigIndexSize);
 
             sharedData.position(0);
             sharedData.limit(totalVertexSize);
@@ -1003,7 +967,7 @@ public class HelloOpenXRVK {
                 VK_BUFFER_USAGE_TRANSFER_DST_BIT | VK_BUFFER_USAGE_VERTEX_BUFFER_BIT | VK_BUFFER_USAGE_INDEX_BUFFER_BIT
             );
 
-            VkMemoryRequirements deviceMemRequirements = VkMemoryRequirements.calloc(stack);
+            var deviceMemRequirements = VkMemoryRequirements.calloc(stack);
             vkGetBufferMemoryRequirements(vkDevice, vkBigBuffer, deviceMemRequirements);
 
             vkCheck(vkAllocateMemory(
@@ -1028,7 +992,7 @@ public class HelloOpenXRVK {
                     .commandBufferCount(1),
                 pp
             ), "AllocateCommandBuffers");
-            VkCommandBuffer copyCommandBuffer = new VkCommandBuffer(pp.get(0), vkDevice);
+            var copyCommandBuffer = new VkCommandBuffer(pp.get(0), vkDevice);
 
             vkCheck(vkBeginCommandBuffer(
                 copyCommandBuffer,
@@ -1037,7 +1001,7 @@ public class HelloOpenXRVK {
                     .flags(VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT)
             ), "BeginCommandBuffer");
 
-            VkBufferCopy.Buffer copyRegions = VkBufferCopy.calloc(1, stack);
+            var copyRegions = VkBufferCopy.calloc(1, stack);
             copyRegions.get(0)
                 .srcOffset(0)
                 .dstOffset(0)
@@ -1054,7 +1018,7 @@ public class HelloOpenXRVK {
                 null,
                 pl
             ), "CreateFence");
-            long fence = pl.get(0);
+            var fence = pl.get(0);
 
             vkCheck(vkQueueSubmit(
                 vkQueue,
@@ -1078,8 +1042,8 @@ public class HelloOpenXRVK {
     }
 
     private long createBuffer(long size, int usage) {
-        try (MemoryStack stack = stackPush()) {
-            LongBuffer pl = stack.callocLong(1);
+        try (var stack = stackPush()) {
+            var pl = stack.callocLong(1);
             vkCreateBuffer(
                 vkDevice,
                 VkBufferCreateInfo.calloc(stack)
@@ -1095,8 +1059,8 @@ public class HelloOpenXRVK {
     }
 
     private void createRenderSpace() {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.callocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.callocPointer(1);
             xrCheck(xrCreateReferenceSpace(
                 xrVkSession,
                 XrReferenceSpaceCreateInfo.calloc(stack)
@@ -1110,8 +1074,8 @@ public class HelloOpenXRVK {
     }
 
     private void createRenderPass() {
-        try (MemoryStack stack = stackPush()) {
-            VkAttachmentDescription.Buffer attachments = VkAttachmentDescription.calloc(2, stack);
+        try (var stack = stackPush()) {
+            var attachments = VkAttachmentDescription.calloc(2, stack);
 
             attachments.get(0)
                 .flags(0)
@@ -1137,13 +1101,13 @@ public class HelloOpenXRVK {
                 .initialLayout(VK_IMAGE_LAYOUT_UNDEFINED)
                 .finalLayout(VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL);
 
-            VkAttachmentReference.Buffer colorAttachmentRefs = VkAttachmentReference.calloc(1, stack);
+            var colorAttachmentRefs = VkAttachmentReference.calloc(1, stack);
             colorAttachmentRefs.get(0)
                 .attachment(0)
                 .layout(VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL);
 
             // Ensure that the render pass doesn't begin too early
-            VkSubpassDependency.Buffer dependencies = VkSubpassDependency.calloc(1, stack);
+            var dependencies = VkSubpassDependency.calloc(1, stack);
             dependencies.get(0)
                 .srcSubpass(VK_SUBPASS_EXTERNAL)
                 .dstSubpass(0)
@@ -1152,7 +1116,7 @@ public class HelloOpenXRVK {
                 .dstStageMask(VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT)
                 .dstAccessMask(VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT);
 
-            VkSubpassDescription.Buffer subpasses = VkSubpassDescription.calloc(1, stack);
+            var subpasses = VkSubpassDescription.calloc(1, stack);
             subpasses.get(0)
                 .flags(0)
                 .pipelineBindPoint(VK_PIPELINE_BIND_POINT_GRAPHICS)
@@ -1163,7 +1127,7 @@ public class HelloOpenXRVK {
                     .attachment(1)
                     .layout(VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL));
 
-            LongBuffer pl = stack.callocLong(1);
+            var pl = stack.callocLong(1);
             vkCheck(vkCreateRenderPass(
                 vkDevice,
                 VkRenderPassCreateInfo.calloc(stack)
@@ -1180,8 +1144,8 @@ public class HelloOpenXRVK {
     }
 
     private void createGraphicsPipelines() {
-        try (MemoryStack stack = stackPush()) {
-            VkPushConstantRange.Buffer pushConstants = VkPushConstantRange.calloc(1, stack);
+        try (var stack = stackPush()) {
+            var pushConstants = VkPushConstantRange.calloc(1, stack);
             pushConstants.get(0)
                 .stageFlags(VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT)
                 .offset(0)
@@ -1189,7 +1153,7 @@ public class HelloOpenXRVK {
                 // and 1 boolean that needs 4 bytes
                 .size(4 * 4 * 4 + 4);
 
-            LongBuffer pl = stack.callocLong(1);
+            var pl = stack.callocLong(1);
             vkCheck(vkCreatePipelineLayout(
                 vkDevice,
                 VkPipelineLayoutCreateInfo.calloc(stack)
@@ -1205,10 +1169,10 @@ public class HelloOpenXRVK {
         }
 
         long vertexModule, fragmentModule;
-        try (MemoryStack stack = stackPush()) {
-            LongBuffer pl = stack.callocLong(1);
+        try (var stack = stackPush()) {
+            var pl = stack.callocLong(1);
 
-            ByteBuffer vertexBytes = getShaderResource("demo/openxr/vulkan/hello.vert.spv");
+            var vertexBytes = getShaderResource("demo/openxr/vulkan/hello.vert.spv");
             vkCheck(vkCreateShaderModule(
                 vkDevice,
                 VkShaderModuleCreateInfo.calloc(stack)
@@ -1219,7 +1183,7 @@ public class HelloOpenXRVK {
             ), "CreateShaderModule (vertex)");
             vertexModule = pl.get(0);
 
-            ByteBuffer fragmentBytes = getShaderResource("demo/openxr/vulkan/hello.frag.spv");
+            var fragmentBytes = getShaderResource("demo/openxr/vulkan/hello.frag.spv");
             vkCheck(vkCreateShaderModule(
                 vkDevice,
                 VkShaderModuleCreateInfo.calloc(stack)
@@ -1233,7 +1197,7 @@ public class HelloOpenXRVK {
 
         this.vkGraphicsPipelines = new long[this.swapchains.length];
 
-        for (int swapchainIndex = 0; swapchainIndex < this.swapchains.length; swapchainIndex++) {
+        for (var swapchainIndex = 0; swapchainIndex < this.swapchains.length; swapchainIndex++) {
             if (
                 swapchainIndex == 0 || this.swapchains[swapchainIndex - 1].width != this.swapchains[swapchainIndex].width
                 || this.swapchains[swapchainIndex - 1].height != this.swapchains[swapchainIndex].height
@@ -1250,8 +1214,8 @@ public class HelloOpenXRVK {
     }
 
     private void createGraphicsPipeline(int swapchainIndex, long vertexModule, long fragmentModule) {
-        try (MemoryStack stack = stackPush()) {
-            VkPipelineShaderStageCreateInfo.Buffer ciPipelineShaderStages = VkPipelineShaderStageCreateInfo.calloc(2, stack);
+        try (var stack = stackPush()) {
+            var ciPipelineShaderStages = VkPipelineShaderStageCreateInfo.calloc(2, stack);
             ciPipelineShaderStages.get(0)
                 .sType$Default()
                 .flags(0)
@@ -1266,13 +1230,13 @@ public class HelloOpenXRVK {
                 .module(fragmentModule)
                 .pName(stack.UTF8("main"));
 
-            VkVertexInputBindingDescription.Buffer vertexBindingDescriptions = VkVertexInputBindingDescription.calloc(1, stack);
+            var vertexBindingDescriptions = VkVertexInputBindingDescription.calloc(1, stack);
             vertexBindingDescriptions.get(0)
                 .binding(0)
                 .stride(VERTEX_SIZE)
                 .inputRate(VK_VERTEX_INPUT_RATE_VERTEX);
 
-            VkVertexInputAttributeDescription.Buffer vertexAttributeDescriptions = VkVertexInputAttributeDescription.calloc(2, stack);
+            var vertexAttributeDescriptions = VkVertexInputAttributeDescription.calloc(2, stack);
             vertexAttributeDescriptions.get(0)
                 .location(VERTEX_LOCATION_POSITION)
                 .binding(0)
@@ -1285,7 +1249,7 @@ public class HelloOpenXRVK {
                 .format(VK_FORMAT_R32G32B32_SFLOAT)
                 .offset(VERTEX_OFFSET_COLOR);
 
-            VkViewport.Buffer viewports = VkViewport.calloc(1, stack);
+            var viewports = VkViewport.calloc(1, stack);
             viewports.get(0)
                 .x(0f)
                 .y(0f)
@@ -1294,7 +1258,7 @@ public class HelloOpenXRVK {
                 .minDepth(0f)
                 .maxDepth(1f);
 
-            VkRect2D.Buffer scissors = VkRect2D.calloc(1, stack);
+            var scissors = VkRect2D.calloc(1, stack);
             scissors.get(0)
                 .offset(VkOffset2D.calloc(stack)) // By using calloc, the offset will have a default value of 0, which is desired
                 .extent(VkExtent2D.calloc(stack).set(
@@ -1302,13 +1266,13 @@ public class HelloOpenXRVK {
                     this.swapchains[swapchainIndex].height
                 ));
 
-            VkPipelineColorBlendAttachmentState.Buffer atsColorBlend = VkPipelineColorBlendAttachmentState.calloc(1, stack);
+            var atsColorBlend = VkPipelineColorBlendAttachmentState.calloc(1, stack);
             // We only have 1 color attachment, so we only use 1 color blend attachment state
             atsColorBlend.get(0)
                 .blendEnable(false) // We won't be doing any fancy blending
                 .colorWriteMask(VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT);
 
-            VkGraphicsPipelineCreateInfo.Buffer ciGraphicsPipelines = VkGraphicsPipelineCreateInfo.calloc(1, stack);
+            var ciGraphicsPipelines = VkGraphicsPipelineCreateInfo.calloc(1, stack);
 
             // In this example, I will use only 1 graphics pipeline
             ciGraphicsPipelines.get(0)
@@ -1373,15 +1337,15 @@ public class HelloOpenXRVK {
                     .pAttachments(atsColorBlend))
                 .pDynamicState(null); // No dynamic state will be needed
 
-            LongBuffer pl = stack.callocLong(1);
+            var pl = stack.callocLong(1);
             vkCheck(vkCreateGraphicsPipelines(vkDevice, VK_NULL_HANDLE, ciGraphicsPipelines, null, pl), "CreateGraphicsPipelines");
             this.vkGraphicsPipelines[swapchainIndex] = pl.get(0);
         }
     }
 
     private void createCommandPools() {
-        try (MemoryStack stack = stackPush()) {
-            LongBuffer pl = stack.callocLong(1);
+        try (var stack = stackPush()) {
+            var pl = stack.callocLong(1);
 
             // The copy command pool is for 1-time-use copy commands
             vkCheck(vkCreateCommandPool(
@@ -1410,12 +1374,12 @@ public class HelloOpenXRVK {
     }
 
     private void chooseSwapchainFormats() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.callocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.callocInt(1);
             xrCheck(xrEnumerateSwapchainFormats(xrVkSession, pi, null), "EnumerateSwapchainFormats");
-            int numFormats = pi.get(0);
+            var numFormats = pi.get(0);
 
-            LongBuffer formats = stack.callocLong(numFormats);
+            var formats = stack.callocLong(numFormats);
             xrCheck(xrEnumerateSwapchainFormats(xrVkSession, pi, formats), "EnumerateSwapchainFormats");
 
             // SRGB formats are preferred due to the human perception of colors
@@ -1426,7 +1390,7 @@ public class HelloOpenXRVK {
                 VK_FORMAT_R8G8B8_UNORM, VK_FORMAT_B8G8R8_UNORM,
                 VK_FORMAT_R8G8B8A8_UNORM, VK_FORMAT_B8G8R8A8_UNORM
             };
-            boolean[] hasPreferredColorFormats = new boolean[preferredColorFormats.length];
+            var hasPreferredColorFormats = new boolean[preferredColorFormats.length];
 
             // NVidia recommends avoiding 32 bits for the depth component because it slows down depth testing.
             // (For graphics cards, comparisons with 24 bit floating point numbers is easier than with 32.)
@@ -1437,25 +1401,25 @@ public class HelloOpenXRVK {
                 VK_FORMAT_D32_SFLOAT,
                 VK_FORMAT_D32_SFLOAT_S8_UINT
             };
-            boolean[] hasPrefferedDepthFormats = new boolean[preferredDepthFormats.length];
+            var hasPrefferedDepthFormats = new boolean[preferredDepthFormats.length];
 
             System.out.println("There are " + numFormats + " swapchain formats:");
-            for (int index = 0; index < numFormats; index++) {
-                long format = formats.get(index);
+            for (var index = 0; index < numFormats; index++) {
+                var format = formats.get(index);
 
-                String formatName = findConstantMeaning(VK10.class, name -> name.startsWith("VK_FORMAT_"), format);
+                var formatName = findConstantMeaning(VK10.class, name -> name.startsWith("VK_FORMAT_"), format);
                 if (formatName == null) {
                     formatName = "unknown";
                 }
                 System.out.println(formatName + " (" + format + ")");
 
-                for (int prefIndex = 0; prefIndex < preferredColorFormats.length; prefIndex++) {
+                for (var prefIndex = 0; prefIndex < preferredColorFormats.length; prefIndex++) {
                     if (format == preferredColorFormats[prefIndex]) {
                         hasPreferredColorFormats[prefIndex] = true;
                     }
                 }
 
-                for (int prefIndex = 0; prefIndex < preferredDepthFormats.length; prefIndex++) {
+                for (var prefIndex = 0; prefIndex < preferredDepthFormats.length; prefIndex++) {
                     if (format == preferredDepthFormats[prefIndex]) {
                         hasPrefferedDepthFormats[prefIndex] = true;
                     }
@@ -1467,14 +1431,14 @@ public class HelloOpenXRVK {
             swapchainDepthFormat = -1;
 
             // Pick the best formats available
-            for (int prefIndex = 0; prefIndex < preferredColorFormats.length; prefIndex++) {
+            for (var prefIndex = 0; prefIndex < preferredColorFormats.length; prefIndex++) {
                 if (hasPreferredColorFormats[prefIndex]) {
                     swapchainColorFormat = preferredColorFormats[prefIndex];
                     break;
                 }
             }
 
-            for (int prefIndex = 0; prefIndex < preferredDepthFormats.length; prefIndex++) {
+            for (var prefIndex = 0; prefIndex < preferredDepthFormats.length; prefIndex++) {
                 if (hasPrefferedDepthFormats[prefIndex]) {
                     swapchainDepthFormat = preferredDepthFormats[prefIndex];
                     break;
@@ -1496,20 +1460,20 @@ public class HelloOpenXRVK {
     }
 
     private void createSwapchains() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer  pi = stack.callocInt(1);
-            LongBuffer pl = stack.callocLong(1);
+        try (var stack = stackPush()) {
+            var pi = stack.callocInt(1);
+            var pl = stack.callocLong(1);
 
             xrCheck(xrEnumerateViewConfigurations(xrInstance, xrSystemId, pi, null), "EnumerateViewConfigurations");
-            int numViewConfigurations = pi.get(0);
+            var numViewConfigurations = pi.get(0);
 
             System.out.println("There are " + numViewConfigurations + " view configurations:");
-            IntBuffer viewConfigurations = stack.callocInt(numViewConfigurations);
+            var viewConfigurations = stack.callocInt(numViewConfigurations);
             xrCheck(xrEnumerateViewConfigurations(xrInstance, xrSystemId, pi, viewConfigurations), "EnumerateViewConfigurations");
 
-            boolean hasPrimarySterio = false;
-            for (int viewIndex = 0; viewIndex < numViewConfigurations; viewIndex++) {
-                int viewConfiguration = viewConfigurations.get(viewIndex);
+            var hasPrimarySterio = false;
+            for (var viewIndex = 0; viewIndex < numViewConfigurations; viewIndex++) {
+                var viewConfiguration = viewConfigurations.get(viewIndex);
                 System.out.println(findConstantMeaning(XR10.class, constantName -> constantName.startsWith("XR_VIEW_CONFIGURATION_TYPE_"), viewConfiguration) + " (" + viewConfiguration + ")");
                 if (viewConfiguration == XR_VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO) {
                     hasPrimarySterio = true;
@@ -1524,17 +1488,17 @@ public class HelloOpenXRVK {
             System.out.println("Chose " + viewConfiguration);
 
             xrCheck(xrEnumerateViewConfigurationViews(xrInstance, xrSystemId, viewConfiguration, pi, null), "EnumerateViewConfigurationViews");
-            int numViews = pi.get(0);
+            var numViews = pi.get(0);
 
             System.out.println("There are " + numViews + " views");
-            XrViewConfigurationView.Buffer viewConfigurationViews = XRHelper.fill(
+            var viewConfigurationViews = XRHelper.fill(
                 XrViewConfigurationView.calloc(numViews, stack),
                 XrViewConfigurationView.TYPE,
                 XR_TYPE_VIEW_CONFIGURATION_VIEW
             );
             xrCheck(xrEnumerateViewConfigurationViews(xrInstance, xrSystemId, viewConfiguration, pi, viewConfigurationViews), "EnumerateViewConfigurationViews");
 
-            PointerBuffer pCommandBuffers = stack.callocPointer(2);
+            var pCommandBuffers = stack.callocPointer(2);
             vkCheck(vkAllocateCommandBuffers(
                 vkDevice,
                 VkCommandBufferAllocateInfo.calloc(stack)
@@ -1546,10 +1510,10 @@ public class HelloOpenXRVK {
             ), "AllocateCommandBuffers");
 
             this.swapchains = new SwapchainWrapper[numViews];
-            for (int swapchainIndex = 0; swapchainIndex < numViews; swapchainIndex++) {
-                XrViewConfigurationView viewConfig = viewConfigurationViews.get(swapchainIndex);
+            for (var swapchainIndex = 0; swapchainIndex < numViews; swapchainIndex++) {
+                var viewConfig = viewConfigurationViews.get(swapchainIndex);
 
-                XrSwapchainCreateInfo ciSwapchain = XrSwapchainCreateInfo.calloc(stack)
+                var ciSwapchain = XrSwapchainCreateInfo.calloc(stack)
                     .type$Default()
                     .createFlags(0)
                     .usageFlags(XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT | XR_SWAPCHAIN_USAGE_SAMPLED_BIT)
@@ -1566,15 +1530,15 @@ public class HelloOpenXRVK {
                                    ciSwapchain.height() + " with " +
                                    ciSwapchain.sampleCount() + " samples");
 
-                PointerBuffer pp = stack.callocPointer(1);
+                var pp = stack.callocPointer(1);
                 xrCheck(xrCreateSwapchain(xrVkSession, ciSwapchain, pp), "CreateSwapchain");
-                XrSwapchain swapchain = new XrSwapchain(pp.get(0), xrVkSession);
+                var swapchain = new XrSwapchain(pp.get(0), xrVkSession);
 
                 xrCheck(xrEnumerateSwapchainImages(swapchain, pi, null), "EnumerateSwapchainImages");
-                int numImages = pi.get(0);
+                var numImages = pi.get(0);
 
                 System.out.println("Swapchain " + swapchainIndex + " has " + numImages + " images");
-                XrSwapchainImageVulkanKHR.Buffer swapchainColorImages = XRHelper.fill(
+                var swapchainColorImages = XRHelper.fill(
                     XrSwapchainImageVulkanKHR.calloc(numImages, stack),
                     XrSwapchainImageVulkanKHR.TYPE,
                     XR_TYPE_SWAPCHAIN_IMAGE_VULKAN_KHR
@@ -1607,17 +1571,17 @@ public class HelloOpenXRVK {
                     null,
                     pl
                 ), "CreateImage");
-                long depthImage = pl.get(0);
+                var depthImage = pl.get(0);
 
-                SwapchainImage[] swapchainImages = new SwapchainImage[numImages];
+                var swapchainImages = new SwapchainImage[numImages];
 
-                VkComponentMapping componentMapping = VkComponentMapping.calloc(stack)
+                var componentMapping = VkComponentMapping.calloc(stack)
                     .r(VK_COMPONENT_SWIZZLE_IDENTITY)
                     .g(VK_COMPONENT_SWIZZLE_IDENTITY)
                     .b(VK_COMPONENT_SWIZZLE_IDENTITY)
                     .a(VK_COMPONENT_SWIZZLE_IDENTITY);
 
-                VkImageViewCreateInfo ciDepthImageView = VkImageViewCreateInfo.calloc(stack)
+                var ciDepthImageView = VkImageViewCreateInfo.calloc(stack)
                     .sType$Default()
                     .flags(0)
                     .image(depthImage)
@@ -1631,10 +1595,10 @@ public class HelloOpenXRVK {
                         .baseArrayLayer(0)
                         .layerCount(1));
 
-                VkMemoryRequirements pMemoryRequirements = VkMemoryRequirements.calloc(stack);
+                var pMemoryRequirements = VkMemoryRequirements.calloc(stack);
                 vkGetImageMemoryRequirements(vkDevice, depthImage, pMemoryRequirements);
 
-                int memoryTypeIndex = chooseMemoryTypeIndex(pMemoryRequirements, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, stack);
+                var memoryTypeIndex = chooseMemoryTypeIndex(pMemoryRequirements, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, stack);
 
                 vkCheck(vkAllocateMemory(
                     vkDevice,
@@ -1645,14 +1609,14 @@ public class HelloOpenXRVK {
                     null,
                     pl
                 ), "AllocateMemory");
-                long depthImageMemory = pl.get(0);
+                var depthImageMemory = pl.get(0);
 
                 vkCheck(vkBindImageMemory(vkDevice, depthImage, depthImageMemory, 0), "BindImageMemory");
                 vkCheck(vkCreateImageView(vkDevice, ciDepthImageView, null, pl), "CreateImageView");
-                long depthImageView = pl.get(0);
+                var depthImageView = pl.get(0);
 
-                for (int imageIndex = 0; imageIndex < numImages; imageIndex++) {
-                    long colorImage = swapchainColorImages.get(imageIndex).image();
+                for (var imageIndex = 0; imageIndex < numImages; imageIndex++) {
+                    var colorImage = swapchainColorImages.get(imageIndex).image();
 
                     vkCheck(vkCreateImageView(
                         vkDevice,
@@ -1672,7 +1636,7 @@ public class HelloOpenXRVK {
                         null,
                         pl
                     ), "CreateImageView");
-                    long colorImageView = pl.get(0);
+                    var colorImageView = pl.get(0);
 
                     vkCheck(vkCreateFramebuffer(
                         vkDevice,
@@ -1687,7 +1651,7 @@ public class HelloOpenXRVK {
                         null,
                         pl
                     ), "CreateFramebuffer");
-                    long framebuffer = pl.get(0);
+                    var framebuffer = pl.get(0);
 
                     swapchainImages[imageIndex] = new SwapchainImage(colorImage, colorImageView, framebuffer);
                 }
@@ -1701,7 +1665,7 @@ public class HelloOpenXRVK {
                     pl
                 ), "CreateFence");
 
-                this.swapchains[swapchainIndex] = new SwapchainWrapper(
+                this.swapchains[swapchainIndex] = SwapchainWrapper.create(
                     new XrSwapchain(pp.get(0), xrVkSession),
                     ciSwapchain.width(), ciSwapchain.height(), ciSwapchain.sampleCount(),
                     depthImage, depthImageView, depthImageMemory, swapchainImages,
@@ -1711,13 +1675,13 @@ public class HelloOpenXRVK {
         }
     }
 
-    private XrCompositionLayerProjectionView.Buffer createProjectionViews(MemoryStack stack, long displayTime) {
-        IntBuffer pi = stack.ints(swapchains.length);
+    private XrCompositionLayerProjectionView.@Nullable Buffer createProjectionViews(MemoryStack stack, long displayTime) {
+        var pi = stack.ints(swapchains.length);
 
-        XrViewState viewState = XrViewState.calloc(stack)
+        var viewState = XrViewState.calloc(stack)
             .type$Default();
 
-        XrView.Buffer views = XRHelper.fill(
+        var views = XRHelper.fill(
             XrView.calloc(swapchains.length, stack),
             XrView.TYPE,
             XR_TYPE_VIEW
@@ -1735,7 +1699,7 @@ public class HelloOpenXRVK {
             views
         ), "LocateViews");
 
-        long viewFlags = viewState.viewStateFlags();
+        var viewFlags = viewState.viewStateFlags();
         if ((viewFlags & XR_VIEW_STATE_POSITION_VALID_BIT) == 0) {
             System.out.println("View position invalid; abort rendering this frame");
             return null;
@@ -1745,11 +1709,11 @@ public class HelloOpenXRVK {
             return null;
         }
 
-        XrCompositionLayerProjectionView.Buffer projectionViews = XrCompositionLayerProjectionView.calloc(swapchains.length, stack);
-        for (int viewIndex = 0; viewIndex < swapchains.length; viewIndex++) {
-            SwapchainWrapper swapchain = swapchains[viewIndex];
+        var projectionViews = XrCompositionLayerProjectionView.calloc(swapchains.length, stack);
+        for (var viewIndex = 0; viewIndex < swapchains.length; viewIndex++) {
+            var swapchain = swapchains[viewIndex];
 
-            XrView currentView = views.get(viewIndex);
+            var currentView = views.get(viewIndex);
 
             projectionViews.get(viewIndex)
                 .type$Default()
@@ -1772,18 +1736,18 @@ public class HelloOpenXRVK {
 
     private void updateSessionState(MemoryStack stack) {
         // Use malloc instead of calloc because this will be called frequently
-        XrEventDataBuffer pollEventData = XrEventDataBuffer.malloc(stack);
+        var pollEventData = XrEventDataBuffer.malloc(stack);
 
         while (true) {
             pollEventData
                 .type$Default()
                 .next(NULL);
 
-            int pollResult = xrPollEvent(xrInstance, pollEventData);
+            var pollResult = xrPollEvent(xrInstance, pollEventData);
             xrCheck(pollResult, "PollEvent");
             if (pollResult != XR_EVENT_UNAVAILABLE) {
                 if (pollEventData.type() == XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED) {
-                    XrEventDataSessionStateChanged sessionEvent = XrEventDataSessionStateChanged.create(pollEventData.address());
+                    var sessionEvent = XrEventDataSessionStateChanged.create(pollEventData.address());
                     xrSessionState = sessionEvent.state();
                     System.out.println("Changed session state to " + xrSessionState);
                 } else {
@@ -1795,20 +1759,15 @@ public class HelloOpenXRVK {
         }
     }
 
-    private static class HandStates {
-        final Vector3f leftPosition, rightPosition;
-        final Quaternionf leftRotation, rightRotation;
-
-        HandStates(Vector3f leftPosition, Vector3f rightPosition, Quaternionf leftRotation, Quaternionf rightRotation) {
-            this.leftPosition = leftPosition;
-            this.rightPosition = rightPosition;
-            this.leftRotation = leftRotation;
-            this.rightRotation = rightRotation;
-        }
-    }
+    private record HandStates(
+        Vector3f leftPosition,
+        Vector3f rightPosition,
+        Quaternionf leftRotation,
+        Quaternionf rightRotation
+    ) { }
 
     private HandStates getHandStates(MemoryStack stack, long time) {
-        XrActiveActionSet.Buffer activeActionSets = XrActiveActionSet.calloc(1, stack);
+        var activeActionSets = XrActiveActionSet.calloc(1, stack);
         activeActionSets.get(0)
             .actionSet(xrActionSet)
             .subactionPath(XR_NULL_PATH);
@@ -1820,10 +1779,10 @@ public class HelloOpenXRVK {
                 .activeActionSets(activeActionSets)
         ), "SyncActions");
 
-        XrSpaceLocation leftHandLocation = XrSpaceLocation.calloc(stack)
+        var leftHandLocation = XrSpaceLocation.calloc(stack)
             .type$Default();
 
-        XrSpaceLocation rightHandLocation = XrSpaceLocation.calloc(stack)
+        var rightHandLocation = XrSpaceLocation.calloc(stack)
             .type$Default();
 
         xrCheck(xrLocateSpace(xrLeftHandSpace, renderSpace, time, leftHandLocation), "LocateSpace");
@@ -1833,11 +1792,11 @@ public class HelloOpenXRVK {
         Vector3f rightHandPosition = null;
 
         if ((leftHandLocation.locationFlags() & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0) {
-            XrVector3f pos = leftHandLocation.pose().position$();
+            var pos = leftHandLocation.pose().position$();
             leftHandPosition = new Vector3f(pos.x(), pos.y(), pos.z());
         }
         if ((rightHandLocation.locationFlags() & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0) {
-            XrVector3f pos = rightHandLocation.pose().position$();
+            var pos = rightHandLocation.pose().position$();
             rightHandPosition = new Vector3f(pos.x(), pos.y(), pos.z());
         }
 
@@ -1845,12 +1804,12 @@ public class HelloOpenXRVK {
         Quaternionf rightHandRotation = null;
 
         if ((leftHandLocation.locationFlags() & XR_SPACE_LOCATION_ORIENTATION_VALID_BIT) != 0) {
-            XrQuaternionf rot = leftHandLocation.pose().orientation();
+            var rot = leftHandLocation.pose().orientation();
             leftHandRotation = new Quaternionf(rot.x(), rot.y(), rot.z(), rot.w());
         }
 
         if ((rightHandLocation.locationFlags() & XR_SPACE_LOCATION_ORIENTATION_VALID_BIT) != 0) {
-            XrQuaternionf rot = rightHandLocation.pose().orientation();
+            var rot = rightHandLocation.pose().orientation();
             rightHandRotation = new Quaternionf(rot.x(), rot.y(), rot.z(), rot.w());
         }
 
@@ -1859,12 +1818,12 @@ public class HelloOpenXRVK {
 
     private void loopXrSession() {
         // This is a safety check for debugging. Set to 0 to disable this.
-        long endTime = System.currentTimeMillis() + 10_000;
+        var endTime = System.currentTimeMillis() + 10_000;
 
-        boolean startedSession = false;
+        var startedSession = false;
 
         while (true) {
-            try (MemoryStack stack = stackPush()) {
+            try (var stack = stackPush()) {
                 updateSessionState(stack);
 
                 if (xrSessionState == XR_SESSION_STATE_IDLE) {
@@ -1877,7 +1836,7 @@ public class HelloOpenXRVK {
                     continue;
                 }
 
-                boolean timeoutStop = endTime != 0 && System.currentTimeMillis() > endTime;
+                var timeoutStop = endTime != 0 && System.currentTimeMillis() > endTime;
                 if (timeoutStop && startedSession) {
                     xrCheck(xrRequestExitSession(xrVkSession), "RequestExitSession");
                     startedSession = false;
@@ -1914,7 +1873,7 @@ public class HelloOpenXRVK {
                     xrSessionState == XR_SESSION_STATE_SYNCHRONIZED || xrSessionState == XR_SESSION_STATE_VISIBLE ||
                     xrSessionState == XR_SESSION_STATE_FOCUSED || xrSessionState == XR_SESSION_STATE_READY
                 ) {
-                    XrFrameState frameState = XrFrameState.calloc(stack)
+                    var frameState = XrFrameState.calloc(stack)
                         .type$Default();
 
                     xrCheck(xrWaitFrame(xrVkSession, null, frameState), "WaitFrame");
@@ -1922,18 +1881,18 @@ public class HelloOpenXRVK {
 
                     PointerBuffer layers = null;
                     if (frameState.shouldRender()) {
-                        XrCompositionLayerProjection layer = XrCompositionLayerProjection.calloc(stack)
+                        var layer = XrCompositionLayerProjection.calloc(stack)
                             .type$Default()
                             .layerFlags(0) // If we were to use alpha, we should set the alpha layer flag
                             .space(renderSpace);
 
-                        XrCompositionLayerProjectionView.Buffer projectionViews = createProjectionViews(stack, frameState.predictedDisplayTime());
+                        var projectionViews = createProjectionViews(stack, frameState.predictedDisplayTime());
                         if (projectionViews != null) {
                             layer.views(projectionViews);
                             layers = stack.pointers(layer);
                         }
 
-                        HandStates handStates = getHandStates(stack, frameState.predictedDisplayTime());
+                        var handStates = getHandStates(stack, frameState.predictedDisplayTime());
 
                         Matrix4f leftHandMatrix = null;
                         if (handStates.leftPosition != null) {
@@ -1953,25 +1912,25 @@ public class HelloOpenXRVK {
                             }
                         }
 
-                        for (int swapchainIndex = 0; swapchainIndex < swapchains.length; swapchainIndex++) {
-                            SwapchainWrapper swapchain = this.swapchains[swapchainIndex];
+                        for (var swapchainIndex = 0; swapchainIndex < swapchains.length; swapchainIndex++) {
+                            var swapchain = this.swapchains[swapchainIndex];
 
-                            IntBuffer pi = stack.callocInt(1);
+                            var pi = stack.callocInt(1);
                             xrCheck(xrAcquireSwapchainImage(swapchain.swapchain, null, pi), "AcquireSwapchainImage");
-                            int imageIndex = pi.get(0);
+                            var imageIndex = pi.get(0);
 
                             Matrix4f cameraMatrix;
                             if (projectionViews != null) {
                                 // If the position tracker is working, we should use it to create the camera matrix
-                                XrCompositionLayerProjectionView projectionView = projectionViews.get(swapchainIndex);
+                                var projectionView = projectionViews.get(swapchainIndex);
 
-                                Matrix4f projectionMatrix = new Matrix4f().scale(1f, -1f, 1f);
+                                var projectionMatrix = new Matrix4f().scale(1f, -1f, 1f);
                                 XRHelper.applyProjectionToMatrix(projectionMatrix, projectionView.fov(), 0.01f, 100f, true);
 
-                                Matrix4f viewMatrix = new Matrix4f();
+                                var viewMatrix = new Matrix4f();
 
-                                XrVector3f    position    = projectionView.pose().position$();
-                                XrQuaternionf orientation = projectionView.pose().orientation();
+                                var position    = projectionView.pose().position$();
+                                var orientation = projectionView.pose().orientation();
 
                                 viewMatrix.translationRotateScaleInvert(
                                     position.x(), position.y(), position.z(),
@@ -2001,7 +1960,7 @@ public class HelloOpenXRVK {
                                     .flags(VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT)
                             ), "BeginCommandBuffer");
 
-                            VkClearValue.Buffer clearValues = VkClearValue.calloc(2, stack);
+                            var clearValues = VkClearValue.calloc(2, stack);
                             clearValues.get(0)
                                 .color(VkClearColorValue.calloc(stack)
                                     .float32(0, 0.1f)
@@ -2012,7 +1971,7 @@ public class HelloOpenXRVK {
                                 .depthStencil(VkClearDepthStencilValue.calloc(stack)
                                     .depth(1f));
 
-                            VkRenderPassBeginInfo biRenderPass = VkRenderPassBeginInfo.calloc(stack)
+                            var biRenderPass = VkRenderPassBeginInfo.calloc(stack)
                                 .sType$Default()
                                 .pNext(VK_NULL_HANDLE)
                                 .renderPass(vkRenderPass)
@@ -2026,12 +1985,12 @@ public class HelloOpenXRVK {
                                         .height(swapchain.height)))
                                 .pClearValues(clearValues);
 
-                            int pushIndexInvertColor = 4 * 4 * 4;
+                            var pushIndexInvertColor = 4 * 4 * 4;
 
-                            ByteBuffer pushConstants = stack.calloc(pushIndexInvertColor + 4);
+                            var pushConstants = stack.calloc(pushIndexInvertColor + 4);
                             cameraMatrix.get(pushConstants);
 
-                            int stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
+                            var stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
                             vkCmdBeginRenderPass(swapchain.commandBuffer, biRenderPass, VK_SUBPASS_CONTENTS_INLINE);
                             vkCmdBindPipeline(swapchain.commandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, vkGraphicsPipelines[swapchainIndex]);
                             vkCmdPushConstants(swapchain.commandBuffer, vkPipelineLayout, stageFlags, 0, pushConstants);
@@ -2043,7 +2002,7 @@ public class HelloOpenXRVK {
 
                             // Draw (small) hand models if hand locations are known
                             if (leftHandMatrix != null) {
-                                XrActionStateBoolean actionState = XrActionStateBoolean.calloc(stack)
+                                var actionState = XrActionStateBoolean.calloc(stack)
                                     .type$Default();
 
                                 xrCheck(xrGetActionStateBoolean(
@@ -2062,7 +2021,7 @@ public class HelloOpenXRVK {
                             }
 
                             if (rightHandMatrix != null) {
-                                XrActionStateBoolean actionState = XrActionStateBoolean.calloc(stack)
+                                var actionState = XrActionStateBoolean.calloc(stack)
                                     .type$Default();
 
                                 xrCheck(xrGetActionStateBoolean(
@@ -2094,7 +2053,7 @@ public class HelloOpenXRVK {
                         }
 
                         // Submit command buffers for both eyes before waiting for them to complete
-                        for (SwapchainWrapper swapchain : swapchains) {
+                        for (var swapchain : swapchains) {
                             vkCheck(vkWaitForFences(vkDevice, swapchain.fence, true, 1_000_000_000), "WaitForFences");
                             vkCheck(vkResetFences(vkDevice, swapchain.fence), "ResetFences");
                             xrCheck(xrReleaseSwapchainImage(swapchain.swapchain, null), "ReleaseSwapchainImage");
@@ -2118,13 +2077,13 @@ public class HelloOpenXRVK {
 
     private void destroySwapchains() {
         if (swapchains != null) {
-            for (SwapchainWrapper swapchain : swapchains) {
+            for (var swapchain : swapchains) {
                 if (swapchain != null) {
                     // In case we crashed during rendering, let's at least make sure that it is finished
                     vkWaitForFences(vkDevice, swapchain.fence, true, 100_000_000);
                     xrDestroySwapchain(swapchain.swapchain);
 
-                    for (SwapchainImage swapchainImage : swapchain.images) {
+                    for (var swapchainImage : swapchain.images) {
                         vkDestroyFramebuffer(vkDevice, swapchainImage.framebuffer, null);
                         vkDestroyImageView(vkDevice, swapchainImage.colorImageView, null);
                         // No need to destroy the colorImage because that happens implicitly upon destroying swapchain
@@ -2175,33 +2134,31 @@ public class HelloOpenXRVK {
 
     private static void xrCheck(int result, String functionName) {
         if (result < XR_SUCCESS) {
-            String constantName = findConstantMeaning(XR10.class, candidateConstant -> candidateConstant.startsWith("XR_ERROR_"), result);
+            var constantName = findConstantMeaning(XR10.class, candidateConstant -> candidateConstant.startsWith("XR_ERROR_"), result);
             throw new RuntimeException("OpenXR function " + functionName + " returned " + result + " (" + constantName + ")");
         }
     }
 
     private static void vkCheck(int result, String functionName) {
         if (result < VK_SUCCESS) {
-            String constantName = findConstantMeaning(VK10.class, candidateConstant -> candidateConstant.startsWith("VK_ERROR_"), result);
+            var constantName = findConstantMeaning(VK10.class, candidateConstant -> candidateConstant.startsWith("VK_ERROR_"), result);
             throw new RuntimeException("Vulkan function " + functionName + " returned " + result + " (" + constantName + ")");
         }
     }
 
-    private static String findConstantMeaning(Class<?> containingClass, Predicate<String> constantFilter, Object constant) {
-        Field[] fields = containingClass.getFields();
-        for (Field field : fields) {
+    private static @Nullable String findConstantMeaning(Class<?> containingClass, Predicate<String> constantFilter, Object constant) {
+        var fields = containingClass.getFields();
+        for (var field : fields) {
             if (Modifier.isStatic(field.getModifiers()) && constantFilter.test(field.getName())) {
                 try {
-                    Object value = field.get(null);
-                    if (value instanceof Number && constant instanceof Number) {
-                        if (((Number)value).longValue() == ((Number)constant).longValue()) {
-                            return field.getName();
-                        }
+                    var value = field.get(null);
+                    if (value instanceof Number v && constant instanceof Number c && v.longValue() == c.longValue()) {
+                        return field.getName();
                     }
                     if (constant.equals(value)) {
                         return field.getName();
                     }
-                } catch (IllegalAccessException ex) {
+                } catch (IllegalAccessException _) {
                     // Ignore private fields
                 }
             }

@@ -19,53 +19,53 @@ public class YGAspectRatioTest {
     @Test
     @Ignore
     public void test_aspect_ratio_does_not_stretch_cross_axis_dim() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(300f);
         root.setHeight(300f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setOverflow(YogaOverflow.SCROLL);
         root_child0.setFlexGrow(1f);
         root_child0.setFlexShrink(1f);
         root_child0.setFlexBasisPercent(0f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setFlexGrow(2f);
         root_child0_child0_child0.setFlexShrink(1f);
         root_child0_child0_child0.setFlexBasisPercent(0f);
         root_child0_child0_child0.setAspectRatio(1 / 1f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setWidth(5f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setFlexGrow(1f);
         root_child0_child0_child2.setFlexShrink(1f);
         root_child0_child0_child2.setFlexBasisPercent(0f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setFlexGrow(1f);
         root_child0_child0_child2_child0.setFlexShrink(1f);
         root_child0_child0_child2_child0.setFlexBasisPercent(0f);
         root_child0_child0_child2_child0.setAspectRatio(1 / 1f);
         root_child0_child0_child2.addChildAt(root_child0_child0_child2_child0, 0);
 
-        YogaNode root_child0_child0_child2_child0_child0 = createNode(config);
+        var root_child0_child0_child2_child0_child0 = createNode(config);
         root_child0_child0_child2_child0_child0.setWidth(5f);
         root_child0_child0_child2_child0.addChildAt(root_child0_child0_child2_child0_child0, 0);
 
-        YogaNode root_child0_child0_child2_child0_child1 = createNode(config);
+        var root_child0_child0_child2_child0_child1 = createNode(config);
         root_child0_child0_child2_child0_child1.setFlexGrow(1f);
         root_child0_child0_child2_child0_child1.setFlexShrink(1f);
         root_child0_child0_child2_child0_child1.setFlexBasisPercent(0f);

@@ -894,7 +894,7 @@ public class Configuration<T> {
 
     private interface StateInit<T> extends Function<String, @Nullable T> {
         StateInit<Boolean> BOOLEAN = property -> {
-            String value = System.getProperty(property);
+            var value = System.getProperty(property);
             return value == null ? null : Boolean.parseBoolean(value);
         };
 
@@ -942,7 +942,7 @@ public class Configuration<T> {
      * @param defaultValue the default value
      */
     public T get(T defaultValue) {
-        T state = this.state;
+        var state = this.state;
         if (state == null) {
             state = defaultValue;
         }

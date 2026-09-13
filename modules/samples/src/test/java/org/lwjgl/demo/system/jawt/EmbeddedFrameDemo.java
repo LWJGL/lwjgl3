@@ -29,7 +29,7 @@ public final class EmbeddedFrameDemo {
     private EmbeddedFrameDemo() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         if (Platform.get() == Platform.MACOSX) {
             Toolkit.getDefaultToolkit();
         }
@@ -48,33 +48,33 @@ public final class EmbeddedFrameDemo {
             glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
         }
 
-        int WIDTH  = 300;
-        int HEIGHT = 300;
+        var WIDTH  = 300;
+        var HEIGHT = 300;
 
-        long window = glfwCreateWindow(WIDTH, HEIGHT, "GLFW Gears Demo", NULL, NULL);
+        var window = glfwCreateWindow(WIDTH, HEIGHT, "GLFW Gears Demo", NULL, NULL);
         if (window == NULL) {
             throw new RuntimeException("Failed to create the GLFW window");
         }
 
-        int FRAME_WIDTH  = 200;
-        int FRAME_HEIGHT = 32;
+        var FRAME_WIDTH  = 200;
+        var FRAME_HEIGHT = 32;
 
-        Frame ef = embeddedFrameCreate(window);
+        var ef = embeddedFrameCreate(window);
         System.out.println("Embedded frame implementation: " + ef.getClass());
         //ef.setFocusableWindowState(false);
 
-        JPanel pane = new JPanel();
-        pane.setLayout(new BoxLayout(pane, BoxLayout.X_AXIS));
+        var pane = new JPanel();
+        pane.setLayout(new BoxLayout(pane, BoxLayout.LINE_AXIS));
         ef.add(pane);
 
-        JButton btn = new JButton("JButton");
-        btn.addActionListener(e -> System.out.println("Button clicked!"));
+        var btn = new JButton("JButton");
+        btn.addActionListener(_ -> System.out.println("Button clicked!"));
         pane.add(btn);
 
-        JTextField text = new JTextField("JTextField", 20);
+        var text = new JTextField("JTextField", 20);
         pane.add(text);
 
-        glfwSetFramebufferSizeCallback(window, (window1, width, height) -> {
+        glfwSetFramebufferSizeCallback(window, (_, width, height) -> {
             if (width == 0 || height == 0) {
                 return;
             }
@@ -86,32 +86,29 @@ public final class EmbeddedFrameDemo {
                 ef.invalidate();
             });
         });
-        glfwSetWindowFocusCallback(window, (windowHnd, focused) -> {
+        glfwSetWindowFocusCallback(window, (_, focused) -> {
             EmbeddedFrameDemo.focused = focused;
             System.out.println("GLFW " + (focused ? "gained" : "lost") + " focus");
         });
-        glfwSetMouseButtonCallback(window, (windowHnd, button, action, mods) -> {
+        glfwSetMouseButtonCallback(window, (windowHnd, _, _, _) -> {
             if (!focused) {
                 glfwFocusWindow(windowHnd);
             }
         });
-        glfwSetKeyCallback(window, (windowHnd, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (windowHnd, key, _, action, _) -> {
             if (action != GLFW_RELEASE) {
                 return;
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(windowHnd, true);
-                    break;
-                default:
-                    System.out.println("GLFW key: " + key);
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(windowHnd, true);
+                default -> System.out.println("GLFW key: " + key);
             }
         });
 
         glfwMakeContextCurrent(window);
         GL.createCapabilities();
-        Callback debugProc = GLUtil.setupDebugMessageCallback();
+        var debugProc = GLUtil.setupDebugMessageCallback();
 
         gears = new GLXGears();
 
@@ -135,7 +132,7 @@ public final class EmbeddedFrameDemo {
 
         // clean-up
 
-        CountDownLatch latch = new CountDownLatch(1);
+        var latch = new CountDownLatch(1);
 
         EventQueue.invokeLater(() -> {
             ef.dispose();

@@ -10,9 +10,11 @@ import sun.misc.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.libc.LibCString.*;
 
+@SuppressWarnings("removal")
 @State(Scope.Benchmark)
 public class MemCpyTest {
 
+    @SuppressWarnings("UseOfSunClasses")
     private static final Unsafe UNSAFE = Bench.getUnsafeInstance();
 
     private static final int BUFFER_SIZE = 128 * 1024;

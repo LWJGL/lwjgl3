@@ -5,6 +5,7 @@
 package org.lwjgl.demo.openxr;
 
 import org.joml.*;
+import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.openxr.*;
@@ -61,15 +62,15 @@ public class HelloOpenXRGL {
     int textureShader;
     int colorShader;
 
-    static class Swapchain {
-        XrSwapchain                      handle;
-        int                              width;
-        int                              height;
-        XrSwapchainImageOpenGLKHR.Buffer images;
-    }
+    record Swapchain(
+        XrSwapchain                      handle,
+        int                              width,
+        int                              height,
+        XrSwapchainImageOpenGLKHR.Buffer images
+    ) {}
 
-    public static void main(String[] args) throws InterruptedException {
-        HelloOpenXRGL helloOpenXR = new HelloOpenXRGL();
+    static void main() throws InterruptedException {
+        var helloOpenXR = new HelloOpenXRGL();
 
         helloOpenXR.createOpenXRInstance();
         helloOpenXR.initializeOpenXRSystem();
@@ -97,9 +98,9 @@ public class HelloOpenXRGL {
         helloOpenXR.eventDataBuffer.free();
         helloOpenXR.views.free();
         helloOpenXR.viewConfigs.free();
-        for (Swapchain swapchain : helloOpenXR.swapchains) {
-            xrDestroySwapchain(swapchain.handle);
-            swapchain.images.free();
+        for (var swapchain : helloOpenXR.swapchains) {
+            xrDestroySwapchain(swapchain.handle());
+            swapchain.images().free();
         }
 
         xrDestroySpace(helloOpenXR.xrAppSpace);
@@ -127,27 +128,27 @@ public class HelloOpenXRGL {
     }
 
     public void createOpenXRInstance() {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
 
             check(xrEnumerateInstanceExtensionProperties((ByteBuffer)null, pi, null));
-            int numExtensions = pi.get(0);
+            var numExtensions = pi.get(0);
 
-            XrExtensionProperties.Buffer properties = XRHelper.prepareExtensionProperties(stack, numExtensions);
+            var properties = XRHelper.prepareExtensionProperties(stack, numExtensions);
 
             check(xrEnumerateInstanceExtensionProperties((ByteBuffer)null, pi, properties));
 
             System.out.printf("OpenXR loaded with %d extensions:%n", numExtensions);
             System.out.println("~~~~~~~~~~~~~~~~~~");
 
-            boolean missingOpenGL = true;
+            var missingOpenGL = true;
             missingXrDebug = true;
 
             useEglGraphicsBinding = false;
-            for (int i = 0; i < numExtensions; i++) {
-                XrExtensionProperties prop = properties.get(i);
+            for (var i = 0; i < numExtensions; i++) {
+                var prop = properties.get(i);
 
-                String extensionName = prop.extensionNameString();
+                var extensionName = prop.extensionNameString();
                 System.out.println(extensionName);
 
                 if (extensionName.equals(XR_KHR_OPENGL_ENABLE_EXTENSION_NAME)) {
@@ -171,7 +172,7 @@ public class HelloOpenXRGL {
                 System.out.println("Going to use platform-specific session creation");
             }
 
-            PointerBuffer extensions = stack.mallocPointer(2);
+            var extensions = stack.mallocPointer(2);
             extensions.put(stack.UTF8(XR_KHR_OPENGL_ENABLE_EXTENSION_NAME));
             if (useEglGraphicsBinding) {
                 extensions.put(stack.UTF8(XR_MNDX_EGL_ENABLE_EXTENSION_NAME));
@@ -182,22 +183,22 @@ public class HelloOpenXRGL {
             extensions.flip();
             System.out.println("~~~~~~~~~~~~~~~~~~");
 
-            boolean useValidationLayer = false;
+            var useValidationLayer = false;
 
             check(xrEnumerateApiLayerProperties(pi, null));
-            int numLayers = pi.get(0);
+            var numLayers = pi.get(0);
 
-            XrApiLayerProperties.Buffer pLayers = XRHelper.prepareApiLayerProperties(stack, numLayers);
+            var pLayers = XRHelper.prepareApiLayerProperties(stack, numLayers);
             check(xrEnumerateApiLayerProperties(pi, pLayers));
             System.out.println(numLayers + " XR layers are available:");
-            for (int index = 0; index < numLayers; index++) {
-                XrApiLayerProperties layer = pLayers.get(index);
+            for (var index = 0; index < numLayers; index++) {
+                var layer = pLayers.get(index);
 
-                String layerName = layer.layerNameString();
+                var layerName = layer.layerNameString();
                 System.out.println(layerName);
 
                 // At the time of wring this, the OpenXR validation layers don't like EGL
-                if (!useEglGraphicsBinding && layerName.equals("XR_APILAYER_LUNARG_core_validation")) {
+                if (!useEglGraphicsBinding && "XR_APILAYER_LUNARG_core_validation".equals(layerName)) {
                     useValidationLayer = true;
                 }
             }
@@ -213,7 +214,7 @@ public class HelloOpenXRGL {
                 wantedLayers = null;
             }
 
-            XrInstanceCreateInfo createInfo = XrInstanceCreateInfo.malloc(stack)
+            var createInfo = XrInstanceCreateInfo.malloc(stack)
                 .type$Default()
                 .next(NULL)
                 .createFlags(0)
@@ -223,7 +224,7 @@ public class HelloOpenXRGL {
                 .enabledApiLayerNames(wantedLayers)
                 .enabledExtensionNames(extensions);
 
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
             System.out.println("Creating OpenXR instance...");
             check(xrCreateInstance(createInfo, pp));
             xrInstance = new XrInstance(pp.get(0), createInfo);
@@ -232,9 +233,9 @@ public class HelloOpenXRGL {
     }
 
     public void initializeOpenXRSystem() {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             //Get headset
-            LongBuffer pl = stack.longs(0);
+            var pl = stack.longs(0);
 
             check(xrGetSystem(
                 xrInstance,
@@ -254,9 +255,9 @@ public class HelloOpenXRGL {
     }
 
     public void initializeAndBindOpenGL() {
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             //Initialize OpenXR's OpenGL compatability
-            XrGraphicsRequirementsOpenGLKHR graphicsRequirements = XrGraphicsRequirementsOpenGLKHR.malloc(stack)
+            var graphicsRequirements = XrGraphicsRequirementsOpenGLKHR.malloc(stack)
                 .type$Default()
                 .next(NULL)
                 .minApiVersionSupported(0)
@@ -277,8 +278,8 @@ public class HelloOpenXRGL {
             if (maxMajorVersion < 4) {
                 throw new UnsupportedOperationException("This example requires at least OpenGL 4.0");
             }
-            int majorVersionToRequest = 4;
-            int minorVersionToRequest = 0;
+            var majorVersionToRequest = 4;
+            var minorVersionToRequest = 0;
 
             // But when the OpenXR runtime requires a later version, we should respect that.
             // As a matter of fact, the runtime on my current laptop does, so this code is actually needed.
@@ -303,8 +304,8 @@ public class HelloOpenXRGL {
             GL.createCapabilities();
 
             // Check if OpenGL version is supported by OpenXR runtime
-            int actualMajorVersion = glGetInteger(GL_MAJOR_VERSION);
-            int actualMinorVersion = glGetInteger(GL_MINOR_VERSION);
+            var actualMajorVersion = glGetInteger(GL_MAJOR_VERSION);
+            var actualMinorVersion = glGetInteger(GL_MINOR_VERSION);
 
             if (minMajorVersion > actualMajorVersion || (minMajorVersion == actualMajorVersion && minMinorVersion > actualMinorVersion)) {
                 throw new IllegalStateException(
@@ -321,7 +322,7 @@ public class HelloOpenXRGL {
             }
 
             //Bind the OpenGL context to the OpenXR instance and create the session
-            PointerBuffer pp = stack.mallocPointer(1);
+            var pp = stack.mallocPointer(1);
             check(xrCreateSession(
                 xrInstance,
                 XRHelper.createGraphicsBindingOpenGL(
@@ -340,7 +341,7 @@ public class HelloOpenXRGL {
             xrSession = new XrSession(pp.get(0), xrInstance);
 
             if (!missingXrDebug && !useEglGraphicsBinding) {
-                XrDebugUtilsMessengerCreateInfoEXT ciDebugUtils = XrDebugUtilsMessengerCreateInfoEXT.calloc(stack)
+                var ciDebugUtils = XrDebugUtilsMessengerCreateInfoEXT.calloc(stack)
                     .type$Default()
                     .messageSeverities(
                         XR_DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT |
@@ -353,8 +354,8 @@ public class HelloOpenXRGL {
                         XR_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT |
                         XR_DEBUG_UTILS_MESSAGE_TYPE_CONFORMANCE_BIT_EXT
                     )
-                    .userCallback((messageSeverity, messageTypes, pCallbackData, userData) -> {
-                        XrDebugUtilsMessengerCallbackDataEXT callbackData = XrDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
+                    .userCallback((_, _, pCallbackData, _) -> {
+                        var callbackData = XrDebugUtilsMessengerCallbackDataEXT.create(pCallbackData);
                         System.out.println("XR Debug Utils: " + callbackData.messageString());
                         return 0;
                     });
@@ -367,8 +368,8 @@ public class HelloOpenXRGL {
     }
 
     public void createXRReferenceSpace() {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
             check(xrCreateReferenceSpace(
                 xrSession,
@@ -391,8 +392,8 @@ public class HelloOpenXRGL {
     }
 
     public void createXRSwapchains() {
-        try (MemoryStack stack = stackPush()) {
-            XrSystemProperties systemProperties = XrSystemProperties.calloc(stack)
+        try (var stack = stackPush()) {
+            var systemProperties = XrSystemProperties.calloc(stack)
                 .type$Default();
             check(xrGetSystemProperties(xrInstance, systemID, systemProperties));
 
@@ -400,18 +401,18 @@ public class HelloOpenXRGL {
                 memUTF8(memAddress(systemProperties.systemName())),
                 systemProperties.vendorId());
 
-            XrSystemTrackingProperties trackingProperties = systemProperties.trackingProperties();
+            var trackingProperties = systemProperties.trackingProperties();
             System.out.printf("Headset orientationTracking:%b positionTracking:%b \n",
                 trackingProperties.orientationTracking(),
                 trackingProperties.positionTracking());
 
-            XrSystemGraphicsProperties graphicsProperties = systemProperties.graphicsProperties();
+            var graphicsProperties = systemProperties.graphicsProperties();
             System.out.printf("Headset MaxWidth:%d MaxHeight:%d MaxLayerCount:%d \n",
                 graphicsProperties.maxSwapchainImageWidth(),
                 graphicsProperties.maxSwapchainImageHeight(),
                 graphicsProperties.maxLayerCount());
 
-            IntBuffer pi = stack.mallocInt(1);
+            var pi = stack.mallocInt(1);
 
             check(xrEnumerateViewConfigurationViews(xrInstance, systemID, viewConfigType, pi, null));
             viewConfigs = XRHelper.fill(
@@ -421,7 +422,7 @@ public class HelloOpenXRGL {
             );
 
             check(xrEnumerateViewConfigurationViews(xrInstance, systemID, viewConfigType, pi, viewConfigs));
-            int viewCountNumber = pi.get(0);
+            var viewCountNumber = pi.get(0);
 
             views = XRHelper.fill(
                 XrView.calloc(viewCountNumber),
@@ -431,7 +432,7 @@ public class HelloOpenXRGL {
 
             if (viewCountNumber > 0) {
                 check(xrEnumerateSwapchainFormats(xrSession, pi, null));
-                LongBuffer swapchainFormats = stack.mallocLong(pi.get(0));
+                var swapchainFormats = stack.mallocLong(pi.get(0));
                 check(xrEnumerateSwapchainFormats(xrSession, pi, swapchainFormats));
 
                 long[] desiredSwapchainFormats = {
@@ -445,8 +446,8 @@ public class HelloOpenXRGL {
                 };
 
                 out:
-                for (long glFormatIter : desiredSwapchainFormats) {
-                    for (int i = 0; i < swapchainFormats.limit(); i++) {
+                for (var glFormatIter : desiredSwapchainFormats) {
+                    for (var i = 0; i < swapchainFormats.limit(); i++) {
                         if (glFormatIter == swapchainFormats.get(i)) {
                             glColorFormat = glFormatIter;
                             break out;
@@ -459,12 +460,10 @@ public class HelloOpenXRGL {
                 }
 
                 swapchains = new Swapchain[viewCountNumber];
-                for (int i = 0; i < viewCountNumber; i++) {
-                    XrViewConfigurationView viewConfig = viewConfigs.get(i);
+                for (var i = 0; i < viewCountNumber; i++) {
+                    var viewConfig = viewConfigs.get(i);
 
-                    Swapchain swapchainWrapper = new Swapchain();
-
-                    XrSwapchainCreateInfo swapchainCreateInfo = XrSwapchainCreateInfo.malloc(stack)
+                    var swapchainCreateInfo = XrSwapchainCreateInfo.malloc(stack)
                         .type$Default()
                         .next(NULL)
                         .createFlags(0)
@@ -477,25 +476,22 @@ public class HelloOpenXRGL {
                         .arraySize(1)
                         .mipCount(1);
 
-                    PointerBuffer pp = stack.mallocPointer(1);
+                    var pp = stack.mallocPointer(1);
                     check(xrCreateSwapchain(xrSession, swapchainCreateInfo, pp));
 
-                    swapchainWrapper.handle = new XrSwapchain(pp.get(0), xrSession);
-                    swapchainWrapper.width = swapchainCreateInfo.width();
-                    swapchainWrapper.height = swapchainCreateInfo.height();
+                    var swapchainHandle = new XrSwapchain(pp.get(0), xrSession);
 
-                    check(xrEnumerateSwapchainImages(swapchainWrapper.handle, pi, null));
-                    int imageCount = pi.get(0);
+                    check(xrEnumerateSwapchainImages(swapchainHandle, pi, null));
+                    var imageCount = pi.get(0);
 
-                    XrSwapchainImageOpenGLKHR.Buffer swapchainImageBuffer = XRHelper.fill(
+                    var swapchainImageBuffer = XRHelper.fill(
                         XrSwapchainImageOpenGLKHR.calloc(imageCount),
                         XrSwapchainImageOpenGLKHR.TYPE,
                         XR_TYPE_SWAPCHAIN_IMAGE_OPENGL_KHR
                     );
 
-                    check(xrEnumerateSwapchainImages(swapchainWrapper.handle, pi, XrSwapchainImageBaseHeader.create(swapchainImageBuffer)));
-                    swapchainWrapper.images = swapchainImageBuffer;
-                    swapchains[i] = swapchainWrapper;
+                    check(xrEnumerateSwapchainImages(swapchainHandle, pi, XrSwapchainImageBaseHeader.create(swapchainImageBuffer)));
+                    swapchains[i] = new Swapchain(swapchainHandle, swapchainCreateInfo.width(), swapchainCreateInfo.height(), swapchainImageBuffer);
                 }
             }
         }
@@ -504,15 +500,15 @@ public class HelloOpenXRGL {
     private void createOpenGLResourses() {
         swapchainFramebuffer = glGenFramebuffers();
         depthTextures = new HashMap<>(0);
-        for (Swapchain swapchain : swapchains) {
-            for (XrSwapchainImageOpenGLKHR swapchainImage : swapchain.images) {
-                int texture = glGenTextures();
+        for (var swapchain : swapchains) {
+            for (var swapchainImage : swapchain.images()) {
+                var texture = glGenTextures();
                 glBindTexture(GL_TEXTURE_2D, texture);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
                 glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-                glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT32, swapchain.width, swapchain.height, 0, GL_DEPTH_COMPONENT, GL_FLOAT, (ByteBuffer)null);
+                glTexImage2D(GL_TEXTURE_2D, 0, GL_DEPTH_COMPONENT32, swapchain.width(), swapchain.height(), 0, GL_DEPTH_COMPONENT, GL_FLOAT, (ByteBuffer)null);
                 depthTextures.put(swapchainImage, texture);
             }
         }
@@ -522,19 +518,15 @@ public class HelloOpenXRGL {
         colorShader = ShadersGL.createShaderProgram(ShadersGL.colVertShader, ShadersGL.colFragShader);
         screenShader = ShadersGL.createShaderProgram(ShadersGL.screenVertShader, ShadersGL.texFragShader);
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             {
                 cubeVertexBuffer = glGenBuffers();
                 glBindBuffer(GL_ARRAY_BUFFER, cubeVertexBuffer);
-                FloatBuffer fp = stack.mallocFloat(Geometry.cubeVertices.length);
-                fp.put(Geometry.cubeVertices).flip();
-                glBufferData(GL_ARRAY_BUFFER, fp, GL_STATIC_DRAW);
+                glBufferData(GL_ARRAY_BUFFER, stack.floats(Geometry.cubeVertices), GL_STATIC_DRAW);
 
                 cubeIndexBuffer = glGenBuffers();
                 glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, cubeIndexBuffer);
-                ShortBuffer sp = stack.mallocShort(Geometry.cubeIndices.length);
-                sp.put(Geometry.cubeIndices).flip();
-                glBufferData(GL_ELEMENT_ARRAY_BUFFER, sp, GL_STATIC_DRAW);
+                glBufferData(GL_ELEMENT_ARRAY_BUFFER, stack.shorts(Geometry.cubeIndices), GL_STATIC_DRAW);
 
                 cubeVAO = glGenVertexArrays();
                 glBindVertexArray(cubeVAO);
@@ -548,9 +540,7 @@ public class HelloOpenXRGL {
                 quadVertexBuffer = glGenBuffers();
                 glBindVertexArray(quadVAO);
                 glBindBuffer(GL_ARRAY_BUFFER, quadVertexBuffer);
-                FloatBuffer fp = stack.mallocFloat(Geometry.quadVertices.length);
-                fp.put(Geometry.quadVertices).flip();
-                glBufferData(GL_ARRAY_BUFFER, fp, GL_STATIC_DRAW);
+                glBufferData(GL_ARRAY_BUFFER, stack.floats(Geometry.quadVertices), GL_STATIC_DRAW);
                 glEnableVertexAttribArray(0);
                 glVertexAttribPointer(0, 2, GL_FLOAT, false, 4 * 4, 0);
                 glEnableVertexAttribArray(1);
@@ -565,30 +555,26 @@ public class HelloOpenXRGL {
 
     private boolean pollEvents() {
         glfwPollEvents();
-        XrEventDataBaseHeader event = readNextOpenXREvent();
+        var event = readNextOpenXREvent();
         if (event == null) {
             return false;
         }
 
         do {
             switch (event.type()) {
-                case XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING: {
-                    XrEventDataInstanceLossPending instanceLossPending = XrEventDataInstanceLossPending.create(event);
+                case XR_TYPE_EVENT_DATA_INSTANCE_LOSS_PENDING -> {
+                    var instanceLossPending = XrEventDataInstanceLossPending.create(event);
                     System.err.printf("XrEventDataInstanceLossPending by %d\n", instanceLossPending.lossTime());
                     //*requestRestart = true;
                     return true;
                 }
-                case XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED: {
-                    XrEventDataSessionStateChanged sessionStateChangedEvent = XrEventDataSessionStateChanged.create(event);
+                case XR_TYPE_EVENT_DATA_SESSION_STATE_CHANGED -> {
+                    var sessionStateChangedEvent = XrEventDataSessionStateChanged.create(event);
                     return OpenXRHandleSessionStateChangedEvent(sessionStateChangedEvent/*, requestRestart*/);
                 }
-                case XR_TYPE_EVENT_DATA_INTERACTION_PROFILE_CHANGED:
-                    break;
-                case XR_TYPE_EVENT_DATA_REFERENCE_SPACE_CHANGE_PENDING:
-                default: {
-                    System.out.printf("Ignoring event type %d\n", event.type());
-                    break;
+                case XR_TYPE_EVENT_DATA_INTERACTION_PROFILE_CHANGED -> {
                 }
+                default -> System.out.printf("Ignoring event type %d\n", event.type());
             }
             event = readNextOpenXREvent();
         }
@@ -597,16 +583,16 @@ public class HelloOpenXRGL {
         return false;
     }
 
-    private XrEventDataBaseHeader readNextOpenXREvent() {
+    private @Nullable XrEventDataBaseHeader readNextOpenXREvent() {
         // It is sufficient to just clear the XrEventDataBuffer header to
         // XR_TYPE_EVENT_DATA_BUFFER rather than recreate it every time
         eventDataBuffer.clear();
         eventDataBuffer.type$Default();
-        int result = xrPollEvent(xrInstance, eventDataBuffer);
+        var result = xrPollEvent(xrInstance, eventDataBuffer);
         if (result == XR_SUCCESS) {
-            XrEventDataBaseHeader header = XrEventDataBaseHeader.create(eventDataBuffer.address());
+            var header = XrEventDataBaseHeader.create(eventDataBuffer.address());
             if (header.type() == XR_TYPE_EVENT_DATA_EVENTS_LOST) {
-                XrEventDataEventsLost dataEventsLost = XrEventDataEventsLost.create(header);
+                var dataEventsLost = XrEventDataEventsLost.create(header);
                 System.out.printf("%d events lost\n", dataEventsLost.lostEventCount());
             }
             return header;
@@ -618,7 +604,7 @@ public class HelloOpenXRGL {
     }
 
     boolean OpenXRHandleSessionStateChangedEvent(XrEventDataSessionStateChanged stateChangedEvent) {
-        int oldState = sessionState;
+        var oldState = sessionState;
         sessionState = stateChangedEvent.state();
 
         System.out.printf("XrEventDataSessionStateChanged: state %s->%s session=%d time=%d\n", oldState, sessionState, stateChangedEvent.session(), stateChangedEvent.time());
@@ -628,10 +614,10 @@ public class HelloOpenXRGL {
             return false;
         }
 
-        switch (sessionState) {
-            case XR_SESSION_STATE_READY: {
+        return switch (sessionState) {
+            case XR_SESSION_STATE_READY -> {
                 assert (xrSession != null);
-                try (MemoryStack stack = stackPush()) {
+                try (var stack = stackPush()) {
                     check(xrBeginSession(
                         xrSession,
                         XrSessionBeginInfo.malloc(stack)
@@ -640,33 +626,30 @@ public class HelloOpenXRGL {
                             .primaryViewConfigurationType(viewConfigType)
                     ));
                     sessionRunning = true;
-                    return false;
+                    yield false;
                 }
             }
-            case XR_SESSION_STATE_STOPPING: {
+            case XR_SESSION_STATE_STOPPING -> {
                 assert (xrSession != null);
                 sessionRunning = false;
                 check(xrEndSession(xrSession));
-                return false;
+                yield false;
             }
-            case XR_SESSION_STATE_EXITING: {
+            case XR_SESSION_STATE_EXITING ->
                 // Do not attempt to restart because user closed this session.
                 //*requestRestart = false;
-                return true;
-            }
-            case XR_SESSION_STATE_LOSS_PENDING: {
+                true;
+            case XR_SESSION_STATE_LOSS_PENDING ->
                 // Poll for a new instance.
                 //*requestRestart = true;
-                return true;
-            }
-            default:
-                return false;
-        }
+                true;
+            default -> false;
+        };
     }
 
     private void renderFrameOpenXR() {
-        try (MemoryStack stack = stackPush()) {
-            XrFrameState frameState = XrFrameState.calloc(stack)
+        try (var stack = stackPush()) {
+            var frameState = XrFrameState.calloc(stack)
                 .type$Default();
 
             check(xrWaitFrame(
@@ -682,12 +665,12 @@ public class HelloOpenXRGL {
                     .type$Default()
             ));
 
-            XrCompositionLayerProjection layerProjection = XrCompositionLayerProjection.calloc(stack)
+            var layerProjection = XrCompositionLayerProjection.calloc(stack)
                 .type$Default();
 
-            PointerBuffer layers = stack.callocPointer(1);
+            var layers = stack.callocPointer(1);
 
-            boolean didRender = false;
+            var didRender = false;
             if (frameState.shouldRender()) {
                 if (renderLayerOpenXR(stack, frameState.predictedDisplayTime(), layerProjection)) {
                     layers.put(0, layerProjection);
@@ -713,10 +696,10 @@ public class HelloOpenXRGL {
     }
 
     private boolean renderLayerOpenXR(MemoryStack stack, long predictedDisplayTime, XrCompositionLayerProjection layer) {
-        XrViewState viewState = XrViewState.calloc(stack)
+        var viewState = XrViewState.calloc(stack)
             .type$Default();
 
-        IntBuffer pi = stack.mallocInt(1);
+        var pi = stack.mallocInt(1);
         check(xrLocateViews(
             xrSession,
             XrViewLocateInfo.malloc(stack)
@@ -735,56 +718,56 @@ public class HelloOpenXRGL {
             return false;  // There is no valid tracking poses for the views.
         }
 
-        int viewCountOutput = pi.get(0);
+        var viewCountOutput = pi.get(0);
         assert (viewCountOutput == views.capacity());
         assert (viewCountOutput == viewConfigs.capacity());
         assert (viewCountOutput == swapchains.length);
 
-        XrCompositionLayerProjectionView.Buffer projectionLayerViews = XRHelper.fill(
+        var projectionLayerViews = XRHelper.fill(
             XrCompositionLayerProjectionView.calloc(viewCountOutput, stack),
             XrCompositionLayerProjectionView.TYPE,
             XR_TYPE_COMPOSITION_LAYER_PROJECTION_VIEW
         );
 
         // Render view to the appropriate part of the swapchain image.
-        for (int viewIndex = 0; viewIndex < viewCountOutput; viewIndex++) {
+        for (var viewIndex = 0; viewIndex < viewCountOutput; viewIndex++) {
             // Each view has a separate swapchain which is acquired, rendered to, and released.
-            Swapchain viewSwapchain = swapchains[viewIndex];
+            var viewSwapchain = swapchains[viewIndex];
 
             check(xrAcquireSwapchainImage(
-                viewSwapchain.handle,
+                viewSwapchain.handle(),
                 XrSwapchainImageAcquireInfo.calloc(stack)
                     .type$Default(),
                 pi
             ));
-            int swapchainImageIndex = pi.get(0);
+            var swapchainImageIndex = pi.get(0);
 
             check(xrWaitSwapchainImage(
-                viewSwapchain.handle,
+                viewSwapchain.handle(),
                 XrSwapchainImageWaitInfo.malloc(stack)
                     .type$Default()
                     .next(NULL)
                     .timeout(XR_INFINITE_DURATION)
             ));
 
-            XrCompositionLayerProjectionView projectionLayerView = projectionLayerViews.get(viewIndex)
+            var projectionLayerView = projectionLayerViews.get(viewIndex)
                 .pose(views.get(viewIndex).pose())
                 .fov(views.get(viewIndex).fov())
                 .subImage(si -> si
-                    .swapchain(viewSwapchain.handle)
+                    .swapchain(viewSwapchain.handle())
                     .imageRect(rect -> rect
                         .offset(offset -> offset
                             .x(0)
                             .y(0))
                         .extent(extent -> extent
-                            .width(viewSwapchain.width)
-                            .height(viewSwapchain.height)
+                            .width(viewSwapchain.width())
+                            .height(viewSwapchain.height())
                         )));
 
-            OpenGLRenderView(projectionLayerView, viewSwapchain.images.get(swapchainImageIndex), viewIndex);
+            OpenGLRenderView(projectionLayerView, viewSwapchain.images().get(swapchainImageIndex), viewIndex);
 
             check(xrReleaseSwapchainImage(
-                viewSwapchain.handle,
+                viewSwapchain.handle(),
                 XrSwapchainImageReleaseInfo.calloc(stack)
                     .type$Default()
             ));
@@ -795,11 +778,11 @@ public class HelloOpenXRGL {
         return true;
     }
 
-    private static Matrix4f modelviewMatrix  = new Matrix4f();
-    private static Matrix4f projectionMatrix = new Matrix4f();
-    private static Matrix4f viewMatrix       = new Matrix4f();
+    private static final Matrix4f modelviewMatrix  = new Matrix4f();
+    private static final Matrix4f projectionMatrix = new Matrix4f();
+    private static final Matrix4f viewMatrix       = new Matrix4f();
 
-    private static FloatBuffer mvpMatrix = BufferUtils.createFloatBuffer(16);
+    private static final FloatBuffer mvpMatrix = BufferUtils.createFloatBuffer(16);
 
     private void OpenGLRenderView(XrCompositionLayerProjectionView layerView, XrSwapchainImageOpenGLKHR swapchainImage, int viewIndex) {
         glBindFramebuffer(GL_FRAMEBUFFER, swapchainFramebuffer);
@@ -807,7 +790,7 @@ public class HelloOpenXRGL {
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, swapchainImage.image(), 0);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_TEXTURE_2D, depthTextures.get(swapchainImage), 0);
 
-        XrRect2Di imageRect = layerView.subImage().imageRect();
+        var imageRect = layerView.subImage().imageRect();
         glViewport(
             imageRect.offset().x(),
             imageRect.offset().y(),
@@ -824,9 +807,9 @@ public class HelloOpenXRGL {
         glCullFace(GL_BACK);
         glEnable(GL_DEPTH_TEST);
 
-        XrPosef       pose        = layerView.pose();
-        XrVector3f    pos         = pose.position$();
-        XrQuaternionf orientation = pose.orientation();
+        var pose        = layerView.pose();
+        var pos         = pose.position$();
+        var orientation = pose.orientation();
         XRHelper.applyProjectionToMatrix(projectionMatrix.identity(), layerView.fov(), 0.1f, 100f, false);
         viewMatrix.translationRotateScaleInvert(
             pos.x(), pos.y(), pos.z(),
@@ -859,16 +842,16 @@ public class HelloOpenXRGL {
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
         if (viewIndex == 0 || true) { // The view to the GLFW window
-            try (MemoryStack stack = stackPush()) {
-                Swapchain swapchain = swapchains[viewIndex];
+            try (var stack = stackPush()) {
+                var swapchain = swapchains[viewIndex];
 
-                IntBuffer ww = stack.mallocInt(1);
-                IntBuffer wh = stack.mallocInt(1);
+                var ww = stack.mallocInt(1);
+                var wh = stack.mallocInt(1);
                 glfwGetWindowSize(window, ww, wh);
 
-                int wh2 = (int)(((float)swapchain.height / swapchain.width) * ww.get(0));
+                var wh2 = (int)(((float)swapchain.height() / swapchain.width()) * ww.get(0));
                 if (wh2 > wh.get(0)) {
-                    int ww2 = (int)(((float)swapchain.width / swapchain.height) * wh.get(0));
+                    var ww2 = (int)(((float)swapchain.width() / swapchain.height()) * wh.get(0));
                     glViewport(ww2 * viewIndex, 0, ww2, wh.get(0));
                 } else {
                     glViewport(ww.get(0) * viewIndex, 0, ww.get(0), wh2);
@@ -886,29 +869,22 @@ public class HelloOpenXRGL {
         }
     }
 
-    public void check(int result) throws IllegalStateException {
+    public void check(int result) {
         if (XR_SUCCEEDED(result)) {
             return;
         }
 
         if (xrInstance != null) {
-            ByteBuffer str = stackMalloc(XR_MAX_RESULT_STRING_SIZE);
+            var str = stackMalloc(XR_MAX_RESULT_STRING_SIZE);
             if (xrResultToString(xrInstance, result, str) >= 0) {
-                throw new XrResultException(memUTF8(str, memLengthNT1(str)));
+                throw new IllegalStateException(memUTF8(str, memLengthNT1(str)));
             }
         }
 
-        throw new XrResultException("XR method returned " + result);
+        throw new IllegalStateException("XR method returned " + result);
     }
 
-    @SuppressWarnings("serial")
-    public static class XrResultException extends RuntimeException {
-        public XrResultException(String s) {
-            super(s);
-        }
-    }
-
-    private static class Geometry {
+    private static final class Geometry {
 
         static float[] cubeVertices = {
             -0.5f, 0.5f, -0.5f, 0.25f, 0f, 0f, -0.5f, -0.5f, 0.5f, 0.25f, 0f, 0f, -0.5f, -0.5f, -0.5f, 0.25f, 0f, 0f, -0.5f, 0.5f, -0.5f, 0.25f, 0f, 0f, -0.5f, 0.5f, 0.5f, 0.25f, 0f, 0f, -0.5f, -0.5f, 0.5f, 0.25f, 0f, 0f,

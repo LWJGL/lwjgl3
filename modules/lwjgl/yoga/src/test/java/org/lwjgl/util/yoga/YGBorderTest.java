@@ -18,9 +18,9 @@ import static org.testng.AssertJUnit.assertEquals;
 public class YGBorderTest {
     @Test
     public void test_border_no_size() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setBorder(YogaEdge.LEFT, 10f);
         root.setBorder(YogaEdge.TOP, 10f);
@@ -45,16 +45,16 @@ public class YGBorderTest {
 
     @Test
     public void test_border_container_match_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setBorder(YogaEdge.LEFT, 10f);
         root.setBorder(YogaEdge.TOP, 10f);
         root.setBorder(YogaEdge.RIGHT, 10f);
         root.setBorder(YogaEdge.BOTTOM, 10f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(10f);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
@@ -87,9 +87,9 @@ public class YGBorderTest {
 
     @Test
     public void test_border_flex_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setBorder(YogaEdge.LEFT, 10f);
         root.setBorder(YogaEdge.TOP, 10f);
@@ -98,7 +98,7 @@ public class YGBorderTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexGrow(1f);
         root_child0.setWidth(10f);
         root.addChildAt(root_child0, 0);
@@ -131,9 +131,9 @@ public class YGBorderTest {
 
     @Test
     public void test_border_stretch_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setBorder(YogaEdge.LEFT, 10f);
         root.setBorder(YogaEdge.TOP, 10f);
@@ -142,7 +142,7 @@ public class YGBorderTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
         root.setDirection(YogaDirection.LTR);
@@ -174,9 +174,9 @@ public class YGBorderTest {
 
     @Test
     public void test_border_center_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setJustifyContent(YogaJustify.CENTER);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
@@ -186,7 +186,7 @@ public class YGBorderTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(10f);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);

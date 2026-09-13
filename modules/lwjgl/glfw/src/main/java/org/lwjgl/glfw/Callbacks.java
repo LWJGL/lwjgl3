@@ -31,7 +31,7 @@ public final class Callbacks {
             check(window);
         }
 
-        for (long callback : new long[] {
+        for (var callback : new long[] {
             GLFW.Functions.SetWindowPosCallback,
             GLFW.Functions.SetWindowSizeCallback,
             GLFW.Functions.SetWindowCloseCallback,
@@ -50,7 +50,7 @@ public final class Callbacks {
             GLFW.Functions.SetScrollCallback,
             GLFW.Functions.SetDropCallback
         }) {
-            long prevCB = invokePPP(window, NULL, callback);
+            var prevCB = invokePPP(window, NULL, callback);
             if (prevCB != NULL) {
                 Callback.free(prevCB);
             }

@@ -4,98 +4,104 @@
  */
 package org.lwjgl.demo.openxr;
 
-import org.lwjgl.system.*;
-
-import java.nio.*;
-
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.opengl.GL20.*;
 import static org.lwjgl.system.MemoryStack.*;
 
 final class ShadersGL {
 
-    static final String texVertShader = "#version 330 core\n" +
-                                        "layout (location = 0) in vec3 aPos;\n" +
-                                        "layout (location = 1) in vec2 aTexCoord;\n" +
-                                        "\n" +
-                                        "out vec2 TexCoord;\n" +
-                                        "\n" +
-                                        "uniform mat4 model;\n" +
-                                        "uniform mat4 view;\n" +
-                                        "uniform mat4 projection;\n" +
-                                        "\n" +
-                                        "void main()\n" +
-                                        "{\n" +
-                                        "    gl_Position = projection * view * model * vec4(aPos, 1.0);\n" +
-                                        "    TexCoord = vec2(aTexCoord.x, aTexCoord.y);\n" +
-                                        "}";
+    static final String texVertShader =
+        """
+        #version 330 core
+        layout (location = 0) in vec3 aPos;
+        layout (location = 1) in vec2 aTexCoord;
+        
+        out vec2 TexCoord;
+        
+        uniform mat4 model;
+        uniform mat4 view;
+        uniform mat4 projection;
+        
+        void main()
+        {
+            gl_Position = projection * view * model * vec4(aPos, 1.0);
+            TexCoord = vec2(aTexCoord.x, aTexCoord.y);
+        }""";
 
-    static final String screenVertShader = "#version 330 core\n" +
-                                           "layout (location = 0) in vec2 aPos;\n" +
-                                           "layout (location = 1) in vec2 aTexCoords;\n" +
-                                           "\n" +
-                                           "out vec2 TexCoords;\n" +
-                                           "\n" +
-                                           "void main()\n" +
-                                           "{\n" +
-                                           "    TexCoords = aTexCoords;\n" +
-                                           "    gl_Position = vec4(aPos.x, aPos.y, 0.0, 1.0); \n" +
-                                           "}";
+    static final String screenVertShader =
+        """
+        #version 330 core
+        layout (location = 0) in vec2 aPos;
+        layout (location = 1) in vec2 aTexCoords;
+        
+        out vec2 TexCoords;
+        
+        void main()
+        {
+            TexCoords = aTexCoords;
+            gl_Position = vec4(aPos.x, aPos.y, 0.0, 1.0);
+        }""";
 
-    static final String texFragShader = "#version 330 core\n" +
-                                        "out vec4 FragColor;\n" +
-                                        "\n" +
-                                        "in vec2 TexCoords;\n" +
-                                        "\n" +
-                                        "uniform sampler2D textureSampler;\n" +
-                                        "\n" +
-                                        "void main()\n" +
-                                        "{\n" +
-                                        "    vec3 col = texture(textureSampler, TexCoords).rgb;\n" +
-                                        "    FragColor = vec4(col, 1.0);\n" +
-                                        "}";
+    static final String texFragShader =
+        """
+        #version 330 core
+        out vec4 FragColor;
+        
+        in vec2 TexCoords;
+        
+        uniform sampler2D textureSampler;
+        
+        void main()
+        {
+            vec3 col = texture(textureSampler, TexCoords).rgb;
+            FragColor = vec4(col, 1.0);
+        }""";
 
-    static final String colVertShader = "#version 330 core\n" +
-                                        "layout (location = 0) in vec3 aPos;\n" +
-                                        "layout (location = 1) in vec3 aColorIn;\n" +
-                                        "\n" +
-                                        "out vec3 Color;\n" +
-                                        "\n" +
-                                        "uniform mat4 model;\n" +
-                                        "uniform mat4 view;\n" +
-                                        "uniform mat4 projection;\n" +
-                                        "\n" +
-                                        "void main()\n" +
-                                        "{\n" +
-                                        "    //gl_Position = transform * vec4(aPos, 1.0f);\n" +
-                                        "    gl_Position = projection * view * model * vec4(aPos, 1.0);\n" +
-                                        "    Color = aColorIn;\n" +
-                                        "}";
+    static final String colVertShader =
+        """
+        #version 330 core
+        layout (location = 0) in vec3 aPos;
+        layout (location = 1) in vec3 aColorIn;
+        
+        out vec3 Color;
+        
+        uniform mat4 model;
+        uniform mat4 view;
+        uniform mat4 projection;
+        
+        void main()
+        {
+            //gl_Position = transform * vec4(aPos, 1.0f);
+            gl_Position = projection * view * model * vec4(aPos, 1.0);
+            Color = aColorIn;
+        }""";
 
-    static final String colFragShader = "#version 330 core\n" +
-                                        "in vec3 Color;" +
-                                        "out vec4 FragColor;\n" +
-                                        "void main()\n" +
-                                        "{\n" +
-                                        "   FragColor = vec4(Color, 1.0f);\n" +
-                                        "}";
+    static final String colFragShader =
+        """
+        #version 330 core
+        in vec3 Color;\
+        out vec4 FragColor;
+        void main()
+        {
+           FragColor = vec4(Color, 1.0f);
+        }""";
 
 
     private ShadersGL() {
     }
 
     static int createShaderProgram(String vertexShaderGlsl, String fragmentShaderGlsl) {
-        int vertexShader = glCreateShader(GL_VERTEX_SHADER);
+        var vertexShader = glCreateShader(GL_VERTEX_SHADER);
         glShaderSource(vertexShader, vertexShaderGlsl);
         glCompileShader(vertexShader);
         checkShader(vertexShader);
 
-        int fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+        var fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
         glShaderSource(fragmentShader, fragmentShaderGlsl);
         glCompileShader(fragmentShader);
         checkShader(fragmentShader);
 
-        int program = glCreateProgram();
+        var program = glCreateProgram();
 
         glAttachShader(program, vertexShader);
         glAttachShader(program, fragmentShader);
@@ -109,8 +115,8 @@ final class ShadersGL {
     }
 
     static void checkShader(int shader) {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
             glGetShaderiv(shader, GL_COMPILE_STATUS, pi);
             if (pi.get(0) == GL_FALSE) {
                 throw new IllegalStateException("Compile shader failed: " + glGetShaderInfoLog(shader, 4096));
@@ -119,8 +125,8 @@ final class ShadersGL {
     }
 
     static void checkProgram(int program) {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
             glGetProgramiv(program, GL_LINK_STATUS, pi);
             if (pi.get(0) == GL_FALSE) {
                 throw new IllegalStateException("Link program failed: " + glGetProgramInfoLog(program, 4096));

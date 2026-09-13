@@ -4,7 +4,7 @@
  */
 package org.lwjgl.util.yoga;
 
-public class YogaConfigFactory {
+public final class YogaConfigFactory {
 
     static YogaConfig create() {
         return new YogaConfig();

@@ -50,10 +50,10 @@ public final class Image {
             throw new RuntimeException(e);
         }
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer w    = stack.mallocInt(1);
-            IntBuffer h    = stack.mallocInt(1);
-            IntBuffer comp = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var w    = stack.mallocInt(1);
+            var h    = stack.mallocInt(1);
+            var comp = stack.mallocInt(1);
 
             // Use info to read image metadata without decoding the entire image.
             // We don't need this for this demo, just testing the API.
@@ -80,7 +80,7 @@ public final class Image {
         }
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String imagePath;
         if (args.length == 0) {
             System.out.println("Use 'ant demo -Dclass=org.lwjgl.demo.stb.Image -Dargs=<path>' to load a different image.\n");
@@ -131,10 +131,10 @@ public final class Image {
         glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 2);
         glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 1);
 
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
 
-        ww = max(800, min(w, vidmode.width() - 160));
-        wh = max(600, min(h, vidmode.height() - 120));
+        ww = clamp(w, 800, vidmode.width() - 160);
+        wh = clamp(h, 600, vidmode.height() - 120);
 
         this.window = glfwCreateWindow(ww, wh, "STB Image Demo", NULL, NULL);
         if (window == NULL) {
@@ -148,15 +148,14 @@ public final class Image {
             (vidmode.height() - wh) / 2
         );
 
-        glfwSetWindowRefreshCallback(window, window -> render());
+        glfwSetWindowRefreshCallback(window, _ -> render());
         glfwSetWindowSizeCallback(window, this::windowSizeChanged);
         glfwSetFramebufferSizeCallback(window, Image::framebufferSizeChanged);
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, _) -> {
             switch (key) {
-                case GLFW_KEY_LEFT_CONTROL:
-                case GLFW_KEY_RIGHT_CONTROL:
-                    ctrlDown = action != GLFW_RELEASE;
+                case GLFW_KEY_LEFT_CONTROL,
+                     GLFW_KEY_RIGHT_CONTROL -> ctrlDown = action != GLFW_RELEASE;
             }
 
             if (action == GLFW_RELEASE) {
@@ -164,27 +163,20 @@ public final class Image {
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
-                case GLFW_KEY_KP_ADD:
-                case GLFW_KEY_EQUAL:
-                    setScale(scale + 1);
-                    break;
-                case GLFW_KEY_KP_SUBTRACT:
-                case GLFW_KEY_MINUS:
-                    setScale(scale - 1);
-                    break;
-                case GLFW_KEY_0:
-                case GLFW_KEY_KP_0:
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+                case GLFW_KEY_KP_ADD,
+                     GLFW_KEY_EQUAL -> setScale(scale + 1);
+                case GLFW_KEY_KP_SUBTRACT,
+                     GLFW_KEY_MINUS -> setScale(scale - 1);
+                case GLFW_KEY_0, GLFW_KEY_KP_0 -> {
                     if (ctrlDown) {
                         setScale(0);
                     }
-                    break;
+                }
             }
         });
 
-        glfwSetScrollCallback(window, (window, xoffset, yoffset) -> {
+        glfwSetScrollCallback(window, (_, _, yoffset) -> {
             if (ctrlDown) {
                 setScale(scale + (int)yoffset);
             }
@@ -206,12 +198,12 @@ public final class Image {
     }
 
     private void premultiplyAlpha() {
-        int stride = w * 4;
-        for (int y = 0; y < h; y++) {
-            for (int x = 0; x < w; x++) {
-                int i = y * stride + x * 4;
+        var stride = w * 4;
+        for (var y = 0; y < h; y++) {
+            for (var x = 0; x < w; x++) {
+                var i = y * stride + x * 4;
 
-                float alpha = (image.get(i + 3) & 0xFF) / 255.0f;
+                var alpha = (image.get(i + 3) & 0xFF) / 255.0f;
                 image.put(i + 0, (byte)round(((image.get(i + 0) & 0xFF) * alpha)));
                 image.put(i + 1, (byte)round(((image.get(i + 1) & 0xFF) * alpha)));
                 image.put(i + 2, (byte)round(((image.get(i + 2) & 0xFF) * alpha)));
@@ -220,7 +212,7 @@ public final class Image {
     }
 
     private int createTexture() {
-        int texID = glGenTextures();
+        var texID = glGenTextures();
 
         glBindTexture(GL_TEXTURE_2D, texID);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
@@ -245,15 +237,15 @@ public final class Image {
 
         glTexImage2D(GL_TEXTURE_2D, 0, format, w, h, 0, format, GL_UNSIGNED_BYTE, image);
 
-        ByteBuffer input_pixels = image;
-        int        input_w      = w;
-        int        input_h      = h;
-        int        mipmapLevel  = 0;
+        var input_pixels = image;
+        var input_w      = w;
+        var input_h      = h;
+        var mipmapLevel  = 0;
         while (1 < input_w || 1 < input_h) {
-            int output_w = Math.max(1, input_w >> 1);
-            int output_h = Math.max(1, input_h >> 1);
+            var output_w = max(1, input_w >> 1);
+            var output_h = max(1, input_h >> 1);
 
-            ByteBuffer output_pixels = stbir_resize_uint8_srgb(
+            var output_pixels = stbir_resize_uint8_srgb(
                 input_pixels, input_w, input_h, input_w * comp,
                 null, output_w, output_h, output_w * comp,
                 comp == 4 ? STBIR_RGBA_PM : STBIR_RGB
@@ -281,7 +273,7 @@ public final class Image {
     }
 
     private void loop() {
-        int texID = createTexture();
+        var texID = createTexture();
 
         glEnable(GL_TEXTURE_2D);
         glClearColor(43f / 255f, 43f / 255f, 43f / 255f, 0f);
@@ -298,7 +290,7 @@ public final class Image {
     private void render() {
         glClear(GL_COLOR_BUFFER_BIT);
 
-        float scaleFactor = 1.0f + scale * 0.1f;
+        var scaleFactor = 1.0f + scale * 0.1f;
 
         glPushMatrix();
         glTranslatef(ww * 0.5f, wh * 0.5f, 0.0f);

@@ -6,7 +6,6 @@ package org.lwjgl.demo.nuklear;
 
 import org.lwjgl.*;
 import org.lwjgl.nuklear.*;
-import org.lwjgl.system.*;
 
 import java.nio.*;
 
@@ -17,7 +16,7 @@ import static org.lwjgl.system.MemoryStack.*;
  * Java port of
  * <a href="https://github.com/vurtun/nuklear/blob/master/demo/glfw_opengl3/main.c">https://github.com/vurtun/nuklear/blob/master/demo/glfw_opengl3/main.c</a>.
  */
-class Demo {
+final class Demo {
 
     private static final int EASY = 0;
     private static final int HARD = 1;
@@ -30,14 +29,11 @@ class Demo {
 
     private int op = EASY;
 
-    private IntBuffer compression = BufferUtils.createIntBuffer(1).put(0, 20);
-
-    Demo() {
-    }
+    private final IntBuffer compression = BufferUtils.createIntBuffer(1).put(0, 20);
 
     void layout(NkContext ctx, int x, int y) {
-        try (MemoryStack stack = stackPush()) {
-            NkRect rect = NkRect.malloc(stack);
+        try (var stack = stackPush()) {
+            var rect = NkRect.malloc(stack);
 
             if (nk_begin(
                 ctx,

@@ -86,8 +86,8 @@ public final class XR {
             return;
         }
 
-        if (functionProvider instanceof NativeResource) {
-            ((NativeResource)functionProvider).free();
+        if (functionProvider instanceof NativeResource resource) {
+            resource.free();
         }
         functionProvider = null;
         globalCommands = null;
@@ -128,10 +128,10 @@ public final class XR {
 
         private long getFunctionAddress(String name) { return getFunctionAddress(name, true); }
         private long getFunctionAddress(String name, boolean required) {
-            try (MemoryStack stack = stackPush()) {
-                PointerBuffer pp = stack.mallocPointer(1);
+            try (var stack = stackPush()) {
+                var pp = stack.mallocPointer(1);
 
-                int result = callPPPI(NULL, memAddress(stack.ASCII(name)), pp.address(), xrGetInstanceProcAddr);
+                var result = callPPPI(NULL, memAddress(stack.ASCII(name)), pp.address(), xrGetInstanceProcAddr);
                 if (result != XR_SUCCESS && required) {
                     throw new IllegalArgumentException("A critical function is missing. Make sure that OpenXR is available.");
                 }
@@ -147,26 +147,26 @@ public final class XR {
     static Set<String> getEnabledExtensionSet(long apiVersion, @Nullable PointerBuffer extensionNames) {
         Set<String> enabledExtensions = new HashSet<>(16);
 
-        short majorVersion = XR_VERSION_MAJOR(apiVersion);
-        short minorVersion = XR_VERSION_MINOR(apiVersion);
+        var majorVersion = XR_VERSION_MAJOR(apiVersion);
+        var minorVersion = XR_VERSION_MINOR(apiVersion);
 
         int[] XR_VERSIONS = {
             1 // OpenXR 1.0 to 1.1
         };
 
-        int maxMajor = min(majorVersion, XR_VERSIONS.length);
-        for (int M = 1; M <= maxMajor; M++) {
-            int maxMinor = XR_VERSIONS[M - 1];
+        var maxMajor = min(majorVersion, XR_VERSIONS.length);
+        for (var M = 1; M <= maxMajor; M++) {
+            var maxMinor = XR_VERSIONS[M - 1];
             if (M == majorVersion) {
                 maxMinor = min(minorVersion, maxMinor);
             }
-            for (int m = 0; m <= maxMinor; m++) {
+            for (var m = 0; m <= maxMinor; m++) {
                 enabledExtensions.add("OpenXR" + M + m);
             }
         }
 
         if (extensionNames != null) {
-            for (int i = extensionNames.position(); i < extensionNames.limit(); i++) {
+            for (var i = extensionNames.position(); i < extensionNames.limit(); i++) {
                 enabledExtensions.add(extensionNames.getStringUTF8(i));
             }
         }

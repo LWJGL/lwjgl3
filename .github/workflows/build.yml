@@ -33,7 +33,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'zulu'
-          java-version: '8'
+          java-version: '25'
           check-latest: true
       - name: Compile templates
         run: |
@@ -77,7 +77,6 @@ jobs:
           java-version: |
             27-ea
             25
-            8
           check-latest: true
       - name: Install build dependencies # make is necessary for -flto=auto
         run: |
@@ -110,17 +109,10 @@ jobs:
           source /opt/rh/gcc-toolset-15/enable || true
           ant -emacs compile-native -Dgcc.version.print=true
       - name: Run tests
-        run: ant -emacs tests
-      - name: Print test results
-        run: cat bin/test/testng-results.xml
-        if: failure()
-      - name: Run tests (JDK 25)
         run: |
-          source /opt/rh/gcc-toolset-15/enable || true
-          export JAVA_HOME=$JAVA_HOME_25_X64 
-          ant -emacs tests -Dcore.java25=true
-          ant -emacs tests -Dcore.java25=true -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Dcore.java25=true -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
+          ant -emacs tests
+          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
+          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
       - name: Print test results
         run: cat bin/test/testng-results.xml
         if: failure()
@@ -142,9 +134,6 @@ jobs:
           mkdir jdk-graalvm
           curl -L https://download.oracle.com/graalvm/25/latest/graalvm-jdk-25_linux-x64_bin.tar.gz | tar xz -C jdk-graalvm --strip-components 1
           jdk-graalvm/bin/native-image -cp \
-          bin/classes/lwjgl/core/META-INF/versions/25:\
-          bin/classes/lwjgl/core/META-INF/versions/17:\
-          bin/classes/lwjgl/core/META-INF/versions/11:\
           bin/classes/lwjgl/core:\
           bin/classes/lwjgl/lz4:\
           bin/classes/samples:\
@@ -199,7 +188,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'zulu'
-          java-version: '8'
+          java-version: '25'
           check-latest: true
       - name: Install dependencies # make is necessary for -flto=auto
         run: |
@@ -299,7 +288,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'zulu'
-          java-version: '8'
+          java-version: '25'
           check-latest: true
       - name: Restore kotlinc output
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -333,7 +322,10 @@ jobs:
         run: ant -emacs compile-native -Dclang.version.print=true
       - name: Run tests
         shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
-        run: ant -emacs tests
+        run: |
+          ant -emacs tests
+          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
+          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
       - name: Print test results
         run: cat bin/test/testng-results.xml
         if: failure()
@@ -373,7 +365,6 @@ jobs:
           java-version: |
             27-ea
             25
-            8
           check-latest: true
       - name: Restore kotlinc output
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -391,16 +382,10 @@ jobs:
       - name: Build native
         run: ant -emacs compile-native -Dclang.version.print=true
       - name: Run tests
-        run: ant -emacs tests
-      - name: Print test results
-        run: cat bin/test/testng-results.xml
-        if: failure()
-      - name: Run tests (JDK25)
         run: |
-          export JAVA_HOME=$JAVA_HOME_25_${{ matrix.JAVA_HOME_ARCH }}
-          ant -emacs tests -Dcore.java25=true
-          ant -emacs tests -Dcore.java25=true -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Dcore.java25=true -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
+          ant -emacs tests
+          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
+          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
       - name: Print test results
         run: cat bin/test/testng-results.xml
         if: failure()
@@ -420,9 +405,6 @@ jobs:
           mkdir jdk-graalvm
           curl -L https://download.oracle.com/graalvm/25/latest/graalvm-jdk-25_macos-${{matrix.JDK}}_bin.tar.gz | tar xz -C jdk-graalvm --strip-components 2
           jdk-graalvm/Home/bin/native-image -cp \
-          bin/classes/lwjgl/core/META-INF/versions/25:\
-          bin/classes/lwjgl/core/META-INF/versions/17:\
-          bin/classes/lwjgl/core/META-INF/versions/11:\
           bin/classes/lwjgl/core:\
           bin/classes/lwjgl/lz4:\
           bin/classes/samples:\
@@ -479,7 +461,6 @@ jobs:
           java-version: |
             27-ea
             25
-            8
           check-latest: true
 #      - name: Install Visual Studio 2026 Build Tools
 #        shell: pwsh
@@ -510,18 +491,11 @@ jobs:
           set PATH=%PATH:C:\Program Files\LLVM\bin;=%
           ant -emacs compile-native -Dcl.version.print=true
       - name: Run tests
-        run: ant -emacs tests
-        if: contains(matrix.ARCH, 'arm') != true
-      - name: Print test results
-        run: type bin\test\testng-results.xml
-        if: failure()
-      - name: Run tests (JDK25)
         run: |
-          set JAVA_HOME=%JAVA_HOME_25_X64%
-          ant -emacs tests -Dcore.java25=true
-          ant -emacs tests -Dcore.java25=true -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Dcore.java25=true -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-        if: matrix.ARCH == 'x64'
+          ant -emacs tests
+          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
+          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
+        if: contains(matrix.ARCH, 'arm') != true
       - name: Print test results
         run: type bin\test\testng-results.xml
         if: failure()
@@ -548,9 +522,6 @@ jobs:
       - name: Build GraalVM Native Image
         run: |
           jdk-graalvm\bin\native-image -cp ^
-          bin/classes/lwjgl/core/META-INF/versions/25;^
-          bin/classes/lwjgl/core/META-INF/versions/17;^
-          bin/classes/lwjgl/core/META-INF/versions/11;^
           bin/classes/lwjgl/core;^
           bin/classes/lwjgl/lz4;^
           bin/classes/samples;^

@@ -4,8 +4,6 @@
  */
 package org.lwjgl.demo.vulkan.khronos;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
 import org.lwjgl.vulkan.*;
 
 import java.io.*;
@@ -25,7 +23,7 @@ public abstract class Demo implements AutoCloseable {
 
     static final boolean VK_DEBUG;
     static {
-        String property = System.getProperty("debug");
+        var property = System.getProperty("debug");
         VK_DEBUG = property == null || Boolean.parseBoolean(property);
     }
 
@@ -35,6 +33,7 @@ public abstract class Demo implements AutoCloseable {
     abstract boolean prepare(Window window);
     abstract boolean resize();
     abstract void update();
+    @Override public abstract void close();
 
     static void VK_CHECK(int vkResult) {
         if (vkResult != VK_SUCCESS) {
@@ -51,23 +50,23 @@ public abstract class Demo implements AutoCloseable {
             };
         }
 
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
 
             VK_CHECK(vkGetPhysicalDeviceSurfaceFormatsKHR(gpu, surface, pi, null));
-            int surface_format_count = pi.get(0);
+            var surface_format_count = pi.get(0);
             assert (0 < surface_format_count);
 
-            try (VkSurfaceFormatKHR.Buffer supported_surface_formats = VkSurfaceFormatKHR.calloc(surface_format_count)) {
+            try (var supported_surface_formats = VkSurfaceFormatKHR.calloc(surface_format_count)) {
                 VK_CHECK(vkGetPhysicalDeviceSurfaceFormatsKHR(gpu, surface, pi, supported_surface_formats));
 
                 // We use the first supported format as a fallback in case none of the preferred formats is available
-                int it = 0;
+                var it = 0;
 
                 out:
-                for (int i = 0; i < surface_format_count; i++) {
-                    int supportedFormat = supported_surface_formats.get(i).format();
-                    for (int format : preferred_formats) {
+                for (var i = 0; i < surface_format_count; i++) {
+                    var supportedFormat = supported_surface_formats.get(i).format();
+                    for (var format : preferred_formats) {
                         if (format == supportedFormat) {
                             it = i;
                             break out;
@@ -89,7 +88,7 @@ public abstract class Demo implements AutoCloseable {
         }
 
         long result;
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             result = shaderc_compile_into_spv(
                 compiler,
                 shader_source,
@@ -124,27 +123,27 @@ public abstract class Demo implements AutoCloseable {
         }
 
         void query_gpus() {
-            try (MemoryStack stack = MemoryStack.stackPush()) {
+            try (var stack = stackPush()) {
                 // Querying valid physical devices on the machine
-                IntBuffer physical_device_count = stack.mallocInt(1);
+                var physical_device_count = stack.mallocInt(1);
                 VK_CHECK(vkEnumeratePhysicalDevices(handle, physical_device_count, null));
 
                 if (physical_device_count.get(0) < 1) {
                     throw new RuntimeException("Couldn't find a physical device that supports Vulkan.");
                 }
 
-                PointerBuffer physical_devices = stack.mallocPointer(physical_device_count.get(0));
+                var physical_devices = stack.mallocPointer(physical_device_count.get(0));
                 VK_CHECK(vkEnumeratePhysicalDevices(handle, physical_device_count, physical_devices));
 
                 // Create gpus wrapper objects from the VkPhysicalDevice's
-                for (int i = 0; i < physical_devices.capacity(); ++i) {
+                for (var i = 0; i < physical_devices.capacity(); ++i) {
                     gpus.add(new PhysicalDevice(new VkPhysicalDevice(physical_devices.get(i), handle)));
                 }
             }
         }
 
         public void free() {
-            for (PhysicalDevice gpu : gpus) {
+            for (var gpu : gpus) {
                 gpu.free();
             }
             vkDestroyInstance(handle, null);
@@ -175,18 +174,18 @@ public abstract class Demo implements AutoCloseable {
             vkGetPhysicalDeviceMemoryProperties(physical_device, memory_properties);
 
             System.out.printf("Found GPU: %s%n", properties.deviceNameString());
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer queue_family_properties_count = stack.mallocInt(1);
+            try (var stack = stackPush()) {
+                var queue_family_properties_count = stack.mallocInt(1);
                 vkGetPhysicalDeviceQueueFamilyProperties(physical_device, queue_family_properties_count, null);
 
                 queue_family_properties = VkQueueFamilyProperties.calloc(queue_family_properties_count.get(0));
                 vkGetPhysicalDeviceQueueFamilyProperties(physical_device, queue_family_properties_count, queue_family_properties);
 
-                IntBuffer device_extension_count = stack.mallocInt(1);
-                VK_CHECK(vkEnumerateDeviceExtensionProperties(get_handle(), (ByteBuffer)null, device_extension_count, null));
+                var device_extension_count = stack.mallocInt(1);
+                VK_CHECK(vkEnumerateDeviceExtensionProperties(handle, (ByteBuffer)null, device_extension_count, null));
 
                 device_extensions = VkExtensionProperties.calloc(device_extension_count.get(0));
-                VK_CHECK(vkEnumerateDeviceExtensionProperties(get_handle(), (ByteBuffer)null, device_extension_count, device_extensions));
+                VK_CHECK(vkEnumerateDeviceExtensionProperties(handle, (ByteBuffer)null, device_extension_count, device_extensions));
             }
 
             // Display supported extensions
@@ -194,16 +193,12 @@ public abstract class Demo implements AutoCloseable {
                 if (VK_DEBUG) {
                     System.out.println("[debug] Device supports the following extensions:");
                 }
-                for (VkExtensionProperties extension : device_extensions) {
+                for (var extension : device_extensions) {
                     if (VK_DEBUG) {
                         System.out.printf("[debug]  \t%s%n", extension.extensionNameString());
                     }
                 }
             }
-        }
-
-        public VkPhysicalDevice get_handle() {
-            return handle;
         }
 
         public void free() {
@@ -218,22 +213,16 @@ public abstract class Demo implements AutoCloseable {
     /**
      * Swapchain state
      */
-    static class SwapchainDimensions {
+    record SwapchainDimensions(
         // Width of the swapchain.
-        int width;
+        int width,
 
         // Height of the swapchain.
-        int height;
+        int height,
 
         // Pixel format of the swapchain.
-        int format;
-
-        SwapchainDimensions(int width, int height, int format) {
-            this.width = width;
-            this.height = height;
-            this.format = format;
-        }
-    }
+        int format
+    ) {}
 
     /**
      * Per-frame data

@@ -12,7 +12,7 @@ public class SetLogLevel extends org.apache.tools.ant.Task {
     private LogLevel logLevel = LogLevel.INFO;
 
     @Override public void execute() {
-        for (BuildListener listener : getProject().getBuildListeners()) {
+        for (var listener : getProject().getBuildListeners()) {
             if (listener instanceof BuildLogger) {
                 ((BuildLogger)listener).setMessageOutputLevel(logLevel.getLevel());
             }

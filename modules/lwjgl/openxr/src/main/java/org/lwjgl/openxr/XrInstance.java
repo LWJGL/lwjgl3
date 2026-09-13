@@ -4,7 +4,6 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.openxr.XR10.*;
@@ -27,17 +26,17 @@ public class XrInstance extends DispatchableHandle {
     }
 
     private static XRCapabilities getInstanceCapabilities(long handle, XrInstanceCreateInfo ci) {
-        XrApplicationInfo appInfo = ci.applicationInfo();
+        var appInfo = ci.applicationInfo();
 
-        long apiVersion = appInfo.apiVersion() != 0
+        var apiVersion = appInfo.apiVersion() != 0
             ? appInfo.apiVersion()
             : XR_MAKE_VERSION(1, 0, 0);
 
         return new XRCapabilities(functionName -> {
-            try (MemoryStack stack = stackPush()) {
-                PointerBuffer pp = stack.mallocPointer(1);
+            try (var stack = stackPush()) {
+                var pp = stack.mallocPointer(1);
 
-                int result = callPPPI(handle, memAddress(functionName), pp.address(), XR.getGlobalCommands().xrGetInstanceProcAddr);
+                var result = callPPPI(handle, memAddress(functionName), pp.address(), XR.getGlobalCommands().xrGetInstanceProcAddr);
                 if (result != XR_SUCCESS && Checks.DEBUG_FUNCTIONS) {
                     apiLogMissing("XR", functionName);
                 }

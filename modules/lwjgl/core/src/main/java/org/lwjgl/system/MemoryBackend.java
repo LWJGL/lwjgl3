@@ -26,36 +26,19 @@ public interface MemoryBackend {
      * <p>May be used to delegate memory access operations from a custom {@code MemoryBackend} implementation.</p>
      */
     static MemoryBackend getDefaultInstance() {
-        int javaVersion = Platform.getJavaVersion();
+        var javaVersion = Platform.getJavaVersion();
 
-        List<String> backendClasses = new ArrayList<>();
+        var backendClasses = new ArrayList<String>();
 
         if (27 <= javaVersion) {
             backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe27");
             backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy27");
         }
-
         if (26 <= javaVersion) {
             backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe26");
             backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy26");
         }
-
-        if (25 <= javaVersion) {
-            backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe");
-            backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy25");
-        }
-
-        if (22 <= javaVersion) {
-            backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy22");
-        }
-        if (17 <= javaVersion) {
-            backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy17");
-        }
-        if (9 <= javaVersion) {
-            // start from 9 for compact string support
-            backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy9");
-        }
-
+        backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe");
         backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy");
 
         if (27 <= javaVersion) {
@@ -64,14 +47,12 @@ public interface MemoryBackend {
         if (26 <= javaVersion) {
             backendClasses.add("org.lwjgl.system.MemoryBackendFFM26");
         }
-        if (25 <= javaVersion) {
-            backendClasses.add("org.lwjgl.system.MemoryBackendFFM");
-        }
+        backendClasses.add("org.lwjgl.system.MemoryBackendFFM");
 
-        List<Throwable> suppressedExceptions = new ArrayList<>();
+        var suppressedExceptions = new ArrayList<Throwable>();
 
-        String suffix = getMemoryBackendSuffix();
-        for (String backendClass : backendClasses) {
+        var suffix = getMemoryBackendSuffix();
+        for (var backendClass : backendClasses) {
             try {
                 return (MemoryBackend)Class.forName(backendClass + suffix)
                     .getDeclaredConstructor()
@@ -81,7 +62,7 @@ public interface MemoryBackend {
             }
         }
 
-        for (Throwable t : suppressedExceptions) {
+        for (var t : suppressedExceptions) {
             t.printStackTrace();
             if (t.getCause() != null) {
                 t.getCause().printStackTrace();
@@ -242,7 +223,7 @@ public interface MemoryBackend {
         return getStringASCII(source, strlenNT1Checked(source, Integer.MAX_VALUE));
     }
     default String getStringASCII(long source, int length) {
-        byte[] bytes = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_BYTE.get() : new byte[length];
+        var bytes = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_BYTE.get() : new byte[length];
         memcpy(source, bytes, 0, length);
         return new String(bytes, 0, length, ISO_8859_1);
     }
@@ -251,7 +232,7 @@ public interface MemoryBackend {
         return getStringUTF8(source, strlenNT1Checked(source, Integer.MAX_VALUE));
     }
     default String getStringUTF8(long source, int length) {
-        byte[] bytes = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_BYTE.get() : new byte[length];
+        var bytes = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_BYTE.get() : new byte[length];
         memcpy(source, bytes, 0, length);
         return new String(bytes, 0, length, UTF_8);
     }
@@ -260,7 +241,7 @@ public interface MemoryBackend {
         return getStringUTF16(source, strlenNT2Checked(source, Integer.MAX_VALUE - 1) >> 1);
     }
     default String getStringUTF16(long source, int length) {
-        char[] chars = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_CHAR.get() : new char[length];
+        var chars = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_CHAR.get() : new char[length];
         memcpy(source, chars, 0, length);
         return new String(chars, 0, length);
     }
@@ -269,7 +250,7 @@ public interface MemoryBackend {
     void putStringASCII(CharSequence text, boolean nullTerminated, long target);
     // used by runtime generated bindings (org.lwjgl.system.ffm)
     default int putStringASCII(String text, boolean nullTerminated, long target, int maxLength) {
-        int length = memLengthASCII(text, nullTerminated);
+        var length = memLengthASCII(text, nullTerminated);
         if (maxLength < length) {
             throw new BufferOverflowException();
         }
@@ -284,7 +265,7 @@ public interface MemoryBackend {
         int p = 0, i = 0, len = text.length();
 
         while (i < len) {
-            char c = text.charAt(i++);
+            var c = text.charAt(i++);
             if (c < 0x80) {
                 putByte(target + p++, (byte)c);
             } else if (c < 0x800) {
@@ -296,7 +277,7 @@ public interface MemoryBackend {
                 putByte(target + p++, (byte)(0x80 | c & 0x3F));
             } else if (isHighSurrogate(c) && i < len && isLowSurrogate(text.charAt(i))) {
                 // out of line to keep this method below FreqInlineSize.
-                putSupplementaryUTF8(this, target + p, c, text.charAt(i++));
+                putSupplementaryUTF8(target + p, c, text.charAt(i++));
                 p += 4;
             } else {
                 // unpaired surrogate, same replacement as String::getBytes
@@ -310,6 +291,15 @@ public interface MemoryBackend {
 
         return p;
     }
+    private void putSupplementaryUTF8(long target, char high, char low) {
+        var cp = toCodePoint(high, low);
+
+        putByte(target, (byte)(0xF0 | cp >> 18));
+        putByte(target + 1, (byte)(0x80 | cp >> 12 & 0x3F));
+        putByte(target + 2, (byte)(0x80 | cp >> 6 & 0x3F));
+        putByte(target + 3, (byte)(0x80 | cp & 0x3F));
+    }
+
     // also used by runtime generated bindings (org.lwjgl.system.ffm)
     int putStringUTF8(String text, boolean nullTerminated, long target, int maxLength);
 
@@ -317,7 +307,7 @@ public interface MemoryBackend {
     void putStringUTF16(CharSequence text, boolean nullTerminated, long target);
     // used by runtime generated bindings (org.lwjgl.system.ffm)
     default int putStringUTF16(String text, boolean nullTerminated, long target, int maxLength) {
-        int length = memLengthUTF16(text, nullTerminated);
+        var length = memLengthUTF16(text, nullTerminated);
         if (maxLength < length) {
             throw new BufferOverflowException();
         }

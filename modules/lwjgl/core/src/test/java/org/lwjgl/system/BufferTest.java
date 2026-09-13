@@ -9,8 +9,6 @@ import org.lwjgl.system.jni.*;
 import org.testng.*;
 import org.testng.annotations.*;
 
-import java.nio.*;
-
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.testng.Assert.*;
 
@@ -18,8 +16,12 @@ import static org.testng.Assert.*;
 public class BufferTest {
 
     public void testCustomBufferIOOBE() {
-        ByteBuffer    pb = memAlloc(16);
-        PointerBuffer pp = memAllocPointer(16);
+        if (!Checks.CHECKS) {
+            throw new SkipException("This test may not run with checks disabled.");
+        }
+
+        var pb = memAlloc(16);
+        var pp = memAllocPointer(16);
 
         expectThrows(IndexOutOfBoundsException.class, () -> pb.get(-1));
         expectThrows(IndexOutOfBoundsException.class, () -> pp.get(-1));
@@ -50,53 +52,79 @@ public class BufferTest {
     }
 
     public void testLargeBuffer() {
-        int size = 0x3FFFFFFF + 1;
+        if (BACKEND instanceof MemoryBackendFFM) {
+            throw new SkipException("The FFM backend creates typed views through a ByteBuffer limited to Integer.MAX_VALUE bytes.");
+        }
 
-        long a = nmemAlloc((long)size * Short.BYTES);
+        var size = 0x3FFFFFFF + 1;
+
+        var a = nmemAlloc((long)size * Short.BYTES);
         try {
-            ShortBuffer buffer = memShortBuffer(a, size);
+            var buffer = memShortBuffer(a, size);
 
             buffer.put(buffer.limit() - 1, (short)0xBEEF);
             assertEquals(buffer.get(buffer.limit() - 1), (short)0xBEEF);
-        } catch (IllegalStateException e) {
-            throw new SkipException("Large buffer allocation failed (FFM backend)"); // FFM backend
         } finally {
             nmemFree(a);
         }
     }
 
     public void testPointerBuffer() {
-        PointerBuffer buffer = memCallocPointer(8);
-        long[]        array  = new long[buffer.capacity()];
+        var buffer = memCallocPointer(8);
+        var array  = new long[buffer.capacity()];
 
-        for (int i = 0; i < buffer.capacity(); i++) {
+        for (var i = 0; i < buffer.capacity(); i++) {
             buffer.put(i);
         }
-        buffer.flip();
-        buffer.get(array);
+        buffer.flip().get(array);
         assertEquals(buffer.remaining(), 0);
         buffer.flip();
-        for (long l : array) {
+        for (var l : array) {
             assertEquals(l, buffer.get());
         }
 
-        for (int i = 0; i < array.length; i++) {
+        for (var i = 0; i < array.length; i++) {
             array[i] = array.length - i;
         }
-        buffer.flip();
-        buffer.put(array);
+        buffer.flip().put(array);
         assertEquals(buffer.remaining(), 0);
         buffer.flip();
-        for (long l : array) {
+        for (var l : array) {
             assertEquals(buffer.get(), l);
         }
 
         memFree(buffer);
     }
 
+    public void testPointerBufferBulkOffset() {
+        try (var stack = MemoryStack.stackPush()) {
+            var buffer = stack.pointers(11L, 22L, 33L, 44L);
+            var array  = new long[2];
+
+            buffer.position(2).get(array);
+            assertEquals(array, new long[]{33L, 44L});
+            assertEquals(buffer.position(), 4);
+            buffer.get(1, array);
+            assertEquals(array, new long[]{22L, 33L});
+            assertEquals(buffer.position(), 4);
+
+            buffer.position(2).put(new long[]{55L, 66L});
+            assertEquals(buffer.position(), 4);
+            assertEquals(buffer.get(1), 22L);
+            assertEquals(buffer.get(2), 55L);
+            assertEquals(buffer.get(3), 66L);
+            buffer.put(1, array);
+            assertEquals(buffer.position(), 4);
+            assertEquals(buffer.get(0), 11L);
+            assertEquals(buffer.get(1), 22L);
+            assertEquals(buffer.get(2), 33L);
+            assertEquals(buffer.get(3), 66L);
+        }
+    }
+
     private static long fillBuffer(JNINativeMethod.Buffer buffer) {
         long sum = 0;
-        for (int i = 0; i < buffer.remaining(); i++) {
+        for (var i = 0; i < buffer.remaining(); i++) {
             buffer.get(i).fnPtr(i + 1);
             sum += (i + 1);
         }
@@ -104,11 +132,11 @@ public class BufferTest {
     }
 
     public void testStructBufferIterable() {
-        JNINativeMethod.Buffer buffer = JNINativeMethod.malloc(10);
+        var buffer = JNINativeMethod.malloc(10);
 
-        long expected = fillBuffer(buffer);
+        var  expected = fillBuffer(buffer);
         long actual   = 0;
-        for (JNINativeMethod struct : buffer) {
+        for (var struct : buffer) {
             actual += struct.fnPtr();
         }
 
@@ -118,10 +146,10 @@ public class BufferTest {
     }
 
     public void testStructBufferStream() {
-        JNINativeMethod.Buffer buffer = JNINativeMethod.malloc(10);
+        var buffer = JNINativeMethod.malloc(10);
 
-        long expected = fillBuffer(buffer);
-        long actual = buffer
+        var expected = fillBuffer(buffer);
+        var actual = buffer
             .stream()
             .mapToLong(JNINativeMethod::fnPtr)
             .sum();
@@ -132,10 +160,10 @@ public class BufferTest {
     }
 
     public void testStructBufferParallelStream() {
-        JNINativeMethod.Buffer buffer = JNINativeMethod.malloc(10 * 1024);
+        var buffer = JNINativeMethod.malloc(10 * 1024);
 
-        long expected = fillBuffer(buffer);
-        long actual = buffer
+        var expected = fillBuffer(buffer);
+        var actual = buffer
             .parallelStream()
             .mapToLong(JNINativeMethod::fnPtr)
             .sum();

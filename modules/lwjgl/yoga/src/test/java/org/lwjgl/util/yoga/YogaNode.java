@@ -67,17 +67,18 @@ class YogaNode {
 
     @Override
     public YogaNode clone() {
-        YogaNode clone = new YogaNode(YGNodeClone(node));
+        var clone = new YogaNode(YGNodeClone(node));
         clone.children.addAll(children);
         return clone;
     }
 
     public YogaNode cloneWithNewChildren() {
-        YogaNode clone = new YogaNode(YGNodeClone(this.node));
+        var clone = new YogaNode(YGNodeClone(this.node));
         YGNodeRemoveAllChildren(clone.node);
         return clone;
     }
 
+    @SuppressWarnings("removal")
     @Override
     protected void finalize() {
         DeleteWeakGlobalRef(weakGlobalRef);
@@ -85,15 +86,8 @@ class YogaNode {
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        YogaNode yogaNode = (YogaNode)o;
-        return node == yogaNode.node;
+    public boolean equals(Object obj) {
+        return this == obj || (obj instanceof YogaNode other && this.node == other.node);
     }
 
     @Override
@@ -121,7 +115,7 @@ class YogaNode {
     }
 
     public @Nullable YogaNode getOwner() {
-        long owner = YGNodeGetOwner(node);
+        var owner = YGNodeGetOwner(node);
         return owner == NULL ? null : create(owner);
     }
 
@@ -281,18 +275,18 @@ class YogaNode {
         this.data = data;
     }
 
-    Object getData() {
+    @Nullable Object getData() {
         return data;
     }
 
     void setMeasureFunction(YGMeasureFuncI measureFunction) {
-        YGMeasureFunc func = YGMeasureFunc.create(measureFunction);
+        var func = YGMeasureFunc.create(measureFunction);
         this.measureFunc = func;
         YGNodeSetMeasureFunc(node, func);
     }
 
     void setBaselineFunction(YGBaselineFuncI baselineFunc) {
-        YGBaselineFunc func = YGBaselineFunc.create(baselineFunc);
+        var func = YGBaselineFunc.create(baselineFunc);
         this.baselineFunc = func;
         YGNodeSetBaselineFunc(node, func);
     }
@@ -422,7 +416,7 @@ class YogaNode {
     }
 
     private static <T extends EnumWrapper> T getEnumFromValue(T[] values, int value) {
-        for (T t : values) {
+        for (var t : values) {
             if (t.getValue() == value) {
                 return t;
             }
@@ -480,7 +474,7 @@ class YogaNode {
     }
 
     static <T extends Struct<T>> boolean assertEquals(T a, T b) {
-        for (int i = 0; i < a.sizeof(); i++) {
+        for (var i = 0; i < a.sizeof(); i++) {
             if (memGetByte(a.address() + i) != memGetByte(b.address() + i)) {
                 return false;
             }
@@ -523,8 +517,9 @@ class YogaNode {
         }
 
         public static YogaValue create(float value, int unit) {
-            ByteBuffer container = BufferUtils.createByteBuffer(YGValue.SIZEOF);
-            YogaValue v = new YogaValue(memAddress(container), container);
+            var container = BufferUtils.createByteBuffer(YGValue.SIZEOF);
+
+            var v = new YogaValue(memAddress(container), container);
             v.set(value, unit);
             return v;
         }
@@ -534,16 +529,14 @@ class YogaNode {
         }
 
         public static YogaValue create(MemoryStack stack, float value, int unit) {
-            YogaValue v = malloc(stack);
+            var v = malloc(stack);
             v.set(value, unit);
             return v;
         }
 
         @Override
         public boolean equals(Object o) {
-            YogaValue other = (YogaValue)o;
-
-            return floatToRawIntBits(this.value()) == floatToRawIntBits(other.value()) && this.unit() == other.unit();
+            return this == o || (o instanceof YogaValue other && floatToRawIntBits(this.value()) == floatToRawIntBits(other.value()) && this.unit() == other.unit());
         }
     }
 

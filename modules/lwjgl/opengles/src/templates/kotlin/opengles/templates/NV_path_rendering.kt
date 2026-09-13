@@ -783,106 +783,63 @@ val NV_path_rendering = "NVPathRendering".nativeClassGLES("NV_path_rendering", p
 
     customMethod("""
     private static int charcodeTypeToBytes(int type) {
-        switch ( type ) {
-            case GL_UNSIGNED_BYTE:
-            case GL_UTF8_NV:
-                return 1;
-            case GL_UNSIGNED_SHORT:
-            case GL_2_BYTES_NV:
-            case GL_UTF16_NV:
-                return 2;
-            case GL_3_BYTES_NV:
-                return 3;
-            case GL_UNSIGNED_INT:
-            case GL_4_BYTES_NV:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported charcode type: 0x%X", type));
-        }
+        return switch (type) {
+            case GL_UNSIGNED_BYTE, GL_UTF8_NV -> 1;
+            case GL_UNSIGNED_SHORT, GL_2_BYTES_NV, GL_UTF16_NV -> 2;
+            case GL_3_BYTES_NV -> 3;
+            case GL_UNSIGNED_INT, GL_4_BYTES_NV -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported charcode type: 0x%X", type));
+        };
     }
     """)
 
     customMethod("""
     private static int pathNameTypeToBytes(int type) {
-        switch ( type ) {
-            case GL_BYTE:
-            case GL_UNSIGNED_BYTE:
-            case GL_UTF8_NV:
-                return 1;
-            case GL_SHORT:
-            case GL_UNSIGNED_SHORT:
-            case GL_2_BYTES_NV:
-            case GL_UTF16_NV:
-                return 2;
-            case GL_3_BYTES_NV:
-                return 3;
-            case GL_INT:
-            case GL_UNSIGNED_INT:
-            case GL_4_BYTES_NV:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported path name type: 0x%X", type));
-        }
+        return switch (type) {
+            case GL_BYTE, GL_UNSIGNED_BYTE, GL_UTF8_NV -> 1;
+            case GL_SHORT, GL_UNSIGNED_SHORT, GL_2_BYTES_NV, GL_UTF16_NV -> 2;
+            case GL_3_BYTES_NV -> 3;
+            case GL_INT, GL_UNSIGNED_INT, GL_4_BYTES_NV -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported path name type: 0x%X", type));
+        };
     }
     """)
 
     customMethod("""
     private static int transformTypeToElements(int type) {
-        switch ( type ) {
-            case GL_NONE:
-                return 0;
-            case GL_TRANSLATE_X_NV:
-            case GL_TRANSLATE_Y_NV:
-                return 1;
-            case GL_TRANSLATE_2D_NV:
-                return 2;
-            case GL_TRANSLATE_3D_NV:
-                return 3;
-            case GL_AFFINE_2D_NV:
-            case GL_TRANSPOSE_AFFINE_2D_NV:
-                return 6;
-            case GL_AFFINE_3D_NV:
-            case GL_TRANSPOSE_AFFINE_3D_NV:
-                return 12;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported transform type: 0x%X", type));
-        }
+        return switch (type) {
+            case GL_NONE -> 0;
+            case GL_TRANSLATE_X_NV, GL_TRANSLATE_Y_NV -> 1;
+            case GL_TRANSLATE_2D_NV -> 2;
+            case GL_TRANSLATE_3D_NV -> 3;
+            case GL_AFFINE_2D_NV, GL_TRANSPOSE_AFFINE_2D_NV -> 6;
+            case GL_AFFINE_3D_NV, GL_TRANSPOSE_AFFINE_3D_NV -> 12;
+            default -> throw new IllegalArgumentException(String.format("Unsupported transform type: 0x%X", type));
+        };
     }
     """)
 
     customMethod("""
     private static int colorFormatToComponents(int colorFormat) {
-        switch ( colorFormat ) {
-            case GL_LUMINANCE:
-            case GL_ALPHA:
-                return 1;
-            case GL_LUMINANCE_ALPHA:
-                return 2;
-            case GL_RGB:
-                return 3;
-            case GL_RGBA:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported colorFormat specified: 0x%X", colorFormat));
-        }
+        return switch (colorFormat) {
+            case GL_LUMINANCE, GL_ALPHA -> 1;
+            case GL_LUMINANCE_ALPHA -> 2;
+            case GL_RGB -> 3;
+            case GL_RGBA -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported colorFormat specified: 0x%X", colorFormat));
+        };
     }
     """)
 
     customMethod("""
     private static int genModeToElements(int genMode) {
-        switch ( genMode ) {
-            case GL_NONE:
-                return 0;
-            case GL_CONSTANT_NV:
-                return 1;
-            case GL_OBJECT_LINEAR_NV:
-            case GL_PATH_OBJECT_BOUNDING_BOX_NV:
-                return 3;
-            case GL_EYE_LINEAR_NV:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported genMode specified: 0x%X", genMode));
-        }
+        return switch (genMode) {
+            case GL_NONE -> 0;
+            case GL_CONSTANT_NV -> 1;
+            case GL_OBJECT_LINEAR_NV, GL_PATH_OBJECT_BOUNDING_BOX_NV -> 3;
+            case GL_EYE_LINEAR_NV -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported genMode specified: 0x%X", genMode));
+        };
     }
     """)
 }

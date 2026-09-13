@@ -8,7 +8,6 @@ import org.jspecify.annotations.*;
 
 import java.lang.invoke.*;
 import java.util.*;
-import java.util.Map.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
 
@@ -25,31 +24,29 @@ final class MemoryManage {
     }
 
     static MemoryAllocator getInstance() {
-        Object allocator = Configuration.MEMORY_ALLOCATOR.get();
-        if (allocator instanceof MemoryAllocator) {
-            return (MemoryAllocator)allocator;
+        var allocator = Configuration.MEMORY_ALLOCATOR.get();
+        if (allocator instanceof MemoryAllocator memoryAllocator) {
+            return memoryAllocator;
         }
 
         if (!"system".equals(allocator)) {
-            List<String> allocatorClasses = new ArrayList<>();
+            List<String> allocatorClasses = new ArrayList<>(4);
 
             if (allocator == null) {
                 allocatorClasses.add("org.lwjgl.system.mimalloc.mimalloc$Allocator");
                 allocatorClasses.add("org.lwjgl.system.rpmalloc.RPmalloc$Allocator");
                 allocatorClasses.add("org.lwjgl.system.jemalloc.JEmalloc$Allocator");
             } else {
-                if ("mimalloc".equals(allocator)) {
-                    allocatorClasses.add("org.lwjgl.system.mimalloc.mimalloc$Allocator");
-                } else if ("rpmalloc".equals(allocator)) {
-                    allocatorClasses.add("org.lwjgl.system.rpmalloc.RPmalloc$Allocator");
-                } else if ("jemalloc".equals(allocator)) {
-                    allocatorClasses.add("org.lwjgl.system.jemalloc.JEmalloc$Allocator");
-                } else {
-                    allocatorClasses.add(allocator.toString());
+                var name = allocator.toString();
+                switch (name) {
+                    case "mimalloc" -> allocatorClasses.add("org.lwjgl.system.mimalloc.mimalloc$Allocator");
+                    case "rpmalloc" -> allocatorClasses.add("org.lwjgl.system.rpmalloc.RPmalloc$Allocator");
+                    case "jemalloc" -> allocatorClasses.add("org.lwjgl.system.jemalloc.JEmalloc$Allocator");
+                    default -> allocatorClasses.add(name);
                 }
             }
 
-            for (String allocatorClass : allocatorClasses) {
+            for (var allocatorClass : allocatorClasses) {
                 try {
                     return (MemoryAllocator)Class.forName(allocatorClass)
                         .getDeclaredConstructor()
@@ -112,7 +109,7 @@ final class MemoryManage {
             };
 
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-                for (long callback : callbacks) {
+                for (var callback : callbacks) {
                     Callback.free(callback);
                 }
 
@@ -120,9 +117,9 @@ final class MemoryManage {
                     return;
                 }
 
-                boolean missingStacktrace = false;
-                for (Allocation allocation : ALLOCATIONS.keySet()) {
-                    StringBuilder sb = new StringBuilder(512);
+                var missingStacktrace = false;
+                for (var allocation : ALLOCATIONS.keySet()) {
+                    var sb = new StringBuilder(512);
 
                     sb
                         .append("[LWJGL] ")
@@ -135,9 +132,9 @@ final class MemoryManage {
                         .append(Long.toHexString(allocation.address).toUpperCase())
                         .append("\n");
 
-                    StackTraceElement[] stackTrace = allocation.getElements();
+                    var stackTrace = allocation.getElements();
                     if (stackTrace != null) {
-                        for (Object el : stackTrace) {
+                        for (var el : stackTrace) {
                             sb
                                 .append("\tat ")
                                 .append(el)
@@ -221,9 +218,9 @@ final class MemoryManage {
                 3) malloc fails, return NULL
              */
 
-            long oldSize = untrack(ptr);
+            var oldSize = untrack(ptr);
 
-            long address = allocator.realloc(ptr, size);
+            var address = allocator.realloc(ptr, size);
 
             if (address != NULL) {
                 track(address, size);
@@ -253,17 +250,17 @@ final class MemoryManage {
 
         static long track(long address, long size) {
             if (address != NULL) {
-                Thread t = Thread.currentThread();
-                THREADS.putIfAbsent(t.getId(), t.getName());
+                var t = Thread.currentThread();
+                THREADS.putIfAbsent(t.threadId(), t.getName());
 
-                Allocation allocationNew = new Allocation(
+                var allocationNew = new Allocation(
                     address,
                     size,
-                    t.getId(),
+                    t.threadId(),
                     Configuration.DEBUG_MEMORY_ALLOCATOR_FAST.get(false) ? null : stackWalkGetTrace()
                 );
 
-                Allocation allocationOld = ALLOCATIONS.put(allocationNew, allocationNew);
+                var allocationOld = ALLOCATIONS.put(allocationNew, allocationNew);
                 if (allocationOld != null) {
                     trackAbort(address, allocationOld, allocationNew);
                 }
@@ -272,7 +269,7 @@ final class MemoryManage {
             return address;
         }
         private static void trackAbort(long address, Allocation allocationOld, Allocation allocationNew) {
-            String addressHex = Long.toHexString(address).toUpperCase();
+            var addressHex = Long.toHexString(address).toUpperCase();
 
             trackAbortPrint(allocationOld, "Old", addressHex);
             trackAbortPrint(allocationNew, "New", addressHex);
@@ -280,7 +277,7 @@ final class MemoryManage {
             throw new IllegalStateException("The memory address specified is already being tracked: 0x" + addressHex);
         }
         private static void trackAbortPrint(Allocation allocation, String name, String address) {
-            StringBuilder sb = new StringBuilder(512);
+            var sb = new StringBuilder(512);
 
             sb
                 .append("[LWJGL] ")
@@ -295,9 +292,9 @@ final class MemoryManage {
                 .append(address)
                 .append("\n");
 
-            StackTraceElement[] stackTrace = allocation.getElements();
+            var stackTrace = allocation.getElements();
             if (stackTrace != null) {
-                for (Object el : stackTrace) {
+                for (var el : stackTrace) {
                     sb
                         .append("\tat ")
                         .append(el)
@@ -313,7 +310,7 @@ final class MemoryManage {
                 return 0L;
             }
 
-            Allocation allocation = ALLOCATIONS.remove(new Allocation(address, 0L, NULL, null));
+            var allocation = ALLOCATIONS.remove(new Allocation(address, 0L, NULL, null));
             if (allocation == null) {
                 throw untrackAbort(address);
             }
@@ -321,51 +318,36 @@ final class MemoryManage {
             return allocation.size;
         }
         private static IllegalStateException untrackAbort(long address) {
-            String addressHex = Long.toHexString(address).toUpperCase();
+            var addressHex = Long.toHexString(address).toUpperCase();
 
             return new IllegalStateException("The memory address specified is not being tracked: 0x" + addressHex);
         }
 
-        private static class Allocation {
-
-            final long address;
-            final long size;
-            final long threadId;
-
-            private final Object @Nullable [] stacktrace;
-
-            Allocation(long address, long size, long threadId, Object @Nullable [] stacktrace) {
-                this.address = address;
-                this.size = size;
-                this.threadId = threadId;
-                this.stacktrace = stacktrace;
-            }
-
+        private record Allocation(
+            long address,
+            long size,
+            long threadId,
+            StackWalker.StackFrame @Nullable [] stacktrace
+        ) {
             private StackTraceElement @Nullable [] getElements() {
                 return stacktrace == null ? null : stackWalkArray(stacktrace);
             }
-
-            @SuppressWarnings("EqualsWhichDoesntCheckParameterClass")
-            @Override
-            public boolean equals(Object other) {
-                return this.address == ((Allocation)other).address;
+            @Override public boolean equals(Object obj) {
+                return this == obj || (obj instanceof Allocation allocation && this.address == allocation.address);
             }
-
-            @Override
-            public int hashCode() {
+            @Override public int hashCode() {
                 return Long.hashCode(address);
             }
-
         }
 
         static void report(MemoryAllocationReport report) {
-            for (Allocation allocation : ALLOCATIONS.keySet()) {
+            for (var allocation : ALLOCATIONS.keySet()) {
                 report.invoke(allocation.address, allocation.size, allocation.threadId, THREADS.get(allocation.threadId), allocation.getElements());
             }
         }
 
         private static <T> void aggregate(T t, long size, Map<T, AtomicLong> map) {
-            AtomicLong node = map.computeIfAbsent(t, k -> new AtomicLong());
+            var node = map.computeIfAbsent(t, _ -> new AtomicLong());
             node.set(node.get() + size);
         }
 
@@ -375,29 +357,23 @@ final class MemoryManage {
             boolean groupByThread
         ) {
             switch (groupByStackTrace) {
-                case ALL:
-                    reportAll(report, groupByThread);
-                    break;
-                case GROUP_BY_METHOD:
-                    reportByMethod(report, groupByThread);
-                    break;
-                case GROUP_BY_STACKTRACE:
-                    reportByStacktrace(report, groupByThread);
-                    break;
+                case ALL -> reportAll(report, groupByThread);
+                case GROUP_BY_METHOD -> reportByMethod(report, groupByThread);
+                case GROUP_BY_STACKTRACE -> reportByStacktrace(report, groupByThread);
             }
         }
         private static void reportAll(MemoryAllocationReport report, boolean groupByThread) {
             if (groupByThread) {
                 Map<Long, AtomicLong> mapThread = new HashMap<>();
-                for (Allocation allocation : ALLOCATIONS.values()) {
+                for (var allocation : ALLOCATIONS.values()) {
                     aggregate(allocation.threadId, allocation.size, mapThread);
                 }
-                for (Entry<Long, AtomicLong> entry : mapThread.entrySet()) {
+                for (var entry : mapThread.entrySet()) {
                     report.invoke(NULL, entry.getValue().get(), entry.getKey(), THREADS.get(entry.getKey()), (StackTraceElement[])null);
                 }
             } else {
-                long total = 0L;
-                for (Allocation allocation : ALLOCATIONS.values()) {
+                var total = 0L;
+                for (var allocation : ALLOCATIONS.values()) {
                     total += allocation.size;
                 }
                 report.invoke(NULL, total, NULL, null, (StackTraceElement[])null);
@@ -407,30 +383,30 @@ final class MemoryManage {
             // Group by stackTrace[0]
             if (groupByThread) {
                 Map<Long, Map<StackTraceElement, AtomicLong>> mapThreadMethod = new HashMap<>();
-                for (Allocation allocation : ALLOCATIONS.keySet()) {
-                    StackTraceElement[] elements = allocation.getElements();
+                for (var allocation : ALLOCATIONS.keySet()) {
+                    var elements = allocation.getElements();
                     if (elements != null) {
-                        Map<StackTraceElement, AtomicLong> mapMethod = mapThreadMethod.computeIfAbsent(allocation.threadId, k -> new HashMap<>());
+                        var mapMethod = mapThreadMethod.computeIfAbsent(allocation.threadId, _ -> new HashMap<>());
                         aggregate(elements[0], allocation.size, mapMethod);
                     }
                 }
 
-                for (Entry<Long, Map<StackTraceElement, AtomicLong>> tms : mapThreadMethod.entrySet()) {
-                    long   threadId   = tms.getKey();
-                    String threadName = THREADS.get(threadId);
-                    for (Entry<StackTraceElement, AtomicLong> ms : tms.getValue().entrySet()) {
+                for (var tms : mapThreadMethod.entrySet()) {
+                    long threadId   = tms.getKey();
+                    var  threadName = THREADS.get(threadId);
+                    for (var ms : tms.getValue().entrySet()) {
                         report.invoke(NULL, ms.getValue().get(), threadId, threadName, ms.getKey());
                     }
                 }
             } else {
                 Map<StackTraceElement, AtomicLong> mapMethod = new HashMap<>();
-                for (Allocation allocation : ALLOCATIONS.keySet()) {
-                    StackTraceElement[] elements = allocation.getElements();
+                for (var allocation : ALLOCATIONS.keySet()) {
+                    var elements = allocation.getElements();
                     if (elements != null) {
                         aggregate(elements[0], allocation.size, mapMethod);
                     }
                 }
-                for (Entry<StackTraceElement, AtomicLong> ms : mapMethod.entrySet()) {
+                for (var ms : mapMethod.entrySet()) {
                     report.invoke(NULL, ms.getValue().get(), NULL, null, ms.getKey());
                 }
             }
@@ -439,52 +415,42 @@ final class MemoryManage {
             // Group by stackTrace[]
             if (groupByThread) {
                 Map<Long, Map<AllocationKey, AtomicLong>> mapThreadStackTrace = new HashMap<>();
-                for (Allocation allocation : ALLOCATIONS.keySet()) {
-                    StackTraceElement[] elements = allocation.getElements();
+                for (var allocation : ALLOCATIONS.keySet()) {
+                    var elements = allocation.getElements();
                     if (elements != null) {
-                        Map<AllocationKey, AtomicLong> mapStackTrace = mapThreadStackTrace.computeIfAbsent(allocation.threadId, k -> new HashMap<>());
+                        var mapStackTrace = mapThreadStackTrace.computeIfAbsent(allocation.threadId, _ -> new HashMap<>());
                         aggregate(new AllocationKey(elements), allocation.size, mapStackTrace);
                     }
 
                 }
 
-                for (Entry<Long, Map<AllocationKey, AtomicLong>> tss : mapThreadStackTrace.entrySet()) {
+                for (var tss : mapThreadStackTrace.entrySet()) {
                     long threadId = tss.getKey();
-                    for (Entry<AllocationKey, AtomicLong> ss : tss.getValue().entrySet()) {
+                    for (var ss : tss.getValue().entrySet()) {
                         report.invoke(NULL, ss.getValue().get(), threadId, THREADS.get(threadId), ss.getKey().elements);
                     }
                 }
             } else {
                 Map<AllocationKey, AtomicLong> mapStackTrace = new HashMap<>();
-                for (Allocation allocation : ALLOCATIONS.keySet()) {
-                    StackTraceElement[] elements = allocation.getElements();
+                for (var allocation : ALLOCATIONS.keySet()) {
+                    var elements = allocation.getElements();
                     if (elements != null) {
                         aggregate(new AllocationKey(elements), allocation.size, mapStackTrace);
                     }
                 }
-                for (Entry<AllocationKey, AtomicLong> ss : mapStackTrace.entrySet()) {
+                for (var ss : mapStackTrace.entrySet()) {
                     report.invoke(NULL, ss.getValue().get(), NULL, null, ss.getKey().elements);
                 }
             }
         }
         // Used by GROUP_BY_STACKTRACE only.
-        private static class AllocationKey {
-
-            final StackTraceElement[] elements;
-
-            AllocationKey(StackTraceElement[] elements) {
-                this.elements = elements;
+        private record AllocationKey(StackTraceElement[] elements) {
+            @Override public boolean equals(Object obj) {
+                return this == obj || (obj instanceof AllocationKey key && Arrays.equals(elements, key.elements));
             }
-
-            @SuppressWarnings("EqualsWhichDoesntCheckParameterClass")
-            @Override public boolean equals(Object other) {
-                return this == other || Arrays.equals(elements, ((AllocationKey)other).elements);
-            }
-
             @Override public int hashCode() {
                 return Arrays.hashCode(elements);
             }
-
         }
 
     }

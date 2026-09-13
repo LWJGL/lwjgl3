@@ -23,16 +23,16 @@ public class StringCodecBenchmark {
 
     static {
         // warm-up both sides of charAt, otherwise we get unfortunate compilation
-        String latin1 = "this is weird, I know";
-        for (int i = 0; i < 10000; i++) {
-            for (int j = 0; j < latin1.length(); j++) {
+        var latin1 = "this is weird, I know";
+        for (var i = 0; i < 10000; i++) {
+            for (var j = 0; j < latin1.length(); j++) {
                 latin1.charAt(j);
             }
         }
 
-        String utf16 = "δις ις γουίρντ, Ι νόου";
-        for (int i = 0; i < 10000; i++) {
-            for (int j = 0; j < utf16.length(); j++) {
+        var utf16 = "δις ις γουίρντ, Ι νόου";
+        for (var i = 0; i < 10000; i++) {
+            for (var j = 0; j < utf16.length(); j++) {
                 utf16.charAt(j);
             }
         }
@@ -139,7 +139,7 @@ public class StringCodecBenchmark {
 
         @Setup
         public void setup() {
-            String value = repeatPattern("the quick brown fox jumps over the lazy dog.", chars);
+            var value = repeatPattern("the quick brown fox jumps over the lazy dog.", chars);
 
             ntText = memASCII(value, true);
             text = memASCII(value, false);
@@ -174,7 +174,7 @@ public class StringCodecBenchmark {
 
         @Setup
         public void setup() {
-            String value = repeatPattern(pattern(kind), chars);
+            var value = repeatPattern(pattern(kind), chars);
 
             ntText = memUTF8(value, true);
             text = memUTF8(value, false);
@@ -209,7 +209,7 @@ public class StringCodecBenchmark {
 
         @Setup
         public void setup() {
-            String value = repeatPattern(pattern(kind), chars);
+            var value = repeatPattern(pattern(kind), chars);
 
             ntText = memUTF16(value, true);
             text = memUTF16(value, false);
@@ -335,7 +335,7 @@ public class StringCodecBenchmark {
     }
 
     private static int capacityAndFree(ByteBuffer buffer) {
-        int capacity = buffer.capacity();
+        var capacity = buffer.capacity();
         memFree(buffer);
         return capacity;
     }
@@ -357,12 +357,12 @@ public class StringCodecBenchmark {
     }
 
     private static String repeatPattern(String pattern, int minChars) {
-        StringBuilder text = new StringBuilder(minChars + pattern.length());
+        var text = new StringBuilder(minChars + pattern.length());
         while (text.length() < minChars) {
             text.append(pattern);
         }
 
-        int length = minChars;
+        var length = minChars;
         if (Character.isHighSurrogate(text.charAt(length - 1)) && length < text.length()) {
             length++;
         }

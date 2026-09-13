@@ -100,7 +100,7 @@ public final class MemoryUtil {
     }
 
     static String getMemoryBackendSuffix() {
-        String suffix = "";
+        var suffix = "";
 
         if (CLONG_SIZE == 4) {
             suffix = "$CL32";
@@ -110,64 +110,55 @@ public final class MemoryUtil {
     }
 
     private static MemoryBackend createBackend() {
-        Object backend = Configuration.MEMORY_BACKEND.get();
+        var backend = Configuration.MEMORY_BACKEND.get();
 
         if (backend != null) {
-            if (backend instanceof MemoryBackend) {
-                return (MemoryBackend)backend;
+            if (backend instanceof MemoryBackend memoryBackend) {
+                return memoryBackend;
             }
 
-            int javaVersion = Platform.getJavaVersion();
+            var javaVersion = Platform.getJavaVersion();
 
-            String suffix = getMemoryBackendSuffix();
+            var suffix = getMemoryBackendSuffix();
 
             List<String> backendClasses = new ArrayList<>();
-            if ("legacy".equals(backend)) {
-                if (27 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy27");
+
+            var name = backend.toString();
+            switch (name) {
+                case "legacy" -> {
+                    if (27 <= javaVersion) {
+                        backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy27");
+                    }
+                    if (26 <= javaVersion) {
+                        backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy26");
+                    }
+                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy");
                 }
-                if (26 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy26");
+                case "unsafe" -> {
+                    if (27 <= javaVersion) {
+                        backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe27");
+                    }
+                    if (26 <= javaVersion) {
+                        backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe26");
+                    }
+                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe");
                 }
-                if (25 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy25");
+                case "ffm" -> {
+                    if (27 <= javaVersion) {
+                        backendClasses.add("org.lwjgl.system.MemoryBackendFFM27");
+                    }
+                    if (26 <= javaVersion) {
+                        backendClasses.add("org.lwjgl.system.MemoryBackendFFM26");
+                    }
+                    backendClasses.add("org.lwjgl.system.MemoryBackendFFM");
                 }
-                if (22 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy22");
+                default -> {
+                    suffix = "";
+                    backendClasses.add(name);
                 }
-                if (17 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy17");
-                }
-                if (9 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy9");
-                }
-                backendClasses.add("org.lwjgl.system.MemoryBackendUnsafeLegacy");
-            } else if ("unsafe".equals(backend)) {
-                if (27 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe27");
-                }
-                if (26 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe26");
-                } else if (javaVersion < 25) {
-                    apiLog("Warning: the jdk.internal.misc.Unsafe memory backend requires JDK 25 or later.");
-                }
-                backendClasses.add("org.lwjgl.system.MemoryBackendUnsafe");
-            } else if ("ffm".equals(backend)) {
-                if (27 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendFFM27");
-                }
-                if (26 <= javaVersion) {
-                    backendClasses.add("org.lwjgl.system.MemoryBackendFFM26");
-                } else if (javaVersion < 25) {
-                    apiLog("Warning: the FFM memory backend requires JDK 25 or later.");
-                }
-                backendClasses.add("org.lwjgl.system.MemoryBackendFFM");
-            } else {
-                suffix = "";
-                backendClasses.add(backend.toString());
             }
 
-            for (String backendClass : backendClasses) {
+            for (var backendClass : backendClasses) {
                 try {
                     return (MemoryBackend)Class.forName(backendClass + suffix)
                         .getDeclaredConstructor()
@@ -298,7 +289,7 @@ public final class MemoryUtil {
      * @throws OutOfMemoryError if the function failed to allocate the requested block of memory
      */
     public static long nmemAllocChecked(long size) {
-        long address = nmemAlloc(size != 0 ? size : 1L);
+        var address = nmemAlloc(size != 0 ? size : 1L);
         if (CHECKS && address == NULL) {
             throw new OutOfMemoryError();
         }
@@ -490,7 +481,7 @@ public final class MemoryUtil {
             size = 1L;
         }
 
-        long address = nmemCalloc(num, size);
+        var address = nmemCalloc(num, size);
         if (CHECKS && address == NULL) {
             throw new OutOfMemoryError();
         }
@@ -613,7 +604,7 @@ public final class MemoryUtil {
      * @throws OutOfMemoryError if the function failed to allocate the requested block of memory
      */
     public static long nmemReallocChecked(long ptr, long size) {
-        long address = nmemRealloc(ptr, size != 0 ? size : 1L);
+        var address = nmemRealloc(ptr, size != 0 ? size : 1L);
         if (CHECKS && address == NULL) {
             throw new OutOfMemoryError();
         }
@@ -693,7 +684,7 @@ public final class MemoryUtil {
      * @param size the number of C long values to allocate.
      */
     public static CLongBuffer memRealloc(@Nullable CLongBuffer ptr, int size) {
-        CLongBuffer buffer = memCLongBuffer(nmemReallocChecked(ptr == null ? NULL : ptr.address, getAllocationSize(size, CLONG_SIZE)), size);
+        var buffer = memCLongBuffer(nmemReallocChecked(ptr == null ? NULL : ptr.address, getAllocationSize(size, CLONG_SIZE)), size);
         if (ptr != null) {
             buffer.position(min(ptr.position(), size));
         }
@@ -724,7 +715,7 @@ public final class MemoryUtil {
      * @param size the number of pointer values to allocate.
      */
     public static PointerBuffer memRealloc(@Nullable PointerBuffer ptr, int size) {
-        PointerBuffer buffer = memPointerBuffer(nmemReallocChecked(ptr == null ? NULL : ptr.address, getAllocationSize(size, POINTER_SHIFT)), size);
+        var buffer = memPointerBuffer(nmemReallocChecked(ptr == null ? NULL : ptr.address, getAllocationSize(size, POINTER_SHIFT)), size);
         if (ptr != null) {
             buffer.position(min(ptr.position(), size));
         }
@@ -746,7 +737,7 @@ public final class MemoryUtil {
      * @throws OutOfMemoryError if the function failed to allocate the requested block of memory
      */
     public static long nmemAlignedAllocChecked(long alignment, long size) {
-        long address = nmemAlignedAlloc(alignment, size != 0 ? size : 1L);
+        var address = nmemAlignedAlloc(alignment, size != 0 ? size : 1L);
         if (CHECKS && address == NULL) {
             throw new OutOfMemoryError();
         }
@@ -2804,13 +2795,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@link Integer#MAX_VALUE} bytes are required to encode the text.
      */
     public static ByteBuffer memASCII(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthASCII(text, nullTerminated);
-        long target = nmemAlloc(length);
+        var length = memLengthASCII(text, nullTerminated);
+        var target = nmemAlloc(length);
         if (CHECKS && target == NULL) {
             throw new OutOfMemoryError();
         }
-        if (text instanceof String) {
-            BACKEND.putStringASCII((String)text, nullTerminated, target);
+        if (text instanceof String s) {
+            BACKEND.putStringASCII(s, nullTerminated, target);
         } else {
             BACKEND.putStringASCII(text, nullTerminated, target);
         }
@@ -2835,13 +2826,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@code target.remaining()} bytes are required to encode the text.
      */
     public static int memASCII(CharSequence text, boolean nullTerminated, ByteBuffer target) {
-        int length = memLengthASCII(text, nullTerminated);
+        var length = memLengthASCII(text, nullTerminated);
         if (target.remaining() < length) {
             throw new BufferOverflowException();
         }
-        long address = memAddress(target);
-        if (text instanceof String) {
-            BACKEND.putStringASCII((String)text, nullTerminated, address);
+        var address = memAddress(target);
+        if (text instanceof String s) {
+            BACKEND.putStringASCII(s, nullTerminated, address);
         } else {
             BACKEND.putStringASCII(text, nullTerminated, address);
         }
@@ -2861,13 +2852,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@code target.capacity() - offset} bytes are required to encode the text.
      */
     public static int memASCII(CharSequence text, boolean nullTerminated, ByteBuffer target, int offset) {
-        int length = memLengthASCII(text, nullTerminated);
+        var length = memLengthASCII(text, nullTerminated);
         if (target.capacity() - offset < length) {
             throw new BufferOverflowException();
         }
-        long address = memAddress(target, offset);
-        if (text instanceof String) {
-            BACKEND.putStringASCII((String)text, nullTerminated, address);
+        var address = memAddress(target, offset);
+        if (text instanceof String s) {
+            BACKEND.putStringASCII(s, nullTerminated, address);
         } else {
             BACKEND.putStringASCII(text, nullTerminated, address);
         }
@@ -2885,7 +2876,7 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@link Integer#MAX_VALUE} bytes are required to encode the text.
      */
     public static int memLengthASCII(CharSequence value, boolean nullTerminated) {
-        int len = value.length() + (nullTerminated ? 1 : 0);
+        var len = value.length() + (nullTerminated ? 1 : 0);
         if (len < 0) {
             throw new BufferOverflowException();
         }
@@ -2925,13 +2916,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@link Integer#MAX_VALUE} bytes are required to encode the text.
      */
     public static ByteBuffer memUTF8(CharSequence text, boolean nullTerminated) {
-        return text instanceof String
-            ? BACKEND.allocateUTF8((String)text, nullTerminated, ALLOCATOR)
+        return text instanceof String s
+            ? BACKEND.allocateUTF8(s, nullTerminated, ALLOCATOR)
             : allocateUTF8(text, nullTerminated);
     }
     private static ByteBuffer allocateUTF8(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthUTF8(text, nullTerminated);
-        long target = nmemAlloc(length);
+        var length = memLengthUTF8(text, nullTerminated);
+        var target = nmemAlloc(length);
         if (CHECKS && target == NULL) {
             throw new OutOfMemoryError();
         }
@@ -2959,8 +2950,8 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@code target.remaining} bytes are required to encode the text.
      */
     public static int memUTF8(CharSequence text, boolean nullTerminated, ByteBuffer target) {
-        return text instanceof String
-            ? BACKEND.putStringUTF8((String)text, nullTerminated, memAddress(target), target.remaining())
+        return text instanceof String s
+            ? BACKEND.putStringUTF8(s, nullTerminated, memAddress(target), target.remaining())
             : putStringUTF8(text, nullTerminated, memAddress(target), target.remaining());
     }
 
@@ -2980,8 +2971,8 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@code target.capacity() - offset} bytes are required to encode the text.
      */
     public static int memUTF8(CharSequence text, boolean nullTerminated, ByteBuffer target, int offset) {
-        return text instanceof String
-            ? BACKEND.putStringUTF8((String)text, nullTerminated, memAddress(target, offset), target.capacity() - offset)
+        return text instanceof String s
+            ? BACKEND.putStringUTF8(s, nullTerminated, memAddress(target, offset), target.capacity() - offset)
             : putStringUTF8(text, nullTerminated, memAddress(target, offset), target.capacity() - offset);
     }
     private static int putStringUTF8(CharSequence text, boolean nullTerminated, long target, int maxLength) {
@@ -2990,14 +2981,6 @@ public final class MemoryUtil {
             throw new BufferOverflowException();
         }
         return BACKEND.putStringUTF8(text, nullTerminated, target);
-    }
-    static void putSupplementaryUTF8(MemoryBackend backend, long target, char high, char low) {
-        int cp = toCodePoint(high, low);
-
-        backend.putByte(target, (byte)(0xF0 | cp >> 18));
-        backend.putByte(target + 1, (byte)(0x80 | cp >> 12 & 0x3F));
-        backend.putByte(target + 2, (byte)(0x80 | cp >> 6 & 0x3F));
-        backend.putByte(target + 3, (byte)(0x80 | cp & 0x3F));
     }
 
     /**
@@ -3014,13 +2997,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@link Integer#MAX_VALUE} bytes are required to encode the text.
      */
     public static int memLengthUTF8(CharSequence value, boolean nullTerminated) {
-        int len   = value.length();
-        int bytes = len + (nullTerminated ? 1 : 0); // start with 1:1
+        var len   = value.length();
+        var bytes = len + (nullTerminated ? 1 : 0); // start with 1:1
 
         // a surrogate pair is counted at its low surrogate, so that each char is read once
         char prev = 0;
-        for (int i = 0; i < len; i++) {
-            char c = value.charAt(i);
+        for (var i = 0; i < len; i++) {
+            var c = value.charAt(i);
 
             if (c < 0x80) {
                 // 1 input char -> 1 output byte
@@ -3081,13 +3064,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@link Integer#MAX_VALUE} bytes are required to encode the text.
      */
     public static ByteBuffer memUTF16(CharSequence text, boolean nullTerminated) {
-        int  length = memLengthUTF16(text, nullTerminated);
-        long target = nmemAlloc(length);
+        var length = memLengthUTF16(text, nullTerminated);
+        var target = nmemAlloc(length);
         if (CHECKS && target == NULL) {
             throw new OutOfMemoryError();
         }
-        if (text instanceof String) {
-            BACKEND.putStringUTF16((String)text, nullTerminated, target);
+        if (text instanceof String s) {
+            BACKEND.putStringUTF16(s, nullTerminated, target);
         } else {
             BACKEND.putStringUTF16(text, nullTerminated, target);
         }
@@ -3113,13 +3096,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@code target.remaining()} bytes are required to encode the text.
      */
     public static int memUTF16(CharSequence text, boolean nullTerminated, ByteBuffer target) {
-        int length = memLengthUTF16(text, nullTerminated);
+        var length = memLengthUTF16(text, nullTerminated);
         if (target.remaining() < length) {
             throw new BufferOverflowException();
         }
-        long address = memAddress(target);
-        if (text instanceof String) {
-            BACKEND.putStringUTF16((String)text, nullTerminated, address);
+        var address = memAddress(target);
+        if (text instanceof String s) {
+            BACKEND.putStringUTF16(s, nullTerminated, address);
         } else {
             BACKEND.putStringUTF16(text, nullTerminated, address);
         }
@@ -3141,13 +3124,13 @@ public final class MemoryUtil {
      * @throws BufferOverflowException if more than {@code target.capacity() - offset} bytes are required to encode the text.
      */
     public static int memUTF16(CharSequence text, boolean nullTerminated, ByteBuffer target, int offset) {
-        int length = memLengthUTF16(text, nullTerminated);
+        var length = memLengthUTF16(text, nullTerminated);
         if (target.capacity() - offset < length) {
             throw new BufferOverflowException();
         }
-        long address = memAddress(target, offset);
-        if (text instanceof String) {
-            BACKEND.putStringUTF16((String)text, nullTerminated, address);
+        var address = memAddress(target, offset);
+        if (text instanceof String s) {
+            BACKEND.putStringUTF16(s, nullTerminated, address);
         } else {
             BACKEND.putStringUTF16(text, nullTerminated, address);
         }
@@ -3163,7 +3146,7 @@ public final class MemoryUtil {
      * @return the number of bytes
      */
     public static int memLengthUTF16(CharSequence value, boolean nullTerminated) {
-        int len = value.length() + (nullTerminated ? 1 : 0);
+        var len = value.length() + (nullTerminated ? 1 : 0);
         if (len < 0 || 0x3FFFFFFF < len) {
             throw new BufferOverflowException();
         }
@@ -3171,7 +3154,7 @@ public final class MemoryUtil {
     }
 
     static int memLengthNT1(byte[] bytes, boolean nullTerminated) {
-        int len = bytes.length + (nullTerminated ? 1 : 0);
+        var len = bytes.length + (nullTerminated ? 1 : 0);
         if (len < 0) {
             throw new BufferOverflowException();
         }
@@ -3179,7 +3162,7 @@ public final class MemoryUtil {
     }
 
     static int memLengthNT2(byte[] bytes, boolean nullTerminated) {
-        int len = bytes.length + (nullTerminated ? 2 : 0);
+        var len = bytes.length + (nullTerminated ? 2 : 0);
         if (len < 0 || 0x3FFFFFFF < len) {
             throw new BufferOverflowException();
         }
@@ -3199,12 +3182,12 @@ public final class MemoryUtil {
         return strlenNT1(address, maxLength);
     }
     private static int strlenNT1(long address, int maxLength) {
-        int i = 0;
+        var i = 0;
 
         if (8 <= maxLength) {
-            int misalignment = (int)(address & 7L);
+            var misalignment = (int)(address & 7L);
             if (misalignment != 0) {
-                long z = mathZeroByteMask(BACKEND.getLongUnaligned(address));
+                var z = mathZeroByteMask(BACKEND.getLongUnaligned(address));
                 if (z != 0L) {
                     return Long.numberOfTrailingZeros(z) >>> 3;
                 }
@@ -3213,7 +3196,7 @@ public final class MemoryUtil {
 
             // Aligned longs for performance
             for (; i <= maxLength - 8; i += 8) {
-                long z = mathZeroByteMask(BACKEND.getLong(address + i));
+                var z = mathZeroByteMask(BACKEND.getLong(address + i));
                 if (z != 0L) {
                     return i + (Long.numberOfTrailingZeros(z) >>> 3);
                 }
@@ -3252,12 +3235,12 @@ public final class MemoryUtil {
     }
     // Implementation assumes that address is 2-byte aligned.
     private static int strlenNT2(long address, int maxLength) {
-        int i = 0;
+        var i = 0;
 
         if (8 <= maxLength) {
-            int misalignment = (int)(address & 7L);
+            var misalignment = (int)(address & 7L);
             if (misalignment != 0) {
-                long mask = mathZeroShortMask(BACKEND.getLongUnaligned(address));
+                var mask = mathZeroShortMask(BACKEND.getLongUnaligned(address));
                 if (mask != 0L) {
                     return (Long.numberOfTrailingZeros(mask) >>> 4) << 1;
                 }
@@ -3266,7 +3249,7 @@ public final class MemoryUtil {
 
             // Aligned longs for performance
             for (; i <= maxLength - 8; i += 8) {
-                long mask = mathZeroShortMask(BACKEND.getLong(address + i));
+                var mask = mathZeroShortMask(BACKEND.getLong(address + i));
                 if (mask != 0L) {
                     return i + ((Long.numberOfTrailingZeros(mask) >>> 4) << 1);
                 }

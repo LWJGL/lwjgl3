@@ -5,7 +5,6 @@
 package org.lwjgl.system.ffm;
 
 import org.jspecify.annotations.*;
-import org.lwjgl.sdl.*;
 import org.lwjgl.system.*;
 import org.lwjgl.system.ffm.mapping.*;
 import org.testng.annotations.*;
@@ -20,6 +19,7 @@ import java.util.regex.*;
 
 import static java.lang.Math.*;
 import static java.lang.foreign.MemoryLayout.PathElement.*;
+import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.SegmentStack.*;
 import static org.lwjgl.system.ffm.FFM.*;
@@ -92,12 +92,12 @@ public class StructTest {
         assertEquals(AnotherStructType.$.layout().toString(), "[](AnotherStructType)");
         assertEquals(StructType.$.layout().toString(), "[](AnotherStructType)");
 
+        @FunctionalInterface
         interface Caller {
             void test(@MyNullable StructType s);
         }
 
         var caller = ffmGenerate(Caller.class);
-        //noinspection DataFlowIssue
         assertThrows(() -> caller.test(null));
 
         interface StructParent {
@@ -127,7 +127,6 @@ public class StructTest {
         }
 
         var caller = ffmGenerate(Caller.class);
-        //noinspection DataFlowIssue
         assertThrows(() -> caller.test(null));
 
         interface StructParent {
@@ -962,7 +961,6 @@ public class StructTest {
             var outer = Outer.$.get(segment);
 
             assertEquals(outer.c(), 0.0f);
-            //noinspection DataFlowIssue
             assertNull(outer.inner());
             assertEquals(outer.d(), 0.0f);
 
@@ -2078,7 +2076,7 @@ public class StructTest {
             }
             Objects.requireNonNull(S.$);
 
-            assertEquals("S[text=]", S.$.allocate(arena).toString());
+            assertEquals(S.$.allocate(arena).toString(), "S[text=]");
         }
         try (var arena = Arena.ofConfined()) {
             // test multiple getters with single FFMCanonical (2)
@@ -2213,7 +2211,7 @@ public class StructTest {
             check(layout, members, 1, Pointer.CLONG_SIZE, Pointer.CLONG_SIZE, "y");
 
             assertEquals(S.$.alignof(), Pointer.CLONG_SIZE);
-            assertEquals(S.$.sizeof(), 2 * Pointer.CLONG_SIZE);
+            assertEquals(S.$.sizeof(), 2L * Pointer.CLONG_SIZE);
 
             var s = S.$.allocate(arena);
 
@@ -2225,7 +2223,7 @@ public class StructTest {
                 .y(0xFFFF_FFFF_FFFF_FFFFL);
 
             assertEquals(s.x(), Pointer.CLONG_SIZE == 8 ? 0x7FFF_FFFF_7FFF_FFFFL : 0x7FFF_FFFF);
-            assertEquals(s.y(), Pointer.CLONG_SIZE == 8 ? 0xFFFF_FFFF_FFFF_FFFFL : 0xFFFF_FFFF);
+            assertEquals(s.y(), 0xFFFF_FFFF_FFFF_FFFFL);
         }
     }
 
@@ -2353,7 +2351,6 @@ public class StructTest {
             var world = worldNT.reinterpret(worldNT.byteSize() - 1);
 
             {
-                //noinspection DataFlowIssue
                 assertNull(s.pointerNT());
                 assertNull(s.pointer());
                 assertEquals(s.pointerLength(), 0);
@@ -2445,8 +2442,10 @@ public class StructTest {
 
         var SDL = ffmGenerate(SDL_guid_h.class);
 
-        var SDL_StringToGUID = MemorySegment.ofAddress(SDLGUID.Functions.StringToGUID);
-        var SDL_GUIDToString = MemorySegment.ofAddress(SDLGUID.Functions.GUIDToString);
+        var library = Library.loadNative(StructTest.class, "org.lwjgl.sdl", Configuration.SDL_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("SDL3")), true);
+
+        var SDL_StringToGUID = MemorySegment.ofAddress(apiGetFunctionAddress(library, "SDL_StringToGUID"));
+        var SDL_GUIDToString = MemorySegment.ofAddress(apiGetFunctionAddress(library, "SDL_GUIDToString"));
 
         try (var arena = Arena.ofConfined()) {
             var guid = SDL.StringToGUID(SDL_StringToGUID, arena, "1234567890abcdef1234567890abcdef");

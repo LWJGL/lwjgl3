@@ -21,30 +21,14 @@ final class GLChecks {
      * @return the number of bytes
      */
     static int typeToBytes(int type) {
-        switch (type) {
-            case GL_BYTE:
-            case GL_UNSIGNED_BYTE:
-                return 1;
-            case GL_SHORT:
-            case GL_UNSIGNED_SHORT:
-            case GL_2_BYTES:
-            case GL_HALF_FLOAT:
-                return 2;
-            case GL_3_BYTES:
-                return 3;
-            case GL_INT:
-            case GL_UNSIGNED_INT:
-            case GL_FLOAT:
-            case GL_4_BYTES:
-            case GL_FIXED:
-                return 4;
-            case GL_DOUBLE:
-            case GL_INT64_NV:
-            case GL_UNSIGNED_INT64_NV:
-                return 8;
-            default:
-                throw new IllegalArgumentException(apiUnknownToken("Unsupported OpenGL type", type));
-        }
+        return switch (type) {
+            case GL_BYTE, GL_UNSIGNED_BYTE -> 1;
+            case GL_SHORT, GL_UNSIGNED_SHORT, GL_2_BYTES, GL_HALF_FLOAT -> 2;
+            case GL_3_BYTES -> 3;
+            case GL_INT, GL_UNSIGNED_INT, GL_FLOAT, GL_4_BYTES, GL_FIXED -> 4;
+            case GL_DOUBLE, GL_INT64_NV, GL_UNSIGNED_INT64_NV -> 8;
+            default -> throw new IllegalArgumentException(apiUnknownToken("Unsupported OpenGL type", type));
+        };
     }
 
     /**
@@ -55,28 +39,13 @@ final class GLChecks {
      * @return the number of bytes PoT value
      */
     static int typeToByteShift(int type) {
-        switch (type) {
-            case GL_BYTE:
-            case GL_UNSIGNED_BYTE:
-                return 0;
-            case GL_SHORT:
-            case GL_UNSIGNED_SHORT:
-            case GL_2_BYTES:
-            case GL_HALF_FLOAT:
-                return 1;
-            case GL_INT:
-            case GL_UNSIGNED_INT:
-            case GL_FLOAT:
-            case GL_4_BYTES:
-            case GL_FIXED:
-                return 2;
-            case GL_DOUBLE:
-            case GL_INT64_NV:
-            case GL_UNSIGNED_INT64_NV:
-                return 3;
-            default:
-                throw new IllegalArgumentException(apiUnknownToken("Unsupported OpenGL type", type));
-        }
+        return switch (type) {
+            case GL_BYTE, GL_UNSIGNED_BYTE -> 0;
+            case GL_SHORT, GL_UNSIGNED_SHORT, GL_2_BYTES, GL_HALF_FLOAT -> 1;
+            case GL_INT, GL_UNSIGNED_INT, GL_FLOAT, GL_4_BYTES, GL_FIXED -> 2;
+            case GL_DOUBLE, GL_INT64_NV, GL_UNSIGNED_INT64_NV -> 3;
+            default -> throw new IllegalArgumentException(apiUnknownToken("Unsupported OpenGL type", type));
+        };
     }
 
     /**
@@ -91,7 +60,7 @@ final class GLChecks {
      * @return the parameter value
      */
     static int getTexLevelParameteri(int texture, int target, int level, int pname) {
-        GLCapabilities caps = GL.getCapabilities();
+        var caps = GL.getCapabilities();
 
         if (caps.OpenGL45) {
             return GL45.glGetTextureLevelParameteri(texture, level, pname);

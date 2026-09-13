@@ -69,7 +69,7 @@ public final class AL {
      */
     public static void setCurrentProcess(@Nullable ALCapabilities caps) {
         processCaps = caps;
-        capabilitiesTLS.set(null); // See EXT_thread_local_context, second Q.
+        capabilitiesTLS.remove(); // See EXT_thread_local_context, second Q.
         icd.set(caps);
     }
 
@@ -91,7 +91,7 @@ public final class AL {
      * @throws IllegalStateException if no OpenAL context is current in the current thread or process
      */
     public static ALCapabilities getCapabilities() {
-        ALCapabilities caps = capabilitiesTLS.get();
+        var caps = capabilitiesTLS.get();
         if (caps == null) {
             caps = processCaps;
         }
@@ -102,9 +102,10 @@ public final class AL {
     private static ALCapabilities checkCapabilities(@Nullable ALCapabilities caps) {
         if (caps == null) {
             throw new IllegalStateException(
-                "No ALCapabilities instance set for the current thread or process. Possible solutions:\n" +
-                "\ta) Call AL.createCapabilities() after making a context current.\n" +
-                "\tb) Call AL.setCurrentProcess() or AL.setCurrentThread() if an ALCapabilities instance already exists."
+                """
+                No ALCapabilities instance set for the current thread or process. Possible solutions:
+                \ta) Call AL.createCapabilities() after making a context current.
+                \tb) Call AL.setCurrentProcess() or AL.setCurrentThread() if an ALCapabilities instance already exists."""
             );
         }
         return caps;
@@ -136,35 +137,35 @@ public final class AL {
         // We'll use alGetProcAddress for both core and extension entry points.
         // To do that, we need to first grab the alGetProcAddress function from
         // the OpenAL native library.
-        long alGetProcAddress = ALC.getFunctionProvider().getFunctionAddress(NULL, "alGetProcAddress");
+        var alGetProcAddress = ALC.getFunctionProvider().getFunctionAddress(NULL, "alGetProcAddress");
         if (alGetProcAddress == NULL) {
             throw new RuntimeException("A core AL function is missing. Make sure that the OpenAL library has been loaded correctly.");
         }
 
         FunctionProvider functionProvider = functionName -> {
-            long address = invokePP(memAddress(functionName), alGetProcAddress);
+            var address = invokePP(memAddress(functionName), alGetProcAddress);
             if (address == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("AL", functionName);
             }
             return address;
         };
 
-        long GetString          = functionProvider.getFunctionAddress("alGetString");
-        long GetError           = functionProvider.getFunctionAddress("alGetError");
-        long IsExtensionPresent = functionProvider.getFunctionAddress("alIsExtensionPresent");
+        var GetString = functionProvider.getFunctionAddress("alGetString");
+        var GetError  = functionProvider.getFunctionAddress("alGetError");
+        var  IsExtensionPresent = functionProvider.getFunctionAddress("alIsExtensionPresent");
         if (GetString == NULL || GetError == NULL || IsExtensionPresent == NULL) {
             throw new IllegalStateException("Core OpenAL functions could not be found. Make sure that the OpenAL library has been loaded correctly.");
         }
 
-        String versionString = memASCIISafe(invokeP(AL_VERSION, GetString));
+        var versionString = memASCIISafe(invokeP(AL_VERSION, GetString));
         if (versionString == null || invokeI(GetError) != AL_NO_ERROR) {
             throw new IllegalStateException("There is no OpenAL context current in the current thread or process.");
         }
 
-        APIVersion apiVersion = apiParseVersion(versionString);
+        var apiVersion = apiParseVersion(versionString);
 
-        int majorVersion = apiVersion.major;
-        int minorVersion = apiVersion.minor;
+        var majorVersion = apiVersion.major;
+        var minorVersion = apiVersion.minor;
 
         int[][] AL_VERSIONS = {
             {0, 1}  // OpenAL 1
@@ -172,9 +173,9 @@ public final class AL {
 
         Set<String> supportedExtensions = new HashSet<>(32);
 
-        for (int major = 1; major <= AL_VERSIONS.length; major++) {
-            int[] minors = AL_VERSIONS[major - 1];
-            for (int minor : minors) {
+        for (var major = 1; major <= AL_VERSIONS.length; major++) {
+            var minors = AL_VERSIONS[major - 1];
+            for (var minor : minors) {
                 if (major < majorVersion || (major == majorVersion && minor <= minorVersion)) {
                     supportedExtensions.add("OpenAL" + major + minor);
                 }
@@ -182,14 +183,14 @@ public final class AL {
         }
 
         // Parse EXTENSIONS string
-        String extensionsString = memASCIISafe(invokeP(AL_EXTENSIONS, GetString));
+        var extensionsString = memASCIISafe(invokeP(AL_EXTENSIONS, GetString));
         if (extensionsString != null) {
-            MemoryStack stack = stackGet();
+            var stack = stackGet();
 
-            StringTokenizer tokenizer = new StringTokenizer(extensionsString);
+            var tokenizer = new StringTokenizer(extensionsString);
             while (tokenizer.hasMoreTokens()) {
-                String extName = tokenizer.nextToken();
-                try (MemoryStack frame = stack.push()) {
+                var extName = tokenizer.nextToken();
+                try (var frame = stack.push()) {
                     if (invokePZ(memAddress(frame.ASCII(extName, true)), IsExtensionPresent)) {
                         supportedExtensions.add(extName);
                     }
@@ -202,7 +203,7 @@ public final class AL {
         }
         apiFilterExtensions(supportedExtensions, Configuration.OPENAL_EXTENSION_FILTER);
 
-        ALCapabilities caps = new ALCapabilities(functionProvider, supportedExtensions, bufferFactory == null ? BufferUtils::createPointerBuffer : bufferFactory);
+        var caps = new ALCapabilities(functionProvider, supportedExtensions, bufferFactory == null ? BufferUtils::createPointerBuffer : bufferFactory);
 
         if (alcCaps.ALC_EXT_thread_local_context && alcGetThreadContext() != NULL) {
             setCurrentThread(caps);
@@ -255,7 +256,7 @@ public final class AL {
             static final ALCapabilities caps;
 
             static {
-                ALCapabilities tempCaps = ICDStatic.tempCaps;
+                var tempCaps = ICDStatic.tempCaps;
                 if (tempCaps == null) {
                     throw new IllegalStateException("No ALCapabilities instance has been set");
                 }

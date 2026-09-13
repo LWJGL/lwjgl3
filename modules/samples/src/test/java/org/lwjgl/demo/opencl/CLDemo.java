@@ -8,7 +8,6 @@ import org.lwjgl.*;
 import org.lwjgl.opencl.*;
 import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.concurrent.*;
 
 import static org.lwjgl.demo.opencl.InfoUtil.*;
@@ -22,36 +21,36 @@ public final class CLDemo {
     private CLDemo() {
     }
 
-    public static void main(String[] args) {
-        try (MemoryStack stack = stackPush()) {
+    static void main() {
+        try (var stack = stackPush()) {
             demo(stack);
         }
     }
 
     private static void demo(MemoryStack stack) {
-        IntBuffer pi = stack.mallocInt(1);
+        var pi = stack.mallocInt(1);
         checkCLError(clGetPlatformIDs(null, pi));
         if (pi.get(0) == 0) {
             throw new RuntimeException("No OpenCL platforms found.");
         }
 
-        PointerBuffer platforms = stack.mallocPointer(pi.get(0));
-        checkCLError(clGetPlatformIDs(platforms, (IntBuffer)null));
+        var platforms = stack.mallocPointer(pi.get(0));
+        checkCLError(clGetPlatformIDs(platforms, null));
 
-        PointerBuffer ctxProps = stack.mallocPointer(3);
+        var ctxProps = stack.mallocPointer(3);
         ctxProps
             .put(0, CL_CONTEXT_PLATFORM)
             .put(2, 0);
 
-        IntBuffer errcode_ret = stack.callocInt(1);
-        for (int p = 0; p < platforms.capacity(); p++) {
-            long platform = platforms.get(p);
+        var errcode_ret = stack.callocInt(1);
+        for (var p = 0; p < platforms.capacity(); p++) {
+            var platform = platforms.get(p);
             ctxProps.put(1, platform);
 
             System.out.println("\n-------------------------");
             System.out.printf("NEW PLATFORM: [0x%X]\n", platform);
 
-            CLCapabilities platformCaps = CL.createPlatformCapabilities(platform);
+            var platformCaps = CL.createPlatformCapabilities(platform);
 
             printPlatformInfo(platform, "CL_PLATFORM_PROFILE", CL_PLATFORM_PROFILE);
             printPlatformInfo(platform, "CL_PLATFORM_VERSION", CL_PLATFORM_VERSION);
@@ -61,17 +60,17 @@ public final class CLDemo {
             if (platformCaps.cl_khr_icd) {
                 printPlatformInfo(platform, "CL_PLATFORM_ICD_SUFFIX_KHR", CL_PLATFORM_ICD_SUFFIX_KHR);
             }
-            System.out.println("");
+            System.out.println();
 
             checkCLError(clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, null, pi));
 
-            PointerBuffer devices = stack.mallocPointer(pi.get(0));
-            checkCLError(clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, devices, (IntBuffer)null));
+            var devices = stack.mallocPointer(pi.get(0));
+            checkCLError(clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, devices, null));
 
-            for (int d = 0; d < devices.capacity(); d++) {
-                long device = devices.get(d);
+            for (var d = 0; d < devices.capacity(); d++) {
+                var device = devices.get(d);
 
-                CLCapabilities caps = CL.createDeviceCapabilities(device, platformCaps);
+                var caps = CL.createDeviceCapabilities(device, platformCaps);
 
                 System.out.printf("\n\t** NEW DEVICE: [0x%X]\n", device);
 
@@ -97,19 +96,19 @@ public final class CLDemo {
                 }
 
                 CLContextCallback contextCB;
-                long context = clCreateContext(ctxProps, device, contextCB = CLContextCallback.create((errinfo, private_info, cb, user_data) -> {
+                var context = clCreateContext(ctxProps, device, contextCB = CLContextCallback.create((errinfo, _, _, _) -> {
                     System.err.println("[LWJGL] cl_context_callback");
                     System.err.println("\tInfo: " + memUTF8(errinfo));
                 }), NULL, errcode_ret);
                 checkCLError(errcode_ret);
 
-                long buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
+                var buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
                 checkCLError(errcode_ret);
 
                 CLMemObjectDestructorCallback bufferCB1 = null;
                 CLMemObjectDestructorCallback bufferCB2 = null;
 
-                long subbuffer = NULL;
+                var subbuffer = NULL;
 
                 CLMemObjectDestructorCallback subbufferCB = null;
 
@@ -120,19 +119,19 @@ public final class CLDemo {
                 if (caps.OpenCL11) {
                     destructorLatch = new CountDownLatch(3);
 
-                    errcode = clSetMemObjectDestructorCallback(buffer, bufferCB1 = CLMemObjectDestructorCallback.create((memobj, user_data) -> {
+                    errcode = clSetMemObjectDestructorCallback(buffer, bufferCB1 = CLMemObjectDestructorCallback.create((memobj, _) -> {
                         System.out.println("\t\tBuffer destructed (1): " + memobj);
                         destructorLatch.countDown();
                     }), NULL);
                     checkCLError(errcode);
 
-                    errcode = clSetMemObjectDestructorCallback(buffer, bufferCB2 = CLMemObjectDestructorCallback.create((memobj, user_data) -> {
+                    errcode = clSetMemObjectDestructorCallback(buffer, bufferCB2 = CLMemObjectDestructorCallback.create((memobj, _) -> {
                         System.out.println("\t\tBuffer destructed (2): " + memobj);
                         destructorLatch.countDown();
                     }), NULL);
                     checkCLError(errcode);
 
-                    try (CLBufferRegion buffer_region = CLBufferRegion.malloc()) {
+                    try (var buffer_region = CLBufferRegion.malloc()) {
                         buffer_region.origin(0);
                         buffer_region.size(64);
 
@@ -144,7 +143,7 @@ public final class CLDemo {
                         checkCLError(errcode_ret);
                     }
 
-                    errcode = clSetMemObjectDestructorCallback(subbuffer, subbufferCB = CLMemObjectDestructorCallback.create((memobj, user_data) -> {
+                    errcode = clSetMemObjectDestructorCallback(subbuffer, subbufferCB = CLMemObjectDestructorCallback.create((memobj, _) -> {
                         System.out.println("\t\tSub Buffer destructed: " + memobj);
                         destructorLatch.countDown();
                     }), NULL);
@@ -153,14 +152,14 @@ public final class CLDemo {
                     destructorLatch = null;
                 }
 
-                long exec_caps = getDeviceInfoLong(device, CL_DEVICE_EXECUTION_CAPABILITIES);
+                var exec_caps = getDeviceInfoLong(device, CL_DEVICE_EXECUTION_CAPABILITIES);
                 if ((exec_caps & CL_EXEC_NATIVE_KERNEL) == CL_EXEC_NATIVE_KERNEL) {
                     System.out.println("\t\t-TRYING TO EXEC NATIVE KERNEL-");
-                    long queue = clCreateCommandQueue(context, device, NULL, errcode_ret);
+                    var queue = clCreateCommandQueue(context, device, NULL, errcode_ret);
 
-                    PointerBuffer ev = BufferUtils.createPointerBuffer(1);
+                    var ev = BufferUtils.createPointerBuffer(1);
 
-                    ByteBuffer kernelArgs = BufferUtils.createByteBuffer(4);
+                    var kernelArgs = BufferUtils.createByteBuffer(4);
                     kernelArgs.putInt(0, 1337);
 
                     CLNativeKernel kernel;
@@ -169,19 +168,19 @@ public final class CLDemo {
                     ), kernelArgs, null, null, null, ev);
                     checkCLError(errcode);
 
-                    long e = ev.get(0);
+                    var e = ev.get(0);
 
-                    CountDownLatch latch = new CountDownLatch(1);
+                    var latch = new CountDownLatch(1);
 
                     CLEventCallback eventCB;
-                    errcode = clSetEventCallback(e, CL_COMPLETE, eventCB = CLEventCallback.create((event, event_command_exec_status, user_data) -> {
+                    errcode = clSetEventCallback(e, CL_COMPLETE, eventCB = CLEventCallback.create((_, event_command_exec_status, _) -> {
                         System.out.println("\t\tEvent callback status: " + getEventStatusName(event_command_exec_status));
                         latch.countDown();
                     }), NULL);
                     checkCLError(errcode);
 
                     try {
-                        boolean expired = !latch.await(500, TimeUnit.MILLISECONDS);
+                        var expired = !latch.await(500, TimeUnit.MILLISECONDS);
                         if (expired) {
                             System.out.println("\t\tKERNEL EXEC FAILED!");
                         }
@@ -196,12 +195,12 @@ public final class CLDemo {
 
                     kernelArgs = BufferUtils.createByteBuffer(POINTER_SIZE * 2);
 
-                    kernel = CLNativeKernel.create(args -> {
+                    kernel = CLNativeKernel.create(_ -> {
                     });
 
-                    long time   = System.nanoTime();
-                    int  REPEAT = 1000;
-                    for (int i = 0; i < REPEAT; i++) {
+                    var time   = System.nanoTime();
+                    var REPEAT = 1000;
+                    for (var i = 0; i < REPEAT; i++) {
                         clEnqueueNativeKernel(queue, kernel, kernelArgs, null, null, null, null);
                     }
                     clFinish(queue);
@@ -260,18 +259,13 @@ public final class CLDemo {
     }
 
     private static String getEventStatusName(int status) {
-        switch (status) {
-            case CL_QUEUED:
-                return "CL_QUEUED";
-            case CL_SUBMITTED:
-                return "CL_SUBMITTED";
-            case CL_RUNNING:
-                return "CL_RUNNING";
-            case CL_COMPLETE:
-                return "CL_COMPLETE";
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported event status: 0x%X", status));
-        }
+        return switch (status) {
+            case CL_QUEUED -> "CL_QUEUED";
+            case CL_SUBMITTED -> "CL_SUBMITTED";
+            case CL_RUNNING -> "CL_RUNNING";
+            case CL_COMPLETE -> "CL_COMPLETE";
+            default -> throw new IllegalArgumentException(String.format("Unsupported event status: 0x%X", status));
+        };
     }
 
 }

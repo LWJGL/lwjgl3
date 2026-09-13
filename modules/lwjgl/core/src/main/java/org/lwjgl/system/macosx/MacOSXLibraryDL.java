@@ -20,13 +20,13 @@ public class MacOSXLibraryDL extends MacOSXLibrary {
         this(name, loadLibrary(name));
     }
 
-    public MacOSXLibraryDL(String name, long handle) {
-        super(name, handle);
+    public MacOSXLibraryDL(String name, long address) {
+        super(name, address);
     }
 
     private static long loadLibrary(String name) {
         long handle;
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             handle = dlopen(stack.UTF8(name), RTLD_LAZY | RTLD_LOCAL);
         }
         if (handle == NULL) {

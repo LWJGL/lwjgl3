@@ -12,31 +12,21 @@ val HARFBUZZ_BINDING = object : SimpleBinding(Module.HARFBUZZ, "HARFBUZZ") {
         with(writer) {
             println(
             """
-${t}private static final SharedLibrary HARFBUZZ;
-${t}static {
-$t${t}SharedLibrary library;
-
-$t${t}Object value = Configuration.HARFBUZZ_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("harfbuzz"));
-$t${t}if (value instanceof SharedLibrary) {
-$t$t${t}library = (SharedLibrary)value;
-$t$t} else {
-$t$t${t}String name = (String)value;
-$t$t${t}if ("freetype".equals(name)) {
-$t$t$t${t}try {
-$t$t$t$t${t}library = (SharedLibrary)Class
-$t$t$t$t$t$t.forName("org.lwjgl.util.freetype.FreeType")
-$t$t$t$t$t$t.getMethod("getLibrary")
-$t$t$t$t$t$t.invoke(null, (Object[])null);
-$t$t$t$t} catch (Exception e) {
-$t$t$t$t${t}throw new RuntimeException(e);
-$t$t$t$t}
-$t$t$t} else {
-$t$t$t${t}library = Library.loadNative(HarfBuzz.class, "org.lwjgl.harfbuzz", name, true);
+${t}private static final SharedLibrary HARFBUZZ = switch (Configuration.HARFBUZZ_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("harfbuzz"))) {
+$t${t}case SharedLibrary library -> library;
+$t${t}case String name when "freetype".equals(name) -> {
+$t$t${t}try {
+$t$t$t${t}yield (SharedLibrary)Class
+$t$t$t$t$t.forName("org.lwjgl.util.freetype.FreeType")
+$t$t$t$t$t.getMethod("getLibrary")
+$t$t$t$t$t.invoke(null, (Object[])null);
+$t$t$t} catch (Exception e) {
+$t$t$t${t}throw new RuntimeException(e);
 $t$t$t}
 $t$t}
-
-$t${t}HARFBUZZ = library;
-$t}""")
+$t${t}case String name -> Library.loadNative(HarfBuzz.class, "org.lwjgl.harfbuzz", name, true);
+$t${t}case Object value -> throw new ClassCastException("Unsupported HARFBUZZ_LIBRARY_NAME value: " + value);
+$t};""")
             generateFunctionsClass(nativeClass, "\n$t/** Contains the function pointers loaded from the harfbuzz {@link SharedLibrary}. */")
             println("""
     /** Returns the harfbuzz {@link SharedLibrary}. */

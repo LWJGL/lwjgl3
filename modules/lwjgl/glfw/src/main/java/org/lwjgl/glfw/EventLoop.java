@@ -32,8 +32,9 @@ final class EventLoop {
             throw new IllegalStateException(
                 isJavaStartedOnFirstThread()
                     ? "GLFW may only be used on the main thread. This check may be disabled with Configuration.GLFW_CHECK_THREAD0."
-                    : "GLFW may only be used on the main thread and that thread must be the first thread in the process. Please run " +
-                      "the JVM with -XstartOnFirstThread. This check may be disabled with Configuration.GLFW_CHECK_THREAD0."
+                    : """
+                      GLFW may only be used on the main thread and that thread must be the first thread in the process. Please run \
+                      the JVM with -XstartOnFirstThread. This check may be disabled with Configuration.GLFW_CHECK_THREAD0."""
             );
         }
     }
@@ -43,10 +44,10 @@ final class EventLoop {
             return true;
         }
 
-        long objc_msgSend = ObjCRuntime.getLibrary().getFunctionAddress("objc_msgSend");
+        var objc_msgSend = ObjCRuntime.getLibrary().getFunctionAddress("objc_msgSend");
 
-        long NSThread      = objc_getClass("NSThread");
-        long currentThread = invokePPP(NSThread, sel_getUid("currentThread"), objc_msgSend);
+        var NSThread      = objc_getClass("NSThread");
+        var currentThread = invokePPP(NSThread, sel_getUid("currentThread"), objc_msgSend);
 
         return invokePPZ(currentThread, sel_getUid("isMainThread"), objc_msgSend);
     }

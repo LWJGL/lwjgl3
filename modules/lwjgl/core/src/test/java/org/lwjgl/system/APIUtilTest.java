@@ -26,16 +26,14 @@ public class APIUtilTest {
         test("The API 1.2.12345 LWJGL-123\n1.2.3.4.5\n ", 1, 2, "12345", "LWJGL-123\n1.2.3.4.5");
         test("The API 1.2.12345 LWJGL-123\n1.2.3.4.5 \n", 1, 2, "12345", "LWJGL-123\n1.2.3.4.5");
 
-        expectThrows(IllegalArgumentException.class, () -> {
-            test("The\nAPI 1.2.12345 LWJGL-123", 1, 2, "12345", "LWJGL-123");
-        });
-        expectThrows(IllegalArgumentException.class, () -> {
-            test("The #1 API 1.2.12345 LWJGL-123", 1, 2, "12345", "LWJGL-123");
-        });
+        expectThrows(IllegalArgumentException.class, () ->
+            test("The\nAPI 1.2.12345 LWJGL-123", 1, 2, "12345", "LWJGL-123"));
+        expectThrows(IllegalArgumentException.class, () ->
+            test("The #1 API 1.2.12345 LWJGL-123", 1, 2, "12345", "LWJGL-123"));
     }
 
     private static void test(String versionString, int major, int minor, @Nullable String revision, @Nullable String implementation) {
-        APIVersion version = apiParseVersion(versionString);
+        var version = apiParseVersion(versionString);
 
         assertEquals(version.major, major);
         assertEquals(version.minor, minor);

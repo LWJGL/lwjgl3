@@ -14,12 +14,6 @@
 
     <!-- Initialize build -->
     <target name="init" description="Initializes the directories required by the build process">
-        <fail message="LWJGL requires Ant version 1.9.3 or higher.">
-            <condition>
-                <not><antversion atleast="1.9.3"/></not>
-            </condition>
-        </fail>
-
         <echo taskname="override" message="Build type: ${build.type}" if:set="env.LWJGL_BUILD_TYPE"/>
         <echo taskname="override" message="Build output: ${build.output}" if:set="env.LWJGL_BUILD_OUTPUT"/>
         <echo taskname="override" message="Build architecture: ${build.arch}" if:set="env.LWJGL_BUILD_ARCH"/>
@@ -415,84 +409,24 @@
     </macrodef>
 
     <target name="compile" description="Compiles the Java source code" depends="generate">
-        <!--
-        The @NullMarked annotation includes MODULE as a @Target, which is not compatible
-        with JDK 8 and produces a warning multiple times when building the LWJGL modules.
-
-        Compile a copy here without the module target and update jspecify.jar with it.
-        -->
-        <lwjgl.javac
-            destdir="bin/classes/ant"
-
-            srcdir="modules/ant/src/main/java"
-            includes="org/jspecify/annotations/**"
-
-            taskname="javac: compile @NullMarked"
-        />
-        <jar
-            destfile="${lib}/java/jspecify.jar"
-            update="true"
-
-            basedir="bin/classes/ant"
-            includes="org/jspecify/annotations/NullMarked.class"
-
-            taskname="jar: update JSpecify"
-        />
-
         <mkdir dir="${bin.lwjgl}/core"/>
 
         <!-- cleanup in case there was an earlier "release" failure -->
         <delete dir="${module.lwjgl}/core/src/generated/java/META-INF" quiet="true"/>
 
-        <lwjgl.javac destdir="${bin.lwjgl}/core" taskname="javac: core">
+        <lwjgl.javac.internal destdir="${bin.lwjgl}/core" taskname="javac: core">
             <classpath><pathelement path="${lib}/java/jspecify.jar"/></classpath>
             <src>
                 <pathelement path="${module.lwjgl}/core/src/main/java/"/>
                 <pathelement path="${module.lwjgl}/core/src/generated/java/"/>
             </src>
             <include name="**"/>
-        </lwjgl.javac>
-
-        <sequential if:set="jdk11">
-            <mkdir dir="${bin.lwjgl}/core/META-INF/versions/11"/>
-            <delete file="${bin.lwjgl}/core/META-INF/versions/11/module-info.class" quiet="true"/>
-            <lwjgl.javac11 destdir="${bin.lwjgl}/core/META-INF/versions/11" taskname="javac: Core - Java 11">
-                <classpath>
-                    <pathelement path="${bin.lwjgl}/core"/>
-                    <pathelement path="${lib}/java/jspecify.jar"/>
-                </classpath>
-                <src>
-                    <pathelement path="${module.lwjgl}/core11/src/main/java"/>
-                </src>
-                <include name="**"/>
-            </lwjgl.javac11>
-        </sequential>
-
-        <sequential if:set="jdk25">
-            <mkdir dir="${bin.lwjgl}/core/META-INF/versions/25"/>
-            <delete file="${bin.lwjgl}/core/META-INF/versions/25/module-info.class" quiet="true"/>
-            <lwjgl.javac25 destdir="${bin.lwjgl}/core/META-INF/versions/25" taskname="javac: Core - Java 25">
-                <compilerarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
-                <classpath>
-                    <pathelement path="${bin.lwjgl}/core/META-INF/versions/11"/>
-                    <pathelement path="${bin.lwjgl}/core"/>
-                    <pathelement path="${lib}/java/jspecify.jar"/>
-                </classpath>
-                <src>
-                    <pathelement path="${module.lwjgl}/core25/src/main/java"/>
-                    <pathelement path="${module.lwjgl}/core25/src/generated/java/"/>
-                </src>
-                <include name="**"/>
-            </lwjgl.javac25>
-        </sequential>
+        </lwjgl.javac.internal>
 
         <sequential if:set="jdk27">
             <mkdir dir="${bin.lwjgl}/core/META-INF/versions/27"/>
-            <lwjgl.javac27 destdir="${bin.lwjgl}/core/META-INF/versions/27" taskname="javac: Core - Java 27">
-                <compilerarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
+            <lwjgl.javac27.internal destdir="${bin.lwjgl}/core/META-INF/versions/27" taskname="javac: Core - Java 27">
                 <classpath>
-                    <pathelement path="${bin.lwjgl}/core/META-INF/versions/25"/>
-                    <pathelement path="${bin.lwjgl}/core/META-INF/versions/11"/>
                     <pathelement path="${bin.lwjgl}/core"/>
                     <pathelement path="${lib}/java/jspecify.jar"/>
                 </classpath>
@@ -501,7 +435,7 @@
                     <!--<pathelement path="${module.lwjgl}/core27/src/generated/java/"/>-->
                 </src>
                 <include name="**"/>
-            </lwjgl.javac27>
+            </lwjgl.javac27.internal>
         </sequential>
 
         <parallel threadsPerProcessor="1">
@@ -626,7 +560,7 @@
             </classpath>
 
             <jvmarg line="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"/>
-            <jvmarg line="--enable-native-access=ALL-UNNAMED" if:set="core.java25"/>
+            <jvmarg line="--enable-native-access=ALL-UNNAMED"/>
             <jvmarg line="${jvmargs}" if:set="jvmargs"/>
             <arg line="${args}" if:set="args"/>
         </java>
@@ -634,7 +568,7 @@
 
     <target name="compile-tests" description="Compiles the LWJGL test suite" depends="compile">
         <mkdir dir="${bin.test}"/>
-        <forEachModule core8="true">
+        <forEachModule baseOnly="true">
             <local name="hasTests"/>
             <available property="hasTests" file="${module.lwjgl}/${module}/src/test/java" type="dir"/>
 
@@ -653,23 +587,6 @@
                 </classpath>
             </lwjgl.javac>
         </forEachModule>
-
-        <lwjgl.javac25
-            destdir="${bin.test}"
-            srcdir="${module.lwjgl}/core25/src/test/java"
-            includes="**"
-            taskname="javac: core25 tests"
-            if:set="core.java25"
-        >
-            <classpath>
-                <pathelement path="${bin.lwjgl}/core/META-INF/versions/25"/>
-                <pathelement path="${bin.lwjgl}/core/META-INF/versions/11"/>
-                <pathelement path="${bin.lwjgl}/core"/>
-                <pathelement path="${bin.lwjgl}/sdl"/> <!-- for the struct-by-value test -->
-                <pathelement path="${lib}/java/jspecify.jar"/>
-                <pathelement path="${lib}/java/testng.jar"/>
-            </classpath>
-        </lwjgl.javac25>
 
         <local name="test.bgfx"/>
         <condition property="test.bgfx">
@@ -828,23 +745,14 @@
 
         <mkdir dir="${bin.samples}"/>
         <do-compile-tests>
-            <compilerarg line="-source 8 -target 8"/>
-            <compilerarg line='--boot-class-path "${env.JAVA8_HOME}/jre/lib/rt.jar"' if:set="set-boot-class-path"/>
             <src path="modules/samples/src/test/java"/>
-        </do-compile-tests>
-
-        <do-compile-tests if:set="core.java25">
-            <compilerarg line="--release 25"/>
-            <src path="modules/samples/src/test/java25"/>
         </do-compile-tests>
     </target>
 
     <macrodef name="do-compile-tests">
         <element name="body" implicit="yes"/>
         <sequential>
-            <javac sourcepath="" destdir="${bin.samples}" debug="yes" encoding="UTF-8" taskname="javac: Samples">
-                <compilerarg line="-proc:full" if:set="jdk11"/>
-
+            <lwjgl.javac sourcepath="" destdir="${bin.samples}" debug="yes" encoding="UTF-8" taskname="javac: Samples">
                 <body/>
 
                 <classpath>
@@ -911,8 +819,7 @@
 	            <!-- Benchmarks -->
 	            <include name="org/lwjgl/jmh/**"/>
 	            <exclude name="org/lwjgl/jmh/Hashing*" unless:true="${binding.xxhash}"/>
-	            <exclude name="org/lwjgl/jmh/VarHandle*" unless:set="jdk11"/>
-            </javac>
+            </lwjgl.javac>
         </sequential>
     </macrodef>
 
@@ -928,20 +835,20 @@
                 <pathelement path="${lib}/native"/>
             </classpath>
 
-            <jvmarg value="-Xcheck:jni" if:set="jdk17"/>
+            <jvmarg value="-Xcheck:jni"/>
             <jvmarg value="-server"/>
             <jvmarg value="-ea"/>
             <jvmarg line="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"/>
             <jvmarg value="-Dorg.lwjgl.util.Debug=true"/>
             <jvmarg value="-Dorg.lwjgl.util.DebugAllocator=true"/>
-            <jvmarg value="--enable-native-access=ALL-UNNAMED" if:set="jdk25"/>
+            <jvmarg value="--enable-native-access=ALL-UNNAMED"/>
+            <jvmarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
             <jvmarg value="-XstartOnFirstThread" if:set="platform.macos"/>
             <jvmarg value="-Xss256k" if:set="build.arch.x64"/> <!-- for StackTest::testSOE -->
             <jvmarg line="${jvmargs}" if:set="jvmargs"/>
 
             <xmlfileset dir="${config}">
                 <include name="tests.xml"/>
-                <include name="tests25.xml" if:set="core.java25"/>
                 <include name="tests_${platform}.xml"/>
             </xmlfileset>
         </testng>
@@ -966,7 +873,8 @@
 
             <jvmarg value="-server"/>
             <jvmarg line="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"/>
-            <jvmarg line="--enable-native-access=ALL-UNNAMED" if:set="jdk25"/>
+            <jvmarg line="--enable-native-access=ALL-UNNAMED"/>
+            <jvmarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
             <jvmarg value="-XstartOnFirstThread" if:set="platform.macos"/>
             <!--<jvmarg value="-Xcheck:jni"/>-->
 
@@ -1017,12 +925,9 @@
 
     <!-- Includes all modules for javadoc.lwjgl.org -->
     <target name="javadoc" description="Generates the LWJGL JavaDoc" depends="-compile-generator,-build-version">
-        <fail message="JavaDoc generation requires JDK 25 or higher." unless:set="jdk25"/>
-
         <delete dir="${bin.javadoc}"/>
 
         <path id="javadoc.sources">
-            <pathelement path="${module.lwjgl}/core25/src/main/java"/>
             <pathelement path="${module.javadocsourcepath}"/>
         </path>
 
@@ -1172,7 +1077,7 @@
                     <attribute name="Implementation-Version" value="${revision}"/>
                     <attribute name="Implementation-Vendor" value="lwjgl.org"/>
                     <attribute name="LWJGL-Platform" value="@{platform}" if:true="${platform-attrib}"/>
-                    <attribute name="Multi-Release" value="true" if:set="jdk11"/>
+                    <attribute name="Multi-Release" value="true"/>
                 </manifest>
                 <content/>
             </jar>
@@ -1197,7 +1102,7 @@
             <lwjgl-jar destfile="${release}/${module}/${module}-natives-@{platform}.jar" platform="@{path}" title="@{title}" unless:set="platform.skip">
                 <fileset dir="${release}/${module}" includes="META-INF/@{path}/${module.path}/*.@{type}*"/>
                 <fileset dir="${release}/${module}/native" includes="@{path}/${module.path}/*.@{type}*"/>
-                <fileset dir="${release}/${module}/native/@{path}" includes="META-INF/versions/11/module-info.class" if:set="jdk11"/>
+                <fileset dir="${release}/${module}/native/@{path}" includes="META-INF/versions/11/module-info.class"/>
                 <content/>
             </lwjgl-jar>
         </sequential>
@@ -1294,7 +1199,6 @@
                     fork="true"
                     failonerror="true"
                     taskname="module-info-gen :: native :: ${module}"
-                    if:set="jdk11"
                 >
                     <jvmarg value="-Dmodule.name.source=${module.name}"/>
                     <jvmarg value="-Dmodule.name.release=${module}"/>
@@ -1396,7 +1300,6 @@
 
             <!-- Bundle javadoc -->
             <!-- This is slow, use -Djavadoc.skip=true for fast local builds -->
-            <property name="javadoc.skip" value="true" unless:set="jdk25"/>
             <mkdir dir="${release}/${module}/javadoc" unless:set="javadoc.skip"/>
             <javadoc
                 destdir="${release}/${module}/javadoc"
@@ -1443,7 +1346,6 @@
                     file ="${module.lwjgl}/@{name}/src/main/resources/module-info.java"
                     todir="${module.lwjgl}/@{name}/src/generated/java/META-INF/versions/11"
                     quiet="true"
-                    if:set="jdk11"
                 />
             </quiet>
             <jar destfile="${release}/${module}/${module}-sources.jar" level="9">
@@ -1464,21 +1366,21 @@
     </macrodef>
 
     <target name="-check-release-jdk">
-        <fail message="The JAVA8_HOME environment variable is not set." if:set="jdk11">
+        <fail message="The JAVA25_HOME environment variable is not set." if:set="jdk27">
             <condition>
-                <not><isset property="env.JAVA8_HOME"/></not>
+                <not><isset property="env.JAVA25_HOME"/></not>
             </condition>
         </fail>
 
         <local name="input"/>
         <input
-            message="It is recommended to build LWJGL releases on JDK 25 or higher. Continue with current JDK?"
+            message="It is recommended to build LWJGL releases on JDK 27 or higher. Continue with current JDK?"
             validargs="y,n"
             defaultvalue="n"
             addproperty="input"
-            unless:set="jdk25"
+            unless:set="jdk27"
         />
-        <fail message="Cancelled" unless:set="jdk25">
+        <fail message="Cancelled" unless:set="jdk27">
             <condition>
                 <equals arg1="n" arg2="${input}"/>
             </condition>
@@ -1533,7 +1435,6 @@
             fork="true"
             failonerror="true"
             taskname="module-info-gen :: java"
-            if:set="jdk11"
         >
             <jvmarg value="-Dmodule.name.list=${module.list}"/>
             <jvmarg value="-Dmodule.version=${module.version}"/>
@@ -1542,12 +1443,6 @@
         <!-- CORE -->
         <sequential>
             <quiet>
-                <copy todir="${module.lwjgl}/core/src/generated/java/META-INF/versions/11" if:set="jdk11">
-                    <fileset dir="${module.lwjgl}/core11/src/main/java" includes="**"/>
-                </copy>
-                <copy todir="${module.lwjgl}/core/src/generated/java/META-INF/versions/25" if:set="jdk25">
-                    <fileset dir="${module.lwjgl}/core25/src/main/java" includes="**"/>
-                </copy>
                 <copy todir="${module.lwjgl}/core/src/generated/java/META-INF/versions/27" if:set="jdk27">
                     <fileset dir="${module.lwjgl}/core27/src/main/java" includes="**"/>
                 </copy>
@@ -1556,49 +1451,9 @@
                 </copy>
             </quiet>
 
-            <sequential if:set="jdk25">
-                <!-- Generate module-info override for JDK 25 -->
-                <java
-                        classname="org.lwjgl.system.ffm.FFM"
-                        fork="true"
-                        failonerror="true"
-                        taskname="module-info-gen :: java 25"
-                >
-                    <classpath>
-                        <pathelement path="bin/classes/lwjgl/core/META-INF/versions/25"/>
-                        <pathelement path="bin/classes/lwjgl/core"/>
-                    </classpath>
-                    <jvmarg value="-Dmodule.version=${module.version}"/>
-                    <jvmarg value="--enable-native-access=ALL-UNNAMED"/>
-                </java>
-                <quiet>
-                    <copy todir="${module.lwjgl}/core/src/generated/java/META-INF/versions/25">
-                        <fileset dir="${module.lwjgl}/core25/src/main/resources" includes="module-info.java"/>
-                    </copy>
-                </quiet>
-            </sequential>
-
             <release-module name="core" native-library="lwjgl" title="Core"/>
 
-            <!-- Create a copy of the core module without the FFM backend -->
-            <sequential if:set="jdk25">
-                <jar destfile="${release}/lwjgl/lwjgl-unsafe.jar" level="9" index="true" indexmetainf="true" filesetmanifest="merge">
-                    <zipfileset src="${release}/lwjgl/lwjgl.jar">
-                        <exclude name="META-INF/INDEX.LIST" />
-                        <exclude name="META-INF/versions/25/org/lwjgl/system/JNI*.class" />
-                        <exclude name="META-INF/versions/25/org/lwjgl/system/Upcalls*.class" />
-                    </zipfileset>
-                </jar>
-
-                <jar destfile="${release}/lwjgl/lwjgl-unsafe-sources.jar" level="9" filesetmanifest="merge">
-                    <zipfileset src="${release}/lwjgl/lwjgl-sources.jar">
-                        <exclude name="META-INF/versions/25/org/lwjgl/system/JNI.java" />
-                        <exclude name="META-INF/versions/25/org/lwjgl/system/Upcalls.java" />
-                    </zipfileset>
-                </jar>
-            </sequential>
-
-            <delete dir="${module.lwjgl}/core/src/generated/java/META-INF" quiet="true" if:set="jdk11"/>
+            <delete dir="${module.lwjgl}/core/src/generated/java/META-INF" quiet="true"/>
             <delete dir="${bin.lwjgl}/core/META-INF/native-image" quiet="true"/>
         </sequential>
 

@@ -173,12 +173,12 @@ public class StringCodecTest {
 
     public void testRandomSurrogates() {
         // 1, 2 and 3-byte chars, the surrogate range bounds and the chars just outside it
-        char[] chars  = new char[] {'a', '\u00E9', '\u20AC', '\uD7FF', '\uD800', '\uDBFF', '\uDC00', '\uDFFF', '\uE000'};
-        Random random = new Random(0x5EED);
-        StringBuilder text   = new StringBuilder(8);
-        for (int i = 0; i < 1000; i++) {
+        var chars  = new char[] {'a', '\u00E9', '\u20AC', '\uD7FF', '\uD800', '\uDBFF', '\uDC00', '\uDFFF', '\uE000'};
+        var random = new Random(0x5EED);
+        var text   = new StringBuilder(8);
+        for (var i = 0; i < 1000; i++) {
             text.setLength(0);
-            for (int j = random.nextInt(9); 0 < j; j--) {
+            for (var j = random.nextInt(9); 0 < j; j--) {
                 text.append(chars[random.nextInt(chars.length)]);
             }
             assertUTF8MatchesJDK(text.toString());
@@ -240,20 +240,20 @@ public class StringCodecTest {
     }
 
     private static void assertTargetEncoding(CharSequence text, boolean nullTerminated, byte[] expected, int offset, TextWriter writer, TextWriterOffset writerOffset) {
-        ByteBuffer target = memAlloc(expected.length + offset + 1);
+        var target = memAlloc(expected.length + offset + 1);
         try {
             memSet(target, 0x55);
             target.position(offset);
             target.limit(offset + expected.length);
 
-            int written = writer.apply(text, nullTerminated, target);
+            var written = writer.apply(text, nullTerminated, target);
 
             assertEquals(written, expected.length);
             assertEquals(target.position(), offset);
             assertEquals(target.limit(), offset + expected.length);
             assertSentinel(target, 0, offset);
             assertBytes(target, offset, expected);
-            ByteBuffer view = target.duplicate();
+            var view = target.duplicate();
             view.clear();
             assertEquals(view.get(offset + expected.length), (byte)0x55);
         } finally {
@@ -264,7 +264,7 @@ public class StringCodecTest {
         try {
             memSet(target, 0x55);
 
-            int written = writerOffset.apply(text, nullTerminated, target, offset);
+            var written = writerOffset.apply(text, nullTerminated, target, offset);
 
             assertEquals(written, expected.length);
             assertEquals(target.position(), 0);
@@ -278,9 +278,9 @@ public class StringCodecTest {
     }
 
     private static void assertOverflow(CharSequence text, boolean nullTerminated, int required, TextWriter writer, TextWriterOffset writerOffset) {
-        ByteBuffer target = memAlloc(required - 1);
+        var target = memAlloc(required - 1);
         try {
-            ByteBuffer finalTarget = target;
+            var finalTarget = target;
             expectThrows(BufferOverflowException.class, () -> writer.apply(text, nullTerminated, finalTarget));
         } finally {
             memFree(target);
@@ -288,7 +288,7 @@ public class StringCodecTest {
 
         target = memAlloc(required);
         try {
-            ByteBuffer finalTarget = target;
+            var finalTarget = target;
             expectThrows(BufferOverflowException.class, () -> writerOffset.apply(text, nullTerminated, finalTarget, 1));
         } finally {
             memFree(target);
@@ -297,15 +297,15 @@ public class StringCodecTest {
 
     /** Asserts that the UTF-8 encoding methods produce the same bytes as {@link String#getBytes}, for {@code String} and {@code CharSequence} input. */
     private static void assertUTF8MatchesJDK(String text) {
-        byte[] expected   = text.getBytes(UTF_8);
-        byte[] expectedNT = Arrays.copyOf(expected, expected.length + 1);
+        var expected   = text.getBytes(UTF_8);
+        var expectedNT = Arrays.copyOf(expected, expected.length + 1);
         try {
-            for (CharSequence sequence : new CharSequence[] {text, new StringBuilder(text)}) {
+            for (var sequence : new CharSequence[] {text, new StringBuilder(text)}) {
                 assertUTF8(sequence, false, expected);
                 assertUTF8(sequence, true, expectedNT);
             }
         } catch (AssertionError | RuntimeException e) {
-            throw new AssertionError("UTF-8 encoding mismatch for " + text.chars().mapToObj(c -> String.format("U+%04X", c)).collect(java.util.stream.Collectors.toList()), e);
+            throw new AssertionError("UTF-8 encoding mismatch for " + text.chars().mapToObj(c -> String.format("U+%04X", c)).toList(), e);
         }
     }
 
@@ -317,7 +317,7 @@ public class StringCodecTest {
         if (expected.length != 0) {
             assertOverflow(text, nullTerminated, expected.length, MemoryUtil::memUTF8, MemoryUtil::memUTF8);
         }
-        try (MemoryStack stack = MemoryStack.stackPush()) {
+        try (var stack = MemoryStack.stackPush()) {
             assertBytes(stack.UTF8(text, nullTerminated), expected);
             assertEquals(stack.nUTF8(text, nullTerminated), expected.length);
         }
@@ -325,8 +325,8 @@ public class StringCodecTest {
 
     /** With room for the UTF-8 worst case, 3 bytes per char, the target encoding methods skip computing the encoded length. */
     private static void assertRoomyTargetEncoding(CharSequence text, boolean nullTerminated, byte[] expected) {
-        int room   = 3 * text.length() + (nullTerminated ? 1 : 0);
-        ByteBuffer target = memAlloc(1 + room + 1);
+        var room   = 3 * text.length() + (nullTerminated ? 1 : 0);
+        var target = memAlloc(1 + room + 1);
         try {
             memSet(target, 0x55);
             target.position(1).limit(1 + room);
@@ -359,17 +359,17 @@ public class StringCodecTest {
         NTLength ntLength,
         NTBuffer ntBuffer
     ) {
-        int length = bytesPerLengthUnit == 1 ? encoded.length : encoded.length >>> 1;
+        var length = bytesPerLengthUnit == 1 ? encoded.length : encoded.length >>> 1;
 
-        int offset = bytesPerLengthUnit;
+        var offset = bytesPerLengthUnit;
 
-        ByteBuffer buffer = memAlloc(encoded.length + bytesPerLengthUnit + offset + 1);
+        var buffer = memAlloc(encoded.length + bytesPerLengthUnit + offset + 1);
         try {
             memSet(buffer, 0x7F);
-            for (int i = 0; i < encoded.length; i++) {
+            for (var i = 0; i < encoded.length; i++) {
                 buffer.put(offset + i, encoded[i]);
             }
-            for (int i = 0; i < bytesPerLengthUnit; i++) {
+            for (var i = 0; i < bytesPerLengthUnit; i++) {
                 buffer.put(offset + encoded.length + i, (byte)0);
             }
 
@@ -386,7 +386,7 @@ public class StringCodecTest {
             buffer.clear();
             assertEquals(bufferOffsetDecoder.apply(buffer, length, offset), expected);
 
-            long address = memAddress(buffer, offset);
+            var address = memAddress(buffer, offset);
             assertEquals(addressDecoder.apply(address, length), expected);
             assertEquals(addressNTDecoder.apply(address), expected);
             assertBytes(ntBuffer.apply(address), encoded);
@@ -402,23 +402,23 @@ public class StringCodecTest {
     }
 
     private static void assertBytes(ByteBuffer buffer, int offset, byte[] expected) {
-        for (int i = 0; i < expected.length; i++) {
+        for (var i = 0; i < expected.length; i++) {
             assertEquals(buffer.get(offset + i), expected[i]);
         }
     }
 
     private static void assertSentinel(ByteBuffer buffer, int from, int to) {
-        for (int i = from; i < to; i++) {
+        for (var i = from; i < to; i++) {
             assertEquals(buffer.get(i), (byte)0x55);
         }
     }
 
     private static byte[] utf16Bytes(String text, boolean nullTerminated) {
-        ByteBuffer buffer = ByteBuffer
+        var buffer = ByteBuffer
             .allocate((text.length() + (nullTerminated ? 1 : 0)) * Character.BYTES)
             .order(ByteOrder.nativeOrder());
 
-        for (int i = 0; i < text.length(); i++) {
+        for (var i = 0; i < text.length(); i++) {
             buffer.putChar(text.charAt(i));
         }
         if (nullTerminated) {

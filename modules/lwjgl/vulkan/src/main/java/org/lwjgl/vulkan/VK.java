@@ -8,7 +8,6 @@ import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 
 import static java.lang.Math.*;
@@ -64,35 +63,27 @@ public final class VK {
      * @see #create(String)
      */
     public static void create() {
-        SharedLibrary VK;
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                VK = Library.loadNative(VK.class, "org.lwjgl.vulkan", Configuration.VULKAN_LIBRARY_NAME, "libvulkan.so.1");
-                break;
-            case WINDOWS:
-                VK = Library.loadNative(VK.class, "org.lwjgl.vulkan", Configuration.VULKAN_LIBRARY_NAME, "vulkan-1");
-                break;
-            case MACOSX:
-                String override = Configuration.VULKAN_LIBRARY_NAME.get();
+        var VK = switch (Platform.get()) {
+            case FREEBSD, LINUX -> Library.loadNative(VK.class, "org.lwjgl.vulkan", Configuration.VULKAN_LIBRARY_NAME, "libvulkan.so.1");
+            case WINDOWS -> Library.loadNative(VK.class, "org.lwjgl.vulkan", Configuration.VULKAN_LIBRARY_NAME, "vulkan-1");
+            case MACOSX -> {
+                var override = Configuration.VULKAN_LIBRARY_NAME.get();
                 if (override != null) {
                     // use the override without a fallback
-                    VK = Library.loadNative(VK.class, "org.lwjgl.vulkan", override);
+                    yield Library.loadNative(VK.class, "org.lwjgl.vulkan", override);
                 } else {
                     try {
                         // no override, try to use the bundled implementation (if available)
-                        VK = Library.loadNative(VK.class, "org.lwjgl.vulkan", "MoltenVK", true);
-                    } catch (Throwable ignored) {
+                        yield Library.loadNative(VK.class, "org.lwjgl.vulkan", "MoltenVK", true);
+                    } catch (Throwable _) {
                         // TODO: print if found but loading failed (print in verbose debugloader mode?)
                         // TODO: must print all suppressed exceptions
                         // fallback to the Vulkan loader
-                        VK = Library.loadNative(VK.class, "org.lwjgl.vulkan", "libvulkan.1.dylib");
+                        yield Library.loadNative(VK.class, "org.lwjgl.vulkan", "libvulkan.1.dylib");
                     }
                 }
-                break;
-            default:
-                throw new IllegalStateException();
-        }
+            }
+        };
         create(VK);
         // Avoid "unloaded signature classes" when calling VK functions that accept VkAllocationCallbacks, which is usually null.
         VkAllocationCallbacks.createSafe(NULL);
@@ -132,8 +123,8 @@ public final class VK {
             return;
         }
 
-        if (functionProvider instanceof NativeResource) {
-            ((NativeResource)functionProvider).free();
+        if (functionProvider instanceof NativeResource resource) {
+            resource.free();
         }
         functionProvider = null;
         globalCommands = null;
@@ -160,10 +151,10 @@ public final class VK {
      * member.</p>
      */
     public static int getInstanceVersionSupported() {
-        long EnumerateInstanceVersion = getGlobalCommands().vkEnumerateInstanceVersion;
+        var EnumerateInstanceVersion = getGlobalCommands().vkEnumerateInstanceVersion;
         if (EnumerateInstanceVersion != NULL) {
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer pi = stack.callocInt(1);
+            try (var stack = stackPush()) {
+                var pi = stack.callocInt(1);
                 if (vkEnumerateInstanceVersion(pi) == VK_SUCCESS) {
                     return pi.get(0);
                 }
@@ -195,8 +186,8 @@ public final class VK {
 
         private long getFunctionAddress(String name) { return getFunctionAddress(name, true); }
         private long getFunctionAddress(String name, boolean required) {
-            try (MemoryStack stack = stackPush()) {
-                long address = callPPP(NULL, memAddress(stack.ASCII(name)), vkGetInstanceProcAddr);
+            try (var stack = stackPush()) {
+                var address = callPPP(NULL, memAddress(stack.ASCII(name)), vkGetInstanceProcAddr);
                 if (address == NULL && required) {
                     throw new IllegalArgumentException("A critical function is missing. Make sure that Vulkan is available.");
                 }
@@ -211,8 +202,8 @@ public final class VK {
     static Set<String> getEnabledExtensionSet(int apiVersion, @Nullable PointerBuffer extensionNames) {
         Set<String> enabledExtensions = new HashSet<>(16);
 
-        int majorVersion = VK_VERSION_MAJOR(apiVersion);
-        int minorVersion = VK_VERSION_MINOR(apiVersion);
+        var majorVersion = VK_VERSION_MAJOR(apiVersion);
+        var minorVersion = VK_VERSION_MINOR(apiVersion);
 
         int[] VK_VERSIONS = {
             4 // Vulkan 1.0 to 1.4
@@ -222,22 +213,22 @@ public final class VK {
             printUnsupportedVersion(majorVersion, minorVersion);
         }
 
-        int maxMajor = min(majorVersion, VK_VERSIONS.length);
-        for (int M = 1; M <= maxMajor; M++) {
-            int maxMinor = VK_VERSIONS[M - 1];
+        var maxMajor = min(majorVersion, VK_VERSIONS.length);
+        for (var M = 1; M <= maxMajor; M++) {
+            var maxMinor = VK_VERSIONS[M - 1];
             if (M == majorVersion) {
                 if (maxMinor < minorVersion) {
                     printUnsupportedVersion(majorVersion, minorVersion);
                 }
                 maxMinor = min(minorVersion, maxMinor);
             }
-            for (int m = 0; m <= maxMinor; m++) {
+            for (var m = 0; m <= maxMinor; m++) {
                 enabledExtensions.add("Vulkan" + M + m);
             }
         }
 
         if (extensionNames != null) {
-            for (int i = extensionNames.position(); i < extensionNames.limit(); i++) {
+            for (var i = extensionNames.position(); i < extensionNames.limit(); i++) {
                 enabledExtensions.add(extensionNames.getStringUTF8(i));
             }
         }

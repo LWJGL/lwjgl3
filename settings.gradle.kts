@@ -6,8 +6,6 @@ rootProject.name = "Root"
 
 // Turn each LWJGL module directory into a Gradle subproject.
 private val excludedDirectories = setOf(
-    "core11",
-    "core25",
     "core27"
 )
 file("modules/lwjgl")

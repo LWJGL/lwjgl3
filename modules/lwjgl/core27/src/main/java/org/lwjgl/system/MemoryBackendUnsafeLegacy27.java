@@ -33,6 +33,7 @@ class MemoryBackendUnsafeLegacy27 extends MemoryBackendUnsafeLegacy26 {
     // ----------------------------------------------
     // ----------------------------------------------
 
+    @SuppressWarnings("removal")
     static final class CL32 extends MemoryBackendUnsafeLegacy27 {
         @Override public long getCLong(long ptr)                      { return UNSAFE.getInt(null, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return getIntUnaligned(ptr); }

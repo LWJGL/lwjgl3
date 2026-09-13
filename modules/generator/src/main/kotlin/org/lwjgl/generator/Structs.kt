@@ -1019,7 +1019,7 @@ $indentation}"""
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     ${access.modifier}$className(ByteBuffer container) {
-        super(${if (alias == null) "memAddress(container), __checkContainer(container, SIZEOF)" else "container"});
+        ${if (alias == null) "__checkContainer(container, SIZEOF);\n$t${t}super(memAddress(container), container);" else "super(container);"}
     }
 """)
 

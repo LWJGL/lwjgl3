@@ -6,9 +6,7 @@ package org.lwjgl.demo.glfw;
 
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
-import org.lwjgl.system.*;
 
-import java.nio.*;
 import java.util.*;
 import java.util.concurrent.atomic.*;
 
@@ -24,8 +22,8 @@ public final class MultipleWindows {
     private MultipleWindows() {
     }
 
-    public static void main(String[] args) {
-        GLFWErrorCallback errorfun = GLFWErrorCallback.createPrint();
+    static void main() {
+        var errorfun = GLFWErrorCallback.createPrint();
         glfwSetErrorCallback(errorfun);
         if (!glfwInit()) {
             throw new IllegalStateException("Failed to initialize GLFW.");
@@ -48,9 +46,9 @@ public final class MultipleWindows {
         }
 
         int scaleX, scaleY;
-        try (MemoryStack s = stackPush()) {
-            FloatBuffer px = s.mallocFloat(1);
-            FloatBuffer py = s.mallocFloat(1);
+        try (var s = stackPush()) {
+            var px = s.mallocFloat(1);
+            var py = s.mallocFloat(1);
 
             glfwGetMonitorContentScale(glfwGetPrimaryMonitor(), px, py);
 
@@ -58,27 +56,27 @@ public final class MultipleWindows {
             scaleY = (int)py.get(0);
         }
 
-        Window[] windows = new Window[4];
+        var windows = new Window[4];
 
-        AtomicInteger latch = new AtomicInteger(windows.length);
+        var latch = new AtomicInteger(windows.length);
 
-        for (int i = 0; i < windows.length; i++) {
-            int windowIndex = i + 1;
+        for (var i = 0; i < windows.length; i++) {
+            var windowIndex = i + 1;
 
-            long handle = glfwCreateWindow(300, 200, "GLFW Demo - " + windowIndex, NULL, NULL);
+            var handle = glfwCreateWindow(300, 200, "GLFW Demo - " + windowIndex, NULL, NULL);
             if (handle == NULL) {
                 throw new IllegalStateException("Failed to create GLFW window");
             }
 
-            Window window = new Window(handle);
+            var window = new Window(handle);
 
-            glfwSetCursorEnterCallback(handle, (windowHnd, entered) -> {
+            glfwSetCursorEnterCallback(handle, (_, entered) -> {
                 if (entered) {
                     System.out.println("Mouse entered window: " + windowIndex);
                 }
             });
 
-            glfwSetKeyCallback(handle, (windowHnd, key, scancode, action, mods) -> {
+            glfwSetKeyCallback(handle, (_, key, _, action, _) -> {
                 if (key == GLFW_KEY_ESCAPE && action == GLFW_RELEASE) {
                     Arrays.stream(windows)
                         .filter(Objects::nonNull)
@@ -100,8 +98,8 @@ public final class MultipleWindows {
         while (latch.get() != 0) {
             glfwPollEvents();
 
-            for (int i = 0; i < 4; i++) {
-                Window window = windows[i];
+            for (var i = 0; i < 4; i++) {
+                var window = windows[i];
                 if (window == null) {
                     continue;
                 }

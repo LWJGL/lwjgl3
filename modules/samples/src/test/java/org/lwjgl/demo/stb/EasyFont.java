@@ -6,8 +6,6 @@ package org.lwjgl.demo.stb;
 
 import org.lwjgl.*;
 
-import java.nio.*;
-
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.opengl.GL11.*;
 import static org.lwjgl.stb.STBEasyFont.*;
@@ -21,7 +19,7 @@ public final class EasyFont extends FontDemo {
         super(BASE_HEIGHT, filePath);
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String filePath;
         if (args.length == 0) {
             System.out.println("Use 'ant demo -Dclass=org.lwjgl.demo.stb.EasyFont -Dargs=<path>' to load a different text file (must be UTF8-encoded).\n");
@@ -35,9 +33,9 @@ public final class EasyFont extends FontDemo {
 
     @Override
     protected void loop() {
-        ByteBuffer charBuffer = BufferUtils.createByteBuffer(text.length() * 270);
+        var charBuffer = BufferUtils.createByteBuffer(text.length() * 270);
 
-        int quads = stb_easy_font_print(0, 0, getText(), null, charBuffer);
+        var quads = stb_easy_font_print(0, 0, getText(), null, charBuffer);
 
         glEnableClientState(GL_VERTEX_ARRAY);
         glVertexPointer(2, GL_FLOAT, 16, charBuffer);
@@ -50,7 +48,7 @@ public final class EasyFont extends FontDemo {
 
             glClear(GL_COLOR_BUFFER_BIT);
 
-            float scaleFactor = 1.0f + getScale() * 0.25f;
+            var scaleFactor = 1.0f + getScale() * 0.25f;
 
             glPushMatrix();
             // Zoom

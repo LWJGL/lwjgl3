@@ -27,30 +27,32 @@ final class BenchBase {
 
     static int REFERENCE_HASHCODE;
 
+    private BenchBase() { }
+
     static void benchInit(String filePath, int fileLength) {
-        byte[] data = new byte[fileLength];
+        var data = new byte[fileLength];
         benchIOInner(filePath, data);
         REFERENCE_HASHCODE = Arrays.hashCode(data);
 
-        for (int i = 0; i < 100_000; i++) {
+        for (var i = 0; i < 100_000; i++) {
             System.nanoTime();
         }
     }
 
     static void benchIO(String filePath, int fileLength) {
-        byte[] data = new byte[fileLength];
+        var data = new byte[fileLength];
 
         benchIOInner(filePath, data);
         if (Arrays.hashCode(data) != REFERENCE_HASHCODE) {
             throw new IllegalStateException();
         }
 
-        for (int i = 0; i < WARMUP_ITERS; i++) {
+        for (var i = 0; i < WARMUP_ITERS; i++) {
             benchIOInner(filePath, data);
         }
 
-        long t = System.nanoTime();
-        for (int i = 0; i < BENCH_ITERS; i++) {
+        var t = System.nanoTime();
+        for (var i = 0; i < BENCH_ITERS; i++) {
             benchIOInner(filePath, data);
         }
         t = System.nanoTime() - t;
@@ -58,9 +60,9 @@ final class BenchBase {
     }
 
     private static void benchIOInner(String filePath, byte[] data) {
-        try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream(filePath), BLOCK_SIZE)) {
+        try (var bis = new BufferedInputStream(new FileInputStream(filePath), BLOCK_SIZE)) {
             int b;
-            int offset = 0;
+            var offset = 0;
             while ((b = bis.read(data, offset, data.length - offset)) != -1) {
                 offset += b;
                 if (offset == data.length) {
@@ -73,19 +75,19 @@ final class BenchBase {
     }
 
     static void benchNIO(String filePath, int fileLength) {
-        ByteBuffer buffer = memAlloc(fileLength);
+        var buffer = memAlloc(fileLength);
 
         benchNIOInner(filePath, buffer);
         if (benchHashCode(buffer) != REFERENCE_HASHCODE) {
             throw new IllegalStateException();
         }
 
-        for (int i = 0; i < WARMUP_ITERS; i++) {
+        for (var i = 0; i < WARMUP_ITERS; i++) {
             benchNIOInner(filePath, buffer);
         }
 
-        long t = System.nanoTime();
-        for (int i = 0; i < BENCH_ITERS; i++) {
+        var t = System.nanoTime();
+        for (var i = 0; i < BENCH_ITERS; i++) {
             benchNIOInner(filePath, buffer);
         }
         t = System.nanoTime() - t;
@@ -95,8 +97,8 @@ final class BenchBase {
     }
 
     private static int benchNIOInner(String filePath, ByteBuffer buffer) {
-        int sum = 0;
-        try (FileChannel fc = FileChannel.open(Paths.get(filePath), StandardOpenOption.READ)) {
+        var sum = 0;
+        try (var fc = FileChannel.open(Paths.get(filePath), StandardOpenOption.READ)) {
             while (fc.read(buffer) != -1) {
                 if (buffer.remaining() == 0) {
                     buffer.clear();
@@ -115,12 +117,12 @@ final class BenchBase {
             throw new IllegalStateException();
         }
 
-        for (int i = 0; i < WARMUP_ITERS; i++) {
+        for (var i = 0; i < WARMUP_ITERS; i++) {
             benchFRABInner(filePath);
         }
 
-        long t = System.nanoTime();
-        for (int i = 0; i < BENCH_ITERS; i++) {
+        var t = System.nanoTime();
+        for (var i = 0; i < BENCH_ITERS; i++) {
             benchFRABInner(filePath);
         }
         t = System.nanoTime() - t;
@@ -136,19 +138,19 @@ final class BenchBase {
     }
 
     static void benchLibC(String filePath, int fileLength) {
-        ByteBuffer buffer = memAlloc(fileLength);
+        var buffer = memAlloc(fileLength);
 
         benchLibCInner(filePath, buffer);
         if (benchHashCode(buffer) != REFERENCE_HASHCODE) {
             throw new IllegalStateException();
         }
 
-        for (int i = 0; i < WARMUP_ITERS; i++) {
+        for (var i = 0; i < WARMUP_ITERS; i++) {
             benchLibCInner(filePath, buffer);
         }
 
-        long t = System.nanoTime();
-        for (int i = 0; i < BENCH_ITERS; i++) {
+        var t = System.nanoTime();
+        for (var i = 0; i < BENCH_ITERS; i++) {
             benchLibCInner(filePath, buffer);
         }
         t = System.nanoTime() - t;
@@ -158,10 +160,10 @@ final class BenchBase {
     }
 
     private static void benchLibCInner(String filePath, ByteBuffer buffer) {
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            IntBuffer errno = stack.mallocInt(1);
+        try (var stack = MemoryStack.stackPush()) {
+            var errno = stack.mallocInt(1);
 
-            int fileFD = open(errno, filePath, O_RDONLY, 0);
+            var fileFD = open(errno, filePath, O_RDONLY, 0);
             if (fileFD < 0) {
                 throw new IllegalStateException("Failed to open file: " + strerror(errno.get(0)));
             }
@@ -184,8 +186,8 @@ final class BenchBase {
     }
 
     static int benchHashCode(ByteBuffer buffer) {
-        int hash = 1;
-        for (int i = buffer.position(); i < buffer.limit(); i++) {
+        var hash = 1;
+        for (var i = buffer.position(); i < buffer.limit(); i++) {
             hash = 31 * hash + buffer.get(i);
         }
         return hash;

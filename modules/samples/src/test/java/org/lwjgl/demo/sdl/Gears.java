@@ -45,7 +45,7 @@ public class Gears {
 
     private GLXGears gears;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SDL_SetMemoryFunctions(
             MemoryUtil::nmemAllocChecked,
             MemoryUtil::nmemCallocChecked,
@@ -53,15 +53,15 @@ public class Gears {
             MemoryUtil::nmemFree
         );
 
-        Gears gears = new Gears();
+        var gears = new Gears();
         if (USE_SDL_MAIN_CALLBACKS) {
             gears.runAppCallbacks(args);
         } else {
             gears.run();
         }
 
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer funcs = stack.mallocPointer(4);
+        try (var stack = stackPush()) {
+            var funcs = stack.mallocPointer(4);
 
             nSDL_GetMemoryFunctions(
                 memAddress(funcs, 0),
@@ -70,7 +70,7 @@ public class Gears {
                 memAddress(funcs, 3)
             );
 
-            for (int i = 0; i < 4; i++) {
+            for (var i = 0; i < 4; i++) {
                 Callback.free(funcs.get(i));
             }
         }
@@ -96,23 +96,25 @@ public class Gears {
 
             // This will continue rendering while the event loop below is blocked on window resize
             // Not need with USE_SDL_MAIN_CALLBACKS, SDL calls SDL_AppIterate_func & SDL_AppEvent_func during resizes
-            SDL_SetEventFilter((userdata, event) -> {
-                SDL_Event e = SDL_Event.create(event);
+            SDL_SetEventFilter((_, event) -> {
+                var e = SDL_Event.create(event);
                 switch (e.type()) {
-                    case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
-                    case SDL_EVENT_WINDOW_METAL_VIEW_RESIZED:
-                        SDL_WindowEvent we = e.window();
+                    case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED,
+                         SDL_EVENT_WINDOW_METAL_VIEW_RESIZED -> {
+                        var we = e.window();
                         framebufferSizeChanged(window, we.data1(), we.data2());
                         return false;
-                    case SDL_EVENT_WINDOW_EXPOSED:
+                    }
+                    case SDL_EVENT_WINDOW_EXPOSED -> {
                         renderFrame();
                         return false;
+                    }
                 }
                 return true;
             }, NULL);
 
-            try (MemoryStack stack = stackPush()) {
-                SDL_Event event = SDL_Event.calloc(stack);
+            try (var stack = stackPush()) {
+                var event = SDL_Event.calloc(stack);
                 while (continueRunning) {
                     while (SDL_PollEvent(event)) {
                         handleEvent(event);
@@ -127,10 +129,10 @@ public class Gears {
         }
     }
 
-    private void runAppCallbacks(String[] args) {
+    private void runAppCallbacks(String[] ignoredArgs) {
         System.out.println("Starting the callback version of the demo");
-        try (SDL_main_func mainFunc = SDL_main_func.create(this::main)) {
-            int result = SDL_RunApp(null, mainFunc, NULL);
+        try (var mainFunc = SDL_main_func.create(this::main)) {
+            var result = SDL_RunApp(null, mainFunc, NULL);
             if (result != 0) {
                 System.err.println("main() finished with error code " + result);
                 System.exit(result);
@@ -140,7 +142,7 @@ public class Gears {
 
     private int main(int argc, long argv) {
         try (
-            SDL_AppInit_func appInit = SDL_AppInit_func.create((_state, _argc, _argv) -> {
+            var appInit = SDL_AppInit_func.create((_, _, _) -> {
                 try {
                     init();
                     return SDL_APP_CONTINUE;
@@ -150,7 +152,7 @@ public class Gears {
                 }
             });
 
-            SDL_AppIterate_func appIterate = SDL_AppIterate_func.create((_state) -> {
+            var appIterate = SDL_AppIterate_func.create((_) -> {
                 try {
                     renderFrame();
                     return continueRunning ? SDL_APP_CONTINUE : SDL_APP_SUCCESS;
@@ -160,7 +162,7 @@ public class Gears {
                 }
             });
 
-            SDL_AppEvent_func appEvent = SDL_AppEvent_func.create((_state, eventPtr) -> {
+            var appEvent = SDL_AppEvent_func.create((_, eventPtr) -> {
                 try {
                     handleEvent(SDL_Event.create(eventPtr));
                     return continueRunning ? SDL_APP_CONTINUE : SDL_APP_SUCCESS;
@@ -170,7 +172,7 @@ public class Gears {
                 }
             });
 
-            SDL_AppQuit_func appQuit = SDL_AppQuit_func.create((_state, _result) -> {
+            var appQuit = SDL_AppQuit_func.create((_, _) -> {
                 try {
                     destroy();
                 } catch (Throwable t) {
@@ -188,7 +190,7 @@ public class Gears {
         }
     }
 
-    private void framebufferSizeChanged(long window, int width, int height) {
+    private void framebufferSizeChanged(long ignoredWindow, int width, int height) {
         if (width == 0 || height == 0) {
             return;
         }
@@ -207,10 +209,10 @@ public class Gears {
             throw new IllegalStateException("Unable to initialize SDL: " + SDL_GetError());
         }
 
-        int WIDTH  = 300;
-        int HEIGHT = 300;
+        var WIDTH  = 300;
+        var HEIGHT = 300;
 
-        int props = SDL_CreateProperties();
+        var props = SDL_CreateProperties();
         checkSdlError(SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_X_NUMBER, SDL_WINDOWPOS_CENTERED));
         checkSdlError(SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_Y_NUMBER, SDL_WINDOWPOS_CENTERED));
         checkSdlError(SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, WIDTH));
@@ -249,9 +251,9 @@ public class Gears {
         checkSdlError(SDL_GL_SetSwapInterval(1));
         checkSdlError(SDL_ShowWindow(window));
 
-        try (MemoryStack ms = stackPush()) {
-            IntBuffer x = ms.mallocInt(1);
-            IntBuffer y = ms.mallocInt(1);
+        try (var ms = stackPush()) {
+            var x = ms.mallocInt(1);
+            var y = ms.mallocInt(1);
             checkSdlError(SDL_GetWindowSizeInPixels(window, x, y));
             this.framebufferSizeChanged(window, x.get(0), y.get(0));
         }
@@ -267,9 +269,9 @@ public class Gears {
 
         frames++;
 
-        long time = System.currentTimeMillis();
+        var time = System.currentTimeMillis();
 
-        int UPDATE_EVERY = 5; // seconds
+        var UPDATE_EVERY = 5; // seconds
         if (UPDATE_EVERY * 1000L <= time - lastFpsUpdate) {
             lastFpsUpdate = time;
 
@@ -280,28 +282,21 @@ public class Gears {
 
     private void handleEvent(SDL_Event event) {
         switch (event.type()) {
-            case SDL_EVENT_QUIT:
-                continueRunning = false;
-                break;
-            case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
-            case SDL_EVENT_WINDOW_METAL_VIEW_RESIZED:
+            case SDL_EVENT_QUIT -> continueRunning = false;
+            case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED, SDL_EVENT_WINDOW_METAL_VIEW_RESIZED -> {
                 // USE_SDL_MAIN_CALLBACKS only
-                SDL_WindowEvent we = event.window();
+                var we = event.window();
                 framebufferSizeChanged(window, we.data1(), we.data2());
-                break;
-            case SDL_EVENT_KEY_DOWN:
-                SDL_KeyboardEvent keyEvent = event.key();
+            }
+            case SDL_EVENT_KEY_DOWN -> {
+                var keyEvent = event.key();
                 switch (keyEvent.key()) {
-                    case SDLK_ESCAPE:
-                        continueRunning = false;
-                        break;
-                    case SDLK_A:
-                        SDL_FlashWindow(window, SDL_FLASH_BRIEFLY);
-                        break;
-                    case SDLK_F:
-                        try (MemoryStack s = stackPush()) {
-                            IntBuffer a = s.ints(0);
-                            IntBuffer b = s.ints(0);
+                    case SDLK_ESCAPE -> continueRunning = false;
+                    case SDLK_A -> SDL_FlashWindow(window, SDL_FLASH_BRIEFLY);
+                    case SDLK_F -> {
+                        try (var s = stackPush()) {
+                            var a = s.ints(0);
+                            var b = s.ints(0);
 
                             SDL_GetWindowPosition(window, a, b);
                             xpos = a.get(0);
@@ -312,29 +307,21 @@ public class Gears {
                             height = b.get(0);
                         }
                         SDL_SetWindowFullscreen(window, true);
-                        break;
-                    case SDLK_G:
-                        SDL_SetWindowRelativeMouseMode(window, !SDL_GetWindowRelativeMouseMode(window));
-                        break;
-                    case SDLK_O:
-                        float prevOpacity = SDL_GetWindowOpacity(window);
+                    }
+                    case SDLK_G -> SDL_SetWindowRelativeMouseMode(window, !SDL_GetWindowRelativeMouseMode(window));
+                    case SDLK_O -> {
+                        var prevOpacity = SDL_GetWindowOpacity(window);
                         SDL_SetWindowOpacity(window, prevOpacity > 0.75f ? 0.5f : 1.0f);
-                        break;
-                    case SDLK_R:
-                        SDL_SetWindowResizable(window, (SDL_GetWindowFlags(window) & SDL_WINDOW_RESIZABLE) == 0);
-                        break;
-                    case SDLK_U:
-                        SDL_SetWindowBordered(window, (SDL_GetWindowFlags(window) & SDL_WINDOW_BORDERLESS) != 0);
-                        break;
-                    case SDLK_W:
+                    }
+                    case SDLK_R -> SDL_SetWindowResizable(window, (SDL_GetWindowFlags(window) & SDL_WINDOW_RESIZABLE) == 0);
+                    case SDLK_U -> SDL_SetWindowBordered(window, (SDL_GetWindowFlags(window) & SDL_WINDOW_BORDERLESS) != 0);
+                    case SDLK_W -> {
                         SDL_SetWindowFullscreen(window, false);
                         SDL_SetWindowPosition(window, xpos, ypos);
                         SDL_SetWindowSize(window, width, height);
-                        break;
+                    }
                 }
-                break;
-            default:
-                break;
+            }
         }
     }
 
@@ -357,8 +344,8 @@ public class Gears {
             window = NULL;
         }
 
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             if (SDL_GetEventFilter(pp, null)) {
                 Callback.free(pp.get(0));
             }

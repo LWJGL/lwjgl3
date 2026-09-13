@@ -4,10 +4,8 @@
  */
 package org.lwjgl.demo.glfw;
 
-import org.lwjgl.*;
 import org.lwjgl.glfw.*;
 import org.lwjgl.opengl.*;
-import org.lwjgl.system.*;
 
 import java.io.*;
 import java.nio.*;
@@ -26,13 +24,13 @@ import static org.lwjgl.system.MemoryUtil.*;
 /** GLFW events demo. */
 public final class Events {
 
-    private static final Map<Integer, String> KEY_CODES = apiClassTokens((field, value) -> field.getName().startsWith("GLFW_KEY_"), null, GLFW.class);
+    private static final Map<Integer, String> KEY_CODES = apiClassTokens((field, _) -> field.getName().startsWith("GLFW_KEY_"), null, GLFW.class);
 
     private Events() {
     }
 
-    public static void main(String[] args) {
-        GLFWErrorCallback errorCB = GLFWErrorCallback.createPrint(System.err);
+    static void main() {
+        var errorCB = GLFWErrorCallback.createPrint(System.err);
         glfwSetErrorCallback(errorCB);
 
         System.err.println("---- [ Error callback test ] ----");
@@ -59,10 +57,10 @@ public final class Events {
     }
 
     private static String ratio(int w, int h) {
-        int gcd = gcd(w, h);
+        var gcd = gcd(w, h);
 
-        int ratioX = w / gcd;
-        int ratioY = h / gcd;
+        var ratioX = w / gcd;
+        var ratioY = h / gcd;
 
         if (ratioX == 8) {
             ratioX <<= 1;
@@ -73,40 +71,40 @@ public final class Events {
     }
 
     private static void demo() {
-        int WIDTH  = 640;
-        int HEIGHT = 480;
+        var WIDTH  = 640;
+        var HEIGHT = 480;
 
-        try (MemoryStack s = stackPush()) {
-            IntBuffer pi = s.mallocInt(1);
-            IntBuffer pj = s.mallocInt(1);
+        try (var s = stackPush()) {
+            var pi = s.mallocInt(1);
+            var pj = s.mallocInt(1);
 
-            FloatBuffer px = s.mallocFloat(1);
-            FloatBuffer py = s.mallocFloat(1);
+            var px = s.mallocFloat(1);
+            var py = s.mallocFloat(1);
 
-            long primaryMonitor = glfwGetPrimaryMonitor();
+            var primaryMonitor = glfwGetPrimaryMonitor();
 
-            PointerBuffer monitors = Objects.requireNonNull(glfwGetMonitors());
-            for (int i = 0; i < monitors.remaining(); i++) {
-                long monitor = monitors.get(i);
+            var monitors = Objects.requireNonNull(glfwGetMonitors());
+            for (var i = 0; i < monitors.remaining(); i++) {
+                var monitor = monitors.get(i);
 
                 System.out.format("%nMonitor %d:%n----------%n", i);
                 System.out.format("\tName: %s%s%n", glfwGetMonitorName(monitor), primaryMonitor == monitor ? " (primary)" : "");
 
                 glfwGetMonitorPhysicalSize(monitor, pi, pj);
-                int widthMM  = pi.get(0);
-                int heightMM = pj.get(0);
+                var widthMM  = pi.get(0);
+                var heightMM = pj.get(0);
 
                 glfwGetMonitorPos(monitor, pi, pj);
-                int xpos = pi.get(0);
-                int ypos = pj.get(0);
+                var xpos = pi.get(0);
+                var ypos = pj.get(0);
 
                 glfwGetMonitorContentScale(monitor, px, py);
-                float xscale = px.get(0);
-                float yscale = py.get(0);
+                var xscale = px.get(0);
+                var yscale = py.get(0);
 
-                double MM_TO_INCH = 0.0393701;
+                var MM_TO_INCH = 0.0393701;
 
-                GLFWVidMode mode = Objects.requireNonNull(glfwGetVideoMode(monitor));
+                var mode = Objects.requireNonNull(glfwGetVideoMode(monitor));
                 System.out.format("\tCurrent mode    : %d x %d @ %d Hz (%s, R%dG%dB%d)%n",
                     mode.width(), mode.height(),
                     mode.refreshRate(),
@@ -119,7 +117,7 @@ public final class Events {
                 }
                 System.out.format("\tPhysical size   : %dmm x %dmm (%d\", %d ppi)%n",
                     widthMM, heightMM,
-                    round(Math.sqrt(widthMM * widthMM + heightMM * heightMM) * MM_TO_INCH), // inches
+                    round(sqrt(widthMM * widthMM + heightMM * heightMM) * MM_TO_INCH), // inches
                     round(mode.width() / (widthMM * MM_TO_INCH)) // dpi
                 );
                 System.out.format("\tVirtual position: %d, %d%n", xpos, ypos);
@@ -133,20 +131,20 @@ public final class Events {
             glfwWindowHint(GLFW_COCOA_RETINA_FRAMEBUFFER, GLFW_FALSE);
         }
 
-        long window = glfwCreateWindow(WIDTH, HEIGHT, "GLFW Event Demo", NULL, NULL);
+        var window = glfwCreateWindow(WIDTH, HEIGHT, "GLFW Event Demo", NULL, NULL);
         if (window == NULL) {
             throw new IllegalStateException("Failed to create GLFW window.");
         }
 
         System.out.format("%nWindow opened:%n--------------%n");
-        try (MemoryStack s = stackPush()) {
-            IntBuffer pi = s.mallocInt(1);
-            IntBuffer pj = s.mallocInt(1);
-            IntBuffer pk = s.mallocInt(1);
-            IntBuffer pl = s.mallocInt(1);
+        try (var s = stackPush()) {
+            var pi = s.mallocInt(1);
+            var pj = s.mallocInt(1);
+            var pk = s.mallocInt(1);
+            var pl = s.mallocInt(1);
 
-            FloatBuffer px = s.mallocFloat(1);
-            FloatBuffer py = s.mallocFloat(1);
+            var px = s.mallocFloat(1);
+            var py = s.mallocFloat(1);
 
             glfwGetWindowSize(window, pi, pj);
             System.out.format("\tSize: %d x %d%n", pi.get(0), pj.get(0));
@@ -162,10 +160,10 @@ public final class Events {
 
         long cursor;
 
-        try (MemoryStack s = stackPush()) {
-            IntBuffer w    = s.mallocInt(1);
-            IntBuffer h    = s.mallocInt(1);
-            IntBuffer comp = s.mallocInt(1);
+        try (var s = stackPush()) {
+            var w    = s.mallocInt(1);
+            var h    = s.mallocInt(1);
+            var comp = s.mallocInt(1);
 
             // Cursor
 
@@ -176,9 +174,9 @@ public final class Events {
                 throw new RuntimeException(e);
             }
 
-            ByteBuffer pixels = Objects.requireNonNull(stbi_load_from_memory(png, w, h, comp, 0));
+            var pixels = Objects.requireNonNull(stbi_load_from_memory(png, w, h, comp, 0));
             try {
-                GLFWImage img = GLFWImage.malloc(s)
+                var img = GLFWImage.malloc(s)
                     .width(w.get(0))
                     .height(h.get(0))
                     .pixels(pixels);
@@ -199,16 +197,16 @@ public final class Events {
                 throw new RuntimeException(e);
             }
 
-            GLFWImage.Buffer icons = GLFWImage.malloc(2, s);
+            var icons = GLFWImage.malloc(2, s);
 
-            ByteBuffer pixels16 = Objects.requireNonNull(stbi_load_from_memory(icon16, w, h, comp, 4));
+            var pixels16 = Objects.requireNonNull(stbi_load_from_memory(icon16, w, h, comp, 4));
             icons
                 .get(0)
                 .width(w.get(0))
                 .height(h.get(0))
                 .pixels(pixels16);
 
-            ByteBuffer pixels32 = Objects.requireNonNull(stbi_load_from_memory(icon32, w, h, comp, 4));
+            var pixels32 = Objects.requireNonNull(stbi_load_from_memory(icon32, w, h, comp, 4));
             icons
                 .get(1)
                 .width(w.get(0))
@@ -239,20 +237,12 @@ public final class Events {
         glfwSetFramebufferSizeCallback(window, (windowHnd, width, height) -> printEvent("framebuffer resized to %d x %d", windowHnd, width, height));
 
         glfwSetKeyCallback(window, (windowHnd, key, scancode, action, mods) -> {
-            String state;
-            switch (action) {
-                case GLFW_RELEASE:
-                    state = "released";
-                    break;
-                case GLFW_PRESS:
-                    state = "pressed";
-                    break;
-                case GLFW_REPEAT:
-                    state = "repeated";
-                    break;
-                default:
-                    throw new IllegalArgumentException(String.format("Unsupported key action: 0x%X", action));
-            }
+            var state = switch (action) {
+                case GLFW_RELEASE -> "released";
+                case GLFW_PRESS -> "pressed";
+                case GLFW_REPEAT -> "repeated";
+                default -> throw new IllegalArgumentException(String.format("Unsupported key action: 0x%X", action));
+            };
 
             printEvent("key %s[%s - %d] was %s", windowHnd, getModState(mods), KEY_CODES.get(key), scancode, state);
 
@@ -265,17 +255,11 @@ public final class Events {
             "char mods %s%s", windowHnd, getModState(mods), Character.toString((char)codepoint)
         ));
         glfwSetMouseButtonCallback(window, (windowHnd, button, action, mods) -> {
-            String state;
-            switch (action) {
-                case GLFW_RELEASE:
-                    state = "released";
-                    break;
-                case GLFW_PRESS:
-                    state = "pressed";
-                    break;
-                default:
-                    throw new IllegalArgumentException(String.format("Unsupported mouse button action: 0x%X", action));
-            }
+            var state = switch (action) {
+                case GLFW_RELEASE -> "released";
+                case GLFW_PRESS -> "pressed";
+                default -> throw new IllegalArgumentException(String.format("Unsupported mouse button action: 0x%X", action));
+            };
             printEvent("mouse button %s[0x%X] was %s", windowHnd, getModState(mods), button, state);
         });
         glfwSetCursorPosCallback(window, (windowHnd, xpos, ypos) -> printEvent("cursor moved to %f, %f", windowHnd, xpos, ypos));
@@ -284,7 +268,7 @@ public final class Events {
         glfwSetDropCallback(window, (windowHnd, count, names) -> {
             printEvent("drop %d file%s", windowHnd, count, count == 1 ? "" : "s");
 
-            for (int i = 0; i < count; i++) {
+            for (var i = 0; i < count; i++) {
                 System.out.format("\t%d: %s%n", i + 1, GLFWDropCallback.getName(names, i));
             }
         });
@@ -318,7 +302,7 @@ public final class Events {
             return "";
         }
 
-        StringBuilder modState = new StringBuilder(16);
+        var modState = new StringBuilder(16);
         if ((mods & GLFW_MOD_SHIFT) != 0) {
             modState.append("SHIFT+");
         }
@@ -335,12 +319,12 @@ public final class Events {
         return modState.toString();
     }
 
-    private static void printEvent(String format, long window, Object... args) {
-        printEvent("Window", format, window, args);
+    private static void printEvent(String format, long object, Object... args) {
+        printEvent("Window", format, object, args);
     }
 
     private static void printEvent(String type, String format, long object, Object... args) {
-        Object[] formatArgs = new Object[3 + args.length];
+        var formatArgs = new Object[3 + args.length];
 
         formatArgs[0] = glfwGetTime();
         formatArgs[1] = type;

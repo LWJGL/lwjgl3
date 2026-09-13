@@ -14,7 +14,6 @@ import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
-@NullMarked
 class MemoryBackendFFM implements MemoryBackend {
 
     private static final ByteOrder NATIVE_ORDER = ByteOrder.nativeOrder();
@@ -99,7 +98,7 @@ class MemoryBackendFFM implements MemoryBackend {
             case ByteBuffer _ -> 0;
             case ShortBuffer _, CharBuffer _ -> 1;
             case IntBuffer _, FloatBuffer _ -> 2;
-            default -> 3;
+            case LongBuffer _, DoubleBuffer _ -> 3;
         };
         return MemorySegment.ofBuffer(buffer).address() - ((long)buffer.position() << elementShift);
     }
@@ -121,7 +120,7 @@ class MemoryBackendFFM implements MemoryBackend {
             case ByteBuffer _ -> 0;
             case ShortBuffer _, CharBuffer _ -> 1;
             case IntBuffer _, FloatBuffer _ -> 2;
-            default -> 3;
+            case LongBuffer _, DoubleBuffer _ -> 3;
         };
         return address(buffer, position, elementShift);
     }

@@ -5,7 +5,6 @@
 package org.lwjgl.jmh;
 
 import org.openjdk.jmh.annotations.*;
-import org.openjdk.jmh.profile.*;
 import org.openjdk.jmh.runner.*;
 import org.openjdk.jmh.runner.options.*;
 
@@ -19,12 +18,12 @@ public final class Bench {
 
     // Run with:
     //     ant demo -Dclass=org.lwjgl.jmh.Bench -Dargs=<regex>
-    public static void main(String[] args) throws RunnerException {
+    static void main(String[] args) throws RunnerException {
         if (args.length == 0) {
             throw new IllegalArgumentException("Please specify the benchmark include regex.");
         }
 
-        ChainedOptionsBuilder builder = new OptionsBuilder()
+        var builder = new OptionsBuilder()
             .include(args[0])
             .forks(1)
             //.addProfiler(WinPerfAsmProfiler.class)
@@ -37,10 +36,10 @@ public final class Bench {
             .timeUnit(TimeUnit.NANOSECONDS)
             .detectJvmArgs();
 
-        String jitwatch = System.getProperty("org.lwjgl.util.jitwatch");
-        if (jitwatch != null) {
-            List<String> jvmArgs = new ArrayList<>();
+        var jvmArgs = new ArrayList<String>();
 
+        var jitwatch = System.getProperty("org.lwjgl.util.jitwatch");
+        if (jitwatch != null) {
             jvmArgs.add("-XX:+UnlockDiagnosticVMOptions");
             jvmArgs.add("-XX:+LogCompilation");
             jvmArgs.add("-XX:CompileCommandFile=config/cli/CompileCommand.args");
@@ -52,17 +51,21 @@ public final class Bench {
             if (!"true".equalsIgnoreCase(jitwatch)) {
                 jvmArgs.add("-XX:LogFile=" + jitwatch);
             }
+        }
 
+        if (1 < args.length) {
+            jvmArgs.addAll(Arrays.asList(args).subList(1, args.length));
+        }
+
+        if (!jvmArgs.isEmpty()) {
             builder.jvmArgsPrepend(jvmArgs.toArray(new String[0]));
-        } else {
-            builder.jvmArgsPrepend("-XX:+UnlockDiagnosticVMOptions");
         }
 
         new Runner(builder.build()).run();
     }
 
     static sun.misc.Unsafe getUnsafeInstance() {
-        java.lang.reflect.Field[] fields = sun.misc.Unsafe.class.getDeclaredFields();
+        var fields = sun.misc.Unsafe.class.getDeclaredFields();
 
         /*
         Different runtimes use different names for the Unsafe singleton,
@@ -72,12 +75,12 @@ public final class Bench {
         PERC : m_unsafe_instance
         Android: THE_ONE
         */
-        for (java.lang.reflect.Field field : fields) {
+        for (var field : fields) {
             if (!field.getType().equals(sun.misc.Unsafe.class)) {
                 continue;
             }
 
-            int modifiers = field.getModifiers();
+            var modifiers = field.getModifiers();
             if (!(java.lang.reflect.Modifier.isStatic(modifiers) && java.lang.reflect.Modifier.isFinal(modifiers))) {
                 continue;
             }
@@ -85,7 +88,7 @@ public final class Bench {
             field.setAccessible(true);
             try {
                 return (sun.misc.Unsafe)field.get(null);
-            } catch (IllegalAccessException e) {
+            } catch (IllegalAccessException _) {
                 // ignore
             }
             break;

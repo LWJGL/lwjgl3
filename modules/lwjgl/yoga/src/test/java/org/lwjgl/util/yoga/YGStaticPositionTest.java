@@ -18,12 +18,12 @@ import static org.testng.AssertJUnit.assertEquals;
 public class YGStaticPositionTest {
     @Test
     public void test_static_position_insets_have_no_effect_left_top() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPositionType(YogaPositionType.STATIC);
         root_child0.setPosition(YogaEdge.LEFT, 50f);
         root_child0.setPosition(YogaEdge.TOP, 50f);
@@ -59,12 +59,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_insets_have_no_effect_right_bottom() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPositionType(YogaPositionType.STATIC);
         root_child0.setPosition(YogaEdge.RIGHT, 50f);
         root_child0.setPosition(YogaEdge.BOTTOM, 50f);
@@ -100,24 +100,24 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_insets_relative_to_positioned_ancestor() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 100f);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
@@ -173,24 +173,24 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_insets_relative_to_positioned_ancestor_row_reverse() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW_REVERSE);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
@@ -246,25 +246,25 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_column_reverse_static_position_absolute_child_insets_relative_to_positioned_ancestor_row_reverse() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW_REVERSE);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexDirection(YogaFlexDirection.COLUMN_REVERSE);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
@@ -320,24 +320,24 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_insets_relative_to_positioned_ancestor_row() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setPosition(YogaEdge.RIGHT, 50f);
@@ -393,25 +393,25 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_column_reverse_static_position_absolute_child_insets_relative_to_positioned_ancestor_row() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.ROW);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexDirection(YogaFlexDirection.COLUMN_REVERSE);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setPosition(YogaEdge.RIGHT, 50f);
@@ -467,24 +467,24 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_insets_relative_to_positioned_ancestor_column_reverse() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.COLUMN_REVERSE);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setPosition(YogaEdge.RIGHT, 50f);
@@ -540,25 +540,25 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_column_reverse_static_position_absolute_child_insets_relative_to_positioned_ancestor_column_reverse() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexDirection(YogaFlexDirection.COLUMN_REVERSE);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexDirection(YogaFlexDirection.COLUMN_REVERSE);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setPosition(YogaEdge.RIGHT, 50f);
@@ -614,45 +614,45 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_insets_relative_to_positioned_ancestor_deep() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 100f);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 100f);
         root_child0_child0_child0.setWidth(100f);
         root_child0_child0_child0.setHeight(100f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 100f);
         root_child0_child0_child0_child0.setWidth(100f);
         root_child0_child0_child0_child0.setHeight(100f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 100f);
         root_child0_child0_child0_child0_child0.setWidth(100f);
         root_child0_child0_child0_child0_child0.setHeight(100f);
         root_child0_child0_child0_child0.addChildAt(root_child0_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0_child0_child0_child0.setPosition(YogaEdge.LEFT, 50f);
         root_child0_child0_child0_child0_child0_child0.setPosition(YogaEdge.TOP, 50f);
@@ -738,23 +738,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_width_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setWidthPercent(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -808,23 +808,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_width_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setWidthPercent(50f);
         root_child0_child0_child0.setHeight(50f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -877,23 +877,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_width_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setWidthPercent(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -947,23 +947,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_height_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeightPercent(50f);
@@ -1017,23 +1017,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_height_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeightPercent(50f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -1086,23 +1086,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_height_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeightPercent(50f);
@@ -1156,23 +1156,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_left_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPositionPercent(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -1227,23 +1227,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_left_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionPercent(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -1297,23 +1297,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_left_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setPositionPercent(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -1368,23 +1368,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_right_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPositionPercent(YogaEdge.RIGHT, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -1439,23 +1439,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_right_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionPercent(YogaEdge.RIGHT, 50f);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -1509,23 +1509,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_right_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setPositionPercent(YogaEdge.RIGHT, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -1580,23 +1580,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_top_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPositionPercent(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -1651,23 +1651,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_top_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionPercent(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -1721,23 +1721,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_top_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setPositionPercent(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -1792,23 +1792,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_bottom_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPositionPercent(YogaEdge.BOTTOM, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -1863,23 +1863,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_bottom_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionPercent(YogaEdge.BOTTOM, 50f);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -1933,23 +1933,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_bottom_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setPositionPercent(YogaEdge.BOTTOM, 50f);
         root_child0_child0_child0.setWidth(50f);
@@ -2004,23 +2004,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_margin_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMarginPercent(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setMarginPercent(YogaEdge.TOP, 50f);
@@ -2078,23 +2078,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_margin_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setMarginPercent(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setMarginPercent(YogaEdge.TOP, 50f);
         root_child0_child0_child0.setMarginPercent(YogaEdge.RIGHT, 50f);
@@ -2151,23 +2151,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_margin_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setMarginPercent(YogaEdge.LEFT, 50f);
         root_child0_child0_child0.setMarginPercent(YogaEdge.TOP, 50f);
@@ -2225,23 +2225,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_padding_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPaddingPercent(YogaEdge.LEFT, 50);
         root_child0_child0_child0.setPaddingPercent(YogaEdge.TOP, 50);
@@ -2299,23 +2299,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_padding_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPaddingPercent(YogaEdge.LEFT, 50);
         root_child0_child0_child0.setPaddingPercent(YogaEdge.TOP, 50);
         root_child0_child0_child0.setPaddingPercent(YogaEdge.RIGHT, 50);
@@ -2372,23 +2372,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_padding_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setPaddingPercent(YogaEdge.LEFT, 50);
         root_child0_child0_child0.setPaddingPercent(YogaEdge.TOP, 50);
@@ -2446,23 +2446,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_border_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -2516,23 +2516,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_border_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeight(50f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -2585,23 +2585,23 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_border_percentage() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(200f);
         root_child0.setHeight(200f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setWidth(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -2655,12 +2655,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_containing_block_padding_box() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 100);
         root_child0.setPadding(YogaEdge.TOP, 100);
         root_child0.setPadding(YogaEdge.RIGHT, 100);
@@ -2669,13 +2669,13 @@ public class YGStaticPositionTest {
         root_child0.setHeight(400f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setWidthPercent(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -2729,12 +2729,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_containing_block_padding_box() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 100);
         root_child0.setPadding(YogaEdge.TOP, 100);
         root_child0.setPadding(YogaEdge.RIGHT, 100);
@@ -2743,13 +2743,13 @@ public class YGStaticPositionTest {
         root_child0.setHeight(400f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setWidthPercent(50f);
         root_child0_child0_child0.setHeight(50f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
@@ -2802,12 +2802,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_containing_block_padding_box() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 100);
         root_child0.setPadding(YogaEdge.TOP, 100);
         root_child0.setPadding(YogaEdge.RIGHT, 100);
@@ -2816,13 +2816,13 @@ public class YGStaticPositionTest {
         root_child0.setHeight(400f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0_child0.setWidthPercent(50f);
         root_child0_child0_child0.setHeight(50f);
@@ -2876,12 +2876,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_absolute_child_containing_block_content_box() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 100);
         root_child0.setPadding(YogaEdge.TOP, 100);
         root_child0.setPadding(YogaEdge.RIGHT, 100);
@@ -2890,7 +2890,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(400f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0.setWidthPercent(50f);
         root_child0_child0.setHeight(50f);
@@ -2934,12 +2934,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_relative_child_containing_block_content_box() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 100);
         root_child0.setPadding(YogaEdge.TOP, 100);
         root_child0.setPadding(YogaEdge.RIGHT, 100);
@@ -2948,7 +2948,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(400f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setWidthPercent(50f);
         root_child0_child0.setHeight(50f);
         root_child0.addChildAt(root_child0_child0, 0);
@@ -2991,12 +2991,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_child_containing_block_content_box() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 100);
         root_child0.setPadding(YogaEdge.TOP, 100);
         root_child0.setPadding(YogaEdge.RIGHT, 100);
@@ -3005,7 +3005,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(400f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidthPercent(50f);
         root_child0_child0.setHeight(50f);
@@ -3049,12 +3049,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_containing_block_padding_and_border() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 9);
         root_child0.setPadding(YogaEdge.TOP, 8);
         root_child0.setPadding(YogaEdge.RIGHT, 1);
@@ -3067,13 +3067,13 @@ public class YGStaticPositionTest {
         root_child0.setHeight(400f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setWidth(100f);
         root_child0_child0.setHeight(100f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setWidthPercent(41f);
         root_child0_child0_child0.setHeightPercent(61f);
@@ -3127,12 +3127,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3149,7 +3149,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(500f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -3167,7 +3167,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setHeight(200f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.LEFT, 2f);
         root_child0_child0_child0.setPosition(YogaEdge.RIGHT, 12f);
@@ -3235,12 +3235,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_no_position_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3257,7 +3257,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(500f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -3275,7 +3275,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setHeight(200f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -3341,12 +3341,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_zero_for_inset_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3363,7 +3363,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(500f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -3381,7 +3381,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setHeight(200f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPositionPercent(YogaEdge.LEFT, 0f);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
@@ -3448,12 +3448,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_start_inset_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3470,7 +3470,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(500f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -3488,7 +3488,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setHeight(200f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.START, 12f);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
@@ -3555,12 +3555,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_end_inset_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3577,7 +3577,7 @@ public class YGStaticPositionTest {
         root_child0.setHeight(500f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -3595,7 +3595,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setHeight(200f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.END, 4f);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
@@ -3662,12 +3662,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_row_reverse_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3682,7 +3682,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexDirection(YogaFlexDirection.ROW_REVERSE);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
@@ -3699,7 +3699,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -3716,7 +3716,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setHeightPercent(12f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -3791,12 +3791,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_column_reverse_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3811,7 +3811,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setFlexDirection(YogaFlexDirection.COLUMN_REVERSE);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
@@ -3828,7 +3828,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -3845,7 +3845,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -3920,12 +3920,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_justify_flex_start_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -3940,7 +3940,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -3956,7 +3956,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -3973,7 +3973,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -3990,7 +3990,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0_child0.setHeight(50f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1.setMargin(YogaEdge.RIGHT, 4f);
@@ -4006,7 +4006,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child1_child0 = createNode(config);
+        var root_child0_child0_child1_child0 = createNode(config);
         root_child0_child0_child1_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4023,7 +4023,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1_child0.setHeight(50f);
         root_child0_child0_child1.addChildAt(root_child0_child0_child1_child0, 0);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2.setMargin(YogaEdge.RIGHT, 4f);
@@ -4039,7 +4039,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child2.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4154,12 +4154,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_justify_flex_start_position_set_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -4174,7 +4174,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -4190,7 +4190,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPosition(YogaEdge.RIGHT, 30f);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
@@ -4208,7 +4208,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4225,7 +4225,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0_child0.setHeight(50f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1.setMargin(YogaEdge.RIGHT, 4f);
@@ -4241,7 +4241,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child1_child0 = createNode(config);
+        var root_child0_child0_child1_child0 = createNode(config);
         root_child0_child0_child1_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4258,7 +4258,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1_child0.setHeight(50f);
         root_child0_child0_child1.addChildAt(root_child0_child0_child1_child0, 0);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2.setMargin(YogaEdge.RIGHT, 4f);
@@ -4274,7 +4274,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child2.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4389,12 +4389,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_no_definite_size_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -4409,7 +4409,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -4425,7 +4425,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPositionPercent(YogaEdge.LEFT, 23f);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
@@ -4442,7 +4442,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setBorder(YogaEdge.BOTTOM, 9f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4517,12 +4517,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_both_insets_set_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -4537,7 +4537,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
         root_child0_child0.setMargin(YogaEdge.TOP, 6f);
@@ -4553,7 +4553,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setPositionPercent(YogaEdge.LEFT, 23f);
         root_child0_child0_child0.setPosition(YogaEdge.RIGHT, 13f);
@@ -4571,7 +4571,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setBorder(YogaEdge.BOTTOM, 9f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4646,12 +4646,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_justify_center_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -4666,7 +4666,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setJustifyContent(YogaJustify.CENTER);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
@@ -4683,7 +4683,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -4700,7 +4700,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4717,7 +4717,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0_child0.setHeight(50f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1.setMargin(YogaEdge.RIGHT, 4f);
@@ -4733,7 +4733,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child1_child0 = createNode(config);
+        var root_child0_child0_child1_child0 = createNode(config);
         root_child0_child0_child1_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4750,7 +4750,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1_child0.setHeight(50f);
         root_child0_child0_child1.addChildAt(root_child0_child0_child1_child0, 0);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2.setMargin(YogaEdge.RIGHT, 4f);
@@ -4766,7 +4766,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child2.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4881,12 +4881,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_justify_flex_end_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -4901,7 +4901,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setJustifyContent(YogaJustify.FLEX_END);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
@@ -4918,7 +4918,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -4935,7 +4935,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4952,7 +4952,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0_child0.setHeight(50f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1.setMargin(YogaEdge.RIGHT, 4f);
@@ -4968,7 +4968,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child1_child0 = createNode(config);
+        var root_child0_child0_child1_child0 = createNode(config);
         root_child0_child0_child1_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -4985,7 +4985,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1_child0.setHeight(50f);
         root_child0_child0_child1.addChildAt(root_child0_child0_child1_child0, 0);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2.setMargin(YogaEdge.RIGHT, 4f);
@@ -5001,7 +5001,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child2.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5116,12 +5116,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_align_flex_start_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -5136,7 +5136,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setAlignItems(YogaAlign.FLEX_START);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
@@ -5153,7 +5153,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -5170,7 +5170,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5187,7 +5187,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0_child0.setHeight(50f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1.setMargin(YogaEdge.RIGHT, 4f);
@@ -5203,7 +5203,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child1_child0 = createNode(config);
+        var root_child0_child0_child1_child0 = createNode(config);
         root_child0_child0_child1_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5220,7 +5220,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1_child0.setHeight(50f);
         root_child0_child0_child1.addChildAt(root_child0_child0_child1_child0, 0);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2.setMargin(YogaEdge.RIGHT, 4f);
@@ -5236,7 +5236,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child2.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5351,12 +5351,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_align_center_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -5371,7 +5371,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setAlignItems(YogaAlign.CENTER);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
@@ -5388,7 +5388,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -5405,7 +5405,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5422,7 +5422,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0_child0.setHeight(50f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1.setMargin(YogaEdge.RIGHT, 4f);
@@ -5438,7 +5438,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child1_child0 = createNode(config);
+        var root_child0_child0_child1_child0 = createNode(config);
         root_child0_child0_child1_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5455,7 +5455,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1_child0.setHeight(50f);
         root_child0_child0_child1.addChildAt(root_child0_child0_child1_child0, 0);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2.setMargin(YogaEdge.RIGHT, 4f);
@@ -5471,7 +5471,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child2.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5586,12 +5586,12 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_align_flex_end_amalgamation() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setMargin(YogaEdge.LEFT, 4f);
         root_child0.setMargin(YogaEdge.TOP, 5f);
         root_child0.setMargin(YogaEdge.RIGHT, 9f);
@@ -5606,7 +5606,7 @@ public class YGStaticPositionTest {
         root_child0.setBorder(YogaEdge.BOTTOM, 8f);
         root.addChildAt(root_child0, 0);
 
-        YogaNode root_child0_child0 = createNode(config);
+        var root_child0_child0 = createNode(config);
         root_child0_child0.setAlignItems(YogaAlign.FLEX_END);
         root_child0_child0.setPositionType(YogaPositionType.STATIC);
         root_child0_child0.setMargin(YogaEdge.LEFT, 8f);
@@ -5623,7 +5623,7 @@ public class YGStaticPositionTest {
         root_child0_child0.setBorder(YogaEdge.BOTTOM, 1f);
         root_child0.addChildAt(root_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0 = createNode(config);
         root_child0_child0_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
@@ -5640,7 +5640,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0.setWidthPercent(21f);
         root_child0_child0.addChildAt(root_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child0_child0 = createNode(config);
+        var root_child0_child0_child0_child0 = createNode(config);
         root_child0_child0_child0_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child0_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5657,7 +5657,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child0_child0.setHeight(50f);
         root_child0_child0_child0.addChildAt(root_child0_child0_child0_child0, 0);
 
-        YogaNode root_child0_child0_child1 = createNode(config);
+        var root_child0_child0_child1 = createNode(config);
         root_child0_child0_child1.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1.setMargin(YogaEdge.RIGHT, 4f);
@@ -5673,7 +5673,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child1, 1);
 
-        YogaNode root_child0_child0_child1_child0 = createNode(config);
+        var root_child0_child0_child1_child0 = createNode(config);
         root_child0_child0_child1_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child1_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5690,7 +5690,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child1_child0.setHeight(50f);
         root_child0_child0_child1.addChildAt(root_child0_child0_child1_child0, 0);
 
-        YogaNode root_child0_child0_child2 = createNode(config);
+        var root_child0_child0_child2 = createNode(config);
         root_child0_child0_child2.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2.setMargin(YogaEdge.RIGHT, 4f);
@@ -5706,7 +5706,7 @@ public class YGStaticPositionTest {
         root_child0_child0_child2.setWidthPercent(10f);
         root_child0_child0.addChildAt(root_child0_child0_child2, 2);
 
-        YogaNode root_child0_child0_child2_child0 = createNode(config);
+        var root_child0_child0_child2_child0 = createNode(config);
         root_child0_child0_child2_child0.setMargin(YogaEdge.LEFT, 9f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.TOP, 12f);
         root_child0_child0_child2_child0.setMargin(YogaEdge.RIGHT, 4f);
@@ -5821,9 +5821,9 @@ public class YGStaticPositionTest {
 
     @Test
     public void test_static_position_static_root() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.STATIC);
         root.setPadding(YogaEdge.LEFT, 6);
         root.setPadding(YogaEdge.TOP, 1);
@@ -5832,7 +5832,7 @@ public class YGStaticPositionTest {
         root.setWidth(100f);
         root.setHeight(200f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPositionType(YogaPositionType.ABSOLUTE);
         root_child0.setMargin(YogaEdge.LEFT, 12f);
         root_child0.setMargin(YogaEdge.TOP, 11f);

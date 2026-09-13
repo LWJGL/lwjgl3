@@ -7,6 +7,7 @@ package org.lwjgl.system;
 import org.jspecify.annotations.*;
 import sun.misc.*;
 
+import java.lang.foreign.*;
 import java.lang.reflect.*;
 import java.nio.*;
 import java.util.*;
@@ -17,21 +18,22 @@ import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.jni.JNINativeInterface.*;
-import static org.lwjgl.system.libc.LibCString.*;
 
+@SuppressWarnings("removal") // This backend intentionally uses sun.misc.Unsafe.
 class MemoryBackendUnsafeLegacy implements MemoryBackend {
 
+    @SuppressWarnings("UseOfSunClasses")
     protected static final sun.misc.Unsafe UNSAFE;
 
     private static final ByteOrder NATIVE_ORDER = ByteOrder.nativeOrder();
 
-    protected static final Class<? extends ByteBuffer>   BUFFER_BYTE;
-    protected static final Class<? extends CharBuffer>   BUFFER_CHAR;
-    protected static final Class<? extends ShortBuffer>  BUFFER_SHORT;
-    protected static final Class<? extends IntBuffer>    BUFFER_INT;
-    protected static final Class<? extends LongBuffer>   BUFFER_LONG;
-    protected static final Class<? extends FloatBuffer>  BUFFER_FLOAT;
-    protected static final Class<? extends DoubleBuffer> BUFFER_DOUBLE;
+    private static final Class<? extends ByteBuffer>   BUFFER_BYTE;
+    private static final Class<? extends CharBuffer>   BUFFER_CHAR;
+    private static final Class<? extends ShortBuffer>  BUFFER_SHORT;
+    private static final Class<? extends IntBuffer>    BUFFER_INT;
+    private static final Class<? extends LongBuffer>   BUFFER_LONG;
+    private static final Class<? extends FloatBuffer>  BUFFER_FLOAT;
+    private static final Class<? extends DoubleBuffer> BUFFER_DOUBLE;
 
     private static final long MARK;
     private static final long POSITION;
@@ -40,22 +42,27 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
 
     private static final long ADDRESS;
 
-    protected static final long PARENT_BYTE;
-    protected static final long PARENT_CHAR;
-    protected static final long PARENT_SHORT;
-    protected static final long PARENT_INT;
-    protected static final long PARENT_LONG;
-    protected static final long PARENT_FLOAT;
-    protected static final long PARENT_DOUBLE;
+    private static final long SEGMENT;
+
+    private static final long PARENT_BYTE;
+    private static final long PARENT_CHAR;
+    private static final long PARENT_SHORT;
+    private static final long PARENT_INT;
+    private static final long PARENT_LONG;
+    private static final long PARENT_FLOAT;
+    private static final long PARENT_DOUBLE;
 
     private static final long STRING_VALUE;
+    private static final long STRING_CODER;
+
+    private static final boolean COMPACT_STRINGS;
 
     private static final boolean UNALIGNED_ACCESS;
 
     static {
         UNSAFE = getUnsafeInstance();
 
-        ByteBuffer bb = ByteBuffer.allocateDirect(0).order(NATIVE_ORDER);
+        var bb = ByteBuffer.allocateDirect(0).order(NATIVE_ORDER);
 
         BUFFER_BYTE = bb.getClass();
         BUFFER_CHAR = bb.asCharBuffer().getClass();
@@ -73,6 +80,9 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
 
             ADDRESS = getAddressOffset();
 
+            var segment = MemorySegment.ofBuffer(bb);
+            SEGMENT = getFieldOffsetObject(segment.asByteBuffer(), segment);
+
             PARENT_BYTE = getFieldOffsetObject(bb.duplicate().order(bb.order()), bb);
             PARENT_CHAR = getFieldOffsetObject(bb.asCharBuffer(), bb);
             PARENT_SHORT = getFieldOffsetObject(bb.asShortBuffer(), bb);
@@ -82,24 +92,19 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
             PARENT_DOUBLE = getFieldOffsetObject(bb.asDoubleBuffer(), bb);
 
             STRING_VALUE = UNSAFE.objectFieldOffset(String.class.getDeclaredField("value"));
+            STRING_CODER = UNSAFE.objectFieldOffset(String.class.getDeclaredField("coder"));
+
+            COMPACT_STRINGS = UNSAFE.getByte("latin1", STRING_CODER) == 0;
         } catch (Throwable t) {
             throw new UnsupportedOperationException(t);
         }
 
-        switch (Platform.getArchitecture()) {
-            case RISCV64:
-                UNALIGNED_ACCESS = false;
-                break;
-            default:
-                UNALIGNED_ACCESS = true;
-        }
+        UNALIGNED_ACCESS = Platform.getArchitecture() != Platform.Architecture.RISCV64;
 
         apiLog("MemoryUtil backend: sun.misc.Unsafe");
-        if (25 <= Platform.getJavaVersion()) {
-            // guide users towards enabling jdk.internal.misc.Unsafe
-            if (!"legacy".equals(Configuration.MEMORY_BACKEND.get())) { // unless explicitly enabled
-                apiLogMore("see Configuration::MEMORY_BACKEND for more options");
-            }
+        // guide users towards enabling jdk.internal.misc.Unsafe
+        if (!"legacy".equals(Configuration.MEMORY_BACKEND.get())) { // unless explicitly enabled
+            apiLogMore("see Configuration::MEMORY_BACKEND for more options");
         }
     }
 
@@ -218,34 +223,26 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     @Override public final long getAddress0(FloatBuffer buffer)            { return UNSAFE.getLong(buffer, ADDRESS); }
     @Override public final long getAddress0(DoubleBuffer buffer)           { return UNSAFE.getLong(buffer, ADDRESS); }
 
-    protected static long address(int position, int elementShift, long address) {
+    private static long address(int position, int elementShift, long address) {
         return address + ((position & 0xFFFF_FFFFL) << elementShift);
     }
 
     @Override public final long getAddress(Buffer buffer) {
-        int elementShift;
-        if (buffer instanceof ByteBuffer) {
-            elementShift = 0;
-        } else if (buffer instanceof ShortBuffer || buffer instanceof CharBuffer) {
-            elementShift = 1;
-        } else if (buffer instanceof IntBuffer || buffer instanceof FloatBuffer) {
-            elementShift = 2;
-        } else {
-            elementShift = 3;
-        }
+        var elementShift = switch (buffer) {
+            case ByteBuffer _ -> 0;
+            case ShortBuffer _, CharBuffer _ -> 1;
+            case IntBuffer _, FloatBuffer _ -> 2;
+            case LongBuffer _, DoubleBuffer _ -> 3;
+        };
         return address(buffer.position(), elementShift, getAddress0(buffer));
     }
     @Override public final long getAddress(Buffer buffer, int position) {
-        int elementShift;
-        if (buffer instanceof ByteBuffer) {
-            elementShift = 0;
-        } else if (buffer instanceof ShortBuffer || buffer instanceof CharBuffer) {
-            elementShift = 1;
-        } else if (buffer instanceof IntBuffer || buffer instanceof FloatBuffer) {
-            elementShift = 2;
-        } else {
-            elementShift = 3;
-        }
+        var elementShift = switch (buffer) {
+            case ByteBuffer _ -> 0;
+            case ShortBuffer _, CharBuffer _ -> 1;
+            case IntBuffer _, FloatBuffer _ -> 2;
+            case LongBuffer _, DoubleBuffer _ -> 3;
+        };
         return address(position, elementShift, getAddress0(buffer));
     }
 
@@ -397,7 +394,17 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return buffer;
     }
 
-    @Override public ByteBuffer duplicate(ByteBuffer buffer) {
+    private static void checkSegment(Buffer buffer) {
+        if (UNSAFE.getObject(buffer, SEGMENT) != null) {
+            throw new UnsupportedOperationException();
+        }
+    }
+
+    @Override public final ByteBuffer duplicate(ByteBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
         ByteBuffer target;
         try {
             target = (ByteBuffer)UNSAFE.allocateInstance(BUFFER_BYTE);
@@ -411,21 +418,60 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         UNSAFE.putInt(target, LIMIT, UNSAFE.getInt(buffer, LIMIT));
         UNSAFE.putInt(target, CAPACITY, UNSAFE.getInt(buffer, CAPACITY));
 
-        Object attachment = UNSAFE.getObject(buffer, PARENT_BYTE);
+        var attachment = UNSAFE.getObject(buffer, PARENT_BYTE);
         UNSAFE.putObject(target, PARENT_BYTE, attachment == null ? buffer : attachment);
 
         return target.order(buffer.order());
     }
-    @Override public CharBuffer duplicate(CharBuffer buffer)     { return duplicate(BUFFER_CHAR, buffer, PARENT_CHAR); }
-    @Override public ShortBuffer duplicate(ShortBuffer buffer)   { return duplicate(BUFFER_SHORT, buffer, PARENT_SHORT); }
-    @Override public IntBuffer duplicate(IntBuffer buffer)       { return duplicate(BUFFER_INT, buffer, PARENT_INT); }
-    @Override public LongBuffer duplicate(LongBuffer buffer)     { return duplicate(BUFFER_LONG, buffer, PARENT_LONG); }
-    @Override public FloatBuffer duplicate(FloatBuffer buffer)   { return duplicate(BUFFER_FLOAT, buffer, PARENT_FLOAT); }
-    @Override public DoubleBuffer duplicate(DoubleBuffer buffer) { return duplicate(BUFFER_DOUBLE, buffer, PARENT_DOUBLE); }
+    @Override public final CharBuffer duplicate(CharBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+        return duplicate(BUFFER_CHAR, buffer, PARENT_CHAR);
+    }
+    @Override public final ShortBuffer duplicate(ShortBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+        return duplicate(BUFFER_SHORT, buffer, PARENT_SHORT);
+    }
+    @Override public final IntBuffer duplicate(IntBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+        return duplicate(BUFFER_INT, buffer, PARENT_INT);
+    }
+    @Override public final LongBuffer duplicate(LongBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+        return duplicate(BUFFER_LONG, buffer, PARENT_LONG);
+    }
+    @Override public final FloatBuffer duplicate(FloatBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+        return duplicate(BUFFER_FLOAT, buffer, PARENT_FLOAT);
+    }
+    @Override public final DoubleBuffer duplicate(DoubleBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+        return duplicate(BUFFER_DOUBLE, buffer, PARENT_DOUBLE);
+    }
 
-    @Override public ByteBuffer slice(ByteBuffer buffer)         { return slice(buffer, getAddress0(buffer) + buffer.position(), buffer.remaining()); }
-    @Override public ByteBuffer slice(ByteBuffer buffer, int offset, int length) {
-        int position = buffer.position() + offset;
+    @Override public final ByteBuffer slice(ByteBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+        return slice(buffer, getAddress0(buffer) + buffer.position(), buffer.remaining());
+    }
+    @Override public final ByteBuffer slice(ByteBuffer buffer, int offset, int length) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
+        var position = buffer.position() + offset;
         if ((offset | position) < 0 || buffer.limit() < position) {
             throw new IllegalArgumentException();
         }
@@ -435,11 +481,18 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return slice(buffer, getAddress0(buffer) + position, length);
     }
 
-    @Override public CharBuffer slice(CharBuffer buffer) {
+    @Override public final CharBuffer slice(CharBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
         return slice(BUFFER_CHAR, buffer, address(buffer.position(), 1, getAddress0(buffer)), buffer.remaining(), PARENT_CHAR);
     }
-    @Override public CharBuffer slice(CharBuffer buffer, int offset, int length) {
-        int position = buffer.position() + offset;
+    @Override public final CharBuffer slice(CharBuffer buffer, int offset, int length) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
+        var position = buffer.position() + offset;
         if ((offset | position) < 0 || buffer.limit() < position) {
             throw new IllegalArgumentException();
         }
@@ -449,11 +502,18 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return slice(BUFFER_CHAR, buffer, address(position, 1, getAddress0(buffer)), length, PARENT_CHAR);
     }
 
-    @Override public ShortBuffer slice(ShortBuffer buffer) {
+    @Override public final ShortBuffer slice(ShortBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
         return slice(BUFFER_SHORT, buffer, address(buffer.position(), 1, getAddress0(buffer)), buffer.remaining(), PARENT_SHORT);
     }
-    @Override public ShortBuffer slice(ShortBuffer buffer, int offset, int length) {
-        int position = buffer.position() + offset;
+    @Override public final ShortBuffer slice(ShortBuffer buffer, int offset, int length) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
+        var position = buffer.position() + offset;
         if ((offset | position) < 0 || buffer.limit() < position) {
             throw new IllegalArgumentException();
         }
@@ -463,11 +523,18 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return slice(BUFFER_SHORT, buffer, address(position, 1, getAddress0(buffer)), length, PARENT_SHORT);
     }
 
-    @Override public IntBuffer slice(IntBuffer buffer) {
+    @Override public final IntBuffer slice(IntBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
         return slice(BUFFER_INT, buffer, address(buffer.position(), 2, getAddress0(buffer)), buffer.remaining(), PARENT_INT);
     }
-    @Override public IntBuffer slice(IntBuffer buffer, int offset, int length) {
-        int position = buffer.position() + offset;
+    @Override public final IntBuffer slice(IntBuffer buffer, int offset, int length) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
+        var position = buffer.position() + offset;
         if ((offset | position) < 0 || buffer.limit() < position) {
             throw new IllegalArgumentException();
         }
@@ -477,11 +544,18 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return slice(BUFFER_INT, buffer, address(position, 2, getAddress0(buffer)), length, PARENT_INT);
     }
 
-    @Override public LongBuffer slice(LongBuffer buffer) {
+    @Override public final LongBuffer slice(LongBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
         return slice(BUFFER_LONG, buffer, address(buffer.position(), 3, getAddress0(buffer)), buffer.remaining(), PARENT_LONG);
     }
-    @Override public LongBuffer slice(LongBuffer buffer, int offset, int length) {
-        int position = buffer.position() + offset;
+    @Override public final LongBuffer slice(LongBuffer buffer, int offset, int length) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
+        var position = buffer.position() + offset;
         if ((offset | position) < 0 || buffer.limit() < position) {
             throw new IllegalArgumentException();
         }
@@ -491,11 +565,18 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return slice(BUFFER_LONG, buffer, address(position, 3, getAddress0(buffer)), length, PARENT_LONG);
     }
 
-    @Override public FloatBuffer slice(FloatBuffer buffer) {
+    @Override public final FloatBuffer slice(FloatBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
         return slice(BUFFER_FLOAT, buffer, address(buffer.position(), 2, getAddress0(buffer)), buffer.remaining(), PARENT_FLOAT);
     }
-    @Override public FloatBuffer slice(FloatBuffer buffer, int offset, int length) {
-        int position = buffer.position() + offset;
+    @Override public final FloatBuffer slice(FloatBuffer buffer, int offset, int length) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
+        var position = buffer.position() + offset;
         if ((offset | position) < 0 || buffer.limit() < position) {
             throw new IllegalArgumentException();
         }
@@ -505,11 +586,18 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return slice(BUFFER_FLOAT, buffer, address(position, 2, getAddress0(buffer)), length, PARENT_FLOAT);
     }
 
-    @Override public DoubleBuffer slice(DoubleBuffer buffer) {
+    @Override public final DoubleBuffer slice(DoubleBuffer buffer) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
         return slice(BUFFER_DOUBLE, buffer, address(buffer.position(), 3, getAddress0(buffer)), buffer.remaining(), PARENT_DOUBLE);
     }
-    @Override public DoubleBuffer slice(DoubleBuffer buffer, int offset, int length) {
-        int position = buffer.position() + offset;
+    @Override public final DoubleBuffer slice(DoubleBuffer buffer, int offset, int length) {
+        if (DEBUG) {
+            checkSegment(buffer);
+        }
+
+        var position = buffer.position() + offset;
         if ((offset | position) < 0 || buffer.limit() < position) {
             throw new IllegalArgumentException();
         }
@@ -519,96 +607,54 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return slice(BUFFER_DOUBLE, buffer, address(position, 3, getAddress0(buffer)), length, PARENT_DOUBLE);
     }
 
-    @Override public void memset(long ptr, int value, long bytes) {
-        /*
-        - Unsafe.setMemory is very slow.
-        - A custom Java loop is fastest at small sizes, approximately up to 256 bytes.
-        - The native memset becomes fastest at bigger sizes, when the JNI overhead becomes negligible.
-         */
-        if (bytes < 256L) {
-            int p = (int)ptr;
-            if ((p & 7) == 0) {
-                memset64(ptr, value, bytes);
-                return;
-            }
-        }
-        nmemset(ptr, value, bytes);
-    }
-    private static final long FILL_PATTERN_64 = Long.divideUnsigned(-1L, 255L);
-    private static void memset64(long ptr, int value, long bytes) {
-        int limit = (int)bytes & 0xFF;
-
-        long l = (value & 0xFF) * FILL_PATTERN_64;
-
-        int offset = 0;
-
-        // Aligned body
-        for (int aligned = limit & ~7; offset < aligned; offset += 8) {
-            UNSAFE.putLong(null, ptr + offset, l);
-        }
-
-        // Unaligned tail
-        if (offset < (limit & ~3)) {
-            UNSAFE.putInt(null, ptr + offset, (int)l);
-            offset += 4;
-        }
-
-        if (offset < (limit & ~1)) {
-            UNSAFE.putShort(null, ptr + offset, (short)l);
-            offset += 2;
-        }
-
-        if (offset < limit) {
-            UNSAFE.putByte(null, ptr + offset, (byte)l);
-        }
-    }
-
-    @Override public void memcpy(long src, long dst, long bytes) {
-        // A custom Java loop is fastest at small sizes, approximately up to 160 bytes.
-        if (bytes <= 160L && ((src | dst) & 7L) == 0L) {
-            // both src and dst are aligned to 8 bytes
-            memcpyAligned64(src, dst, bytes);
+    @Override public final void memset(long ptr, int value, long bytes) {
+        if (bytes == 0L) {
             return;
         }
 
-        // Fastest at bigger sizes, when the JNI overhead becomes negligible.
-        nmemcpy(dst, src, bytes);
-    }
-    private static void memcpyAligned64(long src, long dst, long bytes) {
-        int limit = (int)bytes & 0xFF;
+        var b = (byte)(value & 0xFF);
 
-        // Aligned body
-        int offset = 0;
-        for (int aligned = limit & ~7; offset < aligned; offset += 8) {
-            UNSAFE.putLong(null, dst + offset, UNSAFE.getLong(null, src + offset));
-        }
-
-        // Unaligned tail
-        if (offset < (limit & ~3)) {
-            UNSAFE.putInt(null, dst + offset, UNSAFE.getInt(null, src + offset));
-            offset += 4;
-        }
-
-        if (offset < (limit & ~1)) {
-            UNSAFE.putShort(null, dst + offset, UNSAFE.getShort(null, src + offset));
-            offset += 2;
-        }
-
-        if (offset < limit) {
-            UNSAFE.putByte(null, dst + offset, UNSAFE.getByte(null, src + offset));
-        }
+        // On x64, setMemory has degraded performance with byte counts that are even.
+        // Workaround by setting all but the last byte with setMemory, then setting the last byte separately.
+        // Does not hurt on non-x64.
+        var lastByteIndex = bytes - 1L;
+        UNSAFE.setMemory(null, ptr, lastByteIndex + (bytes & 1L), b);
+        UNSAFE.putByte(null, ptr + lastByteIndex, b);
     }
 
-    protected static final long BASE_OFFSET_BYTE   = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_BYTE_BASE_OFFSET);
-    protected static final long BASE_OFFSET_CHAR   = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_CHAR_BASE_OFFSET);
-    protected static final long BASE_OFFSET_SHORT  = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_SHORT_BASE_OFFSET);
-    protected static final long BASE_OFFSET_INT    = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_INT_BASE_OFFSET);
-    protected static final long BASE_OFFSET_LONG   = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_LONG_BASE_OFFSET);
-    protected static final long BASE_OFFSET_FLOAT  = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_FLOAT_BASE_OFFSET);
-    protected static final long BASE_OFFSET_DOUBLE = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_DOUBLE_BASE_OFFSET);
+    @Override public final void memcpy(long src, long dst, long bytes) {
+        // Much better performance on Java 16+
+        //UNSAFE.copyMemory(null, src, null, dst, bytes);
 
-    protected void memcpy(Object src, long dst, long srcOffset, long bytes) {
-        UNSAFE.copyMemory(src, srcOffset, null, dst, bytes);
+        if (bytes == 0L) {
+            return;
+        }
+
+        // On x64, copyMemory has degraded performance with byte counts that are multiple of 4.
+        // Workaround by copying all but the last byte with copyMemory, then copying the last byte separately.
+        // Does not hurt on non-x64.
+        var lastByteIndex = bytes - 1L;
+        UNSAFE.copyMemory(null, src, null, dst, lastByteIndex + (bytes & 1L));
+        UNSAFE.putByte(null, dst + lastByteIndex, UNSAFE.getByte(null, src + lastByteIndex));
+    }
+
+    private static final long BASE_OFFSET_BYTE   = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_BYTE_BASE_OFFSET);
+    private static final long BASE_OFFSET_CHAR   = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_CHAR_BASE_OFFSET);
+    private static final long BASE_OFFSET_SHORT  = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_SHORT_BASE_OFFSET);
+    private static final long BASE_OFFSET_INT    = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_INT_BASE_OFFSET);
+    private static final long BASE_OFFSET_LONG   = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_LONG_BASE_OFFSET);
+    private static final long BASE_OFFSET_FLOAT  = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_FLOAT_BASE_OFFSET);
+    private static final long BASE_OFFSET_DOUBLE = Integer.toUnsignedLong(sun.misc.Unsafe.ARRAY_DOUBLE_BASE_OFFSET);
+
+    private static void memcpy(Object src, long dst, long srcOffset, long bytes) {
+        if (bytes == 0L) {
+            return;
+        }
+
+        var lastByteIndex = bytes - 1L;
+
+        UNSAFE.copyMemory(src, srcOffset, null, dst, lastByteIndex + (bytes & 1L));
+        UNSAFE.putByte(null, dst + lastByteIndex, UNSAFE.getByte(src, srcOffset + lastByteIndex));
     }
 
     @Override public final void memcpy(byte[] src, long dst, int offset, int size) {
@@ -640,8 +686,15 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         memcpy(src, dst, BASE_OFFSET_DOUBLE + apiGetBytes(offset, 3), apiGetBytes(size, 3));
     }
 
-    protected void memcpy(long src, Object dst, long dstOffset, long bytes) {
-        UNSAFE.copyMemory(null, src, dst, dstOffset, bytes);
+    private static void memcpy(long src, Object dst, long dstOffset, long bytes) {
+        if (bytes == 0L) {
+            return;
+        }
+
+        var lastByteIndex = bytes - 1L;
+
+        UNSAFE.copyMemory(null, src, dst, dstOffset, lastByteIndex + (bytes & 1L));
+        UNSAFE.putByte(dst, dstOffset + lastByteIndex, UNSAFE.getByte(null, src + lastByteIndex));
     }
 
     @Override public final void memcpy(long src, byte[] dst, int offset, int size) {
@@ -673,81 +726,37 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         memcpy(src, dst, BASE_OFFSET_DOUBLE + apiGetBytes(offset, 3), apiGetBytes(size, 3));
     }
 
-    // The Charset constructor is inefficient until JDK 17.
-    @SuppressWarnings("deprecation")
-    @Override public String getStringASCII(long source, int length) {
-        byte[] bytes = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_BYTE.get() : new byte[length];
-        memcpy(source, bytes, BASE_OFFSET_BYTE, length);
-        return new String(bytes, 0, 0, length);
-    }
+    // Cannot use StandardCharsets.ISO_8859_1 for encoding, because it replaces unmappable characters
+    // and replacing surrogates changes the string length.
+    @Override public final void putStringASCII(String text, boolean nullTerminated, long target) {
+        var length = text.length();
 
-    // The default implementation is inefficient without Compact Strings on JDK 8.
-    @Override public String getStringUTF8(long source, int length) {
-        char[] string = length <= ARRAY_TLC_SIZE ? ARRAY_TLC_CHAR.get() : new char[length];
+        var bytes = (byte @NonNull [])UNSAFE.getObject(text, STRING_VALUE);
+        if (COMPACT_STRINGS && UNSAFE.getByte(text, STRING_CODER) == 0) {
+            memcpy(bytes, target, 0, bytes.length);
+        } else {
+            var i = 0;
+            for (; i <= length - 4; i += 4) {
+                var v = UNSAFE.getLong(bytes, BASE_OFFSET_BYTE + ((long)i << 1));
 
-        int i = 0, position = 0;
+                v &= 0x00FF_00FF_00FF_00FFL;
+                v = (v | (v >>> 8)) & 0x0000_FFFF_0000_FFFFL;
+                v = (v | (v >>> 16));
 
-        while (position < length) {
-            char c;
-
-            int b0 = UNSAFE.getByte(null, source + position++) & 0xFF;
-            if (b0 < 0x80) {
-                c = (char)b0;
-            } else {
-                int b1 = UNSAFE.getByte(null, source + position++) & 0x3F;
-                if ((b0 & 0xE0) == 0xC0) {
-                    c = (char)(((b0 & 0x1F) << 6) | b1);
-                } else {
-                    int b2 = UNSAFE.getByte(null, source + position++) & 0x3F;
-                    if ((b0 & 0xF0) == 0xE0) {
-                        c = (char)(((b0 & 0x0F) << 12) | (b1 << 6) | b2);
-                    } else {
-                        int b3 = UNSAFE.getByte(null, source + position++) & 0x3F;
-                        int cp = ((b0 & 0x07) << 18) | (b1 << 12) | (b2 << 6) | b3;
-
-                        if (i < length) {
-                            string[i++] = (char)((cp >>> 10) + 0xD7C0);
-                        }
-                        c = (char)((cp & 0x3FF) + 0xDC00);
-                    }
-                }
+                putIntUnaligned(target + i, (int)v);
             }
-            if (i < length) {
-                string[i++] = c;
+            for (; i < length; i++) {
+                UNSAFE.putByte(null, target + i, (byte)text.charAt(i));
             }
         }
-
-        return new String(string, 0, Math.min(i, length));
-    }
-
-    @Override public void putStringASCII(String text, boolean nullTerminated, long target) {
-        int length = text.length();
-
-        char[] chars = (char @NonNull [])UNSAFE.getObject(text, STRING_VALUE);
-
-        int i = 0;
-        for (; i <= length - 4; i += 4) {
-            long v = UNSAFE.getLong(chars, Unsafe.ARRAY_CHAR_BASE_OFFSET + ((long)i << 1));
-
-            v &= 0x00FF_00FF_00FF_00FFL;
-            v = (v | (v >>> 8)) & 0x0000_FFFF_0000_FFFFL;
-            v = (v | (v >>> 16));
-
-            putIntUnaligned(target + i, (int)v);
-            //UNSAFE.putIntUnaligned(null, target + i, (int)Long.compress(l, 0x00FF_00FF_00FF_00FFL));
-        }
-        for (; i < length; i++) {
-            UNSAFE.putByte(null, target + i, (byte)text.charAt(i));
-        }
-
         if (nullTerminated) {
             UNSAFE.putByte(null, target + length, (byte)0);
         }
     }
 
     @Override public final void putStringASCII(CharSequence text, boolean nullTerminated, long target) {
-        int length = text.length();
-        for (int i = 0; i < length; i++) {
+        var length = text.length();
+        for (var i = 0; i < length; i++) {
             UNSAFE.putByte(null, target + i, (byte)text.charAt(i));
         }
         if (nullTerminated) {
@@ -755,12 +764,41 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         }
     }
 
-    @Override public ByteBuffer allocateUTF8(String text, boolean nullTerminated, MemoryAllocator allocator) {
-        return allocateUTF8(text.getBytes(UTF_8), nullTerminated, allocator);
+    private static byte[] getUTF8Bytes(String text) {
+        if (COMPACT_STRINGS && UNSAFE.getByte(text, STRING_CODER) == 0) {
+            var bytes = (byte @NonNull [])UNSAFE.getObject(text, STRING_VALUE);
+            if (isCompactStringASCII(bytes)) {
+                return bytes;
+            }
+        }
+        return text.getBytes(UTF_8);
     }
-    protected final ByteBuffer allocateUTF8(byte[] bytes, boolean nullTerminated, MemoryAllocator allocator) {
-        int  length = memLengthNT1(bytes, nullTerminated);
-        long target = allocator.malloc(length);
+    private static boolean isCompactStringASCII(byte[] bytes) {
+        var i = 0;
+
+        // Aligned longs for performance
+        for (; i <= bytes.length - 8; i += 8) {
+            if ((UNSAFE.getLong(bytes, BASE_OFFSET_BYTE + i) & 0x80_80_80_80_80_80_80_80L) != 0L) {
+                return false;
+            }
+        }
+
+        // Tail
+        for (; i < bytes.length; i++) {
+            if (bytes[i] < 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    @Override public final ByteBuffer allocateUTF8(String text, boolean nullTerminated, MemoryAllocator allocator) {
+        return allocateUTF8(getUTF8Bytes(text), nullTerminated, allocator);
+    }
+    private ByteBuffer allocateUTF8(byte[] bytes, boolean nullTerminated, MemoryAllocator allocator) {
+        var length = memLengthNT1(bytes, nullTerminated);
+        var target = allocator.malloc(length);
         if (CHECKS && target == NULL) {
             throw new OutOfMemoryError();
         }
@@ -773,10 +811,10 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return wrapBufferByte(target, length);
     }
 
-    @Override public int putStringUTF8(String text, boolean nullTerminated, long target, int maxLength) {
-        byte[] bytes = text.getBytes(UTF_8);
+    @Override public final int putStringUTF8(String text, boolean nullTerminated, long target, int maxLength) {
+        var bytes = getUTF8Bytes(text);
 
-        int length = memLengthNT1(bytes, nullTerminated);
+        var length = memLengthNT1(bytes, nullTerminated);
         if (maxLength < length) {
             throw new BufferOverflowException();
         }
@@ -785,28 +823,41 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         if (nullTerminated) {
             UNSAFE.putByte(null, target + bytes.length, (byte)0);
         }
+
         return length;
     }
 
-    /*default void putStringUTF16(String text, boolean nullTerminated, long target) {
-        byte[] bytes = text.getBytes(StandardCharsets.UTF_16);
-        memcpy(bytes, target, BASE_OFFSET_BYTE, bytes.length);
-        if (nullTerminated) {
-            putChar(target + bytes.length, '\0');
-        }
-    }*/
+    @Override public final void putStringUTF16(String text, boolean nullTerminated, long target) {
+        var length = text.length();
 
-    @Override public void putStringUTF16(String text, boolean nullTerminated, long target) {
-        char[] chars  = (char @NonNull [])UNSAFE.getObject(text, STRING_VALUE);
-        long   length = apiGetBytes(chars.length, 1);
-        UNSAFE.copyMemory(chars, BASE_OFFSET_CHAR, null, target, length);
+        var bytes = (byte @NonNull [])UNSAFE.getObject(text, STRING_VALUE);
+        if (!COMPACT_STRINGS || UNSAFE.getByte(text, STRING_CODER) == 1) {
+            memcpy(bytes, target, 0, bytes.length);
+        } else {
+            putStringUTF16Unpack(bytes, target);
+        }
         if (nullTerminated) {
-            UNSAFE.putChar(null, target + length, '\0');
+            UNSAFE.putChar(null, target + ((long)length << 1), '\0');
         }
     }
+    private void putStringUTF16Unpack(byte[] bytes, long target) {
+        var i = 0;
+        for (; i <= bytes.length - 4; i += 4) {
+            var v = UNSAFE.getInt(bytes, BASE_OFFSET_BYTE + i) & 0xFFFF_FFFFL;
+
+            v = (v | (v << 16)) & 0x0000_FFFF_0000_FFFFL;
+            v = (v | (v << 8)) & 0x00FF_00FF_00FF_00FFL;
+
+            putLongUnaligned(target + ((long)i << 1), v);
+        }
+        for (; i < bytes.length; i++) {
+            UNSAFE.putChar(null, target + ((long)i << 1), (char)(bytes[i] & 0xFF));
+        }
+    }
+
     @Override public final void putStringUTF16(CharSequence text, boolean nullTerminated, long target) {
-        int length = text.length();
-        for (int i = 0; i < length; i++) {
+        var length = text.length();
+        for (var i = 0; i < length; i++) {
             UNSAFE.putChar(null, target + ((long)i << 1), text.charAt(i));
         }
         if (nullTerminated) {
@@ -816,7 +867,7 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
 
     // ------------------------
 
-    protected static ByteBuffer slice(ByteBuffer source, long address, int capacity) {
+    private static ByteBuffer slice(ByteBuffer source, long address, int capacity) {
         ByteBuffer target;
         try {
             target = (ByteBuffer)UNSAFE.allocateInstance(BUFFER_BYTE);
@@ -829,14 +880,14 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         UNSAFE.putInt(target, LIMIT, capacity);
         UNSAFE.putInt(target, CAPACITY, capacity);
 
-        Object attachment = UNSAFE.getObject(source, PARENT_BYTE);
+        var attachment = UNSAFE.getObject(source, PARENT_BYTE);
         UNSAFE.putObject(target, PARENT_BYTE, attachment == null ? source : attachment);
 
         return target.order(source.order());
     }
 
     @SuppressWarnings("unchecked")
-    protected static <T extends Buffer> T slice(Class<? extends T> clazz, T source, long address, int capacity, long attachmentOffset) {
+    private static <T extends Buffer> T slice(Class<? extends T> clazz, T source, long address, int capacity, long attachmentOffset) {
         T target;
         try {
             target = (T)UNSAFE.allocateInstance(clazz);
@@ -855,7 +906,7 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     }
 
     @SuppressWarnings("unchecked")
-    protected static <T extends Buffer> T duplicate(Class<? extends T> clazz, T source, long attachmentOffset) {
+    private static <T extends Buffer> T duplicate(Class<? extends T> clazz, T source, long attachmentOffset) {
         T target;
         try {
             target = (T)UNSAFE.allocateInstance(clazz);
@@ -875,7 +926,7 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     }
 
     private static sun.misc.Unsafe getUnsafeInstance() {
-        java.lang.reflect.Field[] fields = sun.misc.Unsafe.class.getDeclaredFields();
+        var fields = sun.misc.Unsafe.class.getDeclaredFields();
 
         /*
         Different runtimes use different names for the Unsafe singleton,
@@ -885,12 +936,12 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         PERC : m_unsafe_instance
         Android: THE_ONE
         */
-        for (java.lang.reflect.Field field : fields) {
+        for (var field : fields) {
             if (!field.getType().equals(sun.misc.Unsafe.class)) {
                 continue;
             }
 
-            int modifiers = field.getModifiers();
+            var modifiers = field.getModifiers();
             if (!(java.lang.reflect.Modifier.isStatic(modifiers) && java.lang.reflect.Modifier.isFinal(modifiers))) {
                 continue;
             }
@@ -898,7 +949,7 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
             try {
                 field.setAccessible(true);
                 return (sun.misc.Unsafe)field.get(null);
-            } catch (Exception ignored) {
+            } catch (Exception _) {
             }
             break;
         }
@@ -910,32 +961,32 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     private static final int MAGIC_POSITION = 0x00FACADE;
 
     private static long getAddressOffset() {
-        long MAGIC_ADDRESS = 0xDEADBEEF8BADF00DL;
+        var MAGIC_ADDRESS = 0xDEADBEEF8BADF00DL;
 
-        ByteBuffer bb = Objects.requireNonNull(NewDirectByteBuffer(MAGIC_ADDRESS, 0));
+        var bb = Objects.requireNonNull(NewDirectByteBuffer(MAGIC_ADDRESS, 0));
 
         return getFieldOffset(bb.getClass(), long.class, offset -> UNSAFE.getLong(bb, offset) == MAGIC_ADDRESS);
     }
 
     private static long getMarkOffset() {
-        ByteBuffer bb = Objects.requireNonNull(NewDirectByteBuffer(1L, 0));
+        var bb = Objects.requireNonNull(NewDirectByteBuffer(1L, 0));
         return getFieldOffsetInt(bb, -1);
     }
 
     private static long getPositionOffset() {
-        ByteBuffer bb = Objects.requireNonNull(NewDirectByteBuffer(-1L, MAGIC_CAPACITY));
+        var bb = Objects.requireNonNull(NewDirectByteBuffer(-1L, MAGIC_CAPACITY));
         bb.position(MAGIC_POSITION);
         return getFieldOffsetInt(bb, MAGIC_POSITION);
     }
 
     private static long getLimitOffset() {
-        ByteBuffer bb = Objects.requireNonNull(NewDirectByteBuffer(-1L, MAGIC_CAPACITY));
+        var bb = Objects.requireNonNull(NewDirectByteBuffer(-1L, MAGIC_CAPACITY));
         bb.limit(MAGIC_POSITION);
         return getFieldOffsetInt(bb, MAGIC_POSITION);
     }
 
     private static long getCapacityOffset() {
-        ByteBuffer bb = Objects.requireNonNull(NewDirectByteBuffer(-1L, MAGIC_CAPACITY));
+        var bb = Objects.requireNonNull(NewDirectByteBuffer(-1L, MAGIC_CAPACITY));
         bb.limit(0);
         return getFieldOffsetInt(bb, MAGIC_CAPACITY);
     }
@@ -944,20 +995,20 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         return getFieldOffset(container.getClass(), int.class, offset -> UNSAFE.getInt(container, offset) == value);
     }
 
-    protected static long getFieldOffsetObject(Object container, Object value) {
+    private static long getFieldOffsetObject(Object container, Object value) {
         return getFieldOffset(container.getClass(), value.getClass(), offset -> UNSAFE.getObject(container, offset) == value);
     }
 
     private static long getFieldOffset(Class<?> containerType, Class<?> fieldType, LongPredicate predicate) {
-        Class<?> c = containerType;
+        var c = containerType;
         while (c != Object.class) {
-            Field[] fields = c.getDeclaredFields();
-            for (Field field : fields) {
+            var fields = c.getDeclaredFields();
+            for (var field : fields) {
                 if (!field.getType().isAssignableFrom(fieldType) || Modifier.isStatic(field.getModifiers()) || field.isSynthetic()) {
                     continue;
                 }
 
-                long offset = UNSAFE.objectFieldOffset(field);
+                var offset = UNSAFE.objectFieldOffset(field);
                 if (predicate.test(offset)) {
                     return offset;
                 }
@@ -1008,8 +1059,8 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     private static final int SHIFT_B2L_7 = NATIVE_ORDER == ByteOrder.BIG_ENDIAN ? 0 : 56;
 
     protected static char byteBitsToChar(long ptr) {
-        int b0 = UNSAFE.getByte(null, ptr) & 0xFF;
-        int b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFF;
+        var b0 = UNSAFE.getByte(null, ptr) & 0xFF;
+        var b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFF;
         return (char)(
             (b1 << SHIFT_B2S_1) |
             (b0 << SHIFT_B2S_0)
@@ -1017,8 +1068,8 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
     }
 
     protected static short byteBitsToShort(long ptr) {
-        int b0 = UNSAFE.getByte(null, ptr) & 0xFF;
-        int b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFF;
+        var b0 = UNSAFE.getByte(null, ptr) & 0xFF;
+        var b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFF;
         return (short)(
             (b1 << SHIFT_B2S_1) |
             (b0 << SHIFT_B2S_0)
@@ -1033,16 +1084,16 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         }
     }
     private static int shortBitsToInt(long ptr) {
-        int s0 = UNSAFE.getShort(null, ptr) & 0xFFFF;
-        int s1 = UNSAFE.getShort(null, ptr + 2L) & 0xFFFF;
+        var s0 = UNSAFE.getShort(null, ptr) & 0xFFFF;
+        var s1 = UNSAFE.getShort(null, ptr + 2L) & 0xFFFF;
         return (s1 << SHIFT_S2I_1) |
                (s0 << SHIFT_S2I_0);
     }
     private static int byteBitsToInt(long ptr) {
-        int b0 = UNSAFE.getByte(null, ptr) & 0xFF;
-        int b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFF;
-        int b2 = UNSAFE.getByte(null, ptr + 2L) & 0xFF;
-        int b3 = UNSAFE.getByte(null, ptr + 3L) & 0xFF;
+        var b0 = UNSAFE.getByte(null, ptr) & 0xFF;
+        var b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFF;
+        var b2 = UNSAFE.getByte(null, ptr + 2L) & 0xFF;
+        var b3 = UNSAFE.getByte(null, ptr + 3L) & 0xFF;
         return (b3 << SHIFT_B2I_3) |
                (b2 << SHIFT_B2I_2) |
                (b1 << SHIFT_B2I_1) |
@@ -1059,30 +1110,30 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
         }
     }
     private static long intBitsToLong(long ptr) {
-        long i0 = UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL;
-        long i1 = UNSAFE.getInt(null, ptr + 4L) & 0xFFFF_FFFFL;
+        var i0 = UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL;
+        var i1 = UNSAFE.getInt(null, ptr + 4L) & 0xFFFF_FFFFL;
         return (i1 << SHIFT_I2L_1) |
                (i0 << SHIFT_I2L_0);
     }
     private static long shortBitsToLong(long ptr) {
-        long s0 = UNSAFE.getShort(null, ptr) & 0xFFFFL;
-        long s1 = UNSAFE.getShort(null, ptr + 2L) & 0xFFFFL;
-        long s2 = UNSAFE.getShort(null, ptr + 4L) & 0xFFFFL;
-        long s3 = UNSAFE.getShort(null, ptr + 6L) & 0xFFFFL;
+        var s0 = UNSAFE.getShort(null, ptr) & 0xFFFFL;
+        var s1 = UNSAFE.getShort(null, ptr + 2L) & 0xFFFFL;
+        var s2 = UNSAFE.getShort(null, ptr + 4L) & 0xFFFFL;
+        var s3 = UNSAFE.getShort(null, ptr + 6L) & 0xFFFFL;
         return (s3 << SHIFT_S2L_3) |
                (s2 << SHIFT_S2L_2) |
                (s1 << SHIFT_S2L_1) |
                (s0 << SHIFT_S2L_0);
     }
     private static long byteBitsToLong(long ptr) {
-        long b0 = UNSAFE.getByte(null, ptr) & 0xFFL;
-        long b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFFL;
-        long b2 = UNSAFE.getByte(null, ptr + 2L) & 0xFFL;
-        long b3 = UNSAFE.getByte(null, ptr + 3L) & 0xFFL;
-        long b4 = UNSAFE.getByte(null, ptr + 4L) & 0xFFL;
-        long b5 = UNSAFE.getByte(null, ptr + 5L) & 0xFFL;
-        long b6 = UNSAFE.getByte(null, ptr + 6L) & 0xFFL;
-        long b7 = UNSAFE.getByte(null, ptr + 7L) & 0xFFL;
+        var b0 = UNSAFE.getByte(null, ptr) & 0xFFL;
+        var b1 = UNSAFE.getByte(null, ptr + 1L) & 0xFFL;
+        var b2 = UNSAFE.getByte(null, ptr + 2L) & 0xFFL;
+        var b3 = UNSAFE.getByte(null, ptr + 3L) & 0xFFL;
+        var b4 = UNSAFE.getByte(null, ptr + 4L) & 0xFFL;
+        var b5 = UNSAFE.getByte(null, ptr + 5L) & 0xFFL;
+        var b6 = UNSAFE.getByte(null, ptr + 6L) & 0xFFL;
+        var b7 = UNSAFE.getByte(null, ptr + 7L) & 0xFFL;
         return (b7 << SHIFT_B2L_7) |
                (b6 << SHIFT_B2L_6) |
                (b5 << SHIFT_B2L_5) |

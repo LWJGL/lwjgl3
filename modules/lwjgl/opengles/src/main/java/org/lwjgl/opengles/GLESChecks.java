@@ -21,25 +21,13 @@ final class GLESChecks {
      * @return the number of bytes PoT value
      */
     static int typeToByteShift(int type) {
-        switch (type) {
-            case GL_BYTE:
-            case GL_UNSIGNED_BYTE:
-                return 0;
-            case GL_SHORT:
-            case GL_UNSIGNED_SHORT:
-            case GL_HALF_FLOAT:
-                return 1;
-            case GL_INT:
-            case GL_UNSIGNED_INT:
-            case GL_FLOAT:
-            case GL_FIXED:
-                return 2;
-            case GL_INT64_NV:
-            case GL_UNSIGNED_INT64_NV:
-                return 3;
-            default:
-                throw new IllegalArgumentException(apiUnknownToken("Unsupported OpenGL ES type", type));
-        }
+        return switch (type) {
+            case GL_BYTE, GL_UNSIGNED_BYTE -> 0;
+            case GL_SHORT, GL_UNSIGNED_SHORT, GL_HALF_FLOAT -> 1;
+            case GL_INT, GL_UNSIGNED_INT, GL_FLOAT, GL_FIXED -> 2;
+            case GL_INT64_NV, GL_UNSIGNED_INT64_NV -> 3;
+            default -> throw new IllegalArgumentException(apiUnknownToken("Unsupported OpenGL ES type", type));
+        };
     }
 
 }

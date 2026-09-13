@@ -37,16 +37,16 @@ public class CLTest {
         try {
             CL.create();
 
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer pi = stack.mallocInt(1);
+            try (var stack = stackPush()) {
+                var pi = stack.mallocInt(1);
                 checkCLError(clGetPlatformIDs(null, pi));
                 assertNotEquals(pi.get(0), 0);
 
-                PointerBuffer platforms = stack.mallocPointer(pi.get(0));
-                checkCLError(clGetPlatformIDs(platforms, (IntBuffer)null));
+                var platforms = stack.mallocPointer(pi.get(0));
+                checkCLError(clGetPlatformIDs(platforms, null));
 
-                for (int i = 0; i < platforms.capacity(); i++) {
-                    long platform = platforms.get(0);
+                for (var i = 0; i < platforms.capacity(); i++) {
+                    var platform = platforms.get(0);
 
                     checkCLError(clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, null, pi));
                     assertNotEquals(pi.get(0), 0);
@@ -62,7 +62,7 @@ public class CLTest {
     }
 
     private static void contextTest(ContextTest test) {
-        CONTEXT_CALLBACK = CLContextCallback.create((errinfo, private_info, cb, user_data) -> {
+        CONTEXT_CALLBACK = CLContextCallback.create((errinfo, _, _, _) -> {
             System.err.println("[LWJGL] cl_context_callback");
             System.err.println("\tInfo: " + memUTF8(errinfo));
         });
@@ -70,28 +70,28 @@ public class CLTest {
         try {
             CL.create();
 
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer pi = stack.mallocInt(1);
+            try (var stack = stackPush()) {
+                var pi = stack.mallocInt(1);
                 checkCLError(clGetPlatformIDs(null, pi));
 
-                PointerBuffer platforms = stack.mallocPointer(pi.get(0));
-                checkCLError(clGetPlatformIDs(platforms, (IntBuffer)null));
+                var platforms = stack.mallocPointer(pi.get(0));
+                checkCLError(clGetPlatformIDs(platforms, null));
 
-                for (int i = 0; i < platforms.capacity(); i++) {
-                    long platform = platforms.get(0);
+                for (var i = 0; i < platforms.capacity(); i++) {
+                    var platform = platforms.get(0);
 
                     checkCLError(clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, null, pi));
 
-                    PointerBuffer devices = stack.mallocPointer(pi.get(0));
-                    checkCLError(clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, devices, (IntBuffer)null));
+                    var devices = stack.mallocPointer(pi.get(0));
+                    checkCLError(clGetDeviceIDs(platform, CL_DEVICE_TYPE_ALL, devices, null));
 
-                    PointerBuffer ctxProps = stack.mallocPointer(3);
+                    var ctxProps = stack.mallocPointer(3);
                     ctxProps
                         .put(0, CL_CONTEXT_PLATFORM)
                         .put(1, platform)
                         .put(2, 0);
 
-                    for (int j = 0; j < devices.capacity(); j++) {
+                    for (var j = 0; j < devices.capacity(); j++) {
                         test.test(platform, ctxProps, devices.get(j));
                     }
                 }
@@ -104,18 +104,18 @@ public class CLTest {
     }
 
     public void testContext() {
-        contextTest((platform, ctxProps, device) -> {
-            IntBuffer errcode_ret = BufferUtils.createIntBuffer(1);
+        contextTest((_, ctxProps, device) -> {
+            var errcode_ret = BufferUtils.createIntBuffer(1);
 
-            long context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
+            var context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(context, NULL);
 
-            long queue = clCreateCommandQueue(context, device, 0, errcode_ret);
+            var queue = clCreateCommandQueue(context, device, 0, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(queue, NULL);
 
-            long buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
+            var buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(buffer, NULL);
 
@@ -126,29 +126,29 @@ public class CLTest {
     }
 
     public void testNativeKernel() {
-        contextTest((platform, ctxProps, device) -> {
+        contextTest((_, ctxProps, device) -> {
             if ((getDeviceInfoLong(device, CL_DEVICE_EXECUTION_CAPABILITIES) & CL_EXEC_NATIVE_KERNEL) == 0) {
                 return;
             }
 
-            IntBuffer errcode_ret = BufferUtils.createIntBuffer(1);
+            var errcode_ret = BufferUtils.createIntBuffer(1);
 
-            long context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
+            var context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
             checkCLError(errcode_ret);
 
-            long queue = clCreateCommandQueue(context, device, 0, errcode_ret);
+            var queue = clCreateCommandQueue(context, device, 0, errcode_ret);
             checkCLError(errcode_ret);
 
             // Create a buffer
-            long buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
+            var buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
             checkCLError(errcode_ret);
 
-            int BUFFER_SIZE = (int)getMemObjectInfoPointer(buffer, CL_MEM_SIZE);
+            var BUFFER_SIZE = (int)getMemObjectInfoPointer(buffer, CL_MEM_SIZE);
             assertEquals(BUFFER_SIZE, 128);
 
             // Fill with non-random data
-            ByteBuffer bufferContents = BufferUtils.createByteBuffer(BUFFER_SIZE);
-            for (int i = 0; i < bufferContents.capacity(); i++) {
+            var bufferContents = BufferUtils.createByteBuffer(BUFFER_SIZE);
+            for (var i = 0; i < bufferContents.capacity(); i++) {
                 bufferContents.put(i, (byte)i);
             }
 
@@ -156,51 +156,51 @@ public class CLTest {
 
             // Prepare enqueue arguments
 
-            ByteBuffer args = BufferUtils.createByteBuffer(4 * 2 + POINTER_SIZE);
+            var args = BufferUtils.createByteBuffer(4 * 2 + POINTER_SIZE);
 
             // non-random numbers
             args.putInt(0xDEADBEEF);
             args.putInt(1337);
 
             // a cl_mem object
-            PointerBuffer mem_list = BufferUtils.createPointerBuffer(1);
+            var mem_list = BufferUtils.createPointerBuffer(1);
             mem_list.put(0, buffer);
 
             // offset to where the pointer to global memory for the cl_mem object will be placed
-            PointerBuffer args_mem_loc = BufferUtils.createPointerBuffer(1);
+            var args_mem_loc = BufferUtils.createPointerBuffer(1);
             args_mem_loc.put(0, args); // current args position
             args.clear();
 
             // A cl_event will be stored here that will let us know when the native kernel has been called.
-            PointerBuffer eventOut = BufferUtils.createPointerBuffer(1);
+            var eventOut = BufferUtils.createPointerBuffer(1);
 
             CLNativeKernel kernel;
             checkCLError(
                 clEnqueueNativeKernel(queue, kernel = CLNativeKernel.create(argAddress -> {
-                    ByteBuffer arguments = memByteBuffer(argAddress, 4 * 2 + POINTER_SIZE);
+                    var arguments = memByteBuffer(argAddress, 4 * 2 + POINTER_SIZE);
 
                     assertEquals(arguments.getInt(0), 0xDEADBEEF);
                     assertEquals(arguments.getInt(4), 1337);
 
-                    long memAddress = PointerBuffer.get(arguments, 8);
+                    var memAddress = PointerBuffer.get(arguments, 8);
                     assertTrue(memAddress != NULL);
                     assertTrue(memAddress != buffer);
 
-                    ByteBuffer kernelBuffer = memByteBuffer(memAddress, BUFFER_SIZE);
-                    for (int i = 0; i < kernelBuffer.capacity(); i++) {
+                    var kernelBuffer = memByteBuffer(memAddress, BUFFER_SIZE);
+                    for (var i = 0; i < kernelBuffer.capacity(); i++) {
                         assertEquals(kernelBuffer.get(i), i);
                     }
                 }), args, mem_list, args_mem_loc, null, eventOut)
             );
 
-            long e = eventOut.get(0);
+            var e = eventOut.get(0);
             assertNotEquals(e, NULL);
 
-            CountDownLatch  latch = new CountDownLatch(1);
+            var             latch = new CountDownLatch(1);
             CLEventCallback eventCallback;
             checkCLError(
                 clSetEventCallback(e, CL_COMPLETE, eventCallback = CLEventCallback.create(
-                    (event, event_command_exec_status, user_data) -> latch.countDown()
+                    (_, _, _) -> latch.countDown()
                 ), NULL)
             );
 
@@ -219,22 +219,22 @@ public class CLTest {
     }
 
     public void testMemObjectDestructor() {
-        contextTest((platform, ctxProps, device) -> {
-            IntBuffer errcode_ret = BufferUtils.createIntBuffer(1);
+        contextTest((_, ctxProps, device) -> {
+            var errcode_ret = BufferUtils.createIntBuffer(1);
 
-            long context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
+            var context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
             checkCLError(errcode_ret);
 
-            long buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
+            var buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(buffer, NULL);
 
-            CountDownLatch eventLatch = new CountDownLatch(1);
+            var eventLatch = new CountDownLatch(1);
 
             CLMemObjectDestructorCallback memDestructorCallback;
             checkCLError(
                 clSetMemObjectDestructorCallback(buffer, memDestructorCallback = CLMemObjectDestructorCallback.create(
-                    (memobj, user_data) -> eventLatch.countDown()
+                    (_, _) -> eventLatch.countDown()
                 ), NULL)
             );
             assertEquals(getMemObjectInfoInt(buffer, CL_MEM_REFERENCE_COUNT), 1);
@@ -263,18 +263,18 @@ public class CLTest {
     }
 
     public void testEventCallback() {
-        contextTest((platform, ctxProps, device) -> {
-            IntBuffer errcode_ret = BufferUtils.createIntBuffer(1);
+        contextTest((_, ctxProps, device) -> {
+            var errcode_ret = BufferUtils.createIntBuffer(1);
 
-            long context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
+            var context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(context, NULL);
 
-            long e = clCreateUserEvent(context, errcode_ret);
+            var e = clCreateUserEvent(context, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(e, NULL);
 
-            CountDownLatch eventLatch = new CountDownLatch(1);
+            var eventLatch = new CountDownLatch(1);
 
             CLEventCallback eventCallback;
             checkCLError(
@@ -304,19 +304,19 @@ public class CLTest {
     }
 
     public void testSubBuffer() {
-        contextTest((platform, ctxProps, device) -> {
-            IntBuffer errcode_ret = BufferUtils.createIntBuffer(1);
+        contextTest((_, ctxProps, device) -> {
+            var errcode_ret = BufferUtils.createIntBuffer(1);
 
-            long context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
+            var context = clCreateContext(ctxProps, device, CONTEXT_CALLBACK, NULL, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(context, NULL);
 
-            long buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
+            var buffer = clCreateBuffer(context, CL_MEM_READ_ONLY, 128, errcode_ret);
             checkCLError(errcode_ret);
             assertNotEquals(buffer, NULL);
 
             long subbuffer;
-            try (CLBufferRegion bufferRegion = CLBufferRegion.malloc()) {
+            try (var bufferRegion = CLBufferRegion.malloc()) {
                 bufferRegion.origin(0);
                 bufferRegion.size(64);
 
@@ -342,24 +342,24 @@ public class CLTest {
     }
 
     private static long getDeviceInfoLong(long cl_device_id, int param_name) {
-        try (MemoryStack stack = stackPush()) {
-            LongBuffer pl = stack.mallocLong(1);
+        try (var stack = stackPush()) {
+            var pl = stack.mallocLong(1);
             checkCLError(clGetDeviceInfo(cl_device_id, param_name, pl, null));
             return pl.get(0);
         }
     }
 
     private static long getMemObjectInfoPointer(long cl_mem, int param_name) {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
             checkCLError(clGetMemObjectInfo(cl_mem, param_name, pp, null));
             return pp.get(0);
         }
     }
 
     public static long getMemObjectInfoInt(long cl_mem, int param_name) {
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pi = stack.mallocInt(1);
             checkCLError(clGetMemObjectInfo(cl_mem, param_name, pi, null));
             return pi.get(0);
         }

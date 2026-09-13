@@ -12,7 +12,7 @@ import static org.lwjgl.demo.sdl.MySDL.SDL_DisplayEvent.*;
 import static org.lwjgl.demo.sdl.MySDL.SDL_Event.*;
 import static org.lwjgl.system.ffm.FFM.*;
 
-public class FFMDemo {
+public final class FFMDemo {
 
     static {
         ffmConfig(
@@ -25,6 +25,8 @@ public class FFMDemo {
     }
 
     static final MySDL sdl = ffmGenerate(MySDL.class);
+
+    private FFMDemo() { }
 
     static void main() {
         try (var arena = Arena.ofConfined()) {

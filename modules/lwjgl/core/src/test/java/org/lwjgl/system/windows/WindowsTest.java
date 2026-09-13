@@ -35,10 +35,10 @@ public class WindowsTest {
     }
 
     public void testDefWindowProc() {
-        long user32 = GetModuleHandle(null, "User32.dll");
+        var user32 = GetModuleHandle(null, "User32.dll");
         assertTrue(user32 != NULL);
 
-        long dwp = GetProcAddress(null, user32, "DefWindowProcW");
+        var dwp = GetProcAddress(null, user32, "DefWindowProcW");
         assertTrue(dwp != NULL);
     }
 

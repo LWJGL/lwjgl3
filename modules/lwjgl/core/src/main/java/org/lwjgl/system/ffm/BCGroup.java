@@ -599,7 +599,10 @@ final class BCGroup {
             // GENERATE optional capabilities
 
             if (Group.class.isAssignableFrom(groupInterface)) {
-                var layoutDesc = layout instanceof StructLayout ? CD_StructLayout : CD_UnionLayout;
+                var layoutDesc = switch (layout) {
+                    case StructLayout _ -> CD_StructLayout;
+                    case UnionLayout _ -> CD_UnionLayout;
+                };
 
                 classBuilder
                     .withMethod("layout", MTD_GroupLayout, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> cb
@@ -829,11 +832,10 @@ final class BCGroup {
     }
 
     private static ClassDesc groupDesc(FFMConfig.BinderField binderField) {
-        var binder = binderField.binder();
-        return switch (binder) {
+        return switch (binderField.binder()) {
             case StructBinder<?> _ -> CD_StructBinder;
             case UnionBinder<?> _ -> CD_UnionBinder;
-            default -> throw new UnsupportedOperationException("Unsupported binder type: " + binder.getClass());
+            case UpcallBinder<?> upcallBinder -> throw new UnsupportedOperationException("Unsupported binder type: " + upcallBinder.getClass());
         };
     }
 

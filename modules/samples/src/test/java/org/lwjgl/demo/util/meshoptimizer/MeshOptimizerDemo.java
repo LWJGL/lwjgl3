@@ -43,27 +43,27 @@ public final class MeshOptimizerDemo {
 
     private static final NFDFilterItem.Buffer ASSIMP_FILTER_LIST;
     static {
-        int formatCount = (int)aiGetImportFormatCount();
+        var formatCount = (int)aiGetImportFormatCount();
 
-        Map<String, String> importers = new HashMap<>(formatCount);
-        for (int i = 0; i < formatCount; i++) {
-            AIImporterDesc desc = Objects.requireNonNull(aiGetImportFormatDescription(i));
+        var importers = new HashMap<String, String>(formatCount);
+        for (var i = 0; i < formatCount; i++) {
+            var desc = Objects.requireNonNull(aiGetImportFormatDescription(i));
 
-            String name       = desc.mNameString();
-            String extensions = desc.mFileExtensionsString();
+            var name       = desc.mNameString();
+            var extensions = desc.mFileExtensionsString();
 
-            int importerIndex = name.indexOf(" Importer");
+            var importerIndex = name.indexOf(" Importer");
             importers.put(
                 importerIndex == -1 ? name : name.substring(0, name.indexOf(" Importer")),
                 String.join(",", REGEX_SPACE.split(extensions))
             );
         }
 
-        String[] names = importers.keySet().toArray(new String[0]);
+        var names = importers.keySet().toArray(new String[0]);
         Arrays.sort(names);
 
         ASSIMP_FILTER_LIST = NFDFilterItem.malloc(formatCount);
-        for (int i = 0; i < names.length; i++) {
+        for (var i = 0; i < names.length; i++) {
             ASSIMP_FILTER_LIST.get(i)
                 .name(memUTF8(names[i]))
                 .spec(memUTF8(importers.get(names[i])));
@@ -159,22 +159,22 @@ public final class MeshOptimizerDemo {
         }
 
         glfwMakeContextCurrent(window);
-        GLCapabilities caps = GL.createCapabilities();
+        var caps = GL.createCapabilities();
         if (!caps.OpenGL31) {
             throw new IllegalStateException("OpenGL 3.1 is required to run this demo.");
         }
         debugCB = GLUtil.setupDebugMessageCallback();
         if (debugCB != null) {
             if (caps.OpenGL43) {
-                GL43.glDebugMessageControl(GL43.GL_DEBUG_SOURCE_API, GL43.GL_DEBUG_TYPE_OTHER, GL43.GL_DEBUG_SEVERITY_NOTIFICATION, (IntBuffer)null, false);
+                GL43.glDebugMessageControl(GL43.GL_DEBUG_SOURCE_API, GL43.GL_DEBUG_TYPE_OTHER, GL43.GL_DEBUG_SEVERITY_NOTIFICATION, null, false);
             } else if (caps.GL_KHR_debug) {
-                KHRDebug.glDebugMessageControl(KHRDebug.GL_DEBUG_SOURCE_API, KHRDebug.GL_DEBUG_TYPE_OTHER, KHRDebug.GL_DEBUG_SEVERITY_NOTIFICATION, (IntBuffer)null, false);
+                KHRDebug.glDebugMessageControl(KHRDebug.GL_DEBUG_SOURCE_API, KHRDebug.GL_DEBUG_TYPE_OTHER, KHRDebug.GL_DEBUG_SEVERITY_NOTIFICATION, null, false);
             }
         }
 
         glfwSwapInterval(0);
 
-        glfwSetKeyCallback(window, (window, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (window, key, _, action, mods) -> {
             if (action != GLFW_RELEASE) {
                 return;
             }
@@ -188,7 +188,7 @@ public final class MeshOptimizerDemo {
                 scale = 1;
             }
             switch (key) {
-                case GLFW_KEY_DOWN:
+                case GLFW_KEY_DOWN -> {
                     if (slices > 3) {
                         slices -= scale;
                         if (slices < 3) {
@@ -196,12 +196,12 @@ public final class MeshOptimizerDemo {
                         }
                         updateMesh();
                     }
-                    break;
-                case GLFW_KEY_UP:
+                }
+                case GLFW_KEY_UP -> {
                     slices += scale;
                     updateMesh();
-                    break;
-                case GLFW_KEY_LEFT:
+                }
+                case GLFW_KEY_LEFT -> {
                     if (stacks > 1) {
                         stacks -= scale;
                         if (stacks < 1) {
@@ -209,12 +209,12 @@ public final class MeshOptimizerDemo {
                         }
                         updateMesh();
                     }
-                    break;
-                case GLFW_KEY_RIGHT:
+                }
+                case GLFW_KEY_RIGHT -> {
                     stacks += scale;
                     updateMesh();
-                    break;
-                case GLFW_KEY_PAGE_DOWN:
+                }
+                case GLFW_KEY_PAGE_DOWN -> {
                     if ((mods & GLFW_MOD_CONTROL) == 0) {
                         seed--;
                         updateMesh();
@@ -224,8 +224,8 @@ public final class MeshOptimizerDemo {
                             updateMesh();
                         }
                     }
-                    break;
-                case GLFW_KEY_PAGE_UP:
+                }
+                case GLFW_KEY_PAGE_UP -> {
                     if ((mods & GLFW_MOD_CONTROL) == 0) {
                         seed++;
                         updateMesh();
@@ -233,9 +233,8 @@ public final class MeshOptimizerDemo {
                         subdivisions++;
                         updateMesh();
                     }
-                    break;
-                case GLFW_KEY_MINUS:
-                case GLFW_KEY_KP_SUBTRACT:
+                }
+                case GLFW_KEY_MINUS, GLFW_KEY_KP_SUBTRACT -> {
                     if ((mods & GLFW_MOD_CONTROL) != 0) {
                         if (1 < cubeSize) {
                             setCubeSize(cubeSize - 1);
@@ -244,37 +243,25 @@ public final class MeshOptimizerDemo {
                         vcacheSize -= 8;
                         setMesh(mesh);
                     }
-                    break;
-                case GLFW_KEY_EQUAL:
-                case GLFW_KEY_KP_ADD:
+                }
+                case GLFW_KEY_EQUAL, GLFW_KEY_KP_ADD -> {
                     if ((mods & GLFW_MOD_CONTROL) != 0) {
                         setCubeSize(cubeSize + 1);
                     } else if (vcacheSize < 32) {
                         vcacheSize += 8;
                         setMesh(mesh);
                     }
-                    break;
-                case GLFW_KEY_1:
-                case GLFW_KEY_2:
-                case GLFW_KEY_3:
-                case GLFW_KEY_4:
-                case GLFW_KEY_5:
-                case GLFW_KEY_6:
-                case GLFW_KEY_7:
-                case GLFW_KEY_8:
-                    updateMesh(key);
-                    break;
-                case GLFW_KEY_F1:
-                case GLFW_KEY_F2:
-                case GLFW_KEY_F3:
+                }
+                case GLFW_KEY_1, GLFW_KEY_2, GLFW_KEY_3, GLFW_KEY_4, GLFW_KEY_5, GLFW_KEY_6, GLFW_KEY_7, GLFW_KEY_8 -> updateMesh(key);
+                case GLFW_KEY_F1, GLFW_KEY_F2, GLFW_KEY_F3 -> {
                     optimizationLevel = key - GLFW_KEY_F1;
                     setMesh(mesh);
-                    break;
-                case GLFW_KEY_F:
+                }
+                case GLFW_KEY_F -> {
                     fragmentShader = !fragmentShader;
                     updateHUD();
-                    break;
-                case GLFW_KEY_O:
+                }
+                case GLFW_KEY_O -> {
                     if ((mods & GLFW_MOD_CONTROL) != 0) {
                         meshKey = -1;
                         importMesh();
@@ -285,23 +272,21 @@ public final class MeshOptimizerDemo {
                         }
                         updateHUD();
                     }
-                    break;
-                case GLFW_KEY_W:
+                }
+                case GLFW_KEY_W -> {
                     wireframe = !wireframe;
                     updateHUD();
-                    break;
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(window, true);
-                    break;
-                case GLFW_KEY_SPACE:
+                }
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(window, true);
+                case GLFW_KEY_SPACE -> {
                     if (mesh != null) {
                         shuffleMesh();
                     }
-                    break;
+                }
             }
         });
 
-        glfwSetFramebufferSizeCallback(window, (window, width, height) -> {
+        glfwSetFramebufferSizeCallback(window, (_, width, height) -> {
             this.width = width;
             this.height = height;
             updateViewport(width, height);
@@ -309,7 +294,7 @@ public final class MeshOptimizerDemo {
         });
 
         // center window
-        GLFWVidMode vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
+        var vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
         glfwSetWindowPos(
             window,
             (vidmode.width() - width) / 2,
@@ -343,65 +328,73 @@ public final class MeshOptimizerDemo {
         setCubeSize(8);
 
         programMesh = buildShaderProgram(
-            "#version 330\n" +
-            "\n" +
-            "uniform mat4 mMVP;\n" +
-            "uniform mat3 mNORMAL;\n" +
-            "uniform int cubeSize;\n" +
-            "\n" +
-            "layout(location = 0) in vec3 iPosition;\n" +
-            "layout(location = 1) in vec3 iNormal;\n" +
-            "\n" +
-            "out vec3 vNormal;\n" +
-            "\n" +
-            "void main(void) {\n" +
-            "  int x = gl_InstanceID / (cubeSize * cubeSize);\n" +
-            "  int y = (gl_InstanceID / cubeSize) % cubeSize;\n" +
-            "  int z = gl_InstanceID % cubeSize;\n" +
-            "  float offset = -(cubeSize / 2);\n" +
-            "  if (cubeSize + offset * 2 == 0) {\n" +
-            "    offset += 0.5;" +
-            "  }\n" +
-            "  gl_Position = mMVP * vec4(iPosition + vec3(offset + float(x), offset + float(y), offset + float(z)), 1.0);\n" +
-            "  vNormal = mNORMAL * iNormal;\n" +
-            "}\n",
-            "#version 330\n" +
-            "\n" +
-            "in vec3 vNormal;\n" +
-            "\n" +
-            "layout(location = 0) out vec4 oColor;\n" +
-            "\n" +
-            "void main(void) {\n" +
-            "  oColor = vec4(normalize(vNormal), 1.0);\n" +
-            "}\n"
+            """
+            #version 330
+            
+            uniform mat4 mMVP;
+            uniform mat3 mNORMAL;
+            uniform int cubeSize;
+            
+            layout(location = 0) in vec3 iPosition;
+            layout(location = 1) in vec3 iNormal;
+            
+            out vec3 vNormal;
+            
+            void main(void) {
+              int x = gl_InstanceID / (cubeSize * cubeSize);
+              int y = (gl_InstanceID / cubeSize) % cubeSize;
+              int z = gl_InstanceID % cubeSize;
+              float offset = -(cubeSize / 2);
+              if (cubeSize + offset * 2 == 0) {
+                offset += 0.5;\
+              }
+              gl_Position = mMVP * vec4(iPosition + vec3(offset + float(x), offset + float(y), offset + float(z)), 1.0);
+              vNormal = mNORMAL * iNormal;
+            }
+            """,
+            """
+            #version 330
+            
+            in vec3 vNormal;
+            
+            layout(location = 0) out vec4 oColor;
+            
+            void main(void) {
+              oColor = vec4(normalize(vNormal), 1.0);
+            }
+            """
         );
         uniformModelViewProjectionMatrix = glGetUniformLocation(programMesh, "mMVP");
         uniformNormalMatrix = glGetUniformLocation(programMesh, "mNORMAL");
         uniformCubeSize = glGetUniformLocation(programMesh, "cubeSize");
 
         programHUD = buildShaderProgram(
-            "#version 330\n" +
-            "\n" +
-            "uniform mat4 mMVP;\n" +
-            "\n" +
-            "layout(location = 0) in vec2 iPosition;\n" +
-            "layout(location = 1) in vec4 iColor;\n" +
-            "\n" +
-            "out vec4 vColor;\n" +
-            "\n" +
-            "void main(void) {\n" +
-            "  gl_Position = mMVP * vec4(iPosition, 0.0, 1.0);\n" +
-            "  vColor = iColor;\n" +
-            "}\n",
-            "#version 330\n" +
-            "\n" +
-            "in vec4 vColor;\n" +
-            "\n" +
-            "layout(location = 0) out vec4 oColor;\n" +
-            "\n" +
-            "void main(void) {\n" +
-            "  oColor = vColor;\n" +
-            "}\n"
+            """
+            #version 330
+            
+            uniform mat4 mMVP;
+            
+            layout(location = 0) in vec2 iPosition;
+            layout(location = 1) in vec4 iColor;
+            
+            out vec4 vColor;
+            
+            void main(void) {
+              gl_Position = mMVP * vec4(iPosition, 0.0, 1.0);
+              vColor = iColor;
+            }
+            """,
+            """
+            #version 330
+            
+            in vec4 vColor;
+            
+            layout(location = 0) out vec4 oColor;
+            
+            void main(void) {
+              oColor = vColor;
+            }
+            """
         );
         uniformModelViewProjectionMatrixHUD = glGetUniformLocation(programHUD, "mMVP");
 
@@ -417,7 +410,7 @@ public final class MeshOptimizerDemo {
         NFD_Init();
     }
 
-    public static void main(String[] args) {
+    static void main() {
         System.out.println("Press <SPACE> to shuffle the index buffer of the unoptimized mesh.");
         System.out.println("Press <CTRL+O> to load a custom mesh using Assimp.");
         System.out.println("Press <F1> to perform ACMR optimization.");
@@ -431,7 +424,7 @@ public final class MeshOptimizerDemo {
         try {
             new MeshOptimizerDemo().run();
         } finally {
-            for (NFDFilterItem item : ASSIMP_FILTER_LIST) {
+            for (var item : ASSIMP_FILTER_LIST) {
                 memFree(item.name());
                 memFree(item.spec());
             }
@@ -474,8 +467,8 @@ public final class MeshOptimizerDemo {
     }
 
     private void run() {
-        try (MemoryStack stack = stackPush()) {
-            FloatBuffer gpuTimes = stack.callocFloat(3);
+        try (var stack = stackPush()) {
+            var gpuTimes = stack.callocFloat(3);
 
             while (!glfwWindowShouldClose(window)) {
                 glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -494,21 +487,21 @@ public final class MeshOptimizerDemo {
     }
 
     private static int buildShaderProgram(String vsh, String fsh) {
-        int vshader = glCreateShader(GL_VERTEX_SHADER);
+        var vshader = glCreateShader(GL_VERTEX_SHADER);
         glShaderSource(vshader, vsh);
         glCompileShader(vshader);
         if (glGetShaderi(vshader, GL_COMPILE_STATUS) == GL_FALSE) {
             throw new IllegalStateException(glGetShaderInfoLog(vshader));
         }
 
-        int fshader = glCreateShader(GL_FRAGMENT_SHADER);
+        var fshader = glCreateShader(GL_FRAGMENT_SHADER);
         glShaderSource(fshader, fsh);
         glCompileShader(fshader);
         if (glGetShaderi(fshader, GL_COMPILE_STATUS) == GL_FALSE) {
             throw new IllegalStateException(glGetShaderInfoLog(fshader));
         }
 
-        int program = glCreateProgram();
+        var program = glCreateProgram();
         glAttachShader(program, vshader);
         glAttachShader(program, fshader);
         glLinkProgram(program);
@@ -525,14 +518,14 @@ public final class MeshOptimizerDemo {
     private void updateViewport(int width, int height) {
         glViewport(0, 0, width, height);
 
-        double fovY  = 45.0;
-        double zNear = 0.01;
-        double zFar  = 100.0;
+        var fovY  = 45.0;
+        var zNear = 0.01;
+        var zFar  = 100.0;
 
-        double aspect = (double)width / height;
+        var aspect = (double)width / height;
 
-        double fH = tan(fovY / 360 * PI) * zNear;
-        double fW = fH * aspect;
+        var fH = tan(fovY / 360 * PI) * zNear;
+        var fW = fH * aspect;
 
         projectionMatrix
             .setFrustum(-fW, fW, -fH, fH, zNear, zFar);
@@ -556,8 +549,8 @@ public final class MeshOptimizerDemo {
 
         glUseProgram(programMesh);
 
-        try (MemoryStack frame = stackPush()) {
-            FloatBuffer uniform = frame.mallocFloat(4 * 4);
+        try (var frame = stackPush()) {
+            var uniform = frame.mallocFloat(4 * 4);
 
             glUniformMatrix4fv(uniformModelViewProjectionMatrix, false,
                 projectionMatrix
@@ -620,21 +613,21 @@ public final class MeshOptimizerDemo {
         glUseProgram(0);
 
         // We may get multiple results.
-        int n = gpuTimer.stopGPUTimer(gpuTimes, 3);
-        for (int i = 0; i < n; i++) {
+        var n = gpuTimer.stopGPUTimer(gpuTimes, 3);
+        for (var i = 0; i < n; i++) {
             gpuGraph.update(gpuTimes.get(i));
         }
     }
 
     private void setDefaultNormal() {
-        Vector3d v = modelViewMatrix.normalizedPositiveY(new Vector3d());
+        var v = modelViewMatrix.normalizedPositiveY(new Vector3d());
         glVertexAttrib3f(1, (float)v.x, (float)v.y, (float)v.z);
     }
 
     private void renderHUD() {
         glUseProgram(programHUD);
 
-        try (MemoryStack frame = stackPush()) {
+        try (var frame = stackPush()) {
             glUniformMatrix4fv(uniformModelViewProjectionMatrixHUD, false, modelViewProjectionMatrixHUD.get(frame.mallocFloat(4 * 4)));
         }
 
@@ -648,14 +641,14 @@ public final class MeshOptimizerDemo {
 
         glDisableVertexAttribArray(1);
 
-        float avg = gpuGraph.getAverage();
+        var avg = gpuGraph.getAverage();
         if (avg != 0.0f) {
-            try (MemoryStack frame = stackPush()) {
-                ByteBuffer text  = frame.malloc(4 * 1024);
-                int        quads = stb_easy_font_print((width - 100) / 2, 8, String.format("%.2f ms", avg * 1000.0f), null, text);
+            try (var frame = stackPush()) {
+                var text  = frame.malloc(4 * 1024);
+                var quads = stb_easy_font_print((width - 100) / 2, 8, String.format("%.2f ms", avg * 1000.0f), null, text);
                 text.limit(quads * 4 * 16);
 
-                ByteBuffer triangles = frame.malloc(quads * 6 * 16);
+                var triangles = frame.malloc(quads * 6 * 16);
                 copyQuadsToTriangles(text, triangles);
 
                 glBindBuffer(GL_ARRAY_BUFFER, vboPerf);
@@ -693,67 +686,58 @@ public final class MeshOptimizerDemo {
     private void updateMesh(int key) {
         meshKey = key;
 
-        ParShapesMesh mesh = null;
-        switch (key) {
-            case GLFW_KEY_1:
-                mesh = par_shapes_create_parametric_sphere(slices, stacks);
-                break;
-            case GLFW_KEY_2:
-                mesh = par_shapes_create_hemisphere(slices, stacks);
-                break;
-            case GLFW_KEY_3:
-                mesh = par_shapes_create_cylinder(slices, stacks);
-                break;
-            case GLFW_KEY_4:
-                mesh = par_shapes_create_torus(slices, stacks, 0.25f);
-                break;
-            case GLFW_KEY_5:
-                mesh = par_shapes_create_trefoil_knot(slices, stacks, 1.0f);
-                break;
-            case GLFW_KEY_6:
-                mesh = par_shapes_create_klein_bottle(slices, stacks);
-                if (mesh != null) {
-                    par_shapes_scale(mesh, 0.1f, 0.1f, 0.1f);
+        var mesh = switch (key) {
+            case GLFW_KEY_1 -> par_shapes_create_parametric_sphere(slices, stacks);
+            case GLFW_KEY_2 -> par_shapes_create_hemisphere(slices, stacks);
+            case GLFW_KEY_3 -> par_shapes_create_cylinder(slices, stacks);
+            case GLFW_KEY_4 -> par_shapes_create_torus(slices, stacks, 0.25f);
+            case GLFW_KEY_5 -> par_shapes_create_trefoil_knot(slices, stacks, 1.0f);
+            case GLFW_KEY_6 -> {
+                var shape = par_shapes_create_klein_bottle(slices, stacks);
+                if (shape != null) {
+                    par_shapes_scale(shape, 0.1f, 0.1f, 0.1f);
                 }
-                break;
-            case GLFW_KEY_7:
-                String program =
-                    "sx 2 sy 2\n" +
-                    "ry 90 rx 90\n" +
-                    "shape tube rx 15  call rlimb rx -15\n" +
-                    "shape tube rx -15 call llimb rx 15\n" +
-                    "shape tube ry 15  call rlimb ry -15\n" +
-                    "shape tube ry 15  call llimb ry -15\n" +
-                    "rule rlimb\n" +
-                    "    sx 0.925 sy 0.925 tz 1 rx 1.2\n" +
-                    "    call rlimb2\n" +
-                    "rule rlimb2.1\n" +
-                    "    shape connect\n" +
-                    "    call rlimb\n" +
-                    "rule rlimb2.1\n" +
-                    "    rx 15  shape tube call rlimb rx -15\n" +
-                    "    rx -15 shape tube call llimb rx 15\n" +
-                    "rule rlimb.1\n" +
-                    "    call llimb\n" +
-                    "rule llimb.1\n" +
-                    "    call rlimb\n" +
-                    "rule llimb.10\n" +
-                    "    sx 0.925 sy 0.925\n" +
-                    "    tz 1\n" +
-                    "    rx -1.2\n" +
-                    "    shape connect\n" +
-                    "    call llimb";
+                yield shape;
+            }
+            case GLFW_KEY_7 -> {
+                var program =
+                    """
+                    sx 2 sy 2
+                    ry 90 rx 90
+                    shape tube rx 15  call rlimb rx -15
+                    shape tube rx -15 call llimb rx 15
+                    shape tube ry 15  call rlimb ry -15
+                    shape tube ry 15  call llimb ry -15
+                    rule rlimb
+                        sx 0.925 sy 0.925 tz 1 rx 1.2
+                        call rlimb2
+                    rule rlimb2.1
+                        shape connect
+                        call rlimb
+                    rule rlimb2.1
+                        rx 15  shape tube call rlimb rx -15
+                        rx -15 shape tube call llimb rx 15
+                    rule rlimb.1
+                        call llimb
+                    rule llimb.1
+                        call rlimb
+                    rule llimb.10
+                        sx 0.925 sy 0.925
+                        tz 1
+                        rx -1.2
+                        shape connect
+                        call llimb""";
 
-                Random rand = new Random(seed);
-                mesh = par_shapes_create_lsystem(program, slices, 60, context -> rand.nextFloat(), NULL);
-                if (mesh != null) {
-                    par_shapes_scale(mesh, 0.05f, 0.05f, 0.05f);
+                var rand = new Random(seed);
+                var shape = par_shapes_create_lsystem(program, slices, 60, _ -> rand.nextFloat(), NULL);
+                if (shape != null) {
+                    par_shapes_scale(shape, 0.05f, 0.05f, 0.05f);
                 }
-                break;
-            case GLFW_KEY_8:
-                mesh = par_shapes_create_rock(seed, subdivisions);
-                break;
-        }
+                yield shape;
+            }
+            case GLFW_KEY_8 -> par_shapes_create_rock(seed, subdivisions);
+            default -> null;
+        };
 
         if (mesh != null) {
             par_shapes_scale(mesh, 0.4f, 0.4f, 0.4f);
@@ -780,29 +764,29 @@ public final class MeshOptimizerDemo {
     }
 
     private void updateMeshGPU() {
-        ParShapesMesh mesh = meshRender = optimized ? meshOptimized : this.mesh;
+        var mesh = meshRender = optimized ? meshOptimized : this.mesh;
 
-        int vc = mesh.npoints();
+        var vc = mesh.npoints();
 
         glBindBuffer(GL_ARRAY_BUFFER, vboMesh);
         glBufferData(GL_ARRAY_BUFFER, vc * (3 + 3 + 2) * 4, GL_STATIC_DRAW);
 
         glBufferSubData(GL_ARRAY_BUFFER, vc * (0 + 0) * 4, mesh.points(vc * 3));
 
-        FloatBuffer normals = mesh.normals(vc * 3);
+        var normals = mesh.normals(vc * 3);
         if (hasNormals = normals != null) {
             glBufferSubData(GL_ARRAY_BUFFER, vc * (3 + 0) * 4, normals);
         }
 
-        int tc = mesh.ntriangles();
+        var tc = mesh.ntriangles();
 
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, iboMesh);
         glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.triangles(tc * 3), GL_STATIC_DRAW);
     }
 
     private void updateHUD() {
-        ByteBuffer color  = memAlloc(4);
-        ByteBuffer buffer = memAlloc(1024 * 128);
+        var color  = memAlloc(4);
+        var buffer = memAlloc(1024 * 128);
 
         setColor(color, 255, 255, 255, 0);
         String[] meshes = {
@@ -816,7 +800,7 @@ public final class MeshOptimizerDemo {
             "Rock"
         };
 
-        for (int i = 0; i < meshes.length; i++) {
+        for (var i = 0; i < meshes.length; i++) {
             if (i == meshKey - GLFW_KEY_1) {
                 setColor(color, 255, 0, 255, 255);
             } else {
@@ -830,7 +814,7 @@ public final class MeshOptimizerDemo {
         } else {
             setColor(color, 255, 255, 255, 255);
         }
-        int i = meshes.length;
+        var i = meshes.length;
         print(0, i * 10, "(Ctrl+O) Custom", color, buffer);
         i += 2;
 
@@ -854,9 +838,9 @@ public final class MeshOptimizerDemo {
             "(CTRL -/+) Instances:"
         };
 
-        int alignment = stb_easy_font_width(controls[controls.length - 2]);
+        var alignment = stb_easy_font_width(controls[controls.length - 2]);
 
-        int y = height / 2 - controls.length * 10 - 4;
+        var y = height / 2 - controls.length * 10 - 4;
 
         setColor(color, 255, 255, 0, 255);
 
@@ -901,7 +885,7 @@ public final class MeshOptimizerDemo {
         print(alignment - stb_easy_font_width(controls[i]), y, controls[i] + " " + cubeSize + "^3", color, buffer);
 
         if (mesh == null) {
-            String msg = "Error in mesh generation!";
+            var msg = "Error in mesh generation!";
 
             setColor(color, 255, 0, 0, 255);
             print(
@@ -910,7 +894,7 @@ public final class MeshOptimizerDemo {
                 msg, color, buffer
             );
         } else {
-            String msg = "ACMR: " + (optimized ? acmrOptimized : acmr);
+            var msg = "ACMR: " + (optimized ? acmrOptimized : acmr);
             print((width / 2) - stb_easy_font_width(msg) - 2, 20, msg, color, buffer);
 
             msg = "OVDR: " + (optimized ? ovdrOptimized : ovdr);
@@ -920,7 +904,7 @@ public final class MeshOptimizerDemo {
         buffer.flip();
 
         // convert to triangles
-        ByteBuffer triangles = copyQuadsToTriangles(buffer, null);
+        var triangles = copyQuadsToTriangles(buffer, null);
         try {
             vboHUDVertexCount = triangles.limit() >> 4;
 
@@ -943,26 +927,26 @@ public final class MeshOptimizerDemo {
     }
 
     private static int print(int x, int y, String text, ByteBuffer color, ByteBuffer buffer) {
-        int quads = stb_easy_font_print(x, y, text, color, buffer);
+        var quads = stb_easy_font_print(x, y, text, color, buffer);
         buffer.position(buffer.position() + quads * (4 * 4 * 4));
         return y + 10;
     }
 
     private static ByteBuffer copyQuadsToTriangles(ByteBuffer quads, ByteBuffer triangles) {
-        int vertexCount = quads.remaining() >> 4;
-        int quadCount   = vertexCount >> 2;
+        var vertexCount = quads.remaining() >> 4;
+        var quadCount   = vertexCount >> 2;
 
         if (triangles == null) {
             triangles = memAlloc(quadCount * 6 * 16);
         }
 
-        long s = memAddress(quads);
-        long t = memAddress(triangles);
+        var s = memAddress(quads);
+        var t = memAddress(triangles);
 
-        for (int i = 0; i < quadCount; i++) {
-            long quad = s + i * (4 * 16);
+        for (var i = 0; i < quadCount; i++) {
+            var quad = s + i * (4 * 16);
 
-            long triangle = t + i * (6 * 16);
+            var triangle = t + i * (6 * 16);
 
             memCopy(quad + 0 * 16, triangle + 0 * 16, 16);
             memCopy(quad + 2 * 16, triangle + 1 * 16, 16);
@@ -977,23 +961,23 @@ public final class MeshOptimizerDemo {
     }
 
     private void importMesh() {
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
-            int result = NFD_OpenDialog(pp, ASSIMP_FILTER_LIST, Paths.get("modules/samples/src/test/resources/demo").toAbsolutePath().toString());
+            var result = NFD_OpenDialog(pp, ASSIMP_FILTER_LIST, Paths.get("modules/samples/src/test/resources/demo").toAbsolutePath().toString());
             switch (result) {
-                case NFD_OKAY:
-                    String filePath = pp.getStringUTF8(0);
+                case NFD_OKAY -> {
+                    var filePath = pp.getStringUTF8(0);
                     NFD_FreePath(pp.get(0));
 
-                    AIScene scene = importScene(stack, filePath);
+                    var scene = importScene(stack, filePath);
                     if (scene != null) {
                         try {
-                            PointerBuffer meshes = scene.mMeshes();
-                            for (int i = 0; i < (meshes == null ? 0 : meshes.remaining()); i++) {
-                                AIMesh aiMesh = AIMesh.create(meshes.get(i));
+                            var meshes = scene.mMeshes();
+                            for (var i = 0; i < (meshes == null ? 0 : meshes.remaining()); i++) {
+                                var aiMesh = AIMesh.create(meshes.get(i));
                                 try {
-                                    ParShapesMesh mesh = copyAssimpToParShapes(aiMesh);
+                                    var mesh = copyAssimpToParShapes(aiMesh);
                                     par_shapes_scale(mesh, 0.4f, 0.4f, 0.4f);
                                     setMesh(mesh);
                                     break;
@@ -1007,22 +991,21 @@ public final class MeshOptimizerDemo {
                     } else {
                         System.err.println("Failed to load scene");
                     }
-                    break;
-                case NFD_ERROR:
-                    System.err.format("Error: %s\n", NFD_GetError());
+                }
+                case NFD_ERROR -> System.err.format("Error: %s\n", NFD_GetError());
             }
         }
     }
 
     private @Nullable AIScene importScene(MemoryStack stack, String filePath) {
         // buffer cache (AIFileIO's OpenProc/CloseProc may be called multiple times per file)
-        Map<String, ByteBuffer> dataMap = new HashMap<>();
+        var dataMap = new HashMap<String, ByteBuffer>();
 
-        AIFileIO fileIO = AIFileIO.malloc(stack)
-            .OpenProc((pFileIO, fileName, openMode) -> {
-                String path = memUTF8(fileName);
+        var fileIO = AIFileIO.malloc(stack)
+            .OpenProc((_, fileName, _) -> {
+                var path = memUTF8(fileName);
 
-                ByteBuffer buffer = dataMap.get(path);
+                var buffer = dataMap.get(path);
                 if (buffer == null) {
                     try {
                         buffer = ioResourceToByteBuffer(path, 8192);
@@ -1034,18 +1017,18 @@ public final class MeshOptimizerDemo {
                     buffer.clear(); // reset position
                 }
 
-                ByteBuffer data = buffer;
+                var data = buffer;
                 return AIFile.malloc(stack)
-                    .ReadProc((pFile, pBuffer, size, count) -> {
-                        long max = min(data.remaining() / size, count);
+                    .ReadProc((_, pBuffer, size, count) -> {
+                        var max = min(data.remaining() / size, count);
                         memCopy(memAddress(data), pBuffer, max * size);
                         data.position(data.position() + (int)(max * size));
                         return max;
                     })
-                    .WriteProc((pFile, pBuffer, memB, count) -> { throw new IllegalStateException(); })
-                    .TellProc(pFile -> data.position())
-                    .FileSizeProc(pFile -> data.limit())
-                    .SeekProc((pFile, offset, origin) -> {
+                    .WriteProc((_, _, _, _) -> { throw new IllegalStateException(); })
+                    .TellProc(_ -> data.position())
+                    .FileSizeProc(_ -> data.limit())
+                    .SeekProc((_, offset, origin) -> {
                         if (origin == aiOrigin_SET) {
                             data.position((int)offset);
                         } else if (origin == aiOrigin_CUR) {
@@ -1055,12 +1038,12 @@ public final class MeshOptimizerDemo {
                         }
                         return 0;
                     })
-                    .FlushProc(pFile -> { throw new IllegalStateException(); })
+                    .FlushProc(_ -> { throw new IllegalStateException(); })
                     .UserData(NULL)
                     .address();
             })
-            .CloseProc((pFileIO, pFile) -> {
-                AIFile file = AIFile.create(pFile);
+            .CloseProc((_, pFile) -> {
+                var file = AIFile.create(pFile);
 
                 file.FlushProc().free();
                 file.SeekProc().free();
@@ -1071,13 +1054,13 @@ public final class MeshOptimizerDemo {
             })
             .UserData(NULL);
 
-        AILogStream logStream = AILogStream.malloc(stack);
+        var logStream = AILogStream.malloc(stack);
         aiGetPredefinedLogStream(aiDefaultLogStream_STDERR, (CharSequence)null, logStream);
         aiAttachLogStream(logStream);
 
         aiEnableVerboseLogging(true);
 
-        AIScene scene = aiImportFileExWithProperties(filePath,
+        var scene = aiImportFileExWithProperties(filePath,
             aiProcess_JoinIdenticalVertices |
             aiProcess_Triangulate |
             aiProcess_GenSmoothNormals |
@@ -1095,7 +1078,7 @@ public final class MeshOptimizerDemo {
     }
 
     private static ParShapesMesh copyAssimpToParShapes(AIMesh aiMesh) {
-        ParShapesMesh mesh = par_shapes_create_empty();
+        var mesh = par_shapes_create_empty();
         if (mesh == null) {
             throw new OutOfMemoryError();
         }
@@ -1104,16 +1087,16 @@ public final class MeshOptimizerDemo {
         memPutInt(mesh.address() + ParShapesMesh.NTRIANGLES, aiMesh.mNumFaces());
 
         memPutAddress(mesh.address() + ParShapesMesh.POINTS, memAddress(copyAssimpToParShapes(aiMesh.mVertices())));
-        AIVector3D.Buffer normals = aiMesh.mNormals();
+        var normals = aiMesh.mNormals();
         if (normals != null) {
             memPutAddress(mesh.address() + ParShapesMesh.NORMALS, memAddress(copyAssimpToParShapes(normals)));
         }
 
-        AIFace.Buffer faces = aiMesh.mFaces();
+        var faces = aiMesh.mFaces();
 
-        IntBuffer triangles = memAllocInt(faces.remaining() * 3);
-        for (AIFace face : faces) {
-            IntBuffer indices = face.mIndices();
+        var triangles = memAllocInt(faces.remaining() * 3);
+        for (var face : faces) {
+            var indices = face.mIndices();
             if (indices.remaining() != 3) {
                 throw new IllegalStateException();
             }
@@ -1129,11 +1112,11 @@ public final class MeshOptimizerDemo {
     }
 
     private static FloatBuffer copyAssimpToParShapes(AIVector3D.Buffer ai) {
-        FloatBuffer ps = memAllocFloat(ai.remaining() * 3);
-        for (int i = 0; i < ai.remaining(); i++) {
-            AIVector3D v = ai.get(i);
+        var ps = memAllocFloat(ai.remaining() * 3);
+        for (var i = 0; i < ai.remaining(); i++) {
+            var v = ai.get(i);
 
-            int p = i * 3;
+            var p = i * 3;
             ps.put(p + 0, v.x());
             ps.put(p + 1, v.y());
             ps.put(p + 2, v.z());
@@ -1142,26 +1125,26 @@ public final class MeshOptimizerDemo {
     }
 
     private void shuffleMesh() {
-        int ntriangles = mesh.ntriangles();
+        var ntriangles = mesh.ntriangles();
 
-        int[] order = new int[ntriangles];
-        for (int i = 0; i < ntriangles; i++) {
+        var order = new int[ntriangles];
+        for (var i = 0; i < ntriangles; i++) {
             order[i] = i;
         }
-        ThreadLocalRandom random = ThreadLocalRandom.current();
-        for (int i = order.length - 1; 0 < i; i--) {
-            int index = random.nextInt(i + 1);
-            int tmp   = order[index];
+        var random = ThreadLocalRandom.current();
+        for (var i = order.length - 1; 0 < i; i--) {
+            var index = random.nextInt(i + 1);
+            var tmp   = order[index];
             order[index] = order[i];
             order[i] = tmp;
         }
 
-        IntBuffer triangles = mesh.triangles(mesh.ntriangles() * 3);
-        IntBuffer shuffled  = memAllocInt(triangles.remaining());
+        var triangles = mesh.triangles(mesh.ntriangles() * 3);
+        var shuffled  = memAllocInt(triangles.remaining());
         try {
-            for (int i = 0; i < ntriangles; i++) {
-                int src = i * 3;
-                int trg = order[i] * 3;
+            for (var i = 0; i < ntriangles; i++) {
+                var src = i * 3;
+                var trg = order[i] * 3;
 
                 shuffled.put(trg + 0, triangles.get(src + 0));
                 shuffled.put(trg + 1, triangles.get(src + 1));
@@ -1185,17 +1168,17 @@ public final class MeshOptimizerDemo {
         printStats("BEFORE", mesh);
 
         System.out.println("\nOptimizing...");
-        long t = System.nanoTime();
+        var t = System.nanoTime();
 
-        IntBuffer indices = mesh.triangles(mesh.ntriangles() * 3);
+        var indices = mesh.triangles(mesh.ntriangles() * 3);
         meshopt_optimizeVertexCache(indices, indices, mesh.npoints());
 
         if (0 < optimizationLevel) {
-            FloatBuffer positions = mesh.points(mesh.npoints() * 3);
+            var positions = mesh.points(mesh.npoints() * 3);
             meshopt_optimizeOverdraw(indices, indices, positions, mesh.npoints(), 3 * Float.BYTES, 1.05f);
 
             if (1 < optimizationLevel) {
-                IntBuffer remap = memAllocInt(mesh.npoints());
+                var remap = memAllocInt(mesh.npoints());
 
                 meshopt_optimizeVertexFetchRemap(remap, indices);
 
@@ -1208,7 +1191,7 @@ public final class MeshOptimizerDemo {
                     remap
                 );
 
-                FloatBuffer normals = mesh.normals(mesh.npoints() * 3);
+                var normals = mesh.normals(mesh.npoints() * 3);
                 if (normals != null) {
                     meshopt_remapVertexBuffer(
                         memByteBuffer(normals),
@@ -1231,8 +1214,8 @@ public final class MeshOptimizerDemo {
         System.out.println();
         System.out.println(title);
 
-        try (MemoryStack stack = stackPush()) {
-            MeshoptVertexCacheStatistics vcacheStats = meshopt_analyzeVertexCache(
+        try (var stack = stackPush()) {
+            var vcacheStats = meshopt_analyzeVertexCache(
                 mesh.triangles(mesh.ntriangles() * 3),
                 mesh.npoints(),
                 vcacheSize, 0, 0,
@@ -1251,7 +1234,7 @@ public final class MeshOptimizerDemo {
             }
 
             if (optimizationLevel != 0) {
-                MeshoptOverdrawStatistics overdrawStats = meshopt_analyzeOverdraw(
+                var overdrawStats = meshopt_analyzeOverdraw(
                     mesh.triangles(mesh.ntriangles() * 3),
                     mesh.points(mesh.npoints() * 3),
                     mesh.npoints(),
@@ -1259,7 +1242,7 @@ public final class MeshOptimizerDemo {
                     MeshoptOverdrawStatistics.malloc(stack)
                 );
 
-                float avg = max(0.0f, overdrawStats.overdraw());
+                var avg = max(0.0f, overdrawStats.overdraw());
                 System.out.println("\tOverdraw: " + avg);
                 System.out.println("\tPixels Covered: " + overdrawStats.pixels_covered());
                 System.out.println("\tPixels Shaded: " + overdrawStats.pixels_shaded());
@@ -1290,7 +1273,7 @@ public final class MeshOptimizerDemo {
 
         float getAverage() {
             float avg = 0;
-            for (int i = 0; i < GRAPH_HISTORY_COUNT; i++) {
+            for (var i = 0; i < GRAPH_HISTORY_COUNT; i++) {
                 avg += values[i];
             }
             return avg / GRAPH_HISTORY_COUNT;
@@ -1306,7 +1289,7 @@ public final class MeshOptimizerDemo {
             ret;
 
         GPUTimer() {
-            GLCapabilities caps = GL.getCapabilities();
+            var caps = GL.getCapabilities();
             supported = caps.OpenGL33 || caps.GL_ARB_timer_query;
             if (supported) {
                 queries = BufferUtils.createIntBuffer(GPU_QUERY_COUNT);
@@ -1331,10 +1314,10 @@ public final class MeshOptimizerDemo {
 
             glEndQuery(GL_TIME_ELAPSED);
 
-            int n = 0;
-            try (MemoryStack stack = stackPush()) {
-                IntBuffer  available   = stack.ints(1);
-                LongBuffer timeElapsed = stack.mallocLong(1);
+            var n = 0;
+            try (var stack = stackPush()) {
+                var available   = stack.ints(1);
+                var timeElapsed = stack.mallocLong(1);
                 while (available.get(0) != 0 && ret <= cur) {
                     // check for results if there are any
                     glGetQueryObjectiv(queries.get(ret % GPU_QUERY_COUNT), GL_QUERY_RESULT_AVAILABLE, available);

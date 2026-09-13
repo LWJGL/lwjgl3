@@ -23,8 +23,8 @@ public interface SharedLibrary extends FunctionProvider, NativeResource, Pointer
 
         private final String name;
 
-        protected Default(String name, long handle) {
-            super(handle);
+        protected Default(String name, long address) {
+            super(address);
             this.name = name;
         }
 

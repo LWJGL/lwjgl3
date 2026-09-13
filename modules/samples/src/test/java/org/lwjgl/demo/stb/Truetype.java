@@ -6,7 +6,6 @@ package org.lwjgl.demo.stb;
 
 import org.lwjgl.*;
 import org.lwjgl.stb.*;
-import org.lwjgl.system.*;
 
 import java.io.*;
 import java.nio.*;
@@ -43,10 +42,10 @@ public final class Truetype extends FontDemo {
             throw new IllegalStateException("Failed to initialize font information.");
         }
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pAscent  = stack.mallocInt(1);
-            IntBuffer pDescent = stack.mallocInt(1);
-            IntBuffer pLineGap = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pAscent  = stack.mallocInt(1);
+            var pDescent = stack.mallocInt(1);
+            var pLineGap = stack.mallocInt(1);
 
             stbtt_GetFontVMetrics(info, pAscent, pDescent, pLineGap);
 
@@ -56,7 +55,7 @@ public final class Truetype extends FontDemo {
         }
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         String filePath;
         if (args.length == 0) {
             System.out.println("Use 'ant demo -Dclass=org.lwjgl.demo.stb.Truetype -Dargs=<path>' to load a different text file (must be UTF8-encoded).\n");
@@ -69,10 +68,10 @@ public final class Truetype extends FontDemo {
     }
 
     private STBTTBakedChar.Buffer init(int BITMAP_W, int BITMAP_H) {
-        int                   texID = glGenTextures();
-        STBTTBakedChar.Buffer cdata = STBTTBakedChar.malloc(96);
+        var texID = glGenTextures();
+        var cdata = STBTTBakedChar.malloc(96);
 
-        ByteBuffer bitmap = BufferUtils.createByteBuffer(BITMAP_W * BITMAP_H);
+        var bitmap = BufferUtils.createByteBuffer(BITMAP_W * BITMAP_H);
         stbtt_BakeFontBitmap(ttf, getFontHeight() * getContentScaleY(), bitmap, BITMAP_W, BITMAP_H, 32, cdata);
 
         glBindTexture(GL_TEXTURE_2D, texID);
@@ -92,17 +91,17 @@ public final class Truetype extends FontDemo {
 
     @Override
     protected void loop() {
-        int BITMAP_W = round(512 * getContentScaleX());
-        int BITMAP_H = round(512 * getContentScaleY());
+        var BITMAP_W = round(512 * getContentScaleX());
+        var BITMAP_H = round(512 * getContentScaleY());
 
-        STBTTBakedChar.Buffer cdata = init(BITMAP_W, BITMAP_H);
+        var cdata = init(BITMAP_W, BITMAP_H);
 
         while (!glfwWindowShouldClose(getWindow())) {
             glfwPollEvents();
 
             glClear(GL_COLOR_BUFFER_BIT);
 
-            float scaleFactor = 1.0f + getScale() * 0.25f;
+            var scaleFactor = 1.0f + getScale() * 0.25f;
 
             glPushMatrix();
             // Zoom
@@ -125,28 +124,28 @@ public final class Truetype extends FontDemo {
     }
 
     private void renderText(STBTTBakedChar.Buffer cdata, int BITMAP_W, int BITMAP_H) {
-        float scale = stbtt_ScaleForPixelHeight(info, getFontHeight());
+        var scale = stbtt_ScaleForPixelHeight(info, getFontHeight());
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pCodePoint = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pCodePoint = stack.mallocInt(1);
 
-            FloatBuffer x = stack.floats(0.0f);
-            FloatBuffer y = stack.floats(0.0f);
+            var x = stack.floats(0.0f);
+            var y = stack.floats(0.0f);
 
-            STBTTAlignedQuad q = STBTTAlignedQuad.malloc(stack);
+            var q = STBTTAlignedQuad.malloc(stack);
 
-            int lineStart = 0;
+            var lineStart = 0;
 
-            float factorX = 1.0f / getContentScaleX();
-            float factorY = 1.0f / getContentScaleY();
+            var factorX = 1.0f / getContentScaleX();
+            var factorY = 1.0f / getContentScaleY();
 
-            float lineY = 0.0f;
+            var lineY = 0.0f;
 
             glBegin(GL_QUADS);
             for (int i = 0, to = text.length(); i < to; ) {
                 i += getCP(text, to, i, pCodePoint);
 
-                int cp = pCodePoint.get(0);
+                var cp = pCodePoint.get(0);
                 if (cp == '\n') {
                     if (isLineBBEnabled()) {
                         glEnd();
@@ -163,7 +162,7 @@ public final class Truetype extends FontDemo {
                     continue;
                 }
 
-                float cpX = x.get(0);
+                var cpX = x.get(0);
                 stbtt_GetBakedQuad(cdata, BITMAP_W, BITMAP_H, cp - 32, x, y, q, true);
                 x.put(0, scale(cpX, x.get(0), factorX));
                 if (isKerningEnabled() && i < to) {
@@ -201,7 +200,7 @@ public final class Truetype extends FontDemo {
         glPolygonMode(GL_FRONT, GL_LINE);
         glColor3f(1.0f, 1.0f, 0.0f);
 
-        float width = getStringWidth(info, text, from, to, getFontHeight());
+        var width = getStringWidth(info, text, from, to, getFontHeight());
         y -= descent * scale;
 
         glBegin(GL_QUADS);
@@ -217,17 +216,17 @@ public final class Truetype extends FontDemo {
     }
 
     private float getStringWidth(STBTTFontinfo info, String text, int from, int to, int fontHeight) {
-        int width = 0;
+        var width = 0;
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer pCodePoint       = stack.mallocInt(1);
-            IntBuffer pAdvancedWidth   = stack.mallocInt(1);
-            IntBuffer pLeftSideBearing = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pCodePoint       = stack.mallocInt(1);
+            var pAdvancedWidth   = stack.mallocInt(1);
+            var pLeftSideBearing = stack.mallocInt(1);
 
-            int i = from;
+            var i = from;
             while (i < to) {
                 i += getCP(text, to, i, pCodePoint);
-                int cp = pCodePoint.get(0);
+                var cp = pCodePoint.get(0);
 
                 stbtt_GetCodepointHMetrics(info, cp, pAdvancedWidth, pLeftSideBearing);
                 width += pAdvancedWidth.get(0);
@@ -243,9 +242,9 @@ public final class Truetype extends FontDemo {
     }
 
     private static int getCP(String text, int to, int i, IntBuffer cpOut) {
-        char c1 = text.charAt(i);
+        var c1 = text.charAt(i);
         if (Character.isHighSurrogate(c1) && i + 1 < to) {
-            char c2 = text.charAt(i + 1);
+            var c2 = text.charAt(i + 1);
             if (Character.isLowSurrogate(c2)) {
                 cpOut.put(0, Character.toCodePoint(c1, c2));
                 return 2;

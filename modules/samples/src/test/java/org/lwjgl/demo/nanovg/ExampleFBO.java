@@ -7,7 +7,6 @@ package org.lwjgl.demo.nanovg;
 import org.lwjgl.glfw.*;
 import org.lwjgl.nanovg.*;
 import org.lwjgl.opengl.*;
-import org.lwjgl.system.*;
 
 import java.nio.*;
 import java.util.*;
@@ -46,7 +45,8 @@ import static org.lwjgl.system.MemoryUtil.*;
  * Framebuffer object demo.
  *
  * <p>This is a Java port of
- * <a href="https://github.com/memononen/nanovg/blob/master/example/example_fbo.c">https://github.com/memononen/nanovg/blob/master/example/example_fbo.c</a>.</p>
+ * <a
+ * href="https://github.com/memononen/nanovg/blob/master/example/example_fbo.c">https://github.com/memononen/nanovg/blob/master/example/example_fbo.c</a>.</p>
  */
 public final class ExampleFBO extends Demo {
 
@@ -85,9 +85,9 @@ public final class ExampleFBO extends Demo {
     }
 
     private static void renderPattern(long vg, float t) {
-        float s  = 20.0f;
-        float sr = ((float)cos(t) + 1) * 0.5f;
-        float r  = s * 0.6f * (0.2f + 0.8f * sr);
+        var s  = 20.0f;
+        var sr = ((float)cos(t) + 1) * 0.5f;
+        var r  = s * 0.6f * (0.2f + 0.8f * sr);
 
         // Draw some stuff to an FBO as a test
         nvgluBindFramebuffer(vg, fb);
@@ -96,14 +96,14 @@ public final class ExampleFBO extends Demo {
         glClear(GL_COLOR_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
         nvgBeginFrame(vg, FBO_WIDTH, FBO_HEIGHT, max(contentScaleX, contentScaleY));
 
-        int pw = (int)ceil(FBO_WIDTH / s);
-        int ph = (int)ceil(FBO_HEIGHT / s);
+        var pw = (int)ceil(FBO_WIDTH / s);
+        var ph = (int)ceil(FBO_HEIGHT / s);
 
         nvgBeginPath(vg);
-        for (int y = 0; y < ph; y++) {
-            for (int x = 0; x < pw; x++) {
-                float cx = (x + 0.5f) * s;
-                float cy = (y + 0.5f) * s;
+        for (var y = 0; y < ph; y++) {
+            for (var x = 0; x < pw; x++) {
+                var cx = (x + 0.5f) * s;
+                var cy = (y + 0.5f) * s;
                 nvgCircle(vg, cx, cy, r);
             }
         }
@@ -127,7 +127,7 @@ public final class ExampleFBO extends Demo {
         return 0;
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         GLFWErrorCallback.createPrint().set();
         if (!glfwInit()) {
             throw new RuntimeException("Failed to init GLFW.");
@@ -141,33 +141,33 @@ public final class ExampleFBO extends Demo {
         }
         glfwWindowHint(GLFW_SCALE_TO_MONITOR, GLFW_TRUE);
 
-        boolean DEMO_MSAA = args.length != 0 && "msaa".equalsIgnoreCase(args[0]);
+        var DEMO_MSAA = args.length != 0 && "msaa".equalsIgnoreCase(args[0]);
         if (DEMO_MSAA) {
             glfwWindowHint(GLFW_SAMPLES, 8);
         }
 
-        long window = glfwCreateWindow(1000, 600, "NanoVG", NULL, NULL);
+        var window = glfwCreateWindow(1000, 600, "NanoVG", NULL, NULL);
         if (window == NULL) {
             glfwTerminate();
             throw new RuntimeException();
         }
 
-        glfwSetKeyCallback(window, (windowHandle, keyCode, scancode, action, mods) -> {
+        glfwSetKeyCallback(window, (windowHandle, keyCode, _, action, _) -> {
             if (keyCode == GLFW_KEY_ESCAPE && action == GLFW_PRESS) {
                 glfwSetWindowShouldClose(windowHandle, true);
             }
         });
 
-        glfwSetFramebufferSizeCallback(window, (handle, w, h) -> {
+        glfwSetFramebufferSizeCallback(window, (_, w, h) -> {
             framebufferWidth = w;
             framebufferHeight = h;
         });
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer   fw = stack.mallocInt(1);
-            IntBuffer   fh = stack.mallocInt(1);
-            FloatBuffer sx = stack.mallocFloat(1);
-            FloatBuffer sy = stack.mallocFloat(1);
+        try (var stack = stackPush()) {
+            var fw = stack.mallocInt(1);
+            var fh = stack.mallocInt(1);
+            var sx = stack.mallocFloat(1);
+            var sy = stack.mallocFloat(1);
 
             glfwGetFramebufferSize(window, fw, fh);
             framebufferWidth = fw.get(0);
@@ -182,12 +182,12 @@ public final class ExampleFBO extends Demo {
         GL.createCapabilities();
         glfwSwapInterval(0);
 
-        long vg = nvgCreate(DEMO_MSAA ? 0 : NVG_ANTIALIAS);
+        var vg = nvgCreate(DEMO_MSAA ? 0 : NVG_ANTIALIAS);
         if (vg == NULL) {
             throw new RuntimeException("Could not init nanovg.");
         }
 
-        glfwSetWindowContentScaleCallback(window, (handle, xscale, yscale) -> {
+        glfwSetWindowContentScaleCallback(window, (_, xscale, yscale) -> {
             contentScaleX = xscale;
             contentScaleY = yscale;
 
@@ -197,30 +197,30 @@ public final class ExampleFBO extends Demo {
         createPattern(vg);
         loadFonts(vg);
 
-        GPUtimer  gpuTimer = new GPUtimer();
-        PerfGraph fps      = new PerfGraph();
-        PerfGraph cpuGraph = new PerfGraph();
-        PerfGraph gpuGraph = new PerfGraph();
+        var gpuTimer = new GPUtimer();
+        var fps      = new PerfGraph();
+        var cpuGraph = new PerfGraph();
+        var gpuGraph = new PerfGraph();
 
-        initGraph(fps, GRAPH_RENDER_FPS, "Frame Time");
-        initGraph(cpuGraph, GRAPH_RENDER_MS, "CPU Time");
-        initGraph(gpuGraph, GRAPH_RENDER_MS, "GPU Time");
+        initGraph(fps, GraphStyle.FPS, "Frame Time");
+        initGraph(cpuGraph, GraphStyle.MS, "CPU Time");
+        initGraph(gpuGraph, GraphStyle.MS, "GPU Time");
 
         initGPUTimer(gpuTimer);
 
         glfwSetTime(0);
-        double prevt = glfwGetTime();
+        var prevt = glfwGetTime();
 
         while (!glfwWindowShouldClose(window)) {
-            double t  = glfwGetTime();
-            double dt = t - prevt;
+            var t  = glfwGetTime();
+            var dt = t - prevt;
             prevt = t;
 
             startGPUTimer(gpuTimer);
 
             // Effective dimensions on hi-dpi devices.
-            int width  = (int)(framebufferWidth / contentScaleX);
-            int height = (int)(framebufferHeight / contentScaleY);
+            var width  = (int)(framebufferWidth / contentScaleX);
+            var height = (int)(framebufferHeight / contentScaleY);
 
             renderPattern(vg, (float)t);
 
@@ -232,11 +232,11 @@ public final class ExampleFBO extends Demo {
             nvgBeginFrame(vg, width, height, max(contentScaleX, contentScaleY));
 
             // Use the FBO as image pattern.
-            NVGPaint img = paintA;
+            var img = paintA;
             nvgImagePattern(vg, 0, 0, 100, 100, 0, fb.image(), 1.0f, img);
             nvgSave(vg);
 
-            for (int i = 0; i < 20; i++) {
+            for (var i = 0; i < 20; i++) {
                 nvgBeginPath(vg);
                 nvgRect(vg, 10 + i * 30, 10, 10, height - 20);
                 nvgHSLA(i / 19.0f, 0.5f, 0.5f, (byte)255, colorA);
@@ -245,7 +245,7 @@ public final class ExampleFBO extends Demo {
             }
 
             nvgBeginPath(vg);
-            nvgRoundedRect(vg, 140 + (float)Math.sin(t * 1.3f) * 100, 140 + (float)Math.cos(t * 1.71244f) * 100, 250, 250, 20);
+            nvgRoundedRect(vg, 140 + (float)sin(t * 1.3f) * 100, 140 + (float)cos(t * 1.71244f) * 100, 250, 250, 20);
             nvgFillPaint(vg, img);
             nvgFill(vg);
             nvgStrokeColor(vg, rgba(220, 160, 0, 255, colorA));
@@ -263,14 +263,14 @@ public final class ExampleFBO extends Demo {
             nvgEndFrame(vg);
 
             // Measure the CPU time taken excluding swap buffers (as the swap may wait for GPU)
-            double cpuTime = glfwGetTime() - t;
+            var cpuTime = glfwGetTime() - t;
 
             updateGraph(fps, (float)dt);
             updateGraph(cpuGraph, (float)cpuTime);
 
             // We may get multiple results.
-            int n = stopGPUTimer(gpuTimer, gpuTimes, 3);
-            for (int i = 0; i < n; i++) {
+            var n = stopGPUTimer(gpuTimer, gpuTimes, 3);
+            for (var i = 0; i < n; i++) {
                 updateGraph(gpuGraph, gpuTimes.get(i));
             }
 

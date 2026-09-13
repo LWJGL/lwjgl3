@@ -4,27 +4,24 @@
  */
 package org.lwjgl.demo.util.hwloc;
 
-import org.lwjgl.*;
-import org.lwjgl.system.*;
-import org.lwjgl.util.hwloc.*;
-
-import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.util.hwloc.HWLoc.*;
 
-public class HelloHWLoc {
+public final class HelloHWLoc {
 
-    public static void main(String[] args) {
+    private HelloHWLoc() { }
+
+    static void main() {
         // For now just verify that the hwloc library loads correctly
         System.out.println("Loaded hwloc 0x" + Integer.toHexString(hwloc_get_api_version()).toUpperCase());
         System.out.println("--------------------");
 
         long topology;
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
             if (hwloc_topology_init(pp) < 0) {
                 throw new IllegalStateException();
@@ -36,17 +33,17 @@ public class HelloHWLoc {
             throw new IllegalStateException();
         }
 
-        hwloc_obj root = Objects.requireNonNull(hwloc_get_obj_by_depth(topology, 0, 0));
+        var root = Objects.requireNonNull(hwloc_get_obj_by_depth(topology, 0, 0));
 
-        hwloc_infos_s infos = Objects.requireNonNull(root.infos());
+        var infos = Objects.requireNonNull(root.infos());
         if (infos.count() != 0) {
-            for (hwloc_info_s info : Objects.requireNonNull(infos.array())) {
+            for (var info : Objects.requireNonNull(infos.array())) {
                 System.out.println(info.nameString() + ": " + info.valueString());
             }
             System.out.println("--------------------");
         }
 
-        hwloc_topology_support support = Objects.requireNonNull(hwloc_topology_get_support(topology));
+        var support = Objects.requireNonNull(hwloc_topology_get_support(topology));
 
         System.out.println("support.discovery.pu: " + support.discovery().pu());
         System.out.println("support.discovery.numa: " + support.discovery().numa());
@@ -86,11 +83,11 @@ public class HelloHWLoc {
         System.out.println("support.misc.imported_support." + support.misc().imported_support());
         System.out.println("--------------------");
 
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
-            IntBuffer     pi = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
+            var pi = stack.mallocInt(1);
 
-            int c = hwloc_topology_export_xmlbuffer(topology, pp, pi, 0);
+            var c = hwloc_topology_export_xmlbuffer(topology, pp, pi, 0);
             if (c == -1) {
                 throw new IllegalStateException();
             }

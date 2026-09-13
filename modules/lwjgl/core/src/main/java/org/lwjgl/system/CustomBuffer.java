@@ -151,7 +151,7 @@ public abstract class CustomBuffer<SELF extends CustomBuffer<SELF>> extends Poin
      * @throws java.nio.InvalidMarkException If the mark has not been set
      */
     public SELF reset() {
-        int m = mark;
+        var m = mark;
         if (m < 0) {
             throw new InvalidMarkException();
         }
@@ -266,7 +266,7 @@ public abstract class CustomBuffer<SELF extends CustomBuffer<SELF>> extends Poin
      * @return the sliced buffer
      */
     public SELF slice(int offset, int length) {
-        int position = this.position + offset;
+        var position = this.position + offset;
         if ((offset | position) < 0 || this.limit < position) {
             throw new IllegalArgumentException();
         }
@@ -324,7 +324,7 @@ public abstract class CustomBuffer<SELF extends CustomBuffer<SELF>> extends Poin
         if (src == this) {
             throw new IllegalArgumentException();
         }
-        int n = src.remaining();
+        var n = src.remaining();
         if (remaining() < n) {
             throw new BufferOverflowException();
         }

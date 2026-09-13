@@ -26,7 +26,6 @@ package org.lwjgl.demo.nanovg;
 
 import org.lwjgl.*;
 import org.lwjgl.nanovg.*;
-import org.lwjgl.system.*;
 
 import java.io.*;
 import java.nio.*;
@@ -66,8 +65,11 @@ class Demo {
     private static final NVGTextRow.Buffer       rows      = NVGTextRow.create(3);
     private static final NVGGlyphPosition.Buffer glyphs    = NVGGlyphPosition.create(100);
     private static final ByteBuffer              paragraph = memUTF8(
-        "This is longer chunk of text.\n  \n  Would have used lorem ipsum but she    was busy jumping over the lazy dog with the fox and all the men " +
-        "who came to the aid of the party.🎉",
+        """
+        This is longer chunk of text.
+         \s
+          Would have used lorem ipsum but she    was busy jumping over the lazy dog with the fox and all the men \
+        who came to the aid of the party.🎉""",
         false
     );
 
@@ -96,9 +98,6 @@ class Demo {
     protected Demo() {
     }
 
-    private static float maxf(float a, float b)              { return a > b ? a : b; }
-    private static float clampf(float a, float mn, float mx) { return a < mn ? mn : (a > mx ? mx : a); }
-
     private static boolean isBlack(NVGColor col) {
         return col.r() == 0.0f && col.g() == 0.0f && col.b() == 0.0f && col.a() == 0.0f;
     }
@@ -117,9 +116,9 @@ class Demo {
     }
 
     private static void drawWindow(long vg, String title, float x, float y, float w, float h) {
-        float    cornerRadius = 3.0f;
-        NVGPaint shadowPaint  = paintA;
-        NVGPaint headerPaint  = paintB;
+        var cornerRadius = 3.0f;
+        var shadowPaint  = paintA;
+        var headerPaint  = paintB;
 
         nvgSave(vg);
         //nvgClearState(vg);
@@ -156,8 +155,8 @@ class Demo {
         nvgFontFace(vg, "sans-bold");
         nvgTextAlign(vg, NVG_ALIGN_CENTER | NVG_ALIGN_MIDDLE);
 
-        try (MemoryStack stack = stackPush()) {
-            ByteBuffer titleText = stack.ASCII(title, false);
+        try (var stack = stackPush()) {
+            var titleText = stack.ASCII(title, false);
 
             nvgFontBlur(vg, 2);
             nvgFillColor(vg, rgba(0, 0, 0, 128, colorA));
@@ -172,8 +171,8 @@ class Demo {
     }
 
     private static void drawSearchBox(long vg, String text, float x, float y, float w, float h) {
-        NVGPaint bg           = paintA;
-        float    cornerRadius = h / 2 - 1;
+        var bg           = paintA;
+        var cornerRadius = h / 2 - 1;
 
         // Edit
         nvgBoxGradient(vg, x, y + 1.5f, w, h, h / 2, 5, rgba(0, 0, 0, 16, colorA), rgba(0, 0, 0, 92, colorB), bg);
@@ -208,8 +207,8 @@ class Demo {
     }
 
     private static void drawDropDown(long vg, String text, float x, float y, float w, float h) {
-        NVGPaint bg           = paintA;
-        float    cornerRadius = 4.0f;
+        var bg           = paintA;
+        var cornerRadius = 4.0f;
 
         nvgLinearGradient(vg, x, y, x, y + h, rgba(255, 255, 255, 16, colorA), rgba(0, 0, 0, 16, colorB), bg);
         nvgBeginPath(vg);
@@ -245,7 +244,7 @@ class Demo {
     }
 
     private static void drawEditBoxBase(long vg, float x, float y, float w, float h) {
-        NVGPaint bg = paintA;
+        var bg = paintA;
 
         // Edit
         nvgBoxGradient(vg, x + 1, y + 1 + 1.5f, w - 2, h - 2, 3, 4, rgba(255, 255, 255, 32, colorA), rgba(32, 32, 32, 32, colorB), bg);
@@ -279,7 +278,7 @@ class Demo {
 
         drawEditBoxBase(vg, x, y, w, h);
 
-        uw = nvgTextBounds(vg, 0, 0, units, (FloatBuffer)null);
+        uw = nvgTextBounds(vg, 0, 0, units, null);
 
         nvgFontSize(vg, 18.0f);
         nvgFontFace(vg, "sans");
@@ -295,7 +294,7 @@ class Demo {
     }
 
     private static void drawCheckBox(long vg, String text, float x, float y, float w, float h) {
-        NVGPaint bg = paintA;
+        var bg = paintA;
 
         nvgFontSize(vg, 18.0f);
         nvgFontFace(vg, "sans");
@@ -318,9 +317,9 @@ class Demo {
     }
 
     private static void drawButton(long vg, ByteBuffer preicon, String text, float x, float y, float w, float h, NVGColor col) {
-        NVGPaint bg           = paintA;
-        float    cornerRadius = 4.0f;
-        float    tw, iw       = 0;
+        var   bg           = paintA;
+        var   cornerRadius = 4.0f;
+        float tw, iw       = 0;
 
         nvgLinearGradient(vg, x, y, x, y + h, rgba(255, 255, 255, isBlack(col) ? 16 : 32, colorB), rgba(0, 0, 0, isBlack(col) ? 16 : 32, colorC), bg);
         nvgBeginPath(vg);
@@ -337,16 +336,16 @@ class Demo {
         nvgStrokeColor(vg, rgba(0, 0, 0, 48, colorA));
         nvgStroke(vg);
 
-        try (MemoryStack stack = stackPush()) {
-            ByteBuffer textEncoded = stack.ASCII(text, false);
+        try (var stack = stackPush()) {
+            var textEncoded = stack.ASCII(text, false);
 
             nvgFontSize(vg, 20.0f);
             nvgFontFace(vg, "sans-bold");
-            tw = nvgTextBounds(vg, 0, 0, textEncoded, (FloatBuffer)null);
+            tw = nvgTextBounds(vg, 0, 0, textEncoded, null);
             if (preicon != null) {
                 nvgFontSize(vg, h * 1.3f);
                 nvgFontFace(vg, "icons");
-                iw = nvgTextBounds(vg, 0, 0, preicon, (FloatBuffer)null);
+                iw = nvgTextBounds(vg, 0, 0, preicon, null);
                 iw += h * 0.15f;
             }
 
@@ -370,7 +369,7 @@ class Demo {
 
     private static void drawSlider(long vg, float pos, float x, float y, float w, float h) {
         NVGPaint bg = paintA, knob = paintB;
-        float    cy = y + (int)(h * 0.5f);
+        var      cy = y + (int)(h * 0.5f);
         float    kr = (int)(h * 0.25f);
 
         nvgSave(vg);
@@ -411,15 +410,15 @@ class Demo {
 
     private static void drawEyes(long vg, float x, float y, float w, float h, float mx, float my, float t) {
         NVGPaint gloss = paintA, bg = paintB;
-        float    ex    = w * 0.23f;
-        float    ey    = h * 0.5f;
-        float    lx    = x + ex;
-        float    ly    = y + ey;
-        float    rx    = x + w - ex;
-        float    ry    = y + ey;
-        float    dx, dy, d;
-        float    br    = (ex < ey ? ex : ey) * 0.5f;
-        float    blink = 1 - (float)pow((float)sin(t * 0.5f), 200) * 0.8f;
+
+        var ex    = w * 0.23f;
+        var ey    = h * 0.5f;
+        var lx    = x + ex;
+        var ly    = y + ey;
+        var rx    = x + w - ex;
+        var ry    = y + ey;
+        var br    = min(ex, ey) * 0.5f;
+        var blink = 1 - (float)pow((float)sin(t * 0.5f), 200) * 0.8f;
 
         nvgLinearGradient(vg, x, y + h * 0.5f, x + w * 0.1f, y + h, rgba(0, 0, 0, 32, colorA), rgba(0, 0, 0, 16, colorB), bg);
         nvgBeginPath(vg);
@@ -435,9 +434,9 @@ class Demo {
         nvgFillPaint(vg, bg);
         nvgFill(vg);
 
-        dx = (mx - rx) / (ex * 10);
-        dy = (my - ry) / (ey * 10);
-        d = (float)Math.sqrt(dx * dx + dy * dy);
+        var dx = (mx - rx) / (ex * 10);
+        var dy = (my - ry) / (ey * 10);
+        var d  = (float)Math.sqrt(dx * dx + dy * dy);
         if (d > 1.0f) {
             dx /= d;
             dy /= d;
@@ -482,10 +481,10 @@ class Demo {
         sy      = new float[6];
 
     private static void drawGraph(long vg, float x, float y, float w, float h, float t) {
-        NVGPaint bg = paintA;
+        var bg = paintA;
 
-        float dx = w / 5.0f;
-        int   i;
+        var dx = w / 5.0f;
+        int i;
 
         samples[0] = (1 + (float)sin(t * 1.2345f + (float)cos(t * 0.33457f) * 0.44f)) * 0.5f;
         samples[1] = (1 + (float)sin(t * 0.68363f + (float)cos(t * 1.3f) * 1.55f)) * 0.5f;
@@ -556,12 +555,12 @@ class Demo {
     }
 
     private static void drawSpinner(long vg, float cx, float cy, float r, float t) {
-        float    a0    = 0.0f + t * 6;
-        float    a1    = NVG_PI + t * 6;
-        float    r0    = r;
-        float    r1    = r * 0.75f;
-        float    ax, ay, bx, by;
-        NVGPaint paint = paintA;
+        var   a0    = 0.0f + t * 6;
+        var   a1    = NVG_PI + t * 6;
+        var   r0    = r;
+        var   r1    = r * 0.75f;
+        float ax, ay, bx, by;
+        var   paint = paintA;
 
         nvgSave(vg);
 
@@ -586,14 +585,14 @@ class Demo {
             imgPaint = paintB,
             fadePaint = paintC;
 
-        float cornerRadius = 3.0f;
-        float thumb        = 60.0f;
-        float arry         = 30.5f;
+        var cornerRadius = 3.0f;
+        var thumb        = 60.0f;
+        var arry         = 30.5f;
 
-        float stackh = (nimages / 2) * (thumb + 10) + 10;
+        var stackh = (nimages / 2) * (thumb + 10) + 10;
 
-        float u  = (1 + (float)cos(t * 0.5f)) * 0.5f;
-        float u2 = (1 - (float)cos(t * 0.2f)) * 0.5f;
+        var u  = (1 + (float)cos(t * 0.5f)) * 0.5f;
+        var u2 = (1 - (float)cos(t * 0.2f)) * 0.5f;
 
         nvgSave(vg);
         //nvgClearState(vg);
@@ -620,14 +619,14 @@ class Demo {
         nvgScissor(vg, x, y, w, h);
         nvgTranslate(vg, 0, -(stackh - h) * u);
 
-        float dv = 1.0f / (nimages - 1);
+        var dv = 1.0f / (nimages - 1);
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             IntBuffer
                 imgw = stack.mallocInt(1),
                 imgh = stack.mallocInt(1);
 
-            for (int i = 0; i < nimages; i++) {
+            for (var i = 0; i < nimages; i++) {
                 float tx, ty, v, a;
                 tx = x + 10;
                 ty = y + 10;
@@ -650,7 +649,7 @@ class Demo {
                 }
 
                 v = i * dv;
-                a = clampf((u2 - v) / dv, 0, 1);
+                a = clamp((u2 - v) / dv, 0, 1);
 
                 if (a < 1.0f) {
                     drawSpinner(vg, tx + thumb / 2, ty + thumb / 2, thumb * 0.25f, t);
@@ -700,7 +699,7 @@ class Demo {
         //nvgFillColor(vg, rgba(255,0,0,128, color));
         nvgFill(vg);
 
-        float scrollh = (h / stackh) * (h - 8);
+        var scrollh = (h / stackh) * (h - 8);
         nvgBoxGradient(vg,
             x + w - 12 - 1,
             y + 4 + (h - 8 - scrollh) * u - 1,
@@ -721,9 +720,9 @@ class Demo {
     }
 
     private static void drawColorwheel(long vg, float x, float y, float w, float h, float t) {
-        float hue = (float)sin(t * 0.12f);
+        var hue = (float)sin(t * 0.12f);
 
-        NVGPaint paint = paintA;
+        var paint = paintA;
 
         nvgSave(vg);
 
@@ -732,23 +731,23 @@ class Demo {
 		nvgFillColor(vg, rgba(255,0,0,128, colorA));
 		nvgFill(vg);*/
 
-        float cx   = x + w * 0.5f;
-        float cy   = y + h * 0.5f;
-        float r1   = (w < h ? w : h) * 0.5f - 5.0f;
-        float r0   = r1 - 20.0f;
-        float aeps = 0.5f / r1;    // half a pixel arc length in radians (2pi cancels out).
+        var cx   = x + w * 0.5f;
+        var cy   = y + h * 0.5f;
+        var r1   = min(w, h) * 0.5f - 5.0f;
+        var r0   = r1 - 20.0f;
+        var aeps = 0.5f / r1;    // half a pixel arc length in radians (2pi cancels out).
 
-        for (int i = 0; i < 6; i++) {
-            float a0 = i / 6.0f * NVG_PI * 2.0f - aeps;
-            float a1 = (i + 1.0f) / 6.0f * NVG_PI * 2.0f + aeps;
+        for (var i = 0; i < 6; i++) {
+            var a0 = i / 6.0f * NVG_PI * 2.0f - aeps;
+            var a1 = (i + 1.0f) / 6.0f * NVG_PI * 2.0f + aeps;
             nvgBeginPath(vg);
             nvgArc(vg, cx, cy, r0, a0, a1, NVG_CW);
             nvgArc(vg, cx, cy, r1, a1, a0, NVG_CCW);
             nvgClosePath(vg);
-            float ax = cx + (float)cos(a0) * (r0 + r1) * 0.5f;
-            float ay = cy + (float)sin(a0) * (r0 + r1) * 0.5f;
-            float bx = cx + (float)cos(a1) * (r0 + r1) * 0.5f;
-            float by = cy + (float)sin(a1) * (r0 + r1) * 0.5f;
+            var ax = cx + (float)cos(a0) * (r0 + r1) * 0.5f;
+            var ay = cy + (float)sin(a0) * (r0 + r1) * 0.5f;
+            var bx = cx + (float)cos(a1) * (r0 + r1) * 0.5f;
+            var by = cy + (float)sin(a1) * (r0 + r1) * 0.5f;
             nvgHSLA(a0 / (NVG_PI * 2), 1.0f, 0.55f, (byte)255, colorA);
             nvgHSLA(a1 / (NVG_PI * 2), 1.0f, 0.55f, (byte)255, colorB);
             nvgLinearGradient(vg, ax, ay, bx, by, colorA, colorB, paint);
@@ -784,11 +783,11 @@ class Demo {
         nvgFill(vg);
 
         // Center triangle
-        float r  = r0 - 6;
-        float ax = (float)cos(120.0f / 180.0f * NVG_PI) * r;
-        float ay = (float)sin(120.0f / 180.0f * NVG_PI) * r;
-        float bx = (float)cos(-120.0f / 180.0f * NVG_PI) * r;
-        float by = (float)sin(-120.0f / 180.0f * NVG_PI) * r;
+        var r  = r0 - 6;
+        var ax = (float)cos(120.0f / 180.0f * NVG_PI) * r;
+        var ay = (float)sin(120.0f / 180.0f * NVG_PI) * r;
+        var bx = (float)cos(-120.0f / 180.0f * NVG_PI) * r;
+        var by = (float)sin(-120.0f / 180.0f * NVG_PI) * r;
         nvgBeginPath(vg);
         nvgMoveTo(vg, r, 0);
         nvgLineTo(vg, ax, ay);
@@ -837,10 +836,10 @@ class Demo {
         nvgSave(vg);
         drawLinesPoints(pts, s, t);
 
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                float fx = x + s * 0.5f + (i * 3 + j) / 9.0f * w + pad;
-                float fy = y - s * 0.5f + pad;
+        for (var i = 0; i < 3; i++) {
+            for (var j = 0; j < 3; j++) {
+                var fx = x + s * 0.5f + (i * 3 + j) / 9.0f * w + pad;
+                var fy = y - s * 0.5f + pad;
 
                 nvgLineCap(vg, caps[i]);
                 nvgLineJoin(vg, joins[j]);
@@ -865,7 +864,7 @@ class Demo {
     }
 
     private static void drawLinesLine(long vg, float fx, float fy) {
-        float[] pts = Demo.pts;
+        var pts = Demo.pts;
 
         nvgStrokeColor(vg, rgba(0, 0, 0, 160, colorA));
         nvgBeginPath(vg);
@@ -893,9 +892,9 @@ class Demo {
             return -1;
         }
 
-        for (int i = 0; i < 12; i++) {
-            String     file = "demo/nanovg/images/image" + (i + 1) + ".jpg";
-            ByteBuffer img  = loadResource(file, 32 * 1024);
+        for (var i = 0; i < 12; i++) {
+            var file = "demo/nanovg/images/image" + (i + 1) + ".jpg";
+            var img  = loadResource(file, 32 * 1024);
             data.images[i] = nvgCreateImageMem(vg, 0, img);
             if (data.images[i] == 0) {
                 System.err.format("Could not load %s.\n", file);
@@ -944,7 +943,7 @@ class Demo {
             return;
         }
 
-        for (int i = 0; i < 12; i++) {
+        for (var i = 0; i < 12; i++) {
             nvgDeleteImage(vg, data.images[i]);
         }
 
@@ -968,7 +967,7 @@ class Demo {
             gx = 0.0f,
             gy = 0.0f;
 
-        int gutter = 0;
+        var gutter = 0;
 
         nvgSave(vg);
 
@@ -980,13 +979,13 @@ class Demo {
         // The text break API can be used to fill a large buffer of rows,
         // or to iterate over the text just few lines (or just one) at a time.
         // The "next" variable of the last returned item tells where to continue.
-        long start       = memAddress(paragraph);
-        long end         = start + paragraph.remaining();
-        int  nrows, lnum = 0;
+        var start       = memAddress(paragraph);
+        var end         = start + paragraph.remaining();
+        int nrows, lnum = 0;
         while ((nrows = nnvgTextBreakLines(vg, start, end, width, memAddress(rows), 3)) != 0) {
-            for (int i = 0; i < nrows; i++) {
-                NVGTextRow row = rows.get(i);
-                boolean    hit = mx > x && mx < (x + width) && my >= y && my < (y + lineh.get(0));
+            for (var i = 0; i < nrows; i++) {
+                var row = rows.get(i);
+                var hit = mx > x && mx < (x + width) && my >= y && my < (y + lineh.get(0));
 
                 nvgBeginPath(vg);
                 nvgFillColor(vg, rgba(255, 255, 255, hit ? 64 : 16, colorA));
@@ -1025,14 +1024,14 @@ class Demo {
         // Fade the tooltip out when close to it.
         gx = abs((mx - (bounds.get(0) + bounds.get(2)) * 0.5f) / (bounds.get(0) - bounds.get(2)));
         gy = abs((my - (bounds.get(1) + bounds.get(3)) * 0.5f) / (bounds.get(1) - bounds.get(3)));
-        float a = maxf(gx, gy) - 0.5f;
-        a = clampf(a, 0, 1);
+        var a = max(gx, gy) - 0.5f;
+        a = clamp(a, 0, 1);
         nvgGlobalAlpha(vg, a);
 
         nvgBeginPath(vg);
         nvgFillColor(vg, rgba(220, 220, 220, 255, colorA));
         nvgRoundedRect(vg, bounds.get(0) - 2, bounds.get(1) - 2, (int)(bounds.get(2) - bounds.get(0)) + 4, (int)(bounds.get(3) - bounds.get(1)) + 4, 3);
-        int px = (int)((bounds.get(2) + bounds.get(0)) / 2);
+        var px = (int)((bounds.get(2) + bounds.get(0)) / 2);
         nvgMoveTo(vg, px, bounds.get(1) - 10);
         nvgLineTo(vg, px + 7, bounds.get(1) + 1);
         nvgLineTo(vg, px - 7, bounds.get(1) + 1);
@@ -1045,17 +1044,17 @@ class Demo {
     }
 
     private static void drawCaret(long vg, NVGTextRow row, float lineh, float x, float y, float mx) {
-        float caretx = (mx < x + row.width() / 2) ? x : x + row.width();
+        var caretx = (mx < x + row.width() / 2) ? x : x + row.width();
 
-        float px = x;
+        var px = x;
 
-        int nglyphs = nnvgTextGlyphPositions(vg, x, y, row.start(), row.end(), memAddress(glyphs), 100);
-        for (int j = 0; j < nglyphs; j++) {
-            NVGGlyphPosition glyphPosition = glyphs.get(j);
+        var nglyphs = nnvgTextGlyphPositions(vg, x, y, row.start(), row.end(), memAddress(glyphs), 100);
+        for (var j = 0; j < nglyphs; j++) {
+            var glyphPosition = glyphs.get(j);
 
-            float x0  = glyphPosition.x();
-            float x1  = (j + 1 < nglyphs) ? glyphs.get(j + 1).x() : x + row.width();
-            float gx2 = x0 * 0.3f + x1 * 0.7f;
+            var x0  = glyphPosition.x();
+            var x1  = (j + 1 < nglyphs) ? glyphs.get(j + 1).x() : x + row.width();
+            var gx2 = x0 * 0.3f + x1 * 0.7f;
 
             if (mx >= px && mx < gx2) {
                 caretx = glyphPosition.x();
@@ -1069,7 +1068,7 @@ class Demo {
     }
 
     private static void drawGutter(long vg, int gutter, float gx, float gy, FloatBuffer bounds) {
-        String txt = Integer.toString(gutter);
+        var txt = Integer.toString(gutter);
 
         nvgFontSize(vg, 13.0f);
         nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_MIDDLE);
@@ -1095,8 +1094,8 @@ class Demo {
 
         nvgStrokeColor(vg, rgba(0, 0, 0, 255, colorA));
 
-        for (int i = 0; i < 20; i++) {
-            float w = (i + 0.5f) * 0.1f;
+        for (var i = 0; i < 20; i++) {
+            var w = (i + 0.5f) * 0.1f;
             nvgStrokeWidth(vg, w);
             nvgBeginPath(vg);
             nvgMoveTo(vg, x, y);
@@ -1111,7 +1110,7 @@ class Demo {
     private static void drawCaps(long vg, float x, float y, float width) {
         int[] caps = {NVG_BUTT, NVG_ROUND, NVG_SQUARE};
 
-        float lineWidth = 8.0f;
+        var lineWidth = 8.0f;
 
         nvgSave(vg);
 
@@ -1126,7 +1125,7 @@ class Demo {
         nvgFill(vg);
 
         nvgStrokeWidth(vg, lineWidth);
-        for (int i = 0; i < 3; i++) {
+        for (var i = 0; i < 3; i++) {
             nvgLineCap(vg, caps[i]);
             nvgStrokeColor(vg, rgba(0, 0, 0, 255, colorA));
             nvgBeginPath(vg);
@@ -1240,21 +1239,22 @@ class Demo {
 
     // PERF
 
-    static final int
-        GRAPH_RENDER_FPS     = 0,
-        GRAPH_RENDER_MS      = 1,
-        GRAPH_RENDER_PERCENT = 2;
+    enum GraphStyle {
+        FPS,
+        MS,
+        PERCENT
+    }
 
     private static final int GRAPH_HISTORY_COUNT = 100;
 
     static class PerfGraph {
-        int        style;
+        GraphStyle style;
         ByteBuffer name   = BufferUtils.createByteBuffer(32);
         float[]    values = new float[GRAPH_HISTORY_COUNT];
         int        head;
     }
 
-    static void initGraph(PerfGraph fps, int style, String name) {
+    static void initGraph(PerfGraph fps, GraphStyle style, String name) {
         fps.style = style;
         memUTF8(name, false, fps.name);
         Arrays.fill(fps.values, 0);
@@ -1268,17 +1268,17 @@ class Demo {
 
     static float getGraphAverage(PerfGraph fps) {
         float avg = 0;
-        for (int i = 0; i < GRAPH_HISTORY_COUNT; i++) {
+        for (var i = 0; i < GRAPH_HISTORY_COUNT; i++) {
             avg += fps.values[i];
         }
         return avg / GRAPH_HISTORY_COUNT;
     }
 
     static void renderGraph(long vg, float x, float y, PerfGraph fps) {
-        float avg = getGraphAverage(fps);
+        var avg = getGraphAverage(fps);
 
-        int w = 200;
-        int h = 35;
+        var w = 200;
+        var h = 35;
 
         nvgBeginPath(vg);
         nvgRect(vg, x, y, w, h);
@@ -1287,38 +1287,42 @@ class Demo {
 
         nvgBeginPath(vg);
         nvgMoveTo(vg, x, y + h);
-        if (fps.style == GRAPH_RENDER_FPS) {
-            for (int i = 0; i < GRAPH_HISTORY_COUNT; i++) {
-                float v = 1.0f / (0.00001f + fps.values[(fps.head + i) % GRAPH_HISTORY_COUNT]);
-                float vx, vy;
-                if (v > 1000.0f) {
-                    v = 1000.0f;
+        switch (fps.style) {
+            case FPS -> {
+                for (var i = 0; i < GRAPH_HISTORY_COUNT; i++) {
+                    var   v = 1.0f / (0.00001f + fps.values[(fps.head + i) % GRAPH_HISTORY_COUNT]);
+                    float vx, vy;
+                    if (v > 1000.0f) {
+                        v = 1000.0f;
+                    }
+                    vx = x + ((float)i / (GRAPH_HISTORY_COUNT - 1)) * w;
+                    vy = y + h - ((v / 1000.0f) * h);
+                    nvgLineTo(vg, vx, vy);
                 }
-                vx = x + ((float)i / (GRAPH_HISTORY_COUNT - 1)) * w;
-                vy = y + h - ((v / 1000.0f) * h);
-                nvgLineTo(vg, vx, vy);
             }
-        } else if (fps.style == GRAPH_RENDER_PERCENT) {
-            for (int i = 0; i < GRAPH_HISTORY_COUNT; i++) {
-                float v = fps.values[(fps.head + i) % GRAPH_HISTORY_COUNT] * 1.0f;
-                float vx, vy;
-                if (v > 100.0f) {
-                    v = 100.0f;
+            case PERCENT -> {
+                for (var i = 0; i < GRAPH_HISTORY_COUNT; i++) {
+                    var   v = fps.values[(fps.head + i) % GRAPH_HISTORY_COUNT] * 1.0f;
+                    float vx, vy;
+                    if (v > 100.0f) {
+                        v = 100.0f;
+                    }
+                    vx = x + ((float)i / (GRAPH_HISTORY_COUNT - 1)) * w;
+                    vy = y + h - ((v / 100.0f) * h);
+                    nvgLineTo(vg, vx, vy);
                 }
-                vx = x + ((float)i / (GRAPH_HISTORY_COUNT - 1)) * w;
-                vy = y + h - ((v / 100.0f) * h);
-                nvgLineTo(vg, vx, vy);
             }
-        } else {
-            for (int i = 0; i < GRAPH_HISTORY_COUNT; i++) {
-                float v = fps.values[(fps.head + i) % GRAPH_HISTORY_COUNT] * 1000.0f;
-                float vx, vy;
-                if (v > 4.0f) {
-                    v = 4.0f;
+            case MS -> {
+                for (var i = 0; i < GRAPH_HISTORY_COUNT; i++) {
+                    var   v = fps.values[(fps.head + i) % GRAPH_HISTORY_COUNT] * 1000.0f;
+                    float vx, vy;
+                    if (v > 4.0f) {
+                        v = 4.0f;
+                    }
+                    vx = x + ((float)i / (GRAPH_HISTORY_COUNT - 1)) * w;
+                    vy = y + h - ((v / 4.0f) * h);
+                    nvgLineTo(vg, vx, vy);
                 }
-                vx = x + ((float)i / (GRAPH_HISTORY_COUNT - 1)) * w;
-                vy = y + h - ((v / 4.0f) * h);
-                nvgLineTo(vg, vx, vy);
             }
         }
         nvgLineTo(vg, x + w, y + h);
@@ -1334,26 +1338,30 @@ class Demo {
             nvgText(vg, x + 3, y + 1, fps.name);
         }
 
-        if (fps.style == GRAPH_RENDER_FPS) {
-            nvgFontSize(vg, 18.0f);
-            nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
-            nvgFillColor(vg, rgba(240, 240, 240, 255, colorA));
-            nvgText(vg, x + w - 3, y + 1, String.format("%.2f FPS", 1.0f / avg));
+        switch (fps.style) {
+            case FPS -> {
+                nvgFontSize(vg, 18.0f);
+                nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+                nvgFillColor(vg, rgba(240, 240, 240, 255, colorA));
+                nvgText(vg, x + w - 3, y + 1, String.format("%.2f FPS", 1.0f / avg));
 
-            nvgFontSize(vg, 15.0f);
-            nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
-            nvgFillColor(vg, rgba(240, 240, 240, 160, colorA));
-            nvgText(vg, x + w - 3, y + h - 1, String.format("%.2f ms", avg * 1000.0f));
-        } else if (fps.style == GRAPH_RENDER_PERCENT) {
-            nvgFontSize(vg, 18.0f);
-            nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
-            nvgFillColor(vg, rgba(240, 240, 240, 255, colorA));
-            nvgText(vg, x + w - 3, y + 1, String.format("%.1f %%", avg * 1.0f));
-        } else {
-            nvgFontSize(vg, 18.0f);
-            nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
-            nvgFillColor(vg, rgba(240, 240, 240, 255, colorA));
-            nvgText(vg, x + w - 3, y + 1, String.format("%.2f ms", avg * 1000.0f));
+                nvgFontSize(vg, 15.0f);
+                nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_BOTTOM);
+                nvgFillColor(vg, rgba(240, 240, 240, 160, colorA));
+                nvgText(vg, x + w - 3, y + h - 1, String.format("%.2f ms", avg * 1000.0f));
+            }
+            case PERCENT -> {
+                nvgFontSize(vg, 18.0f);
+                nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+                nvgFillColor(vg, rgba(240, 240, 240, 255, colorA));
+                nvgText(vg, x + w - 3, y + 1, String.format("%.1f %%", avg * 1.0f));
+            }
+            case MS -> {
+                nvgFontSize(vg, 18.0f);
+                nvgTextAlign(vg, NVG_ALIGN_RIGHT | NVG_ALIGN_TOP);
+                nvgFillColor(vg, rgba(240, 240, 240, 255, colorA));
+                nvgText(vg, x + w - 3, y + 1, String.format("%.2f ms", avg * 1000.0f));
+            }
         }
     }
 

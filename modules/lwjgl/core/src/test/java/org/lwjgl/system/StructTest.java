@@ -51,7 +51,7 @@ public class StructTest {
                 assertEquals(layout.offsetof(2), 12);
                 assertEquals(layout.offsetof(3), 14);
 
-                Layout aligned = __struct(
+                var aligned = __struct(
                     DEFAULT_PACK_ALIGNMENT, 32,
                     __member(4),
                     __member(4),
@@ -175,7 +175,7 @@ public class StructTest {
         //noinspection ResultOfObjectAllocationIgnored
         new Struct(-1L, null) {
             {
-                Layout layout = __union(
+                var layout = __union(
                     __array(4, 17),
                     __member(8)
                 );
@@ -184,7 +184,7 @@ public class StructTest {
                 assertEquals(layout.offsetof(0), 0);
                 assertEquals(layout.offsetof(1), 0);
 
-                Layout nested = __struct(__member(4), layout, __member(4));
+                var nested = __struct(__member(4), layout, __member(4));
                 assertEquals(nested.getSize(), 88);
                 assertEquals(nested.getAlignment(), 8);
                 assertEquals(nested.offsetof(1), 8);
@@ -192,7 +192,7 @@ public class StructTest {
                 assertEquals(nested.offsetof(3), 8);
                 assertEquals(nested.offsetof(4), 80);
 
-                Layout array = __struct(__array(layout.getSize(), layout.getAlignment(), 2), __member(4));
+                var array = __struct(__array(layout.getSize(), layout.getAlignment(), 2), __member(4));
                 assertEquals(array.getSize(), 152);
                 assertEquals(array.offsetof(1), 144);
 
@@ -238,7 +238,7 @@ public class StructTest {
         JNINativeMethod.malloc().free();
         JNINativeMethod.calloc().free();
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             JNINativeMethod.malloc(stack);
             JNINativeMethod.calloc(stack);
         }
@@ -252,7 +252,7 @@ public class StructTest {
         JNINativeMethod.malloc(10).free();
         JNINativeMethod.calloc(10).free();
 
-        try (MemoryStack stack = stackPush()) {
+        try (var stack = stackPush()) {
             JNINativeMethod.malloc(10, stack);
             JNINativeMethod.calloc(10, stack);
         }
@@ -261,18 +261,18 @@ public class StructTest {
     }
 
     public void testBufferApply() {
-        try (MemoryStack stack = stackPush()) {
-            JNINativeMethod.Buffer buffer = JNINativeMethod.calloc(7, stack);
+        try (var stack = stackPush()) {
+            var buffer = JNINativeMethod.calloc(7, stack);
 
-            for (int i = 0; i < buffer.limit(); i++) {
-                int index = i;
+            for (var i = 0; i < buffer.limit(); i++) {
+                var index = i;
                 buffer.apply(i, it -> assertEquals(it.address(), buffer.get(index).address()));
             }
             assertEquals(buffer.position(), 0);
             assertEquals(buffer.limit(), buffer.capacity());
 
-            for (int i = 0; i < buffer.limit(); i++) {
-                int index = i;
+            for (var i = 0; i < buffer.limit(); i++) {
+                var index = i;
                 buffer.apply(it -> assertEquals(it.address(), buffer.get(index).address()));
             }
             assertEquals(buffer.position(), buffer.capacity());
@@ -299,8 +299,8 @@ public class StructTest {
     }
 
     public void testValidation() {
-        try (MemoryStack stack = stackPush()) {
-            JNINativeMethod s = JNINativeMethod.calloc(stack);
+        try (var stack = stackPush()) {
+            var s = JNINativeMethod.calloc(stack);
 
             assertTrue(s.isNull(JNINativeMethod.NAME));
             expectThrows(NullPointerException.class, s::name);

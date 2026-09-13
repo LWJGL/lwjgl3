@@ -80,35 +80,6 @@ public final class FFM {
     private FFM() {
     }
 
-    static void main() {
-        // Generate module-info.class for Java 25+
-        var path = Path.of("bin", "classes", "lwjgl", "core", "META-INF", "versions", "25", "module-info.class");
-
-        // Make the jdk.unsupported module a static requirement and export the org.lwjgl.system.ffm package
-        var moduleAttr = ModuleAttribute.of(ModuleDesc.of("org.lwjgl"), mab -> mab
-            .moduleVersion(System.getProperty("module.version"))
-            .requires(ModuleRequireInfo.of(ModuleDesc.of("java.base"), AccessFlag.MODULE.mask(), "25"))
-            .requires(ModuleRequireInfo.of(ModuleDesc.of("jdk.unsupported"), AccessFlag.STATIC_PHASE.mask(), null))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.ffm"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.ffm.mapping"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.freebsd"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.jni"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.libc"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.libffi"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.linux"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.macosx"), 0))
-            .exports(ModuleExportInfo.of(PackageDesc.of("org.lwjgl.system.windows"), 0)));
-
-        try {
-            ClassFile.of()
-                .buildModuleTo(path, moduleAttr, cb -> cb.withVersion(JAVA_25_VERSION, 0));
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     static FFMConfig getConfig(Class<?> bindingInterface) {
         var c = bindingInterface;
         while (c != null) {
@@ -788,11 +759,11 @@ public final class FFM {
 
         private static final @Nullable Class<? extends Annotation> defaultNullableAnnotation;
         static {
-            Class<? extends Annotation> nullableAnnotation = null;
+            defaultNullableAnnotation = switch (Configuration.FFM_DEFAULT_NULLABLE_ANNOTATION.get("auto")) {
+                case String annotationClassName when "none".equals(annotationClassName) -> null;
+                case String annotationClassName -> {
+                    Class<? extends Annotation> nullableAnnotation = null;
 
-            var config = Configuration.FFM_DEFAULT_NULLABLE_ANNOTATION.get("auto");
-            if (!"none".equals(config)) {
-                if (config instanceof String annotationClassName) {
                     var custom = !"auto".equals(annotationClassName);
                     var popularNullableAnnotationClasses = custom
                         ? List.of(annotationClassName)
@@ -824,15 +795,17 @@ public final class FFM {
                             // ignore
                         }
                     }
-                } else if (config instanceof Class<?> annotationClass) {
+
+                    yield nullableAnnotation;
+                }
+                case Class<?> annotationClass -> {
                     @SuppressWarnings("unchecked")
                     var nullableAnnotationClass = (Class<? extends Annotation>)annotationClass;
                     FFMConfig.validateNullableAnnotationClass(nullableAnnotationClass); // fail here if invalid
-                    nullableAnnotation = nullableAnnotationClass;
+                    yield nullableAnnotationClass;
                 }
-            }
-
-            defaultNullableAnnotation = nullableAnnotation;
+                default -> null;
+            };
         }
 
         private final MethodHandles.Lookup lookup;

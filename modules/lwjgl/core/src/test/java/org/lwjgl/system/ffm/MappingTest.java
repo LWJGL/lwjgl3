@@ -193,8 +193,8 @@ public class MappingTest {
         try (var stack = stackPush()) {
             var segment = uint32_t.allocateSegment(stack);
 
-            assertEquals(int32_t.get(segment, 0L), (byte)0);
-            assertEquals(uint32_t.get(segment, 0L), (byte)0);
+            assertEquals(int32_t.get(segment, 0L), 0);
+            assertEquals(uint32_t.get(segment, 0L), 0);
 
             int32_t.set(segment, 0, Integer.MIN_VALUE);
 

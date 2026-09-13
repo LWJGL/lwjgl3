@@ -5,8 +5,6 @@
 package org.lwjgl.util.shaderc;
 
 import org.jspecify.annotations.*;
-import org.lwjgl.*;
-import org.lwjgl.system.*;
 import org.testng.annotations.*;
 
 import java.nio.*;
@@ -25,17 +23,19 @@ import static org.testng.Assert.*;
 @Test
 public class ShadercTest {
 
+    // no-op multiplication to test optimizer
     private static final String PROGRAM =
-        "#version 450 core\n" +
-        "layout(location = 0) in highp vec4 vtxColor;" +
-        "layout(location = 0) out highp vec4 outColor;" +
-        "void main() {" +
-        "  outColor = vtxColor * vec4(1.0);" + // no-op multiplication to test optimizer
-        "}";
+        """
+        #version 450 core
+        layout(location = 0) in highp vec4 vtxColor;
+        layout(location = 0) out highp vec4 outColor;
+        void main() {
+          outColor = vtxColor * vec4(1.0);
+        }""";
 
     public void testShadercCompile() {
-        IntBuffer a = compileWithShaderc(shaderc_optimization_level_performance, null);
-        IntBuffer b = compileWithShaderc(shaderc_optimization_level_zero, ShadercTest::optimizeWithSPIRVTools);
+        var a = compileWithShaderc(shaderc_optimization_level_performance, null);
+        var b = compileWithShaderc(shaderc_optimization_level_zero, ShadercTest::optimizeWithSPIRVTools);
 
         assertEquals(
             binaryToTextWithSPVTools(a),
@@ -49,8 +49,8 @@ public class ShadercTest {
     public void testGLSLangCompile() {
         glslang_initialize_process();
 
-        IntBuffer a = compileWithGLSLang(false, null);
-        IntBuffer b = compileWithGLSLang(true, ShadercTest::optimizeWithSPIRVTools);
+        var a = compileWithGLSLang(false, null);
+        var b = compileWithGLSLang(true, ShadercTest::optimizeWithSPIRVTools);
 
         glslang_finalize_process();
 
@@ -64,10 +64,10 @@ public class ShadercTest {
     }
 
     private static IntBuffer compileWithShaderc(int optimizationLevel, @Nullable Function<IntBuffer, IntBuffer> optimizer) {
-        long compiler = shaderc_compiler_initialize();
+        var compiler = shaderc_compiler_initialize();
         assertNotEquals(compiler, NULL);
 
-        long options = shaderc_compile_options_initialize();
+        var options = shaderc_compile_options_initialize();
         assertNotEquals(compiler, NULL);
 
         shaderc_compile_options_set_source_language(options, shaderc_source_language_glsl);
@@ -76,7 +76,7 @@ public class ShadercTest {
         shaderc_compile_options_set_optimization_level(options, optimizationLevel);
         shaderc_compile_options_set_generate_debug_info(options);
 
-        long result = shaderc_compile_into_spv(
+        var result = shaderc_compile_into_spv(
             compiler,
             PROGRAM,
             shaderc_glsl_fragment_shader,
@@ -91,10 +91,10 @@ public class ShadercTest {
 
         assertEquals(shaderc_result_get_compilation_status(result), shaderc_compilation_status_success);
 
-        long resultLength = shaderc_result_get_length(result);
+        var resultLength = shaderc_result_get_length(result);
         assertNotEquals(resultLength, 0L);
 
-        ByteBuffer bb = Objects.requireNonNull(shaderc_result_get_bytes(result));
+        var bb = Objects.requireNonNull(shaderc_result_get_bytes(result));
         assertEquals(bb.remaining(), resultLength);
 
         IntBuffer spirv;
@@ -114,9 +114,9 @@ public class ShadercTest {
     }
 
     private static IntBuffer compileWithGLSLang(boolean disableOptimizer, @Nullable Function<IntBuffer, IntBuffer> optimizer) {
-        ByteBuffer shaderSource = memUTF8(PROGRAM);
+        var shaderSource = memUTF8(PROGRAM);
 
-        GLSLangInput input = GLSLangInput.calloc()
+        var input = GLSLangInput.calloc()
             .language(GLSLANG_SOURCE_GLSL)
             .stage(GLSLANG_STAGE_FRAGMENT)
             .client(GLSLANG_CLIENT_OPENGL)
@@ -131,7 +131,7 @@ public class ShadercTest {
             .messages(GLSLANG_MSG_DEFAULT_BIT)
             .resource(glslang_default_resource());
 
-        long shader = glslang_shader_create(input);
+        var shader = glslang_shader_create(input);
         assertNotEquals(shader, NULL);
 
         assertTrue(glslang_shader_preprocess(shader, input));
@@ -140,14 +140,14 @@ public class ShadercTest {
         memFree(shaderSource);
         input.free();
 
-        long program = glslang_program_create();
+        var program = glslang_program_create();
         assertNotEquals(program, NULL);
 
         glslang_program_add_shader(program, shader);
 
         assertTrue(glslang_program_link(program, GLSLANG_MSG_SPV_RULES_BIT));
 
-        GLSLangSPVOptions options = GLSLangSPVOptions.calloc()
+        var options = GLSLangSPVOptions.calloc()
             .validate(true)
             .disable_optimizer(disableOptimizer)
             .optimize_size(!disableOptimizer); // https://github.com/KhronosGroup/glslang/issues/1298
@@ -156,7 +156,7 @@ public class ShadercTest {
 
         options.free();
 
-        IntBuffer spirv = memAllocInt((int)glslang_program_SPIRV_get_size(program));
+        var spirv = memAllocInt((int)glslang_program_SPIRV_get_size(program));
         glslang_program_SPIRV_get(program, spirv);
 
         assertNull(glslang_program_SPIRV_get_messages(program));
@@ -176,22 +176,22 @@ public class ShadercTest {
     }
 
     private static IntBuffer optimizeWithSPIRVTools(IntBuffer spirvUnoptimized) {
-        long optimizer = spvOptimizerCreate(SPV_ENV_OPENGL_4_5);
+        var optimizer = spvOptimizerCreate(SPV_ENV_OPENGL_4_5);
         assertNotEquals(optimizer, NULL);
 
         spvOptimizerRegisterLegalizationPasses(optimizer);
         spvOptimizerRegisterPerformancePasses(optimizer);
 
-        long options = spvOptimizerOptionsCreate();
+        var options = spvOptimizerOptionsCreate();
         assertNotEquals(options, NULL);
 
         spvOptimizerOptionsSetRunValidator(options, true);
 
         SPVBinary spirvOptimized;
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.mallocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.mallocPointer(1);
 
-            int result = spvOptimizerRun(optimizer, spirvUnoptimized, pp, options);
+            var result = spvOptimizerRun(optimizer, spirvUnoptimized, pp, options);
             assertEquals(result, SPV_SUCCESS);
 
             spirvOptimized = SPVBinary.create(pp.get(0));
@@ -200,7 +200,7 @@ public class ShadercTest {
         spvOptimizerOptionsDestroy(options);
         spvOptimizerDestroy(optimizer);
 
-        IntBuffer spirv = memAllocInt((int)spirvOptimized.wordCount());
+        var spirv = memAllocInt((int)spirvOptimized.wordCount());
         spirv
             .put(spirvOptimized.code())
             .flip();
@@ -213,12 +213,12 @@ public class ShadercTest {
     private static String binaryToTextWithSPVTools(IntBuffer spirv) {
         String spirvText;
 
-        try (MemoryStack stack = stackPush()) {
-            PointerBuffer pp = stack.callocPointer(1);
+        try (var stack = stackPush()) {
+            var pp = stack.callocPointer(1);
 
-            long context = spvContextCreate(SPV_ENV_OPENGL_4_5);
+            var context = spvContextCreate(SPV_ENV_OPENGL_4_5);
 
-            int result = spvBinaryToText(
+            var result = spvBinaryToText(
                 context,
                 spirv,
                 SPV_BINARY_TO_TEXT_OPTION_INDENT |
@@ -231,7 +231,7 @@ public class ShadercTest {
             );
             assertEquals(result, SPV_SUCCESS);
 
-            SPVText text = SPVText.create(pp.get(0));
+            var text = SPVText.create(pp.get(0));
             spirvText = text.strString();
             spvTextDestroy(text);
 

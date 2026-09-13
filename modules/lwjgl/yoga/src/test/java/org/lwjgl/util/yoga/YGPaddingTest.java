@@ -18,9 +18,9 @@ import static org.testng.AssertJUnit.assertEquals;
 public class YGPaddingTest {
     @Test
     public void test_padding_no_size() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setPadding(YogaEdge.LEFT, 10);
         root.setPadding(YogaEdge.TOP, 10);
@@ -45,16 +45,16 @@ public class YGPaddingTest {
 
     @Test
     public void test_padding_container_match_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setPadding(YogaEdge.LEFT, 10);
         root.setPadding(YogaEdge.TOP, 10);
         root.setPadding(YogaEdge.RIGHT, 10);
         root.setPadding(YogaEdge.BOTTOM, 10);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(10f);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
@@ -87,9 +87,9 @@ public class YGPaddingTest {
 
     @Test
     public void test_padding_flex_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setPadding(YogaEdge.LEFT, 10);
         root.setPadding(YogaEdge.TOP, 10);
@@ -98,7 +98,7 @@ public class YGPaddingTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setFlexGrow(1f);
         root_child0.setWidth(10f);
         root.addChildAt(root_child0, 0);
@@ -131,9 +131,9 @@ public class YGPaddingTest {
 
     @Test
     public void test_padding_stretch_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setPadding(YogaEdge.LEFT, 10);
         root.setPadding(YogaEdge.TOP, 10);
@@ -142,7 +142,7 @@ public class YGPaddingTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
         root.setDirection(YogaDirection.LTR);
@@ -174,9 +174,9 @@ public class YGPaddingTest {
 
     @Test
     public void test_padding_center_child() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setJustifyContent(YogaJustify.CENTER);
         root.setAlignItems(YogaAlign.CENTER);
         root.setPositionType(YogaPositionType.ABSOLUTE);
@@ -186,7 +186,7 @@ public class YGPaddingTest {
         root.setWidth(100f);
         root.setHeight(100f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setWidth(10f);
         root_child0.setHeight(10f);
         root.addChildAt(root_child0, 0);
@@ -219,16 +219,16 @@ public class YGPaddingTest {
 
     @Test
     public void test_child_with_padding_align_end() {
-        YogaConfig config = YogaConfigFactory.create();
+        var config = YogaConfigFactory.create();
 
-        YogaNode root = createNode(config);
+        var root = createNode(config);
         root.setJustifyContent(YogaJustify.FLEX_END);
         root.setAlignItems(YogaAlign.FLEX_END);
         root.setPositionType(YogaPositionType.ABSOLUTE);
         root.setWidth(200f);
         root.setHeight(200f);
 
-        YogaNode root_child0 = createNode(config);
+        var root_child0 = createNode(config);
         root_child0.setPadding(YogaEdge.LEFT, 20);
         root_child0.setPadding(YogaEdge.TOP, 20);
         root_child0.setPadding(YogaEdge.RIGHT, 20);

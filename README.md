@@ -69,8 +69,8 @@ no further configuration is necessary. If more customization is required
 extracted manually and loaded via `java.library.path`. See the [Configuration](https://github.com/LWJGL/lwjgl3/blob/master/modules/lwjgl/core/src/main/java/org/lwjgl/system/Configuration.java)
 class for more options.
 
-LWJGL 3 requires Java 8 or later to build and run and currently supports the
-following platforms/architectures:
+LWJGL 3.5 requires Java 25 or later to build and run. It supports the following
+platforms and architectures.
 
 - FreeBSD x64
 - Linux x64
