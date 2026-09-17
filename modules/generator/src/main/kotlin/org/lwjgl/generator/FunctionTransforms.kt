@@ -201,7 +201,7 @@ internal class StringReturnTransform(private val nullable: Boolean) : FunctionTr
 
 internal class PrimitiveValueReturnTransform(
     private val bufferType: PointerType<*>,
-    val paramName: String
+    private val paramName: String
 ) : FunctionTransform<ReturnValue>, StackFunctionTransform<ReturnValue> {
     override fun transformDeclaration(param: ReturnValue, original: String): String = if (forceNullable)
         bufferType.elementType.javaMethodType
@@ -348,7 +348,7 @@ internal class BufferReturnTransform(
     private val outParam: Parameter,
     private val lengthParam: String,
     private val charMapping: CharMapping? = null,
-    val includesNT: Boolean = false
+    private val includesNT: Boolean = false
 ) : FunctionTransform<ReturnValue>, ReturnLaterTransform {
 
     override fun transformDeclaration(param: ReturnValue, original: String): String? = if (charMapping == null)
@@ -431,7 +431,7 @@ internal val PointerArrayTransformVararg = PointerArrayTransform("...")
 
 internal class PointerArrayLengthsTransform(
     private val arrayParam: Parameter,
-    val multi: Boolean
+    private val multi: Boolean
 ) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
     override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
     override fun transformCall(param: Parameter, original: String) = // Replace with stack address - length(s) offset

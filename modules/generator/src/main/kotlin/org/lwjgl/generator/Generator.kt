@@ -58,7 +58,7 @@ fun main(args: Array<String>) {
         try {
             val errors = AtomicInteger()
 
-            Module.values().let { modules ->
+            Module.entries.let { modules ->
                 val latch = CountDownLatch(modules.size)
                 modules.forEach {
                     pool.submit {
@@ -427,10 +427,7 @@ private fun <T> generateOutput(
         val after = baos.toByteArray()
 
         fun somethingChanged(before: ByteBuffer, after: ByteArray): Boolean {
-            if (before.remaining() != after.size)
-                return true
-
-            return (0 until before.limit()).any { before.get(it) != after[it] }
+            return before.remaining() != after.size || (0 until before.limit()).any { before.get(it) != after[it] }
         }
 
         if (somethingChanged(before, after)) {

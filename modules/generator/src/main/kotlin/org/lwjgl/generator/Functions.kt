@@ -602,8 +602,7 @@ class Func(
     private fun PrintWriter.printDocumentation() {
         println(parameters.filter { it !== JNI_ENV && !CaptureCallState.matches(it) && !it.has<Virtual>() }.let { params ->
             "{@code ${returns.nativeType.name} $name(${
-                if (params.isEmpty()) "void" else params.asSequence()
-                    .joinToString(", ") { "${it.toNativeType(null)} ${it.name}" }
+                if (params.isEmpty()) "void" else params.joinToString(", ") { "${it.toNativeType(null)} ${it.name}" }
             })}".toJavaDoc()
         })
     }
@@ -1044,7 +1043,7 @@ class Func(
 
         statements
             .filter { (_, applyTo) -> applyTo.filter(alternative) }
-            .forEach { (code) ->
+            .forEach { (code, _) ->
                 print(indent)
                 println(code)
             }
@@ -1054,7 +1053,7 @@ class Func(
         if (param.isInput)
             param.name.let {
                 val custom = param.get<AutoSizeResultParam>().expression
-                custom?.replace("\$original", it) ?: it.let { expression -> if (param.nativeType.mapping === PrimitiveMapping.INT) expression else "(int)$expression" }
+                custom?.replace($$"$original", it) ?: it.let { expression -> if (param.nativeType.mapping === PrimitiveMapping.INT) expression else "(int)$expression" }
             }
         else
             when {
@@ -1062,14 +1061,14 @@ class Func(
                 else   -> "${param.name}.get(${param.name}.position())"
             }.let {
                 val custom = param.get<AutoSizeResultParam>().expression
-                custom?.replace("\$original", it) ?: it.let { expression -> if (param.nativeType.mapping === PointerMapping.DATA_INT) expression else "(int)$expression" }
+                custom?.replace($$"$original", it) ?: it.let { expression -> if (param.nativeType.mapping === PointerMapping.DATA_INT) expression else "(int)$expression" }
             }
 
     private fun PrintWriter.generateCodeBeforeNative(code: Code, alternative: Boolean, hasFinally: Boolean) {
         printCode(code.javaBeforeNative, alternative)
 
         if (hasFinally) {
-            if (code.javaFinally.any { (statement) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
+            if (code.javaFinally.any { (statement, _) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
                 val returnsObject = returns.nativeType is WrappedPointerType
                 val returnType = if (returnsObject) returns.nativeType.className else returns.nativeMethodType(nullable = true)
 
@@ -1087,7 +1086,7 @@ class Func(
         val finally = code.getStatements(code.javaFinally, alternative)
         if (hasStack || finally.isNotEmpty()) {
             println("$t$t} finally {")
-            finally.forEach { (statement) ->
+            finally.forEach { (statement, _) ->
                 println(statement)
             }
             if (hasStack)
@@ -1113,7 +1112,7 @@ class Func(
         print("$t$t")
         if (!(returns.isVoid || returns.isStructValue)) {
             if (returnLater || returns.nativeType.isPointerData) {
-                if (!hasFinally || code.javaFinally.none { (statement) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
+                if (!hasFinally || code.javaFinally.none { (statement, _) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
                     print("$returnType ")
                 }
                 print("$RESULT = ")
@@ -1482,7 +1481,6 @@ class Func(
                         when (pointerType.elementType) {
                             is CharSequenceType   -> "CharSequence"
                             is WrappedPointerType -> pointerType.elementType.className
-                            is StructType         -> it.javaMethodType
                             is PointerType<*>     -> "long"
                             else                  -> pointerType.elementType.javaMethodType
                         },

@@ -56,11 +56,11 @@ class AutoSizeMember(
 
 class AutoSizeIndirect(
     override val reference: String,
-    vararg val dependent: String
+    private vararg val dependent: String
 ) : StructMemberModifier, ReferenceModifier {
     override val isSpecial = true
 
-    internal val references: Sequence<String> = sequenceOf(reference) + dependent.asSequence()
+    private val references: Sequence<String> = sequenceOf(reference) + dependent.asSequence()
 
     internal fun members(members: Sequence<StructMember>) = references.map { ref -> members.first { it.name == ref } }
 

@@ -273,7 +273,7 @@ class ConstantBlock<T : Any>(
 
     private fun PrintWriter.printConstant(constant: Constant<T>, indent: String, alignment: Int) {
         print("$indent${getConstantName(constant.name)}")
-        (0 until alignment - constant.name.length).forEach {
+        repeat(alignment - constant.name.length) {
             print(' ')
         }
 

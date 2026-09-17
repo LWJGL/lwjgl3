@@ -58,7 +58,7 @@ abstract class APIBinding(
 
     protected fun List<NativeClass>.getFunctionPointers(predicate: (NativeClass) -> Boolean = { it.hasNativeFunctions }) = this.asSequence()
         .filter(predicate)
-        .flatMap { it.functions.asSequence() }
+        .flatMap { it.functions }
         .filter { !it.has<Reuse>() && !it.has<Macro>() }
         .toList()
 
@@ -350,7 +350,7 @@ class NativeClass internal constructor(
                 }
             }) || hasLibFFI
 
-            if ((hasFunctions || binding != null) && module !== Module.CORE) {
+            if (module !== Module.CORE) {
                 println("import org.lwjgl.system.*;")
             }
 

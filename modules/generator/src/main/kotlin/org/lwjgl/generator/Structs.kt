@@ -907,7 +907,7 @@ $indentation}"""
                 val classInitSet = HashSet<NativeType>()
                 for (member in visibleMembers) {
                     if (classInitSet.contains(member.nativeType)) {
-                        continue;
+                        continue
                     }
                     if (member.nativeType is StructType && member.nativeType.name != ANONYMOUS) {
                         print("\n$t$t${member.nativeType.javaMethodType}.createSafe(NULL);")

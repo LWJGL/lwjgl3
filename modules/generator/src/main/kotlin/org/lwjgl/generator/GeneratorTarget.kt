@@ -93,7 +93,7 @@ internal class Preamble {
     internal fun printNative(writer: PrintWriter) {
         nativeDirectives
             .filter { (_, beforeIncludes) -> beforeIncludes }
-            .forEach { (expression) ->
+            .forEach { (expression, _) ->
                 writer.println(expression)
             }
 
@@ -104,7 +104,7 @@ internal class Preamble {
 
         nativeDirectives
             .filter { (_, beforeIncludes) -> !beforeIncludes }
-            .forEach { (expression) ->
+            .forEach { (expression, _) ->
                 writer.println(expression)
             }
     }

@@ -52,7 +52,7 @@ class AutoSizeFactor(
     val expression: String
 ) {
     companion object {
-        const val OPERAND = "\$operand"
+        const val OPERAND = $$"$operand"
 
         fun div(expression: String) = AutoSizeFactor("/", "*", expression)
         fun mul(expression: String) = AutoSizeFactor("*", "/", expression)
@@ -285,7 +285,7 @@ class Return(
 }
 
 /** Used for simple return values. */
-val ReturnParam = Return("", null)
+val ReturnParam = Return("")
 
 /** Marks a buffer parameter to transform to a single element value in an alternative method. */
 class SingleValue(val newName: String) : ParameterModifier {
