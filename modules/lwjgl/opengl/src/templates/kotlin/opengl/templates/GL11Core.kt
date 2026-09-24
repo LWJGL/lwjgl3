@@ -9,7 +9,7 @@ import opengl.*
 import opengl.BufferType.*
 
 val GL11C = "GL11C".nativeClassGL("GL11C") {
-    IntConstant(
+    ints(
         "NEVER"..0x0200,
         "LESS"..0x0201,
         "EQUAL"..0x0202,
@@ -20,13 +20,13 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "ALWAYS"..0x0207
     )
 
-    IntConstant(
+    ints(
         "DEPTH_BUFFER_BIT"..0x00000100,
         "STENCIL_BUFFER_BIT"..0x00000400,
         "COLOR_BUFFER_BIT"..0x00004000
     )
 
-    IntConstant(
+    ints(
         "POINTS"..0x0000,
         "LINES"..0x0001,
         "LINE_LOOP"..0x0002,
@@ -37,7 +37,7 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "QUADS"..0x0007
     )
 
-    IntConstant(
+    ints(
         "ZERO".."0",
         "ONE".."1",
         "SRC_COLOR"..0x0300,
@@ -48,7 +48,7 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "ONE_MINUS_DST_ALPHA"..0x0305
     )
 
-    IntConstant(
+    ints(
         /*      ZERO */
         /*      ONE */
         "DST_COLOR"..0x0306,
@@ -56,12 +56,12 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "SRC_ALPHA_SATURATE"..0x0308
     )
 
-    IntConstant(
+    ints(
         "TRUE".."1",
         "FALSE".."0"
     )
 
-    IntConstant(
+    ints(
         "BYTE"..0x1400,
         "UNSIGNED_BYTE"..0x1401,
         "SHORT"..0x1402,
@@ -72,7 +72,7 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "DOUBLE"..0x140A
     )
 
-    IntConstant(
+    ints(
         "NONE".."0",
         "FRONT_LEFT"..0x0400,
         "FRONT_RIGHT"..0x0401,
@@ -85,7 +85,7 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "FRONT_AND_BACK"..0x0408
     )
 
-    IntConstant(
+    ints(
         "NO_ERROR".."0",
         "INVALID_ENUM"..0x0500,
         "INVALID_VALUE"..0x0501,
@@ -95,12 +95,12 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "OUT_OF_MEMORY"..0x0505
     )
 
-    IntConstant(
+    ints(
         "CW"..0x0900,
         "CCW"..0x0901
     )
 
-    IntConstant(
+    ints(
         "POINT_SIZE"..0x0B11,
         "POINT_SIZE_RANGE"..0x0B12,
         "POINT_SIZE_GRANULARITY"..0x0B13,
@@ -163,7 +163,7 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "TEXTURE_2D"..0x0DE1
     )
 
-    IntConstant(
+    ints(
         /*      TEXTURE_MAG_FILTER */
         /*      TEXTURE_MIN_FILTER */
         /*      TEXTURE_WRAP_S */
@@ -178,13 +178,13 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         /*      TEXTURE_ALPHA_SIZE */
     )
 
-    IntConstant(
+    ints(
         "DONT_CARE"..0x1100,
         "FASTEST"..0x1101,
         "NICEST"..0x1102
     )
 
-    IntConstant(
+    ints(
         "CLEAR"..0x1500,
         "AND"..0x1501,
         "AND_REVERSE"..0x1502,
@@ -203,17 +203,17 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "SET"..0x150F
     )
 
-    IntConstant(
+    ints(
         "TEXTURE"..0x1702
     )
 
-    IntConstant(
+    ints(
         "COLOR"..0x1800,
         "DEPTH"..0x1801,
         "STENCIL"..0x1802
     )
 
-    IntConstant(
+    ints(
         "STENCIL_INDEX"..0x1901,
         "DEPTH_COMPONENT"..0x1902,
         "RED"..0x1903,
@@ -224,13 +224,13 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "RGBA"..0x1908
     )
 
-    IntConstant(
+    ints(
         "POINT"..0x1B00,
         "LINE"..0x1B01,
         "FILL"..0x1B02
     )
 
-    IntConstant(
+    ints(
         /*      ZERO */
         "KEEP"..0x1E00,
         "REPLACE"..0x1E01,
@@ -239,19 +239,19 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         /*      INVERT */
     )
 
-    IntConstant(
+    ints(
         "VENDOR"..0x1F00,
         "RENDERER"..0x1F01,
         "VERSION"..0x1F02,
         "EXTENSIONS"..0x1F03
     )
 
-    IntConstant(
+    ints(
         "NEAREST"..0x2600,
         "LINEAR"..0x2601
     )
 
-    IntConstant(
+    ints(
         /*      NEAREST */
         /*      LINEAR */
         "NEAREST_MIPMAP_NEAREST"..0x2700,
@@ -260,7 +260,7 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "LINEAR_MIPMAP_LINEAR"..0x2703
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_MAG_FILTER"..0x2800,
         "TEXTURE_MIN_FILTER"..0x2801,
         "TEXTURE_WRAP_S"..0x2802,
@@ -269,11 +269,11 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         /*      TEXTURE_PRIORITY */
     )
 
-    IntConstant(
+    ints(
         "REPEAT"..0x2901
     )
 
-    IntConstant(
+    ints(
         "POLYGON_OFFSET_FACTOR"..0x8038,
         "POLYGON_OFFSET_UNITS"..0x2A00,
         "POLYGON_OFFSET_POINT"..0x2A01,
@@ -281,7 +281,7 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "POLYGON_OFFSET_FILL"..0x8037
     )
 
-    IntConstant(
+    ints(
         "R3_G3_B2"..0x2A10,
         "RGB4"..0x804F,
         "RGB5"..0x8050,
@@ -304,12 +304,12 @@ val GL11C = "GL11C".nativeClassGL("GL11C") {
         "PROXY_TEXTURE_2D"..0x8064
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_1D"..0x8068,
         "TEXTURE_BINDING_2D"..0x8069
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY"..0x8074
     )
 

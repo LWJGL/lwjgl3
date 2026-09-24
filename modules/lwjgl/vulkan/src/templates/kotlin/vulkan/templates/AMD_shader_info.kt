@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_shader_info = "AMDShaderInfo".nativeClassVK("AMD_shader_info", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_SHADER_INFO_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_SHADER_INFO_EXTENSION_NAME".."VK_AMD_shader_info"
     )
 
-    EnumConstant(
+    VkShaderInfoTypeAMD.values(
         "SHADER_INFO_TYPE_STATISTICS_AMD".."0",
         "SHADER_INFO_TYPE_BINARY_AMD".."1",
         "SHADER_INFO_TYPE_DISASSEMBLY_AMD".."2"

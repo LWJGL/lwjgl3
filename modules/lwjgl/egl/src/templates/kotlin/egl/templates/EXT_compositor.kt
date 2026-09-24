@@ -8,15 +8,15 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_compositor = "EXTCompositor".nativeClassEGL("EXT_compositor", postfix = EXT) {
-    IntConstant(
+    ints(
         "PRIMARY_COMPOSITOR_CONTEXT_EXT"..0x3460
     )
 
-    IntConstant(
+    ints(
         "EXTERNAL_REF_ID_EXT"..0x3461
     )
 
-    IntConstant(
+    ints(
         "COMPOSITOR_DROP_NEWEST_FRAME_EXT"..0x3462,
         "COMPOSITOR_KEEP_NEWEST_FRAME_EXT"..0x3463
     )

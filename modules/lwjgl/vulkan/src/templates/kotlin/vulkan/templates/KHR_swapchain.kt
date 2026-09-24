@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_swapchain = "KHRSwapchain".nativeClassVK("KHR_swapchain", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SWAPCHAIN_SPEC_VERSION".."70"
     )
 
-    StringConstant(
+    strings(
         "KHR_SWAPCHAIN_EXTENSION_NAME".."VK_KHR_swapchain"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR".."1000001000",
         "STRUCTURE_TYPE_PRESENT_INFO_KHR".."1000001001",
         "STRUCTURE_TYPE_DEVICE_GROUP_PRESENT_CAPABILITIES_KHR".."1000060007",
@@ -28,29 +28,29 @@ val KHR_swapchain = "KHRSwapchain".nativeClassVK("KHR_swapchain", type = "device
         "STRUCTURE_TYPE_DEVICE_GROUP_SWAPCHAIN_CREATE_INFO_KHR".."1000060012"
     )
 
-    EnumConstant(
+    VkImageLayout.values(
         "IMAGE_LAYOUT_PRESENT_SRC_KHR".."1000001002"
     )
 
-    EnumConstant(
+    VkResult.values(
         "SUBOPTIMAL_KHR".."1000001003",
         "ERROR_OUT_OF_DATE_KHR".."-1000001004"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_SWAPCHAIN_KHR".."1000001000"
     )
 
-    EnumConstant(
-        "SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR".enum(0x00000001),
-        "SWAPCHAIN_CREATE_PROTECTED_BIT_KHR".enum(0x00000002)
+    VkSwapchainCreateFlagBitsKHR.values(
+        "SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR"..0x00000001,
+        "SWAPCHAIN_CREATE_PROTECTED_BIT_KHR"..0x00000002
     )
 
-    EnumConstant(
-        "DEVICE_GROUP_PRESENT_MODE_LOCAL_BIT_KHR".enum(0x00000001),
-        "DEVICE_GROUP_PRESENT_MODE_REMOTE_BIT_KHR".enum(0x00000002),
-        "DEVICE_GROUP_PRESENT_MODE_SUM_BIT_KHR".enum(0x00000004),
-        "DEVICE_GROUP_PRESENT_MODE_LOCAL_MULTI_DEVICE_BIT_KHR".enum(0x00000008)
+    VkDeviceGroupPresentModeFlagBitsKHR.values(
+        "DEVICE_GROUP_PRESENT_MODE_LOCAL_BIT_KHR"..0x00000001,
+        "DEVICE_GROUP_PRESENT_MODE_REMOTE_BIT_KHR"..0x00000002,
+        "DEVICE_GROUP_PRESENT_MODE_SUM_BIT_KHR"..0x00000004,
+        "DEVICE_GROUP_PRESENT_MODE_LOCAL_MULTI_DEVICE_BIT_KHR"..0x00000008
     )
 
     VkResult(

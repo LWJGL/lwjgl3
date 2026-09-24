@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_MSADPCM = "SOFTMSADPCM".nativeClassAL("SOFT_MSADPCM") {
-    IntConstant(
+    ints(
         "FORMAT_MONO_MSADPCM_SOFT"..0x1302,
         "FORMAT_STEREO_MSADPCM_SOFT"..0x1303
     )

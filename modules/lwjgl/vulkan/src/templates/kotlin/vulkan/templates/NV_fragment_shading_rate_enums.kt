@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_fragment_shading_rate_enums = "NVFragmentShadingRateEnums".nativeClassVK("NV_fragment_shading_rate_enums", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_FRAGMENT_SHADING_RATE_ENUMS_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_FRAGMENT_SHADING_RATE_ENUMS_EXTENSION_NAME".."VK_NV_fragment_shading_rate_enums"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_PROPERTIES_NV".."1000326000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_ENUMS_FEATURES_NV".."1000326001",
         "STRUCTURE_TYPE_PIPELINE_FRAGMENT_SHADING_RATE_ENUM_STATE_CREATE_INFO_NV".."1000326002"
     )
 
-    EnumConstant(
+    VkFragmentShadingRateNV.values(
         "FRAGMENT_SHADING_RATE_1_INVOCATION_PER_PIXEL_NV".."0",
         "FRAGMENT_SHADING_RATE_1_INVOCATION_PER_1X2_PIXELS_NV".."1",
         "FRAGMENT_SHADING_RATE_1_INVOCATION_PER_2X1_PIXELS_NV".."4",
@@ -38,7 +38,7 @@ val NV_fragment_shading_rate_enums = "NVFragmentShadingRateEnums".nativeClassVK(
         "FRAGMENT_SHADING_RATE_NO_INVOCATIONS_NV".."15"
     )
 
-    EnumConstant(
+    VkFragmentShadingRateTypeNV.values(
         "FRAGMENT_SHADING_RATE_TYPE_FRAGMENT_SIZE_NV".."0",
         "FRAGMENT_SHADING_RATE_TYPE_ENUMS_NV".."1"
     )

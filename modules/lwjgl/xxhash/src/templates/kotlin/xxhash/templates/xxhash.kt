@@ -20,22 +20,22 @@ val xxhash = "XXHash".nativeClass(Module.XXHASH, prefix = "XXH", prefixMethod = 
 #endif
 ENABLE_WARNINGS()""")
 
-    EnumConstant(
-        "OK".enum,
-        "ERROR".enum
+    XXH_errorcode.values(
+        "OK",
+        "ERROR"
     )
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR".."0",
         "VERSION_MINOR".."8",
         "VERSION_RELEASE".."3"
     )
 
-    IntConstant(
+    ints(
         "VERSION_NUMBER".."(XXH_VERSION_MAJOR *100*100 + XXH_VERSION_MINOR *100 + XXH_VERSION_RELEASE)"
     )
 
-    IntConstant(
+    ints(
         "XXH3_SECRET_SIZE_MIN"..136,
         "XXH3_INTERNALBUFFER_SIZE".."256",
         "XXH3_SECRET_DEFAULT_SIZE".."192",

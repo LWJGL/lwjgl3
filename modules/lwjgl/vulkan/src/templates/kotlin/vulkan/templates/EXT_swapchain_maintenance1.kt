@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_swapchain_maintenance1 = "EXTSwapchainMaintenance1".nativeClassVK("EXT_swapchain_maintenance1", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SWAPCHAIN_MAINTENANCE_1_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SWAPCHAIN_MAINTENANCE_1_EXTENSION_NAME".."VK_EXT_swapchain_maintenance1"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_EXT".."1000275000",
         "STRUCTURE_TYPE_SWAPCHAIN_PRESENT_FENCE_INFO_EXT".."1000275001",
         "STRUCTURE_TYPE_SWAPCHAIN_PRESENT_MODES_CREATE_INFO_EXT".."1000275002",
@@ -26,8 +26,8 @@ val EXT_swapchain_maintenance1 = "EXTSwapchainMaintenance1".nativeClassVK("EXT_s
         "STRUCTURE_TYPE_RELEASE_SWAPCHAIN_IMAGES_INFO_EXT".."1000275005"
     )
 
-    EnumConstant(
-        "SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT".enum(0x00000008)
+    VkSwapchainCreateFlagBitsKHR.values(
+        "SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT"..0x00000008
     )
 
     VkResult(

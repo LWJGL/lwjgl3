@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_camera_image = "BDCameraImage".nativeClassXR("BD_camera_image", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_camera_image_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "BD_CAMERA_IMAGE_EXTENSION_NAME".."XR_BD_camera_image"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_CAMERA_UNAVAILABLE_BD".."-1000755000",
         "ERROR_CAMERA_OCCUPIED_BD".."-1000755001",
         "ERROR_CAMERA_CAPTURE_SESSION_CAPTURING_BD".."-1000755002",
@@ -29,7 +29,7 @@ val BD_camera_image = "BDCameraImage".nativeClassXR("BD_camera_image", type = "i
         "ERROR_IMAGE_BUFFER_EXHAUSTED_BD".."-1000755008"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_AVAILABLE_CAMERAS_ENUMERATE_INFO_BD".."1000755000",
         "TYPE_CAMERA_PROPERTIES_GET_INFO_BD".."1000755001",
         "TYPE_CAMERA_PROPERTIES_BD".."1000755002",
@@ -64,47 +64,47 @@ val BD_camera_image = "BDCameraImage".nativeClassXR("BD_camera_image", type = "i
         "TYPE_AVAILABLE_CAMERA_BD".."1000755031"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_CAMERA_DEVICE_BD".."1000755000",
         "OBJECT_TYPE_CAMERA_CAPTURE_SESSION_BD".."1000755001"
     )
 
-    EnumConstant(
+    XrCameraPropertyTypeBD.values(
         "CAMERA_PROPERTY_TYPE_FACING_BD".."1",
         "CAMERA_PROPERTY_TYPE_POSITION_BD".."2",
         "CAMERA_PROPERTY_TYPE_CAMERA_TYPE_BD".."3"
     )
 
-    EnumConstant(
+    XrCameraFacingBD.values(
         "CAMERA_FACING_WORLD_BD".."1"
     )
 
-    EnumConstant(
+    XrCameraPositionBD.values(
         "CAMERA_POSITION_UNSPECIFIED_BD".."1",
         "CAMERA_POSITION_LEFT_BD".."2",
         "CAMERA_POSITION_RIGHT_BD".."3"
     )
 
-    EnumConstant(
+    XrCameraTypeBD.values(
         "CAMERA_TYPE_PASSTHROUGH_COLOR_BD".."1"
     )
 
-    EnumConstant(
+    XrCameraCapabilityTypeBD.values(
         "CAMERA_CAPABILITY_TYPE_IMAGE_RESOLUTION_AND_FRAME_RATE_BD".."1",
         "CAMERA_CAPABILITY_TYPE_IMAGE_FORMAT_BD".."2",
         "CAMERA_CAPABILITY_TYPE_DATA_TRANSFER_TYPE_BD".."3",
         "CAMERA_CAPABILITY_TYPE_CAMERA_MODEL_BD".."4"
     )
 
-    EnumConstant(
+    XrCameraDataTransferTypeBD.values(
         "CAMERA_DATA_TRANSFER_TYPE_RAW_BUFFER_BD".."1"
     )
 
-    EnumConstant(
+    XrCameraImageFormatBD.values(
         "CAMERA_IMAGE_FORMAT_RGBA_8888_BD".."1"
     )
 
-    EnumConstant(
+    XrCameraModelBD.values(
         "CAMERA_MODEL_PINHOLE_BD".."1"
     )
 

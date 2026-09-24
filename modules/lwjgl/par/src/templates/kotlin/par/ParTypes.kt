@@ -8,8 +8,8 @@ import org.lwjgl.generator.*
 
 // par_octasphere
 
-val par_octasphere_uv_mode = "par_octasphere_uv_mode".enumType
-val par_octasphere_normals_mode = "par_octasphere_normals_mode".enumType
+val par_octasphere_uv_mode = "par_octasphere_uv_mode".enum
+val par_octasphere_normals_mode = "par_octasphere_normals_mode".enum
 
 val par_octasphere_config = struct(Module.PAR, "ParOctasphereConfig", nativeName = "par_octasphere_config") {
     float("corner_radius")

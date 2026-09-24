@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_relaxed_block_layout = "KHRRelaxedBlockLayout".nativeClassVK("KHR_relaxed_block_layout", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_RELAXED_BLOCK_LAYOUT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_RELAXED_BLOCK_LAYOUT_EXTENSION_NAME".."VK_KHR_relaxed_block_layout"
     )
 }

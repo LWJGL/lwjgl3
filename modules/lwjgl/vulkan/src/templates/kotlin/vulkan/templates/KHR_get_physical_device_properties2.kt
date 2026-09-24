@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_get_physical_device_properties2 = "KHRGetPhysicalDeviceProperties2".nativeClassVK("KHR_get_physical_device_properties2", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_EXTENSION_NAME".."VK_KHR_get_physical_device_properties2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2_KHR".."1000059000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2_KHR".."1000059001",
         "STRUCTURE_TYPE_FORMAT_PROPERTIES_2_KHR".."1000059002",

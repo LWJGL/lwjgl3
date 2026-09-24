@@ -8,11 +8,11 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_platform_xcb = "EXTPlatformXCB".nativeClassEGL("EXT_platform_xcb", postfix = EXT) {
-    IntConstant(
+    ints(
         "PLATFORM_XCB_EXT"..0x31DC
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_XCB_SCREEN_EXT"..0x31DE
     )
 }

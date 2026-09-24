@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_holographic_window_attachment = "MSFTHolographicWindowAttachment".nativeClassXR("MSFT_holographic_window_attachment", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_holographic_window_attachment_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "MSFT_HOLOGRAPHIC_WINDOW_ATTACHMENT_EXTENSION_NAME".."XR_MSFT_holographic_window_attachment"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_HOLOGRAPHIC_WINDOW_ATTACHMENT_MSFT".."1000063000"
     )
 }

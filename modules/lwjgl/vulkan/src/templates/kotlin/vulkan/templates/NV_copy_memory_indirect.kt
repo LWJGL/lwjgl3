@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_copy_memory_indirect = "NVCopyMemoryIndirect".nativeClassVK("NV_copy_memory_indirect", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_COPY_MEMORY_INDIRECT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_COPY_MEMORY_INDIRECT_EXTENSION_NAME".."VK_NV_copy_memory_indirect"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_FEATURES_NV".."1000426000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_NV".."1000426001"
     )

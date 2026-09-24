@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_il_program = "KHRILProgram".nativeClassCL("khr_il_program", KHR) {
-    IntConstant(
+    ints(
         "DEVICE_IL_VERSION_KHR"..0x105B
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_IL_KHR"..0x1169
     )
 

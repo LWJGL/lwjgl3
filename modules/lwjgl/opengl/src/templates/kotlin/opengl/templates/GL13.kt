@@ -12,7 +12,7 @@ val GL13 = "GL13".nativeClassGL("GL13") {
 
     // ARB_texture_compression
 
-    IntConstant(
+    ints(
         "COMPRESSED_ALPHA"..0x84E9,
         "COMPRESSED_LUMINANCE"..0x84EA,
         "COMPRESSED_LUMINANCE_ALPHA"..0x84EB,
@@ -21,16 +21,16 @@ val GL13 = "GL13".nativeClassGL("GL13") {
         "COMPRESSED_RGBA"..0x84EE
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_COMPRESSION_HINT"..0x84EF
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_COMPRESSED_IMAGE_SIZE"..0x86A0,
         "TEXTURE_COMPRESSED"..0x86A1
     )
 
-    IntConstant(
+    ints(
         "NUM_COMPRESSED_TEXTURE_FORMATS"..0x86A2,
         "COMPRESSED_TEXTURE_FORMATS"..0x86A3
     )
@@ -45,20 +45,20 @@ val GL13 = "GL13".nativeClassGL("GL13") {
 
     // ARB_texture_cube_map
 
-    IntConstant(
+    ints(
         "NORMAL_MAP"..0x8511,
         "REFLECTION_MAP"..0x8512
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP"..0x8513
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_CUBE_MAP"..0x8514
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_POSITIVE_X"..0x8515,
         "TEXTURE_CUBE_MAP_NEGATIVE_X"..0x8516,
         "TEXTURE_CUBE_MAP_POSITIVE_Y"..0x8517,
@@ -67,28 +67,28 @@ val GL13 = "GL13".nativeClassGL("GL13") {
         "TEXTURE_CUBE_MAP_NEGATIVE_Z"..0x851A
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_CUBE_MAP"..0x851B
     )
 
-    IntConstant(
+    ints(
         "MAX_CUBE_MAP_TEXTURE_SIZE"..0x851C
     )
 
     // ARB_multisample
 
-    IntConstant(
+    ints(
         "MULTISAMPLE"..0x809D,
         "SAMPLE_ALPHA_TO_COVERAGE"..0x809E,
         "SAMPLE_ALPHA_TO_ONE"..0x809F,
         "SAMPLE_COVERAGE"..0x80A0
     )
 
-    IntConstant(
+    ints(
         "MULTISAMPLE_BIT"..0x20000000
     )
 
-    IntConstant(
+    ints(
         "SAMPLE_BUFFERS"..0x80A8,
         "SAMPLES"..0x80A9,
         "SAMPLE_COVERAGE_VALUE"..0x80AA,
@@ -99,7 +99,7 @@ val GL13 = "GL13".nativeClassGL("GL13") {
 
     // ARB_multitexture
 
-    IntConstant(
+    ints(
         "TEXTURE0"..0x84C0,
         "TEXTURE1"..0x84C1,
         "TEXTURE2"..0x84C2,
@@ -134,7 +134,7 @@ val GL13 = "GL13".nativeClassGL("GL13") {
         "TEXTURE31"..0x84DF
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_TEXTURE"..0x84E0,
         "CLIENT_ACTIVE_TEXTURE"..0x84E1,
         "MAX_TEXTURE_UNITS"..0x84E2
@@ -220,11 +220,11 @@ val GL13 = "GL13".nativeClassGL("GL13") {
 
     // ARB_texture_env_combine
 
-    IntConstant(
+    ints(
         "COMBINE"..0x8570
     )
 
-    IntConstant(
+    ints(
         "COMBINE_RGB"..0x8571,
         "COMBINE_ALPHA"..0x8572,
         "SOURCE0_RGB"..0x8580,
@@ -242,13 +242,13 @@ val GL13 = "GL13".nativeClassGL("GL13") {
         "RGB_SCALE"..0x8573
     )
 
-    IntConstant(
+    ints(
         "ADD_SIGNED"..0x8574,
         "INTERPOLATE"..0x8575,
         "SUBTRACT"..0x84E7
     )
 
-    IntConstant(
+    ints(
         "CONSTANT"..0x8576,
         "PRIMARY_COLOR"..0x8577,
         "PREVIOUS"..0x8578
@@ -256,20 +256,20 @@ val GL13 = "GL13".nativeClassGL("GL13") {
 
     // ARB_texture_env_dot3
 
-    IntConstant(
+    ints(
         "DOT3_RGB"..0x86AE,
         "DOT3_RGBA"..0x86AF
     )
 
     // ARB_texture_border_clamp
 
-    IntConstant(
+    ints(
         "CLAMP_TO_BORDER"..0x812D
     )
 
     // ARB_transpose_matrix
 
-    IntConstant(
+    ints(
         "TRANSPOSE_MODELVIEW_MATRIX"..0x84E3,
         "TRANSPOSE_PROJECTION_MATRIX"..0x84E4,
         "TRANSPOSE_TEXTURE_MATRIX"..0x84E5,

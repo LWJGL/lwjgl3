@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_compressed_texture_pixel_storage = "ARBCompressedTexturePixelStorage".nativeClassGL("ARB_compressed_texture_pixel_storage") {
-    IntConstant(
+    ints(
         "UNPACK_COMPRESSED_BLOCK_WIDTH"..0x9127,
         "UNPACK_COMPRESSED_BLOCK_HEIGHT"..0x9128,
         "UNPACK_COMPRESSED_BLOCK_DEPTH"..0x9129,

@@ -9,30 +9,30 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_mesh_shader = "NVMeshShader".nativeClassVK("NV_mesh_shader", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_MESH_SHADER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_MESH_SHADER_EXTENSION_NAME".."VK_NV_mesh_shader"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_NV".."1000202000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_NV".."1000202001"
     )
 
-    EnumConstant(
-        "SHADER_STAGE_TASK_BIT_NV".enum(0x00000040),
-        "SHADER_STAGE_MESH_BIT_NV".enum(0x00000080)
+    VkShaderStageFlagBits.values(
+        "SHADER_STAGE_TASK_BIT_NV"..0x00000040,
+        "SHADER_STAGE_MESH_BIT_NV"..0x00000080
     )
 
-    EnumConstant(
-        "PIPELINE_STAGE_TASK_SHADER_BIT_NV".enum(0x00080000),
-        "PIPELINE_STAGE_MESH_SHADER_BIT_NV".enum(0x00100000)
+    VkPipelineStageFlagBits.values(
+        "PIPELINE_STAGE_TASK_SHADER_BIT_NV"..0x00080000,
+        "PIPELINE_STAGE_MESH_SHADER_BIT_NV"..0x00100000
     )
 
-    EnumConstant(
+    VkIndirectCommandsTokenTypeEXT.values(
         "INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_MESH_TASKS_NV_EXT".."1000202002",
         "INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_MESH_TASKS_COUNT_NV_EXT".."1000202003"
     )

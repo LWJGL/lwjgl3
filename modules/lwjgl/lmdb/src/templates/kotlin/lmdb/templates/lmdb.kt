@@ -14,116 +14,116 @@ val lmdb = "LMDB".nativeClass(Module.LMDB, prefix = "MDB", prefixMethod = "mdb_"
 #include "lmdb.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR".."1",
         "VERSION_MINOR".."0",
         "VERSION_PATCH".."1"
     )
 
-    IntConstant("VERSION_FULL".."(MDB_VERSION_MAJOR << 24) | (MDB_VERSION_MINOR << 16) | MDB_VERSION_PATCH")
+    ints("VERSION_FULL".."(MDB_VERSION_MAJOR << 24) | (MDB_VERSION_MINOR << 16) | MDB_VERSION_PATCH")
 
-    StringConstant("VERSION_DATE".."Aug 6, 2026")
-    StringConstant(
+    strings("VERSION_DATE".."Aug 6, 2026")
+    strings(
         "VERSION_STRING".expr("String.format(\"LMDB %d.%d.%d: (%s)\", MDB_VERSION_MAJOR, MDB_VERSION_MINOR, MDB_VERSION_PATCH, MDB_VERSION_DATE)")
     )
 
-    EnumConstant(
-        "FIXEDMAP".enum(0x01),
-        "ENCRYPT".enum(0x2000),
-        "NOSUBDIR".enum(0x4000),
-        "NOSYNC".enum(0x10000),
-        "RDONLY".enum(0x20000),
-        "NOMETASYNC".enum(0x40000),
-        "WRITEMAP".enum(0x80000),
-        "MAPASYNC".enum(0x100000),
-        "NOTLS".enum(0x200000),
-        "NOLOCK".enum(0x400000),
-        "NORDAHEAD".enum(0x800000),
-        "NOMEMINIT".enum(0x1000000),
-        "PREVSNAPSHOT".enum(0x2000000),
-        "REMAP_CHUNKS".enum(0x4000000)
+    ints(
+        "FIXEDMAP"..0x01,
+        "ENCRYPT"..0x2000,
+        "NOSUBDIR"..0x4000,
+        "NOSYNC"..0x10000,
+        "RDONLY"..0x20000,
+        "NOMETASYNC"..0x40000,
+        "WRITEMAP"..0x80000,
+        "MAPASYNC"..0x100000,
+        "NOTLS"..0x200000,
+        "NOLOCK"..0x400000,
+        "NORDAHEAD"..0x800000,
+        "NOMEMINIT"..0x1000000,
+        "PREVSNAPSHOT"..0x2000000,
+        "REMAP_CHUNKS"..0x4000000
     )
 
-    EnumConstant(
-        "REVERSEKEY".enum(0x02),
-        "DUPSORT".enum(0x04),
-        "INTEGERKEY".enum(0x08),
-        "DUPFIXED".enum(0x10),
-        "INTEGERDUP".enum(0x20),
-        "REVERSEDUP".enum(0x40),
-        "CREATE".enum(0x40000)
+    ints(
+        "REVERSEKEY"..0x02,
+        "DUPSORT"..0x04,
+        "INTEGERKEY"..0x08,
+        "DUPFIXED"..0x10,
+        "INTEGERDUP"..0x20,
+        "REVERSEDUP"..0x40,
+        "CREATE"..0x40000
     )
 
-    EnumConstant(
-        "NOOVERWRITE".enum(0x10),
-        "NODUPDATA".enum(0x20),
-        "CURRENT".enum(0x40),
-        "RESERVE".enum(0x10000),
-        "APPEND".enum(0x20000),
-        "APPENDDUP".enum(0x40000),
-        "MULTIPLE".enum(0x80000)
+    ints(
+        "NOOVERWRITE"..0x10,
+        "NODUPDATA"..0x20,
+        "CURRENT"..0x40,
+        "RESERVE"..0x10000,
+        "APPEND"..0x20000,
+        "APPENDDUP"..0x40000,
+        "MULTIPLE"..0x80000
     )
 
-    EnumConstant(
-        "CP_COMPACT".enum(0x01)
+    ints(
+        "CP_COMPACT"..0x01
     )
 
-    EnumConstant(
-        "FIRST".enum,
-        "FIRST_DUP".enum,
-        "GET_BOTH".enum,
-        "GET_BOTH_RANGE".enum,
-        "GET_CURRENT".enum,
-        "GET_MULTIPLE".enum,
-        "LAST".enum,
-        "LAST_DUP".enum,
-        "NEXT".enum,
-        "NEXT_DUP".enum,
-        "NEXT_MULTIPLE".enum,
-        "NEXT_NODUP".enum,
-        "PREV".enum,
-        "PREV_DUP".enum,
-        "PREV_NODUP".enum,
-        "SET".enum,
-        "SET_KEY".enum,
-        "SET_RANGE".enum,
-        "PREV_MULTIPLE".enum
+    MDB_cursor_op.values(
+        "FIRST",
+        "FIRST_DUP",
+        "GET_BOTH",
+        "GET_BOTH_RANGE",
+        "GET_CURRENT",
+        "GET_MULTIPLE",
+        "LAST",
+        "LAST_DUP",
+        "NEXT",
+        "NEXT_DUP",
+        "NEXT_MULTIPLE",
+        "NEXT_NODUP",
+        "PREV",
+        "PREV_DUP",
+        "PREV_NODUP",
+        "SET",
+        "SET_KEY",
+        "SET_RANGE",
+        "PREV_MULTIPLE"
     )
 
-    EnumConstant(
-        "SUCCESS".enum("0"),
-        "KEYEXIST".enum("-30799"),
-        "NOTFOUND".enum("-30798"),
-        "PAGE_NOTFOUND".enum("-30797"),
-        "CORRUPTED".enum("-30796"),
-        "PANIC".enum("-30795"),
-        "VERSION_MISMATCH".enum("-30794"),
-        "INVALID".enum("-30793"),
-        "MAP_FULL".enum("-30792"),
-        "DBS_FULL".enum("-30791"),
-        "READERS_FULL".enum("-30790"),
-        "TLS_FULL".enum("-30789"),
-        "TXN_FULL".enum("-30788"),
-        "CURSOR_FULL".enum("-30787"),
-        "PAGE_FULL".enum("-30786"),
-        "MAP_RESIZED".enum("-30785"),
-        "INCOMPATIBLE".enum("-30784"),
-        "BAD_RSLOT".enum("-30783"),
-        "BAD_TXN".enum("-30782"),
-        "BAD_VALSIZE".enum("-30781"),
-        "BAD_DBI".enum("-30780"),
-        "PROBLEM".enum("-30779"),
-        "BAD_CHECKSUM".enum("-30778"),
-        "CRYPTO_FAIL".enum("-30777"),
-        "ENV_ENCRYPTION".enum("-30776"),
-        "TXN_PENDING".enum("-30775"),
-        "CANT_ROLLBACK".enum("-30774"),
-        "DBIS_BUSY".enum("-30773"),
-        "SHORT_WRITE".enum("-30772"),
-        "ENV_BUSY".enum("-30771"),
-        "IS_READONLY".enum("-30770"),
-        "ADDR_BUSY".enum("-30769"),
-        "LAST_ERRCODE".enum("MDB_ADDR_BUSY")
+    ints(
+        "SUCCESS".."0",
+        "KEYEXIST".."-30799",
+        "NOTFOUND".."-30798",
+        "PAGE_NOTFOUND".."-30797",
+        "CORRUPTED".."-30796",
+        "PANIC".."-30795",
+        "VERSION_MISMATCH".."-30794",
+        "INVALID".."-30793",
+        "MAP_FULL".."-30792",
+        "DBS_FULL".."-30791",
+        "READERS_FULL".."-30790",
+        "TLS_FULL".."-30789",
+        "TXN_FULL".."-30788",
+        "CURSOR_FULL".."-30787",
+        "PAGE_FULL".."-30786",
+        "MAP_RESIZED".."-30785",
+        "INCOMPATIBLE".."-30784",
+        "BAD_RSLOT".."-30783",
+        "BAD_TXN".."-30782",
+        "BAD_VALSIZE".."-30781",
+        "BAD_DBI".."-30780",
+        "PROBLEM".."-30779",
+        "BAD_CHECKSUM".."-30778",
+        "CRYPTO_FAIL".."-30777",
+        "ENV_ENCRYPTION".."-30776",
+        "TXN_PENDING".."-30775",
+        "CANT_ROLLBACK".."-30774",
+        "DBIS_BUSY".."-30773",
+        "SHORT_WRITE".."-30772",
+        "ENV_BUSY".."-30771",
+        "IS_READONLY".."-30770",
+        "ADDR_BUSY".."-30769",
+        "LAST_ERRCODE".."MDB_ADDR_BUSY"
     )
 
     charASCII.p(

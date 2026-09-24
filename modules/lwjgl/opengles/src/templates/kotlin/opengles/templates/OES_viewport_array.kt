@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_viewport_array = "OESViewportArray".nativeClassGLES("OES_viewport_array", postfix = OES) {
-    IntConstant(
+    ints(
         "MAX_VIEWPORTS_OES"..0x825B,
         "VIEWPORT_SUBPIXEL_BITS_OES"..0x825C,
         "VIEWPORT_BOUNDS_RANGE_OES"..0x825D,

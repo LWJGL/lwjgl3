@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val arm_core_id = "ARMCoreID".nativeClassCL("arm_core_id", ARM) {
-    IntConstant(
+    ints(
         "DEVICE_COMPUTE_UNITS_BITFIELD_ARM"..0x40BF
     )
 }

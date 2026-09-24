@@ -8,13 +8,13 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_surface_compression = "EXTSurfaceCompression".nativeClassEGL("EXT_surface_compression", postfix = EXT) {
-    IntConstant(
+    ints(
         "SURFACE_COMPRESSION_EXT"..0x34B0,
         "SURFACE_COMPRESSION_PLANE1_EXT"..0x328E,
         "SURFACE_COMPRESSION_PLANE2_EXT"..0x328F
     )
 
-    IntConstant(
+    ints(
         "SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT"..0x34B1,
         "SURFACE_COMPRESSION_FIXED_RATE_DEFAULT_EXT"..0x34B2,
         "SURFACE_COMPRESSION_FIXED_RATE_1BPC_EXT"..0x34B4,

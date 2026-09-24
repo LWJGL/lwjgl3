@@ -8,27 +8,27 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_SOFT_loopback_bformat = "SOFTLoopbackBformat".nativeClassALC("ALC_SOFT_loopback_bformat") {
-    IntConstant(
+    ints(
         "BFORMAT3D_SOFT"..0x1507
     )
 
-    IntConstant(
+    ints(
         "AMBISONIC_LAYOUT_SOFT"..0x1997,
         "AMBISONIC_SCALING_SOFT"..0x1998,
         "AMBISONIC_ORDER_SOFT"..0x1999
     )
 
-    IntConstant(
+    ints(
         "FUMA_SOFT"..0x0000,
         "ACN_SOFT"..0x0001
     )
 
-    IntConstant(
+    ints(
         "SN3D_SOFT"..0x0001,
         "N3D_SOFT"..0x0002
     )
 
-    IntConstant(
+    ints(
         "MAX_AMBISONIC_ORDER_SOFT"..0x199B
     )
 }

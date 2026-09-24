@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_swapchain_mutable_format = "KHRSwapchainMutableFormat".nativeClassVK("KHR_swapchain_mutable_format", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SWAPCHAIN_MUTABLE_FORMAT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SWAPCHAIN_MUTABLE_FORMAT_EXTENSION_NAME".."VK_KHR_swapchain_mutable_format"
     )
 
-    EnumConstant(
-        "SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR".enum(0x00000004)
+    VkSwapchainCreateFlagBitsKHR.values(
+        "SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR"..0x00000004
     )
 }

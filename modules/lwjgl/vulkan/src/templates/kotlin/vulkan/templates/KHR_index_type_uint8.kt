@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_index_type_uint8 = "KHRIndexTypeUint8".nativeClassVK("KHR_index_type_uint8", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_INDEX_TYPE_UINT8_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_INDEX_TYPE_UINT8_EXTENSION_NAME".."VK_KHR_index_type_uint8"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES_KHR".."1000265000"
     )
 
-    EnumConstant(
+    VkIndexType.values(
         "INDEX_TYPE_UINT8_KHR".."1000265000"
     )
 }

@@ -24,52 +24,52 @@ private fun parseConstant(header: Header, nativeName: String, value: String): St
     if (value.any { it.isLetter() }) {
         if (value.toDoubleOrNull() != null) {
             if (value.toDouble().toString() == value.toFloatOrNull()?.toString()) {
-                type = "Float"
+                type = "floats"
                 v = value
             } else {
-                type = "Double"
+                type = "doubles"
                 v = value
             }
         } else if (value.endsWith("ULL") && value.substring(0, value.length - 3).toULongOrNull() != null) {
-            type = "Long"
+            type = "longs"
             v = "/*FIXME:*/\"${value.substring(0, value.length - 3)}\""
         } else if (value.endsWith("LL") && value.substring(0, value.length - 2).toLongOrNull() != null) {
-            type = "Long"
+            type = "longs"
             v = value.substring(0, value.length - 2)
         } else if (value.endsWith("U") && value.substring(0, value.length - 1).toUIntOrNull() != null) {
-            type = "Int"
+            type = "ints"
             v = "/*FIXME:*/\"${value.substring(0, value.length - 1)}\""
         } else if (value.endsWith("L") && value.substring(0, value.length - 1).toIntOrNull() != null) {
-            type = "Int"
+            type = "ints"
             v = value.substring(0, value.length - 1)
         } else {
-            type = "Int"
+            type = "ints"
             v = "/*FIXME?*/\"$value\""
         }
     } else if (value.startsWith("0x") && value.toUIntOrNull(16) != null) {
-        type = "Int"
+        type = "ints"
         v = value
     } else if (value.startsWith("0x") && value.toULongOrNull(16) != null) {
-        type = "Long"
+        type = "longs"
         v = value
     } else if (value.toIntOrNull() != null) {
-        type = "Int"
+        type = "ints"
         v = "\"$value\""
     } else if (value.toUIntOrNull() != null) {
-        type = "Int"
+        type = "ints"
         v = "/*FIXME:*/\"$value\""
     } else if (value.toLongOrNull() != null) {
-        type = "Long"
+        type = "longs"
         v = "\"$value\""
     } else if (value.toULongOrNull() != null) {
-        type = "Long"
+        type = "longs"
         v = "/*FIXME:*/\"$value\""
     } else if (value.toDoubleOrNull() != null) {
         if (value.toDouble().toString() == value.toFloatOrNull()?.toString()) {
-            type = "Float"
+            type = "floats"
             v = value
         } else {
-            type = "Double"
+            type = "doubles"
             v = value
         }
     } else {
@@ -78,7 +78,7 @@ private fun parseConstant(header: Header, nativeName: String, value: String): St
         TODO()
     }
 
-    return "$t${type}Constant(\"$name\"..$v)${if (noPrefix) ".noPrefix()" else ""}"
+    return "$t$type(\"$name\"..$v)${if (noPrefix) ".noPrefix()" else ""}"
 }
 
 private fun parseStringConstant(header: Header, nativeName: String, value: String): String {
@@ -86,7 +86,7 @@ private fun parseStringConstant(header: Header, nativeName: String, value: Strin
 
     val name = if (noPrefix) nativeName else nativeName.substring(header.prefixConstant.length)
 
-    return "${t}StringConstant(\"$name\"..$value)${if (noPrefix) ".noPrefix()" else ""}"
+    return "${t}strings(\"$name\"..$value)${if (noPrefix) ".noPrefix()" else ""}"
 }
 
 private val COLLAPSE_REGEX = "\\n\\s*".toRegex()
@@ -108,12 +108,12 @@ internal class Enum(
     private val typedef: Boolean,
     val constants: List<EnumConstant>
 ) {
-    fun getTypedef(): String = parseSimpleType(name, if (typedef) name else "enum $name", "enumType")
+    fun getTypedef(): String = parseSimpleType(name, if (typedef) name else "enum $name", "enum")
 
     fun getDeclaration(context: ExtractionContext): String {
         val noPrefix = constants.any { !it.name.startsWith(context.header.prefixConstant) }
 
-        return """    EnumConstant(
+        return """    ${name.ifEmpty { "enum" }}.values(
         ${constants
             .mapIndexed { index, it ->
                 val renderValue = if (it.value.startsWith("0x") && it.value[2] == '0') {
@@ -137,7 +137,7 @@ internal class Enum(
                 }
 
                 val n = "\"${if (noPrefix) it.name else it.name.substring(context.header.prefixConstant.length)}\""
-                "$n.enum${if (v.isEmpty()) "" else "($v)"}"
+                if (v.isEmpty()) n else "$n..$v"
             }
             .joinToString(",\n$t$t")}
     )${if (noPrefix) ".noPrefix()" else ""}"""
@@ -249,7 +249,7 @@ private fun CXCursor.parseStructMembers(
 
                         if (fieldDecl.hasChild(CXChildVisit_Break) { true }) {
                             members.add(
-                                "$recordType${if (clang_Cursor_isAnonymous(fieldDecl))
+                                "$recordType${if (clang_Cursor_isAnonymous(fieldDecl)) // TODO: try Cursor_isAnonymousRecordDecl in newer Clang?
                                     ""
                                 else
                                     "(Module.${context.header.module}, \"$recordName\")"

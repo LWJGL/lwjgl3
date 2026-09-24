@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_shader_pixel_local_storage2 = "EXTShaderPixelLocalStorage2".nativeClassGLES("EXT_shader_pixel_local_storage2", postfix = EXT) {
-    IntConstant(
+    ints(
         "MAX_SHADER_COMBINED_LOCAL_STORAGE_FAST_SIZE_EXT"..0x9650,
         "MAX_SHADER_COMBINED_LOCAL_STORAGE_SIZE_EXT"..0x9651
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_INSUFFICIENT_SHADER_COMBINED_LOCAL_STORAGE_EXT"..0x9652
     )
 

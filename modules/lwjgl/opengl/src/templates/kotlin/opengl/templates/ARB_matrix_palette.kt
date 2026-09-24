@@ -9,31 +9,31 @@ import opengl.*
 import opengl.BufferType.*
 
 val ARB_matrix_palette = "ARBMatrixPalette".nativeClassGL("ARB_matrix_palette", postfix = ARB) {
-    IntConstant(
+    ints(
         "MATRIX_PALETTE_ARB"..0x8840
     )
 
-    IntConstant(
+    ints(
         "MAX_MATRIX_PALETTE_STACK_DEPTH_ARB"..0x8841,
         "MAX_PALETTE_MATRICES_ARB"..0x8842,
         "CURRENT_PALETTE_MATRIX_ARB"..0x8843
     )
 
-    IntConstant(
+    ints(
         "MATRIX_INDEX_ARRAY_ARB"..0x8844
     )
 
-    IntConstant(
+    ints(
         "CURRENT_MATRIX_INDEX_ARB"..0x8845
     )
 
-    IntConstant(
+    ints(
         "MATRIX_INDEX_ARRAY_SIZE_ARB"..0x8846,
         "MATRIX_INDEX_ARRAY_TYPE_ARB"..0x8847,
         "MATRIX_INDEX_ARRAY_STRIDE_ARB"..0x8848
     )
 
-    IntConstant(
+    ints(
         "MATRIX_INDEX_ARRAY_POINTER_ARB"..0x8849
     )
 

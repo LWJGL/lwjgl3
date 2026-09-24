@@ -88,21 +88,21 @@ val hb_shape_plan_t = "hb_shape_plan_t".opaque
 val hb_tag_t = typedef(uint32_t, "hb_tag_t")
 val hb_unicode_funcs_t = "hb_unicode_funcs_t".opaque
 
-val hb_buffer_cluster_level_t = "hb_buffer_cluster_level_t".enumType
-val hb_buffer_content_type_t = "hb_buffer_content_type_t".enumType
-val hb_buffer_diff_flags_t = "hb_buffer_diff_flags_t".enumType
-val hb_buffer_flags_t = "hb_buffer_flags_t".enumType
-val hb_buffer_serialize_flags_t = "hb_buffer_serialize_flags_t".enumType
-val hb_buffer_serialize_format_t = "hb_buffer_serialize_format_t".enumType
-val hb_direction_t = "hb_direction_t".enumType
-val hb_glyph_flags_t = "hb_glyph_flags_t".enumType
-val hb_memory_mode_t = "hb_memory_mode_t".enumType
-val hb_paint_composite_mode_t = "hb_paint_composite_mode_t".enumType
-val hb_paint_extend_t = "hb_paint_extend_t".enumType
-val hb_script_t = "hb_script_t".enumType
-val hb_style_tag_t = "hb_style_tag_t".enumType
-val hb_unicode_combining_class_t = "hb_unicode_combining_class_t".enumType
-val hb_unicode_general_category_t = "hb_unicode_general_category_t".enumType
+val hb_buffer_cluster_level_t = "hb_buffer_cluster_level_t".enum
+val hb_buffer_content_type_t = "hb_buffer_content_type_t".enum
+val hb_buffer_diff_flags_t = "hb_buffer_diff_flags_t".enum
+val hb_buffer_flags_t = "hb_buffer_flags_t".enum
+val hb_buffer_serialize_flags_t = "hb_buffer_serialize_flags_t".enum
+val hb_buffer_serialize_format_t = "hb_buffer_serialize_format_t".enum
+val hb_direction_t = "hb_direction_t".enum
+val hb_glyph_flags_t = "hb_glyph_flags_t".enum
+val hb_memory_mode_t = "hb_memory_mode_t".enum
+val hb_paint_composite_mode_t = "hb_paint_composite_mode_t".enum
+val hb_paint_extend_t = "hb_paint_extend_t".enum
+val hb_script_t = "hb_script_t".enum
+val hb_style_tag_t = "hb_style_tag_t".enum
+val hb_unicode_combining_class_t = "hb_unicode_combining_class_t".enum
+val hb_unicode_general_category_t = "hb_unicode_general_category_t".enum
 
 val FT_Face = "FT_Face".handle
 
@@ -1018,15 +1018,15 @@ val hb_get_table_tags_func_t = Module.HARFBUZZ.callback {
 
 // hb-draw.h
 
-val hb_draw_line_cap_t = "hb_draw_line_cap_t".enumType
+val hb_draw_line_cap_t = "hb_draw_line_cap_t".enum
 
 // hb-gpu.h
 
 val hb_gpu_draw_t = "hb_gpu_draw_t".opaque
 val hb_gpu_paint_t = "hb_gpu_paint_t".opaque
 
-val hb_gpu_shader_lang_t = "hb_gpu_shader_lang_t".enumType
-val hb_gpu_shader_stage_t = "hb_gpu_shader_stage_t".enumType
+val hb_gpu_shader_lang_t = "hb_gpu_shader_lang_t".enum
+val hb_gpu_shader_stage_t = "hb_gpu_shader_stage_t".enum
 
 // hb-raster.h
 
@@ -1034,7 +1034,7 @@ val hb_raster_draw_t = "hb_raster_draw_t".opaque
 val hb_raster_image_t = "hb_raster_image_t".opaque
 val hb_raster_paint_t = "hb_raster_paint_t".opaque
 
-val hb_raster_format_t = "hb_raster_format_t".enumType
+val hb_raster_format_t = "hb_raster_format_t".enum
 
 val hb_raster_extents_t = struct(Module.HARFBUZZ, "hb_raster_extents_t") {
     int("x_origin")
@@ -1049,8 +1049,8 @@ val hb_raster_extents_t = struct(Module.HARFBUZZ, "hb_raster_extents_t") {
 val hb_vector_draw_t = "hb_vector_draw_t".opaque
 val hb_vector_paint_t = "hb_vector_paint_t".opaque
 
-val hb_vector_format_t = "hb_vector_format_t".enumType
-val hb_vector_extents_mode_t = "hb_vector_extents_mode_t".enumType
+val hb_vector_format_t = "hb_vector_format_t".enum
+val hb_vector_extents_mode_t = "hb_vector_extents_mode_t".enum
 
 val hb_vector_extents_t = struct(Module.HARFBUZZ, "hb_vector_extents_t") {
     float("x")

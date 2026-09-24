@@ -46,21 +46,21 @@ val WGL_ARB_pbuffer = "WGLARBPbuffer".nativeClassWGL("WGL_ARB_pbuffer", ARB) {
         Check(1)..int.p("value")
     )
 
-    IntConstant(
+    ints(
         "DRAW_TO_PBUFFER_ARB"..0x202D
     )
 
-    IntConstant(
+    ints(
         "MAX_PBUFFER_PIXELS_ARB"..0x202E,
         "MAX_PBUFFER_WIDTH_ARB"..0x202F,
         "MAX_PBUFFER_HEIGHT_ARB"..0x2030
     )
 
-    IntConstant(
+    ints(
         "PBUFFER_LARGEST_ARB"..0x2033
     )
 
-    IntConstant(
+    ints(
         "PBUFFER_WIDTH_ARB"..0x2034,
         "PBUFFER_HEIGHT_ARB"..0x2035,
         "PBUFFER_LOST_ARB"..0x2036

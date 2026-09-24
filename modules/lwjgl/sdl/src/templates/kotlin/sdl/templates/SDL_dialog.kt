@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_dialog = "SDLDialog".nativeClassSDL("SDL_dialog") {
-    StringConstant(
+    strings(
         "PROP_FILE_DIALOG_FILTERS_POINTER".."SDL.filedialog.filters",
         "PROP_FILE_DIALOG_NFILTERS_NUMBER".."SDL.filedialog.nfilters",
         "PROP_FILE_DIALOG_WINDOW_POINTER".."SDL.filedialog.window",
@@ -19,10 +19,10 @@ val SDL_dialog = "SDLDialog".nativeClassSDL("SDL_dialog") {
         "PROP_FILE_DIALOG_CANCEL_STRING".."SDL.filedialog.cancel"
     )
 
-    EnumConstant(
-        "FILEDIALOG_OPENFILE".enum("0"),
-        "FILEDIALOG_SAVEFILE".enum,
-        "FILEDIALOG_OPENFOLDER".enum
+    SDL_FileDialogType.values(
+        "FILEDIALOG_OPENFILE".."0",
+        "FILEDIALOG_SAVEFILE",
+        "FILEDIALOG_OPENFOLDER"
     )
 
     void(

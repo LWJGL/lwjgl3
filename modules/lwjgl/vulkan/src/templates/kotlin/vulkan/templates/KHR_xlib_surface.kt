@@ -11,15 +11,15 @@ import vulkan.*
 
 val KHR_xlib_surface = "KHRXlibSurface".nativeClassVK("KHR_xlib_surface", type = "instance", postfix = "KHR") {
     javaImport("org.lwjgl.system.linux.*")
-    IntConstant(
+    ints(
         "KHR_XLIB_SURFACE_SPEC_VERSION".."6"
     )
 
-    StringConstant(
+    strings(
         "KHR_XLIB_SURFACE_EXTENSION_NAME".."VK_KHR_xlib_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_XLIB_SURFACE_CREATE_INFO_KHR".."1000004000"
     )
 

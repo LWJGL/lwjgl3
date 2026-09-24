@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_memory_attachment = "NVMemoryAttachment".nativeClassGLES("NV_memory_attachment", postfix = NV) {
-    IntConstant(
+    ints(
         "ATTACHED_MEMORY_OBJECT_NV"..0x95A4,
         "ATTACHED_MEMORY_OFFSET_NV"..0x95A5,
         "MEMORY_ATTACHABLE_ALIGNMENT_NV"..0x95A6,
@@ -16,16 +16,16 @@ val NV_memory_attachment = "NVMemoryAttachment".nativeClassGLES("NV_memory_attac
         "MEMORY_ATTACHABLE_NV"..0x95A8
     )
 
-    IntConstant(
+    ints(
         "DETACHED_MEMORY_INCARNATION_NV"..0x95A9
     )
 
-    IntConstant(
+    ints(
         "DETACHED_TEXTURES_NV"..0x95AA,
         "DETACHED_BUFFERS_NV"..0x95AB
     )
 
-    IntConstant(
+    ints(
         "MAX_DETACHED_TEXTURES_NV"..0x95AC,
         "MAX_DETACHED_BUFFERS_NV"..0x95AD
     )

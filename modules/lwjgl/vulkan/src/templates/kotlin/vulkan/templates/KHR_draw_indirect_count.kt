@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_draw_indirect_count = "KHRDrawIndirectCount".nativeClassVK("KHR_draw_indirect_count", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DRAW_INDIRECT_COUNT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_DRAW_INDIRECT_COUNT_EXTENSION_NAME".."VK_KHR_draw_indirect_count"
     )
 

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_timer_query = "EXTTimerQuery".nativeClassGL("EXT_timer_query", postfix = EXT) {
-    IntConstant(
+    ints(
         "TIME_ELAPSED_EXT"..0x88BF
     )
 

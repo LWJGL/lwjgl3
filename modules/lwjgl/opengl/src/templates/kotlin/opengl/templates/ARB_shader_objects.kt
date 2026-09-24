@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_shader_objects = "ARBShaderObjects".nativeClassGL("ARB_shader_objects", postfix = ARB) {
-    IntConstant(
+    ints(
         "PROGRAM_OBJECT_ARB"..0x8B40
     )
 
-    IntConstant(
+    ints(
         "OBJECT_TYPE_ARB"..0x8B4E,
         "OBJECT_SUBTYPE_ARB"..0x8B4F,
         "OBJECT_DELETE_STATUS_ARB"..0x8B80,
@@ -26,11 +26,11 @@ val ARB_shader_objects = "ARBShaderObjects".nativeClassGL("ARB_shader_objects", 
         "OBJECT_SHADER_SOURCE_LENGTH_ARB"..0x8B88
     )
 
-    IntConstant(
+    ints(
         "SHADER_OBJECT_ARB"..0x8B48
     )
 
-    IntConstant(
+    ints(
         "FLOAT_VEC2_ARB"..0x8B50,
         "FLOAT_VEC3_ARB"..0x8B51,
         "FLOAT_VEC4_ARB"..0x8B52,

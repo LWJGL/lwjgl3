@@ -9,25 +9,25 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_scene = "FBScene".nativeClassXR("FB_scene", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_scene_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "FB_SCENE_EXTENSION_NAME".."XR_FB_scene"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SEMANTIC_LABELS_FB".."1000175000",
         "TYPE_ROOM_LAYOUT_FB".."1000175001",
         "TYPE_BOUNDARY_2D_FB".."1000175002",
         "TYPE_SEMANTIC_LABELS_SUPPORT_INFO_FB".."1000175010"
     )
 
-    EnumConstant(
-        "SEMANTIC_LABELS_SUPPORT_MULTIPLE_SEMANTIC_LABELS_BIT_FB".enum(0x00000001),
-        "SEMANTIC_LABELS_SUPPORT_ACCEPT_DESK_TO_TABLE_MIGRATION_BIT_FB".enum(0x00000002),
-        "SEMANTIC_LABELS_SUPPORT_ACCEPT_INVISIBLE_WALL_FACE_BIT_FB".enum(0x00000004)
+    XrSemanticLabelsSupportFlagBitsFB.values(
+        "SEMANTIC_LABELS_SUPPORT_MULTIPLE_SEMANTIC_LABELS_BIT_FB"..0x00000001,
+        "SEMANTIC_LABELS_SUPPORT_ACCEPT_DESK_TO_TABLE_MIGRATION_BIT_FB"..0x00000002,
+        "SEMANTIC_LABELS_SUPPORT_ACCEPT_INVISIBLE_WALL_FACE_BIT_FB"..0x00000004
     )
 
     XrResult(

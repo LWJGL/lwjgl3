@@ -13,7 +13,7 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
 
     // ARB_ES2_compatibility
 
-    IntConstant(
+    ints(
         "SHADER_COMPILER"..0x8DFA,
         "SHADER_BINARY_FORMATS"..0x8DF8,
         "NUM_SHADER_BINARY_FORMATS"..0x8DF9,
@@ -24,11 +24,11 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
         "IMPLEMENTATION_COLOR_READ_FORMAT"..0x8B9B
     )
 
-    IntConstant(
+    ints(
         "FIXED"..0x140C
     )
 
-    IntConstant(
+    ints(
         "LOW_FLOAT"..0x8DF0,
         "MEDIUM_FLOAT"..0x8DF1,
         "HIGH_FLOAT"..0x8DF2,
@@ -37,7 +37,7 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
         "HIGH_INT"..0x8DF5
     )
 
-    IntConstant(
+    ints(
         "RGB565"..0x8D62
     )
 
@@ -77,15 +77,15 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
 
     // ARB_get_program_binary
 
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_RETRIEVABLE_HINT"..0x8257
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_LENGTH"..0x8741
     )
 
-    IntConstant(
+    ints(
         "NUM_PROGRAM_BINARY_FORMATS"..0x87FE,
         "PROGRAM_BINARY_FORMATS"..0x87FF
     )
@@ -119,7 +119,7 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
 
     // ARB_separate_shader_objects
 
-    IntConstant(
+    ints(
         "VERTEX_SHADER_BIT"..0x00000001,
         "FRAGMENT_SHADER_BIT"..0x00000002,
         "GEOMETRY_SHADER_BIT"..0x00000004,
@@ -128,15 +128,15 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
         "ALL_SHADER_BITS"..0xFFFFFFFF.i
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_SEPARABLE"..0x8258
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_PROGRAM"..0x8259
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_PIPELINE_BINDING"..0x825A
     )
 
@@ -753,7 +753,7 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
 
     // ARB_viewport_array
 
-    IntConstant(
+    ints(
         "MAX_VIEWPORTS"..0x825B,
         "VIEWPORT_SUBPIXEL_BITS"..0x825C,
         "VIEWPORT_BOUNDS_RANGE"..0x825D,
@@ -761,7 +761,7 @@ val GL41C = "GL41C".nativeClassGL("GL41C") {
         "VIEWPORT_INDEX_PROVOKING_VERTEX"..0x825F
     )
 
-    IntConstant(
+    ints(
         "UNDEFINED_VERTEX"..0x8260
     )
 

@@ -9,7 +9,7 @@ import opencl.*
 
 val CL12 = "CL12".nativeClassCL("CL12") {
     extends = CL11
-    IntConstant(
+    ints(
         "COMPILE_PROGRAM_FAILURE".."-15",
         "LINKER_NOT_AVAILABLE".."-16",
         "LINK_PROGRAM_FAILURE".."-17",
@@ -21,20 +21,20 @@ val CL12 = "CL12".nativeClassCL("CL12") {
         "INVALID_DEVICE_PARTITION_COUNT".."-68"
     )
 
-    IntConstant(
+    ints(
         "VERSION_1_2".."1"
     )
 
-    IntConstant(
+    ints(
         "BLOCKING".."CL10.CL_TRUE",
         "NON_BLOCKING".."CL10.CL_FALSE"
     )
 
-    LongConstant(
+    longs(
         "DEVICE_TYPE_CUSTOM".."1L << 4"
     )
 
-    IntConstant(
+    ints(
         "DEVICE_DOUBLE_FP_CONFIG"..0x1032,
         "DEVICE_LINKER_AVAILABLE"..0x103E,
         "DEVICE_BUILT_IN_KERNELS"..0x103F,
@@ -51,31 +51,31 @@ val CL12 = "CL12".nativeClassCL("CL12") {
         "DEVICE_PRINTF_BUFFER_SIZE"..0x1049
     )
 
-    LongConstant(
+    longs(
         "FP_CORRECTLY_ROUNDED_DIVIDE_SQRT".."1L << 7"
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_INTEROP_USER_SYNC"..0x1085
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PARTITION_BY_COUNTS_LIST_END"..0x0
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PARTITION_EQUALLY"..0x1086
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PARTITION_BY_COUNTS"..0x1087
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PARTITION_BY_AFFINITY_DOMAIN"..0x1088
     )
 
-    LongConstant(
+    longs(
         "DEVICE_AFFINITY_DOMAIN_NUMA".."1L << 0",
         "DEVICE_AFFINITY_DOMAIN_L4_CACHE".."1L << 1",
         "DEVICE_AFFINITY_DOMAIN_L3_CACHE".."1L << 2",
@@ -84,56 +84,56 @@ val CL12 = "CL12".nativeClassCL("CL12") {
         "DEVICE_AFFINITY_DOMAIN_NEXT_PARTITIONABLE".."1L << 5"
     )
 
-    LongConstant(
+    longs(
         "MEM_HOST_WRITE_ONLY".."1L << 7",
         "MEM_HOST_READ_ONLY".."1L << 8",
         "MEM_HOST_NO_ACCESS".."1L << 9"
     )
 
-    LongConstant(
+    longs(
         "MIGRATE_MEM_OBJECT_HOST".."1L << 0",
         "MIGRATE_MEM_OBJECT_CONTENT_UNDEFINED".."1L << 1"
     )
 
-    IntConstant(
+    ints(
         "MEM_OBJECT_IMAGE2D_ARRAY"..0x10F3,
         "MEM_OBJECT_IMAGE1D"..0x10F4,
         "MEM_OBJECT_IMAGE1D_ARRAY"..0x10F5,
         "MEM_OBJECT_IMAGE1D_BUFFER"..0x10F6
     )
 
-    IntConstant(
+    ints(
         "IMAGE_ARRAY_SIZE"..0x1117,
         "IMAGE_BUFFER"..0x1118,
         "IMAGE_NUM_MIP_LEVELS"..0x1119,
         "IMAGE_NUM_SAMPLES"..0x111A
     )
 
-    LongConstant(
+    longs(
         "MAP_WRITE_INVALIDATE_REGION".."1L << 2"
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_NUM_KERNELS"..0x1167,
         "PROGRAM_KERNEL_NAMES"..0x1168
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_TYPE"..0x1184
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_TYPE_NONE"..0x0,
         "PROGRAM_BINARY_TYPE_COMPILED_OBJECT"..0x1,
         "PROGRAM_BINARY_TYPE_LIBRARY"..0x2,
         "PROGRAM_BINARY_TYPE_EXECUTABLE"..0x4
     )
 
-    IntConstant(
+    ints(
         "KERNEL_ATTRIBUTES"..0x1195
     )
 
-    IntConstant(
+    ints(
         "KERNEL_ARG_ADDRESS_QUALIFIER"..0x1196,
         "KERNEL_ARG_ACCESS_QUALIFIER"..0x1197,
         "KERNEL_ARG_TYPE_NAME"..0x1198,
@@ -141,32 +141,32 @@ val CL12 = "CL12".nativeClassCL("CL12") {
         "KERNEL_ARG_NAME"..0x119A
     )
 
-    IntConstant(
+    ints(
         "KERNEL_ARG_ADDRESS_GLOBAL"..0x119B,
         "KERNEL_ARG_ADDRESS_LOCAL"..0x119C,
         "KERNEL_ARG_ADDRESS_CONSTANT"..0x119D,
         "KERNEL_ARG_ADDRESS_PRIVATE"..0x119E
     )
 
-    IntConstant(
+    ints(
         "KERNEL_ARG_ACCESS_READ_ONLY"..0x11A0,
         "KERNEL_ARG_ACCESS_WRITE_ONLY"..0x11A1,
         "KERNEL_ARG_ACCESS_READ_WRITE"..0x11A2,
         "KERNEL_ARG_ACCESS_NONE"..0x11A3
     )
 
-    LongConstant(
+    longs(
         "KERNEL_ARG_TYPE_NONE".."0L",
         "KERNEL_ARG_TYPE_CONST".."1L << 0",
         "KERNEL_ARG_TYPE_RESTRICT".."1L << 1",
         "KERNEL_ARG_TYPE_VOLATILE".."1L << 2"
     )
 
-    IntConstant(
+    ints(
         "KERNEL_GLOBAL_WORK_SIZE"..0x11B5
     )
 
-    IntConstant(
+    ints(
         "COMMAND_BARRIER"..0x1205,
         "COMMAND_MIGRATE_MEM_OBJECTS"..0x1206,
         "COMMAND_FILL_BUFFER"..0x1207,

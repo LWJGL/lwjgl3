@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_cpuinfo = "SDLCPUInfo".nativeClassSDL("SDL_cpuinfo") {
-    IntConstant("CACHELINE_SIZE".."128")
+    ints("CACHELINE_SIZE".."128")
 
     int("GetNumLogicalCPUCores", void())
     int("GetCPUCacheLineSize", void())

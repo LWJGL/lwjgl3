@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_framebuffer_multisample_advanced = "AMDFramebufferMultisampleAdvanced".nativeClassGL("AMD_framebuffer_multisample_advanced", postfix = AMD) {
-    IntConstant(
+    ints(
         "RENDERBUFFER_STORAGE_SAMPLES_AMD"..0x91B2
     )
 
-    IntConstant(
+    ints(
         "MAX_COLOR_FRAMEBUFFER_SAMPLES_AMD"..0x91B3,
         "MAX_COLOR_FRAMEBUFFER_STORAGE_SAMPLES_AMD"..0x91B4,
         "MAX_DEPTH_STENCIL_FRAMEBUFFER_SAMPLES_AMD"..0x91B5,

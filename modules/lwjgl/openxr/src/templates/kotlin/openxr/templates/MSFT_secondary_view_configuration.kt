@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_secondary_view_configuration = "MSFTSecondaryViewConfiguration".nativeClassXR("MSFT_secondary_view_configuration", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_secondary_view_configuration_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "MSFT_SECONDARY_VIEW_CONFIGURATION_EXTENSION_NAME".."XR_MSFT_secondary_view_configuration"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SECONDARY_VIEW_CONFIGURATION_SESSION_BEGIN_INFO_MSFT".."1000053000",
         "TYPE_SECONDARY_VIEW_CONFIGURATION_STATE_MSFT".."1000053001",
         "TYPE_SECONDARY_VIEW_CONFIGURATION_FRAME_STATE_MSFT".."1000053002",
@@ -26,7 +26,7 @@ val MSFT_secondary_view_configuration = "MSFTSecondaryViewConfiguration".nativeC
         "TYPE_SECONDARY_VIEW_CONFIGURATION_SWAPCHAIN_CREATE_INFO_MSFT".."1000053005"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SECONDARY_VIEW_CONFIGURATION_TYPE_NOT_ENABLED_MSFT".."-1000053000"
     )
 }

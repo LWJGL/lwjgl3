@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val nv_create_buffer = "NVCreateBuffer".nativeClassCL("nv_create_buffer", NV) {
-    LongConstant(
+    longs(
         "MEM_LOCATION_HOST_NV".."(1L << 0)",
         "MEM_PINNED_NV".."(1L << 1)"
     )

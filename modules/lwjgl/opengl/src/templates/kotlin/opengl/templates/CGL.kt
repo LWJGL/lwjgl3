@@ -18,7 +18,7 @@ val CGL = "CGL".nativeClass(
     // -----------------------------------------------
     // CGLTypes.h
 
-    IntConstant(
+    ints(
         "PFAAllRenderers".."1",
         "PFATripleBuffer".."3",
         "PFADoubleBuffer".."5",
@@ -62,7 +62,7 @@ val CGL = "CGL".nativeClass(
         "PFAFullScreen".."54"
     )
 
-    IntConstant(
+    ints(
         "RPOffScreen".."53",
         "RPRendererID".."70",
         "RPAccelerated".."73",
@@ -95,7 +95,7 @@ val CGL = "CGL".nativeClass(
         "RPFullScreen".."54"
     )
 
-    IntConstant(
+    ints(
         "CESwapRectangle".."201",
         "CESwapLimit".."203",
         "CERasterization".."221",
@@ -105,7 +105,7 @@ val CGL = "CGL".nativeClass(
         "CEMPEngine".."313"
     )
 
-    IntConstant(
+    ints(
         "CPSwapRectangle".."200",
         "CPSwapInterval".."222",
         "CPDispatchTableSize".."224",
@@ -123,7 +123,7 @@ val CGL = "CGL".nativeClass(
         "CPMPSwapsInFlight".."315"
     )
 
-    IntConstant(
+    ints(
         "GOFormatCacheSize".."501",
         "GOClearFormatCache".."502",
         "GORetainRenderers".."503",
@@ -132,12 +132,12 @@ val CGL = "CGL".nativeClass(
         "GOUseBuildCache".."506"
     )
 
-    IntConstant(
+    ints(
         "OGLPVersion_Legacy"..0x1000,
         "OGLPVersion_3_2_Core"..0x3200
     )
 
-    IntConstant(
+    ints(
         "NoError".."0",
         "BadAttribute".."10000",
         "BadProperty".."10001",
@@ -159,7 +159,7 @@ val CGL = "CGL".nativeClass(
         "BadConnection".."10017"
     )
 
-    IntConstant(
+    ints(
         "MonoscopicBit"..0x00000001,
         "StereoscopicBit"..0x00000002,
         "SingleBufferBit"..0x00000004,
@@ -167,7 +167,7 @@ val CGL = "CGL".nativeClass(
         "TripleBufferBit"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "0Bit"..0x00000001,
         "1Bit"..0x00000002,
         "2Bit"..0x00000004,
@@ -187,7 +187,7 @@ val CGL = "CGL".nativeClass(
         "128Bit"..0x00010000
     )
 
-    IntConstant(
+    ints(
         "RGB444Bit"..0x00000040,
         "ARGB4444Bit"..0x00000080,
         "RGB444A8Bit"..0x00000100,
@@ -214,7 +214,7 @@ val CGL = "CGL".nativeClass(
         "RGBAFloat256Bit"..0x20000000
     )
 
-    IntConstant(
+    ints(
         "SupersampleBit"..0x00000001,
         "MultisampleBit"..0x00000002
     )

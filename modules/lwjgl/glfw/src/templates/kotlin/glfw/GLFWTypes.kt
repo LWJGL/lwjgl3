@@ -81,6 +81,23 @@ val GLFWdeallocatefun = Module.GLFW.callback {
     )
 }
 
+internal val GLFW_ERROR_CODES = arrayOf(
+    Constant("NOT_INITIALIZED", 0x00010001),
+    Constant("NO_CURRENT_CONTEXT", 0x00010002),
+    Constant("INVALID_ENUM", 0x00010003),
+    Constant("INVALID_VALUE", 0x00010004),
+    Constant("OUT_OF_MEMORY", 0x00010005),
+    Constant("API_UNAVAILABLE", 0x00010006),
+    Constant("VERSION_UNAVAILABLE", 0x00010007),
+    Constant("PLATFORM_ERROR", 0x00010008),
+    Constant("FORMAT_UNAVAILABLE", 0x00010009),
+    Constant("NO_WINDOW_CONTEXT", 0x0001000A),
+    Constant("CURSOR_UNAVAILABLE", 0x0001000B),
+    Constant("FEATURE_UNAVAILABLE", 0x0001000C),
+    Constant("FEATURE_UNIMPLEMENTED", 0x0001000D),
+    Constant("PLATFORM_UNAVAILABLE", 0x0001000E)
+)
+
 val GLFWerrorfun = Module.GLFW.callback {
     void(
         "GLFWErrorCallback",
@@ -94,6 +111,9 @@ val GLFWerrorfun = Module.GLFW.callback {
             "java.io.PrintStream",
             "static org.lwjgl.glfw.GLFW.*"
         )
+        val errorCases = GLFW_ERROR_CODES.joinToString("\n                ") {
+            "case GLFW_${it.name} -> \"GLFW_${it.name}\";"
+        }
         additionalCode = """
     /**
      * Converts the specified {@code GLFWErrorCallback} argument to a String.
@@ -125,14 +145,17 @@ val GLFWerrorfun = Module.GLFW.callback {
      * @return the GLFWerrorCallback
      */
     static GLFWErrorCallback createPrint(PrintStream stream) {
-        var ERROR_CODES = APIUtil.apiClassTokens((_, value) -> 0x10000 < value && value < 0x20000, null, GLFW.class);
         return create((GLFWErrorCallback)(error, description) -> {
+            var name = switch (error) {
+                $errorCases
+                default -> APIUtil.apiUnknownToken(error);
+            };
             var msg = getDescription(description);
 
             var sb = new StringBuilder(512);
             sb
                 .append("[LWJGL] ")
-                .append(ERROR_CODES.get(error))
+                .append(name)
                 .append(" error\n")
                 .append("\tDescription : ")
                 .append(msg)

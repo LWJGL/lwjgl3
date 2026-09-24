@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_EXT_CAPTURE = "EXTCapture".nativeClassALC("EXT_CAPTURE") {
-    IntConstant(
+    ints(
         "CAPTURE_DEVICE_SPECIFIER"..0x310,
         "CAPTURE_DEFAULT_DEVICE_SPECIFIER"..0x311
     )
 
-    IntConstant(
+    ints(
         "CAPTURE_SAMPLES"..0x312
     )
 

@@ -10,7 +10,7 @@ import opengles.BufferType.*
 
 val GLES30 = "GLES30".nativeClassGLES("GLES30", postfix = "") {
     extends = GLES20
-    IntConstant(
+    ints(
         "READ_BUFFER"..0x0C02,
         "UNPACK_ROW_LENGTH"..0x0CF2,
         "UNPACK_SKIP_ROWS"..0x0CF3,
@@ -333,7 +333,7 @@ val GLES30 = "GLES30".nativeClassGLES("GLES30", postfix = "") {
         "TEXTURE_IMMUTABLE_LEVELS"..0x82DF
     )
 
-    LongConstant(
+    longs(
         "TIMEOUT_IGNORED".."0xFFFFFFFFFFFFFFFFL"
     )
 

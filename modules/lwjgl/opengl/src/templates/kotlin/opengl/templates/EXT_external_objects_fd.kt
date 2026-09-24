@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_memory_object_fd = "EXTMemoryObjectFD".nativeClassGL("EXT_memory_object_fd", postfix = EXT) {
-    IntConstant(
+    ints(
         "HANDLE_TYPE_OPAQUE_FD_EXT"..0x9586
     )
 
@@ -23,7 +23,7 @@ val EXT_memory_object_fd = "EXTMemoryObjectFD".nativeClassGL("EXT_memory_object_
 }
 
 val EXT_semaphore_fd = "EXTSemaphoreFD".nativeClassGL("EXT_semaphore_fd", postfix = EXT) {
-    IntConstant(
+    ints(
         "HANDLE_TYPE_OPAQUE_FD_EXT"..0x9586
     )
 

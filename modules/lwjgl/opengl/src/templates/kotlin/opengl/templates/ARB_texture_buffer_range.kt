@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_buffer_range = "ARBTextureBufferRange".nativeClassGL("ARB_texture_buffer_range") {
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_OFFSET"..0x919D,
         "TEXTURE_BUFFER_SIZE"..0x919E
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_OFFSET_ALIGNMENT"..0x919F
     )
 

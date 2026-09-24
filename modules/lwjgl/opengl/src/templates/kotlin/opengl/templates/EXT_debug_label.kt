@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_debug_label = "EXTDebugLabel".nativeClassGL("EXT_debug_label", postfix = EXT) {
-    IntConstant(
+    ints(
         "BUFFER_OBJECT_EXT"..0x9151,
         "SHADER_OBJECT_EXT"..0x8B48,
         "PROGRAM_OBJECT_EXT"..0x8B40,

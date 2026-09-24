@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_gpu_shader4 = "EXTGPUShader4".nativeClassGL("EXT_gpu_shader4", postfix = EXT) {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_INTEGER_EXT"..0x88FD
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_1D_ARRAY_EXT"..0x8DC0,
         "SAMPLER_2D_ARRAY_EXT"..0x8DC1,
         "SAMPLER_BUFFER_EXT"..0x8DC2,
@@ -40,7 +40,7 @@ val EXT_gpu_shader4 = "EXTGPUShader4".nativeClassGL("EXT_gpu_shader4", postfix =
         "UNSIGNED_INT_SAMPLER_BUFFER_EXT"..0x8DD8
     )
 
-    IntConstant(
+    ints(
         "MIN_PROGRAM_TEXEL_OFFSET_EXT"..0x8904,
         "MAX_PROGRAM_TEXEL_OFFSET_EXT"..0x8905
     )

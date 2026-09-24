@@ -8,11 +8,11 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_client_sync = "EXTClientSync".nativeClassEGL("EXT_client_sync", postfix = EXT) {
-    IntConstant(
+    ints(
         "SYNC_CLIENT_EXT"..0x3364
     )
 
-    IntConstant(
+    ints(
         "SYNC_CLIENT_SIGNAL_EXT"..0x3365
     )
 

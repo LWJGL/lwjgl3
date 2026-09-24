@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_environment_depth = "METAEnvironmentDepth".nativeClassXR("META_environment_depth", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_environment_depth_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "META_ENVIRONMENT_DEPTH_EXTENSION_NAME".."XR_META_environment_depth"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_ENVIRONMENT_DEPTH_PROVIDER_META".."1000291000",
         "OBJECT_TYPE_ENVIRONMENT_DEPTH_SWAPCHAIN_META".."1000291001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_ENVIRONMENT_DEPTH_PROVIDER_CREATE_INFO_META".."1000291000",
         "TYPE_ENVIRONMENT_DEPTH_SWAPCHAIN_CREATE_INFO_META".."1000291001",
         "TYPE_ENVIRONMENT_DEPTH_SWAPCHAIN_STATE_META".."1000291002",
@@ -34,7 +34,7 @@ val META_environment_depth = "METAEnvironmentDepth".nativeClassXR("META_environm
         "TYPE_ENVIRONMENT_DEPTH_IMAGE_TIMESTAMP_META".."1000291008"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ENVIRONMENT_DEPTH_NOT_AVAILABLE_META".."1000291000"
     )
 

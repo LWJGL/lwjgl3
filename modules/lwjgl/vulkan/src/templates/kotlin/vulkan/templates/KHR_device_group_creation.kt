@@ -9,25 +9,25 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_device_group_creation = "KHRDeviceGroupCreation".nativeClassVK("KHR_device_group_creation", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DEVICE_GROUP_CREATION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_DEVICE_GROUP_CREATION_EXTENSION_NAME".."VK_KHR_device_group_creation"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES_KHR".."1000070000",
         "STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO_KHR".."1000070001"
     )
 
-    EnumConstant(
+    ints(
         "MAX_DEVICE_GROUP_SIZE_KHR".."32"
     )
 
-    EnumConstant(
-        "MEMORY_HEAP_MULTI_INSTANCE_BIT_KHR".enum(0x00000002)
+    VkMemoryHeapFlagBits.values(
+        "MEMORY_HEAP_MULTI_INSTANCE_BIT_KHR"..0x00000002
     )
 
     VkResult(

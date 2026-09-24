@@ -11,15 +11,15 @@ import vulkan.*
 
 val KHR_external_semaphore_win32 = "KHRExternalSemaphoreWin32".nativeClassVK("KHR_external_semaphore_win32", type = "device", postfix = "KHR") {
     javaImport("org.lwjgl.system.windows.*")
-    IntConstant(
+    ints(
         "KHR_EXTERNAL_SEMAPHORE_WIN32_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_EXTERNAL_SEMAPHORE_WIN32_EXTENSION_NAME".."VK_KHR_external_semaphore_win32"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR".."1000078000",
         "STRUCTURE_TYPE_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR".."1000078001",
         "STRUCTURE_TYPE_D3D12_FENCE_SUBMIT_INFO_KHR".."1000078002",

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_primitive_bounding_box = "EXTPrimitiveBoundingBox".nativeClassGLES("EXT_primitive_bounding_box", postfix = EXT) {
-    IntConstant(
+    ints(
         "PRIMITIVE_BOUNDING_BOX_EXT"..0x92BE
     )
 

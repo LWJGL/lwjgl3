@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_partial_update = "KHRPartialUpdate".nativeClassEGL("KHR_partial_update", postfix = KHR) {
-    IntConstant(
+    ints(
         "BUFFER_AGE_KHR"..0x313D
     )
 

@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_interleaved_elements = "AMDInterleavedElements".nativeClassGL("AMD_interleaved_elements", postfix = AMD) {
-    IntConstant(
+    ints(
         "VERTEX_ELEMENT_SWIZZLE_AMD"..0x91A4
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ID_SWIZZLE_AMD"..0x91A5
     )
 

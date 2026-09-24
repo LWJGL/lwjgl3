@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_composition_layer_image_layout = "FBCompositionLayerImageLayout".nativeClassXR("FB_composition_layer_image_layout", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_composition_layer_image_layout_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_COMPOSITION_LAYER_IMAGE_LAYOUT_EXTENSION_NAME".."XR_FB_composition_layer_image_layout"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_IMAGE_LAYOUT_FB".."1000040000"
     )
 
-    EnumConstant(
-        "COMPOSITION_LAYER_IMAGE_LAYOUT_VERTICAL_FLIP_BIT_FB".enum(0x00000001)
+    XrCompositionLayerImageLayoutFlagBitsFB.values(
+        "COMPOSITION_LAYER_IMAGE_LAYOUT_VERTICAL_FLIP_BIT_FB"..0x00000001
     )
 }

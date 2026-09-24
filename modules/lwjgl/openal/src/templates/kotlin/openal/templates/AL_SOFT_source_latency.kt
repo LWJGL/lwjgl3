@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_source_latency = "SOFTSourceLatency".nativeClassAL("SOFT_source_latency", postfix = SOFT) {
-    IntConstant(
+    ints(
         "SAMPLE_OFFSET_LATENCY_SOFT"..0x1200
     )
 
-    IntConstant(
+    ints(
         "SEC_OFFSET_LATENCY_SOFT"..0x1201
     )
 

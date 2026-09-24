@@ -9,23 +9,23 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_body_tracking_full_body = "METABodyTrackingFullBody".nativeClassXR("META_body_tracking_full_body", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_body_tracking_full_body_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_BODY_TRACKING_FULL_BODY_EXTENSION_NAME".."XR_META_body_tracking_full_body"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_PROPERTIES_BODY_TRACKING_FULL_BODY_META".."1000274000"
     )
 
-    EnumConstant(
+    XrBodyJointSetFB.values(
         "BODY_JOINT_SET_FULL_BODY_META".."1000274000"
     )
 
-    EnumConstant(
+    XrFullBodyJointMETA.values(
         "FULL_BODY_JOINT_ROOT_META".."0",
         "FULL_BODY_JOINT_HIPS_META".."1",
         "FULL_BODY_JOINT_SPINE_LOWER_META".."2",

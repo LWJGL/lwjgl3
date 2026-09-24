@@ -8,11 +8,11 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_stream_fifo_next = "NVStreamFIFONext".nativeClassEGL("NV_stream_fifo_next", postfix = NV) {
-    IntConstant(
+    ints(
         "PENDING_FRAME_NV"..0x3329
     )
 
-    IntConstant(
+    ints(
         "STREAM_TIME_PENDING_NV"..0x332A
     )
 }

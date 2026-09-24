@@ -10,11 +10,11 @@ import opengl.*
 val GL21 = "GL21".nativeClassGL("GL21") {
     extends = GL20
 
-    IntConstant(
+    ints(
         "CURRENT_RASTER_SECONDARY_COLOR"..0x845F
     )
 
-    IntConstant(
+    ints(
         "FLOAT_MAT2x3"..0x8B65,
         "FLOAT_MAT2x4"..0x8B66,
         "FLOAT_MAT3x2"..0x8B67,
@@ -32,19 +32,19 @@ val GL21 = "GL21".nativeClassGL("GL21") {
 
     // ARB_pixel_buffer_object
 
-    IntConstant(
+    ints(
         "PIXEL_PACK_BUFFER"..0x88EB,
         "PIXEL_UNPACK_BUFFER"..0x88EC
     )
 
-    IntConstant(
+    ints(
         "PIXEL_PACK_BUFFER_BINDING"..0x88ED,
         "PIXEL_UNPACK_BUFFER_BINDING"..0x88EF
     )
 
     // EXT_texture_sRGB
 
-    IntConstant(
+    ints(
         "SRGB"..0x8C40,
         "SRGB8"..0x8C41,
         "SRGB_ALPHA"..0x8C42,

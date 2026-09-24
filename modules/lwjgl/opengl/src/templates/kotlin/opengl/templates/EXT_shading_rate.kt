@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_fragment_shading_rate = "EXTFragmentShadingRate".nativeClassGL("EXT_fragment_shading_rate", postfix = EXT) {
-    IntConstant(
+    ints(
         "SHADING_RATE_ATTACHMENT_EXT"..0x96D1
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_1X1_PIXELS_EXT"..0x96A6,
         "SHADING_RATE_1X2_PIXELS_EXT"..0x96A7,
         "SHADING_RATE_1X4_PIXELS_EXT"..0x96AA,
@@ -24,7 +24,7 @@ val EXT_fragment_shading_rate = "EXTFragmentShadingRate".nativeClassGL("EXT_frag
         "SHADING_RATE_4X4_PIXELS_EXT"..0x96AE
     )
 
-    IntConstant(
+    ints(
         "FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_EXT"..0x96D2,
         "FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_EXT"..0x96D3,
         "FRAGMENT_SHADING_RATE_COMBINER_OP_MIN_EXT"..0x96D4,
@@ -32,7 +32,7 @@ val EXT_fragment_shading_rate = "EXTFragmentShadingRate".nativeClassGL("EXT_frag
         "FRAGMENT_SHADING_RATE_COMBINER_OP_MUL_EXT"..0x96D6
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_EXT"..0x96D0,
         "MIN_FRAGMENT_SHADING_RATE_ATTACHMENT_TEXEL_WIDTH_EXT"..0x96D7,
         "MAX_FRAGMENT_SHADING_RATE_ATTACHMENT_TEXEL_WIDTH_EXT"..0x96D8,

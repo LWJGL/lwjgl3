@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val KHR_context_flush_control = "KHRContextFlushControl".nativeClassGLES("KHR_context_flush_control", postfix = KHR) {
-    IntConstant(
+    ints(
         "CONTEXT_RELEASE_BEHAVIOR_KHR"..0x82FB
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_RELEASE_BEHAVIOR_FLUSH_KHR"..0x82FC
     )
 }

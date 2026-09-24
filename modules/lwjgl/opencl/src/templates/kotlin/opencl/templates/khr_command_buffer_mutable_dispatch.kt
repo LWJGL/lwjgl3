@@ -8,28 +8,28 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_command_buffer_mutable_dispatch = "KHRCommandBufferMutableDispatch".nativeClassCL("khr_command_buffer_mutable_dispatch", KHR) {
-    LongConstant(
+    longs(
         "COMMAND_BUFFER_SIMULTANEOUS_USE_KHR".."1L << 0",
         "COMMAND_BUFFER_MUTABLE_KHR".."1L << 1"
     )
 
-    LongConstant(
+    longs(
         "COMMAND_BUFFER_CAPABILITY_SIMULTANEOUS_USE_KHR".."1L << 2"
     )
 
-    IntConstant(
+    ints(
         "INVALID_MUTABLE_COMMAND_KHR".."-1141"
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MUTABLE_DISPATCH_CAPABILITIES_KHR"..0x12B0
     )
 
-    LongConstant(
+    longs(
         "MUTABLE_DISPATCH_UPDATABLE_FIELDS_KHR"..0x12B1L
     )
 
-    LongConstant(
+    longs(
         "MUTABLE_DISPATCH_GLOBAL_OFFSET_KHR".."1L << 0",
         "MUTABLE_DISPATCH_GLOBAL_SIZE_KHR".."1L << 1",
         "MUTABLE_DISPATCH_LOCAL_SIZE_KHR".."1L << 2",
@@ -37,7 +37,7 @@ val khr_command_buffer_mutable_dispatch = "KHRCommandBufferMutableDispatch".nati
         "MUTABLE_DISPATCH_EXEC_INFO_KHR".."1L << 4"
     )
 
-    IntConstant(
+    ints(
         "MUTABLE_COMMAND_COMMAND_QUEUE_KHR"..0x12A0,
         "MUTABLE_COMMAND_COMMAND_BUFFER_KHR"..0x12A1,
         "MUTABLE_COMMAND_COMMAND_TYPE_KHR"..0x12AD,
@@ -49,23 +49,23 @@ val khr_command_buffer_mutable_dispatch = "KHRCommandBufferMutableDispatch".nati
         "MUTABLE_DISPATCH_LOCAL_WORK_SIZE_KHR"..0x12A7
     )
 
-    IntConstant(
+    ints(
         "STRUCTURE_TYPE_MUTABLE_DISPATCH_CONFIG_KHR"..0
     )
 
-    LongConstant(
+    longs(
         "COMMAND_BUFFER_MUTABLE_DISPATCH_ASSERTS_KHR"..0x12B7L
     )
 
-    IntConstant(
+    ints(
         "MUTABLE_DISPATCH_ASSERTS_KHR"..0x12B8
     )
 
-    LongConstant(
+    longs(
         "MUTABLE_DISPATCH_ASSERT_NO_ADDITIONAL_WORK_GROUPS_KHR".."1L << 0"
     )
 
-    IntConstant(
+    ints(
         "COMMAND_BUFFER_STATE_FINALIZED_KHR".."2"
     )
 

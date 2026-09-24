@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_spatial_entity_semantic_label = "METASpatialEntitySemanticLabel".nativeClassXR("META_spatial_entity_semantic_label", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_spatial_entity_semantic_label_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_SPATIAL_ENTITY_SEMANTIC_LABEL_EXTENSION_NAME".."XR_META_spatial_entity_semantic_label"
     )
 
-    EnumConstant(
+    XrSemanticLabelMETA.values(
         "SEMANTIC_LABEL_UNKNOWN_META".."0",
         "SEMANTIC_LABEL_FLOOR_META".."1",
         "SEMANTIC_LABEL_CEILING_META".."2",

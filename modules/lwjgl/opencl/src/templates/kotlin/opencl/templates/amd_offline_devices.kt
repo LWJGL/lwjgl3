@@ -9,7 +9,7 @@ import opencl.*
 
 val amd_offline_devices = "AMDOfflineDevices".nativeClassCL("amd_offline_devices", AMD) {
 
-    IntConstant(
+    ints(
         "CONTEXT_OFFLINE_DEVICES_AMD"..0x403F
     )
 

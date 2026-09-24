@@ -9,38 +9,38 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val QCOM_data_graph_model = "QCOMDataGraphModel".nativeClassVK("QCOM_data_graph_model", type = "device", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_DATA_GRAPH_MODEL_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "QCOM_DATA_GRAPH_MODEL_EXTENSION_NAME".."VK_QCOM_data_graph_model"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_MODEL_FEATURES_QCOM".."1000629000",
         "STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_BUILTIN_MODEL_CREATE_INFO_QCOM".."1000629001"
     )
 
-    EnumConstant(
+    VkPhysicalDeviceDataGraphProcessingEngineTypeARM.values(
         "PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_NEURAL_QCOM".."1000629000",
         "PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_COMPUTE_QCOM".."1000629001"
     )
 
-    EnumConstant(
+    VkPhysicalDeviceDataGraphOperationTypeARM.values(
         "PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_NEURAL_MODEL_QCOM".."1000629000",
         "PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_BUILTIN_MODEL_QCOM".."1000629001"
     )
 
-    EnumConstant(
+    VkPipelineCacheHeaderVersion.values(
         "PIPELINE_CACHE_HEADER_VERSION_DATA_GRAPH_QCOM".."1000629000"
     )
 
-    EnumConstant(
+    ints(
         "DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM".."3"
     )
 
-    EnumConstant(
+    VkDataGraphModelCacheTypeQCOM.values(
         "DATA_GRAPH_MODEL_CACHE_TYPE_GENERIC_BINARY_QCOM".."0"
     )
 }

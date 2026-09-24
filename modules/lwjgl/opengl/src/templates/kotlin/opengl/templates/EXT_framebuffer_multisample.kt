@@ -18,15 +18,15 @@ val EXT_framebuffer_multisample = "EXTFramebufferMultisample".nativeClassGL("EXT
         GLsizei("height")
     )
 
-    IntConstant(
+    ints(
         "RENDERBUFFER_SAMPLES_EXT"..0x8CAB
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_MULTISAMPLE_EXT"..0x8D56
     )
 
-    IntConstant(
+    ints(
         "MAX_SAMPLES_EXT"..0x8D57
     )
 }

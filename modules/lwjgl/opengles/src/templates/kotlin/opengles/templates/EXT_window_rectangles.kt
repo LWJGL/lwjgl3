@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_window_rectangles = "EXTWindowRectangles".nativeClassGLES("EXT_window_rectangles", postfix = EXT) {
-    IntConstant(
+    ints(
         "INCLUSIVE_EXT"..0x8F10,
         "EXCLUSIVE_EXT"..0x8F11
     )
 
-    IntConstant(
+    ints(
         "WINDOW_RECTANGLE_EXT"..0x8F12
     )
 
-    IntConstant(
+    ints(
         "WINDOW_RECTANGLE_MODE_EXT"..0x8F13,
         "MAX_WINDOW_RECTANGLES_EXT"..0x8F14,
         "NUM_WINDOW_RECTANGLES_EXT"..0x8F15

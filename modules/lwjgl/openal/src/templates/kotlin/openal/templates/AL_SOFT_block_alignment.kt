@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_block_alignment = "SOFTBlockAlignment".nativeClassAL("SOFT_block_alignment") {
-    IntConstant(
+    ints(
         "UNPACK_BLOCK_ALIGNMENT_SOFT"..0x200C,
         "PACK_BLOCK_ALIGNMENT_SOFT"..0x200D
     )

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_video_queue = "KHRVideoQueue".nativeClassVK("KHR_video_queue", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_VIDEO_QUEUE_SPEC_VERSION".."8"
     )
 
-    StringConstant(
+    strings(
         "KHR_VIDEO_QUEUE_EXTENSION_NAME".."VK_KHR_video_queue"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_VIDEO_PROFILE_INFO_KHR".."1000023000",
         "STRUCTURE_TYPE_VIDEO_CAPABILITIES_KHR".."1000023001",
         "STRUCTURE_TYPE_VIDEO_PICTURE_RESOURCE_INFO_KHR".."1000023002",
@@ -37,20 +37,20 @@ val KHR_video_queue = "KHRVideoQueue".nativeClassVK("KHR_video_queue", type = "d
         "STRUCTURE_TYPE_QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR".."1000023016"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_VIDEO_SESSION_KHR".."1000023000",
         "OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR".."1000023001"
     )
 
-    EnumConstant(
+    VkQueryType.values(
         "QUERY_TYPE_RESULT_STATUS_ONLY_KHR".."1000023000"
     )
 
-    EnumConstant(
-        "QUERY_RESULT_WITH_STATUS_BIT_KHR".enum(0x00000010)
+    VkQueryResultFlagBits.values(
+        "QUERY_RESULT_WITH_STATUS_BIT_KHR"..0x00000010
     )
 
-    EnumConstant(
+    VkResult.values(
         "ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR".."-1000023000",
         "ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR".."-1000023001",
         "ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR".."-1000023002",
@@ -59,39 +59,39 @@ val KHR_video_queue = "KHRVideoQueue".nativeClassVK("KHR_video_queue", type = "d
         "ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR".."-1000023005"
     )
 
-    EnumConstant(
+    VkVideoCodecOperationFlagBitsKHR.values(
         "VIDEO_CODEC_OPERATION_NONE_KHR".."0"
     )
 
-    EnumConstant(
+    VkVideoChromaSubsamplingFlagBitsKHR.values(
         "VIDEO_CHROMA_SUBSAMPLING_INVALID_KHR".."0",
-        "VIDEO_CHROMA_SUBSAMPLING_MONOCHROME_BIT_KHR".enum(0x00000001),
-        "VIDEO_CHROMA_SUBSAMPLING_420_BIT_KHR".enum(0x00000002),
-        "VIDEO_CHROMA_SUBSAMPLING_422_BIT_KHR".enum(0x00000004),
-        "VIDEO_CHROMA_SUBSAMPLING_444_BIT_KHR".enum(0x00000008)
+        "VIDEO_CHROMA_SUBSAMPLING_MONOCHROME_BIT_KHR"..0x00000001,
+        "VIDEO_CHROMA_SUBSAMPLING_420_BIT_KHR"..0x00000002,
+        "VIDEO_CHROMA_SUBSAMPLING_422_BIT_KHR"..0x00000004,
+        "VIDEO_CHROMA_SUBSAMPLING_444_BIT_KHR"..0x00000008
     )
 
-    EnumConstant(
+    VkVideoComponentBitDepthFlagBitsKHR.values(
         "VIDEO_COMPONENT_BIT_DEPTH_INVALID_KHR".."0",
-        "VIDEO_COMPONENT_BIT_DEPTH_8_BIT_KHR".enum(0x00000001),
-        "VIDEO_COMPONENT_BIT_DEPTH_10_BIT_KHR".enum(0x00000004),
-        "VIDEO_COMPONENT_BIT_DEPTH_12_BIT_KHR".enum(0x00000010)
+        "VIDEO_COMPONENT_BIT_DEPTH_8_BIT_KHR"..0x00000001,
+        "VIDEO_COMPONENT_BIT_DEPTH_10_BIT_KHR"..0x00000004,
+        "VIDEO_COMPONENT_BIT_DEPTH_12_BIT_KHR"..0x00000010
     )
 
-    EnumConstant(
-        "VIDEO_CAPABILITY_PROTECTED_CONTENT_BIT_KHR".enum(0x00000001),
-        "VIDEO_CAPABILITY_SEPARATE_REFERENCE_IMAGES_BIT_KHR".enum(0x00000002)
+    VkVideoCapabilityFlagBitsKHR.values(
+        "VIDEO_CAPABILITY_PROTECTED_CONTENT_BIT_KHR"..0x00000001,
+        "VIDEO_CAPABILITY_SEPARATE_REFERENCE_IMAGES_BIT_KHR"..0x00000002
     )
 
-    EnumConstant(
-        "VIDEO_SESSION_CREATE_PROTECTED_CONTENT_BIT_KHR".enum(0x00000001)
+    VkVideoSessionCreateFlagBitsKHR.values(
+        "VIDEO_SESSION_CREATE_PROTECTED_CONTENT_BIT_KHR"..0x00000001
     )
 
-    EnumConstant(
-        "VIDEO_CODING_CONTROL_RESET_BIT_KHR".enum(0x00000001)
+    VkVideoCodingControlFlagBitsKHR.values(
+        "VIDEO_CODING_CONTROL_RESET_BIT_KHR"..0x00000001
     )
 
-    EnumConstant(
+    VkQueryResultStatusKHR.values(
         "QUERY_RESULT_STATUS_NOT_READY_KHR".."0",
         "QUERY_RESULT_STATUS_COMPLETE_KHR".."1",
         "QUERY_RESULT_STATUS_ERROR_KHR".."-1"

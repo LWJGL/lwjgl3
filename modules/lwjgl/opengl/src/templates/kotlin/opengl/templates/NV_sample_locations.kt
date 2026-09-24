@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_sample_locations = "NVSampleLocations".nativeClassGL("NV_sample_locations", postfix = NV) {
-    IntConstant(
+    ints(
         "SAMPLE_LOCATION_SUBPIXEL_BITS_NV"..0x933D,
         "SAMPLE_LOCATION_PIXEL_GRID_WIDTH_NV"..0x933E,
         "SAMPLE_LOCATION_PIXEL_GRID_HEIGHT_NV"..0x933F,
         "PROGRAMMABLE_SAMPLE_LOCATION_TABLE_SIZE_NV"..0x9340
     )
 
-    IntConstant(
+    ints(
         "SAMPLE_LOCATION_NV"..0x8E50,
         "PROGRAMMABLE_SAMPLE_LOCATION_NV"..0x9341
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_PROGRAMMABLE_SAMPLE_LOCATIONS_NV"..0x9342,
         "FRAMEBUFFER_SAMPLE_LOCATION_PIXEL_GRID_NV"..0x9343
     )

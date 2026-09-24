@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_spatial_anchor_space = "ANDROIDSpatialAnchorSpace".nativeClassXR("ANDROID_spatial_anchor_space", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_spatial_anchor_space_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_SPATIAL_ANCHOR_SPACE_EXTENSION_NAME".."XR_ANDROID_spatial_anchor_space"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_ANCHOR_ENTITY_ID_INVALID_ANDROID".."-1000795001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_ANCHOR_SPACE_FROM_ID_CREATE_INFO_ANDROID".."1000795000"
     )
 

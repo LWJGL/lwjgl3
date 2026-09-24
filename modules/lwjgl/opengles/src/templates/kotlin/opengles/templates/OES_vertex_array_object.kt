@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_vertex_array_object = "OESVertexArrayObject".nativeClassGLES("OES_vertex_array_object", postfix = OES) {
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_BINDING_OES"..0x85B5
     )
 

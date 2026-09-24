@@ -12,7 +12,7 @@ val GLX13 = "GLX13".nativeClassGLX("GLX13") {
     extends = GLX12
     javaImport("org.lwjgl.system.linux.*")
 
-    IntConstant(
+    ints(
         "WINDOW_BIT"..0x00000001,
         "PIXMAP_BIT"..0x00000002,
         "PBUFFER_BIT"..0x00000004,

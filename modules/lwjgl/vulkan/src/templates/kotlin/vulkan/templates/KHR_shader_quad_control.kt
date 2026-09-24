@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_shader_quad_control = "KHRShaderQuadControl".nativeClassVK("KHR_shader_quad_control", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SHADER_QUAD_CONTROL_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SHADER_QUAD_CONTROL_EXTENSION_NAME".."VK_KHR_shader_quad_control"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_QUAD_CONTROL_FEATURES_KHR".."1000235000"
     )
 }

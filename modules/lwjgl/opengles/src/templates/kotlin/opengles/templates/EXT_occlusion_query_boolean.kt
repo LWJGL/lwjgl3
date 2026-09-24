@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_occlusion_query_boolean = "EXTOcclusionQueryBoolean".nativeClassGLES("EXT_occlusion_query_boolean", postfix = EXT) {
-    IntConstant(
+    ints(
         "ANY_SAMPLES_PASSED_EXT"..0x8C2F,
         "ANY_SAMPLES_PASSED_CONSERVATIVE_EXT"..0x8D6A
     )
 
-    IntConstant(
+    ints(
         "CURRENT_QUERY_EXT"..0x8865
     )
 
-    IntConstant(
+    ints(
         "QUERY_RESULT_EXT"..0x8866,
         "QUERY_RESULT_AVAILABLE_EXT"..0x8867
     )

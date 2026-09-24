@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_hidapi = "SDLHIDAPI".nativeClassSDL("SDL_hidapi") {
-    EnumConstant(
-        "HID_API_BUS_UNKNOWN".enum("0x00"),
-        "HID_API_BUS_USB".enum("0x01"),
-        "HID_API_BUS_BLUETOOTH".enum("0x02"),
-        "HID_API_BUS_I2C".enum("0x03"),
-        "HID_API_BUS_SPI".enum("0x04")
+    SDL_hid_bus_type.values(
+        "HID_API_BUS_UNKNOWN".."0x00",
+        "HID_API_BUS_USB".."0x01",
+        "HID_API_BUS_BLUETOOTH".."0x02",
+        "HID_API_BUS_I2C".."0x03",
+        "HID_API_BUS_SPI".."0x04"
     )
 
-    StringConstant(
+    strings(
         "PROP_HIDAPI_LIBUSB_DEVICE_HANDLE_POINTER".."SDL.hidapi.libusb.device.handle"
     )
 

@@ -9,23 +9,23 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_spatial_discovery_raycast = "ANDROIDSpatialDiscoveryRaycast".nativeClassXR("ANDROID_spatial_discovery_raycast", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_spatial_discovery_raycast_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_SPATIAL_DISCOVERY_RAYCAST_EXTENSION_NAME".."XR_ANDROID_spatial_discovery_raycast"
     )
 
-    EnumConstant(
+    XrSpatialCapabilityEXT.values(
         "SPATIAL_CAPABILITY_DEPTH_RAYCAST_ANDROID".."1000786000"
     )
 
-    EnumConstant(
+    XrSpatialComponentTypeEXT.values(
         "SPATIAL_COMPONENT_TYPE_RAYCAST_RESULT_ANDROID".."1000786000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_CAPABILITY_CONFIGURATION_DEPTH_RAYCAST_ANDROID".."1000786000",
         "TYPE_SPATIAL_RAYCAST_INFO_ANDROID".."1000786001",
         "TYPE_SPATIAL_COMPONENT_RAYCAST_RESULT_LIST_ANDROID".."1000786002",

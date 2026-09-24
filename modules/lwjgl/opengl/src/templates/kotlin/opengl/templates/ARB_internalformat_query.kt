@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_internalformat_query = "ARBInternalformatQuery".nativeClassGL("ARB_internalformat_query") {
-    IntConstant(
+    ints(
         "NUM_SAMPLE_COUNTS"..0x9380
     )
 

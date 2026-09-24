@@ -8,22 +8,22 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val img_safety_mechanisms = "IMGSafetyMechanisms".nativeClassCL("img_safety_mechanisms", IMG) {
-    IntConstant(
+    ints(
         "CONTEXT_SAFETY_PROPERTIES_IMG"..0x40D9
     )
 
-    LongConstant(
+    longs(
         "CONTEXT_WORKGROUP_PROTECTION_IMG".."1L << 0",
         "CONTEXT_ENHANCED_EVENT_EXECUTION_STATUS_IMG".."1L << 1",
     )
 
-    IntConstant(
+    ints(
         "DEVICE_WORKGROUP_PROTECTION_SVM_CAPABILITIES_IMG"..0x40DA,
         "DEVICE_WORKGROUP_PROTECTION_DEVICE_ENQUEUE_CAPABILITIES_IMG"..0x40DB,
         "DEVICE_SAFETY_MEM_SIZE_IMG"..0x40DC
     )
 
-    IntConstant(
+    ints(
         "ECC_RECOVERED_IMG"..0x40DD,
         "PAGE_FAULT_IMG".."-1127",
         "SAFETY_FAULT_IMG".."-1128",

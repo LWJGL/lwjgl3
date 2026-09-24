@@ -8,33 +8,33 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_joystick = "SDLJoystick".nativeClassSDL("SDL_joystick") {
-    EnumConstant(
-        "JOYSTICK_TYPE_UNKNOWN".enum("0"),
-        "JOYSTICK_TYPE_GAMEPAD".enum,
-        "JOYSTICK_TYPE_WHEEL".enum,
-        "JOYSTICK_TYPE_ARCADE_STICK".enum,
-        "JOYSTICK_TYPE_FLIGHT_STICK".enum,
-        "JOYSTICK_TYPE_DANCE_PAD".enum,
-        "JOYSTICK_TYPE_GUITAR".enum,
-        "JOYSTICK_TYPE_DRUM_KIT".enum,
-        "JOYSTICK_TYPE_ARCADE_PAD".enum,
-        "JOYSTICK_TYPE_THROTTLE".enum,
-        "JOYSTICK_TYPE_COUNT".enum
+    SDL_JoystickType.values(
+        "JOYSTICK_TYPE_UNKNOWN".."0",
+        "JOYSTICK_TYPE_GAMEPAD",
+        "JOYSTICK_TYPE_WHEEL",
+        "JOYSTICK_TYPE_ARCADE_STICK",
+        "JOYSTICK_TYPE_FLIGHT_STICK",
+        "JOYSTICK_TYPE_DANCE_PAD",
+        "JOYSTICK_TYPE_GUITAR",
+        "JOYSTICK_TYPE_DRUM_KIT",
+        "JOYSTICK_TYPE_ARCADE_PAD",
+        "JOYSTICK_TYPE_THROTTLE",
+        "JOYSTICK_TYPE_COUNT"
     )
 
-    EnumConstant(
-        "JOYSTICK_CONNECTION_INVALID".enum("-1"),
-        "JOYSTICK_CONNECTION_UNKNOWN".enum,
-        "JOYSTICK_CONNECTION_WIRED".enum,
-        "JOYSTICK_CONNECTION_WIRELESS".enum
+    SDL_JoystickConnectionState.values(
+        "JOYSTICK_CONNECTION_INVALID".."-1",
+        "JOYSTICK_CONNECTION_UNKNOWN",
+        "JOYSTICK_CONNECTION_WIRED",
+        "JOYSTICK_CONNECTION_WIRELESS"
     )
 
-    IntConstant(
+    ints(
         "JOYSTICK_AXIS_MAX".."32767",
         "JOYSTICK_AXIS_MIN".."-32768"
     )
 
-    StringConstant(
+    strings(
         "PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN".."SDL.joystick.cap.mono_led",
         "PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN".."SDL.joystick.cap.rgb_led",
         "PROP_JOYSTICK_CAP_PLAYER_LED_BOOLEAN".."SDL.joystick.cap.player_led",
@@ -42,7 +42,7 @@ val SDL_joystick = "SDLJoystick".nativeClassSDL("SDL_joystick") {
         "PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN".."SDL.joystick.cap.trigger_rumble"
     )
 
-    IntConstant(
+    ints(
         "HAT_CENTERED".."0x00",
         "HAT_UP".."0x01",
         "HAT_RIGHT".."0x02",

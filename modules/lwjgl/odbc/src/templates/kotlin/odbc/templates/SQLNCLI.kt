@@ -10,11 +10,11 @@ import odbc.*
 val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL") {
     javaImport("static org.lwjgl.system.MemoryUtil.*")
 
-    ShortConstant(
+    shorts(
         "MAX_SQLSERVERNAME".."128"
     )
 
-    ShortConstant(
+    shorts(
         "COPT_SS_BASE".."1200",
         "COPT_SS_REMOTE_PWD".."SQL_COPT_SS_BASE+1",
         "COPT_SS_USE_PROC_FOR_PREP".."SQL_COPT_SS_BASE+2",
@@ -61,7 +61,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "COPT_SS_EX_MAX_USED".."SQL_COPT_SS_MULTISUBNET_FAILOVER"
     )
 
-    ShortConstant(
+    shorts(
         "SOPT_SS_BASE".."1225",
         "SOPT_SS_TEXTPTR_LOGGING".."SQL_SOPT_SS_BASE+0",
         "SOPT_SS_CURRENT_COMMAND".."SQL_SOPT_SS_BASE+1",
@@ -79,7 +79,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "SOPT_SS_MAX_USED".."SQL_SOPT_SS_NAME_SCOPE"
     )
 
-    ShortConstant(
+    shorts(
         "CA_SS_BASE".."1200",
         "CA_SS_COLUMN_SSTYPE".."SQL_CA_SS_BASE+0",
         "CA_SS_COLUMN_UTYPE".."SQL_CA_SS_BASE+1",
@@ -118,94 +118,94 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "CA_SS_MAX_USED".."SQL_CA_SS_BASE+36"
     )
 
-    ShortConstant(
+    shorts(
         "CURSOR_FAST_FORWARD_ONLY".."8"
     )
 
-    ShortConstant(
+    shorts(
         "UP_OFF".."0",
         "UP_ON".."1",
         "UP_ON_DROP".."2",
         "UP_DEFAULT".."SQL_UP_ON"
     )
 
-    ShortConstant(
+    shorts(
         "IS_OFF".."0",
         "IS_ON".."1",
         "IS_DEFAULT".."SQL_IS_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "PC_OFF".."0",
         "PC_ON".."1",
         "PC_DEFAULT".."SQL_PC_OFF"
     )
 
-    LongConstant(
+    longs(
         "UD_NOTSET".."NULL"
     )
 
-    ShortConstant(
+    shorts(
         "XL_OFF".."0",
         "XL_ON".."1",
         "XL_DEFAULT".."SQL_XL_ON"
     )
 
-    ShortConstant(
+    shorts(
         "FB_OFF".."0",
         "FB_ON".."1",
         "FB_DEFAULT".."SQL_FB_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "BCP_OFF".."0",
         "BCP_ON".."1",
         "BCP_DEFAULT".."SQL_BCP_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "QI_OFF".."0",
         "QI_ON".."1",
         "QI_DEFAULT".."SQL_QI_ON"
     )
 
-    ShortConstant(
+    shorts(
         "AD_OFF".."0",
         "AD_ON".."1",
         "AD_DEFAULT".."SQL_AD_ON"
     )
 
-    ShortConstant(
+    shorts(
         "CN_OFF".."0",
         "CN_ON".."1",
         "CN_DEFAULT".."SQL_CN_ON"
     )
 
-    ShortConstant(
+    shorts(
         "TL_OFF".."0",
         "TL_ON".."1",
         "TL_DEFAULT".."SQL_TL_ON"
     )
 
-    ShortConstant(
+    shorts(
         "HC_OFF".."0",
         "HC_ON".."1",
         "HC_DEFAULT".."SQL_HC_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "NB_OFF".."0",
         "NB_ON".."1",
         "NB_DEFAULT".."SQL_NB_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "RE_OFF".."0",
         "RE_ON".."1",
         "RE_DEFAULT".."SQL_RE_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "CO_OFF".."0",
         "CO_FFO".."1",
         "CO_AF".."2",
@@ -214,17 +214,17 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "CO_DEFAULT".."SQL_CO_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "NC_OFF".."0",
         "NC_ON".."1"
     )
 
-    ShortConstant(
+    shorts(
         "DP_OFF".."0",
         "DP_ON".."1"
     )
 
-    ShortConstant(
+    shorts(
         "SS_NAME_SCOPE_TABLE".."0",
         "SS_NAME_SCOPE_TABLE_TYPE".."1",
         "SS_NAME_SCOPE_EXTENDED".."2",
@@ -232,52 +232,52 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "SS_NAME_SCOPE_DEFAULT".."SQL_SS_NAME_SCOPE_TABLE"
     )
 
-    ShortConstant(
+    shorts(
         "EN_OFF".."0",
         "EN_ON".."1"
     )
 
-    ShortConstant(
+    shorts(
         "TRUST_SERVER_CERTIFICATE_NO".."0",
         "TRUST_SERVER_CERTIFICATE_YES".."1"
     )
 
-    ShortConstant(
+    shorts(
         "MORE_INFO_NO".."0",
         "MORE_INFO_YES".."1"
     )
 
-    ShortConstant(
+    shorts(
         "CACHE_DATA_NO".."0",
         "CACHE_DATA_YES".."1"
     )
 
-    ShortConstant(
+    shorts(
         "RESET_YES".."1"
     )
 
-    ShortConstant(
+    shorts(
         "WARN_NO".."0",
         "WARN_YES".."1"
     )
 
-    ShortConstant(
+    shorts(
         "MARS_ENABLED_NO".."0",
         "MARS_ENABLED_YES".."1"
     )
 
-    IntConstant(
+    ints(
         "TXN_SS_SNAPSHOT"..0x00000020
     )
 
-    ShortConstant(
+    shorts(
         "SS_ORDER_UNSPECIFIED".."0",
         "SS_DESCENDING_ORDER".."1",
         "SS_ASCENDING_ORDER".."2",
         "SS_ORDER_DEFAULT".."SQL_SS_ORDER_UNSPECIFIED"
     )
 
-    ShortConstant(
+    shorts(
         "SS_VARIANT".."-150",
         "SS_UDT".."-151",
         "SS_XML".."-152",
@@ -286,19 +286,19 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "SS_TIMESTAMPOFFSET".."-155"
     )
 
-    ShortConstant(
+    shorts(
         "SS_TYPE_DEFAULT".."0",
         "SS_TYPE_SMALLDATETIME".."1",
         "SS_TYPE_DATETIME".."2"
     )
 
-    ShortConstant(
+    shorts(
         "C_TYPES_EXTENDED"..0x04000.s,
         "C_SS_TIME2".."SQL_C_TYPES_EXTENDED+0",
         "C_SS_TIMESTAMPOFFSET".."SQL_C_TYPES_EXTENDED+1"
     )
 
-    ShortConstant(
+    shorts(
         "SQLTEXT"..0x23.s,
         "SQLVARBINARY"..0x25.s,
         "SQLINTN"..0x26.s,
@@ -343,11 +343,11 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "SQLNUMERICN"..0x6c.s
     ).noPrefix()
 
-    ShortConstant(
+    shorts(
         "SS_LENGTH_UNLIMITED".."0"
     )
 
-    ShortConstant(
+    shorts(
         "SQLudtBINARY".."3",
         "SQLudtBIT".."16",
         "SQLudtBITN".."0",
@@ -379,7 +379,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "MIN_USER_DATATYPE".."256"
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "SQLAOPSTDEV"..0x30,
         "SQLAOPSTDEVP"..0x31,
         "SQLAOPVAR"..0x32,
@@ -393,7 +393,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "SQLAOPNOOP"..0x56
     ).noPrefix()
 
-    ShortConstant(
+    shorts(
         "INFO_SS_FIRST".."1199",
         "INFO_SS_NETLIB_NAMEW".."SQL_INFO_SS_FIRST+0",
         "INFO_SS_NETLIB_NAMEA".."SQL_INFO_SS_FIRST+1",
@@ -401,7 +401,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "INFO_SS_NETLIB_NAME".."SQL_INFO_SS_NETLIB_NAMEW"
     )
 
-    ShortConstant(
+    shorts(
         "DIAG_SS_BASE".."-1150",
         "DIAG_SS_MSGSTATE".."SQL_DIAG_SS_BASE",
         "DIAG_SS_SEVERITY".."SQL_DIAG_SS_BASE-1",
@@ -410,7 +410,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "DIAG_SS_LINE".."SQL_DIAG_SS_BASE-4"
     )
 
-    ShortConstant(
+    shorts(
         "DIAG_DFC_SS_BASE".."-200",
         "DIAG_DFC_SS_ALTER_DATABASE".."SQL_DIAG_DFC_SS_BASE-0",
         "DIAG_DFC_SS_CHECKPOINT".."SQL_DIAG_DFC_SS_BASE-1",
@@ -476,7 +476,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "DIAG_DFC_SS_MERGE".."SQL_DIAG_DFC_SS_BASE-56"
     )
 
-    ShortConstant(
+    shorts(
         "EX_ANY".."0",
         "EX_INFO".."10",
         "EX_MAXISEVERITY".."EX_INFO",
@@ -499,38 +499,38 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "EX_CONTROL".."25"
     ).noPrefix()
 
-    ShortConstant(
+    shorts(
         "PERF_START".."1",
         "PERF_STOP".."2"
     )
 
-    StringConstant(
+    strings(
         "SS_DL_DEFAULT".."STATS.LOG"
     )
 
-    StringConstant(
+    strings(
         "SS_QL_DEFAULT".."QUERY.LOG"
     )
 
-    ShortConstant(
+    shorts(
         "SS_QI_DEFAULT".."30000"
     )
 
     // BCP
 
-    ShortConstant(
+    shorts(
         "SUCCEED".."1",
         "FAIL".."0",
         "SUCCEED_ABORT".."2",
         "SUCCEED_ASYNC".."3"
     )
 
-    ShortConstant(
+    shorts(
         "DB_IN".."1",
         "DB_OUT".."2"
     )
 
-    ShortConstant(
+    shorts(
         "BCPMAXERRS".."1",
         "BCPFIRST".."2",
         "BCPLAST".."3",
@@ -552,17 +552,17 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "BCPDELAYREADFMT".."20"
     )
 
-    ShortConstant(
+    shorts(
         "BCPFILECP_ACP".."0",
         "BCPFILECP_OEMCP".."1",
         "BCPFILECP_RAW".."-1"
     )
 
-    ShortConstant(
+    shorts(
         "VARLEN_DATA".."-10"
     )
 
-    IntConstant(
+    ints(
         "BCP_FMT_TYPE"..0x01,
         "BCP_FMT_INDICATOR_LEN"..0x02,
         "BCP_FMT_DATA_LEN"..0x03,
@@ -572,7 +572,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         "BCP_FMT_COLLATION_ID"..0x07
     )
 
-    IntConstant(
+    ints(
         "BCP_OUT_CHARACTER_MODE"..0x01,
         "BCP_OUT_WIDE_CHARACTER_MODE"..0x02,
         "BCP_OUT_NATIVE_TEXT_MODE"..0x03,
@@ -590,7 +590,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
         returnDoc = "the number of rows saved after the last call to bcp_batch, or -1 in case of error"
     )*/
 
-    IntConstant(
+    ints(
         "FILESTREAM_READ".."0",
         "FILESTREAM_WRITE".."1",
         "FILESTREAM_READWRITE".."2",

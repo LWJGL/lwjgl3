@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ATI_texture_compression_3dc = "ATITextureCompression3DC".nativeClassGL("ATI_texture_compression_3dc", postfix = ATI) {
-    IntConstant(
+    ints(
         "COMPRESSED_LUMINANCE_ALPHA_3DC_ATI"..0x8837
     )
 }

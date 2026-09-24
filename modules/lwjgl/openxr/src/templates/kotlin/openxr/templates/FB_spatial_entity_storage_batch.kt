@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_spatial_entity_storage_batch = "FBSpatialEntityStorageBatch".nativeClassXR("FB_spatial_entity_storage_batch", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_spatial_entity_storage_batch_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_SPATIAL_ENTITY_STORAGE_BATCH_EXTENSION_NAME".."XR_FB_spatial_entity_storage_batch"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPACE_LIST_SAVE_INFO_FB".."1000238000",
         "TYPE_EVENT_DATA_SPACE_LIST_SAVE_COMPLETE_FB".."1000238001"
     )

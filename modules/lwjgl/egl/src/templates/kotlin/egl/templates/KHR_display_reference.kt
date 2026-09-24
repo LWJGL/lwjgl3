@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_display_reference = "KHRDisplayReference".nativeClassEGL("KHR_display_reference", postfix = KHR) {
-    IntConstant(
+    ints(
         "TRACK_REFERENCES_KHR"..0x3352
     )
 

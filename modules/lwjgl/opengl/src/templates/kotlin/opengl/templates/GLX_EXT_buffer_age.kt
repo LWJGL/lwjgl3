@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val GLX_EXT_buffer_age = "GLXEXTBufferAge".nativeClassGLX("GLX_EXT_buffer_age", EXT) {
-    IntConstant(
+    ints(
         "BACK_BUFFER_AGE_EXT"..0x20F4
     )
 

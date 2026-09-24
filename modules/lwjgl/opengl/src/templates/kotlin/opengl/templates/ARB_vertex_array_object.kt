@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_vertex_array_object = "ARBVertexArrayObject".nativeClassGL("ARB_vertex_array_object") {
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_BINDING"..0x85B5
     )
 

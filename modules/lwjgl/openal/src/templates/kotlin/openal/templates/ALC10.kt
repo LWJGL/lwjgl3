@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC10 = "ALC10".nativeClassALC("ALC10") {
-    IntConstant(
+    ints(
         "INVALID"..0xFFFFFFFF.i,
         "FALSE"..0x0,
         "TRUE"..0x1
     )
 
-    IntConstant(
+    ints(
         "FREQUENCY"..0x1007,
         "REFRESH"..0x1008,
         "SYNC"..0x1009
     )
 
-    IntConstant(
+    ints(
         "NO_ERROR"..0x0,
         "INVALID_DEVICE"..0xA001,
         "INVALID_CONTEXT"..0xA002,
@@ -29,13 +29,13 @@ val ALC10 = "ALC10".nativeClassALC("ALC10") {
         "OUT_OF_MEMORY"..0xA005
     )
 
-    IntConstant(
+    ints(
         "DEFAULT_DEVICE_SPECIFIER"..0x1004,
         "DEVICE_SPECIFIER"..0x1005,
         "EXTENSIONS"..0x1006
     )
 
-    IntConstant(
+    ints(
         "MAJOR_VERSION"..0x1000,
         "MINOR_VERSION"..0x1001,
         "ATTRIBUTES_SIZE"..0x1002,

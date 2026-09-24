@@ -8,14 +8,14 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_timer = "SDLTimer".nativeClassSDL("SDL_timer") {
-    IntConstant(
+    ints(
         "MS_PER_SECOND".."1000",
         "US_PER_SECOND".."1000000"
     )
 
-    LongConstant("NS_PER_SECOND".."1000000000L")
+    longs("NS_PER_SECOND".."1000000000L")
 
-    IntConstant(
+    ints(
         "NS_PER_MS".."1000000",
         "NS_PER_US".."1000"
     )

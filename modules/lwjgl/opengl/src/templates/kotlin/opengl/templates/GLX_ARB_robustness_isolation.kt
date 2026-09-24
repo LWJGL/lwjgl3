@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val GLX_ARB_robustness_application_isolation = "GLXARBRobustnessApplicationIsolation".nativeClassGLX("GLX_ARB_robustness_application_isolation", ARB) {
-    IntConstant(
+    ints(
         "CONTEXT_RESET_ISOLATION_BIT_ARB"..0x00000008
     )
 }

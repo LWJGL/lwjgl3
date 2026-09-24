@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_view_configuration_depth_range_change = "MLViewConfigurationDepthRangeChange".nativeClassXR("ML_view_configuration_depth_range_change", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_view_configuration_depth_range_change_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_VIEW_CONFIGURATION_DEPTH_RANGE_CHANGE_EXTENSION_NAME".."XR_ML_view_configuration_depth_range_change"
     )
 }

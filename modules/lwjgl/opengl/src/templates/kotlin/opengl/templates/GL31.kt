@@ -10,7 +10,7 @@ import opengl.*
 val GL31 = "GL31".nativeClassGL("GL31") {
     extends = GL30
 
-    IntConstant(
+    ints(
         "R8_SNORM"..0x8F94,
         "RG8_SNORM"..0x8F95,
         "RGB8_SNORM"..0x8F96,
@@ -21,11 +21,11 @@ val GL31 = "GL31".nativeClassGL("GL31") {
         "RGBA16_SNORM"..0x8F9B
     )
 
-    IntConstant(
+    ints(
         "SIGNED_NORMALIZED"..0x8F9C
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_BUFFER"..0x8DC2,
         "INT_SAMPLER_2D_RECT"..0x8DCD,
         "INT_SAMPLER_BUFFER"..0x8DD0,
@@ -40,7 +40,7 @@ val GL31 = "GL31".nativeClassGL("GL31") {
 
     // ARB_copy_buffer
 
-    IntConstant(
+    ints(
         "COPY_READ_BUFFER"..0x8F36,
         "COPY_WRITE_BUFFER"..0x8F37
     )
@@ -49,11 +49,11 @@ val GL31 = "GL31".nativeClassGL("GL31") {
 
     // NV_primitive_restart
 
-    IntConstant(
+    ints(
         "PRIMITIVE_RESTART"..0x8F9D
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVE_RESTART_INDEX"..0x8F9E
     )
 
@@ -61,11 +61,11 @@ val GL31 = "GL31".nativeClassGL("GL31") {
 
     // ARB_texture_buffer_object
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER"..0x8C2A
     )
 
-    IntConstant(
+    ints(
         "MAX_TEXTURE_BUFFER_SIZE"..0x8C2B,
         "TEXTURE_BINDING_BUFFER"..0x8C2C,
         "TEXTURE_BUFFER_DATA_STORE_BINDING"..0x8C2D
@@ -75,46 +75,46 @@ val GL31 = "GL31".nativeClassGL("GL31") {
 
     // ARB_texture_rectangle
 
-    IntConstant(
+    ints(
         "TEXTURE_RECTANGLE"..0x84F5
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_RECTANGLE"..0x84F6
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_RECTANGLE"..0x84F7
     )
 
-    IntConstant(
+    ints(
         "MAX_RECTANGLE_TEXTURE_SIZE"..0x84F8
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_RECT"..0x8B63
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_RECT_SHADOW"..0x8B64
     )
 
     // ARB_uniform_buffer_object
 
-    IntConstant(
+    ints(
         "UNIFORM_BUFFER"..0x8A11
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BUFFER_BINDING"..0x8A28
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BUFFER_START"..0x8A29,
         "UNIFORM_BUFFER_SIZE"..0x8A2A
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_UNIFORM_BLOCKS"..0x8A2B,
         "MAX_GEOMETRY_UNIFORM_BLOCKS"..0x8A2C,
         "MAX_FRAGMENT_UNIFORM_BLOCKS"..0x8A2D,
@@ -127,12 +127,12 @@ val GL31 = "GL31".nativeClassGL("GL31") {
         "UNIFORM_BUFFER_OFFSET_ALIGNMENT"..0x8A34
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_UNIFORM_BLOCK_MAX_NAME_LENGTH"..0x8A35,
         "ACTIVE_UNIFORM_BLOCKS"..0x8A36
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_TYPE"..0x8A37,
         "UNIFORM_SIZE"..0x8A38,
         "UNIFORM_NAME_LENGTH"..0x8A39,
@@ -143,7 +143,7 @@ val GL31 = "GL31".nativeClassGL("GL31") {
         "UNIFORM_IS_ROW_MAJOR"..0x8A3E
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BLOCK_BINDING"..0x8A3F,
         "UNIFORM_BLOCK_DATA_SIZE"..0x8A40,
         "UNIFORM_BLOCK_NAME_LENGTH"..0x8A41,
@@ -154,7 +154,7 @@ val GL31 = "GL31".nativeClassGL("GL31") {
         "UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER"..0x8A46
     )
 
-    IntConstant(
+    ints(
         "INVALID_INDEX"..0xFFFFFFFF.i
     )
 

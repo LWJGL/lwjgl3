@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_host_image_copy = "EXTHostImageCopy".nativeClassVK("EXT_host_image_copy", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_HOST_IMAGE_COPY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_HOST_IMAGE_COPY_EXTENSION_NAME".."VK_EXT_host_image_copy"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES_EXT".."1000270000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES_EXT".."1000270001",
         "STRUCTURE_TYPE_MEMORY_TO_IMAGE_COPY_EXT".."1000270002",
@@ -30,17 +30,17 @@ val EXT_host_image_copy = "EXTHostImageCopy".nativeClassVK("EXT_host_image_copy"
         "STRUCTURE_TYPE_HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY_EXT".."1000270009"
     )
 
-    EnumConstant(
-        "IMAGE_USAGE_HOST_TRANSFER_BIT_EXT".enum(0x00400000)
+    VkImageUsageFlagBits.values(
+        "IMAGE_USAGE_HOST_TRANSFER_BIT_EXT"..0x00400000
     )
 
-    EnumConstantLong(
-        "FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT_EXT".enum(0x400000000000L)
+    VkFormatFeatureFlagBits2.values(
+        "FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT_EXT"..0x400000000000L
     )
 
-    EnumConstant(
-        "HOST_IMAGE_COPY_MEMCPY_BIT_EXT".enum(0x00000001),
-        "HOST_IMAGE_COPY_MEMCPY_EXT".enum(0x00000001)
+    VkHostImageCopyFlagBitsEXT.values(
+        "HOST_IMAGE_COPY_MEMCPY_BIT_EXT"..0x00000001,
+        "HOST_IMAGE_COPY_MEMCPY_EXT"..0x00000001
     )
 
     VkResult(

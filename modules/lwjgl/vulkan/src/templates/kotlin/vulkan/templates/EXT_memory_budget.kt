@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_memory_budget = "EXTMemoryBudget".nativeClassVK("EXT_memory_budget", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_MEMORY_BUDGET_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_MEMORY_BUDGET_EXTENSION_NAME".."VK_EXT_memory_budget"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT".."1000237000"
     )
 }

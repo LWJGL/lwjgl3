@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_env_dot3 = "ARBTextureEnvDot3".nativeClassGL("ARB_texture_env_dot3", postfix = ARB) {
-    IntConstant(
+    ints(
         "DOT3_RGB_ARB"..0x86AE,
         "DOT3_RGBA_ARB"..0x86AF
     )

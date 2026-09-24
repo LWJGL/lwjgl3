@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_required_internalformat = "OESRequiredInternalformat".nativeClassGLES("OES_required_internalformat", postfix = OES) {
-    IntConstant(
+    ints(
         "ALPHA8_OES"..0x803C,
         "LUMINANCE8_OES"..0x8040,
         "LUMINANCE8_ALPHA8_OES"..0x8045,

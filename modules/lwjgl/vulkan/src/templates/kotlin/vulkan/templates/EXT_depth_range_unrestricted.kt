@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_depth_range_unrestricted = "EXTDepthRangeUnrestricted".nativeClassVK("EXT_depth_range_unrestricted", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DEPTH_RANGE_UNRESTRICTED_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_DEPTH_RANGE_UNRESTRICTED_EXTENSION_NAME".."VK_EXT_depth_range_unrestricted"
     )
 }

@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_buffer_marker = "AMDBufferMarker".nativeClassVK("AMD_buffer_marker", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_BUFFER_MARKER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_BUFFER_MARKER_EXTENSION_NAME".."VK_AMD_buffer_marker"
     )
 

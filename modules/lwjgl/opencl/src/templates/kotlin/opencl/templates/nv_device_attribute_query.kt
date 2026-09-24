@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val nv_device_attribute_query = "NVDeviceAttributeQuery".nativeClassCL("nv_device_attribute_query", NV) {
-    IntConstant(
+    ints(
         "DEVICE_COMPUTE_CAPABILITY_MAJOR_NV"..0x4000,
         "DEVICE_COMPUTE_CAPABILITY_MINOR_NV"..0x4001,
         "DEVICE_REGISTERS_PER_BLOCK_NV"..0x4002,

@@ -9,55 +9,55 @@ import opencl.*
 
 val CL21 = "CL21".nativeClassCL("CL21") {
     extends = CL20
-    IntConstant(
+    ints(
         "VERSION_2_1".."1"
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_HOST_TIMER_RESOLUTION"..0x0905
     )
 
-    IntConstant(
+    ints(
         "DEVICE_IL_VERSION"..0x105B
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MAX_NUM_SUB_GROUPS"..0x105C
     )
 
-    IntConstant(
+    ints(
         "DEVICE_SUB_GROUP_INDEPENDENT_FORWARD_PROGRESS"..0x105D
     )
 
-    IntConstant(
+    ints(
         "QUEUE_DEVICE_DEFAULT"..0x1095
     )
 
-    IntConstant(
+    ints(
         "UNORM_INT_101010_2"..0x10E0
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_IL"..0x1169
     )
 
-    IntConstant(
+    ints(
         "KERNEL_MAX_NUM_SUB_GROUPS"..0x11B9
     )
 
-    IntConstant(
+    ints(
         "KERNEL_COMPILE_NUM_SUB_GROUPS"..0x11BA
     )
 
-    IntConstant(
+    ints(
         "KERNEL_MAX_SUB_GROUP_SIZE_FOR_NDRANGE"..0x2033
     )
 
-    IntConstant(
+    ints(
         "KERNEL_SUB_GROUP_COUNT_FOR_NDRANGE"..0x2034
     )
 
-    IntConstant(
+    ints(
         "KERNEL_LOCAL_SIZE_FOR_SUB_GROUP_COUNT"..0x2034
     )
 

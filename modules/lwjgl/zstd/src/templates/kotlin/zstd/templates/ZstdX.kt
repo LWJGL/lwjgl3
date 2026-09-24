@@ -15,51 +15,51 @@ val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZS
 ENABLE_WARNINGS()""")
     javaImport("static org.lwjgl.util.zstd.Zstd.*")
 
-    EnumConstant(
-        "dct_auto".enum("0"),
-        "dct_rawContent".enum,
-        "dct_fullDict".enum
+    ZSTD_dictContentType_e.values(
+        "dct_auto".."0",
+        "dct_rawContent",
+        "dct_fullDict"
     )
 
-    EnumConstant(
-        "dlm_byCopy".enum("0"),
-        "dlm_byRef".enum
+    ZSTD_dictLoadMethod_e.values(
+        "dlm_byCopy".."0",
+        "dlm_byRef"
     )
 
-    EnumConstant(
-        "f_zstd1".enum("0"),
-        "f_zstd1_magicless".enum
+    ZSTD_format_e.values(
+        "f_zstd1".."0",
+        "f_zstd1_magicless"
     )
 
-    EnumConstant(
-        "d_validateChecksum".enum("0"),
-        "d_ignoreChecksum".enum
+    "ZSTD_forceIgnoreChecksum_e".enum(
+        "d_validateChecksum".."0",
+        "d_ignoreChecksum"
     )
 
-    EnumConstant(
-        "rmd_refSingleDDict".enum("0"),
-        "rmd_refMultipleDDicts".enum
+    "ZSTD_refMultipleDDicts_e".enum(
+        "rmd_refSingleDDict".."0",
+        "rmd_refMultipleDDicts"
     )
 
-    EnumConstant(
-        "dictDefaultAttach".enum("0"),
-        "dictForceAttach".enum,
-        "dictForceCopy".enum,
-        "dictForceLoad".enum
+    ZSTD_dictAttachPref_e.values(
+        "dictDefaultAttach".."0",
+        "dictForceAttach",
+        "dictForceCopy",
+        "dictForceLoad"
     )
 
-    EnumConstant(
-        "frame".enum("0"),
-        "skippableFrame".enum
+    ZSTD_FrameType_e.values(
+        "frame".."0",
+        "skippableFrame"
     )
 
-    EnumConstant(
-        "ZSTDnit_frameHeader".enum("0"),
-        "ZSTDnit_blockHeader".enum,
-        "ZSTDnit_block".enum,
-        "ZSTDnit_lastBlock".enum,
-        "ZSTDnit_checksum".enum,
-        "ZSTDnit_skippableFrame".enum
+    ZSTD_nextInputType_e.values(
+        "ZSTDnit_frameHeader".."0",
+        "ZSTDnit_blockHeader",
+        "ZSTDnit_block",
+        "ZSTDnit_lastBlock",
+        "ZSTDnit_checksum",
+        "ZSTDnit_skippableFrame"
     ).noPrefix()
 
     customMethod("""
@@ -70,46 +70,46 @@ ENABLE_WARNINGS()""")
     public static int ZSTD_FRAMEHEADERSIZE_MIN(int format) {
         return format == ZSTD_f_zstd1 ? 6 : 2;
     }""")
-    IntConstant("FRAMEHEADERSIZE_MAX".."18")
-    IntConstant("SKIPPABLEHEADERSIZE".."8")
-    IntConstant("WINDOWLOG_MAX_32".."30")
-    IntConstant("WINDOWLOG_MAX_64".."31")
-    IntConstant("WINDOWLOG_MAX".."ZSTD_WINDOWLOG_MAX_64")
-    IntConstant("WINDOWLOG_MIN".."10")
-    IntConstant("HASHLOG_MAX".."ZSTD_WINDOWLOG_MAX < 30 ? ZSTD_WINDOWLOG_MAX : 30")
-    IntConstant("HASHLOG_MIN".."6")
-    IntConstant("CHAINLOG_MAX_32".."29")
-    IntConstant("CHAINLOG_MAX_64".."30")
-    IntConstant("CHAINLOG_MAX".."ZSTD_CHAINLOG_MAX_64")
-    IntConstant("CHAINLOG_MIN".."ZSTD_HASHLOG_MIN")
-    IntConstant("SEARCHLOG_MIN".."1")
-    IntConstant("MINMATCH_MAX".."7")
-    IntConstant("MINMATCH_MIN".."3")
-    IntConstant("TARGETLENGTH_MAX".."ZSTD_BLOCKSIZE_MAX")
-    IntConstant("TARGETLENGTH_MIN".."0")
-    IntConstant("STRATEGY_MIN".."ZSTD_fast")
-    IntConstant("STRATEGY_MAX".."ZSTD_btultra2")
-    IntConstant(
+    ints("FRAMEHEADERSIZE_MAX".."18")
+    ints("SKIPPABLEHEADERSIZE".."8")
+    ints("WINDOWLOG_MAX_32".."30")
+    ints("WINDOWLOG_MAX_64".."31")
+    ints("WINDOWLOG_MAX".."ZSTD_WINDOWLOG_MAX_64")
+    ints("WINDOWLOG_MIN".."10")
+    ints("HASHLOG_MAX".."ZSTD_WINDOWLOG_MAX < 30 ? ZSTD_WINDOWLOG_MAX : 30")
+    ints("HASHLOG_MIN".."6")
+    ints("CHAINLOG_MAX_32".."29")
+    ints("CHAINLOG_MAX_64".."30")
+    ints("CHAINLOG_MAX".."ZSTD_CHAINLOG_MAX_64")
+    ints("CHAINLOG_MIN".."ZSTD_HASHLOG_MIN")
+    ints("SEARCHLOG_MIN".."1")
+    ints("MINMATCH_MAX".."7")
+    ints("MINMATCH_MIN".."3")
+    ints("TARGETLENGTH_MAX".."ZSTD_BLOCKSIZE_MAX")
+    ints("TARGETLENGTH_MIN".."0")
+    ints("STRATEGY_MIN".."ZSTD_fast")
+    ints("STRATEGY_MAX".."ZSTD_btultra2")
+    ints(
         "BLOCKSIZE_MAX_MIN".."1 << 10"
     )
-    IntConstant("OVERLAPLOG_MIN".."0")
-    IntConstant("OVERLAPLOG_MAX".."9")
-    IntConstant("WINDOWLOG_LIMIT_DEFAULT".."27")
-    IntConstant("LDM_HASHLOG_MIN".."ZSTD_HASHLOG_MIN")
-    IntConstant("LDM_HASHLOG_MAX".."ZSTD_HASHLOG_MAX")
-    IntConstant("LDM_MINMATCH_MIN".."4")
-    IntConstant("LDM_MINMATCH_MAX".."4096")
-    IntConstant("LDM_BUCKETSIZELOG_MIN".."1")
-    IntConstant("LDM_BUCKETSIZELOG_MAX".."8")
-    IntConstant("LDM_HASHRATELOG_MIN".."0")
-    IntConstant("TARGETCBLOCKSIZE_MIN".."1340")
-    IntConstant("TARGETCBLOCKSIZE_MAX".."ZSTD_BLOCKSIZE_MAX")
-    IntConstant("SRCSIZEHINT_MIN".."0")
-    IntConstant("SRCSIZEHINT_MAX".."Integer.MAX_VALUE")
+    ints("OVERLAPLOG_MIN".."0")
+    ints("OVERLAPLOG_MAX".."9")
+    ints("WINDOWLOG_LIMIT_DEFAULT".."27")
+    ints("LDM_HASHLOG_MIN".."ZSTD_HASHLOG_MIN")
+    ints("LDM_HASHLOG_MAX".."ZSTD_HASHLOG_MAX")
+    ints("LDM_MINMATCH_MIN".."4")
+    ints("LDM_MINMATCH_MAX".."4096")
+    ints("LDM_BUCKETSIZELOG_MIN".."1")
+    ints("LDM_BUCKETSIZELOG_MAX".."8")
+    ints("LDM_HASHRATELOG_MIN".."0")
+    ints("TARGETCBLOCKSIZE_MIN".."1340")
+    ints("TARGETCBLOCKSIZE_MAX".."ZSTD_BLOCKSIZE_MAX")
+    ints("SRCSIZEHINT_MIN".."0")
+    ints("SRCSIZEHINT_MAX".."Integer.MAX_VALUE")
 
-    IntConstant("BLOCKSPLITTER_LEVEL_MAX".."6")
+    ints("BLOCKSPLITTER_LEVEL_MAX".."6")
 
-    IntConstant(
+    ints(
         "c_rsyncable".."ZSTD_c_experimentalParam1",
         "c_format".."ZSTD_c_experimentalParam2",
         "c_forceMaxWindow".."ZSTD_c_experimentalParam3",
@@ -131,7 +131,7 @@ ENABLE_WARNINGS()""")
         "c_repcodeResolution".."ZSTD_c_experimentalParam19"
     )
 
-    IntConstant(
+    ints(
         "d_format".."ZSTD_d_experimentalParam1",
         "d_stableOutBuffer".."ZSTD_d_experimentalParam2",
         "d_forceIgnoreChecksum".."ZSTD_d_experimentalParam3",
@@ -140,16 +140,16 @@ ENABLE_WARNINGS()""")
         "d_maxBlockSize".."ZSTD_d_experimentalParam6"
     )
 
-    EnumConstant(
-        "lcm_auto".enum("0"),
-        "lcm_huffman".enum,
-        "lcm_uncompressed".enum
+    "ZSTD_literalCompressionMode_e".enum(
+        "lcm_auto".."0",
+        "lcm_huffman",
+        "lcm_uncompressed"
     )
 
-    EnumConstant(
-        "ps_auto".enum("0"),
-        "ps_enable".enum,
-        "ps_disable".enum
+    "ZSTD_ParamSwitch_e".enum(
+        "ps_auto".."0",
+        "ps_enable",
+        "ps_disable"
     )
 
     unsigned_long_long(
@@ -217,9 +217,9 @@ ENABLE_WARNINGS()""")
             (blockSize);                                                                   /* One block of margin */
     }""")
 
-    EnumConstant(
-        "sf_noBlockDelimiters".enum("0"),
-        "sf_explicitBlockDelimiters".enum
+    "ZSTD_SequenceFormat_e".enum(
+        "sf_noBlockDelimiters".."0",
+        "sf_explicitBlockDelimiters"
     )
 
     size_t(
@@ -702,7 +702,7 @@ ENABLE_WARNINGS()""")
 
     // BLOCK-LEVEL SEQUENCE PRODUCER API
 
-    LongConstant(
+    longs(
         "SEQUENCE_PRODUCER_ERROR".."-1L"
     )
 

@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_buffer_length_query = "SOFTBufferLengthQuery".nativeClassAL("SOFT_buffer_length_query") {
-    IntConstant(
+    ints(
         "BYTE_LENGTH_SOFT"..0x2009,
         "SAMPLE_LENGTH_SOFT"..0x200A
     )
 
-    IntConstant(
+    ints(
         "SEC_LENGTH_SOFT"..0x200B
     )
 }

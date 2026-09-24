@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_transform_feedback2 = "ARBTransformFeedback2".nativeClassGL("ARB_transform_feedback2") {
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK"..0x8E22
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_PAUSED"..0x8E23,
         "TRANSFORM_FEEDBACK_BUFFER_ACTIVE"..0x8E24,
         "TRANSFORM_FEEDBACK_BINDING"..0x8E25

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val QCOM_rotated_copy_commands = "QCOMRotatedCopyCommands".nativeClassVK("QCOM_rotated_copy_commands", type = "device", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_ROTATED_COPY_COMMANDS_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "QCOM_ROTATED_COPY_COMMANDS_EXTENSION_NAME".."VK_QCOM_rotated_copy_commands"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_COPY_COMMAND_TRANSFORM_INFO_QCOM".."1000333000"
     )
 }

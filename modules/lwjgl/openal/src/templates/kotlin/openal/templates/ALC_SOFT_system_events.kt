@@ -8,18 +8,18 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_SOFT_system_events = "SOFTSystemEvents".nativeClassALC("SOFT_system_events") {
-    IntConstant(
+    ints(
         "EVENT_TYPE_DEFAULT_DEVICE_CHANGED_SOFT"..0x19D6,
         "EVENT_TYPE_DEVICE_ADDED_SOFT"..0x19D7,
         "EVENT_TYPE_DEVICE_REMOVED_SOFT"..0x19D8
     )
 
-    IntConstant(
+    ints(
         "PLAYBACK_DEVICE_SOFT"..0x19D4,
         "CAPTURE_DEVICE_SOFT"..0x19D5
     )
 
-    IntConstant(
+    ints(
         "EVENT_SUPPORTED_SOFT"..0x19D9,
         "EVENT_NOT_SUPPORTED_SOFT"..0x19DA
     )

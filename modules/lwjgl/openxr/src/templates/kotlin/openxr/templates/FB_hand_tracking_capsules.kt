@@ -9,31 +9,31 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_hand_tracking_capsules = "FBHandTrackingCapsules".nativeClassXR("FB_hand_tracking_capsules", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_hand_tracking_capsules_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "FB_HAND_TRACKING_CAPSULES_EXTENSION_NAME".."XR_FB_hand_tracking_capsules"
     )
 
-    EnumConstant(
+    ints(
         "HAND_TRACKING_CAPSULE_POINT_COUNT_FB".."2"
     )
 
-    EnumConstant(
+    ints(
         "HAND_TRACKING_CAPSULE_COUNT_FB".."19"
     )
 
-    EnumConstant(
+    ints(
         "FB_HAND_TRACKING_CAPSULE_POINT_COUNT".."2"
     )
 
-    EnumConstant(
+    ints(
         "FB_HAND_TRACKING_CAPSULE_COUNT".."19"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_HAND_TRACKING_CAPSULES_STATE_FB".."1000112000"
     )
 }

@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_shader_non_semantic_info = "KHRShaderNonSemanticInfo".nativeClassVK("KHR_shader_non_semantic_info", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SHADER_NON_SEMANTIC_INFO_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SHADER_NON_SEMANTIC_INFO_EXTENSION_NAME".."VK_KHR_shader_non_semantic_info"
     )
 }

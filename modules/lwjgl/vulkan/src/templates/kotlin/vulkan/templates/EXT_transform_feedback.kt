@@ -9,37 +9,37 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_transform_feedback = "EXTTransformFeedback".nativeClassVK("EXT_transform_feedback", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_TRANSFORM_FEEDBACK_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_TRANSFORM_FEEDBACK_EXTENSION_NAME".."VK_EXT_transform_feedback"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT".."1000028000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT".."1000028001",
         "STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT".."1000028002"
     )
 
-    EnumConstant(
+    VkQueryType.values(
         "QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT".."1000028004"
     )
 
-    EnumConstant(
-        "BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT".enum(0x00000800),
-        "BUFFER_USAGE_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT".enum(0x00001000)
+    VkBufferUsageFlagBits.values(
+        "BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT"..0x00000800,
+        "BUFFER_USAGE_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT"..0x00001000
     )
 
-    EnumConstant(
-        "ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT".enum(0x02000000),
-        "ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT".enum(0x04000000),
-        "ACCESS_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT".enum(0x08000000)
+    VkAccessFlagBits.values(
+        "ACCESS_TRANSFORM_FEEDBACK_WRITE_BIT_EXT"..0x02000000,
+        "ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT"..0x04000000,
+        "ACCESS_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT"..0x08000000
     )
 
-    EnumConstant(
-        "PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT".enum(0x01000000)
+    VkPipelineStageFlagBits.values(
+        "PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT"..0x01000000
     )
 
     void(

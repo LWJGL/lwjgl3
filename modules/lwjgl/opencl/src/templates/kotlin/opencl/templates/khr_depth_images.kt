@@ -9,7 +9,7 @@ import opencl.*
 
 val khr_depth_images = "KHRDepthImages".nativeClassCL("khr_depth_images", KHR) {
 
-    IntConstant(
+    ints(
         "DEPTH"..0x10BD
     )
 

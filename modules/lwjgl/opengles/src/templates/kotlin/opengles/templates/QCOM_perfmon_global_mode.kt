@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_perfmon_global_mode = "QCOMPerfmonGlobalMode".nativeClassGLES("QCOM_perfmon_global_mode", postfix = QCOM) {
-    IntConstant(
+    ints(
         "PERFMON_GLOBAL_MODE_QCOM"..0x8FA0
     )
 }

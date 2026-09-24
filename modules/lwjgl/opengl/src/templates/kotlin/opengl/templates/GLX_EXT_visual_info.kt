@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val GLX_EXT_visual_info = "GLXEXTVisualInfo".nativeClassGLX("GLX_EXT_visual_info", EXT) {
-    IntConstant(
+    ints(
         "X_VISUAL_TYPE_EXT"..0x22,
         "TRANSPARENT_TYPE_EXT"..0x23,
         "TRANSPARENT_INDEX_VALUE_EXT"..0x24,
@@ -18,7 +18,7 @@ val GLX_EXT_visual_info = "GLXEXTVisualInfo".nativeClassGLX("GLX_EXT_visual_info
         "TRANSPARENT_ALPHA_VALUE_EXT"..0x28
     )
 
-    IntConstant(
+    ints(
         "TRUE_COLOR_EXT"..0x8002,
         "DIRECT_COLOR_EXT"..0x8003,
         "PSEUDO_COLOR_EXT"..0x8004,
@@ -27,7 +27,7 @@ val GLX_EXT_visual_info = "GLXEXTVisualInfo".nativeClassGLX("GLX_EXT_visual_info
         "STATIC_GRAY_EXT"..0x8007
     )
 
-    IntConstant(
+    ints(
         "NONE_EXT"..0x8000,
         "TRANSPARENT_RGB_EXT"..0x8008,
         "TRANSPARENT_INDEX_EXT"..0x8009

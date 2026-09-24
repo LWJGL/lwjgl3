@@ -8,13 +8,13 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val qcom_perf_hint = "QCOMPerfHint".nativeClassCL("qcom_perf_hint", QCOM) {
-    IntConstant(
+    ints(
         "PERF_HINT_HIGH_QCOM"..0x40C3,
         "PERF_HINT_NORMAL_QCOM"..0x40C4,
         "PERF_HINT_LOW_QCOM"..0x40C5
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_PERF_HINT_QCOM"..0x40C2
     )
 

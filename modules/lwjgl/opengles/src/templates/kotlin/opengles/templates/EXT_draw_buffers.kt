@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_draw_buffers = "EXTDrawBuffers".nativeClassGLES("EXT_draw_buffers", postfix = EXT) {
-    IntConstant(
+    ints(
         "MAX_COLOR_ATTACHMENTS_EXT"..0x8CDF
     )
 
-    IntConstant(
+    ints(
         "MAX_DRAW_BUFFERS_EXT"..0x8824,
         "DRAW_BUFFER0_EXT"..0x8825,
         "DRAW_BUFFER1_EXT"..0x8826,
@@ -32,7 +32,7 @@ val EXT_draw_buffers = "EXTDrawBuffers".nativeClassGLES("EXT_draw_buffers", post
         "DRAW_BUFFER15_EXT"..0x8834
     )
 
-    IntConstant(
+    ints(
         "COLOR_ATTACHMENT0_EXT"..0x8CE0,
         "COLOR_ATTACHMENT1_EXT"..0x8CE1,
         "COLOR_ATTACHMENT2_EXT"..0x8CE2,

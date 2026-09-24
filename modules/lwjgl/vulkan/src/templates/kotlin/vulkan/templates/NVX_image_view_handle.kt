@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NVX_image_view_handle = "NVXImageViewHandle".nativeClassVK("NVX_image_view_handle", type = "device", postfix = "NVX") {
-    IntConstant(
+    ints(
         "NVX_IMAGE_VIEW_HANDLE_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "NVX_IMAGE_VIEW_HANDLE_EXTENSION_NAME".."VK_NVX_image_view_handle"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_IMAGE_VIEW_HANDLE_INFO_NVX".."1000030000",
         "STRUCTURE_TYPE_IMAGE_VIEW_ADDRESS_PROPERTIES_NVX".."1000030001"
     )

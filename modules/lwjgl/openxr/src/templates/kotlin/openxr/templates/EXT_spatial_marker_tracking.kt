@@ -9,31 +9,31 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_spatial_marker_tracking = "EXTSpatialMarkerTracking".nativeClassXR("EXT_spatial_marker_tracking", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_spatial_marker_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SPATIAL_MARKER_TRACKING_EXTENSION_NAME".."XR_EXT_spatial_marker_tracking"
     )
 
-    EnumConstant(
+    XrSpatialCapabilityEXT.values(
         "SPATIAL_CAPABILITY_MARKER_TRACKING_QR_CODE_EXT".."1000743000",
         "SPATIAL_CAPABILITY_MARKER_TRACKING_MICRO_QR_CODE_EXT".."1000743001",
         "SPATIAL_CAPABILITY_MARKER_TRACKING_ARUCO_MARKER_EXT".."1000743002",
         "SPATIAL_CAPABILITY_MARKER_TRACKING_APRIL_TAG_EXT".."1000743003"
     )
 
-    EnumConstant(
+    XrSpatialComponentTypeEXT.values(
         "SPATIAL_COMPONENT_TYPE_MARKER_EXT".."1000743000"
     )
 
-    EnumConstant(
+    XrSpatialCapabilityFeatureEXT.values(
         "SPATIAL_CAPABILITY_FEATURE_MARKER_TRACKING_FIXED_SIZE_MARKERS_EXT".."1000743000",
         "SPATIAL_CAPABILITY_FEATURE_MARKER_TRACKING_STATIC_MARKERS_EXT".."1000743001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_CAPABILITY_CONFIGURATION_QR_CODE_EXT".."1000743000",
         "TYPE_SPATIAL_CAPABILITY_CONFIGURATION_MICRO_QR_CODE_EXT".."1000743001",
         "TYPE_SPATIAL_CAPABILITY_CONFIGURATION_ARUCO_MARKER_EXT".."1000743002",
@@ -43,7 +43,7 @@ val EXT_spatial_marker_tracking = "EXTSpatialMarkerTracking".nativeClassXR("EXT_
         "TYPE_SPATIAL_COMPONENT_MARKER_LIST_EXT".."1000743006"
     )
 
-    EnumConstant(
+    XrSpatialMarkerArucoDictEXT.values(
         "SPATIAL_MARKER_ARUCO_DICT_4X4_50_EXT".."1",
         "SPATIAL_MARKER_ARUCO_DICT_4X4_100_EXT".."2",
         "SPATIAL_MARKER_ARUCO_DICT_4X4_250_EXT".."3",
@@ -62,7 +62,7 @@ val EXT_spatial_marker_tracking = "EXTSpatialMarkerTracking".nativeClassXR("EXT_
         "SPATIAL_MARKER_ARUCO_DICT_7X7_1000_EXT".."16"
     )
 
-    EnumConstant(
+    XrSpatialMarkerAprilTagDictEXT.values(
         "SPATIAL_MARKER_APRIL_TAG_DICT_16H5_EXT".."1",
         "SPATIAL_MARKER_APRIL_TAG_DICT_25H9_EXT".."2",
         "SPATIAL_MARKER_APRIL_TAG_DICT_36H10_EXT".."3",

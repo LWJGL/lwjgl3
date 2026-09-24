@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_present_wait2 = "KHRPresentWait2".nativeClassVK("KHR_present_wait2", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PRESENT_WAIT_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_PRESENT_WAIT_2_EXTENSION_NAME".."VK_KHR_present_wait2"
     )
 
-    EnumConstant(
-        "SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR".enum(0x00000080)
+    VkSwapchainCreateFlagBitsKHR.values(
+        "SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR"..0x00000080
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_SURFACE_CAPABILITIES_PRESENT_WAIT_2_KHR".."1000480000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_2_FEATURES_KHR".."1000480001",
         "STRUCTURE_TYPE_PRESENT_WAIT_2_INFO_KHR".."1000480002"

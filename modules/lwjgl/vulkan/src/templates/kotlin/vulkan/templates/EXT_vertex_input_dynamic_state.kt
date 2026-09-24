@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_vertex_input_dynamic_state = "EXTVertexInputDynamicState".nativeClassVK("EXT_vertex_input_dynamic_state", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_VERTEX_INPUT_DYNAMIC_STATE_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME".."VK_EXT_vertex_input_dynamic_state"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_INPUT_DYNAMIC_STATE_FEATURES_EXT".."1000352000",
         "STRUCTURE_TYPE_VERTEX_INPUT_BINDING_DESCRIPTION_2_EXT".."1000352001",
         "STRUCTURE_TYPE_VERTEX_INPUT_ATTRIBUTE_DESCRIPTION_2_EXT".."1000352002"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_VERTEX_INPUT_EXT".."1000352000"
     )
 

@@ -11,7 +11,7 @@ val OES_texture_float = EXT_FLAG.nativeClassGLES("OES_texture_float", postfix = 
 }
 
 val OES_texture_half_float = "OESTextureHalfFloat".nativeClassGLES("OES_texture_half_float", postfix = OES) {
-    IntConstant(
+    ints(
         "HALF_FLOAT_OES"..0x8D61
     )
 }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_shader_fma = "KHRShaderFma".nativeClassVK("KHR_shader_fma", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SHADER_FMA_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SHADER_FMA_EXTENSION_NAME".."VK_KHR_shader_fma"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FMA_FEATURES_KHR".."1000579000"
     )
 }

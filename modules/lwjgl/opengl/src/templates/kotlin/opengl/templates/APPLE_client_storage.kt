@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_client_storage = "APPLEClientStorage".nativeClassGL("APPLE_client_storage") {
-    IntConstant(
+    ints(
         "UNPACK_CLIENT_STORAGE_APPLE"..0x85B2
     )
 }

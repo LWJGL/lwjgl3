@@ -9,30 +9,30 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_trackables_marker = "ANDROIDTrackablesMarker".nativeClassXR("ANDROID_trackables_marker", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_trackables_marker_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_TRACKABLES_MARKER_EXTENSION_NAME".."XR_ANDROID_trackables_marker"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_MARKER_TRACKING_PROPERTIES_ANDROID".."1000707000",
         "TYPE_TRACKABLE_MARKER_CONFIGURATION_ANDROID".."1000707001",
         "TYPE_TRACKABLE_MARKER_ANDROID".."1000707002"
     )
 
-    EnumConstant(
+    XrTrackableTypeANDROID.values(
         "TRACKABLE_TYPE_MARKER_ANDROID".."1000707000"
     )
 
-    EnumConstant(
+    XrTrackableMarkerTrackingModeANDROID.values(
         "TRACKABLE_MARKER_TRACKING_MODE_DYNAMIC_ANDROID".."0",
         "TRACKABLE_MARKER_TRACKING_MODE_STATIC_ANDROID".."1"
     )
 
-    EnumConstant(
+    XrTrackableMarkerDictionaryANDROID.values(
         "TRACKABLE_MARKER_DICTIONARY_ARUCO_4X4_50_ANDROID".."0",
         "TRACKABLE_MARKER_DICTIONARY_ARUCO_4X4_100_ANDROID".."1",
         "TRACKABLE_MARKER_DICTIONARY_ARUCO_4X4_250_ANDROID".."2",

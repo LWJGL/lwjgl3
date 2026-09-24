@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_surface_protected_capabilities = "KHRSurfaceProtectedCapabilities".nativeClassVK("KHR_surface_protected_capabilities", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SURFACE_PROTECTED_CAPABILITIES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SURFACE_PROTECTED_CAPABILITIES_EXTENSION_NAME".."VK_KHR_surface_protected_capabilities"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_SURFACE_PROTECTED_CAPABILITIES_KHR".."1000239000"
     )
 }

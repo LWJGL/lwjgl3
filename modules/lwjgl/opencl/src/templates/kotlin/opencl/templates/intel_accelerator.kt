@@ -8,14 +8,14 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_accelerator = "INTELAccelerator".nativeClassCL("intel_accelerator", INTEL) {
-    IntConstant(
+    ints(
         "ACCELERATOR_DESCRIPTOR_INTEL"..0x4090,
         "ACCELERATOR_REFERENCE_COUNT_INTEL"..0x4091,
         "ACCELERATOR_CONTEXT_INTEL"..0x4092,
         "ACCELERATOR_TYPE_INTEL"..0x4093
     )
 
-    IntConstant(
+    ints(
         "INVALID_ACCELERATOR_INTEL".."-1094",
         "INVALID_ACCELERATOR_TYPE_INTEL".."-1095",
         "INVALID_ACCELERATOR_DESCRIPTOR_INTEL".."-1096",

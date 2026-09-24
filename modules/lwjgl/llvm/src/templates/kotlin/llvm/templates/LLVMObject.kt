@@ -13,24 +13,24 @@ val LLVMObject = "LLVMObject".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    EnumConstant(
-        "BinaryTypeArchive".enum("0"),
-        "BinaryTypeMachOUniversalBinary".enum,
-        "BinaryTypeCOFFImportFile".enum,
-        "BinaryTypeIR".enum,
-        "BinaryTypeWinRes".enum,
-        "BinaryTypeCOFF".enum,
-        "BinaryTypeELF32L".enum,
-        "BinaryTypeELF32B".enum,
-        "BinaryTypeELF64L".enum,
-        "BinaryTypeELF64B".enum,
-        "BinaryTypeMachO32L".enum,
-        "BinaryTypeMachO32B".enum,
-        "BinaryTypeMachO64L".enum,
-        "BinaryTypeMachO64B".enum,
-        "BinaryTypeWasm".enum,
-        "BinaryTypeOffload".enum,
-        "BinaryTypeDXcontainer".enum
+    LLVMBinaryType.values(
+        "BinaryTypeArchive".."0",
+        "BinaryTypeMachOUniversalBinary",
+        "BinaryTypeCOFFImportFile",
+        "BinaryTypeIR",
+        "BinaryTypeWinRes",
+        "BinaryTypeCOFF",
+        "BinaryTypeELF32L",
+        "BinaryTypeELF32B",
+        "BinaryTypeELF64L",
+        "BinaryTypeELF64B",
+        "BinaryTypeMachO32L",
+        "BinaryTypeMachO32B",
+        "BinaryTypeMachO64L",
+        "BinaryTypeMachO64B",
+        "BinaryTypeWasm",
+        "BinaryTypeOffload",
+        "BinaryTypeDXcontainer"
     )
 
     LLVMBinaryRef(

@@ -11,7 +11,7 @@ import vulkan.*
 val VK12 = "VK12".nativeClass(Module.VULKAN, "VK12", prefix = "VK", binding = VK_BINDING_INSTANCE) {
     extends = VK11
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_FEATURES".."49",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_1_PROPERTIES".."50",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_1_2_FEATURES".."51",
@@ -64,52 +64,52 @@ val VK12 = "VK12".nativeClass(Module.VULKAN, "VK12", prefix = "VK", binding = VK
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES".."1000261000"
     )
 
-    EnumConstant(
-        "BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT".enum(0x00020000)
+    VkBufferUsageFlagBits.values(
+        "BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT"..0x00020000
     )
 
-    EnumConstant(
-        "BUFFER_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT".enum(0x00000010)
+    VkBufferCreateFlagBits.values(
+        "BUFFER_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT"..0x00000010
     )
 
-    EnumConstant(
-        "MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT".enum(0x00000002),
-        "MEMORY_ALLOCATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT".enum(0x00000004)
+    VkMemoryAllocateFlagBits.values(
+        "MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT"..0x00000002,
+        "MEMORY_ALLOCATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT"..0x00000004
     )
 
-    EnumConstant(
+    VkResult.values(
         "ERROR_FRAGMENTATION".."-1000161000",
         "ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS".."-1000257000"
     )
 
-    EnumConstant(
+    VkSamplerAddressMode.values(
         "SAMPLER_ADDRESS_MODE_MIRROR_CLAMP_TO_EDGE".."4"
     )
 
-    EnumConstant(
-        "DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT".enum(0x00000002)
+    VkDescriptorPoolCreateFlagBits.values(
+        "DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"..0x00000002
     )
 
-    EnumConstant(
-        "DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT".enum(0x00000002)
+    VkDescriptorSetLayoutCreateFlagBits.values(
+        "DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"..0x00000002
     )
 
-    EnumConstant(
-        "FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT".enum(0x00010000)
+    VkFormatFeatureFlagBits.values(
+        "FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT"..0x00010000
     )
 
-    EnumConstant(
-        "FRAMEBUFFER_CREATE_IMAGELESS_BIT".enum(0x00000001)
+    VkFramebufferCreateFlagBits.values(
+        "FRAMEBUFFER_CREATE_IMAGELESS_BIT"..0x00000001
     )
 
-    EnumConstant(
+    VkImageLayout.values(
         "IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL".."1000241000",
         "IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL".."1000241001",
         "IMAGE_LAYOUT_STENCIL_ATTACHMENT_OPTIMAL".."1000241002",
         "IMAGE_LAYOUT_STENCIL_READ_ONLY_OPTIMAL".."1000241003"
     )
 
-    EnumConstant(
+    VkDriverId.values(
         "DRIVER_ID_AMD_PROPRIETARY".."1",
         "DRIVER_ID_AMD_OPEN_SOURCE".."2",
         "DRIVER_ID_MESA_RADV".."3",
@@ -143,37 +143,37 @@ val VK12 = "VK12".nativeClass(Module.VULKAN, "VK12", prefix = "VK", binding = VK
         "DRIVER_ID_RESERVED_31".."31"
     )
 
-    EnumConstant(
+    VkShaderFloatControlsIndependence.values(
         "SHADER_FLOAT_CONTROLS_INDEPENDENCE_32_BIT_ONLY".."0",
         "SHADER_FLOAT_CONTROLS_INDEPENDENCE_ALL".."1",
         "SHADER_FLOAT_CONTROLS_INDEPENDENCE_NONE".."2"
     )
 
-    EnumConstant(
+    VkResolveModeFlagBits.values(
         "RESOLVE_MODE_NONE".."0",
-        "RESOLVE_MODE_SAMPLE_ZERO_BIT".enum(0x00000001),
-        "RESOLVE_MODE_AVERAGE_BIT".enum(0x00000002),
-        "RESOLVE_MODE_MIN_BIT".enum(0x00000004),
-        "RESOLVE_MODE_MAX_BIT".enum(0x00000008)
+        "RESOLVE_MODE_SAMPLE_ZERO_BIT"..0x00000001,
+        "RESOLVE_MODE_AVERAGE_BIT"..0x00000002,
+        "RESOLVE_MODE_MIN_BIT"..0x00000004,
+        "RESOLVE_MODE_MAX_BIT"..0x00000008
     )
 
-    EnumConstant(
+    VkSemaphoreType.values(
         "SEMAPHORE_TYPE_BINARY".."0",
         "SEMAPHORE_TYPE_TIMELINE".."1"
     )
 
-    EnumConstant(
-        "SEMAPHORE_WAIT_ANY_BIT".enum(0x00000001)
+    VkSemaphoreWaitFlagBits.values(
+        "SEMAPHORE_WAIT_ANY_BIT"..0x00000001
     )
 
-    EnumConstant(
-        "DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT".enum(0x00000001),
-        "DESCRIPTOR_BINDING_UPDATE_UNUSED_WHILE_PENDING_BIT".enum(0x00000002),
-        "DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT".enum(0x00000004),
-        "DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT".enum(0x00000008)
+    VkDescriptorBindingFlagBits.values(
+        "DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"..0x00000001,
+        "DESCRIPTOR_BINDING_UPDATE_UNUSED_WHILE_PENDING_BIT"..0x00000002,
+        "DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT"..0x00000004,
+        "DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT"..0x00000008
     )
 
-    EnumConstant(
+    VkSamplerReductionMode.values(
         "SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE".."0",
         "SAMPLER_REDUCTION_MODE_MIN".."1",
         "SAMPLER_REDUCTION_MODE_MAX".."2"

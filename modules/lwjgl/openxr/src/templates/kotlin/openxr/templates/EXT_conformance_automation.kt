@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_conformance_automation = "EXTConformanceAutomation".nativeClassXR("EXT_conformance_automation", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_conformance_automation_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "EXT_CONFORMANCE_AUTOMATION_EXTENSION_NAME".."XR_EXT_conformance_automation"
     )
 

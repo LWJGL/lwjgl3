@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_framebuffer_blit = "NVFramebufferBlit".nativeClassGLES("NV_framebuffer_blit", postfix = NV) {
-    IntConstant(
+    ints(
         "READ_FRAMEBUFFER_NV"..0x8CA8,
         "DRAW_FRAMEBUFFER_NV"..0x8CA9
     )
 
-    IntConstant(
+    ints(
         "DRAW_FRAMEBUFFER_BINDING_NV"..0x8CA6,
         "READ_FRAMEBUFFER_BINDING_NV"..0x8CAA
     )

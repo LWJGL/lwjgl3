@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_vertex_program_evaluators = "APPLEVertexProgramEvaluators".nativeClassGL("APPLE_vertex_program_evaluators") {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_MAP1_APPLE"..0x8A00,
         "VERTEX_ATTRIB_MAP2_APPLE"..0x8A01
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_MAP1_SIZE_APPLE"..0x8A02,
         "VERTEX_ATTRIB_MAP1_COEFF_APPLE"..0x8A03,
         "VERTEX_ATTRIB_MAP1_ORDER_APPLE"..0x8A04,

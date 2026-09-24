@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_perception_anchor_interop = "MSFTPerceptionAnchorInterop".nativeClassXR("MSFT_perception_anchor_interop", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_perception_anchor_interop_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "MSFT_PERCEPTION_ANCHOR_INTEROP_EXTENSION_NAME".."XR_MSFT_perception_anchor_interop"
     )
 

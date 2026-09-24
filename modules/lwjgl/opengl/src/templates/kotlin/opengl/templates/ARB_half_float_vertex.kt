@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_half_float_vertex = "ARBHalfFloatVertex".nativeClassGL("ARB_half_float_vertex") {
-    IntConstant(
+    ints(
         "HALF_FLOAT"..0x140B
     )
 }

@@ -8,13 +8,13 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_output_base = "EXTOutputBase".nativeClassEGL("EXT_output_base", postfix = EXT) {
-    IntConstant(
+    ints(
         "BAD_OUTPUT_LAYER_EXT"..0x322D,
         "BAD_OUTPUT_PORT_EXT"..0x322E,
         "SWAP_INTERVAL_EXT"..0x322F
     )
 
-    LongConstant(
+    longs(
         "NO_OUTPUT_LAYER_EXT"..0L,
         "NO_OUTPUT_PORT_EXT"..0L
     )

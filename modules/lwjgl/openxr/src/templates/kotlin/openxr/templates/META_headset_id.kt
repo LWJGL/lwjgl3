@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_headset_id = "METAHeadsetId".nativeClassXR("META_headset_id", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_headset_id_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "META_HEADSET_ID_EXTENSION_NAME".."XR_META_headset_id"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_HEADSET_ID_PROPERTIES_META".."1000245000"
     )
 }

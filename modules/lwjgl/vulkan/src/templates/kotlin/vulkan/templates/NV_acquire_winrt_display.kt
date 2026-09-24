@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_acquire_winrt_display = "NVAcquireWinrtDisplay".nativeClassVK("NV_acquire_winrt_display", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_ACQUIRE_WINRT_DISPLAY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_ACQUIRE_WINRT_DISPLAY_EXTENSION_NAME".."VK_NV_acquire_winrt_display"
     )
 

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_EXT_disconnect = "EXTDisconnect".nativeClassALC("EXT_disconnect") {
-    IntConstant(
+    ints(
         "CONNECTED"..0x313
     )
 }

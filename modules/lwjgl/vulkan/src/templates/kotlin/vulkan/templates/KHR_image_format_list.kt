@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_image_format_list = "KHRImageFormatList".nativeClassVK("KHR_image_format_list", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_IMAGE_FORMAT_LIST_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_IMAGE_FORMAT_LIST_EXTENSION_NAME".."VK_KHR_image_format_list"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO_KHR".."1000147000"
     )
 }

@@ -8,28 +8,28 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_surface = "SDLSurface".nativeClassSDL("SDL_surface") {
-    IntConstant(
+    ints(
         "SURFACE_PREALLOCATED".."0x00000001",
         "SURFACE_LOCK_NEEDED".."0x00000002",
         "SURFACE_LOCKED".."0x00000004",
         "SURFACE_SIMD_ALIGNED".."0x00000008"
     )
 
-    EnumConstant(
-        "SCALEMODE_INVALID".enum("-1"),
-        "SCALEMODE_NEAREST".enum,
-        "SCALEMODE_LINEAR".enum,
-        "SCALEMODE_PIXELART".enum
+    SDL_ScaleMode.values(
+        "SCALEMODE_INVALID".."-1",
+        "SCALEMODE_NEAREST",
+        "SCALEMODE_LINEAR",
+        "SCALEMODE_PIXELART"
     )
 
-    EnumConstant(
-        "FLIP_NONE".enum("0"),
-        "FLIP_HORIZONTAL".enum,
-        "FLIP_VERTICAL".enum,
+    SDL_FlipMode.values(
+        "FLIP_NONE".."0",
+        "FLIP_HORIZONTAL",
+        "FLIP_VERTICAL",
         "FLIP_HORIZONTAL_AND_VERTICAL".."(SDL_FLIP_HORIZONTAL | SDL_FLIP_VERTICAL)",
     )
 
-    StringConstant(
+    strings(
         "PROP_SURFACE_SDR_WHITE_POINT_FLOAT".."SDL.surface.SDR_white_point",
         "PROP_SURFACE_HDR_HEADROOM_FLOAT".."SDL.surface.HDR_headroom",
         "PROP_SURFACE_TONEMAP_OPERATOR_STRING".."SDL.surface.tonemap",

@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val CL10GL = "CL10GL".dependsOn(Module.OPENGL, Module.OPENGLES)?.nativeClassCL("CL10GL") {
-    IntConstant(
+    ints(
         "INVALID_GL_OBJECT".."-60",
         "INVALID_MIP_LEVEL".."-62"
     )
 
-    IntConstant(
+    ints(
         "GL_OBJECT_BUFFER"..0x2000,
         "GL_OBJECT_TEXTURE2D"..0x2001,
         "GL_OBJECT_TEXTURE3D"..0x2002,
         "GL_OBJECT_RENDERBUFFER"..0x2003
     )
 
-    IntConstant(
+    ints(
         "GL_TEXTURE_TARGET"..0x2004,
         "GL_MIPMAP_LEVEL"..0x2005
     )

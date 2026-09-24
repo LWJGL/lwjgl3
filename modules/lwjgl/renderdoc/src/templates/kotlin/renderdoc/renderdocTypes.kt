@@ -24,10 +24,10 @@ val RENDERDOC_BINDING = object : APIBinding(
 
 val uint32_tb = PrimitiveType("uint32_t", PrimitiveMapping.BOOLEAN4)
 
-val RENDERDOC_AnnotationType = "RENDERDOC_AnnotationType".enumType
-val RENDERDOC_CaptureOption = "RENDERDOC_CaptureOption".enumType
-val RENDERDOC_InputButton = "RENDERDOC_InputButton".enumType
-val RENDERDOC_Version = "RENDERDOC_Version".enumType
+val RENDERDOC_AnnotationType = "RENDERDOC_AnnotationType".enum
+val RENDERDOC_CaptureOption = "RENDERDOC_CaptureOption".enum
+val RENDERDOC_InputButton = "RENDERDOC_InputButton".enum
+val RENDERDOC_Version = "RENDERDOC_Version".enum
 
 val RENDERDOC_DevicePointer = "RENDERDOC_DevicePointer".handle
 val RENDERDOC_WindowHandle = "RENDERDOC_WindowHandle".handle

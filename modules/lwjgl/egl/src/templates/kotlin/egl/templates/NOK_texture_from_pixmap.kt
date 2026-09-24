@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NOK_texture_from_pixmap = "NOKTextureFromPixmap".nativeClassEGL("NOK_texture_from_pixmap", postfix = NOK) {
-    IntConstant(
+    ints(
         "Y_INVERTED_NOK"..0x307F
     )
 }

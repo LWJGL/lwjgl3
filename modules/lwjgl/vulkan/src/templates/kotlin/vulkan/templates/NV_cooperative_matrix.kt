@@ -9,28 +9,28 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_cooperative_matrix = "NVCooperativeMatrix".nativeClassVK("NV_cooperative_matrix", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_COOPERATIVE_MATRIX_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_COOPERATIVE_MATRIX_EXTENSION_NAME".."VK_NV_cooperative_matrix"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_NV".."1000249000",
         "STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_NV".."1000249001",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_NV".."1000249002"
     )
 
-    EnumConstant(
+    VkScopeNV.values(
         "SCOPE_DEVICE_NV".."1",
         "SCOPE_WORKGROUP_NV".."2",
         "SCOPE_SUBGROUP_NV".."3",
         "SCOPE_QUEUE_FAMILY_NV".."5"
     )
 
-    EnumConstant(
+    VkComponentTypeNV.values(
         "COMPONENT_TYPE_FLOAT16_NV".."0",
         "COMPONENT_TYPE_FLOAT32_NV".."1",
         "COMPONENT_TYPE_FLOAT64_NV".."2",

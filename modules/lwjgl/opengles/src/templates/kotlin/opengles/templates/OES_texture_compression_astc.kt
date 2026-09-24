@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_texture_compression_astc = "OESTextureCompressionASTC".nativeClassGLES("OES_texture_compression_astc", postfix = OES) {
-    IntConstant(
+    ints(
         "COMPRESSED_RGBA_ASTC_4x4_KHR"..0x93B0,
         "COMPRESSED_RGBA_ASTC_5x4_KHR"..0x93B1,
         "COMPRESSED_RGBA_ASTC_5x5_KHR"..0x93B2,
@@ -39,7 +39,7 @@ val OES_texture_compression_astc = "OESTextureCompressionASTC".nativeClassGLES("
         "COMPRESSED_SRGB8_ALPHA8_ASTC_12x12_KHR"..0x93DD
     )
 
-    IntConstant(
+    ints(
         "COMPRESSED_RGBA_ASTC_3x3x3_OES"..0x93C0,
         "COMPRESSED_RGBA_ASTC_4x3x3_OES"..0x93C1,
         "COMPRESSED_RGBA_ASTC_4x4x3_OES"..0x93C2,

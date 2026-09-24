@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_glsl_shader = "NVGLSLShader".nativeClassVK("NV_glsl_shader", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_GLSL_SHADER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_GLSL_SHADER_EXTENSION_NAME".."VK_NV_glsl_shader"
     )
 
-    EnumConstant(
+    VkResult.values(
         "ERROR_INVALID_SHADER_NV".."-1000012000"
     )
 }

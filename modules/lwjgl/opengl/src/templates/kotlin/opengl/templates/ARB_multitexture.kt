@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_multitexture = "ARBMultitexture".nativeClassGL("ARB_multitexture", postfix = ARB) {
-    IntConstant(
+    ints(
         "TEXTURE0_ARB"..0x84C0,
         "TEXTURE1_ARB"..0x84C1,
         "TEXTURE2_ARB"..0x84C2,
@@ -43,7 +43,7 @@ val ARB_multitexture = "ARBMultitexture".nativeClassGL("ARB_multitexture", postf
         "TEXTURE31_ARB"..0x84DF
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_TEXTURE_ARB"..0x84E0,
         "CLIENT_ACTIVE_TEXTURE_ARB"..0x84E1,
         "MAX_TEXTURE_UNITS_ARB"..0x84E2

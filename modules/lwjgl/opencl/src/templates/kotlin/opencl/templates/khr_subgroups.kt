@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_subgroups = "KHRSubgroups".nativeClassCL("khr_subgroups", KHR) {
-    IntConstant(
+    ints(
         "KERNEL_MAX_SUB_GROUP_SIZE_FOR_NDRANGE_KHR"..0x2033,
         "KERNEL_SUB_GROUP_COUNT_FOR_NDRANGE_KHR"..0x2034
     )

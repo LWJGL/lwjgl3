@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_pipeline_statistics_query = "ARBPipelineStatisticsQuery".nativeClassGL("ARB_pipeline_statistics_query", postfix = ARB) {
-    IntConstant(
+    ints(
         "VERTICES_SUBMITTED_ARB"..0x82EE,
         "PRIMITIVES_SUBMITTED_ARB"..0x82EF,
         "VERTEX_SHADER_INVOCATIONS_ARB"..0x82F0,

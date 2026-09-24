@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_filter_minmax = "EXTTextureFilterMinmax".nativeClassGLES("EXT_texture_filter_minmax", postfix = EXT) {
-    IntConstant(
+    ints(
         "TEXTURE_REDUCTION_MODE_EXT"..0x9366
     )
 
-    IntConstant(
+    ints(
         "WEIGHTED_AVERAGE_EXT"..0x9367
     )
 }

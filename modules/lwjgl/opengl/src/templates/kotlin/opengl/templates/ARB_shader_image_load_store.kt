@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_shader_image_load_store = "ARBShaderImageLoadStore".nativeClassGL("ARB_shader_image_load_store") {
-    IntConstant(
+    ints(
         "MAX_IMAGE_UNITS"..0x8F38,
         "MAX_COMBINED_IMAGE_UNITS_AND_FRAGMENT_OUTPUTS"..0x8F39,
         "MAX_IMAGE_SAMPLES"..0x906D,
@@ -20,7 +20,7 @@ val ARB_shader_image_load_store = "ARBShaderImageLoadStore".nativeClassGL("ARB_s
         "MAX_COMBINED_IMAGE_UNIFORMS"..0x90CF
     )
 
-    IntConstant(
+    ints(
         "IMAGE_BINDING_NAME"..0x8F3A,
         "IMAGE_BINDING_LEVEL"..0x8F3B,
         "IMAGE_BINDING_LAYERED"..0x8F3C,
@@ -29,7 +29,7 @@ val ARB_shader_image_load_store = "ARBShaderImageLoadStore".nativeClassGL("ARB_s
         "IMAGE_BINDING_FORMAT"..0x906E
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_BARRIER_BIT"..0x00000001,
         "ELEMENT_ARRAY_BARRIER_BIT"..0x00000002,
         "UNIFORM_BARRIER_BIT"..0x00000004,
@@ -45,7 +45,7 @@ val ARB_shader_image_load_store = "ARBShaderImageLoadStore".nativeClassGL("ARB_s
         "ALL_BARRIER_BITS"..0xFFFFFFFF.i
     )
 
-    IntConstant(
+    ints(
         "IMAGE_1D"..0x904C,
         "IMAGE_2D"..0x904D,
         "IMAGE_3D"..0x904E,
@@ -81,11 +81,11 @@ val ARB_shader_image_load_store = "ARBShaderImageLoadStore".nativeClassGL("ARB_s
         "UNSIGNED_INT_IMAGE_2D_MULTISAMPLE_ARRAY"..0x906C
     )
 
-    IntConstant(
+    ints(
         "IMAGE_FORMAT_COMPATIBILITY_TYPE"..0x90C7
     )
 
-    IntConstant(
+    ints(
         "IMAGE_FORMAT_COMPATIBILITY_BY_SIZE"..0x90C8,
         "IMAGE_FORMAT_COMPATIBILITY_BY_CLASS"..0x90C9
     )

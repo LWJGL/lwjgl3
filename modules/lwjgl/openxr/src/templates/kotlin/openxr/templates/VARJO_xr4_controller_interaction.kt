@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val VARJO_xr4_controller_interaction = "VARJOXr4ControllerInteraction".nativeClassXR("VARJO_xr4_controller_interaction", type = "instance", postfix = "VARJO") {
-    IntConstant(
+    ints(
         "VARJO_xr4_controller_interaction_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "VARJO_XR4_CONTROLLER_INTERACTION_EXTENSION_NAME".."XR_VARJO_xr4_controller_interaction"
     )
 }

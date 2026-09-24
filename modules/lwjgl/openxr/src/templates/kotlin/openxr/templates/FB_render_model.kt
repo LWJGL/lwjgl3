@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_render_model = "FBRenderModel".nativeClassXR("FB_render_model", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_render_model_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "FB_RENDER_MODEL_EXTENSION_NAME".."XR_FB_render_model"
     )
 
-    EnumConstant(
+    ints(
         "MAX_RENDER_MODEL_NAME_SIZE_FB".."64"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_RENDER_MODEL_PATH_INFO_FB".."1000119000",
         "TYPE_RENDER_MODEL_PROPERTIES_FB".."1000119001",
         "TYPE_RENDER_MODEL_BUFFER_FB".."1000119002",
@@ -30,14 +30,14 @@ val FB_render_model = "FBRenderModel".nativeClassXR("FB_render_model", type = "i
         "TYPE_RENDER_MODEL_CAPABILITIES_REQUEST_FB".."1000119005"
     )
 
-    EnumConstant(
+    XrResult.values(
         "RENDER_MODEL_UNAVAILABLE_FB".."1000119020",
         "ERROR_RENDER_MODEL_KEY_INVALID_FB".."-1000119000"
     )
 
-    EnumConstant(
-        "RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_1_BIT_FB".enum(0x00000001),
-        "RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_2_BIT_FB".enum(0x00000002)
+    XrRenderModelFlagBitsFB.values(
+        "RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_1_BIT_FB"..0x00000001,
+        "RENDER_MODEL_SUPPORTS_GLTF_2_0_SUBSET_2_BIT_FB"..0x00000002
     )
 
     XrResult(

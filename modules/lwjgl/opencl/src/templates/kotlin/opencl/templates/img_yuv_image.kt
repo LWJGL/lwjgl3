@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val img_yuv_image = "IMGYUVImage".nativeClassCL("img_yuv_image", IMG) {
-    IntConstant(
+    ints(
         "NV21_IMG"..0x40D0,
         "YV12_IMG"..0x40D1
     )

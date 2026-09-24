@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_float = "ARBTextureFloat".nativeClassGL("ARB_texture_float", postfix = ARB) {
-    IntConstant(
+    ints(
         "TEXTURE_RED_TYPE_ARB"..0x8C10,
         "TEXTURE_GREEN_TYPE_ARB"..0x8C11,
         "TEXTURE_BLUE_TYPE_ARB"..0x8C12,
@@ -18,11 +18,11 @@ val ARB_texture_float = "ARBTextureFloat".nativeClassGL("ARB_texture_float", pos
         "TEXTURE_DEPTH_TYPE_ARB"..0x8C16
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_NORMALIZED_ARB"..0x8C17
     )
 
-    IntConstant(
+    ints(
         "RGBA32F_ARB"..0x8814,
         "RGB32F_ARB"..0x8815,
         "ALPHA32F_ARB"..0x8816,

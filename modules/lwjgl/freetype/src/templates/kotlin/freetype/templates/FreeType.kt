@@ -16,49 +16,49 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
     }
     """)
 
-    EnumConstant(
-        "ENCODING_NONE".enum("FT_ENC_TAG( 0, 0, 0, 0 )"),
-        "ENCODING_MS_SYMBOL".enum("FT_ENC_TAG( 's', 'y', 'm', 'b' )"),
-        "ENCODING_UNICODE".enum("FT_ENC_TAG( 'u', 'n', 'i', 'c' )"),
-        "ENCODING_SJIS".enum("FT_ENC_TAG( 's', 'j', 'i', 's' )"),
-        "ENCODING_PRC".enum("FT_ENC_TAG( 'g', 'b', ' ', ' ' )"),
-        "ENCODING_BIG5".enum("FT_ENC_TAG( 'b', 'i', 'g', '5' )"),
-        "ENCODING_WANSUNG".enum("FT_ENC_TAG( 'w', 'a', 'n', 's' )"),
-        "ENCODING_JOHAB".enum("FT_ENC_TAG( 'j', 'o', 'h', 'a' )"),
-        "ENCODING_GB2312".enum("FT_ENCODING_PRC"),
-        "ENCODING_MS_SJIS".enum("FT_ENCODING_SJIS"),
-        "ENCODING_MS_GB2312".enum("FT_ENCODING_PRC"),
-        "ENCODING_MS_BIG5".enum("FT_ENCODING_BIG5"),
-        "ENCODING_MS_WANSUNG".enum("FT_ENCODING_WANSUNG"),
-        "ENCODING_MS_JOHAB".enum("FT_ENCODING_JOHAB"),
-        "ENCODING_ADOBE_STANDARD".enum("FT_ENC_TAG( 'A', 'D', 'O', 'B' )"),
-        "ENCODING_ADOBE_EXPERT".enum("FT_ENC_TAG( 'A', 'D', 'B', 'E' )"),
-        "ENCODING_ADOBE_CUSTOM".enum("FT_ENC_TAG( 'A', 'D', 'B', 'C' )"),
-        "ENCODING_ADOBE_LATIN_1".enum("FT_ENC_TAG( 'l', 'a', 't', '1' )"),
-        "ENCODING_OLD_LATIN_2".enum("FT_ENC_TAG( 'l', 'a', 't', '2' )"),
-        "ENCODING_APPLE_ROMAN".enum("FT_ENC_TAG( 'a', 'r', 'm', 'n' )")
+    FT_Encoding.values(
+        "ENCODING_NONE".."FT_ENC_TAG( 0, 0, 0, 0 )",
+        "ENCODING_MS_SYMBOL".."FT_ENC_TAG( 's', 'y', 'm', 'b' )",
+        "ENCODING_UNICODE".."FT_ENC_TAG( 'u', 'n', 'i', 'c' )",
+        "ENCODING_SJIS".."FT_ENC_TAG( 's', 'j', 'i', 's' )",
+        "ENCODING_PRC".."FT_ENC_TAG( 'g', 'b', ' ', ' ' )",
+        "ENCODING_BIG5".."FT_ENC_TAG( 'b', 'i', 'g', '5' )",
+        "ENCODING_WANSUNG".."FT_ENC_TAG( 'w', 'a', 'n', 's' )",
+        "ENCODING_JOHAB".."FT_ENC_TAG( 'j', 'o', 'h', 'a' )",
+        "ENCODING_GB2312".."FT_ENCODING_PRC",
+        "ENCODING_MS_SJIS".."FT_ENCODING_SJIS",
+        "ENCODING_MS_GB2312".."FT_ENCODING_PRC",
+        "ENCODING_MS_BIG5".."FT_ENCODING_BIG5",
+        "ENCODING_MS_WANSUNG".."FT_ENCODING_WANSUNG",
+        "ENCODING_MS_JOHAB".."FT_ENCODING_JOHAB",
+        "ENCODING_ADOBE_STANDARD".."FT_ENC_TAG( 'A', 'D', 'O', 'B' )",
+        "ENCODING_ADOBE_EXPERT".."FT_ENC_TAG( 'A', 'D', 'B', 'E' )",
+        "ENCODING_ADOBE_CUSTOM".."FT_ENC_TAG( 'A', 'D', 'B', 'C' )",
+        "ENCODING_ADOBE_LATIN_1".."FT_ENC_TAG( 'l', 'a', 't', '1' )",
+        "ENCODING_OLD_LATIN_2".."FT_ENC_TAG( 'l', 'a', 't', '2' )",
+        "ENCODING_APPLE_ROMAN".."FT_ENC_TAG( 'a', 'r', 'm', 'n' )"
     )
 
-    EnumConstant(
-        "FACE_FLAG_SCALABLE".enum("1 <<  0"),
-        "FACE_FLAG_FIXED_SIZES".enum("1 <<  1"),
-        "FACE_FLAG_FIXED_WIDTH".enum("1 <<  2"),
-        "FACE_FLAG_SFNT".enum("1 <<  3"),
-        "FACE_FLAG_HORIZONTAL".enum("1 <<  4"),
-        "FACE_FLAG_VERTICAL".enum("1 <<  5"),
-        "FACE_FLAG_KERNING".enum("1 <<  6"),
-        "FACE_FLAG_FAST_GLYPHS".enum("1 <<  7"),
-        "FACE_FLAG_MULTIPLE_MASTERS".enum("1 <<  8"),
-        "FACE_FLAG_GLYPH_NAMES".enum("1 <<  9"),
-        "FACE_FLAG_EXTERNAL_STREAM".enum("1 << 10"),
-        "FACE_FLAG_HINTER".enum("1 << 11"),
-        "FACE_FLAG_CID_KEYED".enum("1 << 12"),
-        "FACE_FLAG_TRICKY".enum("1 << 13"),
-        "FACE_FLAG_COLOR".enum("1 << 14"),
-        "FACE_FLAG_VARIATION".enum("1 << 15"),
-        "FACE_FLAG_SVG".enum("1 << 16"),
-        "FACE_FLAG_SBIX".enum("1 << 17"),
-        "FACE_FLAG_SBIX_OVERLAY".enum("1 << 18")
+    ints(
+        "FACE_FLAG_SCALABLE".."1 <<  0",
+        "FACE_FLAG_FIXED_SIZES".."1 <<  1",
+        "FACE_FLAG_FIXED_WIDTH".."1 <<  2",
+        "FACE_FLAG_SFNT".."1 <<  3",
+        "FACE_FLAG_HORIZONTAL".."1 <<  4",
+        "FACE_FLAG_VERTICAL".."1 <<  5",
+        "FACE_FLAG_KERNING".."1 <<  6",
+        "FACE_FLAG_FAST_GLYPHS".."1 <<  7",
+        "FACE_FLAG_MULTIPLE_MASTERS".."1 <<  8",
+        "FACE_FLAG_GLYPH_NAMES".."1 <<  9",
+        "FACE_FLAG_EXTERNAL_STREAM".."1 << 10",
+        "FACE_FLAG_HINTER".."1 << 11",
+        "FACE_FLAG_CID_KEYED".."1 << 12",
+        "FACE_FLAG_TRICKY".."1 << 13",
+        "FACE_FLAG_COLOR".."1 << 14",
+        "FACE_FLAG_VARIATION".."1 << 15",
+        "FACE_FLAG_SVG".."1 << 16",
+        "FACE_FLAG_SBIX".."1 << 17",
+        "FACE_FLAG_SBIX_OVERLAY".."1 << 18"
     )
 
     customMethod("""
@@ -131,9 +131,9 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
     }
     """)
 
-    EnumConstant(
-        "STYLE_FLAG_ITALIC".enum("1 <<  0"),
-        "STYLE_FLAG_BOLD".enum("1 <<  1")
+    ints(
+        "STYLE_FLAG_ITALIC".."1 <<  0",
+        "STYLE_FLAG_BOLD".."1 <<  1"
     )
 
     FT_Error(
@@ -148,12 +148,12 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Library("library")
     )
 
-    EnumConstant(
-        "OPEN_MEMORY".enum("0x1"),
-        "OPEN_STREAM".enum("0x2"),
-        "OPEN_PATHNAME".enum("0x4"),
-        "OPEN_DRIVER".enum("0x8"),
-        "OPEN_PARAMS".enum("0x10")
+    ints(
+        "OPEN_MEMORY".."0x1",
+        "OPEN_STREAM".."0x2",
+        "OPEN_PATHNAME".."0x4",
+        "OPEN_DRIVER".."0x8",
+        "OPEN_PARAMS".."0x10"
     )
 
     FT_Error(
@@ -217,13 +217,13 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Int("strike_index")
     )
 
-    EnumConstant(
-        "SIZE_REQUEST_TYPE_NOMINAL".enum("0"),
-        "SIZE_REQUEST_TYPE_REAL_DIM".enum,
-        "SIZE_REQUEST_TYPE_BBOX".enum,
-        "SIZE_REQUEST_TYPE_CELL".enum,
-        "SIZE_REQUEST_TYPE_SCALES".enum,
-        "SIZE_REQUEST_TYPE_MAX".enum
+    FT_Size_Request_Type.values(
+        "SIZE_REQUEST_TYPE_NOMINAL".."0",
+        "SIZE_REQUEST_TYPE_REAL_DIM",
+        "SIZE_REQUEST_TYPE_BBOX",
+        "SIZE_REQUEST_TYPE_CELL",
+        "SIZE_REQUEST_TYPE_SCALES",
+        "SIZE_REQUEST_TYPE_MAX"
     )
 
     FT_Error(
@@ -267,29 +267,29 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Int32("load_flags")
     )
 
-    EnumConstant(
-        "LOAD_DEFAULT".enum("0x0"),
-        "LOAD_NO_SCALE".enum("1 << 0"),
-        "LOAD_NO_HINTING".enum("1 << 1"),
-        "LOAD_RENDER".enum("1 << 2"),
-        "LOAD_NO_BITMAP".enum("1 << 3"),
-        "LOAD_VERTICAL_LAYOUT".enum("1 << 4"),
-        "LOAD_FORCE_AUTOHINT".enum("1 << 5"),
-        "LOAD_CROP_BITMAP".enum("1 << 6"),
-        "LOAD_PEDANTIC".enum("1 << 7"),
-        "LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH".enum("1 << 9"),
-        "LOAD_NO_RECURSE".enum("1 << 10"),
-        "LOAD_IGNORE_TRANSFORM".enum("1 << 11"),
-        "LOAD_MONOCHROME".enum("1 << 12"),
-        "LOAD_LINEAR_DESIGN".enum("1 << 13"),
-        "LOAD_SBITS_ONLY".enum("1 << 14"),
-        "LOAD_NO_AUTOHINT".enum("1 << 15"),
-        "LOAD_COLOR".enum("1 << 20"),
-        "LOAD_COMPUTE_METRICS".enum("1 << 21"),
-        "LOAD_BITMAP_METRICS_ONLY".enum("1 << 22"),
-        "LOAD_NO_SVG".enum("1 << 24"),
-        "LOAD_ADVANCE_ONLY".enum("1 << 8"),
-        "LOAD_SVG_ONLY".enum("1 << 23"),
+    ints(
+        "LOAD_DEFAULT".."0x0",
+        "LOAD_NO_SCALE".."1 << 0",
+        "LOAD_NO_HINTING".."1 << 1",
+        "LOAD_RENDER".."1 << 2",
+        "LOAD_NO_BITMAP".."1 << 3",
+        "LOAD_VERTICAL_LAYOUT".."1 << 4",
+        "LOAD_FORCE_AUTOHINT".."1 << 5",
+        "LOAD_CROP_BITMAP".."1 << 6",
+        "LOAD_PEDANTIC".."1 << 7",
+        "LOAD_IGNORE_GLOBAL_ADVANCE_WIDTH".."1 << 9",
+        "LOAD_NO_RECURSE".."1 << 10",
+        "LOAD_IGNORE_TRANSFORM".."1 << 11",
+        "LOAD_MONOCHROME".."1 << 12",
+        "LOAD_LINEAR_DESIGN".."1 << 13",
+        "LOAD_SBITS_ONLY".."1 << 14",
+        "LOAD_NO_AUTOHINT".."1 << 15",
+        "LOAD_COLOR".."1 << 20",
+        "LOAD_COMPUTE_METRICS".."1 << 21",
+        "LOAD_BITMAP_METRICS_ONLY".."1 << 22",
+        "LOAD_NO_SVG".."1 << 24",
+        "LOAD_ADVANCE_ONLY".."1 << 8",
+        "LOAD_SVG_ONLY".."1 << 23",
     )
 
     customMethod("""
@@ -302,22 +302,22 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
     }
     """)
 
-    EnumConstant(
-        "RENDER_MODE_NORMAL".enum("0"),
-        "RENDER_MODE_LIGHT".enum,
-        "RENDER_MODE_MONO".enum,
-        "RENDER_MODE_LCD".enum,
-        "RENDER_MODE_LCD_V".enum,
-        "RENDER_MODE_SDF".enum,
-        "RENDER_MODE_MAX".enum
+    FT_Render_Mode.values(
+        "RENDER_MODE_NORMAL".."0",
+        "RENDER_MODE_LIGHT",
+        "RENDER_MODE_MONO",
+        "RENDER_MODE_LCD",
+        "RENDER_MODE_LCD_V",
+        "RENDER_MODE_SDF",
+        "RENDER_MODE_MAX"
     )
 
-    EnumConstant(
-        "LOAD_TARGET_NORMAL".enum("FT_LOAD_TARGET_( FT_RENDER_MODE_NORMAL )"),
-        "LOAD_TARGET_LIGHT".enum("FT_LOAD_TARGET_( FT_RENDER_MODE_LIGHT )"),
-        "LOAD_TARGET_MONO".enum("FT_LOAD_TARGET_( FT_RENDER_MODE_MONO )"),
-        "LOAD_TARGET_LCD".enum("FT_LOAD_TARGET_( FT_RENDER_MODE_LCD )"),
-        "LOAD_TARGET_LCD_V".enum("FT_LOAD_TARGET_( FT_RENDER_MODE_LCD_V )"),
+    ints(
+        "LOAD_TARGET_NORMAL".."FT_LOAD_TARGET_( FT_RENDER_MODE_NORMAL )",
+        "LOAD_TARGET_LIGHT".."FT_LOAD_TARGET_( FT_RENDER_MODE_LIGHT )",
+        "LOAD_TARGET_MONO".."FT_LOAD_TARGET_( FT_RENDER_MODE_MONO )",
+        "LOAD_TARGET_LCD".."FT_LOAD_TARGET_( FT_RENDER_MODE_LCD )",
+        "LOAD_TARGET_LCD_V".."FT_LOAD_TARGET_( FT_RENDER_MODE_LCD_V )",
     )
 
     void(
@@ -343,10 +343,10 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Render_Mode("render_mode")
     )
 
-    EnumConstant(
-        "KERNING_DEFAULT".enum("0"),
-        "KERNING_UNFITTED".enum,
-        "KERNING_UNSCALED".enum
+    FT_Kerning_Mode.values(
+        "KERNING_DEFAULT".."0",
+        "KERNING_UNFITTED",
+        "KERNING_UNSCALED"
     )
 
     FT_Error(
@@ -440,14 +440,14 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Face("face")
     )
 
-    EnumConstant(
-        "SUBGLYPH_FLAG_ARGS_ARE_WORDS".enum("1"),
-        "SUBGLYPH_FLAG_ARGS_ARE_XY_VALUES".enum("2"),
-        "SUBGLYPH_FLAG_ROUND_XY_TO_GRID".enum("4"),
-        "SUBGLYPH_FLAG_SCALE".enum("8"),
-        "SUBGLYPH_FLAG_XY_SCALE".enum("0x40"),
-        "SUBGLYPH_FLAG_2X2".enum("0x80"),
-        "SUBGLYPH_FLAG_USE_MY_METRICS".enum("0x200")
+    ints(
+        "SUBGLYPH_FLAG_ARGS_ARE_WORDS".."1",
+        "SUBGLYPH_FLAG_ARGS_ARE_XY_VALUES".."2",
+        "SUBGLYPH_FLAG_ROUND_XY_TO_GRID".."4",
+        "SUBGLYPH_FLAG_SCALE".."8",
+        "SUBGLYPH_FLAG_XY_SCALE".."0x40",
+        "SUBGLYPH_FLAG_2X2".."0x80",
+        "SUBGLYPH_FLAG_USE_MY_METRICS".."0x200"
     )
 
     FT_Error(
@@ -462,13 +462,13 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Matrix.p("p_transform")
     )
 
-    EnumConstant(
-        "FSTYPE_INSTALLABLE_EMBEDDING".enum("0x0000"),
-        "FSTYPE_RESTRICTED_LICENSE_EMBEDDING".enum("0x0002"),
-        "FSTYPE_PREVIEW_AND_PRINT_EMBEDDING".enum("0x0004"),
-        "FSTYPE_EDITABLE_EMBEDDING".enum("0x0008"),
-        "FSTYPE_NO_SUBSETTING".enum("0x0100"),
-        "FSTYPE_BITMAP_EMBEDDING_ONLY".enum("0x0200")
+    ints(
+        "FSTYPE_INSTALLABLE_EMBEDDING".."0x0000",
+        "FSTYPE_RESTRICTED_LICENSE_EMBEDDING".."0x0002",
+        "FSTYPE_PREVIEW_AND_PRINT_EMBEDDING".."0x0004",
+        "FSTYPE_EDITABLE_EMBEDDING".."0x0008",
+        "FSTYPE_NO_SUBSETTING".."0x0100",
+        "FSTYPE_BITMAP_EMBEDDING_ONLY".."0x0200"
     )
 
     FT_UShort(
@@ -563,9 +563,9 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Matrix.const.p("matrix")
     )
 
-    IntConstant("FREETYPE_MAJOR".."2").noPrefix()
-    IntConstant("FREETYPE_MINOR".."14").noPrefix()
-    IntConstant("FREETYPE_PATCH".."3").noPrefix()
+    ints("FREETYPE_MAJOR".."2").noPrefix()
+    ints("FREETYPE_MINOR".."14").noPrefix()
+    ints("FREETYPE_PATCH".."3").noPrefix()
 
     void(
         "Library_Version",
@@ -591,7 +591,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftadvanc.h
 
-    IntConstant("ADVANCE_FLAG_FAST_ONLY".."0x20000000")
+    ints("ADVANCE_FLAG_FAST_ONLY".."0x20000000")
 
     FT_Error(
         "Get_Advance",
@@ -623,11 +623,11 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftbdf.h
 
-    EnumConstant(
-        "BDF_PROPERTY_TYPE_NONE".enum("0"),
-        "BDF_PROPERTY_TYPE_ATOM".enum,
-        "BDF_PROPERTY_TYPE_INTEGER".enum,
-        "BDF_PROPERTY_TYPE_CARDINAL".enum
+    BDF_PropertyType.values(
+        "BDF_PROPERTY_TYPE_NONE".."0",
+        "BDF_PROPERTY_TYPE_ATOM",
+        "BDF_PROPERTY_TYPE_INTEGER",
+        "BDF_PROPERTY_TYPE_CARDINAL"
     ).noPrefix()
 
     FT_Error(
@@ -903,9 +903,9 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftcolor.h
 
-    EnumConstant(
-        "PALETTE_FOR_LIGHT_BACKGROUND".enum("0x01"),
-        "PALETTE_FOR_DARK_BACKGROUND".enum("0x02")
+    ints(
+        "PALETTE_FOR_LIGHT_BACKGROUND".."0x01",
+        "PALETTE_FOR_DARK_BACKGROUND".."0x02"
     )
 
     FT_Error(
@@ -940,66 +940,66 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_LayerIterator.p("iterator")
     )
 
-    EnumConstant(
-        "COLR_PAINTFORMAT_COLR_LAYERS".enum("1"),
-        "COLR_PAINTFORMAT_SOLID".enum,
-        "COLR_PAINTFORMAT_LINEAR_GRADIENT".enum("4"),
-        "COLR_PAINTFORMAT_RADIAL_GRADIENT".enum("6"),
-        "COLR_PAINTFORMAT_SWEEP_GRADIENT".enum("8"),
-        "COLR_PAINTFORMAT_GLYPH".enum("10"),
-        "COLR_PAINTFORMAT_COLR_GLYPH".enum,
-        "COLR_PAINTFORMAT_TRANSFORM".enum,
-        "COLR_PAINTFORMAT_TRANSLATE".enum("14"),
-        "COLR_PAINTFORMAT_SCALE".enum("16"),
-        "COLR_PAINTFORMAT_ROTATE".enum("24"),
-        "COLR_PAINTFORMAT_SKEW".enum("28"),
-        "COLR_PAINTFORMAT_COMPOSITE".enum("32"),
-        "COLR_PAINT_FORMAT_MAX".enum,
-        "COLR_PAINTFORMAT_UNSUPPORTED".enum("255")
+    FT_PaintFormat.values(
+        "COLR_PAINTFORMAT_COLR_LAYERS".."1",
+        "COLR_PAINTFORMAT_SOLID",
+        "COLR_PAINTFORMAT_LINEAR_GRADIENT".."4",
+        "COLR_PAINTFORMAT_RADIAL_GRADIENT".."6",
+        "COLR_PAINTFORMAT_SWEEP_GRADIENT".."8",
+        "COLR_PAINTFORMAT_GLYPH".."10",
+        "COLR_PAINTFORMAT_COLR_GLYPH",
+        "COLR_PAINTFORMAT_TRANSFORM",
+        "COLR_PAINTFORMAT_TRANSLATE".."14",
+        "COLR_PAINTFORMAT_SCALE".."16",
+        "COLR_PAINTFORMAT_ROTATE".."24",
+        "COLR_PAINTFORMAT_SKEW".."28",
+        "COLR_PAINTFORMAT_COMPOSITE".."32",
+        "COLR_PAINT_FORMAT_MAX",
+        "COLR_PAINTFORMAT_UNSUPPORTED".."255"
     )
 
-    EnumConstant(
-        "COLR_PAINT_EXTEND_PAD".enum("0"),
-        "COLR_PAINT_EXTEND_REPEAT".enum,
-        "COLR_PAINT_EXTEND_REFLECT".enum
+    FT_PaintExtend.values(
+        "COLR_PAINT_EXTEND_PAD".."0",
+        "COLR_PAINT_EXTEND_REPEAT",
+        "COLR_PAINT_EXTEND_REFLECT"
     )
 
-    EnumConstant(
-        "COLR_COMPOSITE_CLEAR".enum("0"),
-        "COLR_COMPOSITE_SRC".enum,
-        "COLR_COMPOSITE_DEST".enum,
-        "COLR_COMPOSITE_SRC_OVER".enum,
-        "COLR_COMPOSITE_DEST_OVER".enum,
-        "COLR_COMPOSITE_SRC_IN".enum,
-        "COLR_COMPOSITE_DEST_IN".enum,
-        "COLR_COMPOSITE_SRC_OUT".enum,
-        "COLR_COMPOSITE_DEST_OUT".enum,
-        "COLR_COMPOSITE_SRC_ATOP".enum,
-        "COLR_COMPOSITE_DEST_ATOP".enum,
-        "COLR_COMPOSITE_XOR".enum,
-        "COLR_COMPOSITE_PLUS".enum,
-        "COLR_COMPOSITE_SCREEN".enum,
-        "COLR_COMPOSITE_OVERLAY".enum,
-        "COLR_COMPOSITE_DARKEN".enum,
-        "COLR_COMPOSITE_LIGHTEN".enum,
-        "COLR_COMPOSITE_COLOR_DODGE".enum,
-        "COLR_COMPOSITE_COLOR_BURN".enum,
-        "COLR_COMPOSITE_HARD_LIGHT".enum,
-        "COLR_COMPOSITE_SOFT_LIGHT".enum,
-        "COLR_COMPOSITE_DIFFERENCE".enum,
-        "COLR_COMPOSITE_EXCLUSION".enum,
-        "COLR_COMPOSITE_MULTIPLY".enum,
-        "COLR_COMPOSITE_HSL_HUE".enum,
-        "COLR_COMPOSITE_HSL_SATURATION".enum,
-        "COLR_COMPOSITE_HSL_COLOR".enum,
-        "COLR_COMPOSITE_HSL_LUMINOSITY".enum,
-        "COLR_COMPOSITE_MAX".enum
+    FT_Composite_Mode.values(
+        "COLR_COMPOSITE_CLEAR".."0",
+        "COLR_COMPOSITE_SRC",
+        "COLR_COMPOSITE_DEST",
+        "COLR_COMPOSITE_SRC_OVER",
+        "COLR_COMPOSITE_DEST_OVER",
+        "COLR_COMPOSITE_SRC_IN",
+        "COLR_COMPOSITE_DEST_IN",
+        "COLR_COMPOSITE_SRC_OUT",
+        "COLR_COMPOSITE_DEST_OUT",
+        "COLR_COMPOSITE_SRC_ATOP",
+        "COLR_COMPOSITE_DEST_ATOP",
+        "COLR_COMPOSITE_XOR",
+        "COLR_COMPOSITE_PLUS",
+        "COLR_COMPOSITE_SCREEN",
+        "COLR_COMPOSITE_OVERLAY",
+        "COLR_COMPOSITE_DARKEN",
+        "COLR_COMPOSITE_LIGHTEN",
+        "COLR_COMPOSITE_COLOR_DODGE",
+        "COLR_COMPOSITE_COLOR_BURN",
+        "COLR_COMPOSITE_HARD_LIGHT",
+        "COLR_COMPOSITE_SOFT_LIGHT",
+        "COLR_COMPOSITE_DIFFERENCE",
+        "COLR_COMPOSITE_EXCLUSION",
+        "COLR_COMPOSITE_MULTIPLY",
+        "COLR_COMPOSITE_HSL_HUE",
+        "COLR_COMPOSITE_HSL_SATURATION",
+        "COLR_COMPOSITE_HSL_COLOR",
+        "COLR_COMPOSITE_HSL_LUMINOSITY",
+        "COLR_COMPOSITE_MAX"
     )
 
-    EnumConstant(
-        "COLOR_INCLUDE_ROOT_TRANSFORM".enum("0"),
-        "COLOR_NO_ROOT_TRANSFORM".enum,
-        "COLOR_ROOT_TRANSFORM_MAX".enum
+    FT_Color_Root_Transform.values(
+        "COLOR_INCLUDE_ROOT_TRANSFORM".."0",
+        "COLOR_NO_ROOT_TRANSFORM",
+        "COLOR_ROOT_TRANSFORM_MAX"
     )
 
     FT_Bool(
@@ -1045,121 +1045,121 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftdriver.h
 
-    EnumConstant(
-        "HINTING_FREETYPE".enum("0"),
-        "HINTING_ADOBE".enum
+    ints(
+        "HINTING_FREETYPE".."0",
+        "HINTING_ADOBE".."1"
     )
 
-    IntConstant("TT_INTERPRETER_VERSION_35".."35").noPrefix()
-    IntConstant("TT_INTERPRETER_VERSION_38".."38").noPrefix()
-    IntConstant("TT_INTERPRETER_VERSION_40".."40").noPrefix()
+    ints("TT_INTERPRETER_VERSION_35".."35").noPrefix()
+    ints("TT_INTERPRETER_VERSION_38".."38").noPrefix()
+    ints("TT_INTERPRETER_VERSION_40".."40").noPrefix()
 
-    EnumConstant(
-        "AUTOHINTER_SCRIPT_NONE".enum("0"),
-        "AUTOHINTER_SCRIPT_LATIN".enum,
-        "AUTOHINTER_SCRIPT_CJK".enum,
-        "AUTOHINTER_SCRIPT_INDIC".enum
+    ints(
+        "AUTOHINTER_SCRIPT_NONE".."0",
+        "AUTOHINTER_SCRIPT_LATIN".."1",
+        "AUTOHINTER_SCRIPT_CJK".."2",
+        "AUTOHINTER_SCRIPT_INDIC".."3"
     )
-    
+
     // fterrdef.h
 
-    EnumConstant(
-        "Err_Ok".enum("0x00"),
-        "Err_Cannot_Open_Resource".enum("0x01"),
-        "Err_Unknown_File_Format".enum("0x02"),
-        "Err_Invalid_File_Format".enum("0x03"),
-        "Err_Invalid_Version".enum("0x04"),
-        "Err_Lower_Module_Version".enum("0x05"),
-        "Err_Invalid_Argument".enum("0x06"),
-        "Err_Unimplemented_Feature".enum("0x07"),
-        "Err_Invalid_Table".enum("0x08"),
-        "Err_Invalid_Offset".enum("0x09"),
-        "Err_Array_Too_Large".enum("0x0A"),
-        "Err_Missing_Module".enum("0x0B"),
-        "Err_Missing_Property".enum("0x0C"),
-        "Err_Invalid_Glyph_Index".enum("0x10"),
-        "Err_Invalid_Character_Code".enum("0x11"),
-        "Err_Invalid_Glyph_Format".enum("0x12"),
-        "Err_Cannot_Render_Glyph".enum("0x13"),
-        "Err_Invalid_Outline".enum("0x14"),
-        "Err_Invalid_Composite".enum("0x15"),
-        "Err_Too_Many_Hints".enum("0x16"),
-        "Err_Invalid_Pixel_Size".enum("0x17"),
-        "Err_Invalid_SVG_Document".enum("0x18"),
-        "Err_Invalid_Handle".enum("0x20"),
-        "Err_Invalid_Library_Handle".enum("0x21"),
-        "Err_Invalid_Driver_Handle".enum("0x22"),
-        "Err_Invalid_Face_Handle".enum("0x23"),
-        "Err_Invalid_Size_Handle".enum("0x24"),
-        "Err_Invalid_Slot_Handle".enum("0x25"),
-        "Err_Invalid_CharMap_Handle".enum("0x26"),
-        "Err_Invalid_Cache_Handle".enum("0x27"),
-        "Err_Invalid_Stream_Handle".enum("0x28"),
-        "Err_Too_Many_Drivers".enum("0x30"),
-        "Err_Too_Many_Extensions".enum("0x31"),
-        "Err_Out_Of_Memory".enum("0x40"),
-        "Err_Unlisted_Object".enum("0x41"),
-        "Err_Cannot_Open_Stream".enum("0x51"),
-        "Err_Invalid_Stream_Seek".enum("0x52"),
-        "Err_Invalid_Stream_Skip".enum("0x53"),
-        "Err_Invalid_Stream_Read".enum("0x54"),
-        "Err_Invalid_Stream_Operation".enum("0x55"),
-        "Err_Invalid_Frame_Operation".enum("0x56"),
-        "Err_Nested_Frame_Access".enum("0x57"),
-        "Err_Invalid_Frame_Read".enum("0x58"),
-        "Err_Raster_Uninitialized".enum("0x60"),
-        "Err_Raster_Corrupted".enum("0x61"),
-        "Err_Raster_Overflow".enum("0x62"),
-        "Err_Raster_Negative_Height".enum("0x63"),
-        "Err_Too_Many_Caches".enum("0x70"),
-        "Err_Invalid_Opcode".enum("0x80"),
-        "Err_Too_Few_Arguments".enum("0x81"),
-        "Err_Stack_Overflow".enum("0x82"),
-        "Err_Code_Overflow".enum("0x83"),
-        "Err_Bad_Argument".enum("0x84"),
-        "Err_Divide_By_Zero".enum("0x85"),
-        "Err_Invalid_Reference".enum("0x86"),
-        "Err_Debug_OpCode".enum("0x87"),
-        "Err_ENDF_In_Exec_Stream".enum("0x88"),
-        "Err_Nested_DEFS".enum("0x89"),
-        "Err_Invalid_CodeRange".enum("0x8A"),
-        "Err_Execution_Too_Long".enum("0x8B"),
-        "Err_Too_Many_Function_Defs".enum("0x8C"),
-        "Err_Too_Many_Instruction_Defs".enum("0x8D"),
-        "Err_Table_Missing".enum("0x8E"),
-        "Err_Horiz_Header_Missing".enum("0x8F"),
-        "Err_Locations_Missing".enum("0x90"),
-        "Err_Name_Table_Missing".enum("0x91"),
-        "Err_CMap_Table_Missing".enum("0x92"),
-        "Err_Hmtx_Table_Missing".enum("0x93"),
-        "Err_Post_Table_Missing".enum("0x94"),
-        "Err_Invalid_Horiz_Metrics".enum("0x95"),
-        "Err_Invalid_CharMap_Format".enum("0x96"),
-        "Err_Invalid_PPem".enum("0x97"),
-        "Err_Invalid_Vert_Metrics".enum("0x98"),
-        "Err_Could_Not_Find_Context".enum("0x99"),
-        "Err_Invalid_Post_Table_Format".enum("0x9A"),
-        "Err_Invalid_Post_Table".enum("0x9B"),
-        "Err_DEF_In_Glyf_Bytecode".enum("0x9C"),
-        "Err_Missing_Bitmap".enum("0x9D"),
-        "Err_Missing_SVG_Hooks".enum("0x9E"),
-        "Err_Syntax_Error".enum("0xA0"),
-        "Err_Stack_Underflow".enum("0xA1"),
-        "Err_Ignore".enum("0xA2"),
-        "Err_No_Unicode_Glyph_Name".enum("0xA3"),
-        "Err_Glyph_Too_Big".enum("0xA4"),
-        "Err_Missing_Startfont_Field".enum("0xB0"),
-        "Err_Missing_Font_Field".enum("0xB1"),
-        "Err_Missing_Size_Field".enum("0xB2"),
-        "Err_Missing_Fontboundingbox_Field".enum("0xB3"),
-        "Err_Missing_Chars_Field".enum("0xB4"),
-        "Err_Missing_Startchar_Field".enum("0xB5"),
-        "Err_Missing_Encoding_Field".enum("0xB6"),
-        "Err_Missing_Bbx_Field".enum("0xB7"),
-        "Err_Bbx_Too_Big".enum("0xB8"),
-        "Err_Corrupted_Font_Header".enum("0xB9"),
-        "Err_Corrupted_Font_Glyphs".enum("0xBA"),
-        "Err_Max".enum("187")
+    enum.values(
+        "Err_Ok".."0x00",
+        "Err_Cannot_Open_Resource".."0x01",
+        "Err_Unknown_File_Format".."0x02",
+        "Err_Invalid_File_Format".."0x03",
+        "Err_Invalid_Version".."0x04",
+        "Err_Lower_Module_Version".."0x05",
+        "Err_Invalid_Argument".."0x06",
+        "Err_Unimplemented_Feature".."0x07",
+        "Err_Invalid_Table".."0x08",
+        "Err_Invalid_Offset".."0x09",
+        "Err_Array_Too_Large".."0x0A",
+        "Err_Missing_Module".."0x0B",
+        "Err_Missing_Property".."0x0C",
+        "Err_Invalid_Glyph_Index".."0x10",
+        "Err_Invalid_Character_Code".."0x11",
+        "Err_Invalid_Glyph_Format".."0x12",
+        "Err_Cannot_Render_Glyph".."0x13",
+        "Err_Invalid_Outline".."0x14",
+        "Err_Invalid_Composite".."0x15",
+        "Err_Too_Many_Hints".."0x16",
+        "Err_Invalid_Pixel_Size".."0x17",
+        "Err_Invalid_SVG_Document".."0x18",
+        "Err_Invalid_Handle".."0x20",
+        "Err_Invalid_Library_Handle".."0x21",
+        "Err_Invalid_Driver_Handle".."0x22",
+        "Err_Invalid_Face_Handle".."0x23",
+        "Err_Invalid_Size_Handle".."0x24",
+        "Err_Invalid_Slot_Handle".."0x25",
+        "Err_Invalid_CharMap_Handle".."0x26",
+        "Err_Invalid_Cache_Handle".."0x27",
+        "Err_Invalid_Stream_Handle".."0x28",
+        "Err_Too_Many_Drivers".."0x30",
+        "Err_Too_Many_Extensions".."0x31",
+        "Err_Out_Of_Memory".."0x40",
+        "Err_Unlisted_Object".."0x41",
+        "Err_Cannot_Open_Stream".."0x51",
+        "Err_Invalid_Stream_Seek".."0x52",
+        "Err_Invalid_Stream_Skip".."0x53",
+        "Err_Invalid_Stream_Read".."0x54",
+        "Err_Invalid_Stream_Operation".."0x55",
+        "Err_Invalid_Frame_Operation".."0x56",
+        "Err_Nested_Frame_Access".."0x57",
+        "Err_Invalid_Frame_Read".."0x58",
+        "Err_Raster_Uninitialized".."0x60",
+        "Err_Raster_Corrupted".."0x61",
+        "Err_Raster_Overflow".."0x62",
+        "Err_Raster_Negative_Height".."0x63",
+        "Err_Too_Many_Caches".."0x70",
+        "Err_Invalid_Opcode".."0x80",
+        "Err_Too_Few_Arguments".."0x81",
+        "Err_Stack_Overflow".."0x82",
+        "Err_Code_Overflow".."0x83",
+        "Err_Bad_Argument".."0x84",
+        "Err_Divide_By_Zero".."0x85",
+        "Err_Invalid_Reference".."0x86",
+        "Err_Debug_OpCode".."0x87",
+        "Err_ENDF_In_Exec_Stream".."0x88",
+        "Err_Nested_DEFS".."0x89",
+        "Err_Invalid_CodeRange".."0x8A",
+        "Err_Execution_Too_Long".."0x8B",
+        "Err_Too_Many_Function_Defs".."0x8C",
+        "Err_Too_Many_Instruction_Defs".."0x8D",
+        "Err_Table_Missing".."0x8E",
+        "Err_Horiz_Header_Missing".."0x8F",
+        "Err_Locations_Missing".."0x90",
+        "Err_Name_Table_Missing".."0x91",
+        "Err_CMap_Table_Missing".."0x92",
+        "Err_Hmtx_Table_Missing".."0x93",
+        "Err_Post_Table_Missing".."0x94",
+        "Err_Invalid_Horiz_Metrics".."0x95",
+        "Err_Invalid_CharMap_Format".."0x96",
+        "Err_Invalid_PPem".."0x97",
+        "Err_Invalid_Vert_Metrics".."0x98",
+        "Err_Could_Not_Find_Context".."0x99",
+        "Err_Invalid_Post_Table_Format".."0x9A",
+        "Err_Invalid_Post_Table".."0x9B",
+        "Err_DEF_In_Glyf_Bytecode".."0x9C",
+        "Err_Missing_Bitmap".."0x9D",
+        "Err_Missing_SVG_Hooks".."0x9E",
+        "Err_Syntax_Error".."0xA0",
+        "Err_Stack_Underflow".."0xA1",
+        "Err_Ignore".."0xA2",
+        "Err_No_Unicode_Glyph_Name".."0xA3",
+        "Err_Glyph_Too_Big".."0xA4",
+        "Err_Missing_Startfont_Field".."0xB0",
+        "Err_Missing_Font_Field".."0xB1",
+        "Err_Missing_Size_Field".."0xB2",
+        "Err_Missing_Fontboundingbox_Field".."0xB3",
+        "Err_Missing_Chars_Field".."0xB4",
+        "Err_Missing_Startchar_Field".."0xB5",
+        "Err_Missing_Encoding_Field".."0xB6",
+        "Err_Missing_Bbx_Field".."0xB7",
+        "Err_Bbx_Too_Big".."0xB8",
+        "Err_Corrupted_Font_Header".."0xB9",
+        "Err_Corrupted_Font_Glyphs".."0xBA",
+        "Err_Max".."187"
     )
 
     // fterrors.h
@@ -1180,12 +1180,12 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftgasp.h
 
-    EnumConstant(
-        "GASP_NO_TABLE".enum("-1"),
-        "GASP_DO_GRIDFIT".enum("0x01"),
-        "GASP_DO_GRAY".enum("0x02"),
-        "GASP_SYMMETRIC_GRIDFIT".enum("0x04"),
-        "GASP_SYMMETRIC_SMOOTHING".enum("0x08")
+    ints(
+        "GASP_NO_TABLE".."-1",
+        "GASP_DO_GRIDFIT".."0x01",
+        "GASP_DO_GRAY".."0x02",
+        "GASP_SYMMETRIC_GRIDFIT".."0x04",
+        "GASP_SYMMETRIC_SMOOTHING".."0x08"
     )
 
     FT_Int(
@@ -1227,12 +1227,12 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         nullable..FT_Vector.const.p("delta")
     )
 
-    EnumConstant(
-        "GLYPH_BBOX_UNSCALED".enum("0"),
-        "GLYPH_BBOX_SUBPIXELS".enum("0"),
-        "GLYPH_BBOX_GRIDFIT".enum,
-        "GLYPH_BBOX_TRUNCATE".enum,
-        "GLYPH_BBOX_PIXELS".enum
+    FT_Glyph_BBox_Mode.values(
+        "GLYPH_BBOX_UNSCALED".."0",
+        "GLYPH_BBOX_SUBPIXELS".."0",
+        "GLYPH_BBOX_GRIDFIT",
+        "GLYPH_BBOX_TRUNCATE",
+        "GLYPH_BBOX_PIXELS"
     )
 
     void(
@@ -1273,31 +1273,31 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftgxval.h
 
-    IntConstant("VALIDATE_feat_INDEX".."0")
-    IntConstant("VALIDATE_mort_INDEX".."1")
-    IntConstant("VALIDATE_morx_INDEX".."2")
-    IntConstant("VALIDATE_bsln_INDEX".."3")
-    IntConstant("VALIDATE_just_INDEX".."4")
-    IntConstant("VALIDATE_kern_INDEX".."5")
-    IntConstant("VALIDATE_opbd_INDEX".."6")
-    IntConstant("VALIDATE_trak_INDEX".."7")
-    IntConstant("VALIDATE_prop_INDEX".."8")
-    IntConstant("VALIDATE_lcar_INDEX".."9")
-    IntConstant("VALIDATE_GX_LAST_INDEX".."FT_VALIDATE_lcar_INDEX")
-    IntConstant("VALIDATE_GX_LENGTH".."FT_VALIDATE_GX_LAST_INDEX + 1")
-    IntConstant("VALIDATE_GX_START".."0x4000")
+    ints("VALIDATE_feat_INDEX".."0")
+    ints("VALIDATE_mort_INDEX".."1")
+    ints("VALIDATE_morx_INDEX".."2")
+    ints("VALIDATE_bsln_INDEX".."3")
+    ints("VALIDATE_just_INDEX".."4")
+    ints("VALIDATE_kern_INDEX".."5")
+    ints("VALIDATE_opbd_INDEX".."6")
+    ints("VALIDATE_trak_INDEX".."7")
+    ints("VALIDATE_prop_INDEX".."8")
+    ints("VALIDATE_lcar_INDEX".."9")
+    ints("VALIDATE_GX_LAST_INDEX".."FT_VALIDATE_lcar_INDEX")
+    ints("VALIDATE_GX_LENGTH".."FT_VALIDATE_GX_LAST_INDEX + 1")
+    ints("VALIDATE_GX_START".."0x4000")
 
-    IntConstant("VALIDATE_feat".."FT_VALIDATE_GX_START << 0")
-    IntConstant("VALIDATE_mort".."FT_VALIDATE_GX_START << 1")
-    IntConstant("VALIDATE_morx".."FT_VALIDATE_GX_START << 2")
-    IntConstant("VALIDATE_bsln".."FT_VALIDATE_GX_START << 3")
-    IntConstant("VALIDATE_just".."FT_VALIDATE_GX_START << 4")
-    IntConstant("VALIDATE_kern".."FT_VALIDATE_GX_START << 5")
-    IntConstant("VALIDATE_opbd".."FT_VALIDATE_GX_START << 6")
-    IntConstant("VALIDATE_trak".."FT_VALIDATE_GX_START << 7")
-    IntConstant("VALIDATE_prop".."FT_VALIDATE_GX_START << 8")
-    IntConstant("VALIDATE_lcar".."FT_VALIDATE_GX_START << 9")
-    IntConstant("FT_VALIDATE_GX".."""
+    ints("VALIDATE_feat".."FT_VALIDATE_GX_START << 0")
+    ints("VALIDATE_mort".."FT_VALIDATE_GX_START << 1")
+    ints("VALIDATE_morx".."FT_VALIDATE_GX_START << 2")
+    ints("VALIDATE_bsln".."FT_VALIDATE_GX_START << 3")
+    ints("VALIDATE_just".."FT_VALIDATE_GX_START << 4")
+    ints("VALIDATE_kern".."FT_VALIDATE_GX_START << 5")
+    ints("VALIDATE_opbd".."FT_VALIDATE_GX_START << 6")
+    ints("VALIDATE_trak".."FT_VALIDATE_GX_START << 7")
+    ints("VALIDATE_prop".."FT_VALIDATE_GX_START << 8")
+    ints("VALIDATE_lcar".."FT_VALIDATE_GX_START << 9")
+    ints("FT_VALIDATE_GX".."""
         FT_VALIDATE_feat |
         FT_VALIDATE_mort |
         FT_VALIDATE_morx |
@@ -1325,10 +1325,10 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         Unsafe..FT_Bytes("table")
     )
 
-    EnumConstant(
-        "VALIDATE_MS".enum("FT_VALIDATE_GX_START << 0"),
-        "VALIDATE_APPLE".enum("FT_VALIDATE_GX_START << 1"),
-        "VALIDATE_CKERN".enum("FT_VALIDATE_MS | FT_VALIDATE_APPLE")
+    ints(
+        "VALIDATE_MS".."FT_VALIDATE_GX_START << 0",
+        "VALIDATE_APPLE".."FT_VALIDATE_GX_START << 1",
+        "VALIDATE_CKERN".."FT_VALIDATE_MS | FT_VALIDATE_APPLE"
     )
 
     FT_Error(
@@ -1367,34 +1367,34 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftimage.h
 
-    EnumConstant(
-        "PIXEL_MODE_NONE".enum("0"),
-        "PIXEL_MODE_MONO".enum,
-        "PIXEL_MODE_GRAY".enum,
-        "PIXEL_MODE_GRAY2".enum,
-        "PIXEL_MODE_GRAY4".enum,
-        "PIXEL_MODE_LCD".enum,
-        "PIXEL_MODE_LCD_V".enum,
-        "PIXEL_MODE_BGRA".enum,
-        "PIXEL_MODE_MAX".enum
+    FT_Pixel_Mode.values(
+        "PIXEL_MODE_NONE".."0",
+        "PIXEL_MODE_MONO",
+        "PIXEL_MODE_GRAY",
+        "PIXEL_MODE_GRAY2",
+        "PIXEL_MODE_GRAY4",
+        "PIXEL_MODE_LCD",
+        "PIXEL_MODE_LCD_V",
+        "PIXEL_MODE_BGRA",
+        "PIXEL_MODE_MAX"
     )
 
-    IntConstant(
+    ints(
         "OUTLINE_CONTOURS_MAX".."0xFFFF",
         "OUTLINE_POINTS_MAX".."0xFFFF"
     )
 
-    EnumConstant(
-        "OUTLINE_NONE".enum("0x0"),
-        "OUTLINE_OWNER".enum("0x1"),
-        "OUTLINE_EVEN_ODD_FILL".enum("0x2"),
-        "OUTLINE_REVERSE_FILL".enum("0x4"),
-        "OUTLINE_IGNORE_DROPOUTS".enum("0x8"),
-        "OUTLINE_SMART_DROPOUTS".enum("0x10"),
-        "OUTLINE_INCLUDE_STUBS".enum("0x20"),
-        "OUTLINE_OVERLAP".enum("0x40"),
-        "OUTLINE_HIGH_PRECISION".enum("0x100"),
-        "OUTLINE_SINGLE_PASS".enum("0x200"),
+    ints(
+        "OUTLINE_NONE".."0x0",
+        "OUTLINE_OWNER".."0x1",
+        "OUTLINE_EVEN_ODD_FILL".."0x2",
+        "OUTLINE_REVERSE_FILL".."0x4",
+        "OUTLINE_IGNORE_DROPOUTS".."0x8",
+        "OUTLINE_SMART_DROPOUTS".."0x10",
+        "OUTLINE_INCLUDE_STUBS".."0x20",
+        "OUTLINE_OVERLAP".."0x40",
+        "OUTLINE_HIGH_PRECISION".."0x100",
+        "OUTLINE_SINGLE_PASS".."0x200",
     )
 
     customMethod("""
@@ -1402,7 +1402,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         return flag & 0x03;
     }""")
 
-    IntConstant(
+    ints(
         "CURVE_TAG_ON".."0x01",
         "CURVE_TAG_CONIC".."0x00",
         "CURVE_TAG_CUBIC".."0x02",
@@ -1418,32 +1418,32 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
     }
     """)
 
-    EnumConstant(
-        "GLYPH_FORMAT_NONE".enum("FT_IMAGE_TAG( 0, 0, 0, 0 )"),
-        "GLYPH_FORMAT_COMPOSITE".enum("FT_IMAGE_TAG( 'c', 'o', 'm', 'p' )"),
-        "GLYPH_FORMAT_BITMAP".enum("FT_IMAGE_TAG( 'b', 'i', 't', 's' )"),
-        "GLYPH_FORMAT_OUTLINE".enum("FT_IMAGE_TAG( 'o', 'u', 't', 'l' )"),
-        "GLYPH_FORMAT_PLOTTER".enum("FT_IMAGE_TAG( 'p', 'l', 'o', 't' )"),
-        "GLYPH_FORMAT_SVG".enum("FT_IMAGE_TAG( 'S', 'V', 'G', ' ' )")
+    FT_Glyph_Format.values(
+        "GLYPH_FORMAT_NONE".."FT_IMAGE_TAG( 0, 0, 0, 0 )",
+        "GLYPH_FORMAT_COMPOSITE".."FT_IMAGE_TAG( 'c', 'o', 'm', 'p' )",
+        "GLYPH_FORMAT_BITMAP".."FT_IMAGE_TAG( 'b', 'i', 't', 's' )",
+        "GLYPH_FORMAT_OUTLINE".."FT_IMAGE_TAG( 'o', 'u', 't', 'l' )",
+        "GLYPH_FORMAT_PLOTTER".."FT_IMAGE_TAG( 'p', 'l', 'o', 't' )",
+        "GLYPH_FORMAT_SVG".."FT_IMAGE_TAG( 'S', 'V', 'G', ' ' )"
     )
 
-    EnumConstant(
-        "RASTER_FLAG_DEFAULT".enum("0x0"),
-        "RASTER_FLAG_AA".enum("0x1"),
-        "RASTER_FLAG_DIRECT".enum("0x2"),
-        "RASTER_FLAG_CLIP".enum("0x4"),
-        "RASTER_FLAG_SDF".enum("0x8")
+    ints(
+        "RASTER_FLAG_DEFAULT".."0x0",
+        "RASTER_FLAG_AA".."0x1",
+        "RASTER_FLAG_DIRECT".."0x2",
+        "RASTER_FLAG_CLIP".."0x4",
+        "RASTER_FLAG_SDF".."0x8"
     )
 
     // ftlcdfil.h
 
-    EnumConstant(
-        "LCD_FILTER_NONE".enum("0"),
-        "LCD_FILTER_DEFAULT".enum,
-        "LCD_FILTER_LIGHT".enum,
-        "LCD_FILTER_LEGACY1".enum,
-        "LCD_FILTER_LEGACY".enum("16"),
-        "LCD_FILTER_MAX".enum
+    FT_LcdFilter.values(
+        "LCD_FILTER_NONE".."0",
+        "LCD_FILTER_DEFAULT",
+        "LCD_FILTER_LIGHT",
+        "LCD_FILTER_LEGACY1",
+        "LCD_FILTER_LEGACY".."16",
+        "LCD_FILTER_MAX"
     )
 
     FT_Error(
@@ -1460,7 +1460,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         Check(5)..unsigned_char.p("weights")
     )
 
-    IntConstant("LCD_FILTER_FIVE_TAPS".."5")
+    ints("LCD_FILTER_FIVE_TAPS".."5")
 
     FT_Error(
         "Library_SetLcdGeometry",
@@ -1534,9 +1534,9 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftmm.h
 
-    IntConstant("T1_MAX_MM_AXIS".."4").noPrefix()
-    IntConstant("T1_MAX_MM_DESIGNS".."16").noPrefix()
-    IntConstant("T1_MAX_MM_MAP_POINTS".."20").noPrefix()
+    ints("T1_MAX_MM_AXIS".."4").noPrefix()
+    ints("T1_MAX_MM_DESIGNS".."16").noPrefix()
+    ints("T1_MAX_MM_MAP_POINTS".."20").noPrefix()
 
     FT_Error(
         "Get_Multi_Master",
@@ -1631,7 +1631,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Fixed.p("weightvector")
     )
 
-    IntConstant("VAR_AXIS_FLAG_HIDDEN".."1")
+    ints("VAR_AXIS_FLAG_HIDDEN".."1")
 
     FT_Error(
         "Get_Var_Axis_Flags",
@@ -1657,15 +1657,15 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftmodapi.h
 
-    IntConstant("MODULE_FONT_DRIVER".."1")
-    IntConstant("MODULE_RENDERER".."2")
-    IntConstant("MODULE_HINTER".."4")
-    IntConstant("MODULE_STYLER".."8")
+    ints("MODULE_FONT_DRIVER".."1")
+    ints("MODULE_RENDERER".."2")
+    ints("MODULE_HINTER".."4")
+    ints("MODULE_STYLER".."8")
 
-    IntConstant("MODULE_DRIVER_SCALABLE".."0x100")
-    IntConstant("MODULE_DRIVER_NO_OUTLINES".."0x200")
-    IntConstant("MODULE_DRIVER_HAS_HINTER".."0x400")
-    IntConstant("MODULE_DRIVER_HINTS_LIGHTLY".."0x800")
+    ints("MODULE_DRIVER_SCALABLE".."0x100")
+    ints("MODULE_DRIVER_NO_OUTLINES".."0x200")
+    ints("MODULE_DRIVER_HAS_HINTER".."0x400")
+    ints("MODULE_DRIVER_HINTS_LIGHTLY".."0x800")
 
     FT_Error(
         "Add_Module",
@@ -1731,7 +1731,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Library("library")
     )
 
-    IntConstant("DEBUG_HOOK_TRUETYPE".."0")
+    ints("DEBUG_HOOK_TRUETYPE".."0")
 
     void(
         "Set_Debug_Hook",
@@ -1747,10 +1747,10 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Library("library")
     )
 
-    EnumConstant(
-        "TRUETYPE_ENGINE_TYPE_NONE".enum("0"),
-        "TRUETYPE_ENGINE_TYPE_UNPATENTED".enum,
-        "TRUETYPE_ENGINE_TYPE_PATENTED".enum
+    FT_TrueTypeEngineType.values(
+        "TRUETYPE_ENGINE_TYPE_NONE".."0",
+        "TRUETYPE_ENGINE_TYPE_UNPATENTED",
+        "TRUETYPE_ENGINE_TYPE_PATENTED"
     )
 
     FT_TrueTypeEngineType(
@@ -1761,50 +1761,50 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftmoderr.h
 
-    EnumConstant(
-        "Mod_Err_Base".enum("0x00"),
-        "Mod_Err_Autofit".enum("0x100"),
-        "Mod_Err_BDF".enum("0x200"),
-        "Mod_Err_Bzip2".enum("0x300"),
-        "Mod_Err_Cache".enum("0x400"),
-        "Mod_Err_CFF".enum("0x500"),
-        "Mod_Err_CID".enum("0x600"),
-        "Mod_Err_Gzip".enum("0x700"),
-        "Mod_Err_LZW".enum("0x800"),
-        "Mod_Err_OTvalid".enum("0x900"),
-        "Mod_Err_PCF".enum("0xA00"),
-        "Mod_Err_PFR".enum("0xB00"),
-        "Mod_Err_PSaux".enum("0xC00"),
-        "Mod_Err_PShinter".enum("0xD00"),
-        "Mod_Err_PSnames".enum("0xE00"),
-        "Mod_Err_Raster".enum("0xF00"),
-        "Mod_Err_SFNT".enum("0x1000"),
-        "Mod_Err_Smooth".enum("0x1100"),
-        "Mod_Err_TrueType".enum("0x1200"),
-        "Mod_Err_Type1".enum("0x1300"),
-        "Mod_Err_Type42".enum("0x1400"),
-        "Mod_Err_Winfonts".enum("0x1500"),
-        "Mod_Err_GXvalid".enum("0x1600"),
-        "Mod_Err_Sdf".enum("0x1700"),
-        "Mod_Err_Max".enum("FT_Mod_Err_Sdf + 1")
+    enum.values(
+        "Mod_Err_Base".."0x00",
+        "Mod_Err_Autofit".."0x100",
+        "Mod_Err_BDF".."0x200",
+        "Mod_Err_Bzip2".."0x300",
+        "Mod_Err_Cache".."0x400",
+        "Mod_Err_CFF".."0x500",
+        "Mod_Err_CID".."0x600",
+        "Mod_Err_Gzip".."0x700",
+        "Mod_Err_LZW".."0x800",
+        "Mod_Err_OTvalid".."0x900",
+        "Mod_Err_PCF".."0xA00",
+        "Mod_Err_PFR".."0xB00",
+        "Mod_Err_PSaux".."0xC00",
+        "Mod_Err_PShinter".."0xD00",
+        "Mod_Err_PSnames".."0xE00",
+        "Mod_Err_Raster".."0xF00",
+        "Mod_Err_SFNT".."0x1000",
+        "Mod_Err_Smooth".."0x1100",
+        "Mod_Err_TrueType".."0x1200",
+        "Mod_Err_Type1".."0x1300",
+        "Mod_Err_Type42".."0x1400",
+        "Mod_Err_Winfonts".."0x1500",
+        "Mod_Err_GXvalid".."0x1600",
+        "Mod_Err_Sdf".."0x1700",
+        "Mod_Err_Max".."FT_Mod_Err_Sdf + 1"
     )
 
     // ftotval.h
 
-    EnumConstant(
-        "VALIDATE_BASE".enum("0x0100"),
-        "VALIDATE_GDEF".enum("0x0200"),
-        "VALIDATE_GPOS".enum("0x0400"),
-        "VALIDATE_GSUB".enum("0x0800"),
-        "VALIDATE_JSTF".enum("0x1000"),
-        "VALIDATE_MATH".enum("0x2000"),
-        "VALIDATE_OT".enum("""
+    ints(
+        "VALIDATE_BASE".."0x0100",
+        "VALIDATE_GDEF".."0x0200",
+        "VALIDATE_GPOS".."0x0400",
+        "VALIDATE_GSUB".."0x0800",
+        "VALIDATE_JSTF".."0x1000",
+        "VALIDATE_MATH".."0x2000",
+        "VALIDATE_OT".."""
         FT_VALIDATE_BASE |
         FT_VALIDATE_GDEF |
         FT_VALIDATE_GPOS |
         FT_VALIDATE_GSUB |
         FT_VALIDATE_JSTF |
-        FT_VALIDATE_MATH""")
+        FT_VALIDATE_MATH"""
     )
 
     FT_Error(
@@ -1924,12 +1924,12 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         FT_Raster_Params.p("params")
     )
 
-    EnumConstant(
-        "ORIENTATION_TRUETYPE".enum("0"),
-        "ORIENTATION_POSTSCRIPT".enum,
-        "ORIENTATION_FILL_RIGHT".enum("FT_ORIENTATION_TRUETYPE"),
-        "ORIENTATION_FILL_LEFT".enum("FT_ORIENTATION_POSTSCRIPT"),
-        "ORIENTATION_NONE".enum("2")
+    FT_Orientation.values(
+        "ORIENTATION_TRUETYPE".."0",
+        "ORIENTATION_POSTSCRIPT",
+        "ORIENTATION_FILL_RIGHT".."FT_ORIENTATION_TRUETYPE",
+        "ORIENTATION_FILL_LEFT".."FT_ORIENTATION_POSTSCRIPT",
+        "ORIENTATION_NONE".."2"
     )
 
     FT_Orientation(
@@ -1946,7 +1946,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
     }
     """)
 
-    IntConstant(
+    ints(
         "PARAM_TAG_IGNORE_TYPOGRAPHIC_FAMILY".."FT_MAKE_TAG( 'i', 'g', 'p', 'f' )",
         "PARAM_TAG_IGNORE_TYPOGRAPHIC_SUBFAMILY".."FT_MAKE_TAG( 'i', 'g', 'p', 's' )",
         "PARAM_TAG_INCREMENTAL".."FT_MAKE_TAG( 'i', 'n', 'c', 'r' )",
@@ -2051,23 +2051,23 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftstroke.h
 
-    EnumConstant(
-        "STROKER_LINEJOIN_ROUND".enum("0"),
-        "STROKER_LINEJOIN_BEVEL".enum,
-        "STROKER_LINEJOIN_MITER_VARIABLE".enum,
-        "STROKER_LINEJOIN_MITER".enum("FT_STROKER_LINEJOIN_MITER_VARIABLE"),
-        "STROKER_LINEJOIN_MITER_FIXED".enum("3")
+    FT_Stroker_LineJoin.values(
+        "STROKER_LINEJOIN_ROUND".."0",
+        "STROKER_LINEJOIN_BEVEL",
+        "STROKER_LINEJOIN_MITER_VARIABLE",
+        "STROKER_LINEJOIN_MITER".."FT_STROKER_LINEJOIN_MITER_VARIABLE",
+        "STROKER_LINEJOIN_MITER_FIXED".."3"
     )
 
-    EnumConstant(
-        "STROKER_LINECAP_BUTT".enum("0"),
-        "STROKER_LINECAP_ROUND".enum,
-        "STROKER_LINECAP_SQUARE".enum
+    FT_Stroker_LineCap.values(
+        "STROKER_LINECAP_BUTT".."0",
+        "STROKER_LINECAP_ROUND",
+        "STROKER_LINECAP_SQUARE"
     )
 
-    EnumConstant(
-        "STROKER_BORDER_LEFT".enum("0"),
-        "STROKER_BORDER_RIGHT".enum
+    FT_StrokerBorder.values(
+        "STROKER_BORDER_LEFT".."0",
+        "STROKER_BORDER_RIGHT"
     )
 
     FT_StrokerBorder(
@@ -2238,7 +2238,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // fttrigon.h
 
-    IntConstant(
+    ints(
         "ANGLE_PI".."180 << 16",
         "ANGLE_2PI".."FT_ANGLE_PI * 2",
         "ANGLE_PI2".."FT_ANGLE_PI / 2",
@@ -2322,22 +2322,22 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // t1tables.h
 
-    EnumConstant(
-        "T1_BLEND_UNDERLINE_POSITION".enum("0"),
-        "T1_BLEND_UNDERLINE_THICKNESS".enum,
-        "T1_BLEND_ITALIC_ANGLE".enum,
-        "T1_BLEND_BLUE_VALUES".enum,
-        "T1_BLEND_OTHER_BLUES".enum,
-        "T1_BLEND_STANDARD_WIDTH".enum,
-        "T1_BLEND_STANDARD_HEIGHT".enum,
-        "T1_BLEND_STEM_SNAP_WIDTHS".enum,
-        "T1_BLEND_STEM_SNAP_HEIGHTS".enum,
-        "T1_BLEND_BLUE_SCALE".enum,
-        "T1_BLEND_BLUE_SHIFT".enum,
-        "T1_BLEND_FAMILY_BLUES".enum,
-        "T1_BLEND_FAMILY_OTHER_BLUES".enum,
-        "T1_BLEND_FORCE_BOLD".enum,
-        "T1_BLEND_MAX".enum
+    "T1_Blend_Flags".enum(
+        "T1_BLEND_UNDERLINE_POSITION".."0",
+        "T1_BLEND_UNDERLINE_THICKNESS",
+        "T1_BLEND_ITALIC_ANGLE",
+        "T1_BLEND_BLUE_VALUES",
+        "T1_BLEND_OTHER_BLUES",
+        "T1_BLEND_STANDARD_WIDTH",
+        "T1_BLEND_STANDARD_HEIGHT",
+        "T1_BLEND_STEM_SNAP_WIDTHS",
+        "T1_BLEND_STEM_SNAP_HEIGHTS",
+        "T1_BLEND_BLUE_SCALE",
+        "T1_BLEND_BLUE_SHIFT",
+        "T1_BLEND_FAMILY_BLUES",
+        "T1_BLEND_FAMILY_OTHER_BLUES",
+        "T1_BLEND_FORCE_BOLD",
+        "T1_BLEND_MAX"
     ).noPrefix()
 
     FT_Int(
@@ -2360,62 +2360,62 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         PS_Private("afont_private")
     )
 
-    EnumConstant(
-        "T1_ENCODING_TYPE_NONE".enum("0"),
-        "T1_ENCODING_TYPE_ARRAY".enum,
-        "T1_ENCODING_TYPE_STANDARD".enum,
-        "T1_ENCODING_TYPE_ISOLATIN1".enum,
-        "T1_ENCODING_TYPE_EXPERT".enum
+    "T1_EncodingType".enum(
+        "T1_ENCODING_TYPE_NONE".."0",
+        "T1_ENCODING_TYPE_ARRAY",
+        "T1_ENCODING_TYPE_STANDARD",
+        "T1_ENCODING_TYPE_ISOLATIN1",
+        "T1_ENCODING_TYPE_EXPERT"
     ).noPrefix()
 
-    EnumConstant(
-        "PS_DICT_FONT_TYPE".enum("0"),
-        "PS_DICT_FONT_MATRIX".enum,
-        "PS_DICT_FONT_BBOX".enum,
-        "PS_DICT_PAINT_TYPE".enum,
-        "PS_DICT_FONT_NAME".enum,
-        "PS_DICT_UNIQUE_ID".enum,
-        "PS_DICT_NUM_CHAR_STRINGS".enum,
-        "PS_DICT_CHAR_STRING_KEY".enum,
-        "PS_DICT_CHAR_STRING".enum,
-        "PS_DICT_ENCODING_TYPE".enum,
-        "PS_DICT_ENCODING_ENTRY".enum,
-        "PS_DICT_NUM_SUBRS".enum,
-        "PS_DICT_SUBR".enum,
-        "PS_DICT_STD_HW".enum,
-        "PS_DICT_STD_VW".enum,
-        "PS_DICT_NUM_BLUE_VALUES".enum,
-        "PS_DICT_BLUE_VALUE".enum,
-        "PS_DICT_BLUE_FUZZ".enum,
-        "PS_DICT_NUM_OTHER_BLUES".enum,
-        "PS_DICT_OTHER_BLUE".enum,
-        "PS_DICT_NUM_FAMILY_BLUES".enum,
-        "PS_DICT_FAMILY_BLUE".enum,
-        "PS_DICT_NUM_FAMILY_OTHER_BLUES".enum,
-        "PS_DICT_FAMILY_OTHER_BLUE".enum,
-        "PS_DICT_BLUE_SCALE".enum,
-        "PS_DICT_BLUE_SHIFT".enum,
-        "PS_DICT_NUM_STEM_SNAP_H".enum,
-        "PS_DICT_STEM_SNAP_H".enum,
-        "PS_DICT_NUM_STEM_SNAP_V".enum,
-        "PS_DICT_STEM_SNAP_V".enum,
-        "PS_DICT_FORCE_BOLD".enum,
-        "PS_DICT_RND_STEM_UP".enum,
-        "PS_DICT_MIN_FEATURE".enum,
-        "PS_DICT_LEN_IV".enum,
-        "PS_DICT_PASSWORD".enum,
-        "PS_DICT_LANGUAGE_GROUP".enum,
-        "PS_DICT_VERSION".enum,
-        "PS_DICT_NOTICE".enum,
-        "PS_DICT_FULL_NAME".enum,
-        "PS_DICT_FAMILY_NAME".enum,
-        "PS_DICT_WEIGHT".enum,
-        "PS_DICT_IS_FIXED_PITCH".enum,
-        "PS_DICT_UNDERLINE_POSITION".enum,
-        "PS_DICT_UNDERLINE_THICKNESS".enum,
-        "PS_DICT_FS_TYPE".enum,
-        "PS_DICT_ITALIC_ANGLE".enum,
-        "PS_DICT_MAX".enum("PS_DICT_ITALIC_ANGLE")
+    PS_Dict_Keys.values(
+        "PS_DICT_FONT_TYPE".."0",
+        "PS_DICT_FONT_MATRIX",
+        "PS_DICT_FONT_BBOX",
+        "PS_DICT_PAINT_TYPE",
+        "PS_DICT_FONT_NAME",
+        "PS_DICT_UNIQUE_ID",
+        "PS_DICT_NUM_CHAR_STRINGS",
+        "PS_DICT_CHAR_STRING_KEY",
+        "PS_DICT_CHAR_STRING",
+        "PS_DICT_ENCODING_TYPE",
+        "PS_DICT_ENCODING_ENTRY",
+        "PS_DICT_NUM_SUBRS",
+        "PS_DICT_SUBR",
+        "PS_DICT_STD_HW",
+        "PS_DICT_STD_VW",
+        "PS_DICT_NUM_BLUE_VALUES",
+        "PS_DICT_BLUE_VALUE",
+        "PS_DICT_BLUE_FUZZ",
+        "PS_DICT_NUM_OTHER_BLUES",
+        "PS_DICT_OTHER_BLUE",
+        "PS_DICT_NUM_FAMILY_BLUES",
+        "PS_DICT_FAMILY_BLUE",
+        "PS_DICT_NUM_FAMILY_OTHER_BLUES",
+        "PS_DICT_FAMILY_OTHER_BLUE",
+        "PS_DICT_BLUE_SCALE",
+        "PS_DICT_BLUE_SHIFT",
+        "PS_DICT_NUM_STEM_SNAP_H",
+        "PS_DICT_STEM_SNAP_H",
+        "PS_DICT_NUM_STEM_SNAP_V",
+        "PS_DICT_STEM_SNAP_V",
+        "PS_DICT_FORCE_BOLD",
+        "PS_DICT_RND_STEM_UP",
+        "PS_DICT_MIN_FEATURE",
+        "PS_DICT_LEN_IV",
+        "PS_DICT_PASSWORD",
+        "PS_DICT_LANGUAGE_GROUP",
+        "PS_DICT_VERSION",
+        "PS_DICT_NOTICE",
+        "PS_DICT_FULL_NAME",
+        "PS_DICT_FAMILY_NAME",
+        "PS_DICT_WEIGHT",
+        "PS_DICT_IS_FIXED_PITCH",
+        "PS_DICT_UNDERLINE_POSITION",
+        "PS_DICT_UNDERLINE_THICKNESS",
+        "PS_DICT_FS_TYPE",
+        "PS_DICT_ITALIC_ANGLE",
+        "PS_DICT_MAX".."PS_DICT_ITALIC_ANGLE"
     ).noPrefix()
 
     FT_Long(
@@ -2430,582 +2430,582 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ttnameid.h
 
-    EnumConstant(
-        "TT_PLATFORM_APPLE_UNICODE".enum("0"),
-        "TT_PLATFORM_MACINTOSH".enum,
-        "TT_PLATFORM_ISO".enum,
-        "TT_PLATFORM_MICROSOFT".enum,
-        "TT_PLATFORM_CUSTOM".enum,
-        "TT_PLATFORM_ADOBE".enum("7")
+    ints(
+        "TT_PLATFORM_APPLE_UNICODE".."0",
+        "TT_PLATFORM_MACINTOSH".."1",
+        "TT_PLATFORM_ISO".."2",
+        "TT_PLATFORM_MICROSOFT".."3",
+        "TT_PLATFORM_CUSTOM".."4",
+        "TT_PLATFORM_ADOBE".."7"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_APPLE_ID_DEFAULT".enum("0"),
-        "TT_APPLE_ID_UNICODE_1_1".enum,
-        "TT_APPLE_ID_ISO_10646".enum,
-        "TT_APPLE_ID_UNICODE_2_0".enum,
-        "TT_APPLE_ID_UNICODE_32".enum,
-        "TT_APPLE_ID_VARIANT_SELECTOR".enum,
-        "TT_APPLE_ID_FULL_UNICODE".enum
+    ints(
+        "TT_APPLE_ID_DEFAULT".."0",
+        "TT_APPLE_ID_UNICODE_1_1".."1",
+        "TT_APPLE_ID_ISO_10646".."2",
+        "TT_APPLE_ID_UNICODE_2_0".."3",
+        "TT_APPLE_ID_UNICODE_32".."4",
+        "TT_APPLE_ID_VARIANT_SELECTOR".."5",
+        "TT_APPLE_ID_FULL_UNICODE".."6"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_MAC_ID_ROMAN".enum("0"),
-        "TT_MAC_ID_JAPANESE".enum,
-        "TT_MAC_ID_TRADITIONAL_CHINESE".enum,
-        "TT_MAC_ID_KOREAN".enum,
-        "TT_MAC_ID_ARABIC".enum,
-        "TT_MAC_ID_HEBREW".enum,
-        "TT_MAC_ID_GREEK".enum,
-        "TT_MAC_ID_RUSSIAN".enum,
-        "TT_MAC_ID_RSYMBOL".enum,
-        "TT_MAC_ID_DEVANAGARI".enum,
-        "TT_MAC_ID_GURMUKHI".enum,
-        "TT_MAC_ID_GUJARATI".enum,
-        "TT_MAC_ID_ORIYA".enum,
-        "TT_MAC_ID_BENGALI".enum,
-        "TT_MAC_ID_TAMIL".enum,
-        "TT_MAC_ID_TELUGU".enum,
-        "TT_MAC_ID_KANNADA".enum,
-        "TT_MAC_ID_MALAYALAM".enum,
-        "TT_MAC_ID_SINHALESE".enum,
-        "TT_MAC_ID_BURMESE".enum,
-        "TT_MAC_ID_KHMER".enum,
-        "TT_MAC_ID_THAI".enum,
-        "TT_MAC_ID_LAOTIAN".enum,
-        "TT_MAC_ID_GEORGIAN".enum,
-        "TT_MAC_ID_ARMENIAN".enum,
-        "TT_MAC_ID_MALDIVIAN".enum,
-        "TT_MAC_ID_SIMPLIFIED_CHINESE".enum,
-        "TT_MAC_ID_TIBETAN".enum,
-        "TT_MAC_ID_MONGOLIAN".enum,
-        "TT_MAC_ID_GEEZ".enum,
-        "TT_MAC_ID_SLAVIC".enum,
-        "TT_MAC_ID_VIETNAMESE".enum,
-        "TT_MAC_ID_SINDHI".enum,
-        "TT_MAC_ID_UNINTERP".enum
+    ints(
+        "TT_MAC_ID_ROMAN".."0",
+        "TT_MAC_ID_JAPANESE".."1",
+        "TT_MAC_ID_TRADITIONAL_CHINESE".."2",
+        "TT_MAC_ID_KOREAN".."3",
+        "TT_MAC_ID_ARABIC".."4",
+        "TT_MAC_ID_HEBREW".."5",
+        "TT_MAC_ID_GREEK".."6",
+        "TT_MAC_ID_RUSSIAN".."7",
+        "TT_MAC_ID_RSYMBOL".."8",
+        "TT_MAC_ID_DEVANAGARI".."9",
+        "TT_MAC_ID_GURMUKHI".."10",
+        "TT_MAC_ID_GUJARATI".."11",
+        "TT_MAC_ID_ORIYA".."12",
+        "TT_MAC_ID_BENGALI".."13",
+        "TT_MAC_ID_TAMIL".."14",
+        "TT_MAC_ID_TELUGU".."15",
+        "TT_MAC_ID_KANNADA".."16",
+        "TT_MAC_ID_MALAYALAM".."17",
+        "TT_MAC_ID_SINHALESE".."18",
+        "TT_MAC_ID_BURMESE".."19",
+        "TT_MAC_ID_KHMER".."20",
+        "TT_MAC_ID_THAI".."21",
+        "TT_MAC_ID_LAOTIAN".."22",
+        "TT_MAC_ID_GEORGIAN".."23",
+        "TT_MAC_ID_ARMENIAN".."24",
+        "TT_MAC_ID_MALDIVIAN".."25",
+        "TT_MAC_ID_SIMPLIFIED_CHINESE".."26",
+        "TT_MAC_ID_TIBETAN".."27",
+        "TT_MAC_ID_MONGOLIAN".."28",
+        "TT_MAC_ID_GEEZ".."29",
+        "TT_MAC_ID_SLAVIC".."30",
+        "TT_MAC_ID_VIETNAMESE".."31",
+        "TT_MAC_ID_SINDHI".."32",
+        "TT_MAC_ID_UNINTERP".."33"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_ISO_ID_7BIT_ASCII".enum("0"),
-        "TT_ISO_ID_10646".enum,
-        "TT_ISO_ID_8859_1".enum
+    ints(
+        "TT_ISO_ID_7BIT_ASCII".."0",
+        "TT_ISO_ID_10646".."1",
+        "TT_ISO_ID_8859_1".."2"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_MS_ID_SYMBOL_CS".enum("0"),
-        "TT_MS_ID_UNICODE_CS".enum,
-        "TT_MS_ID_SJIS".enum,
-        "TT_MS_ID_PRC".enum,
-        "TT_MS_ID_BIG_5".enum,
-        "TT_MS_ID_WANSUNG".enum,
-        "TT_MS_ID_JOHAB".enum,
-        "TT_MS_ID_UCS_4".enum("10")
+    ints(
+        "TT_MS_ID_SYMBOL_CS".."0",
+        "TT_MS_ID_UNICODE_CS".."1",
+        "TT_MS_ID_SJIS".."2",
+        "TT_MS_ID_PRC".."3",
+        "TT_MS_ID_BIG_5".."4",
+        "TT_MS_ID_WANSUNG".."5",
+        "TT_MS_ID_JOHAB".."6",
+        "TT_MS_ID_UCS_4".."10"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_ADOBE_ID_STANDARD".enum("0"),
-        "TT_ADOBE_ID_EXPERT".enum,
-        "TT_ADOBE_ID_CUSTOM".enum,
-        "TT_ADOBE_ID_LATIN_1".enum
+    ints(
+        "TT_ADOBE_ID_STANDARD".."0",
+        "TT_ADOBE_ID_EXPERT".."1",
+        "TT_ADOBE_ID_CUSTOM".."2",
+        "TT_ADOBE_ID_LATIN_1".."3"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_MAC_LANGID_ENGLISH".enum("0"),
-        "TT_MAC_LANGID_FRENCH".enum,
-        "TT_MAC_LANGID_GERMAN".enum,
-        "TT_MAC_LANGID_ITALIAN".enum,
-        "TT_MAC_LANGID_DUTCH".enum,
-        "TT_MAC_LANGID_SWEDISH".enum,
-        "TT_MAC_LANGID_SPANISH".enum,
-        "TT_MAC_LANGID_DANISH".enum,
-        "TT_MAC_LANGID_PORTUGUESE".enum,
-        "TT_MAC_LANGID_NORWEGIAN".enum,
-        "TT_MAC_LANGID_HEBREW".enum,
-        "TT_MAC_LANGID_JAPANESE".enum,
-        "TT_MAC_LANGID_ARABIC".enum,
-        "TT_MAC_LANGID_FINNISH".enum,
-        "TT_MAC_LANGID_GREEK".enum,
-        "TT_MAC_LANGID_ICELANDIC".enum,
-        "TT_MAC_LANGID_MALTESE".enum,
-        "TT_MAC_LANGID_TURKISH".enum,
-        "TT_MAC_LANGID_CROATIAN".enum,
-        "TT_MAC_LANGID_CHINESE_TRADITIONAL".enum,
-        "TT_MAC_LANGID_URDU".enum,
-        "TT_MAC_LANGID_HINDI".enum,
-        "TT_MAC_LANGID_THAI".enum,
-        "TT_MAC_LANGID_KOREAN".enum,
-        "TT_MAC_LANGID_LITHUANIAN".enum,
-        "TT_MAC_LANGID_POLISH".enum,
-        "TT_MAC_LANGID_HUNGARIAN".enum,
-        "TT_MAC_LANGID_ESTONIAN".enum,
-        "TT_MAC_LANGID_LETTISH".enum,
-        "TT_MAC_LANGID_SAAMISK".enum,
-        "TT_MAC_LANGID_FAEROESE".enum,
-        "TT_MAC_LANGID_FARSI".enum,
-        "TT_MAC_LANGID_RUSSIAN".enum,
-        "TT_MAC_LANGID_CHINESE_SIMPLIFIED".enum,
-        "TT_MAC_LANGID_FLEMISH".enum,
-        "TT_MAC_LANGID_IRISH".enum,
-        "TT_MAC_LANGID_ALBANIAN".enum,
-        "TT_MAC_LANGID_ROMANIAN".enum,
-        "TT_MAC_LANGID_CZECH".enum,
-        "TT_MAC_LANGID_SLOVAK".enum,
-        "TT_MAC_LANGID_SLOVENIAN".enum,
-        "TT_MAC_LANGID_YIDDISH".enum,
-        "TT_MAC_LANGID_SERBIAN".enum,
-        "TT_MAC_LANGID_MACEDONIAN".enum,
-        "TT_MAC_LANGID_BULGARIAN".enum,
-        "TT_MAC_LANGID_UKRAINIAN".enum,
-        "TT_MAC_LANGID_BYELORUSSIAN".enum,
-        "TT_MAC_LANGID_UZBEK".enum,
-        "TT_MAC_LANGID_KAZAKH".enum,
-        "TT_MAC_LANGID_AZERBAIJANI".enum,
-        "TT_MAC_LANGID_AZERBAIJANI_CYRILLIC_SCRIPT".enum,
-        "TT_MAC_LANGID_AZERBAIJANI_ARABIC_SCRIPT".enum,
-        "TT_MAC_LANGID_ARMENIAN".enum,
-        "TT_MAC_LANGID_GEORGIAN".enum,
-        "TT_MAC_LANGID_MOLDAVIAN".enum,
-        "TT_MAC_LANGID_KIRGHIZ".enum,
-        "TT_MAC_LANGID_TAJIKI".enum,
-        "TT_MAC_LANGID_TURKMEN".enum,
-        "TT_MAC_LANGID_MONGOLIAN".enum,
-        "TT_MAC_LANGID_MONGOLIAN_MONGOLIAN_SCRIPT".enum,
-        "TT_MAC_LANGID_MONGOLIAN_CYRILLIC_SCRIPT".enum,
-        "TT_MAC_LANGID_PASHTO".enum,
-        "TT_MAC_LANGID_KURDISH".enum,
-        "TT_MAC_LANGID_KASHMIRI".enum,
-        "TT_MAC_LANGID_SINDHI".enum,
-        "TT_MAC_LANGID_TIBETAN".enum,
-        "TT_MAC_LANGID_NEPALI".enum,
-        "TT_MAC_LANGID_SANSKRIT".enum,
-        "TT_MAC_LANGID_MARATHI".enum,
-        "TT_MAC_LANGID_BENGALI".enum,
-        "TT_MAC_LANGID_ASSAMESE".enum,
-        "TT_MAC_LANGID_GUJARATI".enum,
-        "TT_MAC_LANGID_PUNJABI".enum,
-        "TT_MAC_LANGID_ORIYA".enum,
-        "TT_MAC_LANGID_MALAYALAM".enum,
-        "TT_MAC_LANGID_KANNADA".enum,
-        "TT_MAC_LANGID_TAMIL".enum,
-        "TT_MAC_LANGID_TELUGU".enum,
-        "TT_MAC_LANGID_SINHALESE".enum,
-        "TT_MAC_LANGID_BURMESE".enum,
-        "TT_MAC_LANGID_KHMER".enum,
-        "TT_MAC_LANGID_LAO".enum,
-        "TT_MAC_LANGID_VIETNAMESE".enum,
-        "TT_MAC_LANGID_INDONESIAN".enum,
-        "TT_MAC_LANGID_TAGALOG".enum,
-        "TT_MAC_LANGID_MALAY_ROMAN_SCRIPT".enum,
-        "TT_MAC_LANGID_MALAY_ARABIC_SCRIPT".enum,
-        "TT_MAC_LANGID_AMHARIC".enum,
-        "TT_MAC_LANGID_TIGRINYA".enum,
-        "TT_MAC_LANGID_GALLA".enum,
-        "TT_MAC_LANGID_SOMALI".enum,
-        "TT_MAC_LANGID_SWAHILI".enum,
-        "TT_MAC_LANGID_RUANDA".enum,
-        "TT_MAC_LANGID_RUNDI".enum,
-        "TT_MAC_LANGID_CHEWA".enum,
-        "TT_MAC_LANGID_MALAGASY".enum,
-        "TT_MAC_LANGID_ESPERANTO".enum,
-        "TT_MAC_LANGID_WELSH".enum("128"),
-        "TT_MAC_LANGID_BASQUE".enum,
-        "TT_MAC_LANGID_CATALAN".enum,
-        "TT_MAC_LANGID_LATIN".enum,
-        "TT_MAC_LANGID_QUECHUA".enum,
-        "TT_MAC_LANGID_GUARANI".enum,
-        "TT_MAC_LANGID_AYMARA".enum,
-        "TT_MAC_LANGID_TATAR".enum,
-        "TT_MAC_LANGID_UIGHUR".enum,
-        "TT_MAC_LANGID_DZONGKHA".enum,
-        "TT_MAC_LANGID_JAVANESE".enum,
-        "TT_MAC_LANGID_SUNDANESE".enum,
-        "TT_MAC_LANGID_GALICIAN".enum,
-        "TT_MAC_LANGID_AFRIKAANS".enum,
-        "TT_MAC_LANGID_BRETON".enum,
-        "TT_MAC_LANGID_INUKTITUT".enum,
-        "TT_MAC_LANGID_SCOTTISH_GAELIC".enum,
-        "TT_MAC_LANGID_MANX_GAELIC".enum,
-        "TT_MAC_LANGID_IRISH_GAELIC".enum,
-        "TT_MAC_LANGID_TONGAN".enum,
-        "TT_MAC_LANGID_GREEK_POLYTONIC".enum,
-        "TT_MAC_LANGID_GREELANDIC".enum,
-        "TT_MAC_LANGID_AZERBAIJANI_ROMAN_SCRIPT".enum,
+    ints(
+        "TT_MAC_LANGID_ENGLISH".."0",
+        "TT_MAC_LANGID_FRENCH".."1",
+        "TT_MAC_LANGID_GERMAN".."2",
+        "TT_MAC_LANGID_ITALIAN".."3",
+        "TT_MAC_LANGID_DUTCH".."4",
+        "TT_MAC_LANGID_SWEDISH".."5",
+        "TT_MAC_LANGID_SPANISH".."6",
+        "TT_MAC_LANGID_DANISH".."7",
+        "TT_MAC_LANGID_PORTUGUESE".."8",
+        "TT_MAC_LANGID_NORWEGIAN".."9",
+        "TT_MAC_LANGID_HEBREW".."10",
+        "TT_MAC_LANGID_JAPANESE".."11",
+        "TT_MAC_LANGID_ARABIC".."12",
+        "TT_MAC_LANGID_FINNISH".."13",
+        "TT_MAC_LANGID_GREEK".."14",
+        "TT_MAC_LANGID_ICELANDIC".."15",
+        "TT_MAC_LANGID_MALTESE".."16",
+        "TT_MAC_LANGID_TURKISH".."17",
+        "TT_MAC_LANGID_CROATIAN".."18",
+        "TT_MAC_LANGID_CHINESE_TRADITIONAL".."19",
+        "TT_MAC_LANGID_URDU".."20",
+        "TT_MAC_LANGID_HINDI".."21",
+        "TT_MAC_LANGID_THAI".."22",
+        "TT_MAC_LANGID_KOREAN".."23",
+        "TT_MAC_LANGID_LITHUANIAN".."24",
+        "TT_MAC_LANGID_POLISH".."25",
+        "TT_MAC_LANGID_HUNGARIAN".."26",
+        "TT_MAC_LANGID_ESTONIAN".."27",
+        "TT_MAC_LANGID_LETTISH".."28",
+        "TT_MAC_LANGID_SAAMISK".."29",
+        "TT_MAC_LANGID_FAEROESE".."30",
+        "TT_MAC_LANGID_FARSI".."31",
+        "TT_MAC_LANGID_RUSSIAN".."32",
+        "TT_MAC_LANGID_CHINESE_SIMPLIFIED".."33",
+        "TT_MAC_LANGID_FLEMISH".."34",
+        "TT_MAC_LANGID_IRISH".."35",
+        "TT_MAC_LANGID_ALBANIAN".."36",
+        "TT_MAC_LANGID_ROMANIAN".."37",
+        "TT_MAC_LANGID_CZECH".."38",
+        "TT_MAC_LANGID_SLOVAK".."39",
+        "TT_MAC_LANGID_SLOVENIAN".."40",
+        "TT_MAC_LANGID_YIDDISH".."41",
+        "TT_MAC_LANGID_SERBIAN".."42",
+        "TT_MAC_LANGID_MACEDONIAN".."43",
+        "TT_MAC_LANGID_BULGARIAN".."44",
+        "TT_MAC_LANGID_UKRAINIAN".."45",
+        "TT_MAC_LANGID_BYELORUSSIAN".."46",
+        "TT_MAC_LANGID_UZBEK".."47",
+        "TT_MAC_LANGID_KAZAKH".."48",
+        "TT_MAC_LANGID_AZERBAIJANI".."49",
+        "TT_MAC_LANGID_AZERBAIJANI_CYRILLIC_SCRIPT".."50",
+        "TT_MAC_LANGID_AZERBAIJANI_ARABIC_SCRIPT".."51",
+        "TT_MAC_LANGID_ARMENIAN".."52",
+        "TT_MAC_LANGID_GEORGIAN".."53",
+        "TT_MAC_LANGID_MOLDAVIAN".."54",
+        "TT_MAC_LANGID_KIRGHIZ".."55",
+        "TT_MAC_LANGID_TAJIKI".."56",
+        "TT_MAC_LANGID_TURKMEN".."57",
+        "TT_MAC_LANGID_MONGOLIAN".."58",
+        "TT_MAC_LANGID_MONGOLIAN_MONGOLIAN_SCRIPT".."59",
+        "TT_MAC_LANGID_MONGOLIAN_CYRILLIC_SCRIPT".."60",
+        "TT_MAC_LANGID_PASHTO".."61",
+        "TT_MAC_LANGID_KURDISH".."62",
+        "TT_MAC_LANGID_KASHMIRI".."63",
+        "TT_MAC_LANGID_SINDHI".."64",
+        "TT_MAC_LANGID_TIBETAN".."65",
+        "TT_MAC_LANGID_NEPALI".."66",
+        "TT_MAC_LANGID_SANSKRIT".."67",
+        "TT_MAC_LANGID_MARATHI".."68",
+        "TT_MAC_LANGID_BENGALI".."69",
+        "TT_MAC_LANGID_ASSAMESE".."70",
+        "TT_MAC_LANGID_GUJARATI".."71",
+        "TT_MAC_LANGID_PUNJABI".."72",
+        "TT_MAC_LANGID_ORIYA".."73",
+        "TT_MAC_LANGID_MALAYALAM".."74",
+        "TT_MAC_LANGID_KANNADA".."75",
+        "TT_MAC_LANGID_TAMIL".."76",
+        "TT_MAC_LANGID_TELUGU".."77",
+        "TT_MAC_LANGID_SINHALESE".."78",
+        "TT_MAC_LANGID_BURMESE".."79",
+        "TT_MAC_LANGID_KHMER".."80",
+        "TT_MAC_LANGID_LAO".."81",
+        "TT_MAC_LANGID_VIETNAMESE".."82",
+        "TT_MAC_LANGID_INDONESIAN".."83",
+        "TT_MAC_LANGID_TAGALOG".."84",
+        "TT_MAC_LANGID_MALAY_ROMAN_SCRIPT".."85",
+        "TT_MAC_LANGID_MALAY_ARABIC_SCRIPT".."86",
+        "TT_MAC_LANGID_AMHARIC".."87",
+        "TT_MAC_LANGID_TIGRINYA".."88",
+        "TT_MAC_LANGID_GALLA".."89",
+        "TT_MAC_LANGID_SOMALI".."90",
+        "TT_MAC_LANGID_SWAHILI".."91",
+        "TT_MAC_LANGID_RUANDA".."92",
+        "TT_MAC_LANGID_RUNDI".."93",
+        "TT_MAC_LANGID_CHEWA".."94",
+        "TT_MAC_LANGID_MALAGASY".."95",
+        "TT_MAC_LANGID_ESPERANTO".."96",
+        "TT_MAC_LANGID_WELSH".."128",
+        "TT_MAC_LANGID_BASQUE".."129",
+        "TT_MAC_LANGID_CATALAN".."130",
+        "TT_MAC_LANGID_LATIN".."131",
+        "TT_MAC_LANGID_QUECHUA".."132",
+        "TT_MAC_LANGID_GUARANI".."133",
+        "TT_MAC_LANGID_AYMARA".."134",
+        "TT_MAC_LANGID_TATAR".."135",
+        "TT_MAC_LANGID_UIGHUR".."136",
+        "TT_MAC_LANGID_DZONGKHA".."137",
+        "TT_MAC_LANGID_JAVANESE".."138",
+        "TT_MAC_LANGID_SUNDANESE".."139",
+        "TT_MAC_LANGID_GALICIAN".."140",
+        "TT_MAC_LANGID_AFRIKAANS".."141",
+        "TT_MAC_LANGID_BRETON".."142",
+        "TT_MAC_LANGID_INUKTITUT".."143",
+        "TT_MAC_LANGID_SCOTTISH_GAELIC".."144",
+        "TT_MAC_LANGID_MANX_GAELIC".."145",
+        "TT_MAC_LANGID_IRISH_GAELIC".."146",
+        "TT_MAC_LANGID_TONGAN".."147",
+        "TT_MAC_LANGID_GREEK_POLYTONIC".."148",
+        "TT_MAC_LANGID_GREELANDIC".."149",
+        "TT_MAC_LANGID_AZERBAIJANI_ROMAN_SCRIPT".."150",
     ).noPrefix()
 
-    EnumConstant(
-        "TT_MS_LANGID_ARABIC_SAUDI_ARABIA".enum("0x0401"),
-        "TT_MS_LANGID_ARABIC_IRAQ".enum("0x0801"),
-        "TT_MS_LANGID_ARABIC_EGYPT".enum("0x0C01"),
-        "TT_MS_LANGID_ARABIC_LIBYA".enum("0x1001"),
-        "TT_MS_LANGID_ARABIC_ALGERIA".enum("0x1401"),
-        "TT_MS_LANGID_ARABIC_MOROCCO".enum("0x1801"),
-        "TT_MS_LANGID_ARABIC_TUNISIA".enum("0x1C01"),
-        "TT_MS_LANGID_ARABIC_OMAN".enum("0x2001"),
-        "TT_MS_LANGID_ARABIC_YEMEN".enum("0x2401"),
-        "TT_MS_LANGID_ARABIC_SYRIA".enum("0x2801"),
-        "TT_MS_LANGID_ARABIC_JORDAN".enum("0x2C01"),
-        "TT_MS_LANGID_ARABIC_LEBANON".enum("0x3001"),
-        "TT_MS_LANGID_ARABIC_KUWAIT".enum("0x3401"),
-        "TT_MS_LANGID_ARABIC_UAE".enum("0x3801"),
-        "TT_MS_LANGID_ARABIC_BAHRAIN".enum("0x3C01"),
-        "TT_MS_LANGID_ARABIC_QATAR".enum("0x4001"),
-        "TT_MS_LANGID_BULGARIAN_BULGARIA".enum("0x0402"),
-        "TT_MS_LANGID_CATALAN_CATALAN".enum("0x0403"),
-        "TT_MS_LANGID_CHINESE_TAIWAN".enum("0x0404"),
-        "TT_MS_LANGID_CHINESE_PRC".enum("0x0804"),
-        "TT_MS_LANGID_CHINESE_HONG_KONG".enum("0x0C04"),
-        "TT_MS_LANGID_CHINESE_SINGAPORE".enum("0x1004"),
-        "TT_MS_LANGID_CHINESE_MACAO".enum("0x1404"),
-        "TT_MS_LANGID_CZECH_CZECH_REPUBLIC".enum("0x0405"),
-        "TT_MS_LANGID_DANISH_DENMARK".enum("0x0406"),
-        "TT_MS_LANGID_GERMAN_GERMANY".enum("0x0407"),
-        "TT_MS_LANGID_GERMAN_SWITZERLAND".enum("0x0807"),
-        "TT_MS_LANGID_GERMAN_AUSTRIA".enum("0x0C07"),
-        "TT_MS_LANGID_GERMAN_LUXEMBOURG".enum("0x1007"),
-        "TT_MS_LANGID_GERMAN_LIECHTENSTEIN".enum("0x1407"),
-        "TT_MS_LANGID_GREEK_GREECE".enum("0x0408"),
-        "TT_MS_LANGID_ENGLISH_UNITED_STATES".enum("0x0409"),
-        "TT_MS_LANGID_ENGLISH_UNITED_KINGDOM".enum("0x0809"),
-        "TT_MS_LANGID_ENGLISH_AUSTRALIA".enum("0x0C09"),
-        "TT_MS_LANGID_ENGLISH_CANADA".enum("0x1009"),
-        "TT_MS_LANGID_ENGLISH_NEW_ZEALAND".enum("0x1409"),
-        "TT_MS_LANGID_ENGLISH_IRELAND".enum("0x1809"),
-        "TT_MS_LANGID_ENGLISH_SOUTH_AFRICA".enum("0x1C09"),
-        "TT_MS_LANGID_ENGLISH_JAMAICA".enum("0x2009"),
-        "TT_MS_LANGID_ENGLISH_CARIBBEAN".enum("0x2409"),
-        "TT_MS_LANGID_ENGLISH_BELIZE".enum("0x2809"),
-        "TT_MS_LANGID_ENGLISH_TRINIDAD".enum("0x2C09"),
-        "TT_MS_LANGID_ENGLISH_ZIMBABWE".enum("0x3009"),
-        "TT_MS_LANGID_ENGLISH_PHILIPPINES".enum("0x3409"),
-        "TT_MS_LANGID_ENGLISH_INDIA".enum("0x4009"),
-        "TT_MS_LANGID_ENGLISH_MALAYSIA".enum("0x4409"),
-        "TT_MS_LANGID_ENGLISH_SINGAPORE".enum("0x4809"),
-        "TT_MS_LANGID_SPANISH_SPAIN_TRADITIONAL_SORT".enum("0x040A"),
-        "TT_MS_LANGID_SPANISH_MEXICO".enum("0x080A"),
-        "TT_MS_LANGID_SPANISH_SPAIN_MODERN_SORT".enum("0x0C0A"),
-        "TT_MS_LANGID_SPANISH_GUATEMALA".enum("0x100A"),
-        "TT_MS_LANGID_SPANISH_COSTA_RICA".enum("0x140A"),
-        "TT_MS_LANGID_SPANISH_PANAMA".enum("0x180A"),
-        "TT_MS_LANGID_SPANISH_DOMINICAN_REPUBLIC".enum("0x1C0A"),
-        "TT_MS_LANGID_SPANISH_VENEZUELA".enum("0x200A"),
-        "TT_MS_LANGID_SPANISH_COLOMBIA".enum("0x240A"),
-        "TT_MS_LANGID_SPANISH_PERU".enum("0x280A"),
-        "TT_MS_LANGID_SPANISH_ARGENTINA".enum("0x2C0A"),
-        "TT_MS_LANGID_SPANISH_ECUADOR".enum("0x300A"),
-        "TT_MS_LANGID_SPANISH_CHILE".enum("0x340A"),
-        "TT_MS_LANGID_SPANISH_URUGUAY".enum("0x380A"),
-        "TT_MS_LANGID_SPANISH_PARAGUAY".enum("0x3C0A"),
-        "TT_MS_LANGID_SPANISH_BOLIVIA".enum("0x400A"),
-        "TT_MS_LANGID_SPANISH_EL_SALVADOR".enum("0x440A"),
-        "TT_MS_LANGID_SPANISH_HONDURAS".enum("0x480A"),
-        "TT_MS_LANGID_SPANISH_NICARAGUA".enum("0x4C0A"),
-        "TT_MS_LANGID_SPANISH_PUERTO_RICO".enum("0x500A"),
-        "TT_MS_LANGID_SPANISH_UNITED_STATES".enum("0x540A"),
-        "TT_MS_LANGID_FINNISH_FINLAND".enum("0x040B"),
-        "TT_MS_LANGID_FRENCH_FRANCE".enum("0x040C"),
-        "TT_MS_LANGID_FRENCH_BELGIUM".enum("0x080C"),
-        "TT_MS_LANGID_FRENCH_CANADA".enum("0x0C0C"),
-        "TT_MS_LANGID_FRENCH_SWITZERLAND".enum("0x100C"),
-        "TT_MS_LANGID_FRENCH_LUXEMBOURG".enum("0x140C"),
-        "TT_MS_LANGID_FRENCH_MONACO".enum("0x180C"),
-        "TT_MS_LANGID_HEBREW_ISRAEL".enum("0x040D"),
-        "TT_MS_LANGID_HUNGARIAN_HUNGARY".enum("0x040E"),
-        "TT_MS_LANGID_ICELANDIC_ICELAND".enum("0x040F"),
-        "TT_MS_LANGID_ITALIAN_ITALY".enum("0x0410"),
-        "TT_MS_LANGID_ITALIAN_SWITZERLAND".enum("0x0810"),
-        "TT_MS_LANGID_JAPANESE_JAPAN".enum("0x0411"),
-        "TT_MS_LANGID_KOREAN_KOREA".enum("0x0412"),
-        "TT_MS_LANGID_DUTCH_NETHERLANDS".enum("0x0413"),
-        "TT_MS_LANGID_DUTCH_BELGIUM".enum("0x0813"),
-        "TT_MS_LANGID_NORWEGIAN_NORWAY_BOKMAL".enum("0x0414"),
-        "TT_MS_LANGID_NORWEGIAN_NORWAY_NYNORSK".enum("0x0814"),
-        "TT_MS_LANGID_POLISH_POLAND".enum("0x0415"),
-        "TT_MS_LANGID_PORTUGUESE_BRAZIL".enum("0x0416"),
-        "TT_MS_LANGID_PORTUGUESE_PORTUGAL".enum("0x0816"),
-        "TT_MS_LANGID_ROMANSH_SWITZERLAND".enum("0x0417"),
-        "TT_MS_LANGID_ROMANIAN_ROMANIA".enum("0x0418"),
-        "TT_MS_LANGID_RUSSIAN_RUSSIA".enum("0x0419"),
-        "TT_MS_LANGID_CROATIAN_CROATIA".enum("0x041A"),
-        "TT_MS_LANGID_SERBIAN_SERBIA_LATIN".enum("0x081A"),
-        "TT_MS_LANGID_SERBIAN_SERBIA_CYRILLIC".enum("0x0C1A"),
-        "TT_MS_LANGID_CROATIAN_BOSNIA_HERZEGOVINA".enum("0x101A"),
-        "TT_MS_LANGID_BOSNIAN_BOSNIA_HERZEGOVINA".enum("0x141A"),
-        "TT_MS_LANGID_SERBIAN_BOSNIA_HERZ_LATIN".enum("0x181A"),
-        "TT_MS_LANGID_SERBIAN_BOSNIA_HERZ_CYRILLIC".enum("0x1C1A"),
-        "TT_MS_LANGID_BOSNIAN_BOSNIA_HERZ_CYRILLIC".enum("0x201A"),
-        "TT_MS_LANGID_SLOVAK_SLOVAKIA".enum("0x041B"),
-        "TT_MS_LANGID_ALBANIAN_ALBANIA".enum("0x041C"),
-        "TT_MS_LANGID_SWEDISH_SWEDEN".enum("0x041D"),
-        "TT_MS_LANGID_SWEDISH_FINLAND".enum("0x081D"),
-        "TT_MS_LANGID_THAI_THAILAND".enum("0x041E"),
-        "TT_MS_LANGID_TURKISH_TURKEY".enum("0x041F"),
-        "TT_MS_LANGID_URDU_PAKISTAN".enum("0x0420"),
-        "TT_MS_LANGID_INDONESIAN_INDONESIA".enum("0x0421"),
-        "TT_MS_LANGID_UKRAINIAN_UKRAINE".enum("0x0422"),
-        "TT_MS_LANGID_BELARUSIAN_BELARUS".enum("0x0423"),
-        "TT_MS_LANGID_SLOVENIAN_SLOVENIA".enum("0x0424"),
-        "TT_MS_LANGID_ESTONIAN_ESTONIA".enum("0x0425"),
-        "TT_MS_LANGID_LATVIAN_LATVIA".enum("0x0426"),
-        "TT_MS_LANGID_LITHUANIAN_LITHUANIA".enum("0x0427"),
-        "TT_MS_LANGID_TAJIK_TAJIKISTAN".enum("0x0428"),
-        "TT_MS_LANGID_VIETNAMESE_VIET_NAM".enum("0x042A"),
-        "TT_MS_LANGID_ARMENIAN_ARMENIA".enum("0x042B"),
-        "TT_MS_LANGID_AZERI_AZERBAIJAN_LATIN".enum("0x042C"),
-        "TT_MS_LANGID_AZERI_AZERBAIJAN_CYRILLIC".enum("0x082C"),
-        "TT_MS_LANGID_BASQUE_BASQUE".enum("0x042D"),
-        "TT_MS_LANGID_UPPER_SORBIAN_GERMANY".enum("0x042E"),
-        "TT_MS_LANGID_LOWER_SORBIAN_GERMANY".enum("0x082E"),
-        "TT_MS_LANGID_MACEDONIAN_MACEDONIA".enum("0x042F"),
-        "TT_MS_LANGID_SETSWANA_SOUTH_AFRICA".enum("0x0432"),
-        "TT_MS_LANGID_ISIXHOSA_SOUTH_AFRICA".enum("0x0434"),
-        "TT_MS_LANGID_ISIZULU_SOUTH_AFRICA".enum("0x0435"),
-        "TT_MS_LANGID_AFRIKAANS_SOUTH_AFRICA".enum("0x0436"),
-        "TT_MS_LANGID_GEORGIAN_GEORGIA".enum("0x0437"),
-        "TT_MS_LANGID_FAEROESE_FAEROE_ISLANDS".enum("0x0438"),
-        "TT_MS_LANGID_HINDI_INDIA".enum("0x0439"),
-        "TT_MS_LANGID_MALTESE_MALTA".enum("0x043A"),
-        "TT_MS_LANGID_SAMI_NORTHERN_NORWAY".enum("0x043B"),
-        "TT_MS_LANGID_SAMI_NORTHERN_SWEDEN".enum("0x083B"),
-        "TT_MS_LANGID_SAMI_NORTHERN_FINLAND".enum("0x0C3B"),
-        "TT_MS_LANGID_SAMI_LULE_NORWAY".enum("0x103B"),
-        "TT_MS_LANGID_SAMI_LULE_SWEDEN".enum("0x143B"),
-        "TT_MS_LANGID_SAMI_SOUTHERN_NORWAY".enum("0x183B"),
-        "TT_MS_LANGID_SAMI_SOUTHERN_SWEDEN".enum("0x1C3B"),
-        "TT_MS_LANGID_SAMI_SKOLT_FINLAND".enum("0x203B"),
-        "TT_MS_LANGID_SAMI_INARI_FINLAND".enum("0x243B"),
-        "TT_MS_LANGID_IRISH_IRELAND".enum("0x083C"),
-        "TT_MS_LANGID_MALAY_MALAYSIA".enum("0x043E"),
-        "TT_MS_LANGID_MALAY_BRUNEI_DARUSSALAM".enum("0x083E"),
-        "TT_MS_LANGID_KAZAKH_KAZAKHSTAN".enum("0x043F"),
-        "TT_MS_LANGID_KYRGYZ_KYRGYZSTAN".enum("0x0440"),
-        "TT_MS_LANGID_KISWAHILI_KENYA".enum("0x0441"),
-        "TT_MS_LANGID_TURKMEN_TURKMENISTAN".enum("0x0442"),
-        "TT_MS_LANGID_UZBEK_UZBEKISTAN_LATIN".enum("0x0443"),
-        "TT_MS_LANGID_UZBEK_UZBEKISTAN_CYRILLIC".enum("0x0843"),
-        "TT_MS_LANGID_TATAR_RUSSIA".enum("0x0444"),
-        "TT_MS_LANGID_BENGALI_INDIA".enum("0x0445"),
-        "TT_MS_LANGID_BENGALI_BANGLADESH".enum("0x0845"),
-        "TT_MS_LANGID_PUNJABI_INDIA".enum("0x0446"),
-        "TT_MS_LANGID_GUJARATI_INDIA".enum("0x0447"),
-        "TT_MS_LANGID_ODIA_INDIA".enum("0x0448"),
-        "TT_MS_LANGID_TAMIL_INDIA".enum("0x0449"),
-        "TT_MS_LANGID_TELUGU_INDIA".enum("0x044A"),
-        "TT_MS_LANGID_KANNADA_INDIA".enum("0x044B"),
-        "TT_MS_LANGID_MALAYALAM_INDIA".enum("0x044C"),
-        "TT_MS_LANGID_ASSAMESE_INDIA".enum("0x044D"),
-        "TT_MS_LANGID_MARATHI_INDIA".enum("0x044E"),
-        "TT_MS_LANGID_SANSKRIT_INDIA".enum("0x044F"),
-        "TT_MS_LANGID_MONGOLIAN_MONGOLIA".enum("0x0450"),
-        "TT_MS_LANGID_MONGOLIAN_PRC".enum("0x0850"),
-        "TT_MS_LANGID_TIBETAN_PRC".enum("0x0451"),
-        "TT_MS_LANGID_WELSH_UNITED_KINGDOM".enum("0x0452"),
-        "TT_MS_LANGID_KHMER_CAMBODIA".enum("0x0453"),
-        "TT_MS_LANGID_LAO_LAOS".enum("0x0454"),
-        "TT_MS_LANGID_GALICIAN_GALICIAN".enum("0x0456"),
-        "TT_MS_LANGID_KONKANI_INDIA".enum("0x0457"),
-        "TT_MS_LANGID_SYRIAC_SYRIA".enum("0x045A"),
-        "TT_MS_LANGID_SINHALA_SRI_LANKA".enum("0x045B"),
-        "TT_MS_LANGID_INUKTITUT_CANADA".enum("0x045D"),
-        "TT_MS_LANGID_INUKTITUT_CANADA_LATIN".enum("0x085D"),
-        "TT_MS_LANGID_AMHARIC_ETHIOPIA".enum("0x045E"),
-        "TT_MS_LANGID_TAMAZIGHT_ALGERIA".enum("0x085F"),
-        "TT_MS_LANGID_NEPALI_NEPAL".enum("0x0461"),
-        "TT_MS_LANGID_FRISIAN_NETHERLANDS".enum("0x0462"),
-        "TT_MS_LANGID_PASHTO_AFGHANISTAN".enum("0x0463"),
-        "TT_MS_LANGID_FILIPINO_PHILIPPINES".enum("0x0464"),
-        "TT_MS_LANGID_DHIVEHI_MALDIVES".enum("0x0465"),
-        "TT_MS_LANGID_HAUSA_NIGERIA".enum("0x0468"),
-        "TT_MS_LANGID_YORUBA_NIGERIA".enum("0x046A"),
-        "TT_MS_LANGID_QUECHUA_BOLIVIA".enum("0x046B"),
-        "TT_MS_LANGID_QUECHUA_ECUADOR".enum("0x086B"),
-        "TT_MS_LANGID_QUECHUA_PERU".enum("0x0C6B"),
-        "TT_MS_LANGID_SESOTHO_SA_LEBOA_SOUTH_AFRICA".enum("0x046C"),
-        "TT_MS_LANGID_BASHKIR_RUSSIA".enum("0x046D"),
-        "TT_MS_LANGID_LUXEMBOURGISH_LUXEMBOURG".enum("0x046E"),
-        "TT_MS_LANGID_GREENLANDIC_GREENLAND".enum("0x046F"),
-        "TT_MS_LANGID_IGBO_NIGERIA".enum("0x0470"),
-        "TT_MS_LANGID_YI_PRC".enum("0x0478"),
-        "TT_MS_LANGID_MAPUDUNGUN_CHILE".enum("0x047A"),
-        "TT_MS_LANGID_MOHAWK_MOHAWK".enum("0x047C"),
-        "TT_MS_LANGID_BRETON_FRANCE".enum("0x047E"),
-        "TT_MS_LANGID_UIGHUR_PRC".enum("0x0480"),
-        "TT_MS_LANGID_MAORI_NEW_ZEALAND".enum("0x0481"),
-        "TT_MS_LANGID_OCCITAN_FRANCE".enum("0x0482"),
-        "TT_MS_LANGID_CORSICAN_FRANCE".enum("0x0483"),
-        "TT_MS_LANGID_ALSATIAN_FRANCE".enum("0x0484"),
-        "TT_MS_LANGID_YAKUT_RUSSIA".enum("0x0485"),
-        "TT_MS_LANGID_KICHE_GUATEMALA".enum("0x0486"),
-        "TT_MS_LANGID_KINYARWANDA_RWANDA".enum("0x0487"),
-        "TT_MS_LANGID_WOLOF_SENEGAL".enum("0x0488"),
-        "TT_MS_LANGID_DARI_AFGHANISTAN".enum("0x048C")
+    ints(
+        "TT_MS_LANGID_ARABIC_SAUDI_ARABIA".."0x0401",
+        "TT_MS_LANGID_ARABIC_IRAQ".."0x0801",
+        "TT_MS_LANGID_ARABIC_EGYPT".."0x0C01",
+        "TT_MS_LANGID_ARABIC_LIBYA".."0x1001",
+        "TT_MS_LANGID_ARABIC_ALGERIA".."0x1401",
+        "TT_MS_LANGID_ARABIC_MOROCCO".."0x1801",
+        "TT_MS_LANGID_ARABIC_TUNISIA".."0x1C01",
+        "TT_MS_LANGID_ARABIC_OMAN".."0x2001",
+        "TT_MS_LANGID_ARABIC_YEMEN".."0x2401",
+        "TT_MS_LANGID_ARABIC_SYRIA".."0x2801",
+        "TT_MS_LANGID_ARABIC_JORDAN".."0x2C01",
+        "TT_MS_LANGID_ARABIC_LEBANON".."0x3001",
+        "TT_MS_LANGID_ARABIC_KUWAIT".."0x3401",
+        "TT_MS_LANGID_ARABIC_UAE".."0x3801",
+        "TT_MS_LANGID_ARABIC_BAHRAIN".."0x3C01",
+        "TT_MS_LANGID_ARABIC_QATAR".."0x4001",
+        "TT_MS_LANGID_BULGARIAN_BULGARIA".."0x0402",
+        "TT_MS_LANGID_CATALAN_CATALAN".."0x0403",
+        "TT_MS_LANGID_CHINESE_TAIWAN".."0x0404",
+        "TT_MS_LANGID_CHINESE_PRC".."0x0804",
+        "TT_MS_LANGID_CHINESE_HONG_KONG".."0x0C04",
+        "TT_MS_LANGID_CHINESE_SINGAPORE".."0x1004",
+        "TT_MS_LANGID_CHINESE_MACAO".."0x1404",
+        "TT_MS_LANGID_CZECH_CZECH_REPUBLIC".."0x0405",
+        "TT_MS_LANGID_DANISH_DENMARK".."0x0406",
+        "TT_MS_LANGID_GERMAN_GERMANY".."0x0407",
+        "TT_MS_LANGID_GERMAN_SWITZERLAND".."0x0807",
+        "TT_MS_LANGID_GERMAN_AUSTRIA".."0x0C07",
+        "TT_MS_LANGID_GERMAN_LUXEMBOURG".."0x1007",
+        "TT_MS_LANGID_GERMAN_LIECHTENSTEIN".."0x1407",
+        "TT_MS_LANGID_GREEK_GREECE".."0x0408",
+        "TT_MS_LANGID_ENGLISH_UNITED_STATES".."0x0409",
+        "TT_MS_LANGID_ENGLISH_UNITED_KINGDOM".."0x0809",
+        "TT_MS_LANGID_ENGLISH_AUSTRALIA".."0x0C09",
+        "TT_MS_LANGID_ENGLISH_CANADA".."0x1009",
+        "TT_MS_LANGID_ENGLISH_NEW_ZEALAND".."0x1409",
+        "TT_MS_LANGID_ENGLISH_IRELAND".."0x1809",
+        "TT_MS_LANGID_ENGLISH_SOUTH_AFRICA".."0x1C09",
+        "TT_MS_LANGID_ENGLISH_JAMAICA".."0x2009",
+        "TT_MS_LANGID_ENGLISH_CARIBBEAN".."0x2409",
+        "TT_MS_LANGID_ENGLISH_BELIZE".."0x2809",
+        "TT_MS_LANGID_ENGLISH_TRINIDAD".."0x2C09",
+        "TT_MS_LANGID_ENGLISH_ZIMBABWE".."0x3009",
+        "TT_MS_LANGID_ENGLISH_PHILIPPINES".."0x3409",
+        "TT_MS_LANGID_ENGLISH_INDIA".."0x4009",
+        "TT_MS_LANGID_ENGLISH_MALAYSIA".."0x4409",
+        "TT_MS_LANGID_ENGLISH_SINGAPORE".."0x4809",
+        "TT_MS_LANGID_SPANISH_SPAIN_TRADITIONAL_SORT".."0x040A",
+        "TT_MS_LANGID_SPANISH_MEXICO".."0x080A",
+        "TT_MS_LANGID_SPANISH_SPAIN_MODERN_SORT".."0x0C0A",
+        "TT_MS_LANGID_SPANISH_GUATEMALA".."0x100A",
+        "TT_MS_LANGID_SPANISH_COSTA_RICA".."0x140A",
+        "TT_MS_LANGID_SPANISH_PANAMA".."0x180A",
+        "TT_MS_LANGID_SPANISH_DOMINICAN_REPUBLIC".."0x1C0A",
+        "TT_MS_LANGID_SPANISH_VENEZUELA".."0x200A",
+        "TT_MS_LANGID_SPANISH_COLOMBIA".."0x240A",
+        "TT_MS_LANGID_SPANISH_PERU".."0x280A",
+        "TT_MS_LANGID_SPANISH_ARGENTINA".."0x2C0A",
+        "TT_MS_LANGID_SPANISH_ECUADOR".."0x300A",
+        "TT_MS_LANGID_SPANISH_CHILE".."0x340A",
+        "TT_MS_LANGID_SPANISH_URUGUAY".."0x380A",
+        "TT_MS_LANGID_SPANISH_PARAGUAY".."0x3C0A",
+        "TT_MS_LANGID_SPANISH_BOLIVIA".."0x400A",
+        "TT_MS_LANGID_SPANISH_EL_SALVADOR".."0x440A",
+        "TT_MS_LANGID_SPANISH_HONDURAS".."0x480A",
+        "TT_MS_LANGID_SPANISH_NICARAGUA".."0x4C0A",
+        "TT_MS_LANGID_SPANISH_PUERTO_RICO".."0x500A",
+        "TT_MS_LANGID_SPANISH_UNITED_STATES".."0x540A",
+        "TT_MS_LANGID_FINNISH_FINLAND".."0x040B",
+        "TT_MS_LANGID_FRENCH_FRANCE".."0x040C",
+        "TT_MS_LANGID_FRENCH_BELGIUM".."0x080C",
+        "TT_MS_LANGID_FRENCH_CANADA".."0x0C0C",
+        "TT_MS_LANGID_FRENCH_SWITZERLAND".."0x100C",
+        "TT_MS_LANGID_FRENCH_LUXEMBOURG".."0x140C",
+        "TT_MS_LANGID_FRENCH_MONACO".."0x180C",
+        "TT_MS_LANGID_HEBREW_ISRAEL".."0x040D",
+        "TT_MS_LANGID_HUNGARIAN_HUNGARY".."0x040E",
+        "TT_MS_LANGID_ICELANDIC_ICELAND".."0x040F",
+        "TT_MS_LANGID_ITALIAN_ITALY".."0x0410",
+        "TT_MS_LANGID_ITALIAN_SWITZERLAND".."0x0810",
+        "TT_MS_LANGID_JAPANESE_JAPAN".."0x0411",
+        "TT_MS_LANGID_KOREAN_KOREA".."0x0412",
+        "TT_MS_LANGID_DUTCH_NETHERLANDS".."0x0413",
+        "TT_MS_LANGID_DUTCH_BELGIUM".."0x0813",
+        "TT_MS_LANGID_NORWEGIAN_NORWAY_BOKMAL".."0x0414",
+        "TT_MS_LANGID_NORWEGIAN_NORWAY_NYNORSK".."0x0814",
+        "TT_MS_LANGID_POLISH_POLAND".."0x0415",
+        "TT_MS_LANGID_PORTUGUESE_BRAZIL".."0x0416",
+        "TT_MS_LANGID_PORTUGUESE_PORTUGAL".."0x0816",
+        "TT_MS_LANGID_ROMANSH_SWITZERLAND".."0x0417",
+        "TT_MS_LANGID_ROMANIAN_ROMANIA".."0x0418",
+        "TT_MS_LANGID_RUSSIAN_RUSSIA".."0x0419",
+        "TT_MS_LANGID_CROATIAN_CROATIA".."0x041A",
+        "TT_MS_LANGID_SERBIAN_SERBIA_LATIN".."0x081A",
+        "TT_MS_LANGID_SERBIAN_SERBIA_CYRILLIC".."0x0C1A",
+        "TT_MS_LANGID_CROATIAN_BOSNIA_HERZEGOVINA".."0x101A",
+        "TT_MS_LANGID_BOSNIAN_BOSNIA_HERZEGOVINA".."0x141A",
+        "TT_MS_LANGID_SERBIAN_BOSNIA_HERZ_LATIN".."0x181A",
+        "TT_MS_LANGID_SERBIAN_BOSNIA_HERZ_CYRILLIC".."0x1C1A",
+        "TT_MS_LANGID_BOSNIAN_BOSNIA_HERZ_CYRILLIC".."0x201A",
+        "TT_MS_LANGID_SLOVAK_SLOVAKIA".."0x041B",
+        "TT_MS_LANGID_ALBANIAN_ALBANIA".."0x041C",
+        "TT_MS_LANGID_SWEDISH_SWEDEN".."0x041D",
+        "TT_MS_LANGID_SWEDISH_FINLAND".."0x081D",
+        "TT_MS_LANGID_THAI_THAILAND".."0x041E",
+        "TT_MS_LANGID_TURKISH_TURKEY".."0x041F",
+        "TT_MS_LANGID_URDU_PAKISTAN".."0x0420",
+        "TT_MS_LANGID_INDONESIAN_INDONESIA".."0x0421",
+        "TT_MS_LANGID_UKRAINIAN_UKRAINE".."0x0422",
+        "TT_MS_LANGID_BELARUSIAN_BELARUS".."0x0423",
+        "TT_MS_LANGID_SLOVENIAN_SLOVENIA".."0x0424",
+        "TT_MS_LANGID_ESTONIAN_ESTONIA".."0x0425",
+        "TT_MS_LANGID_LATVIAN_LATVIA".."0x0426",
+        "TT_MS_LANGID_LITHUANIAN_LITHUANIA".."0x0427",
+        "TT_MS_LANGID_TAJIK_TAJIKISTAN".."0x0428",
+        "TT_MS_LANGID_VIETNAMESE_VIET_NAM".."0x042A",
+        "TT_MS_LANGID_ARMENIAN_ARMENIA".."0x042B",
+        "TT_MS_LANGID_AZERI_AZERBAIJAN_LATIN".."0x042C",
+        "TT_MS_LANGID_AZERI_AZERBAIJAN_CYRILLIC".."0x082C",
+        "TT_MS_LANGID_BASQUE_BASQUE".."0x042D",
+        "TT_MS_LANGID_UPPER_SORBIAN_GERMANY".."0x042E",
+        "TT_MS_LANGID_LOWER_SORBIAN_GERMANY".."0x082E",
+        "TT_MS_LANGID_MACEDONIAN_MACEDONIA".."0x042F",
+        "TT_MS_LANGID_SETSWANA_SOUTH_AFRICA".."0x0432",
+        "TT_MS_LANGID_ISIXHOSA_SOUTH_AFRICA".."0x0434",
+        "TT_MS_LANGID_ISIZULU_SOUTH_AFRICA".."0x0435",
+        "TT_MS_LANGID_AFRIKAANS_SOUTH_AFRICA".."0x0436",
+        "TT_MS_LANGID_GEORGIAN_GEORGIA".."0x0437",
+        "TT_MS_LANGID_FAEROESE_FAEROE_ISLANDS".."0x0438",
+        "TT_MS_LANGID_HINDI_INDIA".."0x0439",
+        "TT_MS_LANGID_MALTESE_MALTA".."0x043A",
+        "TT_MS_LANGID_SAMI_NORTHERN_NORWAY".."0x043B",
+        "TT_MS_LANGID_SAMI_NORTHERN_SWEDEN".."0x083B",
+        "TT_MS_LANGID_SAMI_NORTHERN_FINLAND".."0x0C3B",
+        "TT_MS_LANGID_SAMI_LULE_NORWAY".."0x103B",
+        "TT_MS_LANGID_SAMI_LULE_SWEDEN".."0x143B",
+        "TT_MS_LANGID_SAMI_SOUTHERN_NORWAY".."0x183B",
+        "TT_MS_LANGID_SAMI_SOUTHERN_SWEDEN".."0x1C3B",
+        "TT_MS_LANGID_SAMI_SKOLT_FINLAND".."0x203B",
+        "TT_MS_LANGID_SAMI_INARI_FINLAND".."0x243B",
+        "TT_MS_LANGID_IRISH_IRELAND".."0x083C",
+        "TT_MS_LANGID_MALAY_MALAYSIA".."0x043E",
+        "TT_MS_LANGID_MALAY_BRUNEI_DARUSSALAM".."0x083E",
+        "TT_MS_LANGID_KAZAKH_KAZAKHSTAN".."0x043F",
+        "TT_MS_LANGID_KYRGYZ_KYRGYZSTAN".."0x0440",
+        "TT_MS_LANGID_KISWAHILI_KENYA".."0x0441",
+        "TT_MS_LANGID_TURKMEN_TURKMENISTAN".."0x0442",
+        "TT_MS_LANGID_UZBEK_UZBEKISTAN_LATIN".."0x0443",
+        "TT_MS_LANGID_UZBEK_UZBEKISTAN_CYRILLIC".."0x0843",
+        "TT_MS_LANGID_TATAR_RUSSIA".."0x0444",
+        "TT_MS_LANGID_BENGALI_INDIA".."0x0445",
+        "TT_MS_LANGID_BENGALI_BANGLADESH".."0x0845",
+        "TT_MS_LANGID_PUNJABI_INDIA".."0x0446",
+        "TT_MS_LANGID_GUJARATI_INDIA".."0x0447",
+        "TT_MS_LANGID_ODIA_INDIA".."0x0448",
+        "TT_MS_LANGID_TAMIL_INDIA".."0x0449",
+        "TT_MS_LANGID_TELUGU_INDIA".."0x044A",
+        "TT_MS_LANGID_KANNADA_INDIA".."0x044B",
+        "TT_MS_LANGID_MALAYALAM_INDIA".."0x044C",
+        "TT_MS_LANGID_ASSAMESE_INDIA".."0x044D",
+        "TT_MS_LANGID_MARATHI_INDIA".."0x044E",
+        "TT_MS_LANGID_SANSKRIT_INDIA".."0x044F",
+        "TT_MS_LANGID_MONGOLIAN_MONGOLIA".."0x0450",
+        "TT_MS_LANGID_MONGOLIAN_PRC".."0x0850",
+        "TT_MS_LANGID_TIBETAN_PRC".."0x0451",
+        "TT_MS_LANGID_WELSH_UNITED_KINGDOM".."0x0452",
+        "TT_MS_LANGID_KHMER_CAMBODIA".."0x0453",
+        "TT_MS_LANGID_LAO_LAOS".."0x0454",
+        "TT_MS_LANGID_GALICIAN_GALICIAN".."0x0456",
+        "TT_MS_LANGID_KONKANI_INDIA".."0x0457",
+        "TT_MS_LANGID_SYRIAC_SYRIA".."0x045A",
+        "TT_MS_LANGID_SINHALA_SRI_LANKA".."0x045B",
+        "TT_MS_LANGID_INUKTITUT_CANADA".."0x045D",
+        "TT_MS_LANGID_INUKTITUT_CANADA_LATIN".."0x085D",
+        "TT_MS_LANGID_AMHARIC_ETHIOPIA".."0x045E",
+        "TT_MS_LANGID_TAMAZIGHT_ALGERIA".."0x085F",
+        "TT_MS_LANGID_NEPALI_NEPAL".."0x0461",
+        "TT_MS_LANGID_FRISIAN_NETHERLANDS".."0x0462",
+        "TT_MS_LANGID_PASHTO_AFGHANISTAN".."0x0463",
+        "TT_MS_LANGID_FILIPINO_PHILIPPINES".."0x0464",
+        "TT_MS_LANGID_DHIVEHI_MALDIVES".."0x0465",
+        "TT_MS_LANGID_HAUSA_NIGERIA".."0x0468",
+        "TT_MS_LANGID_YORUBA_NIGERIA".."0x046A",
+        "TT_MS_LANGID_QUECHUA_BOLIVIA".."0x046B",
+        "TT_MS_LANGID_QUECHUA_ECUADOR".."0x086B",
+        "TT_MS_LANGID_QUECHUA_PERU".."0x0C6B",
+        "TT_MS_LANGID_SESOTHO_SA_LEBOA_SOUTH_AFRICA".."0x046C",
+        "TT_MS_LANGID_BASHKIR_RUSSIA".."0x046D",
+        "TT_MS_LANGID_LUXEMBOURGISH_LUXEMBOURG".."0x046E",
+        "TT_MS_LANGID_GREENLANDIC_GREENLAND".."0x046F",
+        "TT_MS_LANGID_IGBO_NIGERIA".."0x0470",
+        "TT_MS_LANGID_YI_PRC".."0x0478",
+        "TT_MS_LANGID_MAPUDUNGUN_CHILE".."0x047A",
+        "TT_MS_LANGID_MOHAWK_MOHAWK".."0x047C",
+        "TT_MS_LANGID_BRETON_FRANCE".."0x047E",
+        "TT_MS_LANGID_UIGHUR_PRC".."0x0480",
+        "TT_MS_LANGID_MAORI_NEW_ZEALAND".."0x0481",
+        "TT_MS_LANGID_OCCITAN_FRANCE".."0x0482",
+        "TT_MS_LANGID_CORSICAN_FRANCE".."0x0483",
+        "TT_MS_LANGID_ALSATIAN_FRANCE".."0x0484",
+        "TT_MS_LANGID_YAKUT_RUSSIA".."0x0485",
+        "TT_MS_LANGID_KICHE_GUATEMALA".."0x0486",
+        "TT_MS_LANGID_KINYARWANDA_RWANDA".."0x0487",
+        "TT_MS_LANGID_WOLOF_SENEGAL".."0x0488",
+        "TT_MS_LANGID_DARI_AFGHANISTAN".."0x048C"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_NAME_ID_COPYRIGHT".enum("0"),
-        "TT_NAME_ID_FONT_FAMILY".enum("1"),
-        "TT_NAME_ID_FONT_SUBFAMILY".enum("2"),
-        "TT_NAME_ID_UNIQUE_ID".enum("3"),
-        "TT_NAME_ID_FULL_NAME".enum("4"),
-        "TT_NAME_ID_VERSION_STRING".enum("5"),
-        "TT_NAME_ID_PS_NAME".enum("6"),
-        "TT_NAME_ID_TRADEMARK".enum("7"),
-        "TT_NAME_ID_MANUFACTURER".enum("8"),
-        "TT_NAME_ID_DESIGNER".enum("9"),
-        "TT_NAME_ID_DESCRIPTION".enum("10"),
-        "TT_NAME_ID_VENDOR_URL".enum("11"),
-        "TT_NAME_ID_DESIGNER_URL".enum("12"),
-        "TT_NAME_ID_LICENSE".enum("13"),
-        "TT_NAME_ID_LICENSE_URL".enum("14"),
-        "TT_NAME_ID_TYPOGRAPHIC_FAMILY".enum("16"),
-        "TT_NAME_ID_TYPOGRAPHIC_SUBFAMILY".enum("17"),
-        "TT_NAME_ID_MAC_FULL_NAME".enum("18"),
-        "TT_NAME_ID_SAMPLE_TEXT".enum("19"),
-        "TT_NAME_ID_CID_FINDFONT_NAME".enum("20"),
-        "TT_NAME_ID_WWS_FAMILY".enum("21"),
-        "TT_NAME_ID_WWS_SUBFAMILY".enum("22"),
-        "TT_NAME_ID_LIGHT_BACKGROUND".enum("23"),
-        "TT_NAME_ID_DARK_BACKGROUND".enum("24"),
-        "TT_NAME_ID_VARIATIONS_PREFIX".enum("25")
+    ints(
+        "TT_NAME_ID_COPYRIGHT".."0",
+        "TT_NAME_ID_FONT_FAMILY".."1",
+        "TT_NAME_ID_FONT_SUBFAMILY".."2",
+        "TT_NAME_ID_UNIQUE_ID".."3",
+        "TT_NAME_ID_FULL_NAME".."4",
+        "TT_NAME_ID_VERSION_STRING".."5",
+        "TT_NAME_ID_PS_NAME".."6",
+        "TT_NAME_ID_TRADEMARK".."7",
+        "TT_NAME_ID_MANUFACTURER".."8",
+        "TT_NAME_ID_DESIGNER".."9",
+        "TT_NAME_ID_DESCRIPTION".."10",
+        "TT_NAME_ID_VENDOR_URL".."11",
+        "TT_NAME_ID_DESIGNER_URL".."12",
+        "TT_NAME_ID_LICENSE".."13",
+        "TT_NAME_ID_LICENSE_URL".."14",
+        "TT_NAME_ID_TYPOGRAPHIC_FAMILY".."16",
+        "TT_NAME_ID_TYPOGRAPHIC_SUBFAMILY".."17",
+        "TT_NAME_ID_MAC_FULL_NAME".."18",
+        "TT_NAME_ID_SAMPLE_TEXT".."19",
+        "TT_NAME_ID_CID_FINDFONT_NAME".."20",
+        "TT_NAME_ID_WWS_FAMILY".."21",
+        "TT_NAME_ID_WWS_SUBFAMILY".."22",
+        "TT_NAME_ID_LIGHT_BACKGROUND".."23",
+        "TT_NAME_ID_DARK_BACKGROUND".."24",
+        "TT_NAME_ID_VARIATIONS_PREFIX".."25"
     ).noPrefix()
 
-    EnumConstant(
-        "TT_UCR_BASIC_LATIN".enum("1 <<  0"),
-        "TT_UCR_LATIN1_SUPPLEMENT".enum("1 <<  1"),
-        "TT_UCR_LATIN_EXTENDED_A".enum("1 <<  2"),
-        "TT_UCR_LATIN_EXTENDED_B".enum("1 <<  3"),
-        "TT_UCR_IPA_EXTENSIONS".enum("1 <<  4"),
-        "TT_UCR_SPACING_MODIFIER".enum("1 <<  5"),
-        "TT_UCR_COMBINING_DIACRITICAL_MARKS".enum("1 <<  6"),
-        "TT_UCR_GREEK".enum("1 <<  7"),
-        "TT_UCR_COPTIC".enum("1 <<  8"),
-        "TT_UCR_CYRILLIC".enum("1 <<  9"),
-        "TT_UCR_ARMENIAN".enum("1 << 10"),
-        "TT_UCR_HEBREW".enum("1 << 11"),
-        "TT_UCR_VAI".enum("1 << 12"),
-        "TT_UCR_ARABIC".enum("1 << 13"),
-        "TT_UCR_NKO".enum("1 << 14"),
-        "TT_UCR_DEVANAGARI".enum("1 << 15"),
-        "TT_UCR_BENGALI".enum("1 << 16"),
-        "TT_UCR_GURMUKHI".enum("1 << 17"),
-        "TT_UCR_GUJARATI".enum("1 << 18"),
-        "TT_UCR_ORIYA".enum("1 << 19"),
-        "TT_UCR_TAMIL".enum("1 << 20"),
-        "TT_UCR_TELUGU".enum("1 << 21"),
-        "TT_UCR_KANNADA".enum("1 << 22"),
-        "TT_UCR_MALAYALAM".enum("1 << 23"),
-        "TT_UCR_THAI".enum("1 << 24"),
-        "TT_UCR_LAO".enum("1 << 25"),
-        "TT_UCR_GEORGIAN".enum("1 << 26"),
-        "TT_UCR_BALINESE".enum("1 << 27"),
-        "TT_UCR_HANGUL_JAMO".enum("1 << 28"),
-        "TT_UCR_LATIN_EXTENDED_ADDITIONAL".enum("1 << 29"),
-        "TT_UCR_GREEK_EXTENDED".enum("1 << 30"),
-        "TT_UCR_GENERAL_PUNCTUATION".enum("1 << 31"),
-        "TT_UCR_SUPERSCRIPTS_SUBSCRIPTS".enum("1 <<  0"),
-        "TT_UCR_CURRENCY_SYMBOLS".enum("1 <<  1"),
-        "TT_UCR_COMBINING_DIACRITICAL_MARKS_SYMB".enum("1 <<  2"),
-        "TT_UCR_LETTERLIKE_SYMBOLS".enum("1 <<  3"),
-        "TT_UCR_NUMBER_FORMS".enum("1 <<  4"),
-        "TT_UCR_ARROWS".enum("1 <<  5"),
-        "TT_UCR_MATHEMATICAL_OPERATORS".enum("1 <<  6"),
-        "TT_UCR_MISCELLANEOUS_TECHNICAL".enum("1 <<  7"),
-        "TT_UCR_CONTROL_PICTURES".enum("1 <<  8"),
-        "TT_UCR_OCR".enum("1 <<  9"),
-        "TT_UCR_ENCLOSED_ALPHANUMERICS".enum("1 << 10"),
-        "TT_UCR_BOX_DRAWING".enum("1 << 11"),
-        "TT_UCR_BLOCK_ELEMENTS".enum("1 << 12"),
-        "TT_UCR_GEOMETRIC_SHAPES".enum("1 << 13"),
-        "TT_UCR_MISCELLANEOUS_SYMBOLS".enum("1 << 14"),
-        "TT_UCR_DINGBATS".enum("1 << 15"),
-        "TT_UCR_CJK_SYMBOLS".enum("1 << 16"),
-        "TT_UCR_HIRAGANA".enum("1 << 17"),
-        "TT_UCR_KATAKANA".enum("1 << 18"),
-        "TT_UCR_BOPOMOFO".enum("1 << 19"),
-        "TT_UCR_HANGUL_COMPATIBILITY_JAMO".enum("1 << 20"),
-        "TT_UCR_CJK_MISC".enum("1 << 21"),
-        "TT_UCR_ENCLOSED_CJK_LETTERS_MONTHS".enum("1 << 22"),
-        "TT_UCR_CJK_COMPATIBILITY".enum("1 << 23"),
-        "TT_UCR_HANGUL".enum("1 << 24"),
-        "TT_UCR_SURROGATES".enum("1 << 25"),
-        "TT_UCR_PHOENICIAN".enum("1 << 26"),
-        "TT_UCR_CJK_UNIFIED_IDEOGRAPHS".enum("1 << 27"),
-        "TT_UCR_PRIVATE_USE".enum("1 << 28"),
-        "TT_UCR_CJK_COMPATIBILITY_IDEOGRAPHS".enum("1 << 29"),
-        "TT_UCR_ALPHABETIC_PRESENTATION_FORMS".enum("1 << 30"),
-        "TT_UCR_ARABIC_PRESENTATION_FORMS_A".enum("1 << 31"),
-        "TT_UCR_COMBINING_HALF_MARKS".enum("1 <<  0"),
-        "TT_UCR_CJK_COMPATIBILITY_FORMS".enum("1 <<  1"),
-        "TT_UCR_SMALL_FORM_VARIANTS".enum("1 <<  2"),
-        "TT_UCR_ARABIC_PRESENTATION_FORMS_B".enum("1 <<  3"),
-        "TT_UCR_HALFWIDTH_FULLWIDTH_FORMS".enum("1 <<  4"),
-        "TT_UCR_SPECIALS".enum("1 <<  5"),
-        "TT_UCR_TIBETAN".enum("1 <<  6"),
-        "TT_UCR_SYRIAC".enum("1 <<  7"),
-        "TT_UCR_THAANA".enum("1 <<  8"),
-        "TT_UCR_SINHALA".enum("1 <<  9"),
-        "TT_UCR_MYANMAR".enum("1 << 10"),
-        "TT_UCR_ETHIOPIC".enum("1 << 11"),
-        "TT_UCR_CHEROKEE".enum("1 << 12"),
-        "TT_UCR_CANADIAN_ABORIGINAL_SYLLABICS".enum("1 << 13"),
-        "TT_UCR_OGHAM".enum("1 << 14"),
-        "TT_UCR_RUNIC".enum("1 << 15"),
-        "TT_UCR_KHMER".enum("1 << 16"),
-        "TT_UCR_MONGOLIAN".enum("1 << 17"),
-        "TT_UCR_BRAILLE".enum("1 << 18"),
-        "TT_UCR_YI".enum("1 << 19"),
-        "TT_UCR_PHILIPPINE".enum("1 << 20"),
-        "TT_UCR_OLD_ITALIC".enum("1 << 21"),
-        "TT_UCR_GOTHIC".enum("1 << 22"),
-        "TT_UCR_DESERET".enum("1 << 23"),
-        "TT_UCR_MUSICAL_SYMBOLS".enum("1 << 24"),
-        "TT_UCR_MATH_ALPHANUMERIC_SYMBOLS".enum("1 << 25"),
-        "TT_UCR_PRIVATE_USE_SUPPLEMENTARY".enum("1 << 26"),
-        "TT_UCR_VARIATION_SELECTORS".enum("1 << 27"),
-        "TT_UCR_TAGS".enum("1 << 28"),
-        "TT_UCR_LIMBU".enum("1 << 29"),
-        "TT_UCR_TAI_LE".enum("1 << 30"),
-        "TT_UCR_NEW_TAI_LUE".enum("1 << 31"),
-        "TT_UCR_BUGINESE".enum("1 <<  0"),
-        "TT_UCR_GLAGOLITIC".enum("1 <<  1"),
-        "TT_UCR_TIFINAGH".enum("1 <<  2"),
-        "TT_UCR_YIJING".enum("1 <<  3"),
-        "TT_UCR_SYLOTI_NAGRI".enum("1 <<  4"),
-        "TT_UCR_LINEAR_B".enum("1 <<  5"),
-        "TT_UCR_ANCIENT_GREEK_NUMBERS".enum("1 <<  6"),
-        "TT_UCR_UGARITIC".enum("1 <<  7"),
-        "TT_UCR_OLD_PERSIAN".enum("1 <<  8"),
-        "TT_UCR_SHAVIAN".enum("1 <<  9"),
-        "TT_UCR_OSMANYA".enum("1 << 10"),
-        "TT_UCR_CYPRIOT_SYLLABARY".enum("1 << 11"),
-        "TT_UCR_KHAROSHTHI".enum("1 << 12"),
-        "TT_UCR_TAI_XUAN_JING".enum("1 << 13"),
-        "TT_UCR_CUNEIFORM".enum("1 << 14"),
-        "TT_UCR_COUNTING_ROD_NUMERALS".enum("1 << 15"),
-        "TT_UCR_SUNDANESE".enum("1 << 16"),
-        "TT_UCR_LEPCHA".enum("1 << 17"),
-        "TT_UCR_OL_CHIKI".enum("1 << 18"),
-        "TT_UCR_SAURASHTRA".enum("1 << 19"),
-        "TT_UCR_KAYAH_LI".enum("1 << 20"),
-        "TT_UCR_REJANG".enum("1 << 21"),
-        "TT_UCR_CHAM".enum("1 << 22"),
-        "TT_UCR_ANCIENT_SYMBOLS".enum("1 << 23"),
-        "TT_UCR_PHAISTOS_DISC".enum("1 << 24"),
-        "TT_UCR_OLD_ANATOLIAN".enum("1 << 25"),
-        "TT_UCR_GAME_TILES".enum("1 << 26")
+    ints(
+        "TT_UCR_BASIC_LATIN".."1 <<  0",
+        "TT_UCR_LATIN1_SUPPLEMENT".."1 <<  1",
+        "TT_UCR_LATIN_EXTENDED_A".."1 <<  2",
+        "TT_UCR_LATIN_EXTENDED_B".."1 <<  3",
+        "TT_UCR_IPA_EXTENSIONS".."1 <<  4",
+        "TT_UCR_SPACING_MODIFIER".."1 <<  5",
+        "TT_UCR_COMBINING_DIACRITICAL_MARKS".."1 <<  6",
+        "TT_UCR_GREEK".."1 <<  7",
+        "TT_UCR_COPTIC".."1 <<  8",
+        "TT_UCR_CYRILLIC".."1 <<  9",
+        "TT_UCR_ARMENIAN".."1 << 10",
+        "TT_UCR_HEBREW".."1 << 11",
+        "TT_UCR_VAI".."1 << 12",
+        "TT_UCR_ARABIC".."1 << 13",
+        "TT_UCR_NKO".."1 << 14",
+        "TT_UCR_DEVANAGARI".."1 << 15",
+        "TT_UCR_BENGALI".."1 << 16",
+        "TT_UCR_GURMUKHI".."1 << 17",
+        "TT_UCR_GUJARATI".."1 << 18",
+        "TT_UCR_ORIYA".."1 << 19",
+        "TT_UCR_TAMIL".."1 << 20",
+        "TT_UCR_TELUGU".."1 << 21",
+        "TT_UCR_KANNADA".."1 << 22",
+        "TT_UCR_MALAYALAM".."1 << 23",
+        "TT_UCR_THAI".."1 << 24",
+        "TT_UCR_LAO".."1 << 25",
+        "TT_UCR_GEORGIAN".."1 << 26",
+        "TT_UCR_BALINESE".."1 << 27",
+        "TT_UCR_HANGUL_JAMO".."1 << 28",
+        "TT_UCR_LATIN_EXTENDED_ADDITIONAL".."1 << 29",
+        "TT_UCR_GREEK_EXTENDED".."1 << 30",
+        "TT_UCR_GENERAL_PUNCTUATION".."1 << 31",
+        "TT_UCR_SUPERSCRIPTS_SUBSCRIPTS".."1 <<  0",
+        "TT_UCR_CURRENCY_SYMBOLS".."1 <<  1",
+        "TT_UCR_COMBINING_DIACRITICAL_MARKS_SYMB".."1 <<  2",
+        "TT_UCR_LETTERLIKE_SYMBOLS".."1 <<  3",
+        "TT_UCR_NUMBER_FORMS".."1 <<  4",
+        "TT_UCR_ARROWS".."1 <<  5",
+        "TT_UCR_MATHEMATICAL_OPERATORS".."1 <<  6",
+        "TT_UCR_MISCELLANEOUS_TECHNICAL".."1 <<  7",
+        "TT_UCR_CONTROL_PICTURES".."1 <<  8",
+        "TT_UCR_OCR".."1 <<  9",
+        "TT_UCR_ENCLOSED_ALPHANUMERICS".."1 << 10",
+        "TT_UCR_BOX_DRAWING".."1 << 11",
+        "TT_UCR_BLOCK_ELEMENTS".."1 << 12",
+        "TT_UCR_GEOMETRIC_SHAPES".."1 << 13",
+        "TT_UCR_MISCELLANEOUS_SYMBOLS".."1 << 14",
+        "TT_UCR_DINGBATS".."1 << 15",
+        "TT_UCR_CJK_SYMBOLS".."1 << 16",
+        "TT_UCR_HIRAGANA".."1 << 17",
+        "TT_UCR_KATAKANA".."1 << 18",
+        "TT_UCR_BOPOMOFO".."1 << 19",
+        "TT_UCR_HANGUL_COMPATIBILITY_JAMO".."1 << 20",
+        "TT_UCR_CJK_MISC".."1 << 21",
+        "TT_UCR_ENCLOSED_CJK_LETTERS_MONTHS".."1 << 22",
+        "TT_UCR_CJK_COMPATIBILITY".."1 << 23",
+        "TT_UCR_HANGUL".."1 << 24",
+        "TT_UCR_SURROGATES".."1 << 25",
+        "TT_UCR_PHOENICIAN".."1 << 26",
+        "TT_UCR_CJK_UNIFIED_IDEOGRAPHS".."1 << 27",
+        "TT_UCR_PRIVATE_USE".."1 << 28",
+        "TT_UCR_CJK_COMPATIBILITY_IDEOGRAPHS".."1 << 29",
+        "TT_UCR_ALPHABETIC_PRESENTATION_FORMS".."1 << 30",
+        "TT_UCR_ARABIC_PRESENTATION_FORMS_A".."1 << 31",
+        "TT_UCR_COMBINING_HALF_MARKS".."1 <<  0",
+        "TT_UCR_CJK_COMPATIBILITY_FORMS".."1 <<  1",
+        "TT_UCR_SMALL_FORM_VARIANTS".."1 <<  2",
+        "TT_UCR_ARABIC_PRESENTATION_FORMS_B".."1 <<  3",
+        "TT_UCR_HALFWIDTH_FULLWIDTH_FORMS".."1 <<  4",
+        "TT_UCR_SPECIALS".."1 <<  5",
+        "TT_UCR_TIBETAN".."1 <<  6",
+        "TT_UCR_SYRIAC".."1 <<  7",
+        "TT_UCR_THAANA".."1 <<  8",
+        "TT_UCR_SINHALA".."1 <<  9",
+        "TT_UCR_MYANMAR".."1 << 10",
+        "TT_UCR_ETHIOPIC".."1 << 11",
+        "TT_UCR_CHEROKEE".."1 << 12",
+        "TT_UCR_CANADIAN_ABORIGINAL_SYLLABICS".."1 << 13",
+        "TT_UCR_OGHAM".."1 << 14",
+        "TT_UCR_RUNIC".."1 << 15",
+        "TT_UCR_KHMER".."1 << 16",
+        "TT_UCR_MONGOLIAN".."1 << 17",
+        "TT_UCR_BRAILLE".."1 << 18",
+        "TT_UCR_YI".."1 << 19",
+        "TT_UCR_PHILIPPINE".."1 << 20",
+        "TT_UCR_OLD_ITALIC".."1 << 21",
+        "TT_UCR_GOTHIC".."1 << 22",
+        "TT_UCR_DESERET".."1 << 23",
+        "TT_UCR_MUSICAL_SYMBOLS".."1 << 24",
+        "TT_UCR_MATH_ALPHANUMERIC_SYMBOLS".."1 << 25",
+        "TT_UCR_PRIVATE_USE_SUPPLEMENTARY".."1 << 26",
+        "TT_UCR_VARIATION_SELECTORS".."1 << 27",
+        "TT_UCR_TAGS".."1 << 28",
+        "TT_UCR_LIMBU".."1 << 29",
+        "TT_UCR_TAI_LE".."1 << 30",
+        "TT_UCR_NEW_TAI_LUE".."1 << 31",
+        "TT_UCR_BUGINESE".."1 <<  0",
+        "TT_UCR_GLAGOLITIC".."1 <<  1",
+        "TT_UCR_TIFINAGH".."1 <<  2",
+        "TT_UCR_YIJING".."1 <<  3",
+        "TT_UCR_SYLOTI_NAGRI".."1 <<  4",
+        "TT_UCR_LINEAR_B".."1 <<  5",
+        "TT_UCR_ANCIENT_GREEK_NUMBERS".."1 <<  6",
+        "TT_UCR_UGARITIC".."1 <<  7",
+        "TT_UCR_OLD_PERSIAN".."1 <<  8",
+        "TT_UCR_SHAVIAN".."1 <<  9",
+        "TT_UCR_OSMANYA".."1 << 10",
+        "TT_UCR_CYPRIOT_SYLLABARY".."1 << 11",
+        "TT_UCR_KHAROSHTHI".."1 << 12",
+        "TT_UCR_TAI_XUAN_JING".."1 << 13",
+        "TT_UCR_CUNEIFORM".."1 << 14",
+        "TT_UCR_COUNTING_ROD_NUMERALS".."1 << 15",
+        "TT_UCR_SUNDANESE".."1 << 16",
+        "TT_UCR_LEPCHA".."1 << 17",
+        "TT_UCR_OL_CHIKI".."1 << 18",
+        "TT_UCR_SAURASHTRA".."1 << 19",
+        "TT_UCR_KAYAH_LI".."1 << 20",
+        "TT_UCR_REJANG".."1 << 21",
+        "TT_UCR_CHAM".."1 << 22",
+        "TT_UCR_ANCIENT_SYMBOLS".."1 << 23",
+        "TT_UCR_PHAISTOS_DISC".."1 << 24",
+        "TT_UCR_OLD_ANATOLIAN".."1 << 25",
+        "TT_UCR_GAME_TILES".."1 << 26"
     ).noPrefix()
 
     // tttables.h
 
-    EnumConstant(
-        "SFNT_HEAD".enum("0"),
-        "SFNT_MAXP".enum,
-        "SFNT_OS2".enum,
-        "SFNT_HHEA".enum,
-        "SFNT_VHEA".enum,
-        "SFNT_POST".enum,
-        "SFNT_PCLT".enum,
-        "SFNT_MAX".enum
+    FT_Sfnt_Tag.values(
+        "SFNT_HEAD".."0",
+        "SFNT_MAXP",
+        "SFNT_OS2",
+        "SFNT_HHEA",
+        "SFNT_VHEA",
+        "SFNT_POST",
+        "SFNT_PCLT",
+        "SFNT_MAX"
     )
 
     opaque_p(
@@ -3048,7 +3048,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // tttags.h
 
-    IntConstant(
+    ints(
         "TTAG_avar".."FT_MAKE_TAG( 'a', 'v', 'a', 'r' )",
         "TTAG_BASE".."FT_MAKE_TAG( 'B', 'A', 'S', 'E' )",
         "TTAG_bdat".."FT_MAKE_TAG( 'b', 'd', 'a', 't' )",

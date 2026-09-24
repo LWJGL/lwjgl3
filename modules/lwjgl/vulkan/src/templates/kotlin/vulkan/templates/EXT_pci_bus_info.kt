@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_pci_bus_info = "EXTPciBusInfo".nativeClassVK("EXT_pci_bus_info", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_PCI_BUS_INFO_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_PCI_BUS_INFO_EXTENSION_NAME".."VK_EXT_pci_bus_info"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PCI_BUS_INFO_PROPERTIES_EXT".."1000212000"
     )
 }

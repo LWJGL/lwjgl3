@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_present_metering = "NVPresentMetering".nativeClassVK("NV_present_metering", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_PRESENT_METERING_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_PRESENT_METERING_EXTENSION_NAME".."VK_NV_present_metering"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_SET_PRESENT_CONFIG_NV".."1000613000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV".."1000613001"
     )

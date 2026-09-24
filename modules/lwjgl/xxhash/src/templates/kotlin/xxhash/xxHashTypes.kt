@@ -27,7 +27,7 @@ val XXH64_state_t = struct(Module.XXHASH, "XXH64State", nativeName = "XXH64_stat
     XXH64_hash_t("reserved64")
 }
 
-val XXH_errorcode = "XXH_errorcode".enumType
+val XXH_errorcode = "XXH_errorcode".enum
 
 val XXH32_canonical_t = struct(Module.XXHASH, "XXH32Canonical", nativeName = "XXH32_canonical_t", mutable = false) {
     unsigned_char("digest")[4]

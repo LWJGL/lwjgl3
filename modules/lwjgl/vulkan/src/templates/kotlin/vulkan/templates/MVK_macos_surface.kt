@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val MVK_macos_surface = "MVKMacosSurface".nativeClassVK("MVK_macos_surface", type = "instance", postfix = "MVK") {
-    IntConstant(
+    ints(
         "MVK_MACOS_SURFACE_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "MVK_MACOS_SURFACE_EXTENSION_NAME".."VK_MVK_macos_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_MACOS_SURFACE_CREATE_INFO_MVK".."1000123000"
     )
 

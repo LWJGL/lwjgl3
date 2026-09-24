@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_bindable_uniform = "EXTBindableUniform".nativeClassGL("EXT_bindable_uniform", postfix = EXT) {
-    IntConstant(
+    ints(
         "MAX_VERTEX_BINDABLE_UNIFORMS_EXT"..0x8DE2,
         "MAX_FRAGMENT_BINDABLE_UNIFORMS_EXT"..0x8DE3,
         "MAX_GEOMETRY_BINDABLE_UNIFORMS_EXT"..0x8DE4,
@@ -16,7 +16,7 @@ val EXT_bindable_uniform = "EXTBindableUniform".nativeClassGL("EXT_bindable_unif
         "UNIFORM_BUFFER_BINDING_EXT"..0x8DEF
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BUFFER_EXT"..0x8DEE
     )
 

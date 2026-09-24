@@ -31,43 +31,43 @@ val CXRewriter = "CXRewriter".handle
 
 val time_t = IntegerType("time_t", PrimitiveMapping.LONG, unsigned = true) // TODO:
 
-val CXLoadDiag_Error = "enum CXLoadDiag_Error".enumType
-val CXDiagnosticSeverity = "enum CXDiagnosticSeverity".enumType
-val CXErrorCode = "enum CXErrorCode".enumType
-val CXTUResourceUsageKind = "enum CXTUResourceUsageKind".enumType
-val CXCursorKind = "enum CXCursorKind".enumType
-val CXLinkageKind = "enum CXLinkageKind".enumType
-val CXVisibilityKind = "enum CXVisibilityKind".enumType
-val CXAvailabilityKind = "enum CXAvailabilityKind".enumType
-val CXLanguageKind = "enum CXLanguageKind".enumType
-val CXTLSKind = "enum CXTLSKind".enumType
-val CXTypeKind = "enum CXTypeKind".enumType
-val CXTemplateArgumentKind = "enum CXTemplateArgumentKind".enumType
-val CXCallingConv = "enum CXCallingConv".enumType
-val CXTypeNullabilityKind = "enum CXTypeNullabilityKind".enumType
-val CXTypeLayoutError = "enum CXTypeLayoutError".enumType
-val CXRefQualifierKind = "enum CXRefQualifierKind".enumType
-val CX_CXXAccessSpecifier = "enum CX_CXXAccessSpecifier".enumType
-val CX_StorageClass = "enum CX_StorageClass".enumType
-val CXChildVisitResult = "enum CXChildVisitResult".enumType
-val CXPrintingPolicyProperty = "enum CXPrintingPolicyProperty".enumType
-val CXNameRefFlags = "enum CXNameRefFlags".enumType
-val CXTokenKind = "CXTokenKind".enumType
-val CXCompletionChunkKind = "enum CXCompletionChunkKind".enumType
-val CXEvalResultKind = "CXEvalResultKind".enumType
-val CXVisitorResult = "enum CXVisitorResult".enumType
-val CXResult = "CXResult".enumType
-val CXIdxEntityKind = "CXIdxEntityKind".enumType
-val CXIdxEntityLanguage = "CXIdxEntityLanguage".enumType
-val CXIdxEntityCXXTemplateKind = "CXIdxEntityCXXTemplateKind".enumType
-val CXIdxAttrKind = "CXIdxAttrKind".enumType
-val CXIdxObjCContainerKind = "CXIdxObjCContainerKind".enumType
-val CXIdxEntityRefKind = "CXIdxEntityRefKind".enumType
-val CXSymbolRole = "CXSymbolRole".enumType
-val CXIndexOptFlags = "CXIndexOptFlags".enumType
-val CXBinaryOperatorKind = "enum CXBinaryOperatorKind".enumType
-val CXUnaryOperatorKind = "enum CXUnaryOperatorKind".enumType
-val CX_BinaryOperatorKind = "enum CX_BinaryOperatorKind".enumType
+val CXLoadDiag_Error = "enum CXLoadDiag_Error".enum
+val CXDiagnosticSeverity = "enum CXDiagnosticSeverity".enum
+val CXErrorCode = "enum CXErrorCode".enum
+val CXTUResourceUsageKind = "enum CXTUResourceUsageKind".enum
+val CXCursorKind = "enum CXCursorKind".enum
+val CXLinkageKind = "enum CXLinkageKind".enum
+val CXVisibilityKind = "enum CXVisibilityKind".enum
+val CXAvailabilityKind = "enum CXAvailabilityKind".enum
+val CXLanguageKind = "enum CXLanguageKind".enum
+val CXTLSKind = "enum CXTLSKind".enum
+val CXTypeKind = "enum CXTypeKind".enum
+val CXTemplateArgumentKind = "enum CXTemplateArgumentKind".enum
+val CXCallingConv = "enum CXCallingConv".enum
+val CXTypeNullabilityKind = "enum CXTypeNullabilityKind".enum
+val CXTypeLayoutError = "enum CXTypeLayoutError".enum
+val CXRefQualifierKind = "enum CXRefQualifierKind".enum
+val CX_CXXAccessSpecifier = "enum CX_CXXAccessSpecifier".enum
+val CX_StorageClass = "enum CX_StorageClass".enum
+val CXChildVisitResult = "enum CXChildVisitResult".enum
+val CXPrintingPolicyProperty = "enum CXPrintingPolicyProperty".enum
+val CXNameRefFlags = "enum CXNameRefFlags".enum
+val CXTokenKind = "CXTokenKind".enum
+val CXCompletionChunkKind = "enum CXCompletionChunkKind".enum
+val CXEvalResultKind = "CXEvalResultKind".enum
+val CXVisitorResult = "enum CXVisitorResult".enum
+val CXResult = "CXResult".enum
+val CXIdxEntityKind = "CXIdxEntityKind".enum
+val CXIdxEntityLanguage = "CXIdxEntityLanguage".enum
+val CXIdxEntityCXXTemplateKind = "CXIdxEntityCXXTemplateKind".enum
+val CXIdxAttrKind = "CXIdxAttrKind".enum
+val CXIdxObjCContainerKind = "CXIdxObjCContainerKind".enum
+val CXIdxEntityRefKind = "CXIdxEntityRefKind".enum
+val CXSymbolRole = "CXSymbolRole".enum
+val CXIndexOptFlags = "CXIndexOptFlags".enum
+val CXBinaryOperatorKind = "enum CXBinaryOperatorKind".enum
+val CXUnaryOperatorKind = "enum CXUnaryOperatorKind".enum
+val CX_BinaryOperatorKind = "enum CX_BinaryOperatorKind".enum
 
 val CXString = struct(Module.LLVM, "CXString", mutable = false) {
     void.const.p("data")
@@ -431,9 +431,9 @@ val CXExecuteOnThread = Module.LLVM.callback {
 // Documentation
 // -------------
 
-val CXCommentKind = "enum CXCommentKind".enumType
-val CXCommentInlineCommandRenderKind = "enum CXCommentInlineCommandRenderKind".enumType
-val CXCommentParamPassDirection = "enum CXCommentParamPassDirection".enumType
+val CXCommentKind = "enum CXCommentKind".enum
+val CXCommentInlineCommandRenderKind = "enum CXCommentInlineCommandRenderKind".enum
+val CXCommentParamPassDirection = "enum CXCommentParamPassDirection".enum
 
 val CXAPISet = "CXAPISet".handle
 
@@ -452,4 +452,4 @@ val CXCompileCommand = "CXCompileCommand".handle
 val CXModuleMapDescriptor = "CXModuleMapDescriptor".handle
 val CXVirtualFileOverlay = "CXVirtualFileOverlay".handle
 
-val CXCompilationDatabase_Error = "CXCompilationDatabase_Error".enumType
+val CXCompilationDatabase_Error = "CXCompilationDatabase_Error".enum

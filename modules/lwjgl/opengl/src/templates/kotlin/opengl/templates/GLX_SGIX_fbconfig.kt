@@ -11,31 +11,31 @@ import core.linux.*
 val GLX_SGIX_fbconfig = "GLXSGIXFBConfig".nativeClassGLX("GLX_SGIX_fbconfig", SGIX) {
     javaImport("org.lwjgl.system.linux.*")
 
-    IntConstant(
+    ints(
         "DRAWABLE_TYPE_SGIX"..0x8010,
         "RENDER_TYPE_SGIX"..0x8011,
         "X_RENDERABLE_SGIX"..0x8012
     )
 
-    IntConstant(
+    ints(
         "FBCONFIG_ID_SGIX"..0x8013
     )
 
-    IntConstant(
+    ints(
         "SCREEN_EXT"..0x800C
     )
 
-    IntConstant(
+    ints(
         "WINDOW_BIT_SGIX"..0x00000001,
         "PIXMAP_BIT_SGIX"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "RGBA_BIT_SGIX"..0x00000001,
         "COLOR_INDEX_BIT_SGIX"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "RGBA_TYPE_SGIX"..0x8014,
         "COLOR_INDEX_TYPE_SGIX"..0x8015
     )

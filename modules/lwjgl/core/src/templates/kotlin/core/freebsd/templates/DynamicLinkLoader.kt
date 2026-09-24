@@ -9,7 +9,7 @@ import org.lwjgl.generator.*
 val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_FREEBSD, nativeSubPath = "freebsd") {
     nativeImport("<dlfcn.h>")
 
-    IntConstant(
+    ints(
         "RTLD_LAZY".."1",
         "RTLD_NOW".."2",
         "RTLD_MODEMASK"..0x3,

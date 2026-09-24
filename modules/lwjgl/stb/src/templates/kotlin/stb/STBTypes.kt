@@ -67,10 +67,10 @@ val stbir_uint16 = typedef(uint16_t, "stbir_uint16")
 val stbir_uint32 = typedef(uint32_t, "stbir_uint32")
 val stbir_uint64 = typedef(uint64_t, "stbir_uint64")
 
-val stbir_datatype = "stbir_datatype".enumType
-val stbir_edge = "stbir_edge".enumType
-val stbir_filter = "stbir_filter".enumType
-val stbir_pixel_layout = "stbir_pixel_layout".enumType
+val stbir_datatype = "stbir_datatype".enum
+val stbir_edge = "stbir_edge".enum
+val stbir_filter = "stbir_filter".enum
+val stbir_pixel_layout = "stbir_pixel_layout".enum
 
 val stbir_input_callback = Module.STB.callback {
     void.const.p(

@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_local_dimming = "METALocalDimming".nativeClassXR("META_local_dimming", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_local_dimming_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_LOCAL_DIMMING_EXTENSION_NAME".."XR_META_local_dimming"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_LOCAL_DIMMING_FRAME_END_INFO_META".."1000216000"
     )
 
-    EnumConstant(
+    XrLocalDimmingModeMETA.values(
         "LOCAL_DIMMING_MODE_OFF_META".."0",
         "LOCAL_DIMMING_MODE_ON_META".."1"
     )

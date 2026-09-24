@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_vertex_buffer_object = "ARBVertexBufferObject".nativeClassGL("ARB_vertex_buffer_object", postfix = ARB) {
-    IntConstant(
+    ints(
         "ARRAY_BUFFER_ARB"..0x8892,
         "ELEMENT_ARRAY_BUFFER_ARB"..0x8893
     )
 
-    IntConstant(
+    ints(
         "ARRAY_BUFFER_BINDING_ARB"..0x8894,
         "ELEMENT_ARRAY_BUFFER_BINDING_ARB"..0x8895,
         "VERTEX_ARRAY_BUFFER_BINDING_ARB"..0x8896,
@@ -27,11 +27,11 @@ val ARB_vertex_buffer_object = "ARBVertexBufferObject".nativeClassGL("ARB_vertex
         "WEIGHT_ARRAY_BUFFER_BINDING_ARB"..0x889E
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_BUFFER_BINDING_ARB"..0x889F
     )
 
-    IntConstant(
+    ints(
         "STREAM_DRAW_ARB"..0x88E0,
         "STREAM_READ_ARB"..0x88E1,
         "STREAM_COPY_ARB"..0x88E2,
@@ -43,20 +43,20 @@ val ARB_vertex_buffer_object = "ARBVertexBufferObject".nativeClassGL("ARB_vertex
         "DYNAMIC_COPY_ARB"..0x88EA
     )
 
-    IntConstant(
+    ints(
         "READ_ONLY_ARB"..0x88B8,
         "WRITE_ONLY_ARB"..0x88B9,
         "READ_WRITE_ARB"..0x88BA
     )
 
-    IntConstant(
+    ints(
         "BUFFER_SIZE_ARB"..0x8764,
         "BUFFER_USAGE_ARB"..0x8765,
         "BUFFER_ACCESS_ARB"..0x88BB,
         "BUFFER_MAPPED_ARB"..0x88BC
     )
 
-    IntConstant(
+    ints(
         "BUFFER_MAP_POINTER_ARB"..0x88BD
     )
 

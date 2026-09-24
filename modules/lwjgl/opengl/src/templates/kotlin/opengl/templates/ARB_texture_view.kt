@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_view = "ARBTextureView".nativeClassGL("ARB_texture_view") {
-    IntConstant(
+    ints(
         "TEXTURE_VIEW_MIN_LEVEL"..0x82DB,
         "TEXTURE_VIEW_NUM_LEVELS"..0x82DC,
         "TEXTURE_VIEW_MIN_LAYER"..0x82DD,

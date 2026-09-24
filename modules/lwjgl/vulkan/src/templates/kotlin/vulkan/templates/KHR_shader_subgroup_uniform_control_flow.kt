@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_shader_subgroup_uniform_control_flow = "KHRShaderSubgroupUniformControlFlow".nativeClassVK("KHR_shader_subgroup_uniform_control_flow", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_EXTENSION_NAME".."VK_KHR_shader_subgroup_uniform_control_flow"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_UNIFORM_CONTROL_FLOW_FEATURES_KHR".."1000323000"
     )
 }

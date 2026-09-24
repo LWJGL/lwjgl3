@@ -9,35 +9,35 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_memory_decompression = "EXTMemoryDecompression".nativeClassVK("EXT_memory_decompression", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_MEMORY_DECOMPRESSION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_MEMORY_DECOMPRESSION_EXTENSION_NAME".."VK_EXT_memory_decompression"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT".."1000427000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT".."1000427001",
         "STRUCTURE_TYPE_DECOMPRESS_MEMORY_INFO_EXT".."1000550002"
     )
 
-    EnumConstantLong(
-        "PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT".enum(0x200000000000L)
+    VkPipelineStageFlagBits2.values(
+        "PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"..0x200000000000L
     )
 
-    EnumConstantLong(
-        "ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT".enum(0x80000000000000L),
-        "ACCESS_2_MEMORY_DECOMPRESSION_WRITE_BIT_EXT".enum(0x100000000000000L)
+    VkAccessFlagBits2.values(
+        "ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT"..0x80000000000000L,
+        "ACCESS_2_MEMORY_DECOMPRESSION_WRITE_BIT_EXT"..0x100000000000000L
     )
 
-    EnumConstantLong(
-        "BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT".enum(0x100000000L)
+    VkBufferUsageFlagBits2.values(
+        "BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"..0x100000000L
     )
 
-    EnumConstantLong(
-        "MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_EXT".enum(0x00000001L)
+    VkMemoryDecompressionMethodFlagBitsEXT.values(
+        "MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_EXT"..0x00000001L
     )
 
     void(

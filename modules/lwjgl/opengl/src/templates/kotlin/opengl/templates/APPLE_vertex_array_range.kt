@@ -8,24 +8,24 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_vertex_array_range = "APPLEVertexArrayRange".nativeClassGL("APPLE_vertex_array_range") {
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_RANGE_APPLE"..0x851D
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_RANGE_LENGTH_APPLE"..0x851E,
         "MAX_VERTEX_ARRAY_RANGE_ELEMENT_APPLE"..0x8520
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_RANGE_POINTER_APPLE"..0x8521
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_STORAGE_HINT_APPLE"..0x851F
     )
 
-    IntConstant(
+    ints(
         "STORAGE_CLIENT_APPLE"..0x85B4,
         "STORAGE_CACHED_APPLE"..0x85BE,
         "STORAGE_SHARED_APPLE"..0x85BF

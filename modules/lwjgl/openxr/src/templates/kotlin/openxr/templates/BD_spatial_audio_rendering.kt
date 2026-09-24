@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_spatial_audio_rendering = "BDSpatialAudioRendering".nativeClassXR("BD_spatial_audio_rendering", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_spatial_audio_rendering_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "BD_SPATIAL_AUDIO_RENDERING_EXTENSION_NAME".."XR_BD_spatial_audio_rendering"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_AUDIO_RENDERER_CREATE_INFO_BD".."1000409000",
         "TYPE_AUDIO_BUFFER_BD".."1000409001",
         "TYPE_SOUND_OBJECT_DIRECTIVITY_CARDIOID_BD".."1000409003",
@@ -34,7 +34,7 @@ val BD_spatial_audio_rendering = "BDSpatialAudioRendering".nativeClassXR("BD_spa
         "TYPE_SOUND_OBSTACLE_MATERIAL_CONFIG_BD".."1000409014"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SPATIAL_AUDIO_RENDERER_BD".."1000409000",
         "OBJECT_TYPE_SOUND_FIELD_BD".."1000409001",
         "OBJECT_TYPE_SOUND_OBJECT_BD".."1000409002",
@@ -42,7 +42,7 @@ val BD_spatial_audio_rendering = "BDSpatialAudioRendering".nativeClassXR("BD_spa
         "OBJECT_TYPE_SOUND_OBSTACLE_MATERIAL_BD".."1000409004"
     )
 
-    EnumConstant(
+    XrAudioSampleRateBD.values(
         "AUDIO_SAMPLE_RATE_192000_HZ_BD".."1",
         "AUDIO_SAMPLE_RATE_96000_HZ_BD".."2",
         "AUDIO_SAMPLE_RATE_48000_HZ_BD".."3",
@@ -56,19 +56,19 @@ val BD_spatial_audio_rendering = "BDSpatialAudioRendering".nativeClassXR("BD_spa
         "AUDIO_SAMPLE_RATE_8000_HZ_BD".."11"
     )
 
-    EnumConstant(
+    XrAudioBufferChannelLayoutBD.values(
         "AUDIO_BUFFER_CHANNEL_LAYOUT_INTERLEAVED_BD".."0",
         "AUDIO_BUFFER_CHANNEL_LAYOUT_PLANAR_BD".."1"
     )
 
-    EnumConstant(
+    XrSoundObjectDistanceAttenuationTypeBD.values(
         "SOUND_OBJECT_DISTANCE_ATTENUATION_TYPE_NONE_BD".."0",
         "SOUND_OBJECT_DISTANCE_ATTENUATION_TYPE_INVERSE_SQUARE_BD".."1",
         "SOUND_OBJECT_DISTANCE_ATTENUATION_TYPE_ROLLOFF_BD".."2",
         "SOUND_OBJECT_DISTANCE_ATTENUATION_TYPE_CUSTOMIZED_BD".."100"
     )
 
-    EnumConstant(
+    XrSoundFieldChannelMaskSurroundBD.values(
         "SOUND_FIELD_CHANNEL_MASK_SURROUND_FRONT_LEFT_BD".."1",
         "SOUND_FIELD_CHANNEL_MASK_SURROUND_FRONT_RIGHT_BD".."2",
         "SOUND_FIELD_CHANNEL_MASK_SURROUND_SETUP_STEREO_BD".."3",
@@ -104,7 +104,7 @@ val BD_spatial_audio_rendering = "BDSpatialAudioRendering".nativeClassXR("BD_spa
         "SOUND_FIELD_CHANNEL_MASK_SURROUND_SETUP_7_1_2_BD".."24831"
     )
 
-    EnumConstant(
+    XrSoundFieldChannelMaskAmbixBD.values(
         "SOUND_FIELD_CHANNEL_MASK_AMBIX_1ST_ORDER_BD".."1",
         "SOUND_FIELD_CHANNEL_MASK_AMBIX_2ND_ORDER_BD".."2",
         "SOUND_FIELD_CHANNEL_MASK_AMBIX_3RD_ORDER_BD".."3",
@@ -114,11 +114,11 @@ val BD_spatial_audio_rendering = "BDSpatialAudioRendering".nativeClassXR("BD_spa
         "SOUND_FIELD_CHANNEL_MASK_AMBIX_7TH_ORDER_BD".."7"
     )
 
-    EnumConstant(
+    XrSoundFieldChannelMaskFumaBD.values(
         "SOUND_FIELD_CHANNEL_MASK_FUMA_1ST_ORDER_BD".."1"
     )
 
-    EnumConstant(
+    XrSoundObstacleMaterialTypeBD.values(
         "SOUND_OBSTACLE_MATERIAL_TYPE_ACOUSTIC_TILE_BD".."0",
         "SOUND_OBSTACLE_MATERIAL_TYPE_BRICK_BD".."1",
         "SOUND_OBSTACLE_MATERIAL_TYPE_BRICK_PAINTED_BD".."2",
@@ -151,30 +151,30 @@ val BD_spatial_audio_rendering = "BDSpatialAudioRendering".nativeClassXR("BD_spa
         "SOUND_OBSTACLE_MATERIAL_TYPE_CUSTOM_BD".."29"
     )
 
-    EnumConstant(
-        "SOUND_OBSTACLE_ENABLED_BIT_BD".enum(0x00000001),
-        "SOUND_OBSTACLE_POSE_BIT_BD".enum(0x00000002),
-        "SOUND_OBSTACLE_MESH_BIT_BD".enum(0x00000004),
-        "SOUND_OBSTACLE_MATERIALS_BIT_BD".enum(0x00000008)
+    XrSoundObstacleFlagBitsBD.values(
+        "SOUND_OBSTACLE_ENABLED_BIT_BD"..0x00000001,
+        "SOUND_OBSTACLE_POSE_BIT_BD"..0x00000002,
+        "SOUND_OBSTACLE_MESH_BIT_BD"..0x00000004,
+        "SOUND_OBSTACLE_MATERIALS_BIT_BD"..0x00000008
     )
 
-    EnumConstant(
-        "SOUND_OBJECT_ENABLED_BIT_BD".enum(0x00000001),
-        "SOUND_OBJECT_POSE_BIT_BD".enum(0x00000002),
-        "SOUND_OBJECT_DIRECTIVITY_BIT_BD".enum(0x00000004),
-        "SOUND_OBJECT_SHAPE_BIT_BD".enum(0x00000008),
-        "SOUND_OBJECT_MAIN_VOLUME_BIT_BD".enum(0x00000010),
-        "SOUND_OBJECT_REFLECTION_GAIN_BIT_BD".enum(0x00000020),
-        "SOUND_OBJECT_ENABLE_DOPPLER_BIT_BD".enum(0x00000040),
-        "SOUND_OBJECT_DIRECT_SOUND_ATTENUATION_BIT_BD".enum(0x00000080),
-        "SOUND_OBJECT_INDIRECT_SOUND_ATTENUATION_BIT_BD".enum(0x00000100)
+    XrSoundObjectFlagBitsBD.values(
+        "SOUND_OBJECT_ENABLED_BIT_BD"..0x00000001,
+        "SOUND_OBJECT_POSE_BIT_BD"..0x00000002,
+        "SOUND_OBJECT_DIRECTIVITY_BIT_BD"..0x00000004,
+        "SOUND_OBJECT_SHAPE_BIT_BD"..0x00000008,
+        "SOUND_OBJECT_MAIN_VOLUME_BIT_BD"..0x00000010,
+        "SOUND_OBJECT_REFLECTION_GAIN_BIT_BD"..0x00000020,
+        "SOUND_OBJECT_ENABLE_DOPPLER_BIT_BD"..0x00000040,
+        "SOUND_OBJECT_DIRECT_SOUND_ATTENUATION_BIT_BD"..0x00000080,
+        "SOUND_OBJECT_INDIRECT_SOUND_ATTENUATION_BIT_BD"..0x00000100
     )
 
-    EnumConstant(
-        "SOUND_FIELD_ENABLED_BIT_BD".enum(0x00000001),
-        "SOUND_FIELD_ORIENTATION_BIT_BD".enum(0x00000002),
-        "SOUND_FIELD_MAIN_VOLUME_BIT_BD".enum(0x00000004),
-        "SOUND_FIELD_LFE_GAIN_BIT_BD".enum(0x00000008)
+    XrSoundFieldFlagBitsBD.values(
+        "SOUND_FIELD_ENABLED_BIT_BD"..0x00000001,
+        "SOUND_FIELD_ORIENTATION_BIT_BD"..0x00000002,
+        "SOUND_FIELD_MAIN_VOLUME_BIT_BD"..0x00000004,
+        "SOUND_FIELD_LFE_GAIN_BIT_BD"..0x00000008
     )
 
     XrResult(

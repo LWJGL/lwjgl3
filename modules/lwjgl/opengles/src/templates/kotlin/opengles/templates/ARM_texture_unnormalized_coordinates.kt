@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ARM_texture_unnormalized_coordinates = "ARMTextureUnnormalizedCoordinates".nativeClassGLES("ARM_texture_unnormalized_coordinates", postfix = ARM) {
-    IntConstant(
+    ints(
         "TEXTURE_UNNORMALIZED_COORDINATES_ARM"..0x8F6A
     )
 }

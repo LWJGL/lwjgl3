@@ -10,9 +10,9 @@ import org.lwjgl.generator.*
 val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_multistream_", binding = OPUS_BINDING_DELEGATE) {
     javaImport("static org.lwjgl.util.opus.Opus.*")
 
-    EnumConstant(
-        "MULTISTREAM_GET_ENCODER_STATE_REQUEST".enum("5120"),
-        "MULTISTREAM_GET_DECODER_STATE_REQUEST".enum("5122")
+    ints(
+        "MULTISTREAM_GET_ENCODER_STATE_REQUEST".."5120",
+        "MULTISTREAM_GET_DECODER_STATE_REQUEST".."5122"
     )
 
     opus_int32(

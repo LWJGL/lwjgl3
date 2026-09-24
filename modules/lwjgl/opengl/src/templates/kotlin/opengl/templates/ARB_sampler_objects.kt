@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_sampler_objects = "ARBSamplerObjects".nativeClassGL("ARB_sampler_objects") {
-    IntConstant(
+    ints(
         "SAMPLER_BINDING"..0x8919
     )
 

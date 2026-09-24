@@ -8,13 +8,13 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_norm16 = "EXTTextureNorm16".nativeClassGLES("EXT_texture_norm16", postfix = EXT) {
-    IntConstant(
+    ints(
         "R16_EXT"..0x822A,
         "RG16_EXT"..0x822C,
         "RGBA16_EXT"..0x805B
     )
 
-    IntConstant(
+    ints(
         "RGB16_EXT"..0x8054,
         "R16_SNORM_EXT"..0x8F98,
         "RG16_SNORM_EXT"..0x8F99,

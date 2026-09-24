@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_conditional_render_inverted = "ARBConditionalRenderInverted".nativeClassGL("ARB_conditional_render_inverted") {
-    IntConstant(
+    ints(
         "QUERY_WAIT_INVERTED"..0x8E17,
         "QUERY_NO_WAIT_INVERTED"..0x8E18,
         "QUERY_BY_REGION_WAIT_INVERTED"..0x8E19,

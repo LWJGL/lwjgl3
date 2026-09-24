@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val MESA_bgra = "MESABGRA".nativeClassGLES("MESA_bgra", postfix = MESA) {
-    IntConstant(
+    ints(
         "BGR_EXT"..0x80E0,
         "BGRA_EXT"..0x80E1
     )

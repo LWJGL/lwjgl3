@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_program_scope_host_pipe = "INTELProgramScopeHostPipe".nativeClassCL("intel_program_scope_host_pipe", INTEL) {
-    IntConstant(
+    ints(
         "COMMAND_READ_HOST_PIPE_INTEL"..0x4214,
         "COMMAND_WRITE_HOST_PIPE_INTEL"..0x4215
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_NUM_HOST_PIPES_INTEL"..0x4216,
         "PROGRAM_HOST_PIPE_NAMES_INTEL"..0x4217,
     )

@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OVR_multiview = "OVRMultiview".nativeClassGLES("OVR_multiview", postfix = OVR) {
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_NUM_VIEWS_OVR"..0x9630,
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_BASE_VIEW_INDEX_OVR"..0x9632
     )
 
-    IntConstant(
+    ints(
         "MAX_VIEWS_OVR"..0x9631
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_VIEW_TARGETS_OVR"..0x9633
     )
 

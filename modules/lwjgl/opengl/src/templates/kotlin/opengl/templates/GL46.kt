@@ -12,11 +12,11 @@ val GL46 = "GL46".nativeClassGL("GL46") {
 
     // ARB_indirect_parameters
 
-    IntConstant(
+    ints(
         "PARAMETER_BUFFER"..0x80EE
     )
 
-    IntConstant(
+    ints(
         "PARAMETER_BUFFER_BINDING"..0x80EF
     )
 
@@ -25,7 +25,7 @@ val GL46 = "GL46".nativeClassGL("GL46") {
 
     // ARB_pipeline_statistics_query
 
-    IntConstant(
+    ints(
         "VERTICES_SUBMITTED"..0x82EE,
         "PRIMITIVES_SUBMITTED"..0x82EF,
         "VERTEX_SHADER_INVOCATIONS"..0x82F0,
@@ -40,7 +40,7 @@ val GL46 = "GL46".nativeClassGL("GL46") {
 
     // ARB_polygon_offset_clamp
 
-    IntConstant(
+    ints(
         "POLYGON_OFFSET_CLAMP"..0x8E1B
     )
 
@@ -48,17 +48,17 @@ val GL46 = "GL46".nativeClassGL("GL46") {
 
     // KHR_no_error
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAG_NO_ERROR_BIT"..0x00000008
     )
 
     // ARB_gl_spirv
 
-    IntConstant(
+    ints(
         "SHADER_BINARY_FORMAT_SPIR_V"..0x9551
     )
 
-    IntConstant(
+    ints(
         "SPIR_V_BINARY"..0x9552
     )
 
@@ -66,27 +66,27 @@ val GL46 = "GL46".nativeClassGL("GL46") {
 
     // ARB_spirv_extensions
 
-    IntConstant(
+    ints(
         "SPIR_V_EXTENSIONS"..0x9553
     )
 
-    IntConstant(
+    ints(
         "NUM_SPIR_V_EXTENSIONS"..0x9554
     )
 
     // ARB_texture_filter_anisotropic
 
-    IntConstant(
+    ints(
         "TEXTURE_MAX_ANISOTROPY"..0x84FE
     )
 
-    IntConstant(
+    ints(
         "MAX_TEXTURE_MAX_ANISOTROPY"..0x84FF
     )
 
     // ARB_transform_feedback_overflow_query
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_OVERFLOW"..0x82EC,
         "TRANSFORM_FEEDBACK_STREAM_OVERFLOW"..0x82ED
     )

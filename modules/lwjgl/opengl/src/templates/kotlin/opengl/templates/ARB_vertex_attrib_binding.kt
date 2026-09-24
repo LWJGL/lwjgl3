@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_vertex_attrib_binding = "ARBVertexAttribBinding".nativeClassGL("ARB_vertex_attrib_binding") {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_BINDING"..0x82D4,
         "VERTEX_ATTRIB_RELATIVE_OFFSET"..0x82D5
     )
 
-    IntConstant(
+    ints(
         "VERTEX_BINDING_DIVISOR"..0x82D6,
         "VERTEX_BINDING_OFFSET"..0x82D7,
         "VERTEX_BINDING_STRIDE"..0x82D8,
         "VERTEX_BINDING_BUFFER"..0x8F4F
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_ATTRIB_RELATIVE_OFFSET"..0x82D9,
         "MAX_VERTEX_ATTRIB_BINDINGS"..0x82DA
     )

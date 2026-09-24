@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val KHR_blend_equation_advanced = "KHRBlendEquationAdvanced".nativeClassGL("KHR_blend_equation_advanced", postfix = KHR) {
-    IntConstant(
+    ints(
         "MULTIPLY_KHR"..0x9294,
         "SCREEN_KHR"..0x9295,
         "OVERLAY_KHR"..0x9296,
@@ -30,7 +30,7 @@ val KHR_blend_equation_advanced = "KHRBlendEquationAdvanced".nativeClassGL("KHR_
 }
 
 val KHR_blend_equation_advanced_coherent = "KHRBlendEquationAdvancedCoherent".nativeClassGL("KHR_blend_equation_advanced_coherent", postfix = KHR) {
-    IntConstant(
+    ints(
         "BLEND_ADVANCED_COHERENT_KHR"..0x9285
     )
 }

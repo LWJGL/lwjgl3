@@ -14,10 +14,10 @@ val FMOD = "FMOD".nativeClass(
     binding = simpleBinding(Module.FMOD, libraryName = "FMOD", libraryExpression = "Configuration.FMOD_LIBRARY_NAME, \"fmod\"")
 ) {
 
-    IntConstant("VERSION"..0x00020314)
-    IntConstant("BUILDNUMBER".."164239")
+    ints("VERSION"..0x00020314)
+    ints("BUILDNUMBER".."164239")
 
-    IntConstant(
+    ints(
         "DEBUG_LEVEL_NONE"..0x00000000,
         "DEBUG_LEVEL_ERROR"..0x00000001,
         "DEBUG_LEVEL_WARNING"..0x00000002,
@@ -32,7 +32,7 @@ val FMOD = "FMOD".nativeClass(
         "DEBUG_DISPLAY_THREAD"..0x00040000
     )
 
-    IntConstant(
+    ints(
         "MEMORY_NORMAL"..0x00000000,
         "MEMORY_STREAM_FILE"..0x00000001,
         "MEMORY_STREAM_DECODE"..0x00000002,
@@ -43,7 +43,7 @@ val FMOD = "FMOD".nativeClass(
         "MEMORY_ALL"..0xFFFFFFFF.i
     )
 
-    IntConstant(
+    ints(
         "INIT_NORMAL"..0x00000000,
         "INIT_STREAM_FROM_UPDATE"..0x00000001,
         "INIT_MIX_FROM_UPDATE"..0x00000002,
@@ -60,12 +60,12 @@ val FMOD = "FMOD".nativeClass(
         "INIT_MEMORY_TRACKING"..0x00400000
     )
 
-    IntConstant(
+    ints(
         "DRIVER_STATE_CONNECTED"..0x00000001,
         "DRIVER_STATE_DEFAULT"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "TIMEUNIT_MS"..0x00000001,
         "TIMEUNIT_PCM"..0x00000002,
         "TIMEUNIT_PCMBYTES"..0x00000004,
@@ -76,7 +76,7 @@ val FMOD = "FMOD".nativeClass(
         "TIMEUNIT_MODPATTERN"..0x00000400
     )
 
-    IntConstant(
+    ints(
         "SYSTEM_CALLBACK_DEVICELISTCHANGED"..0x00000001,
         "SYSTEM_CALLBACK_DEVICELOST"..0x00000002,
         "SYSTEM_CALLBACK_MEMORYALLOCATIONFAILED"..0x00000004,
@@ -96,37 +96,37 @@ val FMOD = "FMOD".nativeClass(
         "SYSTEM_CALLBACK_ALL"..0xFFFFFFFF.i
     )
 
-    IntConstant("DEFAULT"..0x00000000)
-    IntConstant("LOOP_OFF"..0x00000001)
-    IntConstant("LOOP_NORMAL"..0x00000002)
-    IntConstant("LOOP_BIDI"..0x00000004)
-    IntConstant("2D"..0x00000008)
-    IntConstant("3D"..0x00000010)
-    IntConstant("CREATESTREAM"..0x00000080)
-    IntConstant("CREATESAMPLE"..0x00000100)
-    IntConstant("CREATECOMPRESSEDSAMPLE"..0x00000200)
-    IntConstant("OPENUSER"..0x00000400)
-    IntConstant("OPENMEMORY"..0x00000800)
-    IntConstant("OPENMEMORY_POINT"..0x10000000)
-    IntConstant("OPENRAW"..0x00001000)
-    IntConstant("OPENONLY"..0x00002000)
-    IntConstant("ACCURATETIME"..0x00004000)
-    IntConstant("MPEGSEARCH"..0x00008000)
-    IntConstant("NONBLOCKING"..0x00010000)
-    IntConstant("UNIQUE"..0x00020000)
-    IntConstant("3D_HEADRELATIVE"..0x00040000)
-    IntConstant("3D_WORLDRELATIVE"..0x00080000)
-    IntConstant("3D_INVERSEROLLOFF"..0x00100000)
-    IntConstant("3D_LINEARROLLOFF"..0x00200000)
-    IntConstant("3D_LINEARSQUAREROLLOFF"..0x00400000)
-    IntConstant("3D_INVERSETAPEREDROLLOFF"..0x00800000)
-    IntConstant("3D_CUSTOMROLLOFF"..0x04000000)
-    IntConstant("3D_IGNOREGEOMETRY"..0x40000000)
-    IntConstant("IGNORETAGS"..0x02000000)
-    IntConstant("LOWMEM"..0x08000000)
-    IntConstant("VIRTUAL_PLAYFROMSTART"..0x80000000.i)
+    ints("DEFAULT"..0x00000000)
+    ints("LOOP_OFF"..0x00000001)
+    ints("LOOP_NORMAL"..0x00000002)
+    ints("LOOP_BIDI"..0x00000004)
+    ints("2D"..0x00000008)
+    ints("3D"..0x00000010)
+    ints("CREATESTREAM"..0x00000080)
+    ints("CREATESAMPLE"..0x00000100)
+    ints("CREATECOMPRESSEDSAMPLE"..0x00000200)
+    ints("OPENUSER"..0x00000400)
+    ints("OPENMEMORY"..0x00000800)
+    ints("OPENMEMORY_POINT"..0x10000000)
+    ints("OPENRAW"..0x00001000)
+    ints("OPENONLY"..0x00002000)
+    ints("ACCURATETIME"..0x00004000)
+    ints("MPEGSEARCH"..0x00008000)
+    ints("NONBLOCKING"..0x00010000)
+    ints("UNIQUE"..0x00020000)
+    ints("3D_HEADRELATIVE"..0x00040000)
+    ints("3D_WORLDRELATIVE"..0x00080000)
+    ints("3D_INVERSEROLLOFF"..0x00100000)
+    ints("3D_LINEARROLLOFF"..0x00200000)
+    ints("3D_LINEARSQUAREROLLOFF"..0x00400000)
+    ints("3D_INVERSETAPEREDROLLOFF"..0x00800000)
+    ints("3D_CUSTOMROLLOFF"..0x04000000)
+    ints("3D_IGNOREGEOMETRY"..0x40000000)
+    ints("IGNORETAGS"..0x02000000)
+    ints("LOWMEM"..0x08000000)
+    ints("VIRTUAL_PLAYFROMSTART"..0x80000000.i)
 
-    IntConstant(
+    ints(
         "CHANNELMASK_FRONT_LEFT"..0x00000001,
         "CHANNELMASK_FRONT_RIGHT"..0x00000002,
         "CHANNELMASK_FRONT_CENTER"..0x00000004,
@@ -147,9 +147,9 @@ val FMOD = "FMOD".nativeClass(
         "CHANNELMASK_7POINT1".."FMOD_CHANNELMASK_FRONT_LEFT | FMOD_CHANNELMASK_FRONT_RIGHT | FMOD_CHANNELMASK_FRONT_CENTER  | FMOD_CHANNELMASK_LOW_FREQUENCY | FMOD_CHANNELMASK_SURROUND_LEFT  | FMOD_CHANNELMASK_SURROUND_RIGHT | FMOD_CHANNELMASK_BACK_LEFT | FMOD_CHANNELMASK_BACK_RIGHT"
     )
 
-    LongConstant("PORT_INDEX_NONE".."0xFFFFFFFFFFFFFFFFL")
+    longs("PORT_INDEX_NONE".."0xFFFFFFFFFFFFFFFFL")
 
-    IntConstant(
+    ints(
         "THREAD_PRIORITY_PLATFORM_MIN".."-32 * 1024", // TODO
         "THREAD_PRIORITY_PLATFORM_MAX".."32 * 1024",
 
@@ -176,7 +176,7 @@ val FMOD = "FMOD".nativeClass(
         "THREAD_PRIORITY_CONVOLUTION2".."FMOD_THREAD_PRIORITY_VERY_HIGH"
     )
     
-    IntConstant(
+    ints(
         "THREAD_STACK_SIZE_DEFAULT".."0",
         "THREAD_STACK_SIZE_MIXER".."80  * 1024",
         "THREAD_STACK_SIZE_FEEDER".."16  * 1024",
@@ -193,7 +193,7 @@ val FMOD = "FMOD".nativeClass(
         "THREAD_STACK_SIZE_CONVOLUTION2".."16  * 1024"
     )
 
-    LongConstant(
+    longs(
         "THREAD_AFFINITY_GROUP_DEFAULT".."0x4000000000000000L",
         "THREAD_AFFINITY_GROUP_A".."0x4000000000000001L",
         "THREAD_AFFINITY_GROUP_B".."0x4000000000000002L",
@@ -213,7 +213,7 @@ val FMOD = "FMOD".nativeClass(
         "THREAD_AFFINITY_CONVOLUTION2".."FMOD_THREAD_AFFINITY_GROUP_C"
     )
 
-    IntConstant(
+    ints(
         "THREAD_AFFINITY_CORE_ALL".."0",
         "THREAD_AFFINITY_CORE_0".."1 << 0",
         "THREAD_AFFINITY_CORE_1".."1 << 1",
@@ -260,913 +260,913 @@ val FMOD = "FMOD".nativeClass(
 #define FMOD_PRESET_SEWERPIPE                       {  2800,   14,  21, 5000,  14,  80,  60, 250, 0,  3400,  66,   1.2f }
 #define FMOD_PRESET_UNDERWATER                      {  1500,    7,  11, 5000,  10, 100, 100, 250, 0,   500,  92,   7.0f }*/
 
-    IntConstant("MAX_CHANNEL_WIDTH".."32")
-    IntConstant("MAX_SYSTEMS".."8")
-    IntConstant("MAX_LISTENERS".."8")
-    IntConstant("REVERB_MAXINSTANCES".."4")
+    ints("MAX_CHANNEL_WIDTH".."32")
+    ints("MAX_SYSTEMS".."8")
+    ints("MAX_LISTENERS".."8")
+    ints("REVERB_MAXINSTANCES".."4")
 
-    IntConstant("CODEC_PLUGIN_VERSION".."1")
+    ints("CODEC_PLUGIN_VERSION".."1")
 
-    IntConstant(
+    ints(
         "CODEC_SEEK_METHOD_SET".."0",
         "CODEC_SEEK_METHOD_CURRENT".."1",
         "CODEC_SEEK_METHOD_END".."2"
     )
 
-    IntConstant("DSP_LOUDNESS_METER_HISTOGRAM_SAMPLES".."66")
+    ints("DSP_LOUDNESS_METER_HISTOGRAM_SAMPLES".."66")
 
-    IntConstant("PLUGIN_SDK_VERSION".."110")
-    IntConstant("DSP_GETPARAM_VALUESTR_LENGTH".."32")
+    ints("PLUGIN_SDK_VERSION".."110")
+    ints("DSP_GETPARAM_VALUESTR_LENGTH".."32")
 
-    IntConstant("OUTPUT_PLUGIN_VERSION".."5")
+    ints("OUTPUT_PLUGIN_VERSION".."5")
 
-    IntConstant(
+    ints(
         "OUTPUT_METHOD_MIX_DIRECT".."0",
         "OUTPUT_METHOD_MIX_BUFFERED".."1"
     )
 
-    EnumConstant(
-        "THREAD_TYPE_MIXER".enum("0"),
-        "THREAD_TYPE_FEEDER".enum,
-        "THREAD_TYPE_STREAM".enum,
-        "THREAD_TYPE_FILE".enum,
-        "THREAD_TYPE_NONBLOCKING".enum,
-        "THREAD_TYPE_RECORD".enum,
-        "THREAD_TYPE_GEOMETRY".enum,
-        "THREAD_TYPE_PROFILER".enum,
-        "THREAD_TYPE_STUDIO_UPDATE".enum,
-        "THREAD_TYPE_STUDIO_LOAD_BANK".enum,
-        "THREAD_TYPE_STUDIO_LOAD_SAMPLE".enum,
-        "THREAD_TYPE_CONVOLUTION1".enum,
-        "THREAD_TYPE_CONVOLUTION2".enum,
-        "THREAD_TYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "OK".enum("0"),
-        "ERR_BADCOMMAND".enum,
-        "ERR_CHANNEL_ALLOC".enum,
-        "ERR_CHANNEL_STOLEN".enum,
-        "ERR_DMA".enum,
-        "ERR_DSP_CONNECTION".enum,
-        "ERR_DSP_DONTPROCESS".enum,
-        "ERR_DSP_FORMAT".enum,
-        "ERR_DSP_INUSE".enum,
-        "ERR_DSP_NOTFOUND".enum,
-        "ERR_DSP_RESERVED".enum,
-        "ERR_DSP_SILENCE".enum,
-        "ERR_DSP_TYPE".enum,
-        "ERR_FILE_BAD".enum,
-        "ERR_FILE_COULDNOTSEEK".enum,
-        "ERR_FILE_DISKEJECTED".enum,
-        "ERR_FILE_EOF".enum,
-        "ERR_FILE_ENDOFDATA".enum,
-        "ERR_FILE_NOTFOUND".enum,
-        "ERR_FORMAT".enum,
-        "ERR_HEADER_MISMATCH".enum,
-        "ERR_HTTP".enum,
-        "ERR_HTTP_ACCESS".enum,
-        "ERR_HTTP_PROXY_AUTH".enum,
-        "ERR_HTTP_SERVER_ERROR".enum,
-        "ERR_HTTP_TIMEOUT".enum,
-        "ERR_INITIALIZATION".enum,
-        "ERR_INITIALIZED".enum,
-        "ERR_INTERNAL".enum,
-        "ERR_INVALID_FLOAT".enum,
-        "ERR_INVALID_HANDLE".enum,
-        "ERR_INVALID_PARAM".enum,
-        "ERR_INVALID_POSITION".enum,
-        "ERR_INVALID_SPEAKER".enum,
-        "ERR_INVALID_SYNCPOINT".enum,
-        "ERR_INVALID_THREAD".enum,
-        "ERR_INVALID_VECTOR".enum,
-        "ERR_MAXAUDIBLE".enum,
-        "ERR_MEMORY".enum,
-        "ERR_MEMORY_CANTPOINT".enum,
-        "ERR_NEEDS3D".enum,
-        "ERR_NEEDSHARDWARE".enum,
-        "ERR_NET_CONNECT".enum,
-        "ERR_NET_SOCKET_ERROR".enum,
-        "ERR_NET_URL".enum,
-        "ERR_NET_WOULD_BLOCK".enum,
-        "ERR_NOTREADY".enum,
-        "ERR_OUTPUT_ALLOCATED".enum,
-        "ERR_OUTPUT_CREATEBUFFER".enum,
-        "ERR_OUTPUT_DRIVERCALL".enum,
-        "ERR_OUTPUT_FORMAT".enum,
-        "ERR_OUTPUT_INIT".enum,
-        "ERR_OUTPUT_NODRIVERS".enum,
-        "ERR_PLUGIN".enum,
-        "ERR_PLUGIN_MISSING".enum,
-        "ERR_PLUGIN_RESOURCE".enum,
-        "ERR_PLUGIN_VERSION".enum,
-        "ERR_RECORD".enum,
-        "ERR_REVERB_CHANNELGROUP".enum,
-        "ERR_REVERB_INSTANCE".enum,
-        "ERR_SUBSOUNDS".enum,
-        "ERR_SUBSOUND_ALLOCATED".enum,
-        "ERR_SUBSOUND_CANTMOVE".enum,
-        "ERR_TAGNOTFOUND".enum,
-        "ERR_TOOMANYCHANNELS".enum,
-        "ERR_TRUNCATED".enum,
-        "ERR_UNIMPLEMENTED".enum,
-        "ERR_UNINITIALIZED".enum,
-        "ERR_UNSUPPORTED".enum,
-        "ERR_VERSION".enum,
-        "ERR_EVENT_ALREADY_LOADED".enum,
-        "ERR_EVENT_LIVEUPDATE_BUSY".enum,
-        "ERR_EVENT_LIVEUPDATE_MISMATCH".enum,
-        "ERR_EVENT_LIVEUPDATE_TIMEOUT".enum,
-        "ERR_EVENT_NOTFOUND".enum,
-        "ERR_STUDIO_UNINITIALIZED".enum,
-        "ERR_STUDIO_NOT_LOADED".enum,
-        "ERR_INVALID_STRING".enum,
-        "ERR_ALREADY_LOCKED".enum,
-        "ERR_NOT_LOCKED".enum,
-        "ERR_RECORD_DISCONNECTED".enum,
-        "ERR_TOOMANYSAMPLES".enum
-    )
+    FMOD_THREAD_TYPE.values(
+        "THREAD_TYPE_MIXER".."0",
+        "THREAD_TYPE_FEEDER",
+        "THREAD_TYPE_STREAM",
+        "THREAD_TYPE_FILE",
+        "THREAD_TYPE_NONBLOCKING",
+        "THREAD_TYPE_RECORD",
+        "THREAD_TYPE_GEOMETRY",
+        "THREAD_TYPE_PROFILER",
+        "THREAD_TYPE_STUDIO_UPDATE",
+        "THREAD_TYPE_STUDIO_LOAD_BANK",
+        "THREAD_TYPE_STUDIO_LOAD_SAMPLE",
+        "THREAD_TYPE_CONVOLUTION1",
+        "THREAD_TYPE_CONVOLUTION2",
+        "THREAD_TYPE_MAX"
+    )
+
+    FMOD_RESULT.values(
+        "OK".."0",
+        "ERR_BADCOMMAND",
+        "ERR_CHANNEL_ALLOC",
+        "ERR_CHANNEL_STOLEN",
+        "ERR_DMA",
+        "ERR_DSP_CONNECTION",
+        "ERR_DSP_DONTPROCESS",
+        "ERR_DSP_FORMAT",
+        "ERR_DSP_INUSE",
+        "ERR_DSP_NOTFOUND",
+        "ERR_DSP_RESERVED",
+        "ERR_DSP_SILENCE",
+        "ERR_DSP_TYPE",
+        "ERR_FILE_BAD",
+        "ERR_FILE_COULDNOTSEEK",
+        "ERR_FILE_DISKEJECTED",
+        "ERR_FILE_EOF",
+        "ERR_FILE_ENDOFDATA",
+        "ERR_FILE_NOTFOUND",
+        "ERR_FORMAT",
+        "ERR_HEADER_MISMATCH",
+        "ERR_HTTP",
+        "ERR_HTTP_ACCESS",
+        "ERR_HTTP_PROXY_AUTH",
+        "ERR_HTTP_SERVER_ERROR",
+        "ERR_HTTP_TIMEOUT",
+        "ERR_INITIALIZATION",
+        "ERR_INITIALIZED",
+        "ERR_INTERNAL",
+        "ERR_INVALID_FLOAT",
+        "ERR_INVALID_HANDLE",
+        "ERR_INVALID_PARAM",
+        "ERR_INVALID_POSITION",
+        "ERR_INVALID_SPEAKER",
+        "ERR_INVALID_SYNCPOINT",
+        "ERR_INVALID_THREAD",
+        "ERR_INVALID_VECTOR",
+        "ERR_MAXAUDIBLE",
+        "ERR_MEMORY",
+        "ERR_MEMORY_CANTPOINT",
+        "ERR_NEEDS3D",
+        "ERR_NEEDSHARDWARE",
+        "ERR_NET_CONNECT",
+        "ERR_NET_SOCKET_ERROR",
+        "ERR_NET_URL",
+        "ERR_NET_WOULD_BLOCK",
+        "ERR_NOTREADY",
+        "ERR_OUTPUT_ALLOCATED",
+        "ERR_OUTPUT_CREATEBUFFER",
+        "ERR_OUTPUT_DRIVERCALL",
+        "ERR_OUTPUT_FORMAT",
+        "ERR_OUTPUT_INIT",
+        "ERR_OUTPUT_NODRIVERS",
+        "ERR_PLUGIN",
+        "ERR_PLUGIN_MISSING",
+        "ERR_PLUGIN_RESOURCE",
+        "ERR_PLUGIN_VERSION",
+        "ERR_RECORD",
+        "ERR_REVERB_CHANNELGROUP",
+        "ERR_REVERB_INSTANCE",
+        "ERR_SUBSOUNDS",
+        "ERR_SUBSOUND_ALLOCATED",
+        "ERR_SUBSOUND_CANTMOVE",
+        "ERR_TAGNOTFOUND",
+        "ERR_TOOMANYCHANNELS",
+        "ERR_TRUNCATED",
+        "ERR_UNIMPLEMENTED",
+        "ERR_UNINITIALIZED",
+        "ERR_UNSUPPORTED",
+        "ERR_VERSION",
+        "ERR_EVENT_ALREADY_LOADED",
+        "ERR_EVENT_LIVEUPDATE_BUSY",
+        "ERR_EVENT_LIVEUPDATE_MISMATCH",
+        "ERR_EVENT_LIVEUPDATE_TIMEOUT",
+        "ERR_EVENT_NOTFOUND",
+        "ERR_STUDIO_UNINITIALIZED",
+        "ERR_STUDIO_NOT_LOADED",
+        "ERR_INVALID_STRING",
+        "ERR_ALREADY_LOCKED",
+        "ERR_NOT_LOCKED",
+        "ERR_RECORD_DISCONNECTED",
+        "ERR_TOOMANYSAMPLES"
+    )
 
-    EnumConstant(
-        "CHANNELCONTROL_CHANNEL".enum("0"),
-        "CHANNELCONTROL_CHANNELGROUP".enum,
-        "CHANNELCONTROL_MAX".enum
-    )
-
-    EnumConstant(
-        "OUTPUTTYPE_AUTODETECT".enum("0"),
-        "OUTPUTTYPE_UNKNOWN".enum,
-        "OUTPUTTYPE_NOSOUND".enum,
-        "OUTPUTTYPE_WAVWRITER".enum,
-        "OUTPUTTYPE_NOSOUND_NRT".enum,
-        "OUTPUTTYPE_WAVWRITER_NRT".enum,
-        "OUTPUTTYPE_WASAPI".enum,
-        "OUTPUTTYPE_ASIO".enum,
-        "OUTPUTTYPE_PULSEAUDIO".enum,
-        "OUTPUTTYPE_ALSA".enum,
-        "OUTPUTTYPE_COREAUDIO".enum,
-        "OUTPUTTYPE_AUDIOTRACK".enum,
-        "OUTPUTTYPE_OPENSL".enum,
-        "OUTPUTTYPE_AUDIOOUT".enum,
-        "OUTPUTTYPE_AUDIO3D".enum,
-        "OUTPUTTYPE_WEBAUDIO".enum,
-        "OUTPUTTYPE_NNAUDIO".enum,
-        "OUTPUTTYPE_WINSONIC".enum,
-        "OUTPUTTYPE_AAUDIO".enum,
-        "OUTPUTTYPE_AUDIOWORKLET".enum,
-        "OUTPUTTYPE_PHASE".enum,
-        "OUTPUTTYPE_OHAUDIO".enum,
-        "OUTPUTTYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "DEBUG_MODE_TTY".enum("0"),
-        "DEBUG_MODE_FILE".enum,
-        "DEBUG_MODE_CALLBACK".enum
-    )
-
-    EnumConstant(
-        "SPEAKERMODE_DEFAULT".enum("0"),
-        "SPEAKERMODE_RAW".enum,
-        "SPEAKERMODE_MONO".enum,
-        "SPEAKERMODE_STEREO".enum,
-        "SPEAKERMODE_QUAD".enum,
-        "SPEAKERMODE_SURROUND".enum,
-        "SPEAKERMODE_5POINT1".enum,
-        "SPEAKERMODE_7POINT1".enum,
-        "SPEAKERMODE_7POINT1POINT4".enum,
-        "SPEAKERMODE_MAX".enum
-    )
-
-    EnumConstant(
-        "SPEAKER_NONE".enum("-1"),
-        "SPEAKER_FRONT_LEFT".enum,
-        "SPEAKER_FRONT_RIGHT".enum,
-        "SPEAKER_FRONT_CENTER".enum,
-        "SPEAKER_LOW_FREQUENCY".enum,
-        "SPEAKER_SURROUND_LEFT".enum,
-        "SPEAKER_SURROUND_RIGHT".enum,
-        "SPEAKER_BACK_LEFT".enum,
-        "SPEAKER_BACK_RIGHT".enum,
-        "SPEAKER_TOP_FRONT_LEFT".enum,
-        "SPEAKER_TOP_FRONT_RIGHT".enum,
-        "SPEAKER_TOP_BACK_LEFT".enum,
-        "SPEAKER_TOP_BACK_RIGHT".enum,
-        "SPEAKER_MAX".enum
-    )
-
-    EnumConstant(
-        "CHANNELORDER_DEFAULT".enum("0"),
-        "CHANNELORDER_WAVEFORMAT".enum,
-        "CHANNELORDER_PROTOOLS".enum,
-        "CHANNELORDER_ALLMONO".enum,
-        "CHANNELORDER_ALLSTEREO".enum,
-        "CHANNELORDER_ALSA".enum,
-        "CHANNELORDER_MAX".enum
-    )
-
-    EnumConstant(
-        "PLUGINTYPE_OUTPUT".enum("0"),
-        "PLUGINTYPE_CODEC".enum,
-        "PLUGINTYPE_DSP".enum,
-        "PLUGINTYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "SOUND_TYPE_UNKNOWN".enum("0"),
-        "SOUND_TYPE_AIFF".enum,
-        "SOUND_TYPE_ASF".enum,
-        "SOUND_TYPE_DLS".enum,
-        "SOUND_TYPE_FLAC".enum,
-        "SOUND_TYPE_FSB".enum,
-        "SOUND_TYPE_IT".enum,
-        "SOUND_TYPE_MIDI".enum,
-        "SOUND_TYPE_MOD".enum,
-        "SOUND_TYPE_MPEG".enum,
-        "SOUND_TYPE_OGGVORBIS".enum,
-        "SOUND_TYPE_PLAYLIST".enum,
-        "SOUND_TYPE_RAW".enum,
-        "SOUND_TYPE_S3M".enum,
-        "SOUND_TYPE_USER".enum,
-        "SOUND_TYPE_WAV".enum,
-        "SOUND_TYPE_XM".enum,
-        "SOUND_TYPE_XMA".enum,
-        "SOUND_TYPE_AUDIOQUEUE".enum,
-        "SOUND_TYPE_AT9".enum,
-        "SOUND_TYPE_VORBIS".enum,
-        "SOUND_TYPE_MEDIA_FOUNDATION".enum,
-        "SOUND_TYPE_MEDIACODEC".enum,
-        "SOUND_TYPE_FADPCM".enum,
-        "SOUND_TYPE_OPUS".enum,
-        "SOUND_TYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "SOUND_FORMAT_NONE".enum("0"),
-        "SOUND_FORMAT_PCM8".enum,
-        "SOUND_FORMAT_PCM16".enum,
-        "SOUND_FORMAT_PCM24".enum,
-        "SOUND_FORMAT_PCM32".enum,
-        "SOUND_FORMAT_PCMFLOAT".enum,
-        "SOUND_FORMAT_BITSTREAM".enum,
-        "SOUND_FORMAT_MAX".enum
-    )
-
-    EnumConstant(
-        "OPENSTATE_READY".enum("0"),
-        "OPENSTATE_LOADING".enum,
-        "OPENSTATE_ERROR".enum,
-        "OPENSTATE_CONNECTING".enum,
-        "OPENSTATE_BUFFERING".enum,
-        "OPENSTATE_SEEKING".enum,
-        "OPENSTATE_PLAYING".enum,
-        "OPENSTATE_SETPOSITION".enum,
-        "OPENSTATE_MAX".enum
-    )
-
-    EnumConstant(
-        "SOUNDGROUP_BEHAVIOR_FAIL".enum("0"),
-        "SOUNDGROUP_BEHAVIOR_MUTE".enum,
-        "SOUNDGROUP_BEHAVIOR_STEALLOWEST".enum,
-        "SOUNDGROUP_BEHAVIOR_MAX".enum
-    )
-
-    EnumConstant(
-        "CHANNELCONTROL_CALLBACK_END".enum("0"),
-        "CHANNELCONTROL_CALLBACK_VIRTUALVOICE".enum,
-        "CHANNELCONTROL_CALLBACK_SYNCPOINT".enum,
-        "CHANNELCONTROL_CALLBACK_OCCLUSION".enum,
-        "CHANNELCONTROL_CALLBACK_MAX".enum
-    )
-
-    EnumConstant(
-        "CHANNELCONTROL_DSP_HEAD".enum("-1"),
-        "CHANNELCONTROL_DSP_FADER".enum("-2"),
-        "CHANNELCONTROL_DSP_TAIL".enum("-3")
-    )
-
-    EnumConstant(
-        "ERRORCALLBACK_INSTANCETYPE_NONE".enum("0"),
-        "ERRORCALLBACK_INSTANCETYPE_SYSTEM".enum,
-        "ERRORCALLBACK_INSTANCETYPE_CHANNEL".enum,
-        "ERRORCALLBACK_INSTANCETYPE_CHANNELGROUP".enum,
-        "ERRORCALLBACK_INSTANCETYPE_CHANNELCONTROL".enum,
-        "ERRORCALLBACK_INSTANCETYPE_SOUND".enum,
-        "ERRORCALLBACK_INSTANCETYPE_SOUNDGROUP".enum,
-        "ERRORCALLBACK_INSTANCETYPE_DSP".enum,
-        "ERRORCALLBACK_INSTANCETYPE_DSPCONNECTION".enum,
-        "ERRORCALLBACK_INSTANCETYPE_GEOMETRY".enum,
-        "ERRORCALLBACK_INSTANCETYPE_REVERB3D".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_SYSTEM".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_EVENTDESCRIPTION".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_EVENTINSTANCE".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_PARAMETERINSTANCE".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_BUS".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_VCA".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_BANK".enum,
-        "ERRORCALLBACK_INSTANCETYPE_STUDIO_COMMANDREPLAY".enum
-    )
-
-    EnumConstant(
-        "DSP_RESAMPLER_DEFAULT".enum("0"),
-        "DSP_RESAMPLER_NOINTERP".enum,
-        "DSP_RESAMPLER_LINEAR".enum,
-        "DSP_RESAMPLER_CUBIC".enum,
-        "DSP_RESAMPLER_SPLINE".enum,
-        "DSP_RESAMPLER_MAX".enum
-    )
-
-    EnumConstant(
-        "DSP_CALLBACK_DATAPARAMETERRELEASE".enum("0"),
-        "DSP_CALLBACK_MAX".enum
-    )
-
-    EnumConstant(
-        "DSPCONNECTION_TYPE_STANDARD".enum("0"),
-        "DSPCONNECTION_TYPE_SIDECHAIN".enum,
-        "DSPCONNECTION_TYPE_SEND".enum,
-        "DSPCONNECTION_TYPE_SEND_SIDECHAIN".enum,
-        "DSPCONNECTION_TYPE_PREALLOCATED".enum,
-        "DSPCONNECTION_TYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "TAGTYPE_UNKNOWN".enum("0"),
-        "TAGTYPE_ID3V1".enum,
-        "TAGTYPE_ID3V2".enum,
-        "TAGTYPE_VORBISCOMMENT".enum,
-        "TAGTYPE_SHOUTCAST".enum,
-        "TAGTYPE_ICECAST".enum,
-        "TAGTYPE_ASF".enum,
-        "TAGTYPE_MIDI".enum,
-        "TAGTYPE_PLAYLIST".enum,
-        "TAGTYPE_FMOD".enum,
-        "TAGTYPE_USER".enum,
-        "TAGTYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "TAGDATATYPE_BINARY".enum("0"),
-        "TAGDATATYPE_INT".enum,
-        "TAGDATATYPE_FLOAT".enum,
-        "TAGDATATYPE_STRING".enum,
-        "TAGDATATYPE_STRING_UTF16".enum,
-        "TAGDATATYPE_STRING_UTF16BE".enum,
-        "TAGDATATYPE_STRING_UTF8".enum,
-        "TAGDATATYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "PORT_TYPE_MUSIC".enum("0"),
-        "PORT_TYPE_COPYRIGHT_MUSIC".enum,
-        "PORT_TYPE_VOICE".enum,
-        "PORT_TYPE_CONTROLLER".enum,
-        "PORT_TYPE_PERSONAL".enum,
-        "PORT_TYPE_VIBRATION".enum,
-        "PORT_TYPE_AUX".enum,
-        "PORT_TYPE_PASSTHROUGH".enum,
-        "PORT_TYPE_VR_VIBRATION".enum,
-        "PORT_TYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "DSP_TYPE_UNKNOWN".enum("0"),
-        "DSP_TYPE_MIXER".enum,
-        "DSP_TYPE_OSCILLATOR".enum,
-        "DSP_TYPE_LOWPASS".enum,
-        "DSP_TYPE_ITLOWPASS".enum,
-        "DSP_TYPE_HIGHPASS".enum,
-        "DSP_TYPE_ECHO".enum,
-        "DSP_TYPE_FADER".enum,
-        "DSP_TYPE_FLANGE".enum,
-        "DSP_TYPE_DISTORTION".enum,
-        "DSP_TYPE_NORMALIZE".enum,
-        "DSP_TYPE_LIMITER".enum,
-        "DSP_TYPE_PARAMEQ".enum,
-        "DSP_TYPE_PITCHSHIFT".enum,
-        "DSP_TYPE_CHORUS".enum,
-        "DSP_TYPE_ITECHO".enum,
-        "DSP_TYPE_COMPRESSOR".enum,
-        "DSP_TYPE_SFXREVERB".enum,
-        "DSP_TYPE_LOWPASS_SIMPLE".enum,
-        "DSP_TYPE_DELAY".enum,
-        "DSP_TYPE_TREMOLO".enum,
-        "DSP_TYPE_SEND".enum,
-        "DSP_TYPE_RETURN".enum,
-        "DSP_TYPE_HIGHPASS_SIMPLE".enum,
-        "DSP_TYPE_PAN".enum,
-        "DSP_TYPE_THREE_EQ".enum,
-        "DSP_TYPE_FFT".enum,
-        "DSP_TYPE_LOUDNESS_METER".enum,
-        "DSP_TYPE_CONVOLUTIONREVERB".enum,
-        "DSP_TYPE_CHANNELMIX".enum,
-        "DSP_TYPE_TRANSCEIVER".enum,
-        "DSP_TYPE_OBJECTPAN".enum,
-        "DSP_TYPE_MULTIBAND_EQ".enum,
-        "DSP_TYPE_MULTIBAND_DYNAMICS".enum,
-        "DSP_TYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "DSP_OSCILLATOR_TYPE".enum("0"),
-        "DSP_OSCILLATOR_RATE".enum
-    )
-
-    EnumConstant(
-        "DSP_LOWPASS_CUTOFF".enum("0"),
-        "DSP_LOWPASS_RESONANCE".enum
-    )
-
-    EnumConstant(
-        "DSP_ITLOWPASS_CUTOFF".enum("0"),
-        "DSP_ITLOWPASS_RESONANCE".enum
-    )
-
-    EnumConstant(
-        "DSP_HIGHPASS_CUTOFF".enum("0"),
-        "DSP_HIGHPASS_RESONANCE".enum
-    )
-
-    EnumConstant(
-        "DSP_ECHO_DELAY".enum("0"),
-        "DSP_ECHO_FEEDBACK".enum,
-        "DSP_ECHO_DRYLEVEL".enum,
-        "DSP_ECHO_WETLEVEL".enum,
-        "DSP_ECHO_DELAYCHANGEMODE".enum
-    )
-
-    EnumConstant(
-        "DSP_ECHO_DELAYCHANGEMODE_FADE".enum("0"),
-        "DSP_ECHO_DELAYCHANGEMODE_LERP".enum,
-        "DSP_ECHO_DELAYCHANGEMODE_NONE".enum
-    )
-
-    EnumConstant(
-        "DSP_FADER_GAIN".enum("0"),
-        "DSP_FADER_OVERALL_GAIN".enum
-    )
-
-    EnumConstant(
-        "DSP_FLANGE_MIX".enum("0"),
-        "DSP_FLANGE_DEPTH".enum,
-        "DSP_FLANGE_RATE".enum
-    )
-
-    EnumConstant(
-        "DSP_DISTORTION_LEVEL".enum("0")
-    )
-
-    EnumConstant(
-        "DSP_NORMALIZE_FADETIME".enum("0"),
-        "DSP_NORMALIZE_THRESHOLD".enum,
-        "DSP_NORMALIZE_MAXAMP".enum
-    )
-
-    EnumConstant(
-        "DSP_LIMITER_RELEASETIME".enum("0"),
-        "DSP_LIMITER_CEILING".enum,
-        "DSP_LIMITER_MAXIMIZERGAIN".enum,
-        "DSP_LIMITER_MODE".enum
-    )
-
-    EnumConstant(
-        "DSP_PARAMEQ_CENTER".enum("0"),
-        "DSP_PARAMEQ_BANDWIDTH".enum,
-        "DSP_PARAMEQ_GAIN".enum
-    )
-
-    EnumConstant(
-        "DSP_MULTIBAND_EQ_A_FILTER".enum("0"),
-        "DSP_MULTIBAND_EQ_A_FREQUENCY".enum,
-        "DSP_MULTIBAND_EQ_A_Q".enum,
-        "DSP_MULTIBAND_EQ_A_GAIN".enum,
-        "DSP_MULTIBAND_EQ_B_FILTER".enum,
-        "DSP_MULTIBAND_EQ_B_FREQUENCY".enum,
-        "DSP_MULTIBAND_EQ_B_Q".enum,
-        "DSP_MULTIBAND_EQ_B_GAIN".enum,
-        "DSP_MULTIBAND_EQ_C_FILTER".enum,
-        "DSP_MULTIBAND_EQ_C_FREQUENCY".enum,
-        "DSP_MULTIBAND_EQ_C_Q".enum,
-        "DSP_MULTIBAND_EQ_C_GAIN".enum,
-        "DSP_MULTIBAND_EQ_D_FILTER".enum,
-        "DSP_MULTIBAND_EQ_D_FREQUENCY".enum,
-        "DSP_MULTIBAND_EQ_D_Q".enum,
-        "DSP_MULTIBAND_EQ_D_GAIN".enum,
-        "DSP_MULTIBAND_EQ_E_FILTER".enum,
-        "DSP_MULTIBAND_EQ_E_FREQUENCY".enum,
-        "DSP_MULTIBAND_EQ_E_Q".enum,
-        "DSP_MULTIBAND_EQ_E_GAIN".enum
-    )
-
-    EnumConstant(
-        "DSP_MULTIBAND_EQ_FILTER_DISABLED".enum("0"),
-        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_12DB".enum,
-        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_24DB".enum,
-        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_48DB".enum,
-        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_12DB".enum,
-        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_24DB".enum,
-        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_48DB".enum,
-        "DSP_MULTIBAND_EQ_FILTER_LOWSHELF".enum,
-        "DSP_MULTIBAND_EQ_FILTER_HIGHSHELF".enum,
-        "DSP_MULTIBAND_EQ_FILTER_PEAKING".enum,
-        "DSP_MULTIBAND_EQ_FILTER_BANDPASS".enum,
-        "DSP_MULTIBAND_EQ_FILTER_NOTCH".enum,
-        "DSP_MULTIBAND_EQ_FILTER_ALLPASS".enum,
-        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_6DB".enum,
-        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_6DB".enum,
-    )
-
-    EnumConstant(
-        "DSP_MULTIBAND_DYNAMICS_LOWER_FREQUENCY".enum("0"),
-        "DSP_MULTIBAND_DYNAMICS_UPPER_FREQUENCY".enum,
-        "DSP_MULTIBAND_DYNAMICS_LINKED".enum,
-        "DSP_MULTIBAND_DYNAMICS_USE_SIDECHAIN".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_MODE".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_GAIN".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_THRESHOLD".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_RATIO".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_ATTACK".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_RELEASE".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_GAIN_MAKEUP".enum,
-        "DSP_MULTIBAND_DYNAMICS_A_RESPONSE_DATA".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_MODE".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_GAIN".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_THRESHOLD".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_RATIO".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_ATTACK".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_RELEASE".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_GAIN_MAKEUP".enum,
-        "DSP_MULTIBAND_DYNAMICS_B_RESPONSE_DATA".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_MODE".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_GAIN".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_THRESHOLD".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_RATIO".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_ATTACK".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_RELEASE".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_GAIN_MAKEUP".enum,
-        "DSP_MULTIBAND_DYNAMICS_C_RESPONSE_DATA".enum
-    )
-
-    EnumConstant(
-        "DSP_MULTIBAND_DYNAMICS_MODE_DISABLED".enum("0"),
-        "DSP_MULTIBAND_DYNAMICS_MODE_COMPRESS_UP".enum,
-        "DSP_MULTIBAND_DYNAMICS_MODE_COMPRESS_DOWN".enum,
-        "DSP_MULTIBAND_DYNAMICS_MODE_EXPAND_UP".enum,
-        "DSP_MULTIBAND_DYNAMICS_MODE_EXPAND_DOWN".enum
-    )
-
-    EnumConstant(
-        "DSP_PITCHSHIFT_PITCH".enum("0"),
-        "DSP_PITCHSHIFT_FFTSIZE".enum,
-        "DSP_PITCHSHIFT_OVERLAP".enum,
-        "DSP_PITCHSHIFT_MAXCHANNELS".enum
-    )
-
-    EnumConstant(
-        "DSP_CHORUS_MIX".enum("0"),
-        "DSP_CHORUS_RATE".enum,
-        "DSP_CHORUS_DEPTH".enum
-    )
-
-    EnumConstant(
-        "DSP_ITECHO_WETDRYMIX".enum("0"),
-        "DSP_ITECHO_FEEDBACK".enum,
-        "DSP_ITECHO_LEFTDELAY".enum,
-        "DSP_ITECHO_RIGHTDELAY".enum,
-        "DSP_ITECHO_PANDELAY".enum
-    )
-
-    EnumConstant(
-        "DSP_COMPRESSOR_THRESHOLD".enum("0"),
-        "DSP_COMPRESSOR_RATIO".enum,
-        "DSP_COMPRESSOR_ATTACK".enum,
-        "DSP_COMPRESSOR_RELEASE".enum,
-        "DSP_COMPRESSOR_GAINMAKEUP".enum,
-        "DSP_COMPRESSOR_USESIDECHAIN".enum,
-        "DSP_COMPRESSOR_LINKED".enum
-    )
-
-    EnumConstant(
-        "DSP_SFXREVERB_DECAYTIME".enum("0"),
-        "DSP_SFXREVERB_EARLYDELAY".enum,
-        "DSP_SFXREVERB_LATEDELAY".enum,
-        "DSP_SFXREVERB_HFREFERENCE".enum,
-        "DSP_SFXREVERB_HFDECAYRATIO".enum,
-        "DSP_SFXREVERB_DIFFUSION".enum,
-        "DSP_SFXREVERB_DENSITY".enum,
-        "DSP_SFXREVERB_LOWSHELFFREQUENCY".enum,
-        "DSP_SFXREVERB_LOWSHELFGAIN".enum,
-        "DSP_SFXREVERB_HIGHCUT".enum,
-        "DSP_SFXREVERB_EARLYLATEMIX".enum,
-        "DSP_SFXREVERB_WETLEVEL".enum,
-        "DSP_SFXREVERB_DRYLEVEL".enum
-    )
-
-    EnumConstant(
-        "DSP_LOWPASS_SIMPLE_CUTOFF".enum("0")
-    )
-
-    EnumConstant(
-        "DSP_DELAY_CH0".enum("0"),
-        "DSP_DELAY_CH1".enum,
-        "DSP_DELAY_CH2".enum,
-        "DSP_DELAY_CH3".enum,
-        "DSP_DELAY_CH4".enum,
-        "DSP_DELAY_CH5".enum,
-        "DSP_DELAY_CH6".enum,
-        "DSP_DELAY_CH7".enum,
-        "DSP_DELAY_CH8".enum,
-        "DSP_DELAY_CH9".enum,
-        "DSP_DELAY_CH10".enum,
-        "DSP_DELAY_CH11".enum,
-        "DSP_DELAY_CH12".enum,
-        "DSP_DELAY_CH13".enum,
-        "DSP_DELAY_CH14".enum,
-        "DSP_DELAY_CH15".enum,
-        "DSP_DELAY_MAXDELAY".enum
-    )
-
-    EnumConstant(
-        "DSP_TREMOLO_FREQUENCY".enum("0"),
-        "DSP_TREMOLO_DEPTH".enum,
-        "DSP_TREMOLO_SHAPE".enum,
-        "DSP_TREMOLO_SKEW".enum,
-        "DSP_TREMOLO_DUTY".enum,
-        "DSP_TREMOLO_SQUARE".enum,
-        "DSP_TREMOLO_PHASE".enum,
-        "DSP_TREMOLO_SPREAD".enum
-    )
-
-    EnumConstant(
-        "DSP_SEND_RETURNID".enum("0"),
-        "DSP_SEND_LEVEL".enum
-    )
-
-    EnumConstant(
-        "DSP_RETURN_ID".enum("0"),
-        "DSP_RETURN_INPUT_SPEAKER_MODE".enum
-    )
-
-    EnumConstant(
-        "DSP_HIGHPASS_SIMPLE_CUTOFF".enum("0")
-    )
-
-    EnumConstant(
-        "DSP_PAN_2D_STEREO_MODE_DISTRIBUTED".enum("0"),
-        "DSP_PAN_2D_STEREO_MODE_DISCRETE".enum
-    )
-
-    EnumConstant(
-        "DSP_PAN_MODE_MONO".enum("0"),
-        "DSP_PAN_MODE_STEREO".enum,
-        "DSP_PAN_MODE_SURROUND".enum
-    )
-
-    EnumConstant(
-        "DSP_PAN_3D_ROLLOFF_LINEARSQUARED".enum("0"),
-        "DSP_PAN_3D_ROLLOFF_LINEAR".enum,
-        "DSP_PAN_3D_ROLLOFF_INVERSE".enum,
-        "DSP_PAN_3D_ROLLOFF_INVERSETAPERED".enum,
-        "DSP_PAN_3D_ROLLOFF_CUSTOM".enum
-    )
-
-    EnumConstant(
-        "DSP_PAN_3D_EXTENT_MODE_AUTO".enum("0"),
-        "DSP_PAN_3D_EXTENT_MODE_USER".enum,
-        "DSP_PAN_3D_EXTENT_MODE_OFF".enum
-    )
-
-    EnumConstant(
-        "DSP_PAN_MODE".enum("0"),
-        "DSP_PAN_2D_STEREO_POSITION".enum,
-        "DSP_PAN_2D_DIRECTION".enum,
-        "DSP_PAN_2D_EXTENT".enum,
-        "DSP_PAN_2D_ROTATION".enum,
-        "DSP_PAN_2D_LFE_LEVEL".enum,
-        "DSP_PAN_2D_STEREO_MODE".enum,
-        "DSP_PAN_2D_STEREO_SEPARATION".enum,
-        "DSP_PAN_2D_STEREO_AXIS".enum,
-        "DSP_PAN_ENABLED_SPEAKERS".enum,
-        "DSP_PAN_3D_POSITION".enum,
-        "DSP_PAN_3D_ROLLOFF".enum,
-        "DSP_PAN_3D_MIN_DISTANCE".enum,
-        "DSP_PAN_3D_MAX_DISTANCE".enum,
-        "DSP_PAN_3D_EXTENT_MODE".enum,
-        "DSP_PAN_3D_SOUND_SIZE".enum,
-        "DSP_PAN_3D_MIN_EXTENT".enum,
-        "DSP_PAN_3D_PAN_BLEND".enum,
-        "DSP_PAN_LFE_UPMIX_ENABLED".enum,
-        "DSP_PAN_OVERALL_GAIN".enum,
-        "DSP_PAN_SURROUND_SPEAKER_MODE".enum,
-        "DSP_PAN_2D_HEIGHT_BLEND".enum,
-        "DSP_PAN_ATTENUATION_RANGE".enum,
-        "DSP_PAN_OVERRIDE_RANGE".enum
-    )
-
-    EnumConstant(
-        "DSP_THREE_EQ_CROSSOVERSLOPE_12DB".enum("0"),
-        "DSP_THREE_EQ_CROSSOVERSLOPE_24DB".enum,
-        "DSP_THREE_EQ_CROSSOVERSLOPE_48DB".enum
-    )
-
-    EnumConstant(
-        "DSP_THREE_EQ_LOWGAIN".enum("0"),
-        "DSP_THREE_EQ_MIDGAIN".enum,
-        "DSP_THREE_EQ_HIGHGAIN".enum,
-        "DSP_THREE_EQ_LOWCROSSOVER".enum,
-        "DSP_THREE_EQ_HIGHCROSSOVER".enum,
-        "DSP_THREE_EQ_CROSSOVERSLOPE".enum
-    )
-
-    EnumConstant(
-        "DSP_FFT_WINDOW_RECT".enum("0"),
-        "DSP_FFT_WINDOW_TRIANGLE".enum,
-        "DSP_FFT_WINDOW_HAMMING".enum,
-        "DSP_FFT_WINDOW_HANNING".enum,
-        "DSP_FFT_WINDOW_BLACKMAN".enum,
-        "DSP_FFT_WINDOW_BLACKMANHARRIS".enum
-    )
-
-    EnumConstant(
-        "DSP_FFT_DOWNMIX_NONE".enum,
-        "DSP_FFT_DOWNMIX_MONO".enum
-    )
-
-    EnumConstant(
-        "DSP_FFT_WINDOWSIZE".enum("0"),
-        "DSP_FFT_WINDOW".enum,
-        "DSP_FFT_BAND_START_FREQ".enum,
-        "DSP_FFT_BAND_STOP_FREQ".enum,
-        "DSP_FFT_SPECTRUMDATA".enum,
-        "DSP_FFT_RMS".enum,
-        "DSP_FFT_SPECTRAL_CENTROID".enum,
-        "DSP_FFT_IMMEDIATE_MODE".enum,
-        "DSP_FFT_DOWNMIX".enum,
-        "DSP_FFT_CHANNEL".enum
-    )
-
-    EnumConstant(
-        "DSP_LOUDNESS_METER_STATE".enum("0"),
-        "DSP_LOUDNESS_METER_WEIGHTING".enum,
-        "DSP_LOUDNESS_METER_INFO".enum
-    )
-
-    EnumConstant(
-        "DSP_LOUDNESS_METER_STATE_RESET_INTEGRATED".enum("-3"),
-        "DSP_LOUDNESS_METER_STATE_RESET_MAXPEAK".enum,
-        "DSP_LOUDNESS_METER_STATE_RESET_ALL".enum,
-        "DSP_LOUDNESS_METER_STATE_PAUSED".enum,
-        "DSP_LOUDNESS_METER_STATE_ANALYZING".enum
-    )
-
-    EnumConstant(
-        "DSP_CONVOLUTION_REVERB_PARAM_IR".enum("0"),
-        "DSP_CONVOLUTION_REVERB_PARAM_WET".enum,
-        "DSP_CONVOLUTION_REVERB_PARAM_DRY".enum,
-        "DSP_CONVOLUTION_REVERB_PARAM_LINKED".enum
-    )
-
-    EnumConstant(
-        "DSP_CHANNELMIX_OUTPUT_DEFAULT".enum("0"),
-        "DSP_CHANNELMIX_OUTPUT_ALLMONO".enum,
-        "DSP_CHANNELMIX_OUTPUT_ALLSTEREO".enum,
-        "DSP_CHANNELMIX_OUTPUT_ALLQUAD".enum,
-        "DSP_CHANNELMIX_OUTPUT_ALL5POINT1".enum,
-        "DSP_CHANNELMIX_OUTPUT_ALL7POINT1".enum,
-        "DSP_CHANNELMIX_OUTPUT_ALLLFE".enum,
-        "DSP_CHANNELMIX_OUTPUT_ALL7POINT1POINT4".enum
-    )
-
-    EnumConstant(
-        "DSP_CHANNELMIX_OUTPUTGROUPING".enum("0"),
-        "DSP_CHANNELMIX_GAIN_CH0".enum,
-        "DSP_CHANNELMIX_GAIN_CH1".enum,
-        "DSP_CHANNELMIX_GAIN_CH2".enum,
-        "DSP_CHANNELMIX_GAIN_CH3".enum,
-        "DSP_CHANNELMIX_GAIN_CH4".enum,
-        "DSP_CHANNELMIX_GAIN_CH5".enum,
-        "DSP_CHANNELMIX_GAIN_CH6".enum,
-        "DSP_CHANNELMIX_GAIN_CH7".enum,
-        "DSP_CHANNELMIX_GAIN_CH8".enum,
-        "DSP_CHANNELMIX_GAIN_CH9".enum,
-        "DSP_CHANNELMIX_GAIN_CH10".enum,
-        "DSP_CHANNELMIX_GAIN_CH11".enum,
-        "DSP_CHANNELMIX_GAIN_CH12".enum,
-        "DSP_CHANNELMIX_GAIN_CH13".enum,
-        "DSP_CHANNELMIX_GAIN_CH14".enum,
-        "DSP_CHANNELMIX_GAIN_CH15".enum,
-        "DSP_CHANNELMIX_GAIN_CH16".enum,
-        "DSP_CHANNELMIX_GAIN_CH17".enum,
-        "DSP_CHANNELMIX_GAIN_CH18".enum,
-        "DSP_CHANNELMIX_GAIN_CH19".enum,
-        "DSP_CHANNELMIX_GAIN_CH20".enum,
-        "DSP_CHANNELMIX_GAIN_CH21".enum,
-        "DSP_CHANNELMIX_GAIN_CH22".enum,
-        "DSP_CHANNELMIX_GAIN_CH23".enum,
-        "DSP_CHANNELMIX_GAIN_CH24".enum,
-        "DSP_CHANNELMIX_GAIN_CH25".enum,
-        "DSP_CHANNELMIX_GAIN_CH26".enum,
-        "DSP_CHANNELMIX_GAIN_CH27".enum,
-        "DSP_CHANNELMIX_GAIN_CH28".enum,
-        "DSP_CHANNELMIX_GAIN_CH29".enum,
-        "DSP_CHANNELMIX_GAIN_CH30".enum,
-        "DSP_CHANNELMIX_GAIN_CH31".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH0".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH1".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH2".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH3".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH4".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH5".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH6".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH7".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH8".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH9".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH10".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH11".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH12".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH13".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH14".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH15".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH16".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH17".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH18".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH19".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH20".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH21".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH22".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH23".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH24".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH25".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH26".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH27".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH28".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH29".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH30".enum,
-        "DSP_CHANNELMIX_OUTPUT_CH31".enum
-    )
-
-    EnumConstant(
-        "DSP_TRANSCEIVER_SPEAKERMODE_AUTO".enum("-1"),
-        "DSP_TRANSCEIVER_SPEAKERMODE_MONO".enum,
-        "DSP_TRANSCEIVER_SPEAKERMODE_STEREO".enum,
-        "DSP_TRANSCEIVER_SPEAKERMODE_SURROUND".enum
-    )
-
-    EnumConstant(
-        "DSP_TRANSCEIVER_TRANSMIT".enum("0"),
-        "DSP_TRANSCEIVER_GAIN".enum,
-        "DSP_TRANSCEIVER_CHANNEL".enum,
-        "DSP_TRANSCEIVER_TRANSMITSPEAKERMODE".enum
-    )
-
-    EnumConstant(
-        "DSP_OBJECTPAN_3D_POSITION".enum("0"),
-        "DSP_OBJECTPAN_3D_ROLLOFF".enum,
-        "DSP_OBJECTPAN_3D_MIN_DISTANCE".enum,
-        "DSP_OBJECTPAN_3D_MAX_DISTANCE".enum,
-        "DSP_OBJECTPAN_3D_EXTENT_MODE".enum,
-        "DSP_OBJECTPAN_3D_SOUND_SIZE".enum,
-        "DSP_OBJECTPAN_3D_MIN_EXTENT".enum,
-        "DSP_OBJECTPAN_OVERALL_GAIN".enum,
-        "DSP_OBJECTPAN_OUTPUTGAIN".enum,
-        "DSP_OBJECTPAN_ATTENUATION_RANGE".enum,
-        "DSP_OBJECTPAN_OVERRIDE_RANGE".enum
-    )
-
-    EnumConstant(
-        "DSP_PROCESS_PERFORM".enum("0"),
-        "DSP_PROCESS_QUERY".enum
-    )
-
-    EnumConstant(
-        "DSP_PAN_SURROUND_DEFAULT".enum("0"),
-        "DSP_PAN_SURROUND_ROTATION_NOT_BIASED".enum
-    )
-
-    EnumConstant(
-        "DSP_PARAMETER_TYPE_FLOAT".enum("0"),
-        "DSP_PARAMETER_TYPE_INT".enum,
-        "DSP_PARAMETER_TYPE_BOOL".enum,
-        "DSP_PARAMETER_TYPE_DATA".enum,
-        "DSP_PARAMETER_TYPE_MAX".enum
-    )
-
-    EnumConstant(
-        "DSP_PARAMETER_FLOAT_MAPPING_TYPE_LINEAR".enum("0"),
-        "DSP_PARAMETER_FLOAT_MAPPING_TYPE_AUTO".enum,
-        "DSP_PARAMETER_FLOAT_MAPPING_TYPE_PIECEWISE_LINEAR".enum
-    )
-
-    EnumConstant(
-        "DSP_PARAMETER_DATA_TYPE_USER".enum("0"),
-        "DSP_PARAMETER_DATA_TYPE_OVERALLGAIN".enum("-1"),
-        "DSP_PARAMETER_DATA_TYPE_3DATTRIBUTES".enum("-2"),
-        "DSP_PARAMETER_DATA_TYPE_SIDECHAIN".enum("-3"),
-        "DSP_PARAMETER_DATA_TYPE_FFT".enum("-4"),
-        "DSP_PARAMETER_DATA_TYPE_3DATTRIBUTES_MULTI".enum("-5"),
-        "DSP_PARAMETER_DATA_TYPE_ATTENUATION_RANGE".enum("-6"),
-        "DSP_PARAMETER_DATA_TYPE_DYNAMIC_RESPONSE".enum("-7"),
-        "DSP_PARAMETER_DATA_TYPE_FINITE_LENGTH".enum("-8")
+    FMOD_CHANNELCONTROL_TYPE.values(
+        "CHANNELCONTROL_CHANNEL".."0",
+        "CHANNELCONTROL_CHANNELGROUP",
+        "CHANNELCONTROL_MAX"
+    )
+
+    FMOD_OUTPUTTYPE.values(
+        "OUTPUTTYPE_AUTODETECT".."0",
+        "OUTPUTTYPE_UNKNOWN",
+        "OUTPUTTYPE_NOSOUND",
+        "OUTPUTTYPE_WAVWRITER",
+        "OUTPUTTYPE_NOSOUND_NRT",
+        "OUTPUTTYPE_WAVWRITER_NRT",
+        "OUTPUTTYPE_WASAPI",
+        "OUTPUTTYPE_ASIO",
+        "OUTPUTTYPE_PULSEAUDIO",
+        "OUTPUTTYPE_ALSA",
+        "OUTPUTTYPE_COREAUDIO",
+        "OUTPUTTYPE_AUDIOTRACK",
+        "OUTPUTTYPE_OPENSL",
+        "OUTPUTTYPE_AUDIOOUT",
+        "OUTPUTTYPE_AUDIO3D",
+        "OUTPUTTYPE_WEBAUDIO",
+        "OUTPUTTYPE_NNAUDIO",
+        "OUTPUTTYPE_WINSONIC",
+        "OUTPUTTYPE_AAUDIO",
+        "OUTPUTTYPE_AUDIOWORKLET",
+        "OUTPUTTYPE_PHASE",
+        "OUTPUTTYPE_OHAUDIO",
+        "OUTPUTTYPE_MAX"
+    )
+
+    FMOD_DEBUG_MODE.values(
+        "DEBUG_MODE_TTY".."0",
+        "DEBUG_MODE_FILE",
+        "DEBUG_MODE_CALLBACK"
+    )
+
+    FMOD_SPEAKERMODE.values(
+        "SPEAKERMODE_DEFAULT".."0",
+        "SPEAKERMODE_RAW",
+        "SPEAKERMODE_MONO",
+        "SPEAKERMODE_STEREO",
+        "SPEAKERMODE_QUAD",
+        "SPEAKERMODE_SURROUND",
+        "SPEAKERMODE_5POINT1",
+        "SPEAKERMODE_7POINT1",
+        "SPEAKERMODE_7POINT1POINT4",
+        "SPEAKERMODE_MAX"
+    )
+
+    FMOD_SPEAKER.values(
+        "SPEAKER_NONE".."-1",
+        "SPEAKER_FRONT_LEFT",
+        "SPEAKER_FRONT_RIGHT",
+        "SPEAKER_FRONT_CENTER",
+        "SPEAKER_LOW_FREQUENCY",
+        "SPEAKER_SURROUND_LEFT",
+        "SPEAKER_SURROUND_RIGHT",
+        "SPEAKER_BACK_LEFT",
+        "SPEAKER_BACK_RIGHT",
+        "SPEAKER_TOP_FRONT_LEFT",
+        "SPEAKER_TOP_FRONT_RIGHT",
+        "SPEAKER_TOP_BACK_LEFT",
+        "SPEAKER_TOP_BACK_RIGHT",
+        "SPEAKER_MAX"
+    )
+
+    FMOD_CHANNELORDER.values(
+        "CHANNELORDER_DEFAULT".."0",
+        "CHANNELORDER_WAVEFORMAT",
+        "CHANNELORDER_PROTOOLS",
+        "CHANNELORDER_ALLMONO",
+        "CHANNELORDER_ALLSTEREO",
+        "CHANNELORDER_ALSA",
+        "CHANNELORDER_MAX"
+    )
+
+    FMOD_PLUGINTYPE.values(
+        "PLUGINTYPE_OUTPUT".."0",
+        "PLUGINTYPE_CODEC",
+        "PLUGINTYPE_DSP",
+        "PLUGINTYPE_MAX"
+    )
+
+    FMOD_SOUND_TYPE.values(
+        "SOUND_TYPE_UNKNOWN".."0",
+        "SOUND_TYPE_AIFF",
+        "SOUND_TYPE_ASF",
+        "SOUND_TYPE_DLS",
+        "SOUND_TYPE_FLAC",
+        "SOUND_TYPE_FSB",
+        "SOUND_TYPE_IT",
+        "SOUND_TYPE_MIDI",
+        "SOUND_TYPE_MOD",
+        "SOUND_TYPE_MPEG",
+        "SOUND_TYPE_OGGVORBIS",
+        "SOUND_TYPE_PLAYLIST",
+        "SOUND_TYPE_RAW",
+        "SOUND_TYPE_S3M",
+        "SOUND_TYPE_USER",
+        "SOUND_TYPE_WAV",
+        "SOUND_TYPE_XM",
+        "SOUND_TYPE_XMA",
+        "SOUND_TYPE_AUDIOQUEUE",
+        "SOUND_TYPE_AT9",
+        "SOUND_TYPE_VORBIS",
+        "SOUND_TYPE_MEDIA_FOUNDATION",
+        "SOUND_TYPE_MEDIACODEC",
+        "SOUND_TYPE_FADPCM",
+        "SOUND_TYPE_OPUS",
+        "SOUND_TYPE_MAX"
+    )
+
+    FMOD_SOUND_FORMAT.values(
+        "SOUND_FORMAT_NONE".."0",
+        "SOUND_FORMAT_PCM8",
+        "SOUND_FORMAT_PCM16",
+        "SOUND_FORMAT_PCM24",
+        "SOUND_FORMAT_PCM32",
+        "SOUND_FORMAT_PCMFLOAT",
+        "SOUND_FORMAT_BITSTREAM",
+        "SOUND_FORMAT_MAX"
+    )
+
+    FMOD_OPENSTATE.values(
+        "OPENSTATE_READY".."0",
+        "OPENSTATE_LOADING",
+        "OPENSTATE_ERROR",
+        "OPENSTATE_CONNECTING",
+        "OPENSTATE_BUFFERING",
+        "OPENSTATE_SEEKING",
+        "OPENSTATE_PLAYING",
+        "OPENSTATE_SETPOSITION",
+        "OPENSTATE_MAX"
+    )
+
+    FMOD_SOUNDGROUP_BEHAVIOR.values(
+        "SOUNDGROUP_BEHAVIOR_FAIL".."0",
+        "SOUNDGROUP_BEHAVIOR_MUTE",
+        "SOUNDGROUP_BEHAVIOR_STEALLOWEST",
+        "SOUNDGROUP_BEHAVIOR_MAX"
+    )
+
+    FMOD_CHANNELCONTROL_CALLBACK_TYPE.values(
+        "CHANNELCONTROL_CALLBACK_END".."0",
+        "CHANNELCONTROL_CALLBACK_VIRTUALVOICE",
+        "CHANNELCONTROL_CALLBACK_SYNCPOINT",
+        "CHANNELCONTROL_CALLBACK_OCCLUSION",
+        "CHANNELCONTROL_CALLBACK_MAX"
+    )
+
+    FMOD_CHANNELCONTROL_DSP_INDEX.values(
+        "CHANNELCONTROL_DSP_HEAD".."-1",
+        "CHANNELCONTROL_DSP_FADER".."-2",
+        "CHANNELCONTROL_DSP_TAIL".."-3"
+    )
+
+    FMOD_ERRORCALLBACK_INSTANCETYPE.values(
+        "ERRORCALLBACK_INSTANCETYPE_NONE".."0",
+        "ERRORCALLBACK_INSTANCETYPE_SYSTEM",
+        "ERRORCALLBACK_INSTANCETYPE_CHANNEL",
+        "ERRORCALLBACK_INSTANCETYPE_CHANNELGROUP",
+        "ERRORCALLBACK_INSTANCETYPE_CHANNELCONTROL",
+        "ERRORCALLBACK_INSTANCETYPE_SOUND",
+        "ERRORCALLBACK_INSTANCETYPE_SOUNDGROUP",
+        "ERRORCALLBACK_INSTANCETYPE_DSP",
+        "ERRORCALLBACK_INSTANCETYPE_DSPCONNECTION",
+        "ERRORCALLBACK_INSTANCETYPE_GEOMETRY",
+        "ERRORCALLBACK_INSTANCETYPE_REVERB3D",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_SYSTEM",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_EVENTDESCRIPTION",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_EVENTINSTANCE",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_PARAMETERINSTANCE",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_BUS",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_VCA",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_BANK",
+        "ERRORCALLBACK_INSTANCETYPE_STUDIO_COMMANDREPLAY"
+    )
+
+    FMOD_DSP_RESAMPLER.values(
+        "DSP_RESAMPLER_DEFAULT".."0",
+        "DSP_RESAMPLER_NOINTERP",
+        "DSP_RESAMPLER_LINEAR",
+        "DSP_RESAMPLER_CUBIC",
+        "DSP_RESAMPLER_SPLINE",
+        "DSP_RESAMPLER_MAX"
+    )
+
+    FMOD_DSP_CALLBACK_TYPE.values(
+        "DSP_CALLBACK_DATAPARAMETERRELEASE".."0",
+        "DSP_CALLBACK_MAX"
+    )
+
+    FMOD_DSPCONNECTION_TYPE.values(
+        "DSPCONNECTION_TYPE_STANDARD".."0",
+        "DSPCONNECTION_TYPE_SIDECHAIN",
+        "DSPCONNECTION_TYPE_SEND",
+        "DSPCONNECTION_TYPE_SEND_SIDECHAIN",
+        "DSPCONNECTION_TYPE_PREALLOCATED",
+        "DSPCONNECTION_TYPE_MAX"
+    )
+
+    FMOD_TAGTYPE.values(
+        "TAGTYPE_UNKNOWN".."0",
+        "TAGTYPE_ID3V1",
+        "TAGTYPE_ID3V2",
+        "TAGTYPE_VORBISCOMMENT",
+        "TAGTYPE_SHOUTCAST",
+        "TAGTYPE_ICECAST",
+        "TAGTYPE_ASF",
+        "TAGTYPE_MIDI",
+        "TAGTYPE_PLAYLIST",
+        "TAGTYPE_FMOD",
+        "TAGTYPE_USER",
+        "TAGTYPE_MAX"
+    )
+
+    FMOD_TAGDATATYPE.values(
+        "TAGDATATYPE_BINARY".."0",
+        "TAGDATATYPE_INT",
+        "TAGDATATYPE_FLOAT",
+        "TAGDATATYPE_STRING",
+        "TAGDATATYPE_STRING_UTF16",
+        "TAGDATATYPE_STRING_UTF16BE",
+        "TAGDATATYPE_STRING_UTF8",
+        "TAGDATATYPE_MAX"
+    )
+
+    FMOD_PORT_TYPE.values(
+        "PORT_TYPE_MUSIC".."0",
+        "PORT_TYPE_COPYRIGHT_MUSIC",
+        "PORT_TYPE_VOICE",
+        "PORT_TYPE_CONTROLLER",
+        "PORT_TYPE_PERSONAL",
+        "PORT_TYPE_VIBRATION",
+        "PORT_TYPE_AUX",
+        "PORT_TYPE_PASSTHROUGH",
+        "PORT_TYPE_VR_VIBRATION",
+        "PORT_TYPE_MAX"
+    )
+
+    FMOD_DSP_TYPE.values(
+        "DSP_TYPE_UNKNOWN".."0",
+        "DSP_TYPE_MIXER",
+        "DSP_TYPE_OSCILLATOR",
+        "DSP_TYPE_LOWPASS",
+        "DSP_TYPE_ITLOWPASS",
+        "DSP_TYPE_HIGHPASS",
+        "DSP_TYPE_ECHO",
+        "DSP_TYPE_FADER",
+        "DSP_TYPE_FLANGE",
+        "DSP_TYPE_DISTORTION",
+        "DSP_TYPE_NORMALIZE",
+        "DSP_TYPE_LIMITER",
+        "DSP_TYPE_PARAMEQ",
+        "DSP_TYPE_PITCHSHIFT",
+        "DSP_TYPE_CHORUS",
+        "DSP_TYPE_ITECHO",
+        "DSP_TYPE_COMPRESSOR",
+        "DSP_TYPE_SFXREVERB",
+        "DSP_TYPE_LOWPASS_SIMPLE",
+        "DSP_TYPE_DELAY",
+        "DSP_TYPE_TREMOLO",
+        "DSP_TYPE_SEND",
+        "DSP_TYPE_RETURN",
+        "DSP_TYPE_HIGHPASS_SIMPLE",
+        "DSP_TYPE_PAN",
+        "DSP_TYPE_THREE_EQ",
+        "DSP_TYPE_FFT",
+        "DSP_TYPE_LOUDNESS_METER",
+        "DSP_TYPE_CONVOLUTIONREVERB",
+        "DSP_TYPE_CHANNELMIX",
+        "DSP_TYPE_TRANSCEIVER",
+        "DSP_TYPE_OBJECTPAN",
+        "DSP_TYPE_MULTIBAND_EQ",
+        "DSP_TYPE_MULTIBAND_DYNAMICS",
+        "DSP_TYPE_MAX"
+    )
+
+    FMOD_DSP_OSCILLATOR.values(
+        "DSP_OSCILLATOR_TYPE".."0",
+        "DSP_OSCILLATOR_RATE"
+    )
+
+    FMOD_DSP_LOWPASS.values(
+        "DSP_LOWPASS_CUTOFF".."0",
+        "DSP_LOWPASS_RESONANCE"
+    )
+
+    FMOD_DSP_ITLOWPASS.values(
+        "DSP_ITLOWPASS_CUTOFF".."0",
+        "DSP_ITLOWPASS_RESONANCE"
+    )
+
+    FMOD_DSP_HIGHPASS.values(
+        "DSP_HIGHPASS_CUTOFF".."0",
+        "DSP_HIGHPASS_RESONANCE"
+    )
+
+    FMOD_DSP_ECHO.values(
+        "DSP_ECHO_DELAY".."0",
+        "DSP_ECHO_FEEDBACK",
+        "DSP_ECHO_DRYLEVEL",
+        "DSP_ECHO_WETLEVEL",
+        "DSP_ECHO_DELAYCHANGEMODE"
+    )
+
+    "FMOD_DSP_ECHO_DELAYCHANGEMODE_TYPE".enum(
+        "DSP_ECHO_DELAYCHANGEMODE_FADE".."0",
+        "DSP_ECHO_DELAYCHANGEMODE_LERP",
+        "DSP_ECHO_DELAYCHANGEMODE_NONE"
+    )
+
+    FMOD_DSP_FADER.values(
+        "DSP_FADER_GAIN".."0",
+        "DSP_FADER_OVERALL_GAIN"
+    )
+
+    FMOD_DSP_FLANGE.values(
+        "DSP_FLANGE_MIX".."0",
+        "DSP_FLANGE_DEPTH",
+        "DSP_FLANGE_RATE"
+    )
+
+    FMOD_DSP_DISTORTION.values(
+        "DSP_DISTORTION_LEVEL".."0"
+    )
+
+    FMOD_DSP_NORMALIZE.values(
+        "DSP_NORMALIZE_FADETIME".."0",
+        "DSP_NORMALIZE_THRESHOLD",
+        "DSP_NORMALIZE_MAXAMP"
+    )
+
+    FMOD_DSP_LIMITER.values(
+        "DSP_LIMITER_RELEASETIME".."0",
+        "DSP_LIMITER_CEILING",
+        "DSP_LIMITER_MAXIMIZERGAIN",
+        "DSP_LIMITER_MODE"
+    )
+
+    FMOD_DSP_PARAMEQ.values(
+        "DSP_PARAMEQ_CENTER".."0",
+        "DSP_PARAMEQ_BANDWIDTH",
+        "DSP_PARAMEQ_GAIN"
+    )
+
+    FMOD_DSP_MULTIBAND_EQ.values(
+        "DSP_MULTIBAND_EQ_A_FILTER".."0",
+        "DSP_MULTIBAND_EQ_A_FREQUENCY",
+        "DSP_MULTIBAND_EQ_A_Q",
+        "DSP_MULTIBAND_EQ_A_GAIN",
+        "DSP_MULTIBAND_EQ_B_FILTER",
+        "DSP_MULTIBAND_EQ_B_FREQUENCY",
+        "DSP_MULTIBAND_EQ_B_Q",
+        "DSP_MULTIBAND_EQ_B_GAIN",
+        "DSP_MULTIBAND_EQ_C_FILTER",
+        "DSP_MULTIBAND_EQ_C_FREQUENCY",
+        "DSP_MULTIBAND_EQ_C_Q",
+        "DSP_MULTIBAND_EQ_C_GAIN",
+        "DSP_MULTIBAND_EQ_D_FILTER",
+        "DSP_MULTIBAND_EQ_D_FREQUENCY",
+        "DSP_MULTIBAND_EQ_D_Q",
+        "DSP_MULTIBAND_EQ_D_GAIN",
+        "DSP_MULTIBAND_EQ_E_FILTER",
+        "DSP_MULTIBAND_EQ_E_FREQUENCY",
+        "DSP_MULTIBAND_EQ_E_Q",
+        "DSP_MULTIBAND_EQ_E_GAIN"
+    )
+
+    FMOD_DSP_MULTIBAND_EQ_FILTER_TYPE.values(
+        "DSP_MULTIBAND_EQ_FILTER_DISABLED".."0",
+        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_12DB",
+        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_24DB",
+        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_48DB",
+        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_12DB",
+        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_24DB",
+        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_48DB",
+        "DSP_MULTIBAND_EQ_FILTER_LOWSHELF",
+        "DSP_MULTIBAND_EQ_FILTER_HIGHSHELF",
+        "DSP_MULTIBAND_EQ_FILTER_PEAKING",
+        "DSP_MULTIBAND_EQ_FILTER_BANDPASS",
+        "DSP_MULTIBAND_EQ_FILTER_NOTCH",
+        "DSP_MULTIBAND_EQ_FILTER_ALLPASS",
+        "DSP_MULTIBAND_EQ_FILTER_LOWPASS_6DB",
+        "DSP_MULTIBAND_EQ_FILTER_HIGHPASS_6DB",
+    )
+
+    "FMOD_DSP_MULTIBAND_DYNAMICS".enum(
+        "DSP_MULTIBAND_DYNAMICS_LOWER_FREQUENCY".."0",
+        "DSP_MULTIBAND_DYNAMICS_UPPER_FREQUENCY",
+        "DSP_MULTIBAND_DYNAMICS_LINKED",
+        "DSP_MULTIBAND_DYNAMICS_USE_SIDECHAIN",
+        "DSP_MULTIBAND_DYNAMICS_A_MODE",
+        "DSP_MULTIBAND_DYNAMICS_A_GAIN",
+        "DSP_MULTIBAND_DYNAMICS_A_THRESHOLD",
+        "DSP_MULTIBAND_DYNAMICS_A_RATIO",
+        "DSP_MULTIBAND_DYNAMICS_A_ATTACK",
+        "DSP_MULTIBAND_DYNAMICS_A_RELEASE",
+        "DSP_MULTIBAND_DYNAMICS_A_GAIN_MAKEUP",
+        "DSP_MULTIBAND_DYNAMICS_A_RESPONSE_DATA",
+        "DSP_MULTIBAND_DYNAMICS_B_MODE",
+        "DSP_MULTIBAND_DYNAMICS_B_GAIN",
+        "DSP_MULTIBAND_DYNAMICS_B_THRESHOLD",
+        "DSP_MULTIBAND_DYNAMICS_B_RATIO",
+        "DSP_MULTIBAND_DYNAMICS_B_ATTACK",
+        "DSP_MULTIBAND_DYNAMICS_B_RELEASE",
+        "DSP_MULTIBAND_DYNAMICS_B_GAIN_MAKEUP",
+        "DSP_MULTIBAND_DYNAMICS_B_RESPONSE_DATA",
+        "DSP_MULTIBAND_DYNAMICS_C_MODE",
+        "DSP_MULTIBAND_DYNAMICS_C_GAIN",
+        "DSP_MULTIBAND_DYNAMICS_C_THRESHOLD",
+        "DSP_MULTIBAND_DYNAMICS_C_RATIO",
+        "DSP_MULTIBAND_DYNAMICS_C_ATTACK",
+        "DSP_MULTIBAND_DYNAMICS_C_RELEASE",
+        "DSP_MULTIBAND_DYNAMICS_C_GAIN_MAKEUP",
+        "DSP_MULTIBAND_DYNAMICS_C_RESPONSE_DATA"
+    )
+
+    "FMOD_DSP_MULTIBAND_DYNAMICS_MODE_TYPE".enum(
+        "DSP_MULTIBAND_DYNAMICS_MODE_DISABLED".."0",
+        "DSP_MULTIBAND_DYNAMICS_MODE_COMPRESS_UP",
+        "DSP_MULTIBAND_DYNAMICS_MODE_COMPRESS_DOWN",
+        "DSP_MULTIBAND_DYNAMICS_MODE_EXPAND_UP",
+        "DSP_MULTIBAND_DYNAMICS_MODE_EXPAND_DOWN"
+    )
+
+    FMOD_DSP_PITCHSHIFT.values(
+        "DSP_PITCHSHIFT_PITCH".."0",
+        "DSP_PITCHSHIFT_FFTSIZE",
+        "DSP_PITCHSHIFT_OVERLAP",
+        "DSP_PITCHSHIFT_MAXCHANNELS"
+    )
+
+    FMOD_DSP_CHORUS.values(
+        "DSP_CHORUS_MIX".."0",
+        "DSP_CHORUS_RATE",
+        "DSP_CHORUS_DEPTH"
+    )
+
+    FMOD_DSP_ITECHO.values(
+        "DSP_ITECHO_WETDRYMIX".."0",
+        "DSP_ITECHO_FEEDBACK",
+        "DSP_ITECHO_LEFTDELAY",
+        "DSP_ITECHO_RIGHTDELAY",
+        "DSP_ITECHO_PANDELAY"
+    )
+
+    FMOD_DSP_COMPRESSOR.values(
+        "DSP_COMPRESSOR_THRESHOLD".."0",
+        "DSP_COMPRESSOR_RATIO",
+        "DSP_COMPRESSOR_ATTACK",
+        "DSP_COMPRESSOR_RELEASE",
+        "DSP_COMPRESSOR_GAINMAKEUP",
+        "DSP_COMPRESSOR_USESIDECHAIN",
+        "DSP_COMPRESSOR_LINKED"
+    )
+
+    FMOD_DSP_SFXREVERB.values(
+        "DSP_SFXREVERB_DECAYTIME".."0",
+        "DSP_SFXREVERB_EARLYDELAY",
+        "DSP_SFXREVERB_LATEDELAY",
+        "DSP_SFXREVERB_HFREFERENCE",
+        "DSP_SFXREVERB_HFDECAYRATIO",
+        "DSP_SFXREVERB_DIFFUSION",
+        "DSP_SFXREVERB_DENSITY",
+        "DSP_SFXREVERB_LOWSHELFFREQUENCY",
+        "DSP_SFXREVERB_LOWSHELFGAIN",
+        "DSP_SFXREVERB_HIGHCUT",
+        "DSP_SFXREVERB_EARLYLATEMIX",
+        "DSP_SFXREVERB_WETLEVEL",
+        "DSP_SFXREVERB_DRYLEVEL"
+    )
+
+    FMOD_DSP_LOWPASS_SIMPLE.values(
+        "DSP_LOWPASS_SIMPLE_CUTOFF".."0"
+    )
+
+    FMOD_DSP_DELAY.values(
+        "DSP_DELAY_CH0".."0",
+        "DSP_DELAY_CH1",
+        "DSP_DELAY_CH2",
+        "DSP_DELAY_CH3",
+        "DSP_DELAY_CH4",
+        "DSP_DELAY_CH5",
+        "DSP_DELAY_CH6",
+        "DSP_DELAY_CH7",
+        "DSP_DELAY_CH8",
+        "DSP_DELAY_CH9",
+        "DSP_DELAY_CH10",
+        "DSP_DELAY_CH11",
+        "DSP_DELAY_CH12",
+        "DSP_DELAY_CH13",
+        "DSP_DELAY_CH14",
+        "DSP_DELAY_CH15",
+        "DSP_DELAY_MAXDELAY"
+    )
+
+    FMOD_DSP_TREMOLO.values(
+        "DSP_TREMOLO_FREQUENCY".."0",
+        "DSP_TREMOLO_DEPTH",
+        "DSP_TREMOLO_SHAPE",
+        "DSP_TREMOLO_SKEW",
+        "DSP_TREMOLO_DUTY",
+        "DSP_TREMOLO_SQUARE",
+        "DSP_TREMOLO_PHASE",
+        "DSP_TREMOLO_SPREAD"
+    )
+
+    FMOD_DSP_SEND.values(
+        "DSP_SEND_RETURNID".."0",
+        "DSP_SEND_LEVEL"
+    )
+
+    FMOD_DSP_RETURN.values(
+        "DSP_RETURN_ID".."0",
+        "DSP_RETURN_INPUT_SPEAKER_MODE"
+    )
+
+    FMOD_DSP_HIGHPASS_SIMPLE.values(
+        "DSP_HIGHPASS_SIMPLE_CUTOFF".."0"
+    )
+
+    FMOD_DSP_PAN_2D_STEREO_MODE_TYPE.values(
+        "DSP_PAN_2D_STEREO_MODE_DISTRIBUTED".."0",
+        "DSP_PAN_2D_STEREO_MODE_DISCRETE"
+    )
+
+    FMOD_DSP_PAN_MODE_TYPE.values(
+        "DSP_PAN_MODE_MONO".."0",
+        "DSP_PAN_MODE_STEREO",
+        "DSP_PAN_MODE_SURROUND"
+    )
+
+    FMOD_DSP_PAN_3D_ROLLOFF_TYPE.values(
+        "DSP_PAN_3D_ROLLOFF_LINEARSQUARED".."0",
+        "DSP_PAN_3D_ROLLOFF_LINEAR",
+        "DSP_PAN_3D_ROLLOFF_INVERSE",
+        "DSP_PAN_3D_ROLLOFF_INVERSETAPERED",
+        "DSP_PAN_3D_ROLLOFF_CUSTOM"
+    )
+
+    FMOD_DSP_PAN_3D_EXTENT_MODE_TYPE.values(
+        "DSP_PAN_3D_EXTENT_MODE_AUTO".."0",
+        "DSP_PAN_3D_EXTENT_MODE_USER",
+        "DSP_PAN_3D_EXTENT_MODE_OFF"
+    )
+
+    FMOD_DSP_PAN.values(
+        "DSP_PAN_MODE".."0",
+        "DSP_PAN_2D_STEREO_POSITION",
+        "DSP_PAN_2D_DIRECTION",
+        "DSP_PAN_2D_EXTENT",
+        "DSP_PAN_2D_ROTATION",
+        "DSP_PAN_2D_LFE_LEVEL",
+        "DSP_PAN_2D_STEREO_MODE",
+        "DSP_PAN_2D_STEREO_SEPARATION",
+        "DSP_PAN_2D_STEREO_AXIS",
+        "DSP_PAN_ENABLED_SPEAKERS",
+        "DSP_PAN_3D_POSITION",
+        "DSP_PAN_3D_ROLLOFF",
+        "DSP_PAN_3D_MIN_DISTANCE",
+        "DSP_PAN_3D_MAX_DISTANCE",
+        "DSP_PAN_3D_EXTENT_MODE",
+        "DSP_PAN_3D_SOUND_SIZE",
+        "DSP_PAN_3D_MIN_EXTENT",
+        "DSP_PAN_3D_PAN_BLEND",
+        "DSP_PAN_LFE_UPMIX_ENABLED",
+        "DSP_PAN_OVERALL_GAIN",
+        "DSP_PAN_SURROUND_SPEAKER_MODE",
+        "DSP_PAN_2D_HEIGHT_BLEND",
+        "DSP_PAN_ATTENUATION_RANGE",
+        "DSP_PAN_OVERRIDE_RANGE"
+    )
+
+    FMOD_DSP_THREE_EQ_CROSSOVERSLOPE_TYPE.values(
+        "DSP_THREE_EQ_CROSSOVERSLOPE_12DB".."0",
+        "DSP_THREE_EQ_CROSSOVERSLOPE_24DB",
+        "DSP_THREE_EQ_CROSSOVERSLOPE_48DB"
+    )
+
+    FMOD_DSP_THREE_EQ.values(
+        "DSP_THREE_EQ_LOWGAIN".."0",
+        "DSP_THREE_EQ_MIDGAIN",
+        "DSP_THREE_EQ_HIGHGAIN",
+        "DSP_THREE_EQ_LOWCROSSOVER",
+        "DSP_THREE_EQ_HIGHCROSSOVER",
+        "DSP_THREE_EQ_CROSSOVERSLOPE"
+    )
+
+    FMOD_DSP_FFT_WINDOW.values(
+        "DSP_FFT_WINDOW_RECT".."0",
+        "DSP_FFT_WINDOW_TRIANGLE",
+        "DSP_FFT_WINDOW_HAMMING",
+        "DSP_FFT_WINDOW_HANNING",
+        "DSP_FFT_WINDOW_BLACKMAN",
+        "DSP_FFT_WINDOW_BLACKMANHARRIS"
+    )
+
+    "FMOD_DSP_FFT_DOWNMIX_TYPE".enum(
+        "DSP_FFT_DOWNMIX_NONE",
+        "DSP_FFT_DOWNMIX_MONO"
+    )
+
+    FMOD_DSP_FFT.values(
+        "DSP_FFT_WINDOWSIZE".."0",
+        "DSP_FFT_WINDOW",
+        "DSP_FFT_BAND_START_FREQ",
+        "DSP_FFT_BAND_STOP_FREQ",
+        "DSP_FFT_SPECTRUMDATA",
+        "DSP_FFT_RMS",
+        "DSP_FFT_SPECTRAL_CENTROID",
+        "DSP_FFT_IMMEDIATE_MODE",
+        "DSP_FFT_DOWNMIX",
+        "DSP_FFT_CHANNEL"
+    )
+
+    FMOD_DSP_LOUDNESS_METER.values(
+        "DSP_LOUDNESS_METER_STATE".."0",
+        "DSP_LOUDNESS_METER_WEIGHTING",
+        "DSP_LOUDNESS_METER_INFO"
+    )
+
+    FMOD_DSP_LOUDNESS_METER_STATE_TYPE.values(
+        "DSP_LOUDNESS_METER_STATE_RESET_INTEGRATED".."-3",
+        "DSP_LOUDNESS_METER_STATE_RESET_MAXPEAK",
+        "DSP_LOUDNESS_METER_STATE_RESET_ALL",
+        "DSP_LOUDNESS_METER_STATE_PAUSED",
+        "DSP_LOUDNESS_METER_STATE_ANALYZING"
+    )
+
+    FMOD_DSP_CONVOLUTION_REVERB.values(
+        "DSP_CONVOLUTION_REVERB_PARAM_IR".."0",
+        "DSP_CONVOLUTION_REVERB_PARAM_WET",
+        "DSP_CONVOLUTION_REVERB_PARAM_DRY",
+        "DSP_CONVOLUTION_REVERB_PARAM_LINKED"
+    )
+
+    FMOD_DSP_CHANNELMIX_OUTPUT.values(
+        "DSP_CHANNELMIX_OUTPUT_DEFAULT".."0",
+        "DSP_CHANNELMIX_OUTPUT_ALLMONO",
+        "DSP_CHANNELMIX_OUTPUT_ALLSTEREO",
+        "DSP_CHANNELMIX_OUTPUT_ALLQUAD",
+        "DSP_CHANNELMIX_OUTPUT_ALL5POINT1",
+        "DSP_CHANNELMIX_OUTPUT_ALL7POINT1",
+        "DSP_CHANNELMIX_OUTPUT_ALLLFE",
+        "DSP_CHANNELMIX_OUTPUT_ALL7POINT1POINT4"
+    )
+
+    FMOD_DSP_CHANNELMIX.values(
+        "DSP_CHANNELMIX_OUTPUTGROUPING".."0",
+        "DSP_CHANNELMIX_GAIN_CH0",
+        "DSP_CHANNELMIX_GAIN_CH1",
+        "DSP_CHANNELMIX_GAIN_CH2",
+        "DSP_CHANNELMIX_GAIN_CH3",
+        "DSP_CHANNELMIX_GAIN_CH4",
+        "DSP_CHANNELMIX_GAIN_CH5",
+        "DSP_CHANNELMIX_GAIN_CH6",
+        "DSP_CHANNELMIX_GAIN_CH7",
+        "DSP_CHANNELMIX_GAIN_CH8",
+        "DSP_CHANNELMIX_GAIN_CH9",
+        "DSP_CHANNELMIX_GAIN_CH10",
+        "DSP_CHANNELMIX_GAIN_CH11",
+        "DSP_CHANNELMIX_GAIN_CH12",
+        "DSP_CHANNELMIX_GAIN_CH13",
+        "DSP_CHANNELMIX_GAIN_CH14",
+        "DSP_CHANNELMIX_GAIN_CH15",
+        "DSP_CHANNELMIX_GAIN_CH16",
+        "DSP_CHANNELMIX_GAIN_CH17",
+        "DSP_CHANNELMIX_GAIN_CH18",
+        "DSP_CHANNELMIX_GAIN_CH19",
+        "DSP_CHANNELMIX_GAIN_CH20",
+        "DSP_CHANNELMIX_GAIN_CH21",
+        "DSP_CHANNELMIX_GAIN_CH22",
+        "DSP_CHANNELMIX_GAIN_CH23",
+        "DSP_CHANNELMIX_GAIN_CH24",
+        "DSP_CHANNELMIX_GAIN_CH25",
+        "DSP_CHANNELMIX_GAIN_CH26",
+        "DSP_CHANNELMIX_GAIN_CH27",
+        "DSP_CHANNELMIX_GAIN_CH28",
+        "DSP_CHANNELMIX_GAIN_CH29",
+        "DSP_CHANNELMIX_GAIN_CH30",
+        "DSP_CHANNELMIX_GAIN_CH31",
+        "DSP_CHANNELMIX_OUTPUT_CH0",
+        "DSP_CHANNELMIX_OUTPUT_CH1",
+        "DSP_CHANNELMIX_OUTPUT_CH2",
+        "DSP_CHANNELMIX_OUTPUT_CH3",
+        "DSP_CHANNELMIX_OUTPUT_CH4",
+        "DSP_CHANNELMIX_OUTPUT_CH5",
+        "DSP_CHANNELMIX_OUTPUT_CH6",
+        "DSP_CHANNELMIX_OUTPUT_CH7",
+        "DSP_CHANNELMIX_OUTPUT_CH8",
+        "DSP_CHANNELMIX_OUTPUT_CH9",
+        "DSP_CHANNELMIX_OUTPUT_CH10",
+        "DSP_CHANNELMIX_OUTPUT_CH11",
+        "DSP_CHANNELMIX_OUTPUT_CH12",
+        "DSP_CHANNELMIX_OUTPUT_CH13",
+        "DSP_CHANNELMIX_OUTPUT_CH14",
+        "DSP_CHANNELMIX_OUTPUT_CH15",
+        "DSP_CHANNELMIX_OUTPUT_CH16",
+        "DSP_CHANNELMIX_OUTPUT_CH17",
+        "DSP_CHANNELMIX_OUTPUT_CH18",
+        "DSP_CHANNELMIX_OUTPUT_CH19",
+        "DSP_CHANNELMIX_OUTPUT_CH20",
+        "DSP_CHANNELMIX_OUTPUT_CH21",
+        "DSP_CHANNELMIX_OUTPUT_CH22",
+        "DSP_CHANNELMIX_OUTPUT_CH23",
+        "DSP_CHANNELMIX_OUTPUT_CH24",
+        "DSP_CHANNELMIX_OUTPUT_CH25",
+        "DSP_CHANNELMIX_OUTPUT_CH26",
+        "DSP_CHANNELMIX_OUTPUT_CH27",
+        "DSP_CHANNELMIX_OUTPUT_CH28",
+        "DSP_CHANNELMIX_OUTPUT_CH29",
+        "DSP_CHANNELMIX_OUTPUT_CH30",
+        "DSP_CHANNELMIX_OUTPUT_CH31"
+    )
+
+    FMOD_DSP_TRANSCEIVER_SPEAKERMODE.values(
+        "DSP_TRANSCEIVER_SPEAKERMODE_AUTO".."-1",
+        "DSP_TRANSCEIVER_SPEAKERMODE_MONO",
+        "DSP_TRANSCEIVER_SPEAKERMODE_STEREO",
+        "DSP_TRANSCEIVER_SPEAKERMODE_SURROUND"
+    )
+
+    FMOD_DSP_TRANSCEIVER.values(
+        "DSP_TRANSCEIVER_TRANSMIT".."0",
+        "DSP_TRANSCEIVER_GAIN",
+        "DSP_TRANSCEIVER_CHANNEL",
+        "DSP_TRANSCEIVER_TRANSMITSPEAKERMODE"
+    )
+
+    FMOD_DSP_OBJECTPAN.values(
+        "DSP_OBJECTPAN_3D_POSITION".."0",
+        "DSP_OBJECTPAN_3D_ROLLOFF",
+        "DSP_OBJECTPAN_3D_MIN_DISTANCE",
+        "DSP_OBJECTPAN_3D_MAX_DISTANCE",
+        "DSP_OBJECTPAN_3D_EXTENT_MODE",
+        "DSP_OBJECTPAN_3D_SOUND_SIZE",
+        "DSP_OBJECTPAN_3D_MIN_EXTENT",
+        "DSP_OBJECTPAN_OVERALL_GAIN",
+        "DSP_OBJECTPAN_OUTPUTGAIN",
+        "DSP_OBJECTPAN_ATTENUATION_RANGE",
+        "DSP_OBJECTPAN_OVERRIDE_RANGE"
+    )
+
+    FMOD_DSP_PROCESS_OPERATION.values(
+        "DSP_PROCESS_PERFORM".."0",
+        "DSP_PROCESS_QUERY"
+    )
+
+    FMOD_DSP_PAN_SURROUND_FLAGS.values(
+        "DSP_PAN_SURROUND_DEFAULT".."0",
+        "DSP_PAN_SURROUND_ROTATION_NOT_BIASED"
+    )
+
+    FMOD_DSP_PARAMETER_TYPE.values(
+        "DSP_PARAMETER_TYPE_FLOAT".."0",
+        "DSP_PARAMETER_TYPE_INT",
+        "DSP_PARAMETER_TYPE_BOOL",
+        "DSP_PARAMETER_TYPE_DATA",
+        "DSP_PARAMETER_TYPE_MAX"
+    )
+
+    FMOD_DSP_PARAMETER_FLOAT_MAPPING_TYPE.values(
+        "DSP_PARAMETER_FLOAT_MAPPING_TYPE_LINEAR".."0",
+        "DSP_PARAMETER_FLOAT_MAPPING_TYPE_AUTO",
+        "DSP_PARAMETER_FLOAT_MAPPING_TYPE_PIECEWISE_LINEAR"
+    )
+
+    FMOD_DSP_PARAMETER_DATA_TYPE.values(
+        "DSP_PARAMETER_DATA_TYPE_USER".."0",
+        "DSP_PARAMETER_DATA_TYPE_OVERALLGAIN".."-1",
+        "DSP_PARAMETER_DATA_TYPE_3DATTRIBUTES".."-2",
+        "DSP_PARAMETER_DATA_TYPE_SIDECHAIN".."-3",
+        "DSP_PARAMETER_DATA_TYPE_FFT".."-4",
+        "DSP_PARAMETER_DATA_TYPE_3DATTRIBUTES_MULTI".."-5",
+        "DSP_PARAMETER_DATA_TYPE_ATTENUATION_RANGE".."-6",
+        "DSP_PARAMETER_DATA_TYPE_DYNAMIC_RESPONSE".."-7",
+        "DSP_PARAMETER_DATA_TYPE_FINITE_LENGTH".."-8"
     )
 
     customMethod("""

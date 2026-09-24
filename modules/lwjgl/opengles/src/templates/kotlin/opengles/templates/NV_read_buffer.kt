@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_read_buffer = "NVReadBuffer".nativeClassGLES("NV_read_buffer", postfix = NV) {
-    IntConstant(
+    ints(
         "READ_BUFFER_NV"..0x0C02
     )
 

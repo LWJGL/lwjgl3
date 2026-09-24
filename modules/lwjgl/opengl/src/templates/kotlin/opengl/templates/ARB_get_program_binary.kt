@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_get_program_binary = "ARBGetProgramBinary".nativeClassGL("ARB_get_program_binary") {
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_RETRIEVABLE_HINT"..0x8257
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_LENGTH"..0x8741
     )
 
-    IntConstant(
+    ints(
         "NUM_PROGRAM_BINARY_FORMATS"..0x87FE,
         "PROGRAM_BINARY_FORMATS"..0x87FF
     )

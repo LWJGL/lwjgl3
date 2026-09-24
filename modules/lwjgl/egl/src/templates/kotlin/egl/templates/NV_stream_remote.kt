@@ -8,21 +8,21 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_stream_remote = "NVStreamRemote".nativeClassEGL("NV_stream_remote", postfix = NV) {
-    IntConstant(
+    ints(
         "STREAM_STATE_INITIALIZING_NV"..0x3240
     )
 
-    IntConstant(
+    ints(
         "STREAM_TYPE_NV"..0x3241,
         "STREAM_PROTOCOL_NV"..0x3242,
         "STREAM_ENDPOINT_NV"..0x3243
     )
 
-    IntConstant(
+    ints(
         "STREAM_LOCAL_NV"..0x3244
     )
 
-    IntConstant(
+    ints(
         "STREAM_CROSS_OBJECT_NV"..0x334D,
         "STREAM_CROSS_DISPLAY_NV"..0x334E,
         "STREAM_CROSS_PROCESS_NV"..0x3245,
@@ -30,11 +30,11 @@ val NV_stream_remote = "NVStreamRemote".nativeClassEGL("NV_stream_remote", postf
         "STREAM_CROSS_SYSTEM_NV"..0x334F
     )
 
-    IntConstant(
+    ints(
         "STREAM_PROTOCOL_FD_NV"..0x3246
     )
 
-    IntConstant(
+    ints(
         "STREAM_PRODUCER_NV"..0x3247,
         "STREAM_CONSUMER_NV"..0x3248
     )

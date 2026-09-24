@@ -9,7 +9,7 @@ import opencl.*
 
 val khr_fp16 = "KHRFP16".nativeClassCL("khr_fp16", KHR) {
 
-    IntConstant(
+    ints(
         "DEVICE_HALF_FP_CONFIG"..0x1033
     )
 

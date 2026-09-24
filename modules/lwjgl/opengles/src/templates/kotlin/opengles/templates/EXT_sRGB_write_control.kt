@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_sRGB_write_control = "EXTSRGBWriteControl".nativeClassGLES("EXT_sRGB_write_control", postfix = EXT) {
-    IntConstant(
+    ints(
         "FRAMEBUFFER_SRGB_EXT"..0x8DB9
     )
 }

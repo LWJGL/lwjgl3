@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_fragment_shader_barycentric = "NVFragmentShaderBarycentric".nativeClassVK("NV_fragment_shader_barycentric", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_FRAGMENT_SHADER_BARYCENTRIC_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME".."VK_NV_fragment_shader_barycentric"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_NV".."1000203000"
     )
 }

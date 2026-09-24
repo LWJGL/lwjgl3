@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val OCULUS_audio_device_guid = "OCULUSAudioDeviceGuid".nativeClassXR("OCULUS_audio_device_guid", type = "instance", postfix = "OCULUS") {
-    IntConstant(
+    ints(
         "OCULUS_audio_device_guid_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "OCULUS_AUDIO_DEVICE_GUID_EXTENSION_NAME".."XR_OCULUS_audio_device_guid"
     )
 
-    EnumConstant(
+    ints(
         "MAX_AUDIO_DEVICE_STR_SIZE_OCULUS".."128"
     )
 

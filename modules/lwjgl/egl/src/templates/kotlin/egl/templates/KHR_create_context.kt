@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_create_context = "KHRCreateContext".nativeClassEGL("KHR_create_context", postfix = KHR) {
-    IntConstant(
+    ints(
         "CONTEXT_MAJOR_VERSION_KHR"..0x3098,
         "CONTEXT_MINOR_VERSION_KHR"..0x30FB,
         "CONTEXT_FLAGS_KHR"..0x30FC,

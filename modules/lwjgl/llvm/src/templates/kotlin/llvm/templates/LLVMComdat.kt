@@ -13,12 +13,12 @@ val LLVMComdat = "LLVMComdat".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    EnumConstant(
-        "AnyComdatSelectionKind".enum("0"),
-        "ExactMatchComdatSelectionKind".enum,
-        "LargestComdatSelectionKind".enum,
-        "NoDeduplicateComdatSelectionKind".enum,
-        "SameSizeComdatSelectionKind".enum
+    LLVMComdatSelectionKind.values(
+        "AnyComdatSelectionKind".."0",
+        "ExactMatchComdatSelectionKind",
+        "LargestComdatSelectionKind",
+        "NoDeduplicateComdatSelectionKind",
+        "SameSizeComdatSelectionKind"
     )
 
     LLVMComdatRef(

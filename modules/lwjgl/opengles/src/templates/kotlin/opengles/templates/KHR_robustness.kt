@@ -8,23 +8,23 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val KHR_robustness = "KHRRobustness".nativeClassGLES("KHR_robustness", postfix = KHR) {
-    IntConstant(
+    ints(
         "GUILTY_CONTEXT_RESET_KHR"..0x8253,
         "INNOCENT_CONTEXT_RESET_KHR"..0x8254,
         "UNKNOWN_CONTEXT_RESET_KHR"..0x8255
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_ROBUST_ACCESS_KHR"..0x90F3,
         "RESET_NOTIFICATION_STRATEGY_KHR"..0x8256
     )
 
-    IntConstant(
+    ints(
         "LOSE_CONTEXT_ON_RESET_KHR"..0x8252,
         "NO_RESET_NOTIFICATION_KHR"..0x8261
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_LOST_KHR"..0x0507
     )
 

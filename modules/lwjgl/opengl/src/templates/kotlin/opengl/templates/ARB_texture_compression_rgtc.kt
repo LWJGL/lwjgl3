@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_compression_rgtc = "ARBTextureCompressionRGTC".nativeClassGL("ARB_texture_compression_rgtc") {
-    IntConstant(
+    ints(
         "COMPRESSED_RED_RGTC1"..0x8DBB,
         "COMPRESSED_SIGNED_RED_RGTC1"..0x8DBC,
         "COMPRESSED_RG_RGTC2"..0x8DBD,

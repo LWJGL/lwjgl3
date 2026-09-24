@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val qcom_ext_host_ptr_iocoherent = "QCOMEXTHostPtrIOCoherent".nativeClassCL("qcom_ext_host_ptr_iocoherent", QCOM) {
-    IntConstant(
+    ints(
         "MEM_HOST_IOCOHERENT_QCOM"..0x40A9
     )
 }

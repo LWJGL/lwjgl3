@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_audio = "SDLAudio".nativeClassSDL("SDL_audio") {
-    IntConstant(
+    ints(
         "AUDIO_MASK_BITSIZE"..0xFF,
         "AUDIO_MASK_FLOAT".."1 << 8",
         "AUDIO_MASK_BIG_ENDIAN".."1 << 12",
@@ -24,19 +24,19 @@ val SDL_audio = "SDLAudio".nativeClassSDL("SDL_audio") {
         uint32_t("size")
     )
 
-    EnumConstant(
-        "AUDIO_UNKNOWN".enum("0x0000"),
-        "AUDIO_U8".enum("0x0008"),
-        "AUDIO_S8".enum("0x8008"),
-        "AUDIO_S16LE".enum("0x8010"),
-        "AUDIO_S16BE".enum("0x9010"),
-        "AUDIO_S32LE".enum("0x8020"),
-        "AUDIO_S32BE".enum("0x9020"),
-        "AUDIO_F32LE".enum("0x8120"),
-        "AUDIO_F32BE".enum("0x9120"),
-        "AUDIO_S16".enum("ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN ? SDL_AUDIO_S16LE : SDL_AUDIO_S16BE"),
-        "AUDIO_S32".enum("ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN ? SDL_AUDIO_S32LE : SDL_AUDIO_S32BE"),
-        "AUDIO_F32".enum("ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN ? SDL_AUDIO_F32LE : SDL_AUDIO_F32BE")
+    SDL_AudioFormat.values(
+        "AUDIO_UNKNOWN".."0x0000",
+        "AUDIO_U8".."0x0008",
+        "AUDIO_S8".."0x8008",
+        "AUDIO_S16LE".."0x8010",
+        "AUDIO_S16BE".."0x9010",
+        "AUDIO_S32LE".."0x8020",
+        "AUDIO_S32BE".."0x9020",
+        "AUDIO_F32LE".."0x8120",
+        "AUDIO_F32BE".."0x9120",
+        "AUDIO_S16".."ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN ? SDL_AUDIO_S16LE : SDL_AUDIO_S16BE",
+        "AUDIO_S32".."ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN ? SDL_AUDIO_S32LE : SDL_AUDIO_S32BE",
+        "AUDIO_F32".."ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN ? SDL_AUDIO_F32LE : SDL_AUDIO_F32BE"
     )
 
     macro(expression = "x & SDL_AUDIO_MASK_BITSIZE")..uint32_t("AUDIO_BITSIZE", SDL_AudioFormat("x"))
@@ -48,12 +48,12 @@ val SDL_audio = "SDLAudio".nativeClassSDL("SDL_audio") {
     macro(expression = "!SDL_AUDIO_ISFLOAT(x)")..bool("AUDIO_ISINT", SDL_AudioFormat("x"))
     macro(expression = "!SDL_AUDIO_ISSIGNED(x)")..bool("AUDIO_ISUNSIGNED", SDL_AudioFormat("x"))
 
-    IntConstant(
+    ints(
         "AUDIO_DEVICE_DEFAULT_PLAYBACK".."0xFFFFFFFF",
         "AUDIO_DEVICE_DEFAULT_RECORDING".."0xFFFFFFFE"
     )
 
-    StringConstant(
+    strings(
         "PROP_AUDIOSTREAM_AUTO_CLEANUP_BOOLEAN".."SDL.audiostream.auto_cleanup"
     )
 

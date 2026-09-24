@@ -12,24 +12,24 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-fetch.h
 
-    EnumConstant(
-        "BITS_TAG_FS_TYPE".enum("HB_TAG ('f','s','t','p')"),
-        "BITS_TAG_FS_SELECTION".enum("HB_TAG ('f','s','s','l')"),
-        "BITS_TAG_MAC_STYLE".enum("HB_TAG ('m','c','s','t')"),
-        "BITS_TAG_IS_FIXED_PITCH".enum("HB_TAG ('f','x','p','t')"),
-        "BITS_TAG_UNICODE_RANGE_1".enum("HB_TAG ('u','r','n','1')"),
-        "BITS_TAG_UNICODE_RANGE_2".enum("HB_TAG ('u','r','n','2')"),
-        "BITS_TAG_UNICODE_RANGE_3".enum("HB_TAG ('u','r','n','3')"),
-        "BITS_TAG_UNICODE_RANGE_4".enum("HB_TAG ('u','r','n','4')"),
-        "BITS_TAG_CODE_PAGE_RANGE_1".enum("HB_TAG ('c','p','r','1')"),
-        "BITS_TAG_CODE_PAGE_RANGE_2".enum("HB_TAG ('c','p','r','2')")
+    hb_ot_bits_tag_t.values(
+        "BITS_TAG_FS_TYPE".."HB_TAG ('f','s','t','p')",
+        "BITS_TAG_FS_SELECTION".."HB_TAG ('f','s','s','l')",
+        "BITS_TAG_MAC_STYLE".."HB_TAG ('m','c','s','t')",
+        "BITS_TAG_IS_FIXED_PITCH".."HB_TAG ('f','x','p','t')",
+        "BITS_TAG_UNICODE_RANGE_1".."HB_TAG ('u','r','n','1')",
+        "BITS_TAG_UNICODE_RANGE_2".."HB_TAG ('u','r','n','2')",
+        "BITS_TAG_UNICODE_RANGE_3".."HB_TAG ('u','r','n','3')",
+        "BITS_TAG_UNICODE_RANGE_4".."HB_TAG ('u','r','n','4')",
+        "BITS_TAG_CODE_PAGE_RANGE_1".."HB_TAG ('c','p','r','1')",
+        "BITS_TAG_CODE_PAGE_RANGE_2".."HB_TAG ('c','p','r','2')"
     )
 
-    EnumConstant(
-        "NUMBER_TAG_FONT_X_MIN".enum("HB_TAG ('x','m','i','n')"),
-        "NUMBER_TAG_FONT_Y_MIN".enum("HB_TAG ('y','m','i','n')"),
-        "NUMBER_TAG_FONT_X_MAX".enum("HB_TAG ('x','m','a','x')"),
-        "NUMBER_TAG_FONT_Y_MAX".enum("HB_TAG ('y','m','a','x')")
+    hb_ot_number_tag_t.values(
+        "NUMBER_TAG_FONT_X_MIN".."HB_TAG ('x','m','i','n')",
+        "NUMBER_TAG_FONT_Y_MIN".."HB_TAG ('y','m','i','n')",
+        "NUMBER_TAG_FONT_X_MAX".."HB_TAG ('x','m','a','x')",
+        "NUMBER_TAG_FONT_Y_MAX".."HB_TAG ('y','m','a','x')"
     )
 
     uint32_t(
@@ -48,10 +48,10 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-color.h
 
-    EnumConstant(
-        "COLOR_PALETTE_FLAG_DEFAULT".enum(0x00000000),
-        "COLOR_PALETTE_FLAG_USABLE_WITH_LIGHT_BACKGROUND".enum(0x00000001),
-        "COLOR_PALETTE_FLAG_USABLE_WITH_DARK_BACKGROUND".enum(0x00000002)
+    hb_ot_color_palette_flags_t.values(
+        "COLOR_PALETTE_FLAG_DEFAULT"..0x00000000,
+        "COLOR_PALETTE_FLAG_USABLE_WITH_LIGHT_BACKGROUND"..0x00000001,
+        "COLOR_PALETTE_FLAG_USABLE_WITH_DARK_BACKGROUND"..0x00000002
     )
 
     hb_bool_t(
@@ -185,7 +185,7 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-layout.h
 
-    IntConstant(
+    ints(
         "TAG_BASE".."HB_TAG('B','A','S','E')",
         "TAG_GDEF".."HB_TAG('G','D','E','F')",
         "TAG_GSUB".."HB_TAG('G','S','U','B')",
@@ -195,36 +195,36 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
         "TAG_DEFAULT_LANGUAGE".."HB_TAG ('d', 'f', 'l', 't')"
     )
 
-    IntConstant(
+    ints(
         "MAX_TAGS_PER_SCRIPT".."3",
         "MAX_TAGS_PER_LANGUAGE".."3"
     )
 
-    EnumConstant(
-        "LAYOUT_GLYPH_CLASS_UNCLASSIFIED".enum("0"),
-        "LAYOUT_GLYPH_CLASS_BASE_GLYPH".enum,
-        "LAYOUT_GLYPH_CLASS_LIGATURE".enum,
-        "LAYOUT_GLYPH_CLASS_MARK".enum,
-        "LAYOUT_GLYPH_CLASS_COMPONENT".enum
+    hb_ot_layout_glyph_class_t.values(
+        "LAYOUT_GLYPH_CLASS_UNCLASSIFIED".."0",
+        "LAYOUT_GLYPH_CLASS_BASE_GLYPH",
+        "LAYOUT_GLYPH_CLASS_LIGATURE",
+        "LAYOUT_GLYPH_CLASS_MARK",
+        "LAYOUT_GLYPH_CLASS_COMPONENT"
     )
 
-    IntConstant(
+    ints(
         "LAYOUT_NO_SCRIPT_INDEX".."0xFFFF",
         "LAYOUT_NO_FEATURE_INDEX".."0xFFFF",
         "LAYOUT_DEFAULT_LANGUAGE_INDEX".."0xFFFF",
         "LAYOUT_NO_VARIATIONS_INDEX"..0xFFFFFFFF.i
     )
 
-    EnumConstant(
-        "LAYOUT_BASELINE_TAG_ROMAN".enum("HB_TAG ('r','o','m','n')"),
-        "LAYOUT_BASELINE_TAG_HANGING".enum("HB_TAG ('h','a','n','g')"),
-        "LAYOUT_BASELINE_TAG_IDEO_FACE_BOTTOM_OR_LEFT".enum("HB_TAG ('i','c','f','b')"),
-        "LAYOUT_BASELINE_TAG_IDEO_FACE_TOP_OR_RIGHT".enum("HB_TAG ('i','c','f','t')"),
-        "LAYOUT_BASELINE_TAG_IDEO_FACE_CENTRAL".enum("HB_TAG ('I','c','f','c')"),
-        "LAYOUT_BASELINE_TAG_IDEO_EMBOX_BOTTOM_OR_LEFT".enum("HB_TAG ('i','d','e','o')"),
-        "LAYOUT_BASELINE_TAG_IDEO_EMBOX_TOP_OR_RIGHT".enum("HB_TAG ('i','d','t','p')"),
-        "LAYOUT_BASELINE_TAG_IDEO_EMBOX_CENTRAL".enum("HB_TAG ('I','d','c','e')"),
-        "LAYOUT_BASELINE_TAG_MATH".enum("HB_TAG ('m','a','t','h')")
+    hb_ot_layout_baseline_tag_t.values(
+        "LAYOUT_BASELINE_TAG_ROMAN".."HB_TAG ('r','o','m','n')",
+        "LAYOUT_BASELINE_TAG_HANGING".."HB_TAG ('h','a','n','g')",
+        "LAYOUT_BASELINE_TAG_IDEO_FACE_BOTTOM_OR_LEFT".."HB_TAG ('i','c','f','b')",
+        "LAYOUT_BASELINE_TAG_IDEO_FACE_TOP_OR_RIGHT".."HB_TAG ('i','c','f','t')",
+        "LAYOUT_BASELINE_TAG_IDEO_FACE_CENTRAL".."HB_TAG ('I','c','f','c')",
+        "LAYOUT_BASELINE_TAG_IDEO_EMBOX_BOTTOM_OR_LEFT".."HB_TAG ('i','d','e','o')",
+        "LAYOUT_BASELINE_TAG_IDEO_EMBOX_TOP_OR_RIGHT".."HB_TAG ('i','d','t','p')",
+        "LAYOUT_BASELINE_TAG_IDEO_EMBOX_CENTRAL".."HB_TAG ('I','d','c','e')",
+        "LAYOUT_BASELINE_TAG_MATH".."HB_TAG ('m','a','t','h')"
     )
 
     void(
@@ -689,79 +689,79 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-math.h
 
-    IntConstant(
+    ints(
         "TAG_MATH".."HB_TAG('M','A','T','H')",
         "TAG_MATH_SCRIPT".."HB_TAG('m','a','t','h')"
     )
 
-    EnumConstant(
-        "MATH_CONSTANT_SCRIPT_PERCENT_SCALE_DOWN".enum("0"),
-        "MATH_CONSTANT_SCRIPT_SCRIPT_PERCENT_SCALE_DOWN".enum,
-        "MATH_CONSTANT_DELIMITED_SUB_FORMULA_MIN_HEIGHT".enum,
-        "MATH_CONSTANT_DISPLAY_OPERATOR_MIN_HEIGHT".enum,
-        "MATH_CONSTANT_MATH_LEADING".enum,
-        "MATH_CONSTANT_AXIS_HEIGHT".enum,
-        "MATH_CONSTANT_ACCENT_BASE_HEIGHT".enum,
-        "MATH_CONSTANT_FLATTENED_ACCENT_BASE_HEIGHT".enum,
-        "MATH_CONSTANT_SUBSCRIPT_SHIFT_DOWN".enum,
-        "MATH_CONSTANT_SUBSCRIPT_TOP_MAX".enum,
-        "MATH_CONSTANT_SUBSCRIPT_BASELINE_DROP_MIN".enum,
-        "MATH_CONSTANT_SUPERSCRIPT_SHIFT_UP".enum,
-        "MATH_CONSTANT_SUPERSCRIPT_SHIFT_UP_CRAMPED".enum,
-        "MATH_CONSTANT_SUPERSCRIPT_BOTTOM_MIN".enum,
-        "MATH_CONSTANT_SUPERSCRIPT_BASELINE_DROP_MAX".enum,
-        "MATH_CONSTANT_SUB_SUPERSCRIPT_GAP_MIN".enum,
-        "MATH_CONSTANT_SUPERSCRIPT_BOTTOM_MAX_WITH_SUBSCRIPT".enum,
-        "MATH_CONSTANT_SPACE_AFTER_SCRIPT".enum,
-        "MATH_CONSTANT_UPPER_LIMIT_GAP_MIN".enum,
-        "MATH_CONSTANT_UPPER_LIMIT_BASELINE_RISE_MIN".enum,
-        "MATH_CONSTANT_LOWER_LIMIT_GAP_MIN".enum,
-        "MATH_CONSTANT_LOWER_LIMIT_BASELINE_DROP_MIN".enum,
-        "MATH_CONSTANT_STACK_TOP_SHIFT_UP".enum,
-        "MATH_CONSTANT_STACK_TOP_DISPLAY_STYLE_SHIFT_UP".enum,
-        "MATH_CONSTANT_STACK_BOTTOM_SHIFT_DOWN".enum,
-        "MATH_CONSTANT_STACK_BOTTOM_DISPLAY_STYLE_SHIFT_DOWN".enum,
-        "MATH_CONSTANT_STACK_GAP_MIN".enum,
-        "MATH_CONSTANT_STACK_DISPLAY_STYLE_GAP_MIN".enum,
-        "MATH_CONSTANT_STRETCH_STACK_TOP_SHIFT_UP".enum,
-        "MATH_CONSTANT_STRETCH_STACK_BOTTOM_SHIFT_DOWN".enum,
-        "MATH_CONSTANT_STRETCH_STACK_GAP_ABOVE_MIN".enum,
-        "MATH_CONSTANT_STRETCH_STACK_GAP_BELOW_MIN".enum,
-        "MATH_CONSTANT_FRACTION_NUMERATOR_SHIFT_UP".enum,
-        "MATH_CONSTANT_FRACTION_NUMERATOR_DISPLAY_STYLE_SHIFT_UP".enum,
-        "MATH_CONSTANT_FRACTION_DENOMINATOR_SHIFT_DOWN".enum,
-        "MATH_CONSTANT_FRACTION_DENOMINATOR_DISPLAY_STYLE_SHIFT_DOWN".enum,
-        "MATH_CONSTANT_FRACTION_NUMERATOR_GAP_MIN".enum,
-        "MATH_CONSTANT_FRACTION_NUM_DISPLAY_STYLE_GAP_MIN".enum,
-        "MATH_CONSTANT_FRACTION_RULE_THICKNESS".enum,
-        "MATH_CONSTANT_FRACTION_DENOMINATOR_GAP_MIN".enum,
-        "MATH_CONSTANT_FRACTION_DENOM_DISPLAY_STYLE_GAP_MIN".enum,
-        "MATH_CONSTANT_SKEWED_FRACTION_HORIZONTAL_GAP".enum,
-        "MATH_CONSTANT_SKEWED_FRACTION_VERTICAL_GAP".enum,
-        "MATH_CONSTANT_OVERBAR_VERTICAL_GAP".enum,
-        "MATH_CONSTANT_OVERBAR_RULE_THICKNESS".enum,
-        "MATH_CONSTANT_OVERBAR_EXTRA_ASCENDER".enum,
-        "MATH_CONSTANT_UNDERBAR_VERTICAL_GAP".enum,
-        "MATH_CONSTANT_UNDERBAR_RULE_THICKNESS".enum,
-        "MATH_CONSTANT_UNDERBAR_EXTRA_DESCENDER".enum,
-        "MATH_CONSTANT_RADICAL_VERTICAL_GAP".enum,
-        "MATH_CONSTANT_RADICAL_DISPLAY_STYLE_VERTICAL_GAP".enum,
-        "MATH_CONSTANT_RADICAL_RULE_THICKNESS".enum,
-        "MATH_CONSTANT_RADICAL_EXTRA_ASCENDER".enum,
-        "MATH_CONSTANT_RADICAL_KERN_BEFORE_DEGREE".enum,
-        "MATH_CONSTANT_RADICAL_KERN_AFTER_DEGREE".enum,
-        "MATH_CONSTANT_RADICAL_DEGREE_BOTTOM_RAISE_PERCENT".enum
+    hb_ot_math_constant_t.values(
+        "MATH_CONSTANT_SCRIPT_PERCENT_SCALE_DOWN".."0",
+        "MATH_CONSTANT_SCRIPT_SCRIPT_PERCENT_SCALE_DOWN",
+        "MATH_CONSTANT_DELIMITED_SUB_FORMULA_MIN_HEIGHT",
+        "MATH_CONSTANT_DISPLAY_OPERATOR_MIN_HEIGHT",
+        "MATH_CONSTANT_MATH_LEADING",
+        "MATH_CONSTANT_AXIS_HEIGHT",
+        "MATH_CONSTANT_ACCENT_BASE_HEIGHT",
+        "MATH_CONSTANT_FLATTENED_ACCENT_BASE_HEIGHT",
+        "MATH_CONSTANT_SUBSCRIPT_SHIFT_DOWN",
+        "MATH_CONSTANT_SUBSCRIPT_TOP_MAX",
+        "MATH_CONSTANT_SUBSCRIPT_BASELINE_DROP_MIN",
+        "MATH_CONSTANT_SUPERSCRIPT_SHIFT_UP",
+        "MATH_CONSTANT_SUPERSCRIPT_SHIFT_UP_CRAMPED",
+        "MATH_CONSTANT_SUPERSCRIPT_BOTTOM_MIN",
+        "MATH_CONSTANT_SUPERSCRIPT_BASELINE_DROP_MAX",
+        "MATH_CONSTANT_SUB_SUPERSCRIPT_GAP_MIN",
+        "MATH_CONSTANT_SUPERSCRIPT_BOTTOM_MAX_WITH_SUBSCRIPT",
+        "MATH_CONSTANT_SPACE_AFTER_SCRIPT",
+        "MATH_CONSTANT_UPPER_LIMIT_GAP_MIN",
+        "MATH_CONSTANT_UPPER_LIMIT_BASELINE_RISE_MIN",
+        "MATH_CONSTANT_LOWER_LIMIT_GAP_MIN",
+        "MATH_CONSTANT_LOWER_LIMIT_BASELINE_DROP_MIN",
+        "MATH_CONSTANT_STACK_TOP_SHIFT_UP",
+        "MATH_CONSTANT_STACK_TOP_DISPLAY_STYLE_SHIFT_UP",
+        "MATH_CONSTANT_STACK_BOTTOM_SHIFT_DOWN",
+        "MATH_CONSTANT_STACK_BOTTOM_DISPLAY_STYLE_SHIFT_DOWN",
+        "MATH_CONSTANT_STACK_GAP_MIN",
+        "MATH_CONSTANT_STACK_DISPLAY_STYLE_GAP_MIN",
+        "MATH_CONSTANT_STRETCH_STACK_TOP_SHIFT_UP",
+        "MATH_CONSTANT_STRETCH_STACK_BOTTOM_SHIFT_DOWN",
+        "MATH_CONSTANT_STRETCH_STACK_GAP_ABOVE_MIN",
+        "MATH_CONSTANT_STRETCH_STACK_GAP_BELOW_MIN",
+        "MATH_CONSTANT_FRACTION_NUMERATOR_SHIFT_UP",
+        "MATH_CONSTANT_FRACTION_NUMERATOR_DISPLAY_STYLE_SHIFT_UP",
+        "MATH_CONSTANT_FRACTION_DENOMINATOR_SHIFT_DOWN",
+        "MATH_CONSTANT_FRACTION_DENOMINATOR_DISPLAY_STYLE_SHIFT_DOWN",
+        "MATH_CONSTANT_FRACTION_NUMERATOR_GAP_MIN",
+        "MATH_CONSTANT_FRACTION_NUM_DISPLAY_STYLE_GAP_MIN",
+        "MATH_CONSTANT_FRACTION_RULE_THICKNESS",
+        "MATH_CONSTANT_FRACTION_DENOMINATOR_GAP_MIN",
+        "MATH_CONSTANT_FRACTION_DENOM_DISPLAY_STYLE_GAP_MIN",
+        "MATH_CONSTANT_SKEWED_FRACTION_HORIZONTAL_GAP",
+        "MATH_CONSTANT_SKEWED_FRACTION_VERTICAL_GAP",
+        "MATH_CONSTANT_OVERBAR_VERTICAL_GAP",
+        "MATH_CONSTANT_OVERBAR_RULE_THICKNESS",
+        "MATH_CONSTANT_OVERBAR_EXTRA_ASCENDER",
+        "MATH_CONSTANT_UNDERBAR_VERTICAL_GAP",
+        "MATH_CONSTANT_UNDERBAR_RULE_THICKNESS",
+        "MATH_CONSTANT_UNDERBAR_EXTRA_DESCENDER",
+        "MATH_CONSTANT_RADICAL_VERTICAL_GAP",
+        "MATH_CONSTANT_RADICAL_DISPLAY_STYLE_VERTICAL_GAP",
+        "MATH_CONSTANT_RADICAL_RULE_THICKNESS",
+        "MATH_CONSTANT_RADICAL_EXTRA_ASCENDER",
+        "MATH_CONSTANT_RADICAL_KERN_BEFORE_DEGREE",
+        "MATH_CONSTANT_RADICAL_KERN_AFTER_DEGREE",
+        "MATH_CONSTANT_RADICAL_DEGREE_BOTTOM_RAISE_PERCENT"
     )
 
-    EnumConstant(
-        "MATH_KERN_TOP_RIGHT".enum("0"),
-        "MATH_KERN_TOP_LEFT".enum,
-        "MATH_KERN_BOTTOM_RIGHT".enum,
-        "MATH_KERN_BOTTOM_LEFT".enum
+    hb_ot_math_kern_t.values(
+        "MATH_KERN_TOP_RIGHT".."0",
+        "MATH_KERN_TOP_LEFT",
+        "MATH_KERN_BOTTOM_RIGHT",
+        "MATH_KERN_BOTTOM_LEFT"
     )
 
-    EnumConstant(
-        "MATH_GLYPH_PART_FLAG_EXTENDER".enum(0x00000001)
+    hb_ot_math_glyph_part_flags_t.values(
+        "MATH_GLYPH_PART_FLAG_EXTENDER"..0x00000001
     )
 
     hb_bool_t(
@@ -850,9 +850,9 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-meta.h
 
-    EnumConstant(
-        "META_TAG_DESIGN_LANGUAGES".enum("HB_TAG ('d','l','n','g')"),
-        "META_TAG_SUPPORTED_LANGUAGES".enum("HB_TAG ('s','l','n','g')")
+    hb_ot_meta_tag_t.values(
+        "META_TAG_DESIGN_LANGUAGES".."HB_TAG ('d','l','n','g')",
+        "META_TAG_SUPPORTED_LANGUAGES".."HB_TAG ('s','l','n','g')"
     )
 
     unsigned_int(
@@ -873,35 +873,35 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-metrics.h
 
-    EnumConstant(
-        "METRICS_TAG_HORIZONTAL_ASCENDER".enum("HB_TAG ('h','a','s','c')"),
-        "METRICS_TAG_HORIZONTAL_DESCENDER".enum("HB_TAG ('h','d','s','c')"),
-        "METRICS_TAG_HORIZONTAL_LINE_GAP".enum("HB_TAG ('h','l','g','p')"),
-        "METRICS_TAG_HORIZONTAL_CLIPPING_ASCENT".enum("HB_TAG ('h','c','l','a')"),
-        "METRICS_TAG_HORIZONTAL_CLIPPING_DESCENT".enum("HB_TAG ('h','c','l','d')"),
-        "METRICS_TAG_VERTICAL_ASCENDER".enum("HB_TAG ('v','a','s','c')"),
-        "METRICS_TAG_VERTICAL_DESCENDER".enum("HB_TAG ('v','d','s','c')"),
-        "METRICS_TAG_VERTICAL_LINE_GAP".enum("HB_TAG ('v','l','g','p')"),
-        "METRICS_TAG_HORIZONTAL_CARET_RISE".enum("HB_TAG ('h','c','r','s')"),
-        "METRICS_TAG_HORIZONTAL_CARET_RUN".enum("HB_TAG ('h','c','r','n')"),
-        "METRICS_TAG_HORIZONTAL_CARET_OFFSET".enum("HB_TAG ('h','c','o','f')"),
-        "METRICS_TAG_VERTICAL_CARET_RISE".enum("HB_TAG ('v','c','r','s')"),
-        "METRICS_TAG_VERTICAL_CARET_RUN".enum("HB_TAG ('v','c','r','n')"),
-        "METRICS_TAG_VERTICAL_CARET_OFFSET".enum("HB_TAG ('v','c','o','f')"),
-        "METRICS_TAG_X_HEIGHT".enum("HB_TAG ('x','h','g','t')"),
-        "METRICS_TAG_CAP_HEIGHT".enum("HB_TAG ('c','p','h','t')"),
-        "METRICS_TAG_SUBSCRIPT_EM_X_SIZE".enum("HB_TAG ('s','b','x','s')"),
-        "METRICS_TAG_SUBSCRIPT_EM_Y_SIZE".enum("HB_TAG ('s','b','y','s')"),
-        "METRICS_TAG_SUBSCRIPT_EM_X_OFFSET".enum("HB_TAG ('s','b','x','o')"),
-        "METRICS_TAG_SUBSCRIPT_EM_Y_OFFSET".enum("HB_TAG ('s','b','y','o')"),
-        "METRICS_TAG_SUPERSCRIPT_EM_X_SIZE".enum("HB_TAG ('s','p','x','s')"),
-        "METRICS_TAG_SUPERSCRIPT_EM_Y_SIZE".enum("HB_TAG ('s','p','y','s')"),
-        "METRICS_TAG_SUPERSCRIPT_EM_X_OFFSET".enum("HB_TAG ('s','p','x','o')"),
-        "METRICS_TAG_SUPERSCRIPT_EM_Y_OFFSET".enum("HB_TAG ('s','p','y','o')"),
-        "METRICS_TAG_STRIKEOUT_SIZE".enum("HB_TAG ('s','t','r','s')"),
-        "METRICS_TAG_STRIKEOUT_OFFSET".enum("HB_TAG ('s','t','r','o')"),
-        "METRICS_TAG_UNDERLINE_SIZE".enum("HB_TAG ('u','n','d','s')"),
-        "METRICS_TAG_UNDERLINE_OFFSET".enum("HB_TAG ('u','n','d','o')")
+    hb_ot_metrics_tag_t.values(
+        "METRICS_TAG_HORIZONTAL_ASCENDER".."HB_TAG ('h','a','s','c')",
+        "METRICS_TAG_HORIZONTAL_DESCENDER".."HB_TAG ('h','d','s','c')",
+        "METRICS_TAG_HORIZONTAL_LINE_GAP".."HB_TAG ('h','l','g','p')",
+        "METRICS_TAG_HORIZONTAL_CLIPPING_ASCENT".."HB_TAG ('h','c','l','a')",
+        "METRICS_TAG_HORIZONTAL_CLIPPING_DESCENT".."HB_TAG ('h','c','l','d')",
+        "METRICS_TAG_VERTICAL_ASCENDER".."HB_TAG ('v','a','s','c')",
+        "METRICS_TAG_VERTICAL_DESCENDER".."HB_TAG ('v','d','s','c')",
+        "METRICS_TAG_VERTICAL_LINE_GAP".."HB_TAG ('v','l','g','p')",
+        "METRICS_TAG_HORIZONTAL_CARET_RISE".."HB_TAG ('h','c','r','s')",
+        "METRICS_TAG_HORIZONTAL_CARET_RUN".."HB_TAG ('h','c','r','n')",
+        "METRICS_TAG_HORIZONTAL_CARET_OFFSET".."HB_TAG ('h','c','o','f')",
+        "METRICS_TAG_VERTICAL_CARET_RISE".."HB_TAG ('v','c','r','s')",
+        "METRICS_TAG_VERTICAL_CARET_RUN".."HB_TAG ('v','c','r','n')",
+        "METRICS_TAG_VERTICAL_CARET_OFFSET".."HB_TAG ('v','c','o','f')",
+        "METRICS_TAG_X_HEIGHT".."HB_TAG ('x','h','g','t')",
+        "METRICS_TAG_CAP_HEIGHT".."HB_TAG ('c','p','h','t')",
+        "METRICS_TAG_SUBSCRIPT_EM_X_SIZE".."HB_TAG ('s','b','x','s')",
+        "METRICS_TAG_SUBSCRIPT_EM_Y_SIZE".."HB_TAG ('s','b','y','s')",
+        "METRICS_TAG_SUBSCRIPT_EM_X_OFFSET".."HB_TAG ('s','b','x','o')",
+        "METRICS_TAG_SUBSCRIPT_EM_Y_OFFSET".."HB_TAG ('s','b','y','o')",
+        "METRICS_TAG_SUPERSCRIPT_EM_X_SIZE".."HB_TAG ('s','p','x','s')",
+        "METRICS_TAG_SUPERSCRIPT_EM_Y_SIZE".."HB_TAG ('s','p','y','s')",
+        "METRICS_TAG_SUPERSCRIPT_EM_X_OFFSET".."HB_TAG ('s','p','x','o')",
+        "METRICS_TAG_SUPERSCRIPT_EM_Y_OFFSET".."HB_TAG ('s','p','y','o')",
+        "METRICS_TAG_STRIKEOUT_SIZE".."HB_TAG ('s','t','r','s')",
+        "METRICS_TAG_STRIKEOUT_OFFSET".."HB_TAG ('s','t','r','o')",
+        "METRICS_TAG_UNDERLINE_SIZE".."HB_TAG ('u','n','d','s')",
+        "METRICS_TAG_UNDERLINE_OFFSET".."HB_TAG ('u','n','d','o')"
     )
 
     hb_bool_t(
@@ -943,35 +943,35 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-name.h
 
-    EnumConstant(
-        "NAME_ID_COPYRIGHT".enum("0"),
-        "NAME_ID_FONT_FAMILY".enum,
-        "NAME_ID_FONT_SUBFAMILY".enum,
-        "NAME_ID_UNIQUE_ID".enum,
-        "NAME_ID_FULL_NAME".enum,
-        "NAME_ID_VERSION_STRING".enum,
-        "NAME_ID_POSTSCRIPT_NAME".enum,
-        "NAME_ID_TRADEMARK".enum,
-        "NAME_ID_MANUFACTURER".enum,
-        "NAME_ID_DESIGNER".enum,
-        "NAME_ID_DESCRIPTION".enum,
-        "NAME_ID_VENDOR_URL".enum,
-        "NAME_ID_DESIGNER_URL".enum,
-        "NAME_ID_LICENSE".enum,
-        "NAME_ID_LICENSE_URL".enum,
+    "hb_ot_name_id_predefined_t".enum(
+        "NAME_ID_COPYRIGHT".."0",
+        "NAME_ID_FONT_FAMILY",
+        "NAME_ID_FONT_SUBFAMILY",
+        "NAME_ID_UNIQUE_ID",
+        "NAME_ID_FULL_NAME",
+        "NAME_ID_VERSION_STRING",
+        "NAME_ID_POSTSCRIPT_NAME",
+        "NAME_ID_TRADEMARK",
+        "NAME_ID_MANUFACTURER",
+        "NAME_ID_DESIGNER",
+        "NAME_ID_DESCRIPTION",
+        "NAME_ID_VENDOR_URL",
+        "NAME_ID_DESIGNER_URL",
+        "NAME_ID_LICENSE",
+        "NAME_ID_LICENSE_URL",
         /*"NAME_ID_RESERVED".enum,*/
-        "NAME_ID_TYPOGRAPHIC_FAMILY".enum("16"),
-        "NAME_ID_TYPOGRAPHIC_SUBFAMILY".enum,
-        "NAME_ID_MAC_FULL_NAME".enum,
-        "NAME_ID_SAMPLE_TEXT".enum,
-        "NAME_ID_CID_FINDFONT_NAME".enum,
-        "NAME_ID_WWS_FAMILY".enum,
-        "NAME_ID_WWS_SUBFAMILY".enum,
-        "NAME_ID_LIGHT_BACKGROUND".enum,
-        "NAME_ID_DARK_BACKGROUND".enum,
-        "NAME_ID_VARIATIONS_PS_PREFIX".enum,
+        "NAME_ID_TYPOGRAPHIC_FAMILY".."16",
+        "NAME_ID_TYPOGRAPHIC_SUBFAMILY",
+        "NAME_ID_MAC_FULL_NAME",
+        "NAME_ID_SAMPLE_TEXT",
+        "NAME_ID_CID_FINDFONT_NAME",
+        "NAME_ID_WWS_FAMILY",
+        "NAME_ID_WWS_SUBFAMILY",
+        "NAME_ID_LIGHT_BACKGROUND",
+        "NAME_ID_DARK_BACKGROUND",
+        "NAME_ID_VARIATIONS_PS_PREFIX",
 
-        "NAME_ID_INVALID".enum("0xFFFF")
+        "NAME_ID_INVALID".."0xFFFF"
     )
 
     hb_ot_name_entry_t.const.p(
@@ -1013,7 +1013,7 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-shape.h
 
-    IntConstant(
+    ints(
         "SHAPE_BUFFER_FORMAT_SERIAL".."1"
     )
 
@@ -1052,7 +1052,7 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
 
     // hb-ot-var.h
 
-    IntConstant(
+    ints(
         "TAG_VAR_AXIS_ITALIC".."HB_TAG('i','t','a','l')",
         "TAG_VAR_AXIS_OPTICAL_SIZE".."HB_TAG('o','p','s','z')",
         "TAG_VAR_AXIS_SLANT".."HB_TAG('s','l','n','t')",
@@ -1060,8 +1060,8 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
         "TAG_VAR_AXIS_WEIGHT".."HB_TAG('w','g','h','t')"
     )
 
-    EnumConstant(
-        "VAR_AXIS_FLAG_HIDDEN".enum(0x00000001)
+    hb_ot_var_axis_flags_t.values(
+        "VAR_AXIS_FLAG_HIDDEN"..0x00000001
     )
 
     hb_bool_t(

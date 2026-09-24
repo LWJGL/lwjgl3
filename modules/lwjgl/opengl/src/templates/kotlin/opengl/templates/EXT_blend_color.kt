@@ -8,14 +8,14 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_blend_color = "EXTBlendColor".nativeClassGL("EXT_blend_color", postfix = EXT) {
-    IntConstant(
+    ints(
         "CONSTANT_COLOR_EXT"..0x8001,
         "ONE_MINUS_CONSTANT_COLOR_EXT"..0x8002,
         "CONSTANT_ALPHA_EXT"..0x8003,
         "ONE_MINUS_CONSTANT_ALPHA_EXT"..0x8004
     )
 
-    IntConstant(
+    ints(
         "BLEND_COLOR_EXT"..0x8005
     )
 

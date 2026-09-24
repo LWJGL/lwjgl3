@@ -11,15 +11,15 @@ import vulkan.*
 
 val NV_external_memory_win32 = "NVExternalMemoryWin32".nativeClassVK("NV_external_memory_win32", type = "device", postfix = "NV") {
     javaImport("org.lwjgl.system.windows.*")
-    IntConstant(
+    ints(
         "NV_EXTERNAL_MEMORY_WIN32_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME".."VK_NV_external_memory_win32"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV".."1000057000",
         "STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV".."1000057001"
     )

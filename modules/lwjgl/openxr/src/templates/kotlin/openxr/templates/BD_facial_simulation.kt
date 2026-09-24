@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_facial_simulation = "BDFacialSimulation".nativeClassXR("BD_facial_simulation", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_facial_simulation_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "BD_FACIAL_SIMULATION_EXTENSION_NAME".."XR_BD_facial_simulation"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_FACE_TRACKER_BD".."1000386000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_FACIAL_SIMULATION_PROPERTIES_BD".."1000386001",
         "TYPE_FACE_TRACKER_CREATE_INFO_BD".."1000386002",
         "TYPE_FACIAL_SIMULATION_DATA_GET_INFO_BD".."1000386003",
@@ -29,14 +29,14 @@ val BD_facial_simulation = "BDFacialSimulation".nativeClassXR("BD_facial_simulat
         "TYPE_LIP_EXPRESSION_DATA_BD".."1000386005"
     )
 
-    EnumConstant(
+    XrFacialSimulationModeBD.values(
         "FACIAL_SIMULATION_MODE_DEFAULT_BD".."0",
         "FACIAL_SIMULATION_MODE_COMBINED_AUDIO_BD".."1",
         "FACIAL_SIMULATION_MODE_COMBINED_AUDIO_WITH_LIP_BD".."2",
         "FACIAL_SIMULATION_MODE_ONLY_AUDIO_WITH_LIP_BD".."3"
     )
 
-    EnumConstant(
+    XrFaceExpressionBD.values(
         "FACE_EXPRESSION_BROW_DROP_L_BD".."0",
         "FACE_EXPRESSION_BROW_DROP_R_BD".."1",
         "FACE_EXPRESSION_BROW_INNER_UPWARDS_BD".."2",
@@ -91,7 +91,7 @@ val BD_facial_simulation = "BDFacialSimulation".nativeClassXR("BD_facial_simulat
         "FACE_EXPRESSION_TONGUE_OUT_BD".."51"
     )
 
-    EnumConstant(
+    XrLipExpressionBD.values(
         "LIP_EXPRESSION_PP_BD".."0",
         "LIP_EXPRESSION_CH_BD".."1",
         "LIP_EXPRESSION_LO_BD".."2",

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_buffer_sub_data = "SOFTBufferSubData".nativeClassAL("SOFT_buffer_sub_data", postfix = SOFT) {
-    IntConstant(
+    ints(
         "BYTE_RW_OFFSETS_SOFT"..0x1031,
         "SAMPLE_RW_OFFSETS_SOFT"..0x1032
     )

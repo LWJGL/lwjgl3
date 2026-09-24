@@ -9,28 +9,28 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val HUAWEI_invocation_mask = "HUAWEIInvocationMask".nativeClassVK("HUAWEI_invocation_mask", type = "device", postfix = "HUAWEI") {
-    IntConstant(
+    ints(
         "HUAWEI_INVOCATION_MASK_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "HUAWEI_INVOCATION_MASK_EXTENSION_NAME".."VK_HUAWEI_invocation_mask"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_INVOCATION_MASK_FEATURES_HUAWEI".."1000370000"
     )
 
-    EnumConstantLong(
-        "ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI".enum(0x8000000000L)
+    VkAccessFlagBits2.values(
+        "ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI"..0x8000000000L
     )
 
-    EnumConstant(
-        "IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI".enum(0x00040000)
+    VkImageUsageFlagBits.values(
+        "IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI"..0x00040000
     )
 
-    EnumConstantLong(
-        "PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI".enum(0x10000000000L)
+    VkPipelineStageFlagBits2.values(
+        "PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI"..0x10000000000L
     )
 
     void(

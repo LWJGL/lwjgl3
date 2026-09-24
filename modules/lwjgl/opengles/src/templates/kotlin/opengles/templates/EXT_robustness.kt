@@ -8,18 +8,18 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_robustness = "EXTRobustness".nativeClassGLES("EXT_robustness", postfix = EXT) {
-    IntConstant(
+    ints(
         "GUILTY_CONTEXT_RESET_EXT"..0x8253,
         "INNOCENT_CONTEXT_RESET_EXT"..0x8254,
         "UNKNOWN_CONTEXT_RESET_EXT"..0x8255
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_ROBUST_ACCESS_EXT"..0x90F3,
         "RESET_NOTIFICATION_STRATEGY_EXT"..0x8256
     )
 
-    IntConstant(
+    ints(
         "LOSE_CONTEXT_ON_RESET_EXT"..0x8252,
         "NO_RESET_NOTIFICATION_EXT"..0x8261
     )

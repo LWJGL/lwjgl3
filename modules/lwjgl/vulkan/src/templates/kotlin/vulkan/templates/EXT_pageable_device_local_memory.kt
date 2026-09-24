@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_pageable_device_local_memory = "EXTPageableDeviceLocalMemory".nativeClassVK("EXT_pageable_device_local_memory", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_PAGEABLE_DEVICE_LOCAL_MEMORY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_PAGEABLE_DEVICE_LOCAL_MEMORY_EXTENSION_NAME".."VK_EXT_pageable_device_local_memory"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PAGEABLE_DEVICE_LOCAL_MEMORY_FEATURES_EXT".."1000412000"
     )
 

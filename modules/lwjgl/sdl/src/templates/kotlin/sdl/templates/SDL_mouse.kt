@@ -8,36 +8,36 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_mouse = "SDLMouse".nativeClassSDL("SDL_mouse") {
-    EnumConstant(
-        "SYSTEM_CURSOR_DEFAULT".enum("0"),
-        "SYSTEM_CURSOR_TEXT".enum,
-        "SYSTEM_CURSOR_WAIT".enum,
-        "SYSTEM_CURSOR_CROSSHAIR".enum,
-        "SYSTEM_CURSOR_PROGRESS".enum,
-        "SYSTEM_CURSOR_NWSE_RESIZE".enum,
-        "SYSTEM_CURSOR_NESW_RESIZE".enum,
-        "SYSTEM_CURSOR_EW_RESIZE".enum,
-        "SYSTEM_CURSOR_NS_RESIZE".enum,
-        "SYSTEM_CURSOR_MOVE".enum,
-        "SYSTEM_CURSOR_NOT_ALLOWED".enum,
-        "SYSTEM_CURSOR_POINTER".enum,
-        "SYSTEM_CURSOR_NW_RESIZE".enum,
-        "SYSTEM_CURSOR_N_RESIZE".enum,
-        "SYSTEM_CURSOR_NE_RESIZE".enum,
-        "SYSTEM_CURSOR_E_RESIZE".enum,
-        "SYSTEM_CURSOR_SE_RESIZE".enum,
-        "SYSTEM_CURSOR_S_RESIZE".enum,
-        "SYSTEM_CURSOR_SW_RESIZE".enum,
-        "SYSTEM_CURSOR_W_RESIZE".enum,
-        "SYSTEM_CURSOR_COUNT".enum
+    SDL_SystemCursor.values(
+        "SYSTEM_CURSOR_DEFAULT".."0",
+        "SYSTEM_CURSOR_TEXT",
+        "SYSTEM_CURSOR_WAIT",
+        "SYSTEM_CURSOR_CROSSHAIR",
+        "SYSTEM_CURSOR_PROGRESS",
+        "SYSTEM_CURSOR_NWSE_RESIZE",
+        "SYSTEM_CURSOR_NESW_RESIZE",
+        "SYSTEM_CURSOR_EW_RESIZE",
+        "SYSTEM_CURSOR_NS_RESIZE",
+        "SYSTEM_CURSOR_MOVE",
+        "SYSTEM_CURSOR_NOT_ALLOWED",
+        "SYSTEM_CURSOR_POINTER",
+        "SYSTEM_CURSOR_NW_RESIZE",
+        "SYSTEM_CURSOR_N_RESIZE",
+        "SYSTEM_CURSOR_NE_RESIZE",
+        "SYSTEM_CURSOR_E_RESIZE",
+        "SYSTEM_CURSOR_SE_RESIZE",
+        "SYSTEM_CURSOR_S_RESIZE",
+        "SYSTEM_CURSOR_SW_RESIZE",
+        "SYSTEM_CURSOR_W_RESIZE",
+        "SYSTEM_CURSOR_COUNT"
     )
 
-    EnumConstant(
-        "MOUSEWHEEL_NORMAL".enum("0"),
-        "MOUSEWHEEL_FLIPPED".enum
+    SDL_MouseWheelDirection.values(
+        "MOUSEWHEEL_NORMAL".."0",
+        "MOUSEWHEEL_FLIPPED"
     )
 
-    IntConstant(
+    ints(
         "BUTTON_LEFT".."1",
         "BUTTON_MIDDLE".."2",
         "BUTTON_RIGHT".."3",
@@ -45,7 +45,7 @@ val SDL_mouse = "SDLMouse".nativeClassSDL("SDL_mouse") {
         "BUTTON_X2".."5"
     )
 
-    IntConstant(
+    ints(
         "BUTTON_LMASK".."SDL_BUTTON_MASK(SDL_BUTTON_LEFT)",
         "BUTTON_MMASK".."SDL_BUTTON_MASK(SDL_BUTTON_MIDDLE)",
         "BUTTON_RMASK".."SDL_BUTTON_MASK(SDL_BUTTON_RIGHT)",

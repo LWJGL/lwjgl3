@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_lock_surface3 = "KHRLockSurface3".nativeClassEGL("KHR_lock_surface3", postfix = KHR) {
-    IntConstant(
+    ints(
         "READ_SURFACE_BIT_KHR"..0x0001,
         "WRITE_SURFACE_BIT_KHR"..0x0002,
         "LOCK_SURFACE_BIT_KHR"..0x0080,

@@ -8,12 +8,12 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_device_base = "EXTDeviceBase".nativeClassEGL("EXT_device_base", postfix = EXT) {
-    IntConstant(
+    ints(
         "BAD_DEVICE_EXT"..0x322B,
         "DEVICE_EXT"..0x322C
     )
 
-    LongConstant(
+    longs(
         "NO_DEVICE_EXT"..0L
     )
 

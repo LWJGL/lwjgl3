@@ -8,23 +8,23 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_sparse_texture = "ARBSparseTexture".nativeClassGL("ARB_sparse_texture", postfix = ARB) {
-    IntConstant(
+    ints(
         "TEXTURE_SPARSE_ARB"..0x91A6,
         "VIRTUAL_PAGE_SIZE_INDEX_ARB"..0x91A7
     )
 
-    IntConstant(
+    ints(
         "NUM_SPARSE_LEVELS_ARB"..0x91AA
     )
 
-    IntConstant(
+    ints(
         "NUM_VIRTUAL_PAGE_SIZES_ARB"..0x91A8,
         "VIRTUAL_PAGE_SIZE_X_ARB"..0x9195,
         "VIRTUAL_PAGE_SIZE_Y_ARB"..0x9196,
         "VIRTUAL_PAGE_SIZE_Z_ARB"..0x9197
     )
 
-    IntConstant(
+    ints(
         "MAX_SPARSE_TEXTURE_SIZE_ARB"..0x9198,
         "MAX_SPARSE_3D_TEXTURE_SIZE_ARB"..0x9199,
         "MAX_SPARSE_ARRAY_TEXTURE_LAYERS_ARB"..0x919A,

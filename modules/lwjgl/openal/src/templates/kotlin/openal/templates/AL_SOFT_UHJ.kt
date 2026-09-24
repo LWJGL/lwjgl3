@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_UHJ = "SOFTUHJ".nativeClassAL("SOFT_UHJ") {
-    IntConstant(
+    ints(
         "FORMAT_UHJ2CHN8_SOFT"..0x19A2,
         "FORMAT_UHJ2CHN16_SOFT"..0x19A3,
         "FORMAT_UHJ2CHN_FLOAT32_SOFT"..0x19A4,
@@ -20,15 +20,15 @@ val AL_SOFT_UHJ = "SOFTUHJ".nativeClassAL("SOFT_UHJ") {
         "FORMAT_UHJ4CHN_FLOAT32_SOFT"..0x19AA
     )
 
-    IntConstant(
+    ints(
         "STEREO_MODE_SOFT"..0x19B0
     )
 
-    IntConstant(
+    ints(
         "SUPER_STEREO_WIDTH_SOFT"..0x19B1
     )
 
-    IntConstant(
+    ints(
         "NORMAL_SOFT"..0x0000,
         "SUPER_STEREO_SOFT"..0x0001
     )

@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_acquire_drm_display = "EXTAcquireDrmDisplay".nativeClassVK("EXT_acquire_drm_display", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_ACQUIRE_DRM_DISPLAY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_ACQUIRE_DRM_DISPLAY_EXTENSION_NAME".."VK_EXT_acquire_drm_display"
     )
 

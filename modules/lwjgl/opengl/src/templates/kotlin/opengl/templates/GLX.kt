@@ -13,7 +13,7 @@ val GLX = "GLX".nativeClass(Module.OPENGL, prefix = "GLX", prefixMethod = "glX",
         "org.lwjgl.system.linux.*"
     )
 
-    IntConstant(
+    ints(
         "GLXBadContext".."0",
         "GLXBadContextState".."1",
         "GLXBadDrawable".."2",
@@ -29,7 +29,7 @@ val GLX = "GLX".nativeClass(Module.OPENGL, prefix = "GLX", prefixMethod = "glX",
         "GLXBadWindow".."12"
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "USE_GL".."1",
         "BUFFER_SIZE".."2",
         "LEVEL".."3",
@@ -49,7 +49,7 @@ val GLX = "GLX".nativeClass(Module.OPENGL, prefix = "GLX", prefixMethod = "glX",
         "ACCUM_ALPHA_SIZE".."17"
     )
 
-    IntConstant(
+    ints(
         "BAD_SCREEN".."1",
         "BAD_ATTRIBUTE".."2",
         "NO_EXTENSION".."3",

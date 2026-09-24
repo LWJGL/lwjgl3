@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_vertex_attrib_64bit = "ARBVertexAttrib64Bit".nativeClassGL("ARB_vertex_attrib_64bit") {
-    IntConstant(
+    ints(
         "DOUBLE_VEC2"..0x8FFC,
         "DOUBLE_VEC3"..0x8FFD,
         "DOUBLE_VEC4"..0x8FFE,

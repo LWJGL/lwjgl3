@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val IMG_shader_binary = "IMGShaderBinary".nativeClassGLES("IMG_shader_binary", postfix = IMG) {
-    IntConstant(
+    ints(
         "SGX_BINARY_IMG"..0x8C0A
     )
 }

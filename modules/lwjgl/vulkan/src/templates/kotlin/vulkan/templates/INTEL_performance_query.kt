@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val INTEL_performance_query = "INTELPerformanceQuery".nativeClassVK("INTEL_performance_query", type = "device", postfix = "INTEL") {
-    IntConstant(
+    ints(
         "INTEL_PERFORMANCE_QUERY_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "INTEL_PERFORMANCE_QUERY_EXTENSION_NAME".."VK_INTEL_performance_query"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL".."1000210000",
         "STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO_INTEL".."1000210000",
         "STRUCTURE_TYPE_INITIALIZE_PERFORMANCE_API_INFO_INTEL".."1000210001",
@@ -27,33 +27,33 @@ val INTEL_performance_query = "INTELPerformanceQuery".nativeClassVK("INTEL_perfo
         "STRUCTURE_TYPE_PERFORMANCE_CONFIGURATION_ACQUIRE_INFO_INTEL".."1000210005"
     )
 
-    EnumConstant(
+    VkQueryType.values(
         "QUERY_TYPE_PERFORMANCE_QUERY_INTEL".."1000210000"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_PERFORMANCE_CONFIGURATION_INTEL".."1000210000"
     )
 
-    EnumConstant(
+    VkPerformanceConfigurationTypeINTEL.values(
         "PERFORMANCE_CONFIGURATION_TYPE_COMMAND_QUEUE_METRICS_DISCOVERY_ACTIVATED_INTEL".."0"
     )
 
-    EnumConstant(
+    VkQueryPoolSamplingModeINTEL.values(
         "QUERY_POOL_SAMPLING_MODE_MANUAL_INTEL".."0"
     )
 
-    EnumConstant(
+    VkPerformanceOverrideTypeINTEL.values(
         "PERFORMANCE_OVERRIDE_TYPE_NULL_HARDWARE_INTEL".."0",
         "PERFORMANCE_OVERRIDE_TYPE_FLUSH_GPU_CACHES_INTEL".."1"
     )
 
-    EnumConstant(
+    VkPerformanceParameterTypeINTEL.values(
         "PERFORMANCE_PARAMETER_TYPE_HW_COUNTERS_SUPPORTED_INTEL".."0",
         "PERFORMANCE_PARAMETER_TYPE_STREAM_MARKER_VALID_BITS_INTEL".."1"
     )
 
-    EnumConstant(
+    VkPerformanceValueTypeINTEL.values(
         "PERFORMANCE_VALUE_TYPE_UINT32_INTEL".."0",
         "PERFORMANCE_VALUE_TYPE_UINT64_INTEL".."1",
         "PERFORMANCE_VALUE_TYPE_FLOAT_INTEL".."2",

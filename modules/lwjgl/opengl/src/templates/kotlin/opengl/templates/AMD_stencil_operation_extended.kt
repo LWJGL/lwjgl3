@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_stencil_operation_extended = "AMDStencilOperationExtended".nativeClassGL("AMD_stencil_operation_extended", postfix = AMD) {
-    IntConstant(
+    ints(
         "SET_AMD"..0x874A,
         "REPLACE_VALUE_AMD"..0x874B
     )
 
-    IntConstant(
+    ints(
         "STENCIL_OP_VALUE_AMD"..0x874C,
         "STENCIL_BACK_OP_VALUE_AMD"..0x874D
     )

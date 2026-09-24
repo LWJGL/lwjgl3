@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_stencil_texturing = "ARBStencilTexturing".nativeClassGL("ARB_stencil_texturing") {
-    IntConstant(
+    ints(
         "DEPTH_STENCIL_TEXTURE_MODE"..0x90EA
     )
 

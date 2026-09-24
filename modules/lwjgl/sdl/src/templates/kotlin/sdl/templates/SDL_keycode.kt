@@ -8,10 +8,10 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_keycode = "SDLKeycode".nativeClassSDL("SDL_keycode") {
-    IntConstant("SDLK_EXTENDED_MASK".."1 << 29").noPrefix()
-    IntConstant("SDLK_SCANCODE_MASK".."1 << 30").noPrefix()
+    ints("SDLK_EXTENDED_MASK".."1 << 29").noPrefix()
+    ints("SDLK_SCANCODE_MASK".."1 << 30").noPrefix()
 
-    IntConstant(
+    ints(
         "SDLK_UNKNOWN".."0x00000000",
         "SDLK_RETURN".."0x0000000d",
         "SDLK_ESCAPE".."0x0000001b",
@@ -270,7 +270,7 @@ val SDL_keycode = "SDLKeycode".nativeClassSDL("SDL_keycode") {
         "SDLK_RHYPER"..0x20000007
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "KMOD_NONE".."0x0000",
         "KMOD_LSHIFT".."0x0001",
         "KMOD_RSHIFT".."0x0002",

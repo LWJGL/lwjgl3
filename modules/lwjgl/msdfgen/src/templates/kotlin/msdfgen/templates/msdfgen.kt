@@ -12,58 +12,58 @@ val msdfGen = "MSDFGen".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMetho
 
     // Constants
 
-    IntConstant("FALSE".."0")
-    IntConstant("TRUE".."1")
+    ints("FALSE".."0")
+    ints("TRUE".."1")
 
-    EnumConstant(
-        "SUCCESS".enum("0"),
-        "ERR_FAILED".enum,
-        "ERR_INVALID_ARG".enum,
-        "ERR_INVALID_TYPE".enum,
-        "ERR_INVALID_SIZE".enum,
-        "ERR_INVALID_INDEX".enum
+    ints(
+        "SUCCESS".."0",
+        "ERR_FAILED".."1",
+        "ERR_INVALID_ARG".."2",
+        "ERR_INVALID_TYPE".."3",
+        "ERR_INVALID_SIZE".."4",
+        "ERR_INVALID_INDEX".."5"
     )
 
-    EnumConstant(
-        "BITMAP_TYPE_SDF".enum("0"),
-        "BITMAP_TYPE_PSDF".enum,
-        "BITMAP_TYPE_MSDF".enum,
-        "BITMAP_TYPE_MTSDF".enum
+    ints(
+        "BITMAP_TYPE_SDF".."0",
+        "BITMAP_TYPE_PSDF".."1",
+        "BITMAP_TYPE_MSDF".."2",
+        "BITMAP_TYPE_MTSDF".."3"
     )
 
-    EnumConstant(
-        "SEGMENT_TYPE_LINEAR".enum("0"),
-        "SEGMENT_TYPE_QUADRATIC".enum,
-        "SEGMENT_TYPE_CUBIC".enum
+    ints(
+        "SEGMENT_TYPE_LINEAR".."0",
+        "SEGMENT_TYPE_QUADRATIC".."1",
+        "SEGMENT_TYPE_CUBIC".."2"
     )
 
-    EnumConstant(
-        "EDGE_COLOR_BLACK".enum("0"),
-        "EDGE_COLOR_RED".enum,
-        "EDGE_COLOR_GREEN".enum,
-        "EDGE_COLOR_YELLOW".enum,
-        "EDGE_COLOR_BLUE".enum,
-        "EDGE_COLOR_MAGENTA".enum,
-        "EDGE_COLOR_CYAN".enum,
-        "EDGE_COLOR_WHITE".enum
+    ints(
+        "EDGE_COLOR_BLACK".."0",
+        "EDGE_COLOR_RED".."1",
+        "EDGE_COLOR_GREEN".."2",
+        "EDGE_COLOR_YELLOW".."3",
+        "EDGE_COLOR_BLUE".."4",
+        "EDGE_COLOR_MAGENTA".."5",
+        "EDGE_COLOR_CYAN".."6",
+        "EDGE_COLOR_WHITE".."7"
     )
 
-    EnumConstant(
-        "ORIENTATION_Y_UPWARD".enum("0"),
-        "ORIENTATION_Y_DOWNWARD".enum
+    ints(
+        "ORIENTATION_Y_UPWARD".."0",
+        "ORIENTATION_Y_DOWNWARD".."1"
     )
 
-    EnumConstant(
-        "ERROR_CORRECTION_MODE_DISABLED".enum("0"),
-        "ERROR_CORRECTION_MODE_INDISCRIMINATE".enum,
-        "ERROR_CORRECTION_MODE_EDGE_PRIORITY".enum,
-        "ERROR_CORRECTION_MODE_EDGE_ONLY".enum
+    ints(
+        "ERROR_CORRECTION_MODE_DISABLED".."0",
+        "ERROR_CORRECTION_MODE_INDISCRIMINATE".."1",
+        "ERROR_CORRECTION_MODE_EDGE_PRIORITY".."2",
+        "ERROR_CORRECTION_MODE_EDGE_ONLY".."3"
     )
 
-    EnumConstant(
-        "DISTANCE_CHECK_MODE_NONE".enum("0"),
-        "DISTANCE_CHECK_MODE_AT_EDGE".enum,
-        "DISTANCE_CHECK_MODE_ALWAYS".enum
+    ints(
+        "DISTANCE_CHECK_MODE_NONE".."0",
+        "DISTANCE_CHECK_MODE_AT_EDGE".."1",
+        "DISTANCE_CHECK_MODE_ALWAYS".."2"
     )
 
     // msdf_bitmap

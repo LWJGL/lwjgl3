@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_texture_integer = "EXTTextureInteger".nativeClassGL("EXT_texture_integer", postfix = EXT) {
-    IntConstant(
+    ints(
         "RGBA_INTEGER_MODE_EXT"..0x8D9E
     )
 
-    IntConstant(
+    ints(
         "RGBA32UI_EXT"..0x8D70,
         "RGB32UI_EXT"..0x8D71,
         "ALPHA32UI_EXT"..0x8D72,
@@ -51,7 +51,7 @@ val EXT_texture_integer = "EXTTextureInteger".nativeClassGL("EXT_texture_integer
         "LUMINANCE_ALPHA8I_EXT"..0x8D93
     )
 
-    IntConstant(
+    ints(
         "RED_INTEGER_EXT"..0x8D94,
         "GREEN_INTEGER_EXT"..0x8D95,
         "BLUE_INTEGER_EXT"..0x8D96,

@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EGL10 = "EGL10".nativeClassEGL("EGL10", postfix = "") {
-    IntConstant(
+    ints(
         "ALPHA_SIZE"..0x3021,
         "BAD_ACCESS"..0x3002,
         "BAD_ALLOC"..0x3003,
@@ -67,7 +67,7 @@ val EGL10 = "EGL10".nativeClassEGL("EGL10", postfix = "") {
         "WINDOW_BIT"..0x0004
     )
 
-    LongConstant(
+    longs(
         "NO_CONTEXT"..0L,
         "NO_DISPLAY"..0L,
         "NO_SURFACE"..0L

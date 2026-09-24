@@ -8,13 +8,13 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_alpha_to_coverage_dither_control = "NVAlphaToCoverageDitherControl".nativeClassGL("NV_alpha_to_coverage_dither_control", postfix = NV) {
-    IntConstant(
+    ints(
         "ALPHA_TO_COVERAGE_DITHER_DEFAULT_NV"..0x934D,
         "ALPHA_TO_COVERAGE_DITHER_ENABLE_NV"..0x934E,
         "ALPHA_TO_COVERAGE_DITHER_DISABLE_NV"..0x934F
     )
 
-    IntConstant(
+    ints(
         "ALPHA_TO_COVERAGE_DITHER_MODE_NV"..0x92BF
     )
 

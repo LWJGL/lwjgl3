@@ -9,26 +9,26 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_foveation_eye_tracked = "METAFoveationEyeTracked".nativeClassXR("META_foveation_eye_tracked", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_foveation_eye_tracked_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_FOVEATION_EYE_TRACKED_EXTENSION_NAME".."XR_META_foveation_eye_tracked"
     )
 
-    EnumConstant(
+    ints(
         "FOVEATION_CENTER_SIZE_META".."2"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_FOVEATION_EYE_TRACKED_PROFILE_CREATE_INFO_META".."1000200000",
         "TYPE_FOVEATION_EYE_TRACKED_STATE_META".."1000200001",
         "TYPE_SYSTEM_FOVEATION_EYE_TRACKED_PROPERTIES_META".."1000200002"
     )
 
-    EnumConstant(
-        "FOVEATION_EYE_TRACKED_STATE_VALID_BIT_META".enum(0x00000001)
+    XrFoveationEyeTrackedStateFlagBitsMETA.values(
+        "FOVEATION_EYE_TRACKED_STATE_VALID_BIT_META"..0x00000001
     )
 
     XrResult(

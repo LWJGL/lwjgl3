@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_viewport_array = "ARBViewportArray".nativeClassGL("ARB_viewport_array") {
-    IntConstant(
+    ints(
         "MAX_VIEWPORTS"..0x825B,
         "VIEWPORT_SUBPIXEL_BITS"..0x825C,
         "VIEWPORT_BOUNDS_RANGE"..0x825D,
@@ -16,7 +16,7 @@ val ARB_viewport_array = "ARBViewportArray".nativeClassGL("ARB_viewport_array") 
         "VIEWPORT_INDEX_PROVOKING_VERTEX"..0x825F
     )
 
-    IntConstant(
+    ints(
         "UNDEFINED_VERTEX"..0x8260
     )
 

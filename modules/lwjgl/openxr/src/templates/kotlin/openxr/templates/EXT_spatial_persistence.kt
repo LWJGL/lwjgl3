@@ -9,27 +9,27 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_spatial_persistence = "EXTSpatialPersistence".nativeClassXR("EXT_spatial_persistence", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_spatial_persistence_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SPATIAL_PERSISTENCE_EXTENSION_NAME".."XR_EXT_spatial_persistence"
     )
 
-    EnumConstant(
+    XrSpatialComponentTypeEXT.values(
         "SPATIAL_COMPONENT_TYPE_PERSISTENCE_EXT".."1000763000"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SPATIAL_PERSISTENCE_CONTEXT_EXT".."1000763000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_PERSISTENCE_SCOPE_UNSUPPORTED_EXT".."-1000763001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_PERSISTENCE_CONTEXT_CREATE_INFO_EXT".."1000763000",
         "TYPE_CREATE_SPATIAL_PERSISTENCE_CONTEXT_COMPLETION_EXT".."1000763001",
         "TYPE_SPATIAL_CONTEXT_PERSISTENCE_CONFIG_EXT".."1000763002",
@@ -37,15 +37,15 @@ val EXT_spatial_persistence = "EXTSpatialPersistence".nativeClassXR("EXT_spatial
         "TYPE_SPATIAL_COMPONENT_PERSISTENCE_LIST_EXT".."1000763004"
     )
 
-    EnumConstant(
+    XrSpatialPersistenceScopeEXT.values(
         "SPATIAL_PERSISTENCE_SCOPE_SYSTEM_MANAGED_EXT".."1"
     )
 
-    EnumConstant(
+    XrSpatialPersistenceContextResultEXT.values(
         "SPATIAL_PERSISTENCE_CONTEXT_RESULT_SUCCESS_EXT".."0"
     )
 
-    EnumConstant(
+    XrSpatialPersistenceStateEXT.values(
         "SPATIAL_PERSISTENCE_STATE_LOADED_EXT".."1",
         "SPATIAL_PERSISTENCE_STATE_NOT_FOUND_EXT".."2"
     )

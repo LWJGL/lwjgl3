@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_vertex_shader = "ARBVertexShader".nativeClassGL("ARB_vertex_shader", postfix = ARB) {
-    IntConstant(
+    ints(
         "VERTEX_SHADER_ARB"..0x8B31
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_UNIFORM_COMPONENTS_ARB"..0x8B4A,
         "MAX_VARYING_FLOATS_ARB"..0x8B4B,
         "MAX_VERTEX_ATTRIBS_ARB"..0x8869,
@@ -22,17 +22,17 @@ val ARB_vertex_shader = "ARBVertexShader".nativeClassGL("ARB_vertex_shader", pos
         "MAX_TEXTURE_COORDS_ARB"..0x8871
     )
 
-    IntConstant(
+    ints(
         "VERTEX_PROGRAM_POINT_SIZE_ARB"..0x8642,
         "VERTEX_PROGRAM_TWO_SIDE_ARB"..0x8643
     )
 
-    IntConstant(
+    ints(
         "OBJECT_ACTIVE_ATTRIBUTES_ARB"..0x8B89,
         "OBJECT_ACTIVE_ATTRIBUTE_MAX_LENGTH_ARB"..0x8B8A
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_ENABLED_ARB"..0x8622,
         "VERTEX_ATTRIB_ARRAY_SIZE_ARB"..0x8623,
         "VERTEX_ATTRIB_ARRAY_STRIDE_ARB"..0x8624,
@@ -41,11 +41,11 @@ val ARB_vertex_shader = "ARBVertexShader".nativeClassGL("ARB_vertex_shader", pos
         "CURRENT_VERTEX_ATTRIB_ARB"..0x8626
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_POINTER_ARB"..0x8645
     )
 
-    IntConstant(
+    ints(
         "FLOAT_VEC2_ARB"..0x8B50,
         "FLOAT_VEC3_ARB"..0x8B51,
         "FLOAT_VEC4_ARB"..0x8B52,

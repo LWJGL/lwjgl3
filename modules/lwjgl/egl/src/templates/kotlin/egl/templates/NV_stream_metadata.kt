@@ -8,19 +8,19 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_stream_metadata = "NVStreamMetadata".nativeClassEGL("NV_stream_metadata", postfix = NV) {
-    IntConstant(
+    ints(
         "MAX_STREAM_METADATA_BLOCKS_NV"..0x3250,
         "MAX_STREAM_METADATA_BLOCK_SIZE_NV"..0x3251,
         "MAX_STREAM_METADATA_TOTAL_SIZE_NV"..0x3252
     )
 
-    IntConstant(
+    ints(
         "PRODUCER_METADATA_NV"..0x3253,
         "CONSUMER_METADATA_NV"..0x3254,
         "PENDING_METADATA_NV"..0x3328
     )
 
-    IntConstant(
+    ints(
         "METADATA0_SIZE_NV"..0x3255,
         "METADATA1_SIZE_NV"..0x3256,
         "METADATA2_SIZE_NV"..0x3257,

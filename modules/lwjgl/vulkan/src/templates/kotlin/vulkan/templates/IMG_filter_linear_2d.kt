@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val IMG_filter_linear_2d = "IMGFilterLinear2d".nativeClassVK("IMG_filter_linear_2d", type = "device", postfix = "IMG") {
-    IntConstant(
+    ints(
         "IMG_FILTER_LINEAR_2D_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "IMG_FILTER_LINEAR_2D_EXTENSION_NAME".."VK_IMG_filter_linear_2d"
     )
 
-    EnumConstantLong(
-        "FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG".enum(0x200000000000L)
+    VkFormatFeatureFlagBits2.values(
+        "FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG"..0x200000000000L
     )
 }

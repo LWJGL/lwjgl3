@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_scene_meshing = "ANDROIDSceneMeshing".nativeClassXR("ANDROID_scene_meshing", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_scene_meshing_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_SCENE_MESHING_EXTENSION_NAME".."XR_ANDROID_scene_meshing"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_SCENE_MESHING_PROPERTIES_ANDROID".."1000718000",
         "TYPE_SCENE_MESHING_TRACKER_CREATE_INFO_ANDROID".."1000718001",
         "TYPE_SCENE_MESH_SNAPSHOT_CREATE_INFO_ANDROID".."1000718002",
@@ -26,24 +26,24 @@ val ANDROID_scene_meshing = "ANDROIDSceneMeshing".nativeClassXR("ANDROID_scene_m
         "TYPE_SCENE_SUBMESH_DATA_ANDROID".."1000718005"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SCENE_MESHING_TRACKER_ANDROID".."1000718000",
         "OBJECT_TYPE_SCENE_MESH_SNAPSHOT_ANDROID".."1000718001"
     )
 
-    EnumConstant(
+    XrSceneMeshSemanticLabelSetANDROID.values(
         "SCENE_MESH_SEMANTIC_LABEL_SET_NONE_ANDROID".."0",
         "SCENE_MESH_SEMANTIC_LABEL_SET_DEFAULT_ANDROID".."1"
     )
 
-    EnumConstant(
+    XrSceneMeshTrackingStateANDROID.values(
         "SCENE_MESH_TRACKING_STATE_INITIALIZING_ANDROID".."0",
         "SCENE_MESH_TRACKING_STATE_TRACKING_ANDROID".."1",
         "SCENE_MESH_TRACKING_STATE_WAITING_ANDROID".."2",
         "SCENE_MESH_TRACKING_STATE_ERROR_ANDROID".."3"
     )
 
-    EnumConstant(
+    XrSceneMeshSemanticLabelANDROID.values(
         "SCENE_MESH_SEMANTIC_LABEL_OTHER_ANDROID".."0",
         "SCENE_MESH_SEMANTIC_LABEL_FLOOR_ANDROID".."1",
         "SCENE_MESH_SEMANTIC_LABEL_CEILING_ANDROID".."2",

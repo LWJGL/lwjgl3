@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val amd_bus_addressable_memory = "AMDBusAddressableMemory".nativeClassCL("amd_bus_addressable_memory", AMD) {
-    IntConstant(
+    ints(
         "MEM_BUS_ADDRESSABLE_AMD".."1<<30"
     )
 
-    IntConstant(
+    ints(
         "MEM_EXTERNAL_PHYSICAL_AMD".."1<<31"
     )
 
-    IntConstant(
+    ints(
         "COMMAND_WAIT_SIGNAL_AMD"..0x4080,
         "COMMAND_WRITE_SIGNAL_AMD"..0x4081,
         "COMMAND_MAKE_BUFFERS_RESIDENT_AMD"..0x4082

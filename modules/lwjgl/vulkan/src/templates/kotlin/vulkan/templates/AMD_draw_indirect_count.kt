@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_draw_indirect_count = "AMDDrawIndirectCount".nativeClassVK("AMD_draw_indirect_count", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_DRAW_INDIRECT_COUNT_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "AMD_DRAW_INDIRECT_COUNT_EXTENSION_NAME".."VK_AMD_draw_indirect_count"
     )
 

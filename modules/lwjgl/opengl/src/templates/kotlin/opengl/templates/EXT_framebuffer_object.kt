@@ -8,22 +8,22 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_framebuffer_object = "EXTFramebufferObject".nativeClassGL("EXT_framebuffer_object", postfix = EXT) {
-    IntConstant(
+    ints(
         "FRAMEBUFFER_EXT"..0x8D40
     )
 
-    IntConstant(
+    ints(
         "RENDERBUFFER_EXT"..0x8D41
     )
 
-    IntConstant(
+    ints(
         "STENCIL_INDEX1_EXT"..0x8D46,
         "STENCIL_INDEX4_EXT"..0x8D47,
         "STENCIL_INDEX8_EXT"..0x8D48,
         "STENCIL_INDEX16_EXT"..0x8D49
     )
 
-    IntConstant(
+    ints(
         "RENDERBUFFER_WIDTH_EXT"..0x8D42,
         "RENDERBUFFER_HEIGHT_EXT"..0x8D43,
         "RENDERBUFFER_INTERNAL_FORMAT_EXT"..0x8D44,
@@ -35,7 +35,7 @@ val EXT_framebuffer_object = "EXTFramebufferObject".nativeClassGL("EXT_framebuff
         "RENDERBUFFER_STENCIL_SIZE_EXT"..0x8D55
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE_EXT"..0x8CD0,
         "FRAMEBUFFER_ATTACHMENT_OBJECT_NAME_EXT"..0x8CD1,
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL_EXT"..0x8CD2,
@@ -43,7 +43,7 @@ val EXT_framebuffer_object = "EXTFramebufferObject".nativeClassGL("EXT_framebuff
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_3D_ZOFFSET_EXT"..0x8CD4
     )
 
-    IntConstant(
+    ints(
         "COLOR_ATTACHMENT0_EXT"..0x8CE0,
         "COLOR_ATTACHMENT1_EXT"..0x8CE1,
         "COLOR_ATTACHMENT2_EXT"..0x8CE2,
@@ -64,7 +64,7 @@ val EXT_framebuffer_object = "EXTFramebufferObject".nativeClassGL("EXT_framebuff
         "STENCIL_ATTACHMENT_EXT"..0x8D20
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_COMPLETE_EXT"..0x8CD5,
         "FRAMEBUFFER_INCOMPLETE_ATTACHMENT_EXT"..0x8CD6,
         "FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT_EXT"..0x8CD7,
@@ -75,14 +75,14 @@ val EXT_framebuffer_object = "EXTFramebufferObject".nativeClassGL("EXT_framebuff
         "FRAMEBUFFER_UNSUPPORTED_EXT"..0x8CDD
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_BINDING_EXT"..0x8CA6,
         "RENDERBUFFER_BINDING_EXT"..0x8CA7,
         "MAX_COLOR_ATTACHMENTS_EXT"..0x8CDF,
         "MAX_RENDERBUFFER_SIZE_EXT"..0x84E8
     )
 
-    IntConstant(
+    ints(
         "INVALID_FRAMEBUFFER_OPERATION_EXT"..0x0506
     )
 

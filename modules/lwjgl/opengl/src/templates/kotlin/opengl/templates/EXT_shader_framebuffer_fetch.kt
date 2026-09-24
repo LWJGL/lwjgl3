@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_shader_framebuffer_fetch = "EXTShaderFramebufferFetch".nativeClassGL("EXT_shader_framebuffer_fetch", postfix = EXT) {
-    IntConstant(
+    ints(
         "FRAGMENT_SHADER_DISCARDS_SAMPLES_EXT"..0x8A52
     )
 }

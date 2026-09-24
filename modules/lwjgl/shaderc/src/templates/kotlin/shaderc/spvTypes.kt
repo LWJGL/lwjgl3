@@ -16,15 +16,15 @@ val spv_reducer_options = "spv_reducer_options".handle
 val spv_fuzzer_options = "spv_fuzzer_options".handle
 val spv_optimizer_t = "spv_optimizer_t".opaque
 
-val spv_endianness_t = "spv_endianness_t".enumType
-val spv_ext_inst_type_t = "spv_ext_inst_type_t".enumType
-val spv_fp_encoding_t = "spv_fp_encoding_t".enumType
-val spv_message_level_t = "spv_message_level_t".enumType
-val spv_number_kind_t = "spv_number_kind_t".enumType
-val spv_operand_type_t = "spv_operand_type_t".enumType
-val spv_result_t = "spv_result_t".enumType
-val spv_target_env = "spv_target_env".enumType
-val spv_validator_limit = "spv_validator_limit".enumType
+val spv_endianness_t = "spv_endianness_t".enum
+val spv_ext_inst_type_t = "spv_ext_inst_type_t".enum
+val spv_fp_encoding_t = "spv_fp_encoding_t".enum
+val spv_message_level_t = "spv_message_level_t".enum
+val spv_number_kind_t = "spv_number_kind_t".enum
+val spv_operand_type_t = "spv_operand_type_t".enum
+val spv_result_t = "spv_result_t".enum
+val spv_target_env = "spv_target_env".enum
+val spv_validator_limit = "spv_validator_limit".enum
 
 val spv_parsed_operand_t = struct(Module.SHADERC, "SPVParsedOperand", nativeName = "spv_parsed_operand_t") {
     uint16_t("offset")

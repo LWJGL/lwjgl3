@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_loader_init_properties = "EXTLoaderInitProperties".nativeClassXR("EXT_loader_init_properties", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_loader_init_properties_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_LOADER_INIT_PROPERTIES_EXTENSION_NAME".."XR_EXT_loader_init_properties"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_LOADER_INIT_INFO_PROPERTIES_EXT".."1000838000"
     )
 }

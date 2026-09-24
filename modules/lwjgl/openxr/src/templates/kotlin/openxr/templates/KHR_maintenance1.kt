@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_maintenance1 = "KHRMaintenance1".nativeClassXR("KHR_maintenance1", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_maintenance1_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_MAINTENANCE1_EXTENSION_NAME".."XR_KHR_maintenance1"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_PERMISSION_INSUFFICIENT_KHR".."-1000710000",
         "ERROR_EXTENSION_DEPENDENCY_NOT_ENABLED_KHR".."-1000710001"
     )

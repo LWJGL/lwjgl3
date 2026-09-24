@@ -9,7 +9,7 @@ import opengl.*
 import opengl.BufferType.*
 
 val GL11 = "GL11".nativeClassGL("GL11") {
-    IntConstant(
+    ints(
         "ACCUM"..0x0100,
         "LOAD"..0x0101,
         "RETURN"..0x0102,
@@ -17,7 +17,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "ADD"..0x0104
     )
 
-    IntConstant(
+    ints(
         "NEVER"..0x0200,
         "LESS"..0x0201,
         "EQUAL"..0x0202,
@@ -28,7 +28,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "ALWAYS"..0x0207
     )
 
-    IntConstant(
+    ints(
         "CURRENT_BIT"..0x00000001,
         "POINT_BIT"..0x00000002,
         "LINE_BIT"..0x00000004,
@@ -52,7 +52,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "ALL_ATTRIB_BITS"..0x000fffff
     )
 
-    IntConstant(
+    ints(
         "POINTS"..0x0000,
         "LINES"..0x0001,
         "LINE_LOOP"..0x0002,
@@ -65,7 +65,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "POLYGON"..0x0009
     )
 
-    IntConstant(
+    ints(
         "ZERO".."0",
         "ONE".."1",
         "SRC_COLOR"..0x0300,
@@ -76,7 +76,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "ONE_MINUS_DST_ALPHA"..0x0305
     )
 
-    IntConstant(
+    ints(
         /*      ZERO */
         /*      ONE */
         "DST_COLOR"..0x0306,
@@ -84,12 +84,12 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "SRC_ALPHA_SATURATE"..0x0308
     )
 
-    IntConstant(
+    ints(
         "TRUE".."1",
         "FALSE".."0"
     )
 
-    IntConstant(
+    ints(
         "CLIP_PLANE0"..0x3000,
         "CLIP_PLANE1"..0x3001,
         "CLIP_PLANE2"..0x3002,
@@ -98,7 +98,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "CLIP_PLANE5"..0x3005
     )
 
-    IntConstant(
+    ints(
         "BYTE"..0x1400,
         "UNSIGNED_BYTE"..0x1401,
         "SHORT"..0x1402,
@@ -112,7 +112,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "DOUBLE"..0x140A
     )
 
-    IntConstant(
+    ints(
         "NONE".."0",
         "FRONT_LEFT"..0x0400,
         "FRONT_RIGHT"..0x0401,
@@ -129,7 +129,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "AUX3"..0x040C
     )
 
-    IntConstant(
+    ints(
         "NO_ERROR".."0",
         "INVALID_ENUM"..0x0500,
         "INVALID_VALUE"..0x0501,
@@ -139,7 +139,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "OUT_OF_MEMORY"..0x0505
     )
 
-    IntConstant(
+    ints(
         "2D"..0x0600,
         "3D"..0x0601,
         "3D_COLOR"..0x0602,
@@ -147,7 +147,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "4D_COLOR_TEXTURE"..0x0604
     )
 
-    IntConstant(
+    ints(
         "PASS_THROUGH_TOKEN"..0x0700,
         "POINT_TOKEN"..0x0701,
         "LINE_TOKEN"..0x0702,
@@ -158,24 +158,24 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "LINE_RESET_TOKEN"..0x0707
     )
 
-    IntConstant(
+    ints(
         /*      LINEAR */
         "EXP"..0x0800,
         "EXP2"..0x0801
     )
 
-    IntConstant(
+    ints(
         "CW"..0x0900,
         "CCW"..0x0901
     )
 
-    IntConstant(
+    ints(
         "COEFF"..0x0A00,
         "ORDER"..0x0A01,
         "DOMAIN"..0x0A02
     )
 
-    IntConstant(
+    ints(
         "CURRENT_COLOR"..0x0B00,
         "CURRENT_INDEX"..0x0B01,
         "CURRENT_NORMAL"..0x0B02,
@@ -388,7 +388,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "SELECTION_BUFFER_SIZE"..0x0DF4
     )
 
-    IntConstant(
+    ints(
         /*      TEXTURE_MAG_FILTER */
         /*      TEXTURE_MIN_FILTER */
         /*      TEXTURE_WRAP_S */
@@ -409,13 +409,13 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         /*      TEXTURE_RESIDENT */
     )
 
-    IntConstant(
+    ints(
         "DONT_CARE"..0x1100,
         "FASTEST"..0x1101,
         "NICEST"..0x1102
     )
 
-    IntConstant(
+    ints(
         "LIGHT0"..0x4000,
         "LIGHT1"..0x4001,
         "LIGHT2"..0x4002,
@@ -426,7 +426,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "LIGHT7"..0x4007
     )
 
-    IntConstant(
+    ints(
         "AMBIENT"..0x1200,
         "DIFFUSE"..0x1201,
         "SPECULAR"..0x1202,
@@ -439,12 +439,12 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "QUADRATIC_ATTENUATION"..0x1209
     )
 
-    IntConstant(
+    ints(
         "COMPILE"..0x1300,
         "COMPILE_AND_EXECUTE"..0x1301
     )
 
-    IntConstant(
+    ints(
         "CLEAR"..0x1500,
         "AND"..0x1501,
         "AND_REVERSE"..0x1502,
@@ -463,7 +463,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "SET"..0x150F
     )
 
-    IntConstant(
+    ints(
         "EMISSION"..0x1600,
         "SHININESS"..0x1601,
         "AMBIENT_AND_DIFFUSE"..0x1602,
@@ -473,19 +473,19 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         /*      SPECULAR */
     )
 
-    IntConstant(
+    ints(
         "MODELVIEW"..0x1700,
         "PROJECTION"..0x1701,
         "TEXTURE"..0x1702
     )
 
-    IntConstant(
+    ints(
         "COLOR"..0x1800,
         "DEPTH"..0x1801,
         "STENCIL"..0x1802
     )
 
-    IntConstant(
+    ints(
         "COLOR_INDEX"..0x1900,
         "STENCIL_INDEX"..0x1901,
         "DEPTH_COMPONENT"..0x1902,
@@ -499,7 +499,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "LUMINANCE_ALPHA"..0x190A
     )
 
-    IntConstant(
+    ints(
         "BITMAP"..0x1A00
         /*      BYTE */
         /*      UNSIGNED_BYTE */
@@ -510,24 +510,24 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         /*      FLOAT */
     )
 
-    IntConstant(
+    ints(
         "POINT"..0x1B00,
         "LINE"..0x1B01,
         "FILL"..0x1B02
     )
 
-    IntConstant(
+    ints(
         "RENDER"..0x1C00,
         "FEEDBACK"..0x1C01,
         "SELECT"..0x1C02
     )
 
-    IntConstant(
+    ints(
         "FLAT"..0x1D00,
         "SMOOTH"..0x1D01
     )
 
-    IntConstant(
+    ints(
         /*      ZERO */
         "KEEP"..0x1E00,
         "REPLACE"..0x1E01,
@@ -536,14 +536,14 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         /*      INVERT */
     )
 
-    IntConstant(
+    ints(
         "VENDOR"..0x1F00,
         "RENDERER"..0x1F01,
         "VERSION"..0x1F02,
         "EXTENSIONS"..0x1F03
     )
 
-    IntConstant(
+    ints(
         "S"..0x2000,
         "T"..0x2001,
         "R"..0x2002,
@@ -556,40 +556,40 @@ val GL11 = "GL11".nativeClassGL("GL11") {
     /*      FLOAT */
     /*      DOUBLE */
 
-    IntConstant(
+    ints(
         "MODULATE"..0x2100,
         "DECAL"..0x2101
         /*      BLEND */
         /*      REPLACE */
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_ENV_MODE"..0x2200,
         "TEXTURE_ENV_COLOR"..0x2201
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_ENV"..0x2300
     )
 
-    IntConstant(
+    ints(
         "EYE_LINEAR"..0x2400,
         "OBJECT_LINEAR"..0x2401,
         "SPHERE_MAP"..0x2402
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_GEN_MODE"..0x2500,
         "OBJECT_PLANE"..0x2501,
         "EYE_PLANE"..0x2502
     )
 
-    IntConstant(
+    ints(
         "NEAREST"..0x2600,
         "LINEAR"..0x2601
     )
 
-    IntConstant(
+    ints(
         /*      NEAREST */
         /*      LINEAR */
         "NEAREST_MIPMAP_NEAREST"..0x2700,
@@ -598,7 +598,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "LINEAR_MIPMAP_LINEAR"..0x2703
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_MAG_FILTER"..0x2800,
         "TEXTURE_MIN_FILTER"..0x2801,
         "TEXTURE_WRAP_S"..0x2802,
@@ -607,18 +607,18 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         /*      TEXTURE_PRIORITY */
     )
 
-    IntConstant(
+    ints(
         "CLAMP"..0x2900,
         "REPEAT"..0x2901
     )
 
-    IntConstant(
+    ints(
         "CLIENT_PIXEL_STORE_BIT"..0x00000001,
         "CLIENT_VERTEX_ARRAY_BIT"..0x00000002,
         "CLIENT_ALL_ATTRIB_BITS"..0xffffffff.i
     )
 
-    IntConstant(
+    ints(
         "POLYGON_OFFSET_FACTOR"..0x8038,
         "POLYGON_OFFSET_UNITS"..0x2A00,
         "POLYGON_OFFSET_POINT"..0x2A01,
@@ -626,7 +626,7 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "POLYGON_OFFSET_FILL"..0x8037
     )
 
-    IntConstant(
+    ints(
         "ALPHA4"..0x803B,
         "ALPHA8"..0x803C,
         "ALPHA12"..0x803D,
@@ -670,14 +670,14 @@ val GL11 = "GL11".nativeClassGL("GL11") {
         "PROXY_TEXTURE_2D"..0x8064
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_PRIORITY"..0x8066,
         "TEXTURE_RESIDENT"..0x8067,
         "TEXTURE_BINDING_1D"..0x8068,
         "TEXTURE_BINDING_2D"..0x8069
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY"..0x8074,
         "NORMAL_ARRAY"..0x8075,
         "COLOR_ARRAY"..0x8076,

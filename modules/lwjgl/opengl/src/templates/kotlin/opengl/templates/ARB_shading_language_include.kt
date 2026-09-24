@@ -10,11 +10,11 @@ import opengl.*
 val ARB_shading_language_include = "ARBShadingLanguageInclude".nativeClassGL("ARB_shading_language_include", postfix = ARB) {
     val include = "{@code &#35;include}"
 
-    IntConstant(
+    ints(
         "SHADER_INCLUDE_ARB"..0x8DAE
     )
 
-    IntConstant(
+    ints(
         "NAMED_STRING_LENGTH_ARB"..0x8DE9,
         "NAMED_STRING_TYPE_ARB"..0x8DEA
     )

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_shader_subgroup_partitioned = "NVShaderSubgroupPartitioned".nativeClassGLES("NV_shader_subgroup_partitioned", postfix = NV) {
-    IntConstant(
+    ints(
         "SUBGROUP_FEATURE_PARTITIONED_BIT_NV"..0x00000100
     )
 }

@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_spatial_entity_group_sharing = "METASpatialEntityGroupSharing".nativeClassXR("META_spatial_entity_group_sharing", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_spatial_entity_group_sharing_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_SPATIAL_ENTITY_GROUP_SHARING_EXTENSION_NAME".."XR_META_spatial_entity_group_sharing"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPACE_GROUP_NOT_FOUND_META".."-1000572002"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SHARE_SPACES_RECIPIENT_GROUPS_META".."1000572000",
         "TYPE_SPACE_GROUP_UUID_FILTER_INFO_META".."1000572001",
         "TYPE_SYSTEM_SPATIAL_ENTITY_GROUP_SHARING_PROPERTIES_META".."1000572100"

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val AMD_compressed_3DC_texture = "AMDCompressed3DCTexture".nativeClassGLES("AMD_compressed_3DC_texture", postfix = AMD) {
-    IntConstant(
+    ints(
         "3DC_X_AMD"..0x87F9,
         "3DC_XY_AMD"..0x87FA
     )

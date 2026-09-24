@@ -9,26 +9,26 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_body_tracking = "BDBodyTracking".nativeClassXR("BD_body_tracking", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_body_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "BD_BODY_TRACKING_EXTENSION_NAME".."XR_BD_body_tracking"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_BODY_TRACKER_BD".."1000385000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_BODY_TRACKER_CREATE_INFO_BD".."1000385001",
         "TYPE_BODY_JOINTS_LOCATE_INFO_BD".."1000385002",
         "TYPE_BODY_JOINT_LOCATIONS_BD".."1000385003",
         "TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_BD".."1000385004"
     )
 
-    EnumConstant(
+    XrBodyJointBD.values(
         "BODY_JOINT_PELVIS_BD".."0",
         "BODY_JOINT_LEFT_HIP_BD".."1",
         "BODY_JOINT_RIGHT_HIP_BD".."2",
@@ -55,7 +55,7 @@ val BD_body_tracking = "BDBodyTracking".nativeClassXR("BD_body_tracking", type =
         "BODY_JOINT_RIGHT_HAND_BD".."23"
     )
 
-    EnumConstant(
+    XrBodyJointSetBD.values(
         "BODY_JOINT_SET_BODY_WITHOUT_ARM_BD".."1",
         "BODY_JOINT_SET_FULL_BODY_JOINTS_BD".."2"
     )

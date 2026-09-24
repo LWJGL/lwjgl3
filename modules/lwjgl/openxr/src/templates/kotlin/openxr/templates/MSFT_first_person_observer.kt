@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_first_person_observer = "MSFTFirstPersonObserver".nativeClassXR("MSFT_first_person_observer", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_first_person_observer_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "MSFT_FIRST_PERSON_OBSERVER_EXTENSION_NAME".."XR_MSFT_first_person_observer"
     )
 
-    EnumConstant(
+    XrViewConfigurationType.values(
         "VIEW_CONFIGURATION_TYPE_SECONDARY_MONO_FIRST_PERSON_OBSERVER_MSFT".."1000054000"
     )
 }

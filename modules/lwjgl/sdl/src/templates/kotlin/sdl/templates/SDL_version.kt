@@ -8,9 +8,9 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_version = "SDLVersion".nativeClassSDL("SDL_version") {
-    IntConstant("MAJOR_VERSION".."3")
-    IntConstant("MINOR_VERSION".."4")
-    IntConstant("MICRO_VERSION".."16")
+    ints("MAJOR_VERSION".."3")
+    ints("MINOR_VERSION".."4")
+    ints("MICRO_VERSION".."16")
 
     int("GetVersion", void())
     charASCII.const.p("GetRevision", void())
@@ -27,7 +27,7 @@ val SDL_version = "SDLVersion".nativeClassSDL("SDL_version") {
     macro(expression = "(version / 1000) % 1000")..uint32_t("VERSIONNUM_MINOR", uint32_t("version"))
     macro(expression = "version % 1000")..uint32_t("VERSIONNUM_MICRO", uint32_t("version"))
 
-    IntConstant("VERSION".."SDL_VERSIONNUM(SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION)")
+    ints("VERSION".."SDL_VERSIONNUM(SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION)")
 
     macro(expression = "SDL_VERSION >= SDL_VERSIONNUM(X, Y, Z)")..bool(
         "VERSION_ATLEAST",

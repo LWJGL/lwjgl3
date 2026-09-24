@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_icd = "KHRICD".nativeClassCL("khr_icd", KHR) {
-    IntConstant(
+    ints(
         "PLATFORM_ICD_SUFFIX_KHR"..0x0920
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_NOT_FOUND_KHR".."-1001"
     )
 

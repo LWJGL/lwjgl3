@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val IMG_framebuffer_downsample = "IMGFramebufferDownsample".nativeClassGLES("IMG_framebuffer_downsample", postfix = IMG) {
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_MULTISAMPLE_AND_DOWNSAMPLE_IMG"..0x913C
     )
 
-    IntConstant(
+    ints(
         "NUM_DOWNSAMPLE_SCALES_IMG"..0x913D
     )
 
-    IntConstant(
+    ints(
         "DOWNSAMPLE_SCALES_IMG"..0x913E
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_SCALE_IMG"..0x913F
     )
 

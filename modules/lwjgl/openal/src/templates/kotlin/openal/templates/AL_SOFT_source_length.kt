@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_source_length = "SOFTSourceLength".nativeClassAL("SOFT_source_length") {
-    IntConstant(
+    ints(
         "BYTE_LENGTH_SOFT"..0x2009,
         "SAMPLE_LENGTH_SOFT"..0x200A
     )
 
-    IntConstant(
+    ints(
         "SEC_LENGTH_SOFT"..0x200B
     )
 }

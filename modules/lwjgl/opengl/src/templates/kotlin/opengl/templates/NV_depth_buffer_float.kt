@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_depth_buffer_float = "NVDepthBufferFloat".nativeClassGL("NV_depth_buffer_float", postfix = NV) {
-    IntConstant(
+    ints(
         "DEPTH_COMPONENT32F_NV"..0x8DAB,
         "DEPTH32F_STENCIL8_NV"..0x8DAC
     )
 
-    IntConstant(
+    ints(
         "FLOAT_32_UNSIGNED_INT_24_8_REV_NV"..0x8DAD
     )
 
-    IntConstant(
+    ints(
         "DEPTH_BUFFER_FLOAT_MODE_NV"..0x8DAF
     )
 

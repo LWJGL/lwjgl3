@@ -37,20 +37,20 @@ typedef float(*nk_value_getter)(void* user, int index);
 typedef void(*nk_item_getter)(void*, int, const char**);
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "UTF_INVALID"..0xFFFD,
         "UTF_SIZE".."$NK_UTF_SIZE",
         "INPUT_MAX".."16",
         "MAX_NUMBER_BUFFER".."64"
     )
 
-    FloatConstant(
+    floats(
         "UNDEFINED"..-1.0f,
         "SCROLLBAR_HIDING_TIMEOUT"..4.0f,
         "WIDGET_DISABLED_FACTOR"..0.5f
     )
 
-    IntConstant(
+    ints(
         "TEXTEDIT_UNDOSTATECOUNT".."99",
         "TEXTEDIT_UNDOCHARCOUNT".."999",
         "MAX_LAYOUT_ROW_TEMPLATE_COLUMNS".."16",
@@ -65,296 +65,296 @@ ENABLE_WARNINGS()""")
         "COLOR_STACK_SIZE".."32"
     )
 
-    EnumConstant(
-        "nk_false".enum,
-        "nk_true".enum
+    enum.values(
+        "nk_false",
+        "nk_true"
     ).noPrefix()
 
-    EnumConstant(
-        "UP".enum,
-        "RIGHT".enum,
-        "DOWN".enum,
-        "LEFT".enum
+    nk_heading.values(
+        "UP",
+        "RIGHT",
+        "DOWN",
+        "LEFT"
     )
 
-    EnumConstant(
-        "BUTTON_DEFAULT".enum,
-        "BUTTON_REPEATER".enum
+    nk_button_behavior.values(
+        "BUTTON_DEFAULT",
+        "BUTTON_REPEATER"
     )
 
-    EnumConstant(
-        "FIXED".enum("nk_false"),
-        "MODIFIABLE".enum("nk_true")
+    "enum nk_modify".enum(
+        "FIXED".."nk_false",
+        "MODIFIABLE".."nk_true"
     )
 
-    EnumConstant(
-        "VERTICAL".enum,
-        "HORIZONTAL".enum
+    "enum nk_orientation".enum(
+        "VERTICAL",
+        "HORIZONTAL"
     )
 
-    EnumConstant(
-        "MINIMIZED".enum("nk_false"),
-        "MAXIMIZED".enum("nk_true")
+    nk_collapse_states.values(
+        "MINIMIZED".."nk_false",
+        "MAXIMIZED".."nk_true"
     )
 
-    EnumConstant(
-        "HIDDEN".enum("nk_false"),
-        "SHOWN".enum("nk_true")
+    nk_show_states.values(
+        "HIDDEN".."nk_false",
+        "SHOWN".."nk_true"
     )
 
-    EnumConstant(
-        "CHART_LINES".enum,
-        "CHART_COLUMN".enum,
-        "CHART_MAX".enum
+    nk_chart_type.values(
+        "CHART_LINES",
+        "CHART_COLUMN",
+        "CHART_MAX"
     )
 
-    EnumConstant(
-        "CHART_HOVERING".enum(0x01),
-        "CHART_CLICKED".enum(0x02)
+    "enum nk_chart_event".enum(
+        "CHART_HOVERING"..0x01,
+        "CHART_CLICKED"..0x02
     )
 
-    EnumConstant(
-        "RGB".enum,
-        "RGBA".enum
+    nk_color_format.values(
+        "RGB",
+        "RGBA"
     )
 
-    EnumConstant(
-        "POPUP_STATIC".enum,
-        "POPUP_DYNAMIC".enum
+    nk_popup_type.values(
+        "POPUP_STATIC",
+        "POPUP_DYNAMIC"
     )
 
-    EnumConstant(
-        "DYNAMIC".enum,
-        "STATIC".enum
+    nk_layout_format.values(
+        "DYNAMIC",
+        "STATIC"
     )
 
-    EnumConstant(
-        "TREE_NODE".enum,
-        "TREE_TAB".enum
+    nk_tree_type.values(
+        "TREE_NODE",
+        "TREE_TAB"
     )
 
-    EnumConstant(
-        "ANTI_ALIASING_OFF".enum,
-        "ANTI_ALIASING_ON".enum
+    nk_anti_aliasing.values(
+        "ANTI_ALIASING_OFF",
+        "ANTI_ALIASING_ON"
     )
 
-    EnumConstant(
-        "CONVERT_SUCCESS".enum(0),
-        "CONVERT_INVALID_PARAM".enum(1),
-        "CONVERT_COMMAND_BUFFER_FULL".enum(1.NK_FLAG),
-        "CONVERT_VERTEX_BUFFER_FULL".enum(2.NK_FLAG),
-        "CONVERT_ELEMENT_BUFFER_FULL".enum(3.NK_FLAG)
+    "enum nk_convert_result".enum(
+        "CONVERT_SUCCESS"..0,
+        "CONVERT_INVALID_PARAM"..1,
+        "CONVERT_COMMAND_BUFFER_FULL"..1.NK_FLAG,
+        "CONVERT_VERTEX_BUFFER_FULL"..2.NK_FLAG,
+        "CONVERT_ELEMENT_BUFFER_FULL"..3.NK_FLAG
     )
 
-    EnumConstant(
-        "TOP_LEFT".enum,
-        "TOP_CENTER".enum,
-        "TOP_RIGHT".enum,
+    nk_tooltip_pos.values(
+        "TOP_LEFT",
+        "TOP_CENTER",
+        "TOP_RIGHT",
 
-        "MIDDLE_LEFT".enum,
-        "MIDDLE_CENTER".enum,
-        "MIDDLE_RIGHT".enum,
+        "MIDDLE_LEFT",
+        "MIDDLE_CENTER",
+        "MIDDLE_RIGHT",
 
-        "BOTTOM_LEFT".enum,
-        "BOTTOM_CENTER".enum,
-        "BOTTOM_RIGHT".enum
+        "BOTTOM_LEFT",
+        "BOTTOM_CENTER",
+        "BOTTOM_RIGHT"
     )
 
-    EnumConstant(
-        "SYMBOL_NONE".enum,
-        "SYMBOL_X".enum,
-        "SYMBOL_UNDERSCORE".enum,
-        "SYMBOL_CIRCLE_SOLID".enum,
-        "SYMBOL_CIRCLE_OUTLINE".enum,
-        "SYMBOL_RECT_SOLID".enum,
-        "SYMBOL_RECT_OUTLINE".enum,
-        "SYMBOL_TRIANGLE_UP".enum,
-        "SYMBOL_TRIANGLE_DOWN".enum,
-        "SYMBOL_TRIANGLE_LEFT".enum,
-        "SYMBOL_TRIANGLE_RIGHT".enum,
-        "SYMBOL_PLUS".enum,
-        "SYMBOL_MINUS".enum,
-        "SYMBOL_TRIANGLE_UP_OUTLINE".enum,
-        "SYMBOL_TRIANGLE_DOWN_OUTLINE".enum,
-        "SYMBOL_TRIANGLE_LEFT_OUTLINE".enum,
-        "SYMBOL_TRIANGLE_RIGHT_OUTLINE".enum,
-        "SYMBOL_MAX".enum
+    nk_symbol_type.values(
+        "SYMBOL_NONE",
+        "SYMBOL_X",
+        "SYMBOL_UNDERSCORE",
+        "SYMBOL_CIRCLE_SOLID",
+        "SYMBOL_CIRCLE_OUTLINE",
+        "SYMBOL_RECT_SOLID",
+        "SYMBOL_RECT_OUTLINE",
+        "SYMBOL_TRIANGLE_UP",
+        "SYMBOL_TRIANGLE_DOWN",
+        "SYMBOL_TRIANGLE_LEFT",
+        "SYMBOL_TRIANGLE_RIGHT",
+        "SYMBOL_PLUS",
+        "SYMBOL_MINUS",
+        "SYMBOL_TRIANGLE_UP_OUTLINE",
+        "SYMBOL_TRIANGLE_DOWN_OUTLINE",
+        "SYMBOL_TRIANGLE_LEFT_OUTLINE",
+        "SYMBOL_TRIANGLE_RIGHT_OUTLINE",
+        "SYMBOL_MAX"
     )
 
-    EnumConstant(
-        "KEY_NONE".enum,
-        "KEY_SHIFT".enum,
-        "KEY_CTRL".enum,
-        "KEY_DEL".enum,
-        "KEY_ENTER".enum,
-        "KEY_TAB".enum,
-        "KEY_BACKSPACE".enum,
-        "KEY_COPY".enum,
-        "KEY_CUT".enum,
-        "KEY_PASTE".enum,
-        "KEY_UP".enum,
-        "KEY_DOWN".enum,
-        "KEY_LEFT".enum,
-        "KEY_RIGHT".enum,
-        "KEY_TEXT_INSERT_MODE".enum,
-        "KEY_TEXT_REPLACE_MODE".enum,
-        "KEY_TEXT_RESET_MODE".enum,
-        "KEY_TEXT_LINE_START".enum,
-        "KEY_TEXT_LINE_END".enum,
-        "KEY_TEXT_START".enum,
-        "KEY_TEXT_END".enum,
-        "KEY_TEXT_UNDO".enum,
-        "KEY_TEXT_REDO".enum,
-        "KEY_TEXT_SELECT_ALL".enum,
-        "KEY_TEXT_WORD_LEFT".enum,
-        "KEY_TEXT_WORD_RIGHT".enum,
-        "KEY_SCROLL_START".enum,
-        "KEY_SCROLL_END".enum,
-        "KEY_SCROLL_DOWN".enum,
-        "KEY_SCROLL_UP".enum,
+    nk_keys.values(
+        "KEY_NONE",
+        "KEY_SHIFT",
+        "KEY_CTRL",
+        "KEY_DEL",
+        "KEY_ENTER",
+        "KEY_TAB",
+        "KEY_BACKSPACE",
+        "KEY_COPY",
+        "KEY_CUT",
+        "KEY_PASTE",
+        "KEY_UP",
+        "KEY_DOWN",
+        "KEY_LEFT",
+        "KEY_RIGHT",
+        "KEY_TEXT_INSERT_MODE",
+        "KEY_TEXT_REPLACE_MODE",
+        "KEY_TEXT_RESET_MODE",
+        "KEY_TEXT_LINE_START",
+        "KEY_TEXT_LINE_END",
+        "KEY_TEXT_START",
+        "KEY_TEXT_END",
+        "KEY_TEXT_UNDO",
+        "KEY_TEXT_REDO",
+        "KEY_TEXT_SELECT_ALL",
+        "KEY_TEXT_WORD_LEFT",
+        "KEY_TEXT_WORD_RIGHT",
+        "KEY_SCROLL_START",
+        "KEY_SCROLL_END",
+        "KEY_SCROLL_DOWN",
+        "KEY_SCROLL_UP",
 
-        "KEY_MAX".enum
+        "KEY_MAX"
     )
 
-    EnumConstant(
-        "BUTTON_LEFT".enum,
-        "BUTTON_MIDDLE".enum,
-        "BUTTON_RIGHT".enum,
-        "BUTTON_DOUBLE".enum,
-        "BUTTON_X1".enum,
-        "BUTTON_X2".enum,
+    nk_buttons.values(
+        "BUTTON_LEFT",
+        "BUTTON_MIDDLE",
+        "BUTTON_RIGHT",
+        "BUTTON_DOUBLE",
+        "BUTTON_X1",
+        "BUTTON_X2",
 
-        "BUTTON_MAX".enum
+        "BUTTON_MAX"
     )
 
-    EnumConstant(
-        "COLOR_TEXT".enum,
-        "COLOR_WINDOW".enum,
-        "COLOR_HEADER".enum,
-        "COLOR_BORDER".enum,
-        "COLOR_BUTTON".enum,
-        "COLOR_BUTTON_HOVER".enum,
-        "COLOR_BUTTON_ACTIVE".enum,
-        "COLOR_TOGGLE".enum,
-        "COLOR_TOGGLE_HOVER".enum,
-        "COLOR_TOGGLE_CURSOR".enum,
-        "COLOR_SELECT".enum,
-        "COLOR_SELECT_ACTIVE".enum,
-        "COLOR_SLIDER".enum,
-        "COLOR_SLIDER_CURSOR".enum,
-        "COLOR_SLIDER_CURSOR_HOVER".enum,
-        "COLOR_SLIDER_CURSOR_ACTIVE".enum,
-        "COLOR_PROPERTY".enum,
-        "COLOR_EDIT".enum,
-        "COLOR_EDIT_CURSOR".enum,
-        "COLOR_COMBO".enum,
-        "COLOR_CHART".enum,
-        "COLOR_CHART_COLOR".enum,
-        "COLOR_CHART_COLOR_HIGHLIGHT".enum,
-        "COLOR_SCROLLBAR".enum,
-        "COLOR_SCROLLBAR_CURSOR".enum,
-        "COLOR_SCROLLBAR_CURSOR_HOVER".enum,
-        "COLOR_SCROLLBAR_CURSOR_ACTIVE".enum,
-        "COLOR_TAB_HEADER".enum,
-        "COLOR_KNOB".enum,
-        "COLOR_KNOB_CURSOR".enum,
-        "COLOR_KNOB_CURSOR_HOVER".enum,
-        "COLOR_KNOB_CURSOR_ACTIVE".enum,
+    nk_style_colors.values(
+        "COLOR_TEXT",
+        "COLOR_WINDOW",
+        "COLOR_HEADER",
+        "COLOR_BORDER",
+        "COLOR_BUTTON",
+        "COLOR_BUTTON_HOVER",
+        "COLOR_BUTTON_ACTIVE",
+        "COLOR_TOGGLE",
+        "COLOR_TOGGLE_HOVER",
+        "COLOR_TOGGLE_CURSOR",
+        "COLOR_SELECT",
+        "COLOR_SELECT_ACTIVE",
+        "COLOR_SLIDER",
+        "COLOR_SLIDER_CURSOR",
+        "COLOR_SLIDER_CURSOR_HOVER",
+        "COLOR_SLIDER_CURSOR_ACTIVE",
+        "COLOR_PROPERTY",
+        "COLOR_EDIT",
+        "COLOR_EDIT_CURSOR",
+        "COLOR_COMBO",
+        "COLOR_CHART",
+        "COLOR_CHART_COLOR",
+        "COLOR_CHART_COLOR_HIGHLIGHT",
+        "COLOR_SCROLLBAR",
+        "COLOR_SCROLLBAR_CURSOR",
+        "COLOR_SCROLLBAR_CURSOR_HOVER",
+        "COLOR_SCROLLBAR_CURSOR_ACTIVE",
+        "COLOR_TAB_HEADER",
+        "COLOR_KNOB",
+        "COLOR_KNOB_CURSOR",
+        "COLOR_KNOB_CURSOR_HOVER",
+        "COLOR_KNOB_CURSOR_ACTIVE",
 
-        "COLOR_COUNT".enum
+        "COLOR_COUNT"
     )
 
-    EnumConstant(
-        "CURSOR_ARROW".enum,
-        "CURSOR_TEXT".enum,
-        "CURSOR_MOVE".enum,
-        "CURSOR_RESIZE_VERTICAL".enum,
-        "CURSOR_RESIZE_HORIZONTAL".enum,
-        "CURSOR_RESIZE_TOP_LEFT_DOWN_RIGHT".enum,
-        "CURSOR_RESIZE_TOP_RIGHT_DOWN_LEFT".enum,
+    nk_style_cursor.values(
+        "CURSOR_ARROW",
+        "CURSOR_TEXT",
+        "CURSOR_MOVE",
+        "CURSOR_RESIZE_VERTICAL",
+        "CURSOR_RESIZE_HORIZONTAL",
+        "CURSOR_RESIZE_TOP_LEFT_DOWN_RIGHT",
+        "CURSOR_RESIZE_TOP_RIGHT_DOWN_LEFT",
 
-        "CURSOR_COUNT".enum
+        "CURSOR_COUNT"
     )
 
-    EnumConstant(
-        "WIDGET_INVALID".enum,
-        "WIDGET_VALID".enum,
-        "WIDGET_ROM".enum,
-        "WIDGET_DISABLED".enum
+    nk_widget_layout_states.values(
+        "WIDGET_INVALID",
+        "WIDGET_VALID",
+        "WIDGET_ROM",
+        "WIDGET_DISABLED"
     )
 
-    EnumConstant(
-        "WIDGET_STATE_MODIFIED".enum(1.NK_FLAG),
-        "WIDGET_STATE_INACTIVE".enum(2.NK_FLAG),
-        "WIDGET_STATE_ENTERED".enum(3.NK_FLAG),
-        "WIDGET_STATE_HOVER".enum(4.NK_FLAG),
-        "WIDGET_STATE_ACTIVED".enum(5.NK_FLAG),
-        "WIDGET_STATE_LEFT".enum(6.NK_FLAG),
-        "WIDGET_STATE_HOVERED".enum("NK_WIDGET_STATE_HOVER|NK_WIDGET_STATE_MODIFIED"),
-        "WIDGET_STATE_ACTIVE".enum("NK_WIDGET_STATE_ACTIVED|NK_WIDGET_STATE_MODIFIED")
+    "enum nk_widget_states".enum(
+        "WIDGET_STATE_MODIFIED"..1.NK_FLAG,
+        "WIDGET_STATE_INACTIVE"..2.NK_FLAG,
+        "WIDGET_STATE_ENTERED"..3.NK_FLAG,
+        "WIDGET_STATE_HOVER"..4.NK_FLAG,
+        "WIDGET_STATE_ACTIVED"..5.NK_FLAG,
+        "WIDGET_STATE_LEFT"..6.NK_FLAG,
+        "WIDGET_STATE_HOVERED".."NK_WIDGET_STATE_HOVER|NK_WIDGET_STATE_MODIFIED",
+        "WIDGET_STATE_ACTIVE".."NK_WIDGET_STATE_ACTIVED|NK_WIDGET_STATE_MODIFIED"
     )
 
-    EnumConstant(
-        "TEXT_ALIGN_LEFT".enum(0x01),
-        "TEXT_ALIGN_CENTERED".enum(0x02),
-        "TEXT_ALIGN_RIGHT".enum(0x04),
-        "TEXT_ALIGN_TOP".enum(0x08),
-        "TEXT_ALIGN_MIDDLE".enum(0x10),
-        "TEXT_ALIGN_BOTTOM".enum(0x20)
+    "enum nk_text_align".enum(
+        "TEXT_ALIGN_LEFT"..0x01,
+        "TEXT_ALIGN_CENTERED"..0x02,
+        "TEXT_ALIGN_RIGHT"..0x04,
+        "TEXT_ALIGN_TOP"..0x08,
+        "TEXT_ALIGN_MIDDLE"..0x10,
+        "TEXT_ALIGN_BOTTOM"..0x20
     )
 
-    EnumConstant(
-        "TEXT_LEFT".enum("NK_TEXT_ALIGN_MIDDLE|NK_TEXT_ALIGN_LEFT"),
-        "TEXT_CENTERED".enum("NK_TEXT_ALIGN_MIDDLE|NK_TEXT_ALIGN_CENTERED"),
-        "TEXT_RIGHT".enum("NK_TEXT_ALIGN_MIDDLE|NK_TEXT_ALIGN_RIGHT")
+    "enum nk_text_alignment".enum(
+        "TEXT_LEFT".."NK_TEXT_ALIGN_MIDDLE|NK_TEXT_ALIGN_LEFT",
+        "TEXT_CENTERED".."NK_TEXT_ALIGN_MIDDLE|NK_TEXT_ALIGN_CENTERED",
+        "TEXT_RIGHT".."NK_TEXT_ALIGN_MIDDLE|NK_TEXT_ALIGN_RIGHT"
     )
 
-    EnumConstant(
-        "EDIT_DEFAULT".enum(0),
-        "EDIT_READ_ONLY".enum(0.NK_FLAG),
-        "EDIT_AUTO_SELECT".enum(1.NK_FLAG),
-        "EDIT_SIG_ENTER".enum(2.NK_FLAG),
-        "EDIT_ALLOW_TAB".enum(3.NK_FLAG),
-        "EDIT_NO_CURSOR".enum(4.NK_FLAG),
-        "EDIT_SELECTABLE".enum(5.NK_FLAG),
-        "EDIT_CLIPBOARD".enum(6.NK_FLAG),
-        "EDIT_CTRL_ENTER_NEWLINE".enum(7.NK_FLAG),
-        "EDIT_NO_HORIZONTAL_SCROLL".enum(8.NK_FLAG),
-        "EDIT_ALWAYS_INSERT_MODE".enum(9.NK_FLAG),
-        "EDIT_MULTILINE".enum(10.NK_FLAG),
-        "EDIT_GOTO_END_ON_ACTIVATE".enum(11.NK_FLAG)
+    "enum nk_edit_flags".enum(
+        "EDIT_DEFAULT"..0,
+        "EDIT_READ_ONLY"..0.NK_FLAG,
+        "EDIT_AUTO_SELECT"..1.NK_FLAG,
+        "EDIT_SIG_ENTER"..2.NK_FLAG,
+        "EDIT_ALLOW_TAB"..3.NK_FLAG,
+        "EDIT_NO_CURSOR"..4.NK_FLAG,
+        "EDIT_SELECTABLE"..5.NK_FLAG,
+        "EDIT_CLIPBOARD"..6.NK_FLAG,
+        "EDIT_CTRL_ENTER_NEWLINE"..7.NK_FLAG,
+        "EDIT_NO_HORIZONTAL_SCROLL"..8.NK_FLAG,
+        "EDIT_ALWAYS_INSERT_MODE"..9.NK_FLAG,
+        "EDIT_MULTILINE"..10.NK_FLAG,
+        "EDIT_GOTO_END_ON_ACTIVATE"..11.NK_FLAG
     )
 
-    EnumConstant(
-        "EDIT_SIMPLE".enum("NK_EDIT_ALWAYS_INSERT_MODE"),
-        "EDIT_FIELD".enum("NK_EDIT_SIMPLE|NK_EDIT_SELECTABLE|NK_EDIT_CLIPBOARD"),
-        "EDIT_BOX".enum("NK_EDIT_ALWAYS_INSERT_MODE|NK_EDIT_SELECTABLE|NK_EDIT_MULTILINE|NK_EDIT_ALLOW_TAB|NK_EDIT_CLIPBOARD"),
-        "EDIT_EDITOR".enum("NK_EDIT_SELECTABLE|NK_EDIT_MULTILINE|NK_EDIT_ALLOW_TAB|NK_EDIT_CLIPBOARD")
+    "enum nk_edit_types".enum(
+        "EDIT_SIMPLE".."NK_EDIT_ALWAYS_INSERT_MODE",
+        "EDIT_FIELD".."NK_EDIT_SIMPLE|NK_EDIT_SELECTABLE|NK_EDIT_CLIPBOARD",
+        "EDIT_BOX".."NK_EDIT_ALWAYS_INSERT_MODE|NK_EDIT_SELECTABLE|NK_EDIT_MULTILINE|NK_EDIT_ALLOW_TAB|NK_EDIT_CLIPBOARD",
+        "EDIT_EDITOR".."NK_EDIT_SELECTABLE|NK_EDIT_MULTILINE|NK_EDIT_ALLOW_TAB|NK_EDIT_CLIPBOARD"
     )
 
-    EnumConstant(
-        "EDIT_ACTIVE".enum(0.NK_FLAG),
-        "EDIT_INACTIVE".enum(1.NK_FLAG),
-        "EDIT_ACTIVATED".enum(2.NK_FLAG),
-        "EDIT_DEACTIVATED".enum(3.NK_FLAG),
-        "EDIT_COMMITTED".enum(4.NK_FLAG)
+    "enum nk_edit_events".enum(
+        "EDIT_ACTIVE"..0.NK_FLAG,
+        "EDIT_INACTIVE"..1.NK_FLAG,
+        "EDIT_ACTIVATED"..2.NK_FLAG,
+        "EDIT_DEACTIVATED"..3.NK_FLAG,
+        "EDIT_COMMITTED"..4.NK_FLAG
     )
 
-    EnumConstant(
-        "WINDOW_BORDER".enum( 0.NK_FLAG),
-        "WINDOW_MOVABLE".enum(1.NK_FLAG),
-        "WINDOW_SCALABLE".enum(2.NK_FLAG),
-        "WINDOW_CLOSABLE".enum(3.NK_FLAG),
-        "WINDOW_MINIMIZABLE".enum(4.NK_FLAG),
-        "WINDOW_NO_SCROLLBAR".enum(5.NK_FLAG),
-        "WINDOW_TITLE".enum(6.NK_FLAG),
-        "WINDOW_SCROLL_AUTO_HIDE".enum(7.NK_FLAG),
-        "WINDOW_BACKGROUND".enum(8.NK_FLAG),
-        "WINDOW_SCALE_LEFT".enum(9.NK_FLAG),
-        "WINDOW_NO_INPUT".enum(10.NK_FLAG)
+    "enum nk_panel_flags".enum(
+        "WINDOW_BORDER"..0.NK_FLAG,
+        "WINDOW_MOVABLE"..1.NK_FLAG,
+        "WINDOW_SCALABLE"..2.NK_FLAG,
+        "WINDOW_CLOSABLE"..3.NK_FLAG,
+        "WINDOW_MINIMIZABLE"..4.NK_FLAG,
+        "WINDOW_NO_SCROLLBAR"..5.NK_FLAG,
+        "WINDOW_TITLE"..6.NK_FLAG,
+        "WINDOW_SCROLL_AUTO_HIDE"..7.NK_FLAG,
+        "WINDOW_BACKGROUND"..8.NK_FLAG,
+        "WINDOW_SCALE_LEFT"..9.NK_FLAG,
+        "WINDOW_NO_INPUT"..10.NK_FLAG
     )
 
-    EnumConstant(
+    "enum nk_widget_align".enum(
         "WIDGET_ALIGN_LEFT".."0x01",
         "WIDGET_ALIGN_CENTERED".."0x02",
         "WIDGET_ALIGN_RIGHT".."0x04",
@@ -363,156 +363,156 @@ ENABLE_WARNINGS()""")
         "WIDGET_ALIGN_BOTTOM".."0x20"
     )
 
-    EnumConstant(
+    "enum nk_widget_alignment".enum(
         "WIDGET_LEFT".."NK_WIDGET_ALIGN_MIDDLE|NK_WIDGET_ALIGN_LEFT",
         "WIDGET_CENTERED".."NK_WIDGET_ALIGN_MIDDLE|NK_WIDGET_ALIGN_CENTERED",
         "WIDGET_RIGHT".."NK_WIDGET_ALIGN_MIDDLE|NK_WIDGET_ALIGN_RIGHT"
     )
 
-    EnumConstant(
-        "BUFFER_FIXED".enum,
-        "BUFFER_DYNAMIC".enum
+    nk_allocation_type.values(
+        "BUFFER_FIXED",
+        "BUFFER_DYNAMIC"
     )
 
-    EnumConstant(
-        "BUFFER_FRONT".enum,
-        "BUFFER_BACK".enum,
-        "BUFFER_MAX".enum
+    nk_buffer_allocation_type.values(
+        "BUFFER_FRONT",
+        "BUFFER_BACK",
+        "BUFFER_MAX"
     )
 
-    EnumConstant(
-        "TEXT_EDIT_SINGLE_LINE".enum,
-        "TEXT_EDIT_MULTI_LINE".enum
+    "enum nk_text_edit_type".enum(
+        "TEXT_EDIT_SINGLE_LINE",
+        "TEXT_EDIT_MULTI_LINE"
     )
 
-    EnumConstant(
-        "TEXT_EDIT_MODE_VIEW".enum,
-        "TEXT_EDIT_MODE_INSERT".enum,
-        "TEXT_EDIT_MODE_REPLACE".enum
+    "enum nk_text_edit_mode".enum(
+        "TEXT_EDIT_MODE_VIEW",
+        "TEXT_EDIT_MODE_INSERT",
+        "TEXT_EDIT_MODE_REPLACE"
     )
 
-    EnumConstant(
-        "FONT_ATLAS_ALPHA8".enum,
-        "FONT_ATLAS_RGBA32".enum
+    nk_font_atlas_format.values(
+        "FONT_ATLAS_ALPHA8",
+        "FONT_ATLAS_RGBA32"
     )
 
-    EnumConstant(
-        "COMMAND_NOP".enum,
-        "COMMAND_SCISSOR".enum,
-        "COMMAND_LINE".enum,
-        "COMMAND_CURVE".enum,
-        "COMMAND_RECT".enum,
-        "COMMAND_RECT_FILLED".enum,
-        "COMMAND_RECT_MULTI_COLOR".enum,
-        "COMMAND_CIRCLE".enum,
-        "COMMAND_CIRCLE_FILLED".enum,
-        "COMMAND_ARC".enum,
-        "COMMAND_ARC_FILLED".enum,
-        "COMMAND_TRIANGLE".enum,
-        "COMMAND_TRIANGLE_FILLED".enum,
-        "COMMAND_POLYGON".enum,
-        "COMMAND_POLYGON_FILLED".enum,
-        "COMMAND_POLYLINE".enum,
-        "COMMAND_TEXT".enum,
-        "COMMAND_IMAGE".enum,
-        "COMMAND_CUSTOM".enum
+    nk_command_type.values(
+        "COMMAND_NOP",
+        "COMMAND_SCISSOR",
+        "COMMAND_LINE",
+        "COMMAND_CURVE",
+        "COMMAND_RECT",
+        "COMMAND_RECT_FILLED",
+        "COMMAND_RECT_MULTI_COLOR",
+        "COMMAND_CIRCLE",
+        "COMMAND_CIRCLE_FILLED",
+        "COMMAND_ARC",
+        "COMMAND_ARC_FILLED",
+        "COMMAND_TRIANGLE",
+        "COMMAND_TRIANGLE_FILLED",
+        "COMMAND_POLYGON",
+        "COMMAND_POLYGON_FILLED",
+        "COMMAND_POLYLINE",
+        "COMMAND_TEXT",
+        "COMMAND_IMAGE",
+        "COMMAND_CUSTOM"
     )
 
-    EnumConstant(
-        "CLIPPING_OFF".enum("nk_false"),
-        "CLIPPING_ON".enum("nk_true")
+    "enum nk_command_clipping".enum(
+        "CLIPPING_OFF".."nk_false",
+        "CLIPPING_ON".."nk_true"
     )
 
-    EnumConstant(
-        "STROKE_OPEN".enum("nk_false"),
-        "STROKE_CLOSED".enum("nk_true")
+    nk_draw_list_stroke.values(
+        "STROKE_OPEN".."nk_false",
+        "STROKE_CLOSED".."nk_true"
     )
 
-    EnumConstant(
-        "VERTEX_POSITION".enum,
-        "VERTEX_COLOR".enum,
-        "VERTEX_TEXCOORD".enum,
+    nk_draw_vertex_layout_attribute.values(
+        "VERTEX_POSITION",
+        "VERTEX_COLOR",
+        "VERTEX_TEXCOORD",
 
-        "VERTEX_ATTRIBUTE_COUNT".enum
+        "VERTEX_ATTRIBUTE_COUNT"
     )
 
-    EnumConstant(
-        "FORMAT_SCHAR".enum,
-        "FORMAT_SSHORT".enum,
-        "FORMAT_SINT".enum,
-        "FORMAT_UCHAR".enum,
-        "FORMAT_USHORT".enum,
-        "FORMAT_UINT".enum,
-        "FORMAT_FLOAT".enum,
-        "FORMAT_DOUBLE".enum,
+    nk_draw_vertex_layout_format.values(
+        "FORMAT_SCHAR",
+        "FORMAT_SSHORT",
+        "FORMAT_SINT",
+        "FORMAT_UCHAR",
+        "FORMAT_USHORT",
+        "FORMAT_UINT",
+        "FORMAT_FLOAT",
+        "FORMAT_DOUBLE",
 
-        "FORMAT_COLOR_BEGIN".enum,
-        "FORMAT_R8G8B8".enum("NK_FORMAT_COLOR_BEGIN"),
-        "FORMAT_R16G15B16".enum("9"),
-        "FORMAT_R32G32B32".enum,
+        "FORMAT_COLOR_BEGIN",
+        "FORMAT_R8G8B8".."NK_FORMAT_COLOR_BEGIN",
+        "FORMAT_R16G15B16".."9",
+        "FORMAT_R32G32B32",
 
-        "FORMAT_R8G8B8A8".enum,
-        "FORMAT_B8G8R8A8".enum,
-        "FORMAT_R16G15B16A16".enum,
-        "FORMAT_R32G32B32A32".enum,
-        "FORMAT_R32G32B32A32_FLOAT".enum,
-        "FORMAT_R32G32B32A32_DOUBLE".enum,
+        "FORMAT_R8G8B8A8",
+        "FORMAT_B8G8R8A8",
+        "FORMAT_R16G15B16A16",
+        "FORMAT_R32G32B32A32",
+        "FORMAT_R32G32B32A32_FLOAT",
+        "FORMAT_R32G32B32A32_DOUBLE",
 
-        "FORMAT_RGB32".enum,
-        "FORMAT_RGBA32".enum,
-        "FORMAT_COLOR_END".enum("NK_FORMAT_RGBA32"),
-        "FORMAT_COUNT".enum("19")
+        "FORMAT_RGB32",
+        "FORMAT_RGBA32",
+        "FORMAT_COLOR_END".."NK_FORMAT_RGBA32",
+        "FORMAT_COUNT".."19"
     )
 
-    EnumConstant(
-        "STYLE_ITEM_COLOR".enum,
-        "STYLE_ITEM_IMAGE".enum,
-        "STYLE_ITEM_NINE_SLICE".enum
+    nk_style_item_type.values(
+        "STYLE_ITEM_COLOR",
+        "STYLE_ITEM_IMAGE",
+        "STYLE_ITEM_NINE_SLICE"
     )
 
-    EnumConstant(
-        "HEADER_LEFT".enum,
-        "HEADER_RIGHT".enum
+    nk_style_header_align.values(
+        "HEADER_LEFT",
+        "HEADER_RIGHT"
     )
 
-    EnumConstant(
-        "PANEL_NONE".enum("0"),
-        "PANEL_WINDOW".enum(0.NK_FLAG),
-        "PANEL_GROUP".enum(1.NK_FLAG),
-        "PANEL_POPUP".enum(2.NK_FLAG),
-        "PANEL_CONTEXTUAL".enum(4.NK_FLAG),
-        "PANEL_COMBO".enum(5.NK_FLAG),
-        "PANEL_MENU".enum(6.NK_FLAG),
-        "PANEL_TOOLTIP".enum(7.NK_FLAG)
+    nk_panel_type.values(
+        "PANEL_NONE".."0",
+        "PANEL_WINDOW"..0.NK_FLAG,
+        "PANEL_GROUP"..1.NK_FLAG,
+        "PANEL_POPUP"..2.NK_FLAG,
+        "PANEL_CONTEXTUAL"..4.NK_FLAG,
+        "PANEL_COMBO"..5.NK_FLAG,
+        "PANEL_MENU"..6.NK_FLAG,
+        "PANEL_TOOLTIP"..7.NK_FLAG
     )
 
-    EnumConstant(
-        "PANEL_SET_NONBLOCK".enum("NK_PANEL_CONTEXTUAL|NK_PANEL_COMBO|NK_PANEL_MENU|NK_PANEL_TOOLTIP"),
-        "PANEL_SET_POPUP".enum("NK_PANEL_SET_NONBLOCK|NK_PANEL_POPUP"),
-        "PANEL_SET_SUB".enum("NK_PANEL_SET_POPUP|NK_PANEL_GROUP")
+    "enum nk_panel_set".enum(
+        "PANEL_SET_NONBLOCK".."NK_PANEL_CONTEXTUAL|NK_PANEL_COMBO|NK_PANEL_MENU|NK_PANEL_TOOLTIP",
+        "PANEL_SET_POPUP".."NK_PANEL_SET_NONBLOCK|NK_PANEL_POPUP",
+        "PANEL_SET_SUB".."NK_PANEL_SET_POPUP|NK_PANEL_GROUP"
     )
 
-    EnumConstant(
-        "LAYOUT_DYNAMIC_FIXED".enum,
-        "LAYOUT_DYNAMIC_ROW".enum,
-        "LAYOUT_DYNAMIC_FREE".enum,
-        "LAYOUT_DYNAMIC".enum,
-        "LAYOUT_STATIC_FIXED".enum,
-        "LAYOUT_STATIC_ROW".enum,
-        "LAYOUT_STATIC_FREE".enum,
-        "LAYOUT_STATIC".enum,
-        "LAYOUT_TEMPLATE".enum,
-        "LAYOUT_COUNT".enum
+    nk_panel_row_layout_type.values(
+        "LAYOUT_DYNAMIC_FIXED",
+        "LAYOUT_DYNAMIC_ROW",
+        "LAYOUT_DYNAMIC_FREE",
+        "LAYOUT_DYNAMIC",
+        "LAYOUT_STATIC_FIXED",
+        "LAYOUT_STATIC_ROW",
+        "LAYOUT_STATIC_FREE",
+        "LAYOUT_STATIC",
+        "LAYOUT_TEMPLATE",
+        "LAYOUT_COUNT"
     )
 
-        EnumConstant(
-        "WINDOW_PRIVATE".enum(11.NK_FLAG),
-        "WINDOW_DYNAMIC".enum("NK_WINDOW_PRIVATE"),
-        "WINDOW_ROM".enum(12.NK_FLAG),
-        "WINDOW_HIDDEN".enum(13.NK_FLAG),
-        "WINDOW_CLOSED".enum(14.NK_FLAG),
-        "WINDOW_MINIMIZED".enum(15.NK_FLAG),
-        "WINDOW_REMOVE_ROM".enum(16.NK_FLAG)
+    "enum nk_window_flags".enum(
+        "WINDOW_PRIVATE"..11.NK_FLAG,
+        "WINDOW_DYNAMIC".."NK_WINDOW_PRIVATE",
+        "WINDOW_ROM"..12.NK_FLAG,
+        "WINDOW_HIDDEN"..13.NK_FLAG,
+        "WINDOW_CLOSED"..14.NK_FLAG,
+        "WINDOW_MINIMIZED"..15.NK_FLAG,
+        "WINDOW_REMOVE_ROM"..16.NK_FLAG
     )
 
     val ctx = nk_context.p("ctx")
@@ -4402,9 +4402,9 @@ ENABLE_WARNINGS()""")
     }();
 
     {
-        EnumConstant(
-            "COORD_UV".enum("0"),
-            "COORD_PIXEL".enum
+        nk_font_coord_type.values(
+            "COORD_UV".."0",
+            "COORD_PIXEL"
         )
 
         MapPointer("2")..nk_rune.const.p(

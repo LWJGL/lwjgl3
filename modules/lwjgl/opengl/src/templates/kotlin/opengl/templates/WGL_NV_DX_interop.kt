@@ -9,7 +9,7 @@ import opengl.*
 import core.windows.*
 
 val WGL_NV_DX_interop = "WGLNVDXInterop".nativeClassWGL("WGL_NV_DX_interop", NV) {
-    IntConstant(
+    ints(
         "ACCESS_READ_ONLY_NV"..0x0000,
         "ACCESS_READ_WRITE_NV"..0x0001,
         "ACCESS_WRITE_DISCARD_NV"..0x0002

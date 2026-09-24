@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_display_native_hdr = "AMDDisplayNativeHdr".nativeClassVK("AMD_display_native_hdr", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_DISPLAY_NATIVE_HDR_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_DISPLAY_NATIVE_HDR_EXTENSION_NAME".."VK_AMD_display_native_hdr"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DISPLAY_NATIVE_HDR_SURFACE_CAPABILITIES_AMD".."1000213000",
         "STRUCTURE_TYPE_SWAPCHAIN_DISPLAY_NATIVE_HDR_CREATE_INFO_AMD".."1000213001"
     )
 
-    EnumConstant(
+    VkColorSpaceKHR.values(
         "COLOR_SPACE_DISPLAY_NATIVE_AMD".."1000213000"
     )
 

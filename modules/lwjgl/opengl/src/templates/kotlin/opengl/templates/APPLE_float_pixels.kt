@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_float_pixels = "APPLEFloatPixels".nativeClassGL("APPLE_float_pixels") {
-    IntConstant(
+    ints(
         "HALF_APPLE"..0x140B
     )
 
-    IntConstant(
+    ints(
         "COLOR_FLOAT_APPLE"..0x8A0F
     )
 
-    IntConstant(
+    ints(
         "RGBA_FLOAT32_APPLE"..0x8814,
         "RGB_FLOAT32_APPLE"..0x8815,
         "ALPHA_FLOAT32_APPLE"..0x8816,

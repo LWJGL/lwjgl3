@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val IMG_format_pvrtc = "IMGFormatPVRTC".nativeClassVK("IMG_format_pvrtc", type = "device", postfix = "IMG") {
-    IntConstant(
+    ints(
         "IMG_FORMAT_PVRTC_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "IMG_FORMAT_PVRTC_EXTENSION_NAME".."VK_IMG_format_pvrtc"
     )
 
-    EnumConstant(
+    VkFormat.values(
         "FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG".."1000054000",
         "FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG".."1000054001",
         "FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG".."1000054002",

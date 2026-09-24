@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val img_cancel_command = "IMGCancelCommand".nativeClassCL("img_cancel_command", IMG) {
-    IntConstant(
+    ints(
         "CANCELLED_IMG".."-1126",
     )
 

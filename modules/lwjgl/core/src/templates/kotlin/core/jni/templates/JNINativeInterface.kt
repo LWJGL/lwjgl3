@@ -9,7 +9,7 @@ import core.jni.*
 
 val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefix = "JNI", prefixMethod = "") {
     javaImport("java.lang.reflect.*")
-    IntConstant(
+    ints(
         "VERSION_1_1"..0x00010001,
         "VERSION_1_2"..0x00010002,
         "VERSION_1_4"..0x00010004,
@@ -23,29 +23,29 @@ val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefi
         "VERSION_24"..0x00180000
     )
 
-    EnumConstant(
+    jobjectRefType.values(
         "JNIInvalidRefType".."0",
         "JNILocalRefType".."1",
         "JNIGlobalRefType".."2",
         "JNIWeakGlobalRefType".."3"
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "FALSE".."0",
         "TRUE".."1"
     )
 
-    EnumConstant(
-        "OK".enum("0"),
-        "ERR".enum("(-1)"),
-        "EDETACHED".enum("(-2)"),
-        "EVERSION".enum("(-3)"),
-        "ENOMEM".enum("(-4)"),
-        "EEXIST".enum("(-5)"),
-        "EINVAL".enum("(-6)")
+    ints(
+        "OK".."0",
+        "ERR".."(-1)",
+        "EDETACHED".."(-2)",
+        "EVERSION".."(-3)",
+        "ENOMEM".."(-4)",
+        "EEXIST".."(-5)",
+        "EINVAL".."(-6)"
     )
 
-    IntConstant(
+    ints(
         "COMMIT".."1",
         "ABORT".."2"
     )

@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_samsung_odyssey_controller = "EXTSamsungOdysseyController".nativeClassXR("EXT_samsung_odyssey_controller", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_samsung_odyssey_controller_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SAMSUNG_ODYSSEY_CONTROLLER_EXTENSION_NAME".."XR_EXT_samsung_odyssey_controller"
     )
 }

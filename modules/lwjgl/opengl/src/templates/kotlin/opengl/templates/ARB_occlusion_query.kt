@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_occlusion_query = "ARBOcclusionQuery".nativeClassGL("ARB_occlusion_query", postfix = ARB) {
-    IntConstant(
+    ints(
         "SAMPLES_PASSED_ARB"..0x8914
     )
 
-    IntConstant(
+    ints(
         "QUERY_COUNTER_BITS_ARB"..0x8864,
         "CURRENT_QUERY_ARB"..0x8865
     )
 
-    IntConstant(
+    ints(
         "QUERY_RESULT_ARB"..0x8866,
         "QUERY_RESULT_AVAILABLE_ARB"..0x8867
     )

@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_vertex_buffer_unified_memory = "NVVertexBufferUnifiedMemory".nativeClassGL("NV_vertex_buffer_unified_memory", postfix = NV) {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_UNIFIED_NV"..0x8F1E,
         "ELEMENT_ARRAY_UNIFIED_NV"..0x8F1F
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_ADDRESS_NV"..0x8F20,
         "TEXTURE_COORD_ARRAY_ADDRESS_NV"..0x8F25
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_ADDRESS_NV"..0x8F21,
         "NORMAL_ARRAY_ADDRESS_NV"..0x8F22,
         "COLOR_ARRAY_ADDRESS_NV"..0x8F23,
@@ -29,12 +29,12 @@ val NV_vertex_buffer_unified_memory = "NVVertexBufferUnifiedMemory".nativeClassG
         "ELEMENT_ARRAY_ADDRESS_NV"..0x8F29
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_LENGTH_NV"..0x8F2A,
         "TEXTURE_COORD_ARRAY_LENGTH_NV"..0x8F2F
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_LENGTH_NV"..0x8F2B,
         "NORMAL_ARRAY_LENGTH_NV"..0x8F2C,
         "COLOR_ARRAY_LENGTH_NV"..0x8F2D,

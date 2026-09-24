@@ -15,9 +15,9 @@ val ClangCompilationDatabase = "ClangCompilationDatabase".nativeClass(
 ) {
     nativeImport("clang-c/CXCompilationDatabase.h")
 
-   EnumConstant(
-        "CompilationDatabase_NoError".enum("0"),
-        "CompilationDatabase_CanNotLoadDatabase".enum
+   CXCompilationDatabase_Error.values(
+        "CompilationDatabase_NoError".."0",
+        "CompilationDatabase_CanNotLoadDatabase"
     )
 
     CXCompilationDatabase(

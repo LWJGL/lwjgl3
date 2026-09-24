@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_directfb_surface = "EXTDirectfbSurface".nativeClassVK("EXT_directfb_surface", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DIRECTFB_SURFACE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_DIRECTFB_SURFACE_EXTENSION_NAME".."VK_EXT_directfb_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DIRECTFB_SURFACE_CREATE_INFO_EXT".."1000346000"
     )
 

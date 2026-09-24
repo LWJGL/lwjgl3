@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_fragment_shader = "ARBFragmentShader".nativeClassGL("ARB_fragment_shader", postfix = ARB) {
-    IntConstant(
+    ints(
         "FRAGMENT_SHADER_ARB"..0x8B30
     )
 
-    IntConstant(
+    ints(
         "MAX_FRAGMENT_UNIFORM_COMPONENTS_ARB"..0x8B49
     )
 
-    IntConstant(
+    ints(
         "FRAGMENT_SHADER_DERIVATIVE_HINT_ARB"..0x8B8B
     )
 }

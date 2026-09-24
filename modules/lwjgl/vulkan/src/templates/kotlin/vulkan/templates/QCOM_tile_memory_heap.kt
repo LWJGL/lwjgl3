@@ -9,31 +9,31 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val QCOM_tile_memory_heap = "QCOMTileMemoryHeap".nativeClassVK("QCOM_tile_memory_heap", type = "device", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_TILE_MEMORY_HEAP_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "QCOM_TILE_MEMORY_HEAP_EXTENSION_NAME".."VK_QCOM_tile_memory_heap"
     )
 
-    EnumConstant(
-        "MEMORY_HEAP_TILE_MEMORY_BIT_QCOM".enum(0x00000008)
+    VkMemoryHeapFlagBits.values(
+        "MEMORY_HEAP_TILE_MEMORY_BIT_QCOM"..0x00000008
     )
 
-    EnumConstant(
-        "BUFFER_USAGE_TILE_MEMORY_BIT_QCOM".enum(0x08000000)
+    VkBufferUsageFlagBits.values(
+        "BUFFER_USAGE_TILE_MEMORY_BIT_QCOM"..0x08000000
     )
 
-    EnumConstantLong(
-        "BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM".enum(0x08000000L)
+    VkBufferUsageFlagBits2.values(
+        "BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM"..0x08000000L
     )
 
-    EnumConstant(
-        "IMAGE_USAGE_TILE_MEMORY_BIT_QCOM".enum(0x08000000)
+    VkImageUsageFlagBits.values(
+        "IMAGE_USAGE_TILE_MEMORY_BIT_QCOM"..0x08000000
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TILE_MEMORY_HEAP_FEATURES_QCOM".."1000547000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TILE_MEMORY_HEAP_PROPERTIES_QCOM".."1000547001",
         "STRUCTURE_TYPE_TILE_MEMORY_REQUIREMENTS_QCOM".."1000547002",

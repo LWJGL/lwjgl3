@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_clear_texture = "ARBClearTexture".nativeClassGL("ARB_clear_texture") {
-    IntConstant(
+    ints(
         "CLEAR_TEXTURE"..0x9365
     )
 

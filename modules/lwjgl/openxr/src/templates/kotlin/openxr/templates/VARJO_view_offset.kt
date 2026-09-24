@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val VARJO_view_offset = "VARJOViewOffset".nativeClassXR("VARJO_view_offset", type = "instance", postfix = "VARJO") {
-    IntConstant(
+    ints(
         "VARJO_view_offset_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "VARJO_VIEW_OFFSET_EXTENSION_NAME".."XR_VARJO_view_offset"
     )
 

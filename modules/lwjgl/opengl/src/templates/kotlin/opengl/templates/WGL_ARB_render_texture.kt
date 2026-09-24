@@ -9,35 +9,35 @@ import opengl.*
 import core.windows.*
 
 val WGL_ARB_render_texture = "WGLARBRenderTexture".nativeClassWGL("WGL_ARB_render_texture", ARB) {
-    IntConstant(
+    ints(
         "BIND_TO_TEXTURE_RGB_ARB"..0x2070,
         "BIND_TO_TEXTURE_RGBA_ARB"..0x2071
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_FORMAT_ARB"..0x2072,
         "TEXTURE_TARGET_ARB"..0x2073,
         "MIPMAP_TEXTURE_ARB"..0x2074
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_RGB_ARB"..0x2075,
         "TEXTURE_RGBA_ARB"..0x2076,
         "NO_TEXTURE_ARB"..0x2077
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_ARB"..0x2078,
         "TEXTURE_1D_ARB"..0x2079,
         "TEXTURE_2D_ARB"..0x207A
     )
 
-    IntConstant(
+    ints(
         "MIPMAP_LEVEL_ARB"..0x207B,
         "CUBE_MAP_FACE_ARB"..0x207C
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_POSITIVE_X_ARB"..0x207D,
         "TEXTURE_CUBE_MAP_NEGATIVE_X_ARB"..0x207E,
         "TEXTURE_CUBE_MAP_POSITIVE_Y_ARB"..0x207F,
@@ -46,7 +46,7 @@ val WGL_ARB_render_texture = "WGLARBRenderTexture".nativeClassWGL("WGL_ARB_rende
         "TEXTURE_CUBE_MAP_NEGATIVE_Z_ARB"..0x2082
     )
 
-    IntConstant(
+    ints(
         "FRONT_LEFT_ARB"..0x2083,
         "FRONT_RIGHT_ARB"..0x2084,
         "BACK_LEFT_ARB"..0x2085,

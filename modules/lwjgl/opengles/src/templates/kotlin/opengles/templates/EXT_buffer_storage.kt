@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_buffer_storage = "EXTBufferStorage".nativeClassGLES("EXT_buffer_storage", postfix = EXT) {
-    IntConstant(
+    ints(
         "MAP_PERSISTENT_BIT_EXT"..0x0040,
         "MAP_COHERENT_BIT_EXT"..0x0080,
         "DYNAMIC_STORAGE_BIT_EXT"..0x0100,
         "CLIENT_STORAGE_BIT_EXT"..0x0200
     )
 
-    IntConstant(
+    ints(
         "BUFFER_IMMUTABLE_STORAGE_EXT"..0x821F,
         "BUFFER_STORAGE_FLAGS_EXT"..0x8220
     )
 
-    IntConstant(
+    ints(
         "CLIENT_MAPPED_BUFFER_BARRIER_BIT_EXT"..0x00004000
     )
 

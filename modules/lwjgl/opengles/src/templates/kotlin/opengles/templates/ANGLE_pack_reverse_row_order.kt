@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ANGLE_pack_reverse_row_order = "ANGLEPackReverseRowOrder".nativeClassGLES("ANGLE_pack_reverse_row_order", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "PACK_REVERSE_ROW_ORDER_ANGLE"..0x93A4
     )
 }

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_shader_subroutine = "ARBShaderSubroutine".nativeClassGL("ARB_shader_subroutine") {
-    IntConstant(
+    ints(
         "ACTIVE_SUBROUTINES"..0x8DE5,
         "ACTIVE_SUBROUTINE_UNIFORMS"..0x8DE6,
         "ACTIVE_SUBROUTINE_UNIFORM_LOCATIONS"..0x8E47,
@@ -16,12 +16,12 @@ val ARB_shader_subroutine = "ARBShaderSubroutine".nativeClassGL("ARB_shader_subr
         "ACTIVE_SUBROUTINE_UNIFORM_MAX_LENGTH"..0x8E49
     )
 
-    IntConstant(
+    ints(
         "MAX_SUBROUTINES"..0x8DE7,
         "MAX_SUBROUTINE_UNIFORM_LOCATIONS"..0x8DE8
     )
 
-    IntConstant(
+    ints(
         "NUM_COMPATIBLE_SUBROUTINES"..0x8E4A,
         "COMPATIBLE_SUBROUTINES"..0x8E4B
     )

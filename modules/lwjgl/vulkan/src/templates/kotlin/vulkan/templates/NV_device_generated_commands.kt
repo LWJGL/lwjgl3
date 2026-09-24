@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_device_generated_commands = "NVDeviceGeneratedCommands".nativeClassVK("NV_device_generated_commands", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_DEVICE_GENERATED_COMMANDS_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "NV_DEVICE_GENERATED_COMMANDS_EXTENSION_NAME".."VK_NV_device_generated_commands"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_NV".."1000277000",
         "STRUCTURE_TYPE_GRAPHICS_SHADER_GROUP_CREATE_INFO_NV".."1000277001",
         "STRUCTURE_TYPE_GRAPHICS_PIPELINE_SHADER_GROUPS_CREATE_INFO_NV".."1000277002",
@@ -28,28 +28,28 @@ val NV_device_generated_commands = "NVDeviceGeneratedCommands".nativeClassVK("NV
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_NV".."1000277007"
     )
 
-    EnumConstant(
-        "PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV".enum(0x00040000)
+    VkPipelineCreateFlagBits.values(
+        "PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV"..0x00040000
     )
 
-    EnumConstant(
-        "PIPELINE_STAGE_COMMAND_PREPROCESS_BIT_NV".enum(0x00020000)
+    VkPipelineStageFlagBits.values(
+        "PIPELINE_STAGE_COMMAND_PREPROCESS_BIT_NV"..0x00020000
     )
 
-    EnumConstant(
-        "ACCESS_COMMAND_PREPROCESS_READ_BIT_NV".enum(0x00020000),
-        "ACCESS_COMMAND_PREPROCESS_WRITE_BIT_NV".enum(0x00040000)
+    VkAccessFlagBits.values(
+        "ACCESS_COMMAND_PREPROCESS_READ_BIT_NV"..0x00020000,
+        "ACCESS_COMMAND_PREPROCESS_WRITE_BIT_NV"..0x00040000
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NV".."1000277000"
     )
 
-    EnumConstant(
-        "INDIRECT_STATE_FLAG_FRONTFACE_BIT_NV".enum(0x00000001)
+    VkIndirectStateFlagBitsNV.values(
+        "INDIRECT_STATE_FLAG_FRONTFACE_BIT_NV"..0x00000001
     )
 
-    EnumConstant(
+    VkIndirectCommandsTokenTypeNV.values(
         "INDIRECT_COMMANDS_TOKEN_TYPE_SHADER_GROUP_NV".."0",
         "INDIRECT_COMMANDS_TOKEN_TYPE_STATE_FLAGS_NV".."1",
         "INDIRECT_COMMANDS_TOKEN_TYPE_INDEX_BUFFER_NV".."2",
@@ -60,10 +60,10 @@ val NV_device_generated_commands = "NVDeviceGeneratedCommands".nativeClassVK("NV
         "INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_TASKS_NV".."7"
     )
 
-    EnumConstant(
-        "INDIRECT_COMMANDS_LAYOUT_USAGE_EXPLICIT_PREPROCESS_BIT_NV".enum(0x00000001),
-        "INDIRECT_COMMANDS_LAYOUT_USAGE_INDEXED_SEQUENCES_BIT_NV".enum(0x00000002),
-        "INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_NV".enum(0x00000004)
+    VkIndirectCommandsLayoutUsageFlagBitsNV.values(
+        "INDIRECT_COMMANDS_LAYOUT_USAGE_EXPLICIT_PREPROCESS_BIT_NV"..0x00000001,
+        "INDIRECT_COMMANDS_LAYOUT_USAGE_INDEXED_SEQUENCES_BIT_NV"..0x00000002,
+        "INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_NV"..0x00000004
     )
 
     void(

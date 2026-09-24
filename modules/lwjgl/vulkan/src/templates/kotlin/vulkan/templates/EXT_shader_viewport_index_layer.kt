@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_shader_viewport_index_layer = "EXTShaderViewportIndexLayer".nativeClassVK("EXT_shader_viewport_index_layer", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SHADER_VIEWPORT_INDEX_LAYER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SHADER_VIEWPORT_INDEX_LAYER_EXTENSION_NAME".."VK_EXT_shader_viewport_index_layer"
     )
 }

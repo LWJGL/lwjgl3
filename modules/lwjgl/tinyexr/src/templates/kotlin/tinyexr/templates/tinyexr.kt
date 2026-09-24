@@ -13,7 +13,7 @@ val tinyexr = "TinyEXR".nativeClass(Module.TINYEXR, prefix = "TINYEXR", prefixMe
 #include "tinyexr.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "SUCCESS".."0",
         "ERROR_INVALID_MAGIC_NUMBER".."-1",
         "ERROR_INVALID_EXR_VERSION".."-2",
@@ -31,18 +31,18 @@ ENABLE_WARNINGS()""")
         "ERROR_DATA_TOO_LARGE".."-14"
     )
 
-    IntConstant(
+    ints(
         "PIXELTYPE_UINT".."0",
         "PIXELTYPE_HALF".."1",
         "PIXELTYPE_FLOAT".."2"
     )
 
-    IntConstant(
+    ints(
         "MAX_HEADER_ATTRIBUTES".."1024",
         "MAX_CUSTOM_ATTRIBUTES".."128"
     )
 
-    IntConstant(
+    ints(
         "COMPRESSIONTYPE_NONE".."0",
         "COMPRESSIONTYPE_RLE".."1",
         "COMPRESSIONTYPE_ZIPS".."2",
@@ -56,24 +56,24 @@ ENABLE_WARNINGS()""")
         "COMPRESSIONTYPE_ZFP".."128"
     )
 
-    IntConstant(
+    ints(
         "ZFP_COMPRESSIONTYPE_RATE".."0",
         "ZFP_COMPRESSIONTYPE_PRECISION".."1",
         "ZFP_COMPRESSIONTYPE_ACCURACY".."2"
     )
 
-    IntConstant(
+    ints(
         "TILE_ONE_LEVEL".."0",
         "TILE_MIPMAP_LEVELS".."1",
         "TILE_RIPMAP_LEVELS".."2"
     )
 
-    IntConstant(
+    ints(
         "TILE_ROUND_DOWN".."0",
         "TILE_ROUND_UP".."1"
     )
 
-    IntConstant(
+    ints(
         "SPECTRUM_REFLECTIVE".."0",
         "SPECTRUM_EMISSIVE".."1",
         "SPECTRUM_POLARISED".."2"

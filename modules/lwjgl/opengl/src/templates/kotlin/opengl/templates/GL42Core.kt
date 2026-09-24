@@ -11,7 +11,7 @@ import opengl.BufferType.*
 val GL42C = "GL42C".nativeClassGL("GL42C") {
     extends = GL41C
 
-    IntConstant(
+    ints(
         "COPY_READ_BUFFER_BINDING".."GL31.GL_COPY_READ_BUFFER",
         "COPY_WRITE_BUFFER_BINDING".."GL31.GL_COPY_WRITE_BUFFER",
 
@@ -21,7 +21,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
 
     // ARB_texture_compression_bptc
 
-    IntConstant(
+    ints(
         "COMPRESSED_RGBA_BPTC_UNORM"..0x8E8C,
         "COMPRESSED_SRGB_ALPHA_BPTC_UNORM"..0x8E8D,
         "COMPRESSED_RGB_BPTC_SIGNED_FLOAT"..0x8E8E,
@@ -30,7 +30,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
 
     // ARB_compressed_texture_pixel_storage
 
-    IntConstant(
+    ints(
         "UNPACK_COMPRESSED_BLOCK_WIDTH"..0x9127,
         "UNPACK_COMPRESSED_BLOCK_HEIGHT"..0x9128,
         "UNPACK_COMPRESSED_BLOCK_DEPTH"..0x9129,
@@ -43,20 +43,20 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
 
     // ARB_shader_atomic_counters
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER"..0x92C0
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_BINDING"..0x92C1
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_START"..0x92C2,
         "ATOMIC_COUNTER_BUFFER_SIZE"..0x92C3
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_DATA_SIZE"..0x92C4,
         "ATOMIC_COUNTER_BUFFER_ACTIVE_ATOMIC_COUNTERS"..0x92C5,
         "ATOMIC_COUNTER_BUFFER_ACTIVE_ATOMIC_COUNTER_INDICES"..0x92C6,
@@ -67,7 +67,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
         "ATOMIC_COUNTER_BUFFER_REFERENCED_BY_FRAGMENT_SHADER"..0x92CB
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_ATOMIC_COUNTER_BUFFERS"..0x92CC,
         "MAX_TESS_CONTROL_ATOMIC_COUNTER_BUFFERS"..0x92CD,
         "MAX_TESS_EVALUATION_ATOMIC_COUNTER_BUFFERS"..0x92CE,
@@ -84,15 +84,15 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
         "MAX_ATOMIC_COUNTER_BUFFER_BINDINGS"..0x92DC
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_ATOMIC_COUNTER_BUFFERS"..0x92D9
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_ATOMIC_COUNTER_BUFFER_INDEX"..0x92DA
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_ATOMIC_COUNTER"..0x92DB
     )
 
@@ -107,7 +107,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
 
     // ARB_texture_storage
 
-    IntConstant(
+    ints(
         "TEXTURE_IMMUTABLE_FORMAT"..0x912F
     )
 
@@ -197,7 +197,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
 
     // ARB_shader_image_load_store
 
-    IntConstant(
+    ints(
         "MAX_IMAGE_UNITS"..0x8F38,
         "MAX_COMBINED_IMAGE_UNITS_AND_FRAGMENT_OUTPUTS"..0x8F39,
         "MAX_IMAGE_SAMPLES"..0x906D,
@@ -209,7 +209,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
         "MAX_COMBINED_IMAGE_UNIFORMS"..0x90CF
     )
 
-    IntConstant(
+    ints(
         "IMAGE_BINDING_NAME"..0x8F3A,
         "IMAGE_BINDING_LEVEL"..0x8F3B,
         "IMAGE_BINDING_LAYERED"..0x8F3C,
@@ -218,7 +218,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
         "IMAGE_BINDING_FORMAT"..0x906E
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_BARRIER_BIT"..0x00000001,
         "ELEMENT_ARRAY_BARRIER_BIT"..0x00000002,
         "UNIFORM_BARRIER_BIT"..0x00000004,
@@ -234,7 +234,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
         "ALL_BARRIER_BITS"..0xFFFFFFFF.i
     )
 
-    IntConstant(
+    ints(
         "IMAGE_1D"..0x904C,
         "IMAGE_2D"..0x904D,
         "IMAGE_3D"..0x904E,
@@ -270,11 +270,11 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
         "UNSIGNED_INT_IMAGE_2D_MULTISAMPLE_ARRAY"..0x906C
     )
 
-    IntConstant(
+    ints(
         "IMAGE_FORMAT_COMPATIBILITY_TYPE"..0x90C7
     )
 
-    IntConstant(
+    ints(
         "IMAGE_FORMAT_COMPATIBILITY_BY_SIZE"..0x90C8,
         "IMAGE_FORMAT_COMPATIBILITY_BY_CLASS"..0x90C9
     )
@@ -299,7 +299,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
 
     // ARB_internal_format_query
 
-    IntConstant(
+    ints(
         "NUM_SAMPLE_COUNTS"..0x9380
     )
 
@@ -315,7 +315,7 @@ val GL42C = "GL42C".nativeClassGL("GL42C") {
 
     // ARB_map_buffer_alignment
 
-    IntConstant(
+    ints(
         "MIN_MAP_BUFFER_ALIGNMENT"..0x90BC
     )
 }

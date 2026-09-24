@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_dynamic_object_keyboard = "BDDynamicObjectKeyboard".nativeClassXR("BD_dynamic_object_keyboard", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_dynamic_object_keyboard_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "BD_DYNAMIC_OBJECT_KEYBOARD_EXTENSION_NAME".."XR_BD_dynamic_object_keyboard"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_DYNAMIC_OBJECT_KEYBOARD_PROPERTIES_BD".."1000747000"
     )
 
-    EnumConstant(
+    XrDynamicObjectTypeBD.values(
         "DYNAMIC_OBJECT_TYPE_KEYBOARD_BD".."1000747000"
     )
 }

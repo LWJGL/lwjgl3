@@ -9,7 +9,7 @@ import openal.*
 
 val AL11 = "AL11".nativeClassAL("AL11") {
     extends = AL10
-    IntConstant(
+    ints(
         "SEC_OFFSET"..0x1024,
         "SAMPLE_OFFSET"..0x1025,
         "BYTE_OFFSET"..0x1026,

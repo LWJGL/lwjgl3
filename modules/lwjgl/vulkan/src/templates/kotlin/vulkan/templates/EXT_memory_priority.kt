@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_memory_priority = "EXTMemoryPriority".nativeClassVK("EXT_memory_priority", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_MEMORY_PRIORITY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_MEMORY_PRIORITY_EXTENSION_NAME".."VK_EXT_memory_priority"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PRIORITY_FEATURES_EXT".."1000238000",
         "STRUCTURE_TYPE_MEMORY_PRIORITY_ALLOCATE_INFO_EXT".."1000238001"
     )

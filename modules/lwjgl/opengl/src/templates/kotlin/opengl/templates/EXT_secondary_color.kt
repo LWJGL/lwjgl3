@@ -8,22 +8,22 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_secondary_color = "EXTSecondaryColor".nativeClassGL("EXT_secondary_color", postfix = EXT) {
-    IntConstant(
+    ints(
         "COLOR_SUM_EXT"..0x8458
     )
 
-    IntConstant(
+    ints(
         "CURRENT_SECONDARY_COLOR_EXT"..0x8459,
         "SECONDARY_COLOR_ARRAY_SIZE_EXT"..0x845A,
         "SECONDARY_COLOR_ARRAY_TYPE_EXT"..0x845B,
         "SECONDARY_COLOR_ARRAY_STRIDE_EXT"..0x845C
     )
 
-    IntConstant(
+    ints(
         "SECONDARY_COLOR_ARRAY_POINTER_EXT"..0x845D
     )
 
-    IntConstant(
+    ints(
         "SECONDARY_COLOR_ARRAY_EXT"..0x845E
     )
 

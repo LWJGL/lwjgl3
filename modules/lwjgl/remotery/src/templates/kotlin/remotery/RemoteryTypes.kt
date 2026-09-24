@@ -58,12 +58,12 @@ val Remotery = "Remotery".opaque
 // Forward declaration
 val _rmtProperty = struct(Module.REMOTERY, "RMTProperty", nativeName = "rmtProperty")
 
-val rmtSampleType = "rmtSampleType".enumType
+val rmtSampleType = "rmtSampleType".enum
 
-val rmtError = "rmtError".enumType
+val rmtError = "rmtError".enum
 
-val rmtPropertyType = "rmtPropertyType".enumType
-val rmtPropertyFlags = "rmtPropertyFlags".enumType
+val rmtPropertyType = "rmtPropertyType".enum
+val rmtPropertyFlags = "rmtPropertyFlags".enum
 
 // Callback function pointer types
 val rmtMallocPtr = Module.REMOTERY.callback {

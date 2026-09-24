@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_geometry_shader_passthrough = "NVGeometryShaderPassthrough".nativeClassVK("NV_geometry_shader_passthrough", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_GEOMETRY_SHADER_PASSTHROUGH_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_GEOMETRY_SHADER_PASSTHROUGH_EXTENSION_NAME".."VK_NV_geometry_shader_passthrough"
     )
 }

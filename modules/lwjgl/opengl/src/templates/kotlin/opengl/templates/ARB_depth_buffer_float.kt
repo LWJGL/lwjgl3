@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_depth_buffer_float = "ARBDepthBufferFloat".nativeClassGL("ARB_depth_buffer_float", postfix = ARB) {
-    IntConstant(
+    ints(
         "DEPTH_COMPONENT32F"..0x8CAC,
         "DEPTH32F_STENCIL8"..0x8CAD
     )
 
-    IntConstant(
+    ints(
         "FLOAT_32_UNSIGNED_INT_24_8_REV"..0x8DAD
     )
 }

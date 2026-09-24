@@ -10,15 +10,15 @@ import harfbuzz.*
 val hb_vector = "HarfBuzzVector".nativeClass(Module.HARFBUZZ, prefix = "HB_VECTOR", prefixMethod = "hb_vector_", binding = HARFBUZZ_VECTOR_BINDING) {
 	javaImport("static org.lwjgl.util.harfbuzz.HarfBuzz.*")
 
-	EnumConstant(
-		"FORMAT_INVALID".enum("HB_TAG_NONE"),
-		"FORMAT_SVG".enum("HB_TAG ('s','v','g',' ')"),
-		"FORMAT_PDF".enum("HB_TAG ('p','d','f',' ')")
+	hb_vector_format_t.values(
+		"FORMAT_INVALID".."HB_TAG_NONE",
+		"FORMAT_SVG".."HB_TAG ('s','v','g',' ')",
+		"FORMAT_PDF".."HB_TAG ('p','d','f',' ')"
 	)
 
-	EnumConstant(
-		"EXTENTS_MODE_NONE".enum("0"),
-		"EXTENTS_MODE_EXPAND".enum
+	hb_vector_extents_mode_t.values(
+		"EXTENTS_MODE_NONE".."0",
+		"EXTENTS_MODE_EXPAND"
 	)
 
 	hb_vector_draw_t.p(

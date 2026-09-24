@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_linear_color_attachment = "NVLinearColorAttachment".nativeClassVK("NV_linear_color_attachment", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_LINEAR_COLOR_ATTACHMENT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_LINEAR_COLOR_ATTACHMENT_EXTENSION_NAME".."VK_NV_linear_color_attachment"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_LINEAR_COLOR_ATTACHMENT_FEATURES_NV".."1000430000"
     )
 
-    EnumConstantLong(
-        "FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV".enum(0x4000000000L)
+    VkFormatFeatureFlagBits2.values(
+        "FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV"..0x4000000000L
     )
 }

@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_scissor_exclusive = "NVScissorExclusive".nativeClassVK("NV_scissor_exclusive", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_SCISSOR_EXCLUSIVE_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "NV_SCISSOR_EXCLUSIVE_EXTENSION_NAME".."VK_NV_scissor_exclusive"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PIPELINE_VIEWPORT_EXCLUSIVE_SCISSOR_STATE_CREATE_INFO_NV".."1000205000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_EXCLUSIVE_SCISSOR_FEATURES_NV".."1000205002"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV".."1000205000",
         "DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV".."1000205001"
     )

@@ -13,10 +13,10 @@ val LLVMAnalysis = "LLVMAnalysis".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    EnumConstant(
-        "AbortProcessAction".enum("0"),
-        "PrintMessageAction".enum,
-        "ReturnStatusAction".enum
+    LLVMVerifierFailureAction.values(
+        "AbortProcessAction".."0",
+        "PrintMessageAction",
+        "ReturnStatusAction"
     )
 
     LLVMBool(

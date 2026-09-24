@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_spatial_entity_persistence = "METASpatialEntityPersistence".nativeClassXR("META_spatial_entity_persistence", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_spatial_entity_persistence_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_SPATIAL_ENTITY_PERSISTENCE_EXTENSION_NAME".."XR_META_spatial_entity_persistence"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPACE_INSUFFICIENT_RESOURCES_META".."-1000259000",
         "ERROR_SPACE_STORAGE_AT_CAPACITY_META".."-1000259001",
         "ERROR_SPACE_INSUFFICIENT_VIEW_META".."-1000259002",
@@ -27,7 +27,7 @@ val META_spatial_entity_persistence = "METASpatialEntityPersistence".nativeClass
         "ERROR_SPACE_TOO_BRIGHT_META".."-1000259006"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_SPACE_PERSISTENCE_PROPERTIES_META".."1000259000",
         "TYPE_SPACES_SAVE_INFO_META".."1000259001",
         "TYPE_EVENT_DATA_SPACES_SAVE_RESULT_META".."1000259002",

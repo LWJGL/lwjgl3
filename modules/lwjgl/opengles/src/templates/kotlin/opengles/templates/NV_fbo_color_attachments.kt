@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_fbo_color_attachments = "NVFboColorAttachments".nativeClassGLES("NV_fbo_color_attachments", postfix = NV) {
-    IntConstant(
+    ints(
         "MAX_COLOR_ATTACHMENTS_NV"..0x8CDF
     )
 
-    IntConstant(
+    ints(
         "COLOR_ATTACHMENT0_NV"..0x8CE0,
         "COLOR_ATTACHMENT1_NV"..0x8CE1,
         "COLOR_ATTACHMENT2_NV"..0x8CE2,

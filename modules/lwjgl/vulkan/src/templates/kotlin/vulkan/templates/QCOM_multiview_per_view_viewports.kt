@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val QCOM_multiview_per_view_viewports = "QCOMMultiviewPerViewViewports".nativeClassVK("QCOM_multiview_per_view_viewports", type = "device", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_MULTIVIEW_PER_VIEW_VIEWPORTS_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "QCOM_MULTIVIEW_PER_VIEW_VIEWPORTS_EXTENSION_NAME".."VK_QCOM_multiview_per_view_viewports"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_VIEWPORTS_FEATURES_QCOM".."1000488000"
     )
 }

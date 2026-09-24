@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_texture_compression_astc_hdr = "EXTTextureCompressionAstcHdr".nativeClassVK("EXT_texture_compression_astc_hdr", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_TEXTURE_COMPRESSION_ASTC_HDR_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_TEXTURE_COMPRESSION_ASTC_HDR_EXTENSION_NAME".."VK_EXT_texture_compression_astc_hdr"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES_EXT".."1000066000"
     )
 
-    EnumConstant(
+    VkFormat.values(
         "FORMAT_ASTC_4x4_SFLOAT_BLOCK_EXT".."1000066000",
         "FORMAT_ASTC_5x4_SFLOAT_BLOCK_EXT".."1000066001",
         "FORMAT_ASTC_5x5_SFLOAT_BLOCK_EXT".."1000066002",

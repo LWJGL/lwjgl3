@@ -11,11 +11,11 @@ import openxr.*
 
 val KHR_win32_convert_performance_counter_time = "KHRWin32ConvertPerformanceCounterTime".nativeClassXR("KHR_win32_convert_performance_counter_time", type = "instance", postfix = "KHR") {
     javaImport("org.lwjgl.system.windows.*")
-    IntConstant(
+    ints(
         "KHR_win32_convert_performance_counter_time_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_WIN32_CONVERT_PERFORMANCE_COUNTER_TIME_EXTENSION_NAME".."XR_KHR_win32_convert_performance_counter_time"
     )
 

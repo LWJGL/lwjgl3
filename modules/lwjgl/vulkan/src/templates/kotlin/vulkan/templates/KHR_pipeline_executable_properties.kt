@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_pipeline_executable_properties = "KHRPipelineExecutableProperties".nativeClassVK("KHR_pipeline_executable_properties", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PIPELINE_EXECUTABLE_PROPERTIES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_PIPELINE_EXECUTABLE_PROPERTIES_EXTENSION_NAME".."VK_KHR_pipeline_executable_properties"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_EXECUTABLE_PROPERTIES_FEATURES_KHR".."1000269000",
         "STRUCTURE_TYPE_PIPELINE_INFO_KHR".."1000269001",
         "STRUCTURE_TYPE_PIPELINE_EXECUTABLE_PROPERTIES_KHR".."1000269002",
@@ -26,12 +26,12 @@ val KHR_pipeline_executable_properties = "KHRPipelineExecutableProperties".nativ
         "STRUCTURE_TYPE_PIPELINE_EXECUTABLE_INTERNAL_REPRESENTATION_KHR".."1000269005"
     )
 
-    EnumConstant(
-        "PIPELINE_CREATE_CAPTURE_STATISTICS_BIT_KHR".enum(0x00000040),
-        "PIPELINE_CREATE_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR".enum(0x00000080)
+    VkPipelineCreateFlagBits.values(
+        "PIPELINE_CREATE_CAPTURE_STATISTICS_BIT_KHR"..0x00000040,
+        "PIPELINE_CREATE_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR"..0x00000080
     )
 
-    EnumConstant(
+    VkPipelineExecutableStatisticFormatKHR.values(
         "PIPELINE_EXECUTABLE_STATISTIC_FORMAT_BOOL32_KHR".."0",
         "PIPELINE_EXECUTABLE_STATISTIC_FORMAT_INT64_KHR".."1",
         "PIPELINE_EXECUTABLE_STATISTIC_FORMAT_UINT64_KHR".."2",

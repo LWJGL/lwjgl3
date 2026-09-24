@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_texture_buffer = "OESTextureBuffer".nativeClassGLES("OES_texture_buffer", postfix = OES) {
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_OES"..0x8C2A
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_BINDING_OES"..0x8C2A
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_BUFFER_OES"..0x8DC2,
         "INT_SAMPLER_BUFFER_OES"..0x8DD0,
         "UNSIGNED_INT_SAMPLER_BUFFER_OES"..0x8DD8,
@@ -25,7 +25,7 @@ val OES_texture_buffer = "OESTextureBuffer".nativeClassGLES("OES_texture_buffer"
         "UNSIGNED_INT_IMAGE_BUFFER_OES"..0x9067
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_DATA_STORE_BINDING_OES"..0x8C2D,
         "TEXTURE_BUFFER_OFFSET_OES"..0x919D,
         "TEXTURE_BUFFER_SIZE_OES"..0x919E

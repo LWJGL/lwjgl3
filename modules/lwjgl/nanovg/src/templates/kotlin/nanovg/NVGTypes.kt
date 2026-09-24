@@ -17,6 +17,9 @@ ENABLE_WARNINGS()""")
 
 val NVGcontext = "NVGcontext".opaque
 
+val NVGcreateFlags = "enum NVGcreateFlags".enum
+val NVGimageFlagsGL = "enum NVGimageFlagsGL".enum
+
 val NVGcolor = struct(Module.NANOVG, "NVGColor", nativeName = "NVGcolor") {
     union {
         float("rgba")[4]

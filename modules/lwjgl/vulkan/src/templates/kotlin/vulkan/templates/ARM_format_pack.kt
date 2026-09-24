@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val ARM_format_pack = "ARMFormatPack".nativeClassVK("ARM_format_pack", type = "device", postfix = "ARM") {
-    IntConstant(
+    ints(
         "ARM_FORMAT_PACK_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ARM_FORMAT_PACK_EXTENSION_NAME".."VK_ARM_format_pack"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FORMAT_PACK_FEATURES_ARM".."1000609000"
     )
 
-    EnumConstant(
+    VkFormat.values(
         "FORMAT_R10X6_UINT_PACK16_ARM".."1000609000",
         "FORMAT_R10X6G10X6_UINT_2PACK16_ARM".."1000609001",
         "FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM".."1000609002",

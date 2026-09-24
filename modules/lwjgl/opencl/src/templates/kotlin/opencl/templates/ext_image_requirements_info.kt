@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val ext_image_requirements_info = "EXTImageRequirementsInfo".nativeClassCL("ext_image_requirements_info", EXT) {
-    IntConstant(
+    ints(
         "IMAGE_REQUIREMENTS_ROW_PITCH_ALIGNMENT_EXT"..0x1290,
         "IMAGE_REQUIREMENTS_BASE_ADDRESS_ALIGNMENT_EXT"..0x1292,
         "IMAGE_REQUIREMENTS_SIZE_EXT"..0x12B2,

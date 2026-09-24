@@ -8,23 +8,23 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_video = "SDLVideo".nativeClassSDL("SDL_video") {
-    StringConstant("PROP_GLOBAL_VIDEO_WAYLAND_WL_DISPLAY_POINTER".."SDL.video.wayland.wl_display")
+    strings("PROP_GLOBAL_VIDEO_WAYLAND_WL_DISPLAY_POINTER".."SDL.video.wayland.wl_display")
 
-    EnumConstant(
-        "SYSTEM_THEME_UNKNOWN".enum("0"),
-        "SYSTEM_THEME_LIGHT".enum,
-        "SYSTEM_THEME_DARK".enum
+    SDL_SystemTheme.values(
+        "SYSTEM_THEME_UNKNOWN".."0",
+        "SYSTEM_THEME_LIGHT",
+        "SYSTEM_THEME_DARK"
     )
 
-    EnumConstant(
-        "ORIENTATION_UNKNOWN".enum("0"),
-        "ORIENTATION_LANDSCAPE".enum,
-        "ORIENTATION_LANDSCAPE_FLIPPED".enum,
-        "ORIENTATION_PORTRAIT".enum,
-        "ORIENTATION_PORTRAIT_FLIPPED".enum
+    SDL_DisplayOrientation.values(
+        "ORIENTATION_UNKNOWN".."0",
+        "ORIENTATION_LANDSCAPE",
+        "ORIENTATION_LANDSCAPE_FLIPPED",
+        "ORIENTATION_PORTRAIT",
+        "ORIENTATION_PORTRAIT_FLIPPED"
     )
 
-    LongConstant(
+    longs(
         "WINDOW_FULLSCREEN"           .."0x0000000000000001L",
         "WINDOW_OPENGL"               .."0x0000000000000002L",
         "WINDOW_OCCLUDED"             .."0x0000000000000004L",
@@ -53,90 +53,90 @@ val SDL_video = "SDLVideo".nativeClassSDL("SDL_video") {
         "WINDOW_NOT_FOCUSABLE"        .."0x0000000080000000L"
     )
 
-    IntConstant(
+    ints(
         "WINDOWPOS_UNDEFINED_MASK".."0x1FFF0000",
         "WINDOWPOS_UNDEFINED".."SDL_WINDOWPOS_UNDEFINED_DISPLAY(0)",
         "WINDOWPOS_CENTERED_MASK".."0x2FFF0000",
         "WINDOWPOS_CENTERED".."SDL_WINDOWPOS_CENTERED_DISPLAY(0)"
     )
 
-    EnumConstant(
-        "FLASH_CANCEL".enum("0"),
-        "FLASH_BRIEFLY".enum,
-        "FLASH_UNTIL_FOCUSED".enum
+    SDL_FlashOperation.values(
+        "FLASH_CANCEL".."0",
+        "FLASH_BRIEFLY",
+        "FLASH_UNTIL_FOCUSED"
     )
 
-    EnumConstant(
-        "PROGRESS_STATE_INVALID".enum("-1"),
-        "PROGRESS_STATE_NONE".enum,
-        "PROGRESS_STATE_INDETERMINATE".enum,
-        "PROGRESS_STATE_NORMAL".enum,
-        "PROGRESS_STATE_PAUSED".enum,
-        "PROGRESS_STATE_ERROR".enum
+    SDL_ProgressState.values(
+        "PROGRESS_STATE_INVALID".."-1",
+        "PROGRESS_STATE_NONE",
+        "PROGRESS_STATE_INDETERMINATE",
+        "PROGRESS_STATE_NORMAL",
+        "PROGRESS_STATE_PAUSED",
+        "PROGRESS_STATE_ERROR"
     )
 
-    EnumConstant(
-        "GL_RED_SIZE".enum("0"),
-        "GL_GREEN_SIZE".enum,
-        "GL_BLUE_SIZE".enum,
-        "GL_ALPHA_SIZE".enum,
-        "GL_BUFFER_SIZE".enum,
-        "GL_DOUBLEBUFFER".enum,
-        "GL_DEPTH_SIZE".enum,
-        "GL_STENCIL_SIZE".enum,
-        "GL_ACCUM_RED_SIZE".enum,
-        "GL_ACCUM_GREEN_SIZE".enum,
-        "GL_ACCUM_BLUE_SIZE".enum,
-        "GL_ACCUM_ALPHA_SIZE".enum,
-        "GL_STEREO".enum,
-        "GL_MULTISAMPLEBUFFERS".enum,
-        "GL_MULTISAMPLESAMPLES".enum,
-        "GL_ACCELERATED_VISUAL".enum,
-        "GL_RETAINED_BACKING".enum,
-        "GL_CONTEXT_MAJOR_VERSION".enum,
-        "GL_CONTEXT_MINOR_VERSION".enum,
-        "GL_CONTEXT_FLAGS".enum,
-        "GL_CONTEXT_PROFILE_MASK".enum,
-        "GL_SHARE_WITH_CURRENT_CONTEXT".enum,
-        "GL_FRAMEBUFFER_SRGB_CAPABLE".enum,
-        "GL_CONTEXT_RELEASE_BEHAVIOR".enum,
-        "GL_CONTEXT_RESET_NOTIFICATION".enum,
-        "GL_CONTEXT_NO_ERROR".enum,
-        "GL_FLOATBUFFERS".enum,
-        "GL_EGL_PLATFORM".enum
+    SDL_GLAttr.values(
+        "GL_RED_SIZE".."0",
+        "GL_GREEN_SIZE",
+        "GL_BLUE_SIZE",
+        "GL_ALPHA_SIZE",
+        "GL_BUFFER_SIZE",
+        "GL_DOUBLEBUFFER",
+        "GL_DEPTH_SIZE",
+        "GL_STENCIL_SIZE",
+        "GL_ACCUM_RED_SIZE",
+        "GL_ACCUM_GREEN_SIZE",
+        "GL_ACCUM_BLUE_SIZE",
+        "GL_ACCUM_ALPHA_SIZE",
+        "GL_STEREO",
+        "GL_MULTISAMPLEBUFFERS",
+        "GL_MULTISAMPLESAMPLES",
+        "GL_ACCELERATED_VISUAL",
+        "GL_RETAINED_BACKING",
+        "GL_CONTEXT_MAJOR_VERSION",
+        "GL_CONTEXT_MINOR_VERSION",
+        "GL_CONTEXT_FLAGS",
+        "GL_CONTEXT_PROFILE_MASK",
+        "GL_SHARE_WITH_CURRENT_CONTEXT",
+        "GL_FRAMEBUFFER_SRGB_CAPABLE",
+        "GL_CONTEXT_RELEASE_BEHAVIOR",
+        "GL_CONTEXT_RESET_NOTIFICATION",
+        "GL_CONTEXT_NO_ERROR",
+        "GL_FLOATBUFFERS",
+        "GL_EGL_PLATFORM"
     )
 
-    IntConstant(
+    ints(
         "GL_CONTEXT_PROFILE_CORE".."0x0001",
         "GL_CONTEXT_PROFILE_COMPATIBILITY".."0x0002",
         "GL_CONTEXT_PROFILE_ES".."0x0004"
     )
 
-    IntConstant(
+    ints(
         "GL_CONTEXT_DEBUG_FLAG".."0x0001",
         "GL_CONTEXT_FORWARD_COMPATIBLE_FLAG".."0x0002",
         "GL_CONTEXT_ROBUST_ACCESS_FLAG".."0x0004",
         "GL_CONTEXT_RESET_ISOLATION_FLAG".."0x0008"
     )
 
-    IntConstant(
+    ints(
         "GL_CONTEXT_RELEASE_BEHAVIOR_NONE".."0x0000",
         "GL_CONTEXT_RELEASE_BEHAVIOR_FLUSH".."0x0001"
     )
 
-    IntConstant(
+    ints(
         "GL_CONTEXT_RESET_NO_NOTIFICATION".."0x0000",
         "GL_CONTEXT_RESET_LOSE_CONTEXT".."0x0001"
     )
 
-    StringConstant(
+    strings(
         "PROP_DISPLAY_HDR_ENABLED_BOOLEAN".."SDL.display.HDR_enabled",
         "PROP_DISPLAY_KMSDRM_PANEL_ORIENTATION_NUMBER".."SDL.display.KMSDRM.panel_orientation",
         "PROP_DISPLAY_WAYLAND_WL_OUTPUT_POINTER".."SDL.display.wayland.wl_output",
         "PROP_DISPLAY_WINDOWS_HMONITOR_POINTER".."SDL.display.windows.hmonitor",
     )
 
-    StringConstant(
+    strings(
         "PROP_WINDOW_CREATE_ALWAYS_ON_TOP_BOOLEAN".."SDL.window.create.always_on_top",
         "PROP_WINDOW_CREATE_BORDERLESS_BOOLEAN".."SDL.window.create.borderless",
         "PROP_WINDOW_CREATE_CONSTRAIN_POPUP_BOOLEAN".."SDL.window.create.constrain_popup",
@@ -177,7 +177,7 @@ val SDL_video = "SDLVideo".nativeClassSDL("SDL_video") {
         "PROP_WINDOW_CREATE_EMSCRIPTEN_KEYBOARD_ELEMENT_STRING".."SDL.window.create.emscripten.keyboard_element",
     )
 
-    StringConstant(
+    strings(
         "PROP_WINDOW_SHAPE_POINTER".."SDL.window.shape",
         "PROP_WINDOW_HDR_ENABLED_BOOLEAN".."SDL.window.HDR_enabled",
         "PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT".."SDL.window.SDR_white_level",
@@ -217,22 +217,22 @@ val SDL_video = "SDLVideo".nativeClassSDL("SDL_video") {
         "PROP_WINDOW_EMSCRIPTEN_KEYBOARD_ELEMENT_STRING".."SDL.window.emscripten.keyboard_element",
     )
 
-    IntConstant(
+    ints(
         "WINDOW_SURFACE_VSYNC_DISABLED".."0",
         "WINDOW_SURFACE_VSYNC_ADAPTIVE".."-1"
     )
 
-    EnumConstant(
-        "HITTEST_NORMAL".enum("0"),
-        "HITTEST_DRAGGABLE".enum,
-        "HITTEST_RESIZE_TOPLEFT".enum,
-        "HITTEST_RESIZE_TOP".enum,
-        "HITTEST_RESIZE_TOPRIGHT".enum,
-        "HITTEST_RESIZE_RIGHT".enum,
-        "HITTEST_RESIZE_BOTTOMRIGHT".enum,
-        "HITTEST_RESIZE_BOTTOM".enum,
-        "HITTEST_RESIZE_BOTTOMLEFT".enum,
-        "HITTEST_RESIZE_LEFT".enum
+    SDL_HitTestResult.values(
+        "HITTEST_NORMAL".."0",
+        "HITTEST_DRAGGABLE",
+        "HITTEST_RESIZE_TOPLEFT",
+        "HITTEST_RESIZE_TOP",
+        "HITTEST_RESIZE_TOPRIGHT",
+        "HITTEST_RESIZE_RIGHT",
+        "HITTEST_RESIZE_BOTTOMRIGHT",
+        "HITTEST_RESIZE_BOTTOM",
+        "HITTEST_RESIZE_BOTTOMLEFT",
+        "HITTEST_RESIZE_LEFT"
     )
 
     int("GetNumVideoDrivers", void())

@@ -9,7 +9,7 @@ import opengl.*
 import core.linux.*
 
 val GLX_SGIX_pbuffer = "GLXSGIXPbuffer".nativeClassGLX("GLX_SGIX_pbuffer", SGIX) {
-    IntConstant(
+    ints(
         "MAX_PBUFFER_WIDTH_SGIX"..0x8016,
         "MAX_PBUFFER_HEIGHT_SGIX"..0x8017,
         "MAX_PBUFFER_PIXELS_SGIX"..0x8018,
@@ -17,36 +17,36 @@ val GLX_SGIX_pbuffer = "GLXSGIXPbuffer".nativeClassGLX("GLX_SGIX_pbuffer", SGIX)
         "OPTIMAL_PBUFFER_HEIGHT_SGIX"..0x801A
     )
 
-    IntConstant(
+    ints(
         "PBUFFER_BIT_SGIX"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "PRESERVED_CONTENTS_SGIX"..0x801B,
         "LARGEST_PBUFFER_SGIX"..0x801C
     )
 
-    IntConstant(
+    ints(
         "WIDTH_SGIX"..0x801D,
         "HEIGHT_SGIX"..0x801E,
         "EVENT_MASK_SGIX"..0x801F
     )
 
-    IntConstant(
+    ints(
         "BUFFER_CLOBBER_MASK_SGIX"..0x08000000
     )
 
-    IntConstant(
+    ints(
         "DAMAGED_SGIX"..0x8020,
         "SAVED_SGIX"..0x8021
     )
 
-    IntConstant(
+    ints(
         "WINDOW_SGIX"..0x8022,
         "PBUFFER_SGIX"..0x8023
     )
 
-    IntConstant(
+    ints(
         "FRONT_LEFT_BUFFER_BIT_SGIX"..0x00000001,
         "FRONT_RIGHT_BUFFER_BIT_SGIX"..0x00000002,
         "BACK_LEFT_BUFFER_BIT_SGIX"..0x00000004,

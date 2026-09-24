@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val ARM_pixmap_multisample_discard = "ARMPixmapMultisampleDiscard".nativeClassEGL("ARM_pixmap_multisample_discard", postfix = ARM) {
-    IntConstant(
+    ints(
         "DISCARD_SAMPLES_ARM"..0x3286
     )
 }

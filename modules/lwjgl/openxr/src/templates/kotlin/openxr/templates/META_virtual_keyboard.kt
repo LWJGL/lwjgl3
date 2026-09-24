@@ -9,23 +9,23 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_virtual_keyboard = "METAVirtualKeyboard".nativeClassXR("META_virtual_keyboard", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_virtual_keyboard_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_VIRTUAL_KEYBOARD_EXTENSION_NAME".."XR_META_virtual_keyboard"
     )
 
-    EnumConstant(
+    ints(
         "MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META".."3992"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_VIRTUAL_KEYBOARD_META".."1000219000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_VIRTUAL_KEYBOARD_PROPERTIES_META".."1000219001",
         "TYPE_VIRTUAL_KEYBOARD_CREATE_INFO_META".."1000219002",
         "TYPE_VIRTUAL_KEYBOARD_SPACE_CREATE_INFO_META".."1000219003",
@@ -43,13 +43,13 @@ val META_virtual_keyboard = "METAVirtualKeyboard".nativeClassXR("META_virtual_ke
         "TYPE_EVENT_DATA_VIRTUAL_KEYBOARD_HIDDEN_META".."1000219018"
     )
 
-    EnumConstant(
+    XrVirtualKeyboardLocationTypeMETA.values(
         "VIRTUAL_KEYBOARD_LOCATION_TYPE_CUSTOM_META".."0",
         "VIRTUAL_KEYBOARD_LOCATION_TYPE_FAR_META".."1",
         "VIRTUAL_KEYBOARD_LOCATION_TYPE_DIRECT_META".."2"
     )
 
-    EnumConstant(
+    XrVirtualKeyboardInputSourceMETA.values(
         "VIRTUAL_KEYBOARD_INPUT_SOURCE_CONTROLLER_RAY_LEFT_META".."1",
         "VIRTUAL_KEYBOARD_INPUT_SOURCE_CONTROLLER_RAY_RIGHT_META".."2",
         "VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_RAY_LEFT_META".."3",
@@ -60,8 +60,8 @@ val META_virtual_keyboard = "METAVirtualKeyboard".nativeClassXR("META_virtual_ke
         "VIRTUAL_KEYBOARD_INPUT_SOURCE_HAND_DIRECT_INDEX_TIP_RIGHT_META".."8"
     )
 
-    EnumConstant(
-        "VIRTUAL_KEYBOARD_INPUT_STATE_PRESSED_BIT_META".enum(0x00000001)
+    XrVirtualKeyboardInputStateFlagBitsMETA.values(
+        "VIRTUAL_KEYBOARD_INPUT_STATE_PRESSED_BIT_META"..0x00000001
     )
 
     XrResult(

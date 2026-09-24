@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_storage_compression = "EXTTextureStorageCompression".nativeClassGLES("EXT_texture_storage_compression", postfix = EXT) {
-    IntConstant(
+    ints(
         "SURFACE_COMPRESSION_EXT"..0x96C0
     )
 
-    IntConstant(
+    ints(
         "NUM_SURFACE_COMPRESSION_FIXED_RATES_EXT"..0x8F6E
     )
 
-    IntConstant(
+    ints(
         "SURFACE_COMPRESSION_FIXED_RATE_NONE_EXT"..0x96C1,
         "SURFACE_COMPRESSION_FIXED_RATE_DEFAULT_EXT"..0x96C2,
         "SURFACE_COMPRESSION_FIXED_RATE_1BPC_EXT"..0x96C4,

@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_gpa_interface = "AMDGpaInterface".nativeClassVK("AMD_gpa_interface", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_GPA_INTERFACE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_GPA_INTERFACE_EXTENSION_NAME".."VK_AMD_gpa_interface"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_GPA_SESSION_AMD".."1000133000"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_FEATURES_AMD".."1000133000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_AMD".."1000133001",
         "STRUCTURE_TYPE_GPA_SAMPLE_BEGIN_INFO_AMD".."1000133002",
@@ -31,17 +31,17 @@ val AMD_gpa_interface = "AMDGpaInterface".nativeClassVK("AMD_gpa_interface", typ
         "STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD".."1000133006"
     )
 
-    EnumConstant(
-        "GPA_SQ_SHADER_STAGE_PS_BIT_AMD".enum(0x00000001),
-        "GPA_SQ_SHADER_STAGE_VS_BIT_AMD".enum(0x00000002),
-        "GPA_SQ_SHADER_STAGE_GS_BIT_AMD".enum(0x00000004),
-        "GPA_SQ_SHADER_STAGE_ES_BIT_AMD".enum(0x00000008),
-        "GPA_SQ_SHADER_STAGE_HS_BIT_AMD".enum(0x00000010),
-        "GPA_SQ_SHADER_STAGE_LS_BIT_AMD".enum(0x00000020),
-        "GPA_SQ_SHADER_STAGE_CS_BIT_AMD".enum(0x00000040)
+    VkGpaSqShaderStageFlagBitsAMD.values(
+        "GPA_SQ_SHADER_STAGE_PS_BIT_AMD"..0x00000001,
+        "GPA_SQ_SHADER_STAGE_VS_BIT_AMD"..0x00000002,
+        "GPA_SQ_SHADER_STAGE_GS_BIT_AMD"..0x00000004,
+        "GPA_SQ_SHADER_STAGE_ES_BIT_AMD"..0x00000008,
+        "GPA_SQ_SHADER_STAGE_HS_BIT_AMD"..0x00000010,
+        "GPA_SQ_SHADER_STAGE_LS_BIT_AMD"..0x00000020,
+        "GPA_SQ_SHADER_STAGE_CS_BIT_AMD"..0x00000040
     )
 
-    EnumConstant(
+    VkGpaPerfBlockAMD.values(
         "GPA_PERF_BLOCK_CPF_AMD".."0",
         "GPA_PERF_BLOCK_IA_AMD".."1",
         "GPA_PERF_BLOCK_VGT_AMD".."2",
@@ -103,13 +103,13 @@ val AMD_gpa_interface = "AMDGpaInterface".nativeClassVK("AMD_gpa_interface", typ
         "GPA_PERF_BLOCK_RLCLOCAL_AMD".."56"
     )
 
-    EnumConstant(
+    VkGpaSampleTypeAMD.values(
         "GPA_SAMPLE_TYPE_CUMULATIVE_AMD".."0",
         "GPA_SAMPLE_TYPE_TRACE_AMD".."1",
         "GPA_SAMPLE_TYPE_TIMING_AMD".."2"
     )
 
-    EnumConstant(
+    VkGpaDeviceClockModeAMD.values(
         "GPA_DEVICE_CLOCK_MODE_DEFAULT_AMD".."0",
         "GPA_DEVICE_CLOCK_MODE_QUERY_AMD".."1",
         "GPA_DEVICE_CLOCK_MODE_PROFILING_AMD".."2",

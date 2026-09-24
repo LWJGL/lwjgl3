@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_buffer_samples = "SOFTBufferSamples".nativeClassAL("SOFT_buffer_samples") {
-    IntConstant(
+    ints(
         "MONO8_SOFT"..0x1100,
         "MONO16_SOFT"..0x1101,
         "MONO32F_SOFT"..0x10010,
@@ -32,7 +32,7 @@ val AL_SOFT_buffer_samples = "SOFTBufferSamples".nativeClassAL("SOFT_buffer_samp
         "7POINT1_32F_SOFT"..0x1212
     )
 
-    IntConstant(
+    ints(
         "MONO_SOFT"..0x1500,
         "STEREO_SOFT"..0x1501,
         "QUAD_SOFT"..0x1502,
@@ -42,7 +42,7 @@ val AL_SOFT_buffer_samples = "SOFTBufferSamples".nativeClassAL("SOFT_buffer_samp
         "7POINT1_SOFT"..0x1506
     )
 
-    IntConstant(
+    ints(
         "BYTE_SOFT"..0x1400,
         "UNSIGNED_BYTE_SOFT"..0x1401,
         "SHORT_SOFT"..0x1402,
@@ -55,17 +55,17 @@ val AL_SOFT_buffer_samples = "SOFTBufferSamples".nativeClassAL("SOFT_buffer_samp
         "UNSIGNED_BYTE3_SOFT"..0x1409
     )
 
-    IntConstant(
+    ints(
         "INTERNAL_FORMAT_SOFT"..0x2008,
         "BYTE_LENGTH_SOFT"..0x2009,
         "SAMPLE_LENGTH_SOFT"..0x200A
     )
 
-    IntConstant(
+    ints(
         "SEC_LENGTH_SOFT"..0x200B
     )
 
-    IntConstant(
+    ints(
         "BYTE_RW_OFFSETS_SOFT"..0x1031,
         "SAMPLE_RW_OFFSETS_SOFT"..0x1032
     )

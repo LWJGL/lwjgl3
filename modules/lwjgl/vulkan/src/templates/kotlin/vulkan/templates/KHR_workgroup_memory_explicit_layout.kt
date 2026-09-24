@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_workgroup_memory_explicit_layout = "KHRWorkgroupMemoryExplicitLayout".nativeClassVK("KHR_workgroup_memory_explicit_layout", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_EXTENSION_NAME".."VK_KHR_workgroup_memory_explicit_layout"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR".."1000336000"
     )
 }

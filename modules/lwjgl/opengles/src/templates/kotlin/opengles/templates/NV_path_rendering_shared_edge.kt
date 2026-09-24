@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_path_rendering_shared_edge = "NVPathRenderingSharedEdge".nativeClassGLES("NV_path_rendering_shared_edge", postfix = NV) {
-    IntConstant(
+    ints(
         "SHARED_EDGE_NV"..0xC0
     )
 }

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val amd_device_board_name = "AMDDeviceBoardName".nativeClassCL("amd_device_board_name", AMD) {
-    IntConstant(
+    ints(
         "DEVICE_BOARD_NAME_AMD"..0x4038
     )
 }

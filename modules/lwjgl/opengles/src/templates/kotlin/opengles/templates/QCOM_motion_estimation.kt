@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_motion_estimation = "QCOMMotionEstimation".nativeClassGLES("QCOM_motion_estimation", postfix = QCOM) {
-    IntConstant(
+    ints(
         "MOTION_ESTIMATION_SEARCH_BLOCK_X_QCOM"..0x8C90,
         "MOTION_ESTIMATION_SEARCH_BLOCK_Y_QCOM"..0x8C91
     )

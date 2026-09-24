@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_negative_viewport_height = "AMDNegativeViewportHeight".nativeClassVK("AMD_negative_viewport_height", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_NEGATIVE_VIEWPORT_HEIGHT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_NEGATIVE_VIEWPORT_HEIGHT_EXTENSION_NAME".."VK_AMD_negative_viewport_height"
     )
 }

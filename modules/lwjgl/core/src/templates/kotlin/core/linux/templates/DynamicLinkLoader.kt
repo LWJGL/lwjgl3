@@ -9,7 +9,7 @@ import org.lwjgl.generator.*
 val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "linux") {
     nativeImport("<dlfcn.h>")
 
-    IntConstant(
+    ints(
         "RTLD_LAZY"..0x00001,
         "RTLD_NOW"..0x00002,
         "RTLD_BINDING_MASK"..0x3,
@@ -17,7 +17,7 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "
         "RTLD_DEEPBIND"..0x00008
     )
 
-    IntConstant(
+    ints(
         "RTLD_GLOBAL"..0x00100,
         "RTLD_LOCAL".."0",
         "RTLD_NODELETE"..0x01000

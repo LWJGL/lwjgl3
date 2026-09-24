@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_shader_long_vector = "EXTShaderLongVector".nativeClassVK("EXT_shader_long_vector", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SHADER_LONG_VECTOR_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SHADER_LONG_VECTOR_EXTENSION_NAME".."VK_EXT_shader_long_vector"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT".."1000635000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT".."1000635001"
     )

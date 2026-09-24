@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_transform_feedback_overflow_query = "ARBTransformFeedbackOverflowQuery".nativeClassGL("ARB_transform_feedback_overflow_query", postfix = ARB) {
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_OVERFLOW_ARB"..0x82EC,
         "TRANSFORM_FEEDBACK_STREAM_OVERFLOW_ARB"..0x82ED
     )

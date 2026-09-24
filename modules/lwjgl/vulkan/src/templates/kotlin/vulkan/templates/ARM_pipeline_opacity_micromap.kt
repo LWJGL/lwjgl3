@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val ARM_pipeline_opacity_micromap = "ARMPipelineOpacityMicromap".nativeClassVK("ARM_pipeline_opacity_micromap", type = "device", postfix = "ARM") {
-    IntConstant(
+    ints(
         "ARM_PIPELINE_OPACITY_MICROMAP_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ARM_PIPELINE_OPACITY_MICROMAP_EXTENSION_NAME".."VK_ARM_pipeline_opacity_micromap"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM".."1000596000"
     )
 
-    EnumConstantLong(
-        "PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM".enum(0x2000000000L)
+    VkPipelineCreateFlagBits2.values(
+        "PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM"..0x2000000000L
     )
 }

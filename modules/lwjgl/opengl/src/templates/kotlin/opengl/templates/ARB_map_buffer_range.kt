@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_map_buffer_range = "ARBMapBufferRange".nativeClassGL("ARB_map_buffer_range", postfix = ARB) {
-    IntConstant(
+    ints(
         "MAP_READ_BIT"..0x0001,
         "MAP_WRITE_BIT"..0x0002,
         "MAP_INVALIDATE_RANGE_BIT"..0x0004,

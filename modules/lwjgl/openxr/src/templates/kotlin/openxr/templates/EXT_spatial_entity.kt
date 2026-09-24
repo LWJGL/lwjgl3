@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_spatial_entity = "EXTSpatialEntity".nativeClassXR("EXT_spatial_entity", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_spatial_entity_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SPATIAL_ENTITY_EXTENSION_NAME".."XR_EXT_spatial_entity"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SPATIAL_ENTITY_EXT".."1000740000",
         "OBJECT_TYPE_SPATIAL_CONTEXT_EXT".."1000740001",
         "OBJECT_TYPE_SPATIAL_SNAPSHOT_EXT".."1000740002"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_CAPABILITY_UNSUPPORTED_EXT".."-1000740001",
         "ERROR_SPATIAL_ENTITY_ID_INVALID_EXT".."-1000740002",
         "ERROR_SPATIAL_BUFFER_ID_INVALID_EXT".."-1000740003",
@@ -32,7 +32,7 @@ val EXT_spatial_entity = "EXTSpatialEntity".nativeClassXR("EXT_spatial_entity", 
         "ERROR_SPATIAL_COMPONENT_NOT_ENABLED_EXT".."-1000740006"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_CAPABILITY_COMPONENT_TYPES_EXT".."1000740000",
         "TYPE_SPATIAL_CONTEXT_CREATE_INFO_EXT".."1000740001",
         "TYPE_CREATE_SPATIAL_CONTEXT_COMPLETION_EXT".."1000740002",
@@ -52,20 +52,20 @@ val EXT_spatial_entity = "EXTSpatialEntity".nativeClassXR("EXT_spatial_entity", 
         "TYPE_SPATIAL_FILTER_TRACKING_STATE_EXT".."1000740016"
     )
 
-    EnumConstant(
+    XrSpatialComponentTypeEXT.values(
         "SPATIAL_COMPONENT_TYPE_BOUNDED_2D_EXT".."1",
         "SPATIAL_COMPONENT_TYPE_BOUNDED_3D_EXT".."2",
         "SPATIAL_COMPONENT_TYPE_PARENT_EXT".."3",
         "SPATIAL_COMPONENT_TYPE_MESH_3D_EXT".."4"
     )
 
-    EnumConstant(
+    XrSpatialEntityTrackingStateEXT.values(
         "SPATIAL_ENTITY_TRACKING_STATE_STOPPED_EXT".."1",
         "SPATIAL_ENTITY_TRACKING_STATE_PAUSED_EXT".."2",
         "SPATIAL_ENTITY_TRACKING_STATE_TRACKING_EXT".."3"
     )
 
-    EnumConstant(
+    XrSpatialBufferTypeEXT.values(
         "SPATIAL_BUFFER_TYPE_UNKNOWN_EXT".."0",
         "SPATIAL_BUFFER_TYPE_STRING_EXT".."1",
         "SPATIAL_BUFFER_TYPE_UINT8_EXT".."2",

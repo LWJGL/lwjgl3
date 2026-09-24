@@ -10,10 +10,10 @@ import org.lwjgl.generator.*
 val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_projection_", binding = OPUS_BINDING_DELEGATE) {
     javaImport("static org.lwjgl.util.opus.Opus.*")
 
-    EnumConstant(
-        "PROJECTION_GET_DEMIXING_MATRIX_GAIN_REQUEST".enum("6001"),
-        "PROJECTION_GET_DEMIXING_MATRIX_SIZE_REQUEST".enum("6003"),
-        "PROJECTION_GET_DEMIXING_MATRIX_REQUEST".enum("6005")
+    ints(
+        "PROJECTION_GET_DEMIXING_MATRIX_GAIN_REQUEST".."6001",
+        "PROJECTION_GET_DEMIXING_MATRIX_SIZE_REQUEST".."6003",
+        "PROJECTION_GET_DEMIXING_MATRIX_REQUEST".."6005"
     )
 
     opus_int32(

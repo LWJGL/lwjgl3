@@ -9,7 +9,7 @@ import opengl.*
 import core.windows.*
 
 val WGL_ARB_make_current_read = "WGLARBMakeCurrentRead".nativeClassWGL("WGL_ARB_make_current_read", ARB) {
-    IntConstant(
+    ints(
         "ERROR_INVALID_PIXEL_TYPE_ARB"..0x2043,
         "ERROR_INCOMPATIBLE_DEVICE_CONTEXTS_ARB"..0x2054
     ).noPrefix()

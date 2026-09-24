@@ -15,19 +15,19 @@ val ZSTD_DDict = "ZSTD_DDict".opaque
 val ZSTD_DStream = typedef(ZSTD_DCtx, "ZSTD_DStream")
 val ZSTD_threadPool = "ZSTD_threadPool".opaque
 
-val ZSTD_ErrorCode = "ZSTD_ErrorCode".enumType
+val ZSTD_ErrorCode = "ZSTD_ErrorCode".enum
 
-val ZSTD_EndDirective = "ZSTD_EndDirective".enumType
-val ZSTD_ResetDirective = "ZSTD_ResetDirective".enumType
-val ZSTD_cParameter = "ZSTD_cParameter".enumType
-val ZSTD_dParameter = "ZSTD_dParameter".enumType
-val ZSTD_dictAttachPref_e = "ZSTD_dictAttachPref_e".enumType
-val ZSTD_dictContentType_e = "ZSTD_dictContentType_e".enumType
-val ZSTD_dictLoadMethod_e = "ZSTD_dictLoadMethod_e".enumType
-val ZSTD_format_e = "ZSTD_format_e".enumType
-val ZSTD_FrameType_e = "ZSTD_FrameType_e".enumType
-val ZSTD_nextInputType_e = "ZSTD_nextInputType_e".enumType
-val ZSTD_strategy = "ZSTD_strategy".enumType
+val ZSTD_EndDirective = "ZSTD_EndDirective".enum
+val ZSTD_ResetDirective = "ZSTD_ResetDirective".enum
+val ZSTD_cParameter = "ZSTD_cParameter".enum
+val ZSTD_dParameter = "ZSTD_dParameter".enum
+val ZSTD_dictAttachPref_e = "ZSTD_dictAttachPref_e".enum
+val ZSTD_dictContentType_e = "ZSTD_dictContentType_e".enum
+val ZSTD_dictLoadMethod_e = "ZSTD_dictLoadMethod_e".enum
+val ZSTD_format_e = "ZSTD_format_e".enum
+val ZSTD_FrameType_e = "ZSTD_FrameType_e".enum
+val ZSTD_nextInputType_e = "ZSTD_nextInputType_e".enum
+val ZSTD_strategy = "ZSTD_strategy".enum
 
 val ZSTD_inBuffer = struct(Module.ZSTD, "ZSTDInBuffer", nativeName = "ZSTD_inBuffer") {
     void.const.p("src")

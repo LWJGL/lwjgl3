@@ -8,29 +8,29 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_coverage_sample = "NVCoverageSample".nativeClassGLES("NV_coverage_sample", postfix = NV) {
-    IntConstant(
+    ints(
         "COVERAGE_COMPONENT_NV"..0x8ED0
     )
 
-    IntConstant(
+    ints(
         "COVERAGE_COMPONENT4_NV"..0x8ED1
     )
 
-    IntConstant(
+    ints(
         "COVERAGE_ALL_FRAGMENTS_NV"..0x8ED5,
         "COVERAGE_EDGE_FRAGMENTS_NV"..0x8ED6,
         "COVERAGE_AUTOMATIC_NV"..0x8ED7
     )
 
-    IntConstant(
+    ints(
         "COVERAGE_ATTACHMENT_NV"..0x8ED2
     )
 
-    IntConstant(
+    ints(
         "COVERAGE_BUFFER_BIT_NV"..0x8000
     )
 
-    IntConstant(
+    ints(
         "COVERAGE_BUFFERS_NV"..0x8ED3,
         "COVERAGE_SAMPLES_NV"..0x8ED4
     )

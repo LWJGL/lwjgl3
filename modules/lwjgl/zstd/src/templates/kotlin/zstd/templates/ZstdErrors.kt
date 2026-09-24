@@ -14,7 +14,7 @@ val ZstdErrors = "ZstdErrors".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMe
 ENABLE_WARNINGS()""")*/
     nativeImport("zstd_errors.h")
 
-    EnumConstant(
+    ZSTD_ErrorCode.values(
         "error_no_error".."0",
         "error_GENERIC".."1",
         "error_prefix_unknown".."10",

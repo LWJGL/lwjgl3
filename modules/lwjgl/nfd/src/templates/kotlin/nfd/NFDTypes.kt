@@ -13,7 +13,7 @@ val nfdpathset_t = "nfdpathset_t".opaque
 val nfdfiltersize_t = typedef(unsigned_int, "nfdfiltersize_t")
 val nfdpathsetsize_t = typedef(unsigned_int, "nfdpathsetsize_t")
 
-val nfdresult_t = "nfdresult_t".enumType
+val nfdresult_t = "nfdresult_t".enum
 
 val nfdfilteritem_t = struct(Module.NFD, "NFDFilterItem", nativeName = "nfdfilteritem_t") {
     nfdchar_t.const.p("name")

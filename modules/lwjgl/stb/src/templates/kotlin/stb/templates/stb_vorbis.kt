@@ -16,38 +16,38 @@ val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis
 #endif
 #include "stb_vorbis.c"""")
 
-    EnumConstant(
-        "_no_error".enum,
+    "enum STBVorbisError".enum(
+        "_no_error",
 
-        "need_more_data".enum, // not a real error
+        "need_more_data", // not a real error
 
-        "invalid_api_mixing".enum, // can't mix API modes
-        "outofmem".enum, // not enough memory
-        "feature_not_supported".enum, // uses floor 0
-        "too_many_channels".enum, // STB_"MAX_CHANNELS".. is too small
-        "file_open_failure".enum, // fopen() failed
-        "seek_without_length".enum, // can't seek in unknown-length file
+        "invalid_api_mixing", // can't mix API modes
+        "outofmem", // not enough memory
+        "feature_not_supported", // uses floor 0
+        "too_many_channels", // STB_"MAX_CHANNELS".. is too small
+        "file_open_failure", // fopen() failed
+        "seek_without_length", // can't seek in unknown-length file
 
-        "unexpected_eof".enum("10"), // file is truncated?
-        "seek_invalid".enum, // seek past EOF
+        "unexpected_eof".."10", // file is truncated?
+        "seek_invalid", // seek past EOF
 
         // decoding errors (corrupt/invalid stream) -- you probably
         // don't care about the exact details of these
 
         // vorbis errors:
-        "invalid_setup".enum("20"),
-        "invalid_stream".enum,
+        "invalid_setup".."20",
+        "invalid_stream",
 
         // ogg errors:
-        "missing_capture_pattern".enum("30"),
-        "invalid_stream_structure_version".enum,
-        "continued_packet_flag_invalid".enum,
-        "incorrect_stream_serial_number".enum,
-        "invalid_first_page".enum,
-        "bad_packet_type".enum,
-        "cant_find_last_page".enum,
-        "seek_failed".enum,
-        "ogg_skeleton_not_supported".enum
+        "missing_capture_pattern".."30",
+        "invalid_stream_structure_version",
+        "continued_packet_flag_invalid",
+        "incorrect_stream_serial_number",
+        "invalid_first_page",
+        "bad_packet_type",
+        "cant_find_last_page",
+        "seek_failed",
+        "ogg_skeleton_not_supported"
     )
 
     // FUNCTIONS USEABLE WITH ALL INPUT MODES

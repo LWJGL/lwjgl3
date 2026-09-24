@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_ray_query = "KHRRayQuery".nativeClassVK("KHR_ray_query", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_RAY_QUERY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_RAY_QUERY_EXTENSION_NAME".."VK_KHR_ray_query"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_QUERY_FEATURES_KHR".."1000348013"
     )
 }

@@ -14,22 +14,22 @@ val LZ4HC = "LZ4HC".nativeClass(Module.LZ4, prefix = "LZ4HC", prefixMethod = "LZ
 #include "lz4hc.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "CLEVEL_MIN".."2",
         "CLEVEL_DEFAULT".."9",
         "CLEVEL_OPT_MIN".."10",
         "CLEVEL_MAX".."12"
     )
 
-    IntConstant("DICTIONARY_LOGSIZE".."16")
-    IntConstant("MAXD".."(1 << LZ4HC_DICTIONARY_LOGSIZE)")
-    IntConstant("MAXD_MASK".."(LZ4HC_MAXD - 1)")
+    ints("DICTIONARY_LOGSIZE".."16")
+    ints("MAXD".."(1 << LZ4HC_DICTIONARY_LOGSIZE)")
+    ints("MAXD_MASK".."(LZ4HC_MAXD - 1)")
 
-    IntConstant("HASH_LOG".."15")
-    IntConstant("HASHTABLESIZE".."(1 << LZ4HC_HASH_LOG)")
-    IntConstant("HASH_MASK".."(LZ4HC_HASHTABLESIZE - 1)")
+    ints("HASH_LOG".."15")
+    ints("HASHTABLESIZE".."(1 << LZ4HC_HASH_LOG)")
+    ints("HASH_MASK".."(LZ4HC_HASHTABLESIZE - 1)")
 
-    IntConstant("LZ4_STREAMHC_MINSIZE".."262200").noPrefix()
+    ints("LZ4_STREAMHC_MINSIZE".."262200").noPrefix()
 
     int(
         "compress_HC",

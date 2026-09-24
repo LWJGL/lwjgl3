@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_mesh_shader = "NVMeshShader".nativeClassGL("NV_mesh_shader", postfix = NV) {
-    IntConstant(
+    ints(
         "MESH_SHADER_NV"..0x9559,
         "TASK_SHADER_NV"..0x955A
     )
 
-    IntConstant(
+    ints(
         "MAX_MESH_UNIFORM_BLOCKS_NV"..0x8E60,
         "MAX_MESH_TEXTURE_IMAGE_UNITS_NV"..0x8E61,
         "MAX_MESH_IMAGE_UNIFORMS_NV"..0x8E62,
@@ -43,12 +43,12 @@ val NV_mesh_shader = "NVMeshShader".nativeClassGL("NV_mesh_shader", postfix = NV
         "MESH_OUTPUT_PER_PRIMITIVE_GRANULARITY_NV"..0x9543
     )
 
-    IntConstant(
+    ints(
         "MAX_MESH_WORK_GROUP_SIZE_NV"..0x953B,
         "MAX_TASK_WORK_GROUP_SIZE_NV"..0x953C
     )
 
-    IntConstant(
+    ints(
         "MESH_WORK_GROUP_SIZE_NV"..0x953E,
         "TASK_WORK_GROUP_SIZE_NV"..0x953F,
         "MESH_VERTICES_OUT_NV"..0x9579,
@@ -56,29 +56,29 @@ val NV_mesh_shader = "NVMeshShader".nativeClassGL("NV_mesh_shader", postfix = NV
         "MESH_OUTPUT_TYPE_NV"..0x957B
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BLOCK_REFERENCED_BY_MESH_SHADER_NV"..0x959C,
         "UNIFORM_BLOCK_REFERENCED_BY_TASK_SHADER_NV"..0x959D
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_REFERENCED_BY_MESH_SHADER_NV"..0x959E,
         "ATOMIC_COUNTER_BUFFER_REFERENCED_BY_TASK_SHADER_NV"..0x959F
     )
 
-    IntConstant(
+    ints(
         "REFERENCED_BY_MESH_SHADER_NV"..0x95A0,
         "REFERENCED_BY_TASK_SHADER_NV"..0x95A1
     )
 
-    IntConstant(
+    ints(
         "MESH_SUBROUTINE_NV"..0x957C,
         "TASK_SUBROUTINE_NV"..0x957D,
         "MESH_SUBROUTINE_UNIFORM_NV"..0x957E,
         "TASK_SUBROUTINE_UNIFORM_NV"..0x957F
     )
 
-    IntConstant(
+    ints(
         "MESH_SHADER_BIT_NV"..0x00000040,
         "TASK_SHADER_BIT_NV"..0x00000080
     )

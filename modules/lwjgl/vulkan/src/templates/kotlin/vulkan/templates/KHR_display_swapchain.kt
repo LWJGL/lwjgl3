@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_display_swapchain = "KHRDisplaySwapchain".nativeClassVK("KHR_display_swapchain", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DISPLAY_SWAPCHAIN_SPEC_VERSION".."10"
     )
 
-    StringConstant(
+    strings(
         "KHR_DISPLAY_SWAPCHAIN_EXTENSION_NAME".."VK_KHR_display_swapchain"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DISPLAY_PRESENT_INFO_KHR".."1000003000"
     )
 
-    EnumConstant(
+    VkResult.values(
         "ERROR_INCOMPATIBLE_DISPLAY_KHR".."-1000003001"
     )
 

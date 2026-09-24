@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_pipeline_library_group_handles = "EXTPipelineLibraryGroupHandles".nativeClassVK("EXT_pipeline_library_group_handles", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME".."VK_EXT_pipeline_library_group_handles"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT".."1000498000"
     )
 }

@@ -10,24 +10,24 @@ import opengl.*
 val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
     // SGI_color_table
 
-    IntConstant(
+    ints(
         "COLOR_TABLE"..0x80D0,
         "POST_CONVOLUTION_COLOR_TABLE"..0x80D1,
         "POST_COLOR_MATRIX_COLOR_TABLE"..0x80D2
     )
 
-    IntConstant(
+    ints(
         "PROXY_COLOR_TABLE"..0x80D3,
         "PROXY_POST_CONVOLUTION_COLOR_TABLE"..0x80D4,
         "PROXY_POST_COLOR_MATRIX_COLOR_TABLE"..0x80D5
     )
 
-    IntConstant(
+    ints(
         "COLOR_TABLE_SCALE"..0x80D6,
         "COLOR_TABLE_BIAS"..0x80D7
     )
 
-    IntConstant(
+    ints(
         "COLOR_TABLE_FORMAT"..0x80D8,
         "COLOR_TABLE_WIDTH"..0x80D9,
         "COLOR_TABLE_RED_SIZE"..0x80DA,
@@ -38,7 +38,7 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
         "COLOR_TABLE_INTENSITY_SIZE"..0x80DF
     )
 
-    IntConstant(
+    ints(
         "TABLE_TOO_LARGE"..0x8031
     )
 
@@ -135,32 +135,32 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
 
     // EXT_convolution
 
-    IntConstant(
+    ints(
         "CONVOLUTION_1D"..0x8010
     )
 
-    IntConstant(
+    ints(
         "CONVOLUTION_2D"..0x8011
     )
 
-    IntConstant(
+    ints(
         "SEPARABLE_2D"..0x8012
     )
 
-    IntConstant(
+    ints(
         "CONVOLUTION_BORDER_MODE"..0x8013
     )
 
-    IntConstant(
+    ints(
         "CONVOLUTION_FILTER_SCALE"..0x8014,
         "CONVOLUTION_FILTER_BIAS"..0x8015
     )
 
-    IntConstant(
+    ints(
         "REDUCE"..0x8016
     )
 
-    IntConstant(
+    ints(
         "CONVOLUTION_FORMAT"..0x8017,
         "CONVOLUTION_WIDTH"..0x8018,
         "CONVOLUTION_HEIGHT"..0x8019,
@@ -168,7 +168,7 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
         "MAX_CONVOLUTION_HEIGHT"..0x801B
     )
 
-    IntConstant(
+    ints(
         "POST_CONVOLUTION_RED_SCALE"..0x801C,
         "POST_CONVOLUTION_GREEN_SCALE"..0x801D,
         "POST_CONVOLUTION_BLUE_SCALE"..0x801E,
@@ -306,25 +306,25 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
 
     // HP_convolution_border_modes
 
-    IntConstant(
+    ints(
         //"IGNORE_BORDER"..0x8150,
         "CONSTANT_BORDER"..0x8151,
         "REPLICATE_BORDER"..0x8153
     )
 
-    IntConstant(
+    ints(
         "CONVOLUTION_BORDER_COLOR"..0x8154
     )
 
     // SGI_color_matrix
 
-    IntConstant(
+    ints(
         "COLOR_MATRIX"..0x80B1,
         "COLOR_MATRIX_STACK_DEPTH"..0x80B2,
         "MAX_COLOR_MATRIX_STACK_DEPTH"..0x80B3
     )
 
-    IntConstant(
+    ints(
         "POST_COLOR_MATRIX_RED_SCALE"..0x80B4,
         "POST_COLOR_MATRIX_GREEN_SCALE"..0x80B5,
         "POST_COLOR_MATRIX_BLUE_SCALE"..0x80B6,
@@ -337,15 +337,15 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
 
     // EXT_histogram
 
-    IntConstant(
+    ints(
         "HISTOGRAM"..0x8024
     )
 
-    IntConstant(
+    ints(
         "PROXY_HISTOGRAM"..0x8025
     )
 
-    IntConstant(
+    ints(
         "HISTOGRAM_WIDTH"..0x8026,
         "HISTOGRAM_FORMAT"..0x8027,
         "HISTOGRAM_RED_SIZE"..0x8028,
@@ -356,11 +356,11 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
         "HISTOGRAM_SINK"..0x802D
     )
 
-    IntConstant(
+    ints(
         "MINMAX"..0x802E
     )
 
-    IntConstant(
+    ints(
         "MINMAX_FORMAT"..0x802F,
         "MINMAX_SINK"..0x8030
     )
@@ -448,14 +448,14 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
 
     // EXT_blend_color
 
-    IntConstant(
+    ints(
         "CONSTANT_COLOR"..0x8001,
         "ONE_MINUS_CONSTANT_COLOR"..0x8002,
         "CONSTANT_ALPHA"..0x8003,
         "ONE_MINUS_CONSTANT_ALPHA"..0x8004
     )
 
-    IntConstant(
+    ints(
         "BLEND_COLOR"..0x8005
     )
 
@@ -463,19 +463,19 @@ val ARB_imaging = "ARBImaging".nativeClassGL("ARB_imaging") {
 
     // EXT_blend_minmax
 
-    IntConstant(
+    ints(
         "FUNC_ADD"..0x8006,
         "MIN"..0x8007,
         "MAX"..0x8008
     )
 
-    IntConstant(
+    ints(
         "BLEND_EQUATION"..0x8009
     )
 
     // EXT_blend_subtract
 
-    IntConstant(
+    ints(
         "FUNC_SUBTRACT"..0x800A,
         "FUNC_REVERSE_SUBTRACT"..0x800B
     )

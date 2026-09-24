@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val apple_gl_sharing = "APPLEGLSharing".dependsOn(Module.OPENGL, Module.OPENGLES)?.nativeClassCL("APPLE_gl_sharing", APPLE) {
-    IntConstant(
+    ints(
         "INVALID_GL_CONTEXT_APPLE".."-1000"
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_PROPERTY_USE_CGL_SHAREGROUP_APPLE"..0x10000000
     )
 
-    IntConstant(
+    ints(
         "CGL_DEVICES_FOR_SUPPORTED_VIRTUAL_SCREENS_APPLE"..0x10000003
     )
 
-    IntConstant(
+    ints(
         "CGL_DEVICE_FOR_CURRENT_VIRTUAL_SCREEN_APPLE"..0x10000002
     )
 

@@ -10,11 +10,11 @@ import harfbuzz.*
 val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "hb_", binding = HARFBUZZ_BINDING) {
     // hb-common.h
 
-    IntConstant(
+    ints(
         "CODEPOINT_INVALID".."-1"
     )
 
-    IntConstant(
+    ints(
         "FEATURE_GLOBAL_START".."0",
         "FEATURE_GLOBAL_END".."-1"
     )
@@ -25,221 +25,221 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     }
     """)
 
-    IntConstant("TAG_NONE".."HB_TAG('\\u0000', '\\u0000', '\\u0000', '\\u0000')")
-    IntConstant("TAG_MAX".."HB_TAG('\\u00FF', '\\u00FF', '\\u00FF', '\\u00FF')")
-    IntConstant("TAG_MAX_SIGNED".."HB_TAG('\\u007F', '\\u00FF', '\\u00FF', '\\u00FF')")
+    ints("TAG_NONE".."HB_TAG('\\u0000', '\\u0000', '\\u0000', '\\u0000')")
+    ints("TAG_MAX".."HB_TAG('\\u00FF', '\\u00FF', '\\u00FF', '\\u00FF')")
+    ints("TAG_MAX_SIGNED".."HB_TAG('\\u007F', '\\u00FF', '\\u00FF', '\\u00FF')")
 
-    EnumConstant(
-        "DIRECTION_INVALID".enum("0"),
-        "DIRECTION_LTR".enum("4"),
-        "DIRECTION_RTL".enum,
-        "DIRECTION_TTB".enum,
-        "DIRECTION_BTT".enum
+    hb_direction_t.values(
+        "DIRECTION_INVALID".."0",
+        "DIRECTION_LTR".."4",
+        "DIRECTION_RTL",
+        "DIRECTION_TTB",
+        "DIRECTION_BTT"
     )
 
-    EnumConstant(
-        "SCRIPT_COMMON".enum("HB_TAG ('Z','y','y','y')"),
-        "SCRIPT_INHERITED".enum("HB_TAG ('Z','i','n','h')"),
-        "SCRIPT_UNKNOWN".enum("HB_TAG ('Z','z','z','z')"),
+    hb_script_t.values(
+        "SCRIPT_COMMON".."HB_TAG ('Z','y','y','y')",
+        "SCRIPT_INHERITED".."HB_TAG ('Z','i','n','h')",
+        "SCRIPT_UNKNOWN".."HB_TAG ('Z','z','z','z')",
 
-        "SCRIPT_ARABIC".enum("HB_TAG ('A','r','a','b')"),
-        "SCRIPT_ARMENIAN".enum("HB_TAG ('A','r','m','n')"),
-        "SCRIPT_BENGALI".enum("HB_TAG ('B','e','n','g')"),
-        "SCRIPT_CYRILLIC".enum("HB_TAG ('C','y','r','l')"),
-        "SCRIPT_DEVANAGARI".enum("HB_TAG ('D','e','v','a')"),
-        "SCRIPT_GEORGIAN".enum("HB_TAG ('G','e','o','r')"),
-        "SCRIPT_GREEK".enum("HB_TAG ('G','r','e','k')"),
-        "SCRIPT_GUJARATI".enum("HB_TAG ('G','u','j','r')"),
-        "SCRIPT_GURMUKHI".enum("HB_TAG ('G','u','r','u')"),
-        "SCRIPT_HANGUL".enum("HB_TAG ('H','a','n','g')"),
-        "SCRIPT_HAN".enum("HB_TAG ('H','a','n','i')"),
-        "SCRIPT_HEBREW".enum("HB_TAG ('H','e','b','r')"),
-        "SCRIPT_HIRAGANA".enum("HB_TAG ('H','i','r','a')"),
-        "SCRIPT_KANNADA".enum("HB_TAG ('K','n','d','a')"),
-        "SCRIPT_KATAKANA".enum("HB_TAG ('K','a','n','a')"),
-        "SCRIPT_LAO".enum("HB_TAG ('L','a','o','o')"),
-        "SCRIPT_LATIN".enum("HB_TAG ('L','a','t','n')"),
-        "SCRIPT_MALAYALAM".enum("HB_TAG ('M','l','y','m')"),
-        "SCRIPT_ORIYA".enum("HB_TAG ('O','r','y','a')"),
-        "SCRIPT_TAMIL".enum("HB_TAG ('T','a','m','l')"),
-        "SCRIPT_TELUGU".enum("HB_TAG ('T','e','l','u')"),
-        "SCRIPT_THAI".enum("HB_TAG ('T','h','a','i')"),
+        "SCRIPT_ARABIC".."HB_TAG ('A','r','a','b')",
+        "SCRIPT_ARMENIAN".."HB_TAG ('A','r','m','n')",
+        "SCRIPT_BENGALI".."HB_TAG ('B','e','n','g')",
+        "SCRIPT_CYRILLIC".."HB_TAG ('C','y','r','l')",
+        "SCRIPT_DEVANAGARI".."HB_TAG ('D','e','v','a')",
+        "SCRIPT_GEORGIAN".."HB_TAG ('G','e','o','r')",
+        "SCRIPT_GREEK".."HB_TAG ('G','r','e','k')",
+        "SCRIPT_GUJARATI".."HB_TAG ('G','u','j','r')",
+        "SCRIPT_GURMUKHI".."HB_TAG ('G','u','r','u')",
+        "SCRIPT_HANGUL".."HB_TAG ('H','a','n','g')",
+        "SCRIPT_HAN".."HB_TAG ('H','a','n','i')",
+        "SCRIPT_HEBREW".."HB_TAG ('H','e','b','r')",
+        "SCRIPT_HIRAGANA".."HB_TAG ('H','i','r','a')",
+        "SCRIPT_KANNADA".."HB_TAG ('K','n','d','a')",
+        "SCRIPT_KATAKANA".."HB_TAG ('K','a','n','a')",
+        "SCRIPT_LAO".."HB_TAG ('L','a','o','o')",
+        "SCRIPT_LATIN".."HB_TAG ('L','a','t','n')",
+        "SCRIPT_MALAYALAM".."HB_TAG ('M','l','y','m')",
+        "SCRIPT_ORIYA".."HB_TAG ('O','r','y','a')",
+        "SCRIPT_TAMIL".."HB_TAG ('T','a','m','l')",
+        "SCRIPT_TELUGU".."HB_TAG ('T','e','l','u')",
+        "SCRIPT_THAI".."HB_TAG ('T','h','a','i')",
 
-        "SCRIPT_TIBETAN".enum("HB_TAG ('T','i','b','t')"),
+        "SCRIPT_TIBETAN".."HB_TAG ('T','i','b','t')",
 
-        "SCRIPT_BOPOMOFO".enum("HB_TAG ('B','o','p','o')"),
-        "SCRIPT_BRAILLE".enum("HB_TAG ('B','r','a','i')"),
-        "SCRIPT_CANADIAN_SYLLABICS".enum("HB_TAG ('C','a','n','s')"),
-        "SCRIPT_CHEROKEE".enum("HB_TAG ('C','h','e','r')"),
-        "SCRIPT_ETHIOPIC".enum("HB_TAG ('E','t','h','i')"),
-        "SCRIPT_KHMER".enum("HB_TAG ('K','h','m','r')"),
-        "SCRIPT_MONGOLIAN".enum("HB_TAG ('M','o','n','g')"),
-        "SCRIPT_MYANMAR".enum("HB_TAG ('M','y','m','r')"),
-        "SCRIPT_OGHAM".enum("HB_TAG ('O','g','a','m')"),
-        "SCRIPT_RUNIC".enum("HB_TAG ('R','u','n','r')"),
-        "SCRIPT_SINHALA".enum("HB_TAG ('S','i','n','h')"),
-        "SCRIPT_SYRIAC".enum("HB_TAG ('S','y','r','c')"),
-        "SCRIPT_THAANA".enum("HB_TAG ('T','h','a','a')"),
-        "SCRIPT_YI".enum("HB_TAG ('Y','i','i','i')"),
+        "SCRIPT_BOPOMOFO".."HB_TAG ('B','o','p','o')",
+        "SCRIPT_BRAILLE".."HB_TAG ('B','r','a','i')",
+        "SCRIPT_CANADIAN_SYLLABICS".."HB_TAG ('C','a','n','s')",
+        "SCRIPT_CHEROKEE".."HB_TAG ('C','h','e','r')",
+        "SCRIPT_ETHIOPIC".."HB_TAG ('E','t','h','i')",
+        "SCRIPT_KHMER".."HB_TAG ('K','h','m','r')",
+        "SCRIPT_MONGOLIAN".."HB_TAG ('M','o','n','g')",
+        "SCRIPT_MYANMAR".."HB_TAG ('M','y','m','r')",
+        "SCRIPT_OGHAM".."HB_TAG ('O','g','a','m')",
+        "SCRIPT_RUNIC".."HB_TAG ('R','u','n','r')",
+        "SCRIPT_SINHALA".."HB_TAG ('S','i','n','h')",
+        "SCRIPT_SYRIAC".."HB_TAG ('S','y','r','c')",
+        "SCRIPT_THAANA".."HB_TAG ('T','h','a','a')",
+        "SCRIPT_YI".."HB_TAG ('Y','i','i','i')",
 
-        "SCRIPT_DESERET".enum("HB_TAG ('D','s','r','t')"),
-        "SCRIPT_GOTHIC".enum("HB_TAG ('G','o','t','h')"),
-        "SCRIPT_OLD_ITALIC".enum("HB_TAG ('I','t','a','l')"),
+        "SCRIPT_DESERET".."HB_TAG ('D','s','r','t')",
+        "SCRIPT_GOTHIC".."HB_TAG ('G','o','t','h')",
+        "SCRIPT_OLD_ITALIC".."HB_TAG ('I','t','a','l')",
 
-        "SCRIPT_BUHID".enum("HB_TAG ('B','u','h','d')"),
-        "SCRIPT_HANUNOO".enum("HB_TAG ('H','a','n','o')"),
-        "SCRIPT_TAGALOG".enum("HB_TAG ('T','g','l','g')"),
-        "SCRIPT_TAGBANWA".enum("HB_TAG ('T','a','g','b')"),
+        "SCRIPT_BUHID".."HB_TAG ('B','u','h','d')",
+        "SCRIPT_HANUNOO".."HB_TAG ('H','a','n','o')",
+        "SCRIPT_TAGALOG".."HB_TAG ('T','g','l','g')",
+        "SCRIPT_TAGBANWA".."HB_TAG ('T','a','g','b')",
 
-        "SCRIPT_CYPRIOT".enum("HB_TAG ('C','p','r','t')"),
-        "SCRIPT_LIMBU".enum("HB_TAG ('L','i','m','b')"),
-        "SCRIPT_LINEAR_B".enum("HB_TAG ('L','i','n','b')"),
-        "SCRIPT_OSMANYA".enum("HB_TAG ('O','s','m','a')"),
-        "SCRIPT_SHAVIAN".enum("HB_TAG ('S','h','a','w')"),
-        "SCRIPT_TAI_LE".enum("HB_TAG ('T','a','l','e')"),
-        "SCRIPT_UGARITIC".enum("HB_TAG ('U','g','a','r')"),
+        "SCRIPT_CYPRIOT".."HB_TAG ('C','p','r','t')",
+        "SCRIPT_LIMBU".."HB_TAG ('L','i','m','b')",
+        "SCRIPT_LINEAR_B".."HB_TAG ('L','i','n','b')",
+        "SCRIPT_OSMANYA".."HB_TAG ('O','s','m','a')",
+        "SCRIPT_SHAVIAN".."HB_TAG ('S','h','a','w')",
+        "SCRIPT_TAI_LE".."HB_TAG ('T','a','l','e')",
+        "SCRIPT_UGARITIC".."HB_TAG ('U','g','a','r')",
 
-        "SCRIPT_BUGINESE".enum("HB_TAG ('B','u','g','i')"),
-        "SCRIPT_COPTIC".enum("HB_TAG ('C','o','p','t')"),
-        "SCRIPT_GLAGOLITIC".enum("HB_TAG ('G','l','a','g')"),
-        "SCRIPT_KHAROSHTHI".enum("HB_TAG ('K','h','a','r')"),
-        "SCRIPT_NEW_TAI_LUE".enum("HB_TAG ('T','a','l','u')"),
-        "SCRIPT_OLD_PERSIAN".enum("HB_TAG ('X','p','e','o')"),
-        "SCRIPT_SYLOTI_NAGRI".enum("HB_TAG ('S','y','l','o')"),
-        "SCRIPT_TIFINAGH".enum("HB_TAG ('T','f','n','g')"),
+        "SCRIPT_BUGINESE".."HB_TAG ('B','u','g','i')",
+        "SCRIPT_COPTIC".."HB_TAG ('C','o','p','t')",
+        "SCRIPT_GLAGOLITIC".."HB_TAG ('G','l','a','g')",
+        "SCRIPT_KHAROSHTHI".."HB_TAG ('K','h','a','r')",
+        "SCRIPT_NEW_TAI_LUE".."HB_TAG ('T','a','l','u')",
+        "SCRIPT_OLD_PERSIAN".."HB_TAG ('X','p','e','o')",
+        "SCRIPT_SYLOTI_NAGRI".."HB_TAG ('S','y','l','o')",
+        "SCRIPT_TIFINAGH".."HB_TAG ('T','f','n','g')",
 
-        "SCRIPT_BALINESE".enum("HB_TAG ('B','a','l','i')"),
-        "SCRIPT_CUNEIFORM".enum("HB_TAG ('X','s','u','x')"),
-        "SCRIPT_NKO".enum("HB_TAG ('N','k','o','o')"),
-        "SCRIPT_PHAGS_PA".enum("HB_TAG ('P','h','a','g')"),
-        "SCRIPT_PHOENICIAN".enum("HB_TAG ('P','h','n','x')"),
+        "SCRIPT_BALINESE".."HB_TAG ('B','a','l','i')",
+        "SCRIPT_CUNEIFORM".."HB_TAG ('X','s','u','x')",
+        "SCRIPT_NKO".."HB_TAG ('N','k','o','o')",
+        "SCRIPT_PHAGS_PA".."HB_TAG ('P','h','a','g')",
+        "SCRIPT_PHOENICIAN".."HB_TAG ('P','h','n','x')",
 
-        "SCRIPT_CARIAN".enum("HB_TAG ('C','a','r','i')"),
-        "SCRIPT_CHAM".enum("HB_TAG ('C','h','a','m')"),
-        "SCRIPT_KAYAH_LI".enum("HB_TAG ('K','a','l','i')"),
-        "SCRIPT_LEPCHA".enum("HB_TAG ('L','e','p','c')"),
-        "SCRIPT_LYCIAN".enum("HB_TAG ('L','y','c','i')"),
-        "SCRIPT_LYDIAN".enum("HB_TAG ('L','y','d','i')"),
-        "SCRIPT_OL_CHIKI".enum("HB_TAG ('O','l','c','k')"),
-        "SCRIPT_REJANG".enum("HB_TAG ('R','j','n','g')"),
-        "SCRIPT_SAURASHTRA".enum("HB_TAG ('S','a','u','r')"),
-        "SCRIPT_SUNDANESE".enum("HB_TAG ('S','u','n','d')"),
-        "SCRIPT_VAI".enum("HB_TAG ('V','a','i','i')"),
+        "SCRIPT_CARIAN".."HB_TAG ('C','a','r','i')",
+        "SCRIPT_CHAM".."HB_TAG ('C','h','a','m')",
+        "SCRIPT_KAYAH_LI".."HB_TAG ('K','a','l','i')",
+        "SCRIPT_LEPCHA".."HB_TAG ('L','e','p','c')",
+        "SCRIPT_LYCIAN".."HB_TAG ('L','y','c','i')",
+        "SCRIPT_LYDIAN".."HB_TAG ('L','y','d','i')",
+        "SCRIPT_OL_CHIKI".."HB_TAG ('O','l','c','k')",
+        "SCRIPT_REJANG".."HB_TAG ('R','j','n','g')",
+        "SCRIPT_SAURASHTRA".."HB_TAG ('S','a','u','r')",
+        "SCRIPT_SUNDANESE".."HB_TAG ('S','u','n','d')",
+        "SCRIPT_VAI".."HB_TAG ('V','a','i','i')",
 
-        "SCRIPT_AVESTAN".enum("HB_TAG ('A','v','s','t')"),
-        "SCRIPT_BAMUM".enum("HB_TAG ('B','a','m','u')"),
-        "SCRIPT_EGYPTIAN_HIEROGLYPHS".enum("HB_TAG ('E','g','y','p')"),
-        "SCRIPT_IMPERIAL_ARAMAIC".enum("HB_TAG ('A','r','m','i')"),
-        "SCRIPT_INSCRIPTIONAL_PAHLAVI".enum("HB_TAG ('P','h','l','i')"),
-        "SCRIPT_INSCRIPTIONAL_PARTHIAN".enum("HB_TAG ('P','r','t','i')"),
-        "SCRIPT_JAVANESE".enum("HB_TAG ('J','a','v','a')"),
-        "SCRIPT_KAITHI".enum("HB_TAG ('K','t','h','i')"),
-        "SCRIPT_LISU".enum("HB_TAG ('L','i','s','u')"),
-        "SCRIPT_MEETEI_MAYEK".enum("HB_TAG ('M','t','e','i')"),
-        "SCRIPT_OLD_SOUTH_ARABIAN".enum("HB_TAG ('S','a','r','b')"),
-        "SCRIPT_OLD_TURKIC".enum("HB_TAG ('O','r','k','h')"),
-        "SCRIPT_SAMARITAN".enum("HB_TAG ('S','a','m','r')"),
-        "SCRIPT_TAI_THAM".enum("HB_TAG ('L','a','n','a')"),
-        "SCRIPT_TAI_VIET".enum("HB_TAG ('T','a','v','t')"),
+        "SCRIPT_AVESTAN".."HB_TAG ('A','v','s','t')",
+        "SCRIPT_BAMUM".."HB_TAG ('B','a','m','u')",
+        "SCRIPT_EGYPTIAN_HIEROGLYPHS".."HB_TAG ('E','g','y','p')",
+        "SCRIPT_IMPERIAL_ARAMAIC".."HB_TAG ('A','r','m','i')",
+        "SCRIPT_INSCRIPTIONAL_PAHLAVI".."HB_TAG ('P','h','l','i')",
+        "SCRIPT_INSCRIPTIONAL_PARTHIAN".."HB_TAG ('P','r','t','i')",
+        "SCRIPT_JAVANESE".."HB_TAG ('J','a','v','a')",
+        "SCRIPT_KAITHI".."HB_TAG ('K','t','h','i')",
+        "SCRIPT_LISU".."HB_TAG ('L','i','s','u')",
+        "SCRIPT_MEETEI_MAYEK".."HB_TAG ('M','t','e','i')",
+        "SCRIPT_OLD_SOUTH_ARABIAN".."HB_TAG ('S','a','r','b')",
+        "SCRIPT_OLD_TURKIC".."HB_TAG ('O','r','k','h')",
+        "SCRIPT_SAMARITAN".."HB_TAG ('S','a','m','r')",
+        "SCRIPT_TAI_THAM".."HB_TAG ('L','a','n','a')",
+        "SCRIPT_TAI_VIET".."HB_TAG ('T','a','v','t')",
 
-        "SCRIPT_BATAK".enum("HB_TAG ('B','a','t','k')"),
-        "SCRIPT_BRAHMI".enum("HB_TAG ('B','r','a','h')"),
-        "SCRIPT_MANDAIC".enum("HB_TAG ('M','a','n','d')"),
+        "SCRIPT_BATAK".."HB_TAG ('B','a','t','k')",
+        "SCRIPT_BRAHMI".."HB_TAG ('B','r','a','h')",
+        "SCRIPT_MANDAIC".."HB_TAG ('M','a','n','d')",
 
-        "SCRIPT_CHAKMA".enum("HB_TAG ('C','a','k','m')"),
-        "SCRIPT_MEROITIC_CURSIVE".enum("HB_TAG ('M','e','r','c')"),
-        "SCRIPT_MEROITIC_HIEROGLYPHS".enum("HB_TAG ('M','e','r','o')"),
-        "SCRIPT_MIAO".enum("HB_TAG ('P','l','r','d')"),
-        "SCRIPT_SHARADA".enum("HB_TAG ('S','h','r','d')"),
-        "SCRIPT_SORA_SOMPENG".enum("HB_TAG ('S','o','r','a')"),
-        "SCRIPT_TAKRI".enum("HB_TAG ('T','a','k','r')"),
+        "SCRIPT_CHAKMA".."HB_TAG ('C','a','k','m')",
+        "SCRIPT_MEROITIC_CURSIVE".."HB_TAG ('M','e','r','c')",
+        "SCRIPT_MEROITIC_HIEROGLYPHS".."HB_TAG ('M','e','r','o')",
+        "SCRIPT_MIAO".."HB_TAG ('P','l','r','d')",
+        "SCRIPT_SHARADA".."HB_TAG ('S','h','r','d')",
+        "SCRIPT_SORA_SOMPENG".."HB_TAG ('S','o','r','a')",
+        "SCRIPT_TAKRI".."HB_TAG ('T','a','k','r')",
 
-        "SCRIPT_BASSA_VAH".enum("HB_TAG ('B','a','s','s')"),
-        "SCRIPT_CAUCASIAN_ALBANIAN".enum("HB_TAG ('A','g','h','b')"),
-        "SCRIPT_DUPLOYAN".enum("HB_TAG ('D','u','p','l')"),
-        "SCRIPT_ELBASAN".enum("HB_TAG ('E','l','b','a')"),
-        "SCRIPT_GRANTHA".enum("HB_TAG ('G','r','a','n')"),
-        "SCRIPT_KHOJKI".enum("HB_TAG ('K','h','o','j')"),
-        "SCRIPT_KHUDAWADI".enum("HB_TAG ('S','i','n','d')"),
-        "SCRIPT_LINEAR_A".enum("HB_TAG ('L','i','n','a')"),
-        "SCRIPT_MAHAJANI".enum("HB_TAG ('M','a','h','j')"),
-        "SCRIPT_MANICHAEAN".enum("HB_TAG ('M','a','n','i')"),
-        "SCRIPT_MENDE_KIKAKUI".enum("HB_TAG ('M','e','n','d')"),
-        "SCRIPT_MODI".enum("HB_TAG ('M','o','d','i')"),
-        "SCRIPT_MRO".enum("HB_TAG ('M','r','o','o')"),
-        "SCRIPT_NABATAEAN".enum("HB_TAG ('N','b','a','t')"),
-        "SCRIPT_OLD_NORTH_ARABIAN".enum("HB_TAG ('N','a','r','b')"),
-        "SCRIPT_OLD_PERMIC".enum("HB_TAG ('P','e','r','m')"),
-        "SCRIPT_PAHAWH_HMONG".enum("HB_TAG ('H','m','n','g')"),
-        "SCRIPT_PALMYRENE".enum("HB_TAG ('P','a','l','m')"),
-        "SCRIPT_PAU_CIN_HAU".enum("HB_TAG ('P','a','u','c')"),
-        "SCRIPT_PSALTER_PAHLAVI".enum("HB_TAG ('P','h','l','p')"),
-        "SCRIPT_SIDDHAM".enum("HB_TAG ('S','i','d','d')"),
-        "SCRIPT_TIRHUTA".enum("HB_TAG ('T','i','r','h')"),
-        "SCRIPT_WARANG_CITI".enum("HB_TAG ('W','a','r','a')"),
+        "SCRIPT_BASSA_VAH".."HB_TAG ('B','a','s','s')",
+        "SCRIPT_CAUCASIAN_ALBANIAN".."HB_TAG ('A','g','h','b')",
+        "SCRIPT_DUPLOYAN".."HB_TAG ('D','u','p','l')",
+        "SCRIPT_ELBASAN".."HB_TAG ('E','l','b','a')",
+        "SCRIPT_GRANTHA".."HB_TAG ('G','r','a','n')",
+        "SCRIPT_KHOJKI".."HB_TAG ('K','h','o','j')",
+        "SCRIPT_KHUDAWADI".."HB_TAG ('S','i','n','d')",
+        "SCRIPT_LINEAR_A".."HB_TAG ('L','i','n','a')",
+        "SCRIPT_MAHAJANI".."HB_TAG ('M','a','h','j')",
+        "SCRIPT_MANICHAEAN".."HB_TAG ('M','a','n','i')",
+        "SCRIPT_MENDE_KIKAKUI".."HB_TAG ('M','e','n','d')",
+        "SCRIPT_MODI".."HB_TAG ('M','o','d','i')",
+        "SCRIPT_MRO".."HB_TAG ('M','r','o','o')",
+        "SCRIPT_NABATAEAN".."HB_TAG ('N','b','a','t')",
+        "SCRIPT_OLD_NORTH_ARABIAN".."HB_TAG ('N','a','r','b')",
+        "SCRIPT_OLD_PERMIC".."HB_TAG ('P','e','r','m')",
+        "SCRIPT_PAHAWH_HMONG".."HB_TAG ('H','m','n','g')",
+        "SCRIPT_PALMYRENE".."HB_TAG ('P','a','l','m')",
+        "SCRIPT_PAU_CIN_HAU".."HB_TAG ('P','a','u','c')",
+        "SCRIPT_PSALTER_PAHLAVI".."HB_TAG ('P','h','l','p')",
+        "SCRIPT_SIDDHAM".."HB_TAG ('S','i','d','d')",
+        "SCRIPT_TIRHUTA".."HB_TAG ('T','i','r','h')",
+        "SCRIPT_WARANG_CITI".."HB_TAG ('W','a','r','a')",
 
-        "SCRIPT_AHOM".enum("HB_TAG ('A','h','o','m')"),
-        "SCRIPT_ANATOLIAN_HIEROGLYPHS".enum("HB_TAG ('H','l','u','w')"),
-        "SCRIPT_HATRAN".enum("HB_TAG ('H','a','t','r')"),
-        "SCRIPT_MULTANI".enum("HB_TAG ('M','u','l','t')"),
-        "SCRIPT_OLD_HUNGARIAN".enum("HB_TAG ('H','u','n','g')"),
-        "SCRIPT_SIGNWRITING".enum("HB_TAG ('S','g','n','w')"),
+        "SCRIPT_AHOM".."HB_TAG ('A','h','o','m')",
+        "SCRIPT_ANATOLIAN_HIEROGLYPHS".."HB_TAG ('H','l','u','w')",
+        "SCRIPT_HATRAN".."HB_TAG ('H','a','t','r')",
+        "SCRIPT_MULTANI".."HB_TAG ('M','u','l','t')",
+        "SCRIPT_OLD_HUNGARIAN".."HB_TAG ('H','u','n','g')",
+        "SCRIPT_SIGNWRITING".."HB_TAG ('S','g','n','w')",
 
-        "SCRIPT_ADLAM".enum("HB_TAG ('A','d','l','m')"),
-        "SCRIPT_BHAIKSUKI".enum("HB_TAG ('B','h','k','s')"),
-        "SCRIPT_MARCHEN".enum("HB_TAG ('M','a','r','c')"),
-        "SCRIPT_OSAGE".enum("HB_TAG ('O','s','g','e')"),
-        "SCRIPT_TANGUT".enum("HB_TAG ('T','a','n','g')"),
-        "SCRIPT_NEWA".enum("HB_TAG ('N','e','w','a')"),
+        "SCRIPT_ADLAM".."HB_TAG ('A','d','l','m')",
+        "SCRIPT_BHAIKSUKI".."HB_TAG ('B','h','k','s')",
+        "SCRIPT_MARCHEN".."HB_TAG ('M','a','r','c')",
+        "SCRIPT_OSAGE".."HB_TAG ('O','s','g','e')",
+        "SCRIPT_TANGUT".."HB_TAG ('T','a','n','g')",
+        "SCRIPT_NEWA".."HB_TAG ('N','e','w','a')",
 
-        "SCRIPT_MASARAM_GONDI".enum("HB_TAG ('G','o','n','m')"),
-        "SCRIPT_NUSHU".enum("HB_TAG ('N','s','h','u')"),
-        "SCRIPT_SOYOMBO".enum("HB_TAG ('S','o','y','o')"),
-        "SCRIPT_ZANABAZAR_SQUARE".enum("HB_TAG ('Z','a','n','b')"),
+        "SCRIPT_MASARAM_GONDI".."HB_TAG ('G','o','n','m')",
+        "SCRIPT_NUSHU".."HB_TAG ('N','s','h','u')",
+        "SCRIPT_SOYOMBO".."HB_TAG ('S','o','y','o')",
+        "SCRIPT_ZANABAZAR_SQUARE".."HB_TAG ('Z','a','n','b')",
 
-        "SCRIPT_DOGRA".enum("HB_TAG ('D','o','g','r')"),
-        "SCRIPT_GUNJALA_GONDI".enum("HB_TAG ('G','o','n','g')"),
-        "SCRIPT_HANIFI_ROHINGYA".enum("HB_TAG ('R','o','h','g')"),
-        "SCRIPT_MAKASAR".enum("HB_TAG ('M','a','k','a')"),
-        "SCRIPT_MEDEFAIDRIN".enum("HB_TAG ('M','e','d','f')"),
-        "SCRIPT_OLD_SOGDIAN".enum("HB_TAG ('S','o','g','o')"),
-        "SCRIPT_SOGDIAN".enum("HB_TAG ('S','o','g','d')"),
+        "SCRIPT_DOGRA".."HB_TAG ('D','o','g','r')",
+        "SCRIPT_GUNJALA_GONDI".."HB_TAG ('G','o','n','g')",
+        "SCRIPT_HANIFI_ROHINGYA".."HB_TAG ('R','o','h','g')",
+        "SCRIPT_MAKASAR".."HB_TAG ('M','a','k','a')",
+        "SCRIPT_MEDEFAIDRIN".."HB_TAG ('M','e','d','f')",
+        "SCRIPT_OLD_SOGDIAN".."HB_TAG ('S','o','g','o')",
+        "SCRIPT_SOGDIAN".."HB_TAG ('S','o','g','d')",
 
-        "SCRIPT_ELYMAIC".enum("HB_TAG ('E','l','y','m')"),
-        "SCRIPT_NANDINAGARI".enum("HB_TAG ('N','a','n','d')"),
-        "SCRIPT_NYIAKENG_PUACHUE_HMONG".enum("HB_TAG ('H','m','n','p')"),
-        "SCRIPT_WANCHO".enum("HB_TAG ('W','c','h','o')"),
+        "SCRIPT_ELYMAIC".."HB_TAG ('E','l','y','m')",
+        "SCRIPT_NANDINAGARI".."HB_TAG ('N','a','n','d')",
+        "SCRIPT_NYIAKENG_PUACHUE_HMONG".."HB_TAG ('H','m','n','p')",
+        "SCRIPT_WANCHO".."HB_TAG ('W','c','h','o')",
 
-        "SCRIPT_CHORASMIAN".enum("HB_TAG ('C','h','r','s')"),
-        "SCRIPT_DIVES_AKURU".enum("HB_TAG ('D','i','a','k')"),
-        "SCRIPT_KHITAN_SMALL_SCRIPT".enum("HB_TAG ('K','i','t','s')"),
-        "SCRIPT_YEZIDI".enum("HB_TAG ('Y','e','z','i')"),
+        "SCRIPT_CHORASMIAN".."HB_TAG ('C','h','r','s')",
+        "SCRIPT_DIVES_AKURU".."HB_TAG ('D','i','a','k')",
+        "SCRIPT_KHITAN_SMALL_SCRIPT".."HB_TAG ('K','i','t','s')",
+        "SCRIPT_YEZIDI".."HB_TAG ('Y','e','z','i')",
 
-        "SCRIPT_CYPRO_MINOAN".enum("HB_TAG ('C','p','m','n')"),
-        "SCRIPT_OLD_UYGHUR".enum("HB_TAG ('O','u','g','r')"),
-        "SCRIPT_TANGSA".enum("HB_TAG ('T','n','s','a')"),
-        "SCRIPT_TOTO".enum("HB_TAG ('T','o','t','o')"),
-        "SCRIPT_VITHKUQI".enum("HB_TAG ('V','i','t','h')"),
+        "SCRIPT_CYPRO_MINOAN".."HB_TAG ('C','p','m','n')",
+        "SCRIPT_OLD_UYGHUR".."HB_TAG ('O','u','g','r')",
+        "SCRIPT_TANGSA".."HB_TAG ('T','n','s','a')",
+        "SCRIPT_TOTO".."HB_TAG ('T','o','t','o')",
+        "SCRIPT_VITHKUQI".."HB_TAG ('V','i','t','h')",
 
-        "SCRIPT_MATH".enum("HB_TAG ('Z','m','t','h')"),
+        "SCRIPT_MATH".."HB_TAG ('Z','m','t','h')",
 
-        "SCRIPT_KAWI".enum("HB_TAG ('K','a','w','i')"),
-        "SCRIPT_NAG_MUNDARI".enum("HB_TAG ('N','a','g','m')"),
+        "SCRIPT_KAWI".."HB_TAG ('K','a','w','i')",
+        "SCRIPT_NAG_MUNDARI".."HB_TAG ('N','a','g','m')",
 
-        "SCRIPT_GARAY".enum("HB_TAG ('G','a','r','a')"),
-        "SCRIPT_GURUNG_KHEMA".enum("HB_TAG ('G','u','k','h')"),
-        "SCRIPT_KIRAT_RAI".enum("HB_TAG ('K','r','a','i')"),
-        "SCRIPT_OL_ONAL".enum("HB_TAG ('O','n','a','o')"),
-        "SCRIPT_SUNUWAR".enum("HB_TAG ('S','u','n','u')"),
-        "SCRIPT_TODHRI".enum("HB_TAG ('T','o','d','r')"),
-        "SCRIPT_TULU_TIGALARI".enum("HB_TAG ('T','u','t','g')"),
+        "SCRIPT_GARAY".."HB_TAG ('G','a','r','a')",
+        "SCRIPT_GURUNG_KHEMA".."HB_TAG ('G','u','k','h')",
+        "SCRIPT_KIRAT_RAI".."HB_TAG ('K','r','a','i')",
+        "SCRIPT_OL_ONAL".."HB_TAG ('O','n','a','o')",
+        "SCRIPT_SUNUWAR".."HB_TAG ('S','u','n','u')",
+        "SCRIPT_TODHRI".."HB_TAG ('T','o','d','r')",
+        "SCRIPT_TULU_TIGALARI".."HB_TAG ('T','u','t','g')",
 
-        "SCRIPT_BERIA_ERFE".enum("HB_TAG('B','e','r','f')"),
-        "SCRIPT_SIDETIC".enum("HB_TAG ('S','i','d','t')"),
-        "SCRIPT_TAI_YO".enum("HB_TAG ('T','a','y','o')"),
-        "SCRIPT_TOLONG_SIKI".enum("HB_TAG ('T','o','l','s')"),
+        "SCRIPT_BERIA_ERFE".."HB_TAG('B','e','r','f')",
+        "SCRIPT_SIDETIC".."HB_TAG ('S','i','d','t')",
+        "SCRIPT_TAI_YO".."HB_TAG ('T','a','y','o')",
+        "SCRIPT_TOLONG_SIKI".."HB_TAG ('T','o','l','s')",
 
-        "SCRIPT_INVALID".enum("HB_TAG_NONE")
+        "SCRIPT_INVALID".."HB_TAG_NONE"
     )
 
     hb_tag_t(
@@ -315,7 +315,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         hb_language_t("language")
     )
 
-    IntConstant("LANGUAGE_INVALID".."0")
+    ints("LANGUAGE_INVALID".."0")
 
     hb_language_t(
         "language_get_default",
@@ -419,11 +419,11 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-blob.h
 
-    EnumConstant(
-        "MEMORY_MODE_DUPLICATE".enum("0"),
-        "MEMORY_MODE_READONLY".enum,
-        "MEMORY_MODE_WRITABLE".enum,
-        "MEMORY_MODE_READONLY_MAY_MAKE_WRITABLE".enum
+    hb_memory_mode_t.values(
+        "MEMORY_MODE_DUPLICATE".."0",
+        "MEMORY_MODE_READONLY",
+        "MEMORY_MODE_WRITABLE",
+        "MEMORY_MODE_READONLY_MAY_MAKE_WRITABLE"
     )
 
     hb_blob_t.p(
@@ -541,38 +541,38 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-buffer.h
 
-    EnumConstant(
-        "GLYPH_FLAG_UNSAFE_TO_BREAK".enum(0x00000001),
-        "GLYPH_FLAG_UNSAFE_TO_CONCAT".enum(0x00000002),
-        "GLYPH_FLAG_SAFE_TO_INSERT_TATWEEL".enum(0x00000004),
-        "GLYPH_FLAG_DEFINED".enum("0x00000007")
+    hb_glyph_flags_t.values(
+        "GLYPH_FLAG_UNSAFE_TO_BREAK"..0x00000001,
+        "GLYPH_FLAG_UNSAFE_TO_CONCAT"..0x00000002,
+        "GLYPH_FLAG_SAFE_TO_INSERT_TATWEEL"..0x00000004,
+        "GLYPH_FLAG_DEFINED".."0x00000007"
     )
 
-    EnumConstant(
-        "BUFFER_CONTENT_TYPE_INVALID".enum("0"),
-        "BUFFER_CONTENT_TYPE_UNICODE".enum,
-        "BUFFER_CONTENT_TYPE_GLYPHS".enum
+    hb_buffer_content_type_t.values(
+        "BUFFER_CONTENT_TYPE_INVALID".."0",
+        "BUFFER_CONTENT_TYPE_UNICODE",
+        "BUFFER_CONTENT_TYPE_GLYPHS"
     )
 
-    EnumConstant(
-        "BUFFER_FLAG_DEFAULT".enum(0x00000000),
-        "BUFFER_FLAG_BOT".enum(0x00000001),
-        "BUFFER_FLAG_EOT".enum(0x00000002),
-        "BUFFER_FLAG_PRESERVE_DEFAULT_IGNORABLES".enum(0x00000004),
-        "BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES".enum(0x00000008),
-        "BUFFER_FLAG_DO_NOT_INSERT_DOTTED_CIRCLE".enum(0x00000010),
-        "BUFFER_FLAG_VERIFY".enum(0x00000020),
-        "BUFFER_FLAG_PRODUCE_UNSAFE_TO_CONCAT".enum(0x00000040),
-        "BUFFER_FLAG_PRODUCE_SAFE_TO_INSERT_TATWEEL".enum(0x00000080),
-        "BUFFER_FLAG_DEFINED".enum(0x000000FF)
+    hb_buffer_flags_t.values(
+        "BUFFER_FLAG_DEFAULT"..0x00000000,
+        "BUFFER_FLAG_BOT"..0x00000001,
+        "BUFFER_FLAG_EOT"..0x00000002,
+        "BUFFER_FLAG_PRESERVE_DEFAULT_IGNORABLES"..0x00000004,
+        "BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES"..0x00000008,
+        "BUFFER_FLAG_DO_NOT_INSERT_DOTTED_CIRCLE"..0x00000010,
+        "BUFFER_FLAG_VERIFY"..0x00000020,
+        "BUFFER_FLAG_PRODUCE_UNSAFE_TO_CONCAT"..0x00000040,
+        "BUFFER_FLAG_PRODUCE_SAFE_TO_INSERT_TATWEEL"..0x00000080,
+        "BUFFER_FLAG_DEFINED"..0x000000FF
     )
 
-    EnumConstant(
-        "BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES".enum("0"),
-        "BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS".enum,
-        "BUFFER_CLUSTER_LEVEL_CHARACTERS".enum,
-        "BUFFER_CLUSTER_LEVEL_GRAPHEMES".enum,
-        "BUFFER_CLUSTER_LEVEL_DEFAULT".enum("HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES")
+    hb_buffer_cluster_level_t.values(
+        "BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES".."0",
+        "BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS",
+        "BUFFER_CLUSTER_LEVEL_CHARACTERS",
+        "BUFFER_CLUSTER_LEVEL_GRAPHEMES",
+        "BUFFER_CLUSTER_LEVEL_DEFAULT".."HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES"
     )
 
     customMethod("""
@@ -592,37 +592,37 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     }
     """)
 
-    IntConstant(
+    ints(
         "BUFFER_REPLACEMENT_CODEPOINT_DEFAULT".."0xFFFD"
     )
 
-    EnumConstant(
-        "BUFFER_SERIALIZE_FLAG_DEFAULT".enum(0x00000000),
-        "BUFFER_SERIALIZE_FLAG_NO_CLUSTERS".enum(0x00000001),
-        "BUFFER_SERIALIZE_FLAG_NO_POSITIONS".enum(0x00000002),
-        "BUFFER_SERIALIZE_FLAG_NO_GLYPH_NAMES".enum(0x00000004),
-        "BUFFER_SERIALIZE_FLAG_GLYPH_EXTENTS".enum(0x00000008),
-        "BUFFER_SERIALIZE_FLAG_GLYPH_FLAGS".enum(0x00000010),
-        "BUFFER_SERIALIZE_FLAG_NO_ADVANCES".enum(0x00000020),
-        "BUFFER_SERIALIZE_FLAG_DEFINED".enum(0x0000003F)
+    hb_buffer_serialize_flags_t.values(
+        "BUFFER_SERIALIZE_FLAG_DEFAULT"..0x00000000,
+        "BUFFER_SERIALIZE_FLAG_NO_CLUSTERS"..0x00000001,
+        "BUFFER_SERIALIZE_FLAG_NO_POSITIONS"..0x00000002,
+        "BUFFER_SERIALIZE_FLAG_NO_GLYPH_NAMES"..0x00000004,
+        "BUFFER_SERIALIZE_FLAG_GLYPH_EXTENTS"..0x00000008,
+        "BUFFER_SERIALIZE_FLAG_GLYPH_FLAGS"..0x00000010,
+        "BUFFER_SERIALIZE_FLAG_NO_ADVANCES"..0x00000020,
+        "BUFFER_SERIALIZE_FLAG_DEFINED"..0x0000003F
     )
 
-    EnumConstant(
-        "BUFFER_SERIALIZE_FORMAT_TEXT".enum("HB_TAG('T','E','X','T')"),
-        "BUFFER_SERIALIZE_FORMAT_JSON".enum("HB_TAG('J','S','O','N')"),
-        "BUFFER_SERIALIZE_FORMAT_INVALID".enum("HB_TAG_NONE")
+    hb_buffer_serialize_format_t.values(
+        "BUFFER_SERIALIZE_FORMAT_TEXT".."HB_TAG('T','E','X','T')",
+        "BUFFER_SERIALIZE_FORMAT_JSON".."HB_TAG('J','S','O','N')",
+        "BUFFER_SERIALIZE_FORMAT_INVALID".."HB_TAG_NONE"
     )
 
-    EnumConstant(
-        "BUFFER_DIFF_FLAG_EQUAL".enum(0x0000),
-        "BUFFER_DIFF_FLAG_CONTENT_TYPE_MISMATCH".enum(0x0001),
-        "BUFFER_DIFF_FLAG_LENGTH_MISMATCH".enum(0x0002),
-        "BUFFER_DIFF_FLAG_NOTDEF_PRESENT".enum(0x0004),
-        "BUFFER_DIFF_FLAG_DOTTED_CIRCLE_PRESENT".enum(0x0008),
-        "BUFFER_DIFF_FLAG_CODEPOINT_MISMATCH".enum(0x0010),
-        "BUFFER_DIFF_FLAG_CLUSTER_MISMATCH".enum(0x0020),
-        "BUFFER_DIFF_FLAG_GLYPH_FLAGS_MISMATCH".enum(0x0040),
-        "BUFFER_DIFF_FLAG_POSITION_MISMATCH".enum(0x0080)
+    hb_buffer_diff_flags_t.values(
+        "BUFFER_DIFF_FLAG_EQUAL"..0x0000,
+        "BUFFER_DIFF_FLAG_CONTENT_TYPE_MISMATCH"..0x0001,
+        "BUFFER_DIFF_FLAG_LENGTH_MISMATCH"..0x0002,
+        "BUFFER_DIFF_FLAG_NOTDEF_PRESENT"..0x0004,
+        "BUFFER_DIFF_FLAG_DOTTED_CIRCLE_PRESENT"..0x0008,
+        "BUFFER_DIFF_FLAG_CODEPOINT_MISMATCH"..0x0010,
+        "BUFFER_DIFF_FLAG_CLUSTER_MISMATCH"..0x0020,
+        "BUFFER_DIFF_FLAG_GLYPH_FLAGS_MISMATCH"..0x0040,
+        "BUFFER_DIFF_FLAG_POSITION_MISMATCH"..0x0080
     )
 
     customMethod("""
@@ -1155,9 +1155,9 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     public static final hb_draw_state_t HB_DRAW_STATE_DEFAULT = hb_draw_state_t.create();
     """)
 
-    EnumConstant(
-        "DRAW_LINE_CAP_BUTT".enum("0"),
-        "DRAW_LINE_CAP_SQUARE".enum
+    hb_draw_line_cap_t.values(
+        "DRAW_LINE_CAP_BUTT".."0",
+        "DRAW_LINE_CAP_SQUARE"
     )
 
     void(
@@ -1586,7 +1586,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-font.h
 
-    IntConstant(
+    ints(
         "FONT_NO_VAR_NAMED_INSTANCE"..0xFFFFFFFF.i
     )
 
@@ -2545,7 +2545,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-map.h
 
-    IntConstant("MAP_VALUE_INVALID".."HB_CODEPOINT_INVALID")
+    ints("MAP_VALUE_INVALID".."HB_CODEPOINT_INVALID")
 
     hb_map_t.p(
         "map_create",
@@ -2746,16 +2746,16 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         hb_paint_funcs_t.p("funcs")
     )
 
-    IntConstant(
+    ints(
         "PAINT_IMAGE_FORMAT_PNG".."HB_TAG('p', 'n', 'g', ' ')",
         "PAINT_IMAGE_FORMAT_SVG".."HB_TAG('s', 'v', 'g', ' ')",
         "PAINT_IMAGE_FORMAT_BGRA".."HB_TAG('B', 'G', 'R', 'A')"
     )
 
-    EnumConstant(
-        "PAINT_EXTEND_PAD".enum("0"),
-        "PAINT_EXTEND_REPEAT".enum,
-        "PAINT_EXTEND_REFLECT".enum
+    hb_paint_extend_t.values(
+        "PAINT_EXTEND_PAD".."0",
+        "PAINT_EXTEND_REPEAT",
+        "PAINT_EXTEND_REFLECT"
     )
 
     unsigned_int(
@@ -2773,35 +2773,35 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         hb_color_line_t.p("color_line")
     )
 
-    EnumConstant(
-        "PAINT_COMPOSITE_MODE_CLEAR".enum("0"),
-        "PAINT_COMPOSITE_MODE_SRC".enum,
-        "PAINT_COMPOSITE_MODE_DEST".enum,
-        "PAINT_COMPOSITE_MODE_SRC_OVER".enum,
-        "PAINT_COMPOSITE_MODE_DEST_OVER".enum,
-        "PAINT_COMPOSITE_MODE_SRC_IN".enum,
-        "PAINT_COMPOSITE_MODE_DEST_IN".enum,
-        "PAINT_COMPOSITE_MODE_SRC_OUT".enum,
-        "PAINT_COMPOSITE_MODE_DEST_OUT".enum,
-        "PAINT_COMPOSITE_MODE_SRC_ATOP".enum,
-        "PAINT_COMPOSITE_MODE_DEST_ATOP".enum,
-        "PAINT_COMPOSITE_MODE_XOR".enum,
-        "PAINT_COMPOSITE_MODE_PLUS".enum,
-        "PAINT_COMPOSITE_MODE_SCREEN".enum,
-        "PAINT_COMPOSITE_MODE_OVERLAY".enum,
-        "PAINT_COMPOSITE_MODE_DARKEN".enum,
-        "PAINT_COMPOSITE_MODE_LIGHTEN".enum,
-        "PAINT_COMPOSITE_MODE_COLOR_DODGE".enum,
-        "PAINT_COMPOSITE_MODE_COLOR_BURN".enum,
-        "PAINT_COMPOSITE_MODE_HARD_LIGHT".enum,
-        "PAINT_COMPOSITE_MODE_SOFT_LIGHT".enum,
-        "PAINT_COMPOSITE_MODE_DIFFERENCE".enum,
-        "PAINT_COMPOSITE_MODE_EXCLUSION".enum,
-        "PAINT_COMPOSITE_MODE_MULTIPLY".enum,
-        "PAINT_COMPOSITE_MODE_HSL_HUE".enum,
-        "PAINT_COMPOSITE_MODE_HSL_SATURATION".enum,
-        "PAINT_COMPOSITE_MODE_HSL_COLOR".enum,
-        "PAINT_COMPOSITE_MODE_HSL_LUMINOSITY".enum
+    hb_paint_composite_mode_t.values(
+        "PAINT_COMPOSITE_MODE_CLEAR".."0",
+        "PAINT_COMPOSITE_MODE_SRC",
+        "PAINT_COMPOSITE_MODE_DEST",
+        "PAINT_COMPOSITE_MODE_SRC_OVER",
+        "PAINT_COMPOSITE_MODE_DEST_OVER",
+        "PAINT_COMPOSITE_MODE_SRC_IN",
+        "PAINT_COMPOSITE_MODE_DEST_IN",
+        "PAINT_COMPOSITE_MODE_SRC_OUT",
+        "PAINT_COMPOSITE_MODE_DEST_OUT",
+        "PAINT_COMPOSITE_MODE_SRC_ATOP",
+        "PAINT_COMPOSITE_MODE_DEST_ATOP",
+        "PAINT_COMPOSITE_MODE_XOR",
+        "PAINT_COMPOSITE_MODE_PLUS",
+        "PAINT_COMPOSITE_MODE_SCREEN",
+        "PAINT_COMPOSITE_MODE_OVERLAY",
+        "PAINT_COMPOSITE_MODE_DARKEN",
+        "PAINT_COMPOSITE_MODE_LIGHTEN",
+        "PAINT_COMPOSITE_MODE_COLOR_DODGE",
+        "PAINT_COMPOSITE_MODE_COLOR_BURN",
+        "PAINT_COMPOSITE_MODE_HARD_LIGHT",
+        "PAINT_COMPOSITE_MODE_SOFT_LIGHT",
+        "PAINT_COMPOSITE_MODE_DIFFERENCE",
+        "PAINT_COMPOSITE_MODE_EXCLUSION",
+        "PAINT_COMPOSITE_MODE_MULTIPLY",
+        "PAINT_COMPOSITE_MODE_HSL_HUE",
+        "PAINT_COMPOSITE_MODE_HSL_SATURATION",
+        "PAINT_COMPOSITE_MODE_HSL_COLOR",
+        "PAINT_COMPOSITE_MODE_HSL_LUMINOSITY"
     )
 
     void(
@@ -3193,7 +3193,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-set.h
 
-    IntConstant("SET_VALUE_INVALID".."HB_CODEPOINT_INVALID")
+    ints("SET_VALUE_INVALID".."HB_CODEPOINT_INVALID")
 
     hb_set_t.p(
         "set_create",
@@ -3589,13 +3589,13 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-style.h
 
-    EnumConstant(
-        "STYLE_TAG_ITALIC".enum("HB_TAG ('i','t','a','l')"),
-        "STYLE_TAG_OPTICAL_SIZE".enum("HB_TAG ('o','p','s','z')"),
-        "STYLE_TAG_SLANT_ANGLE".enum("HB_TAG ('s','l','n','t')"),
-        "STYLE_TAG_SLANT_RATIO".enum("HB_TAG ('S','l','n','t')"),
-        "STYLE_TAG_WIDTH".enum("HB_TAG ('w','d','t','h')"),
-        "STYLE_TAG_WEIGHT".enum("HB_TAG ('w','g','h','t')")
+    hb_style_tag_t.values(
+        "STYLE_TAG_ITALIC".."HB_TAG ('i','t','a','l')",
+        "STYLE_TAG_OPTICAL_SIZE".."HB_TAG ('o','p','s','z')",
+        "STYLE_TAG_SLANT_ANGLE".."HB_TAG ('s','l','n','t')",
+        "STYLE_TAG_SLANT_RATIO".."HB_TAG ('S','l','n','t')",
+        "STYLE_TAG_WIDTH".."HB_TAG ('w','d','t','h')",
+        "STYLE_TAG_WEIGHT".."HB_TAG ('w','g','h','t')"
     ).noPrefix()
 
     float(
@@ -3607,99 +3607,99 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-unicode.h
 
-    IntConstant("UNICODE_MAX".."0x10FFFF")
+    ints("UNICODE_MAX".."0x10FFFF")
 
-    EnumConstant(
-        "UNICODE_GENERAL_CATEGORY_CONTROL".enum("0"),
-        "UNICODE_GENERAL_CATEGORY_FORMAT".enum,
-        "UNICODE_GENERAL_CATEGORY_UNASSIGNED".enum,
-        "UNICODE_GENERAL_CATEGORY_PRIVATE_USE".enum,
-        "UNICODE_GENERAL_CATEGORY_SURROGATE".enum,
-        "UNICODE_GENERAL_CATEGORY_LOWERCASE_LETTER".enum,
-        "UNICODE_GENERAL_CATEGORY_MODIFIER_LETTER".enum,
-        "UNICODE_GENERAL_CATEGORY_OTHER_LETTER".enum,
-        "UNICODE_GENERAL_CATEGORY_TITLECASE_LETTER".enum,
-        "UNICODE_GENERAL_CATEGORY_UPPERCASE_LETTER".enum,
-        "UNICODE_GENERAL_CATEGORY_SPACING_MARK".enum,
-        "UNICODE_GENERAL_CATEGORY_ENCLOSING_MARK".enum,
-        "UNICODE_GENERAL_CATEGORY_NON_SPACING_MARK".enum,
-        "UNICODE_GENERAL_CATEGORY_DECIMAL_NUMBER".enum,
-        "UNICODE_GENERAL_CATEGORY_LETTER_NUMBER".enum,
-        "UNICODE_GENERAL_CATEGORY_OTHER_NUMBER".enum,
-        "UNICODE_GENERAL_CATEGORY_CONNECT_PUNCTUATION".enum,
-        "UNICODE_GENERAL_CATEGORY_DASH_PUNCTUATION".enum,
-        "UNICODE_GENERAL_CATEGORY_CLOSE_PUNCTUATION".enum,
-        "UNICODE_GENERAL_CATEGORY_FINAL_PUNCTUATION".enum,
-        "UNICODE_GENERAL_CATEGORY_INITIAL_PUNCTUATION".enum,
-        "UNICODE_GENERAL_CATEGORY_OTHER_PUNCTUATION".enum,
-        "UNICODE_GENERAL_CATEGORY_OPEN_PUNCTUATION".enum,
-        "UNICODE_GENERAL_CATEGORY_CURRENCY_SYMBOL".enum,
-        "UNICODE_GENERAL_CATEGORY_MODIFIER_SYMBOL".enum,
-        "UNICODE_GENERAL_CATEGORY_MATH_SYMBOL".enum,
-        "UNICODE_GENERAL_CATEGORY_OTHER_SYMBOL".enum,
-        "UNICODE_GENERAL_CATEGORY_LINE_SEPARATOR".enum,
-        "UNICODE_GENERAL_CATEGORY_PARAGRAPH_SEPARATOR".enum,
-        "UNICODE_GENERAL_CATEGORY_SPACE_SEPARATOR".enum
+    hb_unicode_general_category_t.values(
+        "UNICODE_GENERAL_CATEGORY_CONTROL".."0",
+        "UNICODE_GENERAL_CATEGORY_FORMAT",
+        "UNICODE_GENERAL_CATEGORY_UNASSIGNED",
+        "UNICODE_GENERAL_CATEGORY_PRIVATE_USE",
+        "UNICODE_GENERAL_CATEGORY_SURROGATE",
+        "UNICODE_GENERAL_CATEGORY_LOWERCASE_LETTER",
+        "UNICODE_GENERAL_CATEGORY_MODIFIER_LETTER",
+        "UNICODE_GENERAL_CATEGORY_OTHER_LETTER",
+        "UNICODE_GENERAL_CATEGORY_TITLECASE_LETTER",
+        "UNICODE_GENERAL_CATEGORY_UPPERCASE_LETTER",
+        "UNICODE_GENERAL_CATEGORY_SPACING_MARK",
+        "UNICODE_GENERAL_CATEGORY_ENCLOSING_MARK",
+        "UNICODE_GENERAL_CATEGORY_NON_SPACING_MARK",
+        "UNICODE_GENERAL_CATEGORY_DECIMAL_NUMBER",
+        "UNICODE_GENERAL_CATEGORY_LETTER_NUMBER",
+        "UNICODE_GENERAL_CATEGORY_OTHER_NUMBER",
+        "UNICODE_GENERAL_CATEGORY_CONNECT_PUNCTUATION",
+        "UNICODE_GENERAL_CATEGORY_DASH_PUNCTUATION",
+        "UNICODE_GENERAL_CATEGORY_CLOSE_PUNCTUATION",
+        "UNICODE_GENERAL_CATEGORY_FINAL_PUNCTUATION",
+        "UNICODE_GENERAL_CATEGORY_INITIAL_PUNCTUATION",
+        "UNICODE_GENERAL_CATEGORY_OTHER_PUNCTUATION",
+        "UNICODE_GENERAL_CATEGORY_OPEN_PUNCTUATION",
+        "UNICODE_GENERAL_CATEGORY_CURRENCY_SYMBOL",
+        "UNICODE_GENERAL_CATEGORY_MODIFIER_SYMBOL",
+        "UNICODE_GENERAL_CATEGORY_MATH_SYMBOL",
+        "UNICODE_GENERAL_CATEGORY_OTHER_SYMBOL",
+        "UNICODE_GENERAL_CATEGORY_LINE_SEPARATOR",
+        "UNICODE_GENERAL_CATEGORY_PARAGRAPH_SEPARATOR",
+        "UNICODE_GENERAL_CATEGORY_SPACE_SEPARATOR"
     )
 
-    EnumConstant(
-        "UNICODE_COMBINING_CLASS_NOT_REORDERED".enum("0"),
-        "UNICODE_COMBINING_CLASS_OVERLAY".enum,
-        "UNICODE_COMBINING_CLASS_NUKTA".enum("7"),
-        "UNICODE_COMBINING_CLASS_KANA_VOICING".enum,
-        "UNICODE_COMBINING_CLASS_VIRAMA".enum,
-        "UNICODE_COMBINING_CLASS_CCC10".enum("10"),
-        "UNICODE_COMBINING_CLASS_CCC11".enum,
-        "UNICODE_COMBINING_CLASS_CCC12".enum,
-        "UNICODE_COMBINING_CLASS_CCC13".enum,
-        "UNICODE_COMBINING_CLASS_CCC14".enum,
-        "UNICODE_COMBINING_CLASS_CCC15".enum,
-        "UNICODE_COMBINING_CLASS_CCC16".enum,
-        "UNICODE_COMBINING_CLASS_CCC17".enum,
-        "UNICODE_COMBINING_CLASS_CCC18".enum,
-        "UNICODE_COMBINING_CLASS_CCC19".enum,
-        "UNICODE_COMBINING_CLASS_CCC20".enum,
-        "UNICODE_COMBINING_CLASS_CCC21".enum,
-        "UNICODE_COMBINING_CLASS_CCC22".enum,
-        "UNICODE_COMBINING_CLASS_CCC23".enum,
-        "UNICODE_COMBINING_CLASS_CCC24".enum,
-        "UNICODE_COMBINING_CLASS_CCC25".enum,
-        "UNICODE_COMBINING_CLASS_CCC26".enum,
-        "UNICODE_COMBINING_CLASS_CCC27".enum,
-        "UNICODE_COMBINING_CLASS_CCC28".enum,
-        "UNICODE_COMBINING_CLASS_CCC29".enum,
-        "UNICODE_COMBINING_CLASS_CCC30".enum,
-        "UNICODE_COMBINING_CLASS_CCC31".enum,
-        "UNICODE_COMBINING_CLASS_CCC32".enum,
-        "UNICODE_COMBINING_CLASS_CCC33".enum,
-        "UNICODE_COMBINING_CLASS_CCC34".enum,
-        "UNICODE_COMBINING_CLASS_CCC35".enum,
-        "UNICODE_COMBINING_CLASS_CCC36".enum,
-        "UNICODE_COMBINING_CLASS_CCC84".enum("84"),
-        "UNICODE_COMBINING_CLASS_CCC91".enum("91"),
-        "UNICODE_COMBINING_CLASS_CCC103".enum("103"),
-        "UNICODE_COMBINING_CLASS_CCC107".enum("107"),
-        "UNICODE_COMBINING_CLASS_CCC118".enum("118"),
-        "UNICODE_COMBINING_CLASS_CCC122".enum("122"),
-        "UNICODE_COMBINING_CLASS_CCC129".enum("129"),
-        "UNICODE_COMBINING_CLASS_CCC130".enum("130"),
-        "UNICODE_COMBINING_CLASS_CCC132".enum("132"),
-        "UNICODE_COMBINING_CLASS_ATTACHED_BELOW_LEFT".enum("200"),
-        "UNICODE_COMBINING_CLASS_ATTACHED_BELOW".enum("202"),
-        "UNICODE_COMBINING_CLASS_ATTACHED_ABOVE".enum("214"),
-        "UNICODE_COMBINING_CLASS_ATTACHED_ABOVE_RIGHT".enum("216"),
-        "UNICODE_COMBINING_CLASS_BELOW_LEFT".enum("218"),
-        "UNICODE_COMBINING_CLASS_BELOW".enum("220"),
-        "UNICODE_COMBINING_CLASS_BELOW_RIGHT".enum("222"),
-        "UNICODE_COMBINING_CLASS_LEFT".enum("224"),
-        "UNICODE_COMBINING_CLASS_RIGHT".enum("226"),
-        "UNICODE_COMBINING_CLASS_ABOVE_LEFT".enum("228"),
-        "UNICODE_COMBINING_CLASS_ABOVE".enum("230"),
-        "UNICODE_COMBINING_CLASS_ABOVE_RIGHT".enum("232"),
-        "UNICODE_COMBINING_CLASS_DOUBLE_BELOW".enum("233"),
-        "UNICODE_COMBINING_CLASS_DOUBLE_ABOVE".enum("234"),
-        "UNICODE_COMBINING_CLASS_IOTA_SUBSCRIPT".enum("240"),
-        "UNICODE_COMBINING_CLASS_INVALID".enum("255")
+    hb_unicode_combining_class_t.values(
+        "UNICODE_COMBINING_CLASS_NOT_REORDERED".."0",
+        "UNICODE_COMBINING_CLASS_OVERLAY",
+        "UNICODE_COMBINING_CLASS_NUKTA".."7",
+        "UNICODE_COMBINING_CLASS_KANA_VOICING",
+        "UNICODE_COMBINING_CLASS_VIRAMA",
+        "UNICODE_COMBINING_CLASS_CCC10".."10",
+        "UNICODE_COMBINING_CLASS_CCC11",
+        "UNICODE_COMBINING_CLASS_CCC12",
+        "UNICODE_COMBINING_CLASS_CCC13",
+        "UNICODE_COMBINING_CLASS_CCC14",
+        "UNICODE_COMBINING_CLASS_CCC15",
+        "UNICODE_COMBINING_CLASS_CCC16",
+        "UNICODE_COMBINING_CLASS_CCC17",
+        "UNICODE_COMBINING_CLASS_CCC18",
+        "UNICODE_COMBINING_CLASS_CCC19",
+        "UNICODE_COMBINING_CLASS_CCC20",
+        "UNICODE_COMBINING_CLASS_CCC21",
+        "UNICODE_COMBINING_CLASS_CCC22",
+        "UNICODE_COMBINING_CLASS_CCC23",
+        "UNICODE_COMBINING_CLASS_CCC24",
+        "UNICODE_COMBINING_CLASS_CCC25",
+        "UNICODE_COMBINING_CLASS_CCC26",
+        "UNICODE_COMBINING_CLASS_CCC27",
+        "UNICODE_COMBINING_CLASS_CCC28",
+        "UNICODE_COMBINING_CLASS_CCC29",
+        "UNICODE_COMBINING_CLASS_CCC30",
+        "UNICODE_COMBINING_CLASS_CCC31",
+        "UNICODE_COMBINING_CLASS_CCC32",
+        "UNICODE_COMBINING_CLASS_CCC33",
+        "UNICODE_COMBINING_CLASS_CCC34",
+        "UNICODE_COMBINING_CLASS_CCC35",
+        "UNICODE_COMBINING_CLASS_CCC36",
+        "UNICODE_COMBINING_CLASS_CCC84".."84",
+        "UNICODE_COMBINING_CLASS_CCC91".."91",
+        "UNICODE_COMBINING_CLASS_CCC103".."103",
+        "UNICODE_COMBINING_CLASS_CCC107".."107",
+        "UNICODE_COMBINING_CLASS_CCC118".."118",
+        "UNICODE_COMBINING_CLASS_CCC122".."122",
+        "UNICODE_COMBINING_CLASS_CCC129".."129",
+        "UNICODE_COMBINING_CLASS_CCC130".."130",
+        "UNICODE_COMBINING_CLASS_CCC132".."132",
+        "UNICODE_COMBINING_CLASS_ATTACHED_BELOW_LEFT".."200",
+        "UNICODE_COMBINING_CLASS_ATTACHED_BELOW".."202",
+        "UNICODE_COMBINING_CLASS_ATTACHED_ABOVE".."214",
+        "UNICODE_COMBINING_CLASS_ATTACHED_ABOVE_RIGHT".."216",
+        "UNICODE_COMBINING_CLASS_BELOW_LEFT".."218",
+        "UNICODE_COMBINING_CLASS_BELOW".."220",
+        "UNICODE_COMBINING_CLASS_BELOW_RIGHT".."222",
+        "UNICODE_COMBINING_CLASS_LEFT".."224",
+        "UNICODE_COMBINING_CLASS_RIGHT".."226",
+        "UNICODE_COMBINING_CLASS_ABOVE_LEFT".."228",
+        "UNICODE_COMBINING_CLASS_ABOVE".."230",
+        "UNICODE_COMBINING_CLASS_ABOVE_RIGHT".."232",
+        "UNICODE_COMBINING_CLASS_DOUBLE_BELOW".."233",
+        "UNICODE_COMBINING_CLASS_DOUBLE_ABOVE".."234",
+        "UNICODE_COMBINING_CLASS_IOTA_SUBSCRIPT".."240",
+        "UNICODE_COMBINING_CLASS_INVALID".."255"
     )
 
     hb_unicode_funcs_t.p(
@@ -3869,11 +3869,11 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-version.h
 
-    IntConstant("VERSION_MAJOR".."14")
-    IntConstant("VERSION_MINOR".."4")
-    IntConstant("VERSION_MICRO".."0")
+    ints("VERSION_MAJOR".."14")
+    ints("VERSION_MINOR".."4")
+    ints("VERSION_MICRO".."0")
 
-    StringConstant("VERSION_STRING".."14.4.0")
+    strings("VERSION_STRING".."14.4.0")
 
     customMethod("""
     public static boolean HB_VERSION_ATLEAST(int major, int minor, int micro) {

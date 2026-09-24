@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_stencil8 = "OESStencil8".nativeClassGLES("OES_stencil8", postfix = OES) {
-    IntConstant(
+    ints(
         "STENCIL_INDEX8_OES"..0x8D48
     )
 }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_vulkan_swapchain_create_info = "METAVulkanSwapchainCreateInfo".nativeClassXR("META_vulkan_swapchain_create_info", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_vulkan_swapchain_create_info_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_VULKAN_SWAPCHAIN_CREATE_INFO_EXTENSION_NAME".."XR_META_vulkan_swapchain_create_info"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_VULKAN_SWAPCHAIN_CREATE_INFO_META".."1000227000"
     )
 }

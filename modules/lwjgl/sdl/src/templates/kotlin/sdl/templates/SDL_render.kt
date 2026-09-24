@@ -8,33 +8,33 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_render = "SDLRender".nativeClassSDL("SDL_render") {
-    StringConstant(
+    strings(
         "SOFTWARE_RENDERER".."software",
         "GPU_RENDERER".."gpu"
     )
 
-    EnumConstant(
-        "TEXTUREACCESS_STATIC".enum("0"),
-        "TEXTUREACCESS_STREAMING".enum,
-        "TEXTUREACCESS_TARGET".enum
+    SDL_TextureAccess.values(
+        "TEXTUREACCESS_STATIC".."0",
+        "TEXTUREACCESS_STREAMING",
+        "TEXTUREACCESS_TARGET"
     )
 
-    EnumConstant(
-        "TEXTURE_ADDRESS_INVALID".enum("-1"),
-        "TEXTURE_ADDRESS_AUTO".enum,
-        "TEXTURE_ADDRESS_CLAMP".enum,
-        "TEXTURE_ADDRESS_WRAP".enum
+    SDL_TextureAddressMode.values(
+        "TEXTURE_ADDRESS_INVALID".."-1",
+        "TEXTURE_ADDRESS_AUTO",
+        "TEXTURE_ADDRESS_CLAMP",
+        "TEXTURE_ADDRESS_WRAP"
     )
 
-    EnumConstant(
-        "LOGICAL_PRESENTATION_DISABLED".enum("0"),
-        "LOGICAL_PRESENTATION_STRETCH".enum,
-        "LOGICAL_PRESENTATION_LETTERBOX".enum,
-        "LOGICAL_PRESENTATION_OVERSCAN".enum,
-        "LOGICAL_PRESENTATION_INTEGER_SCALE".enum
+    SDL_RendererLogicalPresentation.values(
+        "LOGICAL_PRESENTATION_DISABLED".."0",
+        "LOGICAL_PRESENTATION_STRETCH",
+        "LOGICAL_PRESENTATION_LETTERBOX",
+        "LOGICAL_PRESENTATION_OVERSCAN",
+        "LOGICAL_PRESENTATION_INTEGER_SCALE"
     )
 
-    StringConstant(
+    strings(
         "PROP_RENDERER_CREATE_NAME_STRING".."SDL.renderer.create.name",
         "PROP_RENDERER_CREATE_WINDOW_POINTER".."SDL.renderer.create.window",
         "PROP_RENDERER_CREATE_SURFACE_POINTER".."SDL.renderer.create.surface",
@@ -52,7 +52,7 @@ val SDL_render = "SDLRender".nativeClassSDL("SDL_render") {
         "PROP_RENDERER_CREATE_VULKAN_PRESENT_QUEUE_FAMILY_INDEX_NUMBER".."SDL.renderer.create.vulkan.present_queue_family_index"
     )
 
-    StringConstant(
+    strings(
         "PROP_RENDERER_NAME_STRING".."SDL.renderer.name",
         "PROP_RENDERER_WINDOW_POINTER".."SDL.renderer.window",
         "PROP_RENDERER_SURFACE_POINTER".."SDL.renderer.surface",
@@ -80,7 +80,7 @@ val SDL_render = "SDLRender".nativeClassSDL("SDL_render") {
         "PROP_RENDERER_GPU_DEVICE_POINTER".."SDL.renderer.gpu.device",
     )
 
-    StringConstant(
+    strings(
         "PROP_TEXTURE_CREATE_COLORSPACE_NUMBER".."SDL.texture.create.colorspace",
         "PROP_TEXTURE_CREATE_FORMAT_NUMBER".."SDL.texture.create.format",
         "PROP_TEXTURE_CREATE_ACCESS_NUMBER".."SDL.texture.create.access",
@@ -112,7 +112,7 @@ val SDL_render = "SDLRender".nativeClassSDL("SDL_render") {
         "PROP_TEXTURE_CREATE_GPU_TEXTURE_V_POINTER".."SDL.texture.create.gpu.texture_v"
     )
 
-    StringConstant(
+    strings(
         "PROP_TEXTURE_COLORSPACE_NUMBER".."SDL.texture.colorspace",
         "PROP_TEXTURE_FORMAT_NUMBER".."SDL.texture.format",
         "PROP_TEXTURE_ACCESS_NUMBER".."SDL.texture.access",
@@ -145,12 +145,12 @@ val SDL_render = "SDLRender".nativeClassSDL("SDL_render") {
         "PROP_TEXTURE_GPU_TEXTURE_V_POINTER".."SDL.texture.gpu.texture_v"
     )
 
-    IntConstant(
+    ints(
         "RENDERER_VSYNC_DISABLED".."0",
         "RENDERER_VSYNC_ADAPTIVE".."-1"
     )
 
-    IntConstant("DEBUG_TEXT_FONT_CHARACTER_SIZE".."8")
+    ints("DEBUG_TEXT_FONT_CHARACTER_SIZE".."8")
 
     int("GetNumRenderDrivers", void())
 

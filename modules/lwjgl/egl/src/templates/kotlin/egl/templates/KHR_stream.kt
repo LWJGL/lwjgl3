@@ -8,11 +8,11 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_stream = "KHRStream".nativeClassEGL("KHR_stream", postfix = KHR) {
-    LongConstant(
+    longs(
         "NO_STREAM_KHR"..0L
     )
 
-    IntConstant(
+    ints(
         "CONSUMER_LATENCY_USEC_KHR"..0x3210,
         "PRODUCER_FRAME_KHR"..0x3212,
         "CONSUMER_FRAME_KHR"..0x3213,

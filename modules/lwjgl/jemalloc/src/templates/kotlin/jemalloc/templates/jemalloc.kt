@@ -12,27 +12,27 @@ val jemalloc = "JEmalloc".nativeClass(Module.JEMALLOC, prefixMethod = "je_", bin
     libraryExpression = """Configuration.JEMALLOC_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("jemalloc"))""",
     bundledWithLWJGL = true
 )) {
-    IntConstant(
+    ints(
         "JEMALLOC_VERSION_MAJOR".."5",
         "JEMALLOC_VERSION_MINOR".."2",
         "JEMALLOC_VERSION_BUGFIX".."1",
         "JEMALLOC_VERSION_NREV".."0"
     )
 
-    StringConstant(
+    strings(
         "JEMALLOC_VERSION_GID".."ea6b3e973b477b8061e0076bb257dbd7f3faa756"
     )
 
-    StringConstant(
+    strings(
         "JEMALLOC_VERSION".."JEMALLOC_VERSION_MAJOR + \".\" + JEMALLOC_VERSION_MINOR + \".\" + JEMALLOC_VERSION_BUGFIX + \"-\" + JEMALLOC_VERSION_NREV + \"-g\" + JEMALLOC_VERSION_GID"
     )
 
-    IntConstant(
+    ints(
         "MALLOCX_ZERO"..0x40,
         "MALLOCX_TCACHE_NONE".."MALLOCX_TCACHE(-1)"
     )
 
-    IntConstant(
+    ints(
         "MALLCTL_ARENAS_ALL"..4096,
         "MALLCTL_ARENAS_DESTROYED"..4097
     )

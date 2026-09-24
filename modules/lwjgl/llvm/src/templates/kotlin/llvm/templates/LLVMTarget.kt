@@ -13,9 +13,9 @@ val LLVMTarget = "LLVMTarget".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    EnumConstant(
-        "BigEndian".enum("0"),
-        "LittleEndian".enum
+    LLVMByteOrdering.values(
+        "BigEndian".."0",
+        "LittleEndian"
     )
 
     LLVMTargetDataRef(

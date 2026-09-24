@@ -8,40 +8,40 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_transform_feedback = "EXTTransformFeedback".nativeClassGL("EXT_transform_feedback", postfix = EXT) {
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_EXT"..0x8C8E
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_START_EXT"..0x8C84,
         "TRANSFORM_FEEDBACK_BUFFER_SIZE_EXT"..0x8C85
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_BINDING_EXT"..0x8C8F
     )
 
-    IntConstant(
+    ints(
         "INTERLEAVED_ATTRIBS_EXT"..0x8C8C,
         "SEPARATE_ATTRIBS_EXT"..0x8C8D
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVES_GENERATED_EXT"..0x8C87,
         "TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN_EXT"..0x8C88
     )
 
-    IntConstant(
+    ints(
         "RASTERIZER_DISCARD_EXT"..0x8C89
     )
 
-    IntConstant(
+    ints(
         "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS_EXT"..0x8C8A,
         "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS_EXT"..0x8C8B,
         "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS_EXT"..0x8C80
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_VARYINGS_EXT"..0x8C83,
         "TRANSFORM_FEEDBACK_BUFFER_MODE_EXT"..0x8C7F,
         "TRANSFORM_FEEDBACK_VARYING_MAX_LENGTH_EXT"..0x8C76

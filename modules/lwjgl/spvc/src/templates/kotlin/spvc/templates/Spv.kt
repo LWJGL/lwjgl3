@@ -5,20 +5,21 @@
 package spvc.templates
 
 import org.lwjgl.generator.*
+import spvc.*
 
 val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv", prefixMethod = "Spv") {
-    IntConstant(
+    ints(
         "SPV_VERSION".."0x10600",
         "SPV_REVISION".."1"
     ).noPrefix()
 
-    IntConstant("MagicNumber".."0x07230203")
-    IntConstant("Version".."0x00010600")
-    IntConstant("Revision".."1")
-    IntConstant("OpCodeMask".."0xffff")
-    IntConstant("WordCountShift".."16")
+    ints("MagicNumber".."0x07230203")
+    ints("Version".."0x00010600")
+    ints("Revision".."1")
+    ints("OpCodeMask".."0xffff")
+    ints("WordCountShift".."16")
 
-    EnumConstant(
+    "SpvSourceLanguage".enum(
         "SourceLanguageUnknown".."0",
         "SourceLanguageESSL".."1",
         "SourceLanguageGLSL".."2",
@@ -36,7 +37,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "SourceLanguageMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvExecutionModel.values(
         "ExecutionModelVertex".."0",
         "ExecutionModelTessellationControl".."1",
         "ExecutionModelTessellationEvaluation".."2",
@@ -63,7 +64,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ExecutionModelMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvAddressingModel".enum(
         "AddressingModelLogical".."0",
         "AddressingModelPhysical32".."1",
         "AddressingModelPhysical64".."2",
@@ -72,7 +73,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "AddressingModelMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvMemoryModel".enum(
         "MemoryModelSimple".."0",
         "MemoryModelGLSL450".."1",
         "MemoryModelOpenCL".."2",
@@ -81,7 +82,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "MemoryModelMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvExecutionMode.values(
         "ExecutionModeInvocations".."0",
         "ExecutionModeSpacingEqual".."1",
         "ExecutionModeSpacingFractionalEven".."2",
@@ -188,7 +189,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ExecutionModeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvStorageClass.values(
         "StorageClassUniformConstant".."0",
         "StorageClassInput".."1",
         "StorageClassUniform".."2",
@@ -230,7 +231,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "StorageClassMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvDim.values(
         "Dim1D".."0",
         "Dim2D".."1",
         "Dim3D".."2",
@@ -242,7 +243,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "DimMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvSamplerAddressingMode".enum(
         "SamplerAddressingModeNone".."0",
         "SamplerAddressingModeClampToEdge".."1",
         "SamplerAddressingModeClamp".."2",
@@ -251,13 +252,13 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "SamplerAddressingModeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvSamplerFilterMode".enum(
         "SamplerFilterModeNearest".."0",
         "SamplerFilterModeLinear".."1",
         "SamplerFilterModeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvImageFormat.values(
         "ImageFormatUnknown".."0",
         "ImageFormatRgba32f".."1",
         "ImageFormatRgba16f".."2",
@@ -303,7 +304,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ImageFormatMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvImageChannelOrder".enum(
         "ImageChannelOrderR".."0",
         "ImageChannelOrderA".."1",
         "ImageChannelOrderRG".."2",
@@ -327,7 +328,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ImageChannelOrderMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvImageChannelDataType".enum(
         "ImageChannelDataTypeSnormInt8".."0",
         "ImageChannelDataTypeSnormInt16".."1",
         "ImageChannelDataTypeUnormInt8".."2",
@@ -357,7 +358,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ImageChannelDataTypeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvImageOperandsShift".enum(
         "ImageOperandsBiasShift".."0",
         "ImageOperandsLodShift".."1",
         "ImageOperandsGradShift".."2",
@@ -381,7 +382,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ImageOperandsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvImageOperandsMask".enum(
         "ImageOperandsMaskNone".."0",
         "ImageOperandsBiasMask".."0x00000001",
         "ImageOperandsLodMask".."0x00000002",
@@ -405,7 +406,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ImageOperandsOffsetsMask".."0x00010000"
     )
 
-    EnumConstant(
+    "SpvFPFastMathModeShift".enum(
         "FPFastMathModeNotNaNShift".."0",
         "FPFastMathModeNotInfShift".."1",
         "FPFastMathModeNSZShift".."2",
@@ -419,7 +420,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FPFastMathModeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvFPFastMathModeMask".enum(
         "FPFastMathModeMaskNone".."0",
         "FPFastMathModeNotNaNMask".."0x00000001",
         "FPFastMathModeNotInfMask".."0x00000002",
@@ -433,7 +434,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FPFastMathModeAllowTransformMask".."0x00040000",
     )
 
-    EnumConstant(
+    "SpvFPRoundingMode".enum(
         "FPRoundingModeRTE".."0",
         "FPRoundingModeRTZ".."1",
         "FPRoundingModeRTP".."2",
@@ -441,21 +442,21 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FPRoundingModeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvLinkageType".enum(
         "LinkageTypeExport".."0",
         "LinkageTypeImport".."1",
         "LinkageTypeLinkOnceODR".."2",
         "LinkageTypeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvAccessQualifier.values(
         "AccessQualifierReadOnly".."0",
         "AccessQualifierWriteOnly".."1",
         "AccessQualifierReadWrite".."2",
         "AccessQualifierMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvFunctionParameterAttribute".enum(
         "FunctionParameterAttributeZext".."0",
         "FunctionParameterAttributeSext".."1",
         "FunctionParameterAttributeByVal".."2",
@@ -469,7 +470,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FunctionParameterAttributeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvDecoration.values(
         "DecorationRelaxedPrecision".."0",
         "DecorationSpecId".."1",
         "DecorationBlock".."2",
@@ -671,7 +672,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "DecorationMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    SpvBuiltIn.values(
         "BuiltInPosition".."0",
         "BuiltInPointSize".."1",
         "BuiltInClipDistance".."3",
@@ -825,19 +826,19 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "BuiltInMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvSelectionControlShift".enum(
         "SelectionControlFlattenShift".."0",
         "SelectionControlDontFlattenShift".."1",
         "SelectionControlMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvSelectionControlMask".enum(
         "SelectionControlMaskNone".."0",
         "SelectionControlFlattenMask".."0x00000001",
         "SelectionControlDontFlattenMask".."0x00000002"
     )
 
-    EnumConstant(
+    "SpvLoopControlShift".enum(
         "LoopControlUnrollShift".."0",
         "LoopControlDontUnrollShift".."1",
         "LoopControlDependencyInfiniteShift".."2",
@@ -870,7 +871,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "LoopControlMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvLoopControlMask".enum(
         "LoopControlMaskNone".."0",
         "LoopControlUnrollMask".."0x00000001",
         "LoopControlDontUnrollMask".."0x00000002",
@@ -903,7 +904,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "LoopControlMaxReinvocationDelayINTELMask".."0x02000000",
     )
 
-    EnumConstant(
+    "SpvFunctionControlShift".enum(
         "FunctionControlInlineShift".."0",
         "FunctionControlDontInlineShift".."1",
         "FunctionControlPureShift".."2",
@@ -913,7 +914,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FunctionControlMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvFunctionControlMask".enum(
         "FunctionControlMaskNone".."0",
         "FunctionControlInlineMask".."0x00000001",
         "FunctionControlDontInlineMask".."0x00000002",
@@ -923,7 +924,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FunctionControlOptNoneINTELMask".."0x00010000"
     )
 
-    EnumConstant(
+    "SpvMemorySemanticsShift".enum(
         "MemorySemanticsAcquireShift".."1",
         "MemorySemanticsReleaseShift".."2",
         "MemorySemanticsAcquireReleaseShift".."3",
@@ -944,7 +945,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "MemorySemanticsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvMemorySemanticsMask".enum(
         "MemorySemanticsMaskNone".."0",
         "MemorySemanticsAcquireMask".."0x00000002",
         "MemorySemanticsReleaseMask".."0x00000004",
@@ -965,7 +966,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "MemorySemanticsVolatileMask".."0x00008000"
     )
 
-    EnumConstant(
+    "SpvMemoryAccessShift".enum(
         "MemoryAccessVolatileShift".."0",
         "MemoryAccessAlignedShift".."1",
         "MemoryAccessNontemporalShift".."2",
@@ -980,7 +981,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "MemoryAccessMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvMemoryAccessMask".enum(
         "MemoryAccessMaskNone".."0",
         "MemoryAccessVolatileMask".."0x00000001",
         "MemoryAccessAlignedMask".."0x00000002",
@@ -995,7 +996,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "MemoryAccessNoAliasINTELMaskMask".."0x00020000"
     )
 
-    EnumConstant(
+    "SpvScope".enum(
         "ScopeCrossDevice".."0",
         "ScopeDevice".."1",
         "ScopeWorkgroup".."2",
@@ -1007,7 +1008,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ScopeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvGroupOperation".enum(
         "GroupOperationReduce".."0",
         "GroupOperationInclusiveScan".."1",
         "GroupOperationExclusiveScan".."2",
@@ -1021,24 +1022,24 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "GroupOperationMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvKernelEnqueueFlags".enum(
         "KernelEnqueueFlagsNoWait".."0",
         "KernelEnqueueFlagsWaitKernel".."1",
         "KernelEnqueueFlagsWaitWorkGroup".."2",
         "KernelEnqueueFlagsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvKernelProfilingInfoShift".enum(
         "KernelProfilingInfoCmdExecTimeShift".."0",
         "KernelProfilingInfoMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvKernelProfilingInfoMask".enum(
         "KernelProfilingInfoMaskNone".."0",
         "KernelProfilingInfoCmdExecTimeMask".."0x00000001"
     )
 
-    EnumConstant(
+    SpvCapability.values(
         "CapabilityMatrix".."0",
         "CapabilityShader".."1",
         "CapabilityGeometry".."2",
@@ -1379,7 +1380,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "CapabilityMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvRayFlagsShift".enum(
         "RayFlagsOpaqueKHRShift".."0",
         "RayFlagsNoOpaqueKHRShift".."1",
         "RayFlagsTerminateOnFirstHitKHRShift".."2",
@@ -1395,7 +1396,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "RayFlagsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvRayFlagsMask".enum(
         "RayFlagsMaskNone".."0",
         "RayFlagsOpaqueKHRMask".."0x00000001",
         "RayFlagsNoOpaqueKHRMask".."0x00000002",
@@ -1411,26 +1412,26 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "RayFlagsForceOpacityMicromap2StateEXTMask".."0x00000400",
     )
 
-    EnumConstant(
+    "SpvRayQueryIntersection".enum(
         "RayQueryIntersectionRayQueryCandidateIntersectionKHR".."0",
         "RayQueryIntersectionRayQueryCommittedIntersectionKHR".."1",
         "RayQueryIntersectionMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvRayQueryCommittedIntersectionType".enum(
         "RayQueryCommittedIntersectionTypeRayQueryCommittedIntersectionNoneKHR".."0",
         "RayQueryCommittedIntersectionTypeRayQueryCommittedIntersectionTriangleKHR".."1",
         "RayQueryCommittedIntersectionTypeRayQueryCommittedIntersectionGeneratedKHR".."2",
         "RayQueryCommittedIntersectionTypeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvRayQueryCandidateIntersectionType".enum(
         "RayQueryCandidateIntersectionTypeRayQueryCandidateIntersectionTriangleKHR".."0",
         "RayQueryCandidateIntersectionTypeRayQueryCandidateIntersectionAABBKHR".."1",
         "RayQueryCandidateIntersectionTypeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvFragmentShadingRateShift".enum(
         "FragmentShadingRateVertical2PixelsShift".."0",
         "FragmentShadingRateVertical4PixelsShift".."1",
         "FragmentShadingRateHorizontal2PixelsShift".."2",
@@ -1438,7 +1439,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FragmentShadingRateMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvFragmentShadingRateMask".enum(
         "FragmentShadingRateMaskNone".."0",
         "FragmentShadingRateVertical2PixelsMask".."0x00000001",
         "FragmentShadingRateVertical4PixelsMask".."0x00000002",
@@ -1446,19 +1447,19 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "FragmentShadingRateHorizontal4PixelsMask".."0x00000008"
     )
 
-    EnumConstant(
+    "SpvFPDenormMode".enum(
         "FPDenormModePreserve".."0",
         "FPDenormModeFlushToZero".."1",
         "FPDenormModeMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvFPOperationMode".enum(
         "FPOperationModeIEEE".."0",
         "FPOperationModeALT".."1",
         "FPOperationModeMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvQuantizationModes".enum(
         "QuantizationModesTRN".."0",
         "QuantizationModesTRN_ZERO".."1",
         "QuantizationModesRND".."2",
@@ -1470,7 +1471,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "QuantizationModesMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvOverflowModes".enum(
         "OverflowModesWRAP".."0",
         "OverflowModesSAT".."1",
         "OverflowModesSAT_ZERO".."2",
@@ -1478,13 +1479,13 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "OverflowModesMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvPackedVectorFormat".enum(
         "PackedVectorFormatPackedVectorFormat4x8Bit".."0",
         "PackedVectorFormatPackedVectorFormat4x8BitKHR".."0",
         "PackedVectorFormatMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvCooperativeMatrixOperandsShift".enum(
         "CooperativeMatrixOperandsMatrixASignedComponentsKHRShift".."0",
         "CooperativeMatrixOperandsMatrixBSignedComponentsKHRShift".."1",
         "CooperativeMatrixOperandsMatrixCSignedComponentsKHRShift".."2",
@@ -1493,7 +1494,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "CooperativeMatrixOperandsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvCooperativeMatrixOperandsMask".enum(
         "CooperativeMatrixOperandsMaskNone".."0",
         "CooperativeMatrixOperandsMatrixASignedComponentsKHRMask".."0x00000001",
         "CooperativeMatrixOperandsMatrixBSignedComponentsKHRMask".."0x00000002",
@@ -1502,7 +1503,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "CooperativeMatrixOperandsSaturatingAccumulationKHRMask".."0x00000010",
     )
 
-    EnumConstant(
+    "SpvCooperativeMatrixLayout".enum(
         "CooperativeMatrixLayoutRowMajorKHR".."0",
         "CooperativeMatrixLayoutColumnMajorKHR".."1",
         "CooperativeMatrixLayoutRowBlockedInterleavedARM".."4202",
@@ -1510,28 +1511,28 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "CooperativeMatrixLayoutMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvCooperativeMatrixUse".enum(
         "CooperativeMatrixUseMatrixAKHR".."0",
         "CooperativeMatrixUseMatrixBKHR".."1",
         "CooperativeMatrixUseMatrixAccumulatorKHR".."2",
         "CooperativeMatrixUseMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvCooperativeMatrixReduceShift".enum(
         "CooperativeMatrixReduceRowShift".."0",
         "CooperativeMatrixReduceColumnShift".."1",
         "CooperativeMatrixReduce2x2Shift".."2",
         "CooperativeMatrixReduceMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvCooperativeMatrixReduceMask".enum(
         "CooperativeMatrixReduceMaskNone".."0",
         "CooperativeMatrixReduceRowMask".."0x00000001",
         "CooperativeMatrixReduceColumnMask".."0x00000002",
         "CooperativeMatrixReduce2x2Mask".."0x00000004",
     )
 
-    EnumConstant(
+    "SpvTensorClampMode".enum(
         "TensorClampModeUndefined".."0",
         "TensorClampModeConstant".."1",
         "TensorClampModeClampToEdge".."2",
@@ -1540,19 +1541,19 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "TensorClampModeMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvTensorAddressingOperandsShift".enum(
         "TensorAddressingOperandsTensorViewShift".."0",
         "TensorAddressingOperandsDecodeFuncShift".."1",
         "TensorAddressingOperandsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvTensorAddressingOperandsMask".enum(
         "TensorAddressingOperandsMaskNone".."0",
         "TensorAddressingOperandsTensorViewMask".."0x00000001",
         "TensorAddressingOperandsDecodeFuncMask".."0x00000002",
     )
 
-    EnumConstant(
+    "SpvTensorOperandsShift".enum(
         "TensorOperandsNontemporalARMShift".."0",
         "TensorOperandsOutOfBoundsValueARMShift".."1",
         "TensorOperandsMakeElementAvailableARMShift".."2",
@@ -1561,7 +1562,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "TensorOperandsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvTensorOperandsMask".enum(
         "TensorOperandsMaskNone".."0",
         "TensorOperandsNontemporalARMMask".."0x00000001",
         "TensorOperandsOutOfBoundsValueARMMask".."0x00000002",
@@ -1570,7 +1571,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "TensorOperandsNonPrivateElementARMMask".."0x00000010"
     )
 
-    EnumConstant(
+    "SpvInitializationModeQualifier".enum(
         "InitializationModeQualifierInitOnDeviceReprogramALTERA".."0",
         "InitializationModeQualifierInitOnDeviceReprogramINTEL".."0",
         "InitializationModeQualifierInitOnDeviceResetALTERA".."1",
@@ -1578,7 +1579,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "InitializationModeQualifierMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvHostAccessQualifier".enum(
         "HostAccessQualifierNoneINTEL".."0",
         "HostAccessQualifierReadINTEL".."1",
         "HostAccessQualifierWriteINTEL".."2",
@@ -1586,7 +1587,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "HostAccessQualifierMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvLoadCacheControl".enum(
         "LoadCacheControlUncachedINTEL".."0",
         "LoadCacheControlCachedINTEL".."1",
         "LoadCacheControlStreamingINTEL".."2",
@@ -1595,7 +1596,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "LoadCacheControlMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvStoreCacheControl".enum(
         "StoreCacheControlUncachedINTEL".."0",
         "StoreCacheControlWriteThroughINTEL".."1",
         "StoreCacheControlWriteBackINTEL".."2",
@@ -1603,12 +1604,12 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "StoreCacheControlMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvNamedMaximumNumberOfRegisters".enum(
         "NamedMaximumNumberOfRegistersAutoINTEL".."0",
         "NamedMaximumNumberOfRegistersMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvMatrixMultiplyAccumulateOperandsShift".enum(
         "MatrixMultiplyAccumulateOperandsMatrixASignedComponentsINTELShift".."0",
         "MatrixMultiplyAccumulateOperandsMatrixBSignedComponentsINTELShift".."1",
         "MatrixMultiplyAccumulateOperandsMatrixCBFloat16INTELShift".."2",
@@ -1626,7 +1627,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "MatrixMultiplyAccumulateOperandsMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvMatrixMultiplyAccumulateOperandsMask".enum(
         "MatrixMultiplyAccumulateOperandsMaskNone".."0",
         "MatrixMultiplyAccumulateOperandsMatrixASignedComponentsINTELMask".."0x00000001",
         "MatrixMultiplyAccumulateOperandsMatrixBSignedComponentsINTELMask".."0x00000002",
@@ -1644,26 +1645,26 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "MatrixMultiplyAccumulateOperandsMatrixBPackedBFloat16INTELMask".."0x00002000"
     )
 
-    EnumConstant(
+    "SpvRawAccessChainOperandsShift".enum(
         "RawAccessChainOperandsRobustnessPerComponentNVShift".."0",
         "RawAccessChainOperandsRobustnessPerElementNVShift".."1",
         "RawAccessChainOperandsMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvRawAccessChainOperandsMask".enum(
         "RawAccessChainOperandsMaskNone".."0",
         "RawAccessChainOperandsRobustnessPerComponentNVMask".."0x00000001",
         "RawAccessChainOperandsRobustnessPerElementNVMask".."0x00000002",
     )
 
-    EnumConstant(
+    "SpvFPEncoding".enum(
         "FPEncodingBFloat16KHR".."0",
         "FPEncodingFloat8E4M3EXT".."4214",
         "FPEncodingFloat8E5M2EXT".."4215",
         "FPEncodingMax".."0x7fffffff",
     )
 
-    EnumConstant(
+    "SpvCooperativeVectorMatrixLayout".enum(
         "CooperativeVectorMatrixLayoutRowMajorNV".."0",
         "CooperativeVectorMatrixLayoutColumnMajorNV".."1",
         "CooperativeVectorMatrixLayoutInferencingOptimalNV".."2",
@@ -1671,7 +1672,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "CooperativeVectorMatrixLayoutMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvComponentType".enum(
         "ComponentTypeFloat16NV".."0",
         "ComponentTypeFloat32NV".."1",
         "ComponentTypeFloat64NV".."2",
@@ -1690,7 +1691,7 @@ val Spv = "Spv".nativeClass(Module.SPVC, prefix = "Spv", prefixConstant = "Spv",
         "ComponentTypeMax".."0x7fffffff"
     )
 
-    EnumConstant(
+    "SpvOp".enum(
         "OpNop".."0",
         "OpUndef".."1",
         "OpSourceContinued".."2",

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_depth_clamp = "NVDepthClamp".nativeClassGL("NV_depth_clamp", postfix = NV) {
-    IntConstant(
+    ints(
         "DEPTH_CLAMP_NV"..0x864F
     )
 }

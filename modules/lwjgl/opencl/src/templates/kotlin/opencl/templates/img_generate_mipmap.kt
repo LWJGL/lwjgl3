@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val img_generate_mipmap = "IMGGenerateMipmap".nativeClassCL("img_generate_mipmap", IMG) {
-    IntConstant(
+    ints(
         "MIPMAP_FILTER_ANY_IMG"..0x0,
         "MIPMAP_FILTER_BOX_IMG"..0x1
     )
 
-    IntConstant(
+    ints(
         "COMMAND_GENERATE_MIPMAP_IMG"..0x40D6
     )
 

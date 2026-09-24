@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val VIV_shader_binary = "VIVShaderBinary".nativeClassGLES("VIV_shader_binary", postfix = VIV) {
-    IntConstant(
+    ints(
         "SHADER_BINARY_VIV"..0x8FC4
     )
 }

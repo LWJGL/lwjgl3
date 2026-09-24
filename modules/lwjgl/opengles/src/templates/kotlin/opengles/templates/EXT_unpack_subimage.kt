@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_unpack_subimage = "EXTUnpackSubimage".nativeClassGLES("EXT_unpack_subimage", postfix = EXT) {
-    IntConstant(
+    ints(
         "UNPACK_ROW_LENGTH_EXT"..0x0CF2,
         "UNPACK_SKIP_ROWS_EXT"..0x0CF3,
         "UNPACK_SKIP_PIXELS_EXT"..0x0CF4

@@ -12,17 +12,17 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
 
     // ARB_shading_language_100
 
-    IntConstant(
+    ints(
         "SHADING_LANGUAGE_VERSION"..0x8B8C
     )
 
     // ARB_shader_objects
 
-    IntConstant(
+    ints(
         "CURRENT_PROGRAM"..0x8B8D
     )
 
-    IntConstant(
+    ints(
         "SHADER_TYPE"..0x8B4F,
         "DELETE_STATUS"..0x8B80,
         "COMPILE_STATUS"..0x8B81,
@@ -37,7 +37,7 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
         "SHADER_SOURCE_LENGTH"..0x8B88
     )
 
-    IntConstant(
+    ints(
         "FLOAT_VEC2"..0x8B50,
         "FLOAT_VEC3"..0x8B51,
         "FLOAT_VEC4"..0x8B52,
@@ -405,11 +405,11 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
 
     // ARB_vertex_shader
 
-    IntConstant(
+    ints(
         "VERTEX_SHADER"..0x8B31
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_UNIFORM_COMPONENTS"..0x8B4A,
         "MAX_VARYING_FLOATS"..0x8B4B,
         "MAX_VERTEX_ATTRIBS"..0x8869,
@@ -418,11 +418,11 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
         "MAX_COMBINED_TEXTURE_IMAGE_UNITS"..0x8B4D
     )
 
-    IntConstant(
+    ints(
         "VERTEX_PROGRAM_POINT_SIZE"..0x8642
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_ENABLED"..0x8622,
         "VERTEX_ATTRIB_ARRAY_SIZE"..0x8623,
         "VERTEX_ATTRIB_ARRAY_STRIDE"..0x8624,
@@ -431,7 +431,7 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
         "CURRENT_VERTEX_ATTRIB"..0x8626
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_POINTER"..0x8645
     )
 
@@ -600,21 +600,21 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
 
     // ARB_fragment_shader
 
-    IntConstant(
+    ints(
         "FRAGMENT_SHADER"..0x8B30
     )
 
-    IntConstant(
+    ints(
         "MAX_FRAGMENT_UNIFORM_COMPONENTS"..0x8B49
     )
 
-    IntConstant(
+    ints(
         "FRAGMENT_SHADER_DERIVATIVE_HINT"..0x8B8B
     )
 
     // ARB_draw_buffers
 
-    IntConstant(
+    ints(
         "MAX_DRAW_BUFFERS"..0x8824,
         "DRAW_BUFFER0"..0x8825,
         "DRAW_BUFFER1"..0x8826,
@@ -643,18 +643,18 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
 
     // ARB_point_sprite
 
-    IntConstant(
+    ints(
         "POINT_SPRITE_COORD_ORIGIN"..0x8CA0
     )
 
-    IntConstant(
+    ints(
         "LOWER_LEFT"..0x8CA1,
         "UPPER_LEFT"..0x8CA2
     )
 
     // EXT_blend_equation_separate
 
-    IntConstant(
+    ints(
         "BLEND_EQUATION_RGB"..0x8009,
         "BLEND_EQUATION_ALPHA"..0x883D
     )
@@ -668,7 +668,7 @@ val GL20C = "GL20C".nativeClassGL("GL20C") {
 
     // ATI_separate_stencil
 
-    IntConstant(
+    ints(
         "STENCIL_BACK_FUNC"..0x8800,
         "STENCIL_BACK_FAIL"..0x8801,
         "STENCIL_BACK_PASS_DEPTH_FAIL"..0x8802,

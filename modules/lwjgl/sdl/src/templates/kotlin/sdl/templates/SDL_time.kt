@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_time = "SDLTime".nativeClassSDL("SDL_time") {
-    EnumConstant(
-        "DATE_FORMAT_YYYYMMDD".enum("0"),
-        "DATE_FORMAT_DDMMYYYY".enum,
-        "DATE_FORMAT_MMDDYYYY".enum
+    SDL_DateFormat.values(
+        "DATE_FORMAT_YYYYMMDD".."0",
+        "DATE_FORMAT_DDMMYYYY",
+        "DATE_FORMAT_MMDDYYYY"
     )
 
-    EnumConstant(
-        "TIME_FORMAT_24HR".enum("0"),
-        "TIME_FORMAT_12HR".enum
+    SDL_TimeFormat.values(
+        "TIME_FORMAT_24HR".."0",
+        "TIME_FORMAT_12HR"
     )
 
     bool(

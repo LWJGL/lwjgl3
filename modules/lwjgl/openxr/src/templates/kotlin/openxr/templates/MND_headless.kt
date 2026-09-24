@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MND_headless = "MNDHeadless".nativeClassXR("MND_headless", type = "instance", postfix = "MND") {
-    IntConstant(
+    ints(
         "MND_headless_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "MND_HEADLESS_EXTENSION_NAME".."XR_MND_headless"
     )
 }

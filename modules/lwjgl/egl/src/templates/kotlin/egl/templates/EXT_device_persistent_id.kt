@@ -8,11 +8,11 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_device_persistent_id = "EXTDevicePersistentID".nativeClassEGL("EXT_device_persistent_id", postfix = EXT) {
-    IntConstant(
+    ints(
         "DRIVER_NAME_EXT"..0x335E
     )
 
-    IntConstant(
+    ints(
         "DEVICE_UUID_EXT"..0x335C,
         "DRIVER_UUID_EXT"..0x335D
     )

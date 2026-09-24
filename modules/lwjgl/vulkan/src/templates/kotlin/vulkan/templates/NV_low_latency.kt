@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_low_latency = "NVLowLatency".nativeClassVK("NV_low_latency", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_LOW_LATENCY_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "NV_LOW_LATENCY_EXTENSION_NAME".."VK_NV_low_latency"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_QUERY_LOW_LATENCY_SUPPORT_NV".."1000310000"
     )
 

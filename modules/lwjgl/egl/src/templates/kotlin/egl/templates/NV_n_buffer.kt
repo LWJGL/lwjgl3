@@ -8,13 +8,13 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_triple_buffer = "NVTripleBuffer".nativeClassEGL("NV_triple_buffer", postfix = NV) {
-    IntConstant(
+    ints(
         "TRIPLE_BUFFER_NV"..0x3230
     )
 }
 
 val NV_quadruple_buffer = "NVQuadrupleBuffer".nativeClassEGL("NV_quadruple_buffer", postfix = NV) {
-    IntConstant(
+    ints(
         "QUADRUPLE_BUFFER_NV"..0x3231
     )
 }

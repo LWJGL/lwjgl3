@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_present_wait = "KHRPresentWait".nativeClassVK("KHR_present_wait", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PRESENT_WAIT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_PRESENT_WAIT_EXTENSION_NAME".."VK_KHR_present_wait"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_WAIT_FEATURES_KHR".."1000248000"
     )
 

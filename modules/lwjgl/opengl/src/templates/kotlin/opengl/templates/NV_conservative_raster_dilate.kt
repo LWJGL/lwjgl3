@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_conservative_raster_dilate = "NVConservativeRasterDilate".nativeClassGL("NV_conservative_raster_dilate", postfix = NV) {
-    IntConstant(
+    ints(
         "CONSERVATIVE_RASTER_DILATE_NV"..0x9379,
         "CONSERVATIVE_RASTER_DILATE_RANGE_NV"..0x937A,
         "CONSERVATIVE_RASTER_DILATE_GRANULARITY_NV"..0x937B

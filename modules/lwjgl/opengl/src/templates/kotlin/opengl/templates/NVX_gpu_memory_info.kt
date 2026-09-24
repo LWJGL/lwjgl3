@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NVX_gpu_memory_info = "NVXGPUMemoryInfo".nativeClassGL("NVX_gpu_memory_info", postfix = NVX) {
-    IntConstant(
+    ints(
         "GPU_MEMORY_INFO_DEDICATED_VIDMEM_NVX"..0x9047,
         "GPU_MEMORY_INFO_TOTAL_AVAILABLE_MEMORY_NVX"..0x9048,
         "GPU_MEMORY_INFO_CURRENT_AVAILABLE_VIDMEM_NVX"..0x9049,

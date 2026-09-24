@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_aux_depth_stencil = "APPLEAuxDepthStencil".nativeClassGL("APPLE_aux_depth_stencil") {
-    IntConstant(
+    ints(
         "AUX_DEPTH_STENCIL_APPLE"..0x8A14
     )
 }

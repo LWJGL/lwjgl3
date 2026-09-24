@@ -13,7 +13,7 @@ val LLVMError = "LLVMError".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    IntConstant("ErrorSuccess".."0")
+    ints("ErrorSuccess".."0")
 
     LLVMErrorTypeId(
         "GetErrorTypeId",

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_gpu_shader_int64 = "AMDGPUShaderInt64".nativeClassGL("AMD_gpu_shader_int64", postfix = NV) {
-    IntConstant(
+    ints(
         "INT64_NV"..0x140E,
         "UNSIGNED_INT64_NV"..0x140F,
         "INT8_NV"..0x8FE0,

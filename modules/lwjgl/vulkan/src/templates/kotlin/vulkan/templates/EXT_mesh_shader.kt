@@ -9,43 +9,43 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_mesh_shader = "EXTMeshShader".nativeClassVK("EXT_mesh_shader", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_MESH_SHADER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_MESH_SHADER_EXTENSION_NAME".."VK_EXT_mesh_shader"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MESH_SHADER_FEATURES_EXT".."1000328000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MESH_SHADER_PROPERTIES_EXT".."1000328001"
     )
 
-    EnumConstant(
-        "SHADER_STAGE_TASK_BIT_EXT".enum(0x00000040),
-        "SHADER_STAGE_MESH_BIT_EXT".enum(0x00000080)
+    VkShaderStageFlagBits.values(
+        "SHADER_STAGE_TASK_BIT_EXT"..0x00000040,
+        "SHADER_STAGE_MESH_BIT_EXT"..0x00000080
     )
 
-    EnumConstant(
-        "PIPELINE_STAGE_TASK_SHADER_BIT_EXT".enum(0x00080000),
-        "PIPELINE_STAGE_MESH_SHADER_BIT_EXT".enum(0x00100000)
+    VkPipelineStageFlagBits.values(
+        "PIPELINE_STAGE_TASK_SHADER_BIT_EXT"..0x00080000,
+        "PIPELINE_STAGE_MESH_SHADER_BIT_EXT"..0x00100000
     )
 
-    EnumConstant(
+    VkQueryType.values(
         "QUERY_TYPE_MESH_PRIMITIVES_GENERATED_EXT".."1000328000"
     )
 
-    EnumConstant(
-        "QUERY_PIPELINE_STATISTIC_TASK_SHADER_INVOCATIONS_BIT_EXT".enum(0x00000800),
-        "QUERY_PIPELINE_STATISTIC_MESH_SHADER_INVOCATIONS_BIT_EXT".enum(0x00001000)
+    VkQueryPipelineStatisticFlagBits.values(
+        "QUERY_PIPELINE_STATISTIC_TASK_SHADER_INVOCATIONS_BIT_EXT"..0x00000800,
+        "QUERY_PIPELINE_STATISTIC_MESH_SHADER_INVOCATIONS_BIT_EXT"..0x00001000
     )
 
-    EnumConstant(
+    VkIndirectCommandsTokenTypeNV.values(
         "INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_MESH_TASKS_NV".."1000328000"
     )
 
-    EnumConstant(
+    VkIndirectCommandsTokenTypeEXT.values(
         "INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_MESH_TASKS_EXT".."1000328000",
         "INDIRECT_COMMANDS_TOKEN_TYPE_DRAW_MESH_TASKS_COUNT_EXT".."1000328001"
     )

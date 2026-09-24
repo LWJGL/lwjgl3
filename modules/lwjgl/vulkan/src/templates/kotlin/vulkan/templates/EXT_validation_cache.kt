@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_validation_cache = "EXTValidationCache".nativeClassVK("EXT_validation_cache", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_VALIDATION_CACHE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_VALIDATION_CACHE_EXTENSION_NAME".."VK_EXT_validation_cache"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_VALIDATION_CACHE_CREATE_INFO_EXT".."1000160000",
         "STRUCTURE_TYPE_SHADER_MODULE_VALIDATION_CACHE_CREATE_INFO_EXT".."1000160001"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_VALIDATION_CACHE_EXT".."1000160000"
     )
 
-    EnumConstant(
+    VkValidationCacheHeaderVersionEXT.values(
         "VALIDATION_CACHE_HEADER_VERSION_ONE_EXT".."1"
     )
 

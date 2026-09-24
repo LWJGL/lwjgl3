@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_framebuffer_multisample = "NVFramebufferMultisample".nativeClassGLES("NV_framebuffer_multisample", postfix = NV) {
-    IntConstant(
+    ints(
         "RENDERBUFFER_SAMPLES_NV"..0x8CAB
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_MULTISAMPLE_NV"..0x8D56
     )
 
-    IntConstant(
+    ints(
         "MAX_SAMPLES_NV"..0x8D57
     )
 

@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_indirect_parameters = "ARBIndirectParameters".nativeClassGL("ARB_indirect_parameters", postfix = ARB) {
-    IntConstant(
+    ints(
         "PARAMETER_BUFFER_ARB"..0x80EE
     )
 
-    IntConstant(
+    ints(
         "PARAMETER_BUFFER_BINDING_ARB"..0x80EF
     )
 

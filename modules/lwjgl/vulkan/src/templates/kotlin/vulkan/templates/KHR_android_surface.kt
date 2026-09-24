@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_android_surface = "KHRAndroidSurface".nativeClassVK("KHR_android_surface", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_ANDROID_SURFACE_SPEC_VERSION".."6"
     )
 
-    StringConstant(
+    strings(
         "KHR_ANDROID_SURFACE_EXTENSION_NAME".."VK_KHR_android_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR".."1000008000"
     )
 

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_shadow_samplers_array = "NVShadowSamplersArray".nativeClassGLES("NV_shadow_samplers_array", postfix = NV) {
-    IntConstant(
+    ints(
         "SAMPLER_2D_ARRAY_SHADOW_NV"..0x8DC4
     )
 }

@@ -9,22 +9,22 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_external_compute_queue = "NVExternalComputeQueue".nativeClassVK("NV_external_compute_queue", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_EXTERNAL_COMPUTE_QUEUE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_EXTERNAL_COMPUTE_QUEUE_EXTENSION_NAME".."VK_NV_external_compute_queue"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_EXTERNAL_COMPUTE_QUEUE_DEVICE_CREATE_INFO_NV".."1000556000",
         "STRUCTURE_TYPE_EXTERNAL_COMPUTE_QUEUE_CREATE_INFO_NV".."1000556001",
         "STRUCTURE_TYPE_EXTERNAL_COMPUTE_QUEUE_DATA_PARAMS_NV".."1000556002",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_COMPUTE_QUEUE_PROPERTIES_NV".."1000556003"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_EXTERNAL_COMPUTE_QUEUE_NV".."1000556000"
     )
 

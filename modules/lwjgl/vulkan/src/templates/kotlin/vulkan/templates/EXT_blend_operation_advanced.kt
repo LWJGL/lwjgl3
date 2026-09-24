@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_blend_operation_advanced = "EXTBlendOperationAdvanced".nativeClassVK("EXT_blend_operation_advanced", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_BLEND_OPERATION_ADVANCED_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_BLEND_OPERATION_ADVANCED_EXTENSION_NAME".."VK_EXT_blend_operation_advanced"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_FEATURES_EXT".."1000148000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_BLEND_OPERATION_ADVANCED_PROPERTIES_EXT".."1000148001",
         "STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_ADVANCED_STATE_CREATE_INFO_EXT".."1000148002"
     )
 
-    EnumConstant(
+    VkBlendOp.values(
         "BLEND_OP_ZERO_EXT".."1000148000",
         "BLEND_OP_SRC_EXT".."1000148001",
         "BLEND_OP_DST_EXT".."1000148002",
@@ -72,11 +72,11 @@ val EXT_blend_operation_advanced = "EXTBlendOperationAdvanced".nativeClassVK("EX
         "BLEND_OP_BLUE_EXT".."1000148045"
     )
 
-    EnumConstant(
-        "ACCESS_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT".enum(0x00080000)
+    VkAccessFlagBits.values(
+        "ACCESS_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT"..0x00080000
     )
 
-    EnumConstant(
+    VkBlendOverlapEXT.values(
         "BLEND_OVERLAP_UNCORRELATED_EXT".."0",
         "BLEND_OVERLAP_DISJOINT_EXT".."1",
         "BLEND_OVERLAP_CONJOINT_EXT".."2"

@@ -9,26 +9,26 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_performance_metrics = "METAPerformanceMetrics".nativeClassXR("META_performance_metrics", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_performance_metrics_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "META_PERFORMANCE_METRICS_EXTENSION_NAME".."XR_META_performance_metrics"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_PERFORMANCE_METRICS_STATE_META".."1000232001",
         "TYPE_PERFORMANCE_METRICS_COUNTER_META".."1000232002"
     )
 
-    EnumConstant(
-        "PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_META".enum(0x00000001),
-        "PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_META".enum(0x00000002),
-        "PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_META".enum(0x00000004)
+    XrPerformanceMetricsCounterFlagBitsMETA.values(
+        "PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_META"..0x00000001,
+        "PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_META"..0x00000002,
+        "PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_META"..0x00000004
     )
 
-    EnumConstant(
+    XrPerformanceMetricsCounterUnitMETA.values(
         "PERFORMANCE_METRICS_COUNTER_UNIT_GENERIC_META".."0",
         "PERFORMANCE_METRICS_COUNTER_UNIT_PERCENTAGE_META".."1",
         "PERFORMANCE_METRICS_COUNTER_UNIT_MILLISECONDS_META".."2",

@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val KHR_shader_subgroup = "KHRShaderSubgroup".nativeClassGLES("KHR_shader_subgroup", postfix = KHR) {
-    IntConstant(
+    ints(
         "SUBGROUP_SIZE_KHR"..0x9532,
         "SUBGROUP_SUPPORTED_STAGES_KHR"..0x9533,
         "SUBGROUP_SUPPORTED_FEATURES_KHR"..0x9534
     )
 
-    IntConstant(
+    ints(
         "SUBGROUP_QUAD_ALL_STAGES_KHR"..0x9535
     )
 
-    IntConstant(
+    ints(
         "SUBGROUP_FEATURE_BASIC_BIT_KHR"..0x00000001,
         "SUBGROUP_FEATURE_VOTE_BIT_KHR"..0x00000002,
         "SUBGROUP_FEATURE_ARITHMETIC_BIT_KHR"..0x00000004,

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val ARM_data_graph = "ARMDataGraph".nativeClassVK("ARM_data_graph", type = "device", postfix = "ARM") {
-    IntConstant(
+    ints(
         "ARM_DATA_GRAPH_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ARM_DATA_GRAPH_EXTENSION_NAME".."VK_ARM_data_graph"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_CREATE_INFO_ARM".."1000507000",
         "STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_CREATE_INFO_ARM".."1000507001",
         "STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_RESOURCE_INFO_ARM".."1000507002",
@@ -40,65 +40,65 @@ val ARM_data_graph = "ARMDataGraph".nativeClassVK("ARM_data_graph", type = "devi
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_FAMILY_DATA_GRAPH_PROCESSING_ENGINE_INFO_ARM".."1000507019"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_DATA_GRAPH_PIPELINE_SESSION_ARM".."1000507000"
     )
 
-    EnumConstant(
+    VkPipelineBindPoint.values(
         "PIPELINE_BIND_POINT_DATA_GRAPH_ARM".."1000507000"
     )
 
-    EnumConstant(
-        "QUEUE_DATA_GRAPH_BIT_ARM".enum(0x00000400)
+    VkQueueFlagBits.values(
+        "QUEUE_DATA_GRAPH_BIT_ARM"..0x00000400
     )
 
-    EnumConstantLong(
-        "PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM".enum(0x40000000000L)
+    VkPipelineStageFlagBits2.values(
+        "PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM"..0x40000000000L
     )
 
-    EnumConstantLong(
-        "ACCESS_2_DATA_GRAPH_READ_BIT_ARM".enum(0x800000000000L),
-        "ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM".enum(0x1000000000000L)
+    VkAccessFlagBits2.values(
+        "ACCESS_2_DATA_GRAPH_READ_BIT_ARM"..0x800000000000L,
+        "ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM"..0x1000000000000L
     )
 
-    EnumConstantLong(
-        "TENSOR_USAGE_DATA_GRAPH_BIT_ARM".enum(0x00000020L)
+    VkTensorUsageFlagBitsARM.values(
+        "TENSOR_USAGE_DATA_GRAPH_BIT_ARM"..0x00000020L
     )
 
-    EnumConstantLong(
-        "FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM".enum(0x1000000000000L)
+    VkFormatFeatureFlagBits2.values(
+        "FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM"..0x1000000000000L
     )
 
-    EnumConstantLong(
-        "BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM".enum(0x20000000L)
+    VkBufferUsageFlagBits2.values(
+        "BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM"..0x20000000L
     )
 
-    EnumConstant(
+    ints(
         "MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM".."128"
     )
 
-    EnumConstant(
+    VkDataGraphPipelineSessionBindPointARM.values(
         "DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TRANSIENT_ARM".."0"
     )
 
-    EnumConstant(
+    VkDataGraphPipelineSessionBindPointTypeARM.values(
         "DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TYPE_MEMORY_ARM".."0"
     )
 
-    EnumConstantLong(
-        "DATA_GRAPH_PIPELINE_SESSION_CREATE_PROTECTED_BIT_ARM".enum(0x00000001L)
+    VkDataGraphPipelineSessionCreateFlagBitsARM.values(
+        "DATA_GRAPH_PIPELINE_SESSION_CREATE_PROTECTED_BIT_ARM"..0x00000001L
     )
 
-    EnumConstant(
+    VkDataGraphPipelinePropertyARM.values(
         "DATA_GRAPH_PIPELINE_PROPERTY_CREATION_LOG_ARM".."0",
         "DATA_GRAPH_PIPELINE_PROPERTY_IDENTIFIER_ARM".."1"
     )
 
-    EnumConstant(
+    VkPhysicalDeviceDataGraphProcessingEngineTypeARM.values(
         "PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_DEFAULT_ARM".."0"
     )
 
-    EnumConstant(
+    VkPhysicalDeviceDataGraphOperationTypeARM.values(
         "PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_SPIRV_EXTENDED_INSTRUCTION_SET_ARM".."0"
     )
 

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val QCOM_hand_tracking_gesture = "QCOMHandTrackingGesture".nativeClassXR("QCOM_hand_tracking_gesture", type = "instance", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_hand_tracking_gesture_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "QCOM_HAND_TRACKING_GESTURE_EXTENSION_NAME".."XR_QCOM_hand_tracking_gesture"
     )
 
-    EnumConstant(
+    XrHandGestureTypeQCOM.values(
         "HAND_GESTURE_TYPE_OPEN_HAND_QCOM".."0",
         "HAND_GESTURE_TYPE_GRAB_QCOM".."2",
         "HAND_GESTURE_TYPE_PINCH_QCOM".."7",

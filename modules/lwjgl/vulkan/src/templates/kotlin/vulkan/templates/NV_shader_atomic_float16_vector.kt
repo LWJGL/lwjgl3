@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_shader_atomic_float16_vector = "NVShaderAtomicFloat16Vector".nativeClassVK("NV_shader_atomic_float16_vector", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_SHADER_ATOMIC_FLOAT16_VECTOR_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_SHADER_ATOMIC_FLOAT16_VECTOR_EXTENSION_NAME".."VK_NV_shader_atomic_float16_vector"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT16_VECTOR_FEATURES_NV".."1000563000"
     )
 }

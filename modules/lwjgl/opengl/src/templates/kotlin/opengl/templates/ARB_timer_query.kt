@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_timer_query = "ARBTimerQuery".nativeClassGL("ARB_timer_query") {
-    IntConstant(
+    ints(
         "TIME_ELAPSED"..0x88BF
     )
 
-    IntConstant(
+    ints(
         "TIMESTAMP"..0x8E28
     )
 

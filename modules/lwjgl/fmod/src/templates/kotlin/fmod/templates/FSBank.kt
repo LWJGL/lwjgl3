@@ -22,7 +22,7 @@ val FSBank = "FSBank".nativeClass(
     }""")
 ) {
 
-    IntConstant(
+    ints(
         "INIT_NORMAL"..0x00000000,
         "INIT_IGNOREERRORS"..0x00000001,
         "INIT_WARNINGSASERRORS"..0x00000002,
@@ -31,7 +31,7 @@ val FSBank = "FSBank".nativeClass(
         "INIT_GENERATEPROGRESSITEMS"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "BUILD_DEFAULT"..0x00000000,
         "BUILD_DISABLESYNCPOINTS"..0x00000001,
         "BUILD_DONTLOOP"..0x00000002,
@@ -46,56 +46,56 @@ val FSBank = "FSBank".nativeClass(
         "BUILD_CACHE_VALIDATION_MASK".."FSBANK_BUILD_DONTLOOP | FSBANK_BUILD_FILTERHIGHFREQ | FSBANK_BUILD_OPTIMIZESAMPLERATE"
     )
 
-    EnumConstant(
-        "OK".enum("0"),
-        "ERR_CACHE_CHUNKNOTFOUND".enum,
-        "ERR_CANCELLED".enum,
-        "ERR_CANNOT_CONTINUE".enum,
-        "ERR_ENCODER".enum,
-        "ERR_ENCODER_INIT".enum,
-        "ERR_ENCODER_NOTSUPPORTED".enum,
-        "ERR_FILE_OS".enum,
-        "ERR_FILE_NOTFOUND".enum,
-        "ERR_FMOD".enum,
-        "ERR_INITIALIZED".enum,
-        "ERR_INVALID_FORMAT".enum,
-        "ERR_INVALID_PARAM".enum,
-        "ERR_MEMORY".enum,
-        "ERR_UNINITIALIZED".enum,
-        "ERR_WRITER_FORMAT".enum,
-        "WARN_CANNOTLOOP".enum,
-        "WARN_IGNORED_FILTERHIGHFREQ".enum,
-        "WARN_IGNORED_DISABLESEEKING".enum,
-        "WARN_FORCED_DONTWRITENAMES".enum,
-        "ERR_ENCODER_FILE_NOTFOUND".enum,
-        "ERR_ENCODER_FILE_BAD".enum,
-        "WARN_IGNORED_ALIGN4K".enum
+    FSBANK_RESULT.values(
+        "OK".."0",
+        "ERR_CACHE_CHUNKNOTFOUND",
+        "ERR_CANCELLED",
+        "ERR_CANNOT_CONTINUE",
+        "ERR_ENCODER",
+        "ERR_ENCODER_INIT",
+        "ERR_ENCODER_NOTSUPPORTED",
+        "ERR_FILE_OS",
+        "ERR_FILE_NOTFOUND",
+        "ERR_FMOD",
+        "ERR_INITIALIZED",
+        "ERR_INVALID_FORMAT",
+        "ERR_INVALID_PARAM",
+        "ERR_MEMORY",
+        "ERR_UNINITIALIZED",
+        "ERR_WRITER_FORMAT",
+        "WARN_CANNOTLOOP",
+        "WARN_IGNORED_FILTERHIGHFREQ",
+        "WARN_IGNORED_DISABLESEEKING",
+        "WARN_FORCED_DONTWRITENAMES",
+        "ERR_ENCODER_FILE_NOTFOUND",
+        "ERR_ENCODER_FILE_BAD",
+        "WARN_IGNORED_ALIGN4K"
     )
 
-    EnumConstant(
-        "FORMAT_PCM".enum("0"),
-        "FORMAT_XMA".enum,
-        "FORMAT_AT9".enum,
-        "FORMAT_VORBIS".enum,
-        "FORMAT_FADPCM".enum,
-        "FORMAT_OPUS".enum,
-        "FORMAT_MAX".enum
+    FSBANK_FORMAT.values(
+        "FORMAT_PCM".."0",
+        "FORMAT_XMA",
+        "FORMAT_AT9",
+        "FORMAT_VORBIS",
+        "FORMAT_FADPCM",
+        "FORMAT_OPUS",
+        "FORMAT_MAX"
     )
 
-    EnumConstant(
-        "FSBVERSION_FSB5".enum("0"),
-        "FSBVERSION_MAX".enum
+    FSBANK_FSBVERSION.values(
+        "FSBVERSION_FSB5".."0",
+        "FSBVERSION_MAX"
     )
 
-    EnumConstant(
-        "STATE_DECODING".enum("0"),
-        "STATE_ANALYSING".enum,
-        "STATE_PREPROCESSING".enum,
-        "STATE_ENCODING".enum,
-        "STATE_WRITING".enum,
-        "STATE_FINISHED".enum,
-        "STATE_FAILED".enum,
-        "STATE_WARNING".enum
+    FSBANK_STATE.values(
+        "STATE_DECODING".."0",
+        "STATE_ANALYSING",
+        "STATE_PREPROCESSING",
+        "STATE_ENCODING",
+        "STATE_WRITING",
+        "STATE_FINISHED",
+        "STATE_FAILED",
+        "STATE_WARNING"
     )
 
     customMethod("""

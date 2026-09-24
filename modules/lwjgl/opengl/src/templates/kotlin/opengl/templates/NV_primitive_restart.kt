@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_primitive_restart = "NVPrimitiveRestart".nativeClassGL("NV_primitive_restart", postfix = NV) {
-    IntConstant(
+    ints(
         "PRIMITIVE_RESTART_NV"..0x8558
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVE_RESTART_INDEX_NV"..0x8559
     )
 

@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_gl_sharing = "KHRGLSharing".dependsOn(Module.OPENGL, Module.OPENGLES)?.nativeClassCL("khr_gl_sharing", KHR) {
-    IntConstant(
+    ints(
         "INVALID_GL_SHAREGROUP_REFERENCE_KHR".."-1000"
     )
 
-    IntConstant(
+    ints(
         "DEVICES_FOR_GL_CONTEXT_KHR"..0x2007
     )
 
-    IntConstant(
+    ints(
         "CURRENT_DEVICE_FOR_GL_CONTEXT_KHR"..0x2006
     )
 
-    IntConstant(
+    ints(
         "GL_CONTEXT_KHR"..0x2008,
         "EGL_DISPLAY_KHR"..0x2009,
         "GLX_DISPLAY_KHR"..0x200A,

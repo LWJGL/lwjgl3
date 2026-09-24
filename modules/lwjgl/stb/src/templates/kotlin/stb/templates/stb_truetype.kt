@@ -311,7 +311,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
 
     // GLYPH SHAPES
 
-    ByteConstant(
+    bytes(
         "vmove".."1",
         "vline".."2",
         "vcurve".."3",
@@ -644,7 +644,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
 
     // Finding the right font...
 
-    IntConstant(
+    ints(
         "MACSTYLE_DONTCARE".."0",
         "MACSTYLE_BOLD".."1",
         "MACSTYLE_ITALIC".."2",
@@ -652,14 +652,14 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         "MACSTYLE_NONE".."8"
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_ID_UNICODE".."0",
         "PLATFORM_ID_MAC".."1",
         "PLATFORM_ID_ISO".."2",
         "PLATFORM_ID_MICROSOFT".."3"
     )
 
-    IntConstant(
+    ints(
         "UNICODE_EID_UNICODE_1_0".."0",
         "UNICODE_EID_UNICODE_1_1".."1",
         "UNICODE_EID_ISO_10646".."2",
@@ -667,14 +667,14 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         "UNICODE_EID_UNICODE_2_0_FULL".."4"
     )
 
-    IntConstant(
+    ints(
         "MS_EID_SYMBOL".."0",
         "MS_EID_UNICODE_BMP".."1",
         "MS_EID_SHIFTJIS".."2",
         "MS_EID_UNICODE_FULL".."10"
     )
 
-    IntConstant(
+    ints(
         "MAC_EID_ROMAN".."0",
         "MAC_EID_JAPANESE".."1",
         "MAC_EID_CHINESE_TRAD".."2",
@@ -685,7 +685,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         "MAC_EID_RUSSIAN".."7"
     )
 
-    IntConstant(
+    ints(
         "MS_LANG_ENGLISH"..0x0409,
         "MS_LANG_CHINESE"..0x0804,
         "MS_LANG_DUTCH"..0x0413,
@@ -700,7 +700,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         "MS_LANG_SWEDISH"..0x041D
     )
 
-    IntConstant(
+    ints(
         "MAC_LANG_ENGLISH".."0",
         "MAC_LANG_ARABIC".."12",
         "MAC_LANG_DUTCH".."4",

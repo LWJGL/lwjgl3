@@ -9,19 +9,19 @@ import opencl.*
 
 val CL22 = "CL22".nativeClassCL("CL22") {
     extends = CL21
-    IntConstant(
+    ints(
         "VERSION_2_2".."1"
     )
 
-    IntConstant(
+    ints(
         "INVALID_SPEC_ID".."-71"
     )
 
-    IntConstant(
+    ints(
         "MAX_SIZE_RESTRICTION_EXCEEDED".."-72"
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_SCOPE_GLOBAL_CTORS_PRESENT"..0x116A,
         "PROGRAM_SCOPE_GLOBAL_DTORS_PRESENT"..0x116B
     )

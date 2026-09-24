@@ -12,11 +12,11 @@ val WGL_NV_gpu_affinity = "WGLNVGPUAffinity".nativeClassWGL("WGL_NV_gpu_affinity
     val wglMakeCurrent = "WGL#wglMakeCurrent()"
     val wglMakeContextCurrentARB = "#MakeContextCurrentARB()"
 
-    IntConstant(
+    ints(
         "ERROR_INCOMPATIBLE_AFFINITY_MASKS_NV"..0x20D0
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "ERROR_MISSING_AFFINITY_MASK_NV"..0x20D1
     ).noPrefix()
 

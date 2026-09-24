@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_command_queue_families = "INTELCommandQueueFamilies".nativeClassCL("intel_command_queue_families", INTEL) {
-    IntConstant(
+    ints(
         "DEVICE_QUEUE_FAMILY_PROPERTIES_INTEL"..0x418B
     )
 
-    LongConstant(
+    longs(
         "QUEUE_FAMILY_INTEL"..0x418CL,
         "QUEUE_INDEX_INTEL"..0x418DL
     )
 
-    LongConstant(
+    longs(
         "QUEUE_DEFAULT_CAPABILITIES_INTEL".."0L",
         "QUEUE_CAPABILITY_CREATE_SINGLE_QUEUE_EVENTS_INTEL".."(1L << 0)",
         "QUEUE_CAPABILITY_CREATE_CROSS_QUEUE_EVENTS_INTEL".."(1L << 1)",

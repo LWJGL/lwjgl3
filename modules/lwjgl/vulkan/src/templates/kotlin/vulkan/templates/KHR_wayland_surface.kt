@@ -11,15 +11,15 @@ import vulkan.*
 
 val KHR_wayland_surface = "KHRWaylandSurface".nativeClassVK("KHR_wayland_surface", type = "instance", postfix = "KHR") {
     javaImport("org.lwjgl.system.linux.*")
-    IntConstant(
+    ints(
         "KHR_WAYLAND_SURFACE_SPEC_VERSION".."6"
     )
 
-    StringConstant(
+    strings(
         "KHR_WAYLAND_SURFACE_EXTENSION_NAME".."VK_KHR_wayland_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_WAYLAND_SURFACE_CREATE_INFO_KHR".."1000006000"
     )
 

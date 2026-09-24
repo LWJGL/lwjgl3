@@ -8,21 +8,21 @@ import org.lwjgl.generator.*
 import ktx.*
 
 val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
-    StringConstant("ANIMDATA_KEY".."KTXanimData")
-    StringConstant("ORIENTATION_KEY".."KTXorientation")
-    StringConstant("SWIZZLE_KEY".."KTXswizzle")
-    StringConstant("MAP_RANGE_KEY".."KTXmapRange")
-    StringConstant("WRITER_KEY".."KTXwriter")
-    StringConstant("WRITER_SCPARAMS_KEY".."KTXwriterScParams")
-    StringConstant("ORIENTATION1_FMT".."S=%c")
-    StringConstant("ORIENTATION2_FMT".."S=%c,T=%c")
-    StringConstant("ORIENTATION3_FMT".."S=%c,T=%c,R=%c")
+    strings("ANIMDATA_KEY".."KTXanimData")
+    strings("ORIENTATION_KEY".."KTXorientation")
+    strings("SWIZZLE_KEY".."KTXswizzle")
+    strings("MAP_RANGE_KEY".."KTXmapRange")
+    strings("WRITER_KEY".."KTXwriter")
+    strings("WRITER_SCPARAMS_KEY".."KTXwriterScParams")
+    strings("ORIENTATION1_FMT".."S=%c")
+    strings("ORIENTATION2_FMT".."S=%c,T=%c")
+    strings("ORIENTATION3_FMT".."S=%c,T=%c,R=%c")
 
-    IntConstant("GL_UNPACK_ALIGNMENT".."4")
-    IntConstant("FACESLICE_WHOLE_LEVEL"..0xFFFFFFFF.i)
+    ints("GL_UNPACK_ALIGNMENT".."4")
+    ints("FACESLICE_WHOLE_LEVEL"..0xFFFFFFFF.i)
 
-    IntConstant("TRUE".."1")
-    IntConstant("FALSE".."0")
+    ints("TRUE".."1")
+    ints("FALSE".."0")
 
     customMethod("""
     public static final byte[] KTX_IDENTIFIER_REF = {
@@ -31,188 +31,188 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         (byte)0x0D, (byte)0x0A, (byte)0x1A, (byte)0x0A
     };
     """)
-    IntConstant("ENDIAN_REF".."0x04030201")
-    IntConstant("ENDIAN_REF_REV".."0x01020304")
-    IntConstant("HEADER_SIZE".."64")
+    ints("ENDIAN_REF".."0x04030201")
+    ints("ENDIAN_REF_REV".."0x01020304")
+    ints("HEADER_SIZE".."64")
 
-    EnumConstant(
-        "SUCCESS".enum("0"),
-        "FILE_DATA_ERROR".enum,
-        "FILE_ISPIPE".enum,
-        "FILE_OPEN_FAILED".enum,
-        "FILE_OVERFLOW".enum,
-        "FILE_READ_ERROR".enum,
-        "FILE_SEEK_ERROR".enum,
-        "FILE_UNEXPECTED_EOF".enum,
-        "FILE_WRITE_ERROR".enum,
-        "GL_ERROR".enum,
-        "INVALID_OPERATION".enum,
-        "INVALID_VALUE".enum,
-        "NOT_FOUND".enum,
-        "OUT_OF_MEMORY".enum,
-        "TRANSCODE_FAILED".enum,
-        "UNKNOWN_FILE_FORMAT".enum,
-        "UNSUPPORTED_TEXTURE_TYPE".enum,
-        "UNSUPPORTED_FEATURE".enum,
-        "LIBRARY_NOT_LINKED".enum,
-        "DECOMPRESS_LENGTH_ERROR".enum,
-        "DECOMPRESS_CHECKSUM_ERROR".enum
+    ktx_error_code_e.values(
+        "SUCCESS".."0",
+        "FILE_DATA_ERROR",
+        "FILE_ISPIPE",
+        "FILE_OPEN_FAILED",
+        "FILE_OVERFLOW",
+        "FILE_READ_ERROR",
+        "FILE_SEEK_ERROR",
+        "FILE_UNEXPECTED_EOF",
+        "FILE_WRITE_ERROR",
+        "GL_ERROR",
+        "INVALID_OPERATION",
+        "INVALID_VALUE",
+        "NOT_FOUND",
+        "OUT_OF_MEMORY",
+        "TRANSCODE_FAILED",
+        "UNKNOWN_FILE_FORMAT",
+        "UNSUPPORTED_TEXTURE_TYPE",
+        "UNSUPPORTED_FEATURE",
+        "LIBRARY_NOT_LINKED",
+        "DECOMPRESS_LENGTH_ERROR",
+        "DECOMPRESS_CHECKSUM_ERROR"
     )
 
-    EnumConstant(
-        "ORIENT_X_LEFT".enum("'l'"),
-        "ORIENT_X_RIGHT".enum("'r'")
+    ktxOrientationX.values(
+        "ORIENT_X_LEFT".."'l'",
+        "ORIENT_X_RIGHT".."'r'"
     )
 
-    EnumConstant(
-        "ORIENT_Y_UP".enum("'u'"),
-        "ORIENT_Y_DOWN".enum("'d'")
+    ktxOrientationY.values(
+        "ORIENT_Y_UP".."'u'",
+        "ORIENT_Y_DOWN".."'d'"
     )
 
-    EnumConstant(
-        "ORIENT_Z_IN".enum("'i'"),
-        "ORIENT_Z_OUT".enum("'o'")
+    ktxOrientationZ.values(
+        "ORIENT_Z_IN".."'i'",
+        "ORIENT_Z_OUT".."'o'"
     )
 
-    EnumConstant(
-        "ktxTexture1_c".enum("1"),
-        "ktxTexture2_c".enum
+    class_id.values(
+        "ktxTexture1_c".."1",
+        "ktxTexture2_c"
     ).noPrefix()
 
-    EnumConstant(
-        "SS_NONE".enum("0"),
-        "SS_BASIS_LZ".enum,
-        "SS_ZSTD".enum,
-        "SS_ZLIB".enum,
-        "SS_UASTC_HDR_6x6_INTERMEDIATE".enum,
-        "SS_BEGIN_RANGE".enum("KTX_SS_NONE"),
-        "SS_END_RANGE".enum("KTX_SS_UASTC_HDR_6x6_INTERMEDIATE"),
-        "SS_BEGIN_VENDOR_RANGE".enum("0x10000"),
-        "SS_END_VENDOR_RANGE".enum("0x1ffff"),
-        "SS_BEGIN_RESERVED".enum("0x20000")
+    ktxSupercmpScheme.values(
+        "SS_NONE".."0",
+        "SS_BASIS_LZ",
+        "SS_ZSTD",
+        "SS_ZLIB",
+        "SS_UASTC_HDR_6x6_INTERMEDIATE",
+        "SS_BEGIN_RANGE".."KTX_SS_NONE",
+        "SS_END_RANGE".."KTX_SS_UASTC_HDR_6x6_INTERMEDIATE",
+        "SS_BEGIN_VENDOR_RANGE".."0x10000",
+        "SS_END_VENDOR_RANGE".."0x1ffff",
+        "SS_BEGIN_RESERVED".."0x20000"
     )
 
-    EnumConstant(
-        "TEXTURE_CREATE_NO_STORAGE".enum("0"),
-        "TEXTURE_CREATE_ALLOC_STORAGE".enum
+    ktxTextureCreateStorageEnum.values(
+        "TEXTURE_CREATE_NO_STORAGE".."0",
+        "TEXTURE_CREATE_ALLOC_STORAGE"
     )
 
-    EnumConstant(
-        "TEXTURE_CREATE_NO_FLAGS".enum("0x00"),
-        "TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT".enum("0x01"),
-        "TEXTURE_CREATE_RAW_KVDATA_BIT".enum("0x02"),
-        "TEXTURE_CREATE_SKIP_KVDATA_BIT".enum("0x04"),
-        "TEXTURE_CREATE_CHECK_GLTF_BASISU_BIT".enum("0x08")
+    ktxTextureCreateFlagBits.values(
+        "TEXTURE_CREATE_NO_FLAGS".."0x00",
+        "TEXTURE_CREATE_LOAD_IMAGE_DATA_BIT".."0x01",
+        "TEXTURE_CREATE_RAW_KVDATA_BIT".."0x02",
+        "TEXTURE_CREATE_SKIP_KVDATA_BIT".."0x04",
+        "TEXTURE_CREATE_CHECK_GLTF_BASISU_BIT".."0x08"
     )
 
-    EnumConstant(
-        "eStreamTypeFile".enum("1"),
-        "eStreamTypeMemory".enum,
-        "eStreamTypeCustom".enum
+    streamType.values(
+        "eStreamTypeFile".."1",
+        "eStreamTypeMemory",
+        "eStreamTypeCustom"
     ).noPrefix()
 
-    EnumConstant(
-        "PACK_UASTC_LEVEL_FASTEST".enum("0"),
-        "PACK_UASTC_LEVEL_FASTER".enum,
-        "PACK_UASTC_LEVEL_DEFAULT".enum,
-        "PACK_UASTC_LEVEL_SLOWER".enum,
-        "PACK_UASTC_LEVEL_VERYSLOW".enum,
-        "PACK_UASTC_MAX_LEVEL".enum("KTX_PACK_UASTC_LEVEL_VERYSLOW"),
-        "PACK_UASTC_LEVEL_MASK".enum("0xF"),
-        "PACK_UASTC_FAVOR_UASTC_ERROR".enum("8"),
-        "PACK_UASTC_FAVOR_BC7_ERROR".enum("16"),
-        "PACK_UASTC_ETC1_FASTER_HINTS".enum("64"),
-        "PACK_UASTC_ETC1_FASTEST_HINTS".enum("128"),
-        "PACK_UASTC__ETC1_DISABLE_FLIP_AND_INDIVIDUAL".enum("256")
+    ktx_pack_uastc_flag_bits_e.values(
+        "PACK_UASTC_LEVEL_FASTEST".."0",
+        "PACK_UASTC_LEVEL_FASTER",
+        "PACK_UASTC_LEVEL_DEFAULT",
+        "PACK_UASTC_LEVEL_SLOWER",
+        "PACK_UASTC_LEVEL_VERYSLOW",
+        "PACK_UASTC_MAX_LEVEL".."KTX_PACK_UASTC_LEVEL_VERYSLOW",
+        "PACK_UASTC_LEVEL_MASK".."0xF",
+        "PACK_UASTC_FAVOR_UASTC_ERROR".."8",
+        "PACK_UASTC_FAVOR_BC7_ERROR".."16",
+        "PACK_UASTC_ETC1_FASTER_HINTS".."64",
+        "PACK_UASTC_ETC1_FASTEST_HINTS".."128",
+        "PACK_UASTC__ETC1_DISABLE_FLIP_AND_INDIVIDUAL".."256"
     )
 
-    EnumConstant(
-        "PACK_ASTC_QUALITY_LEVEL_FASTEST".enum("0"),
-        "PACK_ASTC_QUALITY_LEVEL_FAST".enum("10"),
-        "PACK_ASTC_QUALITY_LEVEL_MEDIUM".enum("60"),
-        "PACK_ASTC_QUALITY_LEVEL_THOROUGH".enum("98"),
-        "PACK_ASTC_QUALITY_LEVEL_EXHAUSTIVE".enum("100"),
-        "PACK_ASTC_QUALITY_LEVEL_MAX".enum("KTX_PACK_ASTC_QUALITY_LEVEL_EXHAUSTIVE")
+    "ktx_pack_astc_quality_levels_e".enum(
+        "PACK_ASTC_QUALITY_LEVEL_FASTEST".."0",
+        "PACK_ASTC_QUALITY_LEVEL_FAST".."10",
+        "PACK_ASTC_QUALITY_LEVEL_MEDIUM".."60",
+        "PACK_ASTC_QUALITY_LEVEL_THOROUGH".."98",
+        "PACK_ASTC_QUALITY_LEVEL_EXHAUSTIVE".."100",
+        "PACK_ASTC_QUALITY_LEVEL_MAX".."KTX_PACK_ASTC_QUALITY_LEVEL_EXHAUSTIVE"
     )
 
-    EnumConstant(
-        "PACK_ASTC_BLOCK_DIMENSION_4x4".enum("0"),
-        "PACK_ASTC_BLOCK_DIMENSION_5x4".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_5x5".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_6x5".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_6x6".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_8x5".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_8x6".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_10x5".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_10x6".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_8x8".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_10x8".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_10x10".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_12x10".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_12x12".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_3x3x3".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_4x3x3".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_4x4x3".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_4x4x4".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_5x4x4".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_5x5x4".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_5x5x5".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_6x5x5".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_6x6x5".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_6x6x6".enum,
-        "PACK_ASTC_BLOCK_DIMENSION_MAX".enum("KTX_PACK_ASTC_BLOCK_DIMENSION_6x6x6")
+    ktx_pack_astc_block_dimension_e.values(
+        "PACK_ASTC_BLOCK_DIMENSION_4x4".."0",
+        "PACK_ASTC_BLOCK_DIMENSION_5x4",
+        "PACK_ASTC_BLOCK_DIMENSION_5x5",
+        "PACK_ASTC_BLOCK_DIMENSION_6x5",
+        "PACK_ASTC_BLOCK_DIMENSION_6x6",
+        "PACK_ASTC_BLOCK_DIMENSION_8x5",
+        "PACK_ASTC_BLOCK_DIMENSION_8x6",
+        "PACK_ASTC_BLOCK_DIMENSION_10x5",
+        "PACK_ASTC_BLOCK_DIMENSION_10x6",
+        "PACK_ASTC_BLOCK_DIMENSION_8x8",
+        "PACK_ASTC_BLOCK_DIMENSION_10x8",
+        "PACK_ASTC_BLOCK_DIMENSION_10x10",
+        "PACK_ASTC_BLOCK_DIMENSION_12x10",
+        "PACK_ASTC_BLOCK_DIMENSION_12x12",
+        "PACK_ASTC_BLOCK_DIMENSION_3x3x3",
+        "PACK_ASTC_BLOCK_DIMENSION_4x3x3",
+        "PACK_ASTC_BLOCK_DIMENSION_4x4x3",
+        "PACK_ASTC_BLOCK_DIMENSION_4x4x4",
+        "PACK_ASTC_BLOCK_DIMENSION_5x4x4",
+        "PACK_ASTC_BLOCK_DIMENSION_5x5x4",
+        "PACK_ASTC_BLOCK_DIMENSION_5x5x5",
+        "PACK_ASTC_BLOCK_DIMENSION_6x5x5",
+        "PACK_ASTC_BLOCK_DIMENSION_6x6x5",
+        "PACK_ASTC_BLOCK_DIMENSION_6x6x6",
+        "PACK_ASTC_BLOCK_DIMENSION_MAX".."KTX_PACK_ASTC_BLOCK_DIMENSION_6x6x6"
     )
 
-    EnumConstant(
-        "PACK_ASTC_ENCODER_MODE_DEFAULT".enum("0"),
-        "PACK_ASTC_ENCODER_MODE_LDR".enum,
-        "PACK_ASTC_ENCODER_MODE_HDR".enum,
-        "PACK_ASTC_ENCODER_MODE_MAX".enum("KTX_PACK_ASTC_ENCODER_MODE_HDR")
+    ktx_pack_astc_encoder_mode_e.values(
+        "PACK_ASTC_ENCODER_MODE_DEFAULT".."0",
+        "PACK_ASTC_ENCODER_MODE_LDR",
+        "PACK_ASTC_ENCODER_MODE_HDR",
+        "PACK_ASTC_ENCODER_MODE_MAX".."KTX_PACK_ASTC_ENCODER_MODE_HDR"
     )
 
-    EnumConstant(
-        "BASIS_CODEC_NONE".enum("0"),
-        "BASIS_CODEC_ETC1S".enum,
-        "BASIS_CODEC_UASTC_LDR_4x4".enum,
-        "BASIS_CODEC_UASTC_HDR_4x4".enum,
-        "BASIS_CODEC_UASTC_HDR_6x6_INTERMEDIATE".enum
+    "ktx_basis_codec_e".enum(
+        "BASIS_CODEC_NONE".."0",
+        "BASIS_CODEC_ETC1S",
+        "BASIS_CODEC_UASTC_LDR_4x4",
+        "BASIS_CODEC_UASTC_HDR_4x4",
+        "BASIS_CODEC_UASTC_HDR_6x6_INTERMEDIATE"
     )
 
-    EnumConstant(
-        "TTF_ETC1_RGB".enum("0"),
-        "TTF_ETC2_RGBA".enum,
-        "TTF_BC1_RGB".enum,
-        "TTF_BC3_RGBA".enum,
-        "TTF_BC4_R".enum,
-        "TTF_BC5_RG".enum,
-        "TTF_BC7_RGBA".enum,
-        "TTF_PVRTC1_4_RGB".enum("8"),
-        "TTF_PVRTC1_4_RGBA".enum,
-        "TTF_ASTC_LDR_4x4_RGBA".enum,
-        "TTF_PVRTC2_4_RGB".enum("18"),
-        "TTF_PVRTC2_4_RGBA".enum,
-        "TTF_ETC2_EAC_R11".enum,
-        "TTF_ETC2_EAC_RG11".enum,
-        "TTF_RGBA32".enum("13"),
-        "TTF_RGB565".enum,
-        "TTF_BGR565".enum,
-        "TTF_RGBA4444".enum,
-        "TTF_ETC".enum("22"),
-        "TTF_BC1_OR_3".enum,
-        "TTF_RGB_HALF".enum,
-        "TTF_RGBA_HALF".enum,
-        "TTF_RGB_9E5".enum,
-        "TTF_ASTC_HDR_4x4_RGBA".enum("29"),
-        "TTF_ASTC_HDR_6x6_RGBA".enum,
-        "TTF_BC6HU_RGB".enum,
-        "TTF_NOSELECTION".enum(0x7fffffff)
+    ktx_transcode_fmt_e.values(
+        "TTF_ETC1_RGB".."0",
+        "TTF_ETC2_RGBA",
+        "TTF_BC1_RGB",
+        "TTF_BC3_RGBA",
+        "TTF_BC4_R",
+        "TTF_BC5_RG",
+        "TTF_BC7_RGBA",
+        "TTF_PVRTC1_4_RGB".."8",
+        "TTF_PVRTC1_4_RGBA",
+        "TTF_ASTC_LDR_4x4_RGBA",
+        "TTF_PVRTC2_4_RGB".."18",
+        "TTF_PVRTC2_4_RGBA",
+        "TTF_ETC2_EAC_R11",
+        "TTF_ETC2_EAC_RG11",
+        "TTF_RGBA32".."13",
+        "TTF_RGB565",
+        "TTF_BGR565",
+        "TTF_RGBA4444",
+        "TTF_ETC".."22",
+        "TTF_BC1_OR_3",
+        "TTF_RGB_HALF",
+        "TTF_RGBA_HALF",
+        "TTF_RGB_9E5",
+        "TTF_ASTC_HDR_4x4_RGBA".."29",
+        "TTF_ASTC_HDR_6x6_RGBA",
+        "TTF_BC6HU_RGB",
+        "TTF_NOSELECTION"..0x7fffffff
     )
 
-    EnumConstant(
-        "TF_PVRTC_DECODE_TO_NEXT_POW2".enum("2"),
-        "TF_TRANSCODE_ALPHA_DATA_TO_OPAQUE_FORMATS".enum("4"),
-        "TF_NO_ETC1S_CHROMA_FILTERING".enum("64"),
-        "TF_HIGH_QUALITY".enum("32")
+    ktx_transcode_flag_bits_e.values(
+        "TF_PVRTC_DECODE_TO_NEXT_POW2".."2",
+        "TF_TRANSCODE_ALPHA_DATA_TO_OPAQUE_FORMATS".."4",
+        "TF_NO_ETC1S_CHROMA_FILTERING".."64",
+        "TF_HIGH_QUALITY".."32"
     )
 
     ktx_error_code_e(

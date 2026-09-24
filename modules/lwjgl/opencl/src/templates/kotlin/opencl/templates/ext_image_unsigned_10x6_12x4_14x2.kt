@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val ext_image_unsigned_10x6_12x4_14x2 = "EXTImageUnsigned_10x6_12x4_14x2".nativeClassCL("ext_image_unsigned_10x6_12x4_14x2", EXT) {
-    IntConstant(
+    ints(
         "UNSIGNED_INT10X6_EXT"..0x10E6,
         "UNSIGNED_INT12X4_EXT"..0x10E7,
         "UNSIGNED_INT14X2_EXT"..0x10E8,

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_tiled_rendering = "QCOMTiledRendering".nativeClassGLES("QCOM_tiled_rendering", postfix = QCOM) {
-    IntConstant(
+    ints(
         "COLOR_BUFFER_BIT0_QCOM"..0x00000001,
         "COLOR_BUFFER_BIT1_QCOM"..0x00000002,
         "COLOR_BUFFER_BIT2_QCOM"..0x00000004,

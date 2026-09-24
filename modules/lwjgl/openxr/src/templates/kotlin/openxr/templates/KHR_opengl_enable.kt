@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_opengl_enable = "KHROpenGLEnable".nativeClassXR("KHR_opengl_enable", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_opengl_enable_SPEC_VERSION".."12"
     )
 
-    StringConstant(
+    strings(
         "KHR_OPENGL_ENABLE_EXTENSION_NAME".."XR_KHR_opengl_enable"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_GRAPHICS_BINDING_OPENGL_WIN32_KHR".."1000023000",
         "TYPE_GRAPHICS_BINDING_OPENGL_XLIB_KHR".."1000023001",
         "TYPE_GRAPHICS_BINDING_OPENGL_XCB_KHR".."1000023002",

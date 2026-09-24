@@ -8,22 +8,22 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_robustness = "ARBRobustness".nativeClassGL("ARB_robustness", postfix = ARB) {
-    IntConstant(
+    ints(
         "GUILTY_CONTEXT_RESET_ARB"..0x8253,
         "INNOCENT_CONTEXT_RESET_ARB"..0x8254,
         "UNKNOWN_CONTEXT_RESET_ARB"..0x8255
     )
 
-    IntConstant(
+    ints(
         "RESET_NOTIFICATION_STRATEGY_ARB"..0x8256
     )
 
-    IntConstant(
+    ints(
         "LOSE_CONTEXT_ON_RESET_ARB"..0x8252,
         "NO_RESET_NOTIFICATION_ARB"..0x8261
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAG_ROBUST_ACCESS_BIT_ARB"..0x00000004
     )
 

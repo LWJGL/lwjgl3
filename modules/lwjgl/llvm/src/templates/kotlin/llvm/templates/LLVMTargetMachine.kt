@@ -13,42 +13,42 @@ val LLVMTargetMachine = "LLVMTargetMachine".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    EnumConstant(
-        "CodeGenLevelNone".enum("0"),
-        "CodeGenLevelLess".enum,
-        "CodeGenLevelDefault".enum,
-        "CodeGenLevelAggressive".enum
+    LLVMCodeGenOptLevel.values(
+        "CodeGenLevelNone".."0",
+        "CodeGenLevelLess",
+        "CodeGenLevelDefault",
+        "CodeGenLevelAggressive"
     )
 
-    EnumConstant(
-        "RelocDefault".enum("0"),
-        "RelocStatic".enum,
-        "RelocPIC".enum,
-        "RelocDynamicNoPic".enum,
-        "RelocROPI".enum,
-        "RelocRWPI".enum,
-        "RelocROPI_RWPI".enum
+    LLVMRelocMode.values(
+        "RelocDefault".."0",
+        "RelocStatic",
+        "RelocPIC",
+        "RelocDynamicNoPic",
+        "RelocROPI",
+        "RelocRWPI",
+        "RelocROPI_RWPI"
     )
 
-    EnumConstant(
-        "CodeModelDefault".enum("0"),
-        "CodeModelJITDefault".enum,
-        "CodeModelTiny".enum,
-        "CodeModelSmall".enum,
-        "CodeModelKernel".enum,
-        "CodeModelMedium".enum,
-        "CodeModelLarge".enum
+    LLVMCodeModel.values(
+        "CodeModelDefault".."0",
+        "CodeModelJITDefault",
+        "CodeModelTiny",
+        "CodeModelSmall",
+        "CodeModelKernel",
+        "CodeModelMedium",
+        "CodeModelLarge"
     )
 
-    EnumConstant(
-        "AssemblyFile".enum("0"),
-        "ObjectFile".enum
+    LLVMCodeGenFileType.values(
+        "AssemblyFile".."0",
+        "ObjectFile"
     )
 
-    EnumConstant(
-        "GlobalISelAbortEnable".enum("0"),
-        "GlobalISelAbortDisable".enum,
-        "GlobalISelAbortDisableWithDiag".enum
+    LLVMGlobalISelAbortMode.values(
+        "GlobalISelAbortEnable".."0",
+        "GlobalISelAbortDisable",
+        "GlobalISelAbortDisableWithDiag"
     )
 
     LLVMTargetRef(

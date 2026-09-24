@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val ext_migrate_memobject = "EXTMigrateMemobject".nativeClassCL("ext_migrate_memobject", EXT) {
-    LongConstant(
+    longs(
         "MIGRATE_MEM_OBJECT_HOST_EXT".."1L << 0"
     )
 
-    IntConstant(
+    ints(
         "COMMAND_MIGRATE_MEM_OBJECT_EXT"..0x4040
     )
 

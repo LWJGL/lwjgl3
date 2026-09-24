@@ -8,23 +8,23 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_debug_output = "ARBDebugOutput".nativeClassGL("ARB_debug_output", postfix = ARB) {
-    IntConstant(
+    ints(
         "DEBUG_OUTPUT_SYNCHRONOUS_ARB"..0x8242
     )
 
-    IntConstant(
+    ints(
         "MAX_DEBUG_MESSAGE_LENGTH_ARB"..0x9143,
         "MAX_DEBUG_LOGGED_MESSAGES_ARB"..0x9144,
         "DEBUG_LOGGED_MESSAGES_ARB"..0x9145,
         "DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_ARB"..0x8243
     )
 
-    IntConstant(
+    ints(
         "DEBUG_CALLBACK_FUNCTION_ARB"..0x8244,
         "DEBUG_CALLBACK_USER_PARAM_ARB"..0x8245
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SOURCE_API_ARB"..0x8246,
         "DEBUG_SOURCE_WINDOW_SYSTEM_ARB"..0x8247,
         "DEBUG_SOURCE_SHADER_COMPILER_ARB"..0x8248,
@@ -33,7 +33,7 @@ val ARB_debug_output = "ARBDebugOutput".nativeClassGL("ARB_debug_output", postfi
         "DEBUG_SOURCE_OTHER_ARB"..0x824B
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_ERROR_ARB"..0x824C,
         "DEBUG_TYPE_DEPRECATED_BEHAVIOR_ARB"..0x824D,
         "DEBUG_TYPE_UNDEFINED_BEHAVIOR_ARB"..0x824E,
@@ -42,7 +42,7 @@ val ARB_debug_output = "ARBDebugOutput".nativeClassGL("ARB_debug_output", postfi
         "DEBUG_TYPE_OTHER_ARB"..0x8251
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SEVERITY_HIGH_ARB"..0x9146,
         "DEBUG_SEVERITY_MEDIUM_ARB"..0x9147,
         "DEBUG_SEVERITY_LOW_ARB"..0x9148

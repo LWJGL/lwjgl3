@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_extended_result_name_lengths = "KHRExtendedResultNameLengths".nativeClassXR("KHR_extended_result_name_lengths", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_extended_result_name_lengths_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_EXTENDED_RESULT_NAME_LENGTHS_EXTENSION_NAME".."XR_KHR_extended_result_name_lengths"
     )
 
-    EnumConstant(
+    ints(
         "MAX_RESULT_STRING_SIZE_EXTENDED_KHR".."256"
     )
 

@@ -29,7 +29,7 @@ const val QUERY_TARGETS =
 val GL15 = "GL15".nativeClassGL("GL15") {
     extends = GL14
 
-    IntConstant(
+    ints(
         "FOG_COORD_SRC"..0x8450,
         "FOG_COORD"..0x8451,
         "CURRENT_FOG_COORD"..0x8453,
@@ -48,12 +48,12 @@ val GL15 = "GL15".nativeClassGL("GL15") {
 
     // ARB_vertex_buffer_object
 
-    IntConstant(
+    ints(
         "ARRAY_BUFFER"..0x8892,
         "ELEMENT_ARRAY_BUFFER"..0x8893
     )
 
-    IntConstant(
+    ints(
         "ARRAY_BUFFER_BINDING"..0x8894,
         "ELEMENT_ARRAY_BUFFER_BINDING"..0x8895,
         "VERTEX_ARRAY_BUFFER_BINDING"..0x8896,
@@ -67,11 +67,11 @@ val GL15 = "GL15".nativeClassGL("GL15") {
         "WEIGHT_ARRAY_BUFFER_BINDING"..0x889E
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_BUFFER_BINDING"..0x889F
     )
 
-    IntConstant(
+    ints(
         "STREAM_DRAW"..0x88E0,
         "STREAM_READ"..0x88E1,
         "STREAM_COPY"..0x88E2,
@@ -83,20 +83,20 @@ val GL15 = "GL15".nativeClassGL("GL15") {
         "DYNAMIC_COPY"..0x88EA
     )
 
-    IntConstant(
+    ints(
         "READ_ONLY"..0x88B8,
         "WRITE_ONLY"..0x88B9,
         "READ_WRITE"..0x88BA
     )
 
-    IntConstant(
+    ints(
         "BUFFER_SIZE"..0x8764,
         "BUFFER_USAGE"..0x8765,
         "BUFFER_ACCESS"..0x88BB,
         "BUFFER_MAPPED"..0x88BC
     )
 
-    IntConstant(
+    ints(
         "BUFFER_MAP_POINTER"..0x88BD
     )
 
@@ -114,16 +114,16 @@ val GL15 = "GL15".nativeClassGL("GL15") {
 
     // ARB_occlusion_query
 
-    IntConstant(
+    ints(
         "SAMPLES_PASSED"..0x8914
     )
 
-    IntConstant(
+    ints(
         "QUERY_COUNTER_BITS"..0x8864,
         "CURRENT_QUERY"..0x8865
     )
 
-    IntConstant(
+    ints(
         "QUERY_RESULT"..0x8866,
         "QUERY_RESULT_AVAILABLE"..0x8867
     )

@@ -19,7 +19,7 @@ val PARAM_VALUE_SIZE = AutoSize("param_value")..Parameter(size_t, "param_value_s
 val PARAM_VALUE_SIZE_RET = Check(1)..nullable..Parameter(size_t.p, "param_value_size_ret")
 
 val CL10 = "CL10".nativeClassCL("CL10") {
-    IntConstant(
+    ints(
         "SUCCESS".."0",
         // We use expr here so that they are not converted to hex by the generator.
         "DEVICE_NOT_FOUND".."-1",
@@ -69,16 +69,16 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "INVALID_GLOBAL_WORK_SIZE".."-63"
     )
 
-    IntConstant(
+    ints(
         "VERSION_1_0".."1"
     )
 
-    IntConstant(
+    ints(
         "FALSE".."0",
         "TRUE".."1"
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_PROFILE"..0x0900,
         "PLATFORM_VERSION"..0x0901,
         "PLATFORM_NAME"..0x0902,
@@ -86,7 +86,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "PLATFORM_EXTENSIONS"..0x0904
     )
 
-    LongConstant(
+    longs(
         "DEVICE_TYPE_DEFAULT".."1L << 0",
         "DEVICE_TYPE_CPU".."1L << 1",
         "DEVICE_TYPE_GPU".."1L << 2",
@@ -94,7 +94,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "DEVICE_TYPE_ALL"..0xFFFFFFFFL
     )
 
-    IntConstant(
+    ints(
         "DEVICE_TYPE"..0x1000,
         "DEVICE_VENDOR_ID"..0x1001,
         "DEVICE_MAX_COMPUTE_UNITS"..0x1002,
@@ -147,7 +147,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "DEVICE_PLATFORM"..0x1031
     )
 
-    LongConstant(
+    longs(
         "FP_DENORM".."1L << 0",
         "FP_INF_NAN".."1L << 1",
         "FP_ROUND_TO_NEAREST".."1L << 2",
@@ -156,45 +156,45 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "FP_FMA".."1L << 5"
     )
 
-    IntConstant(
+    ints(
         "NONE"..0x0,
         "READ_ONLY_CACHE"..0x1,
         "READ_WRITE_CACHE"..0x2
     )
 
-    IntConstant(
+    ints(
         "LOCAL"..0x1,
         "GLOBAL"..0x2
     )
 
-    LongConstant(
+    longs(
         "EXEC_KERNEL".."1L << 0",
         "EXEC_NATIVE_KERNEL".."1L << 1"
     )
 
-    LongConstant(
+    longs(
         "QUEUE_OUT_OF_ORDER_EXEC_MODE_ENABLE".."1L << 0",
         "QUEUE_PROFILING_ENABLE".."1L << 1"
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_REFERENCE_COUNT"..0x1080,
         "CONTEXT_DEVICES"..0x1081,
         "CONTEXT_PROPERTIES"..0x1082
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_PLATFORM"..0x1084
     )
 
-    IntConstant(
+    ints(
         "QUEUE_CONTEXT"..0x1090,
         "QUEUE_DEVICE"..0x1091,
         "QUEUE_REFERENCE_COUNT"..0x1092,
         "QUEUE_PROPERTIES"..0x1093
     )
 
-    LongConstant(
+    longs(
         "MEM_READ_WRITE".."1L << 0",
         "MEM_WRITE_ONLY".."1L << 1",
         "MEM_READ_ONLY".."1L << 2",
@@ -203,7 +203,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "MEM_COPY_HOST_PTR".."1L << 5"
     )
 
-    IntConstant(
+    ints(
         "R"..0x10B0,
         "A"..0x10B1,
         "RG"..0x10B2,
@@ -216,7 +216,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "LUMINANCE"..0x10B9
     )
 
-    IntConstant(
+    ints(
         "SNORM_INT8"..0x10D0,
         "SNORM_INT16"..0x10D1,
         "UNORM_INT8"..0x10D2,
@@ -234,13 +234,13 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "FLOAT"..0x10DE
     )
 
-    IntConstant(
+    ints(
         "MEM_OBJECT_BUFFER"..0x10F0,
         "MEM_OBJECT_IMAGE2D"..0x10F1,
         "MEM_OBJECT_IMAGE3D"..0x10F2
     )
 
-    IntConstant(
+    ints(
         "MEM_TYPE"..0x1100,
         "MEM_FLAGS"..0x1101,
         "MEM_SIZE"..0x1102,
@@ -250,7 +250,7 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "MEM_CONTEXT"..0x1106
     )
 
-    IntConstant(
+    ints(
         "IMAGE_FORMAT"..0x1110,
         "IMAGE_ELEMENT_SIZE"..0x1111,
         "IMAGE_ROW_PITCH"..0x1112,
@@ -260,19 +260,19 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "IMAGE_DEPTH"..0x1116
     )
 
-    IntConstant(
+    ints(
         "ADDRESS_NONE"..0x1130,
         "ADDRESS_CLAMP_TO_EDGE"..0x1131,
         "ADDRESS_CLAMP"..0x1132,
         "ADDRESS_REPEAT"..0x1133
     )
 
-    IntConstant(
+    ints(
         "FILTER_NEAREST"..0x1140,
         "FILTER_LINEAR"..0x1141
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_REFERENCE_COUNT"..0x1150,
         "SAMPLER_CONTEXT"..0x1151,
         "SAMPLER_NORMALIZED_COORDS"..0x1152,
@@ -280,12 +280,12 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "SAMPLER_FILTER_MODE"..0x1154
     )
 
-    LongConstant(
+    longs(
         "MAP_READ".."1L << 0",
         "MAP_WRITE".."1L << 1"
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_REFERENCE_COUNT"..0x1160,
         "PROGRAM_CONTEXT"..0x1161,
         "PROGRAM_NUM_DEVICES"..0x1162,
@@ -295,20 +295,20 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "PROGRAM_BINARIES"..0x1166
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_BUILD_STATUS"..0x1181,
         "PROGRAM_BUILD_OPTIONS"..0x1182,
         "PROGRAM_BUILD_LOG"..0x1183
     )
 
-    IntConstant(
+    ints(
         "BUILD_SUCCESS".."0",
         "BUILD_NONE".."-1",
         "BUILD_ERROR".."-2",
         "BUILD_IN_PROGRESS".."-3"
     )
 
-    IntConstant(
+    ints(
         "KERNEL_FUNCTION_NAME"..0x1190,
         "KERNEL_NUM_ARGS"..0x1191,
         "KERNEL_REFERENCE_COUNT"..0x1192,
@@ -316,20 +316,20 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "KERNEL_PROGRAM"..0x1194
     )
 
-    IntConstant(
+    ints(
         "KERNEL_WORK_GROUP_SIZE"..0x11B0,
         "KERNEL_COMPILE_WORK_GROUP_SIZE"..0x11B1,
         "KERNEL_LOCAL_MEM_SIZE"..0x11B2
     )
 
-    IntConstant(
+    ints(
         "EVENT_COMMAND_QUEUE"..0x11D0,
         "EVENT_COMMAND_TYPE"..0x11D1,
         "EVENT_REFERENCE_COUNT"..0x11D2,
         "EVENT_COMMAND_EXECUTION_STATUS"..0x11D3
     )
 
-    IntConstant(
+    ints(
         "COMMAND_NDRANGE_KERNEL"..0x11F0,
         "COMMAND_TASK"..0x11F1,
         "COMMAND_NATIVE_KERNEL"..0x11F2,
@@ -349,14 +349,14 @@ val CL10 = "CL10".nativeClassCL("CL10") {
         "COMMAND_RELEASE_GL_OBJECTS"..0x1200
     )
 
-    IntConstant(
+    ints(
         "COMPLETE"..0x0,
         "RUNNING"..0x1,
         "SUBMITTED"..0x2,
         "QUEUED"..0x3
     )
 
-    IntConstant(
+    ints(
         "PROFILING_COMMAND_QUEUED"..0x1280,
         "PROFILING_COMMAND_SUBMIT"..0x1281,
         "PROFILING_COMMAND_START"..0x1282,

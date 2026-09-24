@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_vertex_attrib_integer_64bit = "NVVertexAttribInteger64bit".nativeClassGL("NV_vertex_attrib_integer_64bit", postfix = NV) {
-    IntConstant(
+    ints(
         "INT64_NV"..0x140E,
         "UNSIGNED_INT64_NV"..0x140F
     )

@@ -12,10 +12,10 @@ val msdfGenExt = "MSDFGenExt".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefi
 #define MSDFGEN_DYNAMIC_FREETYPE
 #include "msdfgen-ext-c.h"""")
 
-    EnumConstant(
-        "FONT_SCALING_NONE".enum("0"),
-        "FONT_SCALING_EM_NORMALIZED".enum,
-        "FONT_SCALING_LEGACY".enum
+    ints(
+        "FONT_SCALING_NONE".."0",
+        "FONT_SCALING_EM_NORMALIZED".."1",
+        "FONT_SCALING_LEGACY".."2"
     )
 
     // FreeType extensions

@@ -8,20 +8,20 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_tessellation_shader = "ARBTessellationShader".nativeClassGL("ARB_tessellation_shader") {
-    IntConstant(
+    ints(
         "PATCHES"..0xE
     )
 
-    IntConstant(
+    ints(
         "PATCH_VERTICES"..0x8E72
     )
 
-    IntConstant(
+    ints(
         "PATCH_DEFAULT_INNER_LEVEL"..0x8E73,
         "PATCH_DEFAULT_OUTER_LEVEL"..0x8E74
     )
 
-    IntConstant(
+    ints(
         "TESS_CONTROL_OUTPUT_VERTICES"..0x8E75,
         "TESS_GEN_MODE"..0x8E76,
         "TESS_GEN_SPACING"..0x8E77,
@@ -29,16 +29,16 @@ val ARB_tessellation_shader = "ARBTessellationShader".nativeClassGL("ARB_tessell
         "TESS_GEN_POINT_MODE"..0x8E79
     )
 
-    IntConstant(
+    ints(
         "ISOLINES"..0x8E7A
     )
 
-    IntConstant(
+    ints(
         "FRACTIONAL_ODD"..0x8E7B,
         "FRACTIONAL_EVEN"..0x8E7C
     )
 
-    IntConstant(
+    ints(
         "MAX_PATCH_VERTICES"..0x8E7D,
         "MAX_TESS_GEN_LEVEL"..0x8E7E,
         "MAX_TESS_CONTROL_UNIFORM_COMPONENTS"..0x8E7F,
@@ -57,12 +57,12 @@ val ARB_tessellation_shader = "ARBTessellationShader".nativeClassGL("ARB_tessell
         "MAX_COMBINED_TESS_EVALUATION_UNIFORM_COMPONENTS"..0x8E1F
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BLOCK_REFERENCED_BY_TESS_CONTROL_SHADER"..0x84F0,
         "UNIFORM_BLOCK_REFERENCED_BY_TESS_EVALUATION_SHADER"..0x84F1
     )
 
-    IntConstant(
+    ints(
         "TESS_EVALUATION_SHADER"..0x8E87,
         "TESS_CONTROL_SHADER"..0x8E88
     )

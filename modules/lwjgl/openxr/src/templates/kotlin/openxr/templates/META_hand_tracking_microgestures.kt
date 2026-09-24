@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_hand_tracking_microgestures = "METAHandTrackingMicrogestures".nativeClassXR("META_hand_tracking_microgestures", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_hand_tracking_microgestures_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_HAND_TRACKING_MICROGESTURES_EXTENSION_NAME".."XR_META_hand_tracking_microgestures"
     )
 }

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_polygon_offset_clamp = "EXTPolygonOffsetClamp".nativeClassGL("EXT_polygon_offset_clamp", postfix = EXT) {
-    IntConstant(
+    ints(
         "POLYGON_OFFSET_CLAMP_EXT"..0x8E1B
     )
 

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val IMG_relaxed_line_rasterization = "IMGRelaxedLineRasterization".nativeClassVK("IMG_relaxed_line_rasterization", type = "device", postfix = "IMG") {
-    IntConstant(
+    ints(
         "IMG_RELAXED_LINE_RASTERIZATION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "IMG_RELAXED_LINE_RASTERIZATION_EXTENSION_NAME".."VK_IMG_relaxed_line_rasterization"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_RELAXED_LINE_RASTERIZATION_FEATURES_IMG".."1000110000"
     )
 }

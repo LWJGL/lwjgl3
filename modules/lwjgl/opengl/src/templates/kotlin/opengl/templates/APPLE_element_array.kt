@@ -9,15 +9,15 @@ import opengl.*
 import opengl.BufferType.*
 
 val APPLE_element_array = "APPLEElementArray".nativeClassGL("APPLE_element_array") {
-    IntConstant(
+    ints(
         "ELEMENT_ARRAY_APPLE"..0x8A0C
     )
 
-    IntConstant(
+    ints(
         "ELEMENT_ARRAY_TYPE_APPLE"..0x8A0D
     )
 
-    IntConstant(
+    ints(
         "ELEMENT_ARRAY_POINTER_APPLE"..0x8A0E
     )
 

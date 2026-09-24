@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_mirror_clamp_to_edge = "EXTTextureMirrorClampToEdge".nativeClassGLES("EXT_texture_mirror_clamp_to_edge", postfix = EXT) {
-    IntConstant(
+    ints(
         "MIRROR_CLAMP_TO_EDGE_EXT"..0x8743
     )
 }

@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_buffer_age = "EXTBufferAge".nativeClassEGL("EXT_buffer_age", postfix = EXT) {
-    IntConstant(
+    ints(
         "BUFFER_AGE_EXT"..0x313D
     )
 }

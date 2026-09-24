@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_sample_shading = "ARBSampleShading".nativeClassGL("ARB_sample_shading", postfix = ARB) {
-    IntConstant(
+    ints(
         "SAMPLE_SHADING_ARB"..0x8C36
     )
 
-    IntConstant(
+    ints(
         "MIN_SAMPLE_SHADING_VALUE_ARB"..0x8C37
     )
 

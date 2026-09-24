@@ -47,11 +47,11 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_draw_indirect
 
-    IntConstant(
+    ints(
         "DRAW_INDIRECT_BUFFER"..0x8F3F
     )
 
-    IntConstant(
+    ints(
         "DRAW_INDIRECT_BUFFER_BINDING"..0x8F43
     )
 
@@ -76,11 +76,11 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_gpu_shader5
 
-    IntConstant(
+    ints(
         "GEOMETRY_SHADER_INVOCATIONS"..0x887F
     )
 
-    IntConstant(
+    ints(
         "MAX_GEOMETRY_SHADER_INVOCATIONS"..0x8E5A,
         "MIN_FRAGMENT_INTERPOLATION_OFFSET"..0x8E5B,
         "MAX_FRAGMENT_INTERPOLATION_OFFSET"..0x8E5C,
@@ -89,7 +89,7 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_gpu_shader_fp64
 
-    IntConstant(
+    ints(
         "DOUBLE_VEC2"..0x8FFC,
         "DOUBLE_VEC3"..0x8FFD,
         "DOUBLE_VEC4"..0x8FFE,
@@ -265,11 +265,11 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_sample_shading
 
-    IntConstant(
+    ints(
         "SAMPLE_SHADING"..0x8C36
     )
 
-    IntConstant(
+    ints(
         "MIN_SAMPLE_SHADING_VALUE"..0x8C37
     )
 
@@ -281,7 +281,7 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_shader_subroutine
 
-    IntConstant(
+    ints(
         "ACTIVE_SUBROUTINES"..0x8DE5,
         "ACTIVE_SUBROUTINE_UNIFORMS"..0x8DE6,
         "ACTIVE_SUBROUTINE_UNIFORM_LOCATIONS"..0x8E47,
@@ -289,12 +289,12 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
         "ACTIVE_SUBROUTINE_UNIFORM_MAX_LENGTH"..0x8E49
     )
 
-    IntConstant(
+    ints(
         "MAX_SUBROUTINES"..0x8DE7,
         "MAX_SUBROUTINE_UNIFORM_LOCATIONS"..0x8DE8
     )
 
-    IntConstant(
+    ints(
         "NUM_COMPATIBLE_SUBROUTINES"..0x8E4A,
         "COMPATIBLE_SUBROUTINES"..0x8E4B
     )
@@ -378,20 +378,20 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_tesselation_shader
 
-    IntConstant(
+    ints(
         "PATCHES"..0xE
     )
 
-    IntConstant(
+    ints(
         "PATCH_VERTICES"..0x8E72
     )
 
-    IntConstant(
+    ints(
         "PATCH_DEFAULT_INNER_LEVEL"..0x8E73,
         "PATCH_DEFAULT_OUTER_LEVEL"..0x8E74
     )
 
-    IntConstant(
+    ints(
         "TESS_CONTROL_OUTPUT_VERTICES"..0x8E75,
         "TESS_GEN_MODE"..0x8E76,
         "TESS_GEN_SPACING"..0x8E77,
@@ -399,16 +399,16 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
         "TESS_GEN_POINT_MODE"..0x8E79
     )
 
-    IntConstant(
+    ints(
         "ISOLINES"..0x8E7A
     )
 
-    IntConstant(
+    ints(
         "FRACTIONAL_ODD"..0x8E7B,
         "FRACTIONAL_EVEN"..0x8E7C
     )
 
-    IntConstant(
+    ints(
         "MAX_PATCH_VERTICES"..0x8E7D,
         "MAX_TESS_GEN_LEVEL"..0x8E7E,
         "MAX_TESS_CONTROL_UNIFORM_COMPONENTS"..0x8E7F,
@@ -427,12 +427,12 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
         "MAX_COMBINED_TESS_EVALUATION_UNIFORM_COMPONENTS"..0x8E1F
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BLOCK_REFERENCED_BY_TESS_CONTROL_SHADER"..0x84F0,
         "UNIFORM_BLOCK_REFERENCED_BY_TESS_EVALUATION_SHADER"..0x84F1
     )
 
-    IntConstant(
+    ints(
         "TESS_EVALUATION_SHADER"..0x8E87,
         "TESS_CONTROL_SHADER"..0x8E88
     )
@@ -455,19 +455,19 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_texture_cube_map_array
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_ARRAY"..0x9009
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_CUBE_MAP_ARRAY"..0x900A
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_CUBE_MAP_ARRAY"..0x900B
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_CUBE_MAP_ARRAY"..0x900C,
         "SAMPLER_CUBE_MAP_ARRAY_SHADOW"..0x900D,
         "INT_SAMPLER_CUBE_MAP_ARRAY"..0x900E,
@@ -476,18 +476,18 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_texture_gather
 
-    IntConstant(
+    ints(
         "MIN_PROGRAM_TEXTURE_GATHER_OFFSET"..0x8E5E,
         "MAX_PROGRAM_TEXTURE_GATHER_OFFSET"..0x8E5F
     )
 
     // ARB_transform_feedback2
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK"..0x8E22
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_PAUSED"..0x8E23,
         "TRANSFORM_FEEDBACK_BUFFER_ACTIVE"..0x8E24,
         "TRANSFORM_FEEDBACK_BINDING"..0x8E25
@@ -533,7 +533,7 @@ val GL40C = "GL40C".nativeClassGL("GL40C") {
 
     // ARB_transform_feedback3
 
-    IntConstant(
+    ints(
         "MAX_TRANSFORM_FEEDBACK_BUFFERS"..0x8E70,
         "MAX_VERTEX_STREAMS"..0x8E71
     )

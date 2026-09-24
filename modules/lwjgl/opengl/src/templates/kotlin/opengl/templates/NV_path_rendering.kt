@@ -12,7 +12,7 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "static org.lwjgl.opengl.GL11.*"
     )
 
-    ByteConstant(
+    bytes(
         "CLOSE_PATH_NV"..(0x00).b,
         "MOVE_TO_NV"..(0x02).b,
         "RELATIVE_MOVE_TO_NV"..(0x03).b,
@@ -60,34 +60,34 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "RELATIVE_ARC_TO_NV"..(0xFF).b
     )
 
-    IntConstant(
+    ints(
         "PATH_FORMAT_SVG_NV"..0x9070,
         "PATH_FORMAT_PS_NV"..0x9071
     )
 
-    IntConstant(
+    ints(
         "STANDARD_FONT_NAME_NV"..0x9072,
         "SYSTEM_FONT_NAME_NV"..0x9073,
         "FILE_NAME_NV"..0x9074
     )
 
-    IntConstant(
+    ints(
         "STANDARD_FONT_FORMAT_NV"..0x936C
     )
 
-    IntConstant(
+    ints(
         "SKIP_MISSING_GLYPH_NV"..0x90A9,
         "USE_MISSING_GLYPH_NV"..0x90AA
     )
 
-    IntConstant(
+    ints(
         "FONT_GLYPHS_AVAILABLE_NV"..0x9368,
         "FONT_TARGET_UNAVAILABLE_NV"..0x9369,
         "FONT_UNAVAILABLE_NV"..0x936A,
         "FONT_UNINTELLIGIBLE_NV"..0x936B
     )
 
-    IntConstant(
+    ints(
         "PATH_STROKE_WIDTH_NV"..0x9075,
         "PATH_INITIAL_END_CAP_NV"..0x9077,
         "PATH_TERMINAL_END_CAP_NV"..0x9078,
@@ -106,31 +106,31 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "PATH_STROKE_BOUND_NV"..0x9086
     )
 
-    IntConstant(
+    ints(
         "PATH_END_CAPS_NV"..0x9076,
         "PATH_DASH_CAPS_NV"..0x907B
     )
 
-    IntConstant(
+    ints(
         "COUNT_UP_NV"..0x9088,
         "COUNT_DOWN_NV"..0x9089
     )
 
-    IntConstant(
+    ints(
         "PRIMARY_COLOR_NV"..0x852C,
         "SECONDARY_COLOR_NV"..0x852D
     )
 
-    IntConstant(
+    ints(
         "PATH_OBJECT_BOUNDING_BOX_NV"..0x908A
     )
 
-    IntConstant(
+    ints(
         "CONVEX_HULL_NV"..0x908B,
         "BOUNDING_BOX_NV"..0x908D
     )
 
-    IntConstant(
+    ints(
         "TRANSLATE_X_NV"..0x908E,
         "TRANSLATE_Y_NV"..0x908F,
         "TRANSLATE_2D_NV"..0x9090,
@@ -141,16 +141,16 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "TRANSPOSE_AFFINE_3D_NV"..0x9098
     )
 
-    IntConstant(
+    ints(
         "UTF8_NV"..0x909A,
         "UTF16_NV"..0x909B
     )
 
-    IntConstant(
+    ints(
         "BOUNDING_BOX_OF_BOUNDING_BOXES_NV"..0x909C
     )
 
-    IntConstant(
+    ints(
         "PATH_COMMAND_COUNT_NV"..0x909D,
         "PATH_COORD_COUNT_NV"..0x909E,
         "PATH_DASH_ARRAY_COUNT_NV"..0x909F,
@@ -159,29 +159,29 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "PATH_STROKE_BOUNDING_BOX_NV"..0x90A2
     )
 
-    IntConstant(
+    ints(
         "SQUARE_NV"..0x90A3,
         "ROUND_NV"..0x90A4,
         "TRIANGULAR_NV"..0x90A5
     )
 
-    IntConstant(
+    ints(
         "BEVEL_NV"..0x90A6,
         "MITER_REVERT_NV"..0x90A7,
         "MITER_TRUNCATE_NV"..0x90A8
     )
 
-    IntConstant(
+    ints(
         "MOVE_TO_RESETS_NV"..0x90B5,
         "MOVE_TO_CONTINUES_NV"..0x90B6
     )
 
-    IntConstant(
+    ints(
         "BOLD_BIT_NV"..0x01,
         "ITALIC_BIT_NV"..0x02
     )
 
-    IntConstant(
+    ints(
         "PATH_ERROR_POSITION_NV"..0x90AB,
         "PATH_FOG_GEN_MODE_NV"..0x90AC,
         "PATH_STENCIL_FUNC_NV"..0x90B7,
@@ -192,7 +192,7 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "PATH_COVER_DEPTH_FUNC_NV"..0x90BF
     )
 
-    IntConstant(
+    ints(
         "GLYPH_WIDTH_BIT_NV"..0x01,
         "GLYPH_HEIGHT_BIT_NV"..0x02,
         "GLYPH_HORIZONTAL_BEARING_X_BIT_NV"..0x04,
@@ -218,30 +218,30 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "FONT_NUM_GLYPH_INDICES_BIT_NV"..0x20000000
     )
 
-    IntConstant(
+    ints(
         "ACCUM_ADJACENT_PAIRS_NV"..0x90AD,
         "ADJACENT_PAIRS_NV"..0x90AE,
         "FIRST_TO_REST_NV"..0x90AF
     )
 
-    IntConstant(
+    ints(
         "PATH_GEN_MODE_NV"..0x90B0,
         "PATH_GEN_COEFF_NV"..0x90B1
     )
 
-    IntConstant(
+    ints(
         "PATH_GEN_COLOR_FORMAT_NV"..0x90B2
     )
 
-    IntConstant(
+    ints(
         "PATH_GEN_COMPONENTS_NV"..0x90B3
     )
 
-    IntConstant(
+    ints(
         "FRAGMENT_INPUT_NV"..0x936D
     )
 
-    IntConstant(
+    ints(
         "PATH_PROJECTION_NV"..0x1701,
         "PATH_MODELVIEW_NV"..0x1700,
         "PATH_MODELVIEW_STACK_DEPTH_NV"..0x0BA3,
@@ -254,7 +254,7 @@ val NV_path_rendering = "NVPathRendering".nativeClassGL("NV_path_rendering", pos
         "PATH_TRANSPOSE_PROJECTION_MATRIX_NV"..0x84E4
     )
 
-    IntConstant(
+    ints(
         "2_BYTES_NV"..0x1407,
         "3_BYTES_NV"..0x1408,
         "4_BYTES_NV"..0x1409,

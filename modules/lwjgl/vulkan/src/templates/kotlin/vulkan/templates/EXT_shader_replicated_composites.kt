@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_shader_replicated_composites = "EXTShaderReplicatedComposites".nativeClassVK("EXT_shader_replicated_composites", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SHADER_REPLICATED_COMPOSITES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SHADER_REPLICATED_COMPOSITES_EXTENSION_NAME".."VK_EXT_shader_replicated_composites"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT".."1000564000"
     )
 }

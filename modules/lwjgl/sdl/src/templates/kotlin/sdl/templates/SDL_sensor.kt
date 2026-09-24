@@ -8,18 +8,18 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_sensor = "SDLSensor".nativeClassSDL("SDL_sensor") {
-    FloatConstant("STANDARD_GRAVITY"..9.80665f)
+    floats("STANDARD_GRAVITY"..9.80665f)
 
-    EnumConstant(
-        "SENSOR_INVALID".enum("-1"),
-        "SENSOR_UNKNOWN".enum,
-        "SENSOR_ACCEL".enum,
-        "SENSOR_GYRO".enum,
-        "SENSOR_ACCEL_L".enum,
-        "SENSOR_GYRO_L".enum,
-        "SENSOR_ACCEL_R".enum,
-        "SENSOR_GYRO_R".enum,
-        "SENSOR_COUNT".enum
+    SDL_SensorType.values(
+        "SENSOR_INVALID".."-1",
+        "SENSOR_UNKNOWN",
+        "SENSOR_ACCEL",
+        "SENSOR_GYRO",
+        "SENSOR_ACCEL_L",
+        "SENSOR_GYRO_L",
+        "SENSOR_ACCEL_R",
+        "SENSOR_GYRO_R",
+        "SENSOR_COUNT"
     )
 
     SDL_SensorID.p(

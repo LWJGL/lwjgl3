@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val QCOM_tracking_optimization_settings = "QCOMTrackingOptimizationSettings".nativeClassXR("QCOM_tracking_optimization_settings", type = "instance", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_tracking_optimization_settings_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "QCOM_TRACKING_OPTIMIZATION_SETTINGS_EXTENSION_NAME".."XR_QCOM_tracking_optimization_settings"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_HINT_ALREADY_SET_QCOM".."-1000306000"
     )
 
-    EnumConstant(
+    XrTrackingOptimizationSettingsHintQCOM.values(
         "TRACKING_OPTIMIZATION_SETTINGS_HINT_NONE_QCOM".."0",
         "TRACKING_OPTIMIZATION_SETTINGS_HINT_LONG_RANGE_PRIORIZATION_QCOM".."1",
         "TRACKING_OPTIMIZATION_SETTINGS_HINT_LONG_RANGE_PRIORITIZATION_QCOM".."1",
@@ -33,7 +33,7 @@ val QCOM_tracking_optimization_settings = "QCOMTrackingOptimizationSettings".nat
         "TRACKING_OPTIMIZATION_SETTINGS_HINT_HIGH_POWER_PRIORITIZATION_QCOM".."4"
     )
 
-    EnumConstant(
+    XrTrackingOptimizationSettingsDomainQCOM.values(
         "TRACKING_OPTIMIZATION_SETTINGS_DOMAIN_ALL_QCOM".."1"
     )
 

@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_packed_depth_stencil = "NVPackedDepthStencil".nativeClassGL("NV_packed_depth_stencil", postfix = NV) {
-    IntConstant(
+    ints(
         "DEPTH_STENCIL_NV"..0x84F9
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_24_8_NV"..0x84FA
     )
 }

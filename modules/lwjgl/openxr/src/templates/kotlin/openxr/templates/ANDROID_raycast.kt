@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_raycast = "ANDROIDRaycast".nativeClassXR("ANDROID_raycast", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_raycast_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_RAYCAST_EXTENSION_NAME".."XR_ANDROID_raycast"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_RAYCAST_INFO_ANDROID".."1000463000",
         "TYPE_RAYCAST_HIT_RESULTS_ANDROID".."1000463001"
     )
 
-    EnumConstant(
+    XrTrackableTypeANDROID.values(
         "TRACKABLE_TYPE_DEPTH_ANDROID".."1000463000"
     )
 

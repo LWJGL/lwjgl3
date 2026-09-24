@@ -9,34 +9,34 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_keyboard_tracking = "FBKeyboardTracking".nativeClassXR("FB_keyboard_tracking", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_keyboard_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_KEYBOARD_TRACKING_EXTENSION_NAME".."XR_FB_keyboard_tracking"
     )
 
-    EnumConstant(
+    ints(
         "MAX_KEYBOARD_TRACKING_NAME_SIZE_FB".."128"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_KEYBOARD_TRACKING_PROPERTIES_FB".."1000116002",
         "TYPE_KEYBOARD_TRACKING_QUERY_FB".."1000116004",
         "TYPE_KEYBOARD_SPACE_CREATE_INFO_FB".."1000116009"
     )
 
-    EnumConstant(
-        "KEYBOARD_TRACKING_EXISTS_BIT_FB".enum(0x00000001),
-        "KEYBOARD_TRACKING_LOCAL_BIT_FB".enum(0x00000002),
-        "KEYBOARD_TRACKING_REMOTE_BIT_FB".enum(0x00000004),
-        "KEYBOARD_TRACKING_CONNECTED_BIT_FB".enum(0x00000008)
+    XrKeyboardTrackingFlagBitsFB.values(
+        "KEYBOARD_TRACKING_EXISTS_BIT_FB"..0x00000001,
+        "KEYBOARD_TRACKING_LOCAL_BIT_FB"..0x00000002,
+        "KEYBOARD_TRACKING_REMOTE_BIT_FB"..0x00000004,
+        "KEYBOARD_TRACKING_CONNECTED_BIT_FB"..0x00000008
     )
 
-    EnumConstant(
-        "KEYBOARD_TRACKING_QUERY_LOCAL_BIT_FB".enum(0x00000002),
-        "KEYBOARD_TRACKING_QUERY_REMOTE_BIT_FB".enum(0x00000004)
+    XrKeyboardTrackingQueryFlagBitsFB.values(
+        "KEYBOARD_TRACKING_QUERY_LOCAL_BIT_FB"..0x00000002,
+        "KEYBOARD_TRACKING_QUERY_REMOTE_BIT_FB"..0x00000004
     )
 
     XrResult(

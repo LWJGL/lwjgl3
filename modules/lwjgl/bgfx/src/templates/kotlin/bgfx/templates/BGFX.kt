@@ -8,15 +8,15 @@ import bgfx.*
 import org.lwjgl.generator.*
 
 val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx_", binding = BGFX_BINDING) {
-    IntConstant(
+    ints(
         "API_VERSION".."157"
     )
 
-    ShortConstant(
+    shorts(
         "INVALID_HANDLE"..0xFFFF.s
     )
 
-    LongConstant(
+    longs(
         "STATE_WRITE_R"..0x0000000000000001L,
         "STATE_WRITE_G"..0x0000000000000002L,
         "STATE_WRITE_B"..0x0000000000000004L,
@@ -83,7 +83,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         """
     )
 
-    LongConstant(
+    longs(
         "STATE_DEPTH_TEST_MASK"..0x00000000000000f0L,
         "STATE_BLEND_MASK"..0x000000000ffff000L,
         "STATE_BLEND_EQUATION_MASK"..0x00000003f0000000L,
@@ -95,7 +95,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "STATE_MASK".."0xffffffffffffffffL"
     )
 
-    IntConstant(
+    ints(
         "STATE_DEPTH_TEST_SHIFT".."4",
         "STATE_BLEND_SHIFT".."12",
         "STATE_BLEND_EQUATION_SHIFT".."28",
@@ -106,7 +106,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "STATE_RESERVED_SHIFT".."61"
     )
 
-    IntConstant(
+    ints(
         "STENCIL_TEST_LESS"..0x00010000,
         "STENCIL_TEST_LEQUAL"..0x00020000,
         "STENCIL_TEST_EQUAL"..0x00030000,
@@ -146,7 +146,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "STENCIL_NONE"..0x0000ff00
     )
 
-    IntConstant(
+    ints(
         "STENCIL_FUNC_REF_SHIFT".."0",
         "STENCIL_FUNC_REF_MASK"..0x000000ff,
         "STENCIL_FUNC_RMASK_SHIFT".."8",
@@ -167,7 +167,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "STENCIL_MASK".."0xffffffff"
     )
 
-    IntConstant(
+    ints(
         "CLEAR_NONE"..0x0000,
         "CLEAR_COLOR"..0x0001,
         "CLEAR_DEPTH"..0x0002,
@@ -201,7 +201,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         """
     )
 
-    ByteConstant(
+    bytes(
         "DISCARD_NONE"..0x00.b,
         "DISCARD_BINDINGS"..0x01.b,
         "DISCARD_INDEX_BUFFER"..0x02.b,
@@ -212,20 +212,16 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "DISCARD_ALL"..0xff.b
     )
 
-    EnumConstant(
-        "DEBUG_NONE".enum(0x00000000),
-        "DEBUG_WIREFRAME".enum(0x00000001),
-        "DEBUG_IFH".enum(
-            0x00000002
-        ),
-        "DEBUG_STATS".enum(0x00000004),
-        "DEBUG_TEXT".enum(0x00000008),
-        "DEBUG_PROFILER".enum(
-            0x00000010
-        )
+    ints(
+        "DEBUG_NONE"..0x00000000,
+        "DEBUG_WIREFRAME"..0x00000001,
+        "DEBUG_IFH"..0x00000002,
+        "DEBUG_STATS"..0x00000004,
+        "DEBUG_TEXT"..0x00000008,
+        "DEBUG_PROFILER"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "BUFFER_NONE"..0x0000,
         "BUFFER_COMPUTE_READ"..0x0100,
         "BUFFER_COMPUTE_WRITE"..0x0200,
@@ -239,7 +235,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         """
     )
 
-    LongConstant(
+    longs(
         "TEXTURE_NONE"..0x0000000000000000L,
         "TEXTURE_MSAA_SAMPLE"..0x0000000800000000L,
         "TEXTURE_RT"..0x0000001000000000L,
@@ -255,16 +251,16 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "TEXTURE_EXTERNAL_SHARED"..0x0001000000000000L
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_RT_MSAA_SHIFT".."36"
     )
 
-    LongConstant(
+    longs(
         "TEXTURE_RT_MSAA_MASK"..0x0000007000000000L,
         "TEXTURE_RT_MASK"..0x000000f000000000L
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_NONE"..0x00000000,
 
         "SAMPLER_U_MIRROR"..0x00000001,
@@ -305,7 +301,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "SAMPLER_SAMPLE_STENCIL"..0x00100000
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_U_SHIFT".."0",
         "SAMPLER_U_MASK"..0x00000003,
 
@@ -344,7 +340,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         """
     )
 
-    IntConstant(
+    ints(
         "RESET_NONE"..0x00000000,
         "RESET_FULLSCREEN"..0x00000001,
         "RESET_FULLSCREEN_SHIFT".."0",
@@ -368,12 +364,12 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "RESET_TRANSPARENT_BACKBUFFER"..0x00100000
     )
 
-    IntConstant(
+    ints(
         "RESET_RESERVED_SHIFT".."31",
         "RESET_RESERVED_MASK".."0x80000000"
     )
 
-    LongConstant(
+    longs(
         "CAPS_ALPHA_TO_COVERAGE"..0x0000000000000001L,
         "CAPS_BLEND_INDEPENDENT"..0x0000000000000002L,
         "CAPS_COMPUTE"..0x0000000000000004L,
@@ -412,7 +408,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "CAPS_TEXTURE_COMPARE_ALL".."BGFX_CAPS_TEXTURE_COMPARE_RESERVED | BGFX_CAPS_TEXTURE_COMPARE_LEQUAL"
     )
 
-    IntConstant(
+    ints(
         "CAPS_FORMAT_TEXTURE_NONE"..0x00000000,
         "CAPS_FORMAT_TEXTURE_2D"..0x00000001,
         "CAPS_FORMAT_TEXTURE_2D_SRGB"..0x00000002,
@@ -434,7 +430,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "CAPS_FORMAT_TEXTURE_VIDEO_DECODE_DST"..0x00020000
     )
 
-    IntConstant(
+    ints(
         "CAPS_VIDEO_CODEC_NONE"..0x00000000,
         "CAPS_VIDEO_CODEC_BIT_8"..0x00000001,
         "CAPS_VIDEO_CODEC_BIT_10"..0x00000002,
@@ -444,12 +440,12 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "CAPS_VIDEO_CODEC_CHROMA_444"..0x00000020
     )
 
-    ByteConstant(
+    bytes(
         "VIDEO_DECODER_INIT_NONE"..0x00.b,
         "VIDEO_DECODER_INIT_RETAIN"..0x01.b
     )
 
-    ByteConstant(
+    bytes(
         "VIDEO_DECODE_FRAME_NONE"..0x00.b,
         "VIDEO_DECODE_FRAME_SET"..0x01.b,
         "VIDEO_DECODE_FRAME_NO_BLIT"..0x02.b,
@@ -457,12 +453,12 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "VIDEO_DECODE_FRAME_LOOP"..0x08.b
     )
 
-    ByteConstant(
+    bytes(
         "RESOLVE_NONE"..0x00.b,
         "RESOLVE_AUTO_GEN_MIPS"..0x01.b
     )
 
-    ShortConstant(
+    shorts(
         "PCI_ID_NONE"..0x0000.s,
         "PCI_ID_SOFTWARE_RASTERIZER"..0x0001.s,
         "PCI_ID_AMD"..0x1002.s,
@@ -473,7 +469,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "PCI_ID_ARM"..0x13b5.s
     )
 
-    ByteConstant(
+    bytes(
         "CUBE_MAP_POSITIVE_X"..0x00.b,
         "CUBE_MAP_NEGATIVE_X"..0x01.b,
         "CUBE_MAP_POSITIVE_Y"..0x02.b,
@@ -482,325 +478,325 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "CUBE_MAP_NEGATIVE_Z"..0x05.b
     )
 
-    ByteConstant(
+    bytes(
         "FRAME_NONE"..0x00.b,
         "FRAME_DEBUG_CAPTURE"..0x01.b,
         "FRAME_DISCARD"..0x02.b,
         "FRAME_FLUSH"..0x04.b
     )
 
-    EnumConstant(
-        "FATAL_DEBUG_CHECK".enum,
-        "FATAL_INVALID_SHADER".enum,
-        "FATAL_UNABLE_TO_INITIALIZE".enum,
-        "FATAL_UNABLE_TO_CREATE_TEXTURE".enum,
-        "FATAL_DEVICE_LOST".enum,
+    bgfx_fatal_t.values(
+        "FATAL_DEBUG_CHECK",
+        "FATAL_INVALID_SHADER",
+        "FATAL_UNABLE_TO_INITIALIZE",
+        "FATAL_UNABLE_TO_CREATE_TEXTURE",
+        "FATAL_DEVICE_LOST",
 
-        "FATAL_COUNT".enum
+        "FATAL_COUNT"
     )
 
-    EnumConstant(
-        "RENDERER_TYPE_NOOP".enum,
-        "RENDERER_TYPE_AGC".enum,
-        "RENDERER_TYPE_DIRECT3D11".enum,
-        "RENDERER_TYPE_DIRECT3D12".enum,
-        "RENDERER_TYPE_GNM".enum,
-        "RENDERER_TYPE_METAL".enum,
-        "RENDERER_TYPE_NVN".enum,
-        "RENDERER_TYPE_OPENGLES".enum,
-        "RENDERER_TYPE_OPENGL".enum,
-        "RENDERER_TYPE_VULKAN".enum,
-        "RENDERER_TYPE_WEBGPU".enum,
+    bgfx_renderer_type_t.values(
+        "RENDERER_TYPE_NOOP",
+        "RENDERER_TYPE_AGC",
+        "RENDERER_TYPE_DIRECT3D11",
+        "RENDERER_TYPE_DIRECT3D12",
+        "RENDERER_TYPE_GNM",
+        "RENDERER_TYPE_METAL",
+        "RENDERER_TYPE_NVN",
+        "RENDERER_TYPE_OPENGLES",
+        "RENDERER_TYPE_OPENGL",
+        "RENDERER_TYPE_VULKAN",
+        "RENDERER_TYPE_WEBGPU",
 
-        "RENDERER_TYPE_COUNT".enum
+        "RENDERER_TYPE_COUNT"
     )
 
-    EnumConstant(
-        "ACCESS_READ".enum,
-        "ACCESS_WRITE".enum,
-        "ACCESS_READWRITE".enum,
+    bgfx_access_t.values(
+        "ACCESS_READ",
+        "ACCESS_WRITE",
+        "ACCESS_READWRITE",
 
-        "ACCESS_COUNT".enum
+        "ACCESS_COUNT"
     )
 
-    EnumConstant(
-        "ATTRIB_POSITION".enum,
-        "ATTRIB_NORMAL".enum,
-        "ATTRIB_TANGENT".enum,
-        "ATTRIB_BITANGENT".enum,
-        "ATTRIB_COLOR0".enum,
-        "ATTRIB_COLOR1".enum,
-        "ATTRIB_COLOR2".enum,
-        "ATTRIB_COLOR3".enum,
-        "ATTRIB_INDICES".enum,
-        "ATTRIB_WEIGHT".enum,
-        "ATTRIB_TEXCOORD0".enum,
-        "ATTRIB_TEXCOORD1".enum,
-        "ATTRIB_TEXCOORD2".enum,
-        "ATTRIB_TEXCOORD3".enum,
-        "ATTRIB_TEXCOORD4".enum,
-        "ATTRIB_TEXCOORD5".enum,
-        "ATTRIB_TEXCOORD6".enum,
-        "ATTRIB_TEXCOORD7".enum,
-        "ATTRIB_TEXCOORD8".enum,
-        "ATTRIB_TEXCOORD9".enum,
-        "ATTRIB_TEXCOORD10".enum,
-        "ATTRIB_TEXCOORD11".enum,
-        "ATTRIB_TEXCOORD12".enum,
-        "ATTRIB_TEXCOORD13".enum,
-        "ATTRIB_TEXCOORD14".enum,
-        "ATTRIB_TEXCOORD15".enum,
+    bgfx_attrib_t.values(
+        "ATTRIB_POSITION",
+        "ATTRIB_NORMAL",
+        "ATTRIB_TANGENT",
+        "ATTRIB_BITANGENT",
+        "ATTRIB_COLOR0",
+        "ATTRIB_COLOR1",
+        "ATTRIB_COLOR2",
+        "ATTRIB_COLOR3",
+        "ATTRIB_INDICES",
+        "ATTRIB_WEIGHT",
+        "ATTRIB_TEXCOORD0",
+        "ATTRIB_TEXCOORD1",
+        "ATTRIB_TEXCOORD2",
+        "ATTRIB_TEXCOORD3",
+        "ATTRIB_TEXCOORD4",
+        "ATTRIB_TEXCOORD5",
+        "ATTRIB_TEXCOORD6",
+        "ATTRIB_TEXCOORD7",
+        "ATTRIB_TEXCOORD8",
+        "ATTRIB_TEXCOORD9",
+        "ATTRIB_TEXCOORD10",
+        "ATTRIB_TEXCOORD11",
+        "ATTRIB_TEXCOORD12",
+        "ATTRIB_TEXCOORD13",
+        "ATTRIB_TEXCOORD14",
+        "ATTRIB_TEXCOORD15",
 
-        "ATTRIB_COUNT".enum
+        "ATTRIB_COUNT"
     )
 
-    EnumConstant(
-        "ATTRIB_TYPE_INT8".enum,
-        "ATTRIB_TYPE_UINT8".enum,
-        "ATTRIB_TYPE_UINT10".enum,
-        "ATTRIB_TYPE_INT16".enum,
-        "ATTRIB_TYPE_UINT16".enum,
-        "ATTRIB_TYPE_HALF".enum,
-        "ATTRIB_TYPE_FLOAT".enum,
-        "ATTRIB_TYPE_INT32".enum,
-        "ATTRIB_TYPE_UINT32".enum,
+    bgfx_attrib_type_t.values(
+        "ATTRIB_TYPE_INT8",
+        "ATTRIB_TYPE_UINT8",
+        "ATTRIB_TYPE_UINT10",
+        "ATTRIB_TYPE_INT16",
+        "ATTRIB_TYPE_UINT16",
+        "ATTRIB_TYPE_HALF",
+        "ATTRIB_TYPE_FLOAT",
+        "ATTRIB_TYPE_INT32",
+        "ATTRIB_TYPE_UINT32",
 
-        "ATTRIB_TYPE_COUNT".enum
+        "ATTRIB_TYPE_COUNT"
     )
 
-    EnumConstant(
-        "TEXTURE_FORMAT_BC1".enum,
-        "TEXTURE_FORMAT_BC2".enum,
-        "TEXTURE_FORMAT_BC3".enum,
-        "TEXTURE_FORMAT_BC4".enum,
-        "TEXTURE_FORMAT_BC4S".enum,
-        "TEXTURE_FORMAT_BC5".enum,
-        "TEXTURE_FORMAT_BC5S".enum,
-        "TEXTURE_FORMAT_BC6H".enum,
-        "TEXTURE_FORMAT_BC6HU".enum,
-        "TEXTURE_FORMAT_BC7".enum,
-        "TEXTURE_FORMAT_ETC1".enum,
-        "TEXTURE_FORMAT_ETC2".enum,
-        "TEXTURE_FORMAT_ETC2A".enum,
-        "TEXTURE_FORMAT_ETC2A1".enum,
-        "TEXTURE_FORMAT_EACR11".enum,
-        "TEXTURE_FORMAT_EACR11S".enum,
-        "TEXTURE_FORMAT_EACRG11".enum,
-        "TEXTURE_FORMAT_EACRG11S".enum,
-        "TEXTURE_FORMAT_PTC12".enum,
-        "TEXTURE_FORMAT_PTC14".enum,
-        "TEXTURE_FORMAT_PTC12A".enum,
-        "TEXTURE_FORMAT_PTC14A".enum,
-        "TEXTURE_FORMAT_PTC22".enum,
-        "TEXTURE_FORMAT_PTC24".enum,
-        "TEXTURE_FORMAT_ATC".enum,
-        "TEXTURE_FORMAT_ATCE".enum,
-        "TEXTURE_FORMAT_ATCI".enum,
-        "TEXTURE_FORMAT_ASTC4x4".enum,
-        "TEXTURE_FORMAT_ASTC5X4".enum,
-        "TEXTURE_FORMAT_ASTC5x5".enum,
-        "TEXTURE_FORMAT_ASTC6X5".enum,
-        "TEXTURE_FORMAT_ASTC6x6".enum,
-        "TEXTURE_FORMAT_ASTC8x5".enum,
-        "TEXTURE_FORMAT_ASTC8x6".enum,
-        "TEXTURE_FORMAT_ASTC8X8".enum,
-        "TEXTURE_FORMAT_ASTC10x5".enum,
-        "TEXTURE_FORMAT_ASTC10X6".enum,
-        "TEXTURE_FORMAT_ASTC10X8".enum,
-        "TEXTURE_FORMAT_ASTC10X10".enum,
-        "TEXTURE_FORMAT_ASTC12X10".enum,
-        "TEXTURE_FORMAT_ASTC12X12".enum,
+    bgfx_texture_format_t.values(
+        "TEXTURE_FORMAT_BC1",
+        "TEXTURE_FORMAT_BC2",
+        "TEXTURE_FORMAT_BC3",
+        "TEXTURE_FORMAT_BC4",
+        "TEXTURE_FORMAT_BC4S",
+        "TEXTURE_FORMAT_BC5",
+        "TEXTURE_FORMAT_BC5S",
+        "TEXTURE_FORMAT_BC6H",
+        "TEXTURE_FORMAT_BC6HU",
+        "TEXTURE_FORMAT_BC7",
+        "TEXTURE_FORMAT_ETC1",
+        "TEXTURE_FORMAT_ETC2",
+        "TEXTURE_FORMAT_ETC2A",
+        "TEXTURE_FORMAT_ETC2A1",
+        "TEXTURE_FORMAT_EACR11",
+        "TEXTURE_FORMAT_EACR11S",
+        "TEXTURE_FORMAT_EACRG11",
+        "TEXTURE_FORMAT_EACRG11S",
+        "TEXTURE_FORMAT_PTC12",
+        "TEXTURE_FORMAT_PTC14",
+        "TEXTURE_FORMAT_PTC12A",
+        "TEXTURE_FORMAT_PTC14A",
+        "TEXTURE_FORMAT_PTC22",
+        "TEXTURE_FORMAT_PTC24",
+        "TEXTURE_FORMAT_ATC",
+        "TEXTURE_FORMAT_ATCE",
+        "TEXTURE_FORMAT_ATCI",
+        "TEXTURE_FORMAT_ASTC4x4",
+        "TEXTURE_FORMAT_ASTC5X4",
+        "TEXTURE_FORMAT_ASTC5x5",
+        "TEXTURE_FORMAT_ASTC6X5",
+        "TEXTURE_FORMAT_ASTC6x6",
+        "TEXTURE_FORMAT_ASTC8x5",
+        "TEXTURE_FORMAT_ASTC8x6",
+        "TEXTURE_FORMAT_ASTC8X8",
+        "TEXTURE_FORMAT_ASTC10x5",
+        "TEXTURE_FORMAT_ASTC10X6",
+        "TEXTURE_FORMAT_ASTC10X8",
+        "TEXTURE_FORMAT_ASTC10X10",
+        "TEXTURE_FORMAT_ASTC12X10",
+        "TEXTURE_FORMAT_ASTC12X12",
 
-        "TEXTURE_FORMAT_UNKNOWN".enum,
+        "TEXTURE_FORMAT_UNKNOWN",
 
-        "TEXTURE_FORMAT_R1".enum,
-        "TEXTURE_FORMAT_A8".enum,
-        "TEXTURE_FORMAT_R8".enum,
-        "TEXTURE_FORMAT_R8I".enum,
-        "TEXTURE_FORMAT_R8U".enum,
-        "TEXTURE_FORMAT_R8S".enum,
-        "TEXTURE_FORMAT_R16".enum,
-        "TEXTURE_FORMAT_R16I".enum,
-        "TEXTURE_FORMAT_R16U".enum,
-        "TEXTURE_FORMAT_R16F".enum,
-        "TEXTURE_FORMAT_R16S".enum,
-        "TEXTURE_FORMAT_R32I".enum,
-        "TEXTURE_FORMAT_R32U".enum,
-        "TEXTURE_FORMAT_R32F".enum,
-        "TEXTURE_FORMAT_RG8".enum,
-        "TEXTURE_FORMAT_RG8I".enum,
-        "TEXTURE_FORMAT_RG8U".enum,
-        "TEXTURE_FORMAT_RG8S".enum,
-        "TEXTURE_FORMAT_RG16".enum,
-        "TEXTURE_FORMAT_RG16I".enum,
-        "TEXTURE_FORMAT_RG16U".enum,
-        "TEXTURE_FORMAT_RG16F".enum,
-        "TEXTURE_FORMAT_RG16S".enum,
-        "TEXTURE_FORMAT_RG32I".enum,
-        "TEXTURE_FORMAT_RG32U".enum,
-        "TEXTURE_FORMAT_RG32F".enum,
-        "TEXTURE_FORMAT_RGB8".enum,
-        "TEXTURE_FORMAT_RGB8I".enum,
-        "TEXTURE_FORMAT_RGB8U".enum,
-        "TEXTURE_FORMAT_RGB8S".enum,
-        "TEXTURE_FORMAT_RGB9E5F".enum,
-        "TEXTURE_FORMAT_BGRA8".enum,
-        "TEXTURE_FORMAT_RGBA8".enum,
-        "TEXTURE_FORMAT_RGBA8I".enum,
-        "TEXTURE_FORMAT_RGBA8U".enum,
-        "TEXTURE_FORMAT_RGBA8S".enum,
-        "TEXTURE_FORMAT_RGBA16".enum,
-        "TEXTURE_FORMAT_RGBA16I".enum,
-        "TEXTURE_FORMAT_RGBA16U".enum,
-        "TEXTURE_FORMAT_RGBA16F".enum,
-        "TEXTURE_FORMAT_RGBA16S".enum,
-        "TEXTURE_FORMAT_RGBA32I".enum,
-        "TEXTURE_FORMAT_RGBA32U".enum,
-        "TEXTURE_FORMAT_RGBA32F".enum,
-        "TEXTURE_FORMAT_B5G6R5".enum,
-        "TEXTURE_FORMAT_R5G6B5".enum,
-        "TEXTURE_FORMAT_BGRA4".enum,
-        "TEXTURE_FORMAT_RGBA4".enum,
-        "TEXTURE_FORMAT_BGR5A1".enum,
-        "TEXTURE_FORMAT_RGB5A1".enum,
-        "TEXTURE_FORMAT_RGB10A2".enum,
-        "TEXTURE_FORMAT_RGB10A2U".enum,
-        "TEXTURE_FORMAT_RG11B10F".enum,
+        "TEXTURE_FORMAT_R1",
+        "TEXTURE_FORMAT_A8",
+        "TEXTURE_FORMAT_R8",
+        "TEXTURE_FORMAT_R8I",
+        "TEXTURE_FORMAT_R8U",
+        "TEXTURE_FORMAT_R8S",
+        "TEXTURE_FORMAT_R16",
+        "TEXTURE_FORMAT_R16I",
+        "TEXTURE_FORMAT_R16U",
+        "TEXTURE_FORMAT_R16F",
+        "TEXTURE_FORMAT_R16S",
+        "TEXTURE_FORMAT_R32I",
+        "TEXTURE_FORMAT_R32U",
+        "TEXTURE_FORMAT_R32F",
+        "TEXTURE_FORMAT_RG8",
+        "TEXTURE_FORMAT_RG8I",
+        "TEXTURE_FORMAT_RG8U",
+        "TEXTURE_FORMAT_RG8S",
+        "TEXTURE_FORMAT_RG16",
+        "TEXTURE_FORMAT_RG16I",
+        "TEXTURE_FORMAT_RG16U",
+        "TEXTURE_FORMAT_RG16F",
+        "TEXTURE_FORMAT_RG16S",
+        "TEXTURE_FORMAT_RG32I",
+        "TEXTURE_FORMAT_RG32U",
+        "TEXTURE_FORMAT_RG32F",
+        "TEXTURE_FORMAT_RGB8",
+        "TEXTURE_FORMAT_RGB8I",
+        "TEXTURE_FORMAT_RGB8U",
+        "TEXTURE_FORMAT_RGB8S",
+        "TEXTURE_FORMAT_RGB9E5F",
+        "TEXTURE_FORMAT_BGRA8",
+        "TEXTURE_FORMAT_RGBA8",
+        "TEXTURE_FORMAT_RGBA8I",
+        "TEXTURE_FORMAT_RGBA8U",
+        "TEXTURE_FORMAT_RGBA8S",
+        "TEXTURE_FORMAT_RGBA16",
+        "TEXTURE_FORMAT_RGBA16I",
+        "TEXTURE_FORMAT_RGBA16U",
+        "TEXTURE_FORMAT_RGBA16F",
+        "TEXTURE_FORMAT_RGBA16S",
+        "TEXTURE_FORMAT_RGBA32I",
+        "TEXTURE_FORMAT_RGBA32U",
+        "TEXTURE_FORMAT_RGBA32F",
+        "TEXTURE_FORMAT_B5G6R5",
+        "TEXTURE_FORMAT_R5G6B5",
+        "TEXTURE_FORMAT_BGRA4",
+        "TEXTURE_FORMAT_RGBA4",
+        "TEXTURE_FORMAT_BGR5A1",
+        "TEXTURE_FORMAT_RGB5A1",
+        "TEXTURE_FORMAT_RGB10A2",
+        "TEXTURE_FORMAT_RGB10A2U",
+        "TEXTURE_FORMAT_RG11B10F",
 
-        "TEXTURE_FORMAT_UNKNOWN_DEPTH".enum,
+        "TEXTURE_FORMAT_UNKNOWN_DEPTH",
 
-        "TEXTURE_FORMAT_D16".enum,
-        "TEXTURE_FORMAT_D24".enum,
-        "TEXTURE_FORMAT_D24S8".enum,
-        "TEXTURE_FORMAT_D32".enum,
-        "TEXTURE_FORMAT_D16F".enum,
-        "TEXTURE_FORMAT_D24F".enum,
-        "TEXTURE_FORMAT_D32F".enum,
-        "TEXTURE_FORMAT_D32FS8".enum,
-        "TEXTURE_FORMAT_D0S8".enum,
+        "TEXTURE_FORMAT_D16",
+        "TEXTURE_FORMAT_D24",
+        "TEXTURE_FORMAT_D24S8",
+        "TEXTURE_FORMAT_D32",
+        "TEXTURE_FORMAT_D16F",
+        "TEXTURE_FORMAT_D24F",
+        "TEXTURE_FORMAT_D32F",
+        "TEXTURE_FORMAT_D32FS8",
+        "TEXTURE_FORMAT_D0S8",
 
-        "TEXTURE_FORMAT_COUNT".enum
+        "TEXTURE_FORMAT_COUNT"
     )
 
-    EnumConstant(
-        "UNIFORM_TYPE_SAMPLER".enum,
-        "UNIFORM_TYPE_END".enum,
+    bgfx_uniform_type_t.values(
+        "UNIFORM_TYPE_SAMPLER",
+        "UNIFORM_TYPE_END",
 
-        "UNIFORM_TYPE_VEC4".enum,
-        "UNIFORM_TYPE_MAT3".enum,
-        "UNIFORM_TYPE_MAT4".enum,
+        "UNIFORM_TYPE_VEC4",
+        "UNIFORM_TYPE_MAT3",
+        "UNIFORM_TYPE_MAT4",
 
-        "UNIFORM_TYPE_COUNT".enum
+        "UNIFORM_TYPE_COUNT"
     )
 
-    EnumConstant(
-        "UNIFORM_FREQ_DRAW".enum,
-        "UNIFORM_FREQ_VIEW".enum,
-        "UNIFORM_FREQ_FRAME".enum,
+    bgfx_uniform_freq_t.values(
+        "UNIFORM_FREQ_DRAW",
+        "UNIFORM_FREQ_VIEW",
+        "UNIFORM_FREQ_FRAME",
 
-        "UNIFORM_FREQ_COUNT".enum
+        "UNIFORM_FREQ_COUNT"
     )
 
-    EnumConstant(
-        "BACKBUFFER_RATIO_EQUAL".enum,
-        "BACKBUFFER_RATIO_HALF".enum,
-        "BACKBUFFER_RATIO_QUARTER".enum,
-        "BACKBUFFER_RATIO_EIGHTH".enum,
-        "BACKBUFFER_RATIO_SIXTEENTH".enum,
-        "BACKBUFFER_RATIO_DOUBLE".enum,
+    bgfx_backbuffer_ratio_t.values(
+        "BACKBUFFER_RATIO_EQUAL",
+        "BACKBUFFER_RATIO_HALF",
+        "BACKBUFFER_RATIO_QUARTER",
+        "BACKBUFFER_RATIO_EIGHTH",
+        "BACKBUFFER_RATIO_SIXTEENTH",
+        "BACKBUFFER_RATIO_DOUBLE",
 
-        "BACKBUFFER_RATIO_COUNT".enum
+        "BACKBUFFER_RATIO_COUNT"
     )
 
-    EnumConstant(
-        "OCCLUSION_QUERY_RESULT_INVISIBLE".enum,
-        "OCCLUSION_QUERY_RESULT_VISIBLE".enum,
-        "OCCLUSION_QUERY_RESULT_NORESULT".enum,
+    bgfx_occlusion_query_result_t.values(
+        "OCCLUSION_QUERY_RESULT_INVISIBLE",
+        "OCCLUSION_QUERY_RESULT_VISIBLE",
+        "OCCLUSION_QUERY_RESULT_NORESULT",
 
-        "OCCLUSION_QUERY_RESULT_COUNT".enum
+        "OCCLUSION_QUERY_RESULT_COUNT"
     )
 
-    EnumConstant(
-        "VIDEO_CODEC_H264".enum,
-        "VIDEO_CODEC_H265".enum,
-        "VIDEO_CODEC_AV1".enum,
+    bgfx_video_codec_t.values(
+        "VIDEO_CODEC_H264",
+        "VIDEO_CODEC_H265",
+        "VIDEO_CODEC_AV1",
 
-        "VIDEO_CODEC_COUNT".enum
+        "VIDEO_CODEC_COUNT"
     )
 
-    EnumConstant(
-        "TOPOLOGY_TRI_LIST".enum,
-        "TOPOLOGY_TRI_STRIP".enum,
-        "TOPOLOGY_LINE_LIST".enum,
-        "TOPOLOGY_LINE_STRIP".enum,
-        "TOPOLOGY_POINT_LIST".enum,
+    "bgfx_topology_t".enum(
+        "TOPOLOGY_TRI_LIST",
+        "TOPOLOGY_TRI_STRIP",
+        "TOPOLOGY_LINE_LIST",
+        "TOPOLOGY_LINE_STRIP",
+        "TOPOLOGY_POINT_LIST",
 
-        "TOPOLOGY_COUNT".enum
+        "TOPOLOGY_COUNT"
     )
 
-    EnumConstant(
-        "TOPOLOGY_CONVERT_TRI_LIST_FLIP_WINDING".enum,
-        "TOPOLOGY_CONVERT_TRI_STRIP_FLIP_WINDING".enum,
-        "TOPOLOGY_CONVERT_TRI_LIST_TO_LINE_LIST".enum,
-        "TOPOLOGY_CONVERT_TRI_STRIP_TO_TRI_LIST".enum,
-        "TOPOLOGY_CONVERT_LINE_STRIP_TO_LINE_LIST".enum,
+    bgfx_topology_convert_t.values(
+        "TOPOLOGY_CONVERT_TRI_LIST_FLIP_WINDING",
+        "TOPOLOGY_CONVERT_TRI_STRIP_FLIP_WINDING",
+        "TOPOLOGY_CONVERT_TRI_LIST_TO_LINE_LIST",
+        "TOPOLOGY_CONVERT_TRI_STRIP_TO_TRI_LIST",
+        "TOPOLOGY_CONVERT_LINE_STRIP_TO_LINE_LIST",
 
-        "TOPOLOGY_CONVERT_COUNT".enum
+        "TOPOLOGY_CONVERT_COUNT"
     )
 
-    EnumConstant(
-        "TOPOLOGY_SORT_DIRECTION_FRONT_TO_BACK_MIN".enum,
-        "TOPOLOGY_SORT_DIRECTION_FRONT_TO_BACK_AVG".enum,
-        "TOPOLOGY_SORT_DIRECTION_FRONT_TO_BACK_MAX".enum,
-        "TOPOLOGY_SORT_DIRECTION_BACK_TO_FRONT_MIN".enum,
-        "TOPOLOGY_SORT_DIRECTION_BACK_TO_FRONT_AVG".enum,
-        "TOPOLOGY_SORT_DIRECTION_BACK_TO_FRONT_MAX".enum,
-        "TOPOLOGY_SORT_DISTANCE_FRONT_TO_BACK_MIN".enum,
-        "TOPOLOGY_SORT_DISTANCE_FRONT_TO_BACK_AVG".enum,
-        "TOPOLOGY_SORT_DISTANCE_FRONT_TO_BACK_MAX".enum,
-        "TOPOLOGY_SORT_DISTANCE_BACK_TO_FRONT_MIN".enum,
-        "TOPOLOGY_SORT_DISTANCE_BACK_TO_FRONT_AVG".enum,
-        "TOPOLOGY_SORT_DISTANCE_BACK_TO_FRONT_MAX".enum,
+    bgfx_topology_sort_t.values(
+        "TOPOLOGY_SORT_DIRECTION_FRONT_TO_BACK_MIN",
+        "TOPOLOGY_SORT_DIRECTION_FRONT_TO_BACK_AVG",
+        "TOPOLOGY_SORT_DIRECTION_FRONT_TO_BACK_MAX",
+        "TOPOLOGY_SORT_DIRECTION_BACK_TO_FRONT_MIN",
+        "TOPOLOGY_SORT_DIRECTION_BACK_TO_FRONT_AVG",
+        "TOPOLOGY_SORT_DIRECTION_BACK_TO_FRONT_MAX",
+        "TOPOLOGY_SORT_DISTANCE_FRONT_TO_BACK_MIN",
+        "TOPOLOGY_SORT_DISTANCE_FRONT_TO_BACK_AVG",
+        "TOPOLOGY_SORT_DISTANCE_FRONT_TO_BACK_MAX",
+        "TOPOLOGY_SORT_DISTANCE_BACK_TO_FRONT_MIN",
+        "TOPOLOGY_SORT_DISTANCE_BACK_TO_FRONT_AVG",
+        "TOPOLOGY_SORT_DISTANCE_BACK_TO_FRONT_MAX",
 
-        "TOPOLOGY_SORT_COUNT".enum
+        "TOPOLOGY_SORT_COUNT"
     )
 
-    EnumConstant(
-        "VIEW_MODE_DEFAULT".enum,
-        "VIEW_MODE_SEQUENTIAL".enum,
-        "VIEW_MODE_DEPTH_ASCENDING".enum,
-        "VIEW_MODE_DEPTH_DESCENDING".enum,
+    bgfx_view_mode_t.values(
+        "VIEW_MODE_DEFAULT",
+        "VIEW_MODE_SEQUENTIAL",
+        "VIEW_MODE_DEPTH_ASCENDING",
+        "VIEW_MODE_DEPTH_DESCENDING",
 
-        "VIEW_MODE_COUNT".enum
+        "VIEW_MODE_COUNT"
     )
 
-    EnumConstant(
-        "SHADING_RATE_RATE_1X_1".enum("0"),
-        "SHADING_RATE_RATE_1X_2".enum,
-        "SHADING_RATE_RATE_2X_1".enum,
-        "SHADING_RATE_RATE_2X_2".enum,
-        "SHADING_RATE_RATE_2X_4".enum,
-        "SHADING_RATE_RATE_4X_2".enum,
-        "SHADING_RATE_RATE_4X_4".enum,
+    bgfx_shading_rate_t.values(
+        "SHADING_RATE_RATE_1X_1".."0",
+        "SHADING_RATE_RATE_1X_2",
+        "SHADING_RATE_RATE_2X_1",
+        "SHADING_RATE_RATE_2X_2",
+        "SHADING_RATE_RATE_2X_4",
+        "SHADING_RATE_RATE_4X_2",
+        "SHADING_RATE_RATE_4X_4",
 
-        "SHADING_RATE_COUNT".enum
+        "SHADING_RATE_COUNT"
     )
 
-    EnumConstant(
-        "NATIVE_WINDOW_HANDLE_TYPE_DEFAULT".enum,
-        "NATIVE_WINDOW_HANDLE_TYPE_WAYLAND".enum,
+    bgfx_native_window_handle_type_t.values(
+        "NATIVE_WINDOW_HANDLE_TYPE_DEFAULT",
+        "NATIVE_WINDOW_HANDLE_TYPE_WAYLAND",
 
-        "NATIVE_WINDOW_HANDLE_TYPE_COUNT".enum
+        "NATIVE_WINDOW_HANDLE_TYPE_COUNT"
     )
 
-    EnumConstant(
-        "BUFFER_HANDLE_TYPE_DYNAMIC_INDEX_BUFFER".enum,
-        "BUFFER_HANDLE_TYPE_DYNAMIC_VERTEX_BUFFER".enum,
-        "BUFFER_HANDLE_TYPE_INDEX_BUFFER".enum,
-        "BUFFER_HANDLE_TYPE_INDIRECT_BUFFER".enum,
-        "BUFFER_HANDLE_TYPE_VERTEX_BUFFER".enum,
+    bgfx_buffer_handle_type_t.values(
+        "BUFFER_HANDLE_TYPE_DYNAMIC_INDEX_BUFFER",
+        "BUFFER_HANDLE_TYPE_DYNAMIC_VERTEX_BUFFER",
+        "BUFFER_HANDLE_TYPE_INDEX_BUFFER",
+        "BUFFER_HANDLE_TYPE_INDIRECT_BUFFER",
+        "BUFFER_HANDLE_TYPE_VERTEX_BUFFER",
 
-        "BUFFER_HANDLE_TYPE_COUNT".enum
+        "BUFFER_HANDLE_TYPE_COUNT"
     )
 
     void(
@@ -2685,7 +2681,7 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         noPrefix = true
     )
 
-    LongConstant(
+    longs(
         "STATE_BLEND_ADD".."BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_ONE, BGFX_STATE_BLEND_ONE)",
         "STATE_BLEND_ALPHA".."BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_SRC_ALPHA, BGFX_STATE_BLEND_INV_SRC_ALPHA)",
         "STATE_BLEND_DARKEN".."BGFX_STATE_BLEND_FUNC(BGFX_STATE_BLEND_ONE, BGFX_STATE_BLEND_ONE) | BGFX_STATE_BLEND_EQUATION(BGFX_STATE_BLEND_EQUATION_MIN)",

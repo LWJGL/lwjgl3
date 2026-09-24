@@ -9,27 +9,27 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_legacy_dithering = "EXTLegacyDithering".nativeClassVK("EXT_legacy_dithering", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_LEGACY_DITHERING_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_LEGACY_DITHERING_EXTENSION_NAME".."VK_EXT_legacy_dithering"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_LEGACY_DITHERING_FEATURES_EXT".."1000465000"
     )
 
-    EnumConstant(
-        "SUBPASS_DESCRIPTION_ENABLE_LEGACY_DITHERING_BIT_EXT".enum(0x00000080)
+    VkSubpassDescriptionFlagBits.values(
+        "SUBPASS_DESCRIPTION_ENABLE_LEGACY_DITHERING_BIT_EXT"..0x00000080
     )
 
-    EnumConstant(
-        "RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT".enum(0x00000008)
+    VkRenderingFlagBits.values(
+        "RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT"..0x00000008
     )
 
-    EnumConstantLong(
-        "PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT".enum(0x400000000L)
+    VkPipelineCreateFlagBits2.values(
+        "PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT"..0x400000000L
     )
 }

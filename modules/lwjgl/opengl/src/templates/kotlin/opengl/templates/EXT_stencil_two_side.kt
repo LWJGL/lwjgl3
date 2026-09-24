@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_stencil_two_side = "EXTStencilTwoSide".nativeClassGL("EXT_stencil_two_side", postfix = EXT) {
-    IntConstant(
+    ints(
         "STENCIL_TEST_TWO_SIDE_EXT"..0x8910
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_STENCIL_FACE_EXT"..0x8911
     )
 

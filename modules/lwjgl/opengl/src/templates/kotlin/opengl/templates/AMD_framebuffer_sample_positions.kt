@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_framebuffer_sample_positions = "AMDFramebufferSamplePositions".nativeClassGL("AMD_framebuffer_sample_positions", postfix = AMD) {
-    IntConstant(
+    ints(
         "SUBSAMPLE_DISTANCE_AMD"..0x883F,
         "PIXELS_PER_SAMPLE_PATTERN_X_AMD"..0x91AE,
         "PIXELS_PER_SAMPLE_PATTERN_Y_AMD"..0x91AF,

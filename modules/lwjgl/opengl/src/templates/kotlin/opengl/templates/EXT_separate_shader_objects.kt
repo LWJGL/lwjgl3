@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_separate_shader_objects = "EXTSeparateShaderObjects".nativeClassGL("EXT_separate_shader_objects", postfix = EXT) {
-    IntConstant(
+    ints(
         "ACTIVE_PROGRAM_EXT"..0x8B8D
     )
 

@@ -9,22 +9,22 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val XR11 = "XR11".nativeClass(Module.OPENXR, "XR11", prefix = "XR", binding = XR_BINDING_INSTANCE) {
-    EnumConstant(
+    XrResult.values(
         "ERROR_PERMISSION_INSUFFICIENT".."-1000710000",
         "ERROR_EXTENSION_DEPENDENCY_NOT_ENABLED".."-1000710001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPACES_LOCATE_INFO".."1000471000",
         "TYPE_SPACE_LOCATIONS".."1000471001",
         "TYPE_SPACE_VELOCITIES".."1000471002"
     )
 
-    EnumConstant(
+    XrReferenceSpaceType.values(
         "REFERENCE_SPACE_TYPE_LOCAL_FLOOR".."1000426000"
     )
 
-    EnumConstant(
+    XrViewConfigurationType.values(
         "VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO_WITH_FOVEATED_INSET".."1000037000"
     )
 

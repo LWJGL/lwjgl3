@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_win32_keyed_mutex = "NVWin32KeyedMutex".nativeClassVK("NV_win32_keyed_mutex", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_WIN32_KEYED_MUTEX_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "NV_WIN32_KEYED_MUTEX_EXTENSION_NAME".."VK_NV_win32_keyed_mutex"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV".."1000058000"
     )
 }

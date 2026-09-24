@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_stream_consumer_gltexture = "KHRStreamConsumerGLTexture".nativeClassEGL("KHR_stream_consumer_gltexture", postfix = KHR) {
-    IntConstant(
+    ints(
         "CONSUMER_ACQUIRE_TIMEOUT_USEC_KHR"..0x321E
     )
 

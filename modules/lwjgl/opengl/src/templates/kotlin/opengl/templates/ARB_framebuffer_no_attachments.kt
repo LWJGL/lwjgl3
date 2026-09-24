@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_framebuffer_no_attachments = "ARBFramebufferNoAttachments".nativeClassGL("ARB_framebuffer_no_attachments") {
-    IntConstant(
+    ints(
         "FRAMEBUFFER_DEFAULT_WIDTH"..0x9310,
         "FRAMEBUFFER_DEFAULT_HEIGHT"..0x9311,
         "FRAMEBUFFER_DEFAULT_LAYERS"..0x9312,
@@ -16,7 +16,7 @@ val ARB_framebuffer_no_attachments = "ARBFramebufferNoAttachments".nativeClassGL
         "FRAMEBUFFER_DEFAULT_FIXED_SAMPLE_LOCATIONS"..0x9314
     )
 
-    IntConstant(
+    ints(
         "MAX_FRAMEBUFFER_WIDTH"..0x9315,
         "MAX_FRAMEBUFFER_HEIGHT"..0x9316,
         "MAX_FRAMEBUFFER_LAYERS"..0x9317,

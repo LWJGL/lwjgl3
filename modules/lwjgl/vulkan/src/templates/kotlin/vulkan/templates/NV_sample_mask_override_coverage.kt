@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_sample_mask_override_coverage = "NVSampleMaskOverrideCoverage".nativeClassVK("NV_sample_mask_override_coverage", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_SAMPLE_MASK_OVERRIDE_COVERAGE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_SAMPLE_MASK_OVERRIDE_COVERAGE_EXTENSION_NAME".."VK_NV_sample_mask_override_coverage"
     )
 }

@@ -9,29 +9,29 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_display = "KHRDisplay".nativeClassVK("KHR_display", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DISPLAY_SPEC_VERSION".."23"
     )
 
-    StringConstant(
+    strings(
         "KHR_DISPLAY_EXTENSION_NAME".."VK_KHR_display"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DISPLAY_MODE_CREATE_INFO_KHR".."1000002000",
         "STRUCTURE_TYPE_DISPLAY_SURFACE_CREATE_INFO_KHR".."1000002001"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_DISPLAY_KHR".."1000002000",
         "OBJECT_TYPE_DISPLAY_MODE_KHR".."1000002001"
     )
 
-    EnumConstant(
-        "DISPLAY_PLANE_ALPHA_OPAQUE_BIT_KHR".enum(0x00000001),
-        "DISPLAY_PLANE_ALPHA_GLOBAL_BIT_KHR".enum(0x00000002),
-        "DISPLAY_PLANE_ALPHA_PER_PIXEL_BIT_KHR".enum(0x00000004),
-        "DISPLAY_PLANE_ALPHA_PER_PIXEL_PREMULTIPLIED_BIT_KHR".enum(0x00000008)
+    VkDisplayPlaneAlphaFlagBitsKHR.values(
+        "DISPLAY_PLANE_ALPHA_OPAQUE_BIT_KHR"..0x00000001,
+        "DISPLAY_PLANE_ALPHA_GLOBAL_BIT_KHR"..0x00000002,
+        "DISPLAY_PLANE_ALPHA_PER_PIXEL_BIT_KHR"..0x00000004,
+        "DISPLAY_PLANE_ALPHA_PER_PIXEL_PREMULTIPLIED_BIT_KHR"..0x00000008
     )
 
     VkResult(

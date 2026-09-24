@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_hand_tracking = "EXTHandTracking".nativeClassXR("EXT_hand_tracking", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_hand_tracking_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "EXT_HAND_TRACKING_EXTENSION_NAME".."XR_EXT_hand_tracking"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_HAND_TRACKER_EXT".."1000051000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT".."1000051000",
         "TYPE_HAND_TRACKER_CREATE_INFO_EXT".."1000051001",
         "TYPE_HAND_JOINTS_LOCATE_INFO_EXT".."1000051002",
@@ -29,12 +29,12 @@ val EXT_hand_tracking = "EXTHandTracking".nativeClassXR("EXT_hand_tracking", typ
         "TYPE_HAND_JOINT_VELOCITIES_EXT".."1000051004"
     )
 
-    EnumConstant(
+    XrHandEXT.values(
         "HAND_LEFT_EXT".."1",
         "HAND_RIGHT_EXT".."2"
     )
 
-    EnumConstant(
+    XrHandJointEXT.values(
         "HAND_JOINT_PALM_EXT".."0",
         "HAND_JOINT_WRIST_EXT".."1",
         "HAND_JOINT_THUMB_METACARPAL_EXT".."2",
@@ -63,7 +63,7 @@ val EXT_hand_tracking = "EXTHandTracking".nativeClassXR("EXT_hand_tracking", typ
         "HAND_JOINT_LITTLE_TIP_EXT".."25"
     )
 
-    EnumConstant(
+    XrHandJointSetEXT.values(
         "HAND_JOINT_SET_DEFAULT_EXT".."0"
     )
 

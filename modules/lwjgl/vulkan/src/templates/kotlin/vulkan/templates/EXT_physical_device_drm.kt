@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_physical_device_drm = "EXTPhysicalDeviceDrm".nativeClassVK("EXT_physical_device_drm", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_PHYSICAL_DEVICE_DRM_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_PHYSICAL_DEVICE_DRM_EXTENSION_NAME".."VK_EXT_physical_device_drm"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DRM_PROPERTIES_EXT".."1000353000"
     )
 }

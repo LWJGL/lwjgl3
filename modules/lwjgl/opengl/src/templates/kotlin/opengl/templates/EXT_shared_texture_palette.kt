@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_shared_texture_palette = "EXTSharedTexturePalette".nativeClassGL("EXT_shared_texture_palette", postfix = EXT) {
-    IntConstant(
+    ints(
         "SHARED_TEXTURE_PALETTE_EXT"..0x81FB
     )
 }

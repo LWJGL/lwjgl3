@@ -9,7 +9,7 @@ import opengles.*
 import opengles.BufferType.*
 
 val ANGLE_instanced_arrays = "ANGLEInstancedArrays".nativeClassGLES("ANGLE_instanced_arrays", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_DIVISOR_ANGLE"..0x88FE
     )
 

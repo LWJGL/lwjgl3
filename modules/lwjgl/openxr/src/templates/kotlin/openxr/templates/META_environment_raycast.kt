@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_environment_raycast = "METAEnvironmentRaycast".nativeClassXR("META_environment_raycast", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_environment_raycast_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_ENVIRONMENT_RAYCAST_EXTENSION_NAME".."XR_META_environment_raycast"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_ENVIRONMENT_RAYCASTER_META".."1000592000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_ENVIRONMENT_RAYCAST_PROPERTIES_META".."1000592000",
         "TYPE_ENVIRONMENT_RAYCASTER_CREATE_INFO_META".."1000592001",
         "TYPE_ENVIRONMENT_RAYCASTER_CREATE_COMPLETION_META".."1000592002",
@@ -30,7 +30,7 @@ val META_environment_raycast = "METAEnvironmentRaycast".nativeClassXR("META_envi
         "TYPE_ENVIRONMENT_RAYCAST_FILTER_DISTANCE_META".."1000592005"
     )
 
-    EnumConstant(
+    XrEnvironmentRaycastHitStatusMETA.values(
         "ENVIRONMENT_RAYCAST_HIT_STATUS_HIT_META".."1",
         "ENVIRONMENT_RAYCAST_HIT_STATUS_NO_HIT_META".."2",
         "ENVIRONMENT_RAYCAST_HIT_STATUS_HIT_POINT_OCCLUDED_META".."3",

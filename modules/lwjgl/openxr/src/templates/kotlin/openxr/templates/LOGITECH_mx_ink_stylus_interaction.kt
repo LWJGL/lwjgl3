@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val LOGITECH_mx_ink_stylus_interaction = "LOGITECHMxInkStylusInteraction".nativeClassXR("LOGITECH_mx_ink_stylus_interaction", type = "instance", postfix = "LOGITECH") {
-    IntConstant(
+    ints(
         "LOGITECH_mx_ink_stylus_interaction_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "LOGITECH_MX_INK_STYLUS_INTERACTION_EXTENSION_NAME".."XR_LOGITECH_mx_ink_stylus_interaction"
     )
 }

@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_private_data = "EXTPrivateData".nativeClassVK("EXT_private_data", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_PRIVATE_DATA_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_PRIVATE_DATA_EXTENSION_NAME".."VK_EXT_private_data"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES_EXT".."1000295000",
         "STRUCTURE_TYPE_DEVICE_PRIVATE_DATA_CREATE_INFO_EXT".."1000295001",
         "STRUCTURE_TYPE_PRIVATE_DATA_SLOT_CREATE_INFO_EXT".."1000295002"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_PRIVATE_DATA_SLOT_EXT".."1000295000"
     )
 

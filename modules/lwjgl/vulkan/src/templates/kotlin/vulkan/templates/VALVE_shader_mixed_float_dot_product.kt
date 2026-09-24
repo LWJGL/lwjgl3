@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val VALVE_shader_mixed_float_dot_product = "VALVEShaderMixedFloatDotProduct".nativeClassVK("VALVE_shader_mixed_float_dot_product", type = "device", postfix = "VALVE") {
-    IntConstant(
+    ints(
         "VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME".."VK_VALVE_shader_mixed_float_dot_product"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE".."1000673000"
     )
 }

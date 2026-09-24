@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_terminate_context = "KHRTerminateContext".nativeClassCL("khr_terminate_context", KHR) {
-    IntConstant(
+    ints(
         "DEVICE_TERMINATE_CAPABILITY_KHR"..0x2031
     )
 
-    LongConstant(
+    longs(
         "CONTEXT_TERMINATE_KHR"..0x2032L
     )
 
-    LongConstant(
+    longs(
         "DEVICE_TERMINATE_CAPABILITY_CONTEXT_KHR".."1L << 0"
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_TERMINATED_KHR".."-1121"
     )
 

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_low_latency2 = "NVLowLatency2".nativeClassVK("NV_low_latency2", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_LOW_LATENCY_2_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "NV_LOW_LATENCY_2_EXTENSION_NAME".."VK_NV_low_latency2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_LATENCY_SLEEP_MODE_INFO_NV".."1000505000",
         "STRUCTURE_TYPE_LATENCY_SLEEP_INFO_NV".."1000505001",
         "STRUCTURE_TYPE_SET_LATENCY_MARKER_INFO_NV".."1000505002",
@@ -29,7 +29,7 @@ val NV_low_latency2 = "NVLowLatency2".nativeClassVK("NV_low_latency2", type = "d
         "STRUCTURE_TYPE_LATENCY_SURFACE_CAPABILITIES_NV".."1000505008"
     )
 
-    EnumConstant(
+    VkLatencyMarkerNV.values(
         "LATENCY_MARKER_SIMULATION_START_NV".."0",
         "LATENCY_MARKER_SIMULATION_END_NV".."1",
         "LATENCY_MARKER_RENDERSUBMIT_START_NV".."2",
@@ -44,7 +44,7 @@ val NV_low_latency2 = "NVLowLatency2".nativeClassVK("NV_low_latency2", type = "d
         "LATENCY_MARKER_OUT_OF_BAND_PRESENT_END_NV".."11"
     )
 
-    EnumConstant(
+    VkOutOfBandQueueTypeNV.values(
         "OUT_OF_BAND_QUEUE_TYPE_RENDER_NV".."0",
         "OUT_OF_BAND_QUEUE_TYPE_PRESENT_NV".."1"
     )

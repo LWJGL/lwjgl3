@@ -34,7 +34,7 @@ val jfieldID = "jfieldID".handle
 val jobject = Any::class.jobject
 val jobject_p = "jobject".handle
 
-val jobjectRefType = "jobjectRefType".enumType
+val jobjectRefType = "jobjectRefType".enum
 
 val jstring = JObjectType("jstring", String::class)
 

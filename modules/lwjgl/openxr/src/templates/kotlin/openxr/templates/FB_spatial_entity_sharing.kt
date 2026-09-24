@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_spatial_entity_sharing = "FBSpatialEntitySharing".nativeClassXR("FB_spatial_entity_sharing", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_spatial_entity_sharing_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_SPATIAL_ENTITY_SHARING_EXTENSION_NAME".."XR_FB_spatial_entity_sharing"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPACE_SHARE_INFO_FB".."1000169001",
         "TYPE_EVENT_DATA_SPACE_SHARE_COMPLETE_FB".."1000169002"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPACE_MAPPING_INSUFFICIENT_FB".."-1000169000",
         "ERROR_SPACE_LOCALIZATION_FAILED_FB".."-1000169001",
         "ERROR_SPACE_NETWORK_TIMEOUT_FB".."-1000169002",

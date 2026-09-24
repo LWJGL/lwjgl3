@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_init = "SDLInit".nativeClassSDL("SDL_init") {
-    IntConstant(
+    ints(
         "INIT_AUDIO".."0x00000010",
         "INIT_VIDEO".."0x00000020",
         "INIT_JOYSTICK".."0x00000200",
@@ -19,13 +19,13 @@ val SDL_init = "SDLInit".nativeClassSDL("SDL_init") {
         "INIT_CAMERA".."0x00010000"
     )
 
-    EnumConstant(
-        "APP_CONTINUE".enum("0"),
-        "APP_SUCCESS".enum,
-        "APP_FAILURE".enum
+    SDL_AppResult.values(
+        "APP_CONTINUE".."0",
+        "APP_SUCCESS",
+        "APP_FAILURE"
     )
 
-    StringConstant(
+    strings(
         "PROP_APP_METADATA_NAME_STRING".."SDL.app.metadata.name",
         "PROP_APP_METADATA_VERSION_STRING".."SDL.app.metadata.version",
         "PROP_APP_METADATA_IDENTIFIER_STRING".."SDL.app.metadata.identifier",

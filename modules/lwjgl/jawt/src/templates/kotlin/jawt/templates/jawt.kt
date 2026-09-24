@@ -25,18 +25,18 @@ ENABLE_WARNINGS()
         "java.awt.Frame"
     )
 
-    IntConstant(
+    ints(
         "VERSION_1_3"..0x00010003,
         "VERSION_1_4"..0x00010004,
         "VERSION_1_7"..0x00010007,
         "VERSION_9"..0x00090000
     )
 
-    IntConstant(
+    ints(
         "MACOSX_USE_CALAYER"..0x80000000.i
     )
 
-    IntConstant(
+    ints(
         "LOCK_ERROR"..0x00000001,
         "LOCK_CLIP_CHANGED"..0x00000002,
         "LOCK_BOUNDS_CHANGED"..0x00000004,

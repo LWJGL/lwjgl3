@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_controller_model = "MSFTControllerModel".nativeClassXR("MSFT_controller_model", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_controller_model_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "MSFT_CONTROLLER_MODEL_EXTENSION_NAME".."XR_MSFT_controller_model"
     )
 
-    EnumConstant(
+    ints(
         "MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT".."64"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_CONTROLLER_MODEL_KEY_STATE_MSFT".."1000055000",
         "TYPE_CONTROLLER_MODEL_NODE_PROPERTIES_MSFT".."1000055001",
         "TYPE_CONTROLLER_MODEL_PROPERTIES_MSFT".."1000055002",
@@ -29,7 +29,7 @@ val MSFT_controller_model = "MSFTControllerModel".nativeClassXR("MSFT_controller
         "TYPE_CONTROLLER_MODEL_STATE_MSFT".."1000055004"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_CONTROLLER_MODEL_KEY_INVALID_MSFT".."-1000055000"
     )
 

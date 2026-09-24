@@ -8,35 +8,35 @@ import opus.*
 import org.lwjgl.generator.*
 
 val OpusFile = "OpusFile".nativeClass(Module.OPUS, prefix = "OP", prefixMethod = "opus_", binding = OPUS_BINDING_DELEGATE) {
-    EnumConstant(
-        "FALSE".enum("-1"),
-        "EOF".enum("-2"),
-        "HOLE".enum("-3"),
-        "EREAD".enum("-128"),
-        "EFAULT".enum("-129"),
-        "EIMPL".enum("-130"),
-        "EINVAL".enum("-131"),
-        "ENOTFORMAT".enum("-132"),
-        "EBADHEADER".enum("-133"),
-        "EVERSION".enum("-134"),
-        "ENOTAUDIO".enum("-135"),
-        "EBADPACKET".enum("-136"),
-        "EBADLINK".enum("-137"),
-        "ENOSEEK".enum("-138"),
-        "EBADTIMESTAMP".enum("-139")
+    ints(
+        "FALSE".."-1",
+        "EOF".."-2",
+        "HOLE".."-3",
+        "EREAD".."-128",
+        "EFAULT".."-129",
+        "EIMPL".."-130",
+        "EINVAL".."-131",
+        "ENOTFORMAT".."-132",
+        "EBADHEADER".."-133",
+        "EVERSION".."-134",
+        "ENOTAUDIO".."-135",
+        "EBADPACKET".."-136",
+        "EBADLINK".."-137",
+        "ENOSEEK".."-138",
+        "EBADTIMESTAMP".."-139"
     )
 
-    IntConstant("OPUS_CHANNEL_COUNT_MAX".."255").noPrefix()
+    ints("OPUS_CHANNEL_COUNT_MAX".."255").noPrefix()
 
-    EnumConstant(
-        "PIC_FORMAT_UNKNOWN".enum("-1"),
-        "PIC_FORMAT_URL".enum("0"),
-        "PIC_FORMAT_JPEG".enum("1"),
-        "PIC_FORMAT_PNG".enum("2"),
-        "PIC_FORMAT_GIF".enum("3")
+    ints(
+        "PIC_FORMAT_UNKNOWN".."-1",
+        "PIC_FORMAT_URL".."0",
+        "PIC_FORMAT_JPEG".."1",
+        "PIC_FORMAT_PNG".."2",
+        "PIC_FORMAT_GIF".."3"
     )
 
-    IntConstant(
+    ints(
         "SSL_SKIP_CERTIFICATE_CHECK_REQUEST".."6464",
         "HTTP_PROXY_HOST_REQUEST".."6528",
         "HTTP_PROXY_PORT_REQUEST".."6592",
@@ -45,28 +45,28 @@ val OpusFile = "OpusFile".nativeClass(Module.OPUS, prefix = "OP", prefixMethod =
         "GET_SERVER_INFO_REQUEST".."6784"
     )
 
-    IntConstant(
+    ints(
         "DEC_FORMAT_SHORT".."7008"
     )
 
-    IntConstant(
+    ints(
         "DEC_FORMAT_FLOAT".."7040"
     )
 
-    IntConstant(
+    ints(
         "DEC_USE_DEFAULT".."6720"
     )
 
-    IntConstant(
+    ints(
         "HEADER_GAIN".."0"
     )
-    IntConstant(
+    ints(
         "ALBUM_GAIN".."3007"
     )
-    IntConstant(
+    ints(
         "TRACK_GAIN".."3008"
     )
-    IntConstant(
+    ints(
         "ABSOLUTE_GAIN".."3009"
     )
 

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val loader_info = "LOADERInfo".nativeClassCL("loader_info") {
-    IntConstant(
+    ints(
         "ICDL_OCL_VERSION".."1",
         "ICDL_VERSION".."2",
         "ICDL_NAME".."3",

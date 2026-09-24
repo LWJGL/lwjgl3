@@ -11,7 +11,7 @@ val STD_vulkan_video_codec_vp9 = "STDVulkanVideoCodecVP9".nativeClassVK("STD_vul
     subpackage = "video"
     javaImport("static org.lwjgl.vulkan.video.STDVulkanVideo.*")
 
-    IntConstant(
+    ints(
         "VP9_NUM_REF_FRAMES".."8",
         "VP9_REFS_PER_FRAME".."3",
         "VP9_MAX_REF_FRAMES".."4",
@@ -22,74 +22,74 @@ val STD_vulkan_video_codec_vp9 = "STDVulkanVideoCodecVP9".nativeClassVK("STD_vul
         "VP9_MAX_SEGMENTATION_PRED_PROB".."3"
     )
 
-    EnumConstant(
-        "VP9_PROFILE_0".enum("0"),
-        "VP9_PROFILE_1".enum,
-        "VP9_PROFILE_2".enum,
-        "VP9_PROFILE_3".enum,
-        "VP9_PROFILE_INVALID".enum(0x7FFFFFFF)
+    StdVideoVP9Profile.values(
+        "VP9_PROFILE_0".."0",
+        "VP9_PROFILE_1",
+        "VP9_PROFILE_2",
+        "VP9_PROFILE_3",
+        "VP9_PROFILE_INVALID"..0x7FFFFFFF
     )
 
-    EnumConstant(
-        "VP9_LEVEL_1_0".enum("0"),
-        "VP9_LEVEL_1_1".enum,
-        "VP9_LEVEL_2_0".enum,
-        "VP9_LEVEL_2_1".enum,
-        "VP9_LEVEL_3_0".enum,
-        "VP9_LEVEL_3_1".enum,
-        "VP9_LEVEL_4_0".enum,
-        "VP9_LEVEL_4_1".enum,
-        "VP9_LEVEL_5_0".enum,
-        "VP9_LEVEL_5_1".enum,
-        "VP9_LEVEL_5_2".enum,
-        "VP9_LEVEL_6_0".enum,
-        "VP9_LEVEL_6_1".enum,
-        "VP9_LEVEL_6_2".enum,
-        "VP9_LEVEL_INVALID".enum(0x7FFFFFFF)
+    StdVideoVP9Level.values(
+        "VP9_LEVEL_1_0".."0",
+        "VP9_LEVEL_1_1",
+        "VP9_LEVEL_2_0",
+        "VP9_LEVEL_2_1",
+        "VP9_LEVEL_3_0",
+        "VP9_LEVEL_3_1",
+        "VP9_LEVEL_4_0",
+        "VP9_LEVEL_4_1",
+        "VP9_LEVEL_5_0",
+        "VP9_LEVEL_5_1",
+        "VP9_LEVEL_5_2",
+        "VP9_LEVEL_6_0",
+        "VP9_LEVEL_6_1",
+        "VP9_LEVEL_6_2",
+        "VP9_LEVEL_INVALID"..0x7FFFFFFF
     )
 
-    EnumConstant(
-        "VP9_FRAME_TYPE_KEY".enum("0"),
-        "VP9_FRAME_TYPE_NON_KEY".enum,
-        "VP9_FRAME_TYPE_INVALID".enum(0x7FFFFFFF)
+    StdVideoVP9FrameType.values(
+        "VP9_FRAME_TYPE_KEY".."0",
+        "VP9_FRAME_TYPE_NON_KEY",
+        "VP9_FRAME_TYPE_INVALID"..0x7FFFFFFF
     )
 
-    EnumConstant(
-        "VP9_REFERENCE_NAME_INTRA_FRAME".enum("0"),
-        "VP9_REFERENCE_NAME_LAST_FRAME".enum,
-        "VP9_REFERENCE_NAME_GOLDEN_FRAME".enum,
-        "VP9_REFERENCE_NAME_ALTREF_FRAME".enum,
-        "VP9_REFERENCE_NAME_INVALID".enum(0x7FFFFFFF)
+    "StdVideoVP9ReferenceName".enum(
+        "VP9_REFERENCE_NAME_INTRA_FRAME".."0",
+        "VP9_REFERENCE_NAME_LAST_FRAME",
+        "VP9_REFERENCE_NAME_GOLDEN_FRAME",
+        "VP9_REFERENCE_NAME_ALTREF_FRAME",
+        "VP9_REFERENCE_NAME_INVALID"..0x7FFFFFFF
     )
 
-    EnumConstant(
-        "VP9_INTERPOLATION_FILTER_EIGHTTAP".enum("0"),
-        "VP9_INTERPOLATION_FILTER_EIGHTTAP_SMOOTH".enum,
-        "VP9_INTERPOLATION_FILTER_EIGHTTAP_SHARP".enum,
-        "VP9_INTERPOLATION_FILTER_BILINEAR".enum,
-        "VP9_INTERPOLATION_FILTER_SWITCHABLE".enum,
-        "VP9_INTERPOLATION_FILTER_INVALID".enum(0x7FFFFFFF)
+    StdVideoVP9InterpolationFilter.values(
+        "VP9_INTERPOLATION_FILTER_EIGHTTAP".."0",
+        "VP9_INTERPOLATION_FILTER_EIGHTTAP_SMOOTH",
+        "VP9_INTERPOLATION_FILTER_EIGHTTAP_SHARP",
+        "VP9_INTERPOLATION_FILTER_BILINEAR",
+        "VP9_INTERPOLATION_FILTER_SWITCHABLE",
+        "VP9_INTERPOLATION_FILTER_INVALID"..0x7FFFFFFF
     )
 
-    EnumConstant(
-        "VP9_COLOR_SPACE_UNKNOWN".enum("0"),
-        "VP9_COLOR_SPACE_BT_601".enum,
-        "VP9_COLOR_SPACE_BT_709".enum,
-        "VP9_COLOR_SPACE_SMPTE_170".enum,
-        "VP9_COLOR_SPACE_SMPTE_240".enum,
-        "VP9_COLOR_SPACE_BT_2020".enum,
-        "VP9_COLOR_SPACE_RESERVED".enum("6"),
-        "VP9_COLOR_SPACE_RGB".enum("7"),
-        "VP9_COLOR_SPACE_INVALID".enum(0x7FFFFFFF)
+    StdVideoVP9ColorSpace.values(
+        "VP9_COLOR_SPACE_UNKNOWN".."0",
+        "VP9_COLOR_SPACE_BT_601",
+        "VP9_COLOR_SPACE_BT_709",
+        "VP9_COLOR_SPACE_SMPTE_170",
+        "VP9_COLOR_SPACE_SMPTE_240",
+        "VP9_COLOR_SPACE_BT_2020",
+        "VP9_COLOR_SPACE_RESERVED".."6",
+        "VP9_COLOR_SPACE_RGB".."7",
+        "VP9_COLOR_SPACE_INVALID"..0x7FFFFFFF
     )
 
     // vulkan_video_codec_h265std_decode.h
 
-    IntConstant(
+    ints(
         "VK_STD_VULKAN_VIDEO_CODEC_VP9_DECODE_SPEC_VERSION".."VK_MAKE_VIDEO_STD_VERSION(1, 0, 0)"
     ).noPrefix()
 
-    StringConstant(
+    strings(
         "VK_STD_VULKAN_VIDEO_CODEC_VP9_DECODE_EXTENSION_NAME".."VK_STD_vulkan_video_codec_vp9_decode"
     ).noPrefix()
 

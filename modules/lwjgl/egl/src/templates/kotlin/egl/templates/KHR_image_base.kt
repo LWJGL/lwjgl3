@@ -8,11 +8,11 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_image_base = "KHRImageBase".nativeClassEGL("KHR_image_base", postfix = KHR) {
-    IntConstant(
+    ints(
         "IMAGE_PRESERVED_KHR"..0x30D2
     )
 
-    LongConstant(
+    longs(
         "NO_IMAGE_KHR"..0L
     )
 

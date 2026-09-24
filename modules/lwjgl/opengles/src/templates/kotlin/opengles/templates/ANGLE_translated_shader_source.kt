@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ANGLE_translated_shader_source = "ANGLETranslatedShaderSource".nativeClassGLES("ANGLE_translated_shader_source", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "TRANSLATED_SHADER_SOURCE_LENGTH_ANGLE"..0x93A0
     )
 

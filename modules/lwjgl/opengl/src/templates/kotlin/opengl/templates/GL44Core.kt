@@ -10,33 +10,33 @@ import opengl.*
 val GL44C = "GL44C".nativeClassGL("GL44C") {
     extends = GL43C
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_ATTRIB_STRIDE"..0x82E5
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVE_RESTART_FOR_PATCHES_SUPPORTED"..0x8221
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_BINDING"..0x8C2A
     )
 
     // ARB_buffer_storage
 
-    IntConstant(
+    ints(
         "MAP_PERSISTENT_BIT"..0x0040,
         "MAP_COHERENT_BIT"..0x0080,
         "DYNAMIC_STORAGE_BIT"..0x0100,
         "CLIENT_STORAGE_BIT"..0x0200
     )
 
-    IntConstant(
+    ints(
         "BUFFER_IMMUTABLE_STORAGE"..0x821F,
         "BUFFER_STORAGE_FLAGS"..0x8220
     )
 
-    IntConstant(
+    ints(
         "CLIENT_MAPPED_BUFFER_BARRIER_BIT"..0x00004000
     )
 
@@ -56,7 +56,7 @@ val GL44C = "GL44C".nativeClassGL("GL44C") {
 
     // ARB_clear_texture
 
-    IntConstant(
+    ints(
         "CLEAR_TEXTURE"..0x9365
     )
 
@@ -92,7 +92,7 @@ val GL44C = "GL44C".nativeClassGL("GL44C") {
 
     // ARB_enhanced_layouts
 
-    IntConstant(
+    ints(
         "LOCATION_COMPONENT"..0x934A,
         "TRANSFORM_FEEDBACK_BUFFER_INDEX"..0x934B,
         "TRANSFORM_FEEDBACK_BUFFER_STRIDE"..0x934C
@@ -156,25 +156,25 @@ val GL44C = "GL44C".nativeClassGL("GL44C") {
 
     // ARB_query_buffer_object
 
-    IntConstant(
+    ints(
         "QUERY_RESULT_NO_WAIT"..0x9194
     )
 
-    IntConstant(
+    ints(
         "QUERY_BUFFER"..0x9192
     )
 
-    IntConstant(
+    ints(
         "QUERY_BUFFER_BINDING"..0x9193
     )
 
-    IntConstant(
+    ints(
         "QUERY_BUFFER_BARRIER_BIT"..0x00008000
     )
 
     // ARB_texture_mirror_clamp_to_edge
 
-    IntConstant(
+    ints(
         "MIRROR_CLAMP_TO_EDGE"..0x8743
     )
 }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_passthrough = "FBPassthrough".nativeClassXR("FB_passthrough", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_passthrough_SPEC_VERSION".."5"
     )
 
-    StringConstant(
+    strings(
         "FB_PASSTHROUGH_EXTENSION_NAME".."XR_FB_passthrough"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_PASSTHROUGH_PROPERTIES_FB".."1000118000",
         "TYPE_PASSTHROUGH_CREATE_INFO_FB".."1000118001",
         "TYPE_PASSTHROUGH_LAYER_CREATE_INFO_FB".."1000118002",
@@ -32,7 +32,7 @@ val FB_passthrough = "FBPassthrough".nativeClassXR("FB_passthrough", type = "ins
         "TYPE_EVENT_DATA_PASSTHROUGH_STATE_CHANGED_FB".."1000118030"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_UNEXPECTED_STATE_PASSTHROUGH_FB".."-1000118000",
         "ERROR_FEATURE_ALREADY_CREATED_PASSTHROUGH_FB".."-1000118001",
         "ERROR_FEATURE_REQUIRED_PASSTHROUGH_FB".."-1000118002",
@@ -41,37 +41,37 @@ val FB_passthrough = "FBPassthrough".nativeClassXR("FB_passthrough", type = "ins
         "ERROR_UNKNOWN_PASSTHROUGH_FB".."-1000118050"
     )
 
-    EnumConstant(
+    ints(
         "PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB".."256"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_PASSTHROUGH_FB".."1000118000",
         "OBJECT_TYPE_PASSTHROUGH_LAYER_FB".."1000118002",
         "OBJECT_TYPE_GEOMETRY_INSTANCE_FB".."1000118004"
     )
 
-    EnumConstant(
-        "PASSTHROUGH_CAPABILITY_BIT_FB".enum(0x00000001),
-        "PASSTHROUGH_CAPABILITY_COLOR_BIT_FB".enum(0x00000002),
-        "PASSTHROUGH_CAPABILITY_LAYER_DEPTH_BIT_FB".enum(0x00000004)
+    XrPassthroughCapabilityFlagBitsFB.values(
+        "PASSTHROUGH_CAPABILITY_BIT_FB"..0x00000001,
+        "PASSTHROUGH_CAPABILITY_COLOR_BIT_FB"..0x00000002,
+        "PASSTHROUGH_CAPABILITY_LAYER_DEPTH_BIT_FB"..0x00000004
     )
 
-    EnumConstant(
-        "PASSTHROUGH_IS_RUNNING_AT_CREATION_BIT_FB".enum(0x00000001),
-        "PASSTHROUGH_LAYER_DEPTH_BIT_FB".enum(0x00000002)
+    XrPassthroughFlagBitsFB.values(
+        "PASSTHROUGH_IS_RUNNING_AT_CREATION_BIT_FB"..0x00000001,
+        "PASSTHROUGH_LAYER_DEPTH_BIT_FB"..0x00000002
     )
 
-    EnumConstant(
+    XrPassthroughLayerPurposeFB.values(
         "PASSTHROUGH_LAYER_PURPOSE_RECONSTRUCTION_FB".."0",
         "PASSTHROUGH_LAYER_PURPOSE_PROJECTED_FB".."1"
     )
 
-    EnumConstant(
-        "PASSTHROUGH_STATE_CHANGED_REINIT_REQUIRED_BIT_FB".enum(0x00000001),
-        "PASSTHROUGH_STATE_CHANGED_NON_RECOVERABLE_ERROR_BIT_FB".enum(0x00000002),
-        "PASSTHROUGH_STATE_CHANGED_RECOVERABLE_ERROR_BIT_FB".enum(0x00000004),
-        "PASSTHROUGH_STATE_CHANGED_RESTORED_ERROR_BIT_FB".enum(0x00000008)
+    XrPassthroughStateChangedFlagBitsFB.values(
+        "PASSTHROUGH_STATE_CHANGED_REINIT_REQUIRED_BIT_FB"..0x00000001,
+        "PASSTHROUGH_STATE_CHANGED_NON_RECOVERABLE_ERROR_BIT_FB"..0x00000002,
+        "PASSTHROUGH_STATE_CHANGED_RECOVERABLE_ERROR_BIT_FB"..0x00000004,
+        "PASSTHROUGH_STATE_CHANGED_RESTORED_ERROR_BIT_FB"..0x00000008
     )
 
     XrResult(

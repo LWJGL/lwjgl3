@@ -14,109 +14,109 @@ val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD
 #include "zstd.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR".."1",
         "VERSION_MINOR".."5",
         "VERSION_RELEASE".."7"
     )
 
-    IntConstant("VERSION_NUMBER".."(ZSTD_VERSION_MAJOR *100*100 + ZSTD_VERSION_MINOR *100 + ZSTD_VERSION_RELEASE)")
-    StringConstant("VERSION_STRING".."""ZSTD_VERSION_MAJOR + "." + ZSTD_VERSION_MINOR + "." + ZSTD_VERSION_RELEASE""")
+    ints("VERSION_NUMBER".."(ZSTD_VERSION_MAJOR *100*100 + ZSTD_VERSION_MINOR *100 + ZSTD_VERSION_RELEASE)")
+    strings("VERSION_STRING".."""ZSTD_VERSION_MAJOR + "." + ZSTD_VERSION_MINOR + "." + ZSTD_VERSION_RELEASE""")
 
     unsigned("versionNumber", void())
     Nonnull..charASCII.const.p("versionString", void())
 
-    IntConstant(
+    ints(
         "CLEVEL_DEFAULT".."3"
     )
 
-    IntConstant("MAGICNUMBER".."0xFD2FB528")
-    IntConstant("MAGIC_DICTIONARY".."0xEC30A437")
-    IntConstant("MAGIC_SKIPPABLE_START".."0x184D2A50")
-    IntConstant("MAGIC_SKIPPABLE_MASK".."0xFFFFFFF0")
-    IntConstant("BLOCKSIZELOG_MAX".."17")
-    IntConstant("BLOCKSIZE_MAX".."(1<<ZSTD_BLOCKSIZELOG_MAX)")
+    ints("MAGICNUMBER".."0xFD2FB528")
+    ints("MAGIC_DICTIONARY".."0xEC30A437")
+    ints("MAGIC_SKIPPABLE_START".."0x184D2A50")
+    ints("MAGIC_SKIPPABLE_MASK".."0xFFFFFFF0")
+    ints("BLOCKSIZELOG_MAX".."17")
+    ints("BLOCKSIZE_MAX".."(1<<ZSTD_BLOCKSIZELOG_MAX)")
 
-    LongConstant(
+    longs(
         "CONTENTSIZE_UNKNOWN"..("-1L"),
         "CONTENTSIZE_ERROR"..("-2L")
     )
 
-    EnumConstant(
-        "fast".enum("1"),
-        "dfast".enum,
-        "greedy".enum,
-        "lazy".enum,
-        "lazy2".enum,
-        "btlazy2".enum,
-        "btopt".enum,
-        "btultra".enum,
-        "btultra2".enum
+    ZSTD_strategy.values(
+        "fast".."1",
+        "dfast",
+        "greedy",
+        "lazy",
+        "lazy2",
+        "btlazy2",
+        "btopt",
+        "btultra",
+        "btultra2"
     )
 
-    EnumConstant(
-        "c_compressionLevel".enum("100"),
-        "c_windowLog".enum,
-        "c_hashLog".enum,
-        "c_chainLog".enum,
-        "c_searchLog".enum,
-        "c_minMatch".enum,
-        "c_targetLength".enum,
-        "c_strategy".enum,
-        "c_targetCBlockSize".enum("130"),
-        "c_enableLongDistanceMatching".enum("160"),
-        "c_ldmHashLog".enum,
-        "c_ldmMinMatch".enum,
-        "c_ldmBucketSizeLog".enum,
-        "c_ldmHashRateLog".enum,
-        "c_contentSizeFlag".enum("200"),
-        "c_checksumFlag".enum,
-        "c_dictIDFlag".enum,
-        "c_nbWorkers".enum("400"),
-        "c_jobSize".enum,
-        "c_overlapLog".enum,
-        "c_experimentalParam1".enum("500"),
-        "c_experimentalParam2".enum("10"),
-        "c_experimentalParam3".enum("1000"),
-        "c_experimentalParam4".enum,
-        "c_experimentalParam5".enum,
+    ZSTD_cParameter.values(
+        "c_compressionLevel".."100",
+        "c_windowLog",
+        "c_hashLog",
+        "c_chainLog",
+        "c_searchLog",
+        "c_minMatch",
+        "c_targetLength",
+        "c_strategy",
+        "c_targetCBlockSize".."130",
+        "c_enableLongDistanceMatching".."160",
+        "c_ldmHashLog",
+        "c_ldmMinMatch",
+        "c_ldmBucketSizeLog",
+        "c_ldmHashRateLog",
+        "c_contentSizeFlag".."200",
+        "c_checksumFlag",
+        "c_dictIDFlag",
+        "c_nbWorkers".."400",
+        "c_jobSize",
+        "c_overlapLog",
+        "c_experimentalParam1".."500",
+        "c_experimentalParam2".."10",
+        "c_experimentalParam3".."1000",
+        "c_experimentalParam4",
+        "c_experimentalParam5",
         //"c_experimentalParam6".enum,
-        "c_experimentalParam7".enum("1004"),
-        "c_experimentalParam8".enum,
-        "c_experimentalParam9".enum,
-        "c_experimentalParam10".enum,
-        "c_experimentalParam11".enum,
-        "c_experimentalParam12".enum,
-        "c_experimentalParam13".enum,
-        "c_experimentalParam14".enum,
-        "c_experimentalParam15".enum,
-        "c_experimentalParam16".enum,
-        "c_experimentalParam17".enum,
-        "c_experimentalParam18".enum,
-        "c_experimentalParam19".enum,
-        "c_experimentalParam20".enum
+        "c_experimentalParam7".."1004",
+        "c_experimentalParam8",
+        "c_experimentalParam9",
+        "c_experimentalParam10",
+        "c_experimentalParam11",
+        "c_experimentalParam12",
+        "c_experimentalParam13",
+        "c_experimentalParam14",
+        "c_experimentalParam15",
+        "c_experimentalParam16",
+        "c_experimentalParam17",
+        "c_experimentalParam18",
+        "c_experimentalParam19",
+        "c_experimentalParam20"
     )
 
-    EnumConstant(
-        "reset_session_only".enum("1"),
-        "reset_parameters".enum,
-        "reset_session_and_parameters".enum
+    ZSTD_ResetDirective.values(
+        "reset_session_only".."1",
+        "reset_parameters",
+        "reset_session_and_parameters"
     )
 
-    EnumConstant(
-        "d_windowLogMax".enum("100"),
-        "d_experimentalParam1".enum("1000"),
-        "d_experimentalParam2".enum,
-        "d_experimentalParam3".enum,
-        "d_experimentalParam4".enum,
-        "d_experimentalParam5".enum,
-        "d_experimentalParam6".enum
+    ZSTD_dParameter.values(
+        "d_windowLogMax".."100",
+        "d_experimentalParam1".."1000",
+        "d_experimentalParam2",
+        "d_experimentalParam3",
+        "d_experimentalParam4",
+        "d_experimentalParam5",
+        "d_experimentalParam6"
     )
 
-    EnumConstant(
-        "e_continue".enum("0"),
-        "e_flush".enum,
-        "e_end".enum
+    ZSTD_EndDirective.values(
+        "e_continue".."0",
+        "e_flush",
+        "e_end"
     )
 
     /***************************************

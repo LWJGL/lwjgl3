@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val AMD_performance_monitor = "AMDPerformanceMonitor".nativeClassGLES("AMD_performance_monitor", postfix = AMD) {
-    IntConstant(
+    ints(
         "COUNTER_TYPE_AMD"..0x8BC0,
         "COUNTER_RANGE_AMD"..0x8BC1
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT64_AMD"..0x8BC2,
         "PERCENTAGE_AMD"..0x8BC3
     )
 
-    IntConstant(
+    ints(
         "PERFMON_RESULT_AVAILABLE_AMD"..0x8BC4,
         "PERFMON_RESULT_SIZE_AMD"..0x8BC5,
         "PERFMON_RESULT_AMD"..0x8BC6

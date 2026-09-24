@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_transform_feedback3 = "ARBTransformFeedback3".nativeClassGL("ARB_transform_feedback3") {
-    IntConstant(
+    ints(
         "MAX_TRANSFORM_FEEDBACK_BUFFERS"..0x8E70,
         "MAX_VERTEX_STREAMS"..0x8E71
     )

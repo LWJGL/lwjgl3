@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_get_program_binary = "OESGetProgramBinary".nativeClassGLES("OES_get_program_binary", postfix = OES) {
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_LENGTH_OES"..0x8741
     )
 
-    IntConstant(
+    ints(
         "NUM_PROGRAM_BINARY_FORMATS_OES"..0x87FE,
         "PROGRAM_BINARY_FORMATS_OES"..0x87FF
     )

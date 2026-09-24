@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_maintenance6 = "KHRMaintenance6".nativeClassVK("KHR_maintenance6", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_MAINTENANCE_6_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_MAINTENANCE_6_EXTENSION_NAME".."VK_KHR_maintenance6"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES_KHR".."1000545000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES_KHR".."1000545001",
         "STRUCTURE_TYPE_BIND_MEMORY_STATUS_KHR".."1000545002",

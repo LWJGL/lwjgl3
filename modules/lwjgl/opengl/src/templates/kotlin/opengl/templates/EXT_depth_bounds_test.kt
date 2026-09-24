@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_depth_bounds_test = "EXTDepthBoundsTest".nativeClassGL("EXT_depth_bounds_test", postfix = EXT) {
-    IntConstant(
+    ints(
         "DEPTH_BOUNDS_TEST_EXT"..0x8890
     )
 
-    IntConstant(
+    ints(
         "DEPTH_BOUNDS_EXT"..0x8891
     )
 

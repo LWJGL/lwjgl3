@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_egl_image = "KHREGLImage".dependsOn(Module.EGL)?.nativeClassCL("khr_egl_image", KHR) {
-    IntConstant(
+    ints(
         "EGL_RESOURCE_NOT_ACQUIRED_KHR".."-1092",
         "INVALID_EGL_OBJECT_KHR".."-1093"
     )
 
-    IntConstant(
+    ints(
         "COMMAND_ACQUIRE_EGL_OBJECTS_KHR"..0x202D,
         "COMMAND_RELEASE_EGL_OBJECTS_KHR"..0x202E
     )

@@ -9,22 +9,22 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_cooperative_vector = "NVCooperativeVector".nativeClassVK("NV_cooperative_vector", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_COOPERATIVE_VECTOR_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "NV_COOPERATIVE_VECTOR_EXTENSION_NAME".."VK_NV_cooperative_vector"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_FEATURES_NV".."1000491000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_VECTOR_PROPERTIES_NV".."1000491001",
         "STRUCTURE_TYPE_COOPERATIVE_VECTOR_PROPERTIES_NV".."1000491002",
         "STRUCTURE_TYPE_CONVERT_COOPERATIVE_VECTOR_MATRIX_INFO_NV".."1000491004"
     )
 
-    EnumConstant(
+    VkComponentTypeKHR.values(
         "COMPONENT_TYPE_FLOAT16_KHR".."0",
         "COMPONENT_TYPE_FLOAT32_KHR".."1",
         "COMPONENT_TYPE_FLOAT64_KHR".."2",
@@ -42,11 +42,11 @@ val NV_cooperative_vector = "NVCooperativeVector".nativeClassVK("NV_cooperative_
         "COMPONENT_TYPE_FLOAT_E5M2_NV".."1000491003"
     )
 
-    EnumConstantLong(
-        "PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV".enum(0x100000000000L)
+    VkPipelineStageFlagBits2.values(
+        "PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV"..0x100000000000L
     )
 
-    EnumConstant(
+    VkCooperativeVectorMatrixLayoutNV.values(
         "COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR_NV".."0",
         "COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR_NV".."1",
         "COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL_NV".."2",

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_trackables_image = "ANDROIDTrackablesImage".nativeClassXR("ANDROID_trackables_image", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_trackables_image_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_TRACKABLES_IMAGE_EXTENSION_NAME".."XR_ANDROID_trackables_image"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_IMAGE_TRACKING_PROPERTIES_ANDROID".."1000709000",
         "TYPE_TRACKABLE_IMAGE_DATABASE_ENTRY_ANDROID".."1000709001",
         "TYPE_TRACKABLE_IMAGE_DATABASE_CREATE_INFO_ANDROID".."1000709002",
@@ -27,24 +27,24 @@ val ANDROID_trackables_image = "ANDROIDTrackablesImage".nativeClassXR("ANDROID_t
         "TYPE_EVENT_DATA_IMAGE_TRACKING_LOST_ANDROID".."1000709006"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_TRACKABLE_IMAGE_DATABASE_ANDROID".."1000709000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_IMAGE_FORMAT_UNSUPPORTED_ANDROID".."-1000709000"
     )
 
-    EnumConstant(
+    XrTrackableTypeANDROID.values(
         "TRACKABLE_TYPE_IMAGE_ANDROID".."1000709000"
     )
 
-    EnumConstant(
+    XrTrackableImageTrackingModeANDROID.values(
         "TRACKABLE_IMAGE_TRACKING_MODE_DYNAMIC_ANDROID".."1",
         "TRACKABLE_IMAGE_TRACKING_MODE_STATIC_ANDROID".."2"
     )
 
-    EnumConstant(
+    XrTrackableImageFormatANDROID.values(
         "TRACKABLE_IMAGE_FORMAT_R8G8B8A8_ANDROID".."1"
     )
 

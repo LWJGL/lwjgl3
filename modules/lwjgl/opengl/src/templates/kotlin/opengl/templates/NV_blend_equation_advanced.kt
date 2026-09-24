@@ -8,18 +8,18 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_blend_equation_advanced = "NVBlendEquationAdvanced".nativeClassGL("NV_blend_equation_advanced", postfix = NV) {
-    IntConstant(
+    ints(
         "BLEND_PREMULTIPLIED_SRC_NV"..0x9280,
         "BLEND_OVERLAP_NV"..0x9281
     )
 
-    IntConstant(
+    ints(
         "UNCORRELATED_NV"..0x8521,
         "DISJOINT_NV"..0x9283,
         "CONJOINT_NV"..0x9284
     )
 
-    IntConstant(
+    ints(
         "SRC_NV"..0x9286,
         "DST_NV"..0x9287,
         "SRC_OVER_NV"..0x9288,
@@ -79,7 +79,7 @@ val NV_blend_equation_advanced = "NVBlendEquationAdvanced".nativeClassGL("NV_ble
 }
 
 val NV_blend_equation_advanced_coherent = "NVBlendEquationAdvancedCoherent".nativeClassGL("NV_blend_equation_advanced_coherent", postfix = NV) {
-    IntConstant(
+    ints(
         "BLEND_ADVANCED_COHERENT_NV"..0x9285
     )
 }

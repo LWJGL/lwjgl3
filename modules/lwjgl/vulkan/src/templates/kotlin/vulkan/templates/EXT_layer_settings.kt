@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_layer_settings = "EXTLayerSettings".nativeClassVK("EXT_layer_settings", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_LAYER_SETTINGS_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_LAYER_SETTINGS_EXTENSION_NAME".."VK_EXT_layer_settings"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_LAYER_SETTINGS_CREATE_INFO_EXT".."1000496000"
     )
 
-    EnumConstant(
+    VkLayerSettingTypeEXT.values(
         "LAYER_SETTING_TYPE_BOOL32_EXT".."0",
         "LAYER_SETTING_TYPE_INT32_EXT".."1",
         "LAYER_SETTING_TYPE_INT64_EXT".."2",

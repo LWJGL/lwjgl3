@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_loader_init = "KHRLoaderInit".nativeClassXR("KHR_loader_init", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_loader_init_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "KHR_LOADER_INIT_EXTENSION_NAME".."XR_KHR_loader_init"
     )
 

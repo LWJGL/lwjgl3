@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_bind_memory2 = "KHRBindMemory2".nativeClassVK("KHR_bind_memory2", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_BIND_MEMORY_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_BIND_MEMORY_2_EXTENSION_NAME".."VK_KHR_bind_memory2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO_KHR".."1000157000",
         "STRUCTURE_TYPE_BIND_IMAGE_MEMORY_INFO_KHR".."1000157001"
     )
 
-    EnumConstant(
-        "IMAGE_CREATE_ALIAS_BIT_KHR".enum(0x00000400)
+    VkImageCreateFlagBits.values(
+        "IMAGE_CREATE_ALIAS_BIT_KHR"..0x00000400
     )
 
     VkResult(

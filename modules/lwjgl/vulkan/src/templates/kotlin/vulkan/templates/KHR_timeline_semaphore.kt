@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_timeline_semaphore = "KHRTimelineSemaphore".nativeClassVK("KHR_timeline_semaphore", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_TIMELINE_SEMAPHORE_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME".."VK_KHR_timeline_semaphore"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES_KHR".."1000207000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES_KHR".."1000207001",
         "STRUCTURE_TYPE_SEMAPHORE_TYPE_CREATE_INFO_KHR".."1000207002",
@@ -26,13 +26,13 @@ val KHR_timeline_semaphore = "KHRTimelineSemaphore".nativeClassVK("KHR_timeline_
         "STRUCTURE_TYPE_SEMAPHORE_SIGNAL_INFO_KHR".."1000207005"
     )
 
-    EnumConstant(
+    VkSemaphoreTypeKHR.values(
         "SEMAPHORE_TYPE_BINARY_KHR".."0",
         "SEMAPHORE_TYPE_TIMELINE_KHR".."1"
     )
 
-    EnumConstant(
-        "SEMAPHORE_WAIT_ANY_BIT_KHR".enum(0x00000001)
+    VkSemaphoreWaitFlagBitsKHR.values(
+        "SEMAPHORE_WAIT_ANY_BIT_KHR"..0x00000001
     )
 
     VkResult(

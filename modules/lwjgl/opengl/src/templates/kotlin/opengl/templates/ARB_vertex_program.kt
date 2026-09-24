@@ -8,21 +8,21 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_vertex_program = "ARBVertexProgram".nativeClassGL("ARB_vertex_program", postfix = ARB) {
-    IntConstant(
+    ints(
         "VERTEX_PROGRAM_ARB"..0x8620
     )
 
-    IntConstant(
+    ints(
         "VERTEX_PROGRAM_POINT_SIZE_ARB"..0x8642,
         "VERTEX_PROGRAM_TWO_SIDE_ARB"..0x8643,
         "COLOR_SUM_ARB"..0x8458
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_FORMAT_ASCII_ARB"..0x8875
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_ENABLED_ARB"..0x8622,
         "VERTEX_ATTRIB_ARRAY_SIZE_ARB"..0x8623,
         "VERTEX_ATTRIB_ARRAY_STRIDE_ARB"..0x8624,
@@ -31,11 +31,11 @@ val ARB_vertex_program = "ARBVertexProgram".nativeClassGL("ARB_vertex_program", 
         "CURRENT_VERTEX_ATTRIB_ARB"..0x8626
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_POINTER_ARB"..0x8645
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_LENGTH_ARB"..0x8627,
         "PROGRAM_FORMAT_ARB"..0x8876,
         "PROGRAM_BINDING_ARB"..0x8677,
@@ -64,11 +64,11 @@ val ARB_vertex_program = "ARBVertexProgram".nativeClassGL("ARB_vertex_program", 
         "PROGRAM_UNDER_NATIVE_LIMITS_ARB"..0x88B6
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_STRING_ARB"..0x8628
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_ERROR_POSITION_ARB"..0x864B,
         "CURRENT_MATRIX_ARB"..0x8641,
         "TRANSPOSE_CURRENT_MATRIX_ARB"..0x88B7,
@@ -78,11 +78,11 @@ val ARB_vertex_program = "ARBVertexProgram".nativeClassGL("ARB_vertex_program", 
         "MAX_PROGRAM_MATRIX_STACK_DEPTH_ARB"..0x862E
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_ERROR_STRING_ARB"..0x8874
     )
 
-    IntConstant(
+    ints(
         "MATRIX0_ARB"..0x88C0,
         "MATRIX1_ARB"..0x88C1,
         "MATRIX2_ARB"..0x88C2,

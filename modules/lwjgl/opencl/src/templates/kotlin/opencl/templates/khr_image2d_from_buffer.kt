@@ -9,11 +9,11 @@ import opencl.*
 
 val khr_image2d_from_buffer = "KHRImage2DFromBuffer".nativeClassCL("khr_image2d_from_buffer", KHR) {
 
-    IntConstant(
+    ints(
         "DEVICE_IMAGE_PITCH_ALIGNMENT"..0x104A
     )
 
-    IntConstant(
+    ints(
         "DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT"..0x104B
     )
 

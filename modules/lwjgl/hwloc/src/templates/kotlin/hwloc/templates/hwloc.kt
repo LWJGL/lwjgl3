@@ -371,139 +371,139 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     // hwloc.h
 
-    IntConstant("API_VERSION"..0x00030000)
-    IntConstant("COMPONENT_ABI".."8")
-    IntConstant("TYPE_UNORDERED".."Integer.MAX_VALUE")
-    IntConstant("UNKNOWN_INDEX".."-1")
+    ints("API_VERSION"..0x00030000)
+    ints("COMPONENT_ABI".."8")
+    ints("TYPE_UNORDERED".."Integer.MAX_VALUE")
+    ints("UNKNOWN_INDEX".."-1")
 
-    EnumConstant(
-        "OBJ_TYPE_MIN".enum("0"),
-        "OBJ_MACHINE".enum("0"),
-        "OBJ_PACKAGE".enum,
-        "OBJ_DIE".enum,
-        "OBJ_CORE".enum,
-        "OBJ_PU".enum,
-        "OBJ_L1CACHE".enum,
-        "OBJ_L2CACHE".enum,
-        "OBJ_L3CACHE".enum,
-        "OBJ_L4CACHE".enum,
-        "OBJ_L5CACHE".enum,
-        "OBJ_L1ICACHE".enum,
-        "OBJ_L2ICACHE".enum,
-        "OBJ_L3ICACHE".enum,
-        "OBJ_GROUP".enum,
-        "OBJ_NUMANODE".enum,
-        "OBJ_MEMCACHE".enum,
-        "OBJ_BRIDGE".enum,
-        "OBJ_PCI_DEVICE".enum,
-        "OBJ_OS_DEVICE".enum,
-        "OBJ_MISC".enum,
-        "OBJ_TYPE_MAX".enum
+    hwloc_obj_type_t.values(
+        "OBJ_TYPE_MIN".."0",
+        "OBJ_MACHINE".."0",
+        "OBJ_PACKAGE",
+        "OBJ_DIE",
+        "OBJ_CORE",
+        "OBJ_PU",
+        "OBJ_L1CACHE",
+        "OBJ_L2CACHE",
+        "OBJ_L3CACHE",
+        "OBJ_L4CACHE",
+        "OBJ_L5CACHE",
+        "OBJ_L1ICACHE",
+        "OBJ_L2ICACHE",
+        "OBJ_L3ICACHE",
+        "OBJ_GROUP",
+        "OBJ_NUMANODE",
+        "OBJ_MEMCACHE",
+        "OBJ_BRIDGE",
+        "OBJ_PCI_DEVICE",
+        "OBJ_OS_DEVICE",
+        "OBJ_MISC",
+        "OBJ_TYPE_MAX"
     )
 
-    EnumConstant(
-        "OBJ_CACHE_UNIFIED".enum("0"),
-        "OBJ_CACHE_DATA".enum,
-        "OBJ_CACHE_INSTRUCTION".enum
+    hwloc_obj_cache_type_t.values(
+        "OBJ_CACHE_UNIFIED".."0",
+        "OBJ_CACHE_DATA",
+        "OBJ_CACHE_INSTRUCTION"
     )
 
-    EnumConstant(
-        "OBJ_BRIDGE_HOST".enum("0"),
-        "OBJ_BRIDGE_PCI".enum
+    hwloc_obj_bridge_type_t.values(
+        "OBJ_BRIDGE_HOST".."0",
+        "OBJ_BRIDGE_PCI"
     )
 
-    EnumConstantLong(
-        "OBJ_OSDEV_STORAGE".enumLong("1L << 0"),
-        "OBJ_OSDEV_MEMORY".enumLong("1L << 1"),
-        "OBJ_OSDEV_GPU".enumLong("1L << 2"),
-        "OBJ_OSDEV_COPROC".enumLong("1L << 3"),
-        "OBJ_OSDEV_NETWORK".enumLong("1L << 4"),
-        "OBJ_OSDEV_OPENFABRICS".enumLong("1L << 5"),
-        "OBJ_OSDEV_DMA".enumLong("1L << 6")
+    "enum hwloc_obj_osdev_type_e".enum(
+        "OBJ_OSDEV_STORAGE".."1 << 0",
+        "OBJ_OSDEV_MEMORY".."1 << 1",
+        "OBJ_OSDEV_GPU".."1 << 2",
+        "OBJ_OSDEV_COPROC".."1 << 3",
+        "OBJ_OSDEV_NETWORK".."1 << 4",
+        "OBJ_OSDEV_OPENFABRICS".."1 << 5",
+        "OBJ_OSDEV_DMA".."1 << 6"
     )
 
-    EnumConstant(
-        "TYPE_DEPTH_UNKNOWN".enum("-1"),
-        "TYPE_DEPTH_MULTIPLE".enum("-2"),
-        "TYPE_DEPTH_NUMANODE".enum("-3"),
-        "TYPE_DEPTH_BRIDGE".enum("-4"),
-        "TYPE_DEPTH_PCI_DEVICE".enum("-5"),
-        "TYPE_DEPTH_OS_DEVICE".enum("-6"),
-        "TYPE_DEPTH_MISC".enum("-7"),
-        "TYPE_DEPTH_MEMCACHE".enum("-8")
+    "enum hwloc_get_type_depth_e".enum(
+        "TYPE_DEPTH_UNKNOWN".."-1",
+        "TYPE_DEPTH_MULTIPLE".."-2",
+        "TYPE_DEPTH_NUMANODE".."-3",
+        "TYPE_DEPTH_BRIDGE".."-4",
+        "TYPE_DEPTH_PCI_DEVICE".."-5",
+        "TYPE_DEPTH_OS_DEVICE".."-6",
+        "TYPE_DEPTH_MISC".."-7",
+        "TYPE_DEPTH_MEMCACHE".."-8"
     )
 
-    EnumConstantLong(
-        "OBJ_SNPRINTF_FLAG_LONG_NAMES".enumLong("1L<<1"),
-        "OBJ_SNPRINTF_FLAG_SHORT_NAMES".enumLong("1L<<2"),
-        "OBJ_SNPRINTF_FLAG_MORE_ATTRS".enumLong("1L<<3"),
-        "OBJ_SNPRINTF_FLAG_NO_UNITS".enumLong("1L<<4"),
-        "OBJ_SNPRINTF_FLAG_UNITS_1000".enumLong("1L<<5"),
-        "OBJ_SNPRINTF_FLAG_OLD_VERBOSE".enumLong("1L<<0")
+    "enum hwloc_obj_snprintf_flag_e".enum(
+        "OBJ_SNPRINTF_FLAG_LONG_NAMES".."1<<1",
+        "OBJ_SNPRINTF_FLAG_SHORT_NAMES".."1<<2",
+        "OBJ_SNPRINTF_FLAG_MORE_ATTRS".."1<<3",
+        "OBJ_SNPRINTF_FLAG_NO_UNITS".."1<<4",
+        "OBJ_SNPRINTF_FLAG_UNITS_1000".."1<<5",
+        "OBJ_SNPRINTF_FLAG_OLD_VERBOSE".."1<<0"
     )
 
-    EnumConstant(
-        "CPUBIND_PROCESS".enum("1<<0"),
-        "CPUBIND_THREAD".enum("1<<1"),
-        "CPUBIND_STRICT".enum("1<<2"),
-        "CPUBIND_NOMEMBIND".enum("1<<3")
+    "hwloc_cpubind_flags_t".enum(
+        "CPUBIND_PROCESS".."1<<0",
+        "CPUBIND_THREAD".."1<<1",
+        "CPUBIND_STRICT".."1<<2",
+        "CPUBIND_NOMEMBIND".."1<<3"
     )
 
-    EnumConstant(
-        "MEMBIND_DEFAULT".enum("0"),
-        "MEMBIND_FIRSTTOUCH".enum,
-        "MEMBIND_BIND".enum,
-        "MEMBIND_INTERLEAVE".enum,
-        "MEMBIND_WEIGHTED_INTERLEAVE".enum("5"),
-        "MEMBIND_NEXTTOUCH".enum("4"),
-        "MEMBIND_MIXED".enum("-1")
+    hwloc_membind_policy_t.values(
+        "MEMBIND_DEFAULT".."0",
+        "MEMBIND_FIRSTTOUCH",
+        "MEMBIND_BIND",
+        "MEMBIND_INTERLEAVE",
+        "MEMBIND_WEIGHTED_INTERLEAVE".."5",
+        "MEMBIND_NEXTTOUCH".."4",
+        "MEMBIND_MIXED".."-1"
     )
 
-    EnumConstant(
-        "MEMBIND_PROCESS".enum("1<<0"),
-        "MEMBIND_THREAD".enum("1<<1"),
-        "MEMBIND_STRICT".enum("1<<2"),
-        "MEMBIND_MIGRATE".enum("1<<3"),
-        "MEMBIND_NOCPUBIND".enum("1<<4"),
-        "MEMBIND_BYNODESET".enum("1<<5")
+    "hwloc_membind_flags_t".enum(
+        "MEMBIND_PROCESS".."1<<0",
+        "MEMBIND_THREAD".."1<<1",
+        "MEMBIND_STRICT".."1<<2",
+        "MEMBIND_MIGRATE".."1<<3",
+        "MEMBIND_NOCPUBIND".."1<<4",
+        "MEMBIND_BYNODESET".."1<<5"
     )
 
-    EnumConstantLong(
-        "TOPOLOGY_COMPONENTS_FLAG_BLACKLIST".enumLong("1L<<0")
+    "enum hwloc_topology_components_flag_e".enum(
+        "TOPOLOGY_COMPONENTS_FLAG_BLACKLIST".."1<<0"
     )
 
-    EnumConstantLong(
-        "TOPOLOGY_FLAG_INCLUDE_DISALLOWED".enumLong("1L<<0"),
-        "TOPOLOGY_FLAG_IS_THISSYSTEM".enumLong("1L<<1"),
-        "TOPOLOGY_FLAG_THISSYSTEM_ALLOWED_RESOURCES".enumLong("1L<<2"),
-        "TOPOLOGY_FLAG_IMPORT_SUPPORT".enumLong("1L<<3"),
-        "TOPOLOGY_FLAG_RESTRICT_TO_CPUBINDING".enumLong("1L<<4"),
-        "TOPOLOGY_FLAG_RESTRICT_TO_MEMBINDING".enumLong("1L<<5"),
-        "TOPOLOGY_FLAG_DONT_CHANGE_BINDING".enumLong("1L<<6"),
-        "TOPOLOGY_FLAG_NO_DISTANCES".enumLong("1L<<7"),
-        "TOPOLOGY_FLAG_NO_MEMATTRS".enumLong("1L<<8"),
-        "TOPOLOGY_FLAG_NO_CPUKINDS".enumLong("1L<<9")
+    "enum hwloc_topology_flags_e".enum(
+        "TOPOLOGY_FLAG_INCLUDE_DISALLOWED".."1<<0",
+        "TOPOLOGY_FLAG_IS_THISSYSTEM".."1<<1",
+        "TOPOLOGY_FLAG_THISSYSTEM_ALLOWED_RESOURCES".."1<<2",
+        "TOPOLOGY_FLAG_IMPORT_SUPPORT".."1<<3",
+        "TOPOLOGY_FLAG_RESTRICT_TO_CPUBINDING".."1<<4",
+        "TOPOLOGY_FLAG_RESTRICT_TO_MEMBINDING".."1<<5",
+        "TOPOLOGY_FLAG_DONT_CHANGE_BINDING".."1<<6",
+        "TOPOLOGY_FLAG_NO_DISTANCES".."1<<7",
+        "TOPOLOGY_FLAG_NO_MEMATTRS".."1<<8",
+        "TOPOLOGY_FLAG_NO_CPUKINDS".."1<<9"
     )
 
-    EnumConstant(
-        "TYPE_FILTER_KEEP_ALL".enum("0"),
-        "TYPE_FILTER_KEEP_NONE".enum,
-        "TYPE_FILTER_KEEP_STRUCTURE".enum,
-        "TYPE_FILTER_KEEP_IMPORTANT".enum
+    hwloc_type_filter_e.values(
+        "TYPE_FILTER_KEEP_ALL".."0",
+        "TYPE_FILTER_KEEP_NONE",
+        "TYPE_FILTER_KEEP_STRUCTURE",
+        "TYPE_FILTER_KEEP_IMPORTANT"
     )
 
-    EnumConstantLong(
-        "RESTRICT_FLAG_REMOVE_CPULESS".enumLong("1L<<0"),
-        "RESTRICT_FLAG_BYNODESET".enumLong("1L<<3"),
-        "RESTRICT_FLAG_REMOVE_MEMLESS".enumLong("1L<<4"),
-        "RESTRICT_FLAG_ADAPT_MISC".enumLong("1L<<1"),
-        "RESTRICT_FLAG_ADAPT_IO".enumLong("1L<<2")
+    "enum hwloc_restrict_flags_e".enum(
+        "RESTRICT_FLAG_REMOVE_CPULESS".."1<<0",
+        "RESTRICT_FLAG_BYNODESET".."1<<3",
+        "RESTRICT_FLAG_REMOVE_MEMLESS".."1<<4",
+        "RESTRICT_FLAG_ADAPT_MISC".."1<<1",
+        "RESTRICT_FLAG_ADAPT_IO".."1<<2"
     )
 
-    EnumConstantLong(
-        "ALLOW_FLAG_ALL".enumLong("1L<<0"),
-        "ALLOW_FLAG_LOCAL_RESTRICTIONS".enumLong("1L<<1"),
-        "ALLOW_FLAG_CUSTOM".enumLong("1L<<2")
+    "enum hwloc_allow_flags_e".enum(
+        "ALLOW_FLAG_ALL".."1<<0",
+        "ALLOW_FLAG_LOCAL_RESTRICTIONS".."1<<1",
+        "ALLOW_FLAG_CUSTOM".."1<<2"
     )
 
     val CHECK_UNIX = Code(javaInit = statement("\t\tif (Platform.get() == Platform.WINDOWS) throw new UnsupportedOperationException();"))
@@ -871,11 +871,11 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
         charASCII.const.p("value")
     )
 
-    EnumConstantLong(
-        "MODIFY_INFOS_OP_ADD".enumLong("1L<<0"),
-        "MODIFY_INFOS_OP_ADD_UNIQUE".enumLong("1L<<1"),
-        "MODIFY_INFOS_OP_REPLACE".enumLong("1L<<2"),
-        "MODIFY_INFOS_OP_REMOVE".enumLong("1L<<3")
+    "enum hwloc_modify_infos_op_e".enum(
+        "MODIFY_INFOS_OP_ADD".."1<<0",
+        "MODIFY_INFOS_OP_ADD_UNIQUE".."1<<1",
+        "MODIFY_INFOS_OP_REPLACE".."1<<2",
+        "MODIFY_INFOS_OP_REMOVE".."1<<3"
     )
 
     /*int(
@@ -1710,8 +1710,8 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
         unsigned_long("flags")
     )
 
-    EnumConstantLong(
-        "DISTRIB_FLAG_REVERSE".enumLong("1L<<0")
+    "enum hwloc_distrib_flags_e".enum(
+        "DISTRIB_FLAG_REVERSE".."1<<0"
     )
 
     customMethod("""
@@ -1934,33 +1934,33 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     // memattrs.h
 
-    EnumConstant(
-        "MEMATTR_ID_CAPACITY".enum("0"),
-        "MEMATTR_ID_LOCALITY".enum,
-        "MEMATTR_ID_BANDWIDTH".enum,
-        "MEMATTR_ID_READ_BANDWIDTH".enum("4"),
-        "MEMATTR_ID_WRITE_BANDWIDTH".enum,
-        "MEMATTR_ID_LATENCY".enum("3"),
-        "MEMATTR_ID_READ_LATENCY".enum("6"),
-        "MEMATTR_ID_WRITE_LATENCY".enum
+    hwloc_memattr_id_e.values(
+        "MEMATTR_ID_CAPACITY".."0",
+        "MEMATTR_ID_LOCALITY",
+        "MEMATTR_ID_BANDWIDTH",
+        "MEMATTR_ID_READ_BANDWIDTH".."4",
+        "MEMATTR_ID_WRITE_BANDWIDTH",
+        "MEMATTR_ID_LATENCY".."3",
+        "MEMATTR_ID_READ_LATENCY".."6",
+        "MEMATTR_ID_WRITE_LATENCY"
     )
 
-    EnumConstant(
-        "LOCATION_TYPE_CPUSET".enum("1"),
-        "LOCATION_TYPE_OBJECT".enum("0")
+    hwloc_location_type_e.values(
+        "LOCATION_TYPE_CPUSET".."1",
+        "LOCATION_TYPE_OBJECT".."0"
     )
 
-    EnumConstantLong(
-        "LOCAL_NUMANODE_FLAG_LARGER_LOCALITY".enumLong("1L<<0"),
-        "LOCAL_NUMANODE_FLAG_SMALLER_LOCALITY".enumLong("1L<<1"),
-        "LOCAL_NUMANODE_FLAG_INTERSECT_LOCALITY".enumLong("1L<<3"),
-        "LOCAL_NUMANODE_FLAG_ALL".enumLong("1L<<2")
+    hwloc_local_numanode_flag_e.values(
+        "LOCAL_NUMANODE_FLAG_LARGER_LOCALITY".."1<<0",
+        "LOCAL_NUMANODE_FLAG_SMALLER_LOCALITY".."1<<1",
+        "LOCAL_NUMANODE_FLAG_INTERSECT_LOCALITY".."1<<3",
+        "LOCAL_NUMANODE_FLAG_ALL".."1<<2"
     )
 
-    EnumConstantLong(
-        "MEMATTR_FLAG_HIGHER_FIRST".enumLong("1L<<0"),
-        "MEMATTR_FLAG_LOWER_FIRST".enumLong("1L<<1"),
-        "MEMATTR_FLAG_NEED_INITIATOR".enumLong("1L<<2")
+    hwloc_memattr_flag_e.values(
+        "MEMATTR_FLAG_HIGHER_FIRST".."1<<0",
+        "MEMATTR_FLAG_LOWER_FIRST".."1<<1",
+        "MEMATTR_FLAG_NEED_INITIATOR".."1<<2"
     )
 
     int(
@@ -2140,14 +2140,14 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     // export.h
 
-    EnumConstantLong(
-        "TOPOLOGY_EXPORT_XML_FLAG_V2".enumLong("1L<<1")
+    hwloc_topology_export_xml_flags_e.values(
+        "TOPOLOGY_EXPORT_XML_FLAG_V2".."1<<1"
     )
 
-    EnumConstantLong(
-        "TOPOLOGY_EXPORT_SYNTHETIC_FLAG_NO_EXTENDED_TYPES".enumLong("1L<<0"),
-        "TOPOLOGY_EXPORT_SYNTHETIC_FLAG_NO_ATTRS".enumLong("1L<<1"),
-        "TOPOLOGY_EXPORT_SYNTHETIC_FLAG_IGNORE_MEMORY".enumLong("1L<<2")
+    hwloc_topology_export_synthetic_flags_e.values(
+        "TOPOLOGY_EXPORT_SYNTHETIC_FLAG_NO_EXTENDED_TYPES".."1<<0",
+        "TOPOLOGY_EXPORT_SYNTHETIC_FLAG_NO_ATTRS".."1<<1",
+        "TOPOLOGY_EXPORT_SYNTHETIC_FLAG_IGNORE_MEMORY".."1<<2"
     )
 
     int(
@@ -2221,25 +2221,25 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     // distances.h
 
-    EnumConstantLong(
-        "DISTANCES_KIND_FROM_OS".enumLong("1L<<0"),
-        "DISTANCES_KIND_FROM_USER".enumLong("1L<<1"),
-        "DISTANCES_KIND_VALUE_LATENCY".enumLong("1L<<2"),
-        "DISTANCES_KIND_VALUE_BANDWIDTH".enumLong("1L<<3"),
-        "DISTANCES_KIND_VALUE_HOPS".enumLong("1L<<5"),
-        "DISTANCES_KIND_HETEROGENEOUS_TYPES".enumLong("1L<<4")
+    hwloc_distances_kind_e.values(
+        "DISTANCES_KIND_FROM_OS".."1<<0",
+        "DISTANCES_KIND_FROM_USER".."1<<1",
+        "DISTANCES_KIND_VALUE_LATENCY".."1<<2",
+        "DISTANCES_KIND_VALUE_BANDWIDTH".."1<<3",
+        "DISTANCES_KIND_VALUE_HOPS".."1<<5",
+        "DISTANCES_KIND_HETEROGENEOUS_TYPES".."1<<4"
     )
 
-    EnumConstant(
-        "DISTANCES_TRANSFORM_REMOVE_NULL".enum("0"),
-        "DISTANCES_TRANSFORM_LINKS".enum,
-        "DISTANCES_TRANSFORM_MERGE_SWITCH_PORTS".enum,
-        "DISTANCES_TRANSFORM_TRANSITIVE_CLOSURE".enum
+    hwloc_distances_transform_e.values(
+        "DISTANCES_TRANSFORM_REMOVE_NULL".."0",
+        "DISTANCES_TRANSFORM_LINKS",
+        "DISTANCES_TRANSFORM_MERGE_SWITCH_PORTS",
+        "DISTANCES_TRANSFORM_TRANSITIVE_CLOSURE"
     )
 
-    EnumConstantLong(
-        "DISTANCES_ADD_FLAG_GROUP".enumLong("1L<<0"),
-        "DISTANCES_ADD_FLAG_GROUP_INACCURATE".enumLong("1L<<1")
+    hwloc_distances_add_flag_e.values(
+        "DISTANCES_ADD_FLAG_GROUP".."1<<0",
+        "DISTANCES_ADD_FLAG_GROUP_INACCURATE".."1<<1"
     )
 
     int(
@@ -2412,19 +2412,19 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     // diff.h
 
-    EnumConstant(
-        "TOPOLOGY_DIFF_OBJ_ATTR_SIZE".enum("0"),
-        "TOPOLOGY_DIFF_OBJ_ATTR_NAME".enum,
-        "TOPOLOGY_DIFF_OBJ_ATTR_INFO".enum
+    hwloc_topology_diff_obj_attr_type_t.values(
+        "TOPOLOGY_DIFF_OBJ_ATTR_SIZE".."0",
+        "TOPOLOGY_DIFF_OBJ_ATTR_NAME",
+        "TOPOLOGY_DIFF_OBJ_ATTR_INFO"
     )
 
-    EnumConstant(
-        "TOPOLOGY_DIFF_OBJ_ATTR".enum("0"),
-        "TOPOLOGY_DIFF_TOO_COMPLEX".enum
+    hwloc_topology_diff_type_t.values(
+        "TOPOLOGY_DIFF_OBJ_ATTR".."0",
+        "TOPOLOGY_DIFF_TOO_COMPLEX"
     )
 
-    EnumConstantLong(
-        "TOPOLOGY_DIFF_APPLY_REVERSE".enumLong("1L<<0")
+    hwloc_topology_diff_apply_flags_e.values(
+        "TOPOLOGY_DIFF_APPLY_REVERSE".."1<<0"
     )
 
     int(

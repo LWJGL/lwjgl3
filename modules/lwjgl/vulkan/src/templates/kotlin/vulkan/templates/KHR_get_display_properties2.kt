@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_get_display_properties2 = "KHRGetDisplayProperties2".nativeClassVK("KHR_get_display_properties2", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_GET_DISPLAY_PROPERTIES_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_GET_DISPLAY_PROPERTIES_2_EXTENSION_NAME".."VK_KHR_get_display_properties2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DISPLAY_PROPERTIES_2_KHR".."1000121000",
         "STRUCTURE_TYPE_DISPLAY_PLANE_PROPERTIES_2_KHR".."1000121001",
         "STRUCTURE_TYPE_DISPLAY_MODE_PROPERTIES_2_KHR".."1000121002",

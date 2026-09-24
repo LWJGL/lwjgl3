@@ -9,33 +9,33 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_device_anchor_persistence = "ANDROIDDeviceAnchorPersistence".nativeClassXR("ANDROID_device_anchor_persistence", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_device_anchor_persistence_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_DEVICE_ANCHOR_PERSISTENCE_EXTENSION_NAME".."XR_ANDROID_device_anchor_persistence"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_PERSISTED_ANCHOR_SPACE_CREATE_INFO_ANDROID".."1000457001",
         "TYPE_PERSISTED_ANCHOR_SPACE_INFO_ANDROID".."1000457002",
         "TYPE_DEVICE_ANCHOR_PERSISTENCE_CREATE_INFO_ANDROID".."1000457003",
         "TYPE_SYSTEM_DEVICE_ANCHOR_PERSISTENCE_PROPERTIES_ANDROID".."1000457004"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_ANCHOR_ID_NOT_FOUND_ANDROID".."-1000457000",
         "ERROR_ANCHOR_ALREADY_PERSISTED_ANDROID".."-1000457001",
         "ERROR_ANCHOR_NOT_TRACKING_ANDROID".."-1000457002",
         "ERROR_PERSISTED_DATA_NOT_READY_ANDROID".."-1000457003"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_DEVICE_ANCHOR_PERSISTENCE_ANDROID".."1000457000"
     )
 
-    EnumConstant(
+    XrAnchorPersistStateANDROID.values(
         "ANCHOR_PERSIST_STATE_PERSIST_NOT_REQUESTED_ANDROID".."0",
         "ANCHOR_PERSIST_STATE_PERSIST_PENDING_ANDROID".."1",
         "ANCHOR_PERSIST_STATE_PERSISTED_ANDROID".."2"

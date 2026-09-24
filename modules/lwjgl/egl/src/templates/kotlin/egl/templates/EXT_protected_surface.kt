@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_protected_surface = "EXTProtectedSurface".nativeClassEGL("EXT_protected_surface", postfix = EXT) {
-    IntConstant(
+    ints(
         "PROTECTED_CONTENT_EXT"..0x32C0
     )
 }

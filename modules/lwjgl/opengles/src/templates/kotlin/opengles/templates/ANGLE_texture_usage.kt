@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ANGLE_texture_usage = "ANGLETextureUsage".nativeClassGLES("ANGLE_texture_usage", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "TEXTURE_USAGE_ANGLE"..0x93A2
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_ANGLE"..0x93A3
     )
 }

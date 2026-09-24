@@ -11,103 +11,103 @@ import remotery.*
 val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
     remoteryIncludes("c")
 
-    IntConstant("TRUE".."1")
-    IntConstant("FALSE".."0")
+    ints("TRUE".."1")
+    ints("FALSE".."0")
 
-    EnumConstant(
-        "SampleType_CPU".enum,
-        "SampleType_CUDA".enum,
-        "SampleType_D3D11".enum,
-        "SampleType_D3D12".enum,
-        "SampleType_OpenGL".enum,
-        "SampleType_Metal".enum,
-        "SampleType_Vulkan".enum,
-        "SampleType_Count".enum,
+    rmtSampleType.values(
+        "SampleType_CPU",
+        "SampleType_CUDA",
+        "SampleType_D3D11",
+        "SampleType_D3D12",
+        "SampleType_OpenGL",
+        "SampleType_Metal",
+        "SampleType_Vulkan",
+        "SampleType_Count",
     )
 
-    EnumConstant(
-        "ERROR_NONE".enum,
-        "ERROR_RECURSIVE_SAMPLE".enum,
-        "ERROR_UNKNOWN".enum,
-        "ERROR_INVALID_INPUT".enum,
-        "ERROR_RESOURCE_CREATE_FAIL".enum,
-        "ERROR_RESOURCE_ACCESS_FAIL".enum,
-        "ERROR_TIMEOUT".enum,
+    rmtError.values(
+        "ERROR_NONE",
+        "ERROR_RECURSIVE_SAMPLE",
+        "ERROR_UNKNOWN",
+        "ERROR_INVALID_INPUT",
+        "ERROR_RESOURCE_CREATE_FAIL",
+        "ERROR_RESOURCE_ACCESS_FAIL",
+        "ERROR_TIMEOUT",
 
         // System errors
-        "ERROR_MALLOC_FAIL".enum,
-        "ERROR_TLS_ALLOC_FAIL".enum,
-        "ERROR_VIRTUAL_MEMORY_BUFFER_FAIL".enum,
-        "ERROR_CREATE_THREAD_FAIL".enum,
-        "ERROR_OPEN_THREAD_HANDLE_FAIL".enum,
+        "ERROR_MALLOC_FAIL",
+        "ERROR_TLS_ALLOC_FAIL",
+        "ERROR_VIRTUAL_MEMORY_BUFFER_FAIL",
+        "ERROR_CREATE_THREAD_FAIL",
+        "ERROR_OPEN_THREAD_HANDLE_FAIL",
 
         // Network TCP/IP socket errors
-        "ERROR_SOCKET_INVALID_POLL".enum,
-        "ERROR_SOCKET_SELECT_FAIL".enum,
-        "ERROR_SOCKET_POLL_ERRORS".enum,
-        "ERROR_SOCKET_SEND_FAIL".enum,
-        "ERROR_SOCKET_RECV_NO_DATA".enum,
-        "ERROR_SOCKET_RECV_TIMEOUT".enum,
-        "ERROR_SOCKET_RECV_FAILED".enum,
+        "ERROR_SOCKET_INVALID_POLL",
+        "ERROR_SOCKET_SELECT_FAIL",
+        "ERROR_SOCKET_POLL_ERRORS",
+        "ERROR_SOCKET_SEND_FAIL",
+        "ERROR_SOCKET_RECV_NO_DATA",
+        "ERROR_SOCKET_RECV_TIMEOUT",
+        "ERROR_SOCKET_RECV_FAILED",
 
         // WebSocket errors
-        "ERROR_WEBSOCKET_HANDSHAKE_NOT_GET".enum,
-        "ERROR_WEBSOCKET_HANDSHAKE_NO_VERSION".enum,
-        "ERROR_WEBSOCKET_HANDSHAKE_BAD_VERSION".enum,
-        "ERROR_WEBSOCKET_HANDSHAKE_NO_HOST".enum,
-        "ERROR_WEBSOCKET_HANDSHAKE_BAD_HOST".enum,
-        "ERROR_WEBSOCKET_HANDSHAKE_NO_KEY".enum,
-        "ERROR_WEBSOCKET_HANDSHAKE_BAD_KEY".enum,
-        "ERROR_WEBSOCKET_HANDSHAKE_STRING_FAIL".enum,
-        "ERROR_WEBSOCKET_DISCONNECTED".enum,
-        "ERROR_WEBSOCKET_BAD_FRAME_HEADER".enum,
-        "ERROR_WEBSOCKET_BAD_FRAME_HEADER_SIZE".enum,
-        "ERROR_WEBSOCKET_BAD_FRAME_HEADER_MASK".enum,
-        "ERROR_WEBSOCKET_RECEIVE_TIMEOUT".enum,
+        "ERROR_WEBSOCKET_HANDSHAKE_NOT_GET",
+        "ERROR_WEBSOCKET_HANDSHAKE_NO_VERSION",
+        "ERROR_WEBSOCKET_HANDSHAKE_BAD_VERSION",
+        "ERROR_WEBSOCKET_HANDSHAKE_NO_HOST",
+        "ERROR_WEBSOCKET_HANDSHAKE_BAD_HOST",
+        "ERROR_WEBSOCKET_HANDSHAKE_NO_KEY",
+        "ERROR_WEBSOCKET_HANDSHAKE_BAD_KEY",
+        "ERROR_WEBSOCKET_HANDSHAKE_STRING_FAIL",
+        "ERROR_WEBSOCKET_DISCONNECTED",
+        "ERROR_WEBSOCKET_BAD_FRAME_HEADER",
+        "ERROR_WEBSOCKET_BAD_FRAME_HEADER_SIZE",
+        "ERROR_WEBSOCKET_BAD_FRAME_HEADER_MASK",
+        "ERROR_WEBSOCKET_RECEIVE_TIMEOUT",
 
-        "ERROR_REMOTERY_NOT_CREATED".enum,
-        "ERROR_SEND_ON_INCOMPLETE_PROFILE".enum,
+        "ERROR_REMOTERY_NOT_CREATED",
+        "ERROR_SEND_ON_INCOMPLETE_PROFILE",
 
         // CUDA error messages
-        "ERROR_CUDA_DEINITIALIZED".enum,
-        "ERROR_CUDA_NOT_INITIALIZED".enum,
-        "ERROR_CUDA_INVALID_CONTEXT".enum,
-        "ERROR_CUDA_INVALID_VALUE".enum,
-        "ERROR_CUDA_INVALID_HANDLE".enum,
-        "ERROR_CUDA_OUT_OF_MEMORY".enum,
-        "ERROR_ERROR_NOT_READY".enum,
+        "ERROR_CUDA_DEINITIALIZED",
+        "ERROR_CUDA_NOT_INITIALIZED",
+        "ERROR_CUDA_INVALID_CONTEXT",
+        "ERROR_CUDA_INVALID_VALUE",
+        "ERROR_CUDA_INVALID_HANDLE",
+        "ERROR_CUDA_OUT_OF_MEMORY",
+        "ERROR_ERROR_NOT_READY",
 
         // Direct3D 11 error messages
-        "ERROR_D3D11_FAILED_TO_CREATE_QUERY".enum,
+        "ERROR_D3D11_FAILED_TO_CREATE_QUERY",
 
         // OpenGL error messages
-        "ERROR_OPENGL_ERROR".enum,
+        "ERROR_OPENGL_ERROR",
 
-        "ERROR_CUDA_UNKNOWN".enum
+        "ERROR_CUDA_UNKNOWN"
     )
 
-    EnumConstant(
-        "PropertyFlags_NoFlags".enum("0"),
-        "PropertyFlags_FrameReset".enum
+    rmtPropertyFlags.values(
+        "PropertyFlags_NoFlags".."0",
+        "PropertyFlags_FrameReset"
     )
 
-    EnumConstant(
-        "PropertyType_rmtGroup".enum("0"),
-        "PropertyType_rmtBool".enum,
-        "PropertyType_rmtS32".enum,
-        "PropertyType_rmtU32".enum,
-        "PropertyType_rmtF32".enum,
-        "PropertyType_rmtS64".enum,
-        "PropertyType_rmtU64".enum,
-        "PropertyType_rmtF64".enum
+    rmtPropertyType.values(
+        "PropertyType_rmtGroup".."0",
+        "PropertyType_rmtBool",
+        "PropertyType_rmtS32",
+        "PropertyType_rmtU32",
+        "PropertyType_rmtF32",
+        "PropertyType_rmtS64",
+        "PropertyType_rmtU64",
+        "PropertyType_rmtF64"
     )
 
-    EnumConstant(
-        "RMTSF_None".enum("0"),
-        "RMTSF_Aggregate".enum("1"),
-        "RMTSF_Recursive".enum("2"),
-        "RMTSF_Root".enum("4"),
-        "RMTSF_SendOnClose".enum("8")
+    "rmtSampleFlags".enum(
+        "RMTSF_None".."0",
+        "RMTSF_Aggregate".."1",
+        "RMTSF_Recursive".."2",
+        "RMTSF_Root".."4",
+        "RMTSF_SendOnClose".."8"
     ).noPrefix()
 
     rmtPStr(

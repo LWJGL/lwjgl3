@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_binding_modification = "KHRBindingModification".nativeClassXR("KHR_binding_modification", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_binding_modification_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_BINDING_MODIFICATION_EXTENSION_NAME".."XR_KHR_binding_modification"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_BINDING_MODIFICATIONS_KHR".."1000120000"
     )
 }

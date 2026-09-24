@@ -13,9 +13,9 @@ val LLVMLinker = "LLVMLinker".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    EnumConstant(
-        "LinkerDestroySource".enum("0"),
-        "LinkerPreserveSource_Removed".enum
+    "LLVMLinkerMode".enum(
+        "LinkerDestroySource".."0",
+        "LinkerPreserveSource_Removed"
     )
 
     LLVMBool(

@@ -8,7 +8,7 @@ import opengl.*
 import org.lwjgl.generator.*
 
 val EXT_texture_sRGB_R8 = "EXTTextureSRGBR8".nativeClassGL("EXT_texture_sRGB_R8", postfix = EXT) {
-    IntConstant(
+    ints(
         "SR8_EXT"..0x8FBD
     )
 }

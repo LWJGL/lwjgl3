@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_framebuffer_multisample_coverage = "NVFramebufferMultisampleCoverage".nativeClassGL("NV_framebuffer_multisample_coverage", postfix = NV) {
-    IntConstant(
+    ints(
         "RENDERBUFFER_COVERAGE_SAMPLES_NV"..0x8CAB,
         "RENDERBUFFER_COLOR_SAMPLES_NV"..0x8E10
     )
 
-    IntConstant(
+    ints(
         "MAX_MULTISAMPLE_COVERAGE_MODES_NV"..0x8E11,
         "MULTISAMPLE_COVERAGE_MODES_NV"..0x8E12
     )

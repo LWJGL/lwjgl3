@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val APPLE_clip_distance = "APPLEClipDistance".nativeClassGLES("APPLE_clip_distance", postfix = APPLE) {
-    IntConstant(
+    ints(
         "MAX_CLIP_DISTANCES_APPLE"..0x0D32
     )
 
-    IntConstant(
+    ints(
         "CLIP_DISTANCE0_APPLE"..0x3000,
         "CLIP_DISTANCE1_APPLE"..0x3001,
         "CLIP_DISTANCE2_APPLE"..0x3002,

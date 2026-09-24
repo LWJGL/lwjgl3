@@ -9,31 +9,31 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val ARM_shader_instrumentation = "ARMShaderInstrumentation".nativeClassVK("ARM_shader_instrumentation", type = "device", postfix = "ARM") {
-    IntConstant(
+    ints(
         "ARM_SHADER_INSTRUMENTATION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ARM_SHADER_INSTRUMENTATION_EXTENSION_NAME".."VK_ARM_shader_instrumentation"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_SHADER_INSTRUMENTATION_ARM".."1000607000"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_FEATURES_ARM".."1000607000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INSTRUMENTATION_PROPERTIES_ARM".."1000607001",
         "STRUCTURE_TYPE_SHADER_INSTRUMENTATION_CREATE_INFO_ARM".."1000607002",
         "STRUCTURE_TYPE_SHADER_INSTRUMENTATION_METRIC_DESCRIPTION_ARM".."1000607003"
     )
 
-    EnumConstantLong(
-        "PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM".enum(0x8000000000L)
+    VkPipelineCreateFlagBits2.values(
+        "PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM"..0x8000000000L
     )
 
-    EnumConstant(
-        "SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM".enum(0x00000800)
+    VkShaderCreateFlagBitsEXT.values(
+        "SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM"..0x00000800
     )
 
     VkResult(

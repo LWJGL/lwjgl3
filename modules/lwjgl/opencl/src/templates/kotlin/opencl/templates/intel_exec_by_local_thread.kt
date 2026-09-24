@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_exec_by_local_thread = "INTELExecByLocalThread".nativeClassCL("intel_exec_by_local_thread", INTEL) {
-    LongConstant(
+    longs(
         "QUEUE_THREAD_LOCAL_EXEC_ENABLE_INTEL".."1L << 31",
     )
 }

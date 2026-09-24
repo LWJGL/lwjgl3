@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_debug_output = "AMDDebugOutput".nativeClassGL("AMD_debug_output", postfix = AMD) {
-    IntConstant(
+    ints(
         "MAX_DEBUG_MESSAGE_LENGTH_AMD"..0x9143,
         "MAX_DEBUG_LOGGED_MESSAGES_AMD"..0x9144,
         "DEBUG_LOGGED_MESSAGES_AMD"..0x9145
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SEVERITY_HIGH_AMD"..0x9146,
         "DEBUG_SEVERITY_MEDIUM_AMD"..0x9147,
         "DEBUG_SEVERITY_LOW_AMD"..0x9148
     )
 
-    IntConstant(
+    ints(
         "DEBUG_CATEGORY_API_ERROR_AMD"..0x9149,
         "DEBUG_CATEGORY_WINDOW_SYSTEM_AMD"..0x914A,
         "DEBUG_CATEGORY_DEPRECATION_AMD"..0x914B,

@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_present_mode_fifo_latest_ready = "KHRPresentModeFifoLatestReady".nativeClassVK("KHR_present_mode_fifo_latest_ready", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PRESENT_MODE_FIFO_LATEST_READY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_PRESENT_MODE_FIFO_LATEST_READY_EXTENSION_NAME".."VK_KHR_present_mode_fifo_latest_ready"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR".."1000361000"
     )
 
-    EnumConstant(
+    VkPresentModeKHR.values(
         "PRESENT_MODE_FIFO_LATEST_READY_KHR".."1000361000"
     )
 }

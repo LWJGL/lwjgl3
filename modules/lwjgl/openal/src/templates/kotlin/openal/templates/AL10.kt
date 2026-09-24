@@ -8,14 +8,14 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL10 = "AL10".nativeClassAL("AL10") {
-    IntConstant(
+    ints(
         "INVALID"..0xFFFFFFFF.i,
         "NONE"..0x0,
         "FALSE"..0x0,
         "TRUE"..0x1
     )
 
-    IntConstant(
+    ints(
         "NO_ERROR"..0x0,
         "INVALID_NAME"..0xA001,
         "INVALID_ENUM"..0xA002,
@@ -24,35 +24,35 @@ val AL10 = "AL10".nativeClassAL("AL10") {
         "OUT_OF_MEMORY"..0xA005
     )
 
-    IntConstant(
+    ints(
         "DOPPLER_FACTOR"..0xC000,
         "DISTANCE_MODEL"..0xD000
     )
 
-    IntConstant(
+    ints(
         "VENDOR"..0xB001,
         "VERSION"..0xB002,
         "RENDERER"..0xB003,
         "EXTENSIONS"..0xB004
     )
 
-    IntConstant(
+    ints(
         "INVERSE_DISTANCE"..0xD001,
         "INVERSE_DISTANCE_CLAMPED"..0xD002
     )
 
-    IntConstant(
+    ints(
         "SOURCE_ABSOLUTE"..0x201,
         "SOURCE_RELATIVE"..0x202
     )
 
-    IntConstant(
+    ints(
         "POSITION"..0x1004,
         "VELOCITY"..0x1006,
         "GAIN"..0x100A
     )
 
-    IntConstant(
+    ints(
         "CONE_INNER_ANGLE"..0x1001,
         "CONE_OUTER_ANGLE"..0x1002,
         "PITCH"..0x1003,
@@ -64,48 +64,48 @@ val AL10 = "AL10".nativeClassAL("AL10") {
         "SOURCE_TYPE"..0x1027
     )
 
-    IntConstant(
+    ints(
         "INITIAL"..0x1011,
         "PLAYING"..0x1012,
         "PAUSED"..0x1013,
         "STOPPED"..0x1014
     )
 
-    IntConstant(
+    ints(
         "ORIENTATION"..0x100F
     )
 
-    IntConstant(
+    ints(
         "BUFFERS_QUEUED"..0x1015,
         "BUFFERS_PROCESSED"..0x1016
     )
 
-    IntConstant(
+    ints(
         "MIN_GAIN"..0x100D,
         "MAX_GAIN"..0x100E
     )
 
-    IntConstant(
+    ints(
         "REFERENCE_DISTANCE"..0x1020,
         "ROLLOFF_FACTOR"..0x1021,
         "MAX_DISTANCE"..0x1023
     )
 
-    IntConstant(
+    ints(
         "FREQUENCY"..0x2001,
         "BITS"..0x2002,
         "CHANNELS"..0x2003,
         "SIZE"..0x2004
     )
 
-    IntConstant(
+    ints(
         "FORMAT_MONO8"..0x1100,
         "FORMAT_MONO16"..0x1101,
         "FORMAT_STEREO8"..0x1102,
         "FORMAT_STEREO16"..0x1103
     )
 
-    IntConstant(
+    ints(
         "UNUSED"..0x2010,
         "PENDING"..0x2011,
         "PROCESSED"..0x2012

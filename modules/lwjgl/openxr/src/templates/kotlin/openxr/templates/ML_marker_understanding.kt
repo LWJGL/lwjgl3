@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_marker_understanding = "MLMarkerUnderstanding".nativeClassXR("ML_marker_understanding", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_marker_understanding_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_MARKER_UNDERSTANDING_EXTENSION_NAME".."XR_ML_marker_understanding"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_MARKER_DETECTOR_ML".."1000138000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_MARKER_UNDERSTANDING_PROPERTIES_ML".."1000138000",
         "TYPE_MARKER_DETECTOR_CREATE_INFO_ML".."1000138001",
         "TYPE_MARKER_DETECTOR_ARUCO_INFO_ML".."1000138002",
@@ -33,7 +33,7 @@ val ML_marker_understanding = "MLMarkerUnderstanding".nativeClassXR("ML_marker_u
         "TYPE_MARKER_SPACE_CREATE_INFO_ML".."1000138008"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_MARKER_DETECTOR_PERMISSION_DENIED_ML".."-1000138000",
         "ERROR_MARKER_DETECTOR_LOCATE_FAILED_ML".."-1000138001",
         "ERROR_MARKER_DETECTOR_INVALID_DATA_QUERY_ML".."-1000138002",
@@ -41,7 +41,7 @@ val ML_marker_understanding = "MLMarkerUnderstanding".nativeClassXR("ML_marker_u
         "ERROR_MARKER_INVALID_ML".."-1000138004"
     )
 
-    EnumConstant(
+    XrMarkerDetectorProfileML.values(
         "MARKER_DETECTOR_PROFILE_DEFAULT_ML".."0",
         "MARKER_DETECTOR_PROFILE_SPEED_ML".."1",
         "MARKER_DETECTOR_PROFILE_ACCURACY_ML".."2",
@@ -50,7 +50,7 @@ val ML_marker_understanding = "MLMarkerUnderstanding".nativeClassXR("ML_marker_u
         "MARKER_DETECTOR_PROFILE_CUSTOM_ML".."5"
     )
 
-    EnumConstant(
+    XrMarkerTypeML.values(
         "MARKER_TYPE_ARUCO_ML".."0",
         "MARKER_TYPE_APRIL_TAG_ML".."1",
         "MARKER_TYPE_QR_ML".."2",
@@ -59,7 +59,7 @@ val ML_marker_understanding = "MLMarkerUnderstanding".nativeClassXR("ML_marker_u
         "MARKER_TYPE_CODE_128_ML".."5"
     )
 
-    EnumConstant(
+    XrMarkerArucoDictML.values(
         "MARKER_ARUCO_DICT_4X4_50_ML".."0",
         "MARKER_ARUCO_DICT_4X4_100_ML".."1",
         "MARKER_ARUCO_DICT_4X4_250_ML".."2",
@@ -78,46 +78,46 @@ val ML_marker_understanding = "MLMarkerUnderstanding".nativeClassXR("ML_marker_u
         "MARKER_ARUCO_DICT_7X7_1000_ML".."15"
     )
 
-    EnumConstant(
+    XrMarkerAprilTagDictML.values(
         "MARKER_APRIL_TAG_DICT_16H5_ML".."0",
         "MARKER_APRIL_TAG_DICT_25H9_ML".."1",
         "MARKER_APRIL_TAG_DICT_36H10_ML".."2",
         "MARKER_APRIL_TAG_DICT_36H11_ML".."3"
     )
 
-    EnumConstant(
+    XrMarkerDetectorFpsML.values(
         "MARKER_DETECTOR_FPS_LOW_ML".."0",
         "MARKER_DETECTOR_FPS_MEDIUM_ML".."1",
         "MARKER_DETECTOR_FPS_HIGH_ML".."2",
         "MARKER_DETECTOR_FPS_MAX_ML".."3"
     )
 
-    EnumConstant(
+    XrMarkerDetectorResolutionML.values(
         "MARKER_DETECTOR_RESOLUTION_LOW_ML".."0",
         "MARKER_DETECTOR_RESOLUTION_MEDIUM_ML".."1",
         "MARKER_DETECTOR_RESOLUTION_HIGH_ML".."2"
     )
 
-    EnumConstant(
+    XrMarkerDetectorCameraML.values(
         "MARKER_DETECTOR_CAMERA_RGB_CAMERA_ML".."0",
         "MARKER_DETECTOR_CAMERA_WORLD_CAMERAS_ML".."1"
     )
 
-    EnumConstant(
+    XrMarkerDetectorCornerRefineMethodML.values(
         "MARKER_DETECTOR_CORNER_REFINE_METHOD_NONE_ML".."0",
         "MARKER_DETECTOR_CORNER_REFINE_METHOD_SUBPIX_ML".."1",
         "MARKER_DETECTOR_CORNER_REFINE_METHOD_CONTOUR_ML".."2",
         "MARKER_DETECTOR_CORNER_REFINE_METHOD_APRIL_TAG_ML".."3"
     )
 
-    EnumConstant(
+    XrMarkerDetectorFullAnalysisIntervalML.values(
         "MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_MAX_ML".."0",
         "MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_FAST_ML".."1",
         "MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_MEDIUM_ML".."2",
         "MARKER_DETECTOR_FULL_ANALYSIS_INTERVAL_SLOW_ML".."3"
     )
 
-    EnumConstant(
+    XrMarkerDetectorStatusML.values(
         "MARKER_DETECTOR_STATUS_PENDING_ML".."0",
         "MARKER_DETECTOR_STATUS_READY_ML".."1",
         "MARKER_DETECTOR_STATUS_ERROR_ML".."2"

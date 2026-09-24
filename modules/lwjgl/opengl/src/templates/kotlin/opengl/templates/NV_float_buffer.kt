@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_float_buffer = "NVFloatBuffer".nativeClassGL("NV_float_buffer", postfix = NV) {
-    IntConstant(
+    ints(
         "FLOAT_R_NV"..0x8880,
         "FLOAT_RG_NV"..0x8881,
         "FLOAT_RGB_NV"..0x8882,
@@ -23,18 +23,18 @@ val NV_float_buffer = "NVFloatBuffer".nativeClassGL("NV_float_buffer", postfix =
         "FLOAT_RGBA32_NV"..0x888B
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_FLOAT_COMPONENTS_NV"..0x888C
     )
 
-    IntConstant(
+    ints(
         "FLOAT_CLEAR_COLOR_VALUE_NV"..0x888D,
         "FLOAT_RGBA_MODE_NV"..0x888E
     )
 }
 
 val WGL_NV_float_buffer = "WGLNVFloatBuffer".nativeClassWGL("WGL_NV_float_buffer", postfix = NV) {
-    IntConstant(
+    ints(
         "FLOAT_COMPONENTS_NV"..0x20B0,
         "BIND_TO_TEXTURE_RECTANGLE_FLOAT_R_NV"..0x20B1,
         "BIND_TO_TEXTURE_RECTANGLE_FLOAT_RG_NV"..0x20B2,
@@ -42,7 +42,7 @@ val WGL_NV_float_buffer = "WGLNVFloatBuffer".nativeClassWGL("WGL_NV_float_buffer
         "BIND_TO_TEXTURE_RECTANGLE_FLOAT_RGBA_NV"..0x20B4
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_FLOAT_R_NV"..0x20B5,
         "TEXTURE_FLOAT_RG_NV"..0x20B6,
         "TEXTURE_FLOAT_RGB_NV"..0x20B7,
@@ -51,7 +51,7 @@ val WGL_NV_float_buffer = "WGLNVFloatBuffer".nativeClassWGL("WGL_NV_float_buffer
 }
 
 val GLX_NV_float_buffer = "GLXNVFloatBuffer".nativeClassGLX("GLX_NV_float_buffer", postfix = NV) {
-    IntConstant(
+    ints(
         "FLOAT_COMPONENTS_NV"..0x20B0
     )
 }

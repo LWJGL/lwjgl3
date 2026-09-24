@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val IMG_texture_filter_cubic = "IMGTextureFilterCubic".nativeClassGLES("IMG_texture_filter_cubic", postfix = IMG) {
-    IntConstant(
+    ints(
         "CUBIC_IMG"..0x9139
     )
 
-    IntConstant(
+    ints(
         "CUBIC_MIPMAP_NEAREST_IMG"..0x913A,
         "CUBIC_MIPMAP_LINEAR_IMG"..0x913B
     )

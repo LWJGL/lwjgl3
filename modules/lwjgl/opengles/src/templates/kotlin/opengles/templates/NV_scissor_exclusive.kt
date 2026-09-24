@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_scissor_exclusive = "NVScissorExclusive".nativeClassGLES("NV_scissor_exclusive", postfix = NV) {
-    IntConstant(
+    ints(
         "SCISSOR_TEST_EXCLUSIVE_NV"..0x9555
     )
 
-    IntConstant(
+    ints(
         "SCISSOR_BOX_EXCLUSIVE_NV"..0x9556
     )
 

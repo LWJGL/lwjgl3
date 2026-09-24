@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_sample_locations = "EXTSampleLocations".nativeClassVK("EXT_sample_locations", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SAMPLE_LOCATIONS_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SAMPLE_LOCATIONS_EXTENSION_NAME".."VK_EXT_sample_locations"
     )
 
-    EnumConstant(
-        "IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT".enum(0x00001000)
+    VkImageCreateFlagBits.values(
+        "IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"..0x00001000
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_SAMPLE_LOCATIONS_INFO_EXT".."1000143000",
         "STRUCTURE_TYPE_RENDER_PASS_SAMPLE_LOCATIONS_BEGIN_INFO_EXT".."1000143001",
         "STRUCTURE_TYPE_PIPELINE_SAMPLE_LOCATIONS_STATE_CREATE_INFO_EXT".."1000143002",
@@ -29,7 +29,7 @@ val EXT_sample_locations = "EXTSampleLocations".nativeClassVK("EXT_sample_locati
         "STRUCTURE_TYPE_MULTISAMPLE_PROPERTIES_EXT".."1000143004"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT".."1000143000"
     )
 

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_flush_buffer_range = "APPLEFlushBufferRange".nativeClassGL("APPLE_flush_buffer_range") {
-    IntConstant(
+    ints(
         "BUFFER_SERIALIZED_MODIFY_APPLE"..0x8A12,
         "BUFFER_FLUSHING_UNMAP_APPLE"..0x8A13
     )

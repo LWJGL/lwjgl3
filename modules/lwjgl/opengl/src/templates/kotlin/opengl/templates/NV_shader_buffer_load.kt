@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_shader_buffer_load = "NVShaderBufferLoad".nativeClassGL("NV_shader_buffer_load", postfix = NV) {
-    IntConstant(
+    ints(
         "BUFFER_GPU_ADDRESS_NV"..0x8F1D
     )
 
-    IntConstant(
+    ints(
         "GPU_ADDRESS_NV"..0x8F34
     )
 
-    IntConstant(
+    ints(
         "MAX_SHADER_BUFFER_ADDRESS_NV"..0x8F35
     )
 

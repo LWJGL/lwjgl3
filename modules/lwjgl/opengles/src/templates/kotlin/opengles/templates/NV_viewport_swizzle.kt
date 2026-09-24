@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_viewport_swizzle = "NVViewportSwizzle".nativeClassGLES("NV_viewport_swizzle", postfix = NV) {
-    IntConstant(
+    ints(
         "VIEWPORT_SWIZZLE_POSITIVE_X_NV"..0x9350,
         "VIEWPORT_SWIZZLE_NEGATIVE_X_NV"..0x9351,
         "VIEWPORT_SWIZZLE_POSITIVE_Y_NV"..0x9352,
@@ -19,7 +19,7 @@ val NV_viewport_swizzle = "NVViewportSwizzle".nativeClassGLES("NV_viewport_swizz
         "VIEWPORT_SWIZZLE_NEGATIVE_W_NV"..0x9357
     )
 
-    IntConstant(
+    ints(
         "VIEWPORT_SWIZZLE_X_NV"..0x9358,
         "VIEWPORT_SWIZZLE_Y_NV"..0x9359,
         "VIEWPORT_SWIZZLE_Z_NV"..0x935A,

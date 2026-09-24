@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val APPLE_command_queue_select_compute_units = "APPLECommandQueueSelectComputeUnits".nativeClassCL("APPLE_command_queue_select_compute_units", APPLE) {
-    IntConstant(
+    ints(
         "QUEUE_NUM_COMPUTE_UNITS_APPLE"..0x10000014
     )
 

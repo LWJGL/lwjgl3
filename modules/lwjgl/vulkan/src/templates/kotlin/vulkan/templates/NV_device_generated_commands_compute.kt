@@ -9,27 +9,27 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_device_generated_commands_compute = "NVDeviceGeneratedCommandsCompute".nativeClassVK("NV_device_generated_commands_compute", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_DEVICE_GENERATED_COMMANDS_COMPUTE_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "NV_DEVICE_GENERATED_COMMANDS_COMPUTE_EXTENSION_NAME".."VK_NV_device_generated_commands_compute"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_COMPUTE_FEATURES_NV".."1000428000",
         "STRUCTURE_TYPE_COMPUTE_PIPELINE_INDIRECT_BUFFER_INFO_NV".."1000428001",
         "STRUCTURE_TYPE_PIPELINE_INDIRECT_DEVICE_ADDRESS_INFO_NV".."1000428002"
     )
 
-    EnumConstant(
+    VkIndirectCommandsTokenTypeNV.values(
         "INDIRECT_COMMANDS_TOKEN_TYPE_PIPELINE_NV".."1000428003",
         "INDIRECT_COMMANDS_TOKEN_TYPE_DISPATCH_NV".."1000428004"
     )
 
-    EnumConstant(
-        "DESCRIPTOR_SET_LAYOUT_CREATE_INDIRECT_BINDABLE_BIT_NV".enum(0x00000080)
+    VkDescriptorSetLayoutCreateFlagBits.values(
+        "DESCRIPTOR_SET_LAYOUT_CREATE_INDIRECT_BINDABLE_BIT_NV"..0x00000080
     )
 
     void(

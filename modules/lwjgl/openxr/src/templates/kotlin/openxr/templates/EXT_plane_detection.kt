@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_plane_detection = "EXTPlaneDetection".nativeClassXR("EXT_plane_detection", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_plane_detection_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_PLANE_DETECTION_EXTENSION_NAME".."XR_EXT_plane_detection"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPACE_NOT_LOCATABLE_EXT".."-1000429000",
         "ERROR_PLANE_DETECTION_PERMISSION_DENIED_EXT".."-1000429001"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_PLANE_DETECTOR_EXT".."1000429000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_PLANE_DETECTOR_CREATE_INFO_EXT".."1000429001",
         "TYPE_PLANE_DETECTOR_BEGIN_INFO_EXT".."1000429002",
         "TYPE_PLANE_DETECTOR_GET_INFO_EXT".."1000429003",
@@ -36,28 +36,28 @@ val EXT_plane_detection = "EXTPlaneDetection".nativeClassXR("EXT_plane_detection
         "TYPE_SYSTEM_PLANE_DETECTION_PROPERTIES_EXT".."1000429007"
     )
 
-    EnumConstant(
-        "PLANE_DETECTION_CAPABILITY_PLANE_DETECTION_BIT_EXT".enum(0x00000001),
-        "PLANE_DETECTION_CAPABILITY_PLANE_HOLES_BIT_EXT".enum(0x00000002),
-        "PLANE_DETECTION_CAPABILITY_SEMANTIC_CEILING_BIT_EXT".enum(0x00000004),
-        "PLANE_DETECTION_CAPABILITY_SEMANTIC_FLOOR_BIT_EXT".enum(0x00000008),
-        "PLANE_DETECTION_CAPABILITY_SEMANTIC_WALL_BIT_EXT".enum(0x00000010),
-        "PLANE_DETECTION_CAPABILITY_SEMANTIC_PLATFORM_BIT_EXT".enum(0x00000020),
-        "PLANE_DETECTION_CAPABILITY_ORIENTATION_BIT_EXT".enum(0x00000040)
+    XrPlaneDetectionCapabilityFlagBitsEXT.values(
+        "PLANE_DETECTION_CAPABILITY_PLANE_DETECTION_BIT_EXT"..0x00000001,
+        "PLANE_DETECTION_CAPABILITY_PLANE_HOLES_BIT_EXT"..0x00000002,
+        "PLANE_DETECTION_CAPABILITY_SEMANTIC_CEILING_BIT_EXT"..0x00000004,
+        "PLANE_DETECTION_CAPABILITY_SEMANTIC_FLOOR_BIT_EXT"..0x00000008,
+        "PLANE_DETECTION_CAPABILITY_SEMANTIC_WALL_BIT_EXT"..0x00000010,
+        "PLANE_DETECTION_CAPABILITY_SEMANTIC_PLATFORM_BIT_EXT"..0x00000020,
+        "PLANE_DETECTION_CAPABILITY_ORIENTATION_BIT_EXT"..0x00000040
     )
 
-    EnumConstant(
-        "PLANE_DETECTOR_ENABLE_CONTOUR_BIT_EXT".enum(0x00000001)
+    XrPlaneDetectorFlagBitsEXT.values(
+        "PLANE_DETECTOR_ENABLE_CONTOUR_BIT_EXT"..0x00000001
     )
 
-    EnumConstant(
+    XrPlaneDetectorOrientationEXT.values(
         "PLANE_DETECTOR_ORIENTATION_HORIZONTAL_UPWARD_EXT".."0",
         "PLANE_DETECTOR_ORIENTATION_HORIZONTAL_DOWNWARD_EXT".."1",
         "PLANE_DETECTOR_ORIENTATION_VERTICAL_EXT".."2",
         "PLANE_DETECTOR_ORIENTATION_ARBITRARY_EXT".."3"
     )
 
-    EnumConstant(
+    XrPlaneDetectorSemanticTypeEXT.values(
         "PLANE_DETECTOR_SEMANTIC_TYPE_UNDEFINED_EXT".."0",
         "PLANE_DETECTOR_SEMANTIC_TYPE_CEILING_EXT".."1",
         "PLANE_DETECTOR_SEMANTIC_TYPE_FLOOR_EXT".."2",
@@ -65,7 +65,7 @@ val EXT_plane_detection = "EXTPlaneDetection".nativeClassXR("EXT_plane_detection
         "PLANE_DETECTOR_SEMANTIC_TYPE_PLATFORM_EXT".."4"
     )
 
-    EnumConstant(
+    XrPlaneDetectionStateEXT.values(
         "PLANE_DETECTION_STATE_NONE_EXT".."0",
         "PLANE_DETECTION_STATE_PENDING_EXT".."1",
         "PLANE_DETECTION_STATE_DONE_EXT".."2",

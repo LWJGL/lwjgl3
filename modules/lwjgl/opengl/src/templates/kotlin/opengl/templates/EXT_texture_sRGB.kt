@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_texture_sRGB = "EXTTextureSRGB".nativeClassGL("EXT_texture_sRGB", postfix = EXT) {
-    IntConstant(
+    ints(
         "SRGB_EXT"..0x8C40,
         "SRGB8_EXT"..0x8C41,
         "SRGB_ALPHA_EXT"..0x8C42,
@@ -23,7 +23,7 @@ val EXT_texture_sRGB = "EXTTextureSRGB".nativeClassGL("EXT_texture_sRGB", postfi
         "COMPRESSED_SLUMINANCE_ALPHA_EXT"..0x8C4B
     )
 
-    IntConstant(
+    ints(
         "COMPRESSED_SRGB_S3TC_DXT1_EXT"..0x8C4C,
         "COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT"..0x8C4D,
         "COMPRESSED_SRGB_ALPHA_S3TC_DXT3_EXT"..0x8C4E,

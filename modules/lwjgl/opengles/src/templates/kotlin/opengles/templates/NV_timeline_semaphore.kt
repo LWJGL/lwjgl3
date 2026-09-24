@@ -8,20 +8,20 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_timeline_semaphore = "NVTimelineSemaphore".nativeClassGLES("NV_timeline_semaphore", postfix = NV) {
-    IntConstant(
+    ints(
         "SEMAPHORE_TYPE_NV"..0x95B3
     )
 
-    IntConstant(
+    ints(
         "SEMAPHORE_TYPE_BINARY_NV"..0x95B4,
         "SEMAPHORE_TYPE_TIMELINE_NV"..0x95B5
     )
 
-    IntConstant(
+    ints(
         "TIMELINE_SEMAPHORE_VALUE_NV"..0x9595
     )
 
-    IntConstant(
+    ints(
         "MAX_TIMELINE_SEMAPHORE_VALUE_DIFFERENCE_NV"..0x95B6
     )
 

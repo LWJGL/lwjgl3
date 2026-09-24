@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_draw_indirect = "ARBDrawIndirect".nativeClassGL("ARB_draw_indirect") {
-    IntConstant(
+    ints(
         "DRAW_INDIRECT_BUFFER"..0x8F3F
     )
 
-    IntConstant(
+    ints(
         "DRAW_INDIRECT_BUFFER_BINDING"..0x8F43
     )
 

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_storage = "ARBTextureStorage".nativeClassGL("ARB_texture_storage") {
-    IntConstant(
+    ints(
         "TEXTURE_IMMUTABLE_FORMAT"..0x912F
     )
 

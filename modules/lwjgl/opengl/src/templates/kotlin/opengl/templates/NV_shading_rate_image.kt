@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_shading_rate_image = "NVShadingRateImage".nativeClassGL("NV_shading_rate_image", postfix = NV) {
-    IntConstant(
+    ints(
         "SHADING_RATE_IMAGE_NV"..0x9563
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_NO_INVOCATIONS_NV"..0x9564,
         "SHADING_RATE_1_INVOCATION_PER_PIXEL_NV"..0x9565,
         "SHADING_RATE_1_INVOCATION_PER_1X2_PIXELS_NV"..0x9566,
@@ -27,7 +27,7 @@ val NV_shading_rate_image = "NVShadingRateImage".nativeClassGL("NV_shading_rate_
         "SHADING_RATE_16_INVOCATIONS_PER_PIXEL_NV"..0x956F
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_IMAGE_BINDING_NV"..0x955B,
         "SHADING_RATE_IMAGE_TEXEL_WIDTH_NV"..0x955C,
         "SHADING_RATE_IMAGE_TEXEL_HEIGHT_NV"..0x955D,
@@ -35,7 +35,7 @@ val NV_shading_rate_image = "NVShadingRateImage".nativeClassGL("NV_shading_rate_
         "MAX_COARSE_FRAGMENT_SAMPLES_NV"..0x955F
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_SAMPLE_ORDER_DEFAULT_NV"..0x95AE,
         "SHADING_RATE_SAMPLE_ORDER_PIXEL_MAJOR_NV"..0x95AF,
         "SHADING_RATE_SAMPLE_ORDER_SAMPLE_MAJOR_NV"..0x95B0

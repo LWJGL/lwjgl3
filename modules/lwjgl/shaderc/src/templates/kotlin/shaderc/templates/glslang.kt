@@ -11,173 +11,173 @@ val glslang = "GLSLang".nativeClass(Module.SHADERC, prefix = "GLSLANG", prefixMe
     Module.SHADERC,
     libraryExpression = """Configuration.GLSLANG_LIBRARY_NAME, Shaderc::getLibrary"""
 )) {
-    EnumConstant(
-        "STAGE_VERTEX".enum("0"),
-        "STAGE_TESSCONTROL".enum,
-        "STAGE_TESSEVALUATION".enum,
-        "STAGE_GEOMETRY".enum,
-        "STAGE_FRAGMENT".enum,
-        "STAGE_COMPUTE".enum,
-        "STAGE_RAYGEN".enum,
-        "STAGE_RAYGEN_NV".enum("GLSLANG_STAGE_RAYGEN"),
-        "STAGE_INTERSECT".enum("7"),
-        "STAGE_INTERSECT_NV".enum("GLSLANG_STAGE_INTERSECT"),
-        "STAGE_ANYHIT".enum("8"),
-        "STAGE_ANYHIT_NV".enum("GLSLANG_STAGE_ANYHIT"),
-        "STAGE_CLOSESTHIT".enum("9"),
-        "STAGE_CLOSESTHIT_NV".enum("GLSLANG_STAGE_CLOSESTHIT"),
-        "STAGE_MISS".enum("10"),
-        "STAGE_MISS_NV".enum("GLSLANG_STAGE_MISS"),
-        "STAGE_CALLABLE".enum("11"),
-        "STAGE_CALLABLE_NV".enum("GLSLANG_STAGE_CALLABLE"),
-        "STAGE_TASK".enum("12"),
-        "STAGE_TASK_NV".enum("GLSLANG_STAGE_TASK"),
-        "STAGE_MESH".enum("13"),
-        "STAGE_MESH_NV".enum("GLSLANG_STAGE_MESH")
+    glslang_stage_t.values(
+        "STAGE_VERTEX".."0",
+        "STAGE_TESSCONTROL",
+        "STAGE_TESSEVALUATION",
+        "STAGE_GEOMETRY",
+        "STAGE_FRAGMENT",
+        "STAGE_COMPUTE",
+        "STAGE_RAYGEN",
+        "STAGE_RAYGEN_NV".."GLSLANG_STAGE_RAYGEN",
+        "STAGE_INTERSECT".."7",
+        "STAGE_INTERSECT_NV".."GLSLANG_STAGE_INTERSECT",
+        "STAGE_ANYHIT".."8",
+        "STAGE_ANYHIT_NV".."GLSLANG_STAGE_ANYHIT",
+        "STAGE_CLOSESTHIT".."9",
+        "STAGE_CLOSESTHIT_NV".."GLSLANG_STAGE_CLOSESTHIT",
+        "STAGE_MISS".."10",
+        "STAGE_MISS_NV".."GLSLANG_STAGE_MISS",
+        "STAGE_CALLABLE".."11",
+        "STAGE_CALLABLE_NV".."GLSLANG_STAGE_CALLABLE",
+        "STAGE_TASK".."12",
+        "STAGE_TASK_NV".."GLSLANG_STAGE_TASK",
+        "STAGE_MESH".."13",
+        "STAGE_MESH_NV".."GLSLANG_STAGE_MESH"
     )
 
-    EnumConstant(
-        "STAGE_VERTEX_MASK".enum("(1 << GLSLANG_STAGE_VERTEX)"),
-        "STAGE_TESSCONTROL_MASK".enum("(1 << GLSLANG_STAGE_TESSCONTROL)"),
-        "STAGE_TESSEVALUATION_MASK".enum("(1 << GLSLANG_STAGE_TESSEVALUATION)"),
-        "STAGE_GEOMETRY_MASK".enum("(1 << GLSLANG_STAGE_GEOMETRY)"),
-        "STAGE_FRAGMENT_MASK".enum("(1 << GLSLANG_STAGE_FRAGMENT)"),
-        "STAGE_COMPUTE_MASK".enum("(1 << GLSLANG_STAGE_COMPUTE)"),
-        "STAGE_RAYGEN_MASK".enum("(1 << GLSLANG_STAGE_RAYGEN)"),
-        "STAGE_RAYGEN_NV_MASK".enum("GLSLANG_STAGE_RAYGEN_MASK"),
-        "STAGE_INTERSECT_MASK".enum("(1 << GLSLANG_STAGE_INTERSECT)"),
-        "STAGE_INTERSECT_NV_MASK".enum("GLSLANG_STAGE_INTERSECT_MASK"),
-        "STAGE_ANYHIT_MASK".enum("(1 << GLSLANG_STAGE_ANYHIT)"),
-        "STAGE_ANYHIT_NV_MASK".enum("GLSLANG_STAGE_ANYHIT_MASK"),
-        "STAGE_CLOSESTHIT_MASK".enum("(1 << GLSLANG_STAGE_CLOSESTHIT)"),
-        "STAGE_CLOSESTHIT_NV_MASK".enum("GLSLANG_STAGE_CLOSESTHIT_MASK"),
-        "STAGE_MISS_MASK".enum("(1 << GLSLANG_STAGE_MISS)"),
-        "STAGE_MISS_NV_MASK".enum("GLSLANG_STAGE_MISS_MASK"),
-        "STAGE_CALLABLE_MASK".enum("(1 << GLSLANG_STAGE_CALLABLE)"),
-        "STAGE_CALLABLE_NV_MASK".enum("GLSLANG_STAGE_CALLABLE_MASK"),
-        "STAGE_TASK_MASK".enum("(1 << GLSLANG_STAGE_TASK)"),
-        "STAGE_TASK_NV_MASK".enum("GLSLANG_STAGE_TASK_MASK"),
-        "STAGE_MESH_MASK".enum("(1 << GLSLANG_STAGE_MESH)"),
-        "STAGE_MESH_NV_MASK".enum("GLSLANG_STAGE_MESH_MASK")
+    glslang_stage_mask_t.values(
+        "STAGE_VERTEX_MASK".."(1 << GLSLANG_STAGE_VERTEX)",
+        "STAGE_TESSCONTROL_MASK".."(1 << GLSLANG_STAGE_TESSCONTROL)",
+        "STAGE_TESSEVALUATION_MASK".."(1 << GLSLANG_STAGE_TESSEVALUATION)",
+        "STAGE_GEOMETRY_MASK".."(1 << GLSLANG_STAGE_GEOMETRY)",
+        "STAGE_FRAGMENT_MASK".."(1 << GLSLANG_STAGE_FRAGMENT)",
+        "STAGE_COMPUTE_MASK".."(1 << GLSLANG_STAGE_COMPUTE)",
+        "STAGE_RAYGEN_MASK".."(1 << GLSLANG_STAGE_RAYGEN)",
+        "STAGE_RAYGEN_NV_MASK".."GLSLANG_STAGE_RAYGEN_MASK",
+        "STAGE_INTERSECT_MASK".."(1 << GLSLANG_STAGE_INTERSECT)",
+        "STAGE_INTERSECT_NV_MASK".."GLSLANG_STAGE_INTERSECT_MASK",
+        "STAGE_ANYHIT_MASK".."(1 << GLSLANG_STAGE_ANYHIT)",
+        "STAGE_ANYHIT_NV_MASK".."GLSLANG_STAGE_ANYHIT_MASK",
+        "STAGE_CLOSESTHIT_MASK".."(1 << GLSLANG_STAGE_CLOSESTHIT)",
+        "STAGE_CLOSESTHIT_NV_MASK".."GLSLANG_STAGE_CLOSESTHIT_MASK",
+        "STAGE_MISS_MASK".."(1 << GLSLANG_STAGE_MISS)",
+        "STAGE_MISS_NV_MASK".."GLSLANG_STAGE_MISS_MASK",
+        "STAGE_CALLABLE_MASK".."(1 << GLSLANG_STAGE_CALLABLE)",
+        "STAGE_CALLABLE_NV_MASK".."GLSLANG_STAGE_CALLABLE_MASK",
+        "STAGE_TASK_MASK".."(1 << GLSLANG_STAGE_TASK)",
+        "STAGE_TASK_NV_MASK".."GLSLANG_STAGE_TASK_MASK",
+        "STAGE_MESH_MASK".."(1 << GLSLANG_STAGE_MESH)",
+        "STAGE_MESH_NV_MASK".."GLSLANG_STAGE_MESH_MASK"
     )
 
-    EnumConstant(
-        "SOURCE_NONE".enum("0"),
-        "SOURCE_GLSL".enum,
-        "SOURCE_HLSL".enum
+    glslang_source_t.values(
+        "SOURCE_NONE".."0",
+        "SOURCE_GLSL",
+        "SOURCE_HLSL"
     )
 
-    EnumConstant(
-        "CLIENT_NONE".enum("0"),
-        "CLIENT_VULKAN".enum,
-        "CLIENT_OPENGL".enum
+    glslang_client_t.values(
+        "CLIENT_NONE".."0",
+        "CLIENT_VULKAN",
+        "CLIENT_OPENGL"
     )
 
-    EnumConstant(
-        "TARGET_NONE".enum("0"),
-        "TARGET_SPV".enum
+    glslang_target_language_t.values(
+        "TARGET_NONE".."0",
+        "TARGET_SPV"
     )
 
-    EnumConstant(
-        "TARGET_VULKAN_1_0".enum("(1 << 22)"),
-        "TARGET_VULKAN_1_1".enum("(1 << 22) | (1 << 12)"),
-        "TARGET_VULKAN_1_2".enum("(1 << 22) | (2 << 12)"),
-        "TARGET_VULKAN_1_3".enum("(1 << 22) | (3 << 12)"),
-        "TARGET_VULKAN_1_4".enum("(1 << 22) | (4 << 12)"),
-        "TARGET_OPENGL_450".enum("450")
+    glslang_target_client_version_t.values(
+        "TARGET_VULKAN_1_0".."(1 << 22)",
+        "TARGET_VULKAN_1_1".."(1 << 22) | (1 << 12)",
+        "TARGET_VULKAN_1_2".."(1 << 22) | (2 << 12)",
+        "TARGET_VULKAN_1_3".."(1 << 22) | (3 << 12)",
+        "TARGET_VULKAN_1_4".."(1 << 22) | (4 << 12)",
+        "TARGET_OPENGL_450".."450"
     )
 
-    EnumConstant(
-        "TARGET_SPV_1_0".enum("(1 << 16)"),
-        "TARGET_SPV_1_1".enum("(1 << 16) | (1 << 8)"),
-        "TARGET_SPV_1_2".enum("(1 << 16) | (2 << 8)"),
-        "TARGET_SPV_1_3".enum("(1 << 16) | (3 << 8)"),
-        "TARGET_SPV_1_4".enum("(1 << 16) | (4 << 8)"),
-        "TARGET_SPV_1_5".enum("(1 << 16) | (5 << 8)"),
-        "TARGET_SPV_1_6".enum("(1 << 16) | (6 << 8)")
+    glslang_target_language_version_t.values(
+        "TARGET_SPV_1_0".."(1 << 16)",
+        "TARGET_SPV_1_1".."(1 << 16) | (1 << 8)",
+        "TARGET_SPV_1_2".."(1 << 16) | (2 << 8)",
+        "TARGET_SPV_1_3".."(1 << 16) | (3 << 8)",
+        "TARGET_SPV_1_4".."(1 << 16) | (4 << 8)",
+        "TARGET_SPV_1_5".."(1 << 16) | (5 << 8)",
+        "TARGET_SPV_1_6".."(1 << 16) | (6 << 8)"
     )
 
-    EnumConstant(
-        "EX_VERTEX_FRAGMENT".enum("0"),
-        "EX_FRAGMENT".enum
+    glslang_executable_t.values(
+        "EX_VERTEX_FRAGMENT".."0",
+        "EX_FRAGMENT"
     )
 
-    EnumConstant(
-        "OPT_NO_GENERATION".enum("0"),
-        "OPT_NONE".enum,
-        "OPT_SIMPLE".enum,
-        "OPT_FULL".enum
+    glslang_optimization_level_t.values(
+        "OPT_NO_GENERATION".."0",
+        "OPT_NONE",
+        "OPT_SIMPLE",
+        "OPT_FULL"
     )
 
-    EnumConstant(
-        "TEX_SAMP_TRANS_KEEP".enum("0"),
-        "TEX_SAMP_TRANS_UPGRADE_TEXTURE_REMOVE_SAMPLER".enum
+    glslang_texture_sampler_transform_mode_t.values(
+        "TEX_SAMP_TRANS_KEEP".."0",
+        "TEX_SAMP_TRANS_UPGRADE_TEXTURE_REMOVE_SAMPLER"
     )
 
-    EnumConstant(
-        "MSG_DEFAULT_BIT".enum("0"),
-        "MSG_RELAXED_ERRORS_BIT".enum("(1 << 0)"),
-        "MSG_SUPPRESS_WARNINGS_BIT".enum("(1 << 1)"),
-        "MSG_AST_BIT".enum("(1 << 2)"),
-        "MSG_SPV_RULES_BIT".enum("(1 << 3)"),
-        "MSG_VULKAN_RULES_BIT".enum("(1 << 4)"),
-        "MSG_ONLY_PREPROCESSOR_BIT".enum("(1 << 5)"),
-        "MSG_READ_HLSL_BIT".enum("(1 << 6)"),
-        "MSG_CASCADING_ERRORS_BIT".enum("(1 << 7)"),
-        "MSG_KEEP_UNCALLED_BIT".enum("(1 << 8)"),
-        "MSG_HLSL_OFFSETS_BIT".enum("(1 << 9)"),
-        "MSG_DEBUG_INFO_BIT".enum("(1 << 10)"),
-        "MSG_HLSL_ENABLE_16BIT_TYPES_BIT".enum("(1 << 11)"),
-        "MSG_HLSL_LEGALIZATION_BIT".enum("(1 << 12)"),
-        "MSG_HLSL_DX9_COMPATIBLE_BIT".enum("(1 << 13)"),
-        "MSG_BUILTIN_SYMBOL_TABLE_BIT".enum("(1 << 14)"),
-        "MSG_ENHANCED".enum("(1 << 15)"),
-        "MSG_ABSOLUTE_PATH".enum("(1 << 16)"),
-        "MSG_DISPLAY_ERROR_COLUMN".enum("(1 << 17)"),
-        "MSG_LINK_TIME_OPTIMIZATION_BIT".enum("(1 << 18)"),
-        "MSG_VALIDATE_CROSS_STAGE_IO_BIT".enum("(1 << 19)"),
-        "MSG_RELAX_SET_BINDING_LIMITS_BIT".enum("(1 << 20)")
+    glslang_messages_t.values(
+        "MSG_DEFAULT_BIT".."0",
+        "MSG_RELAXED_ERRORS_BIT".."(1 << 0)",
+        "MSG_SUPPRESS_WARNINGS_BIT".."(1 << 1)",
+        "MSG_AST_BIT".."(1 << 2)",
+        "MSG_SPV_RULES_BIT".."(1 << 3)",
+        "MSG_VULKAN_RULES_BIT".."(1 << 4)",
+        "MSG_ONLY_PREPROCESSOR_BIT".."(1 << 5)",
+        "MSG_READ_HLSL_BIT".."(1 << 6)",
+        "MSG_CASCADING_ERRORS_BIT".."(1 << 7)",
+        "MSG_KEEP_UNCALLED_BIT".."(1 << 8)",
+        "MSG_HLSL_OFFSETS_BIT".."(1 << 9)",
+        "MSG_DEBUG_INFO_BIT".."(1 << 10)",
+        "MSG_HLSL_ENABLE_16BIT_TYPES_BIT".."(1 << 11)",
+        "MSG_HLSL_LEGALIZATION_BIT".."(1 << 12)",
+        "MSG_HLSL_DX9_COMPATIBLE_BIT".."(1 << 13)",
+        "MSG_BUILTIN_SYMBOL_TABLE_BIT".."(1 << 14)",
+        "MSG_ENHANCED".."(1 << 15)",
+        "MSG_ABSOLUTE_PATH".."(1 << 16)",
+        "MSG_DISPLAY_ERROR_COLUMN".."(1 << 17)",
+        "MSG_LINK_TIME_OPTIMIZATION_BIT".."(1 << 18)",
+        "MSG_VALIDATE_CROSS_STAGE_IO_BIT".."(1 << 19)",
+        "MSG_RELAX_SET_BINDING_LIMITS_BIT".."(1 << 20)"
     )
 
-    EnumConstant(
-        "REFLECTION_DEFAULT_BIT".enum("0"),
-        "REFLECTION_STRICT_ARRAY_SUFFIX_BIT".enum("(1 << 0)"),
-        "REFLECTION_BASIC_ARRAY_SUFFIX_BIT".enum("(1 << 1)"),
-        "REFLECTION_INTERMEDIATE_IOO_BIT".enum("(1 << 2)"),
-        "REFLECTION_SEPARATE_BUFFERS_BIT".enum("(1 << 3)"),
-        "REFLECTION_ALL_BLOCK_VARIABLES_BIT".enum("(1 << 4)"),
-        "REFLECTION_UNWRAP_IO_BLOCKS_BIT".enum("(1 << 5)"),
-        "REFLECTION_ALL_IO_VARIABLES_BIT".enum("(1 << 6)"),
-        "REFLECTION_SHARED_STD140_SSBO_BIT".enum("(1 << 7)"),
-        "REFLECTION_SHARED_STD140_UBO_BIT".enum("(1 << 8)")
+    glslang_reflection_options_t.values(
+        "REFLECTION_DEFAULT_BIT".."0",
+        "REFLECTION_STRICT_ARRAY_SUFFIX_BIT".."(1 << 0)",
+        "REFLECTION_BASIC_ARRAY_SUFFIX_BIT".."(1 << 1)",
+        "REFLECTION_INTERMEDIATE_IOO_BIT".."(1 << 2)",
+        "REFLECTION_SEPARATE_BUFFERS_BIT".."(1 << 3)",
+        "REFLECTION_ALL_BLOCK_VARIABLES_BIT".."(1 << 4)",
+        "REFLECTION_UNWRAP_IO_BLOCKS_BIT".."(1 << 5)",
+        "REFLECTION_ALL_IO_VARIABLES_BIT".."(1 << 6)",
+        "REFLECTION_SHARED_STD140_SSBO_BIT".."(1 << 7)",
+        "REFLECTION_SHARED_STD140_UBO_BIT".."(1 << 8)"
     )
 
-    EnumConstant(
-        "BAD_PROFILE".enum("0"),
-        "NO_PROFILE".enum("(1 << 0)"),
-        "CORE_PROFILE".enum("(1 << 1)"),
-        "COMPATIBILITY_PROFILE".enum("(1 << 2)"),
-        "ES_PROFILE".enum("(1 << 3)")
+    glslang_profile_t.values(
+        "BAD_PROFILE".."0",
+        "NO_PROFILE".."(1 << 0)",
+        "CORE_PROFILE".."(1 << 1)",
+        "COMPATIBILITY_PROFILE".."(1 << 2)",
+        "ES_PROFILE".."(1 << 3)"
     )
 
-    EnumConstant(
-        "SHADER_DEFAULT_BIT".enum("0"),
-        "SHADER_AUTO_MAP_BINDINGS".enum("(1 << 0)"),
-        "SHADER_AUTO_MAP_LOCATIONS".enum("(1 << 1)"),
-        "SHADER_VULKAN_RULES_RELAXED".enum("(1 << 2)"),
-        "SHADER_BINDINGS_PER_RESOURCE_TYPE".enum("(1 << 3)")
+    glslang_shader_options_t.values(
+        "SHADER_DEFAULT_BIT".."0",
+        "SHADER_AUTO_MAP_BINDINGS".."(1 << 0)",
+        "SHADER_AUTO_MAP_LOCATIONS".."(1 << 1)",
+        "SHADER_VULKAN_RULES_RELAXED".."(1 << 2)",
+        "SHADER_BINDINGS_PER_RESOURCE_TYPE".."(1 << 3)"
     )
 
-    EnumConstant(
-        "RESOURCE_TYPE_SAMPLER".enum("0"),
-        "RESOURCE_TYPE_TEXTURE".enum,
-        "RESOURCE_TYPE_IMAGE".enum,
-        "RESOURCE_TYPE_UBO".enum,
-        "RESOURCE_TYPE_SSBO".enum,
-        "RESOURCE_TYPE_UAV".enum,
-        "RESOURCE_TYPE_COMBINED_SAMPLER".enum,
-        "RESOURCE_TYPE_AS".enum,
-        "RESOURCE_TYPE_TENSOR".enum
+    glslang_resource_type_t.values(
+        "RESOURCE_TYPE_SAMPLER".."0",
+        "RESOURCE_TYPE_TEXTURE",
+        "RESOURCE_TYPE_IMAGE",
+        "RESOURCE_TYPE_UBO",
+        "RESOURCE_TYPE_SSBO",
+        "RESOURCE_TYPE_UAV",
+        "RESOURCE_TYPE_COMBINED_SAMPLER",
+        "RESOURCE_TYPE_AS",
+        "RESOURCE_TYPE_TENSOR"
     )
 
     void(

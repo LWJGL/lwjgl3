@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_composition_layer_depth_test = "FBCompositionLayerDepthTest".nativeClassXR("FB_composition_layer_depth_test", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_composition_layer_depth_test_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_COMPOSITION_LAYER_DEPTH_TEST_EXTENSION_NAME".."XR_FB_composition_layer_depth_test"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_DEPTH_TEST_FB".."1000212000"
     )
 
-    EnumConstant(
+    XrCompareOpFB.values(
         "COMPARE_OP_NEVER_FB".."0",
         "COMPARE_OP_LESS_FB".."1",
         "COMPARE_OP_EQUAL_FB".."2",

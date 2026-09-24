@@ -32,11 +32,11 @@ val hwloc_const_cpuset_t = typedef(hwloc_const_bitmap_t, "hwloc_const_cpuset_t")
 val hwloc_nodeset_t = typedef(hwloc_bitmap_t, "hwloc_nodeset_t")
 val hwloc_const_nodeset_t = typedef(hwloc_const_bitmap_t, "hwloc_const_nodeset_t")
 
-val hwloc_membind_policy_t = "hwloc_membind_policy_t".enumType
-val hwloc_obj_bridge_type_t = "hwloc_obj_bridge_type_t".enumType
-val hwloc_obj_cache_type_t = "hwloc_obj_cache_type_t".enumType
-val hwloc_obj_type_t = "hwloc_obj_type_t".enumType
-val hwloc_type_filter_e = "enum hwloc_type_filter_e".enumType
+val hwloc_membind_policy_t = "hwloc_membind_policy_t".enum
+val hwloc_obj_bridge_type_t = "hwloc_obj_bridge_type_t".enum
+val hwloc_obj_cache_type_t = "hwloc_obj_cache_type_t".enum
+val hwloc_obj_type_t = "hwloc_obj_type_t".enum
+val hwloc_type_filter_e = "enum hwloc_type_filter_e".enum
 
 val hwloc_uint64_t = typedef(uint64_t, "hwloc_uint64_t")
 
@@ -205,10 +205,10 @@ val hwloc_topology_support = struct(Module.HWLOC, "hwloc_topology_support", nati
 
 val hwloc_memattr_id_t = typedef(unsigned_int, "hwloc_memattr_id_t")
 
-val hwloc_local_numanode_flag_e = "enum hwloc_local_numanode_flag_e".enumType
-val hwloc_location_type_e = "enum hwloc_location_type_e".enumType
-val hwloc_memattr_flag_e = "enum hwloc_memattr_flag_e".enumType
-val hwloc_memattr_id_e = "enum hwloc_memattr_id_e".enumType
+val hwloc_local_numanode_flag_e = "enum hwloc_local_numanode_flag_e".enum
+val hwloc_location_type_e = "enum hwloc_location_type_e".enum
+val hwloc_memattr_flag_e = "enum hwloc_memattr_flag_e".enum
+val hwloc_memattr_id_e = "enum hwloc_memattr_id_e".enum
 
 val hwloc_location = struct(Module.HWLOC, "hwloc_location", nativeName = "struct hwloc_location", mutable = false) {
     hwloc_location_type_e("type")
@@ -220,8 +220,8 @@ val hwloc_location = struct(Module.HWLOC, "hwloc_location", nativeName = "struct
 
 // export.h
 
-val hwloc_topology_export_synthetic_flags_e = "enum hwloc_topology_export_synthetic_flags_e".enumType
-val hwloc_topology_export_xml_flags_e = "enum hwloc_topology_export_xml_flags_e".enumType
+val hwloc_topology_export_synthetic_flags_e = "enum hwloc_topology_export_synthetic_flags_e".enum
+val hwloc_topology_export_xml_flags_e = "enum hwloc_topology_export_xml_flags_e".enum
 
 val topology_set_userdata_export_callback = Module.HWLOC.callback {
     void(
@@ -251,9 +251,9 @@ val topology_set_userdata_import_callback = Module.HWLOC.callback {
 
 val hwloc_distances_add_handle_t = "hwloc_distances_add_handle_t".handle
 
-val hwloc_distances_add_flag_e = "enum hwloc_distances_add_flag_e".enumType
-val hwloc_distances_kind_e = "enum hwloc_distances_kind_e".enumType
-val hwloc_distances_transform_e = "enum hwloc_distances_transform_e".enumType
+val hwloc_distances_add_flag_e = "enum hwloc_distances_add_flag_e".enum
+val hwloc_distances_kind_e = "enum hwloc_distances_kind_e".enum
+val hwloc_distances_transform_e = "enum hwloc_distances_transform_e".enum
 
 val hwloc_distances_s = struct(Module.HWLOC, "hwloc_distances_s", nativeName = "struct hwloc_distances_s", mutable = false) {
     unsigned_int("nbobjs")
@@ -266,9 +266,9 @@ val hwloc_distances_s = struct(Module.HWLOC, "hwloc_distances_s", nativeName = "
 
 val hwloc_topology_diff_t = "hwloc_topology_diff_t".handle
 
-val hwloc_topology_diff_apply_flags_e = "enum hwloc_topology_diff_apply_flags_e".enumType
-val hwloc_topology_diff_obj_attr_type_t = "hwloc_topology_diff_obj_attr_type_t".enumType
-val hwloc_topology_diff_type_t = "hwloc_topology_diff_type_t".enumType
+val hwloc_topology_diff_apply_flags_e = "enum hwloc_topology_diff_apply_flags_e".enum
+val hwloc_topology_diff_obj_attr_type_t = "hwloc_topology_diff_obj_attr_type_t".enum
+val hwloc_topology_diff_type_t = "hwloc_topology_diff_type_t".enum
 
 val hwloc_topology_diff_obj_attr_u = union(Module.HWLOC, "hwloc_topology_diff_obj_attr_u", nativeName = "struct hwloc_topology_diff_obj_attr_u", mutable = false) {
     struct(Module.HWLOC, "hwloc_topology_diff_obj_attr_generic_s", mutable = false) {

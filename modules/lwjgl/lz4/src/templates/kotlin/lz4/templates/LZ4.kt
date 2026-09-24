@@ -14,40 +14,40 @@ val LZ4 = "LZ4".nativeClass(Module.LZ4, prefix = "LZ4", prefixMethod = "LZ4_") {
 #include "lz4.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR".."1",
         "VERSION_MINOR".."10",
         "VERSION_RELEASE".."0"
     )
 
-    IntConstant("VERSION_NUMBER".."(LZ4_VERSION_MAJOR *100*100 + LZ4_VERSION_MINOR *100 + LZ4_VERSION_RELEASE)")
-    StringConstant("VERSION_STRING".."""LZ4_VERSION_MAJOR + "." + LZ4_VERSION_MINOR + "." + LZ4_VERSION_RELEASE""")
+    ints("VERSION_NUMBER".."(LZ4_VERSION_MAJOR *100*100 + LZ4_VERSION_MINOR *100 + LZ4_VERSION_RELEASE)")
+    strings("VERSION_STRING".."""LZ4_VERSION_MAJOR + "." + LZ4_VERSION_MINOR + "." + LZ4_VERSION_RELEASE""")
 
     int("versionNumber", void())
     Nonnull..charASCII.const.p("versionString", void())
 
-   IntConstant(
+   ints(
        "MEMORY_USAGE_MIN".."10",
        "MEMORY_USAGE_DEFAULT".."14",
        "MEMORY_USAGE_MAX".."20"
    )
 
-    IntConstant(
+    ints(
         "MEMORY_USAGE".."LZ4_MEMORY_USAGE_DEFAULT"
     )
 
-    IntConstant(
+    ints(
         "MAX_INPUT_SIZE"..0x7E000000
     )
 
-    IntConstant("HASHLOG".."(LZ4_MEMORY_USAGE - 2)")
-    IntConstant("HASHTABLESIZE".."(1 << LZ4_MEMORY_USAGE)")
-    IntConstant("HASH_SIZE_U32".."(1 << LZ4_HASHLOG)")
+    ints("HASHLOG".."(LZ4_MEMORY_USAGE - 2)")
+    ints("HASHTABLESIZE".."(1 << LZ4_MEMORY_USAGE)")
+    ints("HASH_SIZE_U32".."(1 << LZ4_HASHLOG)")
 
-    IntConstant("STREAM_MINSIZE".."(1 << LZ4_MEMORY_USAGE) + 32")
-    IntConstant("STREAMDECODE_MINSIZE".."32")
+    ints("STREAM_MINSIZE".."(1 << LZ4_MEMORY_USAGE) + 32")
+    ints("STREAMDECODE_MINSIZE".."32")
 
-    IntConstant("DISTANCE_MAX".."65535")
+    ints("DISTANCE_MAX".."65535")
 
     int(
         "compress_default",

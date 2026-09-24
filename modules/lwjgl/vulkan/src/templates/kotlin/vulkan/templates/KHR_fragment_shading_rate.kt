@@ -9,23 +9,23 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_fragment_shading_rate = "KHRFragmentShadingRate".nativeClassVK("KHR_fragment_shading_rate", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_FRAGMENT_SHADING_RATE_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "KHR_FRAGMENT_SHADING_RATE_EXTENSION_NAME".."VK_KHR_fragment_shading_rate"
     )
 
-    EnumConstant(
+    VkImageLayout.values(
         "IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR".."1000164003"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR".."1000226000"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR".."1000044006",
         "STRUCTURE_TYPE_FRAGMENT_SHADING_RATE_ATTACHMENT_INFO_KHR".."1000226000",
         "STRUCTURE_TYPE_PIPELINE_FRAGMENT_SHADING_RATE_STATE_CREATE_INFO_KHR".."1000226001",
@@ -34,32 +34,32 @@ val KHR_fragment_shading_rate = "KHRFragmentShadingRate".nativeClassVK("KHR_frag
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADING_RATE_KHR".."1000226004"
     )
 
-    EnumConstant(
-        "ACCESS_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR".enum(0x00800000)
+    VkAccessFlagBits.values(
+        "ACCESS_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR"..0x00800000
     )
 
-    EnumConstant(
-        "IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR".enum(0x00000100)
+    VkImageUsageFlagBits.values(
+        "IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"..0x00000100
     )
 
-    EnumConstant(
-        "PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR".enum(0x00400000)
+    VkPipelineStageFlagBits.values(
+        "PIPELINE_STAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"..0x00400000
     )
 
-    EnumConstant(
-        "FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR".enum(0x40000000)
+    VkFormatFeatureFlagBits.values(
+        "FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"..0x40000000
     )
 
-    EnumConstantLong(
-        "FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR".enum(0x40000000L)
+    VkFormatFeatureFlagBits2KHR.values(
+        "FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"..0x40000000L
     )
 
-    EnumConstant(
-        "PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR".enum(0x00200000),
-        "PIPELINE_RASTERIZATION_STATE_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR".enum(0x00200000)
+    VkPipelineCreateFlagBits.values(
+        "PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"..0x00200000,
+        "PIPELINE_RASTERIZATION_STATE_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"..0x00200000
     )
 
-    EnumConstant(
+    VkFragmentShadingRateCombinerOpKHR.values(
         "FRAGMENT_SHADING_RATE_COMBINER_OP_KEEP_KHR".."0",
         "FRAGMENT_SHADING_RATE_COMBINER_OP_REPLACE_KHR".."1",
         "FRAGMENT_SHADING_RATE_COMBINER_OP_MIN_KHR".."2",

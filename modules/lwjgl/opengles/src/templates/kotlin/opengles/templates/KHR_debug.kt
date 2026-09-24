@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val KHR_debug = "KHRDebug".nativeClassGLES("KHR_debug", postfix = KHR) {
-    IntConstant(
+    ints(
         "DEBUG_OUTPUT_KHR"..0x92E0,
         "DEBUG_OUTPUT_SYNCHRONOUS_KHR"..0x8242
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAG_DEBUG_BIT_KHR"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "MAX_DEBUG_MESSAGE_LENGTH_KHR"..0x9143,
         "MAX_DEBUG_LOGGED_MESSAGES_KHR"..0x9144,
         "DEBUG_LOGGED_MESSAGES_KHR"..0x9145,
@@ -27,12 +27,12 @@ val KHR_debug = "KHRDebug".nativeClassGLES("KHR_debug", postfix = KHR) {
         "MAX_LABEL_LENGTH_KHR"..0x82E8
     )
 
-    IntConstant(
+    ints(
         "DEBUG_CALLBACK_FUNCTION_KHR"..0x8244,
         "DEBUG_CALLBACK_USER_PARAM_KHR"..0x8245
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SOURCE_API_KHR"..0x8246,
         "DEBUG_SOURCE_WINDOW_SYSTEM_KHR"..0x8247,
         "DEBUG_SOURCE_SHADER_COMPILER_KHR"..0x8248,
@@ -41,7 +41,7 @@ val KHR_debug = "KHRDebug".nativeClassGLES("KHR_debug", postfix = KHR) {
         "DEBUG_SOURCE_OTHER_KHR"..0x824B
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_ERROR_KHR"..0x824C,
         "DEBUG_TYPE_DEPRECATED_BEHAVIOR_KHR"..0x824D,
         "DEBUG_TYPE_UNDEFINED_BEHAVIOR_KHR"..0x824E,
@@ -51,24 +51,24 @@ val KHR_debug = "KHRDebug".nativeClassGLES("KHR_debug", postfix = KHR) {
         "DEBUG_TYPE_MARKER_KHR"..0x8268
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_PUSH_GROUP_KHR"..0x8269,
         "DEBUG_TYPE_POP_GROUP_KHR"..0x826A
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SEVERITY_HIGH_KHR"..0x9146,
         "DEBUG_SEVERITY_MEDIUM_KHR"..0x9147,
         "DEBUG_SEVERITY_LOW_KHR"..0x9148,
         "DEBUG_SEVERITY_NOTIFICATION_KHR"..0x826B
     )
 
-    IntConstant(
+    ints(
         "STACK_UNDERFLOW_KHR"..0x0504,
         "STACK_OVERFLOW_KHR"..0x0503
     )
 
-    IntConstant(
+    ints(
         "BUFFER_KHR"..0x82E0,
         "SHADER_KHR"..0x82E1,
         "PROGRAM_KHR"..0x82E2,

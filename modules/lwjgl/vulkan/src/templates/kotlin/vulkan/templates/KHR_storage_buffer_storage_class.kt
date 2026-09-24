@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_storage_buffer_storage_class = "KHRStorageBufferStorageClass".nativeClassVK("KHR_storage_buffer_storage_class", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_STORAGE_BUFFER_STORAGE_CLASS_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_STORAGE_BUFFER_STORAGE_CLASS_EXTENSION_NAME".."VK_KHR_storage_buffer_storage_class"
     )
 }

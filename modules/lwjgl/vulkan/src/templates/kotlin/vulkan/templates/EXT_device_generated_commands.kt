@@ -9,23 +9,23 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_device_generated_commands = "EXTDeviceGeneratedCommands".nativeClassVK("EXT_device_generated_commands", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DEVICE_GENERATED_COMMANDS_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_DEVICE_GENERATED_COMMANDS_EXTENSION_NAME".."VK_EXT_device_generated_commands"
     )
 
-    EnumConstant(
-        "SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT".enum(0x00000080)
+    VkShaderCreateFlagBitsEXT.values(
+        "SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT"..0x00000080
     )
 
-    EnumConstantLong(
-        "BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT".enum(0x80000000L)
+    VkBufferUsageFlagBits2.values(
+        "BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT"..0x80000000L
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_FEATURES_EXT".."1000572000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DEVICE_GENERATED_COMMANDS_PROPERTIES_EXT".."1000572001",
         "STRUCTURE_TYPE_GENERATED_COMMANDS_MEMORY_REQUIREMENTS_INFO_EXT".."1000572002",
@@ -42,25 +42,25 @@ val EXT_device_generated_commands = "EXTDeviceGeneratedCommands".nativeClassVK("
         "STRUCTURE_TYPE_GENERATED_COMMANDS_SHADER_INFO_EXT".."1000572014"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_EXT".."1000572000",
         "OBJECT_TYPE_INDIRECT_EXECUTION_SET_EXT".."1000572001"
     )
 
-    EnumConstantLong(
-        "PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT".enum(0x4000000000L)
+    VkPipelineCreateFlagBits2.values(
+        "PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT"..0x4000000000L
     )
 
-    EnumConstant(
-        "PIPELINE_STAGE_COMMAND_PREPROCESS_BIT_EXT".enum(0x00020000)
+    VkPipelineStageFlagBits.values(
+        "PIPELINE_STAGE_COMMAND_PREPROCESS_BIT_EXT"..0x00020000
     )
 
-    EnumConstant(
-        "ACCESS_COMMAND_PREPROCESS_READ_BIT_EXT".enum(0x00020000),
-        "ACCESS_COMMAND_PREPROCESS_WRITE_BIT_EXT".enum(0x00040000)
+    VkAccessFlagBits.values(
+        "ACCESS_COMMAND_PREPROCESS_READ_BIT_EXT"..0x00020000,
+        "ACCESS_COMMAND_PREPROCESS_WRITE_BIT_EXT"..0x00040000
     )
 
-    EnumConstant(
+    VkIndirectCommandsTokenTypeEXT.values(
         "INDIRECT_COMMANDS_TOKEN_TYPE_EXECUTION_SET_EXT".."0",
         "INDIRECT_COMMANDS_TOKEN_TYPE_PUSH_CONSTANT_EXT".."1",
         "INDIRECT_COMMANDS_TOKEN_TYPE_SEQUENCE_INDEX_EXT".."2",
@@ -73,19 +73,19 @@ val EXT_device_generated_commands = "EXTDeviceGeneratedCommands".nativeClassVK("
         "INDIRECT_COMMANDS_TOKEN_TYPE_DISPATCH_EXT".."9"
     )
 
-    EnumConstant(
+    VkIndirectExecutionSetInfoTypeEXT.values(
         "INDIRECT_EXECUTION_SET_INFO_TYPE_PIPELINES_EXT".."0",
         "INDIRECT_EXECUTION_SET_INFO_TYPE_SHADER_OBJECTS_EXT".."1"
     )
 
-    EnumConstant(
-        "INDIRECT_COMMANDS_LAYOUT_USAGE_EXPLICIT_PREPROCESS_BIT_EXT".enum(0x00000001),
-        "INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_EXT".enum(0x00000002)
+    VkIndirectCommandsLayoutUsageFlagBitsEXT.values(
+        "INDIRECT_COMMANDS_LAYOUT_USAGE_EXPLICIT_PREPROCESS_BIT_EXT"..0x00000001,
+        "INDIRECT_COMMANDS_LAYOUT_USAGE_UNORDERED_SEQUENCES_BIT_EXT"..0x00000002
     )
 
-    EnumConstant(
-        "INDIRECT_COMMANDS_INPUT_MODE_VULKAN_INDEX_BUFFER_EXT".enum(0x00000001),
-        "INDIRECT_COMMANDS_INPUT_MODE_DXGI_INDEX_BUFFER_EXT".enum(0x00000002)
+    VkIndirectCommandsInputModeFlagBitsEXT.values(
+        "INDIRECT_COMMANDS_INPUT_MODE_VULKAN_INDEX_BUFFER_EXT"..0x00000001,
+        "INDIRECT_COMMANDS_INPUT_MODE_DXGI_INDEX_BUFFER_EXT"..0x00000002
     )
 
     void(

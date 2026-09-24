@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val ext_immutable_memory_objects = "EXTImmutableMemoryObjects".nativeClassCL("ext_immutable_memory_objects", EXT) {
-    LongConstant(
+    longs(
         "MEM_IMMUTABLE_EXT".."1L << 6"
     )
 }

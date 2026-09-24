@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_xcb_surface = "KHRXcbSurface".nativeClassVK("KHR_xcb_surface", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_XCB_SURFACE_SPEC_VERSION".."6"
     )
 
-    StringConstant(
+    strings(
         "KHR_XCB_SURFACE_EXTENSION_NAME".."VK_KHR_xcb_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_XCB_SURFACE_CREATE_INFO_KHR".."1000005000"
     )
 

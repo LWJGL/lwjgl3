@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_clip_volume_hint = "EXTClipVolumeHint".nativeClassGL("EXT_clip_volume_hint", postfix = EXT) {
-    IntConstant(
+    ints(
         "CLIP_VOLUME_CLIPPING_HINT_EXT"..0x80F0
     )
 }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_command_buffer_inheritance = "NVCommandBufferInheritance".nativeClassVK("NV_command_buffer_inheritance", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_COMMAND_BUFFER_INHERITANCE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_COMMAND_BUFFER_INHERITANCE_EXTENSION_NAME".."VK_NV_command_buffer_inheritance"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COMMAND_BUFFER_INHERITANCE_FEATURES_NV".."1000559000"
     )
 }

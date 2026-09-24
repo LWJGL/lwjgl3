@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_gl_msaa_sharing = "KHRGLMSAASharing".dependsOn(Module.OPENGL, Module.OPENGLES)?.nativeClassCL("khr_gl_msaa_sharing", KHR) {
-    IntConstant(
+    ints(
         "GL_NUM_SAMPLES"..0x2012
     )
 }

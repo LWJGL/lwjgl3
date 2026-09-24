@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_bindless_texture = "ARBBindlessTexture".nativeClassGL("ARB_bindless_texture", postfix = ARB) {
-    IntConstant(
+    ints(
         "UNSIGNED_INT64_ARB"..0x140F
     )
 

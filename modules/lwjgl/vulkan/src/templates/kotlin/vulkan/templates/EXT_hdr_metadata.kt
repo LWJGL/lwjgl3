@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_hdr_metadata = "EXTHdrMetadata".nativeClassVK("EXT_hdr_metadata", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_HDR_METADATA_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "EXT_HDR_METADATA_EXTENSION_NAME".."VK_EXT_hdr_metadata"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_HDR_METADATA_EXT".."1000105000"
     )
 

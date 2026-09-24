@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_color_write_enable = "EXTColorWriteEnable".nativeClassVK("EXT_color_write_enable", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_COLOR_WRITE_ENABLE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_COLOR_WRITE_ENABLE_EXTENSION_NAME".."VK_EXT_color_write_enable"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COLOR_WRITE_ENABLE_FEATURES_EXT".."1000381000",
         "STRUCTURE_TYPE_PIPELINE_COLOR_WRITE_CREATE_INFO_EXT".."1000381001"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_COLOR_WRITE_ENABLE_EXT".."1000381000"
     )
 

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_passthrough_layer_resumed_event = "METAPassthroughLayerResumedEvent".nativeClassXR("META_passthrough_layer_resumed_event", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_passthrough_layer_resumed_event_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_PASSTHROUGH_LAYER_RESUMED_EVENT_EXTENSION_NAME".."XR_META_passthrough_layer_resumed_event"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_EVENT_DATA_PASSTHROUGH_LAYER_RESUMED_META".."1000282000"
     )
 }

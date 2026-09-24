@@ -13,14 +13,14 @@ val nanovg_gles2 = "NanoVGGLES2".dependsOn(Module.OPENGLES)?.nativeClass(Module.
 #include "nanovg_gl.h"
 #include "nanovg_gl_utils.h"""")
 
-    EnumConstant(
-        "ANTIALIAS".enum("1<<0"),
-        "STENCIL_STROKES".enum("1<<1"),
-        "DEBUG".enum("1<<2")
+    NVGcreateFlags.values(
+        "ANTIALIAS".."1<<0",
+        "STENCIL_STROKES".."1<<1",
+        "DEBUG".."1<<2"
     )
 
-    EnumConstant(
-        "IMAGE_NODELETE".enum("1<<16")
+    NVGimageFlagsGL.values(
+        "IMAGE_NODELETE".."1<<16"
     )
 
     val ctx = NVGcontext.p("ctx")

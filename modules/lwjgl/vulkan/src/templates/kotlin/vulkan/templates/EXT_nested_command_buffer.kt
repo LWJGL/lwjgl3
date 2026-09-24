@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_nested_command_buffer = "EXTNestedCommandBuffer".nativeClassVK("EXT_nested_command_buffer", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_NESTED_COMMAND_BUFFER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_NESTED_COMMAND_BUFFER_EXTENSION_NAME".."VK_EXT_nested_command_buffer"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_FEATURES_EXT".."1000451000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_NESTED_COMMAND_BUFFER_PROPERTIES_EXT".."1000451001"
     )
 
-    EnumConstant(
+    VkSubpassContents.values(
         "SUBPASS_CONTENTS_INLINE_AND_SECONDARY_COMMAND_BUFFERS_EXT".."1000451000"
     )
 
-    EnumConstant(
-        "RENDERING_CONTENTS_INLINE_BIT_EXT".enum(0x00000010)
+    VkRenderingFlagBits.values(
+        "RENDERING_CONTENTS_INLINE_BIT_EXT"..0x00000010
     )
 }

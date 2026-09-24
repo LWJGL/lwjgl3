@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_composition_layer_reprojection = "MSFTCompositionLayerReprojection".nativeClassXR("MSFT_composition_layer_reprojection", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_composition_layer_reprojection_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "MSFT_COMPOSITION_LAYER_REPROJECTION_EXTENSION_NAME".."XR_MSFT_composition_layer_reprojection"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_REPROJECTION_INFO_MSFT".."1000066000",
         "TYPE_COMPOSITION_LAYER_REPROJECTION_PLANE_OVERRIDE_MSFT".."1000066001"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_REPROJECTION_MODE_UNSUPPORTED_MSFT".."-1000066000"
     )
 
-    EnumConstant(
+    XrReprojectionModeMSFT.values(
         "REPROJECTION_MODE_DEPTH_MSFT".."1",
         "REPROJECTION_MODE_PLANAR_FROM_DEPTH_MSFT".."2",
         "REPROJECTION_MODE_PLANAR_MANUAL_MSFT".."3",

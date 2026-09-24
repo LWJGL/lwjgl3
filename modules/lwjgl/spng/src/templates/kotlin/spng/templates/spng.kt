@@ -16,211 +16,211 @@ val spng = "SPNG".nativeClass(Module.SPNG, prefix = "SPNG", prefixMethod = "spng
 
 #include "spng.c"""")
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR".."0",
         "VERSION_MINOR".."7",
         "VERSION_PATCH".."4"
     )
 
-    EnumConstant(
-        "IO_ERROR".enum("-2"),
-        "IO_EOF".enum("-1"),
-        "OK".enum("0"),
-        "EINVAL".enum,
-        "EMEM".enum,
-        "EOVERFLOW".enum,
-        "ESIGNATURE".enum,
-        "EWIDTH".enum,
-        "EHEIGHT".enum,
-        "EUSER_WIDTH".enum,
-        "EUSER_HEIGHT".enum,
-        "EBIT_DEPTH".enum,
-        "ECOLOR_TYPE".enum,
-        "ECOMPRESSION_METHOD".enum,
-        "EFILTER_METHOD".enum,
-        "EINTERLACE_METHOD".enum,
-        "EIHDR_SIZE".enum,
-        "ENOIHDR".enum,
-        "ECHUNK_POS".enum,
-        "ECHUNK_SIZE".enum,
-        "ECHUNK_CRC".enum,
-        "ECHUNK_TYPE".enum,
-        "ECHUNK_UNKNOWN_CRITICAL".enum,
-        "EDUP_PLTE".enum,
-        "EDUP_CHRM".enum,
-        "EDUP_GAMA".enum,
-        "EDUP_ICCP".enum,
-        "EDUP_SBIT".enum,
-        "EDUP_SRGB".enum,
-        "EDUP_BKGD".enum,
-        "EDUP_HIST".enum,
-        "EDUP_TRNS".enum,
-        "EDUP_PHYS".enum,
-        "EDUP_TIME".enum,
-        "EDUP_OFFS".enum,
-        "EDUP_EXIF".enum,
-        "ECHRM".enum,
-        "EPLTE_IDX".enum,
-        "ETRNS_COLOR_TYPE".enum,
-        "ETRNS_NO_PLTE".enum,
-        "EGAMA".enum,
-        "EICCP_NAME".enum,
-        "EICCP_COMPRESSION_METHOD".enum,
-        "ESBIT".enum,
-        "ESRGB".enum,
-        "ETEXT".enum,
-        "ETEXT_KEYWORD".enum,
-        "EZTXT".enum,
-        "EZTXT_COMPRESSION_METHOD".enum,
-        "EITXT".enum,
-        "EITXT_COMPRESSION_FLAG".enum,
-        "EITXT_COMPRESSION_METHOD".enum,
-        "EITXT_LANG_TAG".enum,
-        "EITXT_TRANSLATED_KEY".enum,
-        "EBKGD_NO_PLTE".enum,
-        "EBKGD_PLTE_IDX".enum,
-        "EHIST_NO_PLTE".enum,
-        "EPHYS".enum,
-        "ESPLT_NAME".enum,
-        "ESPLT_DUP_NAME".enum,
-        "ESPLT_DEPTH".enum,
-        "ETIME".enum,
-        "EOFFS".enum,
-        "EEXIF".enum,
-        "EIDAT_TOO_SHORT".enum,
-        "EIDAT_STREAM".enum,
-        "EZLIB".enum,
-        "EFILTER".enum,
-        "EBUFSIZ".enum,
-        "EIO".enum,
-        "EOF".enum,
-        "EBUF_SET".enum,
-        "EBADSTATE".enum,
-        "EFMT".enum,
-        "EFLAGS".enum,
-        "ECHUNKAVAIL".enum,
-        "ENCODE_ONLY".enum,
-        "EOI".enum,
-        "ENOPLTE".enum,
-        "ECHUNK_LIMITS".enum,
-        "EZLIB_INIT".enum,
-        "ECHUNK_STDLEN".enum,
-        "EINTERNAL".enum,
-        "ECTXTYPE".enum,
-        "ENOSRC".enum,
-        "ENODST".enum,
-        "EOPSTATE".enum,
-        "ENOTFINAL".enum
+    "enum spng_errno".enum(
+        "IO_ERROR".."-2",
+        "IO_EOF".."-1",
+        "OK".."0",
+        "EINVAL",
+        "EMEM",
+        "EOVERFLOW",
+        "ESIGNATURE",
+        "EWIDTH",
+        "EHEIGHT",
+        "EUSER_WIDTH",
+        "EUSER_HEIGHT",
+        "EBIT_DEPTH",
+        "ECOLOR_TYPE",
+        "ECOMPRESSION_METHOD",
+        "EFILTER_METHOD",
+        "EINTERLACE_METHOD",
+        "EIHDR_SIZE",
+        "ENOIHDR",
+        "ECHUNK_POS",
+        "ECHUNK_SIZE",
+        "ECHUNK_CRC",
+        "ECHUNK_TYPE",
+        "ECHUNK_UNKNOWN_CRITICAL",
+        "EDUP_PLTE",
+        "EDUP_CHRM",
+        "EDUP_GAMA",
+        "EDUP_ICCP",
+        "EDUP_SBIT",
+        "EDUP_SRGB",
+        "EDUP_BKGD",
+        "EDUP_HIST",
+        "EDUP_TRNS",
+        "EDUP_PHYS",
+        "EDUP_TIME",
+        "EDUP_OFFS",
+        "EDUP_EXIF",
+        "ECHRM",
+        "EPLTE_IDX",
+        "ETRNS_COLOR_TYPE",
+        "ETRNS_NO_PLTE",
+        "EGAMA",
+        "EICCP_NAME",
+        "EICCP_COMPRESSION_METHOD",
+        "ESBIT",
+        "ESRGB",
+        "ETEXT",
+        "ETEXT_KEYWORD",
+        "EZTXT",
+        "EZTXT_COMPRESSION_METHOD",
+        "EITXT",
+        "EITXT_COMPRESSION_FLAG",
+        "EITXT_COMPRESSION_METHOD",
+        "EITXT_LANG_TAG",
+        "EITXT_TRANSLATED_KEY",
+        "EBKGD_NO_PLTE",
+        "EBKGD_PLTE_IDX",
+        "EHIST_NO_PLTE",
+        "EPHYS",
+        "ESPLT_NAME",
+        "ESPLT_DUP_NAME",
+        "ESPLT_DEPTH",
+        "ETIME",
+        "EOFFS",
+        "EEXIF",
+        "EIDAT_TOO_SHORT",
+        "EIDAT_STREAM",
+        "EZLIB",
+        "EFILTER",
+        "EBUFSIZ",
+        "EIO",
+        "EOF",
+        "EBUF_SET",
+        "EBADSTATE",
+        "EFMT",
+        "EFLAGS",
+        "ECHUNKAVAIL",
+        "ENCODE_ONLY",
+        "EOI",
+        "ENOPLTE",
+        "ECHUNK_LIMITS",
+        "EZLIB_INIT",
+        "ECHUNK_STDLEN",
+        "EINTERNAL",
+        "ECTXTYPE",
+        "ENOSRC",
+        "ENODST",
+        "EOPSTATE",
+        "ENOTFINAL"
     )
 
-    EnumConstant(
-        "TEXT".enum("1"),
-        "ZTXT".enum("2"),
-        "ITXT".enum("3")
+    "enum spng_text_type".enum(
+        "TEXT".."1",
+        "ZTXT".."2",
+        "ITXT".."3"
     )
 
-    EnumConstantByte(
-        "COLOR_TYPE_GRAYSCALE".enumByte("0"),
-        "COLOR_TYPE_TRUECOLOR".enumByte("2"),
-        "COLOR_TYPE_INDEXED".enumByte("3"),
-        "COLOR_TYPE_GRAYSCALE_ALPHA".enumByte("4"),
-        "COLOR_TYPE_TRUECOLOR_ALPHA".enumByte("6")
+    "enum spng_color_type".enum(
+        "COLOR_TYPE_GRAYSCALE".."0",
+        "COLOR_TYPE_TRUECOLOR".."2",
+        "COLOR_TYPE_INDEXED".."3",
+        "COLOR_TYPE_GRAYSCALE_ALPHA".."4",
+        "COLOR_TYPE_TRUECOLOR_ALPHA".."6"
     )
 
-    EnumConstantByte(
-        "FILTER_NONE".enumByte("0"),
-        "FILTER_SUB".enumByte("1"),
-        "FILTER_UP".enumByte("2"),
-        "FILTER_AVERAGE".enumByte("3"),
-        "FILTER_PAETH".enumByte("4")
+    "enum spng_filter".enum(
+        "FILTER_NONE".."0",
+        "FILTER_SUB".."1",
+        "FILTER_UP".."2",
+        "FILTER_AVERAGE".."3",
+        "FILTER_PAETH".."4"
     )
 
-    EnumConstant(
-        "DISABLE_FILTERING".enum("0"),
-        "FILTER_CHOICE_NONE".enum("8"),
-        "FILTER_CHOICE_SUB".enum("16"),
-        "FILTER_CHOICE_UP".enum("32"),
-        "FILTER_CHOICE_AVG".enum("64"),
-        "FILTER_CHOICE_PAETH".enum("128"),
-        "FILTER_CHOICE_ALL".enum("(8|16|32|64|128)")
+    "enum spng_filter_choice".enum(
+        "DISABLE_FILTERING".."0",
+        "FILTER_CHOICE_NONE".."8",
+        "FILTER_CHOICE_SUB".."16",
+        "FILTER_CHOICE_UP".."32",
+        "FILTER_CHOICE_AVG".."64",
+        "FILTER_CHOICE_PAETH".."128",
+        "FILTER_CHOICE_ALL".."(8|16|32|64|128)"
     )
 
-    EnumConstantByte(
-        "INTERLACE_NONE".enumByte("0"),
-        "INTERLACE_ADAM7".enumByte("1")
+    "enum spng_interlace_method".enum(
+        "INTERLACE_NONE".."0",
+        "INTERLACE_ADAM7".."1"
     )
 
     /* Channels are always in byte-order */
-    EnumConstant(
-        "FMT_RGBA8".enum("1"),
-        "FMT_RGBA16".enum("2"),
-        "FMT_RGB8".enum("4"),
+    "enum spng_format".enum(
+        "FMT_RGBA8".."1",
+        "FMT_RGBA16".."2",
+        "FMT_RGB8".."4",
 
         /* Partially implemented, see documentation */
-        "FMT_GA8".enum("16"),
-        "FMT_GA16".enum("32"),
-        "FMT_G8".enum("64"),
+        "FMT_GA8".."16",
+        "FMT_GA16".."32",
+        "FMT_G8".."64",
 
         /* No conversion or scaling */
-        "FMT_PNG".enum("256"),
-        "FMT_RAW".enum("512")  /* big-endian (everything else is host-endian) */
+        "FMT_PNG".."256",
+        "FMT_RAW".."512"  /* big-endian (everything else is host-endian) */
     )
 
-    EnumConstant(
-        "CTX_IGNORE_ADLER32".enum("1"), /* Ignore checksum in DEFLATE streams */
-        "CTX_ENCODER".enum("2") /* Create an encoder context */
+    "enum spng_ctx_flags".enum(
+        "CTX_IGNORE_ADLER32".."1", /* Ignore checksum in DEFLATE streams */
+        "CTX_ENCODER".."2" /* Create an encoder context */
     )
 
-    EnumConstant(
-        "DECODE_USE_TRNS".enum("1"), /* Deprecated */
-        "DECODE_USE_GAMA".enum("2"), /* Deprecated */
-        "DECODE_USE_SBIT".enum("8"), /* Undocumented */
+    "enum spng_decode_flags".enum(
+        "DECODE_USE_TRNS".."1", /* Deprecated */
+        "DECODE_USE_GAMA".."2", /* Deprecated */
+        "DECODE_USE_SBIT".."8", /* Undocumented */
 
-        "DECODE_TRNS".enum("1"), /* Apply transparency */
-        "DECODE_GAMMA".enum("2"), /* Apply gamma correction */
-        "DECODE_PROGRESSIVE".enum("256") /* Initialize for progressive reads */
+        "DECODE_TRNS".."1", /* Apply transparency */
+        "DECODE_GAMMA".."2", /* Apply gamma correction */
+        "DECODE_PROGRESSIVE".."256" /* Initialize for progressive reads */
     )
 
-    EnumConstant(
+    "enum spng_crc_action".enum(
         /* Default for critical chunks */
-        "CRC_ERROR".enum("0"),
+        "CRC_ERROR".."0",
 
         /* Discard chunk, invalid for critical chunks.
            Since v0.6.2: default for ancillary chunks */
-        "CRC_DISCARD".enum("1"),
+        "CRC_DISCARD".."1",
 
         /* Ignore and don't calculate checksum.
            Since v0.6.2: also ignores checksums in DEFLATE streams */
-        "CRC_USE".enum("2")
+        "CRC_USE".."2"
     )
 
-    EnumConstant(
-        "ENCODE_PROGRESSIVE".enum("1"), /* Initialize for progressive writes */
-        "ENCODE_FINALIZE".enum("2") /* Finalize PNG after encoding image */
+    "enum spng_encode_flags".enum(
+        "ENCODE_PROGRESSIVE".."1", /* Initialize for progressive writes */
+        "ENCODE_FINALIZE".."2" /* Finalize PNG after encoding image */
     )
 
-    EnumConstant(
-        "AFTER_IHDR".enum("1"),
-        "AFTER_PLTE".enum("2"),
-        "AFTER_IDAT".enum("8")
+    spng_location.values(
+        "AFTER_IHDR".."1",
+        "AFTER_PLTE".."2",
+        "AFTER_IDAT".."8"
     )
 
-    EnumConstant(
-        "KEEP_UNKNOWN_CHUNKS".enum("1"),
+    spng_option.values(
+        "KEEP_UNKNOWN_CHUNKS".."1",
 
-        "IMG_COMPRESSION_LEVEL".enum,
-        "IMG_WINDOW_BITS".enum,
-        "IMG_MEM_LEVEL".enum,
-        "IMG_COMPRESSION_STRATEGY".enum,
+        "IMG_COMPRESSION_LEVEL",
+        "IMG_WINDOW_BITS",
+        "IMG_MEM_LEVEL",
+        "IMG_COMPRESSION_STRATEGY",
 
-        "TEXT_COMPRESSION_LEVEL".enum,
-        "TEXT_WINDOW_BITS".enum,
-        "TEXT_MEM_LEVEL".enum,
-        "TEXT_COMPRESSION_STRATEGY".enum,
+        "TEXT_COMPRESSION_LEVEL",
+        "TEXT_WINDOW_BITS",
+        "TEXT_MEM_LEVEL",
+        "TEXT_COMPRESSION_STRATEGY",
 
-        "FILTER_CHOICE".enum,
-        "CHUNK_COUNT_LIMIT".enum,
-        "ENCODE_TO_BUFFER".enum,
+        "FILTER_CHOICE",
+        "CHUNK_COUNT_LIMIT",
+        "ENCODE_TO_BUFFER",
     )
 
     spng_ctx.p(

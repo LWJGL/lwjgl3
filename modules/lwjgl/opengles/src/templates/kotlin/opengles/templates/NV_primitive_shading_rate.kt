@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_primitive_shading_rate = "NVPrimitiveShadingRate".nativeClassGLES("NV_primitive_shading_rate", postfix = NV) {
-    IntConstant(
+    ints(
         "SHADING_RATE_IMAGE_PER_PRIMITIVE_NV"..0x95B1
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_IMAGE_PALETTE_COUNT_NV"..0x95B2
     )
 }

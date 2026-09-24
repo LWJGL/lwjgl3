@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val altera_device_temperature = "ALTERADeviceTemperature".nativeClassCL("altera_device_temperature", ALTERA) {
-    IntConstant(
+    ints(
         "DEVICE_CORE_TEMPERATURE_ALTERA"..0x40F3
     )
 }

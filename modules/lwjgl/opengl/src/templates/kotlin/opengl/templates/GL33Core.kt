@@ -12,13 +12,13 @@ val GL33C = "GL33C".nativeClassGL("GL33C") {
 
     // ARB_blend_func_extended
 
-    IntConstant(
+    ints(
         "SRC1_COLOR"..0x88F9,
         "ONE_MINUS_SRC1_COLOR"..0x88FA,
         "ONE_MINUS_SRC1_ALPHA"..0x88FB
     )
 
-    IntConstant(
+    ints(
         "MAX_DUAL_SOURCE_DRAW_BUFFERS"..0x88FC
     )
 
@@ -40,13 +40,13 @@ val GL33C = "GL33C".nativeClassGL("GL33C") {
 
     // ARB_occlusion_query2
 
-    IntConstant(
+    ints(
         "ANY_SAMPLES_PASSED"..0x8C2F
     )
 
     // ARB_sampler_objects
 
-    IntConstant(
+    ints(
         "SAMPLER_BINDING"..0x8919
     )
 
@@ -165,30 +165,30 @@ val GL33C = "GL33C".nativeClassGL("GL33C") {
 
     // ARB_texture_rgb10_a2ui
 
-    IntConstant(
+    ints(
         "RGB10_A2UI"..0x906F
     )
 
     // ARB_texture_swizzle
 
-    IntConstant(
+    ints(
         "TEXTURE_SWIZZLE_R"..0x8E42,
         "TEXTURE_SWIZZLE_G"..0x8E43,
         "TEXTURE_SWIZZLE_B"..0x8E44,
         "TEXTURE_SWIZZLE_A"..0x8E45
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_SWIZZLE_RGBA"..0x8E46
     )
 
     // ARB_timer_query
 
-    IntConstant(
+    ints(
         "TIME_ELAPSED"..0x88BF
     )
 
-    IntConstant(
+    ints(
         "TIMESTAMP"..0x8E28
     )
 
@@ -217,7 +217,7 @@ val GL33C = "GL33C".nativeClassGL("GL33C") {
 
     // ARB_instanced_arrays
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_DIVISOR"..0x88FE
     )
 
@@ -230,7 +230,7 @@ val GL33C = "GL33C".nativeClassGL("GL33C") {
 
     // ARB_vertex_type_2_10_10_10_rev
 
-    IntConstant(
+    ints(
         "INT_2_10_10_10_REV"..0x8D9F
     )
 

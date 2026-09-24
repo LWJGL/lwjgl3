@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_compression_s3tc_srgb = "EXTTextureCompressionS3TCSRGB".nativeClassGLES("EXT_texture_compression_s3tc_srgb", postfix = EXT) {
-    IntConstant(
+    ints(
         "COMPRESSED_SRGB_S3TC_DXT1_EXT"..0x8C4C,
         "COMPRESSED_SRGB_ALPHA_S3TC_DXT1_EXT"..0x8C4D,
         "COMPRESSED_SRGB_ALPHA_S3TC_DXT3_EXT"..0x8C4E,

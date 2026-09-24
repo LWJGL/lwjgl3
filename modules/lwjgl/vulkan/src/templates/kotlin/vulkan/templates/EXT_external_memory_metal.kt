@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_external_memory_metal = "EXTExternalMemoryMetal".nativeClassVK("EXT_external_memory_metal", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_EXTERNAL_MEMORY_METAL_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_EXTERNAL_MEMORY_METAL_EXTENSION_NAME".."VK_EXT_external_memory_metal"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT".."1000602000",
         "STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT".."1000602001",
         "STRUCTURE_TYPE_MEMORY_GET_METAL_HANDLE_INFO_EXT".."1000602002"
     )
 
-    EnumConstant(
-        "EXTERNAL_MEMORY_HANDLE_TYPE_MTLBUFFER_BIT_EXT".enum(0x00010000),
-        "EXTERNAL_MEMORY_HANDLE_TYPE_MTLTEXTURE_BIT_EXT".enum(0x00020000),
-        "EXTERNAL_MEMORY_HANDLE_TYPE_MTLHEAP_BIT_EXT".enum(0x00040000)
+    VkExternalMemoryHandleTypeFlagBits.values(
+        "EXTERNAL_MEMORY_HANDLE_TYPE_MTLBUFFER_BIT_EXT"..0x00010000,
+        "EXTERNAL_MEMORY_HANDLE_TYPE_MTLTEXTURE_BIT_EXT"..0x00020000,
+        "EXTERNAL_MEMORY_HANDLE_TYPE_MTLHEAP_BIT_EXT"..0x00040000
     )
 
     VkResult(

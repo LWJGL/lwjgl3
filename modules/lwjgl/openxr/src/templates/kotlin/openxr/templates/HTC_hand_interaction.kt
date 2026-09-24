@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val HTC_hand_interaction = "HTCHandInteraction".nativeClassXR("HTC_hand_interaction", type = "instance", postfix = "HTC") {
-    IntConstant(
+    ints(
         "HTC_hand_interaction_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "HTC_HAND_INTERACTION_EXTENSION_NAME".."XR_HTC_hand_interaction"
     )
 }

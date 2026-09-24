@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_shader_subgroup_ballot = "EXTShaderSubgroupBallot".nativeClassVK("EXT_shader_subgroup_ballot", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SHADER_SUBGROUP_BALLOT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SHADER_SUBGROUP_BALLOT_EXTENSION_NAME".."VK_EXT_shader_subgroup_ballot"
     )
 }

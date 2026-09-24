@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_row_bytes = "APPLERowBytes".nativeClassGL("APPLE_row_bytes") {
-    IntConstant(
+    ints(
         "PACK_ROW_BYTES_APPLE"..0x8A15,
         "UNPACK_ROW_BYTES_APPLE"..0x8A16
     )

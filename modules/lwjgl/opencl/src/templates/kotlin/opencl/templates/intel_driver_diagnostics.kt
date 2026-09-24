@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_driver_diagnostics = "INTELDriverDiagnostics".nativeClassCL("intel_driver_diagnostics", INTEL) {
-    LongConstant(
+    longs(
         "CONTEXT_SHOW_DIAGNOSTICS_INTEL"..0x4106L
     )
 
-    LongConstant(
+    longs(
         "CONTEXT_DIAGNOSTICS_LEVEL_ALL_INTEL".."0xFF",
         "CONTEXT_DIAGNOSTICS_LEVEL_GOOD_INTEL".."1L << 0",
         "CONTEXT_DIAGNOSTICS_LEVEL_BAD_INTEL".."1L << 1",

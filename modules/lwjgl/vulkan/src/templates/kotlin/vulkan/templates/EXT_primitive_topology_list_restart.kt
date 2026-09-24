@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_primitive_topology_list_restart = "EXTPrimitiveTopologyListRestart".nativeClassVK("EXT_primitive_topology_list_restart", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_PRIMITIVE_TOPOLOGY_LIST_RESTART_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_PRIMITIVE_TOPOLOGY_LIST_RESTART_EXTENSION_NAME".."VK_EXT_primitive_topology_list_restart"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_TOPOLOGY_LIST_RESTART_FEATURES_EXT".."1000356000"
     )
 }

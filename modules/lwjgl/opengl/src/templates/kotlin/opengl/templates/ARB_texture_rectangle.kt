@@ -8,27 +8,27 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_rectangle = "ARBTextureRectangle".nativeClassGL("ARB_texture_rectangle", postfix = ARB) {
-    IntConstant(
+    ints(
         "TEXTURE_RECTANGLE_ARB"..0x84F5
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_RECTANGLE_ARB"..0x84F6
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_RECTANGLE_ARB"..0x84F7
     )
 
-    IntConstant(
+    ints(
         "MAX_RECTANGLE_TEXTURE_SIZE_ARB"..0x84F8
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_RECT_ARB"..0x8B63
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_RECT_SHADOW_ARB"..0x8B64
     )
 

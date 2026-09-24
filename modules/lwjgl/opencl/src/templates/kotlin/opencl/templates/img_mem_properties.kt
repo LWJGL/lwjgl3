@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val img_mem_properties = "IMGMemProperties".nativeClassCL("img_mem_properties", IMG) {
-    LongConstant(
+    longs(
         "MEM_ALLOC_FLAGS_IMG"..0x40D7L
     )
 
-    LongConstant(
+    longs(
         "MEM_ALLOC_RELAX_REQUIREMENTS_IMG".."1L << 0",
         "MEM_ALLOC_GPU_WRITE_COMBINE_IMG".."1L << 1",
         "MEM_ALLOC_GPU_CACHED_IMG".."1L << 2",
@@ -21,7 +21,7 @@ val img_mem_properties = "IMGMemProperties".nativeClassCL("img_mem_properties", 
         "MEM_ALLOC_GPU_PRIVATE_IMG".."1L << 5"
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MEMORY_CAPABILITIES_IMG"..0x40D8
     )
 }

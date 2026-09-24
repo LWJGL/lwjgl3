@@ -8,11 +8,11 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_stream_consumer_eglimage = "NVStreamConsumerEGLImage".nativeClassEGL("NV_stream_consumer_eglimage", postfix = NV) {
-    IntConstant(
+    ints(
         "STREAM_CONSUMER_IMAGE_NV"..0x3373
     )
 
-    IntConstant(
+    ints(
         "STREAM_IMAGE_ADD_NV"..0x3374,
         "STREAM_IMAGE_REMOVE_NV"..0x3375,
         "STREAM_IMAGE_AVAILABLE_NV"..0x3376

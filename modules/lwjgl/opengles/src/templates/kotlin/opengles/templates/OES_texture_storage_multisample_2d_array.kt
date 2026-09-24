@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_texture_storage_multisample_2d_array = "OESTextureStorageMultisample2DArray".nativeClassGLES("OES_texture_storage_multisample_2d_array", postfix = OES) {
-    IntConstant(
+    ints(
         "TEXTURE_2D_MULTISAMPLE_ARRAY_OES"..0x9102
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_2D_MULTISAMPLE_ARRAY_OES"..0x9105
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_MULTISAMPLE_ARRAY_OES"..0x910B,
         "INT_SAMPLER_2D_MULTISAMPLE_ARRAY_OES"..0x910C,
         "UNSIGNED_INT_SAMPLER_2D_MULTISAMPLE_ARRAY_OES"..0x910D

@@ -8,32 +8,32 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_EXT_debug = "EXTDebug".nativeClassAL("EXT_debug", postfix = EXT) {
-    IntConstant(
+    ints(
         "ALC_CONTEXT_FLAGS_EXT"..0x19CF
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "ALC_CONTEXT_DEBUG_BIT_EXT"..0x0001
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAGS_EXT"..0x19CF
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_DEBUG_BIT_EXT"..0x0001
     )
 
-    IntConstant(
+    ints(
         "DEBUG_OUTPUT_EXT"..0x19B2
     )
 
-    IntConstant(
+    ints(
         "DEBUG_CALLBACK_FUNCTION_EXT"..0x19B3,
         "DEBUG_CALLBACK_USER_PARAM_EXT"..0x19B4
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SOURCE_API_EXT"..0x19B5,
         "DEBUG_SOURCE_AUDIO_SYSTEM_EXT"..0x19B6,
         "DEBUG_SOURCE_THIRD_PARTY_EXT"..0x19B7,
@@ -41,7 +41,7 @@ val AL_EXT_debug = "EXTDebug".nativeClassAL("EXT_debug", postfix = EXT) {
         "DEBUG_SOURCE_OTHER_EXT"..0x19B9
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_ERROR_EXT"..0x19BA,
         "DEBUG_TYPE_DEPRECATED_BEHAVIOR_EXT"..0x19BB,
         "DEBUG_TYPE_UNDEFINED_BEHAVIOR_EXT"..0x19BC,
@@ -51,23 +51,23 @@ val AL_EXT_debug = "EXTDebug".nativeClassAL("EXT_debug", postfix = EXT) {
         "DEBUG_TYPE_OTHER_EXT"..0x19C2
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_PUSH_GROUP_EXT"..0x19C0,
         "DEBUG_TYPE_POP_GROUP_EXT"..0x19C1
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SEVERITY_HIGH_EXT"..0x19C3,
         "DEBUG_SEVERITY_MEDIUM_EXT"..0x19C4,
         "DEBUG_SEVERITY_LOW_EXT"..0x19C5,
         "DEBUG_SEVERITY_NOTIFICATION_EXT"..0x19C6
     )
 
-    IntConstant(
+    ints(
         "DONT_CARE_EXT"..0x0002
     )
 
-    IntConstant(
+    ints(
         "DEBUG_LOGGED_MESSAGES_EXT"..0x19C7,
         "DEBUG_NEXT_LOGGED_MESSAGE_LENGTH_EXT"..0x19C8,
         "MAX_DEBUG_MESSAGE_LENGTH_EXT"..0x19C9,
@@ -76,17 +76,17 @@ val AL_EXT_debug = "EXTDebug".nativeClassAL("EXT_debug", postfix = EXT) {
         "MAX_LABEL_LENGTH_EXT"..0x19CC
     )
 
-    IntConstant(
+    ints(
         "STACK_OVERFLOW_EXT"..0x19CD,
         "STACK_UNDERFLOW_EXT"..0x19CE
     )
 
-    IntConstant(
+    ints(
         "BUFFER_EXT"..0x1009,
         "SOURCE_EXT"..0x19D0
     )
 
-    IntConstant(
+    ints(
         "FILTER_EXT"..0x19D1,
         "EFFECT_EXT"..0x19D2,
         "AUXILIARY_EFFECT_SLOT_EXT"..0x19D3

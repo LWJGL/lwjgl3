@@ -10,7 +10,7 @@ import core.linux.*
 
 val GLX11 = "GLX11".nativeClassGLX("GLX11") {
     extends = GLX
-    IntConstant(
+    ints(
         "VENDOR"..0x1,
         "VERSION"..0x2,
         "EXTENSIONS"..0x3

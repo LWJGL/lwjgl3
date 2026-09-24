@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_framebuffer_mixed_samples = "NVFramebufferMixedSamples".nativeClassGL("NV_framebuffer_mixed_samples", postfix = NV) {
-    IntConstant(
+    ints(
         "RASTER_MULTISAMPLE_EXT"..0x9327,
         "COVERAGE_MODULATION_TABLE_NV"..0x9331
     )
 
-    IntConstant(
+    ints(
         "RASTER_SAMPLES_EXT"..0x9328,
         "MAX_RASTER_SAMPLES_EXT"..0x9329,
         "RASTER_FIXED_SAMPLE_LOCATIONS_EXT"..0x932A,

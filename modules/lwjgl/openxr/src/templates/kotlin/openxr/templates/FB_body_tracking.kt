@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_body_tracking = "FBBodyTracking".nativeClassXR("FB_body_tracking", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_body_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_BODY_TRACKING_EXTENSION_NAME".."XR_FB_body_tracking"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_BODY_TRACKER_FB".."1000076000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_BODY_TRACKER_CREATE_INFO_FB".."1000076001",
         "TYPE_BODY_JOINTS_LOCATE_INFO_FB".."1000076002",
         "TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_FB".."1000076004",
@@ -29,7 +29,7 @@ val FB_body_tracking = "FBBodyTracking".nativeClassXR("FB_body_tracking", type =
         "TYPE_BODY_SKELETON_FB".."1000076006"
     )
 
-    EnumConstant(
+    XrBodyJointFB.values(
         "BODY_JOINT_ROOT_FB".."0",
         "BODY_JOINT_HIPS_FB".."1",
         "BODY_JOINT_SPINE_LOWER_FB".."2",
@@ -104,7 +104,7 @@ val FB_body_tracking = "FBBodyTracking".nativeClassXR("FB_body_tracking", type =
         "BODY_JOINT_NONE_FB".."-1"
     )
 
-    EnumConstant(
+    XrBodyJointSetFB.values(
         "BODY_JOINT_SET_DEFAULT_FB".."0"
     )
 

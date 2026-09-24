@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_occlusion_query_event = "AMDOcclusionQueryEvent".nativeClassGL("AMD_occlusion_query_event", postfix = AMD) {
-    IntConstant(
+    ints(
         "OCCLUSION_QUERY_EVENT_MASK_AMD"..0x874F
     )
 
-    IntConstant(
+    ints(
         "QUERY_DEPTH_PASS_EVENT_BIT_AMD"..0x00000001,
         "QUERY_DEPTH_FAIL_EVENT_BIT_AMD"..0x00000002,
         "QUERY_STENCIL_FAIL_EVENT_BIT_AMD"..0x00000004,

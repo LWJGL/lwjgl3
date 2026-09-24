@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_shader_explicit_vertex_parameter = "AMDShaderExplicitVertexParameter".nativeClassVK("AMD_shader_explicit_vertex_parameter", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_SHADER_EXPLICIT_VERTEX_PARAMETER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_SHADER_EXPLICIT_VERTEX_PARAMETER_EXTENSION_NAME".."VK_AMD_shader_explicit_vertex_parameter"
     )
 }

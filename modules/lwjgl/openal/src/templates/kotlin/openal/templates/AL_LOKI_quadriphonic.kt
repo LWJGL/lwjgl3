@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_LOKI_quadriphonic = "LOKIQuadriphonic".nativeClassAL("LOKI_quadriphonic") {
-    IntConstant(
+    ints(
         "FORMAT_QUAD8_LOKI"..0x10004,
         "FORMAT_QUAD16_LOKI"..0x10005
     )

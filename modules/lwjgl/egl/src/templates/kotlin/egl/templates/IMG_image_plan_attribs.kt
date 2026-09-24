@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val IMG_image_plane_attribs = "IMGImagePlaneAttribs".nativeClassEGL("IMG_image_plane_attribs", postfix = IMG) {
-    IntConstant(
+    ints(
         "NATIVE_BUFFER_MULTIPLANE_SEPARATE_IMG"..0x3105,
         "NATIVE_BUFFER_PLANE_OFFSET_IMG"..0x3106
     )

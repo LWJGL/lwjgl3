@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val VARJO_marker_tracking = "VARJOMarkerTracking".nativeClassXR("VARJO_marker_tracking", type = "instance", postfix = "VARJO") {
-    IntConstant(
+    ints(
         "VARJO_marker_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "VARJO_MARKER_TRACKING_EXTENSION_NAME".."XR_VARJO_marker_tracking"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_MARKER_TRACKING_PROPERTIES_VARJO".."1000124000",
         "TYPE_EVENT_DATA_MARKER_TRACKING_UPDATE_VARJO".."1000124001",
         "TYPE_MARKER_SPACE_CREATE_INFO_VARJO".."1000124002"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_MARKER_NOT_TRACKED_VARJO".."-1000124000",
         "ERROR_MARKER_ID_INVALID_VARJO".."-1000124001"
     )

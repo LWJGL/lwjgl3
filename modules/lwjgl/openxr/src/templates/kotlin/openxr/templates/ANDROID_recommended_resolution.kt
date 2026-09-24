@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_recommended_resolution = "ANDROIDRecommendedResolution".nativeClassXR("ANDROID_recommended_resolution", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_recommended_resolution_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_RECOMMENDED_RESOLUTION_EXTENSION_NAME".."XR_ANDROID_recommended_resolution"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_EVENT_DATA_RECOMMENDED_RESOLUTION_CHANGED_ANDROID".."1000461000"
     )
 }

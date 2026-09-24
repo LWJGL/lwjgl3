@@ -9,29 +9,29 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_spatial_anchor_persistence = "MSFTSpatialAnchorPersistence".nativeClassXR("MSFT_spatial_anchor_persistence", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_spatial_anchor_persistence_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "MSFT_SPATIAL_ANCHOR_PERSISTENCE_EXTENSION_NAME".."XR_MSFT_spatial_anchor_persistence"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SPATIAL_ANCHOR_STORE_CONNECTION_MSFT".."1000142000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_ANCHOR_PERSISTENCE_INFO_MSFT".."1000142000",
         "TYPE_SPATIAL_ANCHOR_FROM_PERSISTED_ANCHOR_CREATE_INFO_MSFT".."1000142001"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_ANCHOR_NAME_NOT_FOUND_MSFT".."-1000142001",
         "ERROR_SPATIAL_ANCHOR_NAME_INVALID_MSFT".."-1000142002"
     )
 
-    EnumConstant(
+    ints(
         "MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT".."256"
     )
 

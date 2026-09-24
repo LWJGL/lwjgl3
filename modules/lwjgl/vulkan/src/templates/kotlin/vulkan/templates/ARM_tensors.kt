@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val ARM_tensors = "ARMTensors".nativeClassVK("ARM_tensors", type = "device", postfix = "ARM") {
-    IntConstant(
+    ints(
         "ARM_TENSORS_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "ARM_TENSORS_EXTENSION_NAME".."VK_ARM_tensors"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_TENSOR_CREATE_INFO_ARM".."1000460000",
         "STRUCTURE_TYPE_TENSOR_VIEW_CREATE_INFO_ARM".."1000460001",
         "STRUCTURE_TYPE_BIND_TENSOR_MEMORY_INFO_ARM".."1000460002",
@@ -44,53 +44,53 @@ val ARM_tensors = "ARMTensors".nativeClassVK("ARM_tensors", type = "device", pos
         "STRUCTURE_TYPE_FRAME_BOUNDARY_TENSORS_ARM".."1000460023"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_TENSOR_ARM".."1000460000",
         "OBJECT_TYPE_TENSOR_VIEW_ARM".."1000460001"
     )
 
-    EnumConstant(
+    VkDescriptorType.values(
         "DESCRIPTOR_TYPE_TENSOR_ARM".."1000460000"
     )
 
-    EnumConstantLong(
-        "FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM".enum(0x8000000000L),
-        "FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM".enum(0x80000000000L)
+    VkFormatFeatureFlagBits2.values(
+        "FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM"..0x8000000000L,
+        "FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM"..0x80000000000L
     )
 
-    EnumConstant(
-        "IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM".enum(0x00800000)
+    VkImageUsageFlagBits.values(
+        "IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM"..0x00800000
     )
 
-    EnumConstant(
+    VkImageLayout.values(
         "IMAGE_LAYOUT_TENSOR_ALIASING_ARM".."1000460000"
     )
 
-    EnumConstant(
+    VkFormat.values(
         "FORMAT_R8_BOOL_ARM".."1000460000",
         "FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM".."1000460001",
         "FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM".."1000460002",
         "FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM".."1000460003"
     )
 
-    EnumConstantLong(
-        "TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM".enum(0x00000001L),
-        "TENSOR_CREATE_PROTECTED_BIT_ARM".enum(0x00000002L),
-        "TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM".enum(0x00000004L)
+    VkTensorCreateFlagBitsARM.values(
+        "TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM"..0x00000001L,
+        "TENSOR_CREATE_PROTECTED_BIT_ARM"..0x00000002L,
+        "TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM"..0x00000004L
     )
 
-    EnumConstantLong(
-        "TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM".enum(0x00000001L)
+    VkTensorViewCreateFlagBitsARM.values(
+        "TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM"..0x00000001L
     )
 
-    EnumConstantLong(
-        "TENSOR_USAGE_SHADER_BIT_ARM".enum(0x00000002L),
-        "TENSOR_USAGE_TRANSFER_SRC_BIT_ARM".enum(0x00000004L),
-        "TENSOR_USAGE_TRANSFER_DST_BIT_ARM".enum(0x00000008L),
-        "TENSOR_USAGE_IMAGE_ALIASING_BIT_ARM".enum(0x00000010L)
+    VkTensorUsageFlagBitsARM.values(
+        "TENSOR_USAGE_SHADER_BIT_ARM"..0x00000002L,
+        "TENSOR_USAGE_TRANSFER_SRC_BIT_ARM"..0x00000004L,
+        "TENSOR_USAGE_TRANSFER_DST_BIT_ARM"..0x00000008L,
+        "TENSOR_USAGE_IMAGE_ALIASING_BIT_ARM"..0x00000010L
     )
 
-    EnumConstant(
+    VkTensorTilingARM.values(
         "TENSOR_TILING_OPTIMAL_ARM".."0",
         "TENSOR_TILING_LINEAR_ARM".."1"
     )

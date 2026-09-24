@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_debug_marker = "EXTDebugMarker".nativeClassVK("EXT_debug_marker", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DEBUG_MARKER_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "EXT_DEBUG_MARKER_EXTENSION_NAME".."VK_EXT_debug_marker"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DEBUG_MARKER_OBJECT_NAME_INFO_EXT".."1000022000",
         "STRUCTURE_TYPE_DEBUG_MARKER_OBJECT_TAG_INFO_EXT".."1000022001",
         "STRUCTURE_TYPE_DEBUG_MARKER_MARKER_INFO_EXT".."1000022002"
     )
 
-    EnumConstant(
+    VkDebugReportObjectTypeEXT.values(
         "DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT".."0",
         "DEBUG_REPORT_OBJECT_TYPE_INSTANCE_EXT".."1",
         "DEBUG_REPORT_OBJECT_TYPE_PHYSICAL_DEVICE_EXT".."2",

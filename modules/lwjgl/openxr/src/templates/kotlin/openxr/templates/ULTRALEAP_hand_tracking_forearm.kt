@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ULTRALEAP_hand_tracking_forearm = "ULTRALEAPHandTrackingForearm".nativeClassXR("ULTRALEAP_hand_tracking_forearm", type = "instance", postfix = "ULTRALEAP") {
-    IntConstant(
+    ints(
         "ULTRALEAP_hand_tracking_forearm_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ULTRALEAP_HAND_TRACKING_FOREARM_EXTENSION_NAME".."XR_ULTRALEAP_hand_tracking_forearm"
     )
 
-    EnumConstant(
+    XrHandJointSetEXT.values(
         "HAND_JOINT_SET_HAND_WITH_FOREARM_ULTRALEAP".."1000149000"
     )
 
-    EnumConstant(
+    XrHandForearmJointULTRALEAP.values(
         "HAND_FOREARM_JOINT_PALM_ULTRALEAP".."0",
         "HAND_FOREARM_JOINT_WRIST_ULTRALEAP".."1",
         "HAND_FOREARM_JOINT_THUMB_METACARPAL_ULTRALEAP".."2",

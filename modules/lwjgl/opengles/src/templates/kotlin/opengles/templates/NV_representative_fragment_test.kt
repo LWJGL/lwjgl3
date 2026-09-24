@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_representative_fragment_test = "NVRepresentativeFragmentTest".nativeClassGLES("NV_representative_fragment_test", postfix = NV) {
-    IntConstant(
+    ints(
         "REPRESENTATIVE_FRAGMENT_TEST_NV"..0x937F
     )
 }

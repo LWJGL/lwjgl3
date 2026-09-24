@@ -15,8 +15,8 @@ val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG
 }) {
     javaImport("static org.lwjgl.nanovg.NanoVG.*")
 
-    EnumConstant(
-        "IMAGE_NODELETE".enum("1<<16")
+    NVGimageFlagsGL.values(
+        "IMAGE_NODELETE".."1<<16"
     )
 
     NVGcontext.p(

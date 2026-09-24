@@ -9,25 +9,25 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_spatial_image_tracking = "EXTSpatialImageTracking".nativeClassXR("EXT_spatial_image_tracking", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_spatial_image_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SPATIAL_IMAGE_TRACKING_EXTENSION_NAME".."XR_EXT_spatial_image_tracking"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SPATIAL_IMAGE_TRACKING_DATABASE_EXT".."1000782000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_IMAGE_FORMAT_UNSUPPORTED_EXT".."-1000782001",
         "ERROR_SPATIAL_IMAGE_INVALID_EXT".."-1000782002",
         "ERROR_SPATIAL_IMAGE_SIZE_MISSING_EXT".."-1000782003"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_REFERENCE_IMAGE_EXT".."1000782000",
         "TYPE_SPATIAL_IMAGE_STATIC_OPTIMIZATION_EXT".."1000782001",
         "TYPE_SPATIAL_IMAGE_SIZE_EXT".."1000782002",
@@ -37,21 +37,21 @@ val EXT_spatial_image_tracking = "EXTSpatialImageTracking".nativeClassXR("EXT_sp
         "TYPE_CREATE_SPATIAL_IMAGE_TRACKING_DATABASE_COMPLETION_EXT".."1000782006"
     )
 
-    EnumConstant(
+    XrSpatialCapabilityEXT.values(
         "SPATIAL_CAPABILITY_IMAGE_TRACKING_EXT".."1000782000"
     )
 
-    EnumConstant(
+    XrSpatialComponentTypeEXT.values(
         "SPATIAL_COMPONENT_TYPE_IMAGE_2D_EXT".."1000782000"
     )
 
-    EnumConstant(
+    XrSpatialCapabilityFeatureEXT.values(
         "SPATIAL_CAPABILITY_FEATURE_IMAGE_TRACKING_AUTOMATIC_SIZE_IMAGES_EXT".."1000782000",
         "SPATIAL_CAPABILITY_FEATURE_IMAGE_TRACKING_STATIC_IMAGES_EXT".."1000782001",
         "SPATIAL_CAPABILITY_FEATURE_IMAGE_TRACKING_FIXED_SIZE_IMAGES_EXT".."1000782002"
     )
 
-    EnumConstant(
+    XrSpatialReferenceImageFormatEXT.values(
         "SPATIAL_REFERENCE_IMAGE_FORMAT_RGBA_8888_EXT".."1",
         "SPATIAL_REFERENCE_IMAGE_FORMAT_RGB_888_EXT".."2",
         "SPATIAL_REFERENCE_IMAGE_FORMAT_YUV_420_888_EXT".."3"

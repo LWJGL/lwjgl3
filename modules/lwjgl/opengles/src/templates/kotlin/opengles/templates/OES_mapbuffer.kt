@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_mapbuffer = "OESMapbuffer".nativeClassGLES("OES_mapbuffer", postfix = OES) {
-    IntConstant(
+    ints(
         "WRITE_ONLY_OES"..0x88B9
     )
 
-    IntConstant(
+    ints(
         "BUFFER_ACCESS_OES"..0x88BB,
         "BUFFER_MAPPED_OES"..0x88BC
     )
 
-    IntConstant(
+    ints(
         "BUFFER_MAP_POINTER_OES"..0x88BD
     )
 

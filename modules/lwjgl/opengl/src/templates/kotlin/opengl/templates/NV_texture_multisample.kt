@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_texture_multisample = "NVTextureMultisample".nativeClassGL("NV_texture_multisample", postfix = NV) {
-    IntConstant(
+    ints(
         "TEXTURE_COVERAGE_SAMPLES_NV"..0x9045,
         "TEXTURE_COLOR_SAMPLES_NV"..0x9046
     )

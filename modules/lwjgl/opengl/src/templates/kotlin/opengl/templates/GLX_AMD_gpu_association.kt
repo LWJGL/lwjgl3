@@ -9,7 +9,7 @@ import opengl.*
 import core.linux.*
 
 val GLX_AMD_gpu_association = "GLXAMDGPUAssociation".nativeClassGLX("GLX_AMD_gpu_association", AMD) {
-    IntConstant(
+    ints(
         "GPU_VENDOR_AMD"..0x1F00,
         "GPU_RENDERER_STRING_AMD"..0x1F01,
         "GPU_OPENGL_VERSION_STRING_AMD"..0x1F02,

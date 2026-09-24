@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_spatial_entity_container = "FBSpatialEntityContainer".nativeClassXR("FB_spatial_entity_container", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_spatial_entity_container_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "FB_SPATIAL_ENTITY_CONTAINER_EXTENSION_NAME".."XR_FB_spatial_entity_container"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPACE_CONTAINER_FB".."1000199000"
     )
 

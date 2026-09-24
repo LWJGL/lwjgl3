@@ -14,42 +14,42 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
 #include "lz4frame.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "VERSION".."100"
     )
 
-    IntConstant("HEADER_SIZE_MIN".."7")
-    IntConstant("HEADER_SIZE_MAX".."19")
-    IntConstant("BLOCK_HEADER_SIZE".."4")
-    IntConstant("BLOCK_CHECKSUM_SIZE".."4")
-    IntConstant("CONTENT_CHECKSUM_SIZE".."4")
+    ints("HEADER_SIZE_MIN".."7")
+    ints("HEADER_SIZE_MAX".."19")
+    ints("BLOCK_HEADER_SIZE".."4")
+    ints("BLOCK_CHECKSUM_SIZE".."4")
+    ints("CONTENT_CHECKSUM_SIZE".."4")
 
-    EnumConstant(
-        "default".enum,
-        "max64KB".enum("4"),
-        "max256KB".enum,
-        "max1MB".enum,
-        "max4MB".enum
+    LZ4F_blockSizeID_t.values(
+        "default",
+        "max64KB".."4",
+        "max256KB",
+        "max1MB",
+        "max4MB"
     )
 
-    EnumConstant(
-        "blockLinked".enum,
-        "blockIndependent".enum
+    LZ4F_blockMode_t.values(
+        "blockLinked",
+        "blockIndependent"
     )
 
-    EnumConstant(
-        "noContentChecksum".enum,
-        "contentChecksumEnabled".enum
+    LZ4F_contentChecksum_t.values(
+        "noContentChecksum",
+        "contentChecksumEnabled"
     )
 
-    EnumConstant(
-        "noBlockChecksum".enum,
-        "blockChecksumEnabled".enum
+    LZ4F_blockChecksum_t.values(
+        "noBlockChecksum",
+        "blockChecksumEnabled"
     )
 
-    EnumConstant(
-        "frame".enum,
-        "skippableFrame".enum
+    LZ4F_frameType_t.values(
+        "frame",
+        "skippableFrame"
     )
 
     unsignedb(
@@ -160,9 +160,9 @@ ENABLE_WARNINGS()""")
         LZ4F_dctx.p("dctx")
     )
 
-    IntConstant("MAGICNUMBER"..0x184D2204)
-    IntConstant("MAGIC_SKIPPABLE_START"..0x184D2A50)
-    IntConstant("MIN_SIZE_TO_KNOW_HEADER_LENGTH".."5")
+    ints("MAGICNUMBER"..0x184D2204)
+    ints("MAGIC_SKIPPABLE_START"..0x184D2A50)
+    ints("MIN_SIZE_TO_KNOW_HEADER_LENGTH".."5")
 
     size_t(
         "headerSize",
@@ -199,32 +199,32 @@ ENABLE_WARNINGS()""")
 
     // -----------------------------------------------------
 
-    EnumConstant(
-        "OK_NoError".enum,
-        "ERROR_GENERIC".enum,
-        "ERROR_maxBlockSize_invalid".enum,
-        "ERROR_blockMode_invalid".enum,
-        "ERROR_parameter_invalid".enum,
-        "ERROR_compressionLevel_invalid".enum,
-        "ERROR_headerVersion_wrong".enum,
-        "ERROR_blockChecksum_invalid".enum,
-        "ERROR_reservedFlag_set".enum,
-        "ERROR_allocation_failed".enum,
-        "ERROR_srcSize_tooLarge".enum,
-        "ERROR_dstMaxSize_tooSmall".enum,
-        "ERROR_frameHeader_incomplete".enum,
-        "ERROR_frameType_unknown".enum,
-        "ERROR_frameSize_wrong".enum,
-        "ERROR_srcPtr_wrong".enum,
-        "ERROR_decompressionFailed".enum,
-        "ERROR_headerChecksum_invalid".enum,
-        "ERROR_contentChecksum_invalid".enum,
-        "ERROR_frameDecoding_alreadyStarted".enum,
-        "ERROR_compressionState_uninitialized".enum,
-        "ERROR_parameter_null".enum,
-        "ERROR_io_write".enum,
-        "ERROR_io_read".enum,
-        "ERROR_maxCode".enum
+    LZ4F_errorCodes.values(
+        "OK_NoError",
+        "ERROR_GENERIC",
+        "ERROR_maxBlockSize_invalid",
+        "ERROR_blockMode_invalid",
+        "ERROR_parameter_invalid",
+        "ERROR_compressionLevel_invalid",
+        "ERROR_headerVersion_wrong",
+        "ERROR_blockChecksum_invalid",
+        "ERROR_reservedFlag_set",
+        "ERROR_allocation_failed",
+        "ERROR_srcSize_tooLarge",
+        "ERROR_dstMaxSize_tooSmall",
+        "ERROR_frameHeader_incomplete",
+        "ERROR_frameType_unknown",
+        "ERROR_frameSize_wrong",
+        "ERROR_srcPtr_wrong",
+        "ERROR_decompressionFailed",
+        "ERROR_headerChecksum_invalid",
+        "ERROR_contentChecksum_invalid",
+        "ERROR_frameDecoding_alreadyStarted",
+        "ERROR_compressionState_uninitialized",
+        "ERROR_parameter_null",
+        "ERROR_io_write",
+        "ERROR_io_read",
+        "ERROR_maxCode"
     )
 
     LZ4F_errorCodes(

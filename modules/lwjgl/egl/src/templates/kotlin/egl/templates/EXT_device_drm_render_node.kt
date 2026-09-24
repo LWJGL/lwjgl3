@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_device_drm_render_node = "EXTDeviceDRMRenderNode".nativeClassEGL("EXT_device_drm_render_node", postfix = EXT) {
-    IntConstant(
+    ints(
         "DRM_RENDER_NODE_FILE_EXT"..0x3377
     )
 }

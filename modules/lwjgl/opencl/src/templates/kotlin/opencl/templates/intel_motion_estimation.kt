@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_motion_estimation = "INTELMotionEstimation".nativeClassCL("intel_motion_estimation", INTEL) {
-    IntConstant(
+    ints(
         "ACCELERATOR_TYPE_MOTION_ESTIMATION_INTEL"..0x0
     )
 
-    IntConstant(
+    ints(
         "ME_MB_TYPE_16x16_INTEL"..0x0,
         "ME_MB_TYPE_8x8_INTEL"..0x1,
         "ME_MB_TYPE_4x4_INTEL"..0x2,

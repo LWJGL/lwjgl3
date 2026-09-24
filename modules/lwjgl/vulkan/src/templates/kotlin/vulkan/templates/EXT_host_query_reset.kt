@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_host_query_reset = "EXTHostQueryReset".nativeClassVK("EXT_host_query_reset", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_HOST_QUERY_RESET_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_HOST_QUERY_RESET_EXTENSION_NAME".."VK_EXT_host_query_reset"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES_EXT".."1000261000"
     )
 

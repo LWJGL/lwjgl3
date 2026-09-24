@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_spatial_container = "EXTSpatialContainer".nativeClassXR("EXT_spatial_container", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_spatial_container_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SPATIAL_CONTAINER_EXTENSION_NAME".."XR_EXT_spatial_container"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SPATIAL_CONTAINER_EXT".."1000810000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_CONTAINER_CREATE_INFO_EXT".."1000810000",
         "TYPE_SPATIAL_CONTAINER_SPACE_CREATE_INFO_EXT".."1000810001",
         "TYPE_EVENT_DATA_SPATIAL_CONTAINER_CLOSED_EXT".."1000810003",
@@ -40,19 +40,19 @@ val EXT_spatial_container = "EXTSpatialContainer".nativeClassXR("EXT_spatial_con
         "TYPE_SESSION_CREATE_INFO_SPATIAL_CONTAINERS_EXT".."1000810016"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_CONTAINER_CLOSED_EXT".."-1000810000",
         "ERROR_SPATIAL_CONTAINERS_ENABLED_EXT".."-1000810001",
         "ERROR_SPATIAL_CONTAINERS_NOT_ENABLED_EXT".."-1000810002",
         "ERROR_COMPATIBLE_SPATIAL_CONTAINER_MISSING_EXT".."-1000810003"
     )
 
-    EnumConstant(
+    XrSpatialContainerBoundsModeEXT.values(
         "SPATIAL_CONTAINER_BOUNDS_MODE_BOUNDED_EXT".."1",
         "SPATIAL_CONTAINER_BOUNDS_MODE_IMMERSIVE_EXT".."2"
     )
 
-    EnumConstant(
+    XrSpatialContainerVolumeClippingEXT.values(
         "SPATIAL_CONTAINER_VOLUME_CLIPPING_NONE_EXT".."0",
         "SPATIAL_CONTAINER_VOLUME_CLIPPING_STRICT_EXT".."1"
     )

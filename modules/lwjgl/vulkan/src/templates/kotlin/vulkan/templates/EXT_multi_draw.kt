@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_multi_draw = "EXTMultiDraw".nativeClassVK("EXT_multi_draw", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_MULTI_DRAW_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_MULTI_DRAW_EXTENSION_NAME".."VK_EXT_multi_draw"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_DRAW_FEATURES_EXT".."1000392000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTI_DRAW_PROPERTIES_EXT".."1000392001"
     )

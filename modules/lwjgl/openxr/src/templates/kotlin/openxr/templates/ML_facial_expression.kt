@@ -9,30 +9,30 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_facial_expression = "MLFacialExpression".nativeClassXR("ML_facial_expression", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_facial_expression_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_FACIAL_EXPRESSION_EXTENSION_NAME".."XR_ML_facial_expression"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_FACIAL_EXPRESSION_PERMISSION_DENIED_ML".."1000482000"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_FACIAL_EXPRESSION_CLIENT_ML".."1000482000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_FACIAL_EXPRESSION_PROPERTIES_ML".."1000482004",
         "TYPE_FACIAL_EXPRESSION_CLIENT_CREATE_INFO_ML".."1000482005",
         "TYPE_FACIAL_EXPRESSION_BLEND_SHAPE_GET_INFO_ML".."1000482006",
         "TYPE_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_ML".."1000482007"
     )
 
-    EnumConstant(
+    XrFacialBlendShapeML.values(
         "FACIAL_BLEND_SHAPE_BROW_LOWERER_L_ML".."0",
         "FACIAL_BLEND_SHAPE_BROW_LOWERER_R_ML".."1",
         "FACIAL_BLEND_SHAPE_CHEEK_RAISER_L_ML".."2",
@@ -81,9 +81,9 @@ val ML_facial_expression = "MLFacialExpression".nativeClassXR("ML_facial_express
         "FACIAL_BLEND_SHAPE_TONGUE_OUT_ML".."45"
     )
 
-    EnumConstant(
-        "FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_VALID_BIT_ML".enum(0x00000001),
-        "FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_TRACKED_BIT_ML".enum(0x00000002)
+    XrFacialExpressionBlendShapePropertiesFlagBitsML.values(
+        "FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_VALID_BIT_ML"..0x00000001,
+        "FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_TRACKED_BIT_ML"..0x00000002
     )
 
     XrResult(

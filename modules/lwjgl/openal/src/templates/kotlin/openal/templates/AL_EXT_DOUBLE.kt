@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_EXT_DOUBLE = "EXTDouble".nativeClassAL("EXT_DOUBLE") {
-    IntConstant(
+    ints(
         "FORMAT_MONO_DOUBLE_EXT"..0x10012,
         "FORMAT_STEREO_DOUBLE_EXT"..0x10013
     )

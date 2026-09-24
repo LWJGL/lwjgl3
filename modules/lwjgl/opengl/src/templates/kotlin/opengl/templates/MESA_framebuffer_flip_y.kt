@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val MESA_framebuffer_flip_y = "MESAFramebufferFlipY".nativeClassGL("MESA_framebuffer_flip_y", postfix = MESA) {
-    IntConstant(
+    ints(
         "FRAMEBUFFER_FLIP_Y_MESA"..0x8BBB
     )
 

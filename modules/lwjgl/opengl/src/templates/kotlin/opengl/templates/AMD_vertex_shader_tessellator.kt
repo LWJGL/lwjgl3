@@ -8,22 +8,22 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_vertex_shader_tessellator = "AMDVertexShaderTessellator".nativeClassGL("AMD_vertex_shader_tessellator", postfix = AMD) {
-    IntConstant(
+    ints(
         "SAMPLER_BUFFER_AMD"..0x9001,
         "INT_SAMPLER_BUFFER_AMD"..0x9002,
         "UNSIGNED_INT_SAMPLER_BUFFER_AMD"..0x9003
     )
 
-    IntConstant(
+    ints(
         "DISCRETE_AMD"..0x9006,
         "CONTINUOUS_AMD"..0x9007
     )
 
-    IntConstant(
+    ints(
         "TESSELLATION_MODE_AMD"..0x9004
     )
 
-    IntConstant(
+    ints(
         "TESSELLATION_FACTOR_AMD"..0x9005
     )
 

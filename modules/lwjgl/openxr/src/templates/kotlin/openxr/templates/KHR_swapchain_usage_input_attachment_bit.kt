@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_swapchain_usage_input_attachment_bit = "KHRSwapchainUsageInputAttachmentBit".nativeClassXR("KHR_swapchain_usage_input_attachment_bit", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_swapchain_usage_input_attachment_bit_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "KHR_SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_EXTENSION_NAME".."XR_KHR_swapchain_usage_input_attachment_bit"
     )
 
-    EnumConstant(
-        "SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_KHR".enum(0x00000080)
+    XrSwapchainUsageFlagBits.values(
+        "SWAPCHAIN_USAGE_INPUT_ATTACHMENT_BIT_KHR"..0x00000080
     )
 }

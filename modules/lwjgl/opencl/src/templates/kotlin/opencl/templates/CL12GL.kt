@@ -9,7 +9,7 @@ import opencl.*
 
 val CL12GL = "CL12GL".dependsOn(Module.OPENGL, Module.OPENGLES)?.nativeClassCL("CL12GL") {
     extends = CL10GL
-    IntConstant(
+    ints(
         "GL_OBJECT_TEXTURE_2D_ARRAY"..0x200E,
         "GL_OBJECT_TEXTURE1D"..0x200F,
         "GL_OBJECT_TEXTURE1D_ARRAY"..0x2010,

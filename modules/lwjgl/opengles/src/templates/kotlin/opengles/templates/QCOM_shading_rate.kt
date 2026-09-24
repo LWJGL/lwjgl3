@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_shading_rate = "QCOMShadingRate".nativeClassGLES("QCOM_shading_rate", postfix = QCOM) {
-    IntConstant(
+    ints(
         "SHADING_RATE_QCOM"..0x96A4
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_PRESERVE_ASPECT_RATIO_QCOM"..0x96A5
     )
 
-    IntConstant(
+    ints(
         "SHADING_RATE_1X1_PIXELS_QCOM"..0x96A6,
         "SHADING_RATE_1X2_PIXELS_QCOM"..0x96A7,
         "SHADING_RATE_2X1_PIXELS_QCOM"..0x96A8,

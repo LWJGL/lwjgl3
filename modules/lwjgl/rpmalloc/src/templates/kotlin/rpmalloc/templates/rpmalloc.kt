@@ -16,20 +16,20 @@ val rpmalloc = "RPmalloc".nativeClass(Module.RPMALLOC, prefix = "RP", prefixCons
 #include "rpmalloc.c"
 ENABLE_WARNINGS()""")
 
-    StringConstant("VERSION".."2.0.1")
+    strings("VERSION".."2.0.1")
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR".."2",
         "VERSION_MINOR".."0",
         "VERSION_PATCH".."1",
         "VERSION_NUMBER".."RPMALLOC_VERSION_MAJOR * 10000 + RPMALLOC_VERSION_MINOR * 100 + RPMALLOC_VERSION_PATCH"
     )
 
-    IntConstant(
+    ints(
         "MAX_ALIGNMENT".."256 * 1024"
     )
 
-    IntConstant(
+    ints(
         "NO_PRESERVE".."1",
         "GROW_OR_FAIL".."2"
     )

@@ -8,28 +8,28 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_SOFT_HRTF = "SOFTHRTF".nativeClassALC("SOFT_HRTF") {
-    IntConstant(
+    ints(
         "HRTF_SOFT"..0x1992
     )
 
-    IntConstant(
+    ints(
         "HRTF_ID_SOFT"..0x1996
     )
 
-    IntConstant(
+    ints(
         "DONT_CARE_SOFT"..0x0002
     )
 
-    IntConstant(
+    ints(
         "HRTF_STATUS_SOFT"..0x1993,
         "NUM_HRTF_SPECIFIERS_SOFT"..0x1994
     )
 
-    IntConstant(
+    ints(
         "HRTF_SPECIFIER_SOFT"..0x1995
     )
 
-    IntConstant(
+    ints(
         "HRTF_DISABLED_SOFT"..0x0000,
         "HRTF_ENABLED_SOFT"..0x0001,
         "HRTF_DENIED_SOFT"..0x0002,

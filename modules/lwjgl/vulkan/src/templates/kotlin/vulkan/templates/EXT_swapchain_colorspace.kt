@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_swapchain_colorspace = "EXTSwapchainColorspace".nativeClassVK("EXT_swapchain_colorspace", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SWAPCHAIN_COLOR_SPACE_SPEC_VERSION".."5"
     )
 
-    StringConstant(
+    strings(
         "EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME".."VK_EXT_swapchain_colorspace"
     )
 
-    EnumConstant(
+    VkColorSpaceKHR.values(
         "COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT".."1000104001",
         "COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT".."1000104002",
         "COLOR_SPACE_DISPLAY_P3_LINEAR_EXT".."1000104003",

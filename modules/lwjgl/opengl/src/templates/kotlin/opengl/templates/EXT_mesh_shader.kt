@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_mesh_shader = "EXTMeshShader".nativeClassGL("EXT_mesh_shader", postfix = EXT) {
-    IntConstant(
+    ints(
         "MESH_SHADER_EXT"..0x9559,
         "TASK_SHADER_EXT"..0x955A
     )
 
-    IntConstant(
+    ints(
         "MAX_TASK_UNIFORM_BLOCKS_EXT"..0x8E68,
         "MAX_TASK_TEXTURE_IMAGE_UNITS_EXT"..0x8E69,
         "MAX_TASK_IMAGE_UNIFORMS_EXT"..0x8E6A,
@@ -52,21 +52,21 @@ val EXT_mesh_shader = "EXTMeshShader".nativeClassGL("EXT_mesh_shader", postfix =
         "MAX_PREFERRED_MESH_WORK_GROUP_INVOCATIONS_EXT"..0x974C
     )
 
-    IntConstant(
+    ints(
         "MESH_PREFERS_LOCAL_INVOCATION_VERTEX_OUTPUT_EXT"..0x974D,
         "MESH_PREFERS_LOCAL_INVOCATION_PRIMITIVE_OUTPUT_EXT"..0x974E,
         "MESH_PREFERS_COMPACT_VERTEX_OUTPUT_EXT"..0x974F,
         "MESH_PREFERS_COMPACT_PRIMITIVE_OUTPUT_EXT"..0x9750
     )
 
-    IntConstant(
+    ints(
         "MAX_TASK_WORK_GROUP_COUNT_EXT"..0x9751,
         "MAX_MESH_WORK_GROUP_COUNT_EXT"..0x9752,
         "MAX_TASK_WORK_GROUP_SIZE_EXT"..0x975A,
         "MAX_MESH_WORK_GROUP_SIZE_EXT"..0x9758
     )
 
-    IntConstant(
+    ints(
         "TASK_WORK_GROUP_SIZE_EXT"..0x953F,
         "MESH_WORK_GROUP_SIZE_EXT"..0x953E,
         "MESH_VERTICES_OUT_EXT"..0x9579,
@@ -74,35 +74,35 @@ val EXT_mesh_shader = "EXTMeshShader".nativeClassGL("EXT_mesh_shader", postfix =
         "MESH_OUTPUT_TYPE_EXT"..0x957B
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BLOCK_REFERENCED_BY_MESH_SHADER_EXT"..0x959C,
         "UNIFORM_BLOCK_REFERENCED_BY_TASK_SHADER_EXT"..0x959D
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_REFERENCED_BY_MESH_SHADER_EXT"..0x959E,
         "ATOMIC_COUNTER_BUFFER_REFERENCED_BY_TASK_SHADER_EXT"..0x959F
     )
 
-    IntConstant(
+    ints(
         "REFERENCED_BY_MESH_SHADER_EXT"..0x95A0,
         "REFERENCED_BY_TASK_SHADER_EXT"..0x95A1
     )
 
-    IntConstant(
+    ints(
         "MESH_SUBROUTINE_EXT"..0x957C,
         "TASK_SUBROUTINE_EXT"..0x957D,
         "MESH_SUBROUTINE_UNIFORM_EXT"..0x957E,
         "TASK_SUBROUTINE_UNIFORM_EXT"..0x957F
     )
 
-    IntConstant(
+    ints(
         "TASK_SHADER_INVOCATIONS_EXT"..0x9753,
         "MESH_SHADER_INVOCATIONS_EXT"..0x9754,
         "MESH_PRIMITIVES_GENERATED_EXT"..0x9755
     )
 
-    IntConstant(
+    ints(
         "MESH_SHADER_BIT_EXT"..0x00000040,
         "TASK_SHADER_BIT_EXT"..0x00000080
     )

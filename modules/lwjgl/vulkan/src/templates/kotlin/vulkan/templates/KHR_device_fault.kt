@@ -9,22 +9,22 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_device_fault = "KHRDeviceFault".nativeClassVK("KHR_device_fault", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DEVICE_FAULT_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_DEVICE_FAULT_EXTENSION_NAME".."VK_KHR_device_fault"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_KHR".."1000573000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_PROPERTIES_KHR".."1000573001",
         "STRUCTURE_TYPE_DEVICE_FAULT_INFO_KHR".."1000573002",
         "STRUCTURE_TYPE_DEVICE_FAULT_DEBUG_INFO_KHR".."1000573003"
     )
 
-    EnumConstant(
+    VkDeviceFaultAddressTypeKHR.values(
         "DEVICE_FAULT_ADDRESS_TYPE_NONE_KHR".."0",
         "DEVICE_FAULT_ADDRESS_TYPE_READ_INVALID_KHR".."1",
         "DEVICE_FAULT_ADDRESS_TYPE_WRITE_INVALID_KHR".."2",
@@ -34,17 +34,17 @@ val KHR_device_fault = "KHRDeviceFault".nativeClassVK("KHR_device_fault", type =
         "DEVICE_FAULT_ADDRESS_TYPE_INSTRUCTION_POINTER_FAULT_KHR".."6"
     )
 
-    EnumConstant(
+    VkDeviceFaultVendorBinaryHeaderVersionKHR.values(
         "DEVICE_FAULT_VENDOR_BINARY_HEADER_VERSION_ONE_KHR".."1"
     )
 
-    EnumConstant(
-        "DEVICE_FAULT_FLAG_DEVICE_LOST_KHR".enum(0x00000001),
-        "DEVICE_FAULT_FLAG_MEMORY_ADDRESS_KHR".enum(0x00000002),
-        "DEVICE_FAULT_FLAG_INSTRUCTION_ADDRESS_KHR".enum(0x00000004),
-        "DEVICE_FAULT_FLAG_VENDOR_KHR".enum(0x00000008),
-        "DEVICE_FAULT_FLAG_WATCHDOG_TIMEOUT_KHR".enum(0x00000010),
-        "DEVICE_FAULT_FLAG_OVERFLOW_KHR".enum(0x00000020)
+    VkDeviceFaultFlagBitsKHR.values(
+        "DEVICE_FAULT_FLAG_DEVICE_LOST_KHR"..0x00000001,
+        "DEVICE_FAULT_FLAG_MEMORY_ADDRESS_KHR"..0x00000002,
+        "DEVICE_FAULT_FLAG_INSTRUCTION_ADDRESS_KHR"..0x00000004,
+        "DEVICE_FAULT_FLAG_VENDOR_KHR"..0x00000008,
+        "DEVICE_FAULT_FLAG_WATCHDOG_TIMEOUT_KHR"..0x00000010,
+        "DEVICE_FAULT_FLAG_OVERFLOW_KHR"..0x00000020
     )
 
     VkResult(

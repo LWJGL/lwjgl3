@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_stream_sync = "NVStreamSync".nativeClassEGL("NV_stream_sync", postfix = NV) {
-    IntConstant(
+    ints(
         "SYNC_TYPE_KHR"..0x30F7,
         "SYNC_NEW_FRAME_NV"..0x321F
     )

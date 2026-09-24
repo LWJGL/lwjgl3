@@ -8,39 +8,39 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_sync = "ARBSync".nativeClassGL("ARB_sync") {
-    IntConstant(
+    ints(
         "MAX_SERVER_WAIT_TIMEOUT"..0x9111
     )
 
-    IntConstant(
+    ints(
         "OBJECT_TYPE"..0x9112,
         "SYNC_CONDITION"..0x9113,
         "SYNC_STATUS"..0x9114,
         "SYNC_FLAGS"..0x9115
     )
 
-    IntConstant(
+    ints(
         "SYNC_FENCE"..0x9116
     )
 
-    IntConstant(
+    ints(
         "SYNC_GPU_COMMANDS_COMPLETE"..0x9117
     )
 
-    IntConstant(
+    ints(
         "UNSIGNALED"..0x9118,
         "SIGNALED"..0x9119
     )
 
-    IntConstant(
+    ints(
         "SYNC_FLUSH_COMMANDS_BIT"..0x00000001
     )
 
-    LongConstant(
+    longs(
         "TIMEOUT_IGNORED".."0xFFFFFFFFFFFFFFFFL" // TODO: https://youtrack.jetbrains.com/issue/KT-2780
     )
 
-    IntConstant(
+    ints(
         "ALREADY_SIGNALED"..0x911A,
         "TIMEOUT_EXPIRED"..0x911B,
         "CONDITION_SATISFIED"..0x911C,

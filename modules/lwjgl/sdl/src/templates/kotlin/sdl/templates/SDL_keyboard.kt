@@ -8,26 +8,26 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_keyboard = "SDLKeyboard".nativeClassSDL("SDL_keyboard") {
-    EnumConstant(
-        "TEXTINPUT_TYPE_TEXT".enum("0"),
-        "TEXTINPUT_TYPE_TEXT_NAME".enum,
-        "TEXTINPUT_TYPE_TEXT_EMAIL".enum,
-        "TEXTINPUT_TYPE_TEXT_USERNAME".enum,
-        "TEXTINPUT_TYPE_TEXT_PASSWORD_HIDDEN".enum,
-        "TEXTINPUT_TYPE_TEXT_PASSWORD_VISIBLE".enum,
-        "TEXTINPUT_TYPE_NUMBER".enum,
-        "TEXTINPUT_TYPE_NUMBER_PASSWORD_HIDDEN".enum,
-        "TEXTINPUT_TYPE_NUMBER_PASSWORD_VISIBLE".enum
+    SDL_TextInputType.values(
+        "TEXTINPUT_TYPE_TEXT".."0",
+        "TEXTINPUT_TYPE_TEXT_NAME",
+        "TEXTINPUT_TYPE_TEXT_EMAIL",
+        "TEXTINPUT_TYPE_TEXT_USERNAME",
+        "TEXTINPUT_TYPE_TEXT_PASSWORD_HIDDEN",
+        "TEXTINPUT_TYPE_TEXT_PASSWORD_VISIBLE",
+        "TEXTINPUT_TYPE_NUMBER",
+        "TEXTINPUT_TYPE_NUMBER_PASSWORD_HIDDEN",
+        "TEXTINPUT_TYPE_NUMBER_PASSWORD_VISIBLE"
     )
 
-    EnumConstant(
-        "CAPITALIZE_NONE".enum("0"),
-        "CAPITALIZE_SENTENCES".enum,
-        "CAPITALIZE_WORDS".enum,
-        "CAPITALIZE_LETTERS".enum
+    SDL_Capitalization.values(
+        "CAPITALIZE_NONE".."0",
+        "CAPITALIZE_SENTENCES",
+        "CAPITALIZE_WORDS",
+        "CAPITALIZE_LETTERS"
     )
 
-    StringConstant(
+    strings(
         "PROP_TEXTINPUT_TYPE_NUMBER".."SDL.textinput.type",
         "PROP_TEXTINPUT_CAPITALIZATION_NUMBER".."SDL.textinput.capitalization",
         "PROP_TEXTINPUT_AUTOCORRECT_BOOLEAN".."SDL.textinput.autocorrect",

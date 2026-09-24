@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_events = "SOFTEvents".nativeClassAL("SOFT_events", postfix = SOFT) {
-    IntConstant(
+    ints(
         "EVENT_CALLBACK_FUNCTION_SOFT"..0x19A2,
         "EVENT_CALLBACK_USER_PARAM_SOFT"..0x19A3
     )
 
-    IntConstant(
+    ints(
         "EVENT_TYPE_BUFFER_COMPLETED_SOFT"..0x19A4,
         "EVENT_TYPE_SOURCE_STATE_CHANGED_SOFT"..0x19A5,
         "EVENT_TYPE_DISCONNECTED_SOFT"..0x19A6

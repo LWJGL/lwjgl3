@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val QCOM_cooperative_matrix_conversion = "QCOMCooperativeMatrixConversion".nativeClassVK("QCOM_cooperative_matrix_conversion", type = "device", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_COOPERATIVE_MATRIX_CONVERSION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "QCOM_COOPERATIVE_MATRIX_CONVERSION_EXTENSION_NAME".."VK_QCOM_cooperative_matrix_conversion"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM".."1000172000"
     )
 }

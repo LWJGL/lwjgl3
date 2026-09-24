@@ -13,27 +13,27 @@ val LLVMOrc = "LLVMOrc".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    EnumConstant(
-        "JITSymbolGenericFlagsNone".enum("0"),
-        "JITSymbolGenericFlagsExported".enum("1 << 0"),
-        "JITSymbolGenericFlagsWeak".enum("1 << 1"),
-        "JITSymbolGenericFlagsCallable".enum("1 << 2"),
-        "JITSymbolGenericFlagsMaterializationSideEffectsOnly".enum("1 << 3")
+    LLVMJITSymbolGenericFlags.values(
+        "JITSymbolGenericFlagsNone".."0",
+        "JITSymbolGenericFlagsExported".."1 << 0",
+        "JITSymbolGenericFlagsWeak".."1 << 1",
+        "JITSymbolGenericFlagsCallable".."1 << 2",
+        "JITSymbolGenericFlagsMaterializationSideEffectsOnly".."1 << 3"
     )
 
-    EnumConstant(
-        "OrcLookupKindStatic".enum("0"),
-        "OrcLookupKindDLSym".enum
+    LLVMOrcLookupKind.values(
+        "OrcLookupKindStatic".."0",
+        "OrcLookupKindDLSym"
     )
 
-    EnumConstant(
-        "OrcJITDylibLookupFlagsMatchExportedSymbolsOnly".enum("0"),
-        "OrcJITDylibLookupFlagsMatchAllSymbols".enum
+    LLVMOrcJITDylibLookupFlags.values(
+        "OrcJITDylibLookupFlagsMatchExportedSymbolsOnly".."0",
+        "OrcJITDylibLookupFlagsMatchAllSymbols"
     )
 
-    EnumConstant(
-        "OrcSymbolLookupFlagsRequiredSymbol".enum("0"),
-        "OrcSymbolLookupFlagsWeaklyReferencedSymbol".enum
+    LLVMOrcSymbolLookupFlags.values(
+        "OrcSymbolLookupFlagsRequiredSymbol".."0",
+        "OrcSymbolLookupFlagsWeaklyReferencedSymbol"
     )
 
     void(

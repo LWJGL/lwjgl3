@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_texture_snorm = "EXTTextureSnorm".nativeClassGL("EXT_texture_snorm", postfix = EXT) {
-    IntConstant(
+    ints(
         "RED_SNORM"..0x8F90,
         "RG_SNORM"..0x8F91,
         "RGB_SNORM"..0x8F92,
@@ -35,7 +35,7 @@ val EXT_texture_snorm = "EXTTextureSnorm".nativeClassGL("EXT_texture_snorm", pos
         "INTENSITY16_SNORM"..0x901B
     )
 
-    IntConstant(
+    ints(
         "SIGNED_NORMALIZED"..0x8F9C
     )
 }

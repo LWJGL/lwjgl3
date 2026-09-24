@@ -8,20 +8,20 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_gpu_multicast = "NVGPUMulticast".nativeClassGL("NV_gpu_multicast", postfix = NV) {
-    IntConstant(
+    ints(
         "PER_GPU_STORAGE_BIT_NV"..0x0800
     )
 
-    IntConstant(
+    ints(
         "MULTICAST_GPUS_NV"..0x92BA,
         "RENDER_GPU_MASK_NV"..0x9558
     )
 
-    IntConstant(
+    ints(
         "PER_GPU_STORAGE_NV"..0x9548
     )
 
-    IntConstant(
+    ints(
         "MULTICAST_PROGRAMMABLE_SAMPLE_LOCATION_NV"..0x9549
     )
 

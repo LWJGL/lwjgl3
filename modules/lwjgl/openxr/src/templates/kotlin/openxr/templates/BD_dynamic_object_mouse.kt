@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_dynamic_object_mouse = "BDDynamicObjectMouse".nativeClassXR("BD_dynamic_object_mouse", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_dynamic_object_mouse_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "BD_DYNAMIC_OBJECT_MOUSE_EXTENSION_NAME".."XR_BD_dynamic_object_mouse"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_DYNAMIC_OBJECT_MOUSE_PROPERTIES_BD".."1000748000"
     )
 
-    EnumConstant(
+    XrDynamicObjectTypeBD.values(
         "DYNAMIC_OBJECT_TYPE_MOUSE_BD".."1000748000"
     )
 }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_scene_capture = "FBSceneCapture".nativeClassXR("FB_scene_capture", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_scene_capture_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_SCENE_CAPTURE_EXTENSION_NAME".."XR_FB_scene_capture"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_EVENT_DATA_SCENE_CAPTURE_COMPLETE_FB".."1000198001",
         "TYPE_SCENE_CAPTURE_REQUEST_INFO_FB".."1000198050"
     )

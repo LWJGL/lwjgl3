@@ -9,7 +9,7 @@ import opengl.*
 import core.linux.*
 
 val GLX_EXT_import_context = "GLXEXTImportContext".nativeClassGLX("GLX_EXT_import_context", EXT) {
-    IntConstant(
+    ints(
         "SHARE_CONTEXT_EXT"..0x800A,
         "VISUAL_ID_EXT"..0x800B,
         "SCREEN_EXT"..0x800C

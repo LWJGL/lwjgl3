@@ -22,74 +22,74 @@ val nanovg = "NanoVG".nativeClass(Module.NANOVG, prefix = "NVG") {
 #define STBTT_STATIC
 #include "nanovg.c"""")
 
-    FloatConstant(
+    floats(
         "PI"..3.14159265358979323846264338327f
     )
 
-    EnumConstant(
-        "CCW".enum(1),
-        "CW".enum(2)
+    "enum NVGwinding".enum(
+        "CCW"..1,
+        "CW"..2
     )
 
-    EnumConstant(
-        "SOLID".enum(1),
-        "HOLE".enum(2)
+    "enum NVGsolidity".enum(
+        "SOLID"..1,
+        "HOLE"..2
     )
 
-    EnumConstant(
-        "BUTT".enum,
-        "ROUND".enum,
-        "SQUARE".enum,
-        "BEVEL".enum,
-        "MITER".enum
+    "enum NVGlineCap".enum(
+        "BUTT",
+        "ROUND",
+        "SQUARE",
+        "BEVEL",
+        "MITER"
     )
 
-    EnumConstant(
-        "ALIGN_LEFT".enum("1<<0"),
-        "ALIGN_CENTER".enum("1<<1"),
-        "ALIGN_RIGHT".enum("1<<2"),
+    "enum NVGalign".enum(
+        "ALIGN_LEFT".."1<<0",
+        "ALIGN_CENTER".."1<<1",
+        "ALIGN_RIGHT".."1<<2",
 
-        "ALIGN_TOP".enum("1<<3"),
-        "ALIGN_MIDDLE".enum("1<<4"),
-        "ALIGN_BOTTOM".enum("1<<5"),
-        "ALIGN_BASELINE".enum("1<<6")
+        "ALIGN_TOP".."1<<3",
+        "ALIGN_MIDDLE".."1<<4",
+        "ALIGN_BOTTOM".."1<<5",
+        "ALIGN_BASELINE".."1<<6"
     )
 
-    EnumConstant(
-        "ZERO".enum("1<<0"),
-        "ONE".enum("1<<1"),
-        "SRC_COLOR".enum("1<<2"),
-        "ONE_MINUS_SRC_COLOR".enum("1<<3"),
-        "DST_COLOR".enum("1<<4"),
-        "ONE_MINUS_DST_COLOR".enum("1<<5"),
-        "SRC_ALPHA".enum("1<<6"),
-        "ONE_MINUS_SRC_ALPHA".enum("1<<7"),
-        "DST_ALPHA".enum("1<<8"),
-        "ONE_MINUS_DST_ALPHA".enum("1<<9"),
-        "SRC_ALPHA_SATURATE".enum("1<<10")
+    "enum NVGblendFactor".enum(
+        "ZERO".."1<<0",
+        "ONE".."1<<1",
+        "SRC_COLOR".."1<<2",
+        "ONE_MINUS_SRC_COLOR".."1<<3",
+        "DST_COLOR".."1<<4",
+        "ONE_MINUS_DST_COLOR".."1<<5",
+        "SRC_ALPHA".."1<<6",
+        "ONE_MINUS_SRC_ALPHA".."1<<7",
+        "DST_ALPHA".."1<<8",
+        "ONE_MINUS_DST_ALPHA".."1<<9",
+        "SRC_ALPHA_SATURATE".."1<<10"
     )
 
-    EnumConstant(
-        "SOURCE_OVER".enum,
-        "SOURCE_IN".enum,
-        "SOURCE_OUT".enum,
-        "ATOP".enum,
-        "DESTINATION_OVER".enum,
-        "DESTINATION_IN".enum,
-        "DESTINATION_OUT".enum,
-        "DESTINATION_ATOP".enum,
-        "LIGHTER".enum,
-        "COPY".enum,
-        "XOR".enum
+    "enum NVGcompositeOperation".enum(
+        "SOURCE_OVER",
+        "SOURCE_IN",
+        "SOURCE_OUT",
+        "ATOP",
+        "DESTINATION_OVER",
+        "DESTINATION_IN",
+        "DESTINATION_OUT",
+        "DESTINATION_ATOP",
+        "LIGHTER",
+        "COPY",
+        "XOR"
     )
 
-    EnumConstant(
-        "IMAGE_GENERATE_MIPMAPS".enum("1<<0"),
-        "IMAGE_REPEATX".enum("1<<1"),
-        "IMAGE_REPEATY".enum("1<<2"),
-        "IMAGE_FLIPY".enum("1<<3"),
-        "IMAGE_PREMULTIPLIED".enum("1<<4"),
-        "IMAGE_NEAREST".enum("1<<5")
+    "enum NVGimageFlags".enum(
+        "IMAGE_GENERATE_MIPMAPS".."1<<0",
+        "IMAGE_REPEATX".."1<<1",
+        "IMAGE_REPEATY".."1<<2",
+        "IMAGE_FLIPY".."1<<3",
+        "IMAGE_PREMULTIPLIED".."1<<4",
+        "IMAGE_NEAREST".."1<<5"
     )
 
     val ctx = NVGcontext.p("ctx")

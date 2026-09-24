@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_coverage_sample = "NVCoverageSample".nativeClassEGL("NV_coverage_sample", postfix = NV) {
-    IntConstant(
+    ints(
         "COVERAGE_BUFFERS_NV"..0x30E0,
         "COVERAGE_SAMPLES_NV"..0x30E1
     )

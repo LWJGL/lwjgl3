@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val GLX_EXT_stereo_tree = "GLXEXTStereoTree".nativeClassGLX("GLX_EXT_stereo_tree", EXT) {
-    IntConstant(
+    ints(
         "STEREO_TREE_EXT"..0x20F5
     )
 
-    IntConstant(
+    ints(
         "STEREO_NOTIFY_MASK_EXT"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "STEREO_NOTIFY_EXT"..0x00000000
     )
 }

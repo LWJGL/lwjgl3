@@ -8,20 +8,20 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_shader_atomic_counters = "ARBShaderAtomicCounters".nativeClassGL("ARB_shader_atomic_counters") {
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER"..0x92C0
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_BINDING"..0x92C1
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_START"..0x92C2,
         "ATOMIC_COUNTER_BUFFER_SIZE"..0x92C3
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_DATA_SIZE"..0x92C4,
         "ATOMIC_COUNTER_BUFFER_ACTIVE_ATOMIC_COUNTERS"..0x92C5,
         "ATOMIC_COUNTER_BUFFER_ACTIVE_ATOMIC_COUNTER_INDICES"..0x92C6,
@@ -32,7 +32,7 @@ val ARB_shader_atomic_counters = "ARBShaderAtomicCounters".nativeClassGL("ARB_sh
         "ATOMIC_COUNTER_BUFFER_REFERENCED_BY_FRAGMENT_SHADER"..0x92CB
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_ATOMIC_COUNTER_BUFFERS"..0x92CC,
         "MAX_TESS_CONTROL_ATOMIC_COUNTER_BUFFERS"..0x92CD,
         "MAX_TESS_EVALUATION_ATOMIC_COUNTER_BUFFERS"..0x92CE,
@@ -49,15 +49,15 @@ val ARB_shader_atomic_counters = "ARBShaderAtomicCounters".nativeClassGL("ARB_sh
         "MAX_ATOMIC_COUNTER_BUFFER_BINDINGS"..0x92DC
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_ATOMIC_COUNTER_BUFFERS"..0x92D9
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_ATOMIC_COUNTER_BUFFER_INDEX"..0x92DA
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_ATOMIC_COUNTER"..0x92DB
     )
 

@@ -8,13 +8,13 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val ext_device_fission = "EXTDeviceFission".nativeClassCL("ext_device_fission", EXT) {
-    IntConstant(
+    ints(
         "DEVICE_PARTITION_FAILED_EXT".."-1057",
         "INVALID_PARTITION_COUNT_EXT".."-1058",
         "INVALID_PARTITION_NAME_EXT".."-1059"
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PARENT_DEVICE_EXT"..0x4054,
         "DEVICE_PARTITION_TYPES_EXT"..0x4055,
         "DEVICE_AFFINITY_DOMAINS_EXT"..0x4056,
@@ -22,14 +22,14 @@ val ext_device_fission = "EXTDeviceFission".nativeClassCL("ext_device_fission", 
         "DEVICE_PARTITION_STYLE_EXT"..0x4058
     )
 
-    LongConstant(
+    longs(
         "DEVICE_PARTITION_EQUALLY_EXT"..0x4050L,
         "DEVICE_PARTITION_BY_COUNTS_EXT"..0x4051L,
         "DEVICE_PARTITION_BY_NAMES_EXT"..0x4052L,
         "DEVICE_PARTITION_BY_AFFINITY_DOMAIN_EXT"..0x4053L
     )
 
-    LongConstant(
+    longs(
         "AFFINITY_DOMAIN_L1_CACHE_EXT"..0x1L,
         "AFFINITY_DOMAIN_L2_CACHE_EXT"..0x2L,
         "AFFINITY_DOMAIN_L3_CACHE_EXT"..0x3L,
@@ -38,7 +38,7 @@ val ext_device_fission = "EXTDeviceFission".nativeClassCL("ext_device_fission", 
         "AFFINITY_DOMAIN_NEXT_FISSIONABLE_EXT"..0x100L
     )
 
-    LongConstant(
+    longs(
         "PROPERTIES_LIST_END_EXT".."0L",
         "PARTITION_BY_COUNTS_LIST_END_EXT".."0L",
         "PARTITION_BY_NAMES_LIST_END_EXT".."-1L"

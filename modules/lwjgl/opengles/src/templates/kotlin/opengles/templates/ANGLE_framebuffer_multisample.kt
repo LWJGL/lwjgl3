@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ANGLE_framebuffer_multisample = "ANGLEFramebufferMultisample".nativeClassGLES("ANGLE_framebuffer_multisample", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "RENDERBUFFER_SAMPLES_ANGLE"..0x8CAB
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_MULTISAMPLE_ANGLE"..0x8D56
     )
 
-    IntConstant(
+    ints(
         "MAX_SAMPLES_ANGLE"..0x8D57
     )
 

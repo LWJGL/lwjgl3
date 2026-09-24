@@ -12,21 +12,21 @@ val GL13C = "GL13C".nativeClassGL("GL13C") {
 
     // ARB_texture_compression
 
-    IntConstant(
+    ints(
         "COMPRESSED_RGB"..0x84ED,
         "COMPRESSED_RGBA"..0x84EE
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_COMPRESSION_HINT"..0x84EF
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_COMPRESSED_IMAGE_SIZE"..0x86A0,
         "TEXTURE_COMPRESSED"..0x86A1
     )
 
-    IntConstant(
+    ints(
         "NUM_COMPRESSED_TEXTURE_FORMATS"..0x86A2,
         "COMPRESSED_TEXTURE_FORMATS"..0x86A3
     )
@@ -124,15 +124,15 @@ val GL13C = "GL13C".nativeClassGL("GL13C") {
 
     // ARB_texture_cube_map
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP"..0x8513
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_CUBE_MAP"..0x8514
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_POSITIVE_X"..0x8515,
         "TEXTURE_CUBE_MAP_NEGATIVE_X"..0x8516,
         "TEXTURE_CUBE_MAP_POSITIVE_Y"..0x8517,
@@ -141,24 +141,24 @@ val GL13C = "GL13C".nativeClassGL("GL13C") {
         "TEXTURE_CUBE_MAP_NEGATIVE_Z"..0x851A
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_CUBE_MAP"..0x851B
     )
 
-    IntConstant(
+    ints(
         "MAX_CUBE_MAP_TEXTURE_SIZE"..0x851C
     )
 
     // ARB_multisample
 
-    IntConstant(
+    ints(
         "MULTISAMPLE"..0x809D,
         "SAMPLE_ALPHA_TO_COVERAGE"..0x809E,
         "SAMPLE_ALPHA_TO_ONE"..0x809F,
         "SAMPLE_COVERAGE"..0x80A0
     )
 
-    IntConstant(
+    ints(
         "SAMPLE_BUFFERS"..0x80A8,
         "SAMPLES"..0x80A9,
         "SAMPLE_COVERAGE_VALUE"..0x80AA,
@@ -174,7 +174,7 @@ val GL13C = "GL13C".nativeClassGL("GL13C") {
 
     // ARB_multitexture
 
-    IntConstant(
+    ints(
         "TEXTURE0"..0x84C0,
         "TEXTURE1"..0x84C1,
         "TEXTURE2"..0x84C2,
@@ -209,7 +209,7 @@ val GL13C = "GL13C".nativeClassGL("GL13C") {
         "TEXTURE31"..0x84DF
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_TEXTURE"..0x84E0
     )
 
@@ -221,7 +221,7 @@ val GL13C = "GL13C".nativeClassGL("GL13C") {
 
     // ARB_texture_border_clamp
 
-    IntConstant(
+    ints(
         "CLAMP_TO_BORDER"..0x812D
     )
 }

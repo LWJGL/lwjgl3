@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_texture_border_clamp = "OESTextureBorderClamp".nativeClassGLES("OES_texture_border_clamp", postfix = OES) {
-    IntConstant(
+    ints(
         "TEXTURE_BORDER_COLOR_OES"..0x1004
     )
 
-    IntConstant(
+    ints(
         "CLAMP_TO_BORDER_OES"..0x812D
     )
 

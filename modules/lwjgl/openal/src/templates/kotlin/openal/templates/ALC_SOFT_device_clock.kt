@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_SOFT_device_clock = "SOFTDeviceClock".nativeClassALC("SOFT_device_clock") {
-    IntConstant(
+    ints(
         "DEVICE_CLOCK_SOFT"..0x1600,
         "DEVICE_LATENCY_SOFT"..0x1601,
         "DEVICE_CLOCK_LATENCY_SOFT"..0x1602
     )
 
-    IntConstant(
+    ints(
         "AL_SAMPLE_OFFSET_CLOCK_SOFT"..0x1202
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "AL_SEC_OFFSET_CLOCK_SOFT"..0x1203
     ).noPrefix()
 

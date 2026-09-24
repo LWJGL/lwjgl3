@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_device_attribute_query = "INTELDeviceAttributeQuery".nativeClassCL("intel_device_attribute_query", INTEL) {
-    IntConstant(
+    ints(
         "DEVICE_IP_VERSION_INTEL"..0x4250,
         "DEVICE_ID_INTEL"..0x4251,
         "DEVICE_NUM_SLICES_INTEL"..0x4252,
@@ -18,7 +18,7 @@ val intel_device_attribute_query = "INTELDeviceAttributeQuery".nativeClassCL("in
         "DEVICE_FEATURE_CAPABILITIES_INTEL"..0x4256
     )
 
-    LongConstant(
+    longs(
         "DEVICE_FEATURE_FLAG_DP4A_INTEL".."1L << 0",
         "DEVICE_FEATURE_FLAG_DPAS_INTEL".."1L << 1"
     )

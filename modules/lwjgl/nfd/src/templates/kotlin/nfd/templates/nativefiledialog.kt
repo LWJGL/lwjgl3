@@ -11,17 +11,17 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
     nativeImport("lwjgl_malloc.h")
     nativeImport("include/nfd.h")
 
-    EnumConstant(
-        "ERROR".enum,
-        "OKAY".enum,
-        "CANCEL".enum
+    nfdresult_t.values(
+        "ERROR",
+        "OKAY",
+        "CANCEL"
     )
 
-    EnumConstant(
-        "WINDOW_HANDLE_TYPE_UNSET".enum("0"),
-        "WINDOW_HANDLE_TYPE_WINDOWS".enum,
-        "WINDOW_HANDLE_TYPE_COCOA".enum,
-        "WINDOW_HANDLE_TYPE_X11".enum,
+    enum.values(
+        "WINDOW_HANDLE_TYPE_UNSET".."0",
+        "WINDOW_HANDLE_TYPE_WINDOWS",
+        "WINDOW_HANDLE_TYPE_COCOA",
+        "WINDOW_HANDLE_TYPE_X11",
     )
 
     void(

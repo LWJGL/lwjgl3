@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_trackables = "ANDROIDTrackables".nativeClassXR("ANDROID_trackables", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_trackables_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_TRACKABLES_EXTENSION_NAME".."XR_ANDROID_trackables"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_TRACKABLE_GET_INFO_ANDROID".."1000455000",
         "TYPE_ANCHOR_SPACE_CREATE_INFO_ANDROID".."1000455001",
         "TYPE_TRACKABLE_PLANE_ANDROID".."1000455003",
@@ -25,34 +25,34 @@ val ANDROID_trackables = "ANDROIDTrackables".nativeClassXR("ANDROID_trackables",
         "TYPE_SYSTEM_TRACKABLES_PROPERTIES_ANDROID".."1000455005"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_TRACKABLE_TRACKER_ANDROID".."1000455001"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_MISMATCHING_TRACKABLE_TYPE_ANDROID".."-1000455000",
         "ERROR_TRACKABLE_TYPE_NOT_SUPPORTED_ANDROID".."-1000455001"
     )
 
-    EnumConstant(
+    XrTrackingStateANDROID.values(
         "TRACKING_STATE_PAUSED_ANDROID".."0",
         "TRACKING_STATE_STOPPED_ANDROID".."1",
         "TRACKING_STATE_TRACKING_ANDROID".."2"
     )
 
-    EnumConstant(
+    XrTrackableTypeANDROID.values(
         "TRACKABLE_TYPE_NOT_VALID_ANDROID".."0",
         "TRACKABLE_TYPE_PLANE_ANDROID".."1"
     )
 
-    EnumConstant(
+    XrPlaneTypeANDROID.values(
         "PLANE_TYPE_HORIZONTAL_DOWNWARD_FACING_ANDROID".."0",
         "PLANE_TYPE_HORIZONTAL_UPWARD_FACING_ANDROID".."1",
         "PLANE_TYPE_VERTICAL_ANDROID".."2",
         "PLANE_TYPE_ARBITRARY_ANDROID".."3"
     )
 
-    EnumConstant(
+    XrPlaneLabelANDROID.values(
         "PLANE_LABEL_UNKNOWN_ANDROID".."0",
         "PLANE_LABEL_WALL_ANDROID".."1",
         "PLANE_LABEL_FLOOR_ANDROID".."2",

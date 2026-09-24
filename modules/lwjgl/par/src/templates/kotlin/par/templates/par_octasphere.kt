@@ -14,14 +14,14 @@ DISABLE_WARNINGS()
 #include "par_octasphere.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant("PAR_OCTASPHERE_MAX_SUBDIVISIONS".."5")
+    ints("PAR_OCTASPHERE_MAX_SUBDIVISIONS".."5")
 
-    EnumConstant(
-        "UV_LATLONG".enum
+    par_octasphere_uv_mode.values(
+        "UV_LATLONG"
     )
 
-    EnumConstant(
-        "NORMALS_SMOOTH".enum
+    par_octasphere_normals_mode.values(
+        "NORMALS_SMOOTH"
     )
 
     void(

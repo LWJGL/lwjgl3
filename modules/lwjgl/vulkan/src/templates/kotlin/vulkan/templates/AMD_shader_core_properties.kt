@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_shader_core_properties = "AMDShaderCoreProperties".nativeClassVK("AMD_shader_core_properties", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_SHADER_CORE_PROPERTIES_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "AMD_SHADER_CORE_PROPERTIES_EXTENSION_NAME".."VK_AMD_shader_core_properties"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CORE_PROPERTIES_AMD".."1000185000"
     )
 }

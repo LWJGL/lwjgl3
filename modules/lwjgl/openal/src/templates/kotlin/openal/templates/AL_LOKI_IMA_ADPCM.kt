@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_LOKI_IMA_ADPCM = "LOKIIMAADPCM".nativeClassAL("LOKI_IMA_ADPCM") {
-    IntConstant(
+    ints(
         "FORMAT_IMA_ADPCM_MONO16_EXT"..0x10000,
         "FORMAT_IMA_ADPCM_STEREO16_EXT"..0x10001
     )

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_non_square_matrices = "NVNonSquareMatrices".nativeClassGLES("NV_non_square_matrices", postfix = NV) {
-    IntConstant(
+    ints(
         "FLOAT_MAT2x3_NV"..0x8B65,
         "FLOAT_MAT2x4_NV"..0x8B66,
         "FLOAT_MAT3x2_NV"..0x8B67,

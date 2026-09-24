@@ -9,100 +9,100 @@ import opencl.*
 
 val CL20 = "CL20".nativeClassCL("CL20") {
     extends = CL12
-    IntConstant(
+    ints(
         "VERSION_2_0".."1"
     )
 
-    IntConstant(
+    ints(
         "INVALID_PIPE_SIZE".."-69",
         "INVALID_DEVICE_QUEUE".."-70"
     )
 
-    IntConstant(
+    ints(
         "DEVICE_QUEUE_ON_HOST_PROPERTIES"..0x102A
     )
 
-    IntConstant(
+    ints(
         "DEVICE_IMAGE_PITCH_ALIGNMENT"..0x104A
     )
 
-    IntConstant(
+    ints(
         "DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT"..0x104B
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MAX_READ_WRITE_IMAGE_ARGS"..0x104C
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MAX_GLOBAL_VARIABLE_SIZE"..0x104D
     )
 
-    IntConstant(
+    ints(
         "DEVICE_QUEUE_ON_DEVICE_PROPERTIES"..0x104E,
         "DEVICE_QUEUE_ON_DEVICE_PREFERRED_SIZE"..0x104F,
         "DEVICE_QUEUE_ON_DEVICE_MAX_SIZE"..0x1050
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MAX_ON_DEVICE_QUEUES"..0x1051
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MAX_ON_DEVICE_EVENTS"..0x1052
     )
 
-    IntConstant(
+    ints(
         "DEVICE_SVM_CAPABILITIES"..0x1053
     )
 
-    IntConstant(
+    ints(
         "DEVICE_GLOBAL_VARIABLE_PREFERRED_TOTAL_SIZE"..0x1054
     )
 
-    IntConstant(
+    ints(
         "DEVICE_MAX_PIPE_ARGS"..0x1055,
         "DEVICE_PIPE_MAX_ACTIVE_RESERVATIONS"..0x1056,
         "DEVICE_PIPE_MAX_PACKET_SIZE"..0x1057
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PREFERRED_PLATFORM_ATOMIC_ALIGNMENT"..0x1058,
         "DEVICE_PREFERRED_GLOBAL_ATOMIC_ALIGNMENT"..0x1059,
         "DEVICE_PREFERRED_LOCAL_ATOMIC_ALIGNMENT"..0x105A
     )
 
-    LongConstant(
+    longs(
         "QUEUE_ON_DEVICE".."1L << 2",
         "QUEUE_ON_DEVICE_DEFAULT".."1L << 3"
     )
 
-    LongConstant(
+    longs(
         "DEVICE_SVM_COARSE_GRAIN_BUFFER".."1L << 0",
         "DEVICE_SVM_FINE_GRAIN_BUFFER".."1L << 1",
         "DEVICE_SVM_FINE_GRAIN_SYSTEM".."1L << 2",
         "DEVICE_SVM_ATOMICS".."1L << 3"
     )
 
-    IntConstant(
+    ints(
         "QUEUE_SIZE"..0x1094
     )
 
-    LongConstant(
+    longs(
         "MEM_SVM_FINE_GRAIN_BUFFER".."1L << 10",
         "MEM_SVM_ATOMICS".."1L << 11",
         "MEM_KERNEL_READ_AND_WRITE".."1L << 12"
     )
 
-    IntConstant(
+    ints(
         "MEM_OBJECT_PIPE"..0x10F7
     )
 
-    IntConstant(
+    ints(
         "MEM_USES_SVM_POINTER"..0x1109
     )
 
-    IntConstant(
+    ints(
         "sRGB"..0x10BF,
         "sRGBx"..0x10C0,
         "sRGBA"..0x10C1,
@@ -110,37 +110,37 @@ val CL20 = "CL20".nativeClassCL("CL20") {
         "ABGR"..0x10C3
     )
 
-    IntConstant(
+    ints(
         "PIPE_PACKET_SIZE"..0x1120
     )
 
-    IntConstant(
+    ints(
         "PIPE_MAX_PACKETS"..0x1121
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_MIP_FILTER_MODE"..0x1155,
         "SAMPLER_LOD_MIN"..0x1156,
         "SAMPLER_LOD_MAX"..0x1157
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_BUILD_GLOBAL_VARIABLE_TOTAL_SIZE"..0x1185
     )
 
-    LongConstant(
+    longs(
         "KERNEL_ARG_TYPE_PIPE".."1L << 3"
     )
 
-    IntConstant(
+    ints(
         "KERNEL_EXEC_INFO_SVM_PTRS"..0x11B6
     )
 
-    IntConstant(
+    ints(
         "KERNEL_EXEC_INFO_SVM_FINE_GRAIN_SYSTEM"..0x11B7
     )
 
-    IntConstant(
+    ints(
         "COMMAND_SVM_FREE"..0x1209,
         "COMMAND_SVM_MEMCPY"..0x120A,
         "COMMAND_SVM_MEMFILL"..0x120B,
@@ -148,7 +148,7 @@ val CL20 = "CL20".nativeClassCL("CL20") {
         "COMMAND_SVM_UNMAP"..0x120D
     )
 
-    IntConstant(
+    ints(
         "PROFILING_COMMAND_COMPLETE"..0x1284
     )
 

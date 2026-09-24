@@ -12,17 +12,17 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     nativeSubPath = "macos",
     binding = simpleBinding(Module.CORE_MACOS, "objc")
 ) {
-    LongConstant(
+    longs(
         "nil"..0L
     )
 
 
-    ByteConstant(
+    bytes(
         "YES".."1",
         "NO".."0"
     )
 
-    CharConstant(
+    chars(
         "_C_ID"..'@',
         "_C_CLASS"..'#',
         "_C_SEL"..':',
@@ -791,7 +791,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
     // Associative References
 
-    IntConstant(
+    ints(
         "OBJC_ASSOCIATION_ASSIGN".."0",
         "OBJC_ASSOCIATION_RETAIN_NONATOMIC".."1",
         "OBJC_ASSOCIATION_COPY_NONATOMIC".."3",

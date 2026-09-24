@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_seamless_cubemap_per_texture = "ARBSeamlessCubemapPerTexture".nativeClassGL("ARB_seamless_cubemap_per_texture") {
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_SEAMLESS"..0x884F
     )
 }

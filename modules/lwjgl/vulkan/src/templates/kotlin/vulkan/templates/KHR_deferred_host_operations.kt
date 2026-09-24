@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_deferred_host_operations = "KHRDeferredHostOperations".nativeClassVK("KHR_deferred_host_operations", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DEFERRED_HOST_OPERATIONS_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "KHR_DEFERRED_HOST_OPERATIONS_EXTENSION_NAME".."VK_KHR_deferred_host_operations"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_DEFERRED_OPERATION_KHR".."1000268000"
     )
 
-    EnumConstant(
+    VkResult.values(
         "THREAD_IDLE_KHR".."1000268000",
         "THREAD_DONE_KHR".."1000268001",
         "OPERATION_DEFERRED_KHR".."1000268002",

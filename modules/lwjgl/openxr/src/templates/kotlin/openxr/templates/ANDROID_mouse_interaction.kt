@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_mouse_interaction = "ANDROIDMouseInteraction".nativeClassXR("ANDROID_mouse_interaction", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_mouse_interaction_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_MOUSE_INTERACTION_EXTENSION_NAME".."XR_ANDROID_mouse_interaction"
     )
 }

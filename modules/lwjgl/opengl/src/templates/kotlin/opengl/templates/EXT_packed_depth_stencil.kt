@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_packed_depth_stencil = "EXTPackedDepthStencil".nativeClassGL("EXT_packed_depth_stencil", postfix = EXT) {
-    IntConstant(
+    ints(
         "DEPTH_STENCIL_EXT"..0x84F9
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_24_8_EXT"..0x84FA
     )
 
-    IntConstant(
+    ints(
         "DEPTH24_STENCIL8_EXT"..0x88F0
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_STENCIL_SIZE_EXT"..0x88F1
     )
 }

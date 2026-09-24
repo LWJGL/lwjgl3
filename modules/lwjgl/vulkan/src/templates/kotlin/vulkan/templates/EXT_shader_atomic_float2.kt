@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_shader_atomic_float2 = "EXTShaderAtomicFloat2".nativeClassVK("EXT_shader_atomic_float2", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SHADER_ATOMIC_FLOAT_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SHADER_ATOMIC_FLOAT_2_EXTENSION_NAME".."VK_EXT_shader_atomic_float2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_FLOAT_2_FEATURES_EXT".."1000273000"
     )
 }

@@ -12,12 +12,12 @@ val GL45 = "GL45".nativeClassGL("GL45") {
 
     // ARB_clip_control
 
-    IntConstant(
+    ints(
         "NEGATIVE_ONE_TO_ONE"..0x935E,
         "ZERO_TO_ONE"..0x935F
     )
 
-    IntConstant(
+    ints(
         "CLIP_ORIGIN"..0x935C,
         "CLIP_DEPTH_MODE"..0x935D
     )
@@ -26,7 +26,7 @@ val GL45 = "GL45".nativeClassGL("GL45") {
 
     // ARB_conditional_render_inverted
 
-    IntConstant(
+    ints(
         "QUERY_WAIT_INVERTED"..0x8E17,
         "QUERY_NO_WAIT_INVERTED"..0x8E18,
         "QUERY_BY_REGION_WAIT_INVERTED"..0x8E19,
@@ -35,18 +35,18 @@ val GL45 = "GL45".nativeClassGL("GL45") {
 
     // ARB_cull_distance
 
-    IntConstant(
+    ints(
         "MAX_CULL_DISTANCES"..0x82F9,
         "MAX_COMBINED_CLIP_AND_CULL_DISTANCES"..0x82FA
     )
 
     // ARB_direct_state_access
 
-    IntConstant(
+    ints(
         "TEXTURE_TARGET"..0x1006
     )
 
-    IntConstant(
+    ints(
         "QUERY_TARGET"..0x82EA
     )
 
@@ -163,36 +163,36 @@ val GL45 = "GL45".nativeClassGL("GL45") {
 
     // KHR_context_flush_control
 
-    IntConstant(
+    ints(
         "CONTEXT_RELEASE_BEHAVIOR"..0x82FB
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_RELEASE_BEHAVIOR_FLUSH"..0x82FC
     )
 
     // KHR_robustness
 
-    IntConstant(
+    ints(
         "GUILTY_CONTEXT_RESET"..0x8253,
         "INNOCENT_CONTEXT_RESET"..0x8254,
         "UNKNOWN_CONTEXT_RESET"..0x8255
     )
 
-    IntConstant(
+    ints(
         "RESET_NOTIFICATION_STRATEGY"..0x8256
     )
 
-    IntConstant(
+    ints(
         "LOSE_CONTEXT_ON_RESET"..0x8252,
         "NO_RESET_NOTIFICATION"..0x8261
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAG_ROBUST_ACCESS_BIT"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_LOST"..0x0507
     )
 

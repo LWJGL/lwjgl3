@@ -8,45 +8,45 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_va_api_media_sharing = "INTELVAAPIMediaSharing".nativeClassCL("intel_va_api_media_sharing", INTEL) {
-    IntConstant(
+    ints(
         "VA_API_DISPLAY_INTEL"..0x4094
     )
 
-    IntConstant(
+    ints(
         "PREFERRED_DEVICES_FOR_VA_API_INTEL"..0x4095,
         "ALL_DEVICES_FOR_VA_API_INTEL"..0x4096
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_VA_API_DISPLAY_INTEL"..0x4097
     )
 
-    IntConstant(
+    ints(
         "MEM_VA_API_MEDIA_SURFACE_INTEL"..0x4098
     )
 
-    IntConstant(
+    ints(
         "IMAGE_VA_API_PLANE_INTEL"..0x4099
     )
 
-    IntConstant(
+    ints(
         "COMMAND_ACQUIRE_VA_API_MEDIA_SURFACES_INTEL"..0x409A,
         "COMMAND_RELEASE_VA_API_MEDIA_SURFACES_INTEL"..0x409B
     )
 
-    IntConstant(
+    ints(
         "INVALID_VA_API_MEDIA_ADAPTER_INTEL".."-1098"
     )
 
-    IntConstant(
+    ints(
         "INVALID_VA_API_MEDIA_SURFACE_INTEL".."-1099"
     )
 
-    IntConstant(
+    ints(
         "VA_API_MEDIA_SURFACE_ALREADY_ACQUIRED_INTEL".."-1100"
     )
 
-    IntConstant(
+    ints(
         "VA_API_MEDIA_SURFACE_NOT_ACQUIRED_INTEL".."-1101"
     )
 

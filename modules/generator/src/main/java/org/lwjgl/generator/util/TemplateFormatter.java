@@ -226,7 +226,7 @@ public final class TemplateFormatter {
                 builder.append('\n');
             }
 
-            builder.append("    IntConstant(\n");
+            builder.append("    ints(\n");
 
             var constantMatcher = CONSTANT_PATTERN.matcher(blockMatcher.group(3));
 
@@ -279,7 +279,10 @@ public final class TemplateFormatter {
                 builder.append('\n');
             }
 
-            builder.append("    EnumConstant(\n");
+            builder
+                .append("    \"")
+                .append(enumMatcher.group(1))
+                .append("\".enum(\n");
 
             var constantMatcher = ENUM_VALUE_PATTERN.matcher(enumMatcher.group(2));
 
@@ -293,7 +296,7 @@ public final class TemplateFormatter {
                 builder
                     .append("        \"")
                     .append(strip(constantMatcher.group(1), prefix + '_'))
-                    .append("\".enum");
+                    .append("\"");
 
                 var value = constantMatcher.group(2);
 
@@ -306,22 +309,21 @@ public final class TemplateFormatter {
                     } else {
                         if (intValue.startsWith("0x")) {
                             builder
-                                .append("(")
-                                .append(intValue)
-                                .append(")");
+                                .append("..")
+                                .append(intValue);
                         } else {
                             builder
-                                .append("Expr(\"")
+                                .append("..\"")
                                 .append(intValue)
-                                .append("\")");
+                                .append("\"");
                         }
                     }
                     lastValue = intValue;
                 } catch (NumberFormatException e) {
                     builder
-                        .append("Expr(\"")
+                        .append("..\"")
                         .append(value.charAt(0) == '(' ? value.substring(1, value.length() - 1) : value)
-                        .append("\")");
+                        .append("\"");
                 }
             }
             builder.append("\n    )\n");

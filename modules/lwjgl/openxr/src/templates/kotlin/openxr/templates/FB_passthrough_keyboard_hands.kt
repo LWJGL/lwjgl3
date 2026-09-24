@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_passthrough_keyboard_hands = "FBPassthroughKeyboardHands".nativeClassXR("FB_passthrough_keyboard_hands", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_passthrough_keyboard_hands_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "FB_PASSTHROUGH_KEYBOARD_HANDS_EXTENSION_NAME".."XR_FB_passthrough_keyboard_hands"
     )
 
-    EnumConstant(
+    XrPassthroughLayerPurposeFB.values(
         "PASSTHROUGH_LAYER_PURPOSE_TRACKED_KEYBOARD_HANDS_FB".."1000203001",
         "PASSTHROUGH_LAYER_PURPOSE_TRACKED_KEYBOARD_MASKED_HANDS_FB".."1000203002"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_PASSTHROUGH_KEYBOARD_HANDS_INTENSITY_FB".."1000203002"
     )
 

@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val ANGLE_window_fixed_size = "ANGLEWindowFixedSize".nativeClassEGL("ANGLE_window_fixed_size", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "FIXED_SIZE_ANGLE"..0x3201
     )
 }

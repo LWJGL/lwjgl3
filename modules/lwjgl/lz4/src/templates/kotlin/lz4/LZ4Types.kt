@@ -18,11 +18,11 @@ val LZ4_streamDecode_t = "LZ4_streamDecode_t".opaque
 
 val LZ4F_errorCode_t = typedef(size_t, "LZ4F_errorCode_t")
 
-val LZ4F_blockSizeID_t = "LZ4F_blockSizeID_t".enumType
-val LZ4F_blockMode_t = "LZ4F_blockMode_t".enumType
-val LZ4F_contentChecksum_t = "LZ4F_contentChecksum_t".enumType
-val LZ4F_frameType_t = "LZ4F_frameType_t".enumType
-val LZ4F_blockChecksum_t = "LZ4F_blockChecksum_t".enumType
+val LZ4F_blockSizeID_t = "LZ4F_blockSizeID_t".enum
+val LZ4F_blockMode_t = "LZ4F_blockMode_t".enum
+val LZ4F_contentChecksum_t = "LZ4F_contentChecksum_t".enum
+val LZ4F_frameType_t = "LZ4F_frameType_t".enum
+val LZ4F_blockChecksum_t = "LZ4F_blockChecksum_t".enum
 
 val LZ4F_cctx = "LZ4F_cctx".opaque
 val LZ4F_dctx = "LZ4F_dctx".opaque
@@ -99,7 +99,7 @@ val LZ4F_CustomMem = struct(Module.LZ4, "LZ4FCustomMem", nativeName = "LZ4F_Cust
 
 // lz4frame_static.h
 
-val LZ4F_errorCodes = "LZ4F_errorCodes".enumType
+val LZ4F_errorCodes = "LZ4F_errorCodes".enum
 
 val LZ4F_CDict = "LZ4F_CDict".opaque
 

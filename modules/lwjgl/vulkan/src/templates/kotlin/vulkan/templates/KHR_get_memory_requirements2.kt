@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_get_memory_requirements2 = "KHRGetMemoryRequirements2".nativeClassVK("KHR_get_memory_requirements2", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_GET_MEMORY_REQUIREMENTS_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_GET_MEMORY_REQUIREMENTS_2_EXTENSION_NAME".."VK_KHR_get_memory_requirements2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_BUFFER_MEMORY_REQUIREMENTS_INFO_2_KHR".."1000146000",
         "STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2_KHR".."1000146001",
         "STRUCTURE_TYPE_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2_KHR".."1000146002",

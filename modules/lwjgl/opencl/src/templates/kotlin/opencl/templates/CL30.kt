@@ -9,99 +9,99 @@ import opencl.*
 
 val CL30 = "CL30".nativeClassCL("CL30") {
     extends = CL22
-    IntConstant(
+    ints(
         "VERSION_3_0".."1"
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_NUMERIC_VERSION"..0x0906
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_EXTENSIONS_WITH_VERSION"..0x0907
     )
 
-    IntConstant(
+    ints(
         "DEVICE_NUMERIC_VERSION"..0x105E
     )
 
-    IntConstant(
+    ints(
         "DEVICE_EXTENSIONS_WITH_VERSION"..0x1060
     )
 
-    IntConstant(
+    ints(
         "DEVICE_ILS_WITH_VERSION"..0x1061
     )
 
-    IntConstant(
+    ints(
         "DEVICE_BUILT_IN_KERNELS_WITH_VERSION"..0x1062
     )
 
-    IntConstant(
+    ints(
         "DEVICE_ATOMIC_MEMORY_CAPABILITIES"..0x1063
     )
 
-    IntConstant(
+    ints(
         "DEVICE_ATOMIC_FENCE_CAPABILITIES"..0x1064
     )
 
-    IntConstant(
+    ints(
         "DEVICE_NON_UNIFORM_WORK_GROUP_SUPPORT"..0x1065
     )
 
-    IntConstant(
+    ints(
         "DEVICE_OPENCL_C_ALL_VERSIONS"..0x1066
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PREFERRED_WORK_GROUP_SIZE_MULTIPLE"..0x1067
     )
 
-    IntConstant(
+    ints(
         "DEVICE_WORK_GROUP_COLLECTIVE_FUNCTIONS_SUPPORT"..0x1068
     )
 
-    IntConstant(
+    ints(
         "DEVICE_GENERIC_ADDRESS_SPACE_SUPPORT"..0x1069
     )
 
-    IntConstant(
+    ints(
         "DEVICE_OPENCL_C_FEATURES"..0x106F
     )
 
-    IntConstant(
+    ints(
         "DEVICE_DEVICE_ENQUEUE_CAPABILITIES"..0x1070
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PIPE_SUPPORT"..0x1071
     )
 
-    IntConstant(
+    ints(
         "DEVICE_LATEST_CONFORMANCE_VERSION_PASSED"..0x1072
     )
 
-    IntConstant(
+    ints(
         "QUEUE_PROPERTIES_ARRAY"..0x1098
     )
 
-    IntConstant(
+    ints(
         "MEM_PROPERTIES"..0x110A
     )
 
-    IntConstant(
+    ints(
         "PIPE_PROPERTIES"..0x1122
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_PROPERTIES"..0x1158
     )
 
-    IntConstant(
+    ints(
         "COMMAND_SVM_MIGRATE_MEM"..0x120E
     )
 
-    LongConstant(
+    longs(
         "DEVICE_ATOMIC_ORDER_RELAXED".."(1L << 0)",
         "DEVICE_ATOMIC_ORDER_ACQ_REL".."(1L << 1)",
         "DEVICE_ATOMIC_ORDER_SEQ_CST".."(1L << 2)",
@@ -111,12 +111,12 @@ val CL30 = "CL30".nativeClassCL("CL30") {
         "DEVICE_ATOMIC_SCOPE_ALL_DEVICES".."(1L << 6)"
     )
 
-    LongConstant(
+    longs(
         "DEVICE_QUEUE_SUPPORTED".."(1L << 0)",
         "DEVICE_QUEUE_REPLACEABLE_DEFAULT".."(1L << 1)"
     )
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR_BITS".."10",
         "VERSION_MINOR_BITS".."10",
         "VERSION_PATCH_BITS".."12",

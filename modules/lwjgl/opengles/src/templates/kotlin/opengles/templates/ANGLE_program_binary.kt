@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ANGLE_program_binary = "ANGLEProgramBinary".nativeClassGLES("ANGLE_program_binary", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "PROGRAM_BINARY_ANGLE"..0x93A6
     )
 }

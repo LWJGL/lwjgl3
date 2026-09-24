@@ -70,6 +70,8 @@ val DPI_AWARENESS_CONTEXT = typedef(HANDLE, "DPI_AWARENESS_CONTEXT")
 
 val COLORREF = typedef(DWORD, "COLORREF")
 
+val DPI_AWARENESS = "DPI_AWARENESS".enum
+
 val LARGE_INTEGER = union(Module.CORE_WINDOWS, "LARGE_INTEGER") {
     struct {
         DWORD("LowPart")

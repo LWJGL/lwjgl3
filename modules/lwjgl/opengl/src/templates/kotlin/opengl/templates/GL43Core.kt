@@ -10,17 +10,17 @@ import opengl.*
 val GL43C = "GL43C".nativeClassGL("GL43C") {
     extends = GL42C
 
-    IntConstant(
+    ints(
         "NUM_SHADING_LANGUAGE_VERSIONS"..0x82E9
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_LONG"..0x874E
     )
 
     // ARB_ES3_compatibility
 
-    IntConstant(
+    ints(
         "COMPRESSED_RGB8_ETC2"..0x9274,
         "COMPRESSED_SRGB8_ETC2"..0x9275,
         "COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2"..0x9276,
@@ -33,19 +33,19 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "COMPRESSED_SIGNED_RG11_EAC"..0x9273
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVE_RESTART_FIXED_INDEX"..0x8D69
     )
 
-    IntConstant(
+    ints(
         "ANY_SAMPLES_PASSED_CONSERVATIVE"..0x8D6A
     )
 
-    IntConstant(
+    ints(
         "MAX_ELEMENT_INDEX"..0x8D6B
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_IMMUTABLE_LEVELS"..0x82DF
     )
 
@@ -79,11 +79,11 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_compute_shader
 
-    IntConstant(
+    ints(
         "COMPUTE_SHADER"..0x91B9
     )
 
-    IntConstant(
+    ints(
         "MAX_COMPUTE_UNIFORM_BLOCKS"..0x91BB,
         "MAX_COMPUTE_TEXTURE_IMAGE_UNITS"..0x91BC,
         "MAX_COMPUTE_IMAGE_UNIFORMS"..0x91BD,
@@ -95,32 +95,32 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "MAX_COMPUTE_WORK_GROUP_INVOCATIONS"..0x90EB
     )
 
-    IntConstant(
+    ints(
         "MAX_COMPUTE_WORK_GROUP_COUNT"..0x91BE,
         "MAX_COMPUTE_WORK_GROUP_SIZE"..0x91BF
     )
 
-    IntConstant(
+    ints(
         "COMPUTE_WORK_GROUP_SIZE"..0x8267
     )
 
-    IntConstant(
+    ints(
         "UNIFORM_BLOCK_REFERENCED_BY_COMPUTE_SHADER"..0x90EC
     )
 
-    IntConstant(
+    ints(
         "ATOMIC_COUNTER_BUFFER_REFERENCED_BY_COMPUTE_SHADER"..0x90ED
     )
 
-    IntConstant(
+    ints(
         "DISPATCH_INDIRECT_BUFFER"..0x90EE
     )
 
-    IntConstant(
+    ints(
         "DISPATCH_INDIRECT_BUFFER_BINDING"..0x90EF
     )
 
-    IntConstant(
+    ints(
         "COMPUTE_SHADER_BIT"..0x00000020
     )
 
@@ -162,16 +162,16 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // KHR_debug
 
-    IntConstant(
+    ints(
         "DEBUG_OUTPUT"..0x92E0,
         "DEBUG_OUTPUT_SYNCHRONOUS"..0x8242
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAG_DEBUG_BIT"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "MAX_DEBUG_MESSAGE_LENGTH"..0x9143,
         "MAX_DEBUG_LOGGED_MESSAGES"..0x9144,
         "DEBUG_LOGGED_MESSAGES"..0x9145,
@@ -181,12 +181,12 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "MAX_LABEL_LENGTH"..0x82E8
     )
 
-    IntConstant(
+    ints(
         "DEBUG_CALLBACK_FUNCTION"..0x8244,
         "DEBUG_CALLBACK_USER_PARAM"..0x8245
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SOURCE_API"..0x8246,
         "DEBUG_SOURCE_WINDOW_SYSTEM"..0x8247,
         "DEBUG_SOURCE_SHADER_COMPILER"..0x8248,
@@ -195,7 +195,7 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "DEBUG_SOURCE_OTHER"..0x824B
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_ERROR"..0x824C,
         "DEBUG_TYPE_DEPRECATED_BEHAVIOR"..0x824D,
         "DEBUG_TYPE_UNDEFINED_BEHAVIOR"..0x824E,
@@ -205,19 +205,19 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "DEBUG_TYPE_MARKER"..0x8268
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_PUSH_GROUP"..0x8269,
         "DEBUG_TYPE_POP_GROUP"..0x826A
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SEVERITY_HIGH"..0x9146,
         "DEBUG_SEVERITY_MEDIUM"..0x9147,
         "DEBUG_SEVERITY_LOW"..0x9148,
         "DEBUG_SEVERITY_NOTIFICATION"..0x826B
     )
 
-    IntConstant(
+    ints(
         "BUFFER"..0x82E0,
         "SHADER"..0x82E1,
         "PROGRAM"..0x82E2,
@@ -317,13 +317,13 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_explicit_uniform_location
 
-    IntConstant(
+    ints(
         "MAX_UNIFORM_LOCATIONS"..0x826E
     )
 
     // ARB_framebuffer_no_attachments
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_DEFAULT_WIDTH"..0x9310,
         "FRAMEBUFFER_DEFAULT_HEIGHT"..0x9311,
         "FRAMEBUFFER_DEFAULT_LAYERS"..0x9312,
@@ -331,7 +331,7 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "FRAMEBUFFER_DEFAULT_FIXED_SAMPLE_LOCATIONS"..0x9314
     )
 
-    IntConstant(
+    ints(
         "MAX_FRAMEBUFFER_WIDTH"..0x9315,
         "MAX_FRAMEBUFFER_HEIGHT"..0x9316,
         "MAX_FRAMEBUFFER_LAYERS"..0x9317,
@@ -356,7 +356,7 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_internalformat_query2
 
-    IntConstant(
+    ints(
         "INTERNALFORMAT_SUPPORTED"..0x826F,
         "INTERNALFORMAT_PREFERRED"..0x8270,
         "INTERNALFORMAT_RED_SIZE"..0x8271,
@@ -428,7 +428,7 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "VIEW_COMPATIBILITY_CLASS"..0x82B6
     )
 
-    IntConstant(
+    ints(
         "FULL_SUPPORT"..0x82B7,
         "CAVEAT_SUPPORT"..0x82B8,
         "IMAGE_CLASS_4_X_32"..0x82B9,
@@ -553,7 +553,7 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_program_interface_query
 
-    IntConstant(
+    ints(
         "UNIFORM"..0x92E1,
         "UNIFORM_BLOCK"..0x92E2,
         "PROGRAM_INPUT"..0x92E3,
@@ -575,14 +575,14 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "TRANSFORM_FEEDBACK_VARYING"..0x92F4
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_RESOURCES"..0x92F5,
         "MAX_NAME_LENGTH"..0x92F6,
         "MAX_NUM_ACTIVE_VARIABLES"..0x92F7,
         "MAX_NUM_COMPATIBLE_SUBROUTINES"..0x92F8
     )
 
-    IntConstant(
+    ints(
         "NAME_LENGTH"..0x92F9,
         "TYPE"..0x92FA,
         "ARRAY_SIZE"..0x92FB,
@@ -668,20 +668,20 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_shader_storage_buffer_object
 
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BUFFER"..0x90D2
     )
 
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BUFFER_BINDING"..0x90D3
     )
 
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BUFFER_START"..0x90D4,
         "SHADER_STORAGE_BUFFER_SIZE"..0x90D5
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_SHADER_STORAGE_BLOCKS"..0x90D6,
         "MAX_GEOMETRY_SHADER_STORAGE_BLOCKS"..0x90D7,
         "MAX_TESS_CONTROL_SHADER_STORAGE_BLOCKS"..0x90D8,
@@ -694,11 +694,11 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
         "SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT"..0x90DF
     )
 
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BARRIER_BIT"..0x2000
     )
 
-    IntConstant(
+    ints(
         "MAX_COMBINED_SHADER_OUTPUT_RESOURCES"..0x8F39
     )
 
@@ -712,18 +712,18 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_stencil_texturing
 
-    IntConstant(
+    ints(
         "DEPTH_STENCIL_TEXTURE_MODE"..0x90EA
     )
 
     // ARB_texture_buffer_range
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_OFFSET"..0x919D,
         "TEXTURE_BUFFER_SIZE"..0x919E
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_OFFSET_ALIGNMENT"..0x919F
     )
 
@@ -764,7 +764,7 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_texture_view
 
-    IntConstant(
+    ints(
         "TEXTURE_VIEW_MIN_LEVEL"..0x82DB,
         "TEXTURE_VIEW_NUM_LEVELS"..0x82DC,
         "TEXTURE_VIEW_MIN_LAYER"..0x82DD,
@@ -786,19 +786,19 @@ val GL43C = "GL43C".nativeClassGL("GL43C") {
 
     // ARB_vertex_attrib_binding
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_BINDING"..0x82D4,
         "VERTEX_ATTRIB_RELATIVE_OFFSET"..0x82D5
     )
 
-    IntConstant(
+    ints(
         "VERTEX_BINDING_DIVISOR"..0x82D6,
         "VERTEX_BINDING_OFFSET"..0x82D7,
         "VERTEX_BINDING_STRIDE"..0x82D8,
         "VERTEX_BINDING_BUFFER"..0x8F4F
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_ATTRIB_RELATIVE_OFFSET"..0x82D9,
         "MAX_VERTEX_ATTRIB_BINDINGS"..0x82DA
     )

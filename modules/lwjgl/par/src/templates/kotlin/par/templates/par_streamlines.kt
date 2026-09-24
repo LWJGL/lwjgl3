@@ -19,14 +19,14 @@ DISABLE_WARNINGS()
 #include "par_streamlines.h"
 ENABLE_WARNINGS()""")
 
-    EnumConstant(
-        "PAR_U_MODE_NORMALIZED_DISTANCE".enum,
-        "PAR_U_MODE_DISTANCE".enum,
-        "PAR_U_MODE_SEGMENT_INDEX".enum,
-        "PAR_U_MODE_SEGMENT_FRACTION".enum
+    "parsl_u_mode".enum(
+        "PAR_U_MODE_NORMALIZED_DISTANCE",
+        "PAR_U_MODE_DISTANCE",
+        "PAR_U_MODE_SEGMENT_INDEX",
+        "PAR_U_MODE_SEGMENT_FRACTION"
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "FLAG_WIREFRAME".."1 << 0",
         "FLAG_ANNOTATIONS".."1 << 1",
         "FLAG_SPINE_LENGTHS".."1 << 2",

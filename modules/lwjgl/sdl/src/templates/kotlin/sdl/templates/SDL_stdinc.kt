@@ -8,9 +8,9 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_stdinc = "SDLStdinc".nativeClassSDL("SDL_stdinc") {
-    FloatConstant("FLT_EPSILON".."1.1920928955078125e-07F")
+    floats("FLT_EPSILON".."1.1920928955078125e-07F")
 
-    IntConstant("INVALID_UNICODE_CODEPOINT".."0xFFFD")
+    ints("INVALID_UNICODE_CODEPOINT".."0xFFFD")
 
     void.p(
         "malloc",

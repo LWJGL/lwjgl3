@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_internalformat_sample_query = "NVInternalformatSampleQuery".nativeClassGL("NV_internalformat_sample_query", postfix = NV) {
-    IntConstant(
+    ints(
         "MULTISAMPLES_NV"..0x9371,
         "SUPERSAMPLE_SCALE_X_NV"..0x9372,
         "SUPERSAMPLE_SCALE_Y_NV"..0x9373,

@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_external_fence = "KHRExternalFence".nativeClassVK("KHR_external_fence", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_EXTERNAL_FENCE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_EXTERNAL_FENCE_EXTENSION_NAME".."VK_KHR_external_fence"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_EXPORT_FENCE_CREATE_INFO_KHR".."1000113000"
     )
 
-    EnumConstant(
-        "FENCE_IMPORT_TEMPORARY_BIT_KHR".enum(0x00000001)
+    VkFenceImportFlagBitsKHR.values(
+        "FENCE_IMPORT_TEMPORARY_BIT_KHR"..0x00000001
     )
 }

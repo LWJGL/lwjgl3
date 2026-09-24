@@ -8,109 +8,109 @@ import opus.*
 import org.lwjgl.generator.*
 
 val Opus = "Opus".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_", binding = OPUS_BINDING) {
-    EnumConstant(
-        "OK".enum("0"),
-        "BAD_ARG".enum("-1"),
-        "BUFFER_TOO_SMALL".enum("-2"),
-        "INTERNAL_ERROR".enum("-3"),
-        "INVALID_PACKET".enum("-4"),
-        "UNIMPLEMENTED".enum("-5"),
-        "INVALID_STATE".enum("-6"),
-        "ALLOC_FAIL".enum("-7")
+    ints(
+        "OK".."0",
+        "BAD_ARG".."-1",
+        "BUFFER_TOO_SMALL".."-2",
+        "INTERNAL_ERROR".."-3",
+        "INVALID_PACKET".."-4",
+        "UNIMPLEMENTED".."-5",
+        "INVALID_STATE".."-6",
+        "ALLOC_FAIL".."-7"
     )
 
-    EnumConstant(
-        "SET_APPLICATION_REQUEST".enum("4000"),
-        "GET_APPLICATION_REQUEST".enum,
-        "SET_BITRATE_REQUEST".enum,
-        "GET_BITRATE_REQUEST".enum,
-        "SET_MAX_BANDWIDTH_REQUEST".enum,
-        "GET_MAX_BANDWIDTH_REQUEST".enum,
-        "SET_VBR_REQUEST".enum,
-        "GET_VBR_REQUEST".enum,
-        "SET_BANDWIDTH_REQUEST".enum,
-        "GET_BANDWIDTH_REQUEST".enum,
-        "SET_COMPLEXITY_REQUEST".enum,
-        "GET_COMPLEXITY_REQUEST".enum,
-        "SET_INBAND_FEC_REQUEST".enum,
-        "GET_INBAND_FEC_REQUEST".enum,
-        "SET_PACKET_LOSS_PERC_REQUEST".enum,
-        "GET_PACKET_LOSS_PERC_REQUEST".enum,
-        "SET_DTX_REQUEST".enum,
-        "GET_DTX_REQUEST".enum,
-        "SET_VBR_CONSTRAINT_REQUEST".enum("4020"),
-        "GET_VBR_CONSTRAINT_REQUEST".enum,
-        "SET_FORCE_CHANNELS_REQUEST".enum,
-        "GET_FORCE_CHANNELS_REQUEST".enum,
-        "SET_SIGNAL_REQUEST".enum,
-        "GET_SIGNAL_REQUEST".enum,
-        "GET_LOOKAHEAD_REQUEST".enum("4027"),
-        "RESET_STATE".enum,
-        "GET_SAMPLE_RATE_REQUEST".enum,
-        "GET_FINAL_RANGE_REQUEST".enum("4031"),
-        "GET_PITCH_REQUEST".enum("4033"),
-        "SET_GAIN_REQUEST".enum,
-        "GET_GAIN_REQUEST".enum("4045"), /* Should have been 4035 */
-        "SET_LSB_DEPTH_REQUEST".enum("4036"),
-        "GET_LSB_DEPTH_REQUEST".enum,
-        "GET_LAST_PACKET_DURATION_REQUEST".enum("4039"),
-        "SET_EXPERT_FRAME_DURATION_REQUEST".enum,
-        "GET_EXPERT_FRAME_DURATION_REQUEST".enum,
-        "SET_PREDICTION_DISABLED_REQUEST".enum,
-        "GET_PREDICTION_DISABLED_REQUEST".enum,
+    ints(
+        "SET_APPLICATION_REQUEST".."4000",
+        "GET_APPLICATION_REQUEST".."4001",
+        "SET_BITRATE_REQUEST".."4002",
+        "GET_BITRATE_REQUEST".."4003",
+        "SET_MAX_BANDWIDTH_REQUEST".."4004",
+        "GET_MAX_BANDWIDTH_REQUEST".."4005",
+        "SET_VBR_REQUEST".."4006",
+        "GET_VBR_REQUEST".."4007",
+        "SET_BANDWIDTH_REQUEST".."4008",
+        "GET_BANDWIDTH_REQUEST".."4009",
+        "SET_COMPLEXITY_REQUEST".."4010",
+        "GET_COMPLEXITY_REQUEST".."4011",
+        "SET_INBAND_FEC_REQUEST".."4012",
+        "GET_INBAND_FEC_REQUEST".."4013",
+        "SET_PACKET_LOSS_PERC_REQUEST".."4014",
+        "GET_PACKET_LOSS_PERC_REQUEST".."4015",
+        "SET_DTX_REQUEST".."4016",
+        "GET_DTX_REQUEST".."4017",
+        "SET_VBR_CONSTRAINT_REQUEST".."4020",
+        "GET_VBR_CONSTRAINT_REQUEST".."4021",
+        "SET_FORCE_CHANNELS_REQUEST".."4022",
+        "GET_FORCE_CHANNELS_REQUEST".."4023",
+        "SET_SIGNAL_REQUEST".."4024",
+        "GET_SIGNAL_REQUEST".."4025",
+        "GET_LOOKAHEAD_REQUEST".."4027",
+        "RESET_STATE".."4028",
+        "GET_SAMPLE_RATE_REQUEST".."4029",
+        "GET_FINAL_RANGE_REQUEST".."4031",
+        "GET_PITCH_REQUEST".."4033",
+        "SET_GAIN_REQUEST".."4034",
+        "GET_GAIN_REQUEST".."4045", /* Should have been 4035 */
+        "SET_LSB_DEPTH_REQUEST".."4036",
+        "GET_LSB_DEPTH_REQUEST".."4037",
+        "GET_LAST_PACKET_DURATION_REQUEST".."4039",
+        "SET_EXPERT_FRAME_DURATION_REQUEST".."4040",
+        "GET_EXPERT_FRAME_DURATION_REQUEST".."4041",
+        "SET_PREDICTION_DISABLED_REQUEST".."4042",
+        "GET_PREDICTION_DISABLED_REQUEST".."4043",
         /* Don't use 4045, it's already taken by OPUS_GET_GAIN_REQUEST */
-        "SET_PHASE_INVERSION_DISABLED_REQUEST".enum("4046"),
-        "GET_PHASE_INVERSION_DISABLED_REQUEST".enum,
-        "GET_IN_DTX_REQUEST".enum("4049"),
-        "SET_DRED_DURATION_REQUEST".enum("4050"),
-        "GET_DRED_DURATION_REQUEST".enum,
-        "SET_DNN_BLOB_REQUEST".enum,
+        "SET_PHASE_INVERSION_DISABLED_REQUEST".."4046",
+        "GET_PHASE_INVERSION_DISABLED_REQUEST".."4047",
+        "GET_IN_DTX_REQUEST".."4049",
+        "SET_DRED_DURATION_REQUEST".."4050",
+        "GET_DRED_DURATION_REQUEST".."4051",
+        "SET_DNN_BLOB_REQUEST".."4052",
         /*#define OPUS_GET_DNN_BLOB_REQUEST 4053 */
-        "SET_OSCE_BWE_REQUEST".enum("4054"),
-        "GET_OSCE_BWE_REQUEST".enum,
-        "SET_QEXT_REQUEST".enum,
-        "GET_QEXT_REQUEST".enum,
-        "SET_IGNORE_EXTENSIONS_REQUEST".enum,
-        "GET_IGNORE_EXTENSIONS_REQUEST".enum
+        "SET_OSCE_BWE_REQUEST".."4054",
+        "GET_OSCE_BWE_REQUEST".."4055",
+        "SET_QEXT_REQUEST".."4056",
+        "GET_QEXT_REQUEST".."4057",
+        "SET_IGNORE_EXTENSIONS_REQUEST".."4058",
+        "GET_IGNORE_EXTENSIONS_REQUEST".."4059"
     )
 
-    IntConstant(
+    ints(
         "AUTO".."-1000",
         "BITRATE_MAX".."-1"
     )
 
-    EnumConstant(
-        "APPLICATION_VOIP".enum("2048"),
-        "APPLICATION_AUDIO".enum,
-        "APPLICATION_RESTRICTED_LOWDELAY".enum("2051"),
-        "APPLICATION_RESTRICTED_SILK".enum,
-        "APPLICATION_RESTRICTED_CELT".enum
+    ints(
+        "APPLICATION_VOIP".."2048",
+        "APPLICATION_AUDIO".."2049",
+        "APPLICATION_RESTRICTED_LOWDELAY".."2051",
+        "APPLICATION_RESTRICTED_SILK".."2052",
+        "APPLICATION_RESTRICTED_CELT".."2053"
     )
 
-    EnumConstant(
-        "SIGNAL_VOICE".enum("3001"),
-        "SIGNAL_MUSIC".enum
+    ints(
+        "SIGNAL_VOICE".."3001",
+        "SIGNAL_MUSIC".."3002"
     )
 
-    EnumConstant(
-        "BANDWIDTH_NARROWBAND".enum("1101"),
-        "BANDWIDTH_MEDIUMBAND".enum,
-        "BANDWIDTH_WIDEBAND".enum,
-        "BANDWIDTH_SUPERWIDEBAND".enum,
-        "BANDWIDTH_FULLBAND".enum
+    ints(
+        "BANDWIDTH_NARROWBAND".."1101",
+        "BANDWIDTH_MEDIUMBAND".."1102",
+        "BANDWIDTH_WIDEBAND".."1103",
+        "BANDWIDTH_SUPERWIDEBAND".."1104",
+        "BANDWIDTH_FULLBAND".."1105"
     )
 
-    EnumConstant(
-        "FRAMESIZE_ARG".enum("5000"),
-        "FRAMESIZE_2_5_MS".enum,
-        "FRAMESIZE_5_MS".enum,
-        "FRAMESIZE_10_MS".enum,
-        "FRAMESIZE_20_MS".enum,
-        "FRAMESIZE_40_MS".enum,
-        "FRAMESIZE_60_MS".enum,
-        "FRAMESIZE_80_MS".enum,
-        "FRAMESIZE_100_MS".enum,
-        "FRAMESIZE_120_MS".enum
+    ints(
+        "FRAMESIZE_ARG".."5000",
+        "FRAMESIZE_2_5_MS".."5001",
+        "FRAMESIZE_5_MS".."5002",
+        "FRAMESIZE_10_MS".."5003",
+        "FRAMESIZE_20_MS".."5004",
+        "FRAMESIZE_40_MS".."5005",
+        "FRAMESIZE_60_MS".."5006",
+        "FRAMESIZE_80_MS".."5007",
+        "FRAMESIZE_100_MS".."5008",
+        "FRAMESIZE_120_MS".."5009"
     )
 
     int(

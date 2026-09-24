@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_fence = "NVFence".nativeClassGLES("NV_fence", postfix = NV) {
-    IntConstant(
+    ints(
         "ALL_COMPLETED_NV"..0x84F2
     )
 
-    IntConstant(
+    ints(
         "FENCE_STATUS_NV"..0x84F3,
         "FENCE_CONDITION_NV"..0x84F4
     )

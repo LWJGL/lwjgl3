@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_pipeline_binary = "KHRPipelineBinary".nativeClassVK("KHR_pipeline_binary", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PIPELINE_BINARY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_PIPELINE_BINARY_EXTENSION_NAME".."VK_KHR_pipeline_binary"
     )
 
-    EnumConstant(
+    ints(
         "MAX_PIPELINE_BINARY_KEY_SIZE_KHR".."32"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_BINARY_FEATURES_KHR".."1000483000",
         "STRUCTURE_TYPE_PIPELINE_BINARY_CREATE_INFO_KHR".."1000483001",
         "STRUCTURE_TYPE_PIPELINE_BINARY_INFO_KHR".."1000483002",
@@ -34,17 +34,17 @@ val KHR_pipeline_binary = "KHRPipelineBinary".nativeClassVK("KHR_pipeline_binary
         "STRUCTURE_TYPE_PIPELINE_BINARY_HANDLES_INFO_KHR".."1000483009"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_PIPELINE_BINARY_KHR".."1000483000"
     )
 
-    EnumConstant(
+    VkResult.values(
         "PIPELINE_BINARY_MISSING_KHR".."1000483000",
         "ERROR_NOT_ENOUGH_SPACE_KHR".."-1000483000"
     )
 
-    EnumConstantLong(
-        "PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR".enum(0x80000000L)
+    VkPipelineCreateFlagBits2KHR.values(
+        "PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR"..0x80000000L
     )
 
     VkResult(

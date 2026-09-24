@@ -19,6 +19,7 @@ Type system (- interface * concrete):
         - ScalarType
             * PrimitiveType
                 * IntegerType
+                    * EnumType
                 * CharType
             * PointerType (mapped to raw pointer)
         - AggregateType
@@ -99,7 +100,7 @@ open class PrimitiveType(name: String, mapping: PrimitiveMapping) : BaseType(nam
 }
 
 // Specialization for integers.
-open class IntegerType(name: String, mapping: PrimitiveMapping, val unsigned: Boolean = false) : PrimitiveType(name, mapping) {
+open class IntegerType(name: String, mapping: PrimitiveMapping, open val unsigned: Boolean = false) : PrimitiveType(name, mapping) {
     init {
         when (mapping) {
             PrimitiveMapping.BYTE,
@@ -127,8 +128,47 @@ open class IntegerType(name: String, mapping: PrimitiveMapping, val unsigned: Bo
             else                     -> throw IllegalStateException(this.toString())
         }
 }
-val String.enumType get() = IntegerType(this, PrimitiveMapping.INT, unsigned = true)
-fun String.enumType(type: IntegerType) = typedef(type, this)
+
+/** An enum whose integer representation is inferred from its constants, unless an underlying type is specified explicitly. */
+class EnumType private constructor(name: String, private val state: State) : IntegerType(name, PrimitiveMapping.INT) {
+    private class State(val type: IntegerType?) {
+        var hasNegative = false
+        var hasPositive31Bit = false
+        var has64Bit = false
+    }
+
+    internal constructor(name: String, type: IntegerType? = null) : this(name, State(type))
+
+    override val mapping: PrimitiveMapping
+        get() = state.type?.mapping ?: if (state.has64Bit || (state.hasNegative && state.hasPositive31Bit))
+            PrimitiveMapping.LONG
+        else
+            PrimitiveMapping.INT
+
+    override val unsigned: Boolean
+        get() = state.type?.unsigned ?: !state.hasNegative
+
+    override val const by lazy { alias(name.const) }
+
+    internal fun alias(name: String) = EnumType(name, state)
+
+    internal fun add(value: Long) {
+        state.hasNegative = state.hasNegative || value < 0L
+        state.hasPositive31Bit = state.hasPositive31Bit || Int.MAX_VALUE.toLong() < value
+        state.has64Bit = state.has64Bit || value < Int.MIN_VALUE.toLong() || 0xFFFF_FFFFL < value
+    }
+}
+val String.enum get() = EnumType(this)
+/** Specifies the underlying type explicitly, e.g. when enum values are unparseable expressions or unsigned 64-bit bit patterns. */
+fun String.enum(type: IntegerType): EnumType {
+    if (type.mapping.bytes < 4) {
+        throw IllegalArgumentException("The underlying type of an enum must be at least 32 bits: $this -> $type")
+    }
+    return EnumType(this, type)
+}
+
+/** Creates an independent anonymous enum for each value block. */
+val enum get() = ANONYMOUS.enum
 
 // Specialization for string characters.
 class CharType(name: String, mapping: CharMapping) : PrimitiveType(name, mapping) {
@@ -152,6 +192,7 @@ class CArrayType<T : DataType> internal constructor(
     val elementType: T,
     val dimensions: Array<String>
 ) : BaseType(name, elementType.mapping), AggregateType {
+    override val mapping: TypeMapping get() = elementType.mapping
     /*override val p by lazy {
         PointerType("${elementType.name}(*)[$size]", PointerMapping.DATA_POINTER, elementType = this, includesPointer = true)
     }*/
@@ -210,7 +251,8 @@ open class PointerType<T : NativeType> internal constructor(
     },
     mapping
 ), ScalarType, ReferenceType {
-    override val mapping: PointerMapping get() = super.mapping as PointerMapping
+    override val mapping: PointerMapping
+        get() = if (elementType is EnumType) elementType.mapping.toPointer else super.mapping as PointerMapping
     override val javaMethodType: String
         get() = if (elementType is StructType)
             elementType.definition.className
@@ -267,9 +309,10 @@ class FunctionType internal constructor(
 
 // typedefs
 fun typedef(@Suppress("unused") typedef: OpaqueType, name: String) = OpaqueType(name)
-fun typedef(typedef: PrimitiveType, name: String) = PrimitiveType(name, typedef.mapping)
+fun typedef(typedef: PrimitiveType, name: String) = if (typedef is EnumType) typedef.alias(name) else PrimitiveType(name, typedef.mapping)
 fun typedef(typedef: CharType, name: String) = CharType(name, typedef.mapping)
-fun typedef(typedef: IntegerType, name: String) = IntegerType(name, typedef.mapping, typedef.unsigned)
+fun typedef(typedef: IntegerType, name: String) = if (typedef is EnumType) typedef.alias(name) else IntegerType(name, typedef.mapping, typedef.unsigned)
+fun typedef(typedef: EnumType, name: String) = typedef.alias(name)
 fun <T: DataType> typedef(typedef: CArrayType<T>, name: String) = CArrayType(name, typedef.elementType, typedef.dimensions)
 fun <T: NativeType> typedef(typedef: PointerType<T>, name: String) = PointerType(name, typedef.mapping, true, typedef.elementType)
 fun typedef(typedef: CharSequenceType, name: String) = CharSequenceType(name, typedef.mapping, true, typedef.elementType)

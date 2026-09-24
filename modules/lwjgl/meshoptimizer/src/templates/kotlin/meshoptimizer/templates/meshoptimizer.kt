@@ -13,7 +13,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
 
     cpp = true
 
-    IntConstant("MESHOPTIMIZER_VERSION".."1020").noPrefix()
+    ints("MESHOPTIMIZER_VERSION".."1020").noPrefix()
 
     size_t(
         "generateVertexRemap",
@@ -410,11 +410,11 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         size_t("stride")
     )
 
-    EnumConstant(
-        "EncodeExpSeparate".enum("0"),
-        "EncodeExpSharedVector".enum,
-        "EncodeExpSharedComponent".enum,
-        "EncodeExpClamped".enum
+    meshopt_EncodeExpMode.values(
+        "EncodeExpSeparate".."0",
+        "EncodeExpSharedVector",
+        "EncodeExpSharedComponent",
+        "EncodeExpClamped"
     )
 
     void(
@@ -458,20 +458,20 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         Check("count * 4")..float.const.p("data")
     )
 
-    EnumConstant(
-        "SimplifyLockBorder".enum("1 << 0"),
-        "SimplifySparse".enum("1 << 1"),
-        "SimplifyErrorAbsolute".enum("1 << 2"),
-        "SimplifyPrune".enum("1 << 3"),
-        "SimplifyRegularize".enum("1 << 4"),
-        "SimplifyPermissive".enum("1 << 5"),
-        "SimplifyRegularizeLight".enum("1 << 6")
+    enum.values(
+        "SimplifyLockBorder".."1 << 0",
+        "SimplifySparse".."1 << 1",
+        "SimplifyErrorAbsolute".."1 << 2",
+        "SimplifyPrune".."1 << 3",
+        "SimplifyRegularize".."1 << 4",
+        "SimplifyPermissive".."1 << 5",
+        "SimplifyRegularizeLight".."1 << 6"
     )
 
-    EnumConstant(
-        "SimplifyVertex_Lock".enum("1 << 0"),
-        "SimplifyVertex_Protect".enum("1 << 1"),
-        "SimplifyVertex_Priority".enum("1 << 2")
+    enum.values(
+        "SimplifyVertex_Lock".."1 << 0",
+        "SimplifyVertex_Protect".."1 << 1",
+        "SimplifyVertex_Priority".."1 << 2"
     )
 
     size_t(
@@ -891,7 +891,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
      */
     //void generateTangents(float* result, const unsigned int* indices, size_t index_count, const float* vertex_positions, size_t vertex_count, size_t vertex_positions_stride, const float* vertex_normals, size_t vertex_normals_stride, const float* vertex_uvs, size_t vertex_uvs_stride, unsigned int options);
 
-    IntConstant(
+    ints(
         "TangentCompatible".."1 << 0",
         "TangentZeroFallback".."1 << 1"
     )

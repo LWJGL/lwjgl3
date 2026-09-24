@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_map_buffer_range = "EXTMapBufferRange".nativeClassGLES("EXT_map_buffer_range", postfix = EXT) {
-    IntConstant(
+    ints(
         "MAP_READ_BIT_EXT"..0x0001,
         "MAP_WRITE_BIT_EXT"..0x0002,
         "MAP_INVALIDATE_RANGE_BIT_EXT"..0x0004,

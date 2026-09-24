@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_draw_buffers = "NVDrawBuffers".nativeClassGLES("NV_draw_buffers", postfix = NV) {
-    IntConstant(
+    ints(
         "MAX_DRAW_BUFFERS_NV"..0x8824,
         "DRAW_BUFFER0_NV"..0x8825,
         "DRAW_BUFFER1_NV"..0x8826,
@@ -28,7 +28,7 @@ val NV_draw_buffers = "NVDrawBuffers".nativeClassGLES("NV_draw_buffers", postfix
         "DRAW_BUFFER15_NV"..0x8834
     )
 
-    IntConstant(
+    ints(
         "COLOR_ATTACHMENT0_NV"..0x8CE0,
         "COLOR_ATTACHMENT1_NV"..0x8CE1,
         "COLOR_ATTACHMENT2_NV"..0x8CE2,

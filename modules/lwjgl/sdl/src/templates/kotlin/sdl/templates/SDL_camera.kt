@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_camera = "SDLCamera".nativeClassSDL("SDL_camera") {
-    EnumConstant(
-        "CAMERA_POSITION_UNKNOWN".enum("0"),
-        "CAMERA_POSITION_FRONT_FACING".enum,
-        "CAMERA_POSITION_BACK_FACING".enum
+    SDL_CameraPosition.values(
+        "CAMERA_POSITION_UNKNOWN".."0",
+        "CAMERA_POSITION_FRONT_FACING",
+        "CAMERA_POSITION_BACK_FACING"
     )
 
-    EnumConstant(
-        "CAMERA_PERMISSION_STATE_DENIED".enum("-1"),
-        "CAMERA_PERMISSION_STATE_PENDING".enum,
-        "CAMERA_PERMISSION_STATE_APPROVED".enum
+    SDL_CameraPermissionState.values(
+        "CAMERA_PERMISSION_STATE_DENIED".."-1",
+        "CAMERA_PERMISSION_STATE_PENDING",
+        "CAMERA_PERMISSION_STATE_APPROVED"
     )
 
     int(

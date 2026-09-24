@@ -9,7 +9,7 @@ import opengl.*
 import core.linux.*
 
 val GLX_EXT_swap_control = "GLXEXTSwapControl".nativeClassGLX("GLX_EXT_swap_control", EXT) {
-    IntConstant(
+    ints(
         "SWAP_INTERVAL_EXT"..0x20F1,
         "MAX_SWAP_INTERVAL_EXT"..0x20F2
     )

@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_properties = "SDLProperties".nativeClassSDL("SDL_properties") {
-    EnumConstant(
-        "PROPERTY_TYPE_INVALID".enum(0),
-        "PROPERTY_TYPE_POINTER".enum,
-        "PROPERTY_TYPE_STRING".enum,
-        "PROPERTY_TYPE_NUMBER".enum,
-        "PROPERTY_TYPE_FLOAT".enum,
-        "PROPERTY_TYPE_BOOLEAN".enum
+    SDL_PropertyType.values(
+        "PROPERTY_TYPE_INVALID"..0,
+        "PROPERTY_TYPE_POINTER",
+        "PROPERTY_TYPE_STRING",
+        "PROPERTY_TYPE_NUMBER",
+        "PROPERTY_TYPE_FLOAT",
+        "PROPERTY_TYPE_BOOLEAN"
     )
 
-    StringConstant(
+    strings(
         "PROP_NAME_STRING".."SDL.name"
     )
 

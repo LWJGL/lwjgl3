@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_fragment_coverage_to_color = "NVFragmentCoverageToColor".nativeClassGLES("NV_fragment_coverage_to_color", postfix = NV) {
-    IntConstant(
+    ints(
         "FRAGMENT_COVERAGE_TO_COLOR_NV"..0x92DD
     )
 
-    IntConstant(
+    ints(
         "FRAGMENT_COVERAGE_COLOR_NV"..0x92DE
     )
 

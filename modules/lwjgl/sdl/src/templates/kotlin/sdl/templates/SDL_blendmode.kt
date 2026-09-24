@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_blendmode = "SDLBlendMode".nativeClassSDL("SDL_blendmode") {
-    IntConstant(
+    ints(
         "BLENDMODE_NONE".."0x00000000",
         "BLENDMODE_BLEND".."0x00000001",
         "BLENDMODE_BLEND_PREMULTIPLIED".."0x00000010",
@@ -19,25 +19,25 @@ val SDL_blendmode = "SDLBlendMode".nativeClassSDL("SDL_blendmode") {
         "BLENDMODE_INVALID".."0x7FFFFFFF"
     )
 
-    EnumConstant(
-        "BLENDOPERATION_ADD".enum(0x1),
-        "BLENDOPERATION_SUBTRACT".enum,
-        "BLENDOPERATION_REV_SUBTRACT".enum,
-        "BLENDOPERATION_MINIMUM".enum,
-        "BLENDOPERATION_MAXIMUM".enum
+    SDL_BlendOperation.values(
+        "BLENDOPERATION_ADD"..0x1,
+        "BLENDOPERATION_SUBTRACT",
+        "BLENDOPERATION_REV_SUBTRACT",
+        "BLENDOPERATION_MINIMUM",
+        "BLENDOPERATION_MAXIMUM"
     )
 
-    EnumConstant(
-        "BLENDFACTOR_ZERO".enum(0x1),
-        "BLENDFACTOR_ONE".enum,
-        "BLENDFACTOR_SRC_COLOR".enum,
-        "BLENDFACTOR_ONE_MINUS_SRC_COLOR".enum,
-        "BLENDFACTOR_SRC_ALPHA".enum,
-        "BLENDFACTOR_ONE_MINUS_SRC_ALPHA".enum,
-        "BLENDFACTOR_DST_COLOR".enum,
-        "BLENDFACTOR_ONE_MINUS_DST_COLOR".enum,
-        "BLENDFACTOR_DST_ALPHA".enum,
-        "BLENDFACTOR_ONE_MINUS_DST_ALPHA".enum
+    SDL_BlendFactor.values(
+        "BLENDFACTOR_ZERO"..0x1,
+        "BLENDFACTOR_ONE",
+        "BLENDFACTOR_SRC_COLOR",
+        "BLENDFACTOR_ONE_MINUS_SRC_COLOR",
+        "BLENDFACTOR_SRC_ALPHA",
+        "BLENDFACTOR_ONE_MINUS_SRC_ALPHA",
+        "BLENDFACTOR_DST_COLOR",
+        "BLENDFACTOR_ONE_MINUS_DST_COLOR",
+        "BLENDFACTOR_DST_ALPHA",
+        "BLENDFACTOR_ONE_MINUS_DST_ALPHA"
     )
 
     SDL_BlendMode(

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_headless_surface = "EXTHeadlessSurface".nativeClassVK("EXT_headless_surface", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_HEADLESS_SURFACE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_HEADLESS_SURFACE_EXTENSION_NAME".."VK_EXT_headless_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_HEADLESS_SURFACE_CREATE_INFO_EXT".."1000256000"
     )
 

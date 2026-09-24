@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_context_priority_realtime = "NVContextPriorityRealtime".nativeClassEGL("NV_context_priority_realtime", postfix = NV) {
-    IntConstant(
+    ints(
         "CONTEXT_PRIORITY_REALTIME_NV"..0x3357
     )
 }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_win32_surface = "KHRWin32Surface".nativeClassVK("KHR_win32_surface", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_WIN32_SURFACE_SPEC_VERSION".."6"
     )
 
-    StringConstant(
+    strings(
         "KHR_WIN32_SURFACE_EXTENSION_NAME".."VK_KHR_win32_surface"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR".."1000009000"
     )
 

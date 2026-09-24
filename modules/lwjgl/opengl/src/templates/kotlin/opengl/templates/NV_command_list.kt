@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_command_list = "NVCommandList".nativeClassGL("NV_command_list", postfix = NV) {
-    IntConstant(
+    ints(
         "TERMINATE_SEQUENCE_COMMAND_NV"..0x0000,
         "NOP_COMMAND_NV"..0x0001,
         "DRAW_ELEMENTS_COMMAND_NV"..0x0002,

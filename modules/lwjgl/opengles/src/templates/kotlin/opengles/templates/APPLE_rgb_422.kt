@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val APPLE_rgb_422 = "APPLERGB422".nativeClassGLES("APPLE_rgb_422", postfix = APPLE) {
-    IntConstant(
+    ints(
         "RGB_422_APPLE"..0x8A1F
     )
 
-    IntConstant(
+    ints(
         "RGB_RAW_422_APPLE"..0x8A51
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_SHORT_8_8_APPLE"..0x85BA,
         "UNSIGNED_SHORT_8_8_REV_APPLE"..0x85BB
     )

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_polygon_offset_clamp = "ARBPolygonOffsetClamp".nativeClassGL("ARB_polygon_offset_clamp", postfix = ARB) {
-    IntConstant(
+    ints(
         "POLYGON_OFFSET_CLAMP"..0x8E1B
     )
 

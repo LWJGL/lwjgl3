@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_blend_func_separate = "EXTBlendFuncSeparate".nativeClassGL("EXT_blend_func_separate", postfix = EXT) {
-    IntConstant(
+    ints(
         "BLEND_DST_RGB_EXT"..0x80C8,
         "BLEND_SRC_RGB_EXT"..0x80C9,
         "BLEND_DST_ALPHA_EXT"..0x80CA,

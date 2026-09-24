@@ -10,7 +10,7 @@ import opengles.BufferType.*
 
 val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
     extends = GLES31
-    IntConstant(
+    ints(
         "MULTISAMPLE_LINE_WIDTH_RANGE_ARB"..0x9381,
         "MULTISAMPLE_LINE_WIDTH_GRANULARITY_ARB"..0x9382
     )
@@ -18,7 +18,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
     // KHR_blend_equation_advanced
 
 
-    IntConstant(
+    ints(
         "MULTIPLY"..0x9294,
         "SCREEN"..0x9295,
         "OVERLAY"..0x9296,
@@ -62,16 +62,16 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // KHR_debug
 
-    IntConstant(
+    ints(
         "DEBUG_OUTPUT"..0x92E0,
         "DEBUG_OUTPUT_SYNCHRONOUS"..0x8242
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAG_DEBUG_BIT"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "MAX_DEBUG_MESSAGE_LENGTH"..0x9143,
         "MAX_DEBUG_LOGGED_MESSAGES"..0x9144,
         "DEBUG_LOGGED_MESSAGES"..0x9145,
@@ -81,12 +81,12 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         "MAX_LABEL_LENGTH"..0x82E8
     )
 
-    IntConstant(
+    ints(
         "DEBUG_CALLBACK_FUNCTION"..0x8244,
         "DEBUG_CALLBACK_USER_PARAM"..0x8245
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SOURCE_API"..0x8246,
         "DEBUG_SOURCE_WINDOW_SYSTEM"..0x8247,
         "DEBUG_SOURCE_SHADER_COMPILER"..0x8248,
@@ -95,7 +95,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         "DEBUG_SOURCE_OTHER"..0x824B
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_ERROR"..0x824C,
         "DEBUG_TYPE_DEPRECATED_BEHAVIOR"..0x824D,
         "DEBUG_TYPE_UNDEFINED_BEHAVIOR"..0x824E,
@@ -105,24 +105,24 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         "DEBUG_TYPE_MARKER"..0x8268
     )
 
-    IntConstant(
+    ints(
         "DEBUG_TYPE_PUSH_GROUP"..0x8269,
         "DEBUG_TYPE_POP_GROUP"..0x826A
     )
 
-    IntConstant(
+    ints(
         "DEBUG_SEVERITY_HIGH"..0x9146,
         "DEBUG_SEVERITY_MEDIUM"..0x9147,
         "DEBUG_SEVERITY_LOW"..0x9148,
         "DEBUG_SEVERITY_NOTIFICATION"..0x826B
     )
 
-    IntConstant(
+    ints(
         "STACK_UNDERFLOW"..0x0504,
         "STACK_OVERFLOW"..0x0503
     )
 
-    IntConstant(
+    ints(
         "BUFFER"..0x82E0,
         "SHADER"..0x82E1,
         "PROGRAM"..0x82E2,
@@ -330,22 +330,22 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_geometry_shader
 
-    IntConstant(
+    ints(
         "GEOMETRY_SHADER"..0x8DD9
     )
 
-    IntConstant(
+    ints(
         "GEOMETRY_SHADER_BIT"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "GEOMETRY_LINKED_VERTICES_OUT"..0x8916,
         "GEOMETRY_LINKED_INPUT_TYPE"..0x8917,
         "GEOMETRY_LINKED_OUTPUT_TYPE"..0x8918,
         "GEOMETRY_SHADER_INVOCATIONS"..0x887F
     )
 
-    IntConstant(
+    ints(
         "LAYER_PROVOKING_VERTEX"..0x825E,
         "MAX_GEOMETRY_UNIFORM_COMPONENTS"..0x8DDF,
         "MAX_GEOMETRY_UNIFORM_BLOCKS"..0x8A2C,
@@ -362,40 +362,40 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         "MAX_GEOMETRY_SHADER_STORAGE_BLOCKS"..0x90D7
     )
 
-    IntConstant(
+    ints(
         "FIRST_VERTEX_CONVENTION"..0x8E4D,
         "LAST_VERTEX_CONVENTION"..0x8E4E,
         "UNDEFINED_VERTEX"..0x8260
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVES_GENERATED"..0x8C87
     )
 
-    IntConstant(
+    ints(
         "LINES_ADJACENCY"..0xA,
         "LINE_STRIP_ADJACENCY"..0xB,
         "TRIANGLES_ADJACENCY"..0xC,
         "TRIANGLE_STRIP_ADJACENCY"..0xD
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_DEFAULT_LAYERS"..0x9312
     )
 
-    IntConstant(
+    ints(
         "MAX_FRAMEBUFFER_LAYERS"..0x9317
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_LAYER_TARGETS"..0x8DA8
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_LAYERED"..0x8DA7
     )
 
-    IntConstant(
+    ints(
         "REFERENCED_BY_GEOMETRY_SHADER"..0x9309
     )
 
@@ -410,7 +410,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_primitive_bounding_box
 
-    IntConstant(
+    ints(
         "PRIMITIVE_BOUNDING_BOX_ARB"..0x92BE
     )
 
@@ -429,28 +429,28 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // KHR_robustness
 
-    IntConstant(
+    ints(
         "CONTEXT_FLAGS"..0x821E,
         "CONTEXT_FLAG_ROBUST_ACCESS_BIT"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "GUILTY_CONTEXT_RESET"..0x8253,
         "INNOCENT_CONTEXT_RESET"..0x8254,
         "UNKNOWN_CONTEXT_RESET"..0x8255
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_ROBUST_ACCESS"..0x90F3,
         "RESET_NOTIFICATION_STRATEGY"..0x8256
     )
 
-    IntConstant(
+    ints(
         "LOSE_CONTEXT_ON_RESET"..0x8252,
         "NO_RESET_NOTIFICATION"..0x8261
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_LOST"..0x0507
     )
 
@@ -505,11 +505,11 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_sample_shading
 
-    IntConstant(
+    ints(
         "SAMPLE_SHADING"..0x8C36
     )
 
-    IntConstant(
+    ints(
         "MIN_SAMPLE_SHADING_VALUE"..0x8C37
     )
 
@@ -521,7 +521,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_multisample_interpolation_features
 
-    IntConstant(
+    ints(
         "MIN_FRAGMENT_INTERPOLATION_OFFSET"..0x8E5B,
         "MAX_FRAGMENT_INTERPOLATION_OFFSET"..0x8E5C,
         "FRAGMENT_INTERPOLATION_OFFSET_BITS"..0x8E5D
@@ -529,15 +529,15 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_tessellation_shader
 
-    IntConstant(
+    ints(
         "PATCHES"..0xE
     )
 
-    IntConstant(
+    ints(
         "PATCH_VERTICES"..0x8E72
     )
 
-    IntConstant(
+    ints(
         "TESS_CONTROL_OUTPUT_VERTICES"..0x8E75,
         "TESS_GEN_MODE"..0x8E76,
         "TESS_GEN_SPACING"..0x8E77,
@@ -545,17 +545,17 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         "TESS_GEN_POINT_MODE"..0x8E79
     )
 
-    IntConstant(
+    ints(
         "ISOLINES"..0x8E7A,
         "QUADS"..0x0007
     )
 
-    IntConstant(
+    ints(
         "FRACTIONAL_ODD"..0x8E7B,
         "FRACTIONAL_EVEN"..0x8E7C
     )
 
-    IntConstant(
+    ints(
         "MAX_PATCH_VERTICES"..0x8E7D,
         "MAX_TESS_GEN_LEVEL"..0x8E7E,
         "MAX_TESS_CONTROL_UNIFORM_COMPONENTS"..0x8E7F,
@@ -583,18 +583,18 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         "PRIMITIVE_RESTART_FOR_PATCHES_SUPPORTED"..0x8221
     )
 
-    IntConstant(
+    ints(
         "IS_PER_PATCH"..0x92E7,
         "REFERENCED_BY_TESS_CONTROL_SHADER"..0x9307,
         "REFERENCED_BY_TESS_EVALUATION_SHADER"..0x9308
     )
 
-    IntConstant(
+    ints(
         "TESS_EVALUATION_SHADER"..0x8E87,
         "TESS_CONTROL_SHADER"..0x8E88
     )
 
-    IntConstant(
+    ints(
         "TESS_CONTROL_SHADER_BIT"..0x00000008,
         "TESS_EVALUATION_SHADER_BIT"..0x00000010
     )
@@ -608,11 +608,11 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_texture_border_clamp
 
-    IntConstant(
+    ints(
         "TEXTURE_BORDER_COLOR"..0x1004
     )
 
-    IntConstant(
+    ints(
         "CLAMP_TO_BORDER"..0x812D
     )
 
@@ -682,15 +682,15 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_texture_buffer
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER"..0x8C2A
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_BINDING"..0x8C2A
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_BUFFER"..0x8DC2,
         "INT_SAMPLER_BUFFER"..0x8DD0,
         "UNSIGNED_INT_SAMPLER_BUFFER"..0x8DD8,
@@ -699,7 +699,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
         "UNSIGNED_INT_IMAGE_BUFFER"..0x9067
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BUFFER_DATA_STORE_BINDING"..0x8C2D,
         "TEXTURE_BUFFER_OFFSET"..0x919D,
         "TEXTURE_BUFFER_SIZE"..0x919E
@@ -725,7 +725,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // KHR_texture_compression_astc_ldr
 
-    IntConstant(
+    ints(
         "COMPRESSED_RGBA_ASTC_4x4"..0x93B0,
         "COMPRESSED_RGBA_ASTC_5x4"..0x93B1,
         "COMPRESSED_RGBA_ASTC_5x5"..0x93B2,
@@ -758,15 +758,15 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_texture_cube_map_array
 
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_ARRAY"..0x9009
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_CUBE_MAP_ARRAY"..0x900A
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_CUBE_MAP_ARRAY"..0x900C,
         "SAMPLER_CUBE_MAP_ARRAY_SHADOW"..0x900D,
         "INT_SAMPLER_CUBE_MAP_ARRAY"..0x900E,
@@ -778,15 +778,15 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
     // OES_texture_storage_multisample_2d_array
 
-    IntConstant(
+    ints(
         "TEXTURE_2D_MULTISAMPLE_ARRAY"..0x9102
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_2D_MULTISAMPLE_ARRAY"..0x9105
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_MULTISAMPLE_ARRAY"..0x910B,
         "INT_SAMPLER_2D_MULTISAMPLE_ARRAY"..0x910C,
         "UNSIGNED_INT_SAMPLER_2D_MULTISAMPLE_ARRAY"..0x910D

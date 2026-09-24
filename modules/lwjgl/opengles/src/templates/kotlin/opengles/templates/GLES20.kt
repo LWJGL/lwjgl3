@@ -9,7 +9,7 @@ import opengles.*
 import opengles.BufferType.*
 
 val GLES20 = "GLES20".nativeClassGLES("GLES20", postfix = "") {
-    IntConstant(
+    ints(
         "DEPTH_BUFFER_BIT"..0x00000100,
         "STENCIL_BUFFER_BIT"..0x00000400,
         "COLOR_BUFFER_BIT"..0x00004000,

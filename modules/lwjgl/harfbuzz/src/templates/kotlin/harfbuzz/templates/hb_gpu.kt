@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import harfbuzz.*
 
 val hb_gpu = "HarfBuzzGPU".nativeClass(Module.HARFBUZZ, prefix = "HB_GPU", prefixMethod = "hb_gpu_", binding = HARFBUZZ_GPU_BINDING) {
-    EnumConstant(
-        "SHADER_LANG_INVALID".enum("0"),
-        "SHADER_LANG_GLSL".enum,
-        "SHADER_LANG_WGSL".enum,
-        "SHADER_LANG_MSL".enum,
-        "SHADER_LANG_HLSL".enum
+    hb_gpu_shader_lang_t.values(
+        "SHADER_LANG_INVALID".."0",
+        "SHADER_LANG_GLSL",
+        "SHADER_LANG_WGSL",
+        "SHADER_LANG_MSL",
+        "SHADER_LANG_HLSL"
     )
 
-    EnumConstant(
-        "SHADER_STAGE_VERTEX".enum("0"),
-        "SHADER_STAGE_FRAGMENT".enum
+    hb_gpu_shader_stage_t.values(
+        "SHADER_STAGE_VERTEX".."0",
+        "SHADER_STAGE_FRAGMENT"
     )
 
     charUTF8.const.p(

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_composition_layer_equirect = "KHRCompositionLayerEquirect".nativeClassXR("KHR_composition_layer_equirect", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_composition_layer_equirect_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "KHR_COMPOSITION_LAYER_EQUIRECT_EXTENSION_NAME".."XR_KHR_composition_layer_equirect"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_EQUIRECT_KHR".."1000018000"
     )
 }

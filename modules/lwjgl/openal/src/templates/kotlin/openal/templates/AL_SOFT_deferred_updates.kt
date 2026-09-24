@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_deferred_updates = "SOFTDeferredUpdates".nativeClassAL("SOFT_deferred_updates", postfix = SOFT) {
-    IntConstant(
+    ints(
         "DEFERRED_UPDATES_SOFT"..0xC002
     )
 

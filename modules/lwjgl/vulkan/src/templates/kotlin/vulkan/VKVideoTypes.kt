@@ -12,19 +12,19 @@ val uint32_tb = PrimitiveType("uint32_t", PrimitiveMapping.BOOLEAN4)
 
 // vulkan_video_codec_h264std.h
 
-val StdVideoH264AspectRatioIdc = "StdVideoH264AspectRatioIdc".enumType
-val StdVideoH264CabacInitIdc = "StdVideoH264CabacInitIdc".enumType
-val StdVideoH264ChromaFormatIdc = "StdVideoH264ChromaFormatIdc".enumType
-val StdVideoH264DisableDeblockingFilterIdc = "StdVideoH264DisableDeblockingFilterIdc".enumType
-val StdVideoH264LevelIdc = "StdVideoH264LevelIdc".enumType
-val StdVideoH264MemMgmtControlOp = "StdVideoH264MemMgmtControlOp".enumType
-val StdVideoH264ModificationOfPicNumsIdc = "StdVideoH264ModificationOfPicNumsIdc".enumType
-val StdVideoH264NonVclNaluType = "StdVideoH264NonVclNaluType".enumType
-val StdVideoH264PictureType = "StdVideoH264PictureType".enumType
-val StdVideoH264PocType = "StdVideoH264PocType".enumType
-val StdVideoH264ProfileIdc = "StdVideoH264ProfileIdc".enumType
-val StdVideoH264SliceType = "StdVideoH264SliceType".enumType
-val StdVideoH264WeightedBipredIdc = "StdVideoH264WeightedBipredIdc".enumType
+val StdVideoH264AspectRatioIdc = "StdVideoH264AspectRatioIdc".enum
+val StdVideoH264CabacInitIdc = "StdVideoH264CabacInitIdc".enum
+val StdVideoH264ChromaFormatIdc = "StdVideoH264ChromaFormatIdc".enum
+val StdVideoH264DisableDeblockingFilterIdc = "StdVideoH264DisableDeblockingFilterIdc".enum
+val StdVideoH264LevelIdc = "StdVideoH264LevelIdc".enum
+val StdVideoH264MemMgmtControlOp = "StdVideoH264MemMgmtControlOp".enum
+val StdVideoH264ModificationOfPicNumsIdc = "StdVideoH264ModificationOfPicNumsIdc".enum
+val StdVideoH264NonVclNaluType = "StdVideoH264NonVclNaluType".enum
+val StdVideoH264PictureType = "StdVideoH264PictureType".enum
+val StdVideoH264PocType = "StdVideoH264PocType".enum
+val StdVideoH264ProfileIdc = "StdVideoH264ProfileIdc".enum
+val StdVideoH264SliceType = "StdVideoH264SliceType".enum
+val StdVideoH264WeightedBipredIdc = "StdVideoH264WeightedBipredIdc".enum
 
 val StdVideoH264SpsVuiFlags = struct(Module.VULKAN, "StdVideoH264SpsVuiFlags") {
     subpackage = "video"
@@ -359,12 +359,12 @@ val StdVideoEncodeH264SliceHeader = struct(Module.VULKAN, "StdVideoEncodeH264Sli
 
 // vulkan_video_codec_h265std.h
 
-val StdVideoH265AspectRatioIdc = "StdVideoH265AspectRatioIdc".enumType
-val StdVideoH265ChromaFormatIdc = "StdVideoH265ChromaFormatIdc".enumType
-val StdVideoH265LevelIdc = "StdVideoH265LevelIdc".enumType
-val StdVideoH265PictureType = "StdVideoH265PictureType".enumType
-val StdVideoH265ProfileIdc = "StdVideoH265ProfileIdc".enumType
-val StdVideoH265SliceType = "StdVideoH265SliceType".enumType
+val StdVideoH265AspectRatioIdc = "StdVideoH265AspectRatioIdc".enum
+val StdVideoH265ChromaFormatIdc = "StdVideoH265ChromaFormatIdc".enum
+val StdVideoH265LevelIdc = "StdVideoH265LevelIdc".enum
+val StdVideoH265PictureType = "StdVideoH265PictureType".enum
+val StdVideoH265ProfileIdc = "StdVideoH265ProfileIdc".enum
+val StdVideoH265SliceType = "StdVideoH265SliceType".enum
 
 val StdVideoH265DecPicBufMgr = struct(Module.VULKAN, "StdVideoH265DecPicBufMgr") {
     subpackage = "video"
@@ -924,16 +924,16 @@ val StdVideoEncodeH265ReferenceInfo = struct(Module.VULKAN, "StdVideoEncodeH265R
 
 // vulkan_video_codec_av1std.h
 
-val StdVideoAV1Profile = "StdVideoAV1Profile".enumType
-val StdVideoAV1Level = "StdVideoAV1Level".enumType
-val StdVideoAV1ColorPrimaries = "StdVideoAV1ColorPrimaries".enumType
-val StdVideoAV1TransferCharacteristics = "StdVideoAV1TransferCharacteristics".enumType
-val StdVideoAV1MatrixCoefficients = "StdVideoAV1MatrixCoefficients".enumType
-val StdVideoAV1ChromaSamplePosition = "StdVideoAV1ChromaSamplePosition".enumType
-val StdVideoAV1FrameRestorationType = "StdVideoAV1FrameRestorationType".enumType
-val StdVideoAV1FrameType = "StdVideoAV1FrameType".enumType
-val StdVideoAV1InterpolationFilter = "StdVideoAV1InterpolationFilter".enumType
-val StdVideoAV1TxMode = "StdVideoAV1TxMode".enumType
+val StdVideoAV1Profile = "StdVideoAV1Profile".enum
+val StdVideoAV1Level = "StdVideoAV1Level".enum
+val StdVideoAV1ColorPrimaries = "StdVideoAV1ColorPrimaries".enum
+val StdVideoAV1TransferCharacteristics = "StdVideoAV1TransferCharacteristics".enum
+val StdVideoAV1MatrixCoefficients = "StdVideoAV1MatrixCoefficients".enum
+val StdVideoAV1ChromaSamplePosition = "StdVideoAV1ChromaSamplePosition".enum
+val StdVideoAV1FrameRestorationType = "StdVideoAV1FrameRestorationType".enum
+val StdVideoAV1FrameType = "StdVideoAV1FrameType".enum
+val StdVideoAV1InterpolationFilter = "StdVideoAV1InterpolationFilter".enum
+val StdVideoAV1TxMode = "StdVideoAV1TxMode".enum
 
 val StdVideoAV1ColorConfigFlags = struct(Module.VULKAN, "StdVideoAV1ColorConfigFlags") {
     subpackage = "video"
@@ -1377,11 +1377,11 @@ val StdVideoEncodeAV1ReferenceInfo = struct(Module.VULKAN, "StdVideoEncodeAV1Ref
 
 // vulkan_video_codec_vp9std.h
 
-val StdVideoVP9Profile = "StdVideoVP9Profile".enumType
-val StdVideoVP9Level = "StdVideoVP9Level".enumType
-val StdVideoVP9FrameType = "StdVideoVP9FrameType".enumType
-val StdVideoVP9InterpolationFilter = "StdVideoVP9InterpolationFilter".enumType
-val StdVideoVP9ColorSpace = "StdVideoVP9ColorSpace".enumType
+val StdVideoVP9Profile = "StdVideoVP9Profile".enum
+val StdVideoVP9Level = "StdVideoVP9Level".enum
+val StdVideoVP9FrameType = "StdVideoVP9FrameType".enum
+val StdVideoVP9InterpolationFilter = "StdVideoVP9InterpolationFilter".enum
+val StdVideoVP9ColorSpace = "StdVideoVP9ColorSpace".enum
 
 val StdVideoVP9ColorConfigFlags = struct(Module.VULKAN, "StdVideoVP9ColorConfigFlags") {
     subpackage = "video"

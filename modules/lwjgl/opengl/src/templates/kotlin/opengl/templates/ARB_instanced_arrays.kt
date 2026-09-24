@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_instanced_arrays = "ARBInstancedArrays".nativeClassGL("ARB_instanced_arrays", postfix = ARB) {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_DIVISOR_ARB"..0x88FE
     )
 

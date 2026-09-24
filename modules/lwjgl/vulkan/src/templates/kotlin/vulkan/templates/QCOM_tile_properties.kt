@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val QCOM_tile_properties = "QCOMTileProperties".nativeClassVK("QCOM_tile_properties", type = "device", postfix = "QCOM") {
-    IntConstant(
+    ints(
         "QCOM_TILE_PROPERTIES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "QCOM_TILE_PROPERTIES_EXTENSION_NAME".."VK_QCOM_tile_properties"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_TILE_PROPERTIES_FEATURES_QCOM".."1000484000",
         "STRUCTURE_TYPE_TILE_PROPERTIES_QCOM".."1000484001"
     )

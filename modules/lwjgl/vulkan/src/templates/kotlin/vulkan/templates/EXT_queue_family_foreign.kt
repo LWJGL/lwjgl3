@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_queue_family_foreign = "EXTQueueFamilyForeign".nativeClassVK("EXT_queue_family_foreign", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_QUEUE_FAMILY_FOREIGN_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_QUEUE_FAMILY_FOREIGN_EXTENSION_NAME".."VK_EXT_queue_family_foreign"
     )
 
-    EnumConstant(
+    ints(
         "QUEUE_FAMILY_FOREIGN_EXT".."(~2)"
     )
 }

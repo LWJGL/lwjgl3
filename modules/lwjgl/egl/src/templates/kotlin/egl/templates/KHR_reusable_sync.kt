@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_reusable_sync = "KHRReusableSync".nativeClassEGL("KHR_reusable_sync", postfix = KHR) {
-    IntConstant(
+    ints(
         "SYNC_STATUS_KHR"..0x30F1,
         "SIGNALED_KHR"..0x30F2,
         "UNSIGNALED_KHR"..0x30F3,
@@ -19,7 +19,7 @@ val KHR_reusable_sync = "KHRReusableSync".nativeClassEGL("KHR_reusable_sync", po
         "SYNC_FLUSH_COMMANDS_BIT_KHR"..0x0001
     )
 
-    LongConstant(
+    longs(
         "FOREVER_KHR".."0xFFFFFFFFFFFFFFFFL",
         "NO_SYNC_KHR"..0L
     )

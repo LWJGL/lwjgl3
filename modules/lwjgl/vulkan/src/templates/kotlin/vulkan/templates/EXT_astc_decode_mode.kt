@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_astc_decode_mode = "EXTAstcDecodeMode".nativeClassVK("EXT_astc_decode_mode", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_ASTC_DECODE_MODE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_ASTC_DECODE_MODE_EXTENSION_NAME".."VK_EXT_astc_decode_mode"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_IMAGE_VIEW_ASTC_DECODE_MODE_EXT".."1000067000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT".."1000067001"
     )

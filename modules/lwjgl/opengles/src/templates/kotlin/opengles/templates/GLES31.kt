@@ -9,7 +9,7 @@ import opengles.*
 
 val GLES31 = "GLES31".nativeClassGLES("GLES31", postfix = "") {
     extends = GLES30
-    IntConstant(
+    ints(
         "COMPUTE_SHADER"..0x91B9,
         "MAX_COMPUTE_UNIFORM_BLOCKS"..0x91BB,
         "MAX_COMPUTE_TEXTURE_IMAGE_UNITS"..0x91BC,

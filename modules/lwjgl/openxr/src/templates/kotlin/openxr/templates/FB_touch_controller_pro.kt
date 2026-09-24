@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_touch_controller_pro = "FBTouchControllerPro".nativeClassXR("FB_touch_controller_pro", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_touch_controller_pro_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_TOUCH_CONTROLLER_PRO_EXTENSION_NAME".."XR_FB_touch_controller_pro"
     )
 }

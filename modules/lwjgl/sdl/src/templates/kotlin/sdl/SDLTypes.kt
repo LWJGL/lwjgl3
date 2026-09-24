@@ -94,14 +94,14 @@ val SDL_CompareCallback_r = Module.SDL.callback {
 val SDL_PropertiesID = typedef(Uint32, "SDL_PropertiesID")
 
 // SDL_pixels.h
-val SDL_Colorspace = "SDL_Colorspace".enumType
-val SDL_PixelFormat = "SDL_PixelFormat".enumType
+val SDL_Colorspace = "SDL_Colorspace".enum
+val SDL_PixelFormat = "SDL_PixelFormat".enum
 
 // SDL_surface.h
-val SDL_FlipMode = "SDL_FlipMode".enumType
+val SDL_FlipMode = "SDL_FlipMode".enum
 
 // SDL_sensor.h
-val SDL_SensorType = "SDL_SensorType".enumType
+val SDL_SensorType = "SDL_SensorType".enum
 
 // SDL_video.h
 val SDL_Window = "SDL_Window".opaque
@@ -112,8 +112,8 @@ val SDL_Window = "SDL_Window".opaque
 val SDL_AsyncIO = "SDL_AsyncIO".opaque
 val SDL_AsyncIOQueue = "SDL_AsyncIOQueue".opaque
 
-val SDL_AsyncIOResult = "SDL_AsyncIOResult".enumType
-val SDL_AsyncIOTaskType = "SDL_AsyncIOTaskType".enumType
+val SDL_AsyncIOResult = "SDL_AsyncIOResult".enum
+val SDL_AsyncIOTaskType = "SDL_AsyncIOTaskType".enum
 
 val SDL_AsyncIOOutcome = struct(Module.SDL, "SDL_AsyncIOOutcome", mutable = false) {
     SDL_AsyncIO.p("asyncio")
@@ -130,7 +130,7 @@ val SDL_AsyncIOOutcome = struct(Module.SDL, "SDL_AsyncIOOutcome", mutable = fals
 val SDL_AudioDeviceID = typedef(Uint32, "SDL_AudioDeviceID")
 val SDL_AudioStream = "SDL_AudioStream".opaque
 
-val SDL_AudioFormat = "SDL_AudioFormat".enumType
+val SDL_AudioFormat = "SDL_AudioFormat".enum
 
 val SDL_AudioSpec = struct(Module.SDL, "SDL_AudioSpec") {
     SDL_AudioFormat("format")
@@ -179,15 +179,15 @@ val SDL_AudioStreamDataCompleteCallback = Module.SDL.callback {
 // SDL_blendmode.h
 val SDL_BlendMode = typedef(Uint32, "SDL_BlendMode")
 
-val SDL_BlendFactor = "SDL_BlendFactor".enumType
-val SDL_BlendOperation = "SDL_BlendOperation".enumType
+val SDL_BlendFactor = "SDL_BlendFactor".enum
+val SDL_BlendOperation = "SDL_BlendOperation".enum
 
 // SDL_camera.h
 val SDL_Camera = "SDL_Camera".opaque
 val SDL_CameraID = typedef(Uint32, "SDL_CameraID")
 
-val SDL_CameraPermissionState = "SDL_CameraPermissionState".enumType
-val SDL_CameraPosition = "SDL_CameraPosition".enumType
+val SDL_CameraPermissionState = "SDL_CameraPermissionState".enum
+val SDL_CameraPosition = "SDL_CameraPosition".enum
 
 val SDL_CameraSpec = struct(Module.SDL, "SDL_CameraSpec") {
     SDL_PixelFormat("format")
@@ -222,7 +222,7 @@ val SDL_ClipboardCleanupCallback = Module.SDL.callback {
 }
 
 // SDL_dialog.h
-val SDL_FileDialogType = "SDL_FileDialogType".enumType
+val SDL_FileDialogType = "SDL_FileDialogType".enum
 
 val SDL_DialogFileFilter = struct(Module.SDL, "SDL_DialogFileFilter") {
     charUTF8.const.p("name")
@@ -244,9 +244,9 @@ val SDL_DialogFileCallback = Module.SDL.callback {
 // SDL_filesystem.h
 val SDL_GlobFlags = typedef(Uint32, "SDL_GlobFlags")
 
-val SDL_EnumerationResult = "SDL_EnumerationResult".enumType
-val SDL_Folder = "SDL_Folder".enumType
-val SDL_PathType = "SDL_PathType".enumType
+val SDL_EnumerationResult = "SDL_EnumerationResult".enum
+val SDL_Folder = "SDL_Folder".enum
+val SDL_PathType = "SDL_PathType".enum
 
 val SDL_PathInfo = struct(Module.SDL, "SDL_PathInfo") {
     SDL_PathType("type")
@@ -271,11 +271,11 @@ val SDL_EnumerateDirectoryCallback = Module.SDL.callback {
 // SDL_gamepad.h
 val SDL_Gamepad = "SDL_Gamepad".opaque
 
-val SDL_GamepadAxis = "SDL_GamepadAxis".enumType
-val SDL_GamepadBindingType = "SDL_GamepadBindingType".enumType
-val SDL_GamepadButton = "SDL_GamepadButton".enumType
-val SDL_GamepadButtonLabel = "SDL_GamepadButtonLabel".enumType
-val SDL_GamepadType = "SDL_GamepadType".enumType
+val SDL_GamepadAxis = "SDL_GamepadAxis".enum
+val SDL_GamepadBindingType = "SDL_GamepadBindingType".enum
+val SDL_GamepadButton = "SDL_GamepadButton".enum
+val SDL_GamepadButtonLabel = "SDL_GamepadButtonLabel".enum
+val SDL_GamepadType = "SDL_GamepadType".enum
 
 val SDL_GamepadBinding = struct(Module.SDL, "SDL_GamepadBinding") {
     SDL_GamepadBindingType("input_type")
@@ -321,30 +321,30 @@ val SDL_GPUTexture = "SDL_GPUTexture".opaque
 val SDL_GPUTextureUsageFlags = typedef(Uint32, "SDL_GPUTextureUsageFlags")
 val SDL_GPUTransferBuffer = "SDL_GPUTransferBuffer".opaque
 
-val SDL_GPUBlendFactor = "SDL_GPUBlendFactor".enumType
-val SDL_GPUBlendOp = "SDL_GPUBlendOp".enumType
-val SDL_GPUCompareOp = "SDL_GPUCompareOp".enumType
-val SDL_GPUCubeMapFace = "SDL_GPUCubeMapFace".enumType
-val SDL_GPUCullMode = "SDL_GPUCullMode".enumType
-val SDL_GPUFillMode = "SDL_GPUFillMode".enumType
-val SDL_GPUFilter = "SDL_GPUFilter".enumType
-val SDL_GPUFrontFace = "SDL_GPUFrontFace".enumType
-val SDL_GPUIndexElementSize = "SDL_GPUIndexElementSize".enumType
-val SDL_GPULoadOp = "SDL_GPULoadOp".enumType
-val SDL_GPUPresentMode = "SDL_GPUPresentMode".enumType
-val SDL_GPUPrimitiveType = "SDL_GPUPrimitiveType".enumType
-val SDL_GPUSampleCount = "SDL_GPUSampleCount".enumType
-val SDL_GPUSamplerAddressMode = "SDL_GPUSamplerAddressMode".enumType
-val SDL_GPUSamplerMipmapMode = "SDL_GPUSamplerMipmapMode".enumType
-val SDL_GPUShaderStage = "SDL_GPUShaderStage".enumType
-val SDL_GPUStencilOp = "SDL_GPUStencilOp".enumType
-val SDL_GPUStoreOp = "SDL_GPUStoreOp".enumType
-val SDL_GPUSwapchainComposition = "SDL_GPUSwapchainComposition".enumType
-val SDL_GPUTextureFormat = "SDL_GPUTextureFormat".enumType
-val SDL_GPUTextureType = "SDL_GPUTextureType".enumType
-val SDL_GPUTransferBufferUsage = "SDL_GPUTransferBufferUsage".enumType
-val SDL_GPUVertexElementFormat = "SDL_GPUVertexElementFormat".enumType
-val SDL_GPUVertexInputRate = "SDL_GPUVertexInputRate".enumType
+val SDL_GPUBlendFactor = "SDL_GPUBlendFactor".enum
+val SDL_GPUBlendOp = "SDL_GPUBlendOp".enum
+val SDL_GPUCompareOp = "SDL_GPUCompareOp".enum
+val SDL_GPUCubeMapFace = "SDL_GPUCubeMapFace".enum
+val SDL_GPUCullMode = "SDL_GPUCullMode".enum
+val SDL_GPUFillMode = "SDL_GPUFillMode".enum
+val SDL_GPUFilter = "SDL_GPUFilter".enum
+val SDL_GPUFrontFace = "SDL_GPUFrontFace".enum
+val SDL_GPUIndexElementSize = "SDL_GPUIndexElementSize".enum
+val SDL_GPULoadOp = "SDL_GPULoadOp".enum
+val SDL_GPUPresentMode = "SDL_GPUPresentMode".enum
+val SDL_GPUPrimitiveType = "SDL_GPUPrimitiveType".enum
+val SDL_GPUSampleCount = "SDL_GPUSampleCount".enum
+val SDL_GPUSamplerAddressMode = "SDL_GPUSamplerAddressMode".enum
+val SDL_GPUSamplerMipmapMode = "SDL_GPUSamplerMipmapMode".enum
+val SDL_GPUShaderStage = "SDL_GPUShaderStage".enum
+val SDL_GPUStencilOp = "SDL_GPUStencilOp".enum
+val SDL_GPUStoreOp = "SDL_GPUStoreOp".enum
+val SDL_GPUSwapchainComposition = "SDL_GPUSwapchainComposition".enum
+val SDL_GPUTextureFormat = "SDL_GPUTextureFormat".enum
+val SDL_GPUTextureType = "SDL_GPUTextureType".enum
+val SDL_GPUTransferBufferUsage = "SDL_GPUTransferBufferUsage".enum
+val SDL_GPUVertexElementFormat = "SDL_GPUVertexElementFormat".enum
+val SDL_GPUVertexInputRate = "SDL_GPUVertexInputRate".enum
 
 val SDL_GPUViewport = struct(Module.SDL, "SDL_GPUViewport") {
     float("x")
@@ -804,7 +804,7 @@ val SDL_HapticEffect = union(Module.SDL, "SDL_HapticEffect") {
 // SDL_hidapi.h
 val SDL_hid_device = "SDL_hid_device".opaque
 
-val SDL_hid_bus_type = "SDL_hid_bus_type".enumType
+val SDL_hid_bus_type = "SDL_hid_bus_type".enum
 
 val SDL_hid_device_info = struct(Module.SDL, "SDL_hid_device_info") {
     charUTF8.p("path")
@@ -825,7 +825,7 @@ val SDL_hid_device_info = struct(Module.SDL, "SDL_hid_device_info") {
 }
 
 // SDL_hints.h
-val SDL_HintPriority = "SDL_HintPriority".enumType
+val SDL_HintPriority = "SDL_HintPriority".enum
 
 val SDL_HintCallback = Module.SDL.callback {
     void(
@@ -842,7 +842,7 @@ val SDL_HintCallback = Module.SDL.callback {
 
 // SDL_init.h, for app callback usage see https://github.com/libsdl-org/SDL/issues/14513 until the official docs are updated
 val SDL_InitFlags = typedef(Uint32, "SDL_InitFlags")
-val SDL_AppResult = "SDL_AppResult".enumType
+val SDL_AppResult = "SDL_AppResult".enum
 
 val SDL_AppInit_func = Module.SDL.callback {
     SDL_AppResult(
@@ -902,8 +902,8 @@ val SDL_MainThreadCallback = Module.SDL.callback {
 // SDL_iostream.h
 val SDL_IOStream = "SDL_IOStream".opaque
 
-val SDL_IOStatus = "SDL_IOStatus".enumType
-val SDL_IOWhence = "SDL_IOWhence".enumType
+val SDL_IOStatus = "SDL_IOStatus".enum
+val SDL_IOWhence = "SDL_IOWhence".enum
 
 val SDL_IOStreamInterface = struct(Module.SDL, "SDL_IOStreamInterface") {
     Uint32("version")
@@ -964,8 +964,8 @@ val SDL_IOStreamInterface = struct(Module.SDL, "SDL_IOStreamInterface") {
 val SDL_Joystick = "SDL_Joystick".opaque
 val SDL_JoystickID = typedef(Uint32, "SDL_JoystickID")
 
-val SDL_JoystickConnectionState = "SDL_JoystickConnectionState".enumType
-val SDL_JoystickType = "SDL_JoystickType".enumType
+val SDL_JoystickConnectionState = "SDL_JoystickConnectionState".enum
+val SDL_JoystickType = "SDL_JoystickType".enum
 
 val SDL_VirtualJoystickTouchpadDesc = struct(Module.SDL, "SDL_VirtualJoystickTouchpadDesc") {
     Uint16("nfingers")
@@ -1068,8 +1068,8 @@ val SDL_VirtualJoystickDesc = struct(Module.SDL, "SDL_VirtualJoystickDesc") {
 // SDL_keyboard.h (early definitions)
 val SDL_KeyboardID = typedef(Uint32, "SDL_KeyboardID")
 
-val SDL_Capitalization = "SDL_Capitalization".enumType
-val SDL_TextInputType = "SDL_TextInputType".enumType
+val SDL_Capitalization = "SDL_Capitalization".enum
+val SDL_TextInputType = "SDL_TextInputType".enum
 
 // SDL_keycode.h (early definitions)
 val SDL_Keycode = typedef(Uint32, "SDL_Keycode")
@@ -1085,8 +1085,8 @@ val SDL_Locale = struct(Module.SDL, "SDL_Locale") {
 }
 
 // SDL_log.h
-val SDL_LogCategory = "SDL_LogCategory".enumType
-val SDL_LogPriority = "SDL_LogPriority".enumType
+val SDL_LogCategory = "SDL_LogCategory".enum
+val SDL_LogPriority = "SDL_LogPriority".enum
 
 val SDL_LogOutputFunction = Module.SDL.callback {
     void(
@@ -1117,7 +1117,7 @@ val SDL_main_func = Module.SDL.callback {
 val SDL_MessageBoxButtonFlags = typedef(Uint32, "SDL_MessageBoxButtonFlags")
 val SDL_MessageBoxFlags = typedef(Uint32, "SDL_MessageBoxFlags")
 
-val SDL_MessageBoxColorType = "SDL_MessageBoxColorType".enumType
+val SDL_MessageBoxColorType = "SDL_MessageBoxColorType".enum
 
 val SDL_MessageBoxButtonData = struct(Module.SDL, "SDL_MessageBoxButtonData") {
     SDL_MessageBoxButtonFlags("flags")
@@ -1153,8 +1153,8 @@ val SDL_Cursor = "SDL_Cursor".opaque
 val SDL_MouseButtonFlags = typedef(Uint32, "SDL_MouseButtonFlags")
 val SDL_MouseID = typedef(Uint32, "SDL_MouseID")
 
-val SDL_MouseWheelDirection = "SDL_MouseWheelDirection".enumType
-val SDL_SystemCursor = "SDL_SystemCursor".enumType
+val SDL_MouseWheelDirection = "SDL_MouseWheelDirection".enum
+val SDL_SystemCursor = "SDL_SystemCursor".enum
 
 val _SDL_Surface = struct(Module.SDL, "SDL_Surface")
 val SDL_CursorFrameInfo = struct(Module.SDL, "SDL_CursorFrameInfo") {
@@ -1181,21 +1181,21 @@ val SDL_MouseMotionTransformCallback = Module.SDL.callback {
 val SDL_PenID = typedef(Uint32, "SDL_PenID")
 val SDL_PenInputFlags = typedef(Uint32, "SDL_PenInputFlags")
 
-val SDL_PenAxis = "SDL_PenAxis".enumType
-val SDL_PenDeviceType = "SDL_PenDeviceType".enumType
+val SDL_PenAxis = "SDL_PenAxis".enum
+val SDL_PenDeviceType = "SDL_PenDeviceType".enum
 
 // SDL_pixels.h
-val SDL_ArrayOrder = "SDL_ArrayOrder".enumType
-val SDL_BitmapOrder = "SDL_BitmapOrder".enumType
-val SDL_ChromaLocation = "SDL_ChromaLocation".enumType
-val SDL_ColorPrimaries = "SDL_ColorPrimaries".enumType
-val SDL_ColorRange = "SDL_ColorRange".enumType
-val SDL_ColorType = "SDL_ColorType".enumType
-val SDL_MatrixCoefficients = "SDL_MatrixCoefficients".enumType
-val SDL_PackedLayout = "SDL_PackedLayout".enumType
-val SDL_PackedOrder = "SDL_PackedOrder".enumType
-val SDL_PixelType = "SDL_PixelType".enumType
-val SDL_TransferCharacteristics = "SDL_TransferCharacteristics".enumType
+val SDL_ArrayOrder = "SDL_ArrayOrder".enum
+val SDL_BitmapOrder = "SDL_BitmapOrder".enum
+val SDL_ChromaLocation = "SDL_ChromaLocation".enum
+val SDL_ColorPrimaries = "SDL_ColorPrimaries".enum
+val SDL_ColorRange = "SDL_ColorRange".enum
+val SDL_ColorType = "SDL_ColorType".enum
+val SDL_MatrixCoefficients = "SDL_MatrixCoefficients".enum
+val SDL_PackedLayout = "SDL_PackedLayout".enum
+val SDL_PackedOrder = "SDL_PackedOrder".enum
+val SDL_PixelType = "SDL_PixelType".enum
+val SDL_TransferCharacteristics = "SDL_TransferCharacteristics".enum
 
 val SDL_Color = struct(Module.SDL, "SDL_Color") {
     Uint8("r")
@@ -1238,7 +1238,7 @@ val SDL_PixelFormatDetails = struct(Module.SDL, "SDL_PixelFormatDetails", mutabl
 }
 
 // SDL_properties.h
-val SDL_PropertyType = "SDL_PropertyType".enumType
+val SDL_PropertyType = "SDL_PropertyType".enum
 
 val SDL_CleanupPropertyCallback = Module.SDL.callback {
     void(
@@ -1264,7 +1264,7 @@ val SDL_EnumeratePropertiesCallback = Module.SDL.callback {
 }
 
 // SDL_power.h
-val SDL_PowerState = "SDL_PowerState".enumType
+val SDL_PowerState = "SDL_PowerState".enum
 
 // SDL_rect.h (early definitions)
 val SDL_Point = struct(Module.SDL, "SDL_Point") {
@@ -1295,9 +1295,9 @@ val SDL_FRect = struct(Module.SDL, "SDL_FRect") {
 val SDL_Renderer = "SDL_Renderer".opaque
 val SDL_GPURenderState = "SDL_GPURenderState".opaque
 
-val SDL_RendererLogicalPresentation = "SDL_RendererLogicalPresentation".enumType
-val SDL_TextureAccess = "SDL_TextureAccess".enumType
-val SDL_TextureAddressMode = "SDL_TextureAddressMode".enumType
+val SDL_RendererLogicalPresentation = "SDL_RendererLogicalPresentation".enum
+val SDL_TextureAccess = "SDL_TextureAccess".enum
+val SDL_TextureAddressMode = "SDL_TextureAddressMode".enum
 
 val SDL_Vertex = struct(Module.SDL, "SDL_Vertex") {
     SDL_FPoint("position")
@@ -1324,7 +1324,7 @@ val SDL_GPURenderStateCreateInfo = struct(Module.SDL, "SDL_GPURenderStateCreateI
 }
 
 // SDL_scancode.h
-val SDL_Scancode = "SDL_Scancode".enumType
+val SDL_Scancode = "SDL_Scancode".enum
 
 // SDL_sensor.h
 val SDL_Sensor = "SDL_Sensor".opaque
@@ -1434,7 +1434,7 @@ val SDL_StorageInterface = struct(Module.SDL, "SDL_StorageInterface") {
 // SDL_surface.h
 val SDL_SurfaceFlags = typedef(Uint32, "SDL_SurfaceFlags")
 
-val SDL_ScaleMode = "SDL_ScaleMode".enumType
+val SDL_ScaleMode = "SDL_ScaleMode".enum
 
 val SDL_Surface = struct(Module.SDL, "SDL_Surface") { // TODO: mutable?
     SDL_SurfaceFlags("flags")
@@ -1451,7 +1451,7 @@ val SDL_Surface = struct(Module.SDL, "SDL_Surface") { // TODO: mutable?
 //val XTaskQueueHandle = "XTaskQueueHandle".handle
 //val XUserHandle = "XUserHandle".handle
 
-val SDL_Sandbox = "SDL_Sandbox".enumType
+val SDL_Sandbox = "SDL_Sandbox".enum
 
 val SDL_WindowsMessageHook = Module.SDL.callback {
     bool(
@@ -1501,7 +1501,7 @@ val SDL_X11EventHook = Module.SDL.callback {
 val SDL_FingerID = typedef(Uint64, "SDL_FingerID")
 val SDL_TouchID = typedef(Uint64, "SDL_TouchID")
 
-val SDL_TouchDeviceType = "SDL_TouchDeviceType".enumType
+val SDL_TouchDeviceType = "SDL_TouchDeviceType".enum
 
 val SDL_Finger = struct(Module.SDL, "SDL_Finger") {
     SDL_FingerID("id")
@@ -1515,8 +1515,8 @@ val SDL_TLSID = typedef(int, "SDL_TLSID")
 //val SDL_Thread = "SDL_Thread".opaque
 //val SDL_ThreadID = typedef(Uint64, "SDL_ThreadID")
 
-//val SDL_ThreadPriority = "SDL_ThreadPriority".enumType
-//val SDL_ThreadState = "SDL_ThreadState".enumType
+//val SDL_ThreadPriority = "SDL_ThreadPriority".enum
+//val SDL_ThreadState = "SDL_ThreadState".enum
 
 /*val SDL_ThreadFunction = Module.SDL.callback {
     int(
@@ -1539,8 +1539,8 @@ val SDL_TLSDestructorCallback = Module.SDL.callback {
 }
 
 // SDL_time.h
-val SDL_DateFormat = "SDL_DateFormat".enumType
-val SDL_TimeFormat = "SDL_TimeFormat".enumType
+val SDL_DateFormat = "SDL_DateFormat".enum
+val SDL_TimeFormat = "SDL_TimeFormat".enum
 
 val SDL_DateTime = struct(Module.SDL, "SDL_DateTime") {
     int("year")
@@ -1615,12 +1615,12 @@ val SDL_GLProfile = typedef(Uint32, "SDL_GLProfile")
 val SDL_WindowFlags = typedef(Uint64, "SDL_WindowFlags")
 val SDL_WindowID = typedef(Uint32, "SDL_WindowID")
 
-val SDL_DisplayOrientation = "SDL_DisplayOrientation".enumType
-val SDL_FlashOperation = "SDL_FlashOperation".enumType
-val SDL_GLAttr = "SDL_GLAttr".enumType
-val SDL_HitTestResult = "SDL_HitTestResult".enumType
-val SDL_ProgressState = "SDL_ProgressState".enumType
-val SDL_SystemTheme = "SDL_SystemTheme".enumType
+val SDL_DisplayOrientation = "SDL_DisplayOrientation".enum
+val SDL_FlashOperation = "SDL_FlashOperation".enum
+val SDL_GLAttr = "SDL_GLAttr".enum
+val SDL_HitTestResult = "SDL_HitTestResult".enum
+val SDL_ProgressState = "SDL_ProgressState".enum
+val SDL_SystemTheme = "SDL_SystemTheme".enum
 
 val SDL_DisplayMode = struct(Module.SDL, "SDL_DisplayMode") {
     SDL_DisplayID("displayID")
@@ -1669,8 +1669,8 @@ val SDL_HitTest = Module.SDL.callback {
 }
 
 // SDL_events.h (last, because it uses types from almost all other headers)
-val SDL_EventAction = "SDL_EventAction".enumType
-val SDL_EventType = "SDL_EventType".enumType
+val SDL_EventAction = "SDL_EventAction".enum
+val SDL_EventType = "SDL_EventType".enum
 
 val SDL_CommonEvent = struct(Module.SDL, "SDL_CommonEvent") {
     Uint32("type")

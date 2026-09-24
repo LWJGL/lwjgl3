@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_EGL_image_external = "OESEGLImageExternal".nativeClassGLES("OES_EGL_image_external", postfix = OES) {
-    IntConstant(
+    ints(
         "TEXTURE_EXTERNAL_OES"..0x8D65
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_EXTERNAL_OES"..0x8D66
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_EXTERNAL_OES"..0x8D67
     )
 
-    IntConstant(
+    ints(
         "REQUIRED_TEXTURE_IMAGE_UNITS_OES"..0x8D68
     )
 }

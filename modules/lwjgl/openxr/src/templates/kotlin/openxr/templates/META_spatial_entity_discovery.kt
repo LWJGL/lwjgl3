@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_spatial_entity_discovery = "METASpatialEntityDiscovery".nativeClassXR("META_spatial_entity_discovery", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_spatial_entity_discovery_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_SPATIAL_ENTITY_DISCOVERY_EXTENSION_NAME".."XR_META_spatial_entity_discovery"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_SPACE_DISCOVERY_PROPERTIES_META".."1000247000",
         "TYPE_SPACE_DISCOVERY_INFO_META".."1000247001",
         "TYPE_SPACE_FILTER_UUID_META".."1000247003",

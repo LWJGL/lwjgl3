@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_composition_layer_color_scale_bias = "KHRCompositionLayerColorScaleBias".nativeClassXR("KHR_composition_layer_color_scale_bias", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_composition_layer_color_scale_bias_SPEC_VERSION".."5"
     )
 
-    StringConstant(
+    strings(
         "KHR_COMPOSITION_LAYER_COLOR_SCALE_BIAS_EXTENSION_NAME".."XR_KHR_composition_layer_color_scale_bias"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_COLOR_SCALE_BIAS_KHR".."1000034000"
     )
 }

@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_face_tracking_visemes = "METAFaceTrackingVisemes".nativeClassXR("META_face_tracking_visemes", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_face_tracking_visemes_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_FACE_TRACKING_VISEMES_EXTENSION_NAME".."XR_META_face_tracking_visemes"
     )
 
-    EnumConstant(
+    ints(
         "FACE_TRACKING_VISEME_COUNT_META".."15"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_FACE_TRACKING_VISEMES_META".."1000541000",
         "TYPE_SYSTEM_FACE_TRACKING_VISEMES_PROPERTIES_META".."1000541001"
     )
 
-    EnumConstant(
+    XrFaceTrackingVisemeMETA.values(
         "FACE_TRACKING_VISEME_SIL_META".."0",
         "FACE_TRACKING_VISEME_PP_META".."1",
         "FACE_TRACKING_VISEME_FF_META".."2",

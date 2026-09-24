@@ -13,16 +13,16 @@ val LLVMRemarks = "LLVMRemarks".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    IntConstant("REMARKS_API_VERSION".."1").noPrefix()
+    ints("REMARKS_API_VERSION".."1").noPrefix()
 
-    EnumConstant(
-        "RemarkTypeUnknown".enum("0"),
-        "RemarkTypePassed".enum,
-        "RemarkTypeMissed".enum,
-        "RemarkTypeAnalysis".enum,
-        "RemarkTypeAnalysisFPCommute".enum,
-        "RemarkTypeAnalysisAliasing".enum,
-        "RemarkTypeFailure".enum
+    LLVMRemarkType.values(
+        "RemarkTypeUnknown".."0",
+        "RemarkTypePassed",
+        "RemarkTypeMissed",
+        "RemarkTypeAnalysis",
+        "RemarkTypeAnalysisFPCommute",
+        "RemarkTypeAnalysisAliasing",
+        "RemarkTypeFailure"
     )
 
     charUTF8.const.p(

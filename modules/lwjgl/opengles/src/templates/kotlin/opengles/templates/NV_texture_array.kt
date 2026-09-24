@@ -8,24 +8,24 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_texture_array = "NVTextureArray".nativeClassGLES("NV_texture_array", postfix = NV) {
-    IntConstant(
+    ints(
         "TEXTURE_2D_ARRAY_NV"..0x8C1A
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_2D_ARRAY_NV"..0x8C1D,
         "MAX_ARRAY_TEXTURE_LAYERS_NV"..0x88FF
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER_NV"..0x8CD4
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_ARRAY_NV"..0x8DC1
     )
 
-    IntConstant(
+    ints(
         "UNPACK_SKIP_IMAGES_NV"..0x806D,
         "UNPACK_IMAGE_HEIGHT_NV"..0x806E
     )

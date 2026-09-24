@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_source_spatialize = "SOFTSourceSpatialize".nativeClassAL("SOFT_source_spatialize") {
-    IntConstant(
+    ints(
         "SOURCE_SPATIALIZE_SOFT"..0x1214
     )
 
-    IntConstant(
+    ints(
         "AUTO_SOFT"..0x0002
     )
 }

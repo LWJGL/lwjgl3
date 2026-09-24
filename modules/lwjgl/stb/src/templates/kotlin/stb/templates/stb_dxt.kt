@@ -14,7 +14,7 @@ val stb_dxt = "STBDXT".nativeClass(Module.STB, prefix = "STB", prefixMethod = "s
 #include <string.h>
 #include "stb_dxt.h"""")
 
-    IntConstant(
+    ints(
         "DXT_NORMAL"..0,
         "DXT_DITHER"..1,
         "DXT_HIGHQUAL"..2

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 val SpvId = typedef(unsigned_int, "SpvId")
 
 /* spirv.h */
-val SpvAccessQualifier = "SpvAccessQualifier".enumType
-val SpvBuiltIn = "SpvBuiltIn".enumType
-val SpvCapability = "SpvCapability".enumType
-val SpvDecoration = "SpvDecoration".enumType
-val SpvDim = "SpvDim".enumType
-val SpvExecutionMode = "SpvExecutionMode".enumType
-val SpvExecutionModel = "SpvExecutionModel".enumType
-val SpvImageFormat = "SpvImageFormat".enumType
-val SpvStorageClass = "SpvStorageClass".enumType
+val SpvAccessQualifier = "SpvAccessQualifier".enum
+val SpvBuiltIn = "SpvBuiltIn".enum
+val SpvCapability = "SpvCapability".enum
+val SpvDecoration = "SpvDecoration".enum
+val SpvDim = "SpvDim".enum
+val SpvExecutionMode = "SpvExecutionMode".enum
+val SpvExecutionModel = "SpvExecutionModel".enum
+val SpvImageFormat = "SpvImageFormat".enum
+val SpvStorageClass = "SpvStorageClass".enum
 
 /* spirv_cross_c.h */
 val spvc_compiler = "spvc_compiler".handle
@@ -34,28 +34,28 @@ val spvc_constant_id = typedef(SpvId, "spvc_constant_id")
 val spvc_type_id = typedef(SpvId, "spvc_type_id")
 val spvc_variable_id = typedef(SpvId, "spvc_variable_id")
 
-val spvc_backend = "spvc_backend".enumType
-val spvc_basetype = "spvc_basetype".enumType
-val spvc_builtin_resource_type = "spvc_builtin_resource_type".enumType
-val spvc_capture_mode = "spvc_capture_mode".enumType
-val spvc_compiler_option = "spvc_compiler_option".enumType
-val spvc_hlsl_binding_flags = "spvc_hlsl_binding_flags".enumType
-val spvc_msl_chroma_location = "spvc_msl_chroma_location".enumType
-val spvc_msl_component_swizzle = "spvc_msl_component_swizzle".enumType
-val spvc_msl_format_resolution = "spvc_msl_format_resolution".enumType
-val spvc_msl_sampler_address = "spvc_msl_sampler_address".enumType
-val spvc_msl_sampler_border_color = "spvc_msl_sampler_border_color".enumType
-val spvc_msl_sampler_compare_func = "spvc_msl_sampler_compare_func".enumType
-val spvc_msl_sampler_coord = "spvc_msl_sampler_coord".enumType
-val spvc_msl_sampler_filter = "spvc_msl_sampler_filter".enumType
-val spvc_msl_sampler_mip_filter = "spvc_msl_sampler_mip_filter".enumType
-val spvc_msl_sampler_ycbcr_model_conversion = "spvc_msl_sampler_ycbcr_model_conversion".enumType
-val spvc_msl_sampler_ycbcr_range = "spvc_msl_sampler_ycbcr_range".enumType
-val spvc_msl_shader_variable_format = "spvc_msl_shader_variable_format".enumType
-val spvc_msl_shader_variable_rate = "spvc_msl_shader_variable_rate".enumType
-val spvc_msl_vertex_format = "spvc_msl_vertex_format".enumType
-val spvc_resource_type = "spvc_resource_type".enumType
-val spvc_result = "spvc_result".enumType
+val spvc_backend = "spvc_backend".enum
+val spvc_basetype = "spvc_basetype".enum
+val spvc_builtin_resource_type = "spvc_builtin_resource_type".enum
+val spvc_capture_mode = "spvc_capture_mode".enum
+val spvc_compiler_option = "spvc_compiler_option".enum
+val spvc_hlsl_binding_flags = "spvc_hlsl_binding_flags".enum
+val spvc_msl_chroma_location = "spvc_msl_chroma_location".enum
+val spvc_msl_component_swizzle = "spvc_msl_component_swizzle".enum
+val spvc_msl_format_resolution = "spvc_msl_format_resolution".enum
+val spvc_msl_sampler_address = "spvc_msl_sampler_address".enum
+val spvc_msl_sampler_border_color = "spvc_msl_sampler_border_color".enum
+val spvc_msl_sampler_compare_func = "spvc_msl_sampler_compare_func".enum
+val spvc_msl_sampler_coord = "spvc_msl_sampler_coord".enum
+val spvc_msl_sampler_filter = "spvc_msl_sampler_filter".enum
+val spvc_msl_sampler_mip_filter = "spvc_msl_sampler_mip_filter".enum
+val spvc_msl_sampler_ycbcr_model_conversion = "spvc_msl_sampler_ycbcr_model_conversion".enum
+val spvc_msl_sampler_ycbcr_range = "spvc_msl_sampler_ycbcr_range".enum
+val spvc_msl_shader_variable_format = "spvc_msl_shader_variable_format".enum
+val spvc_msl_shader_variable_rate = "spvc_msl_shader_variable_rate".enum
+val spvc_msl_vertex_format = "spvc_msl_vertex_format".enum
+val spvc_resource_type = "spvc_resource_type".enum
+val spvc_result = "spvc_result".enum
 
 val spvc_reflected_resource = struct(Module.SPVC, "SpvcReflectedResource", nativeName = "spvc_reflected_resource") {
     spvc_variable_id("id")

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_vertex_attrib_64bit = "EXTVertexAttrib64bit".nativeClassGL("EXT_vertex_attrib_64bit", postfix = EXT) {
-    IntConstant(
+    ints(
         "DOUBLE_VEC2_EXT"..0x8FFC,
         "DOUBLE_VEC3_EXT"..0x8FFD,
         "DOUBLE_VEC4_EXT"..0x8FFE,

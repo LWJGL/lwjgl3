@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_depth_clamp_control = "EXTDepthClampControl".nativeClassVK("EXT_depth_clamp_control", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DEPTH_CLAMP_CONTROL_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_DEPTH_CLAMP_CONTROL_EXTENSION_NAME".."VK_EXT_depth_clamp_control"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLAMP_CONTROL_FEATURES_EXT".."1000582000",
         "STRUCTURE_TYPE_PIPELINE_VIEWPORT_DEPTH_CLAMP_CONTROL_CREATE_INFO_EXT".."1000582001"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_DEPTH_CLAMP_RANGE_EXT".."1000582000"
     )
 
-    EnumConstant(
+    VkDepthClampModeEXT.values(
         "DEPTH_CLAMP_MODE_VIEWPORT_RANGE_EXT".."0",
         "DEPTH_CLAMP_MODE_USER_DEFINED_RANGE_EXT".."1"
     )

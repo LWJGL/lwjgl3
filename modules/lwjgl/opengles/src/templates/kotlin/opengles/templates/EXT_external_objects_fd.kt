@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_memory_object_fd = "EXTMemoryObjectFD".nativeClassGLES("EXT_memory_object_fd", postfix = EXT) {
-    IntConstant(
+    ints(
         "HANDLE_TYPE_OPAQUE_FD_EXT"..0x9586
     )
 
@@ -23,7 +23,7 @@ val EXT_memory_object_fd = "EXTMemoryObjectFD".nativeClassGLES("EXT_memory_objec
 }
 
 val EXT_semaphore_fd = "EXTSemaphoreFD".nativeClassGLES("EXT_semaphore_fd", postfix = EXT) {
-    IntConstant(
+    ints(
         "HANDLE_TYPE_OPAQUE_FD_EXT"..0x9586
     )
 

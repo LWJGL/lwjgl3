@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_SOFT_loopback = "SOFTLoopback".nativeClassALC("SOFT_loopback") {
-    IntConstant(
+    ints(
         "BYTE_SOFT"..0x1400,
         "UNSIGNED_BYTE_SOFT"..0x1401,
         "SHORT_SOFT"..0x1402,
@@ -18,7 +18,7 @@ val ALC_SOFT_loopback = "SOFTLoopback".nativeClassALC("SOFT_loopback") {
         "FLOAT_SOFT"..0x1406
     )
 
-    IntConstant(
+    ints(
         "MONO_SOFT"..0x1500,
         "STEREO_SOFT"..0x1501,
         "QUAD_SOFT"..0x1503,
@@ -27,7 +27,7 @@ val ALC_SOFT_loopback = "SOFTLoopback".nativeClassALC("SOFT_loopback") {
         "7POINT1_SOFT"..0x1506
     )
 
-    IntConstant(
+    ints(
         "FORMAT_CHANNELS_SOFT"..0x1990,
         "FORMAT_TYPE_SOFT"..0x1991
     )

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_ycbcr_degamma = "QCOMYCBCRDegamma".nativeClassGLES("QCOM_ycbcr_degamma", postfix = QCOM) {
-    IntConstant(
+    ints(
         "TEXTURE_Y_DEGAMMA_QCOM"..0x9710,
         "TEXTURE_CBCR_DEGAMMA_QCOM"..0x9711
     )

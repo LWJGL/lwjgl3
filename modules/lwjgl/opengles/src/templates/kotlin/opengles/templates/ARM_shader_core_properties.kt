@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ARM_shader_core_properties = "ARMShaderCoreProperties".nativeClassGLES("ARM_shader_core_properties", postfix = ARM) {
-    IntConstant(
+    ints(
         "SHADER_CORE_COUNT_ARM"..0x96F0,
         "SHADER_CORE_ACTIVE_COUNT_ARM"..0x96F1,
         "SHADER_CORE_PRESENT_MASK_ARM"..0x96F2,

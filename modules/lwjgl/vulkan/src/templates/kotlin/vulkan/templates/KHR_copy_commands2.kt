@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_copy_commands2 = "KHRCopyCommands2".nativeClassVK("KHR_copy_commands2", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_COPY_COMMANDS_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_COPY_COMMANDS_2_EXTENSION_NAME".."VK_KHR_copy_commands2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_COPY_BUFFER_INFO_2_KHR".."1000337000",
         "STRUCTURE_TYPE_COPY_IMAGE_INFO_2_KHR".."1000337001",
         "STRUCTURE_TYPE_COPY_BUFFER_TO_IMAGE_INFO_2_KHR".."1000337002",

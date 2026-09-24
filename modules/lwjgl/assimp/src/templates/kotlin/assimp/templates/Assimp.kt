@@ -15,7 +15,7 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
     // General, global settings
     // ###########################################################################
 
-    StringConstant(
+    strings(
         "AI_CONFIG_GLOB_MEASURE_TIME".."GLOB_MEASURE_TIME",
         "AI_CONFIG_IMPORT_NO_SKELETON_MESHES".."IMPORT_NO_SKELETON_MESHES"
     ).noPrefix()
@@ -25,7 +25,7 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
     // Various stuff to fine-tune the behavior of a specific post processing step.
     // ###########################################################################
 
-    StringConstant(
+    strings(
         "AI_CONFIG_PP_SBBC_MAX_BONES".."PP_SBBC_MAX_BONES",
         "AI_CONFIG_PP_CT_MAX_SMOOTHING_ANGLE".."PP_CT_MAX_SMOOTHING_ANGLE",
         "AI_CONFIG_PP_CT_TEXTURE_CHANNEL_INDEX".."PP_CT_TEXTURE_CHANNEL_INDEX",
@@ -59,7 +59,7 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
     // Various stuff to fine-tune the behaviour of specific importer plugins.
     // ###########################################################################
 
-    StringConstant(
+    strings(
         "AI_CONFIG_IMPORT_SCHEMA_DOCUMENT_PROVIDER".."IMPORT_SCHEMA_DOCUMENT_PROVIDER",
         "AI_CONFIG_IMPORT_FBX_READ_ALL_GEOMETRY_LAYERS".."IMPORT_FBX_READ_ALL_GEOMETRY_LAYERS",
         "AI_CONFIG_IMPORT_FBX_READ_ALL_MATERIALS".."IMPORT_FBX_READ_ALL_MATERIALS",
@@ -123,7 +123,7 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // ---------- All the Export defines ------------
 
-    StringConstant(
+    strings(
         "AI_CONFIG_EXPORT_XFILE_64BIT".."EXPORT_XFILE_64BIT",
         "AI_CONFIG_EXPORT_POINT_CLOUDS".."EXPORT_POINT_CLOUDS",
         "AI_CONFIG_USE_GLTF_PBR_SPECULAR_GLOSSINESS".."USE_GLTF_PBR_SPECULAR_GLOSSINESS",
@@ -134,7 +134,7 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
         "AI_CONFIG_APP_SCALE_KEY".."APP_SCALE_FACTOR"
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "AI_SBBC_DEFAULT_MAX_BONES"..60,
         "AI_SLM_DEFAULT_MAX_TRIANGLES"..1000000,
         "AI_SLM_DEFAULT_MAX_VERTICES"..1000000,
@@ -143,32 +143,32 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
         "AI_IMPORT_IFC_DEFAULT_CYLINDRICAL_TESSELLATION"..32
     ).noPrefix()
 
-    FloatConstant(
+    floats(
         "AI_DEBONE_THRESHOLD"..1.0f,
         "AI_IMPORT_IFC_DEFAULT_SMOOTHING_ANGLE"..10.0f,
         "AI_CONFIG_GLOBAL_SCALE_FACTOR_DEFAULT"..1.0f,
         "AI_CONFIG_APP_SCALE_DEFAULT"..1.0f
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "AI_UVTRAFO_SCALING"..0x1,
         "AI_UVTRAFO_ROTATION"..0x2,
         "AI_UVTRAFO_TRANSLATION"..0x4,
         "AI_UVTRAFO_ALL".."(AI_UVTRAFO_SCALING | AI_UVTRAFO_ROTATION | AI_UVTRAFO_TRANSLATION)"
     ).noPrefix()
 
-    EnumConstant(
-        "Component_NORMALS".enum(0x2),
-        "Component_TANGENTS_AND_BITANGENTS".enum(0x4),
-        "Component_COLORS".enum(0x8),
-        "Component_TEXCOORDS".enum(0x10),
-        "Component_BONEWEIGHTS".enum(0x20),
-        "Component_ANIMATIONS".enum(0x40),
-        "Component_TEXTURES".enum(0x80),
-        "Component_LIGHTS".enum(0x100),
-        "Component_CAMERAS".enum(0x200),
-        "Component_MESHES".enum(0x400),
-        "Component_MATERIALS".enum(0x800)
+    "enum aiComponent".enum(
+        "Component_NORMALS"..0x2,
+        "Component_TANGENTS_AND_BITANGENTS"..0x4,
+        "Component_COLORS"..0x8,
+        "Component_TEXCOORDS"..0x10,
+        "Component_BONEWEIGHTS"..0x20,
+        "Component_ANIMATIONS"..0x40,
+        "Component_TEXTURES"..0x80,
+        "Component_LIGHTS"..0x100,
+        "Component_CAMERAS"..0x200,
+        "Component_MESHES"..0x400,
+        "Component_MATERIALS"..0x800
     )
 
     macro(expression = "1 << (n + 20)")..int(
@@ -185,19 +185,19 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // defs.h
 
-    DoubleConstant(
+    doubles(
         "AI_MATH_PI"..3.141592653589793238462643383279,
         "AI_MATH_TWO_PI".."AI_MATH_PI * 2.0",
         "AI_MATH_HALF_PI".."AI_MATH_PI * 0.5"
     ).noPrefix()
 
-    FloatConstant(
+    floats(
         "AI_MATH_PI_F"..3.1415926538f,
         "AI_MATH_TWO_PI_F".."AI_MATH_PI_F * 2f",
         "AI_MATH_HALF_PI_F".."AI_MATH_PI_F * 0f"
     ).noPrefix()
 
-    FloatConstant(
+    floats(
         "ai_epsilon".."0.00001f"
     ).noPrefix()
 
@@ -217,43 +217,43 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // types.h
 
-    IntConstant(
+    ints(
         "MAXLEN"..1024
     ).noPrefix()
 
-    EnumConstant(
-        "Return_SUCCESS".enum(0x0),
-        "Return_FAILURE".enum(-0x1),
-        "Return_OUTOFMEMORY".enum(-0x3)
+    aiReturn.values(
+        "Return_SUCCESS"..0x0,
+        "Return_FAILURE"..-0x1,
+        "Return_OUTOFMEMORY"..-0x3
     )
 
-    EnumConstant(
-        "Origin_SET".enum(0x0),
-        "Origin_CUR".enum(0x1),
-        "Origin_END".enum(0x2)
+    aiOrigin.values(
+        "Origin_SET"..0x0,
+        "Origin_CUR"..0x1,
+        "Origin_END"..0x2
     )
 
-    EnumConstant(
-        "DefaultLogStream_FILE".enum(0x1),
-        "DefaultLogStream_STDOUT".enum(0x2),
-        "DefaultLogStream_STDERR".enum(0x4),
-        "DefaultLogStream_DEBUGGER".enum(0x8)
+    aiDefaultLogStream.values(
+        "DefaultLogStream_FILE"..0x1,
+        "DefaultLogStream_STDOUT"..0x2,
+        "DefaultLogStream_STDERR"..0x4,
+        "DefaultLogStream_DEBUGGER"..0x8
     )
 
     // anim.h
 
-    EnumConstant(
-        "AnimInterpolation_Step".enum("0"),
-        "AnimInterpolation_Linear".enum,
-        "AnimInterpolation_Spherical_Linear".enum,
-        "AnimInterpolation_Cubic_Spline".enum
+    aiAnimInterpolation.values(
+        "AnimInterpolation_Step".."0",
+        "AnimInterpolation_Linear",
+        "AnimInterpolation_Spherical_Linear",
+        "AnimInterpolation_Cubic_Spline"
     )
 
-    EnumConstant(
-        "AnimBehaviour_DEFAULT".enum(0x0),
-        "AnimBehaviour_CONSTANT".enum(0x1),
-        "AnimBehaviour_LINEAR".enum(0x2),
-        "AnimBehaviour_REPEAT".enum(0x3)
+    aiAnimBehaviour.values(
+        "AnimBehaviour_DEFAULT"..0x0,
+        "AnimBehaviour_CONSTANT"..0x1,
+        "AnimBehaviour_LINEAR"..0x2,
+        "AnimBehaviour_REPEAT"..0x3
     )
 
     // cexport.h
@@ -323,9 +323,9 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // cimport.h
 
-    EnumConstant(
-        "AI_TRUE".enum(1),
-        "AI_FALSE".enum(0)
+    ints(
+        "AI_TRUE".."1",
+        "AI_FALSE".."0"
     ).noPrefix()
 
     val ImportFile = aiScene.p(
@@ -1054,12 +1054,12 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // importerdesc.h
 
-    EnumConstant(
-        "ImporterFlags_SupportTextFlavour".enum(0x1),
-        "ImporterFlags_SupportBinaryFlavour".enum(0x2),
-        "ImporterFlags_SupportCompressedFlavour".enum(0x4),
-        "ImporterFlags_LimitedSupport".enum(0x8),
-        "ImporterFlags_Experimental".enum(0x10)
+    "enum aiImporterFlags".enum(
+        "ImporterFlags_SupportTextFlavour"..0x1,
+        "ImporterFlags_SupportBinaryFlavour"..0x2,
+        "ImporterFlags_SupportCompressedFlavour"..0x4,
+        "ImporterFlags_LimitedSupport"..0x8,
+        "ImporterFlags_Experimental"..0x10
     )
 
     aiImporterDesc.p(
@@ -1070,112 +1070,112 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // light.h
 
-    EnumConstant(
-        "LightSource_UNDEFINED".enum(0x0),
-        "LightSource_DIRECTIONAL".enum(0x1),
-        "LightSource_POINT".enum(0x2),
-        "LightSource_SPOT".enum(0x3),
-        "LightSource_AMBIENT".enum(0x4),
-        "LightSource_AREA".enum(0x5)
+    aiLightSourceType.values(
+        "LightSource_UNDEFINED"..0x0,
+        "LightSource_DIRECTIONAL"..0x1,
+        "LightSource_POINT"..0x2,
+        "LightSource_SPOT"..0x3,
+        "LightSource_AMBIENT"..0x4,
+        "LightSource_AREA"..0x5
     )
 
     // material.h
 
-    StringConstant(
+    strings(
         "AI_DEFAULT_MATERIAL_NAME".."DefaultMaterial"
     ).noPrefix()
 
-    EnumConstant(
-        "TextureOp_Multiply".enum(0x0),
-        "TextureOp_Add".enum(0x1),
-        "TextureOp_Subtract".enum(0x2),
-        "TextureOp_Divide".enum(0x3),
-        "TextureOp_SmoothAdd".enum(0x4),
-        "TextureOp_SignedAdd".enum(0x5)
+    aiTextureOp.values(
+        "TextureOp_Multiply"..0x0,
+        "TextureOp_Add"..0x1,
+        "TextureOp_Subtract"..0x2,
+        "TextureOp_Divide"..0x3,
+        "TextureOp_SmoothAdd"..0x4,
+        "TextureOp_SignedAdd"..0x5
     )
 
-    EnumConstant(
-        "TextureMapMode_Wrap".enum(0x0),
-        "TextureMapMode_Clamp".enum(0x1),
-        "TextureMapMode_Decal".enum(0x3),
-        "TextureMapMode_Mirror".enum(0x2)
+    aiTextureMapMode.values(
+        "TextureMapMode_Wrap"..0x0,
+        "TextureMapMode_Clamp"..0x1,
+        "TextureMapMode_Decal"..0x3,
+        "TextureMapMode_Mirror"..0x2
     )
 
-    EnumConstant(
-        "TextureMapping_UV".enum(0x0),
-        "TextureMapping_SPHERE".enum(0x1),
-        "TextureMapping_CYLINDER".enum(0x2),
-        "TextureMapping_BOX".enum(0x3),
-        "TextureMapping_PLANE".enum(0x4),
-        "TextureMapping_OTHER".enum(0x5)
+    aiTextureMapping.values(
+        "TextureMapping_UV"..0x0,
+        "TextureMapping_SPHERE"..0x1,
+        "TextureMapping_CYLINDER"..0x2,
+        "TextureMapping_BOX"..0x3,
+        "TextureMapping_PLANE"..0x4,
+        "TextureMapping_OTHER"..0x5
     )
 
-    EnumConstant(
-        "TextureType_NONE".enum("0"),
-        "TextureType_DIFFUSE".enum,
-        "TextureType_SPECULAR".enum,
-        "TextureType_AMBIENT".enum,
-        "TextureType_EMISSIVE".enum,
-        "TextureType_HEIGHT".enum,
-        "TextureType_NORMALS".enum,
-        "TextureType_SHININESS".enum,
-        "TextureType_OPACITY".enum,
-        "TextureType_DISPLACEMENT".enum,
-        "TextureType_LIGHTMAP".enum,
-        "TextureType_REFLECTION".enum,
-        "TextureType_BASE_COLOR".enum,
-        "TextureType_NORMAL_CAMERA".enum,
-        "TextureType_EMISSION_COLOR".enum,
-        "TextureType_METALNESS".enum,
-        "TextureType_DIFFUSE_ROUGHNESS".enum,
-        "TextureType_AMBIENT_OCCLUSION".enum,
-        "TextureType_UNKNOWN".enum,
-        "TextureType_SHEEN".enum,
-        "TextureType_CLEARCOAT".enum,
-        "TextureType_TRANSMISSION".enum,
-        "TextureType_MAYA_BASE".enum,
-        "TextureType_MAYA_SPECULAR".enum,
-        "TextureType_MAYA_SPECULAR_COLOR".enum,
-        "TextureType_MAYA_SPECULAR_ROUGHNESS".enum,
-        "TextureType_ANISOTROPY".enum,
-        "TextureType_GLTF_METALLIC_ROUGHNESS".enum
+    aiTextureType.values(
+        "TextureType_NONE".."0",
+        "TextureType_DIFFUSE",
+        "TextureType_SPECULAR",
+        "TextureType_AMBIENT",
+        "TextureType_EMISSIVE",
+        "TextureType_HEIGHT",
+        "TextureType_NORMALS",
+        "TextureType_SHININESS",
+        "TextureType_OPACITY",
+        "TextureType_DISPLACEMENT",
+        "TextureType_LIGHTMAP",
+        "TextureType_REFLECTION",
+        "TextureType_BASE_COLOR",
+        "TextureType_NORMAL_CAMERA",
+        "TextureType_EMISSION_COLOR",
+        "TextureType_METALNESS",
+        "TextureType_DIFFUSE_ROUGHNESS",
+        "TextureType_AMBIENT_OCCLUSION",
+        "TextureType_UNKNOWN",
+        "TextureType_SHEEN",
+        "TextureType_CLEARCOAT",
+        "TextureType_TRANSMISSION",
+        "TextureType_MAYA_BASE",
+        "TextureType_MAYA_SPECULAR",
+        "TextureType_MAYA_SPECULAR_COLOR",
+        "TextureType_MAYA_SPECULAR_ROUGHNESS",
+        "TextureType_ANISOTROPY",
+        "TextureType_GLTF_METALLIC_ROUGHNESS"
     )
 
-    EnumConstant(
-        "ShadingMode_Flat".enum(0x1),
-        "ShadingMode_Gouraud".enum(0x2),
-        "ShadingMode_Phong".enum(0x3),
-        "ShadingMode_Blinn".enum(0x4),
-        "ShadingMode_Toon".enum(0x5),
-        "ShadingMode_OrenNayar".enum(0x6),
-        "ShadingMode_Minnaert".enum(0x7),
-        "ShadingMode_CookTorrance".enum(0x8),
-        "ShadingMode_NoShading".enum(0x9),
-        "ShadingMode_Unlit".enum("aiShadingMode_NoShading"),
-        "ShadingMode_Fresnel".enum(0xa),
-        "ShadingMode_PBR_BRDF".enum(0xb)
+    "enum aiShadingMode".enum(
+        "ShadingMode_Flat"..0x1,
+        "ShadingMode_Gouraud"..0x2,
+        "ShadingMode_Phong"..0x3,
+        "ShadingMode_Blinn"..0x4,
+        "ShadingMode_Toon"..0x5,
+        "ShadingMode_OrenNayar"..0x6,
+        "ShadingMode_Minnaert"..0x7,
+        "ShadingMode_CookTorrance"..0x8,
+        "ShadingMode_NoShading"..0x9,
+        "ShadingMode_Unlit".."aiShadingMode_NoShading",
+        "ShadingMode_Fresnel"..0xa,
+        "ShadingMode_PBR_BRDF"..0xb
     )
 
-    EnumConstant(
-        "TextureFlags_Invert".enum(0x1),
-        "TextureFlags_UseAlpha".enum(0x2),
-        "TextureFlags_IgnoreAlpha".enum(0x2)
+    "enum aiTextureFlags".enum(
+        "TextureFlags_Invert"..0x1,
+        "TextureFlags_UseAlpha"..0x2,
+        "TextureFlags_IgnoreAlpha"..0x2
     )
 
-    EnumConstant(
-        "BlendMode_Default".enum(0x0),
-        "BlendMode_Additive".enum(0x1)
+    "enum aiBlendMode".enum(
+        "BlendMode_Default"..0x0,
+        "BlendMode_Additive"..0x1
     )
 
-    EnumConstant(
-        "PTI_Float".enum(0x1),
-        "PTI_Double".enum(0x2),
-        "PTI_String".enum(0x3),
-        "PTI_Integer".enum(0x4),
-        "PTI_Buffer".enum(0x5)
+    aiPropertyTypeInfo.values(
+        "PTI_Float"..0x1,
+        "PTI_Double"..0x2,
+        "PTI_String"..0x3,
+        "PTI_Integer"..0x4,
+        "PTI_Buffer"..0x5
     )
 
-    StringConstant(
+    strings(
         "AI_MATKEY_NAME".."?mat.name",
         "AI_MATKEY_TWOSIDED".."\$mat.twosided",
         "AI_MATKEY_SHADING_MODEL".."\$mat.shadingm",
@@ -1240,12 +1240,12 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
         "_AI_MATKEY_OBJ_BUMPMULT_BASE".."\$tex.bumpmult"
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "AI_MATKEY_ANISOTROPY_TEXTURE".."aiTextureType_ANISOTROPY",
         "AI_MATKEY_GLTF_PBRMETALLICROUGHNESS_METALLICROUGHNESS_TEXTURE".."aiTextureType_GLTF_METALLIC_ROUGHNESS"
     ).noPrefix()
 
-    StringConstant(
+    strings(
         "AI_MATKEY_GLTF_ALPHAMODE".."\$mat.gltf.alphaMode",
         "AI_MATKEY_GLTF_ALPHACUTOFF".."\$mat.gltf.alphaCutoff",
 
@@ -1359,7 +1359,7 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // mesh.h
 
-    IntConstant(
+    ints(
         "AI_MAX_FACE_INDICES"..0x7fff,
         "AI_MAX_BONE_WEIGHTS"..0x7fffffff,
         "AI_MAX_VERTICES"..0x7fffffff,
@@ -1368,38 +1368,38 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
         "AI_MAX_NUMBER_OF_TEXTURECOORDS"..0x8
     ).noPrefix()
 
-    EnumConstant(
-        "PrimitiveType_POINT".enum(0x1),
-        "PrimitiveType_LINE".enum(0x2),
-        "PrimitiveType_TRIANGLE".enum(0x4),
-        "PrimitiveType_POLYGON".enum(0x8),
-        "PrimitiveType_NGONEncodingFlag".enum(0x10)
+    "enum aiPrimitiveType".enum(
+        "PrimitiveType_POINT"..0x1,
+        "PrimitiveType_LINE"..0x2,
+        "PrimitiveType_TRIANGLE"..0x4,
+        "PrimitiveType_POLYGON"..0x8,
+        "PrimitiveType_NGONEncodingFlag"..0x10
     )
 
-    EnumConstant(
-        "MorphingMethod_UNKNOWN".enum("0x0"),
-        "MorphingMethod_VERTEX_BLEND".enum("0x1"),
-        "MorphingMethod_MORPH_NORMALIZED".enum("0x2"),
-        "MorphingMethod_MORPH_RELATIVE".enum("0x3")
+    aiMorphingMethod.values(
+        "MorphingMethod_UNKNOWN".."0x0",
+        "MorphingMethod_VERTEX_BLEND".."0x1",
+        "MorphingMethod_MORPH_NORMALIZED".."0x2",
+        "MorphingMethod_MORPH_RELATIVE".."0x3"
     )
 
     // metadata.h
 
-    EnumConstant(
-        "AI_BOOL".enum("0"),
-        "AI_INT32".enum,
-        "AI_UINT64".enum,
-        "AI_FLOAT".enum,
-        "AI_DOUBLE".enum,
-        "AI_AISTRING".enum,
-        "AI_AIVECTOR3D".enum,
-        "AI_AIMETADATA".enum,
-        "AI_INT64".enum,
-        "AI_UINT32".enum,
-        "AI_META_MAX".enum
+    aiMetadataType.values(
+        "AI_BOOL".."0",
+        "AI_INT32",
+        "AI_UINT64",
+        "AI_FLOAT",
+        "AI_DOUBLE",
+        "AI_AISTRING",
+        "AI_AIVECTOR3D",
+        "AI_AIMETADATA",
+        "AI_INT64",
+        "AI_UINT32",
+        "AI_META_MAX"
     ).noPrefix()
 
-    StringConstant(
+    strings(
         "AI_METADATA_SOURCE_FORMAT".."SourceAsset_Format",
         "AI_METADATA_SOURCE_FORMAT_VERSION".."SourceAsset_FormatVersion",
         "AI_METADATA_SOURCE_GENERATOR".."SourceAsset_Generator",
@@ -1408,63 +1408,51 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // postprocess.h
 
-    EnumConstant(
-        "Process_CalcTangentSpace".enum(0x1),
-        "Process_JoinIdenticalVertices".enum(0x2),
-        "Process_MakeLeftHanded".enum(0x4),
-        "Process_Triangulate".enum(0x8),
-        "Process_RemoveComponent".enum(0x10),
-        "Process_GenNormals".enum(0x20),
-        "Process_GenSmoothNormals".enum(0x40),
-        "Process_SplitLargeMeshes".enum(0x80),
-        "Process_PreTransformVertices".enum(0x100),
-        "Process_LimitBoneWeights".enum(0x200),
-        "Process_ValidateDataStructure".enum(0x400),
-        "Process_ImproveCacheLocality".enum(0x800),
-        "Process_RemoveRedundantMaterials".enum(0x1000),
-        "Process_FixInfacingNormals".enum(0x2000),
-        "Process_PopulateArmatureData".enum(0x4000),
-        "Process_SortByPType".enum(0x8000),
-        "Process_FindDegenerates".enum(0x10000),
-        "Process_FindInvalidData".enum(0x20000),
-        "Process_GenUVCoords".enum(0x40000),
-        "Process_TransformUVCoords".enum(0x80000),
-        "Process_FindInstances".enum(0x100000),
-        "Process_OptimizeMeshes".enum(0x200000),
-        "Process_OptimizeGraph".enum(0x400000),
-        "Process_FlipUVs".enum(0x800000),
-        "Process_FlipWindingOrder".enum(0x1000000),
-        "Process_SplitByBoneCount".enum(0x2000000),
-        "Process_Debone".enum(0x4000000),
-        "Process_GlobalScale".enum(0x8000000),
-        "Process_EmbedTextures".enum(0x10000000),
-        "Process_ForceGenNormals".enum(0x20000000),
-        "Process_DropNormals".enum(0x40000000),
-        "Process_GenBoundingBoxes".enum(0x80000000.i)
-    )
-
-    EnumConstant(
-        "Process_ConvertToLeftHanded".enum(
-            """
+    "enum aiPostProcessSteps".enum(
+        "Process_CalcTangentSpace"..0x1,
+        "Process_JoinIdenticalVertices"..0x2,
+        "Process_MakeLeftHanded"..0x4,
+        "Process_Triangulate"..0x8,
+        "Process_RemoveComponent"..0x10,
+        "Process_GenNormals"..0x20,
+        "Process_GenSmoothNormals"..0x40,
+        "Process_SplitLargeMeshes"..0x80,
+        "Process_PreTransformVertices"..0x100,
+        "Process_LimitBoneWeights"..0x200,
+        "Process_ValidateDataStructure"..0x400,
+        "Process_ImproveCacheLocality"..0x800,
+        "Process_RemoveRedundantMaterials"..0x1000,
+        "Process_FixInfacingNormals"..0x2000,
+        "Process_PopulateArmatureData"..0x4000,
+        "Process_SortByPType"..0x8000,
+        "Process_FindDegenerates"..0x10000,
+        "Process_FindInvalidData"..0x20000,
+        "Process_GenUVCoords"..0x40000,
+        "Process_TransformUVCoords"..0x80000,
+        "Process_FindInstances"..0x100000,
+        "Process_OptimizeMeshes"..0x200000,
+        "Process_OptimizeGraph"..0x400000,
+        "Process_FlipUVs"..0x800000,
+        "Process_FlipWindingOrder"..0x1000000,
+        "Process_SplitByBoneCount"..0x2000000,
+        "Process_Debone"..0x4000000,
+        "Process_GlobalScale"..0x8000000,
+        "Process_EmbedTextures"..0x10000000,
+        "Process_ForceGenNormals"..0x20000000,
+        "Process_DropNormals"..0x40000000,
+        "Process_GenBoundingBoxes"..0x80000000L,
+        "Process_ConvertToLeftHanded".."""
             aiProcess_MakeLeftHanded   |
             aiProcess_FlipUVs          |
-            aiProcess_FlipWindingOrder |
-            0"""
-        ),
-
-        "ProcessPreset_TargetRealtime_Fast".enum(
-            """
+            aiProcess_FlipWindingOrder""",
+        "ProcessPreset_TargetRealtime_Fast".."""
             aiProcess_CalcTangentSpace      |
             aiProcess_GenNormals            |
             aiProcess_JoinIdenticalVertices |
             aiProcess_Triangulate           |
             aiProcess_GenUVCoords           |
-            aiProcess_SortByPType           |
-            0"""
-        ),
-
-        "ProcessPreset_TargetRealtime_Quality".enum(
-            """
+            aiProcess_SortByPType""",
+        "ProcessPreset_TargetRealtime_Quality".."""
             aiProcess_CalcTangentSpace         |
             aiProcess_GenSmoothNormals         |
             aiProcess_JoinIdenticalVertices    |
@@ -1476,23 +1464,17 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
             aiProcess_GenUVCoords              |
             aiProcess_SortByPType              |
             aiProcess_FindDegenerates          |
-            aiProcess_FindInvalidData          |
-            0"""
-        ),
-
-        "ProcessPreset_TargetRealtime_MaxQuality".enum(
-            """
+            aiProcess_FindInvalidData""",
+        "ProcessPreset_TargetRealtime_MaxQuality".."""
             aiProcessPreset_TargetRealtime_Quality |
             aiProcess_FindInstances                |
             aiProcess_FindInvalidData              |
-            aiProcess_OptimizeMeshes               |
-            0"""
-        )
+            aiProcess_OptimizeMeshes"""
     )
 
     // scene.h
 
-    IntConstant(
+    ints(
         "AI_SCENE_FLAGS_INCOMPLETE"..0x1,
         "AI_SCENE_FLAGS_VALIDATED"..0x2,
         "AI_SCENE_FLAGS_VALIDATION_WARNING"..0x4,
@@ -1502,7 +1484,7 @@ val Assimp = "Assimp".nativeClass(Module.ASSIMP, prefix = "ai", prefixConstant =
 
     // scene.h
 
-    IntConstant(
+    ints(
         "ASSIMP_CFLAGS_SHARED"..0x1,
         "ASSIMP_CFLAGS_STLPORT"..0x2,
         "ASSIMP_CFLAGS_DEBUG"..0x4,

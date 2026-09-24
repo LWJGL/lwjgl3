@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val ARM_render_pass_striped = "ARMRenderPassStriped".nativeClassVK("ARM_render_pass_striped", type = "device", postfix = "ARM") {
-    IntConstant(
+    ints(
         "ARM_RENDER_PASS_STRIPED_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ARM_RENDER_PASS_STRIPED_EXTENSION_NAME".."VK_ARM_render_pass_striped"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_RENDER_PASS_STRIPED_FEATURES_ARM".."1000424000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_RENDER_PASS_STRIPED_PROPERTIES_ARM".."1000424001",
         "STRUCTURE_TYPE_RENDER_PASS_STRIPE_BEGIN_INFO_ARM".."1000424002",

@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_bind_to_front = "EXTBindToFront".nativeClassEGL("EXT_bind_to_front", postfix = EXT) {
-    IntConstant(
+    ints(
         "FRONT_BUFFER_EXT"..0x3464
     )
 }

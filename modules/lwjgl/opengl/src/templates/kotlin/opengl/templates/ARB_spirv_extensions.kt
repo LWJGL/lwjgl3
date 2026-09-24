@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_spirv_extensions = "ARBSPIRVExtensions".nativeClassGL("ARB_spirv_extensions") {
-    IntConstant(
+    ints(
         "SPIR_V_EXTENSIONS"..0x9553
     )
 
-    IntConstant(
+    ints(
         "NUM_SPIR_V_EXTENSIONS"..0x9554
     )
 }

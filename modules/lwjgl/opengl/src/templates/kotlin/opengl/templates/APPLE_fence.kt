@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_fence = "APPLEFence".nativeClassGL("APPLE_fence") {
-    IntConstant(
+    ints(
         "DRAW_PIXELS_APPLE"..0x8A0A,
         "FENCE_APPLE"..0x8A0B
     )

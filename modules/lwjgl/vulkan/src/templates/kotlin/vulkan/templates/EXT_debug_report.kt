@@ -9,28 +9,28 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_debug_report = "EXTDebugReport".nativeClassVK("EXT_debug_report", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DEBUG_REPORT_SPEC_VERSION".."10"
     )
 
-    StringConstant(
+    strings(
         "EXT_DEBUG_REPORT_EXTENSION_NAME".."VK_EXT_debug_report"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT".."1000011000",
         "STRUCTURE_TYPE_DEBUG_REPORT_CREATE_INFO_EXT".."1000011000"
     )
 
-    EnumConstant(
+    VkResult.values(
         "ERROR_VALIDATION_FAILED_EXT".."-1000011001"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT".."1000011000"
     )
 
-    EnumConstant(
+    VkDebugReportObjectTypeEXT.values(
         "DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT".."0",
         "DEBUG_REPORT_OBJECT_TYPE_INSTANCE_EXT".."1",
         "DEBUG_REPORT_OBJECT_TYPE_PHYSICAL_DEVICE_EXT".."2",
@@ -69,12 +69,12 @@ val EXT_debug_report = "EXTDebugReport".nativeClassVK("EXT_debug_report", type =
         "DEBUG_REPORT_OBJECT_TYPE_SAMPLER_YCBCR_CONVERSION_EXT".."1000156000"
     )
 
-    EnumConstant(
-        "DEBUG_REPORT_INFORMATION_BIT_EXT".enum(0x00000001),
-        "DEBUG_REPORT_WARNING_BIT_EXT".enum(0x00000002),
-        "DEBUG_REPORT_PERFORMANCE_WARNING_BIT_EXT".enum(0x00000004),
-        "DEBUG_REPORT_ERROR_BIT_EXT".enum(0x00000008),
-        "DEBUG_REPORT_DEBUG_BIT_EXT".enum(0x00000010)
+    VkDebugReportFlagBitsEXT.values(
+        "DEBUG_REPORT_INFORMATION_BIT_EXT"..0x00000001,
+        "DEBUG_REPORT_WARNING_BIT_EXT"..0x00000002,
+        "DEBUG_REPORT_PERFORMANCE_WARNING_BIT_EXT"..0x00000004,
+        "DEBUG_REPORT_ERROR_BIT_EXT"..0x00000008,
+        "DEBUG_REPORT_DEBUG_BIT_EXT"..0x00000010
     )
 
     VkResult(

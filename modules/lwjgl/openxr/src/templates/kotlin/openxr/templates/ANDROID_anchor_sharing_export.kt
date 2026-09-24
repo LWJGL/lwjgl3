@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_anchor_sharing_export = "ANDROIDAnchorSharingExport".nativeClassXR("ANDROID_anchor_sharing_export", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_anchor_sharing_export_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_ANCHOR_SHARING_EXPORT_EXTENSION_NAME".."XR_ANDROID_anchor_sharing_export"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_ANCHOR_SHARING_INFO_ANDROID".."1000701000",
         "TYPE_ANCHOR_SHARING_TOKEN_ANDROID".."1000701001",
         "TYPE_SYSTEM_ANCHOR_SHARING_EXPORT_PROPERTIES_ANDROID".."1000701002"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_ANCHOR_NOT_OWNED_BY_CALLER_ANDROID".."-1000701000"
     )
 

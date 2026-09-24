@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_parallel_shader_compile = "ARBParallelShaderCompile".nativeClassGL("ARB_parallel_shader_compile", postfix = ARB) {
-    IntConstant(
+    ints(
         "MAX_SHADER_COMPILER_THREADS_ARB"..0x91B0
     )
 
-    IntConstant(
+    ints(
         "COMPLETION_STATUS_ARB"..0x91B1
     )
 

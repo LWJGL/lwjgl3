@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_framebuffer_blit = "EXTFramebufferBlit".nativeClassGL("EXT_framebuffer_blit", postfix = EXT) {
-    IntConstant(
+    ints(
         "READ_FRAMEBUFFER_EXT"..0x8CA8,
         "DRAW_FRAMEBUFFER_EXT"..0x8CA9
     )
 
-    IntConstant(
+    ints(
         "DRAW_FRAMEBUFFER_BINDING_EXT"..0x8CA6,
         "READ_FRAMEBUFFER_BINDING_EXT"..0x8CAA
     )

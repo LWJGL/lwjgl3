@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_gpu_shader_half_float = "AMDGPUShaderHalfFloat".nativeClassGL("AMD_gpu_shader_half_float", postfix = AMD) {
-    IntConstant(
+    ints(
         "FLOAT16_MAT2_AMD"..0x91C5,
         "FLOAT16_MAT3_AMD"..0x91C6,
         "FLOAT16_MAT4_AMD"..0x91C7,

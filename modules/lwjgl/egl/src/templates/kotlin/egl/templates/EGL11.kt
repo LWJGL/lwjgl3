@@ -9,7 +9,7 @@ import org.lwjgl.generator.*
 
 val EGL11 = "EGL11".nativeClassEGL("EGL11", postfix = "") {
     extends = EGL10
-    IntConstant(
+    ints(
         "BACK_BUFFER"..0x3084,
         "BIND_TO_TEXTURE_RGB"..0x3039,
         "BIND_TO_TEXTURE_RGBA"..0x303A,

@@ -13,348 +13,348 @@ val LLVMCore = "LLVMCore".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING
 ) {
-    EnumConstant(
-        "Ret".enum("1"),
-        "Br".enum,
-        "Switch".enum,
-        "IndirectBr".enum,
-        "Invoke".enum,
-        "Unreachable".enum("7"),
-        "CallBr".enum("67"),
-        "FNeg".enum("66"),
-        "Add".enum("8"),
-        "FAdd".enum,
-        "Sub".enum,
-        "FSub".enum,
-        "Mul".enum,
-        "FMul".enum,
-        "UDiv".enum,
-        "SDiv".enum,
-        "FDiv".enum,
-        "URem".enum,
-        "SRem".enum,
-        "FRem".enum,
-        "Shl".enum,
-        "LShr".enum,
-        "AShr".enum,
-        "And".enum,
-        "Or".enum,
-        "Xor".enum,
-        "Alloca".enum,
-        "Load".enum,
-        "Store".enum,
-        "GetElementPtr".enum,
-        "Trunc".enum,
-        "ZExt".enum,
-        "SExt".enum,
-        "FPToUI".enum,
-        "FPToSI".enum,
-        "UIToFP".enum,
-        "SIToFP".enum,
-        "FPTrunc".enum,
-        "FPExt".enum,
-        "PtrToInt".enum,
-        "PtrToAddr".enum("69"),
-        "IntToPtr".enum("40"),
-        "BitCast".enum,
-        "AddrSpaceCast".enum("60"),
-        "ICmp".enum("42"),
-        "FCmp".enum,
-        "PHI".enum,
-        "Call".enum,
-        "Select".enum,
-        "UserOp1".enum,
-        "UserOp2".enum,
-        "VAArg".enum,
-        "ExtractElement".enum,
-        "InsertElement".enum,
-        "ShuffleVector".enum,
-        "ExtractValue".enum,
-        "InsertValue".enum,
-        "Freeze".enum("68"),
-        "Fence".enum("55"),
-        "AtomicCmpXchg".enum,
-        "AtomicRMW".enum,
-        "Resume".enum,
-        "LandingPad".enum,
-        "CleanupRet".enum("61"),
-        "CatchRet".enum,
-        "CatchPad".enum,
-        "CleanupPad".enum,
-        "CatchSwitch".enum
+    LLVMOpcode.values(
+        "Ret".."1",
+        "Br",
+        "Switch",
+        "IndirectBr",
+        "Invoke",
+        "Unreachable".."7",
+        "CallBr".."67",
+        "FNeg".."66",
+        "Add".."8",
+        "FAdd",
+        "Sub",
+        "FSub",
+        "Mul",
+        "FMul",
+        "UDiv",
+        "SDiv",
+        "FDiv",
+        "URem",
+        "SRem",
+        "FRem",
+        "Shl",
+        "LShr",
+        "AShr",
+        "And",
+        "Or",
+        "Xor",
+        "Alloca",
+        "Load",
+        "Store",
+        "GetElementPtr",
+        "Trunc",
+        "ZExt",
+        "SExt",
+        "FPToUI",
+        "FPToSI",
+        "UIToFP",
+        "SIToFP",
+        "FPTrunc",
+        "FPExt",
+        "PtrToInt",
+        "PtrToAddr".."69",
+        "IntToPtr".."40",
+        "BitCast",
+        "AddrSpaceCast".."60",
+        "ICmp".."42",
+        "FCmp",
+        "PHI",
+        "Call",
+        "Select",
+        "UserOp1",
+        "UserOp2",
+        "VAArg",
+        "ExtractElement",
+        "InsertElement",
+        "ShuffleVector",
+        "ExtractValue",
+        "InsertValue",
+        "Freeze".."68",
+        "Fence".."55",
+        "AtomicCmpXchg",
+        "AtomicRMW",
+        "Resume",
+        "LandingPad",
+        "CleanupRet".."61",
+        "CatchRet",
+        "CatchPad",
+        "CleanupPad",
+        "CatchSwitch"
     )
 
-    EnumConstant(
-        "VoidTypeKind".enum("0"),
-        "HalfTypeKind".enum,
-        "FloatTypeKind".enum,
-        "DoubleTypeKind".enum,
-        "X86_FP80TypeKind".enum,
-        "FP128TypeKind".enum,
-        "PPC_FP128TypeKind".enum,
-        "LabelTypeKind".enum,
-        "IntegerTypeKind".enum,
-        "FunctionTypeKind".enum,
-        "StructTypeKind".enum,
-        "ArrayTypeKind".enum,
-        "PointerTypeKind".enum,
-        "VectorTypeKind".enum,
-        "MetadataTypeKind".enum,
+    LLVMTypeKind.values(
+        "VoidTypeKind".."0",
+        "HalfTypeKind",
+        "FloatTypeKind",
+        "DoubleTypeKind",
+        "X86_FP80TypeKind",
+        "FP128TypeKind",
+        "PPC_FP128TypeKind",
+        "LabelTypeKind",
+        "IntegerTypeKind",
+        "FunctionTypeKind",
+        "StructTypeKind",
+        "ArrayTypeKind",
+        "PointerTypeKind",
+        "VectorTypeKind",
+        "MetadataTypeKind",
         //"X86_MMXTypeKind".enum,
-        "TokenTypeKind".enum("16"),
-        "ScalableVectorTypeKind".enum,
-        "BFloatTypeKind".enum,
-        "X86_AMXTypeKind".enum,
-        "TargetExtTypeKind".enum
+        "TokenTypeKind".."16",
+        "ScalableVectorTypeKind",
+        "BFloatTypeKind",
+        "X86_AMXTypeKind",
+        "TargetExtTypeKind"
     )
 
-    EnumConstant(
-        "ExternalLinkage".enum("0"),
-        "AvailableExternallyLinkage".enum,
-        "LinkOnceAnyLinkage".enum,
-        "LinkOnceODRLinkage".enum,
-        "LinkOnceODRAutoHideLinkage".enum,
-        "WeakAnyLinkage".enum,
-        "WeakODRLinkage".enum,
-        "AppendingLinkage".enum,
-        "InternalLinkage".enum,
-        "PrivateLinkage".enum,
-        "DLLImportLinkage".enum,
-        "DLLExportLinkage".enum,
-        "ExternalWeakLinkage".enum,
-        "GhostLinkage".enum,
-        "CommonLinkage".enum,
-        "LinkerPrivateLinkage".enum,
-        "LinkerPrivateWeakLinkage".enum
+    LLVMLinkage.values(
+        "ExternalLinkage".."0",
+        "AvailableExternallyLinkage",
+        "LinkOnceAnyLinkage",
+        "LinkOnceODRLinkage",
+        "LinkOnceODRAutoHideLinkage",
+        "WeakAnyLinkage",
+        "WeakODRLinkage",
+        "AppendingLinkage",
+        "InternalLinkage",
+        "PrivateLinkage",
+        "DLLImportLinkage",
+        "DLLExportLinkage",
+        "ExternalWeakLinkage",
+        "GhostLinkage",
+        "CommonLinkage",
+        "LinkerPrivateLinkage",
+        "LinkerPrivateWeakLinkage"
     )
 
-    EnumConstant(
-        "DefaultVisibility".enum("0"),
-        "HiddenVisibility".enum,
-        "ProtectedVisibility".enum
+    LLVMVisibility.values(
+        "DefaultVisibility".."0",
+        "HiddenVisibility",
+        "ProtectedVisibility"
     )
 
-    EnumConstant(
-        "NoUnnamedAddr".enum("0"),
-        "LocalUnnamedAddr".enum,
-        "GlobalUnnamedAddr".enum
+    LLVMUnnamedAddr.values(
+        "NoUnnamedAddr".."0",
+        "LocalUnnamedAddr",
+        "GlobalUnnamedAddr"
     )
 
-    EnumConstant(
-        "DefaultStorageClass".enum("0"),
-        "DLLImportStorageClass".enum,
-        "DLLExportStorageClass".enum
+    LLVMDLLStorageClass.values(
+        "DefaultStorageClass".."0",
+        "DLLImportStorageClass",
+        "DLLExportStorageClass"
     )
 
-    EnumConstant(
-        "CCallConv".enum("0"),
-        "FastCallConv".enum("8"),
-        "ColdCallConv".enum,
-        "GHCCallConv".enum,
-        "HiPECallConv".enum,
-        "AnyRegCallConv".enum("13"),
-        "PreserveMostCallConv".enum,
-        "PreserveAllCallConv".enum,
-        "SwiftCallConv".enum,
-        "CXXFASTTLSCallConv".enum,
-        "X86StdcallCallConv".enum("64"),
-        "X86FastcallCallConv".enum,
-        "ARMAPCSCallConv".enum,
-        "ARMAAPCSCallConv".enum,
-        "ARMAAPCSVFPCallConv".enum,
-        "MSP430INTRCallConv".enum,
-        "X86ThisCallCallConv".enum,
-        "PTXKernelCallConv".enum,
-        "PTXDeviceCallConv".enum,
-        "SPIRFUNCCallConv".enum("75"),
-        "SPIRKERNELCallConv".enum,
-        "IntelOCLBICallConv".enum,
-        "X8664SysVCallConv".enum,
-        "Win64CallConv".enum,
-        "X86VectorCallCallConv".enum,
-        "HHVMCallConv".enum,
-        "HHVMCCallConv".enum,
-        "X86INTRCallConv".enum,
-        "AVRINTRCallConv".enum,
-        "AVRSIGNALCallConv".enum,
-        "AVRBUILTINCallConv".enum,
-        "AMDGPUVSCallConv".enum,
-        "AMDGPUGSCallConv".enum,
-        "AMDGPUPSCallConv".enum,
-        "AMDGPUCSCallConv".enum,
-        "AMDGPUKERNELCallConv".enum,
-        "X86RegCallCallConv".enum,
-        "AMDGPUHSCallConv".enum,
-        "MSP430BUILTINCallConv".enum,
-        "AMDGPULSCallConv".enum,
-        "AMDGPUESCallConv".enum
+    "LLVMCallConv".enum(
+        "CCallConv".."0",
+        "FastCallConv".."8",
+        "ColdCallConv",
+        "GHCCallConv",
+        "HiPECallConv",
+        "AnyRegCallConv".."13",
+        "PreserveMostCallConv",
+        "PreserveAllCallConv",
+        "SwiftCallConv",
+        "CXXFASTTLSCallConv",
+        "X86StdcallCallConv".."64",
+        "X86FastcallCallConv",
+        "ARMAPCSCallConv",
+        "ARMAAPCSCallConv",
+        "ARMAAPCSVFPCallConv",
+        "MSP430INTRCallConv",
+        "X86ThisCallCallConv",
+        "PTXKernelCallConv",
+        "PTXDeviceCallConv",
+        "SPIRFUNCCallConv".."75",
+        "SPIRKERNELCallConv",
+        "IntelOCLBICallConv",
+        "X8664SysVCallConv",
+        "Win64CallConv",
+        "X86VectorCallCallConv",
+        "HHVMCallConv",
+        "HHVMCCallConv",
+        "X86INTRCallConv",
+        "AVRINTRCallConv",
+        "AVRSIGNALCallConv",
+        "AVRBUILTINCallConv",
+        "AMDGPUVSCallConv",
+        "AMDGPUGSCallConv",
+        "AMDGPUPSCallConv",
+        "AMDGPUCSCallConv",
+        "AMDGPUKERNELCallConv",
+        "X86RegCallCallConv",
+        "AMDGPUHSCallConv",
+        "MSP430BUILTINCallConv",
+        "AMDGPULSCallConv",
+        "AMDGPUESCallConv"
     )
 
-    EnumConstant(
-        "ArgumentValueKind".enum("0"),
-        "BasicBlockValueKind".enum,
-        "MemoryUseValueKind".enum,
-        "MemoryDefValueKind".enum,
-        "MemoryPhiValueKind".enum,
-        "FunctionValueKind".enum,
-        "GlobalAliasValueKind".enum,
-        "GlobalIFuncValueKind".enum,
-        "GlobalVariableValueKind".enum,
-        "BlockAddressValueKind".enum,
-        "ConstantExprValueKind".enum,
-        "ConstantArrayValueKind".enum,
-        "ConstantStructValueKind".enum,
-        "ConstantVectorValueKind".enum,
-        "UndefValueValueKind".enum,
-        "ConstantAggregateZeroValueKind".enum,
-        "ConstantDataArrayValueKind".enum,
-        "ConstantDataVectorValueKind".enum,
-        "ConstantIntValueKind".enum,
-        "ConstantFPValueKind".enum,
-        "ConstantPointerNullValueKind".enum,
-        "ConstantTokenNoneValueKind".enum,
-        "MetadataAsValueValueKind".enum,
-        "InlineAsmValueKind".enum,
-        "InstructionValueKind".enum,
-        "PoisonValueValueKind".enum,
-        "ConstantTargetNoneValueKind".enum,
-        "ConstantPtrAuthValueKind".enum
+    LLVMValueKind.values(
+        "ArgumentValueKind".."0",
+        "BasicBlockValueKind",
+        "MemoryUseValueKind",
+        "MemoryDefValueKind",
+        "MemoryPhiValueKind",
+        "FunctionValueKind",
+        "GlobalAliasValueKind",
+        "GlobalIFuncValueKind",
+        "GlobalVariableValueKind",
+        "BlockAddressValueKind",
+        "ConstantExprValueKind",
+        "ConstantArrayValueKind",
+        "ConstantStructValueKind",
+        "ConstantVectorValueKind",
+        "UndefValueValueKind",
+        "ConstantAggregateZeroValueKind",
+        "ConstantDataArrayValueKind",
+        "ConstantDataVectorValueKind",
+        "ConstantIntValueKind",
+        "ConstantFPValueKind",
+        "ConstantPointerNullValueKind",
+        "ConstantTokenNoneValueKind",
+        "MetadataAsValueValueKind",
+        "InlineAsmValueKind",
+        "InstructionValueKind",
+        "PoisonValueValueKind",
+        "ConstantTargetNoneValueKind",
+        "ConstantPtrAuthValueKind"
     )
 
-    EnumConstant(
-        "IntEQ".enum("32"),
-        "IntNE".enum,
-        "IntUGT".enum,
-        "IntUGE".enum,
-        "IntULT".enum,
-        "IntULE".enum,
-        "IntSGT".enum,
-        "IntSGE".enum,
-        "IntSLT".enum,
-        "IntSLE".enum
+    LLVMIntPredicate.values(
+        "IntEQ".."32",
+        "IntNE",
+        "IntUGT",
+        "IntUGE",
+        "IntULT",
+        "IntULE",
+        "IntSGT",
+        "IntSGE",
+        "IntSLT",
+        "IntSLE"
     )
 
-    EnumConstant(
-        "RealPredicateFalse".enum("0"),
-        "RealOEQ".enum,
-        "RealOGT".enum,
-        "RealOGE".enum,
-        "RealOLT".enum,
-        "RealOLE".enum,
-        "RealONE".enum,
-        "RealORD".enum,
-        "RealUNO".enum,
-        "RealUEQ".enum,
-        "RealUGT".enum,
-        "RealUGE".enum,
-        "RealULT".enum,
-        "RealULE".enum,
-        "RealUNE".enum,
-        "RealPredicateTrue".enum
+    LLVMRealPredicate.values(
+        "RealPredicateFalse".."0",
+        "RealOEQ",
+        "RealOGT",
+        "RealOGE",
+        "RealOLT",
+        "RealOLE",
+        "RealONE",
+        "RealORD",
+        "RealUNO",
+        "RealUEQ",
+        "RealUGT",
+        "RealUGE",
+        "RealULT",
+        "RealULE",
+        "RealUNE",
+        "RealPredicateTrue"
     )
 
-    EnumConstant(
-        "NotThreadLocal".enum("0"),
-        "GeneralDynamicTLSModel".enum,
-        "LocalDynamicTLSModel".enum,
-        "InitialExecTLSModel".enum,
-        "LocalExecTLSModel".enum
+    LLVMThreadLocalMode.values(
+        "NotThreadLocal".."0",
+        "GeneralDynamicTLSModel",
+        "LocalDynamicTLSModel",
+        "InitialExecTLSModel",
+        "LocalExecTLSModel"
     )
 
-    EnumConstant(
-        "AtomicOrderingNotAtomic".enum("0"),
-        "AtomicOrderingUnordered".enum,
-        "AtomicOrderingMonotonic".enum,
-        "AtomicOrderingAcquire".enum("4"),
-        "AtomicOrderingRelease".enum,
-        "AtomicOrderingAcquireRelease".enum,
-        "AtomicOrderingSequentiallyConsistent".enum
+    LLVMAtomicOrdering.values(
+        "AtomicOrderingNotAtomic".."0",
+        "AtomicOrderingUnordered",
+        "AtomicOrderingMonotonic",
+        "AtomicOrderingAcquire".."4",
+        "AtomicOrderingRelease",
+        "AtomicOrderingAcquireRelease",
+        "AtomicOrderingSequentiallyConsistent"
     )
 
-    EnumConstant(
-        "AtomicRMWBinOpXchg".enum("0"),
-        "AtomicRMWBinOpAdd".enum,
-        "AtomicRMWBinOpSub".enum,
-        "AtomicRMWBinOpAnd".enum,
-        "AtomicRMWBinOpNand".enum,
-        "AtomicRMWBinOpOr".enum,
-        "AtomicRMWBinOpXor".enum,
-        "AtomicRMWBinOpMax".enum,
-        "AtomicRMWBinOpMin".enum,
-        "AtomicRMWBinOpUMax".enum,
-        "AtomicRMWBinOpUMin".enum,
-        "AtomicRMWBinOpFAdd".enum,
-        "AtomicRMWBinOpFSub".enum,
-        "AtomicRMWBinOpFMax".enum,
-        "AtomicRMWBinOpFMin".enum,
-        "AtomicRMWBinOpUIncWrap".enum,
-        "AtomicRMWBinOpUDecWrap".enum,
-        "AtomicRMWBinOpUSubCond".enum,
-        "AtomicRMWBinOpUSubSat".enum,
-        "AtomicRMWBinOpFMaximum".enum,
-        "AtomicRMWBinOpFMinimum".enum
+    LLVMAtomicRMWBinOp.values(
+        "AtomicRMWBinOpXchg".."0",
+        "AtomicRMWBinOpAdd",
+        "AtomicRMWBinOpSub",
+        "AtomicRMWBinOpAnd",
+        "AtomicRMWBinOpNand",
+        "AtomicRMWBinOpOr",
+        "AtomicRMWBinOpXor",
+        "AtomicRMWBinOpMax",
+        "AtomicRMWBinOpMin",
+        "AtomicRMWBinOpUMax",
+        "AtomicRMWBinOpUMin",
+        "AtomicRMWBinOpFAdd",
+        "AtomicRMWBinOpFSub",
+        "AtomicRMWBinOpFMax",
+        "AtomicRMWBinOpFMin",
+        "AtomicRMWBinOpUIncWrap",
+        "AtomicRMWBinOpUDecWrap",
+        "AtomicRMWBinOpUSubCond",
+        "AtomicRMWBinOpUSubSat",
+        "AtomicRMWBinOpFMaximum",
+        "AtomicRMWBinOpFMinimum"
     )
 
-    EnumConstant(
-        "DSError".enum("0"),
-        "DSWarning".enum,
-        "DSRemark".enum,
-        "DSNote".enum
+    LLVMDiagnosticSeverity.values(
+        "DSError".."0",
+        "DSWarning",
+        "DSRemark",
+        "DSNote"
     )
 
-    EnumConstant(
-        "InlineAsmDialectATT".enum("0"),
-        "InlineAsmDialectIntel".enum
+    LLVMInlineAsmDialect.values(
+        "InlineAsmDialectATT".."0",
+        "InlineAsmDialectIntel"
     )
 
-    EnumConstant(
-        "ModuleFlagBehaviorError".enum("0"),
-        "ModuleFlagBehaviorWarning".enum,
-        "ModuleFlagBehaviorRequire".enum,
-        "ModuleFlagBehaviorOverride".enum,
-        "ModuleFlagBehaviorAppend".enum,
-        "ModuleFlagBehaviorAppendUnique".enum
+    LLVMModuleFlagBehavior.values(
+        "ModuleFlagBehaviorError".."0",
+        "ModuleFlagBehaviorWarning",
+        "ModuleFlagBehaviorRequire",
+        "ModuleFlagBehaviorOverride",
+        "ModuleFlagBehaviorAppend",
+        "ModuleFlagBehaviorAppendUnique"
     )
 
-    EnumConstant(
-        "AttributeReturnIndex".enum("0"),
-        "AttributeFunctionIndex".enum("-1")
+    enum.values(
+        "AttributeReturnIndex".."0",
+        "AttributeFunctionIndex".."-1"
     )
 
-    EnumConstant(
-        "TailCallKindNone".enum("0"),
-        "TailCallKindTail".enum,
-        "TailCallKindMustTail".enum,
-        "TailCallKindNoTail".enum
+    LLVMTailCallKind.values(
+        "TailCallKindNone".."0",
+        "TailCallKindTail",
+        "TailCallKindMustTail",
+        "TailCallKindNoTail"
     )
 
-    EnumConstant(
-        "FastMathAllowReassoc".enum("1 << 0"),
-        "FastMathNoNaNs".enum("1 << 1"),
-        "FastMathNoInfs".enum("1 << 2"),
-        "FastMathNoSignedZeros".enum("1 << 3"),
-        "FastMathAllowReciprocal".enum("1 << 4"),
-        "FastMathAllowContract".enum("1 << 5"),
-        "FastMathApproxFunc".enum("1 << 6"),
-        "FastMathNone".enum("0"),
-        "FastMathAll".enum("""
+    enum.values(
+        "FastMathAllowReassoc".."1 << 0",
+        "FastMathNoNaNs".."1 << 1",
+        "FastMathNoInfs".."1 << 2",
+        "FastMathNoSignedZeros".."1 << 3",
+        "FastMathAllowReciprocal".."1 << 4",
+        "FastMathAllowContract".."1 << 5",
+        "FastMathApproxFunc".."1 << 6",
+        "FastMathNone".."0",
+        "FastMathAll".."""
             LLVMFastMathAllowReassoc | LLVMFastMathNoNaNs |
             LLVMFastMathNoInfs | LLVMFastMathNoSignedZeros |
             LLVMFastMathAllowReciprocal | LLVMFastMathAllowContract |
-            LLVMFastMathApproxFunc""")
+            LLVMFastMathApproxFunc"""
     )
 
-    EnumConstant(
-        "GEPFlagInBounds".enum("1 << 0"),
-        "GEPFlagNUSW".enum("1 << 1"),
-        "GEPFlagNUW".enum("1 << 2"),
+    LLVMGEPNoWrapFlags.values(
+        "GEPFlagInBounds".."1 << 0",
+        "GEPFlagNUSW".."1 << 1",
+        "GEPFlagNUW".."1 << 2",
     )
 
-    EnumConstant(
-        "DbgRecordLabel".enum("0"),
-        "DbgRecordDeclare".enum,
-        "DbgRecordValue".enum,
-        "DbgRecordAssign".enum,
+    LLVMDbgRecordKind.values(
+        "DbgRecordLabel".."0",
+        "DbgRecordDeclare",
+        "DbgRecordValue",
+        "DbgRecordAssign",
     )
 
     split {

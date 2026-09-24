@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_direct_state_access = "EXTDirectStateAccess".nativeClassGL("EXT_direct_state_access", postfix = EXT) {
-    IntConstant(
+    ints(
         "PROGRAM_MATRIX_EXT"..0x8E2D,
         "TRANSPOSE_PROGRAM_MATRIX_EXT"..0x8E2E,
         "PROGRAM_MATRIX_STACK_DEPTH_EXT"..0x8E2F

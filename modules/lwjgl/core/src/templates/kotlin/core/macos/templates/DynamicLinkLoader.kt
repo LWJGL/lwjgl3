@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_MACOS, nativeSubPath = "macos") {
     nativeImport("<dlfcn.h>")
 
-    IntConstant(
+    ints(
         "RTLD_LAZY"..0x1,
         "RTLD_NOW"..0x2,
         "RTLD_LOCAL"..0x4,
         "RTLD_GLOBAL"..0x8
     )
 
-    IntConstant(
+    ints(
         "RTLD_NOLOAD"..0x10,
         "RTLD_NODELETE"..0x80,
         "RTLD_FIRST"..0x100
     )
 
-    LongConstant(
+    longs(
         "RTLD_NEXT"..-1L,
         "RTLD_DEFAULT"..-2L,
         "RTLD_SELF"..-3L,

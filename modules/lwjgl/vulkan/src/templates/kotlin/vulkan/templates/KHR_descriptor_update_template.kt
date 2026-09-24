@@ -9,28 +9,28 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_descriptor_update_template = "KHRDescriptorUpdateTemplate".nativeClassVK("KHR_descriptor_update_template", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DESCRIPTOR_UPDATE_TEMPLATE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_DESCRIPTOR_UPDATE_TEMPLATE_EXTENSION_NAME".."VK_KHR_descriptor_update_template"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO_KHR".."1000085000"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR".."1000085000"
     )
 
-    EnumConstant(
+    VkDescriptorUpdateTemplateTypeKHR.values(
         "DESCRIPTOR_UPDATE_TEMPLATE_TYPE_DESCRIPTOR_SET_KHR".."0",
         "DESCRIPTOR_UPDATE_TEMPLATE_TYPE_PUSH_DESCRIPTORS_KHR".."1"
     )
 
-    EnumConstant(
+    VkDebugReportObjectTypeEXT.values(
         "DEBUG_REPORT_OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_KHR_EXT".."1000085000"
     )
 

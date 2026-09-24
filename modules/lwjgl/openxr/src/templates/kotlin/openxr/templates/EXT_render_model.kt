@@ -9,28 +9,28 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_render_model = "EXTRenderModel".nativeClassXR("EXT_render_model", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_render_model_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_RENDER_MODEL_EXTENSION_NAME".."XR_EXT_render_model"
     )
 
-    EnumConstant(
+    ints(
         "NULL_RENDER_MODEL_ID_EXT".."0"
     )
 
-    EnumConstant(
+    ints(
         "MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT".."64"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_RENDER_MODEL_EXT".."1000300000",
         "OBJECT_TYPE_RENDER_MODEL_ASSET_EXT".."1000300001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_RENDER_MODEL_CREATE_INFO_EXT".."1000300000",
         "TYPE_RENDER_MODEL_PROPERTIES_GET_INFO_EXT".."1000300001",
         "TYPE_RENDER_MODEL_PROPERTIES_EXT".."1000300002",
@@ -44,7 +44,7 @@ val EXT_render_model = "EXTRenderModel".nativeClassXR("EXT_render_model", type =
         "TYPE_RENDER_MODEL_ASSET_PROPERTIES_EXT".."1000300010"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_RENDER_MODEL_ID_INVALID_EXT".."-1000300000",
         "ERROR_RENDER_MODEL_ASSET_UNAVAILABLE_EXT".."-1000300001",
         "ERROR_RENDER_MODEL_GLTF_EXTENSION_REQUIRED_EXT".."-1000300002"

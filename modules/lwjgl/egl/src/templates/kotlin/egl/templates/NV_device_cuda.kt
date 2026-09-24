@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_device_cuda = "NVDeviceCUDA".nativeClassEGL("NV_device_cuda", postfix = NV) {
-    IntConstant(
+    ints(
         "CUDA_DEVICE_NV"..0x323A
     )
 }

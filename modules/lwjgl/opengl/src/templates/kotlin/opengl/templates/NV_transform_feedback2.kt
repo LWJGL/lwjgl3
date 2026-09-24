@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_transform_feedback2 = "NVTransformFeedback2".nativeClassGL("NV_transform_feedback2", postfix = NV) {
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_NV"..0x8E22
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_PAUSED_NV"..0x8E23,
         "TRANSFORM_FEEDBACK_BUFFER_ACTIVE_NV"..0x8E24,
         "TRANSFORM_FEEDBACK_BINDING_NV"..0x8E25

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_pipeline_compiler_control = "AMDPipelineCompilerControl".nativeClassVK("AMD_pipeline_compiler_control", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_PIPELINE_COMPILER_CONTROL_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_PIPELINE_COMPILER_CONTROL_EXTENSION_NAME".."VK_AMD_pipeline_compiler_control"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PIPELINE_COMPILER_CONTROL_CREATE_INFO_AMD".."1000183000"
     )
 }

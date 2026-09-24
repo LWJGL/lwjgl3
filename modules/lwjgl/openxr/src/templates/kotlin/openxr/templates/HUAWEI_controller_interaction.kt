@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val HUAWEI_controller_interaction = "HUAWEIControllerInteraction".nativeClassXR("HUAWEI_controller_interaction", type = "instance", postfix = "HUAWEI") {
-    IntConstant(
+    ints(
         "HUAWEI_controller_interaction_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "HUAWEI_CONTROLLER_INTERACTION_EXTENSION_NAME".."XR_HUAWEI_controller_interaction"
     )
 }

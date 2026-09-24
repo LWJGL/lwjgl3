@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_geometry_shader4 = "EXTGeometryShader4".nativeClassGL("EXT_geometry_shader4", postfix = EXT) {
-    IntConstant(
+    ints(
         "GEOMETRY_SHADER_EXT"..0x8DD9
     )
 
-    IntConstant(
+    ints(
         "GEOMETRY_VERTICES_OUT_EXT"..0x8DDA,
         "GEOMETRY_INPUT_TYPE_EXT"..0x8DDB,
         "GEOMETRY_OUTPUT_TYPE_EXT"..0x8DDC
     )
 
-    IntConstant(
+    ints(
         "MAX_GEOMETRY_TEXTURE_IMAGE_UNITS_EXT"..0x8C29,
         "MAX_GEOMETRY_VARYING_COMPONENTS_EXT"..0x8DDD,
         "MAX_VERTEX_VARYING_COMPONENTS_EXT"..0x8DDE,
@@ -28,24 +28,24 @@ val EXT_geometry_shader4 = "EXTGeometryShader4".nativeClassGL("EXT_geometry_shad
         "MAX_GEOMETRY_TOTAL_OUTPUT_COMPONENTS_EXT"..0x8DE1
     )
 
-    IntConstant(
+    ints(
         "LINES_ADJACENCY_EXT"..0xA,
         "LINE_STRIP_ADJACENCY_EXT"..0xB,
         "TRIANGLES_ADJACENCY_EXT"..0xC,
         "TRIANGLE_STRIP_ADJACENCY_EXT"..0xD
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_LAYER_TARGETS_EXT"..0x8DA8,
         "FRAMEBUFFER_INCOMPLETE_LAYER_COUNT_EXT"..0x8DA9
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_LAYERED_EXT"..0x8DA7,
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER_EXT"..0x8CD4
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_POINT_SIZE_EXT"..0x8642
     )
 

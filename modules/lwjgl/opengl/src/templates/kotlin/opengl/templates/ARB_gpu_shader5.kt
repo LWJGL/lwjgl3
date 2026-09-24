@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_gpu_shader5 = "ARBGPUShader5".nativeClassGL("ARB_gpu_shader5") {
-    IntConstant(
+    ints(
         "GEOMETRY_SHADER_INVOCATIONS"..0x887F
     )
 
-    IntConstant(
+    ints(
         "MAX_GEOMETRY_SHADER_INVOCATIONS"..0x8E5A,
         "MIN_FRAGMENT_INTERPOLATION_OFFSET"..0x8E5B,
         "MAX_FRAGMENT_INTERPOLATION_OFFSET"..0x8E5C,

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_video_decode_h264 = "KHRVideoDecodeH264".nativeClassVK("KHR_video_decode_h264", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_VIDEO_DECODE_H264_SPEC_VERSION".."9"
     )
 
-    StringConstant(
+    strings(
         "KHR_VIDEO_DECODE_H264_EXTENSION_NAME".."VK_KHR_video_decode_h264"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR".."1000040000",
         "STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR".."1000040001",
         "STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR".."1000040003",
@@ -26,13 +26,13 @@ val KHR_video_decode_h264 = "KHRVideoDecodeH264".nativeClassVK("KHR_video_decode
         "STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR".."1000040006"
     )
 
-    EnumConstant(
-        "VIDEO_CODEC_OPERATION_DECODE_H264_BIT_KHR".enum(0x00000001)
+    VkVideoCodecOperationFlagBitsKHR.values(
+        "VIDEO_CODEC_OPERATION_DECODE_H264_BIT_KHR"..0x00000001
     )
 
-    EnumConstant(
+    VkVideoDecodeH264PictureLayoutFlagBitsKHR.values(
         "VIDEO_DECODE_H264_PICTURE_LAYOUT_PROGRESSIVE_KHR".."0",
-        "VIDEO_DECODE_H264_PICTURE_LAYOUT_INTERLACED_INTERLEAVED_LINES_BIT_KHR".enum(0x00000001),
-        "VIDEO_DECODE_H264_PICTURE_LAYOUT_INTERLACED_SEPARATE_PLANES_BIT_KHR".enum(0x00000002)
+        "VIDEO_DECODE_H264_PICTURE_LAYOUT_INTERLACED_INTERLEAVED_LINES_BIT_KHR"..0x00000001,
+        "VIDEO_DECODE_H264_PICTURE_LAYOUT_INTERLACED_SEPARATE_PLANES_BIT_KHR"..0x00000002
     )
 }

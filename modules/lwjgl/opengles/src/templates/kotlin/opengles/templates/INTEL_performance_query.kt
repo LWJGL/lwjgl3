@@ -8,18 +8,18 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val INTEL_performance_query = "INTELPerformanceQuery".nativeClassGLES("INTEL_performance_query", postfix = INTEL) {
-    IntConstant(
+    ints(
         "PERFQUERY_SINGLE_CONTEXT_INTEL"..0x0000,
         "PERFQUERY_GLOBAL_CONTEXT_INTEL"..0x0001
     )
 
-    IntConstant(
+    ints(
         "PERFQUERY_WAIT_INTEL"..0x83FB,
         "PERFQUERY_FLUSH_INTEL"..0x83FA,
         "PERFQUERY_DONOT_FLUSH_INTEL"..0x83F9
     )
 
-    IntConstant(
+    ints(
         "PERFQUERY_COUNTER_EVENT_INTEL"..0x94F0,
         "PERFQUERY_COUNTER_DURATION_NORM_INTEL"..0x94F1,
         "PERFQUERY_COUNTER_DURATION_RAW_INTEL"..0x94F2,
@@ -28,7 +28,7 @@ val INTEL_performance_query = "INTELPerformanceQuery".nativeClassGLES("INTEL_per
         "PERFQUERY_COUNTER_TIMESTAMP_INTEL"..0x94F5
     )
 
-    IntConstant(
+    ints(
         "PERFQUERY_COUNTER_DATA_UINT32_INTEL"..0x94F8,
         "PERFQUERY_COUNTER_DATA_UINT64_INTEL"..0x94F9,
         "PERFQUERY_COUNTER_DATA_FLOAT_INTEL"..0x94FA,
@@ -36,13 +36,13 @@ val INTEL_performance_query = "INTELPerformanceQuery".nativeClassGLES("INTEL_per
         "PERFQUERY_COUNTER_DATA_BOOL32_INTEL"..0x94FC
     )
 
-    IntConstant(
+    ints(
         "PERFQUERY_QUERY_NAME_LENGTH_MAX_INTEL"..0x94FD,
         "PERFQUERY_COUNTER_NAME_LENGTH_MAX_INTEL"..0x94FE,
         "PERFQUERY_COUNTER_DESC_LENGTH_MAX_INTEL"..0x94FF
     )
 
-    IntConstant(
+    ints(
         "PERFQUERY_GPA_EXTENDED_COUNTERS_INTEL"..0x9500
     )
 

@@ -8,22 +8,22 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_geometry_shader = "EXTGeometryShader".nativeClassGLES("EXT_geometry_shader", postfix = EXT) {
-    IntConstant(
+    ints(
         "GEOMETRY_SHADER_EXT"..0x8DD9
     )
 
-    IntConstant(
+    ints(
         "GEOMETRY_SHADER_BIT_EXT"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "GEOMETRY_LINKED_VERTICES_OUT_EXT"..0x8916,
         "GEOMETRY_LINKED_INPUT_TYPE_EXT"..0x8917,
         "GEOMETRY_LINKED_OUTPUT_TYPE_EXT"..0x8918,
         "GEOMETRY_SHADER_INVOCATIONS_EXT"..0x887F
     )
 
-    IntConstant(
+    ints(
         "LAYER_PROVOKING_VERTEX_EXT"..0x825E,
         "MAX_GEOMETRY_UNIFORM_COMPONENTS_EXT"..0x8DDF,
         "MAX_GEOMETRY_UNIFORM_BLOCKS_EXT"..0x8A2C,
@@ -40,40 +40,40 @@ val EXT_geometry_shader = "EXTGeometryShader".nativeClassGLES("EXT_geometry_shad
         "MAX_GEOMETRY_SHADER_STORAGE_BLOCKS_EXT"..0x90D7
     )
 
-    IntConstant(
+    ints(
         "FIRST_VERTEX_CONVENTION_EXT"..0x8E4D,
         "LAST_VERTEX_CONVENTION_EXT"..0x8E4E,
         "UNDEFINED_VERTEX_EXT"..0x8260
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVES_GENERATED_EXT"..0x8C87
     )
 
-    IntConstant(
+    ints(
         "LINES_ADJACENCY_EXT"..0xA,
         "LINE_STRIP_ADJACENCY_EXT"..0xB,
         "TRIANGLES_ADJACENCY_EXT"..0xC,
         "TRIANGLE_STRIP_ADJACENCY_EXT"..0xD
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_DEFAULT_LAYERS_EXT"..0x9312
     )
 
-    IntConstant(
+    ints(
         "MAX_FRAMEBUFFER_LAYERS_EXT"..0x9317
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_LAYER_TARGETS_EXT"..0x8DA8
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_LAYERED_EXT"..0x8DA7
     )
 
-    IntConstant(
+    ints(
         "REFERENCED_BY_GEOMETRY_SHADER_EXT"..0x9309
     )
 

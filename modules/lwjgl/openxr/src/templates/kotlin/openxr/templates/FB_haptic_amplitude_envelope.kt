@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_haptic_amplitude_envelope = "FBHapticAmplitudeEnvelope".nativeClassXR("FB_haptic_amplitude_envelope", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_haptic_amplitude_envelope_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_HAPTIC_AMPLITUDE_ENVELOPE_EXTENSION_NAME".."XR_FB_haptic_amplitude_envelope"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_HAPTIC_AMPLITUDE_ENVELOPE_VIBRATION_FB".."1000173001"
     )
 }

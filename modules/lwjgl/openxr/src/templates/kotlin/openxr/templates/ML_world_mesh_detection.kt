@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_world_mesh_detection = "MLWorldMeshDetection".nativeClassXR("ML_world_mesh_detection", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_world_mesh_detection_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_WORLD_MESH_DETECTION_EXTENSION_NAME".."XR_ML_world_mesh_detection"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_WORLD_MESH_DETECTOR_ML".."1000474000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_WORLD_MESH_DETECTOR_PERMISSION_DENIED_ML".."-1000474000",
         "ERROR_WORLD_MESH_DETECTOR_SPACE_NOT_LOCATABLE_ML".."-1000474001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_WORLD_MESH_DETECTOR_CREATE_INFO_ML".."1000474001",
         "TYPE_WORLD_MESH_STATE_REQUEST_INFO_ML".."1000474002",
         "TYPE_WORLD_MESH_BLOCK_STATE_ML".."1000474003",
@@ -41,29 +41,29 @@ val ML_world_mesh_detection = "MLWorldMeshDetection".nativeClassXR("ML_world_mes
         "TYPE_WORLD_MESH_REQUEST_COMPLETION_INFO_ML".."1000474012"
     )
 
-    EnumConstant(
-        "WORLD_MESH_DETECTOR_POINT_CLOUD_BIT_ML".enum(0x00000001),
-        "WORLD_MESH_DETECTOR_COMPUTE_NORMALS_BIT_ML".enum(0x00000002),
-        "WORLD_MESH_DETECTOR_COMPUTE_CONFIDENCE_BIT_ML".enum(0x00000004),
-        "WORLD_MESH_DETECTOR_PLANARIZE_BIT_ML".enum(0x00000008),
-        "WORLD_MESH_DETECTOR_REMOVE_MESH_SKIRT_BIT_ML".enum(0x00000010),
-        "WORLD_MESH_DETECTOR_INDEX_ORDER_CW_BIT_ML".enum(0x00000020)
+    XrWorldMeshDetectorFlagBitsML.values(
+        "WORLD_MESH_DETECTOR_POINT_CLOUD_BIT_ML"..0x00000001,
+        "WORLD_MESH_DETECTOR_COMPUTE_NORMALS_BIT_ML"..0x00000002,
+        "WORLD_MESH_DETECTOR_COMPUTE_CONFIDENCE_BIT_ML"..0x00000004,
+        "WORLD_MESH_DETECTOR_PLANARIZE_BIT_ML"..0x00000008,
+        "WORLD_MESH_DETECTOR_REMOVE_MESH_SKIRT_BIT_ML"..0x00000010,
+        "WORLD_MESH_DETECTOR_INDEX_ORDER_CW_BIT_ML"..0x00000020
     )
 
-    EnumConstant(
+    XrWorldMeshDetectorLodML.values(
         "WORLD_MESH_DETECTOR_LOD_MINIMUM_ML".."0",
         "WORLD_MESH_DETECTOR_LOD_MEDIUM_ML".."1",
         "WORLD_MESH_DETECTOR_LOD_MAXIMUM_ML".."2"
     )
 
-    EnumConstant(
+    XrWorldMeshBlockStatusML.values(
         "WORLD_MESH_BLOCK_STATUS_NEW_ML".."0",
         "WORLD_MESH_BLOCK_STATUS_UPDATED_ML".."1",
         "WORLD_MESH_BLOCK_STATUS_DELETED_ML".."2",
         "WORLD_MESH_BLOCK_STATUS_UNCHANGED_ML".."3"
     )
 
-    EnumConstant(
+    XrWorldMeshBlockResultML.values(
         "WORLD_MESH_BLOCK_RESULT_SUCCESS_ML".."0",
         "WORLD_MESH_BLOCK_RESULT_FAILED_ML".."1",
         "WORLD_MESH_BLOCK_RESULT_PENDING_ML".."2",

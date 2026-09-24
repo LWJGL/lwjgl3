@@ -9,28 +9,28 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_spatial_persistence_operations = "EXTSpatialPersistenceOperations".nativeClassXR("EXT_spatial_persistence_operations", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_spatial_persistence_operations_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SPATIAL_PERSISTENCE_OPERATIONS_EXTENSION_NAME".."XR_EXT_spatial_persistence_operations"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_PERSISTENCE_SCOPE_INCOMPATIBLE_EXT".."-1000781001"
     )
 
-    EnumConstant(
+    XrSpatialPersistenceScopeEXT.values(
         "SPATIAL_PERSISTENCE_SCOPE_LOCAL_ANCHORS_EXT".."1000781000"
     )
 
-    EnumConstant(
+    XrSpatialPersistenceContextResultEXT.values(
         "SPATIAL_PERSISTENCE_CONTEXT_RESULT_ENTITY_NOT_TRACKING_EXT".."-1000781001",
         "SPATIAL_PERSISTENCE_CONTEXT_RESULT_PERSIST_UUID_NOT_FOUND_EXT".."-1000781002"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_ENTITY_PERSIST_INFO_EXT".."1000781000",
         "TYPE_PERSIST_SPATIAL_ENTITY_COMPLETION_EXT".."1000781001",
         "TYPE_SPATIAL_ENTITY_UNPERSIST_INFO_EXT".."1000781002",

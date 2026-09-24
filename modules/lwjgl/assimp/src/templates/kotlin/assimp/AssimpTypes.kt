@@ -31,7 +31,7 @@ val ai_int32 = typedef(int32_t, "ai_int32")
 val ai_uint32 = typedef(uint32_t, "ai_uint32")
 val ai_real = typedef(float, "ai_real")
 
-val aiAnimInterpolation = "aiAnimInterpolation".enumType
+val aiAnimInterpolation = "enum aiAnimInterpolation".enum
 
 /*val aiPlane = struct(Binding.ASSIMP, "AIPlane", nativeName = "struct aiPlane") {
     float("a")
@@ -160,7 +160,7 @@ val aiMatrix3x3 = struct(Module.ASSIMP, "AIMatrix3x3", nativeName = "struct aiMa
     float("c3")
 }
 
-val aiMetadataType = "aiMetadataType".enumType
+val aiMetadataType = "aiMetadataType".enum
 
 val aiMetadataEntry = struct(Module.ASSIMP, "AIMetaDataEntry", nativeName = "struct aiMetadataEntry") {
     aiMetadataType("mType")
@@ -220,7 +220,7 @@ val aiAnimMesh = struct(Module.ASSIMP, "AIAnimMesh", nativeName = "struct aiAnim
     float("mWeight")
 }
 
-val aiMorphingMethod = "aiMorphingMethod".enumType
+val aiMorphingMethod = "enum aiMorphingMethod".enum
 
 val aiMesh = struct(Module.ASSIMP, "AIMesh", nativeName = "struct aiMesh") {
     javaImport("static org.lwjgl.assimp.Assimp.*")
@@ -274,7 +274,7 @@ val aiUVTransform = struct(Module.ASSIMP, "AIUVTransform", nativeName = "struct 
     float("mRotation")
 }
 
-val aiPropertyTypeInfo = "aiPropertyTypeInfo".enumType
+val aiPropertyTypeInfo = "enum aiPropertyTypeInfo".enum
 
 val aiMaterialProperty = struct(Module.ASSIMP, "AIMaterialProperty", nativeName = "struct aiMaterialProperty", mutable = false) {
     aiString("mKey")
@@ -322,7 +322,7 @@ val aiMeshMorphKey = struct(Module.ASSIMP, "AIMeshMorphKey", nativeName = "struc
     AutoSize("mValues", "mWeights")..unsigned_int("mNumValuesAndWeights")
 }
 
-val aiAnimBehaviour = "aiAnimBehaviour".enumType
+val aiAnimBehaviour = "enum aiAnimBehaviour".enum
 
 val aiNodeAnim = struct(Module.ASSIMP, "AINodeAnim", nativeName = "struct aiNodeAnim") {
     aiString("mNodeName")
@@ -360,7 +360,7 @@ val aiAnimation = struct(Module.ASSIMP, "AIAnimation", nativeName = "struct aiAn
     aiMeshMorphAnim.p.p("mMorphMeshChannels")
 }
 
-val aiLightSourceType = "aiLightSourceType".enumType
+val aiLightSourceType = "enum aiLightSourceType".enum
 
 val aiLight = struct(Module.ASSIMP, "AILight", nativeName = "struct aiLight", mutable = false) {
     aiString("mName")
@@ -415,11 +415,11 @@ val aiScene = struct(Module.ASSIMP, "AIScene", nativeName = "struct aiScene") {
     char.p("mPrivate").private()
 }
 
-val aiReturn = "aiReturn".enumType
-val aiTextureType = "aiTextureType".enumType
-val aiTextureMapping = "aiTextureMapping".enumType
-val aiTextureOp = "aiTextureOp".enumType
-val aiTextureMapMode = "aiTextureMapMode".enumType
+val aiReturn = "aiReturn".enum
+val aiTextureType = "enum aiTextureType".enum
+val aiTextureMapping = "enum aiTextureMapping".enum
+val aiTextureOp = "enum aiTextureOp".enum
+val aiTextureMapMode = "enum aiTextureMapMode".enum
 
 val aiImporterDesc = struct(Module.ASSIMP, "AIImporterDesc", nativeName = "struct aiImporterDesc") {
     charASCII.const.p("mName")
@@ -485,7 +485,7 @@ val aiFileFlushProc = Module.ASSIMP.callback {
     )
 }
 
-val aiOrigin = "aiOrigin".enumType
+val aiOrigin = "enum aiOrigin".enum
 
 val aiFileSeek = Module.ASSIMP.callback {
     aiReturn(
@@ -561,7 +561,7 @@ val aiPropertyStore = struct(Module.ASSIMP, "AIPropertyStore", nativeName = "str
 }
 
 val aiBool = typedef(intb, "aiBool")
-val aiDefaultLogStream = "aiDefaultLogStream".enumType
+val aiDefaultLogStream = "enum aiDefaultLogStream".enum
 
 val aiExportFormatDesc = struct(Module.ASSIMP, "AIExportFormatDesc", nativeName = "struct aiExportFormatDesc") {
     charUTF8.const.p("id")

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_transpose_matrix = "ARBTransposeMatrix".nativeClassGL("ARB_transpose_matrix", postfix = ARB) {
-    IntConstant(
+    ints(
         "TRANSPOSE_MODELVIEW_MATRIX_ARB"..0x84E3,
         "TRANSPOSE_PROJECTION_MATRIX_ARB"..0x84E4,
         "TRANSPOSE_TEXTURE_MATRIX_ARB"..0x84E5,

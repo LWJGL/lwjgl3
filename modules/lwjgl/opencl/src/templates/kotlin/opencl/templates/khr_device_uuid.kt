@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_device_uuid = "KHRDeviceUUID".nativeClassCL("khr_device_uuid", KHR) {
-    IntConstant(
+    ints(
         "UUID_SIZE_KHR".."16",
         "LUID_SIZE_KHR".."8"
     )
 
-    IntConstant(
+    ints(
         "DEVICE_UUID_KHR"..0x106A,
         "DRIVER_UUID_KHR"..0x106B,
         "DEVICE_LUID_VALID_KHR"..0x106C,

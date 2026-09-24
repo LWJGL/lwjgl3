@@ -32,10 +32,10 @@ val LLVMJITSymbolTargetFlags = typedef(uint8_t, "LLVMJITSymbolTargetFlags")
 val LLVMOrcExecutorAddress = typedef(uint64_t, "LLVMOrcExecutorAddress")
 val LLVMOrcJITTargetAddress = typedef(uint64_t, "LLVMOrcJITTargetAddress")
 
-val LLVMJITSymbolGenericFlags = "LLVMJITSymbolGenericFlags".enumType
-val LLVMOrcJITDylibLookupFlags = "LLVMOrcJITDylibLookupFlags".enumType
-val LLVMOrcLookupKind = "LLVMOrcLookupKind".enumType
-val LLVMOrcSymbolLookupFlags = "LLVMOrcSymbolLookupFlags".enumType
+val LLVMJITSymbolGenericFlags = "LLVMJITSymbolGenericFlags".enum
+val LLVMOrcJITDylibLookupFlags = "LLVMOrcJITDylibLookupFlags".enum
+val LLVMOrcLookupKind = "LLVMOrcLookupKind".enum
+val LLVMOrcSymbolLookupFlags = "LLVMOrcSymbolLookupFlags".enum
 
 val LLVMJITSymbolFlags = struct(Module.LLVM, "LLVMJITSymbolFlags") {
     uint8_t("GenericFlags")

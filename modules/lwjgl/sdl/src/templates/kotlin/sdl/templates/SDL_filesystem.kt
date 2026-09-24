@@ -10,36 +10,36 @@ import sdl.*
 val SDL_filesystem = "SDLFileSystem".nativeClassSDL("SDL_filesystem") {
     javaImport("static org.lwjgl.sdl.SDLStdinc.*")
 
-    EnumConstant(
-        "FOLDER_HOME".enum("0"),
-        "FOLDER_DESKTOP".enum,
-        "FOLDER_DOCUMENTS".enum,
-        "FOLDER_DOWNLOADS".enum,
-        "FOLDER_MUSIC".enum,
-        "FOLDER_PICTURES".enum,
-        "FOLDER_PUBLICSHARE".enum,
-        "FOLDER_SAVEDGAMES".enum,
-        "FOLDER_SCREENSHOTS".enum,
-        "FOLDER_TEMPLATES".enum,
-        "FOLDER_VIDEOS".enum,
-        "FOLDER_COUNT".enum
+    SDL_Folder.values(
+        "FOLDER_HOME".."0",
+        "FOLDER_DESKTOP",
+        "FOLDER_DOCUMENTS",
+        "FOLDER_DOWNLOADS",
+        "FOLDER_MUSIC",
+        "FOLDER_PICTURES",
+        "FOLDER_PUBLICSHARE",
+        "FOLDER_SAVEDGAMES",
+        "FOLDER_SCREENSHOTS",
+        "FOLDER_TEMPLATES",
+        "FOLDER_VIDEOS",
+        "FOLDER_COUNT"
     )
 
-    EnumConstant(
-        "PATHTYPE_NONE".enum("0"),
-        "PATHTYPE_FILE".enum,
-        "PATHTYPE_DIRECTORY".enum,
-        "PATHTYPE_OTHER".enum
+    SDL_PathType.values(
+        "PATHTYPE_NONE".."0",
+        "PATHTYPE_FILE",
+        "PATHTYPE_DIRECTORY",
+        "PATHTYPE_OTHER"
     )
 
-    IntConstant(
+    ints(
         "GLOB_CASEINSENSITIVE".."1 << 0"
     )
 
-    EnumConstant(
-        "ENUM_CONTINUE".enum("0"),
-        "ENUM_SUCCESS".enum,
-        "ENUM_FAILURE".enum
+    SDL_EnumerationResult.values(
+        "ENUM_CONTINUE".."0",
+        "ENUM_SUCCESS",
+        "ENUM_FAILURE"
     )
 
     charUTF8.const.p(

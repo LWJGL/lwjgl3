@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_conservative_raster = "NVConservativeRaster".nativeClassGLES("NV_conservative_raster", postfix = NV) {
-    IntConstant(
+    ints(
         "CONSERVATIVE_RASTERIZATION_NV"..0x9346
     )
 
-    IntConstant(
+    ints(
         "SUBPIXEL_PRECISION_BIAS_X_BITS_NV"..0x9347,
         "SUBPIXEL_PRECISION_BIAS_Y_BITS_NV"..0x9348,
         "MAX_SUBPIXEL_PRECISION_BIAS_BITS_NV"..0x9349

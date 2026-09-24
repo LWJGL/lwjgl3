@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val MESA_platform_gbm = "MESAPlatformGBM".nativeClassEGL("MESA_platform_gbm", postfix = MESA) {
-    IntConstant(
+    ints(
         "PLATFORM_GBM_MESA"..0x31D7
     )
 }

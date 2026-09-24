@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_separate_shader_objects = "ARBSeparateShaderObjects".nativeClassGL("ARB_separate_shader_objects") {
-    IntConstant(
+    ints(
         "VERTEX_SHADER_BIT"..0x00000001,
         "FRAGMENT_SHADER_BIT"..0x00000002,
         "GEOMETRY_SHADER_BIT"..0x00000004,
@@ -17,15 +17,15 @@ val ARB_separate_shader_objects = "ARBSeparateShaderObjects".nativeClassGL("ARB_
         "ALL_SHADER_BITS"..0xFFFFFFFF.i
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_SEPARABLE"..0x8258
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_PROGRAM"..0x8259
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_PIPELINE_BINDING"..0x825A
     )
 

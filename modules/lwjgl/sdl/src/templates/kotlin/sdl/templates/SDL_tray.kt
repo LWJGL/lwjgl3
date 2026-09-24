@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_tray = "SDLTray".nativeClassSDL("SDL_tray") {
-    IntConstant(
+    ints(
         "TRAYENTRY_BUTTON".."0x00000001",
         "TRAYENTRY_CHECKBOX".."0x00000002",
         "TRAYENTRY_SUBMENU".."0x00000004",

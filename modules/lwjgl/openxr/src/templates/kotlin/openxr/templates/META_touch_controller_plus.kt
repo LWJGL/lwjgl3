@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_touch_controller_plus = "METATouchControllerPlus".nativeClassXR("META_touch_controller_plus", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_touch_controller_plus_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_TOUCH_CONTROLLER_PLUS_EXTENSION_NAME".."XR_META_touch_controller_plus"
     )
 }

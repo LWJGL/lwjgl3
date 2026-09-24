@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_point_parameters = "ARBPointParameters".nativeClassGL("ARB_point_parameters", postfix = ARB) {
-    IntConstant(
+    ints(
         "POINT_SIZE_MIN_ARB"..0x8126,
         "POINT_SIZE_MAX_ARB"..0x8127,
         "POINT_FADE_THRESHOLD_SIZE_ARB"..0x8128,

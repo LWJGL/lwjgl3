@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_display_refresh_rate = "FBDisplayRefreshRate".nativeClassXR("FB_display_refresh_rate", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_display_refresh_rate_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_DISPLAY_REFRESH_RATE_EXTENSION_NAME".."XR_FB_display_refresh_rate"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_EVENT_DATA_DISPLAY_REFRESH_RATE_CHANGED_FB".."1000101000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_DISPLAY_REFRESH_RATE_UNSUPPORTED_FB".."-1000101000"
     )
 

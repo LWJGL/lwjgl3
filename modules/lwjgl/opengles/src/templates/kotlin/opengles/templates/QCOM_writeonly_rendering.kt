@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_writeonly_rendering = "QCOMWriteonlyRendering".nativeClassGLES("QCOM_writeonly_rendering", postfix = QCOM) {
-    IntConstant(
+    ints(
         "WRITEONLY_RENDERING_QCOM"..0x8823
     )
 }

@@ -8,13 +8,13 @@ import bgfx.*
 import org.lwjgl.generator.*
 
 val BGFXPlatform = "BGFXPlatform".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx_", binding = BGFX_BINDING_DELEGATE) {
-    EnumConstant(
-        "RENDER_FRAME_NO_CONTEXT".enum,
-        "RENDER_FRAME_RENDER".enum,
-        "RENDER_FRAME_TIMEOUT".enum,
-        "RENDER_FRAME_EXITING".enum,
+    bgfx_render_frame_t.values(
+        "RENDER_FRAME_NO_CONTEXT",
+        "RENDER_FRAME_RENDER",
+        "RENDER_FRAME_TIMEOUT",
+        "RENDER_FRAME_EXITING",
 
-        "RENDER_FRAME_COUNT".enum
+        "RENDER_FRAME_COUNT"
     )
 
     bgfx_render_frame_t(

@@ -9,7 +9,7 @@ import org.lwjgl.generator.*
 
 val EGL15 = "EGL15".nativeClassEGL("EGL15", postfix = "") {
     extends = EGL14
-    IntConstant(
+    ints(
         "CONTEXT_MAJOR_VERSION"..0x3098,
         "CONTEXT_MINOR_VERSION"..0x30FB,
         "CONTEXT_OPENGL_PROFILE_MASK"..0x30FD,
@@ -52,7 +52,7 @@ val EGL15 = "EGL15".nativeClassEGL("EGL15", postfix = "") {
         "IMAGE_PRESERVED"..0x30D2
     )
 
-    LongConstant(
+    longs(
         "FOREVER".."0xFFFFFFFFFFFFFFFFL",
         "NO_SYNC"..0L,
         "NO_IMAGE"..0L

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_occlusion_query2 = "ARBOcclusionQuery2".nativeClassGL("ARB_occlusion_query2") {
-    IntConstant(
+    ints(
         "ANY_SAMPLES_PASSED"..0x8C2F
     )
 }

@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_device_fault = "EXTDeviceFault".nativeClassVK("EXT_device_fault", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DEVICE_FAULT_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_DEVICE_FAULT_EXTENSION_NAME".."VK_EXT_device_fault"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_FAULT_FEATURES_EXT".."1000341000",
         "STRUCTURE_TYPE_DEVICE_FAULT_COUNTS_EXT".."1000341001",
         "STRUCTURE_TYPE_DEVICE_FAULT_INFO_EXT".."1000341002"
     )
 
-    EnumConstant(
+    VkDeviceFaultAddressTypeEXT.values(
         "DEVICE_FAULT_ADDRESS_TYPE_NONE_EXT".."0",
         "DEVICE_FAULT_ADDRESS_TYPE_READ_INVALID_EXT".."1",
         "DEVICE_FAULT_ADDRESS_TYPE_WRITE_INVALID_EXT".."2",
@@ -33,7 +33,7 @@ val EXT_device_fault = "EXTDeviceFault".nativeClassVK("EXT_device_fault", type =
         "DEVICE_FAULT_ADDRESS_TYPE_INSTRUCTION_POINTER_FAULT_EXT".."6"
     )
 
-    EnumConstant(
+    VkDeviceFaultVendorBinaryHeaderVersionEXT.values(
         "DEVICE_FAULT_VENDOR_BINARY_HEADER_VERSION_ONE_EXT".."1"
     )
 

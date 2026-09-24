@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val APPLE_ContextLoggingFunctions = "APPLEContextLoggingFunctions".nativeClassCL("APPLE_ContextLoggingFunctions", APPLE) {
-    LongConstant(
+    longs(
         "clLogMessagesToSystemLogAPPLE".."CL.getICD().clLogMessagesToSystemLogAPPLE.address()"
     ).noPrefix()
 
-    LongConstant(
+    longs(
         "clLogMessagesToStdoutAPPLE".."CL.getICD().clLogMessagesToStdoutAPPLE.address()"
     ).noPrefix()
 
-    LongConstant(
+    longs(
         "clLogMessagesToStderrAPPLE".."CL.getICD().clLogMessagesToStderrAPPLE.address()"
     ).noPrefix()
 

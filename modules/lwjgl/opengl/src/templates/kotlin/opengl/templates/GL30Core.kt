@@ -10,7 +10,7 @@ import opengl.*
 val GL30C = "GL30C".nativeClassGL("GL30C") {
     extends = GL21C
 
-    IntConstant(
+    ints(
         "MAJOR_VERSION"..0x821B,
         "MINOR_VERSION"..0x821C,
         "NUM_EXTENSIONS"..0x821D,
@@ -19,7 +19,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "CONTEXT_FLAG_FORWARD_COMPATIBLE_BIT"..0x0001
     )
 
-    IntConstant(
+    ints(
         "COMPARE_REF_TO_TEXTURE"..0x884E,
 
         "CLIP_DISTANCE0"..0x3000,
@@ -78,11 +78,11 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // EXT_gpu_shader4
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_INTEGER"..0x88FD
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_1D_ARRAY"..0x8DC0,
         "SAMPLER_2D_ARRAY"..0x8DC1,
         "SAMPLER_1D_ARRAY_SHADOW"..0x8DC3,
@@ -105,7 +105,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "UNSIGNED_INT_SAMPLER_2D_ARRAY"..0x8DD7
     )
 
-    IntConstant(
+    ints(
         "MIN_PROGRAM_TEXEL_OFFSET"..0x8904,
         "MAX_PROGRAM_TEXEL_OFFSET"..0x8905
     )
@@ -255,7 +255,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // NV_conditional_render
 
-    IntConstant(
+    ints(
         "QUERY_WAIT"..0x8E13,
         "QUERY_NO_WAIT"..0x8E14,
         "QUERY_BY_REGION_WAIT"..0x8E15,
@@ -273,7 +273,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // ARB_map_buffer_range
 
-    IntConstant(
+    ints(
         "MAP_READ_BIT"..0x0001,
         "MAP_WRITE_BIT"..0x0002,
         "MAP_INVALIDATE_RANGE_BIT"..0x0004,
@@ -282,7 +282,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "MAP_UNSYNCHRONIZED_BIT"..0x0020
     )
 
-    IntConstant(
+    ints(
         "BUFFER_ACCESS_FLAGS"..0x911F,
         "BUFFER_MAP_LENGTH"..0x9120,
         "BUFFER_MAP_OFFSET"..0x9121
@@ -307,11 +307,11 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // ARB_color_buffer_float
 
-    IntConstant(
+    ints(
         "CLAMP_READ_COLOR"..0x891C
     )
 
-    IntConstant(
+    ints(
         "FIXED_ONLY"..0x891D
     )
 
@@ -324,18 +324,18 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // ARB_depth_buffer_float
 
-    IntConstant(
+    ints(
         "DEPTH_COMPONENT32F"..0x8CAC,
         "DEPTH32F_STENCIL8"..0x8CAD
     )
 
-    IntConstant(
+    ints(
         "FLOAT_32_UNSIGNED_INT_24_8_REV"..0x8DAD
     )
 
     // ARB_texture_float
 
-    IntConstant(
+    ints(
         "TEXTURE_RED_TYPE"..0x8C10,
         "TEXTURE_GREEN_TYPE"..0x8C11,
         "TEXTURE_BLUE_TYPE"..0x8C12,
@@ -343,11 +343,11 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "TEXTURE_DEPTH_TYPE"..0x8C16
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_NORMALIZED"..0x8C17
     )
 
-    IntConstant(
+    ints(
         "RGBA32F"..0x8814,
         "RGB32F"..0x8815,
         "RGBA16F"..0x881A,
@@ -356,48 +356,48 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // EXT_packed_float
 
-    IntConstant(
+    ints(
         "R11F_G11F_B10F"..0x8C3A
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_10F_11F_11F_REV"..0x8C3B
     )
 
     // EXT_texture_shared_exponent
 
-    IntConstant(
+    ints(
         "RGB9_E5"..0x8C3D
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_5_9_9_9_REV"..0x8C3E
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_SHARED_SIZE"..0x8C3F
     )
 
     // ARB_framebuffer_object
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER"..0x8D40,
         "READ_FRAMEBUFFER"..0x8CA8,
         "DRAW_FRAMEBUFFER"..0x8CA9
     )
 
-    IntConstant(
+    ints(
         "RENDERBUFFER"..0x8D41
     )
 
-    IntConstant(
+    ints(
         "STENCIL_INDEX1"..0x8D46,
         "STENCIL_INDEX4"..0x8D47,
         "STENCIL_INDEX8"..0x8D48,
         "STENCIL_INDEX16"..0x8D49
     )
 
-    IntConstant(
+    ints(
         "RENDERBUFFER_WIDTH"..0x8D42,
         "RENDERBUFFER_HEIGHT"..0x8D43,
         "RENDERBUFFER_INTERNAL_FORMAT"..0x8D44,
@@ -410,7 +410,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "RENDERBUFFER_SAMPLES"..0x8CAB
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE"..0x8CD0,
         "FRAMEBUFFER_ATTACHMENT_OBJECT_NAME"..0x8CD1,
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL"..0x8CD2,
@@ -426,11 +426,11 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE"..0x8217
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_DEFAULT"..0x8218
     )
 
-    IntConstant(
+    ints(
         "COLOR_ATTACHMENT0"..0x8CE0,
         "COLOR_ATTACHMENT1"..0x8CE1,
         "COLOR_ATTACHMENT2"..0x8CE2,
@@ -468,11 +468,11 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "DEPTH_STENCIL_ATTACHMENT"..0x821A
     )
 
-    IntConstant(
+    ints(
         "MAX_SAMPLES"..0x8D57
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_COMPLETE"..0x8CD5,
         "FRAMEBUFFER_INCOMPLETE_ATTACHMENT"..0x8CD6,
         "FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT"..0x8CD7,
@@ -483,7 +483,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "FRAMEBUFFER_UNDEFINED"..0x8219
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_BINDING"..0x8CA6,
         "DRAW_FRAMEBUFFER_BINDING"..0x8CA6,
         "READ_FRAMEBUFFER_BINDING"..0x8CAA,
@@ -492,23 +492,23 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "MAX_RENDERBUFFER_SIZE"..0x84E8
     )
 
-    IntConstant(
+    ints(
         "INVALID_FRAMEBUFFER_OPERATION"..0x0506
     )
 
-    IntConstant(
+    ints(
         "DEPTH_STENCIL"..0x84F9
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_24_8"..0x84FA
     )
 
-    IntConstant(
+    ints(
         "DEPTH24_STENCIL8"..0x88F0
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_STENCIL_SIZE"..0x88F1
     )
 
@@ -681,13 +681,13 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // ARB_half_float_pixel & ARB_half_float_vertex
 
-    IntConstant(
+    ints(
         "HALF_FLOAT"..0x140B
     )
 
     // EXT_texture_integer
 
-    IntConstant(
+    ints(
         "RGBA32UI"..0x8D70,
         "RGB32UI"..0x8D71,
         "RGBA16UI"..0x8D76,
@@ -702,7 +702,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "RGB8I"..0x8D8F
     )
 
-    IntConstant(
+    ints(
         "RED_INTEGER"..0x8D94,
         "GREEN_INTEGER"..0x8D95,
         "BLUE_INTEGER"..0x8D96,
@@ -746,20 +746,20 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // EXT_texture_array
 
-    IntConstant(
+    ints(
         "TEXTURE_1D_ARRAY"..0x8C18,
         "TEXTURE_2D_ARRAY"..0x8C1A
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_2D_ARRAY"..0x8C1B
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_1D_ARRAY"..0x8C19
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_1D_ARRAY"..0x8C1C,
         "TEXTURE_BINDING_2D_ARRAY"..0x8C1D,
         "MAX_ARRAY_TEXTURE_LAYERS"..0x88FF
@@ -816,7 +816,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // EXT_texture_compression_rgtc
 
-    IntConstant(
+    ints(
         "COMPRESSED_RED_RGTC1"..0x8DBB,
         "COMPRESSED_SIGNED_RED_RGTC1"..0x8DBC,
         "COMPRESSED_RG_RGTC2"..0x8DBD,
@@ -825,7 +825,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // ARB_texture_rg
 
-    IntConstant(
+    ints(
         "R8"..0x8229,
         "R16"..0x822A,
         "RG8"..0x822B,
@@ -851,46 +851,46 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
         "COMPRESSED_RG"..0x8226
     )
 
-    IntConstant(
+    ints(
         "RG_INTEGER"..0x8228
     )
 
     // EXT_transform_feedback
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER"..0x8C8E
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_START"..0x8C84,
         "TRANSFORM_FEEDBACK_BUFFER_SIZE"..0x8C85
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_BINDING"..0x8C8F
     )
 
-    IntConstant(
+    ints(
         "INTERLEAVED_ATTRIBS"..0x8C8C,
         "SEPARATE_ATTRIBS"..0x8C8D
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVES_GENERATED"..0x8C87,
         "TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN"..0x8C88
     )
 
-    IntConstant(
+    ints(
         "RASTERIZER_DISCARD"..0x8C89
     )
 
-    IntConstant(
+    ints(
         "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS"..0x8C8A,
         "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS"..0x8C8B,
         "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS"..0x8C80
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_VARYINGS"..0x8C83,
         "TRANSFORM_FEEDBACK_BUFFER_MODE"..0x8C7F,
         "TRANSFORM_FEEDBACK_VARYING_MAX_LENGTH"..0x8C76
@@ -945,7 +945,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // ARB_vertex_array_object
 
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_BINDING"..0x85B5
     )
 
@@ -977,7 +977,7 @@ val GL30C = "GL30C".nativeClassGL("GL30C") {
 
     // ARB_framebuffer_sRGB
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_SRGB"..0x8DB9
     )
 }

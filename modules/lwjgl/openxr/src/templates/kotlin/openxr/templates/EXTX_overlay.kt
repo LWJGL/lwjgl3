@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXTX_overlay = "EXTXOverlay".nativeClassXR("EXTX_overlay", type = "instance", postfix = "EXTX") {
-    IntConstant(
+    ints(
         "EXTX_overlay_SPEC_VERSION".."5"
     )
 
-    StringConstant(
+    strings(
         "EXTX_OVERLAY_EXTENSION_NAME".."XR_EXTX_overlay"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SESSION_CREATE_INFO_OVERLAY_EXTX".."1000033000",
         "TYPE_EVENT_DATA_MAIN_SESSION_VISIBILITY_CHANGED_EXTX".."1000033003"
     )
 
-    EnumConstant(
-        "OVERLAY_MAIN_SESSION_ENABLED_COMPOSITION_LAYER_INFO_DEPTH_BIT_EXTX".enum(0x00000001)
+    XrOverlayMainSessionFlagBitsEXTX.values(
+        "OVERLAY_MAIN_SESSION_ENABLED_COMPOSITION_LAYER_INFO_DEPTH_BIT_EXTX"..0x00000001
     )
 }

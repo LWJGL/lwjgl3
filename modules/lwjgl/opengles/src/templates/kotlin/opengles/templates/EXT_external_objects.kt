@@ -8,32 +8,32 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_memory_object = "EXTMemoryObject".nativeClassGLES("EXT_memory_object", postfix = EXT) {
-    IntConstant(
+    ints(
         "TEXTURE_TILING_EXT"..0x9580
     )
 
-    IntConstant(
+    ints(
         "DEDICATED_MEMORY_OBJECT_EXT"..0x9581,
         "PROTECTED_MEMORY_OBJECT_EXT"..0x959B
     )
 
-    IntConstant(
+    ints(
         "NUM_TILING_TYPES_EXT"..0x9582,
         "TILING_TYPES_EXT"..0x9583
     )
 
-    IntConstant(
+    ints(
         "OPTIMAL_TILING_EXT"..0x9584,
         "LINEAR_TILING_EXT"..0x9585
     )
 
-    IntConstant(
+    ints(
         "NUM_DEVICE_UUIDS_EXT"..0x9596,
         "DEVICE_UUID_EXT"..0x9597,
         "DRIVER_UUID_EXT"..0x9598
     )
 
-    IntConstant(
+    ints(
         "UUID_SIZE_EXT".."16"
     )
 
@@ -212,17 +212,17 @@ val EXT_memory_object = "EXTMemoryObject".nativeClassGLES("EXT_memory_object", p
 }
 
 val EXT_semaphore = "EXTSemaphore".nativeClassGLES("EXT_semaphore", postfix = EXT) {
-    IntConstant(
+    ints(
         "NUM_DEVICE_UUIDS_EXT"..0x9596,
         "DEVICE_UUID_EXT"..0x9597,
         "DRIVER_UUID_EXT"..0x9598
     )
 
-    IntConstant(
+    ints(
         "UUID_SIZE_EXT".."16"
     )
 
-    IntConstant(
+    ints(
         "LAYOUT_GENERAL_EXT"..0x958D,
         "LAYOUT_COLOR_ATTACHMENT_EXT"..0x958E,
         "LAYOUT_DEPTH_STENCIL_ATTACHMENT_EXT"..0x958F,

@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_detached_controllers = "METADetachedControllers".nativeClassXR("META_detached_controllers", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_detached_controllers_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_DETACHED_CONTROLLERS_EXTENSION_NAME".."XR_META_detached_controllers"
     )
 }

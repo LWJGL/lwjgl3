@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_performance_metrics = "ANDROIDPerformanceMetrics".nativeClassXR("ANDROID_performance_metrics", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_performance_metrics_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_PERFORMANCE_METRICS_EXTENSION_NAME".."XR_ANDROID_performance_metrics"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_PERFORMANCE_METRICS_STATE_ANDROID".."1000465000",
         "TYPE_PERFORMANCE_METRICS_COUNTER_ANDROID".."1000465001"
     )
 
-    EnumConstant(
+    XrPerformanceMetricsCounterUnitANDROID.values(
         "PERFORMANCE_METRICS_COUNTER_UNIT_GENERIC_ANDROID".."0",
         "PERFORMANCE_METRICS_COUNTER_UNIT_PERCENTAGE_ANDROID".."1",
         "PERFORMANCE_METRICS_COUNTER_UNIT_MILLISECONDS_ANDROID".."2",
@@ -30,10 +30,10 @@ val ANDROID_performance_metrics = "ANDROIDPerformanceMetrics".nativeClassXR("AND
         "PERFORMANCE_METRICS_COUNTER_UNIT_HERTZ_ANDROID".."4"
     )
 
-    EnumConstant(
-        "PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_ANDROID".enum(0x00000001),
-        "PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_ANDROID".enum(0x00000002),
-        "PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_ANDROID".enum(0x00000004)
+    XrPerformanceMetricsCounterFlagBitsANDROID.values(
+        "PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_ANDROID"..0x00000001,
+        "PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_ANDROID"..0x00000002,
+        "PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_ANDROID"..0x00000004
     )
 
     XrResult(

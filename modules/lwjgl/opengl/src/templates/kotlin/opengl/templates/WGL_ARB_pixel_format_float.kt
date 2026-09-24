@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val WGL_ARB_pixel_format_float = "WGLARBPixelFormatFloat".nativeClassWGL("WGL_ARB_pixel_format_float", ARB) {
-    IntConstant(
+    ints(
         "TYPE_RGBA_FLOAT_ARB"..0x21A0
     )
 

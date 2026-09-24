@@ -8,21 +8,21 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_object_purgeable = "APPLEObjectPurgeable".nativeClassGL("APPLE_object_purgeable") {
-    IntConstant(
+    ints(
         "RELEASED_APPLE"..0x8A19,
         "VOLATILE_APPLE"..0x8A1A
     )
 
-    IntConstant(
+    ints(
         "RETAINED_APPLE"..0x8A1B,
         "UNDEFINED_APPLE"..0x8A1C
     )
 
-    IntConstant(
+    ints(
         "PURGEABLE_APPLE"..0x8A1D
     )
 
-    IntConstant(
+    ints(
         "BUFFER_OBJECT_APPLE"..0x85B3
     )
 

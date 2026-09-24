@@ -9,7 +9,7 @@ import opengles.*
 import opengles.BufferType.*
 
 val EXT_instanced_arrays = "EXTInstancedArrays".nativeClassGLES("EXT_instanced_arrays", postfix = EXT) {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_DIVISOR_EXT"..0x88FE
     )
 

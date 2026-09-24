@@ -9,7 +9,7 @@ import org.lwjgl.generator.*
 
 val EGL12 = "EGL12".nativeClassEGL("EGL12", postfix = "") {
     extends = EGL11
-    IntConstant(
+    ints(
         "ALPHA_FORMAT"..0x3088,
         "ALPHA_FORMAT_NONPRE"..0x308B,
         "ALPHA_FORMAT_PRE"..0x308C,

@@ -8,24 +8,24 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_framebuffer_object = "ARBFramebufferObject".nativeClassGL("ARB_framebuffer_object") {
-    IntConstant(
+    ints(
         "FRAMEBUFFER"..0x8D40,
         "READ_FRAMEBUFFER"..0x8CA8,
         "DRAW_FRAMEBUFFER"..0x8CA9
     )
 
-    IntConstant(
+    ints(
         "RENDERBUFFER"..0x8D41
     )
 
-    IntConstant(
+    ints(
         "STENCIL_INDEX1"..0x8D46,
         "STENCIL_INDEX4"..0x8D47,
         "STENCIL_INDEX8"..0x8D48,
         "STENCIL_INDEX16"..0x8D49
     )
 
-    IntConstant(
+    ints(
         "RENDERBUFFER_WIDTH"..0x8D42,
         "RENDERBUFFER_HEIGHT"..0x8D43,
         "RENDERBUFFER_INTERNAL_FORMAT"..0x8D44,
@@ -38,7 +38,7 @@ val ARB_framebuffer_object = "ARBFramebufferObject".nativeClassGL("ARB_framebuff
         "RENDERBUFFER_SAMPLES"..0x8CAB
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_OBJECT_TYPE"..0x8CD0,
         "FRAMEBUFFER_ATTACHMENT_OBJECT_NAME"..0x8CD1,
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_LEVEL"..0x8CD2,
@@ -54,13 +54,13 @@ val ARB_framebuffer_object = "ARBFramebufferObject".nativeClassGL("ARB_framebuff
         "FRAMEBUFFER_ATTACHMENT_STENCIL_SIZE"..0x8217
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_NORMALIZED"..0x8C17,
         "FRAMEBUFFER_DEFAULT"..0x8218,
         "INDEX"..0x8222
     )
 
-    IntConstant(
+    ints(
         "COLOR_ATTACHMENT0"..0x8CE0,
         "COLOR_ATTACHMENT1"..0x8CE1,
         "COLOR_ATTACHMENT2"..0x8CE2,
@@ -82,11 +82,11 @@ val ARB_framebuffer_object = "ARBFramebufferObject".nativeClassGL("ARB_framebuff
         "DEPTH_STENCIL_ATTACHMENT"..0x821A
     )
 
-    IntConstant(
+    ints(
         "MAX_SAMPLES"..0x8D57
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_COMPLETE"..0x8CD5,
         "FRAMEBUFFER_INCOMPLETE_ATTACHMENT"..0x8CD6,
         "FRAMEBUFFER_INCOMPLETE_MISSING_ATTACHMENT"..0x8CD7,
@@ -97,7 +97,7 @@ val ARB_framebuffer_object = "ARBFramebufferObject".nativeClassGL("ARB_framebuff
         "FRAMEBUFFER_UNDEFINED"..0x8219
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_BINDING"..0x8CA6,
         "DRAW_FRAMEBUFFER_BINDING"..0x8CA6,
         "READ_FRAMEBUFFER_BINDING"..0x8CAA,
@@ -106,23 +106,23 @@ val ARB_framebuffer_object = "ARBFramebufferObject".nativeClassGL("ARB_framebuff
         "MAX_RENDERBUFFER_SIZE"..0x84E8
     )
 
-    IntConstant(
+    ints(
         "INVALID_FRAMEBUFFER_OPERATION"..0x0506
     )
 
-    IntConstant(
+    ints(
         "DEPTH_STENCIL"..0x84F9
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_24_8"..0x84FA
     )
 
-    IntConstant(
+    ints(
         "DEPTH24_STENCIL8"..0x88F0
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_STENCIL_SIZE"..0x88F1
     )
 

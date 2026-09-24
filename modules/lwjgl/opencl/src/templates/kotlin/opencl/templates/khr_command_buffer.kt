@@ -8,33 +8,33 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_command_buffer = "KHRCommandBuffer".nativeClassCL("khr_command_buffer", KHR) {
-    IntConstant(
+    ints(
         "DEVICE_COMMAND_BUFFER_CAPABILITIES_KHR"..0x12A9,
         "DEVICE_COMMAND_BUFFER_SUPPORTED_QUEUE_PROPERTIES_KHR"..0x129A,
         "DEVICE_COMMAND_BUFFER_REQUIRED_QUEUE_PROPERTIES_KHR"..0x12AA
     )
 
-    LongConstant(
+    longs(
         "COMMAND_BUFFER_CAPABILITY_KERNEL_PRINTF_KHR".."1L << 0",
         "COMMAND_BUFFER_CAPABILITY_DEVICE_SIDE_ENQUEUE_KHR".."1L << 1"
     )
 
-    IntConstant(
+    ints(
         "COMMAND_BUFFER_STATE_RECORDING_KHR".."0",
         "COMMAND_BUFFER_STATE_EXECUTABLE_KHR".."1"
     )
 
-    IntConstant(
+    ints(
         "INVALID_COMMAND_BUFFER_KHR".."-1138",
         "INVALID_SYNC_POINT_WAIT_LIST_KHR".."-1139",
         "INCOMPATIBLE_COMMAND_QUEUE_KHR".."-1140"
     )
 
-    LongConstant(
+    longs(
         "COMMAND_BUFFER_FLAGS_KHR"..0x1293L
     )
 
-    IntConstant(
+    ints(
         "COMMAND_BUFFER_QUEUES_KHR"..0x1294,
         "COMMAND_BUFFER_NUM_QUEUES_KHR"..0x1295,
         "COMMAND_BUFFER_REFERENCE_COUNT_KHR"..0x1296,
@@ -43,7 +43,7 @@ val khr_command_buffer = "KHRCommandBuffer".nativeClassCL("khr_command_buffer", 
         "COMMAND_BUFFER_CONTEXT_KHR"..0x1299
     )
 
-    IntConstant(
+    ints(
         "COMMAND_COMMAND_BUFFER_KHR"..0x12A8
     )
 

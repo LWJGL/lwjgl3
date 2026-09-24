@@ -9,23 +9,23 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_spatial_anchors_storage = "MLSpatialAnchorsStorage".nativeClassXR("ML_spatial_anchors_storage", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_spatial_anchors_storage_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_SPATIAL_ANCHORS_STORAGE_EXTENSION_NAME".."XR_ML_spatial_anchors_storage"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SPATIAL_ANCHORS_STORAGE_ML".."1000141000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_ANCHORS_ANCHOR_NOT_FOUND_ML".."-1000141000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_ANCHORS_CREATE_STORAGE_INFO_ML".."1000141000",
         "TYPE_SPATIAL_ANCHORS_QUERY_INFO_RADIUS_ML".."1000141001",
         "TYPE_SPATIAL_ANCHORS_QUERY_COMPLETION_ML".."1000141002",

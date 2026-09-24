@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import odbc.*
 
 val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", binding = ODBC_BINDING) {
-    ShortConstant(
+    shorts(
         "NULL_DATA".."-1",
         "DATA_AT_EXEC".."-2"
     )
 
-    ShortConstant(
+    shorts(
         "INVALID_HANDLE".."-2",
         "ERROR".."-1",
         "SUCCESS".."0",
@@ -25,21 +25,21 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "PARAM_DATA_AVAILABLE".."101"
     )
 
-    ShortConstant(
+    shorts(
         "NTS".."-3"
     )
 
-    IntConstant(
+    ints(
         "MAX_MESSAGE_LENGTH".."512"
     )
 
-    ShortConstant(
+    shorts(
         "DATE_LEN".."10",
         "TIME_LEN".."8",
         "TIMESTAMP_LEN".."19"
     )
 
-    ShortConstant(
+    shorts(
         "HANDLE_ENV".."1",
         "HANDLE_DBC".."2",
         "HANDLE_STMT".."3",
@@ -47,14 +47,14 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "HANDLE_SENV".."5"
     )
 
-    IntConstant(
+    ints(
         "ATTR_OUTPUT_NTS".."10001",
         "ATTR_ODBC_VERSION".."200",
         "ATTR_CONNECTION_POOLING".."201",
         "ATTR_CP_MATCH".."202"
     )
 
-    IntConstant(
+    ints(
         "ATTR_AUTO_IPD".."10001",
         "ATTR_METADATA_ID".."10014",
 
@@ -81,7 +81,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "ATTR_ASYNC_DBC_EVENT".."119"
     )
 
-    IntConstant(
+    ints(
         "ATTR_APP_ROW_DESC".."10010",
         "ATTR_APP_PARAM_DESC".."10011",
         "ATTR_IMP_ROW_DESC".."10012",
@@ -118,12 +118,12 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "ATTR_ASYNC_STMT_EVENT".."29"
     )
 
-    IntConstant(
+    ints(
         "NONSCROLLABLE".."0",
         "SCROLLABLE".."1"
     )
 
-    ShortConstant(
+    shorts(
         "DESC_COUNT".."1001",
         "DESC_TYPE".."1002",
         "DESC_LENGTH".."1003",
@@ -140,7 +140,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "DESC_ALLOC_TYPE".."1099"
     )
 
-    ShortConstant(
+    shorts(
         "DIAG_RETURNCODE".."1",
         "DIAG_NUMBER".."2",
         "DIAG_ROW_COUNT".."3",
@@ -155,7 +155,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "DIAG_DYNAMIC_FUNCTION_CODE".."12"
     )
 
-    ShortConstant(
+    shorts(
         "DIAG_ALTER_DOMAIN".."3",
         "DIAG_ALTER_TABLE".."4",
         "DIAG_CALL".."7",
@@ -188,7 +188,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "DIAG_UPDATE_WHERE".."82"
     )
 
-    ShortConstant(
+    shorts(
         "UNKNOWN_TYPE".."0",
         "CHAR".."1",
         "NUMERIC".."2",
@@ -202,92 +202,92 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "VARCHAR".."12"
     )
 
-    ShortConstant(
+    shorts(
         "UNSPECIFIED".."0",
         "INSENSITIVE".."1",
         "SENSITIVE".."2"
     )
 
-    ShortConstant(
+    shorts(
         "TYPE_DATE".."91",
         "TYPE_TIME".."92",
         "TYPE_TIMESTAMP".."93"
     )
 
-    ShortConstant(
+    shorts(
         "ALL_TYPES".."0"
     )
 
-    ShortConstant(
+    shorts(
         "DEFAULT".."99"
     )
 
-    ShortConstant(
+    shorts(
         "ARD_TYPE".."-99",
         "APD_TYPE".."-100"
     )
 
-    ShortConstant(
+    shorts(
         "CODE_DATE".."1",
         "CODE_TIME".."2",
         "CODE_TIMESTAMP".."3"
     )
 
-    ShortConstant(
+    shorts(
         "FALSE".."0",
         "TRUE".."1"
     )
 
-    ShortConstant(
+    shorts(
         "NO_NULLS".."0",
         "NULLABLE".."1"
     )
 
-    ShortConstant(
+    shorts(
         "NULLABLE_UNKNOWN".."2"
     )
 
-    ShortConstant(
+    shorts(
         "PRED_NONE".."0",
         "PRED_CHAR".."1",
         "PRED_BASIC".."2"
     )
 
-    ShortConstant(
+    shorts(
         "NAMED".."0",
         "UNNAMED".."1"
     )
 
-    ShortConstant(
+    shorts(
         "DESC_ALLOC_AUTO".."1",
         "DESC_ALLOC_USER".."2"
     )
 
-    ShortConstant(
+    shorts(
         "CLOSE".."0",
         "DROP".."1",
         "UNBIND".."2",
         "RESET_PARAMS".."3"
     )
 
-    ShortConstant(
+    shorts(
         "FETCH_NEXT".."1",
         "FETCH_FIRST".."2"
     )
 
-    ShortConstant(
+    shorts(
         "FETCH_LAST".."3",
         "FETCH_PRIOR".."4",
         "FETCH_ABSOLUTE".."5",
         "FETCH_RELATIVE".."6"
     )
 
-    ShortConstant(
+    shorts(
         "COMMIT".."0",
         "ROLLBACK".."1"
     )
 
-    LongConstant(
+    longs(
         "NULL_HENV"..0L,
         "NULL_HDBC"..0L,
         "NULL_HSTMT"..0L,
@@ -295,7 +295,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "NULL_HANDLE"..0L
     )
 
-    ShortConstant(
+    shorts(
         "SCOPE_CURROW".."0",
         "SCOPE_TRANSACTION".."1",
         "SCOPE_SESSION".."2",
@@ -304,22 +304,22 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "PC_PSEUDO".."2"
     )
 
-    ShortConstant(
+    shorts(
         "ROW_IDENTIFIER".."1"
     )
 
-    ShortConstant(
+    shorts(
         "INDEX_UNIQUE".."0",
         "INDEX_ALL".."1"
     )
 
-    ShortConstant(
+    shorts(
         "INDEX_CLUSTERED".."1",
         "INDEX_HASHED".."2",
         "INDEX_OTHER".."3"
     )
 
-    IntConstant(
+    ints(
         "API_SQLALLOCCONNECT".."1",
         "API_SQLALLOCENV".."2",
         "API_SQLALLOCHANDLE".."1001",
@@ -404,7 +404,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "API_SQLTABLEPRIVILEGES".."70"
     )
 
-    IntConstant(
+    ints(
         "API_ODBC3_ALL_FUNCTIONS".. 999,
         "API_ODBC3_ALL_FUNCTIONS_SIZE".."250"
     )
@@ -414,7 +414,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "_FUNC_EXISTS",
     )*/
 
-    IntConstant(
+    ints(
         "MAX_DRIVER_CONNECTIONS".."0",
         "MAXIMUM_DRIVER_CONNECTIONS".."SQL_MAX_DRIVER_CONNECTIONS",
         "MAX_CONCURRENT_ACTIVITIES".."1",
@@ -483,7 +483,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "MAXIMUM_IDENTIFIER_LENGTH".."SQL_MAX_IDENTIFIER_LEN"
     )
 
-    IntConstant(
+    ints(
         "AT_ADD_COLUMN"..0x00000001,
         "AT_DROP_COLUMN"..0x00000002,
         "AT_ADD_CONSTRAINT"..0x00000008,
@@ -505,13 +505,13 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "AT_CONSTRAINT_NON_DEFERRABLE"..0x00080000
     )
 
-    ShortConstant(
+    shorts(
         "CB_DELETE".."0",
         "CB_CLOSE".."1",
         "CB_PRESERVE".."2"
     )
 
-    IntConstant(
+    ints(
         "FD_FETCH_NEXT"..0x00000001,
         "FD_FETCH_FIRST"..0x00000002,
         "FD_FETCH_LAST"..0x00000004,
@@ -520,19 +520,19 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "FD_FETCH_RELATIVE"..0x00000020
     )
 
-    IntConstant(
+    ints(
         "GD_ANY_COLUMN"..0x00000001,
         "GD_ANY_ORDER"..0x00000002
     )
 
-    ShortConstant(
+    shorts(
         "IC_UPPER".."1",
         "IC_LOWER".."2",
         "IC_SENSITIVE".."3",
         "IC_MIXED".."4"
     )
 
-    IntConstant(
+    ints(
         "OJ_LEFT"..0x00000001,
         "OJ_RIGHT"..0x00000002,
         "OJ_FULL"..0x00000004,
@@ -542,14 +542,14 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "OJ_ALL_COMPARISON_OPS"..0x00000040
     )
 
-    IntConstant(
+    ints(
         "SCCO_READ_ONLY"..0x00000001,
         "SCCO_LOCK"..0x00000002,
         "SCCO_OPT_ROWVER"..0x00000004,
         "SCCO_OPT_VALUES"..0x00000008
     )
 
-    ShortConstant(
+    shorts(
         "TC_NONE".."0",
         "TC_DML".."1",
         "TC_ALL".."2",
@@ -557,14 +557,14 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "TC_DDL_IGNORE".."4"
     )
 
-    IntConstant(
+    ints(
         "TRANSACTION_READ_UNCOMMITTED"..0x00000001,
         "TRANSACTION_READ_COMMITTED"..0x00000002,
         "TRANSACTION_REPEATABLE_READ"..0x00000004,
         "TRANSACTION_SERIALIZABLE"..0x00000008
     )
 
-    ShortConstant(
+    shorts(
         "NC_HIGH".."0",
         "NC_LOW".."1"
     )
@@ -573,7 +573,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
     // sqlext.h
     // ---
 
-    ShortConstant(
+    shorts(
         "SPEC_MAJOR".."3",
         "SPEC_MINOR".."80",
         "SQLSTATE_SIZE".."5",
@@ -581,7 +581,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "MAX_OPTION_STRING_LENGTH".."256"
     )
 
-    ShortConstant(
+    shorts(
         "CP_OFF".."0",
         "CP_ONE_PER_DRIVER".."1",
         "CP_ONE_PER_HENV".."2",
@@ -589,82 +589,82 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CP_DEFAULT".."SQL_CP_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "CP_STRICT_MATCH".."0",
         "CP_RELAXED_MATCH".."1",
         "CP_MATCH_DEFAULT".."SQL_CP_STRICT_MATCH"
     )
 
-    ShortConstant(
+    shorts(
         "OV_ODBC2".."2",
         "OV_ODBC3".."3",
         "OV_ODBC3_80".."380"
     )
 
-    ShortConstant(
+    shorts(
         "MODE_READ_WRITE".."0",
         "MODE_READ_ONLY".."1",
         "MODE_DEFAULT".."SQL_MODE_READ_WRITE"
     )
 
-    ShortConstant(
+    shorts(
         "AUTOCOMMIT_OFF".."0",
         "AUTOCOMMIT_ON".."1",
         "AUTOCOMMIT_DEFAULT".."SQL_AUTOCOMMIT_ON"
     )
 
-    ShortConstant(
+    shorts(
         "LOGIN_TIMEOUT_DEFAULT".."15"
     )
 
-    ShortConstant(
+    shorts(
         "OPT_TRACE_OFF".."0",
         "OPT_TRACE_ON".."1",
         "OPT_TRACE_DEFAULT".."SQL_OPT_TRACE_OFF"
     )
 
-    StringConstant(
+    strings(
         "OPT_TRACE_FILE_DEFAULT".."""\\SQL.LOG"""
     )
 
-    LongConstant(
+    longs(
         "CUR_USE_IF_NEEDED"..0L,
         "CUR_USE_ODBC"..1L,
         "CUR_USE_DRIVER"..2L,
         "CUR_DEFAULT".."SQL_CUR_USE_DRIVER"
     )
 
-    ShortConstant(
+    shorts(
         "DB_RETURN_TO_POOL".."0",
         "DB_DISCONNECT".."1",
         "DB_DEFAULT".."SQL_DB_RETURN_TO_POOL"
     )
 
-    ShortConstant(
+    shorts(
         "DTC_DONE".."0"
     )
 
-    ShortConstant(
+    shorts(
         "CD_TRUE".."1",
         "CD_FALSE".."0"
     )
 
-    ShortConstant(
+    shorts(
         "AA_TRUE".."1",
         "AA_FALSE".."0"
     )
 
-    ShortConstant(
+    shorts(
         "RESET_CONNECTION_YES".."1"
     )
 
-    ShortConstant(
+    shorts(
         "ASYNC_DBC_ENABLE_ON".."1",
         "ASYNC_DBC_ENABLE_OFF".."0",
         "ASYNC_DBC_ENABLE_DEFAULT".."SQL_ASYNC_DBC_ENABLE_OFF"
     )
 
-    IntConstant(
+    ints(
         "IS_POINTER".."-4",
         "IS_UINTEGER".."-5",
         "IS_INTEGER".."-6",
@@ -672,41 +672,41 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "IS_SMALLINT".."-7"
     )
 
-    ShortConstant(
+    shorts(
         "PARAM_BIND_BY_COLUMN".."0",
         "PARAM_BIND_TYPE_DEFAULT".."SQL_PARAM_BIND_BY_COLUMN"
     )
 
-    ShortConstant(
+    shorts(
         "QUERY_TIMEOUT_DEFAULT".."0"
     )
 
-    ShortConstant(
+    shorts(
         "MAX_ROWS_DEFAULT".."0"
     )
 
-    ShortConstant(
+    shorts(
         "NOSCAN_OFF".."0",
         "NOSCAN_ON".."1",
         "NOSCAN_DEFAULT".."SQL_NOSCAN_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "MAX_LENGTH_DEFAULT".."0"
     )
 
-    ShortConstant(
+    shorts(
         "ASYNC_ENABLE_OFF".."0",
         "ASYNC_ENABLE_ON".."1",
         "ASYNC_ENABLE_DEFAULT".."SQL_ASYNC_ENABLE_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "BIND_BY_COLUMN".."0",
         "BIND_TYPE_DEFAULT".."SQL_BIND_BY_COLUMN"
     )
 
-    ShortConstant(
+    shorts(
         "CONCUR_READ_ONLY".."1",
         "CONCUR_LOCK".."2",
         "CONCUR_ROWVER".."3",
@@ -714,7 +714,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CONCUR_DEFAULT".."SQL_CONCUR_READ_ONLY"
     )
 
-    ShortConstant(
+    shorts(
         "CURSOR_FORWARD_ONLY".."0",
         "CURSOR_KEYSET_DRIVEN".."1",
         "CURSOR_DYNAMIC".."2",
@@ -722,27 +722,27 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CURSOR_TYPE_DEFAULT".."SQL_CURSOR_FORWARD_ONLY"
     )
 
-    /*ShortConstant(
+    /*shorts(
         "ROWSET_SIZE_DEFAULT".."1"
     )*/
 
-    ShortConstant(
+    shorts(
         "KEYSET_SIZE_DEFAULT".."0"
     )
 
-    ShortConstant(
+    shorts(
         "SC_NON_UNIQUE".."0",
         "SC_TRY_UNIQUE".."1",
         "SC_UNIQUE".."2"
     )
 
-    ShortConstant(
+    shorts(
         "RD_OFF".."0",
         "RD_ON".."1",
         "RD_DEFAULT".."SQL_RD_ON"
     )
 
-    ShortConstant(
+    shorts(
         "UB_OFF".."0",
         "UB_ON".."1",
         "UB_FIXED".."SQL_UB_ON",
@@ -750,7 +750,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "UB_DEFAULT".."SQL_UB_OFF"
     )
 
-    ShortConstant(
+    shorts(
         "COLUMN_COUNT".."0",
         "COLUMN_NAME".."1",
         "COLUMN_TYPE".."2",
@@ -774,7 +774,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "COLATT_OPT_MIN".."SQL_COLUMN_COUNT"
     )
 
-    ShortConstant(
+    shorts(
         "DESC_ARRAY_SIZE".."20",
         "DESC_ARRAY_STATUS_PTR".."21",
         "DESC_AUTO_UNIQUE_VALUE".."SQL_COLUMN_AUTO_INCREMENT",
@@ -806,13 +806,13 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "DESC_UPDATABLE".."SQL_COLUMN_UPDATABLE"
     )
 
-    ShortConstant(
+    shorts(
         "DIAG_CURSOR_ROW_COUNT".."-1249",
         "DIAG_ROW_NUMBER".."-1248",
         "DIAG_COLUMN_NUMBER".."-1247"
     )
 
-    ShortConstant(
+    shorts(
         "DATE".."9",
         "INTERVAL".."10",
         "TIME".."10",
@@ -827,7 +827,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "GUID".."-11"
     )
 
-    ShortConstant(
+    shorts(
         "CODE_YEAR".."1",
         "CODE_MONTH".."2",
         "CODE_DAY".."3",
@@ -856,26 +856,26 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "INTERVAL_MINUTE_TO_SECOND".."100 + SQL_CODE_MINUTE_TO_SECOND"
     )
 
-    ShortConstant(
+    shorts(
         "WCHAR".."-8",
         "WVARCHAR".."-9",
         "WLONGVARCHAR".."-10",
         "C_WCHAR".."SQL_WCHAR"
     )
 
-    ShortConstant(
+    shorts(
         "UNICODE".."SQL_WCHAR",
         "UNICODE_VARCHAR".."SQL_WVARCHAR",
         "UNICODE_LONGVARCHAR".."SQL_WLONGVARCHAR",
         "UNICODE_CHAR".."SQL_WCHAR"
     )
 
-    ShortConstant(
+    shorts(
         "SIGNED_OFFSET".."-20",
         "UNSIGNED_OFFSET".."-22"
     )
 
-    ShortConstant(
+    shorts(
         "C_CHAR".."SQL_CHAR",
         "C_LONG".."SQL_INTEGER",
         "C_SHORT".."SQL_SMALLINT",
@@ -918,40 +918,40 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "C_VARBOOKMARK".."SQL_C_BINARY"
     )
 
-    ShortConstant(
+    shorts(
         "TYPE_NULL".."0"
     )
 
-    ShortConstant(
+    shorts(
         "DRIVER_C_TYPE_BASE"..0x4000.s
     )
 
-    ShortConstant(
+    shorts(
         "DRIVER_SQL_TYPE_BASE"..0x4000.s,
         "DRIVER_DESC_FIELD_BASE"..0x4000.s,
         "DRIVER_DIAG_FIELD_BASE"..0x4000.s,
         "DRIVER_INFO_TYPE_BASE"..0x4000.s
     )
 
-    ShortConstant(
+    shorts(
         "NO_ROW_NUMBER".."-1",
         "NO_COLUMN_NUMBER".."-1",
         "ROW_NUMBER_UNKNOWN".."-2",
         "COLUMN_NUMBER_UNKNOWN".."-2"
     )
 
-    ShortConstant(
+    shorts(
         "DEFAULT_PARAM".."-5",
         "IGNORE".."-6",
         "COLUMN_IGNORE".."SQL_IGNORE",
         "LEN_DATA_AT_EXEC_OFFSET".."-100"
     )
 
-    IntConstant(
+    ints(
         "LEN_BINARY_ATTR_OFFSET".."-100"
     )
 
-    ShortConstant(
+    shorts(
         "PARAM_TYPE_UNKNOWN".."0",
         "PARAM_INPUT".."1",
         "PARAM_INPUT_OUTPUT".."2",
@@ -962,18 +962,18 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "PARAM_OUTPUT_STREAM".."16"
     )
 
-    ShortConstant(
+    shorts(
         "PARAM_TYPE_DEFAULT".."SQL_PARAM_INPUT_OUTPUT",
         "SETPARAM_VALUE_MAX".."-1"
     )
 
-    ShortConstant(
+    shorts(
         "ATTR_READONLY".."0",
         "ATTR_WRITE".."1",
         "ATTR_READWRITE_UNKNOWN".."2"
     )
 
-    ShortConstant(
+    shorts(
         "UNSEARCHABLE".."0",
         "LIKE_ONLY".."1",
         "ALL_EXCEPT_LIKE".."2",
@@ -981,16 +981,16 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "PRED_SEARCHABLE".."SQL_SEARCHABLE"
     )
 
-    ShortConstant(
+    shorts(
         "COL_PRED_CHAR".."SQL_LIKE_ONLY",
         "COL_PRED_BASIC".."SQL_ALL_EXCEPT_LIKE"
     )
 
-    ShortConstant(
+    shorts(
         "NO_TOTAL".."-4"
     )
 
-    ShortConstant(
+    shorts(
         "INFO_FIRST".."0",
         "ACTIVE_CONNECTIONS".."0",
         "ACTIVE_STATEMENTS".."1",
@@ -1144,16 +1144,16 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "ASYNC_NOTIFICATION".."10025"
     )
 
-    IntConstant(
+    ints(
         "ASYNC_NOTIFICATION_NOT_CAPABLE"..0x00000000,
         "ASYNC_NOTIFICATION_CAPABLE"..0x00000001
     )
 
-    ShortConstant(
+    shorts(
         "DTC_TRANSITION_COST".."1750"
     )
 
-    IntConstant(
+    ints(
         "CVT_CHAR"..0x00000001,
         "CVT_NUMERIC"..0x00000002,
         "CVT_DECIMAL"..0x00000004,
@@ -1181,12 +1181,12 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CVT_GUID"..0x01000000
     )
 
-    IntConstant(
+    ints(
         "FN_CVT_CONVERT"..0x00000001,
         "FN_CVT_CAST"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "FN_STR_CONCAT"..0x00000001,
         "FN_STR_INSERT"..0x00000002,
         "FN_STR_LEFT"..0x00000004,
@@ -1213,7 +1213,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "FN_STR_POSITION"..0x00800000
     )
 
-    IntConstant(
+    ints(
         "SSF_CONVERT"..0x00000001,
         "SSF_LOWER"..0x00000002,
         "SSF_UPPER"..0x00000004,
@@ -1224,7 +1224,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SSF_TRIM_TRAILING"..0x00000080
     )
 
-    IntConstant(
+    ints(
         "FN_NUM_ABS"..0x00000001,
         "FN_NUM_ACOS"..0x00000002,
         "FN_NUM_ASIN"..0x00000004,
@@ -1251,7 +1251,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "FN_NUM_TRUNCATE"..0x00800000
     )
 
-    IntConstant(
+    ints(
         "SNVF_BIT_LENGTH"..0x00000001,
         "SNVF_CHAR_LENGTH"..0x00000002,
         "SNVF_CHARACTER_LENGTH"..0x00000004,
@@ -1260,7 +1260,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SNVF_POSITION"..0x00000020
     )
 
-    IntConstant(
+    ints(
         "FN_TD_NOW"..0x00000001,
         "FN_TD_CURDATE"..0x00000002,
         "FN_TD_DAYOFMONTH"..0x00000004,
@@ -1284,19 +1284,19 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "FN_TD_EXTRACT"..0x00100000
     )
 
-    IntConstant(
+    ints(
         "SDF_CURRENT_DATE"..0x00000001,
         "SDF_CURRENT_TIME"..0x00000002,
         "SDF_CURRENT_TIMESTAMP"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "FN_SYS_USERNAME"..0x00000001,
         "FN_SYS_DBNAME"..0x00000002,
         "FN_SYS_IFNULL"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "FN_TSI_FRAC_SECOND"..0x00000001,
         "FN_TSI_SECOND"..0x00000002,
         "FN_TSI_MINUTE"..0x00000004,
@@ -1308,53 +1308,53 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "FN_TSI_YEAR"..0x00000100
     )
 
-    IntConstant(
+    ints(
         "CA1_NEXT"..0x00000001,
         "CA1_ABSOLUTE"..0x00000002,
         "CA1_RELATIVE"..0x00000004,
         "CA1_BOOKMARK"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "CA1_LOCK_NO_CHANGE"..0x00000040,
         "CA1_LOCK_EXCLUSIVE"..0x00000080,
         "CA1_LOCK_UNLOCK"..0x00000100
     )
 
-    IntConstant(
+    ints(
         "CA1_POS_POSITION"..0x00000200,
         "CA1_POS_UPDATE"..0x00000400,
         "CA1_POS_DELETE"..0x00000800,
         "CA1_POS_REFRESH"..0x00001000
     )
 
-    IntConstant(
+    ints(
         "CA1_POSITIONED_UPDATE"..0x00002000,
         "CA1_POSITIONED_DELETE"..0x00004000,
         "CA1_SELECT_FOR_UPDATE"..0x00008000
     )
 
-    IntConstant(
+    ints(
         "CA1_BULK_ADD"..0x00010000,
         "CA1_BULK_UPDATE_BY_BOOKMARK"..0x00020000,
         "CA1_BULK_DELETE_BY_BOOKMARK"..0x00040000,
         "CA1_BULK_FETCH_BY_BOOKMARK"..0x00080000
     )
 
-    IntConstant(
+    ints(
         "CA2_READ_ONLY_CONCURRENCY"..0x00000001,
         "CA2_LOCK_CONCURRENCY"..0x00000002,
         "CA2_OPT_ROWVER_CONCURRENCY"..0x00000004,
         "CA2_OPT_VALUES_CONCURRENCY"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "CA2_SENSITIVITY_ADDITIONS"..0x00000010,
         "CA2_SENSITIVITY_DELETIONS"..0x00000020,
         "CA2_SENSITIVITY_UPDATES"..0x00000040
     )
 
-    IntConstant(
+    ints(
         "CA2_MAX_ROWS_SELECT"..0x00000080,
         "CA2_MAX_ROWS_INSERT"..0x00000100,
         "CA2_MAX_ROWS_DELETE"..0x00000200,
@@ -1363,40 +1363,40 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CA2_MAX_ROWS_AFFECTS_ALL".."SQL_CA2_MAX_ROWS_SELECT | SQL_CA2_MAX_ROWS_INSERT | SQL_CA2_MAX_ROWS_DELETE | SQL_CA2_MAX_ROWS_UPDATE | SQL_CA2_MAX_ROWS_CATALOG"
     )
 
-    IntConstant(
+    ints(
         "CA2_CRC_EXACT"..0x00001000,
         "CA2_CRC_APPROXIMATE"..0x00002000
     )
 
-    IntConstant(
+    ints(
         "CA2_SIMULATE_NON_UNIQUE"..0x00004000,
         "CA2_SIMULATE_TRY_UNIQUE"..0x00008000,
         "CA2_SIMULATE_UNIQUE"..0x00010000
     )
 
-    IntConstant(
+    ints(
         "OAC_NONE"..0x0000,
         "OAC_LEVEL1"..0x0001,
         "OAC_LEVEL2"..0x0002
     )
 
-    IntConstant(
+    ints(
         "OSCC_NOT_COMPLIANT"..0x0000,
         "OSCC_COMPLIANT"..0x0001
     )
 
-    IntConstant(
+    ints(
         "OSC_MINIMUM"..0x0000,
         "OSC_CORE"..0x0001,
         "OSC_EXTENDED"..0x0002
     )
 
-    IntConstant(
+    ints(
         "CB_NULL"..0x0000,
         "CB_NON_NULL"..0x0001
     )
 
-    IntConstant(
+    ints(
         "SO_FORWARD_ONLY"..0x00000001,
         "SO_KEYSET_DRIVEN"..0x00000002,
         "SO_DYNAMIC"..0x00000004,
@@ -1404,46 +1404,46 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SO_STATIC"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "FD_FETCH_BOOKMARK"..0x00000080
     )
 
-    IntConstant(
+    ints(
         "CN_NONE"..0x0000,
         "CN_DIFFERENT"..0x0001,
         "CN_ANY"..0x0002
     )
 
-    IntConstant(
+    ints(
         "NNC_NULL"..0x0000,
         "NNC_NON_NULL"..0x0001
     )
 
-    IntConstant(
+    ints(
         "NC_START"..0x0002,
         "NC_END"..0x0004
     )
 
-    IntConstant(
+    ints(
         "FILE_NOT_SUPPORTED"..0x0000,
         "FILE_TABLE"..0x0001,
         "FILE_QUALIFIER"..0x0002,
         "FILE_CATALOG".."SQL_FILE_QUALIFIER"
     )
 
-    IntConstant(
+    ints(
         "GD_BLOCK"..0x00000004,
         "GD_BOUND"..0x00000008,
         "GD_OUTPUT_PARAMS"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "PS_POSITIONED_DELETE"..0x00000001,
         "PS_POSITIONED_UPDATE"..0x00000002,
         "PS_SELECT_FOR_UPDATE"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "GB_NOT_SUPPORTED"..0x0000,
         "GB_GROUP_BY_EQUALS_SELECT"..0x0001,
         "GB_GROUP_BY_CONTAINS_SELECT"..0x0002,
@@ -1451,7 +1451,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "GB_COLLATE"..0x0004
     )
 
-    IntConstant(
+    ints(
         "OU_DML_STATEMENTS"..0x00000001,
         "OU_PROCEDURE_INVOCATION"..0x00000002,
         "OU_TABLE_DEFINITION"..0x00000004,
@@ -1459,7 +1459,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "OU_PRIVILEGE_DEFINITION"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "SU_DML_STATEMENTS".."SQL_OU_DML_STATEMENTS",
         "SU_PROCEDURE_INVOCATION".."SQL_OU_PROCEDURE_INVOCATION",
         "SU_TABLE_DEFINITION".."SQL_OU_TABLE_DEFINITION",
@@ -1467,7 +1467,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SU_PRIVILEGE_DEFINITION".."SQL_OU_PRIVILEGE_DEFINITION"
     )
 
-    IntConstant(
+    ints(
         "QU_DML_STATEMENTS"..0x00000001,
         "QU_PROCEDURE_INVOCATION"..0x00000002,
         "QU_TABLE_DEFINITION"..0x00000004,
@@ -1475,7 +1475,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "QU_PRIVILEGE_DEFINITION"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "CU_DML_STATEMENTS".."SQL_QU_DML_STATEMENTS",
         "CU_PROCEDURE_INVOCATION".."SQL_QU_PROCEDURE_INVOCATION",
         "CU_TABLE_DEFINITION".."SQL_QU_TABLE_DEFINITION",
@@ -1483,7 +1483,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CU_PRIVILEGE_DEFINITION".."SQL_QU_PRIVILEGE_DEFINITION"
     )
 
-    IntConstant(
+    ints(
         "SQ_COMPARISON"..0x00000001,
         "SQ_EXISTS"..0x00000002,
         "SQ_IN"..0x00000004,
@@ -1491,12 +1491,12 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SQ_CORRELATED_SUBQUERIES"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "U_UNION"..0x00000001,
         "U_UNION_ALL"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "BP_CLOSE"..0x00000001,
         "BP_DELETE"..0x00000002,
         "BP_DROP"..0x00000004,
@@ -1506,26 +1506,26 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "BP_SCROLL"..0x00000040
     )
 
-    IntConstant(
+    ints(
         "SS_ADDITIONS"..0x00000001,
         "SS_DELETIONS"..0x00000002,
         "SS_UPDATES"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "CV_CREATE_VIEW"..0x00000001,
         "CV_CHECK_OPTION"..0x00000002,
         "CV_CASCADED"..0x00000004,
         "CV_LOCAL"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "LCK_NO_CHANGE"..0x00000001,
         "LCK_EXCLUSIVE"..0x00000002,
         "LCK_UNLOCK"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "POS_POSITION"..0x00000001,
         "POS_REFRESH"..0x00000002,
         "POS_UPDATE"..0x00000004,
@@ -1533,12 +1533,12 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "POS_ADD"..0x00000010
     )
 
-    IntConstant(
+    ints(
         "QL_START"..0x0001,
         "QL_END"..0x0002
     )
 
-    IntConstant(
+    ints(
         "AF_AVG"..0x00000001,
         "AF_COUNT"..0x00000002,
         "AF_MAX"..0x00000004,
@@ -1548,14 +1548,14 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "AF_ALL"..0x00000040
     )
 
-    IntConstant(
+    ints(
         "SC_SQL92_ENTRY"..0x00000001,
         "SC_FIPS127_2_TRANSITIONAL"..0x00000002,
         "SC_SQL92_INTERMEDIATE"..0x00000004,
         "SC_SQL92_FULL"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "DL_SQL92_DATE"..0x00000001,
         "DL_SQL92_TIME"..0x00000002,
         "DL_SQL92_TIMESTAMP"..0x00000004,
@@ -1574,43 +1574,43 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "DL_SQL92_INTERVAL_MINUTE_TO_SECOND"..0x00008000
     )
 
-    IntConstant(
+    ints(
         "CL_START".."SQL_QL_START",
         "CL_END".."SQL_QL_END"
     )
 
-    IntConstant(
+    ints(
         "BRC_PROCEDURES"..0x0000001,
         "BRC_EXPLICIT"..0x0000002,
         "BRC_ROLLED_UP"..0x0000004
     )
 
-    IntConstant(
+    ints(
         "BS_SELECT_EXPLICIT"..0x00000001,
         "BS_ROW_COUNT_EXPLICIT"..0x00000002,
         "BS_SELECT_PROC"..0x00000004,
         "BS_ROW_COUNT_PROC"..0x00000008
     )
 
-    ShortConstant(
+    shorts(
         "PARC_BATCH".."1",
         "PARC_NO_BATCH".."2"
     )
 
-    ShortConstant(
+    shorts(
         "PAS_BATCH".."1",
         "PAS_NO_BATCH".."2",
         "PAS_NO_SELECT".."3"
     )
 
-    IntConstant(
+    ints(
         "IK_NONE"..0x00000000,
         "IK_ASC"..0x00000001,
         "IK_DESC"..0x00000002,
         "IK_ALL".."SQL_IK_ASC | SQL_IK_DESC"
     )
 
-    IntConstant(
+    ints(
         "ISV_ASSERTIONS"..0x00000001,
         "ISV_CHARACTER_SETS"..0x00000002,
         "ISV_CHECK_CONSTRAINTS"..0x00000004,
@@ -1636,13 +1636,13 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "ISV_VIEWS"..0x00400000
     )
 
-    ShortConstant(
+    shorts(
         "AM_NONE".."0",
         "AM_CONNECTION".."1",
         "AM_STATEMENT".."2"
     )
 
-    IntConstant(
+    ints(
         "AD_CONSTRAINT_NAME_DEFINITION"..0x00000001,
         "AD_ADD_DOMAIN_CONSTRAINT"..0x00000002,
         "AD_DROP_DOMAIN_CONSTRAINT"..0x00000004,
@@ -1654,17 +1654,17 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "AD_ADD_CONSTRAINT_NON_DEFERRABLE"..0x00000100
     )
 
-    IntConstant(
+    ints(
         "CS_CREATE_SCHEMA"..0x00000001,
         "CS_AUTHORIZATION"..0x00000002,
         "CS_DEFAULT_CHARACTER_SET"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "CTR_CREATE_TRANSLATION"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "CA_CREATE_ASSERTION"..0x00000001,
         "CA_CONSTRAINT_INITIALLY_DEFERRED"..0x00000010,
         "CA_CONSTRAINT_INITIALLY_IMMEDIATE"..0x00000020,
@@ -1672,17 +1672,17 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CA_CONSTRAINT_NON_DEFERRABLE"..0x00000080
     )
 
-    IntConstant(
+    ints(
         "CCS_CREATE_CHARACTER_SET"..0x00000001,
         "CCS_COLLATE_CLAUSE"..0x00000002,
         "CCS_LIMITED_COLLATION"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "CCOL_CREATE_COLLATION"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "CDO_CREATE_DOMAIN"..0x00000001,
         "CDO_DEFAULT"..0x00000002,
         "CDO_CONSTRAINT"..0x00000004,
@@ -1694,7 +1694,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CDO_CONSTRAINT_NON_DEFERRABLE"..0x00000100
     )
 
-    IntConstant(
+    ints(
         "CT_CREATE_TABLE"..0x00000001,
         "CT_COMMIT_PRESERVE"..0x00000002,
         "CT_COMMIT_DELETE"..0x00000004,
@@ -1711,78 +1711,78 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "CT_CONSTRAINT_NAME_DEFINITION"..0x00002000
     )
 
-    IntConstant(
+    ints(
         "DI_CREATE_INDEX"..0x00000001,
         "DI_DROP_INDEX"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "DC_DROP_COLLATION"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "DD_DROP_DOMAIN"..0x00000001,
         "DD_RESTRICT"..0x00000002,
         "DD_CASCADE"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "DS_DROP_SCHEMA"..0x00000001,
         "DS_RESTRICT"..0x00000002,
         "DS_CASCADE"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "DCS_DROP_CHARACTER_SET"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "DA_DROP_ASSERTION"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "DT_DROP_TABLE"..0x00000001,
         "DT_RESTRICT"..0x00000002,
         "DT_CASCADE"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "DTR_DROP_TRANSLATION"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "DV_DROP_VIEW"..0x00000001,
         "DV_RESTRICT"..0x00000002,
         "DV_CASCADE"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "IS_INSERT_LITERALS"..0x00000001,
         "IS_INSERT_SEARCHED"..0x00000002,
         "IS_SELECT_INTO"..0x00000004
     )
 
-    ShortConstant(
+    shorts(
         "OIC_CORE".."1",
         "OIC_LEVEL1".."2",
         "OIC_LEVEL2".."3"
     )
 
-    IntConstant(
+    ints(
         "SFKD_CASCADE"..0x00000001,
         "SFKD_NO_ACTION"..0x00000002,
         "SFKD_SET_DEFAULT"..0x00000004,
         "SFKD_SET_NULL"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "SFKU_CASCADE"..0x00000001,
         "SFKU_NO_ACTION"..0x00000002,
         "SFKU_SET_DEFAULT"..0x00000004,
         "SFKU_SET_NULL"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "SG_USAGE_ON_DOMAIN"..0x00000001,
         "SG_USAGE_ON_CHARACTER_SET"..0x00000002,
         "SG_USAGE_ON_COLLATION"..0x00000004,
@@ -1798,7 +1798,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SG_UPDATE_COLUMN"..0x00001000
     )
 
-    IntConstant(
+    ints(
         "SP_EXISTS"..0x00000001,
         "SP_ISNOTNULL"..0x00000002,
         "SP_ISNULL"..0x00000004,
@@ -1815,7 +1815,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SP_QUANTIFIED_COMPARISON"..0x00002000
     )
 
-    IntConstant(
+    ints(
         "SRJO_CORRESPONDING_CLAUSE"..0x00000001,
         "SRJO_CROSS_JOIN"..0x00000002,
         "SRJO_EXCEPT_JOIN"..0x00000004,
@@ -1828,7 +1828,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SRJO_UNION_JOIN"..0x00000200
     )
 
-    IntConstant(
+    ints(
         "SR_USAGE_ON_DOMAIN"..0x00000001,
         "SR_USAGE_ON_CHARACTER_SET"..0x00000002,
         "SR_USAGE_ON_COLLATION"..0x00000004,
@@ -1846,83 +1846,83 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "SR_UPDATE_COLUMN"..0x00004000
     )
 
-    IntConstant(
+    ints(
         "SRVC_VALUE_EXPRESSION"..0x00000001,
         "SRVC_NULL"..0x00000002,
         "SRVC_DEFAULT"..0x00000004,
         "SRVC_ROW_SUBQUERY"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "SVE_CASE"..0x00000001,
         "SVE_CAST"..0x00000002,
         "SVE_COALESCE"..0x00000004,
         "SVE_NULLIF"..0x00000008
     )
 
-    IntConstant(
+    ints(
         "SCC_XOPEN_CLI_VERSION1"..0x00000001,
         "SCC_ISO92_CLI"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "US_UNION".."SQL_U_UNION",
         "US_UNION_ALL".."SQL_U_UNION_ALL"
     )
 
-    IntConstant(
+    ints(
         "DRIVER_AWARE_POOLING_NOT_CAPABLE"..0x00000000,
         "DRIVER_AWARE_POOLING_CAPABLE"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "DTC_ENLIST_EXPENSIVE"..0x00000001,
         "DTC_UNENLIST_EXPENSIVE"..0x00000002
     )
 
-    IntConstant(
+    ints(
         "ASYNC_DBC_NOT_CAPABLE"..0x00000000,
         "ASYNC_DBC_CAPABLE"..0x00000001
     )
 
-    ShortConstant(
+    shorts(
         "FETCH_FIRST_USER".."31",
         "FETCH_FIRST_SYSTEM".."32"
     )
 
-    ShortConstant(
+    shorts(
         "ENTIRE_ROWSET".."0"
     )
 
-    ShortConstant(
+    shorts(
         "BEST_ROWID".."1",
         "ROWVER".."2"
     )
 
-    ShortConstant(
+    shorts(
         "PC_NOT_PSEUDO".."1"
     )
 
-    ShortConstant(
+    shorts(
         "QUICK".."0",
         "ENSURE".."1"
     )
 
-    ShortConstant(
+    shorts(
         "TABLE_STAT".."0"
     )
 
-    StringConstant(
+    strings(
         "ALL_CATALOGS".."%",
         "ALL_SCHEMAS".."%",
         "ALL_TABLE_TYPES".."%"
     )
 
-    ShortConstant(
+    shorts(
         "FETCH_BOOKMARK".."8"
     )
 
-    ShortConstant(
+    shorts(
         "ROW_SUCCESS".."0",
         "ROW_DELETED".."1",
         "ROW_UPDATED".."2",
@@ -1934,7 +1934,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "ROW_IGNORE".."1"
     )
 
-    ShortConstant(
+    shorts(
         "PARAM_SUCCESS".."0",
         "PARAM_SUCCESS_WITH_INFO".."6",
         "PARAM_ERROR".."5",
@@ -1944,7 +1944,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "PARAM_IGNORE".."1"
     )
 
-    ShortConstant(
+    shorts(
         "CASCADE".."0",
         "RESTRICT".."1",
         "SET_NULL".."2",
@@ -1955,7 +1955,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "NOT_DEFERRABLE".."7"
     )
 
-    ShortConstant(
+    shorts(
         "PT_UNKNOWN".."0",
         "PT_PROCEDURE".."1",
         "PT_FUNCTION".."2"
@@ -1965,7 +1965,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
     // sqltypes.h
     // ---
 
-    ShortConstant(
+    shorts(
         "IS_YEAR".."1",
         "IS_MONTH".."2",
         "IS_DAY".."3",
@@ -1981,7 +1981,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "IS_MINUTE_TO_SECOND".."13"
     )
 
-    IntConstant(
+    ints(
         "MAX_NUMERIC_LEN".."16"
     )
 
@@ -2488,21 +2488,21 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
     //               Microsoft SQL Extensions
     // -------------------------------------------------------
 
-    ShortConstant(
+    shorts(
         "DRIVER_NOPROMPT".."0",
         "DRIVER_COMPLETE".."1",
         "DRIVER_PROMPT".."2",
         "DRIVER_COMPLETE_REQUIRED".."3"
     )
 
-    ShortConstant(
+    shorts(
         "POSITION".."0",
         "REFRESH".."1",
         "UPDATE".."2",
         "DELETE".."3"
     )
 
-    ShortConstant(
+    shorts(
         "ADD".."4",
         "SETPOS_MAX_OPTION_VALUE".."SQL_ADD",
         "UPDATE_BY_BOOKMARK".."5",
@@ -2510,7 +2510,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         "FETCH_BY_BOOKMARK".."7"
     )
 
-    ShortConstant(
+    shorts(
         "LOCK_NO_CHANGE".."0",
         "LOCK_EXCLUSIVE".."1",
         "LOCK_UNLOCK".."2",

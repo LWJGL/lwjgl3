@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_local_floor = "EXTLocalFloor".nativeClassXR("EXT_local_floor", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_local_floor_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_LOCAL_FLOOR_EXTENSION_NAME".."XR_EXT_local_floor"
     )
 
-    EnumConstant(
+    XrReferenceSpaceType.values(
         "REFERENCE_SPACE_TYPE_LOCAL_FLOOR_EXT".."1000426000"
     )
 }

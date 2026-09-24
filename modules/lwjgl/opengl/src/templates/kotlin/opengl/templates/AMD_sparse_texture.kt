@@ -8,27 +8,27 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_sparse_texture = "AMDSparseTexture".nativeClassGL("AMD_sparse_texture", postfix = AMD) {
-    IntConstant(
+    ints(
         "TEXTURE_STORAGE_SPARSE_BIT_AMD"..0x00000001
     )
 
-    IntConstant(
+    ints(
         "VIRTUAL_PAGE_SIZE_X_AMD"..0x9195,
         "VIRTUAL_PAGE_SIZE_Y_AMD"..0x9196,
         "VIRTUAL_PAGE_SIZE_Z_AMD"..0x9197
     )
 
-    IntConstant(
+    ints(
         "MAX_SPARSE_TEXTURE_SIZE_AMD"..0x9198,
         "MAX_SPARSE_3D_TEXTURE_SIZE_AMD"..0x9199,
         "MAX_SPARSE_ARRAY_TEXTURE_LAYERS"..0x919A
     )
 
-    IntConstant(
+    ints(
         "MIN_SPARSE_LEVEL_AMD"..0x919B
     )
 
-    IntConstant(
+    ints(
         "MIN_LOD_WARNING_AMD"..0x919C
     )
 

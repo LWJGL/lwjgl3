@@ -16,15 +16,15 @@ val shaderc_compilation_result_t = "shaderc_compilation_result_t".handle
 val shaderc_compile_options_t = "shaderc_compile_options_t".handle
 val shaderc_compiler_t = "shaderc_compiler_t".handle
 
-val shaderc_compilation_status = "shaderc_compilation_status".enumType
-val shaderc_limit = "shaderc_limit".enumType
-val shaderc_optimization_level = "shaderc_optimization_level".enumType
-val shaderc_profile = "shaderc_profile".enumType
-val shaderc_shader_kind = "shaderc_shader_kind".enumType
-val shaderc_source_language = "shaderc_source_language".enumType
-val shaderc_spirv_version = "shaderc_spirv_version".enumType
-val shaderc_target_env = "shaderc_target_env".enumType
-val shaderc_uniform_kind = "shaderc_uniform_kind".enumType
+val shaderc_compilation_status = "shaderc_compilation_status".enum
+val shaderc_limit = "shaderc_limit".enum
+val shaderc_optimization_level = "shaderc_optimization_level".enum
+val shaderc_profile = "shaderc_profile".enum
+val shaderc_shader_kind = "shaderc_shader_kind".enum
+val shaderc_source_language = "shaderc_source_language".enum
+val shaderc_spirv_version = "shaderc_spirv_version".enum
+val shaderc_target_env = "shaderc_target_env".enum
+val shaderc_uniform_kind = "shaderc_uniform_kind".enum
 
 val shaderc_include_result = struct(Module.SHADERC, "ShadercIncludeResult", nativeName = "shaderc_include_result") {
     charUTF8.const.p("source_name")

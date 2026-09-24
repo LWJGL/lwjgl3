@@ -9,27 +9,27 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_driver_properties = "KHRDriverProperties".nativeClassVK("KHR_driver_properties", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_DRIVER_PROPERTIES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_DRIVER_PROPERTIES_EXTENSION_NAME".."VK_KHR_driver_properties"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES_KHR".."1000196000"
     )
 
-    EnumConstant(
+    ints(
         "MAX_DRIVER_NAME_SIZE_KHR".."256"
     )
 
-    EnumConstant(
+    ints(
         "MAX_DRIVER_INFO_SIZE_KHR".."256"
     )
 
-    EnumConstant(
+    VkDriverIdKHR.values(
         "DRIVER_ID_AMD_PROPRIETARY_KHR".."1",
         "DRIVER_ID_AMD_OPEN_SOURCE_KHR".."2",
         "DRIVER_ID_MESA_RADV_KHR".."3",

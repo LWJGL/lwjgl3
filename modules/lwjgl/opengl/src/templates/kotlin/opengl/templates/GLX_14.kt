@@ -9,7 +9,7 @@ import opengl.*
 
 val GLX14 = "GLX14".nativeClassGLX("GLX14") {
     extends = GLX13
-    IntConstant(
+    ints(
         "SAMPLE_BUFFERS"..0x186a0,
         "SAMPLES"..0x186a1
     )

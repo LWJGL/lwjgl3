@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_swapchain_update_state_vulkan = "FBSwapchainUpdateStateVulkan".nativeClassXR("FB_swapchain_update_state_vulkan", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_swapchain_update_state_vulkan_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_SWAPCHAIN_UPDATE_STATE_VULKAN_EXTENSION_NAME".."XR_FB_swapchain_update_state_vulkan"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SWAPCHAIN_STATE_SAMPLER_VULKAN_FB".."1000163000"
     )
 }

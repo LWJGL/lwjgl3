@@ -9,23 +9,23 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_push_descriptor = "KHRPushDescriptor".nativeClassVK("KHR_push_descriptor", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PUSH_DESCRIPTOR_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "KHR_PUSH_DESCRIPTOR_EXTENSION_NAME".."VK_KHR_push_descriptor"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES_KHR".."1000080000"
     )
 
-    EnumConstant(
-        "DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT_KHR".enum(0x00000001)
+    VkDescriptorSetLayoutCreateFlagBits.values(
+        "DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT_KHR"..0x00000001
     )
 
-    EnumConstant(
+    VkDescriptorUpdateTemplateTypeKHR.values(
         "DESCRIPTOR_UPDATE_TEMPLATE_TYPE_PUSH_DESCRIPTORS_KHR".."1"
     )
 

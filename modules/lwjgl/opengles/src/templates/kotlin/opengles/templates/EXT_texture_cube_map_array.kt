@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_cube_map_array = "EXTTextureCubeMapArray".nativeClassGLES("EXT_texture_cube_map_array", postfix = EXT) {
-    IntConstant(
+    ints(
         "TEXTURE_CUBE_MAP_ARRAY_EXT"..0x9009
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_CUBE_MAP_ARRAY_EXT"..0x900A
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_CUBE_MAP_ARRAY_EXT"..0x900C,
         "SAMPLER_CUBE_MAP_ARRAY_SHADOW_EXT"..0x900D,
         "INT_SAMPLER_CUBE_MAP_ARRAY_EXT"..0x900E,

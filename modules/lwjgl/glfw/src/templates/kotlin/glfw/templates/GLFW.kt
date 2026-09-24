@@ -8,24 +8,24 @@ import org.lwjgl.generator.*
 import glfw.*
 
 val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDING) {
-    IntConstant(
+    ints(
         "VERSION_MAJOR".."3",
         "VERSION_MINOR".."5",
         "VERSION_REVISION".."1"
     )
 
-    IntConstant(
+    ints(
         "TRUE".."1",
         "FALSE".."0"
     )
 
-    IntConstant(
+    ints(
         "RELEASE".."0",
         "PRESS".."1",
         "REPEAT".."2"
     )
 
-    IntConstant(
+    ints(
         "HAT_CENTERED".."0",
         "HAT_UP".."1",
         "HAT_RIGHT".."2",
@@ -37,11 +37,11 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "HAT_LEFT_DOWN".."(GLFW_HAT_LEFT  | GLFW_HAT_DOWN)"
     )
 
-    IntConstant(
+    ints(
         "KEY_UNKNOWN".."-1"
     )
 
-    IntConstant(
+    ints(
         "KEY_SPACE".."32",
         "KEY_APOSTROPHE".."39",
         "KEY_COMMA".."44",
@@ -94,7 +94,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "KEY_WORLD_2".."162"
     )
 
-    IntConstant(
+    ints(
         "KEY_ESCAPE".."256",
         "KEY_ENTER".."257",
         "KEY_TAB".."258",
@@ -168,7 +168,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "KEY_LAST".."GLFW_KEY_MENU"
     )
 
-    IntConstant(
+    ints(
         "MOD_SHIFT"..0x0001,
         "MOD_CONTROL"..0x0002,
         "MOD_ALT"..0x0004,
@@ -177,7 +177,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "MOD_NUM_LOCK"..0x0020
     )
 
-    IntConstant(
+    ints(
         "MOUSE_BUTTON_1".."0",
         "MOUSE_BUTTON_2".."1",
         "MOUSE_BUTTON_3".."2",
@@ -192,7 +192,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "MOUSE_BUTTON_MIDDLE".."GLFW_MOUSE_BUTTON_3"
     )
 
-    IntConstant(
+    ints(
         "JOYSTICK_1".."0",
         "JOYSTICK_2".."1",
         "JOYSTICK_3".."2",
@@ -212,7 +212,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "JOYSTICK_LAST".."GLFW_JOYSTICK_16"
     )
 
-    IntConstant(
+    ints(
         "GAMEPAD_BUTTON_A".."0",
         "GAMEPAD_BUTTON_B".."1",
         "GAMEPAD_BUTTON_X".."2",
@@ -235,7 +235,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "GAMEPAD_BUTTON_TRIANGLE".."GLFW_GAMEPAD_BUTTON_Y"
     )
 
-    IntConstant(
+    ints(
         "GAMEPAD_AXIS_LEFT_X".."0",
         "GAMEPAD_AXIS_LEFT_Y".."1",
         "GAMEPAD_AXIS_RIGHT_X".."2",
@@ -245,44 +245,31 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "GAMEPAD_AXIS_LAST".."GLFW_GAMEPAD_AXIS_RIGHT_TRIGGER"
     )
 
-    EnumConstant(
-        "NO_ERROR".enum("0"),
-        "NOT_INITIALIZED".enum(0x00010001),
-        "NO_CURRENT_CONTEXT".enum(0x00010002),
-        "INVALID_ENUM".enum(0x00010003),
-        "INVALID_VALUE".enum(0x00010004),
-        "OUT_OF_MEMORY".enum(0x00010005),
-        "API_UNAVAILABLE".enum(0x00010006),
-        "VERSION_UNAVAILABLE".enum(0x00010007),
-        "PLATFORM_ERROR".enum(0x00010008),
-        "FORMAT_UNAVAILABLE".enum(0x00010009),
-        "NO_WINDOW_CONTEXT".enum(0x0001000A),
-        "CURSOR_UNAVAILABLE".enum(0x0001000B),
-        "FEATURE_UNAVAILABLE".enum(0x0001000C),
-        "FEATURE_UNIMPLEMENTED".enum(0x0001000D),
-        "PLATFORM_UNAVAILABLE".enum(0x0001000E)
+    ints(
+        "NO_ERROR".."0",
+        *GLFW_ERROR_CODES
     )
 
-    EnumConstant(
-        "FOCUSED".enum(0x00020001),
-        "ICONIFIED".enum(0x00020002),
-        "RESIZABLE".enum(0x00020003),
-        "VISIBLE".enum(0x00020004),
-        "DECORATED".enum(0x00020005),
-        "AUTO_ICONIFY".enum(0x00020006),
-        "FLOATING".enum(0x00020007),
-        "MAXIMIZED".enum(0x00020008),
-        "CENTER_CURSOR".enum(0x00020009),
-        "TRANSPARENT_FRAMEBUFFER".enum(0x0002000A),
-        "HOVERED".enum(0x0002000B),
-        "FOCUS_ON_SHOW".enum(0x0002000C),
-        "MOUSE_PASSTHROUGH".enum(0x0002000D),
-        "POSITION_X".enum(0x0002000E),
-        "POSITION_Y".enum(0x0002000F),
-        "SOFT_FULLSCREEN".enum(0x00020010)
+    ints(
+        "FOCUSED"..0x00020001,
+        "ICONIFIED"..0x00020002,
+        "RESIZABLE"..0x00020003,
+        "VISIBLE"..0x00020004,
+        "DECORATED"..0x00020005,
+        "AUTO_ICONIFY"..0x00020006,
+        "FLOATING"..0x00020007,
+        "MAXIMIZED"..0x00020008,
+        "CENTER_CURSOR"..0x00020009,
+        "TRANSPARENT_FRAMEBUFFER"..0x0002000A,
+        "HOVERED"..0x0002000B,
+        "FOCUS_ON_SHOW"..0x0002000C,
+        "MOUSE_PASSTHROUGH"..0x0002000D,
+        "POSITION_X"..0x0002000E,
+        "POSITION_Y"..0x0002000F,
+        "SOFT_FULLSCREEN"..0x00020010
     )
 
-    IntConstant(
+    ints(
         "CURSOR"..0x00033001,
         "STICKY_KEYS"..0x00033002,
         "STICKY_MOUSE_BUTTONS"..0x00033003,
@@ -292,14 +279,14 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "IME"..0x00033007
     )
 
-    IntConstant(
+    ints(
         "CURSOR_NORMAL"..0x00034001,
         "CURSOR_HIDDEN"..0x00034002,
         "CURSOR_DISABLED"..0x00034003,
         "CURSOR_CAPTURED"..0x00034004
     )
 
-    IntConstant(
+    ints(
         "ARROW_CURSOR"..0x00036001,
         "IBEAM_CURSOR"..0x00036002,
         "CROSSHAIR_CURSOR"..0x00036003,
@@ -315,46 +302,46 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "HAND_CURSOR".."GLFW_POINTING_HAND_CURSOR"
     )
 
-    IntConstant(
+    ints(
         "CONNECTED"..0x00040001,
         "DISCONNECTED"..0x00040002
     )
 
-    IntConstant(
+    ints(
         "JOYSTICK_HAT_BUTTONS"..0x00050001
     )
 
-    IntConstant(
+    ints(
         "ANGLE_PLATFORM_TYPE"..0x00050002
     )
 
-    IntConstant(
+    ints(
         "ANY_POSITION"..0x80000000.i
     )
 
-    IntConstant(
+    ints(
         "PLATFORM"..0x00050003
     )
 
-    IntConstant(
+    ints(
         "MANAGE_PREEDIT_CANDIDATE"..0x00050004
     )
 
-    IntConstant(
+    ints(
         "COCOA_CHDIR_RESOURCES"..0x00051001,
         "COCOA_MENUBAR"..0x00051002
     )
 
-    IntConstant(
+    ints(
         "X11_XCB_VULKAN_SURFACE"..0x00052001,
         "X11_ONTHESPOT"..0x00052002
     )
 
-    IntConstant(
+    ints(
         "WAYLAND_LIBDECOR"..0x00053001
     )
 
-    IntConstant(
+    ints(
         "ANY_PLATFORM"..0x00060000,
         "PLATFORM_WIN32"..0x00060001,
         "PLATFORM_COCOA"..0x00060002,
@@ -363,13 +350,13 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "PLATFORM_NULL"..0x00060005
     )
 
-    IntConstant(
+    ints(
         "DONT_CARE".."-1"
     )
 
     // [ OpenGL ]
 
-    IntConstant(
+    ints(
         "RED_BITS"..0x00021001,
         "GREEN_BITS"..0x00021002,
         "BLUE_BITS"..0x00021003,
@@ -388,77 +375,77 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "DOUBLEBUFFER"..0x00021010
     )
 
-    EnumConstant(
-        "CLIENT_API".enum(0x00022001),
-        "CONTEXT_VERSION_MAJOR".enum(0x00022002),
-        "CONTEXT_VERSION_MINOR".enum(0x00022003),
-        "CONTEXT_REVISION".enum(0x00022004),
-        "CONTEXT_ROBUSTNESS".enum(0x00022005),
-        "OPENGL_FORWARD_COMPAT".enum(0x00022006),
-        "CONTEXT_DEBUG".enum(0x00022007),
-        "OPENGL_DEBUG_CONTEXT".enum("GLFW_CONTEXT_DEBUG"),
-        "OPENGL_PROFILE".enum(0x00022008),
-        "CONTEXT_RELEASE_BEHAVIOR".enum(0x00022009),
-        "CONTEXT_NO_ERROR".enum(0x0002200A),
-        "CONTEXT_CREATION_API".enum(0x0002200B),
-        "SCALE_TO_MONITOR".enum(0x0002200C),
-        "SCALE_FRAMEBUFFER".enum(0x0002200D)
+    ints(
+        "CLIENT_API"..0x00022001,
+        "CONTEXT_VERSION_MAJOR"..0x00022002,
+        "CONTEXT_VERSION_MINOR"..0x00022003,
+        "CONTEXT_REVISION"..0x00022004,
+        "CONTEXT_ROBUSTNESS"..0x00022005,
+        "OPENGL_FORWARD_COMPAT"..0x00022006,
+        "CONTEXT_DEBUG"..0x00022007,
+        "OPENGL_DEBUG_CONTEXT".."GLFW_CONTEXT_DEBUG",
+        "OPENGL_PROFILE"..0x00022008,
+        "CONTEXT_RELEASE_BEHAVIOR"..0x00022009,
+        "CONTEXT_NO_ERROR"..0x0002200A,
+        "CONTEXT_CREATION_API"..0x0002200B,
+        "SCALE_TO_MONITOR"..0x0002200C,
+        "SCALE_FRAMEBUFFER"..0x0002200D
     )
 
-    IntConstant(
+    ints(
         "COCOA_RETINA_FRAMEBUFFER"..0x00023001,
         "COCOA_FRAME_NAME"..0x00023002,
         "COCOA_GRAPHICS_SWITCHING"..0x00023003
     )
 
-    IntConstant(
+    ints(
         "X11_CLASS_NAME"..0x00024001,
         "X11_INSTANCE_NAME"..0x00024002
     )
 
-    IntConstant(
+    ints(
         "WIN32_KEYBOARD_MENU"..0x00025001
     )
 
-    IntConstant(
+    ints(
         "WIN32_SHOWDEFAULT"..0x00025002
     )
 
-    IntConstant(
+    ints(
         "WAYLAND_APP_ID"..0x00026001
     )
 
-    IntConstant(
+    ints(
         "NO_API".."0",
         "OPENGL_API"..0x00030001,
         "OPENGL_ES_API"..0x00030002
     )
 
-    IntConstant(
+    ints(
         "NO_ROBUSTNESS".."0",
         "NO_RESET_NOTIFICATION"..0x00031001,
         "LOSE_CONTEXT_ON_RESET"..0x00031002
     )
 
-    IntConstant(
+    ints(
         "OPENGL_ANY_PROFILE".."0",
         "OPENGL_CORE_PROFILE"..0x00032001,
         "OPENGL_COMPAT_PROFILE"..0x00032002
     )
 
-    IntConstant(
+    ints(
         "ANY_RELEASE_BEHAVIOR".."0",
         "RELEASE_BEHAVIOR_FLUSH"..0x00035001,
         "RELEASE_BEHAVIOR_NONE"..0x00035002
     )
 
-    IntConstant(
+    ints(
         "NATIVE_CONTEXT_API"..0x00036001,
         "EGL_CONTEXT_API"..0x00036002,
         "OSMESA_CONTEXT_API"..0x00036003
     )
 
-    IntConstant(
+    ints(
         "ANGLE_PLATFORM_TYPE_NONE"..0x00037001,
         "ANGLE_PLATFORM_TYPE_OPENGL"..0x00037002,
         "ANGLE_PLATFORM_TYPE_OPENGLES"..0x00037003,
@@ -468,7 +455,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         "ANGLE_PLATFORM_TYPE_METAL"..0x00037008
     )
 
-    IntConstant(
+    ints(
         "WAYLAND_PREFER_LIBDECOR"..0x00038001,
         "WAYLAND_DISABLE_LIBDECOR"..0x00038002
     )

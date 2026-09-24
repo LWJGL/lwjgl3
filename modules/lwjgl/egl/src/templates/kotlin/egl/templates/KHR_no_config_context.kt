@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_no_config_context = "KHRNoConfigContext".nativeClassEGL("KHR_no_config_context", postfix = KHR) {
-    LongConstant(
+    longs(
         "NO_CONFIG_KHR".."0L"
     )
 }

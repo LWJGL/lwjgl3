@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_LOKI_audio_channel = "LOKIAudioChannel".nativeClassALC("LOKI_audio_channel") {
-    IntConstant(
+    ints(
         "CHAN_MAIN_LOKI"..0x500001,
         "CHAN_PCM_LOKI"..0x500002,
         "CHAN_CD_LOKI"..0x500003

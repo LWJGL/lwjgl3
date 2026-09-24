@@ -8,9 +8,9 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_haptic = "SDLHaptic".nativeClassSDL("SDL_haptic") {
-    IntConstant("HAPTIC_INFINITY".."0xffffffff")
+    ints("HAPTIC_INFINITY".."0xffffffff")
 
-    IntConstant(
+    ints(
         "HAPTIC_CONSTANT".."(1<<0)",
         "HAPTIC_SINE".."(1<<1)",
         "HAPTIC_SQUARE".."(1<<2)",
@@ -33,7 +33,7 @@ val SDL_haptic = "SDLHaptic".nativeClassSDL("SDL_haptic") {
         "HAPTIC_PAUSE".."(1<<19)"
     )
 
-    IntConstant(
+    ints(
         "HAPTIC_POLAR".."0",
         "HAPTIC_CARTESIAN".."1",
         "HAPTIC_SPHERICAL".."2",

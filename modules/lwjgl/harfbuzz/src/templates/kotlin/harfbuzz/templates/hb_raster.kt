@@ -8,9 +8,9 @@ import org.lwjgl.generator.*
 import harfbuzz.*
 
 val hb_raster = "HarfBuzzRaster".nativeClass(Module.HARFBUZZ, prefix = "HB_RASTER", prefixMethod = "hb_raster_", binding = HARFBUZZ_RASTER_BINDING) {
-    EnumConstant(
-        "FORMAT_A8".enum("0"),
-        "FORMAT_BGRA32".enum
+    hb_raster_format_t.values(
+        "FORMAT_A8".."0",
+        "FORMAT_BGRA32"
     )
 
     hb_raster_image_t.p(

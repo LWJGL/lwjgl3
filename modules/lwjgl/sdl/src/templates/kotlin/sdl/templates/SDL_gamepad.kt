@@ -10,7 +10,7 @@ import sdl.*
 val SDL_gamepad = "SDLGamepad".nativeClassSDL("SDL_gamepad") {
     javaImport("static org.lwjgl.sdl.SDLStdinc.*")
 
-    UnquotedStringConstant(
+    stringsUnquoted(
         "PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN".."SDLJoystick.SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN",
         "PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN".."SDLJoystick.SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN",
         "PROP_GAMEPAD_CAP_PLAYER_LED_BOOLEAN".."SDLJoystick.SDL_PROP_JOYSTICK_CAP_PLAYER_LED_BOOLEAN",
@@ -18,81 +18,81 @@ val SDL_gamepad = "SDLGamepad".nativeClassSDL("SDL_gamepad") {
         "PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN".."SDLJoystick.SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN"
     )
 
-    EnumConstant(
-        "GAMEPAD_TYPE_UNKNOWN".enum("0"),
-        "GAMEPAD_TYPE_STANDARD".enum,
-        "GAMEPAD_TYPE_XBOX360".enum,
-        "GAMEPAD_TYPE_XBOXONE".enum,
-        "GAMEPAD_TYPE_PS3".enum,
-        "GAMEPAD_TYPE_PS4".enum,
-        "GAMEPAD_TYPE_PS5".enum,
-        "GAMEPAD_TYPE_NINTENDO_SWITCH_PRO".enum,
-        "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT".enum,
-        "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT".enum,
-        "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR".enum,
-        "GAMEPAD_TYPE_GAMECUBE".enum,
-        "GAMEPAD_TYPE_COUNT".enum
+    SDL_GamepadType.values(
+        "GAMEPAD_TYPE_UNKNOWN".."0",
+        "GAMEPAD_TYPE_STANDARD",
+        "GAMEPAD_TYPE_XBOX360",
+        "GAMEPAD_TYPE_XBOXONE",
+        "GAMEPAD_TYPE_PS3",
+        "GAMEPAD_TYPE_PS4",
+        "GAMEPAD_TYPE_PS5",
+        "GAMEPAD_TYPE_NINTENDO_SWITCH_PRO",
+        "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT",
+        "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT",
+        "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR",
+        "GAMEPAD_TYPE_GAMECUBE",
+        "GAMEPAD_TYPE_COUNT"
     )
 
-    EnumConstant(
-        "GAMEPAD_BUTTON_INVALID".enum("-1"),
-        "GAMEPAD_BUTTON_SOUTH".enum,
-        "GAMEPAD_BUTTON_EAST".enum,
-        "GAMEPAD_BUTTON_WEST".enum,
-        "GAMEPAD_BUTTON_NORTH".enum,
-        "GAMEPAD_BUTTON_BACK".enum,
-        "GAMEPAD_BUTTON_GUIDE".enum,
-        "GAMEPAD_BUTTON_START".enum,
-        "GAMEPAD_BUTTON_LEFT_STICK".enum,
-        "GAMEPAD_BUTTON_RIGHT_STICK".enum,
-        "GAMEPAD_BUTTON_LEFT_SHOULDER".enum,
-        "GAMEPAD_BUTTON_RIGHT_SHOULDER".enum,
-        "GAMEPAD_BUTTON_DPAD_UP".enum,
-        "GAMEPAD_BUTTON_DPAD_DOWN".enum,
-        "GAMEPAD_BUTTON_DPAD_LEFT".enum,
-        "GAMEPAD_BUTTON_DPAD_RIGHT".enum,
-        "GAMEPAD_BUTTON_MISC1".enum,
-        "GAMEPAD_BUTTON_RIGHT_PADDLE1".enum,
-        "GAMEPAD_BUTTON_LEFT_PADDLE1".enum,
-        "GAMEPAD_BUTTON_RIGHT_PADDLE2".enum,
-        "GAMEPAD_BUTTON_LEFT_PADDLE2".enum,
-        "GAMEPAD_BUTTON_TOUCHPAD".enum,
-        "GAMEPAD_BUTTON_MISC2".enum,
-        "GAMEPAD_BUTTON_MISC3".enum,
-        "GAMEPAD_BUTTON_MISC4".enum,
-        "GAMEPAD_BUTTON_MISC5".enum,
-        "GAMEPAD_BUTTON_MISC6".enum,
-        "GAMEPAD_BUTTON_COUNT".enum
+    SDL_GamepadButton.values(
+        "GAMEPAD_BUTTON_INVALID".."-1",
+        "GAMEPAD_BUTTON_SOUTH",
+        "GAMEPAD_BUTTON_EAST",
+        "GAMEPAD_BUTTON_WEST",
+        "GAMEPAD_BUTTON_NORTH",
+        "GAMEPAD_BUTTON_BACK",
+        "GAMEPAD_BUTTON_GUIDE",
+        "GAMEPAD_BUTTON_START",
+        "GAMEPAD_BUTTON_LEFT_STICK",
+        "GAMEPAD_BUTTON_RIGHT_STICK",
+        "GAMEPAD_BUTTON_LEFT_SHOULDER",
+        "GAMEPAD_BUTTON_RIGHT_SHOULDER",
+        "GAMEPAD_BUTTON_DPAD_UP",
+        "GAMEPAD_BUTTON_DPAD_DOWN",
+        "GAMEPAD_BUTTON_DPAD_LEFT",
+        "GAMEPAD_BUTTON_DPAD_RIGHT",
+        "GAMEPAD_BUTTON_MISC1",
+        "GAMEPAD_BUTTON_RIGHT_PADDLE1",
+        "GAMEPAD_BUTTON_LEFT_PADDLE1",
+        "GAMEPAD_BUTTON_RIGHT_PADDLE2",
+        "GAMEPAD_BUTTON_LEFT_PADDLE2",
+        "GAMEPAD_BUTTON_TOUCHPAD",
+        "GAMEPAD_BUTTON_MISC2",
+        "GAMEPAD_BUTTON_MISC3",
+        "GAMEPAD_BUTTON_MISC4",
+        "GAMEPAD_BUTTON_MISC5",
+        "GAMEPAD_BUTTON_MISC6",
+        "GAMEPAD_BUTTON_COUNT"
     )
 
-    EnumConstant(
-        "GAMEPAD_BUTTON_LABEL_UNKNOWN".enum("0"),
-        "GAMEPAD_BUTTON_LABEL_A".enum,
-        "GAMEPAD_BUTTON_LABEL_B".enum,
-        "GAMEPAD_BUTTON_LABEL_X".enum,
-        "GAMEPAD_BUTTON_LABEL_Y".enum,
-        "GAMEPAD_BUTTON_LABEL_CROSS".enum,
-        "GAMEPAD_BUTTON_LABEL_CIRCLE".enum,
-        "GAMEPAD_BUTTON_LABEL_SQUARE".enum,
-        "GAMEPAD_BUTTON_LABEL_TRIANGLE".enum
+    SDL_GamepadButtonLabel.values(
+        "GAMEPAD_BUTTON_LABEL_UNKNOWN".."0",
+        "GAMEPAD_BUTTON_LABEL_A",
+        "GAMEPAD_BUTTON_LABEL_B",
+        "GAMEPAD_BUTTON_LABEL_X",
+        "GAMEPAD_BUTTON_LABEL_Y",
+        "GAMEPAD_BUTTON_LABEL_CROSS",
+        "GAMEPAD_BUTTON_LABEL_CIRCLE",
+        "GAMEPAD_BUTTON_LABEL_SQUARE",
+        "GAMEPAD_BUTTON_LABEL_TRIANGLE"
     )
 
-    EnumConstant(
-        "GAMEPAD_AXIS_INVALID".enum("-1"),
-        "GAMEPAD_AXIS_LEFTX".enum,
-        "GAMEPAD_AXIS_LEFTY".enum,
-        "GAMEPAD_AXIS_RIGHTX".enum,
-        "GAMEPAD_AXIS_RIGHTY".enum,
-        "GAMEPAD_AXIS_LEFT_TRIGGER".enum,
-        "GAMEPAD_AXIS_RIGHT_TRIGGER".enum,
-        "GAMEPAD_AXIS_COUNT".enum
+    SDL_GamepadAxis.values(
+        "GAMEPAD_AXIS_INVALID".."-1",
+        "GAMEPAD_AXIS_LEFTX",
+        "GAMEPAD_AXIS_LEFTY",
+        "GAMEPAD_AXIS_RIGHTX",
+        "GAMEPAD_AXIS_RIGHTY",
+        "GAMEPAD_AXIS_LEFT_TRIGGER",
+        "GAMEPAD_AXIS_RIGHT_TRIGGER",
+        "GAMEPAD_AXIS_COUNT"
     )
 
-    EnumConstant(
-        "GAMEPAD_BINDTYPE_NONE".enum("0"),
-        "GAMEPAD_BINDTYPE_BUTTON".enum,
-        "GAMEPAD_BINDTYPE_AXIS".enum,
-        "GAMEPAD_BINDTYPE_HAT".enum
+    SDL_GamepadBindingType.values(
+        "GAMEPAD_BINDTYPE_NONE".."0",
+        "GAMEPAD_BINDTYPE_BUTTON",
+        "GAMEPAD_BINDTYPE_AXIS",
+        "GAMEPAD_BINDTYPE_HAT"
     )
 
     int(

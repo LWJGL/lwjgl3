@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
-    /*IntConstant(
+    /*ints(
         "ANDROID_EXTERNAL_STORAGE_READ".."0x01",
         "ANDROID_EXTERNAL_STORAGE_WRITE".."0x02"
     )*/
 
-    EnumConstant(
-        "SANDBOX_NONE".enum("0"),
-        "SANDBOX_UNKNOWN_CONTAINER".enum,
-        "SANDBOX_FLATPAK".enum,
-        "SANDBOX_SNAP".enum,
-        "SANDBOX_MACOS".enum
+    SDL_Sandbox.values(
+        "SANDBOX_NONE".."0",
+        "SANDBOX_UNKNOWN_CONTAINER",
+        "SANDBOX_FLATPAK",
+        "SANDBOX_SNAP",
+        "SANDBOX_MACOS"
     )
 
     void(

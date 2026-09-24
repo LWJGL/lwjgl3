@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_surfaceless_context = "OESSurfacelessContext".nativeClassGLES("OES_surfaceless_context", postfix = OES) {
-    IntConstant(
+    ints(
         "FRAMEBUFFER_UNDEFINED_OES"..0x8219
     )
 }

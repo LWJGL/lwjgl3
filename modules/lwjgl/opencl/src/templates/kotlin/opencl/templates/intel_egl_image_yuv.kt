@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_egl_image_yuv = "INTELEGLImageYUV".dependsOn(Module.EGL)?.nativeClassCL("intel_egl_image_yuv", INTEL) {
-    LongConstant(
+    longs(
         "EGL_YUV_PLANE_INTEL"..0x4107L
     )
 }

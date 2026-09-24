@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val amd_device_topology = "AMDDeviceTopology".nativeClassCL("amd_device_topology", AMD) {
-    IntConstant(
+    ints(
         "DEVICE_TOPOLOGY_AMD"..0x4037
     )
 
-    IntConstant(
+    ints(
         "DEVICE_TOPOLOGY_TYPE_PCIE_AMD".."1"
     )
 }

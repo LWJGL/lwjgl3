@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_memory_decompression = "NVMemoryDecompression".nativeClassVK("NV_memory_decompression", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_MEMORY_DECOMPRESSION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_MEMORY_DECOMPRESSION_EXTENSION_NAME".."VK_NV_memory_decompression"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_NV".."1000427000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_NV".."1000427001"
     )
 
-    EnumConstantLong(
-        "MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_NV".enum(0x00000001L)
+    VkMemoryDecompressionMethodFlagBitsNV.values(
+        "MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_NV"..0x00000001L
     )
 
     void(

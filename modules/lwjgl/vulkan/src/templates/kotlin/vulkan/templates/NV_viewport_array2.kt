@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_viewport_array2 = "NVViewportArray2".nativeClassVK("NV_viewport_array2", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_VIEWPORT_ARRAY_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_VIEWPORT_ARRAY_2_EXTENSION_NAME".."VK_NV_viewport_array2"
     )
 
-    IntConstant(
+    ints(
         "NV_VIEWPORT_ARRAY2_SPEC_VERSION".."VK_NV_VIEWPORT_ARRAY_2_SPEC_VERSION"
     )
 
-    StringConstant(
+    strings(
         "NV_VIEWPORT_ARRAY2_EXTENSION_NAME".expr("VK_NV_VIEWPORT_ARRAY_2_EXTENSION_NAME")
     )
 }

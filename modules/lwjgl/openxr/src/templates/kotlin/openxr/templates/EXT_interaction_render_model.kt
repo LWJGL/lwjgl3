@@ -9,22 +9,22 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_interaction_render_model = "EXTInteractionRenderModel".nativeClassXR("EXT_interaction_render_model", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_interaction_render_model_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_INTERACTION_RENDER_MODEL_EXTENSION_NAME".."XR_EXT_interaction_render_model"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_INTERACTION_RENDER_MODEL_IDS_ENUMERATE_INFO_EXT".."1000301000",
         "TYPE_INTERACTION_RENDER_MODEL_SUBACTION_PATH_INFO_EXT".."1000301001",
         "TYPE_EVENT_DATA_INTERACTION_RENDER_MODELS_CHANGED_EXT".."1000301002",
         "TYPE_INTERACTION_RENDER_MODEL_TOP_LEVEL_USER_PATH_GET_INFO_EXT".."1000301003"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_NOT_INTERACTION_RENDER_MODEL_EXT".."-1000301000"
     )
 

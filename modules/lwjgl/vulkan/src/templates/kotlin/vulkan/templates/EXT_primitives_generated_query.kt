@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_primitives_generated_query = "EXTPrimitivesGeneratedQuery".nativeClassVK("EXT_primitives_generated_query", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_PRIMITIVES_GENERATED_QUERY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_PRIMITIVES_GENERATED_QUERY_EXTENSION_NAME".."VK_EXT_primitives_generated_query"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVES_GENERATED_QUERY_FEATURES_EXT".."1000382000"
     )
 
-    EnumConstant(
+    VkQueryType.values(
         "QUERY_TYPE_PRIMITIVES_GENERATED_EXT".."1000382000"
     )
 }

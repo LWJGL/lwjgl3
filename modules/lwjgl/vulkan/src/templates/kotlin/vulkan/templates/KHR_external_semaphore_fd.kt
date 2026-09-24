@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_external_semaphore_fd = "KHRExternalSemaphoreFd".nativeClassVK("KHR_external_semaphore_fd", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_EXTERNAL_SEMAPHORE_FD_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_EXTERNAL_SEMAPHORE_FD_EXTENSION_NAME".."VK_KHR_external_semaphore_fd"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_IMPORT_SEMAPHORE_FD_INFO_KHR".."1000079000",
         "STRUCTURE_TYPE_SEMAPHORE_GET_FD_INFO_KHR".."1000079001"
     )

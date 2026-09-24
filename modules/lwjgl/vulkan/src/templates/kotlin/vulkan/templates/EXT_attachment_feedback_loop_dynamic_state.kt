@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_attachment_feedback_loop_dynamic_state = "EXTAttachmentFeedbackLoopDynamicState".nativeClassVK("EXT_attachment_feedback_loop_dynamic_state", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_EXTENSION_NAME".."VK_EXT_attachment_feedback_loop_dynamic_state"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT".."1000524000"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT".."1000524000"
     )
 

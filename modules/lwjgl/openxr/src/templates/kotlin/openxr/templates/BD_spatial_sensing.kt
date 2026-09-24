@@ -9,21 +9,21 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_spatial_sensing = "BDSpatialSensing".nativeClassXR("BD_spatial_sensing", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_spatial_sensing_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "BD_SPATIAL_SENSING_EXTENSION_NAME".."XR_BD_spatial_sensing"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_ENTITY_ID_INVALID_BD".."-1000389000",
         "ERROR_SPATIAL_SENSING_SERVICE_UNAVAILABLE_BD".."-1000389001",
         "ERROR_ANCHOR_NOT_SUPPORTED_FOR_ENTITY_BD".."-1000389002"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_SPATIAL_SENSING_PROPERTIES_BD".."1000389000",
         "TYPE_SPATIAL_ENTITY_COMPONENT_GET_INFO_BD".."1000389001",
         "TYPE_SPATIAL_ENTITY_LOCATION_GET_INFO_BD".."1000389002",
@@ -49,13 +49,13 @@ val BD_spatial_sensing = "BDSpatialSensing".nativeClassXR("BD_spatial_sensing", 
         "TYPE_SPATIAL_ENTITY_COMPONENT_DATA_SPHERE_BD".."1000389022"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SENSE_DATA_PROVIDER_BD".."1000389000",
         "OBJECT_TYPE_SENSE_DATA_SNAPSHOT_BD".."1000389001",
         "OBJECT_TYPE_ANCHOR_BD".."1000389002"
     )
 
-    EnumConstant(
+    XrSpatialEntityComponentTypeBD.values(
         "SPATIAL_ENTITY_COMPONENT_TYPE_LOCATION_BD".."0",
         "SPATIAL_ENTITY_COMPONENT_TYPE_SEMANTIC_BD".."1",
         "SPATIAL_ENTITY_COMPONENT_TYPE_BOUNDING_BOX_2D_BD".."2",
@@ -65,7 +65,7 @@ val BD_spatial_sensing = "BDSpatialSensing".nativeClassXR("BD_spatial_sensing", 
         "SPATIAL_ENTITY_COMPONENT_TYPE_SPHERE_BD".."6"
     )
 
-    EnumConstant(
+    XrSemanticLabelBD.values(
         "SEMANTIC_LABEL_UNKNOWN_BD".."0",
         "SEMANTIC_LABEL_FLOOR_BD".."1",
         "SEMANTIC_LABEL_CEILING_BD".."2",
@@ -96,7 +96,7 @@ val BD_spatial_sensing = "BDSpatialSensing".nativeClassXR("BD_spatial_sensing", 
         "SEMANTIC_LABEL_LAPTOP_BD".."27"
     )
 
-    EnumConstant(
+    XrSenseDataProviderStateBD.values(
         "SENSE_DATA_PROVIDER_STATE_INITIALIZED_BD".."0",
         "SENSE_DATA_PROVIDER_STATE_RUNNING_BD".."1",
         "SENSE_DATA_PROVIDER_STATE_STOPPED_BD".."2"

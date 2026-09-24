@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_SOFT_output_mode = "SOFTOutputMode".nativeClassALC("SOFT_output_mode") {
-    IntConstant(
+    ints(
         "OUTPUT_MODE_SOFT"..0x19AC
     )
 
-    IntConstant(
+    ints(
         "ANY_SOFT"..0x19AD,
         "MONO_SOFT"..0x1500,
         "STEREO_SOFT"..0x1501,

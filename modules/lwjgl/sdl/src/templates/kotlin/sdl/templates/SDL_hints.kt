@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_hints = "SDLHints".nativeClassSDL("SDL_hints") {
-    StringConstant(
+    strings(
         "HINT_ALLOW_ALT_TAB_WHILE_GRABBED".."SDL_ALLOW_ALT_TAB_WHILE_GRABBED",
         "HINT_ANDROID_ALLOW_RECREATE_ACTIVITY".."SDL_ANDROID_ALLOW_RECREATE_ACTIVITY",
         "HINT_ANDROID_BLOCK_ON_PAUSE".."SDL_ANDROID_BLOCK_ON_PAUSE",
@@ -277,10 +277,10 @@ val SDL_hints = "SDLHints".nativeClassSDL("SDL_hints") {
         "HINT_PEN_TOUCH_EVENTS".."SDL_PEN_TOUCH_EVENTS"
     )
 
-    EnumConstant(
-        "HINT_DEFAULT".enum("0"),
-        "HINT_NORMAL".enum,
-        "HINT_OVERRIDE".enum
+    SDL_HintPriority.values(
+        "HINT_DEFAULT".."0",
+        "HINT_NORMAL",
+        "HINT_OVERRIDE"
     )
 
     bool(

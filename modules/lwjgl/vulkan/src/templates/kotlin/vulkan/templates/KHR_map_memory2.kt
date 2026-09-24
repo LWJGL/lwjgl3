@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_map_memory2 = "KHRMapMemory2".nativeClassVK("KHR_map_memory2", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_MAP_MEMORY_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_MAP_MEMORY_2_EXTENSION_NAME".."VK_KHR_map_memory2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_MEMORY_MAP_INFO_KHR".."1000271000",
         "STRUCTURE_TYPE_MEMORY_UNMAP_INFO_KHR".."1000271001"
     )

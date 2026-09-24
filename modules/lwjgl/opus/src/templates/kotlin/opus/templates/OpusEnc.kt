@@ -10,11 +10,11 @@ import org.lwjgl.generator.*
 val OpusEnc = "OpusEnc".nativeClass(Module.OPUS, prefix = "OPE", prefixMethod = "ope_", binding = OPUS_BINDING_DELEGATE) {
     javaImport("static org.lwjgl.util.opus.Opus.*")
 
-    IntConstant(
+    ints(
         "API_VERSION".."0"
     )
     
-    IntConstant(
+    ints(
         "OK".."0",
         "BAD_ARG".."-11",
         "INTERNAL_ERROR".."-13",
@@ -28,20 +28,20 @@ val OpusEnc = "OpusEnc".nativeClass(Module.OPUS, prefix = "OPE", prefixMethod = 
         "CLOSE_FAIL".."-35"
     )
 
-    EnumConstant(
-        "SET_DECISION_DELAY_REQUEST".enum("14000"),
-        "GET_DECISION_DELAY_REQUEST".enum,
-        "SET_MUXING_DELAY_REQUEST".enum,
-        "GET_MUXING_DELAY_REQUEST".enum,
-        "SET_COMMENT_PADDING_REQUEST".enum,
-        "GET_COMMENT_PADDING_REQUEST".enum,
-        "SET_SERIALNO_REQUEST".enum,
-        "GET_SERIALNO_REQUEST".enum,
-        "SET_PACKET_CALLBACK_REQUEST".enum,
-        "SET_HEADER_GAIN_REQUEST".enum("14010"),
-        "GET_HEADER_GAIN_REQUEST".enum,
-        "GET_NB_STREAMS_REQUEST".enum("14013"),
-        "GET_NB_COUPLED_STREAMS_REQUEST".enum("14015")
+    ints(
+        "SET_DECISION_DELAY_REQUEST".."14000",
+        "GET_DECISION_DELAY_REQUEST".."14001",
+        "SET_MUXING_DELAY_REQUEST".."14002",
+        "GET_MUXING_DELAY_REQUEST".."14003",
+        "SET_COMMENT_PADDING_REQUEST".."14004",
+        "GET_COMMENT_PADDING_REQUEST".."14005",
+        "SET_SERIALNO_REQUEST".."14006",
+        "GET_SERIALNO_REQUEST".."14007",
+        "SET_PACKET_CALLBACK_REQUEST".."14008",
+        "SET_HEADER_GAIN_REQUEST".."14010",
+        "GET_HEADER_GAIN_REQUEST".."14011",
+        "GET_NB_STREAMS_REQUEST".."14013",
+        "GET_NB_COUPLED_STREAMS_REQUEST".."14015"
     )
 
     OggOpusComments.p(

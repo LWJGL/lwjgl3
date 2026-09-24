@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_texture_3D = "OESTexture3D".nativeClassGLES("OES_texture_3D", postfix = OES) {
-    IntConstant(
+    ints(
         "TEXTURE_3D_OES"..0x806F
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_WRAP_R_OES"..0x8072
     )
 
-    IntConstant(
+    ints(
         "MAX_3D_TEXTURE_SIZE_OES"..0x8073,
         "TEXTURE_BINDING_3D_OES"..0x806A
     )

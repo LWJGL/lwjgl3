@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_depth_nonlinear = "NVDepthNonlinear".nativeClassGLES("NV_depth_nonlinear", postfix = NV) {
-    IntConstant(
+    ints(
         "DEPTH_COMPONENT16_NONLINEAR_NV"..0x8E2C
     )
 }

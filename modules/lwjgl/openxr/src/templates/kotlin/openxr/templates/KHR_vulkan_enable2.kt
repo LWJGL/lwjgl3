@@ -11,15 +11,15 @@ import openxr.*
 
 val KHR_vulkan_enable2 = "KHRVulkanEnable2".nativeClassXR("KHR_vulkan_enable2", type = "instance", postfix = "KHR") {
     javaImport("org.lwjgl.vulkan.*")
-    IntConstant(
+    ints(
         "KHR_vulkan_enable2_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "KHR_VULKAN_ENABLE2_EXTENSION_NAME".."XR_KHR_vulkan_enable2"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_VULKAN_INSTANCE_CREATE_INFO_KHR".."1000090000",
         "TYPE_GRAPHICS_BINDING_VULKAN2_KHR".."1000090000",
         "TYPE_VULKAN_DEVICE_CREATE_INFO_KHR".."1000090001",

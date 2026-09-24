@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_cuda_kernel_launch = "NVCudaKernelLaunch".nativeClassVK("NV_cuda_kernel_launch", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_CUDA_KERNEL_LAUNCH_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "NV_CUDA_KERNEL_LAUNCH_EXTENSION_NAME".."VK_NV_cuda_kernel_launch"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_CUDA_MODULE_CREATE_INFO_NV".."1000307000",
         "STRUCTURE_TYPE_CUDA_FUNCTION_CREATE_INFO_NV".."1000307001",
         "STRUCTURE_TYPE_CUDA_LAUNCH_INFO_NV".."1000307002",
@@ -25,12 +25,12 @@ val NV_cuda_kernel_launch = "NVCudaKernelLaunch".nativeClassVK("NV_cuda_kernel_l
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_CUDA_KERNEL_LAUNCH_PROPERTIES_NV".."1000307004"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_CUDA_MODULE_NV".."1000307000",
         "OBJECT_TYPE_CUDA_FUNCTION_NV".."1000307001"
     )
 
-    EnumConstant(
+    VkDebugReportObjectTypeEXT.values(
         "DEBUG_REPORT_OBJECT_TYPE_CUDA_MODULE_NV_EXT".."1000307000",
         "DEBUG_REPORT_OBJECT_TYPE_CUDA_FUNCTION_NV_EXT".."1000307001"
     )

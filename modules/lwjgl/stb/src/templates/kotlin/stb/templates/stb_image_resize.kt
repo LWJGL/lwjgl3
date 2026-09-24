@@ -17,30 +17,30 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
 #define STB_IMAGE_RESIZE_STATIC
 #include "stb_image_resize2.h"""")
 
-    EnumConstant(
-        "1CHANNEL".enum("1"),
-        "2CHANNEL".enum,
-        "RGB".enum,
-        "BGR".enum("0"),
-        "4CHANNEL".enum("5"),
-        "RGBA".enum("4"),
-        "BGRA".enum("6"),
-        "ARGB".enum,
-        "ABGR".enum,
-        "RA".enum,
-        "AR".enum,
-        "RGBA_PM".enum,
-        "BGRA_PM".enum,
-        "ARGB_PM".enum,
-        "ABGR_PM".enum,
-        "RA_PM".enum,
-        "AR_PM".enum,
-        "RGBA_NO_AW".enum("11"),
-        "BGRA_NO_AW".enum,
-        "ARGB_NO_AW".enum,
-        "ABGR_NO_AW".enum,
-        "RA_NO_AW".enum,
-        "AR_NO_AW".enum
+    stbir_pixel_layout.values(
+        "1CHANNEL".."1",
+        "2CHANNEL",
+        "RGB",
+        "BGR".."0",
+        "4CHANNEL".."5",
+        "RGBA".."4",
+        "BGRA".."6",
+        "ARGB",
+        "ABGR",
+        "RA",
+        "AR",
+        "RGBA_PM",
+        "BGRA_PM",
+        "ARGB_PM",
+        "ABGR_PM",
+        "RA_PM",
+        "AR_PM",
+        "RGBA_NO_AW".."11",
+        "BGRA_NO_AW",
+        "ARGB_NO_AW",
+        "ABGR_NO_AW",
+        "RA_NO_AW",
+        "AR_NO_AW"
     )
 
     customMethod("""
@@ -115,31 +115,31 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
 
     // Medium-complexity API
 
-    EnumConstant(
-        "EDGE_CLAMP".enum("0"),
-        "EDGE_REFLECT".enum,
-        "EDGE_WRAP".enum,
-        "EDGE_ZERO".enum
+    stbir_edge.values(
+        "EDGE_CLAMP".."0",
+        "EDGE_REFLECT",
+        "EDGE_WRAP",
+        "EDGE_ZERO"
     )
 
-    EnumConstant(
-        "FILTER_DEFAULT".enum("0"),
-        "FILTER_BOX".enum,
-        "FILTER_TRIANGLE".enum,
-        "FILTER_CUBICBSPLINE".enum,
-        "FILTER_CATMULLROM".enum,
-        "FILTER_MITCHELL".enum,
-        "FILTER_POINT_SAMPLE".enum,
-        "FILTER_OTHER".enum
+    stbir_filter.values(
+        "FILTER_DEFAULT".."0",
+        "FILTER_BOX",
+        "FILTER_TRIANGLE",
+        "FILTER_CUBICBSPLINE",
+        "FILTER_CATMULLROM",
+        "FILTER_MITCHELL",
+        "FILTER_POINT_SAMPLE",
+        "FILTER_OTHER"
     )
 
-    EnumConstant(
-        "TYPE_UINT8".enum("0"),
-        "TYPE_UINT8_SRGB".enum,
-        "TYPE_UINT8_SRGB_ALPHA".enum,
-        "TYPE_UINT16".enum,
-        "TYPE_FLOAT".enum,
-        "TYPE_HALF_FLOAT".enum
+    stbir_datatype.values(
+        "TYPE_UINT8".."0",
+        "TYPE_UINT8_SRGB",
+        "TYPE_UINT8_SRGB_ALPHA",
+        "TYPE_UINT16",
+        "TYPE_FLOAT",
+        "TYPE_HALF_FLOAT"
     )
 
     customMethod("""

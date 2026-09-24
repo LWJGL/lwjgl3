@@ -9,7 +9,7 @@ import org.lwjgl.generator.*
 val tinyfiledialogs = "TinyFileDialogs".nativeClass(Module.TINYFD, prefix = "tinyfd_") {
     nativeImport("tinyfiledialogs.h")
 
-    StringConstant(
+    strings(
         "version".."tinyfd_version",
         "needs".."tinyfd_needs",
         "response".."tinyfd_response",

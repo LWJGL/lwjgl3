@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_asyncio = "SDLAsyncIO".nativeClassSDL("SDL_asyncio") {
-    EnumConstant(
-        "ASYNCIO_TASK_READ".enum("0"),
-        "ASYNCIO_TASK_WRITE".enum,
-        "ASYNCIO_TASK_CLOSE".enum
+    SDL_AsyncIOTaskType.values(
+        "ASYNCIO_TASK_READ".."0",
+        "ASYNCIO_TASK_WRITE",
+        "ASYNCIO_TASK_CLOSE"
     )
 
-    EnumConstant(
-        "ASYNCIO_COMPLETE".enum("0"),
-        "ASYNCIO_FAILURE".enum,
-        "ASYNCIO_CANCELED".enum
+    SDL_AsyncIOResult.values(
+        "ASYNCIO_COMPLETE".."0",
+        "ASYNCIO_FAILURE",
+        "ASYNCIO_CANCELED"
     )
 
     SDL_AsyncIO.p(

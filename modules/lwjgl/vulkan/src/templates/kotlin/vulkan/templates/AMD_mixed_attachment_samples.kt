@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_mixed_attachment_samples = "AMDMixedAttachmentSamples".nativeClassVK("AMD_mixed_attachment_samples", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_MIXED_ATTACHMENT_SAMPLES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_MIXED_ATTACHMENT_SAMPLES_EXTENSION_NAME".."VK_AMD_mixed_attachment_samples"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_ATTACHMENT_SAMPLE_COUNT_INFO_AMD".."1000044008"
     )
 }

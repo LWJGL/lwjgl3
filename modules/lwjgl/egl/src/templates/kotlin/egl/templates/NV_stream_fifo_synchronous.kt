@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_stream_fifo_synchronous = "NVStreamFIFOSynchronous".nativeClassEGL("NV_stream_fifo_synchronous", postfix = NV) {
-    IntConstant(
+    ints(
         "STREAM_FIFO_SYNCHRONOUS_NV"..0x3336
     )
 }

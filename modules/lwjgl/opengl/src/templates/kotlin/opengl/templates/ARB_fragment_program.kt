@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_fragment_program = "ARBFragmentProgram".nativeClassGL("ARB_fragment_program", postfix = ARB) {
-    IntConstant(
+    ints(
         "FRAGMENT_PROGRAM_ARB"..0x8804
     )
 
-    IntConstant(
+    ints(
         "PROGRAM_ALU_INSTRUCTIONS_ARB"..0x8805,
         "PROGRAM_TEX_INSTRUCTIONS_ARB"..0x8806,
         "PROGRAM_TEX_INDIRECTIONS_ARB"..0x8807,
@@ -27,7 +27,7 @@ val ARB_fragment_program = "ARBFragmentProgram".nativeClassGL("ARB_fragment_prog
         "MAX_PROGRAM_NATIVE_TEX_INDIRECTIONS_ARB"..0x8810
     )
 
-    IntConstant(
+    ints(
         "MAX_TEXTURE_COORDS_ARB"..0x8871,
         "MAX_TEXTURE_IMAGE_UNITS_ARB"..0x8872
     )

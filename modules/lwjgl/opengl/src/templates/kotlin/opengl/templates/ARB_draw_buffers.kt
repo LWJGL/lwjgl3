@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_draw_buffers = "ARBDrawBuffers".nativeClassGL("ARB_draw_buffers", postfix = ARB) {
-    IntConstant(
+    ints(
         "MAX_DRAW_BUFFERS_ARB"..0x8824,
         "DRAW_BUFFER0_ARB"..0x8825,
         "DRAW_BUFFER1_ARB"..0x8826,

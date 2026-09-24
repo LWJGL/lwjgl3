@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_internalformat_query2 = "ARBInternalformatQuery2".nativeClassGL("ARB_internalformat_query2") {
-    IntConstant(
+    ints(
         "TEXTURE_1D"..0x0DE0,
         "TEXTURE_1D_ARRAY"..0x8C18,
         "TEXTURE_2D"..0x0DE1,
@@ -23,7 +23,7 @@ val ARB_internalformat_query2 = "ARBInternalformatQuery2".nativeClassGL("ARB_int
         "TEXTURE_2D_MULTISAMPLE_ARRAY"..0x9102
     )
 
-    IntConstant(
+    ints(
         "SAMPLES"..0x80A9,
         "NUM_SAMPLE_COUNTS"..0x9380,
         "INTERNALFORMAT_SUPPORTED"..0x826F,
@@ -100,7 +100,7 @@ val ARB_internalformat_query2 = "ARBInternalformatQuery2".nativeClassGL("ARB_int
         "VIEW_COMPATIBILITY_CLASS"..0x82B6
     )
 
-    IntConstant(
+    ints(
         "FULL_SUPPORT"..0x82B7,
         "CAVEAT_SUPPORT"..0x82B8,
         "IMAGE_CLASS_4_X_32"..0x82B9,

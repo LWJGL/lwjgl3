@@ -9,22 +9,22 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_subpass_merge_feedback = "EXTSubpassMergeFeedback".nativeClassVK("EXT_subpass_merge_feedback", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SUBPASS_MERGE_FEEDBACK_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_SUBPASS_MERGE_FEEDBACK_EXTENSION_NAME".."VK_EXT_subpass_merge_feedback"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBPASS_MERGE_FEEDBACK_FEATURES_EXT".."1000458000",
         "STRUCTURE_TYPE_RENDER_PASS_CREATION_CONTROL_EXT".."1000458001",
         "STRUCTURE_TYPE_RENDER_PASS_CREATION_FEEDBACK_CREATE_INFO_EXT".."1000458002",
         "STRUCTURE_TYPE_RENDER_PASS_SUBPASS_FEEDBACK_CREATE_INFO_EXT".."1000458003"
     )
 
-    EnumConstant(
+    VkSubpassMergeStatusEXT.values(
         "SUBPASS_MERGE_STATUS_MERGED_EXT".."0",
         "SUBPASS_MERGE_STATUS_DISALLOWED_EXT".."1",
         "SUBPASS_MERGE_STATUS_NOT_MERGED_SIDE_EFFECTS_EXT".."2",

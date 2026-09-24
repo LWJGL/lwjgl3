@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_composition_layer_depth = "KHRCompositionLayerDepth".nativeClassXR("KHR_composition_layer_depth", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_composition_layer_depth_SPEC_VERSION".."6"
     )
 
-    StringConstant(
+    strings(
         "KHR_COMPOSITION_LAYER_DEPTH_EXTENSION_NAME".."XR_KHR_composition_layer_depth"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_DEPTH_INFO_KHR".."1000010000"
     )
 }

@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_direct_state_access = "ARBDirectStateAccess".nativeClassGL("ARB_direct_state_access") {
-    IntConstant(
+    ints(
         "TEXTURE_TARGET"..0x1006
     )
 
-    IntConstant(
+    ints(
         "QUERY_TARGET"..0x82EA
     )
 

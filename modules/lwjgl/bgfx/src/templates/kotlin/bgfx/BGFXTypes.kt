@@ -13,22 +13,22 @@ val BGFX_BINDING = simpleBinding(
 )
 val BGFX_BINDING_DELEGATE = BGFX_BINDING.delegate("BGFX.getLibrary()", "BGFX.LIBRARY_CONFIG")
 
-val bgfx_access_t = "bgfx_access_t".enumType
-val bgfx_attrib_t = "bgfx_attrib_t".enumType
-val bgfx_attrib_type_t = "bgfx_attrib_type_t".enumType
-val bgfx_backbuffer_ratio_t = "bgfx_backbuffer_ratio_t".enumType
-val bgfx_buffer_handle_type_t = "bgfx_buffer_handle_type_t".enumType
-val bgfx_native_window_handle_type_t = "bgfx_native_window_handle_type_t".enumType
-val bgfx_occlusion_query_result_t = "bgfx_occlusion_query_result_t".enumType
-val bgfx_renderer_type_t = "bgfx_renderer_type_t".enumType
-val bgfx_shading_rate_t = "bgfx_shading_rate_t".enumType
-val bgfx_texture_format_t = "bgfx_texture_format_t".enumType
-val bgfx_topology_convert_t = "bgfx_topology_convert_t".enumType
-val bgfx_topology_sort_t = "bgfx_topology_sort_t".enumType
-val bgfx_uniform_freq_t = "bgfx_uniform_freq_t".enumType
-val bgfx_uniform_type_t = "bgfx_uniform_type_t".enumType
-val bgfx_video_codec_t = "bgfx_video_codec_t".enumType
-val bgfx_view_mode_t = "bgfx_view_mode_t".enumType
+val bgfx_access_t = "bgfx_access_t".enum
+val bgfx_attrib_t = "bgfx_attrib_t".enum
+val bgfx_attrib_type_t = "bgfx_attrib_type_t".enum
+val bgfx_backbuffer_ratio_t = "bgfx_backbuffer_ratio_t".enum
+val bgfx_buffer_handle_type_t = "bgfx_buffer_handle_type_t".enum
+val bgfx_native_window_handle_type_t = "bgfx_native_window_handle_type_t".enum
+val bgfx_occlusion_query_result_t = "bgfx_occlusion_query_result_t".enum
+val bgfx_renderer_type_t = "bgfx_renderer_type_t".enum
+val bgfx_shading_rate_t = "bgfx_shading_rate_t".enum
+val bgfx_texture_format_t = "bgfx_texture_format_t".enum
+val bgfx_topology_convert_t = "bgfx_topology_convert_t".enum
+val bgfx_topology_sort_t = "bgfx_topology_sort_t".enum
+val bgfx_uniform_freq_t = "bgfx_uniform_freq_t".enum
+val bgfx_uniform_type_t = "bgfx_uniform_type_t".enum
+val bgfx_video_codec_t = "bgfx_video_codec_t".enum
+val bgfx_view_mode_t = "bgfx_view_mode_t".enum
 
 val bgfx_view_id_t = typedef(uint16_t, "bgfx_view_id_t")
 
@@ -313,7 +313,7 @@ val bgfx_caps_t = struct(Module.BGFX, "BGFXCaps", nativeName = "bgfx_caps_t", mu
 
 // Callback interface
 
-val bgfx_fatal_t = "bgfx_fatal_t".enumType
+val bgfx_fatal_t = "bgfx_fatal_t".enum
 
 private val _bgfx_callback_interface_t = struct(Module.BGFX, "BGFXCallbackInterface", nativeName = "bgfx_callback_interface_t")
 val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = "bgfx_callback_vtbl_t", skipBuffer = true) {
@@ -518,7 +518,7 @@ val bgfx_init_t = struct(Module.BGFX, "BGFXInit", nativeName = "bgfx_init_t", sk
 
 // Platform API
 
-val bgfx_render_frame_t = "bgfx_render_frame_t".enumType
+val bgfx_render_frame_t = "bgfx_render_frame_t".enum
 
 val bgfx_internal_data_t = struct(Module.BGFX, "BGFXInternalData", nativeName = "bgfx_internal_data_t", mutable = false, skipBuffer = true) {
     bgfx_caps_t.p("caps")

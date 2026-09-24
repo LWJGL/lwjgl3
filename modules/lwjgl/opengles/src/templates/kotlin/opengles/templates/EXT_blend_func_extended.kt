@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_blend_func_extended = "EXTBlendFuncExtended".nativeClassGLES("EXT_blend_func_extended", postfix = EXT) {
-    IntConstant(
+    ints(
         "SRC1_COLOR_EXT"..0x88F9,
         "SRC1_ALPHA_EXT"..0x8589,
         "ONE_MINUS_SRC1_COLOR_EXT"..0x88FA,
@@ -16,11 +16,11 @@ val EXT_blend_func_extended = "EXTBlendFuncExtended".nativeClassGLES("EXT_blend_
         "SRC_ALPHA_SATURATE_EXT"..0x0308
     )
 
-    IntConstant(
+    ints(
         "LOCATION_INDEX_EXT"..0x930F
     )
 
-    IntConstant(
+    ints(
         "MAX_DUAL_SOURCE_DRAW_BUFFERS_EXT"..0x88FC
     )
 

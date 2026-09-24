@@ -9,10 +9,10 @@ import org.lwjgl.generator.*
 val FSBANK_BUILDFLAGS = typedef(unsigned_int, "FSBANK_BUILDFLAGS")
 val FSBANK_INITFLAGS = typedef(unsigned_int, "FSBANK_INITFLAGS")
 
-val FSBANK_FORMAT = "FSBANK_FORMAT".enumType
-val FSBANK_FSBVERSION = "FSBANK_FSBVERSION".enumType
-val FSBANK_RESULT = "FSBANK_RESULT".enumType
-val FSBANK_STATE = "FSBANK_STATE".enumType
+val FSBANK_FORMAT = "FSBANK_FORMAT".enum
+val FSBANK_FSBVERSION = "FSBANK_FSBVERSION".enum
+val FSBANK_RESULT = "FSBANK_RESULT".enum
+val FSBANK_STATE = "FSBANK_STATE".enum
 
 val FSBANK_SUBSOUND = struct(Module.FMOD, "FSBANK_SUBSOUND") {
     charUTF8.const.p.const.p("fileNames")

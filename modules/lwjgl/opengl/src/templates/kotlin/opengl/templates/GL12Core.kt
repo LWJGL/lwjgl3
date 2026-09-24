@@ -11,7 +11,7 @@ import opengl.BufferType.*
 val GL12C = "GL12C".nativeClassGL("GL12C") {
     extends = GL11C
 
-    IntConstant(
+    ints(
         "ALIASED_LINE_WIDTH_RANGE"..0x846E,
 
         "SMOOTH_POINT_SIZE_RANGE"..0x0B12,
@@ -22,34 +22,34 @@ val GL12C = "GL12C".nativeClassGL("GL12C") {
 
     // EXT_texture3D
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_3D"..0x806A
     )
 
-    IntConstant(
+    ints(
         "PACK_SKIP_IMAGES"..0x806B,
         "PACK_IMAGE_HEIGHT"..0x806C,
         "UNPACK_SKIP_IMAGES"..0x806D,
         "UNPACK_IMAGE_HEIGHT"..0x806E
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_3D"..0x806F
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_3D"..0x8070
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_DEPTH"..0x8071
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_WRAP_R"..0x8072
     )
 
-    IntConstant(
+    ints(
         "MAX_3D_TEXTURE_SIZE"..0x8073
     )
 
@@ -103,14 +103,14 @@ val GL12C = "GL12C".nativeClassGL("GL12C") {
 
     // EXT_bgra
 
-    IntConstant(
+    ints(
         "BGR"..0x80E0,
         "BGRA"..0x80E1
     )
 
     // EXT_packed_pixels
 
-    IntConstant(
+    ints(
         "UNSIGNED_BYTE_3_3_2"..0x8032,
         "UNSIGNED_BYTE_2_3_3_REV"..0x8362,
         "UNSIGNED_SHORT_5_6_5"..0x8363,
@@ -127,13 +127,13 @@ val GL12C = "GL12C".nativeClassGL("GL12C") {
 
     // SGIS_texture_edge_clamp
 
-    IntConstant(
+    ints(
         "CLAMP_TO_EDGE"..0x812F
     )
 
     // SGIS_texture_lod
 
-    IntConstant(
+    ints(
         "TEXTURE_MIN_LOD"..0x813A,
         "TEXTURE_MAX_LOD"..0x813B,
         "TEXTURE_BASE_LEVEL"..0x813C,
@@ -142,7 +142,7 @@ val GL12C = "GL12C".nativeClassGL("GL12C") {
 
     // EXT_draw_range_elements
 
-    IntConstant(
+    ints(
         "MAX_ELEMENTS_VERTICES"..0x80E8,
         "MAX_ELEMENTS_INDICES"..0x80E9
     )

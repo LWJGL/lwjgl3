@@ -15,34 +15,34 @@ val ClangDocumentation = "ClangDocumentation".nativeClass(
 ) {
     nativeImport("clang-c/Documentation.h")
 
-    EnumConstant(
-        "Comment_Null".enum("0"),
-        "Comment_Text".enum,
-        "Comment_InlineCommand".enum,
-        "Comment_HTMLStartTag".enum,
-        "Comment_HTMLEndTag".enum,
-        "Comment_Paragraph".enum,
-        "Comment_BlockCommand".enum,
-        "Comment_ParamCommand".enum,
-        "Comment_TParamCommand".enum,
-        "Comment_VerbatimBlockCommand".enum,
-        "Comment_VerbatimBlockLine".enum,
-        "Comment_VerbatimLine".enum,
-        "Comment_FullComment".enum
+    CXCommentKind.values(
+        "Comment_Null".."0",
+        "Comment_Text",
+        "Comment_InlineCommand",
+        "Comment_HTMLStartTag",
+        "Comment_HTMLEndTag",
+        "Comment_Paragraph",
+        "Comment_BlockCommand",
+        "Comment_ParamCommand",
+        "Comment_TParamCommand",
+        "Comment_VerbatimBlockCommand",
+        "Comment_VerbatimBlockLine",
+        "Comment_VerbatimLine",
+        "Comment_FullComment"
     )
 
-    EnumConstant(
-        "CommentInlineCommandRenderKind_Normal".enum("0"),
-        "CommentInlineCommandRenderKind_Bold".enum,
-        "CommentInlineCommandRenderKind_Monospaced".enum,
-        "CommentInlineCommandRenderKind_Emphasized".enum,
-        "CommentInlineCommandRenderKind_Anchor".enum
+    CXCommentInlineCommandRenderKind.values(
+        "CommentInlineCommandRenderKind_Normal".."0",
+        "CommentInlineCommandRenderKind_Bold",
+        "CommentInlineCommandRenderKind_Monospaced",
+        "CommentInlineCommandRenderKind_Emphasized",
+        "CommentInlineCommandRenderKind_Anchor"
     )
 
-    EnumConstant(
-        "CommentParamPassDirection_In".enum("0"),
-        "CommentParamPassDirection_Out".enum,
-        "CommentParamPassDirection_InOut".enum
+    CXCommentParamPassDirection.values(
+        "CommentParamPassDirection_In".."0",
+        "CommentParamPassDirection_Out",
+        "CommentParamPassDirection_InOut"
     )
 
     CXComment(

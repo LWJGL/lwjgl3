@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val VARJO_environment_depth_estimation = "VARJOEnvironmentDepthEstimation".nativeClassXR("VARJO_environment_depth_estimation", type = "instance", postfix = "VARJO") {
-    IntConstant(
+    ints(
         "VARJO_environment_depth_estimation_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "VARJO_ENVIRONMENT_DEPTH_ESTIMATION_EXTENSION_NAME".."XR_VARJO_environment_depth_estimation"
     )
 

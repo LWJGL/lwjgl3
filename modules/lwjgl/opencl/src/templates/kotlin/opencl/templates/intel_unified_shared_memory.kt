@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_unified_shared_memory = "INTELUnifiedSharedMemory".nativeClassCL("intel_unified_shared_memory", INTEL) {
-    IntConstant(
+    ints(
         "DEVICE_HOST_MEM_CAPABILITIES_INTEL"..0x4190,
         "DEVICE_DEVICE_MEM_CAPABILITIES_INTEL"..0x4191,
         "DEVICE_SINGLE_DEVICE_SHARED_MEM_CAPABILITIES_INTEL"..0x4192,
@@ -16,48 +16,48 @@ val intel_unified_shared_memory = "INTELUnifiedSharedMemory".nativeClassCL("inte
         "DEVICE_SHARED_SYSTEM_MEM_CAPABILITIES_INTEL"..0x4194
     )
 
-    LongConstant(
+    longs(
         "UNIFIED_SHARED_MEMORY_ACCESS_INTEL".."1L << 0",
         "UNIFIED_SHARED_MEMORY_ATOMIC_ACCESS_INTEL".."1L << 1",
         "UNIFIED_SHARED_MEMORY_CONCURRENT_ACCESS_INTEL".."1L << 2",
         "UNIFIED_SHARED_MEMORY_CONCURRENT_ATOMIC_ACCESS_INTEL".."1L << 3"
     )
 
-    LongConstant(
+    longs(
         "MEM_ALLOC_FLAGS_INTEL"..0x4195L
     )
 
-    LongConstant(
+    longs(
         "MEM_ALLOC_WRITE_COMBINED_INTEL".."1L << 0",
         "MEM_ALLOC_INITIAL_PLACEMENT_DEVICE_INTEL".."1L << 1",
         "MEM_ALLOC_INITIAL_PLACEMENT_HOST_INTEL".."1L << 2"
     )
 
-    IntConstant(
+    ints(
         "MEM_ALLOC_TYPE_INTEL"..0x419A,
         "MEM_ALLOC_BASE_PTR_INTEL"..0x419B,
         "MEM_ALLOC_SIZE_INTEL"..0x419C,
         "MEM_ALLOC_DEVICE_INTEL"..0x419D
     )
 
-    IntConstant(
+    ints(
         "MEM_TYPE_UNKNOWN_INTEL"..0x4196,
         "MEM_TYPE_HOST_INTEL"..0x4197,
         "MEM_TYPE_DEVICE_INTEL"..0x4198,
         "MEM_TYPE_SHARED_INTEL"..0x4199
     )
 
-    IntConstant(
+    ints(
         "KERNEL_EXEC_INFO_INDIRECT_HOST_ACCESS_INTEL"..0x4200,
         "KERNEL_EXEC_INFO_INDIRECT_DEVICE_ACCESS_INTEL"..0x4201,
         "KERNEL_EXEC_INFO_INDIRECT_SHARED_ACCESS_INTEL"..0x4202
     )
 
-    IntConstant(
+    ints(
         "KERNEL_EXEC_INFO_USM_PTRS_INTEL"..0x4203
     )
 
-    IntConstant(
+    ints(
         "COMMAND_MEMFILL_INTEL"..0x4204,
         "COMMAND_MEMCPY_INTEL"..0x4205,
         "COMMAND_MIGRATEMEM_INTEL"..0x4206,

@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_packed_depth_stencil = "OESPackedDepthStencil".nativeClassGLES("OES_packed_depth_stencil", postfix = OES) {
-    IntConstant(
+    ints(
         "DEPTH_STENCIL_OES"..0x84F9
     )
 
-    IntConstant(
+    ints(
         "UNSIGNED_INT_24_8_OES"..0x84FA
     )
 
-    IntConstant(
+    ints(
         "DEPTH24_STENCIL8_OES"..0x88F0
     )
 }

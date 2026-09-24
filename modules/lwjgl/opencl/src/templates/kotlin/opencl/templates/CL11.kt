@@ -9,17 +9,17 @@ import opencl.*
 
 val CL11 = "CL11".nativeClassCL("CL11") {
     extends = CL10
-    IntConstant(
+    ints(
         "MISALIGNED_SUB_BUFFER_OFFSET".."-13",
         "EXEC_STATUS_ERROR_FOR_EVENTS_IN_WAIT_LIST".."-14",
         "INVALID_PROPERTY".."-64"
     )
 
-    IntConstant(
+    ints(
         "VERSION_1_1"..0x1
     )
 
-    IntConstant(
+    ints(
         "DEVICE_PREFERRED_VECTOR_WIDTH_HALF"..0x1034,
         "DEVICE_HOST_UNIFIED_MEMORY"..0x1035,
         "DEVICE_NATIVE_VECTOR_WIDTH_CHAR"..0x1036,
@@ -32,46 +32,46 @@ val CL11 = "CL11".nativeClassCL("CL11") {
         "DEVICE_OPENCL_C_VERSION"..0x103D
     )
 
-    LongConstant(
+    longs(
         "FP_SOFT_FLOAT".."1L << 6"
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_NUM_DEVICES"..0x1083
     )
 
-    IntConstant(
+    ints(
         "Rx"..0x10BA,
         "RGx"..0x10BB,
         "RGBx"..0x10BC
     )
 
-    IntConstant(
+    ints(
         "MEM_ASSOCIATED_MEMOBJECT"..0x1107,
         "MEM_OFFSET"..0x1108
     )
 
-    IntConstant(
+    ints(
         "ADDRESS_MIRRORED_REPEAT"..0x1134
     )
 
-    IntConstant(
+    ints(
         "KERNEL_PREFERRED_WORK_GROUP_SIZE_MULTIPLE"..0x11B3,
         "KERNEL_PRIVATE_MEM_SIZE"..0x11B4
     )
 
-    IntConstant(
+    ints(
         "EVENT_CONTEXT"..0x11D4
     )
 
-    IntConstant(
+    ints(
         "COMMAND_READ_BUFFER_RECT"..0x1201,
         "COMMAND_WRITE_BUFFER_RECT"..0x1202,
         "COMMAND_COPY_BUFFER_RECT"..0x1203,
         "COMMAND_USER"..0x1204
     )
 
-    IntConstant(
+    ints(
         "BUFFER_CREATE_TYPE_REGION"..0x1220
     )
 

@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_tessellation_shader = "EXTTessellationShader".nativeClassGLES("EXT_tessellation_shader", postfix = EXT) {
-    IntConstant(
+    ints(
         "PATCHES_EXT"..0xE
     )
 
-    IntConstant(
+    ints(
         "PATCH_VERTICES_EXT"..0x8E72
     )
 
-    IntConstant(
+    ints(
         "TESS_CONTROL_OUTPUT_VERTICES_EXT"..0x8E75,
         "TESS_GEN_MODE_EXT"..0x8E76,
         "TESS_GEN_SPACING_EXT"..0x8E77,
@@ -24,17 +24,17 @@ val EXT_tessellation_shader = "EXTTessellationShader".nativeClassGLES("EXT_tesse
         "TESS_GEN_POINT_MODE_EXT"..0x8E79
     )
 
-    IntConstant(
+    ints(
         "ISOLINES_EXT"..0x8E7A,
         "QUADS_EXT"..0x0007
     )
 
-    IntConstant(
+    ints(
         "FRACTIONAL_ODD_EXT"..0x8E7B,
         "FRACTIONAL_EVEN_EXT"..0x8E7C
     )
 
-    IntConstant(
+    ints(
         "MAX_PATCH_VERTICES_EXT"..0x8E7D,
         "MAX_TESS_GEN_LEVEL_EXT"..0x8E7E,
         "MAX_TESS_CONTROL_UNIFORM_COMPONENTS_EXT"..0x8E7F,
@@ -62,18 +62,18 @@ val EXT_tessellation_shader = "EXTTessellationShader".nativeClassGLES("EXT_tesse
         "PRIMITIVE_RESTART_FOR_PATCHES_SUPPORTED"..0x8221
     )
 
-    IntConstant(
+    ints(
         "IS_PER_PATCH_EXT"..0x92E7,
         "REFERENCED_BY_TESS_CONTROL_SHADER_EXT"..0x9307,
         "REFERENCED_BY_TESS_EVALUATION_SHADER_EXT"..0x9308
     )
 
-    IntConstant(
+    ints(
         "TESS_EVALUATION_SHADER_EXT"..0x8E87,
         "TESS_CONTROL_SHADER_EXT"..0x8E88
     )
 
-    IntConstant(
+    ints(
         "TESS_CONTROL_SHADER_BIT_EXT"..0x00000008,
         "TESS_EVALUATION_SHADER_BIT_EXT"..0x00000010
     )

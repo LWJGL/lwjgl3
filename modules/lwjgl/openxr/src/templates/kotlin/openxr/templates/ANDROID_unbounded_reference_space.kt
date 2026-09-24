@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_unbounded_reference_space = "ANDROIDUnboundedReferenceSpace".nativeClassXR("ANDROID_unbounded_reference_space", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_unbounded_reference_space_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_UNBOUNDED_REFERENCE_SPACE_EXTENSION_NAME".."XR_ANDROID_unbounded_reference_space"
     )
 
-    EnumConstant(
+    XrReferenceSpaceType.values(
         "REFERENCE_SPACE_TYPE_UNBOUNDED_ANDROID".."1000467000"
     )
 }

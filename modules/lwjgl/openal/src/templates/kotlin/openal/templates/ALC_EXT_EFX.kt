@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
-    IntConstant(
+    ints(
         "ALC_EFX_MAJOR_VERSION"..0x20001,
         "ALC_EFX_MINOR_VERSION"..0x20002,
         "ALC_MAX_AUXILIARY_SENDS"..0x20003
     ).noPrefix()
 
-    IntConstant(
+    ints(
         "METERS_PER_UNIT"..0x20004
     )
 
-    IntConstant(
+    ints(
         "DIRECT_FILTER"..0x20005,
         "AUXILIARY_SEND_FILTER"..0x20006,
         "AIR_ABSORPTION_FACTOR"..0x20007,
@@ -29,14 +29,14 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "AUXILIARY_SEND_FILTER_GAINHF_AUTO"..0x2000C
     )
 
-    IntConstant(
+    ints(
         "EFFECTSLOT_NULL"..0x0000,
         "EFFECTSLOT_EFFECT"..0x0001,
         "EFFECTSLOT_GAIN"..0x0002,
         "EFFECTSLOT_AUXILIARY_SEND_AUTO"..0x0003
     )
 
-    IntConstant(
+    ints(
         "REVERB_DENSITY"..0x0001,
         "REVERB_DIFFUSION"..0x0002,
         "REVERB_GAIN"..0x0003,
@@ -52,7 +52,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "REVERB_DECAY_HFLIMIT"..0x000D
     )
 
-    IntConstant(
+    ints(
         "EAXREVERB_DENSITY"..0x0001,
         "EAXREVERB_DIFFUSION"..0x0002,
         "EAXREVERB_GAIN"..0x0003,
@@ -78,7 +78,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "EAXREVERB_DECAY_HFLIMIT"..0x0017
     )
 
-    IntConstant(
+    ints(
         "CHORUS_WAVEFORM"..0x0001,
         "CHORUS_PHASE"..0x0002,
         "CHORUS_RATE"..0x0003,
@@ -87,7 +87,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "CHORUS_DELAY"..0x0006
     )
 
-    IntConstant(
+    ints(
         "DISTORTION_EDGE"..0x0001,
         "DISTORTION_GAIN"..0x0002,
         "DISTORTION_LOWPASS_CUTOFF"..0x0003,
@@ -95,7 +95,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "DISTORTION_EQBANDWIDTH"..0x0005
     )
 
-    IntConstant(
+    ints(
         "ECHO_DELAY"..0x0001,
         "ECHO_LRDELAY"..0x0002,
         "ECHO_DAMPING"..0x0003,
@@ -103,7 +103,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "ECHO_SPREAD"..0x0005
     )
 
-    IntConstant(
+    ints(
         "FLANGER_WAVEFORM"..0x0001,
         "FLANGER_PHASE"..0x0002,
         "FLANGER_RATE"..0x0003,
@@ -112,13 +112,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "FLANGER_DELAY"..0x0006
     )
 
-    IntConstant(
+    ints(
         "FREQUENCY_SHIFTER_FREQUENCY"..0x0001,
         "FREQUENCY_SHIFTER_LEFT_DIRECTION"..0x0002,
         "FREQUENCY_SHIFTER_RIGHT_DIRECTION"..0x0003
     )
 
-    IntConstant(
+    ints(
         "VOCMORPHER_PHONEMEA"..0x0001,
         "VOCMORPHER_PHONEMEA_COARSE_TUNING"..0x0002,
         "VOCMORPHER_PHONEMEB"..0x0003,
@@ -127,29 +127,29 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "VOCMORPHER_RATE"..0x0006
     )
 
-    IntConstant(
+    ints(
         "PITCH_SHIFTER_COARSE_TUNE"..0x0001,
         "PITCH_SHIFTER_FINE_TUNE"..0x0002
     )
 
-    IntConstant(
+    ints(
         "RING_MODULATOR_FREQUENCY"..0x0001,
         "RING_MODULATOR_HIGHPASS_CUTOFF"..0x0002,
         "RING_MODULATOR_WAVEFORM"..0x0003
     )
 
-    IntConstant(
+    ints(
         "AUTOWAH_ATTACK_TIME"..0x0001,
         "AUTOWAH_RELEASE_TIME"..0x0002,
         "AUTOWAH_RESONANCE"..0x0003,
         "AUTOWAH_PEAK_GAIN"..0x0004
     )
 
-    IntConstant(
+    ints(
         "COMPRESSOR_ONOFF"..0x0001
     )
 
-    IntConstant(
+    ints(
         "EQUALIZER_LOW_GAIN"..0x0001,
         "EQUALIZER_LOW_CUTOFF"..0x0002,
         "EQUALIZER_MID1_GAIN"..0x0003,
@@ -162,13 +162,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "EQUALIZER_HIGH_CUTOFF"..0x000A
     )
 
-    IntConstant(
+    ints(
         "EFFECT_FIRST_PARAMETER"..0x0000,
         "EFFECT_LAST_PARAMETER"..0x8000,
         "EFFECT_TYPE"..0x8001
     )
 
-    IntConstant(
+    ints(
         "EFFECT_NULL"..0x0000,
         "EFFECT_REVERB"..0x0001,
         "EFFECT_CHORUS"..0x0002,
@@ -185,36 +185,36 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "EFFECT_EAXREVERB"..0x8000
     )
 
-    IntConstant(
+    ints(
         "LOWPASS_GAIN"..0x0001,
         "LOWPASS_GAINHF"..0x0002
     )
 
-    IntConstant(
+    ints(
         "HIGHPASS_GAIN"..0x0001,
         "HIGHPASS_GAINLF"..0x0002
     )
 
-    IntConstant(
+    ints(
         "BANDPASS_GAIN"..0x0001,
         "BANDPASS_GAINLF"..0x0002,
         "BANDPASS_GAINHF"..0x0003
     )
 
-    IntConstant(
+    ints(
         "FILTER_FIRST_PARAMETER"..0x0000,
         "FILTER_LAST_PARAMETER"..0x8000,
         "FILTER_TYPE"..0x8001
     )
 
-    IntConstant(
+    ints(
         "FILTER_NULL"..0x0000,
         "FILTER_LOWPASS"..0x0001,
         "FILTER_HIGHPASS"..0x0002,
         "FILTER_BANDPASS"..0x0003
     )
 
-    FloatConstant(
+    floats(
         "MIN_AIR_ABSORPTION_FACTOR"..0.0f,
         "MAX_AIR_ABSORPTION_FACTOR"..10.0f,
         "DEFAULT_AIR_ABSORPTION_FACTOR"..0.0f,
@@ -226,7 +226,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "DEFAULT_CONE_OUTER_GAINHF"..1.0f
     )
 
-    IntConstant(
+    ints(
         "MIN_DIRECT_FILTER_GAINHF_AUTO"..0x0,
         "MAX_DIRECT_FILTER_GAINHF_AUTO"..0x1,
         "DEFAULT_DIRECT_FILTER_GAINHF_AUTO"..0x1,
@@ -238,13 +238,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "DEFAULT_AUXILIARY_SEND_FILTER_GAINHF_AUTO"..0x1
     )
 
-    FloatConstant(
+    floats(
         "MIN_METERS_PER_UNIT".."0x0.000002P-126f",
         "MAX_METERS_PER_UNIT".."0x1.fffffeP+127f",
         "DEFAULT_METERS_PER_UNIT"..1.0f
     )
 
-    FloatConstant(
+    floats(
         "REVERB_MIN_DENSITY"..0.0f,
         "REVERB_MAX_DENSITY"..1.0f,
         "REVERB_DEFAULT_DENSITY"..1.0f,
@@ -283,13 +283,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "REVERB_DEFAULT_ROOM_ROLLOFF_FACTOR"..0.0f
     )
 
-    IntConstant(
+    ints(
         "REVERB_MIN_DECAY_HFLIMIT"..0x0,
         "REVERB_MAX_DECAY_HFLIMIT"..0x1,
         "REVERB_DEFAULT_DECAY_HFLIMIT"..0x1
     )
 
-    FloatConstant(
+    floats(
         "EAXREVERB_MIN_DENSITY"..0.0f,
         "EAXREVERB_MAX_DENSITY"..1.0f,
         "EAXREVERB_DEFAULT_DENSITY"..1.0f,
@@ -354,13 +354,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "EAXREVERB_DEFAULT_ROOM_ROLLOFF_FACTOR"..0.0f
     )
 
-    IntConstant(
+    ints(
         "EAXREVERB_MIN_DECAY_HFLIMIT"..0x0,
         "EAXREVERB_MAX_DECAY_HFLIMIT"..0x1,
         "EAXREVERB_DEFAULT_DECAY_HFLIMIT"..0x1
     )
 
-    IntConstant(
+    ints(
         "CHORUS_WAVEFORM_SINUSOID".."0",
         "CHORUS_WAVEFORM_TRIANGLE".."1",
         "CHORUS_MIN_WAVEFORM".."0",
@@ -371,7 +371,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "CHORUS_DEFAULT_PHASE".."90"
     )
 
-    FloatConstant(
+    floats(
         "CHORUS_MIN_RATE"..0.0f,
         "CHORUS_MAX_RATE"..10.0f,
         "CHORUS_DEFAULT_RATE"..1.1f,
@@ -386,7 +386,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "CHORUS_DEFAULT_DELAY"..0.016f
     )
 
-    FloatConstant(
+    floats(
         "DISTORTION_MIN_EDGE"..0.0f,
         "DISTORTION_MAX_EDGE"..1.0f,
         "DISTORTION_DEFAULT_EDGE"..0.2f,
@@ -404,7 +404,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "DISTORTION_DEFAULT_EQBANDWIDTH"..3600.0f
     )
 
-    FloatConstant(
+    floats(
         "ECHO_MIN_DELAY"..0.0f,
         "ECHO_MAX_DELAY"..0.207f,
         "ECHO_DEFAULT_DELAY"..0.1f,
@@ -422,7 +422,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "ECHO_DEFAULT_SPREAD"..-1.0f
     )
 
-    IntConstant(
+    ints(
         "FLANGER_WAVEFORM_SINUSOID".."0",
         "FLANGER_WAVEFORM_TRIANGLE".."1",
         "FLANGER_MIN_WAVEFORM".."0",
@@ -433,7 +433,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "FLANGER_DEFAULT_PHASE".."0"
     )
 
-    FloatConstant(
+    floats(
         "FLANGER_MIN_RATE"..0.0f,
         "FLANGER_MAX_RATE"..10.0f,
         "FLANGER_DEFAULT_RATE"..0.27f,
@@ -448,13 +448,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "FLANGER_DEFAULT_DELAY"..0.002f
     )
 
-    FloatConstant(
+    floats(
         "FREQUENCY_SHIFTER_MIN_FREQUENCY"..0.0f,
         "FREQUENCY_SHIFTER_MAX_FREQUENCY"..24000.0f,
         "FREQUENCY_SHIFTER_DEFAULT_FREQUENCY"..0.0f
     )
 
-    IntConstant(
+    ints(
         "FREQUENCY_SHIFTER_MIN_LEFT_DIRECTION".."0",
         "FREQUENCY_SHIFTER_MAX_LEFT_DIRECTION".."2",
         "FREQUENCY_SHIFTER_DEFAULT_LEFT_DIRECTION".."0",
@@ -466,7 +466,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "FREQUENCY_SHIFTER_DEFAULT_RIGHT_DIRECTION".."0"
     )
 
-    IntConstant(
+    ints(
         "VOCAL_MORPHER_MIN_PHONEMEA".."0",
         "VOCAL_MORPHER_MAX_PHONEMEA".."29",
         "VOCAL_MORPHER_DEFAULT_PHONEMEA".."0",
@@ -517,13 +517,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "VOCAL_MORPHER_DEFAULT_WAVEFORM".."0"
     )
 
-    FloatConstant(
+    floats(
         "VOCAL_MORPHER_MIN_RATE"..0.0f,
         "VOCAL_MORPHER_MAX_RATE"..10.0f,
         "VOCAL_MORPHER_DEFAULT_RATE"..1.41f
     )
 
-    IntConstant(
+    ints(
         "PITCH_SHIFTER_MIN_COARSE_TUNE".."-12",
         "PITCH_SHIFTER_MAX_COARSE_TUNE".."12",
         "PITCH_SHIFTER_DEFAULT_COARSE_TUNE".."12",
@@ -532,7 +532,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "PITCH_SHIFTER_DEFAULT_FINE_TUNE".."0"
     )
 
-    FloatConstant(
+    floats(
         "RING_MODULATOR_MIN_FREQUENCY"..0.0f,
         "RING_MODULATOR_MAX_FREQUENCY"..8000.0f,
         "RING_MODULATOR_DEFAULT_FREQUENCY"..440.0f,
@@ -541,7 +541,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "RING_MODULATOR_DEFAULT_HIGHPASS_CUTOFF"..800.0f
     )
 
-    IntConstant(
+    ints(
         "RING_MODULATOR_SINUSOID".."0",
         "RING_MODULATOR_SAWTOOTH".."1",
         "RING_MODULATOR_SQUARE".."2",
@@ -550,7 +550,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "RING_MODULATOR_DEFAULT_WAVEFORM".."0"
     )
 
-    FloatConstant(
+    floats(
         "AUTOWAH_MIN_ATTACK_TIME"..0.0001f,
         "AUTOWAH_MAX_ATTACK_TIME"..1.0f,
         "AUTOWAH_DEFAULT_ATTACK_TIME"..0.06f,
@@ -565,13 +565,13 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "AUTOWAH_DEFAULT_PEAK_GAIN"..11.22f
     )
 
-    IntConstant(
+    ints(
         "COMPRESSOR_MIN_ONOFF".."0",
         "COMPRESSOR_MAX_ONOFF".."1",
         "COMPRESSOR_DEFAULT_ONOFF".."1"
     )
 
-    FloatConstant(
+    floats(
         "EQUALIZER_MIN_LOW_GAIN"..0.126f,
         "EQUALIZER_MAX_LOW_GAIN"..7.943f,
         "EQUALIZER_DEFAULT_LOW_GAIN"..1.0f,
@@ -604,7 +604,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "EQUALIZER_DEFAULT_HIGH_CUTOFF"..6000.0f
     )
 
-    FloatConstant(
+    floats(
         "LOWPASS_MIN_GAIN"..0.0f,
         "LOWPASS_MAX_GAIN"..1.0f,
         "LOWPASS_DEFAULT_GAIN"..1.0f,
@@ -613,7 +613,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "LOWPASS_DEFAULT_GAINHF"..1.0f
     )
 
-    FloatConstant(
+    floats(
         "HIGHPASS_MIN_GAIN"..0.0f,
         "HIGHPASS_MAX_GAIN"..1.0f,
         "HIGHPASS_DEFAULT_GAIN"..1.0f,
@@ -622,7 +622,7 @@ val ALC_EXT_EFX = "EXTEfx".nativeClassAL("EXT_EFX", prefixTemplate = ALC) {
         "HIGHPASS_DEFAULT_GAINLF"..1.0f
     )
 
-    FloatConstant(
+    floats(
         "BANDPASS_MIN_GAIN"..0.0f,
         "BANDPASS_MAX_GAIN"..1.0f,
         "BANDPASS_DEFAULT_GAIN"..1.0f,

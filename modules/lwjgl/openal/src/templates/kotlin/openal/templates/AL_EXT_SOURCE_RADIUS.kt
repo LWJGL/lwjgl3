@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_EXT_SOURCE_RADIUS = "EXTSourceRadius".nativeClassAL("EXT_SOURCE_RADIUS") {
-    IntConstant(
+    ints(
         "SOURCE_RADIUS"..0x1031
     )
 }

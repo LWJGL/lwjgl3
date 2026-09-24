@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_rg = "ARBTextureRG".nativeClassGL("ARB_texture_rg") {
-    IntConstant(
+    ints(
         "R8"..0x8229,
         "R16"..0x822A,
         "RG8"..0x822B,
@@ -34,7 +34,7 @@ val ARB_texture_rg = "ARBTextureRG".nativeClassGL("ARB_texture_rg") {
         "COMPRESSED_RG"..0x8226
     )
 
-    IntConstant(
+    ints(
         "RG_INTEGER"..0x8228
     )
 }

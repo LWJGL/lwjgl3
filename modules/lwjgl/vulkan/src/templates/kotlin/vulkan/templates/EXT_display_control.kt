@@ -9,32 +9,32 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_display_control = "EXTDisplayControl".nativeClassVK("EXT_display_control", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DISPLAY_CONTROL_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_DISPLAY_CONTROL_EXTENSION_NAME".."VK_EXT_display_control"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DISPLAY_POWER_INFO_EXT".."1000091000",
         "STRUCTURE_TYPE_DEVICE_EVENT_INFO_EXT".."1000091001",
         "STRUCTURE_TYPE_DISPLAY_EVENT_INFO_EXT".."1000091002",
         "STRUCTURE_TYPE_SWAPCHAIN_COUNTER_CREATE_INFO_EXT".."1000091003"
     )
 
-    EnumConstant(
+    VkDisplayPowerStateEXT.values(
         "DISPLAY_POWER_STATE_OFF_EXT".."0",
         "DISPLAY_POWER_STATE_SUSPEND_EXT".."1",
         "DISPLAY_POWER_STATE_ON_EXT".."2"
     )
 
-    EnumConstant(
+    VkDeviceEventTypeEXT.values(
         "DEVICE_EVENT_TYPE_DISPLAY_HOTPLUG_EXT".."0"
     )
 
-    EnumConstant(
+    VkDisplayEventTypeEXT.values(
         "DISPLAY_EVENT_TYPE_FIRST_PIXEL_OUT_EXT".."0"
     )
 

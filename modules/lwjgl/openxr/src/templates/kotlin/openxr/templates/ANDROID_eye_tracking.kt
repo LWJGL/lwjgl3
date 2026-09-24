@@ -9,41 +9,41 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_eye_tracking = "ANDROIDEyeTracking".nativeClassXR("ANDROID_eye_tracking", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_eye_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_EYE_TRACKING_EXTENSION_NAME".."XR_ANDROID_eye_tracking"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_EYES_ANDROID".."1000456000",
         "TYPE_EYE_TRACKER_CREATE_INFO_ANDROID".."1000456001",
         "TYPE_EYES_GET_INFO_ANDROID".."1000456002",
         "TYPE_SYSTEM_EYE_TRACKING_PROPERTIES_ANDROID".."1000456004"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_EYE_TRACKER_ANDROID".."1000456000"
     )
 
-    EnumConstant(
+    ints(
         "EYE_MAX_ANDROID".."2"
     )
 
-    EnumConstant(
+    XrEyeIndexANDROID.values(
         "EYE_INDEX_LEFT_ANDROID".."0",
         "EYE_INDEX_RIGHT_ANDROID".."1"
     )
 
-    EnumConstant(
+    XrEyeStateANDROID.values(
         "EYE_STATE_INVALID_ANDROID".."0",
         "EYE_STATE_GAZING_ANDROID".."1",
         "EYE_STATE_SHUT_ANDROID".."2"
     )
 
-    EnumConstant(
+    XrEyeTrackingModeANDROID.values(
         "EYE_TRACKING_MODE_NOT_TRACKING_ANDROID".."0",
         "EYE_TRACKING_MODE_RIGHT_ANDROID".."1",
         "EYE_TRACKING_MODE_LEFT_ANDROID".."2",

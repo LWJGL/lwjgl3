@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_discard_framebuffer = "EXTDiscardFramebuffer".nativeClassGLES("EXT_discard_framebuffer", postfix = EXT) {
-    IntConstant(
+    ints(
         "COLOR_EXT"..0x1800,
         "DEPTH_EXT"..0x1801,
         "STENCIL_EXT"..0x1802

@@ -8,35 +8,35 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_iostream = "SDLIOStream".nativeClassSDL("SDL_iostream") {
-    EnumConstant(
-        "IO_STATUS_READY".enum("0"),
-        "IO_STATUS_ERROR".enum,
-        "IO_STATUS_EOF".enum,
-        "IO_STATUS_NOT_READY".enum,
-        "IO_STATUS_READONLY".enum,
-        "IO_STATUS_WRITEONLY".enum
+    SDL_IOStatus.values(
+        "IO_STATUS_READY".."0",
+        "IO_STATUS_ERROR",
+        "IO_STATUS_EOF",
+        "IO_STATUS_NOT_READY",
+        "IO_STATUS_READONLY",
+        "IO_STATUS_WRITEONLY"
     )
 
-    EnumConstant(
-        "IO_SEEK_SET".enum("0"),
-        "IO_SEEK_CUR".enum,
-        "IO_SEEK_END".enum
+    SDL_IOWhence.values(
+        "IO_SEEK_SET".."0",
+        "IO_SEEK_CUR",
+        "IO_SEEK_END"
     )
 
-    StringConstant(
+    strings(
         "PROP_IOSTREAM_WINDOWS_HANDLE_POINTER".."SDL.iostream.windows.handle",
         "PROP_IOSTREAM_STDIO_FILE_POINTER".."SDL.iostream.stdio.file",
         "PROP_IOSTREAM_FILE_DESCRIPTOR_NUMBER".."SDL.iostream.file_descriptor",
         "PROP_IOSTREAM_ANDROID_AASSET_POINTER".."SDL.iostream.android.aasset"
     )
 
-    StringConstant(
+    strings(
         "PROP_IOSTREAM_MEMORY_POINTER".."SDL.iostream.memory.base",
         "PROP_IOSTREAM_MEMORY_SIZE_NUMBER".."SDL.iostream.memory.size",
         "PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER".."SDL.iostream.memory.free"
     )
 
-    StringConstant(
+    strings(
         "PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER".."SDL.iostream.dynamic.memory",
         "PROP_IOSTREAM_DYNAMIC_CHUNKSIZE_NUMBER".."SDL.iostream.dynamic.chunksize"
     )

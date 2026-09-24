@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_create_renderpass2 = "KHRCreateRenderpass2".nativeClassVK("KHR_create_renderpass2", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_CREATE_RENDERPASS_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_CREATE_RENDERPASS_2_EXTENSION_NAME".."VK_KHR_create_renderpass2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_2_KHR".."1000109000",
         "STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2_KHR".."1000109001",
         "STRUCTURE_TYPE_SUBPASS_DESCRIPTION_2_KHR".."1000109002",

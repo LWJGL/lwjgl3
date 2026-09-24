@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_performance_query = "KHRPerformanceQuery".nativeClassVK("KHR_performance_query", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PERFORMANCE_QUERY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_PERFORMANCE_QUERY_EXTENSION_NAME".."VK_KHR_performance_query"
     )
 
-    EnumConstant(
+    VkQueryType.values(
         "QUERY_TYPE_PERFORMANCE_QUERY_KHR".."1000116000"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_QUERY_FEATURES_KHR".."1000116000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_PERFORMANCE_QUERY_PROPERTIES_KHR".."1000116001",
         "STRUCTURE_TYPE_QUERY_POOL_PERFORMANCE_CREATE_INFO_KHR".."1000116002",
@@ -31,14 +31,14 @@ val KHR_performance_query = "KHRPerformanceQuery".nativeClassVK("KHR_performance
         "STRUCTURE_TYPE_PERFORMANCE_COUNTER_DESCRIPTION_KHR".."1000116006"
     )
 
-    EnumConstant(
-        "PERFORMANCE_COUNTER_DESCRIPTION_PERFORMANCE_IMPACTING_BIT_KHR".enum(0x00000001),
-        "PERFORMANCE_COUNTER_DESCRIPTION_PERFORMANCE_IMPACTING_KHR".enum(0x00000001),
-        "PERFORMANCE_COUNTER_DESCRIPTION_CONCURRENTLY_IMPACTED_BIT_KHR".enum(0x00000002),
-        "PERFORMANCE_COUNTER_DESCRIPTION_CONCURRENTLY_IMPACTED_KHR".enum(0x00000002)
+    VkPerformanceCounterDescriptionFlagBitsKHR.values(
+        "PERFORMANCE_COUNTER_DESCRIPTION_PERFORMANCE_IMPACTING_BIT_KHR"..0x00000001,
+        "PERFORMANCE_COUNTER_DESCRIPTION_PERFORMANCE_IMPACTING_KHR"..0x00000001,
+        "PERFORMANCE_COUNTER_DESCRIPTION_CONCURRENTLY_IMPACTED_BIT_KHR"..0x00000002,
+        "PERFORMANCE_COUNTER_DESCRIPTION_CONCURRENTLY_IMPACTED_KHR"..0x00000002
     )
 
-    EnumConstant(
+    VkPerformanceCounterScopeKHR.values(
         "PERFORMANCE_COUNTER_SCOPE_COMMAND_BUFFER_KHR".."0",
         "QUERY_SCOPE_COMMAND_BUFFER_KHR".."0",
         "PERFORMANCE_COUNTER_SCOPE_RENDER_PASS_KHR".."1",
@@ -47,7 +47,7 @@ val KHR_performance_query = "KHRPerformanceQuery".nativeClassVK("KHR_performance
         "QUERY_SCOPE_COMMAND_KHR".."2"
     )
 
-    EnumConstant(
+    VkPerformanceCounterStorageKHR.values(
         "PERFORMANCE_COUNTER_STORAGE_INT32_KHR".."0",
         "PERFORMANCE_COUNTER_STORAGE_INT64_KHR".."1",
         "PERFORMANCE_COUNTER_STORAGE_UINT32_KHR".."2",
@@ -56,7 +56,7 @@ val KHR_performance_query = "KHRPerformanceQuery".nativeClassVK("KHR_performance
         "PERFORMANCE_COUNTER_STORAGE_FLOAT64_KHR".."5"
     )
 
-    EnumConstant(
+    VkPerformanceCounterUnitKHR.values(
         "PERFORMANCE_COUNTER_UNIT_GENERIC_KHR".."0",
         "PERFORMANCE_COUNTER_UNIT_PERCENTAGE_KHR".."1",
         "PERFORMANCE_COUNTER_UNIT_NANOSECONDS_KHR".."2",

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_multisample_compatibility = "EXTMultisampleCompatibility".nativeClassGLES("EXT_multisample_compatibility", postfix = EXT) {
-    IntConstant(
+    ints(
         "MULTISAMPLE_EXT"..0x809D,
         "SAMPLE_ALPHA_TO_ONE_EXT"..0x809F
     )

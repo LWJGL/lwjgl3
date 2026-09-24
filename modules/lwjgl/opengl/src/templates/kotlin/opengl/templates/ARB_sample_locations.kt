@@ -8,14 +8,14 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_sample_locations = "ARBSampleLocations".nativeClassGL("ARB_sample_locations") {
-    IntConstant(
+    ints(
         "SAMPLE_LOCATION_SUBPIXEL_BITS_ARB"..0x933D,
         "SAMPLE_LOCATION_PIXEL_GRID_WIDTH_ARB"..0x933E,
         "SAMPLE_LOCATION_PIXEL_GRID_HEIGHT_ARB"..0x933F,
         "PROGRAMMABLE_SAMPLE_LOCATION_TABLE_SIZE_ARB"..0x9340
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_PROGRAMMABLE_SAMPLE_LOCATIONS_ARB"..0x9342,
         "FRAMEBUFFER_SAMPLE_LOCATION_PIXEL_GRID_ARB"..0x9343
     )

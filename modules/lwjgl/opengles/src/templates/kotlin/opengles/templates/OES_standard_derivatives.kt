@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_standard_derivatives = "OESStandardDerivatives".nativeClassGLES("OES_standard_derivatives", postfix = OES) {
-    IntConstant(
+    ints(
         "FRAGMENT_SHADER_DERIVATIVE_HINT_OES"..0x8B8B
     )
 }

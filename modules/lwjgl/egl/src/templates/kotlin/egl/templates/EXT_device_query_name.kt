@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_device_query_name = "EXTDeviceQueryName".nativeClassEGL("EXT_device_query_name", postfix = EXT) {
-    IntConstant(
+    ints(
         "RENDERER_EXT"..0x335F
     )
 }

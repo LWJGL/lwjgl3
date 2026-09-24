@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_spatial_anchor = "BDSpatialAnchor".nativeClassXR("BD_spatial_anchor", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_spatial_anchor_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "BD_SPATIAL_ANCHOR_EXTENSION_NAME".."XR_BD_spatial_anchor"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_ANCHOR_NOT_FOUND_BD".."-1000390000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_SPATIAL_ANCHOR_PROPERTIES_BD".."1000390000",
         "TYPE_SPATIAL_ANCHOR_CREATE_INFO_BD".."1000390001",
         "TYPE_SPATIAL_ANCHOR_CREATE_COMPLETION_BD".."1000390002",
@@ -29,11 +29,11 @@ val BD_spatial_anchor = "BDSpatialAnchor".nativeClassXR("BD_spatial_anchor", typ
         "TYPE_SPATIAL_ANCHOR_UNPERSIST_INFO_BD".."1000390004"
     )
 
-    EnumConstant(
+    XrSenseDataProviderTypeBD.values(
         "SENSE_DATA_PROVIDER_TYPE_ANCHOR_BD".."1000390000"
     )
 
-    EnumConstant(
+    XrPersistenceLocationBD.values(
         "PERSISTENCE_LOCATION_LOCAL_BD".."0"
     )
 

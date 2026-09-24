@@ -53,15 +53,15 @@ fun templateCustomization() {
     }
 
     VK10.apply {
-        IntConstant(
+        ints(
             "API_VERSION_1_0".."VK_MAKE_API_VERSION(0, 1, 0, 0)"
         )
 
-        IntConstant(
+        ints(
             "HEADER_VERSION".."361"
         )
 
-        LongConstant(
+        longs(
             "NULL_HANDLE"..0L
         )
 
@@ -142,7 +142,7 @@ fun templateCustomization() {
             noPrefix = true
         )
 
-        IntConstant(
+        ints(
             "MAX_PHYSICAL_DEVICE_NAME_SIZE".."256",
             "UUID_SIZE".."16",
             "MAX_EXTENSION_NAME_SIZE".."256",
@@ -158,11 +158,11 @@ fun templateCustomization() {
             "SUBPASS_EXTERNAL".."(~0)"
         )
 
-        FloatConstant(
+        floats(
             "LOD_CLAMP_NONE".."1000.0f"
         )
 
-        LongConstant(
+        longs(
             "WHOLE_SIZE".."(~0L)"
         )
 
@@ -204,11 +204,11 @@ fun templateCustomization() {
     }
 
     VK11.apply {
-        IntConstant(
+        ints(
             "API_VERSION_1_1".."VK_MAKE_API_VERSION(0, 1, 1, 0)"
         )
 
-        IntConstant(
+        ints(
             "LUID_SIZE".."8",
             "QUEUE_FAMILY_EXTERNAL".."(~0-1)",
             "MAX_DEVICE_GROUP_SIZE".."32"
@@ -216,28 +216,28 @@ fun templateCustomization() {
     }
 
     VK12.apply {
-        IntConstant(
+        ints(
             "API_VERSION_1_2".."VK_MAKE_API_VERSION(0, 1, 2, 0)"
         )
 
-        IntConstant(
+        ints(
             "MAX_DRIVER_NAME_SIZE".."256",
             "MAX_DRIVER_INFO_SIZE".."256"
         )
     }
 
     VK13.apply {
-        IntConstant(
+        ints(
             "API_VERSION_1_3".."VK_MAKE_API_VERSION(0, 1, 3, 0)"
         )
     }
 
     VK14.apply {
-        IntConstant(
+        ints(
             "API_VERSION_1_4".."VK_MAKE_API_VERSION(0, 1, 4, 0)"
         )
 
-        IntConstant(
+        ints(
             "MAX_GLOBAL_PRIORITY_SIZE".."16"
         )
     }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_compat = "MLCompat".nativeClassXR("ML_compat", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_compat_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_COMPAT_EXTENSION_NAME".."XR_ML_compat"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COORDINATE_SPACE_CREATE_INFO_ML".."1000137000"
     )
 

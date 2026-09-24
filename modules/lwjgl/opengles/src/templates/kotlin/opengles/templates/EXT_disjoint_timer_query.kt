@@ -8,25 +8,25 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_disjoint_timer_query = "EXTDisjointTimerQuery".nativeClassGLES("EXT_disjoint_timer_query", postfix = EXT) {
-    IntConstant(
+    ints(
         "QUERY_COUNTER_BITS_EXT"..0x8864,
         "CURRENT_QUERY_EXT"..0x8865
     )
 
-    IntConstant(
+    ints(
         "QUERY_RESULT_EXT"..0x8866,
         "QUERY_RESULT_AVAILABLE_EXT"..0x8867
     )
 
-    IntConstant(
+    ints(
         "TIME_ELAPSED_EXT"..0x88BF
     )
 
-    IntConstant(
+    ints(
         "TIMESTAMP_EXT"..0x8E28
     )
 
-    IntConstant(
+    ints(
         "GPU_DISJOINT_EXT"..0x8FBB
     )
 

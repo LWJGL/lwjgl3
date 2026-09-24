@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val KHR_texture_compression_astc_ldr = "KHRTextureCompressionASTCLDR".nativeClassGLES("KHR_texture_compression_astc_ldr", postfix = KHR) {
-    IntConstant(
+    ints(
         "COMPRESSED_RGBA_ASTC_4x4_KHR"..0x93B0,
         "COMPRESSED_RGBA_ASTC_5x4_KHR"..0x93B1,
         "COMPRESSED_RGBA_ASTC_5x5_KHR"..0x93B2,

@@ -14,14 +14,14 @@ val VmaPool = "VmaPool".handle
 val VmaVirtualAllocation = "VmaVirtualAllocation".handle
 val VmaVirtualBlock = "VmaVirtualBlock".handle
 
-val VmaAllocationCreateFlags = "VmaAllocationCreateFlags".enumType
-val VmaAllocatorCreateFlags = "VmaAllocatorCreateFlags".enumType
-val VmaDefragmentationFlags = "VmaDefragmentationFlags".enumType
-val VmaDefragmentationMoveOperation = "VmaDefragmentationMoveOperation".enumType
-val VmaMemoryUsage = "VmaMemoryUsage".enumType
-val VmaPoolCreateFlags = "VmaPoolCreateFlags".enumType
+val VmaAllocationCreateFlags = "VmaAllocationCreateFlags".enum
+val VmaAllocatorCreateFlags = "VmaAllocatorCreateFlags".enum
+val VmaDefragmentationFlags = "VmaDefragmentationFlags".enum
+val VmaDefragmentationMoveOperation = "VmaDefragmentationMoveOperation".enum
+val VmaMemoryUsage = "VmaMemoryUsage".enum
+val VmaPoolCreateFlags = "VmaPoolCreateFlags".enum
 val VmaVirtualAllocationCreateFlags = typedef(VkFlags, "VmaVirtualAllocationCreateFlags")
-val VmaVirtualBlockCreateFlagBits = "VmaVirtualBlockCreateFlagBits".enumType
+val VmaVirtualBlockCreateFlagBits = "VmaVirtualBlockCreateFlagBits".enum
 
 val PFN_vmaAllocateDeviceMemoryFunction = Module.VMA.callback {
     void(

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_shader_framebuffer_fetch = "EXTShaderFramebufferFetch".nativeClassGLES("EXT_shader_framebuffer_fetch", postfix = EXT) {
-    IntConstant(
+    ints(
         "FRAGMENT_SHADER_DISCARDS_SAMPLES_EXT"..0x8A52
     )
 }

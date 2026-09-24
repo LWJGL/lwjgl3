@@ -112,130 +112,130 @@ ENABLE_WARNINGS()""")
 
     // YGEnums.h
 
-    EnumConstant(
-        "AlignAuto".enum,
-        "AlignFlexStart".enum,
-        "AlignCenter".enum,
-        "AlignFlexEnd".enum,
-        "AlignStretch".enum,
-        "AlignBaseline".enum,
-        "AlignSpaceBetween".enum,
-        "AlignSpaceAround".enum,
-        "AlignSpaceEvenly".enum
+    YGAlign.values(
+        "AlignAuto",
+        "AlignFlexStart",
+        "AlignCenter",
+        "AlignFlexEnd",
+        "AlignStretch",
+        "AlignBaseline",
+        "AlignSpaceBetween",
+        "AlignSpaceAround",
+        "AlignSpaceEvenly"
     )
 
-    EnumConstant(
-        "BoxSizingBorderBox".enum,
-        "BoxSizingContentBox".enum
+    YGBoxSizing.values(
+        "BoxSizingBorderBox",
+        "BoxSizingContentBox"
     )
 
-    EnumConstant(
-        "DimensionWidth".enum,
-        "DimensionHeight".enum
+    YGDimension.values(
+        "DimensionWidth",
+        "DimensionHeight"
     )
 
-    EnumConstant(
-        "DirectionInherit".enum,
-        "DirectionLTR".enum,
-        "DirectionRTL".enum
+    YGDirection.values(
+        "DirectionInherit",
+        "DirectionLTR",
+        "DirectionRTL"
     )
 
-    EnumConstant(
-        "DisplayFlex".enum,
-        "DisplayNone".enum,
-        "DisplayContents".enum
+    YGDisplay.values(
+        "DisplayFlex",
+        "DisplayNone",
+        "DisplayContents"
     )
 
-    EnumConstant(
-        "EdgeLeft".enum,
-        "EdgeTop".enum,
-        "EdgeRight".enum,
-        "EdgeBottom".enum,
-        "EdgeStart".enum,
-        "EdgeEnd".enum,
-        "EdgeHorizontal".enum,
-        "EdgeVertical".enum,
-        "EdgeAll".enum
+    YGEdge.values(
+        "EdgeLeft",
+        "EdgeTop",
+        "EdgeRight",
+        "EdgeBottom",
+        "EdgeStart",
+        "EdgeEnd",
+        "EdgeHorizontal",
+        "EdgeVertical",
+        "EdgeAll"
     )
 
-    EnumConstant(
-        "ErrataNone".enum("0"),
-        "ErrataStretchFlexBasis".enum("1"),
-        "ErrataAbsolutePositionWithoutInsetsExcludesPadding".enum("2"),
-        "ErrataAbsolutePercentAgainstInnerSize".enum("4"),
-        "ErrataAll".enum("2147483647"),
-        "ErrataClassic".enum("2147483646")
+    YGErrata.values(
+        "ErrataNone".."0",
+        "ErrataStretchFlexBasis".."1",
+        "ErrataAbsolutePositionWithoutInsetsExcludesPadding".."2",
+        "ErrataAbsolutePercentAgainstInnerSize".."4",
+        "ErrataAll".."2147483647",
+        "ErrataClassic".."2147483646"
     )
 
-    EnumConstant(
-        "ExperimentalFeatureWebFlexBasis".enum
+    YGExperimentalFeature.values(
+        "ExperimentalFeatureWebFlexBasis"
     )
 
-    EnumConstant(
-        "FlexDirectionColumn".enum,
-        "FlexDirectionColumnReverse".enum,
-        "FlexDirectionRow".enum,
-        "FlexDirectionRowReverse".enum
+    YGFlexDirection.values(
+        "FlexDirectionColumn",
+        "FlexDirectionColumnReverse",
+        "FlexDirectionRow",
+        "FlexDirectionRowReverse"
     )
 
-    EnumConstant(
-        "GutterColumn".enum,
-        "GutterRow".enum,
-        "GutterAll".enum
+    YGGutter.values(
+        "GutterColumn",
+        "GutterRow",
+        "GutterAll"
     )
 
-    EnumConstant(
-        "JustifyFlexStart".enum,
-        "JustifyCenter".enum,
-        "JustifyFlexEnd".enum,
-        "JustifySpaceBetween".enum,
-        "JustifySpaceAround".enum,
-        "JustifySpaceEvenly".enum
+    YGJustify.values(
+        "JustifyFlexStart",
+        "JustifyCenter",
+        "JustifyFlexEnd",
+        "JustifySpaceBetween",
+        "JustifySpaceAround",
+        "JustifySpaceEvenly"
     )
 
-    EnumConstant(
-        "LogLevelError".enum,
-        "LogLevelWarn".enum,
-        "LogLevelInfo".enum,
-        "LogLevelDebug".enum,
-        "LogLevelVerbose".enum,
-        "LogLevelFatal".enum
+    YGLogLevel.values(
+        "LogLevelError",
+        "LogLevelWarn",
+        "LogLevelInfo",
+        "LogLevelDebug",
+        "LogLevelVerbose",
+        "LogLevelFatal"
     )
 
-    EnumConstant(
-        "MeasureModeUndefined".enum,
-        "MeasureModeExactly".enum,
-        "MeasureModeAtMost".enum
+    YGMeasureMode.values(
+        "MeasureModeUndefined",
+        "MeasureModeExactly",
+        "MeasureModeAtMost"
     )
 
-    EnumConstant(
-        "NodeTypeDefault".enum,
-        "NodeTypeText".enum
+    YGNodeType.values(
+        "NodeTypeDefault",
+        "NodeTypeText"
     )
 
-    EnumConstant(
-        "OverflowVisible".enum,
-        "OverflowHidden".enum,
-        "OverflowScroll".enum
+    YGOverflow.values(
+        "OverflowVisible",
+        "OverflowHidden",
+        "OverflowScroll"
     )
 
-    EnumConstant(
-        "PositionTypeStatic".enum,
-        "PositionTypeRelative".enum,
-        "PositionTypeAbsolute".enum
+    YGPositionType.values(
+        "PositionTypeStatic",
+        "PositionTypeRelative",
+        "PositionTypeAbsolute"
     )
 
-    EnumConstant(
-        "UnitUndefined".enum,
-        "UnitPoint".enum,
-        "UnitPercent".enum,
-        "UnitAuto".enum
+    YGUnit.values(
+        "UnitUndefined",
+        "UnitPoint",
+        "UnitPercent",
+        "UnitAuto"
     )
 
-    EnumConstant(
-        "WrapNoWrap".enum,
-        "WrapWrap".enum,
-        "WrapReverse".enum
+    YGWrap.values(
+        "WrapNoWrap",
+        "WrapWrap",
+        "WrapReverse"
     )
 
     // YGNode.h
@@ -877,7 +877,7 @@ ENABLE_WARNINGS()""")
 
     // YGValue.h
 
-    FloatConstant(
+    floats(
         "Undefined".."Float.NaN"
     )
 

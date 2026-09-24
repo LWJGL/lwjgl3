@@ -9,28 +9,28 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_cooperative_matrix = "KHRCooperativeMatrix".nativeClassVK("KHR_cooperative_matrix", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_COOPERATIVE_MATRIX_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "KHR_COOPERATIVE_MATRIX_EXTENSION_NAME".."VK_KHR_cooperative_matrix"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR".."1000506000",
         "STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_KHR".."1000506001",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR".."1000506002"
     )
 
-    EnumConstant(
+    VkScopeKHR.values(
         "SCOPE_DEVICE_KHR".."1",
         "SCOPE_WORKGROUP_KHR".."2",
         "SCOPE_SUBGROUP_KHR".."3",
         "SCOPE_QUEUE_FAMILY_KHR".."5"
     )
 
-    EnumConstant(
+    VkComponentTypeKHR.values(
         "COMPONENT_TYPE_FLOAT16_KHR".."0",
         "COMPONENT_TYPE_FLOAT32_KHR".."1",
         "COMPONENT_TYPE_FLOAT64_KHR".."2",

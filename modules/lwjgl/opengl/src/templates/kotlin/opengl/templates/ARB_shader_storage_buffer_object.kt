@@ -8,20 +8,20 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_shader_storage_buffer_object = "ARBShaderStorageBufferObject".nativeClassGL("ARB_shader_storage_buffer_object") {
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BUFFER"..0x90D2
     )
 
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BUFFER_BINDING"..0x90D3
     )
 
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BUFFER_START"..0x90D4,
         "SHADER_STORAGE_BUFFER_SIZE"..0x90D5
     )
 
-    IntConstant(
+    ints(
         "MAX_VERTEX_SHADER_STORAGE_BLOCKS"..0x90D6,
         "MAX_GEOMETRY_SHADER_STORAGE_BLOCKS"..0x90D7,
         "MAX_TESS_CONTROL_SHADER_STORAGE_BLOCKS"..0x90D8,
@@ -34,11 +34,11 @@ val ARB_shader_storage_buffer_object = "ARBShaderStorageBufferObject".nativeClas
         "SHADER_STORAGE_BUFFER_OFFSET_ALIGNMENT"..0x90DF
     )
 
-    IntConstant(
+    ints(
         "SHADER_STORAGE_BARRIER_BIT"..0x2000
     )
 
-    IntConstant(
+    ints(
         "MAX_COMBINED_SHADER_OUTPUT_RESOURCES"..0x8F39
     )
 

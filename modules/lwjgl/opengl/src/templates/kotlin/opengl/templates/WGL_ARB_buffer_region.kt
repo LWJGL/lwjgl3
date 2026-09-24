@@ -45,7 +45,7 @@ val WGL_ARB_buffer_region = "WGLARBBufferRegion".nativeClassWGL("WGL_ARB_buffer_
         int("ySrc")
     )
 
-    IntConstant(
+    ints(
         "FRONT_COLOR_BUFFER_BIT_ARB"..0x00000001,
         "BACK_COLOR_BUFFER_BIT_ARB"..0x00000002,
         "DEPTH_BUFFER_BIT_ARB"..0x00000004,

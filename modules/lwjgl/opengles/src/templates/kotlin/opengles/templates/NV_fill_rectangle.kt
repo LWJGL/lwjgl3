@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_fill_rectangle = "NVFillRectangle".nativeClassGLES("NV_fill_rectangle", postfix = NV) {
-    IntConstant(
+    ints(
         "FILL_RECTANGLE_NV"..0x933C
     )
 }

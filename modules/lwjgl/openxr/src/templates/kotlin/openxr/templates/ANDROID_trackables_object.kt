@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_trackables_object = "ANDROIDTrackablesObject".nativeClassXR("ANDROID_trackables_object", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_trackables_object_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_TRACKABLES_OBJECT_EXTENSION_NAME".."XR_ANDROID_trackables_object"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_TRACKABLE_OBJECT_ANDROID".."1000466000",
         "TYPE_TRACKABLE_OBJECT_CONFIGURATION_ANDROID".."1000466001"
     )
 
-    EnumConstant(
+    XrTrackableTypeANDROID.values(
         "TRACKABLE_TYPE_OBJECT_ANDROID".."1000466000"
     )
 
-    EnumConstant(
+    XrObjectLabelANDROID.values(
         "OBJECT_LABEL_UNKNOWN_ANDROID".."0",
         "OBJECT_LABEL_KEYBOARD_ANDROID".."1",
         "OBJECT_LABEL_MOUSE_ANDROID".."2",

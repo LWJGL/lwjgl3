@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_frame_end_info = "MLFrameEndInfo".nativeClassXR("ML_frame_end_info", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_frame_end_info_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_FRAME_END_INFO_EXTENSION_NAME".."XR_ML_frame_end_info"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_FRAME_END_INFO_ML".."1000135000"
     )
 
-    EnumConstant(
-        "FRAME_END_INFO_PROTECTED_BIT_ML".enum(0x00000001),
-        "FRAME_END_INFO_VIGNETTE_BIT_ML".enum(0x00000002)
+    XrFrameEndInfoFlagBitsML.values(
+        "FRAME_END_INFO_PROTECTED_BIT_ML"..0x00000001,
+        "FRAME_END_INFO_VIGNETTE_BIT_ML"..0x00000002
     )
 }

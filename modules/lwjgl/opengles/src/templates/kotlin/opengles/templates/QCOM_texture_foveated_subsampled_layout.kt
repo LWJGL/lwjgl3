@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_texture_foveated_subsampled_layout = "QCOMTextureFoveatedSubsampledLayout".nativeClassGLES("QCOM_texture_foveated_subsampled_layout", postfix = QCOM) {
-    IntConstant(
+    ints(
         "FOVEATION_SUBSAMPLED_LAYOUT_METHOD_BIT_QCOM"..0x4
     )
 
-    IntConstant(
+    ints(
         "MAX_SHADER_SUBSAMPLED_IMAGE_UNITS_QCOM"..0x8FA1
     )
 

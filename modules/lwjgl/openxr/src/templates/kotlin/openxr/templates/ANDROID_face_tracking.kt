@@ -9,38 +9,38 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_face_tracking = "ANDROIDFaceTracking".nativeClassXR("ANDROID_face_tracking", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_face_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_FACE_TRACKING_EXTENSION_NAME".."XR_ANDROID_face_tracking"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_FACE_TRACKER_CREATE_INFO_ANDROID".."1000458000",
         "TYPE_FACE_STATE_GET_INFO_ANDROID".."1000458001",
         "TYPE_FACE_STATE_ANDROID".."1000458002",
         "TYPE_SYSTEM_FACE_TRACKING_PROPERTIES_ANDROID".."1000458003"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SERVICE_NOT_READY_ANDROID".."-1000458000"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_FACE_TRACKER_ANDROID".."1000458000"
     )
 
-    EnumConstant(
+    ints(
         "FACE_PARAMETER_COUNT_ANDROID".."68"
     )
 
-    EnumConstant(
+    ints(
         "FACE_REGION_CONFIDENCE_COUNT_ANDROID".."3"
     )
 
-    EnumConstant(
+    XrFaceParameterIndicesANDROID.values(
         "FACE_PARAMETER_INDICES_BROW_LOWERER_L_ANDROID".."0",
         "FACE_PARAMETER_INDICES_BROW_LOWERER_R_ANDROID".."1",
         "FACE_PARAMETER_INDICES_CHEEK_PUFF_L_ANDROID".."2",
@@ -111,13 +111,13 @@ val ANDROID_face_tracking = "ANDROIDFaceTracking".nativeClassXR("ANDROID_face_tr
         "FACE_PARAMETER_INDICES_TONGUE_DOWN_ANDROID".."67"
     )
 
-    EnumConstant(
+    XrFaceTrackingStateANDROID.values(
         "FACE_TRACKING_STATE_PAUSED_ANDROID".."0",
         "FACE_TRACKING_STATE_STOPPED_ANDROID".."1",
         "FACE_TRACKING_STATE_TRACKING_ANDROID".."2"
     )
 
-    EnumConstant(
+    XrFaceConfidenceRegionsANDROID.values(
         "FACE_CONFIDENCE_REGIONS_LOWER_ANDROID".."0",
         "FACE_CONFIDENCE_REGIONS_LEFT_UPPER_ANDROID".."1",
         "FACE_CONFIDENCE_REGIONS_RIGHT_UPPER_ANDROID".."2"

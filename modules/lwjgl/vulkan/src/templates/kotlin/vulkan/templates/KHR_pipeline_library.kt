@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_pipeline_library = "KHRPipelineLibrary".nativeClassVK("KHR_pipeline_library", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_PIPELINE_LIBRARY_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_PIPELINE_LIBRARY_EXTENSION_NAME".."VK_KHR_pipeline_library"
     )
 
-    EnumConstant(
-        "PIPELINE_CREATE_LIBRARY_BIT_KHR".enum(0x00000800)
+    VkPipelineCreateFlagBits.values(
+        "PIPELINE_CREATE_LIBRARY_BIT_KHR"..0x00000800
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PIPELINE_LIBRARY_CREATE_INFO_KHR".."1000290000"
     )
 }

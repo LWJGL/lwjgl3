@@ -13,7 +13,7 @@ val LLVMDisassembler = "LLVMDisassembler".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    IntConstant(
+    ints(
         "Disassembler_VariantKind_None".."0",
         "Disassembler_VariantKind_ARM_HI16".."1",
         "Disassembler_VariantKind_ARM_LO16".."2",
@@ -37,7 +37,7 @@ val LLVMDisassembler = "LLVMDisassembler".nativeClass(
         "Disassembler_ReferenceType_DeMangled_Name".."9"
     )
 
-    LongConstant( 
+    longs(
 
         "Disassembler_ReferenceType_In_ARM64_ADRP".."0x100000001L",
         "Disassembler_ReferenceType_In_ARM64_ADDXri".."0x100000002L",
@@ -46,7 +46,7 @@ val LLVMDisassembler = "LLVMDisassembler".nativeClass(
         "Disassembler_ReferenceType_In_ARM64_ADR".."0x100000005L"
     )
 
-    IntConstant(
+    ints(
         "Disassembler_Option_UseMarkup".."1",
         "Disassembler_Option_PrintImmHex".."2",
         "Disassembler_Option_AsmPrinterVariant".."4",

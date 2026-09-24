@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_gl_colorspace_scrgb = "EXTGLColorspaceSCRGB".nativeClassEGL("EXT_gl_colorspace_scrgb", postfix = EXT) {
-    IntConstant(
+    ints(
         "GL_COLORSPACE_SCRGB_EXT"..0x3351
     )
 }

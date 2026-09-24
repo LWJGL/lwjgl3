@@ -8,19 +8,19 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val IMG_multisampled_render_to_texture = "IMGMultisampledRenderToTexture".nativeClassGLES("IMG_multisampled_render_to_texture", postfix = IMG) {
-    IntConstant(
+    ints(
         "RENDERBUFFER_SAMPLES_IMG"..0x9133
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_INCOMPLETE_MULTISAMPLE_IMG"..0x9134
     )
 
-    IntConstant(
+    ints(
         "MAX_SAMPLES_IMG"..0x9135
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_SAMPLES_IMG"..0x9136
     )
 

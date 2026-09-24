@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val KHR_blend_equation_advanced = "KHRBlendEquationAdvanced".nativeClassGLES("KHR_blend_equation_advanced", postfix = KHR) {
-    IntConstant(
+    ints(
         "MULTIPLY_KHR"..0x9294,
         "SCREEN_KHR"..0x9295,
         "OVERLAY_KHR"..0x9296,
@@ -30,7 +30,7 @@ val KHR_blend_equation_advanced = "KHRBlendEquationAdvanced".nativeClassGLES("KH
 }
 
 val KHR_blend_equation_advanced_coherent = "KHRBlendEquationAdvancedCoherent".nativeClassGLES("KHR_blend_equation_advanced_coherent", postfix = KHR) {
-    IntConstant(
+    ints(
         "BLEND_ADVANCED_COHERENT_KHR"..0x9285
     )
 }

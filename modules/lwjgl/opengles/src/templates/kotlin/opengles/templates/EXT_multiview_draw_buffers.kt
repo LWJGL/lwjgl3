@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_multiview_draw_buffers = "EXTMultiviewDrawBuffers".nativeClassGLES("EXT_multiview_draw_buffers", postfix = EXT) {
-    IntConstant(
+    ints(
         "COLOR_ATTACHMENT_EXT"..0x90F0,
         "MULTIVIEW_EXT"..0x90F1
     )
 
-    IntConstant(
+    ints(
         "DRAW_BUFFER_EXT"..0x0C01,
         "READ_BUFFER_EXT"..0x0C02
     )
 
-    IntConstant(
+    ints(
         "MAX_MULTIVIEW_BUFFERS_EXT"..0x90F2
     )
 

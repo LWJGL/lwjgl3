@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_explicit_uniform_location = "ARBExplicitUniformLocation".nativeClassGL("ARB_explicit_uniform_location") {
-    IntConstant(
+    ints(
         "MAX_UNIFORM_LOCATIONS"..0x826E
     )
 }

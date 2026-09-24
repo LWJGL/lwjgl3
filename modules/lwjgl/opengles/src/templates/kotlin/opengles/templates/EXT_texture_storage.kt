@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_storage = "EXTTextureStorage".nativeClassGLES("EXT_texture_storage", postfix = EXT) {
-    IntConstant(
+    ints(
         "TEXTURE_IMMUTABLE_FORMAT_EXT"..0x912F
     )
 
-    IntConstant(
+    ints(
         "ALPHA8_EXT"..0x803C,
         "LUMINANCE8_EXT"..0x8040,
         "LUMINANCE8_ALPHA8_EXT"..0x8045,

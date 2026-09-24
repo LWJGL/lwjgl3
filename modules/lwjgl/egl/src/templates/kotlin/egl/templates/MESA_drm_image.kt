@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val MESA_drm_image = "MESADRMImage".nativeClassEGL("MESA_drm_image", postfix = MESA) {
-    IntConstant(
+    ints(
         "DRM_BUFFER_FORMAT_MESA"..0x31D0,
         "DRM_BUFFER_USE_MESA"..0x31D1,
         "DRM_BUFFER_FORMAT_ARGB32_MESA"..0x31D2,

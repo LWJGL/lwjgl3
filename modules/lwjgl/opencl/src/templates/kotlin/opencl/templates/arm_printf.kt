@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val arm_printf = "ARMPrintf".nativeClassCL("arm_printf", ARM) {
-    LongConstant(
+    longs(
         "PRINTF_CALLBACK_ARM"..0x40B0L,
         "PRINTF_BUFFERSIZE_ARM"..0x40B1L
     )

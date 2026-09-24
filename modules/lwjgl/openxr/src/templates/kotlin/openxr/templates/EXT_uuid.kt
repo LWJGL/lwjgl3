@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_uuid = "EXTUUIUD".nativeClassXR("EXT_uuid", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_uuid_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_UUID_EXTENSION_NAME".."XR_EXT_uuid"
     )
 
-    EnumConstant(
+    ints(
         "UUID_SIZE_EXT".."16"
     )
 }

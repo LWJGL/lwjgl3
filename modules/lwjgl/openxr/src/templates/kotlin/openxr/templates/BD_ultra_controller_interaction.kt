@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val BD_ultra_controller_interaction = "BDUltraControllerInteraction".nativeClassXR("BD_ultra_controller_interaction", type = "instance", postfix = "BD") {
-    IntConstant(
+    ints(
         "BD_ultra_controller_interaction_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "BD_ULTRA_CONTROLLER_INTERACTION_EXTENSION_NAME".."XR_BD_ultra_controller_interaction"
     )
 }

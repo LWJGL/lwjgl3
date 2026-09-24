@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_recommended_layer_resolution = "METARecommendedLayerResolution".nativeClassXR("META_recommended_layer_resolution", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_recommended_layer_resolution_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_RECOMMENDED_LAYER_RESOLUTION_EXTENSION_NAME".."XR_META_recommended_layer_resolution"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_RECOMMENDED_LAYER_RESOLUTION_META".."1000254000",
         "TYPE_RECOMMENDED_LAYER_RESOLUTION_GET_INFO_META".."1000254001"
     )

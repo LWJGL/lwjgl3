@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_sparse_buffer = "ARBSparseBuffer".nativeClassGL("ARB_sparse_buffer", postfix = ARB) {
-    IntConstant(
+    ints(
         "SPARSE_STORAGE_BIT_ARB"..0x0400
     )
 
-    IntConstant(
+    ints(
         "SPARSE_BUFFER_PAGE_SIZE_ARB"..0x82F8
     )
 

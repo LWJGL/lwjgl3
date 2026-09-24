@@ -9,26 +9,26 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_face_tracking2 = "FBFaceTracking2".nativeClassXR("FB_face_tracking2", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_face_tracking2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_FACE_TRACKING2_EXTENSION_NAME".."XR_FB_face_tracking2"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_FACE_TRACKER2_FB".."1000287012"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_FACE_TRACKING_PROPERTIES2_FB".."1000287013",
         "TYPE_FACE_TRACKER_CREATE_INFO2_FB".."1000287014",
         "TYPE_FACE_EXPRESSION_INFO2_FB".."1000287015",
         "TYPE_FACE_EXPRESSION_WEIGHTS2_FB".."1000287016"
     )
 
-    EnumConstant(
+    XrFaceExpression2FB.values(
         "FACE_EXPRESSION2_BROW_LOWERER_L_FB".."0",
         "FACE_EXPRESSION2_BROW_LOWERER_R_FB".."1",
         "FACE_EXPRESSION2_CHEEK_PUFF_L_FB".."2",
@@ -102,16 +102,16 @@ val FB_face_tracking2 = "FBFaceTracking2".nativeClassXR("FB_face_tracking2", typ
         "FACE_EXPRESSION2_COUNT_FB".."70"
     )
 
-    EnumConstant(
+    XrFaceExpressionSet2FB.values(
         "FACE_EXPRESSION_SET2_DEFAULT_FB".."0"
     )
 
-    EnumConstant(
+    XrFaceTrackingDataSource2FB.values(
         "FACE_TRACKING_DATA_SOURCE2_VISUAL_FB".."0",
         "FACE_TRACKING_DATA_SOURCE2_AUDIO_FB".."1"
     )
 
-    EnumConstant(
+    XrFaceConfidence2FB.values(
         "FACE_CONFIDENCE2_LOWER_FACE_FB".."0",
         "FACE_CONFIDENCE2_UPPER_FACE_FB".."1",
         "FACE_CONFIDENCE2_COUNT_FB".."2"

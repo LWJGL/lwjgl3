@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_filter_anisotropic = "EXTTextureFilterAnisotropic".nativeClassGLES("EXT_texture_filter_anisotropic", postfix = EXT) {
-    IntConstant(
+    ints(
         "TEXTURE_MAX_ANISOTROPY_EXT"..0x84FE
     )
 
-    IntConstant(
+    ints(
         "MAX_TEXTURE_MAX_ANISOTROPY_EXT"..0x84FF
     )
 }

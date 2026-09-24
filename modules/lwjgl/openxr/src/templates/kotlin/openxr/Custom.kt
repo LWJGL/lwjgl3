@@ -110,11 +110,11 @@ fun templateCustomization() {
     generateDispatchableHandle(XrWorldMeshDetectorML, XrSession)
 
     XR10.apply {
-        LongConstant(
+        longs(
             "CURRENT_API_VERSION".."XR_MAKE_VERSION(1, 1, 63)"
         )
 
-        LongConstant(
+        longs(
             "API_VERSION_1_0".."XR_MAKE_VERSION(1, 0, XR_VERSION_PATCH(XR_CURRENT_API_VERSION))"
         )
 
@@ -152,7 +152,7 @@ fun templateCustomization() {
             noPrefix = true
         )
 
-        IntConstant(
+        ints(
             "USE_GRAPHICS_API_OPENGL".."0",
             "USE_GRAPHICS_API_OPENGL_ES".."0",
             "USE_GRAPHICS_API_VULKAN".."0",
@@ -164,7 +164,7 @@ fun templateCustomization() {
             "USE_PLATFORM_WAYLAND".."0",
         )
 
-        LongConstant(
+        longs(
             "NULL_HANDLE"..0L,
             "NULL_PATH"..0L,
             "NULL_SYSTEM_ID"..0L,
@@ -174,11 +174,11 @@ fun templateCustomization() {
             "MAX_EVENT_DATA_SIZE".."XrEventDataBuffer.SIZEOF"
         )
 
-        FloatConstant(
+        floats(
             "FREQUENCY_UNSPECIFIED".."0f"
         )
 
-        IntConstant(
+        ints(
             "TRUE".."1",
             "FALSE".."0",
             "MAX_EXTENSION_NAME_SIZE".."128",
@@ -229,54 +229,54 @@ fun templateCustomization() {
     XR11.apply {
         javaImport("static org.lwjgl.openxr.XR10.*")
 
-        LongConstant(
+        longs(
             "API_VERSION_1_1".."XR_MAKE_VERSION(1, 1, XR_VERSION_PATCH(XR_CURRENT_API_VERSION))"
         )
 
-        IntConstant(
+        ints(
             "UUID_SIZE".."16"
         )
     }
 
     EXT_hand_tracking.apply {
-        IntConstant(
+        ints(
             "HAND_JOINT_COUNT_EXT".."26"
         )
     }
 
     MSFT_controller_model.apply {
-        LongConstant(
+        longs(
             "NULL_CONTROLLER_MODEL_KEY_MSFT"..0L
         )
     }
 
     FB_render_model.apply {
-        LongConstant(
+        longs(
             "NULL_RENDER_MODEL_KEY_FB"..0L
         )
     }
 
     HTC_body_tracking.apply {
-        IntConstant(
+        ints(
             "BODY_JOINT_COUNT_HTC"..26
         )
     }
 
     HTC_facial_tracking.apply {
-        IntConstant(
+        ints(
             "FACIAL_EXPRESSION_EYE_COUNT_HTC"..14,
             "FACIAL_EXPRESSION_LIP_COUNT_HTC"..37
         )
     }
 
     FB_haptic_amplitude_envelope.apply {
-        IntConstant(
+        ints(
             "MAX_HAPTIC_AMPLITUDE_ENVELOPE_SAMPLES_FB"..4000
         )
     }
 
     FB_haptic_pcm.apply {
-        IntConstant(
+        ints(
             "MAX_HAPTIC_PCM_BUFFER_SIZE_FB"..4000
         )
     }

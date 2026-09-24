@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val GOOGLE_display_timing = "GOOGLEDisplayTiming".nativeClassVK("GOOGLE_display_timing", type = "device", postfix = "GOOGLE") {
-    IntConstant(
+    ints(
         "GOOGLE_DISPLAY_TIMING_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "GOOGLE_DISPLAY_TIMING_EXTENSION_NAME".."VK_GOOGLE_display_timing"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PRESENT_TIMES_INFO_GOOGLE".."1000092000"
     )
 

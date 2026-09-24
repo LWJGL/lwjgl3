@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_vertex_array_object = "APPLEVertexArrayObject".nativeClassGL("APPLE_vertex_array_object") {
-    IntConstant(
+    ints(
         "VERTEX_ARRAY_BINDING_APPLE"..0x85B5
     )
 

@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val HTC_anchor = "HTCAnchor".nativeClassXR("HTC_anchor", type = "instance", postfix = "HTC") {
-    IntConstant(
+    ints(
         "HTC_anchor_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "HTC_ANCHOR_EXTENSION_NAME".."XR_HTC_anchor"
     )
 
-    EnumConstant(
+    ints(
         "MAX_SPATIAL_ANCHOR_NAME_SIZE_HTC".."256"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_ANCHOR_PROPERTIES_HTC".."1000319000",
         "TYPE_SPATIAL_ANCHOR_CREATE_INFO_HTC".."1000319001"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_NOT_AN_ANCHOR_HTC".."-1000319000"
     )
 

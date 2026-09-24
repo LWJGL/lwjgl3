@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val SONY_swapchain_color_space = "SONYSwapchainColorSpace".nativeClassXR("SONY_swapchain_color_space", type = "instance", postfix = "SONY") {
-    IntConstant(
+    ints(
         "SONY_swapchain_color_space_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "SONY_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME".."XR_SONY_swapchain_color_space"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COLOR_SPACES_ENUMERATE_INFO_SONY".."1000776000",
         "TYPE_SWAPCHAIN_CREATE_INFO_COLOR_SPACE_SONY".."1000776001"
     )
 
-    EnumConstant(
+    XrColorSpaceSONY.values(
         "COLOR_SPACE_SRGB_NONLINEAR_SONY".."0",
         "COLOR_SPACE_DISPLAY_P3_LINEAR_SONY".."1",
         "COLOR_SPACE_DISPLAY_P3_NONLINEAR_SONY".."2",

@@ -341,7 +341,7 @@ public final class HelloLibIOURing {
                         .flags((byte)(IOSQE_FIXED_FILE | IOSQE_ASYNC))
                         .fd(0)
                         .off(offset)
-                        .opcode(IORING_OP_READ)
+                        .opcode((byte)IORING_OP_READ)
                         .buf_index((short)0)
                         .addr(addr)
                         .len(bytesToRead)

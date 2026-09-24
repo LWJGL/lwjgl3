@@ -58,7 +58,7 @@ val CoreFoundation = "CoreFoundation".nativeClass(Module.CORE_MACOS, nativeSubPa
     // -----------------------------------------------
     // CFString.h
 
-    IntConstant(
+    ints(
         "kCFStringEncodingASCII"..0x0600,
         "kCFStringEncodingUTF8"..0x08000100
     )
@@ -75,7 +75,7 @@ val CoreFoundation = "CoreFoundation".nativeClass(Module.CORE_MACOS, nativeSubPa
     // -----------------------------------------------
     // CFURL.h
 
-    IntConstant(
+    ints(
         "kCFURLPOSIXPathStyle".."0"
     )
 

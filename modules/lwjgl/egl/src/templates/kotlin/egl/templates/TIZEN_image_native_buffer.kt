@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val TIZEN_image_native_buffer = "TIZENImageNativeBuffer".nativeClassEGL("TIZEN_image_native_buffer", postfix = TIZEN) {
-    IntConstant(
+    ints(
         "NATIVE_BUFFER_TIZEN"..0x32A0
     )
 }

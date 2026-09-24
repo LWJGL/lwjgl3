@@ -9,7 +9,7 @@ import opengl.*
 import core.windows.*
 
 val WGL_ARB_pixel_format = "WGLARBPixelFormat".nativeClassWGL("WGL_ARB_pixel_format", ARB) {
-    IntConstant(
+    ints(
         "NUMBER_PIXEL_FORMATS_ARB"..0x2000,
         "DRAW_TO_WINDOW_ARB"..0x2001,
         "DRAW_TO_BITMAP_ARB"..0x2002,
@@ -53,7 +53,7 @@ val WGL_ARB_pixel_format = "WGLARBPixelFormat".nativeClassWGL("WGL_ARB_pixel_for
         "AUX_BUFFERS_ARB"..0x2024
     )
 
-    IntConstant(
+    ints(
         "NO_ACCELERATION_ARB"..0x2025,
         "GENERIC_ACCELERATION_ARB"..0x2026,
         "FULL_ACCELERATION_ARB"..0x2027,

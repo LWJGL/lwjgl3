@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val META_spatial_entity_room_mesh = "METASpatialEntityRoomMesh".nativeClassXR("META_spatial_entity_room_mesh", type = "instance", postfix = "META") {
-    IntConstant(
+    ints(
         "META_spatial_entity_room_mesh_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "META_SPATIAL_ENTITY_ROOM_MESH_EXTENSION_NAME".."XR_META_spatial_entity_room_mesh"
     )
 
-    EnumConstant(
+    XrSpaceComponentTypeFB.values(
         "SPACE_COMPONENT_TYPE_ROOM_MESH_META".."1000553000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_ROOM_MESH_FACE_INDICES_META".."1000553000",
         "TYPE_SPACE_ROOM_MESH_GET_INFO_META".."1000553001",
         "TYPE_ROOM_MESH_META".."1000553002"

@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_gcn_shader = "AMDGCNShader".nativeClassVK("AMD_gcn_shader", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_GCN_SHADER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_GCN_SHADER_EXTENSION_NAME".."VK_AMD_gcn_shader"
     )
 }

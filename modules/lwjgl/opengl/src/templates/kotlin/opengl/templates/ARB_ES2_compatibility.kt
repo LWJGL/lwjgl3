@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_ES2_compatibility = "ARBES2Compatibility".nativeClassGL("ARB_ES2_compatibility") {
-    IntConstant(
+    ints(
         "SHADER_COMPILER"..0x8DFA,
         "SHADER_BINARY_FORMATS"..0x8DF8,
         "NUM_SHADER_BINARY_FORMATS"..0x8DF9,
@@ -19,11 +19,11 @@ val ARB_ES2_compatibility = "ARBES2Compatibility".nativeClassGL("ARB_ES2_compati
         "IMPLEMENTATION_COLOR_READ_FORMAT"..0x8B9B
     )
 
-    IntConstant(
+    ints(
         "FIXED"..0x140C
     )
 
-    IntConstant(
+    ints(
         "LOW_FLOAT"..0x8DF0,
         "MEDIUM_FLOAT"..0x8DF1,
         "HIGH_FLOAT"..0x8DF2,
@@ -32,7 +32,7 @@ val ARB_ES2_compatibility = "ARBES2Compatibility".nativeClassGL("ARB_ES2_compati
         "HIGH_INT"..0x8DF5
     )
 
-    IntConstant(
+    ints(
         "RGB565"..0x8D62
     )
 

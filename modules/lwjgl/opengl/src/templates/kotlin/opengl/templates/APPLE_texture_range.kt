@@ -8,21 +8,21 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val APPLE_texture_range = "APPLETextureRange".nativeClassGL("APPLE_texture_range") {
-    IntConstant(
+    ints(
         "TEXTURE_STORAGE_HINT_APPLE"..0x85BC
     )
 
-    IntConstant(
+    ints(
         "STORAGE_PRIVATE_APPLE"..0x85BD,
         "STORAGE_CACHED_APPLE"..0x85BE,
         "STORAGE_SHARED_APPLE"..0x85BF
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_RANGE_LENGTH_APPLE"..0x85B7
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_RANGE_POINTER_APPLE"..0x85B8
     )
 

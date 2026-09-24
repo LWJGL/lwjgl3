@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val ALC_SOFT_output_limiter = "SOFTOutputLimiter".nativeClassALC("SOFT_output_limiter") {
-    IntConstant(
+    ints(
         "OUTPUT_LIMITER_SOFT"..0x199A
     )
 }

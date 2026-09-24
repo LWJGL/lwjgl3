@@ -18,23 +18,23 @@ val LibURing = "LibURing".nativeClass(Module.CORE_LINUX_LIBURING, nativeSubPath 
 ENABLE_WARNINGS()""")
     javaImport("org.lwjgl.system.linux.*")
 
-    LongConstant("LIBURING_UDATA_TIMEOUT".."-1L")
+    longs("LIBURING_UDATA_TIMEOUT".."-1L")
 
     // bpf_filter.h
 
-    EnumConstant(
-        "BPF_FILTER_DENY_REST".enum("1"),
-        "BPF_FILTER_SZ_STRICT".enum
+    enum.values(
+        "BPF_FILTER_DENY_REST".."1",
+        "BPF_FILTER_SZ_STRICT"
     )
 
-    EnumConstant(
-        "BPF_CMD_FILTER".enum("1")
+    enum.values(
+        "BPF_CMD_FILTER".."1"
     )
 
     // query.h
 
-    EnumConstant(
-        "QUERY_OPCODES".enum("0")
+    enum.values(
+        "QUERY_OPCODES".."0"
     )
 
     io_uring_probe.p(

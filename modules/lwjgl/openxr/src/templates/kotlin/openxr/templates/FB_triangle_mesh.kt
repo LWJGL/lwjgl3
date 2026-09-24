@@ -9,27 +9,27 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_triangle_mesh = "FBTriangleMesh".nativeClassXR("FB_triangle_mesh", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_triangle_mesh_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "FB_TRIANGLE_MESH_EXTENSION_NAME".."XR_FB_triangle_mesh"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_TRIANGLE_MESH_CREATE_INFO_FB".."1000117001"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_TRIANGLE_MESH_FB".."1000117000"
     )
 
-    EnumConstant(
-        "TRIANGLE_MESH_MUTABLE_BIT_FB".enum(0x00000001)
+    XrTriangleMeshFlagBitsFB.values(
+        "TRIANGLE_MESH_MUTABLE_BIT_FB"..0x00000001
     )
 
-    EnumConstant(
+    XrWindingOrderFB.values(
         "WINDING_ORDER_UNKNOWN_FB".."0",
         "WINDING_ORDER_CW_FB".."1",
         "WINDING_ORDER_CCW_FB".."2"

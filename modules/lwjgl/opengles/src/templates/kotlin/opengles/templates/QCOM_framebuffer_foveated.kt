@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_framebuffer_foveated = "QCOMFramebufferFoveated".nativeClassGLES("QCOM_framebuffer_foveated", postfix = QCOM) {
-    IntConstant(
+    ints(
         "FOVEATION_ENABLE_BIT_QCOM"..0x1,
         "FOVEATION_SCALED_BIN_METHOD_BIT_QCOM"..0x2
     )

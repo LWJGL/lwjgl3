@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_sync = "NVSync".nativeClassEGL("NV_sync", postfix = NV) {
-    IntConstant(
+    ints(
         "SYNC_PRIOR_COMMANDS_COMPLETE_NV"..0x30E6,
         "SYNC_STATUS_NV"..0x30E7,
         "SIGNALED_NV"..0x30E8,
@@ -23,7 +23,7 @@ val NV_sync = "NVSync".nativeClassEGL("NV_sync", postfix = NV) {
         "SYNC_FENCE_NV"..0x30EF
     )
 
-    LongConstant(
+    longs(
         "FOREVER_NV".."0xFFFFFFFFFFFFFFFFL",
         "NO_SYNC_NV"..0L
     )

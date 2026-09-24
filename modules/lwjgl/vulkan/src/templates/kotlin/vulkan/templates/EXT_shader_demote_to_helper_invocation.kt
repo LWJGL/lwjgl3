@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_shader_demote_to_helper_invocation = "EXTShaderDemoteToHelperInvocation".nativeClassVK("EXT_shader_demote_to_helper_invocation", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_SHADER_DEMOTE_TO_HELPER_INVOCATION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SHADER_DEMOTE_TO_HELPER_INVOCATION_EXTENSION_NAME".."VK_EXT_shader_demote_to_helper_invocation"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES_EXT".."1000276000"
     )
 }

@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_extended_get = "QCOMExtendedGet".nativeClassGLES("QCOM_extended_get", postfix = QCOM) {
-    IntConstant(
+    ints(
         "TEXTURE_WIDTH_QCOM"..0x8BD2,
         "TEXTURE_HEIGHT_QCOM"..0x8BD3,
         "TEXTURE_DEPTH_QCOM"..0x8BD4,
@@ -21,7 +21,7 @@ val QCOM_extended_get = "QCOMExtendedGet".nativeClassGLES("QCOM_extended_get", p
         "TEXTURE_OBJECT_VALID_QCOM"..0x8BDB
     )
 
-    IntConstant(
+    ints(
         "STATE_RESTORE"..0x8BDC
     )
 

@@ -16,25 +16,25 @@ val XrSwapchain = XR_DEFINE_HANDLE("XrSwapchain")
 val XrActionSet = XR_DEFINE_HANDLE("XrActionSet")
 
 // Enum types
-val XrResult = "XrResult".enumType
-val XrStructureType = "XrStructureType".enumType
-val XrInstanceCreateFlagBits = "XrInstanceCreateFlagBits".enumType
-val XrFormFactor = "XrFormFactor".enumType
-val XrEnvironmentBlendMode = "XrEnvironmentBlendMode".enumType
-val XrSessionCreateFlagBits = "XrSessionCreateFlagBits".enumType
-val XrViewConfigurationType = "XrViewConfigurationType".enumType
-val XrReferenceSpaceType = "XrReferenceSpaceType".enumType
-val XrSpaceLocationFlagBits = "XrSpaceLocationFlagBits".enumType
-val XrSpaceVelocityFlagBits = "XrSpaceVelocityFlagBits".enumType
-val XrSwapchainCreateFlagBits = "XrSwapchainCreateFlagBits".enumType
-val XrSwapchainUsageFlagBits = "XrSwapchainUsageFlagBits".enumType
-val XrCompositionLayerFlagBits = "XrCompositionLayerFlagBits".enumType
-val XrEyeVisibility = "XrEyeVisibility".enumType
-val XrViewStateFlagBits = "XrViewStateFlagBits".enumType
-val XrActionType = "XrActionType".enumType
-val XrInputSourceLocalizedNameFlagBits = "XrInputSourceLocalizedNameFlagBits".enumType
-val XrSessionState = "XrSessionState".enumType
-val XrObjectType = "XrObjectType".enumType
+val XrResult = "XrResult".enum
+val XrStructureType = "XrStructureType".enum
+val XrInstanceCreateFlagBits = "XrInstanceCreateFlagBits".enum(XrFlags64)
+val XrFormFactor = "XrFormFactor".enum
+val XrEnvironmentBlendMode = "XrEnvironmentBlendMode".enum
+val XrSessionCreateFlagBits = "XrSessionCreateFlagBits".enum(XrFlags64)
+val XrViewConfigurationType = "XrViewConfigurationType".enum
+val XrReferenceSpaceType = "XrReferenceSpaceType".enum
+val XrSpaceLocationFlagBits = "XrSpaceLocationFlagBits".enum(XrFlags64)
+val XrSpaceVelocityFlagBits = "XrSpaceVelocityFlagBits".enum(XrFlags64)
+val XrSwapchainCreateFlagBits = "XrSwapchainCreateFlagBits".enum(XrFlags64)
+val XrSwapchainUsageFlagBits = "XrSwapchainUsageFlagBits".enum(XrFlags64)
+val XrCompositionLayerFlagBits = "XrCompositionLayerFlagBits".enum(XrFlags64)
+val XrEyeVisibility = "XrEyeVisibility".enum
+val XrViewStateFlagBits = "XrViewStateFlagBits".enum(XrFlags64)
+val XrActionType = "XrActionType".enum
+val XrInputSourceLocalizedNameFlagBits = "XrInputSourceLocalizedNameFlagBits".enum(XrFlags64)
+val XrSessionState = "XrSessionState".enum
+val XrObjectType = "XrObjectType".enum
 
 // Bitmask types
 val XrInstanceCreateFlags = typedef(XrFlags64, "XrInstanceCreateFlags")

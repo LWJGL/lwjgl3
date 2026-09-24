@@ -8,13 +8,13 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_extended_versioning = "KHRExtendedVersioning".nativeClassCL("khr_extended_versioning", KHR) {
-    IntConstant(
+    ints(
         "VERSION_MAJOR_BITS_KHR".."10",
         "VERSION_MINOR_BITS_KHR ".."10",
         "VERSION_PATCH_BITS_KHR ".."12",
     )
 
-    IntConstant(
+    ints(
         "VERSION_MAJOR_MASK_KHR".."((1 << CL_VERSION_MAJOR_BITS_KHR) - 1)",
         "VERSION_MINOR_MASK_KHR".."((1 << CL_VERSION_MINOR_BITS_KHR) - 1)",
         "VERSION_PATCH_MASK_KHR".."((1 << CL_VERSION_PATCH_BITS_KHR) - 1)"
@@ -44,31 +44,31 @@ val khr_extended_versioning = "KHRExtendedVersioning".nativeClassCL("khr_extende
         noPrefix = true
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_NUMERIC_VERSION_KHR"..0x0906
     )
 
-    IntConstant(
+    ints(
         "PLATFORM_EXTENSIONS_WITH_VERSION_KHR"..0x0907
     )
 
-    IntConstant(
+    ints(
         "DEVICE_NUMERIC_VERSION_KHR"..0x105E
     )
 
-    IntConstant(
+    ints(
         "DEVICE_OPENCL_C_NUMERIC_VERSION_KHR"..0x105F
     )
 
-    IntConstant(
+    ints(
         "DEVICE_EXTENSIONS_WITH_VERSION_KHR"..0x1060
     )
 
-    IntConstant(
+    ints(
         "DEVICE_ILS_WITH_VERSION_KHR"..0x1061
     )
 
-    IntConstant(
+    ints(
         "DEVICE_BUILT_IN_KERNELS_WITH_VERSION_KHR"..0x1062
     )
 }

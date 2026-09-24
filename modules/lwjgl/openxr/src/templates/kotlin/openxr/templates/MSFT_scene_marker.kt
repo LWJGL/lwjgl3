@@ -9,37 +9,37 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_scene_marker = "MSFTSceneMarker".nativeClassXR("MSFT_scene_marker", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_scene_marker_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "MSFT_SCENE_MARKER_EXTENSION_NAME".."XR_MSFT_scene_marker"
     )
 
-    EnumConstant(
+    XrSceneComputeFeatureMSFT.values(
         "SCENE_COMPUTE_FEATURE_MARKER_MSFT".."1000147000"
     )
 
-    EnumConstant(
+    XrSceneComponentTypeMSFT.values(
         "SCENE_COMPONENT_TYPE_MARKER_MSFT".."1000147000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SCENE_MARKERS_MSFT".."1000147000",
         "TYPE_SCENE_MARKER_TYPE_FILTER_MSFT".."1000147001",
         "TYPE_SCENE_MARKER_QR_CODES_MSFT".."1000147002"
     )
 
-    EnumConstant(
+    XrResult.values(
         "SCENE_MARKER_DATA_NOT_STRING_MSFT".."1000147000"
     )
 
-    EnumConstant(
+    XrSceneMarkerTypeMSFT.values(
         "SCENE_MARKER_TYPE_QR_CODE_MSFT".."1"
     )
 
-    EnumConstant(
+    XrSceneMarkerQRCodeSymbolTypeMSFT.values(
         "SCENE_MARKER_QR_CODE_SYMBOL_TYPE_QR_CODE_MSFT".."1",
         "SCENE_MARKER_QR_CODE_SYMBOL_TYPE_MICRO_QR_CODE_MSFT".."2"
     )

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_fill_rectangle = "NVFillRectangle".nativeClassVK("NV_fill_rectangle", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_FILL_RECTANGLE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_FILL_RECTANGLE_EXTENSION_NAME".."VK_NV_fill_rectangle"
     )
 
-    EnumConstant(
+    VkPolygonMode.values(
         "POLYGON_MODE_FILL_RECTANGLE_NV".."1000153000"
     )
 }

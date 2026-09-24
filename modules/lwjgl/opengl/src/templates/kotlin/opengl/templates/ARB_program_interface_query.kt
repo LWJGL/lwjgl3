@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_program_interface_query = "ARBProgramInterfaceQuery".nativeClassGL("ARB_program_interface_query") {
-    IntConstant(
+    ints(
         "UNIFORM"..0x92E1,
         "UNIFORM_BLOCK"..0x92E2,
         "PROGRAM_INPUT"..0x92E3,
@@ -30,14 +30,14 @@ val ARB_program_interface_query = "ARBProgramInterfaceQuery".nativeClassGL("ARB_
         "TRANSFORM_FEEDBACK_VARYING"..0x92F4
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_RESOURCES"..0x92F5,
         "MAX_NAME_LENGTH"..0x92F6,
         "MAX_NUM_ACTIVE_VARIABLES"..0x92F7,
         "MAX_NUM_COMPATIBLE_SUBROUTINES"..0x92F8
     )
 
-    IntConstant(
+    ints(
         "NAME_LENGTH"..0x92F9,
         "TYPE"..0x92FA,
         "ARRAY_SIZE"..0x92FB,

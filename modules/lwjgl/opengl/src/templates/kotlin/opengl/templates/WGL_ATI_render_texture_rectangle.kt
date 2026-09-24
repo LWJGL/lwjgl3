@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val WGL_ATI_render_texture_rectangle = "WGLATIRenderTextureRectangle".nativeClassWGL("WGL_ATI_render_texture_rectangle", postfix = ATI) {
-    IntConstant(
+    ints(
         "TEXTURE_RECTANGLE_ATI"..0x21A5
     )
 }

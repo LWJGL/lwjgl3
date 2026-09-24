@@ -8,35 +8,35 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_multisample = "ARBTextureMultisample".nativeClassGL("ARB_texture_multisample") {
-    IntConstant(
+    ints(
         "SAMPLE_POSITION"..0x8E50
     )
 
-    IntConstant(
+    ints(
         "SAMPLE_MASK"..0x8E51
     )
 
-    IntConstant(
+    ints(
         "SAMPLE_MASK_VALUE"..0x8E52
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_2D_MULTISAMPLE"..0x9100
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_2D_MULTISAMPLE"..0x9101
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_2D_MULTISAMPLE_ARRAY"..0x9102
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_2D_MULTISAMPLE_ARRAY"..0x9103
     )
 
-    IntConstant(
+    ints(
         "MAX_SAMPLE_MASK_WORDS"..0x8E59,
         "MAX_COLOR_TEXTURE_SAMPLES"..0x910E,
         "MAX_DEPTH_TEXTURE_SAMPLES"..0x910F,
@@ -45,12 +45,12 @@ val ARB_texture_multisample = "ARBTextureMultisample".nativeClassGL("ARB_texture
         "TEXTURE_BINDING_2D_MULTISAMPLE_ARRAY"..0x9105
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_SAMPLES"..0x9106,
         "TEXTURE_FIXED_SAMPLE_LOCATIONS"..0x9107
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_2D_MULTISAMPLE"..0x9108,
         "INT_SAMPLER_2D_MULTISAMPLE"..0x9109,
         "UNSIGNED_INT_SAMPLER_2D_MULTISAMPLE"..0x910A,

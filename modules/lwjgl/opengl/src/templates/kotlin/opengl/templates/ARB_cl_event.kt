@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_cl_event = "ARBCLEvent".dependsOn(Module.OPENCL)?.nativeClassGL("ARB_cl_event", postfix = ARB) {
-    IntConstant(
+    ints(
         "SYNC_CL_EVENT_ARB"..0x8240
     )
 
-    IntConstant(
+    ints(
         "SYNC_CL_EVENT_COMPLETE_ARB"..0x8241
     )
 

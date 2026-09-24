@@ -14,7 +14,7 @@ val Zdict = "Zdict".nativeClass(Module.ZSTD, prefix = "ZDICT", prefixMethod = "Z
 #include "zdict.h"
 ENABLE_WARNINGS()""")
 
-    IntConstant(
+    ints(
         "CONTENTSIZE_MIN".."128",
         "DICTSIZE_MIN".."256"
     )

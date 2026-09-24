@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_compression = "ARBTextureCompression".nativeClassGL("ARB_texture_compression", postfix = ARB) {
-    IntConstant(
+    ints(
         "COMPRESSED_ALPHA_ARB"..0x84E9,
         "COMPRESSED_LUMINANCE_ARB"..0x84EA,
         "COMPRESSED_LUMINANCE_ALPHA_ARB"..0x84EB,
@@ -17,16 +17,16 @@ val ARB_texture_compression = "ARBTextureCompression".nativeClassGL("ARB_texture
         "COMPRESSED_RGBA_ARB"..0x84EE
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_COMPRESSION_HINT_ARB"..0x84EF
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_COMPRESSED_IMAGE_SIZE_ARB"..0x86A0,
         "TEXTURE_COMPRESSED_ARB"..0x86A1
     )
 
-    IntConstant(
+    ints(
         "NUM_COMPRESSED_TEXTURE_FORMATS_ARB"..0x86A2,
         "COMPRESSED_TEXTURE_FORMATS_ARB"..0x86A3
     )

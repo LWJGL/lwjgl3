@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_shader_subgroup_extended_types = "KHRShaderSubgroupExtendedTypes".nativeClassVK("KHR_shader_subgroup_extended_types", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SHADER_SUBGROUP_EXTENDED_TYPES_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SHADER_SUBGROUP_EXTENDED_TYPES_EXTENSION_NAME".."VK_KHR_shader_subgroup_extended_types"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES_KHR".."1000175000"
     )
 }

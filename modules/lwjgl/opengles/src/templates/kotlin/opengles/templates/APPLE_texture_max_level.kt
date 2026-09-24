@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val APPLE_texture_max_level = "APPLETextureMaxLevel".nativeClassGLES("APPLE_texture_max_level", postfix = APPLE) {
-    IntConstant(
+    ints(
         "TEXTURE_MAX_LEVEL_APPLE"..0x813D
     )
 }

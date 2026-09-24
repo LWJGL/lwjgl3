@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_gpu_shader_int16 = "AMDGPUShaderInt16".nativeClassVK("AMD_gpu_shader_int16", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_GPU_SHADER_INT16_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "AMD_GPU_SHADER_INT16_EXTENSION_NAME".."VK_AMD_gpu_shader_int16"
     )
 }

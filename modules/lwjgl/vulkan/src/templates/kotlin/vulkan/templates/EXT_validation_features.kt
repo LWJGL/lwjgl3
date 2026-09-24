@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_validation_features = "EXTValidationFeatures".nativeClassVK("EXT_validation_features", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_VALIDATION_FEATURES_SPEC_VERSION".."6"
     )
 
-    StringConstant(
+    strings(
         "EXT_VALIDATION_FEATURES_EXTENSION_NAME".."VK_EXT_validation_features"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_VALIDATION_FEATURES_EXT".."1000247000"
     )
 
-    EnumConstant(
+    VkValidationFeatureEnableEXT.values(
         "VALIDATION_FEATURE_ENABLE_GPU_ASSISTED_EXT".."0",
         "VALIDATION_FEATURE_ENABLE_GPU_ASSISTED_RESERVE_BINDING_SLOT_EXT".."1",
         "VALIDATION_FEATURE_ENABLE_BEST_PRACTICES_EXT".."2",
@@ -29,7 +29,7 @@ val EXT_validation_features = "EXTValidationFeatures".nativeClassVK("EXT_validat
         "VALIDATION_FEATURE_ENABLE_SYNCHRONIZATION_VALIDATION_EXT".."4"
     )
 
-    EnumConstant(
+    VkValidationFeatureDisableEXT.values(
         "VALIDATION_FEATURE_DISABLE_ALL_EXT".."0",
         "VALIDATION_FEATURE_DISABLE_SHADERS_EXT".."1",
         "VALIDATION_FEATURE_DISABLE_THREAD_SAFETY_EXT".."2",

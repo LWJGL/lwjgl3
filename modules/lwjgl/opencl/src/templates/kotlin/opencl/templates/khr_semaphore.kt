@@ -8,40 +8,40 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_semaphore = "KHRSemaphore".nativeClassCL("khr_semaphore", KHR) {
-    IntConstant(
+    ints(
         "PLATFORM_SEMAPHORE_TYPES_KHR"..0x2036
     )
 
-    IntConstant(
+    ints(
         "DEVICE_SEMAPHORE_TYPES_KHR"..0x204C
     )
 
-    IntConstant(
+    ints(
         "SEMAPHORE_TYPE_BINARY_KHR".."1"
     )
 
-    IntConstant(
+    ints(
         "SEMAPHORE_CONTEXT_KHR"..0x2039,
         "SEMAPHORE_REFERENCE_COUNT_KHR"..0x203A,
         "SEMAPHORE_PROPERTIES_KHR"..0x203B,
         "SEMAPHORE_PAYLOAD_KHR"..0x203C
     )
 
-    IntConstant(
+    ints(
         "SEMAPHORE_TYPE_KHR"..0x203D
     )
 
-    LongConstant(
+    longs(
         "SEMAPHORE_DEVICE_HANDLE_LIST_KHR"..0x2051L,
         "SEMAPHORE_DEVICE_HANDLE_LIST_END_KHR".."0L"
     )
 
-    IntConstant(
+    ints(
         "COMMAND_SEMAPHORE_WAIT_KHR"..0x2042,
         "COMMAND_SEMAPHORE_SIGNAL_KHR"..0x2043
     )
 
-    IntConstant(
+    ints(
         "INVALID_SEMAPHORE_KHR".."-1142"
     )
 

@@ -8,15 +8,15 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_unified_svm = "KHRUnifiedSVM".nativeClassCL("khr_unified_svm", KHR) {
-    IntConstant(
+    ints(
         "PLATFORM_SVM_TYPE_CAPABILITIES_KHR"..0x0909
     )
 
-    IntConstant(
+    ints(
         "DEVICE_SVM_TYPE_CAPABILITIES_KHR"..0x1077
     )
 
-    LongConstant(
+    longs(
         "SVM_CAPABILITY_SINGLE_ADDRESS_SPACE_KHR".."1L << 0",
         "SVM_CAPABILITY_SYSTEM_ALLOCATED_KHR".."1L << 1",
         "SVM_CAPABILITY_DEVICE_OWNED_KHR".."1L << 2",
@@ -34,20 +34,20 @@ val khr_unified_svm = "KHRUnifiedSVM".nativeClassCL("khr_unified_svm", KHR) {
         "SVM_CAPABILITY_INDIRECT_ACCESS_KHR".."1L << 14"
     )
 
-    IntConstant(
+    ints(
         "SVM_ALLOC_ASSOCIATED_DEVICE_HANDLE_KHR"..0x2078,
         "SVM_ALLOC_ACCESS_FLAGS_KHR"..0x2079,
         "SVM_ALLOC_ALIGNMENT_KHR"..0x207A
     )
 
-    LongConstant(
+    longs(
         "SVM_ALLOC_ACCESS_HOST_NOREAD_KHR".."1L << 0",
         "SVM_ALLOC_ACCESS_HOST_NOWRITE_KHR".."1L << 1",
         "SVM_ALLOC_ACCESS_DEVICE_NOREAD_KHR".."1L << 8",
         "SVM_ALLOC_ACCESS_DEVICE_NOWRITE_KHR".."1L << 9"
     )
 
-    IntConstant(
+    ints(
         "SVM_INFO_TYPE_INDEX_KHR"..0x2088,
         "SVM_INFO_CAPABILITIES_KHR"..0x2089,
         "SVM_INFO_PROPERTIES_KHR"..0x208A,
@@ -57,11 +57,11 @@ val khr_unified_svm = "KHRUnifiedSVM".nativeClassCL("khr_unified_svm", KHR) {
         "SVM_INFO_ASSOCIATED_DEVICE_HANDLE_KHR"..0x419D
     )
 
-    IntConstant(
+    ints(
         "KERNEL_EXEC_INFO_SVM_INDIRECT_ACCESS_KHR"..0x11BB
     )
 
-    LongConstant(
+    longs(
         "SVM_TYPE_MACRO_COARSE_GRAIN_BUFFER_KHR".."""
         CL_SVM_CAPABILITY_SINGLE_ADDRESS_SPACE_KHR |
         CL_SVM_CAPABILITY_DEVICE_UNASSOCIATED_KHR |

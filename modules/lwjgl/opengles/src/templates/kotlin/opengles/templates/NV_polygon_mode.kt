@@ -8,16 +8,16 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_polygon_mode = "NVPolygonMode".nativeClassGLES("NV_polygon_mode", postfix = NV) {
-    IntConstant(
+    ints(
         "POLYGON_MODE_NV"..0x0B40
     )
 
-    IntConstant(
+    ints(
         "POLYGON_OFFSET_POINT_NV"..0x2A01,
         "POLYGON_OFFSET_LINE_NV"..0x2A02
     )
 
-    IntConstant(
+    ints(
         "POINT_NV"..0x1B00,
         "LINE_NV"..0x1B01,
         "FILL_NV"..0x1B02

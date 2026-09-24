@@ -8,17 +8,17 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_vertex_blend = "ARBVertexBlend".nativeClassGL("ARB_vertex_blend", postfix = ARB) {
-    IntConstant(
+    ints(
         "MAX_VERTEX_UNITS_ARB"..0x86A4,
         "ACTIVE_VERTEX_UNITS_ARB"..0x86A5
     )
 
-    IntConstant(
+    ints(
         "WEIGHT_SUM_UNITY_ARB"..0x86A6,
         "VERTEX_BLEND_ARB"..0x86A7
     )
 
-    IntConstant(
+    ints(
         "MODELVIEW0_ARB"..0x1700,
         "MODELVIEW1_ARB"..0x850a,
         "MODELVIEW2_ARB"..0x8722,
@@ -53,21 +53,21 @@ val ARB_vertex_blend = "ARBVertexBlend".nativeClassGL("ARB_vertex_blend", postfi
         "MODELVIEW31_ARB"..0x873F
     )
 
-    IntConstant(
+    ints(
         "CURRENT_WEIGHT_ARB"..0x86A8
     )
 
-    IntConstant(
+    ints(
         "WEIGHT_ARRAY_TYPE_ARB"..0x86A9,
         "WEIGHT_ARRAY_STRIDE_ARB"..0x86AA,
         "WEIGHT_ARRAY_SIZE_ARB"..0x86AB
     )
 
-    IntConstant(
+    ints(
         "WEIGHT_ARRAY_POINTER_ARB"..0x86AC
     )
 
-    IntConstant(
+    ints(
         "WEIGHT_ARRAY_ARB"..0x86AD
     )
 

@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val QCOM_alpha_test = "QCOMAlphaTest".nativeClassGLES("QCOM_alpha_test", postfix = QCOM) {
-    IntConstant(
+    ints(
         "ALPHA_TEST_QCOM"..0x0BC0
     )
 
-    IntConstant(
+    ints(
         "ALPHA_TEST_FUNC_QCOM"..0x0BC1,
         "ALPHA_TEST_REF_QCOM"..0x0BC2
     )

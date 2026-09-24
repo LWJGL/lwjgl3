@@ -8,13 +8,13 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_power = "SDLPower".nativeClassSDL("SDL_power") {
-    EnumConstant(
-        "POWERSTATE_ERROR".enum("-1"),
-        "POWERSTATE_UNKNOWN".enum,
-        "POWERSTATE_ON_BATTERY".enum,
-        "POWERSTATE_NO_BATTERY".enum,
-        "POWERSTATE_CHARGING".enum,
-        "POWERSTATE_CHARGED".enum
+    SDL_PowerState.values(
+        "POWERSTATE_ERROR".."-1",
+        "POWERSTATE_UNKNOWN",
+        "POWERSTATE_ON_BATTERY",
+        "POWERSTATE_NO_BATTERY",
+        "POWERSTATE_CHARGING",
+        "POWERSTATE_CHARGED"
     )
 
     SDL_PowerState(

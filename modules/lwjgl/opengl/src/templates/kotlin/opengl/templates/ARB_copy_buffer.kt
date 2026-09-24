@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_copy_buffer = "ARBCopyBuffer".nativeClassGL("ARB_copy_buffer") {
-    IntConstant(
+    ints(
         "COPY_READ_BUFFER"..0x8F36,
         "COPY_WRITE_BUFFER"..0x8F37
     )

@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val INTEL_map_texture = "INTELMapTexture".nativeClassGL("INTEL_map_texture", postfix = INTEL) {
-    IntConstant(
+    ints(
         "TEXTURE_MEMORY_LAYOUT_INTEL"..0x83FF
     )
 
-    IntConstant(
+    ints(
         "LAYOUT_DEFAULT_INTEL".."0",
         "LAYOUT_LINEAR_INTEL".."1",
         "LAYOUT_LINEAR_CPU_CACHED_INTEL".."2"

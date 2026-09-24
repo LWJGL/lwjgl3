@@ -9,7 +9,7 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val XR10 = "XR10".nativeClass(Module.OPENXR, "XR10", prefix = "XR", binding = XR_BINDING_INSTANCE) {
-    EnumConstant(
+    XrResult.values(
         "SUCCESS".."0",
         "TIMEOUT_EXPIRED".."1",
         "SESSION_LOSS_PENDING".."3",
@@ -67,7 +67,7 @@ val XR10 = "XR10".nativeClass(Module.OPENXR, "XR10", prefix = "XR", binding = XR
         "ERROR_RUNTIME_UNAVAILABLE".."-51"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_UNKNOWN".."0",
         "TYPE_API_LAYER_PROPERTIES".."1",
         "TYPE_EXTENSION_PROPERTIES".."2",
@@ -120,75 +120,75 @@ val XR10 = "XR10".nativeClass(Module.OPENXR, "XR10", prefix = "XR", binding = XR
         "TYPE_INPUT_SOURCE_LOCALIZED_NAME_GET_INFO".."63"
     )
 
-    EnumConstant(
+    XrFormFactor.values(
         "FORM_FACTOR_HEAD_MOUNTED_DISPLAY".."1",
         "FORM_FACTOR_HANDHELD_DISPLAY".."2"
     )
 
-    EnumConstant(
+    XrEnvironmentBlendMode.values(
         "ENVIRONMENT_BLEND_MODE_OPAQUE".."1",
         "ENVIRONMENT_BLEND_MODE_ADDITIVE".."2",
         "ENVIRONMENT_BLEND_MODE_ALPHA_BLEND".."3"
     )
 
-    EnumConstant(
+    XrViewConfigurationType.values(
         "VIEW_CONFIGURATION_TYPE_PRIMARY_MONO".."1",
         "VIEW_CONFIGURATION_TYPE_PRIMARY_STEREO".."2"
     )
 
-    EnumConstant(
+    XrReferenceSpaceType.values(
         "REFERENCE_SPACE_TYPE_VIEW".."1",
         "REFERENCE_SPACE_TYPE_LOCAL".."2",
         "REFERENCE_SPACE_TYPE_STAGE".."3"
     )
 
-    EnumConstant(
-        "SPACE_LOCATION_ORIENTATION_VALID_BIT".enum(0x00000001),
-        "SPACE_LOCATION_POSITION_VALID_BIT".enum(0x00000002),
-        "SPACE_LOCATION_ORIENTATION_TRACKED_BIT".enum(0x00000004),
-        "SPACE_LOCATION_POSITION_TRACKED_BIT".enum(0x00000008)
+    XrSpaceLocationFlagBits.values(
+        "SPACE_LOCATION_ORIENTATION_VALID_BIT"..0x00000001,
+        "SPACE_LOCATION_POSITION_VALID_BIT"..0x00000002,
+        "SPACE_LOCATION_ORIENTATION_TRACKED_BIT"..0x00000004,
+        "SPACE_LOCATION_POSITION_TRACKED_BIT"..0x00000008
     )
 
-    EnumConstant(
-        "SPACE_VELOCITY_LINEAR_VALID_BIT".enum(0x00000001),
-        "SPACE_VELOCITY_ANGULAR_VALID_BIT".enum(0x00000002)
+    XrSpaceVelocityFlagBits.values(
+        "SPACE_VELOCITY_LINEAR_VALID_BIT"..0x00000001,
+        "SPACE_VELOCITY_ANGULAR_VALID_BIT"..0x00000002
     )
 
-    EnumConstant(
-        "SWAPCHAIN_CREATE_PROTECTED_CONTENT_BIT".enum(0x00000001),
-        "SWAPCHAIN_CREATE_STATIC_IMAGE_BIT".enum(0x00000002)
+    XrSwapchainCreateFlagBits.values(
+        "SWAPCHAIN_CREATE_PROTECTED_CONTENT_BIT"..0x00000001,
+        "SWAPCHAIN_CREATE_STATIC_IMAGE_BIT"..0x00000002
     )
 
-    EnumConstant(
-        "SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT".enum(0x00000001),
-        "SWAPCHAIN_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT".enum(0x00000002),
-        "SWAPCHAIN_USAGE_UNORDERED_ACCESS_BIT".enum(0x00000004),
-        "SWAPCHAIN_USAGE_TRANSFER_SRC_BIT".enum(0x00000008),
-        "SWAPCHAIN_USAGE_TRANSFER_DST_BIT".enum(0x00000010),
-        "SWAPCHAIN_USAGE_SAMPLED_BIT".enum(0x00000020),
-        "SWAPCHAIN_USAGE_MUTABLE_FORMAT_BIT".enum(0x00000040)
+    XrSwapchainUsageFlagBits.values(
+        "SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT"..0x00000001,
+        "SWAPCHAIN_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT"..0x00000002,
+        "SWAPCHAIN_USAGE_UNORDERED_ACCESS_BIT"..0x00000004,
+        "SWAPCHAIN_USAGE_TRANSFER_SRC_BIT"..0x00000008,
+        "SWAPCHAIN_USAGE_TRANSFER_DST_BIT"..0x00000010,
+        "SWAPCHAIN_USAGE_SAMPLED_BIT"..0x00000020,
+        "SWAPCHAIN_USAGE_MUTABLE_FORMAT_BIT"..0x00000040
     )
 
-    EnumConstant(
-        "COMPOSITION_LAYER_CORRECT_CHROMATIC_ABERRATION_BIT".enum(0x00000001),
-        "COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT".enum(0x00000002),
-        "COMPOSITION_LAYER_UNPREMULTIPLIED_ALPHA_BIT".enum(0x00000004)
+    XrCompositionLayerFlagBits.values(
+        "COMPOSITION_LAYER_CORRECT_CHROMATIC_ABERRATION_BIT"..0x00000001,
+        "COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT"..0x00000002,
+        "COMPOSITION_LAYER_UNPREMULTIPLIED_ALPHA_BIT"..0x00000004
     )
 
-    EnumConstant(
+    XrEyeVisibility.values(
         "EYE_VISIBILITY_BOTH".."0",
         "EYE_VISIBILITY_LEFT".."1",
         "EYE_VISIBILITY_RIGHT".."2"
     )
 
-    EnumConstant(
-        "VIEW_STATE_ORIENTATION_VALID_BIT".enum(0x00000001),
-        "VIEW_STATE_POSITION_VALID_BIT".enum(0x00000002),
-        "VIEW_STATE_ORIENTATION_TRACKED_BIT".enum(0x00000004),
-        "VIEW_STATE_POSITION_TRACKED_BIT".enum(0x00000008)
+    XrViewStateFlagBits.values(
+        "VIEW_STATE_ORIENTATION_VALID_BIT"..0x00000001,
+        "VIEW_STATE_POSITION_VALID_BIT"..0x00000002,
+        "VIEW_STATE_ORIENTATION_TRACKED_BIT"..0x00000004,
+        "VIEW_STATE_POSITION_TRACKED_BIT"..0x00000008
     )
 
-    EnumConstant(
+    XrActionType.values(
         "ACTION_TYPE_BOOLEAN_INPUT".."1",
         "ACTION_TYPE_FLOAT_INPUT".."2",
         "ACTION_TYPE_VECTOR2F_INPUT".."3",
@@ -196,13 +196,13 @@ val XR10 = "XR10".nativeClass(Module.OPENXR, "XR10", prefix = "XR", binding = XR
         "ACTION_TYPE_VIBRATION_OUTPUT".."100"
     )
 
-    EnumConstant(
-        "INPUT_SOURCE_LOCALIZED_NAME_USER_PATH_BIT".enum(0x00000001),
-        "INPUT_SOURCE_LOCALIZED_NAME_INTERACTION_PROFILE_BIT".enum(0x00000002),
-        "INPUT_SOURCE_LOCALIZED_NAME_COMPONENT_BIT".enum(0x00000004)
+    XrInputSourceLocalizedNameFlagBits.values(
+        "INPUT_SOURCE_LOCALIZED_NAME_USER_PATH_BIT"..0x00000001,
+        "INPUT_SOURCE_LOCALIZED_NAME_INTERACTION_PROFILE_BIT"..0x00000002,
+        "INPUT_SOURCE_LOCALIZED_NAME_COMPONENT_BIT"..0x00000004
     )
 
-    EnumConstant(
+    XrSessionState.values(
         "SESSION_STATE_UNKNOWN".."0",
         "SESSION_STATE_IDLE".."1",
         "SESSION_STATE_READY".."2",
@@ -214,7 +214,7 @@ val XR10 = "XR10".nativeClass(Module.OPENXR, "XR10", prefix = "XR", binding = XR
         "SESSION_STATE_EXITING".."8"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_UNKNOWN".."0",
         "OBJECT_TYPE_INSTANCE".."1",
         "OBJECT_TYPE_SESSION".."2",

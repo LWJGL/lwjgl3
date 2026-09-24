@@ -13,14 +13,14 @@ val stb_rect_pack = "STBRectPack".nativeClass(Module.STB, prefix = "STBRP", pref
 #define STB_RECT_PACK_IMPLEMENTATION
 #include "stb_rect_pack.h"""")
 
-    IntConstant(
+    ints(
         "_MAXVAL"..0x7fffffff
     )
 
-    EnumConstant(
-        "HEURISTIC_Skyline_default".enum,
+    enum.values(
+        "HEURISTIC_Skyline_default",
         "HEURISTIC_Skyline_BL_sortHeight".."STBRP_HEURISTIC_Skyline_default",
-        "HEURISTIC_Skyline_BF_sortHeight".enum
+        "HEURISTIC_Skyline_BF_sortHeight"
     )
 
     int(

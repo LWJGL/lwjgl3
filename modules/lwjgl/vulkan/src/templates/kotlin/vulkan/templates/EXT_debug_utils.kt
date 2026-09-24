@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_debug_utils = "EXTDebugUtils".nativeClassVK("EXT_debug_utils", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DEBUG_UTILS_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_DEBUG_UTILS_EXTENSION_NAME".."VK_EXT_debug_utils"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_DEBUG_UTILS_OBJECT_NAME_INFO_EXT".."1000128000",
         "STRUCTURE_TYPE_DEBUG_UTILS_OBJECT_TAG_INFO_EXT".."1000128001",
         "STRUCTURE_TYPE_DEBUG_UTILS_LABEL_EXT".."1000128002",
@@ -25,21 +25,21 @@ val EXT_debug_utils = "EXTDebugUtils".nativeClassVK("EXT_debug_utils", type = "i
         "STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT".."1000128004"
     )
 
-    EnumConstant(
+    VkObjectType.values(
         "OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT".."1000128000"
     )
 
-    EnumConstant(
-        "DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT".enum(0x00000001),
-        "DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT".enum(0x00000010),
-        "DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT".enum(0x00000100),
-        "DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT".enum(0x00001000)
+    VkDebugUtilsMessageSeverityFlagBitsEXT.values(
+        "DEBUG_UTILS_MESSAGE_SEVERITY_VERBOSE_BIT_EXT"..0x00000001,
+        "DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT"..0x00000010,
+        "DEBUG_UTILS_MESSAGE_SEVERITY_WARNING_BIT_EXT"..0x00000100,
+        "DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT"..0x00001000
     )
 
-    EnumConstant(
-        "DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT".enum(0x00000001),
-        "DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT".enum(0x00000002),
-        "DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT".enum(0x00000004)
+    VkDebugUtilsMessageTypeFlagBitsEXT.values(
+        "DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT"..0x00000001,
+        "DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT"..0x00000002,
+        "DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT"..0x00000004
     )
 
     VkResult(

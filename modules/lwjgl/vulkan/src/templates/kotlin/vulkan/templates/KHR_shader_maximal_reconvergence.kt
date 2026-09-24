@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_shader_maximal_reconvergence = "KHRShaderMaximalReconvergence".nativeClassVK("KHR_shader_maximal_reconvergence", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_SHADER_MAXIMAL_RECONVERGENCE_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_SHADER_MAXIMAL_RECONVERGENCE_EXTENSION_NAME".."VK_KHR_shader_maximal_reconvergence"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MAXIMAL_RECONVERGENCE_FEATURES_KHR".."1000434000"
     )
 }

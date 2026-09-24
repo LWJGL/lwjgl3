@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val intel_simultaneous_sharing = "INTELSimultaneousSharing".nativeClassCL("intel_simultaneous_sharing", INTEL) {
-    IntConstant(
+    ints(
         "DEVICE_SIMULTANEOUS_INTEROPS_INTEL"..0x4104
     )
 
-    IntConstant(
+    ints(
         "DEVICE_NUM_SIMULTANEOUS_INTEROPS_INTEL"..0x4105
     )
 }

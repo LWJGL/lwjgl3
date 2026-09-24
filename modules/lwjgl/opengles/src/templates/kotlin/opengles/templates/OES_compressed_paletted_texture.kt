@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_compressed_paletted_texture = "OESCompressedPalettedTexture".nativeClassGLES("OES_compressed_paletted_texture", postfix = OES) {
-    IntConstant(
+    ints(
         "PALETTE4_RGB8_OES"..0x8B90,
         "PALETTE4_RGBA8_OES"..0x8B91,
         "PALETTE4_R5_G6_B5_OES"..0x8B92,

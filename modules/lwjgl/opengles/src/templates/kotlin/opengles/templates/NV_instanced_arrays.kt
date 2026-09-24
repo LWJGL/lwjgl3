@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val NV_instanced_arrays = "NVInstancedArrays".nativeClassGLES("NV_instanced_arrays", postfix = NV) {
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_DIVISOR_NV"..0x88FE
     )
 

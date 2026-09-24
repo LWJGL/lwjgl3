@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_swapchain_update_state = "FBSwapchainUpdateState".nativeClassXR("FB_swapchain_update_state", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_swapchain_update_state_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "FB_SWAPCHAIN_UPDATE_STATE_EXTENSION_NAME".."XR_FB_swapchain_update_state"
     )
 

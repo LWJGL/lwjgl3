@@ -8,10 +8,10 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_pen = "SDLPen".nativeClassSDL("SDL_pen") {
-    IntConstant("PEN_MOUSEID".."-2")
-    LongConstant("PEN_TOUCHID".."-2L")
+    ints("PEN_MOUSEID".."-2")
+    longs("PEN_TOUCHID".."-2L")
 
-    IntConstant(
+    ints(
         "PEN_INPUT_DOWN".."(1 << 0)",
         "PEN_INPUT_BUTTON_1".."(1 << 1)",
         "PEN_INPUT_BUTTON_2".."(1 << 2)",
@@ -22,22 +22,22 @@ val SDL_pen = "SDLPen".nativeClassSDL("SDL_pen") {
         "PEN_INPUT_IN_PROXIMITY".."(1 << 31)"
     )
 
-    EnumConstant(
-        "PEN_AXIS_PRESSURE".enum("0"),
-        "PEN_AXIS_XTILT".enum,
-        "PEN_AXIS_YTILT".enum,
-        "PEN_AXIS_DISTANCE".enum,
-        "PEN_AXIS_ROTATION".enum,
-        "PEN_AXIS_SLIDER".enum,
-        "PEN_AXIS_TANGENTIAL_PRESSURE".enum,
-        "PEN_AXIS_COUNT".enum
+    SDL_PenAxis.values(
+        "PEN_AXIS_PRESSURE".."0",
+        "PEN_AXIS_XTILT",
+        "PEN_AXIS_YTILT",
+        "PEN_AXIS_DISTANCE",
+        "PEN_AXIS_ROTATION",
+        "PEN_AXIS_SLIDER",
+        "PEN_AXIS_TANGENTIAL_PRESSURE",
+        "PEN_AXIS_COUNT"
     )
 
-    EnumConstant(
-        "PEN_DEVICE_TYPE_INVALID".enum("-1"),
-        "PEN_DEVICE_TYPE_UNKNOWN".enum,
-        "PEN_DEVICE_TYPE_DIRECT".enum,
-        "PEN_DEVICE_TYPE_INDIRECT".enum
+    SDL_PenDeviceType.values(
+        "PEN_DEVICE_TYPE_INVALID".."-1",
+        "PEN_DEVICE_TYPE_UNKNOWN",
+        "PEN_DEVICE_TYPE_DIRECT",
+        "PEN_DEVICE_TYPE_INDIRECT"
     )
 
     SDL_PenDeviceType(

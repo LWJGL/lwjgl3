@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val KHR_composition_layer_cube = "KHRCompositionLayerCube".nativeClassXR("KHR_composition_layer_cube", type = "instance", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_composition_layer_cube_SPEC_VERSION".."8"
     )
 
-    StringConstant(
+    strings(
         "KHR_COMPOSITION_LAYER_CUBE_EXTENSION_NAME".."XR_KHR_composition_layer_cube"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_CUBE_KHR".."1000006000"
     )
 }

@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_env_combine = "ARBTextureEnvCombine".nativeClassGL("ARB_texture_env_combine", postfix = ARB) {
-    IntConstant(
+    ints(
         "COMBINE_ARB"..0x8570
     )
 
-    IntConstant(
+    ints(
         "COMBINE_RGB_ARB"..0x8571,
         "COMBINE_ALPHA_ARB"..0x8572,
         "SOURCE0_RGB_ARB"..0x8580,
@@ -30,13 +30,13 @@ val ARB_texture_env_combine = "ARBTextureEnvCombine".nativeClassGL("ARB_texture_
         "RGB_SCALE_ARB"..0x8573
     )
 
-    IntConstant(
+    ints(
         "ADD_SIGNED_ARB"..0x8574,
         "INTERPOLATE_ARB"..0x8575,
         "SUBTRACT_ARB"..0x84E7
     )
 
-    IntConstant(
+    ints(
         "CONSTANT_ARB"..0x8576,
         "PRIMARY_COLOR_ARB"..0x8577,
         "PREVIOUS_ARB"..0x8578

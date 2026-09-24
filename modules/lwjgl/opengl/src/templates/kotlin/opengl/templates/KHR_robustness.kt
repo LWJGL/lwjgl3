@@ -8,24 +8,24 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val KHR_robustness = "KHRRobustness".nativeClassGL("KHR_robustness") {
-    IntConstant(
+    ints(
         "NO_ERROR"..0x0000,
         "GUILTY_CONTEXT_RESET"..0x8253,
         "INNOCENT_CONTEXT_RESET"..0x8254,
         "UNKNOWN_CONTEXT_RESET"..0x8255
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_ROBUST_ACCESS"..0x90F3,
         "RESET_NOTIFICATION_STRATEGY"..0x8256
     )
 
-    IntConstant(
+    ints(
         "LOSE_CONTEXT_ON_RESET"..0x8252,
         "NO_RESET_NOTIFICATION"..0x8261
     )
 
-    IntConstant(
+    ints(
         "CONTEXT_LOST"..0x0507
     )
 

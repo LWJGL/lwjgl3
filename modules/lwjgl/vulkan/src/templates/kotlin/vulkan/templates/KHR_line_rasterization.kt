@@ -9,25 +9,25 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_line_rasterization = "KHRLineRasterization".nativeClassVK("KHR_line_rasterization", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_LINE_RASTERIZATION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "KHR_LINE_RASTERIZATION_EXTENSION_NAME".."VK_KHR_line_rasterization"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES_KHR".."1000259000",
         "STRUCTURE_TYPE_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO_KHR".."1000259001",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES_KHR".."1000259002"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_LINE_STIPPLE_KHR".."1000259000"
     )
 
-    EnumConstant(
+    VkLineRasterizationModeKHR.values(
         "LINE_RASTERIZATION_MODE_DEFAULT_KHR".."0",
         "LINE_RASTERIZATION_MODE_RECTANGULAR_KHR".."1",
         "LINE_RASTERIZATION_MODE_BRESENHAM_KHR".."2",

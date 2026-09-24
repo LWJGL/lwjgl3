@@ -8,34 +8,34 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_texture_array = "EXTTextureArray".nativeClassGL("EXT_texture_array", postfix = EXT) {
-    IntConstant(
+    ints(
         "TEXTURE_1D_ARRAY_EXT"..0x8C18,
         "TEXTURE_2D_ARRAY_EXT"..0x8C1A
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_2D_ARRAY_EXT"..0x8C1B
     )
 
-    IntConstant(
+    ints(
         "PROXY_TEXTURE_1D_ARRAY_EXT"..0x8C19
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_BINDING_1D_ARRAY_EXT"..0x8C1C,
         "TEXTURE_BINDING_2D_ARRAY_EXT"..0x8C1D,
         "MAX_ARRAY_TEXTURE_LAYERS_EXT"..0x88FF
     )
 
-    IntConstant(
+    ints(
         "COMPARE_REF_DEPTH_TO_TEXTURE_EXT"..0x884E
     )
 
-    IntConstant(
+    ints(
         "FRAMEBUFFER_ATTACHMENT_TEXTURE_LAYER_EXT"..0x8CD4
     )
 
-    IntConstant(
+    ints(
         "SAMPLER_1D_ARRAY_EXT"..0x8DC0,
         "SAMPLER_2D_ARRAY_EXT"..0x8DC1,
         "SAMPLER_1D_ARRAY_SHADOW_EXT"..0x8DC3,

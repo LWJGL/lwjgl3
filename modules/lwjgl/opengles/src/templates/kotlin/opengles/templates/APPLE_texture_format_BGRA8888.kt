@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val APPLE_texture_format_BGRA8888 = "APPLETextureFormatBGRA8888".nativeClassGLES("APPLE_texture_format_BGRA8888", postfix = APPLE) {
-    IntConstant(
+    ints(
         "BGRA_EXT"..0x80E1
     )
 
-    IntConstant(
+    ints(
         "BGRA8_EXT"..0x93A1
     )
 }

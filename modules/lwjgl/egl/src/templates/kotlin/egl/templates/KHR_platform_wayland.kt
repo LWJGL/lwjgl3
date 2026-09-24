@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val KHR_platform_wayland = "KHRPlatformWayland".nativeClassEGL("KHR_platform_wayland", postfix = KHR) {
-    IntConstant(
+    ints(
         "PLATFORM_WAYLAND_KHR"..0x31D8
     )
 }

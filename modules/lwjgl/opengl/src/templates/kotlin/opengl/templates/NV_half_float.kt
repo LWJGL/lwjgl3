@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_half_float = "NVHalfFloat".nativeClassGL("NV_half_float", postfix = NV) {
-    IntConstant(
+    ints(
         "HALF_FLOAT_NV"..0x140B
     )
 

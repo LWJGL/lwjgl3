@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_ES3_compatibility = "ARBES3Compatibility".nativeClassGL("ARB_ES3_compatibility") {
-    IntConstant(
+    ints(
         "COMPRESSED_RGB8_ETC2"..0x9274,
         "COMPRESSED_SRGB8_ETC2"..0x9275,
         "COMPRESSED_RGB8_PUNCHTHROUGH_ALPHA1_ETC2"..0x9276,
@@ -21,15 +21,15 @@ val ARB_ES3_compatibility = "ARBES3Compatibility".nativeClassGL("ARB_ES3_compati
         "COMPRESSED_SIGNED_RG11_EAC"..0x9273
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVE_RESTART_FIXED_INDEX"..0x8D69
     )
 
-    IntConstant(
+    ints(
         "ANY_SAMPLES_PASSED_CONSERVATIVE"..0x8D6A
     )
 
-    IntConstant(
+    ints(
         "MAX_ELEMENT_INDEX"..0x8D6B
     )
 }

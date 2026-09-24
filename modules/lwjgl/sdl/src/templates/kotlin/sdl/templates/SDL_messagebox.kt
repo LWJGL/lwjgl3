@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_messagebox = "SDLMessageBox".nativeClassSDL("SDL_messagebox") {
-    IntConstant(
+    ints(
         "MESSAGEBOX_ERROR".."0x00000010",
         "MESSAGEBOX_WARNING".."0x00000020",
         "MESSAGEBOX_INFORMATION".."0x00000040",
@@ -16,18 +16,18 @@ val SDL_messagebox = "SDLMessageBox".nativeClassSDL("SDL_messagebox") {
         "MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT".."0x00000100"
     )
 
-    IntConstant(
+    ints(
         "MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT".."0x00000001",
         "MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT".."0x00000002"
     )
 
-    EnumConstant(
-        "MESSAGEBOX_COLOR_BACKGROUND".enum(0),
-        "MESSAGEBOX_COLOR_TEXT".enum,
-        "MESSAGEBOX_COLOR_BUTTON_BORDER".enum,
-        "MESSAGEBOX_COLOR_BUTTON_BACKGROUND".enum,
-        "MESSAGEBOX_COLOR_BUTTON_SELECTED".enum,
-        "MESSAGEBOX_COLOR_COUNT".enum
+    SDL_MessageBoxColorType.values(
+        "MESSAGEBOX_COLOR_BACKGROUND"..0,
+        "MESSAGEBOX_COLOR_TEXT",
+        "MESSAGEBOX_COLOR_BUTTON_BORDER",
+        "MESSAGEBOX_COLOR_BUTTON_BACKGROUND",
+        "MESSAGEBOX_COLOR_BUTTON_SELECTED",
+        "MESSAGEBOX_COLOR_COUNT"
     )
 
     bool(

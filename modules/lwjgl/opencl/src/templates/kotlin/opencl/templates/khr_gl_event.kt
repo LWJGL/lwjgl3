@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opencl.*
 
 val khr_gl_event = "KHRGLEvent".dependsOn(Module.OPENGL, Module.OPENGLES)?.nativeClassCL("khr_gl_event", KHR) {
-    IntConstant(
+    ints(
         "COMMAND_GL_FENCE_SYNC_OBJECT_KHR"..0x200D
     )
 

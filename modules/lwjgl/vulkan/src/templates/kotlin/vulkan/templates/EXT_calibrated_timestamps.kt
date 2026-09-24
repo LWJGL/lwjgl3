@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_calibrated_timestamps = "EXTCalibratedTimestamps".nativeClassVK("EXT_calibrated_timestamps", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_CALIBRATED_TIMESTAMPS_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_CALIBRATED_TIMESTAMPS_EXTENSION_NAME".."VK_EXT_calibrated_timestamps"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_CALIBRATED_TIMESTAMP_INFO_EXT".."1000184000"
     )
 
-    EnumConstant(
+    VkTimeDomainEXT.values(
         "TIME_DOMAIN_DEVICE_EXT".."0",
         "TIME_DOMAIN_CLOCK_MONOTONIC_EXT".."1",
         "TIME_DOMAIN_CLOCK_MONOTONIC_RAW_EXT".."2",

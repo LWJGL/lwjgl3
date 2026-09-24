@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_palm_pose = "EXTPalmPose".nativeClassXR("EXT_palm_pose", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_palm_pose_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "EXT_PALM_POSE_EXTENSION_NAME".."XR_EXT_palm_pose"
     )
 }

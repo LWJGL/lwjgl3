@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_ray_tracing_validation = "NVRayTracingValidation".nativeClassVK("NV_ray_tracing_validation", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_RAY_TRACING_VALIDATION_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_RAY_TRACING_VALIDATION_EXTENSION_NAME".."VK_NV_ray_tracing_validation"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV".."1000568000"
     )
 }

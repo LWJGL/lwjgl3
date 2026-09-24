@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val FB_swapchain_update_state_opengl_es = "FBSwapchainUpdateStateOpenGLES".nativeClassXR("FB_swapchain_update_state_opengl_es", type = "instance", postfix = "FB") {
-    IntConstant(
+    ints(
         "FB_swapchain_update_state_opengl_es_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "FB_SWAPCHAIN_UPDATE_STATE_OPENGL_ES_EXTENSION_NAME".."XR_FB_swapchain_update_state_opengl_es"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SWAPCHAIN_STATE_SAMPLER_OPENGL_ES_FB".."1000162000"
     )
 }

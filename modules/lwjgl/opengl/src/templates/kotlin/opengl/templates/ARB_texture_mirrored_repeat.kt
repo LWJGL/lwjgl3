@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_mirrored_repeat = "ARBTextureMirroredRepeat".nativeClassGL("ARB_texture_mirrored_repeat", postfix = ARB) {
-    IntConstant(
+    ints(
         "MIRRORED_REPEAT_ARB"..0x8370
     )
 

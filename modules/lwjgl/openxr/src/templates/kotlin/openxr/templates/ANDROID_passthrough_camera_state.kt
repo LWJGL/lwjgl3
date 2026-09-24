@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_passthrough_camera_state = "ANDROIDPassthroughCameraState".nativeClassXR("ANDROID_passthrough_camera_state", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_passthrough_camera_state_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_PASSTHROUGH_CAMERA_STATE_EXTENSION_NAME".."XR_ANDROID_passthrough_camera_state"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_PASSTHROUGH_CAMERA_STATE_GET_INFO_ANDROID".."1000460000",
         "TYPE_SYSTEM_PASSTHROUGH_CAMERA_STATE_PROPERTIES_ANDROID".."1000460001"
     )
 
-    EnumConstant(
+    XrPassthroughCameraStateANDROID.values(
         "PASSTHROUGH_CAMERA_STATE_DISABLED_ANDROID".."0",
         "PASSTHROUGH_CAMERA_STATE_INITIALIZING_ANDROID".."1",
         "PASSTHROUGH_CAMERA_STATE_READY_ANDROID".."2",

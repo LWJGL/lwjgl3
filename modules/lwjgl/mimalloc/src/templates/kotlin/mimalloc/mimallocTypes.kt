@@ -11,7 +11,7 @@ val mi_arena_id_t = "mi_arena_id_t".handle
 val mi_heap_t = "mi_heap_t".opaque
 val mi_theap_t = "mi_theap_t".opaque
 
-val mi_option_t = "mi_option_t".enumType
+val mi_option_t = "mi_option_t".enum
 
 val mi_deferred_free_fun = Module.MIMALLOC.callback {
     void(

@@ -11,21 +11,21 @@ val glslang_program_t = "glslang_program_t".opaque
 val glslang_resolver_t = "glslang_resolver_t".opaque
 val glslang_shader_t = "glslang_shader_t".opaque
 
-val glslang_client_t = "glslang_client_t".enumType
-val glslang_executable_t = "glslang_executable_t".enumType
-val glslang_messages_t = "glslang_messages_t".enumType
-val glslang_optimization_level_t = "glslang_optimization_level_t".enumType
-val glslang_profile_t = "glslang_profile_t".enumType
-val glslang_reflection_options_t = "glslang_reflection_options_t".enumType
-val glslang_resource_type_t = "glslang_resource_type_t".enumType
-val glslang_shader_options_t = "glslang_shader_options_t".enumType
-val glslang_source_t = "glslang_source_t".enumType
-val glslang_stage_mask_t = "glslang_stage_mask_t".enumType
-val glslang_stage_t = "glslang_stage_t".enumType
-val glslang_target_client_version_t = "glslang_target_client_version_t".enumType
-val glslang_target_language_t = "glslang_target_language_t".enumType
-val glslang_target_language_version_t = "glslang_target_language_version_t".enumType
-val glslang_texture_sampler_transform_mode_t = "glslang_texture_sampler_transform_mode_t".enumType
+val glslang_client_t = "glslang_client_t".enum
+val glslang_executable_t = "glslang_executable_t".enum
+val glslang_messages_t = "glslang_messages_t".enum
+val glslang_optimization_level_t = "glslang_optimization_level_t".enum
+val glslang_profile_t = "glslang_profile_t".enum
+val glslang_reflection_options_t = "glslang_reflection_options_t".enum
+val glslang_resource_type_t = "glslang_resource_type_t".enum
+val glslang_shader_options_t = "glslang_shader_options_t".enum
+val glslang_source_t = "glslang_source_t".enum
+val glslang_stage_mask_t = "glslang_stage_mask_t".enum
+val glslang_stage_t = "glslang_stage_t".enum
+val glslang_target_client_version_t = "glslang_target_client_version_t".enum
+val glslang_target_language_t = "glslang_target_language_t".enum
+val glslang_target_language_version_t = "glslang_target_language_version_t".enum
+val glslang_texture_sampler_transform_mode_t = "glslang_texture_sampler_transform_mode_t".enum
 
 val glslang_version_t = struct(Module.SHADERC, "GLSLangVersion", nativeName = "glslang_version_t", mutable = false) {
     int("major")

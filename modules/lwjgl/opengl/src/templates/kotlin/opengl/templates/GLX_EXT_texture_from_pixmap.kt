@@ -9,7 +9,7 @@ import opengl.*
 import core.linux.*
 
 val GLX_EXT_texture_from_pixmap = "GLXEXTTextureFromPixmap".nativeClassGLX("GLX_EXT_texture_from_pixmap", EXT) {
-    IntConstant(
+    ints(
         "BIND_TO_TEXTURE_RGB_EXT"..0x20D0,
         "BIND_TO_TEXTURE_RGBA_EXT"..0x20D1,
         "BIND_TO_MIPMAP_TEXTURE_EXT"..0x20D2,
@@ -17,31 +17,31 @@ val GLX_EXT_texture_from_pixmap = "GLXEXTTextureFromPixmap".nativeClassGLX("GLX_
         "Y_INVERTED_EXT"..0x20D4
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_FORMAT_EXT"..0x20D5,
         "TEXTURE_TARGET_EXT"..0x20D6,
         "MIPMAP_TEXTURE_EXT"..0x20D7
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_FORMAT_NONE_EXT"..0x20D8,
         "TEXTURE_FORMAT_RGB_EXT"..0x20D9,
         "TEXTURE_FORMAT_RGBA_EXT"..0x20DA
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_1D_BIT_EXT"..0x00000001,
         "TEXTURE_2D_BIT_EXT"..0x00000002,
         "TEXTURE_RECTANGLE_BIT_EXT"..0x00000004
     )
 
-    IntConstant(
+    ints(
         "TEXTURE_1D_EXT"..0x20DB,
         "TEXTURE_2D_EXT"..0x20DC,
         "TEXTURE_RECTANGLE_EXT"..0x20DD
     )
 
-    IntConstant(
+    ints(
         "FRONT_LEFT_EXT"..0x20DE,
         "FRONT_RIGHT_EXT"..0x20DF,
         "BACK_LEFT_EXT"..0x20E0,

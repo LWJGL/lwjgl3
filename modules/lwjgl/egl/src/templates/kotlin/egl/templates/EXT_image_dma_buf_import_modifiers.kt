@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val EXT_image_dma_buf_import_modifiers = "EXTImageDMABufImportModifiers".nativeClassEGL("EXT_image_dma_buf_import_modifiers", postfix = EXT) {
-    IntConstant(
+    ints(
         "DMA_BUF_PLANE0_MODIFIER_LO_EXT"..0x3443,
         "DMA_BUF_PLANE0_MODIFIER_HI_EXT"..0x3444,
         "DMA_BUF_PLANE1_MODIFIER_LO_EXT"..0x3445,

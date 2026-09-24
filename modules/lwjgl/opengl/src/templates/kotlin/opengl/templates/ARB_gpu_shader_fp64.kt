@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_gpu_shader_fp64 = "ARBGPUShaderFP64".nativeClassGL("ARB_gpu_shader_fp64") {
-    IntConstant(
+    ints(
         "DOUBLE_VEC2"..0x8FFC,
         "DOUBLE_VEC3"..0x8FFD,
         "DOUBLE_VEC4"..0x8FFE,

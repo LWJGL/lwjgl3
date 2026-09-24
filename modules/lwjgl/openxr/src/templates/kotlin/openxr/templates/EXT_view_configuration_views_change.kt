@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_view_configuration_views_change = "EXTViewConfigurationViewsChange".nativeClassXR("EXT_view_configuration_views_change", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_view_configuration_views_change_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_VIEW_CONFIGURATION_VIEWS_CHANGE_EXTENSION_NAME".."XR_EXT_view_configuration_views_change"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_EVENT_DATA_VIEW_CONFIGURATION_VIEWS_CHANGED_EXT".."1000839000"
     )
 }

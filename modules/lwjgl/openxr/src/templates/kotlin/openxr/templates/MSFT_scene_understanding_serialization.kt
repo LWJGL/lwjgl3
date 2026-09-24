@@ -9,24 +9,24 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_scene_understanding_serialization = "MSFTSceneUnderstandingSerialization".nativeClassXR("MSFT_scene_understanding_serialization", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_scene_understanding_serialization_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "MSFT_SCENE_UNDERSTANDING_SERIALIZATION_EXTENSION_NAME".."XR_MSFT_scene_understanding_serialization"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SERIALIZED_SCENE_FRAGMENT_DATA_GET_INFO_MSFT".."1000098000",
         "TYPE_SCENE_DESERIALIZE_INFO_MSFT".."1000098001"
     )
 
-    EnumConstant(
+    XrSceneComputeFeatureMSFT.values(
         "SCENE_COMPUTE_FEATURE_SERIALIZE_SCENE_MSFT".."1000098000"
     )
 
-    EnumConstant(
+    XrSceneComponentTypeMSFT.values(
         "SCENE_COMPONENT_TYPE_SERIALIZED_SCENE_FRAGMENT_MSFT".."1000098000"
     )
 

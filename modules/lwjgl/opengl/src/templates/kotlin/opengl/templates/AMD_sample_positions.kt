@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val AMD_sample_positions = "AMDSamplePositions".nativeClassGL("AMD_sample_positions", postfix = AMD) {
-    IntConstant(
+    ints(
         "SUBSAMPLE_DISTANCE_AMD"..0x883F
     )
 

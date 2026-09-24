@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_hand_tracking_mesh = "MSFTHandTrackingMesh".nativeClassXR("MSFT_hand_tracking_mesh", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_hand_tracking_mesh_SPEC_VERSION".."4"
     )
 
-    StringConstant(
+    strings(
         "MSFT_HAND_TRACKING_MESH_EXTENSION_NAME".."XR_MSFT_hand_tracking_mesh"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_HAND_TRACKING_MESH_PROPERTIES_MSFT".."1000052000",
         "TYPE_HAND_MESH_SPACE_CREATE_INFO_MSFT".."1000052001",
         "TYPE_HAND_MESH_UPDATE_INFO_MSFT".."1000052002",
@@ -25,7 +25,7 @@ val MSFT_hand_tracking_mesh = "MSFTHandTrackingMesh".nativeClassXR("MSFT_hand_tr
         "TYPE_HAND_POSE_TYPE_INFO_MSFT".."1000052004"
     )
 
-    EnumConstant(
+    XrHandPoseTypeMSFT.values(
         "HAND_POSE_TYPE_TRACKED_MSFT".."0",
         "HAND_POSE_TYPE_REFERENCE_OPEN_PALM_MSFT".."1"
     )

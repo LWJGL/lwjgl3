@@ -9,20 +9,20 @@ import openal.*
 
 // TODO: change to uppercase F in LWJGL 4
 val AL_SOFT_bformat_ex = "SOFTBformatEx".nativeClassAL("SOFT_bformat_ex") {
-    IntConstant(
+    ints(
         "AMBISONIC_LAYOUT_SOFT"..0x1997,
         "AMBISONIC_SCALING_SOFT"..0x1998
     )
 
-    IntConstant(
+    ints(
         "FUMA_SOFT"..0x0000
     )
 
-    IntConstant(
+    ints(
         "ACN_SOFT"..0x0001
     )
 
-    IntConstant(
+    ints(
         "SN3D_SOFT"..0x0001,
         "N3D_SOFT"..0x0002
     )

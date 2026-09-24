@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val EXT_texture_sRGB_R8 = "EXTTextureSRGBR8".nativeClassGLES("EXT_texture_sRGB_R8", postfix = EXT) {
-    IntConstant(
+    ints(
         "SR8_EXT"..0x8FBD
     )
 }

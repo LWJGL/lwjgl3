@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val INTEL_conservative_rasterization = "INTELConservativeRasterization".nativeClassGLES("INTEL_conservative_rasterization", postfix = INTEL) {
-    IntConstant(
+    ints(
         "CONSERVATIVE_RASTERIZATION_INTEL"..0x83FE
     )
 }

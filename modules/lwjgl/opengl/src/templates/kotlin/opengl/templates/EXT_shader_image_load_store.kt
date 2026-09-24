@@ -8,13 +8,13 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val EXT_shader_image_load_store = "EXTShaderImageLoadStore".nativeClassGL("EXT_shader_image_load_store", postfix = EXT) {
-    IntConstant(
+    ints(
         "MAX_IMAGE_UNITS_EXT"..0x8F38,
         "MAX_COMBINED_IMAGE_UNITS_AND_FRAGMENT_OUTPUTS_EXT"..0x8F39,
         "MAX_IMAGE_SAMPLES_EXT"..0x906D
     )
 
-    IntConstant(
+    ints(
         "IMAGE_BINDING_NAME_EXT"..0x8F3A,
         "IMAGE_BINDING_LEVEL_EXT"..0x8F3B,
         "IMAGE_BINDING_LAYERED_EXT"..0x8F3C,
@@ -23,7 +23,7 @@ val EXT_shader_image_load_store = "EXTShaderImageLoadStore".nativeClassGL("EXT_s
         "IMAGE_BINDING_FORMAT_EXT"..0x906E
     )
 
-    IntConstant(
+    ints(
         "VERTEX_ATTRIB_ARRAY_BARRIER_BIT_EXT"..0x00000001,
         "ELEMENT_ARRAY_BARRIER_BIT_EXT"..0x00000002,
         "UNIFORM_BARRIER_BIT_EXT"..0x00000004,
@@ -39,7 +39,7 @@ val EXT_shader_image_load_store = "EXTShaderImageLoadStore".nativeClassGL("EXT_s
         "ALL_BARRIER_BITS_EXT"..0xFFFFFFFF.i
     )
 
-    IntConstant(
+    ints(
         "IMAGE_1D_EXT"..0x904C,
         "IMAGE_2D_EXT"..0x904D,
         "IMAGE_3D_EXT"..0x904E,

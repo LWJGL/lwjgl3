@@ -569,33 +569,30 @@ class NativeClass internal constructor(
         return block
     }
 
+    /**
+     * Declares enum values and updates the enum's inferred integer representation. Bare names declare implicit values, starting at decimal zero in each block.
+     *
+     * Explicit entries accept Int and Long values or string expressions declared with rangeTo. Other entries and value types are rejected.
+     * Decimal and hexadecimal literals contribute to inference. Other string expressions are emitted unchanged and leave the running value unchanged.
+     * Specify an explicit underlying enum type when the representation cannot be inferred from numeric values.
+     */
+    fun EnumType.values(vararg constants: Any, access: Access = Access.PUBLIC): ConstantBlock<EnumValue> =
+        EnumConstantType(this).let { it(*it.resolve(constants), access = access) }
+
+    /** Keeps explicit underlying type declarations available in this DSL scope instead of matching the vararg Any overload. */
+    fun String.enum(type: IntegerType) = EnumType(this, type)
+
+    /** Declares an enum and its values inline. */
+    fun String.enum(vararg constants: Any, access: Access = Access.PUBLIC): ConstantBlock<EnumValue> =
+        enum.values(*constants, access = access)
+
     /** Adds a new constant. */
     operator fun <T : Any> String.rangeTo(value: T) = Constant(this, value)
 
-    operator fun <T : Any> String.rangeTo(expression: String): Constant<T> = ConstantExpression(this, expression, false)
+    operator fun String.rangeTo(expression: String): Constant<Nothing> = ConstantExpression(this, expression, false)
 
     /** Adds a new String constant whose value is an expression. */
     infix fun String.expr(expression: String): Constant<String> = ConstantExpression(this, expression, true)
-
-    /** Adds a new enum constant. */
-    val String.enum get() = Constant(this, EnumIntValue())
-    fun String.enum(value: Int) =
-        Constant(this, EnumIntValue(value))
-    fun String.enum(expression: String) =
-        Constant(this, EnumIntValueExpression(expression))
-
-    // TODO: this is ugly, try new DSL?
-    val String.enumByte get() = Constant(this, EnumByteValue())
-    fun String.enum(value: Byte) =
-        Constant(this, EnumByteValue(value))
-    fun String.enumByte(expression: String) =
-        Constant(this, EnumByteValueExpression(expression))
-
-    val String.enumLong get() = Constant(this, EnumLongValue())
-    fun String.enum(value: Long) =
-        Constant(this, EnumLongValue(value))
-    fun String.enumLong(expression: String) =
-        Constant(this, EnumLongValueExpression(expression))
 
     operator fun DataType.invoke(name: String) =
         Parameter(this, name)

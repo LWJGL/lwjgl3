@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val VARJO_composition_layer_depth_test = "VARJOCompositionLayerDepthTest".nativeClassXR("VARJO_composition_layer_depth_test", type = "instance", postfix = "VARJO") {
-    IntConstant(
+    ints(
         "VARJO_composition_layer_depth_test_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "VARJO_COMPOSITION_LAYER_DEPTH_TEST_EXTENSION_NAME".."XR_VARJO_composition_layer_depth_test"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_COMPOSITION_LAYER_DEPTH_TEST_VARJO".."1000122000"
     )
 }

@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ANDROID_geospatial = "ANDROIDGeospatial".nativeClassXR("ANDROID_geospatial", type = "instance", postfix = "ANDROID") {
-    IntConstant(
+    ints(
         "ANDROID_geospatial_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ANDROID_GEOSPATIAL_EXTENSION_NAME".."XR_ANDROID_geospatial"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_GEOSPATIAL_PROPERTIES_ANDROID".."1000789000",
         "TYPE_GEOSPATIAL_TRACKER_CREATE_INFO_ANDROID".."1000789001",
         "TYPE_EVENT_DATA_GEOSPATIAL_TRACKER_STATE_CHANGED_ANDROID".."1000789002",
@@ -27,28 +27,28 @@ val ANDROID_geospatial = "ANDROIDGeospatial".nativeClassXR("ANDROID_geospatial",
         "TYPE_VPS_AVAILABILITY_CHECK_COMPLETION_ANDROID".."1000789006"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_GEOSPATIAL_TRACKER_ANDROID".."1000789000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_GEOSPATIAL_TRACKER_NOT_RUNNING_ANDROID".."-1000789000",
         "ERROR_GEOSPATIAL_COORDINATES_INVALID_ANDROID".."-1000789001",
         "ERROR_GEOSPATIAL_CLOUD_AUTH_FAILED_ANDROID".."-1000789002"
     )
 
-    EnumConstant(
+    XrGeospatialTrackerStateANDROID.values(
         "GEOSPATIAL_TRACKER_STATE_STOPPED_ANDROID".."0",
         "GEOSPATIAL_TRACKER_STATE_RUNNING_ANDROID".."1",
         "GEOSPATIAL_TRACKER_STATE_INITIALIZATION_FAILED_ANDROID".."2"
     )
 
-    EnumConstant(
-        "GEOSPATIAL_POSE_ORIENTATION_VALID_BIT_ANDROID".enum(0x00000001),
-        "GEOSPATIAL_POSE_POSITION_VALID_BIT_ANDROID".enum(0x00000002)
+    XrGeospatialPoseFlagBitsANDROID.values(
+        "GEOSPATIAL_POSE_ORIENTATION_VALID_BIT_ANDROID"..0x00000001,
+        "GEOSPATIAL_POSE_POSITION_VALID_BIT_ANDROID"..0x00000002
     )
 
-    EnumConstant(
+    XrVPSAvailabilityANDROID.values(
         "VPS_AVAILABILITY_UNAVAILABLE_ANDROID".."1",
         "VPS_AVAILABILITY_AVAILABLE_ANDROID".."2"
     )

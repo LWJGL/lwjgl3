@@ -11,12 +11,12 @@ import core.windows.*
 val WGL = "WGL".nativeClass(Module.OPENGL, prefix = "WGL", binding = GLBinding.delegate("GL.getFunctionProvider()", "GL.LIBRARY_CONFIG")) {
     javaImport("org.lwjgl.system.windows.*")
 
-    IntConstant(
+    ints(
         "FONT_LINES".."0",
         "FONT_POLYGONS".."1"
     )
 
-    IntConstant(
+    ints(
         "SWAP_MAIN_PLANE"..0x00000001,
         "SWAP_OVERLAY1"..0x00000002,
         "SWAP_OVERLAY2"..0x00000004,

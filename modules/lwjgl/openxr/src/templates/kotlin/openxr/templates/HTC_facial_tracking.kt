@@ -9,25 +9,25 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val HTC_facial_tracking = "HTCFacialTracking".nativeClassXR("HTC_facial_tracking", type = "instance", postfix = "HTC") {
-    IntConstant(
+    ints(
         "HTC_facial_tracking_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "HTC_FACIAL_TRACKING_EXTENSION_NAME".."XR_HTC_facial_tracking"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_FACIAL_TRACKER_HTC".."1000104000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_FACIAL_TRACKING_PROPERTIES_HTC".."1000104000",
         "TYPE_FACIAL_TRACKER_CREATE_INFO_HTC".."1000104001",
         "TYPE_FACIAL_EXPRESSIONS_HTC".."1000104002"
     )
 
-    EnumConstant(
+    XrLipExpressionHTC.values(
         "LIP_EXPRESSION_JAW_RIGHT_HTC".."0",
         "LIP_EXPRESSION_JAW_LEFT_HTC".."1",
         "LIP_EXPRESSION_JAW_FORWARD_HTC".."2",
@@ -71,7 +71,7 @@ val HTC_facial_tracking = "HTCFacialTracking".nativeClassXR("HTC_facial_tracking
         "LIP_EXPRESSION_TONGUE_DOWNLEFT_MORPH_HTC".."36"
     )
 
-    EnumConstant(
+    XrEyeExpressionHTC.values(
         "EYE_EXPRESSION_LEFT_BLINK_HTC".."0",
         "EYE_EXPRESSION_LEFT_WIDE_HTC".."1",
         "EYE_EXPRESSION_RIGHT_BLINK_HTC".."2",
@@ -88,7 +88,7 @@ val HTC_facial_tracking = "HTCFacialTracking".nativeClassXR("HTC_facial_tracking
         "EYE_EXPRESSION_RIGHT_UP_HTC".."13"
     )
 
-    EnumConstant(
+    XrFacialTrackingTypeHTC.values(
         "FACIAL_TRACKING_TYPE_EYE_DEFAULT_HTC".."1",
         "FACIAL_TRACKING_TYPE_LIP_DEFAULT_HTC".."2"
     )

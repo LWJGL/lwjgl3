@@ -8,52 +8,52 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_transform_feedback = "NVTransformFeedback".nativeClassGL("NV_transform_feedback", postfix = NV) {
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_NV"..0x8C8E
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_START_NV"..0x8C84,
         "TRANSFORM_FEEDBACK_BUFFER_SIZE_NV"..0x8C85,
         "TRANSFORM_FEEDBACK_RECORD_NV"..0x8C86
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_BINDING_NV"..0x8C8F
     )
 
-    IntConstant(
+    ints(
         "INTERLEAVED_ATTRIBS_NV"..0x8C8C,
         "SEPARATE_ATTRIBS_NV"..0x8C8D
     )
 
-    IntConstant(
+    ints(
         "PRIMITIVES_GENERATED_NV"..0x8C87,
         "TRANSFORM_FEEDBACK_PRIMITIVES_WRITTEN_NV"..0x8C88
     )
 
-    IntConstant(
+    ints(
         "RASTERIZER_DISCARD_NV"..0x8C89
     )
 
-    IntConstant(
+    ints(
         "MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS_NV"..0x8C8A,
         "MAX_TRANSFORM_FEEDBACK_SEPARATE_ATTRIBS_NV"..0x8C8B,
         "MAX_TRANSFORM_FEEDBACK_SEPARATE_COMPONENTS_NV"..0x8C80,
         "TRANSFORM_FEEDBACK_ATTRIBS_NV"..0x8C7E
     )
 
-    IntConstant(
+    ints(
         "ACTIVE_VARYINGS_NV"..0x8C81,
         "ACTIVE_VARYING_MAX_LENGTH_NV"..0x8C82,
         "TRANSFORM_FEEDBACK_VARYINGS_NV"..0x8C83
     )
 
-    IntConstant(
+    ints(
         "TRANSFORM_FEEDBACK_BUFFER_MODE_NV"..0x8C7F
     )
 
-    IntConstant(
+    ints(
         "BACK_PRIMARY_COLOR_NV"..0x8C77,
         "BACK_SECONDARY_COLOR_NV"..0x8C78,
         "TEXTURE_COORD_NV"..0x8C79,

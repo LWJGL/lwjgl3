@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val AMD_rasterization_order = "AMDRasterizationOrder".nativeClassVK("AMD_rasterization_order", type = "device", postfix = "AMD") {
-    IntConstant(
+    ints(
         "AMD_RASTERIZATION_ORDER_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "AMD_RASTERIZATION_ORDER_EXTENSION_NAME".."VK_AMD_rasterization_order"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_RASTERIZATION_ORDER_AMD".."1000018000"
     )
 
-    EnumConstant(
+    VkRasterizationOrderAMD.values(
         "RASTERIZATION_ORDER_STRICT_AMD".."0",
         "RASTERIZATION_ORDER_RELAXED_AMD".."1"
     )

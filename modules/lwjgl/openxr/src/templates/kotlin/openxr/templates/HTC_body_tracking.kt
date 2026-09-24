@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val HTC_body_tracking = "HTCBodyTracking".nativeClassXR("HTC_body_tracking", type = "instance", postfix = "HTC") {
-    IntConstant(
+    ints(
         "HTC_body_tracking_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "HTC_BODY_TRACKING_EXTENSION_NAME".."XR_HTC_body_tracking"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_BODY_TRACKER_HTC".."1000320000"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SYSTEM_BODY_TRACKING_PROPERTIES_HTC".."1000320000",
         "TYPE_BODY_TRACKER_CREATE_INFO_HTC".."1000320001",
         "TYPE_BODY_JOINTS_LOCATE_INFO_HTC".."1000320002",
@@ -29,7 +29,7 @@ val HTC_body_tracking = "HTCBodyTracking".nativeClassXR("HTC_body_tracking", typ
         "TYPE_BODY_SKELETON_HTC".."1000320004"
     )
 
-    EnumConstant(
+    XrBodyJointHTC.values(
         "BODY_JOINT_PELVIS_HTC".."0",
         "BODY_JOINT_LEFT_HIP_HTC".."1",
         "BODY_JOINT_LEFT_KNEE_HTC".."2",
@@ -58,11 +58,11 @@ val HTC_body_tracking = "HTCBodyTracking".nativeClassXR("HTC_body_tracking", typ
         "BODY_JOINT_RIGHT_WRIST_HTC".."25"
     )
 
-    EnumConstant(
+    XrBodyJointSetHTC.values(
         "BODY_JOINT_SET_FULL_HTC".."0"
     )
 
-    EnumConstant(
+    XrBodyJointConfidenceHTC.values(
         "BODY_JOINT_CONFIDENCE_NONE_HTC".."0",
         "BODY_JOINT_CONFIDENCE_LOW_HTC".."1",
         "BODY_JOINT_CONFIDENCE_HIGH_HTC".."2"

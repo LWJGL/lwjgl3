@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_spatial_container_self_rendering = "EXTSpatialContainerSelfRendering".nativeClassXR("EXT_spatial_container_self_rendering", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_spatial_container_self_rendering_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_SPATIAL_CONTAINER_SELF_RENDERING_EXTENSION_NAME".."XR_EXT_spatial_container_self_rendering"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SPATIAL_CONTAINER_VIEW_LOCATE_INFO_EXT".."1000813000",
         "TYPE_SPATIAL_CONTAINER_VIEWS_LOCATE_INFO_EXT".."1000813001",
         "TYPE_SPATIAL_CONTAINER_VIEW_STATE_EXT".."1000813002",
@@ -29,11 +29,11 @@ val EXT_spatial_container_self_rendering = "EXTSpatialContainerSelfRendering".na
         "TYPE_SPATIAL_CONTAINER_LAYER_VOLUME_CLIPPING_EXT".."1000813008"
     )
 
-    EnumConstant(
+    XrSpatialContainerGraphicsPresentationEXT.values(
         "SPATIAL_CONTAINER_GRAPHICS_PRESENTATION_SELF_RENDERING_EXT".."1000813000"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_SPATIAL_CONTAINER_IS_RENDERING_EXT".."-1000813001",
         "ERROR_SPATIAL_CONTAINER_NOT_RENDERING_EXT".."-1000813002",
         "ERROR_SPATIAL_CONTAINER_MISSING_EXT".."-1000813003",

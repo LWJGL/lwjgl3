@@ -9,30 +9,30 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val HUAWEI_cluster_culling_shader = "HUAWEIClusterCullingShader".nativeClassVK("HUAWEI_cluster_culling_shader", type = "device", postfix = "HUAWEI") {
-    IntConstant(
+    ints(
         "HUAWEI_CLUSTER_CULLING_SHADER_SPEC_VERSION".."3"
     )
 
-    StringConstant(
+    strings(
         "HUAWEI_CLUSTER_CULLING_SHADER_EXTENSION_NAME".."VK_HUAWEI_cluster_culling_shader"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_FEATURES_HUAWEI".."1000404000",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_PROPERTIES_HUAWEI".."1000404001",
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_CLUSTER_CULLING_SHADER_VRS_FEATURES_HUAWEI".."1000404002"
     )
 
-    EnumConstantLong(
-        "PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI".enum(0x20000000000L)
+    VkPipelineStageFlagBits2.values(
+        "PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI"..0x20000000000L
     )
 
-    EnumConstant(
-        "SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI".enum(0x00080000)
+    VkShaderStageFlagBits.values(
+        "SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI"..0x00080000
     )
 
-    EnumConstant(
-        "QUERY_PIPELINE_STATISTIC_CLUSTER_CULLING_SHADER_INVOCATIONS_BIT_HUAWEI".enum(0x00002000)
+    VkQueryPipelineStatisticFlagBits.values(
+        "QUERY_PIPELINE_STATISTIC_CLUSTER_CULLING_SHADER_INVOCATIONS_BIT_HUAWEI"..0x00002000
     )
 
     void(

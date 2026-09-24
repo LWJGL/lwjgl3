@@ -9,20 +9,20 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val MSFT_scene_understanding = "MSFTSceneUnderstanding".nativeClassXR("MSFT_scene_understanding", type = "instance", postfix = "MSFT") {
-    IntConstant(
+    ints(
         "MSFT_scene_understanding_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "MSFT_SCENE_UNDERSTANDING_EXTENSION_NAME".."XR_MSFT_scene_understanding"
     )
 
-    EnumConstant(
+    XrObjectType.values(
         "OBJECT_TYPE_SCENE_OBSERVER_MSFT".."1000097000",
         "OBJECT_TYPE_SCENE_MSFT".."1000097001"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_SCENE_OBSERVER_CREATE_INFO_MSFT".."1000097000",
         "TYPE_SCENE_CREATE_INFO_MSFT".."1000097001",
         "TYPE_NEW_SCENE_COMPUTE_INFO_MSFT".."1000097002",
@@ -44,7 +44,7 @@ val MSFT_scene_understanding = "MSFTSceneUnderstanding".nativeClassXR("MSFT_scen
         "TYPE_SCENE_MESH_INDICES_UINT16_MSFT".."1000097018"
     )
 
-    EnumConstant(
+    XrResult.values(
         "ERROR_COMPUTE_NEW_SCENE_NOT_COMPLETED_MSFT".."-1000097000",
         "ERROR_SCENE_COMPONENT_ID_INVALID_MSFT".."-1000097001",
         "ERROR_SCENE_COMPONENT_TYPE_MISMATCH_MSFT".."-1000097002",
@@ -53,27 +53,27 @@ val MSFT_scene_understanding = "MSFTSceneUnderstanding".nativeClassXR("MSFT_scen
         "ERROR_SCENE_COMPUTE_CONSISTENCY_MISMATCH_MSFT".."-1000097005"
     )
 
-    EnumConstant(
+    XrSceneComputeFeatureMSFT.values(
         "SCENE_COMPUTE_FEATURE_PLANE_MSFT".."1",
         "SCENE_COMPUTE_FEATURE_PLANE_MESH_MSFT".."2",
         "SCENE_COMPUTE_FEATURE_VISUAL_MESH_MSFT".."3",
         "SCENE_COMPUTE_FEATURE_COLLIDER_MESH_MSFT".."4"
     )
 
-    EnumConstant(
+    XrSceneComputeConsistencyMSFT.values(
         "SCENE_COMPUTE_CONSISTENCY_SNAPSHOT_COMPLETE_MSFT".."1",
         "SCENE_COMPUTE_CONSISTENCY_SNAPSHOT_INCOMPLETE_FAST_MSFT".."2",
         "SCENE_COMPUTE_CONSISTENCY_OCCLUSION_OPTIMIZED_MSFT".."3"
     )
 
-    EnumConstant(
+    XrMeshComputeLodMSFT.values(
         "MESH_COMPUTE_LOD_COARSE_MSFT".."1",
         "MESH_COMPUTE_LOD_MEDIUM_MSFT".."2",
         "MESH_COMPUTE_LOD_FINE_MSFT".."3",
         "MESH_COMPUTE_LOD_UNLIMITED_MSFT".."4"
     )
 
-    EnumConstant(
+    XrSceneComponentTypeMSFT.values(
         "SCENE_COMPONENT_TYPE_OBJECT_MSFT".."1",
         "SCENE_COMPONENT_TYPE_PLANE_MSFT".."2",
         "SCENE_COMPONENT_TYPE_VISUAL_MESH_MSFT".."3",
@@ -81,7 +81,7 @@ val MSFT_scene_understanding = "MSFTSceneUnderstanding".nativeClassXR("MSFT_scen
         "SCENE_COMPONENT_TYPE_INVALID_MSFT".."-1"
     )
 
-    EnumConstant(
+    XrSceneObjectTypeMSFT.values(
         "SCENE_OBJECT_TYPE_BACKGROUND_MSFT".."1",
         "SCENE_OBJECT_TYPE_WALL_MSFT".."2",
         "SCENE_OBJECT_TYPE_FLOOR_MSFT".."3",
@@ -91,13 +91,13 @@ val MSFT_scene_understanding = "MSFTSceneUnderstanding".nativeClassXR("MSFT_scen
         "SCENE_OBJECT_TYPE_UNCATEGORIZED_MSFT".."-1"
     )
 
-    EnumConstant(
+    XrScenePlaneAlignmentTypeMSFT.values(
         "SCENE_PLANE_ALIGNMENT_TYPE_NON_ORTHOGONAL_MSFT".."0",
         "SCENE_PLANE_ALIGNMENT_TYPE_HORIZONTAL_MSFT".."1",
         "SCENE_PLANE_ALIGNMENT_TYPE_VERTICAL_MSFT".."2"
     )
 
-    EnumConstant(
+    XrSceneComputeStateMSFT.values(
         "SCENE_COMPUTE_STATE_NONE_MSFT".."0",
         "SCENE_COMPUTE_STATE_UPDATING_MSFT".."1",
         "SCENE_COMPUTE_STATE_COMPLETED_MSFT".."2",

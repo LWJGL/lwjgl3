@@ -8,12 +8,12 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val ANGLE_framebuffer_blit = "ANGLEFramebufferBlit".nativeClassGLES("ANGLE_framebuffer_blit", postfix = ANGLE) {
-    IntConstant(
+    ints(
         "READ_FRAMEBUFFER_ANGLE"..0x8CA8,
         "DRAW_FRAMEBUFFER_ANGLE"..0x8CA9
     )
 
-    IntConstant(
+    ints(
         "DRAW_FRAMEBUFFER_BINDING_ANGLE"..0x8CA6,
         "READ_FRAMEBUFFER_BINDING_ANGLE"..0x8CAA
     )

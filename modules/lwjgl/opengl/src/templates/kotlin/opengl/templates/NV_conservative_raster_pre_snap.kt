@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val NV_conservative_raster_pre_snap = "NVConservativeRasterPreSnap".nativeClassGL("NV_conservative_raster_pre_snap", postfix = NV) {
-    IntConstant(
+    ints(
         "CONSERVATIVE_RASTER_MODE_PRE_SNAP_NV"..0x9550
     )
 }

@@ -39,7 +39,7 @@ public final class WritePNG {
             var header = spng_ihdr.calloc(stack)
                 .width(1024)
                 .height(1024)
-                .color_type(SPNG_COLOR_TYPE_TRUECOLOR_ALPHA)
+                .color_type((byte)SPNG_COLOR_TYPE_TRUECOLOR_ALPHA)
                 .bit_depth((byte)8);
 
             // ... and give it to SPNG.

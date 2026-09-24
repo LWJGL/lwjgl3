@@ -14,7 +14,7 @@ inline val Int.s get() = this.toShort()
 inline val Long.i get() = this.toInt()
 
 open class ConstantType<T : Any>(
-    val javaType: String,
+    open val javaType: String,
     val print: (T) -> String
 ) {
     constructor(
@@ -23,49 +23,108 @@ open class ConstantType<T : Any>(
     ) : this(type.java.simpleName, print)
 }
 
-val ByteConstant = ConstantType(Byte::class) { value ->
+val bytes = ConstantType(Byte::class) { value ->
     val i = value.toInt() and 0xFF
     "0x%X".format(i).let {
         if (i < 0x80) it else "(byte)$it"
     }
 }
-val CharConstant = ConstantType(Char::class) { "'$it'" }
-val ShortConstant = ConstantType(Short::class) { value ->
+val chars = ConstantType(Char::class) { "'$it'" }
+val shorts = ConstantType(Short::class) { value ->
     val i = value.toInt() and 0xFFFF
     "0x%X".format(i).let {
         if (i < 0x8000) it else "(short)$it"
     }
 }
-val IntConstant = ConstantType(Int::class) { "0x%X".format(it) }
-val LongConstant = ConstantType(Long::class) { "0x%XL".format(it) }
-val FloatConstant = ConstantType(Float::class) { "%sf".format(it) }
-val DoubleConstant = ConstantType(Double::class) { "%sd".format(it) }
+val ints = ConstantType(Int::class) { "0x%X".format(it) }
+val longs = ConstantType(Long::class) { "0x%XL".format(it) }
+val floats = ConstantType(Float::class) { "%sf".format(it) }
+val doubles = ConstantType(Double::class) { "%sd".format(it) }
 
-val StringConstant = ConstantType(String::class) { if (it.contains(" + \"")) it else "\"$it\"" }
-val UnquotedStringConstant = ConstantType(String::class) { it }
+val strings = ConstantType(String::class) { if (it.contains(" + \"")) it else "\"$it\"" }
+val stringsUnquoted = ConstantType(String::class) { it }
 
-abstract class EnumValue
+class EnumValue internal constructor(
+    internal val value: Long? = null,
+    internal val decimal: Boolean = false
+)
 
-open class EnumIntValue(val value: Int? = null) : EnumValue()
-class EnumIntValueExpression(val expression: String) : EnumIntValue(null)
-val EnumConstant = ConstantType(EnumIntValue::class) { "0x%X".format(it) }
+internal class EnumConstantType(
+    private val enumType: EnumType
+) : ConstantType<EnumValue>("", { printEnumValue(enumType.mapping, it) }) {
+    override val javaType: String get() = enumType.mapping.javaMethodName
 
-// TODO: this is ugly, try new DSL?
-open class EnumByteValue(val value: Byte? = null) : EnumValue()
-class EnumByteValueExpression(val expression: String) : EnumByteValue(null)
-val EnumConstantByte = ConstantType(EnumByteValue::class) { "0x%X".format(it) }
+    fun resolve(constants: Array<out Any>): Array<Constant<EnumValue>> {
+        var next = 0L
+        var decimal = true
+        return constants.mapIndexed { index, entry ->
+            val c = when (entry) {
+                is String      -> Constant(entry, EnumValue())
+                is Constant<*> -> entry
+                else           -> throw IllegalArgumentException(
+                    "Invalid entry ${index + 1} for enum ${enumType.name}: expected a name or constant, got ${entry.javaClass.simpleName}."
+                )
+            }
+            val expression = (c as? ConstantExpression)?.expression
+            val value: Long
+            if (expression != null) {
+                val literal = expression.trim().removeSuffix("L").removeSuffix("l")
+                val parsedDecimal = literal.toLongOrNull()
+                val parsed = parsedDecimal ?: if (literal.startsWith("0x", ignoreCase = true)) literal.substring(2).toLongOrNull(16) else null
+                if (parsed == null) {
+                    // Preserve the expression and leave the running value and inferred type unchanged.
+                    return@mapIndexed ConstantExpression(c.name, expression, false)
+                }
+                decimal = parsedDecimal != null
+                value = parsed
+            } else {
+                val explicit = when (val v = c.value) {
+                    is Int       -> v.toLong()
+                    is Long      -> v
+                    is EnumValue -> v.value
+                    else         -> throw IllegalArgumentException("Invalid value for enum ${enumType.name}.${c.name}: expected Int, Long, or an expression, got ${v?.javaClass?.simpleName ?: "null"}.")
+                }
+                if (explicit != null) {
+                    decimal = false
+                }
+                value = explicit ?: next
+            }
 
-open class EnumLongValue(val value: Long? = null) : EnumValue()
-class EnumLongValueExpression(val expression: String) : EnumLongValue(null)
-val EnumConstantLong = ConstantType(EnumLongValue::class) { "0x%X".format(it) }
+            next = value + 1L
+            enumType.add(value)
+            if (expression == null)
+                Constant(c.name, EnumValue(value, decimal = decimal))
+            else
+                ConstantExpression(c.name, expression, false)
+        }.toTypedArray()
+    }
+}
+
+private fun printEnumValue(mapping: PrimitiveMapping, value: EnumValue): String {
+    val number = value.value!!
+    if (value.decimal) {
+        return when (mapping) {
+            PrimitiveMapping.BYTE  -> number.toByte().toString()
+            PrimitiveMapping.SHORT -> number.toShort().toString()
+            PrimitiveMapping.INT   -> number.toInt().toString()
+            else                   -> number.toString() + "L"
+        }
+    }
+    return when (mapping) {
+        PrimitiveMapping.BYTE  -> bytes.print(number.toByte())
+        PrimitiveMapping.SHORT -> shorts.print(number.toShort())
+        PrimitiveMapping.INT   -> ints.print(number.toInt())
+        else                   -> longs.print(number)
+    }
+}
 
 open class Constant<out T : Any>(val name: String, val value: T?)
-internal class ConstantExpression<out T : Any>(
+internal class ConstantExpression(
     name: String,
     val expression: String,
-    // Used for StringConstants only, false: wrap in quotes, true: print as is
+    // Used for string constants only, false: wrap in quotes, true: print as is
     val unwrapped: Boolean
-) : Constant<T>(name, null)
+) : Constant<Nothing>(name, null)
 
 class ConstantBlock<T : Any>(
     val nativeClass: NativeClass,
@@ -88,161 +147,8 @@ class ConstantBlock<T : Any>(
     else
         "${nativeClass.className}#${nativeClass.prefixConstant}$name"
 
-    private fun generateEnumInt(rootBlock: ArrayList<Constant<Number>>) {
-        var value = 0
-        var formatType = 1 // 0: hex, 1: decimal
-        for (c in constants) {
-            if (c is ConstantExpression) {
-                @Suppress("UNCHECKED_CAST")
-                rootBlock.add(c as ConstantExpression<Int>)
-                continue
-            }
-
-            (c.value as EnumIntValue).let { ev ->
-                rootBlock.add(when {
-                    ev is EnumIntValueExpression -> {
-                        try {
-                            value = Integer.parseInt(ev.expression) + 1 // decimal
-                            formatType = 1 // next values will be decimal
-                        } catch(_: NumberFormatException) {
-                            if (ev.expression.startsWith("0x", ignoreCase = true)) {
-                                try {
-                                    value = Integer.parseInt(ev.expression.substring(2), 16) + 1 // hex
-                                } catch(_: Exception) {
-                                }
-                            }
-                            formatType = 0 // next values will be hex
-                        }
-                        ConstantExpression(c.name, ev.expression, false)
-                    }
-                    ev.value != null          -> {
-                        value = ev.value + 1
-                        formatType = 0
-                        Constant(c.name, ev.value)
-                    }
-                    else                      -> {
-                        if (formatType == 1)
-                            ConstantExpression(c.name, (value++).toString(), false)
-                        else
-                            Constant(c.name, value++)
-                    }
-                })
-            }
-        }
-    }
-
-    private fun generateEnumByte(rootBlock: ArrayList<Constant<Number>>) {
-        var value = 0
-        var formatType = 1 // 0: hex, 1: decimal
-        for (c in constants) {
-            if (c is ConstantExpression) {
-                @Suppress("UNCHECKED_CAST")
-                rootBlock.add(c as ConstantExpression<Byte>)
-                continue
-            }
-
-            (c.value as EnumByteValue).let { ev ->
-                rootBlock.add(when {
-                    ev is EnumByteValueExpression -> {
-                        try {
-                            value = java.lang.Byte.parseByte(ev.expression) + 1 // decimal
-                            formatType = 1 // next values will be decimal
-                        } catch(_: NumberFormatException) {
-                            if (ev.expression.startsWith("0x", ignoreCase = true)) {
-                                try {
-                                    value = java.lang.Byte.parseByte(ev.expression.substring(2), 16) + 1 // hex
-                                } catch (_: Exception) {
-                                }
-                            }
-                            formatType = 0 // next values will be hex
-                        }
-                        ConstantExpression(c.name, ev.expression, false)
-                    }
-                    ev.value != null          -> {
-                        value = ev.value + 1
-                        formatType = 0
-                        Constant(c.name, ev.value)
-                    }
-                    else                      -> {
-                        if (formatType == 1)
-                            ConstantExpression(c.name, (value++).toString(), false)
-                        else
-                            Constant(c.name, value++)
-                    }
-                })
-            }
-        }
-    }
-
-    private fun generateEnumLong(rootBlock: ArrayList<Constant<Number>>) {
-        var value = 0L
-        var formatType = 1 // 0: hex, 1: decimal
-        for (c in constants) {
-            if (c is ConstantExpression) {
-                @Suppress("UNCHECKED_CAST")
-                rootBlock.add(c as ConstantExpression<Long>)
-                continue
-            }
-
-            (c.value as EnumLongValue).let { ev ->
-                rootBlock.add(when {
-                    ev is EnumLongValueExpression -> {
-                        try {
-                            value = java.lang.Long.parseLong(ev.expression) + 1L // decimal
-                            formatType = 1 // next values will be decimal
-                        } catch(_: NumberFormatException) {
-                            if (ev.expression.startsWith("0x", ignoreCase = true)) {
-                                try {
-                                    value = java.lang.Long.parseLong(ev.expression.substring(2), 16) + 1L // hex
-                                } catch (_: Exception) {
-                                }
-                            }
-                            formatType = 0 // next values will be hex
-                        }
-                        ConstantExpression(c.name, ev.expression, false)
-                    }
-                    ev.value != null          -> {
-                        value = ev.value + 1L
-                        formatType = 0
-                        Constant(c.name, ev.value)
-                    }
-                    else                      -> {
-                        if (formatType == 1)
-                            ConstantExpression(c.name, (value++).toString(), false)
-                        else
-                            Constant(c.name, value++)
-                    }
-                })
-            }
-        }
-    }
-
     internal fun generate(writer: PrintWriter) {
-        if (constantType === EnumConstant || constantType === EnumConstantByte || constantType === EnumConstantLong) {
-            // Increment/update the current enum value while iterating the enum constants.
-            // Constants without documentation are added to the root block.
-            // Constants with documentation go to their own block.
-
-            val rootBlock = ArrayList<Constant<Number>>()
-
-            val constantTypeRender = if (constantType === EnumConstant) {
-                generateEnumInt(rootBlock)
-                IntConstant
-            } else if (constantType === EnumConstantByte) {
-                generateEnumByte(rootBlock)
-                ByteConstant
-            } else {
-                generateEnumLong(rootBlock)
-                LongConstant
-            }
-
-            ConstantBlock(nativeClass, access, constantTypeRender, *rootBlock.toArray(emptyArray())).let {
-                it.noPrefix = noPrefix
-                it.generate(writer)
-            }
-        } else {
-            writer.generateBlock()
-        }
+        writer.generateBlock()
     }
 
     private fun PrintWriter.generateBlock() {
@@ -279,7 +185,7 @@ class ConstantBlock<T : Any>(
 
         print(" = ")
         if (constant is ConstantExpression) {
-            print(if (constantType !== StringConstant || constant.unwrapped)
+            print(if (constantType !== strings || constant.unwrapped)
                 constant.expression
             else
                 constantType.print(constant.expression)

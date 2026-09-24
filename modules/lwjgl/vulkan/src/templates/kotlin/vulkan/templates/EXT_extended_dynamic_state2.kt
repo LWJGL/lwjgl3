@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_extended_dynamic_state2 = "EXTExtendedDynamicState2".nativeClassVK("EXT_extended_dynamic_state2", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_EXTENDED_DYNAMIC_STATE_2_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_EXTENDED_DYNAMIC_STATE_2_EXTENSION_NAME".."VK_EXT_extended_dynamic_state2"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_2_FEATURES_EXT".."1000377000"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_PATCH_CONTROL_POINTS_EXT".."1000377000",
         "DYNAMIC_STATE_RASTERIZER_DISCARD_ENABLE_EXT".."1000377001",
         "DYNAMIC_STATE_DEPTH_BIAS_ENABLE_EXT".."1000377002",

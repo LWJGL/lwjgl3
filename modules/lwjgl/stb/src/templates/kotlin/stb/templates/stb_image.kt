@@ -22,12 +22,12 @@ val stb_image = "STBImage".nativeClass(Module.STB, prefix = "STBI_") {
 #endif
 #include "stb_image.h"""")
 
-    EnumConstant(
-        "default".enum,
-        "grey".enum,
-        "grey_alpha".enum,
-        "rgb".enum,
-        "rgb_alpha".enum
+    enum.values(
+        "default",
+        "grey",
+        "grey_alpha",
+        "rgb",
+        "rgb_alpha"
     )
 
     val load = stbi_uc.p(

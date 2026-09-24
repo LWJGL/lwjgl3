@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_SOFT_callback_buffer = "SOFTCallbackBuffer".nativeClassAL("SOFT_callback_buffer", postfix = SOFT) {
-    IntConstant(
+    ints(
         "BUFFER_CALLBACK_FUNCTION_SOFT"..0x19A0,
         "BUFFER_CALLBACK_USER_PARAM_SOFT"..0x19A1
     )

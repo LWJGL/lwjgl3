@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val NV_3dvision_surface = "NV3dvisionSurface".nativeClassEGL("NV_3dvision_surface", postfix = NV) {
-    IntConstant(
+    ints(
         "AUTO_STEREO_NV"..0x3136
     )
 }

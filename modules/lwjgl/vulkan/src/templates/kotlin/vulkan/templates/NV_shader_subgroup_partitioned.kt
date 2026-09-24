@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val NV_shader_subgroup_partitioned = "NVShaderSubgroupPartitioned".nativeClassVK("NV_shader_subgroup_partitioned", type = "device", postfix = "NV") {
-    IntConstant(
+    ints(
         "NV_SHADER_SUBGROUP_PARTITIONED_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "NV_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME".."VK_NV_shader_subgroup_partitioned"
     )
 
-    EnumConstant(
-        "SUBGROUP_FEATURE_PARTITIONED_BIT_NV".enum(0x00000100)
+    VkSubgroupFeatureFlagBits.values(
+        "SUBGROUP_FEATURE_PARTITIONED_BIT_NV"..0x00000100
     )
 }

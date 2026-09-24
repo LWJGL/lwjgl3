@@ -8,11 +8,11 @@ import org.lwjgl.generator.*
 import opengl.*
 
 val ARB_texture_filter_minmax = "ARBTextureFilterMinmax".nativeClassGL("ARB_texture_filter_minmax") {
-    IntConstant(
+    ints(
         "TEXTURE_REDUCTION_MODE_ARB"..0x9366
     )
 
-    IntConstant(
+    ints(
         "WEIGHTED_AVERAGE_ARB"..0x9367
     )
 }

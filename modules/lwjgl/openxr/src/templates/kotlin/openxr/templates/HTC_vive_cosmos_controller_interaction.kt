@@ -9,11 +9,11 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val HTC_vive_cosmos_controller_interaction = "HTCViveCosmosControllerInteraction".nativeClassXR("HTC_vive_cosmos_controller_interaction", type = "instance", postfix = "HTC") {
-    IntConstant(
+    ints(
         "HTC_vive_cosmos_controller_interaction_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "HTC_VIVE_COSMOS_CONTROLLER_INTERACTION_EXTENSION_NAME".."XR_HTC_vive_cosmos_controller_interaction"
     )
 }

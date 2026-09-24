@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengles.*
 
 val OES_texture_view = "OESTextureView".nativeClassGLES("OES_texture_view", postfix = OES) {
-    IntConstant(
+    ints(
         "TEXTURE_VIEW_MIN_LEVEL_OES"..0x82DB,
         "TEXTURE_VIEW_NUM_LEVELS_OES"..0x82DC,
         "TEXTURE_VIEW_MIN_LAYER_OES"..0x82DD,

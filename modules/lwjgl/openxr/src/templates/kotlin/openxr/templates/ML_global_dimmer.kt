@@ -9,19 +9,19 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val ML_global_dimmer = "MLGlobalDimmer".nativeClassXR("ML_global_dimmer", type = "instance", postfix = "ML") {
-    IntConstant(
+    ints(
         "ML_global_dimmer_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "ML_GLOBAL_DIMMER_EXTENSION_NAME".."XR_ML_global_dimmer"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_GLOBAL_DIMMER_FRAME_END_INFO_ML".."1000136000"
     )
 
-    EnumConstant(
-        "GLOBAL_DIMMER_FRAME_END_INFO_ENABLED_BIT_ML".enum(0x00000001)
+    XrGlobalDimmerFrameEndInfoFlagBitsML.values(
+        "GLOBAL_DIMMER_FRAME_END_INFO_ENABLED_BIT_ML"..0x00000001
     )
 }

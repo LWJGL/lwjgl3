@@ -27,7 +27,7 @@ val socklen_t = typedef(uint32_t, "socklen_t")
 val cpu_set_t = "cpu_set_t".opaque
 val sigset_t = "sigset_t".opaque
 
-val idtype_t = "idtype_t".enumType
+val idtype_t = "idtype_t".enum
 
 // fcntl.h
 

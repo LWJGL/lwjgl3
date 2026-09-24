@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import openal.*
 
 val AL_LOKI_WAVE_format = "LOKIWAVEFormat".nativeClassAL("LOKI_WAVE_format") {
-    IntConstant(
+    ints(
         "FORMAT_WAVE_EXT"..0x10002
     )
 }

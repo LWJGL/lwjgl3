@@ -9,26 +9,26 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val EXT_discard_rectangles = "EXTDiscardRectangles".nativeClassVK("EXT_discard_rectangles", type = "device", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_DISCARD_RECTANGLES_SPEC_VERSION".."2"
     )
 
-    StringConstant(
+    strings(
         "EXT_DISCARD_RECTANGLES_EXTENSION_NAME".."VK_EXT_discard_rectangles"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_PHYSICAL_DEVICE_DISCARD_RECTANGLE_PROPERTIES_EXT".."1000099000",
         "STRUCTURE_TYPE_PIPELINE_DISCARD_RECTANGLE_STATE_CREATE_INFO_EXT".."1000099001"
     )
 
-    EnumConstant(
+    VkDynamicState.values(
         "DYNAMIC_STATE_DISCARD_RECTANGLE_EXT".."1000099000",
         "DYNAMIC_STATE_DISCARD_RECTANGLE_ENABLE_EXT".."1000099001",
         "DYNAMIC_STATE_DISCARD_RECTANGLE_MODE_EXT".."1000099002"
     )
 
-    EnumConstant(
+    VkDiscardRectangleModeEXT.values(
         "DISCARD_RECTANGLE_MODE_INCLUSIVE_EXT".."0",
         "DISCARD_RECTANGLE_MODE_EXCLUSIVE_EXT".."1"
     )

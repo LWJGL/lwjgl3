@@ -23,7 +23,7 @@ val MDB_val = struct(Module.LMDB, "MDBVal", nativeName = "MDB_val") {
 
 val MDB_cursor = "MDB_cursor".opaque
 
-val MDB_cursor_op = "MDB_cursor_op".enumType
+val MDB_cursor_op = "MDB_cursor_op".enum
 
 val MDB_stat = struct(Module.LMDB, "MDBStat", nativeName = "MDB_stat", mutable = false) {
     unsigned_int("ms_psize")

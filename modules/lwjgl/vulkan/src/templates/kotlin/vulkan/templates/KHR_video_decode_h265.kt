@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import vulkan.*
 
 val KHR_video_decode_h265 = "KHRVideoDecodeH265".nativeClassVK("KHR_video_decode_h265", type = "device", postfix = "KHR") {
-    IntConstant(
+    ints(
         "KHR_VIDEO_DECODE_H265_SPEC_VERSION".."8"
     )
 
-    StringConstant(
+    strings(
         "KHR_VIDEO_DECODE_H265_EXTENSION_NAME".."VK_KHR_video_decode_h265"
     )
 
-    EnumConstant(
+    VkStructureType.values(
         "STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR".."1000187000",
         "STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR".."1000187001",
         "STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR".."1000187002",
@@ -26,7 +26,7 @@ val KHR_video_decode_h265 = "KHRVideoDecodeH265".nativeClassVK("KHR_video_decode
         "STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR".."1000187005"
     )
 
-    EnumConstant(
-        "VIDEO_CODEC_OPERATION_DECODE_H265_BIT_KHR".enum(0x00000002)
+    VkVideoCodecOperationFlagBitsKHR.values(
+        "VIDEO_CODEC_OPERATION_DECODE_H265_BIT_KHR"..0x00000002
     )
 }

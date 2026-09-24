@@ -8,7 +8,7 @@ import egl.*
 import org.lwjgl.generator.*
 
 val HI_clientpixmap = "HIClientpixmap".nativeClassEGL("HI_clientpixmap", postfix = HI) {
-    IntConstant(
+    ints(
         "CLIENT_PIXMAP_POINTER_HI"..0x8F74
     )
 

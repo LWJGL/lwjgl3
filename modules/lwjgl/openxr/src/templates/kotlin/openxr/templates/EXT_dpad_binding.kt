@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_dpad_binding = "EXTDpadBinding".nativeClassXR("EXT_dpad_binding", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_dpad_binding_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_DPAD_BINDING_EXTENSION_NAME".."XR_EXT_dpad_binding"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_INTERACTION_PROFILE_DPAD_BINDING_EXT".."1000078000"
     )
 }

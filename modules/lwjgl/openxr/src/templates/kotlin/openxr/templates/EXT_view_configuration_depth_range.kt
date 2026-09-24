@@ -9,15 +9,15 @@ import org.lwjgl.generator.*
 import openxr.*
 
 val EXT_view_configuration_depth_range = "EXTViewConfigurationDepthRange".nativeClassXR("EXT_view_configuration_depth_range", type = "instance", postfix = "EXT") {
-    IntConstant(
+    ints(
         "EXT_view_configuration_depth_range_SPEC_VERSION".."1"
     )
 
-    StringConstant(
+    strings(
         "EXT_VIEW_CONFIGURATION_DEPTH_RANGE_EXTENSION_NAME".."XR_EXT_view_configuration_depth_range"
     )
 
-    EnumConstant(
+    XrStructureType.values(
         "TYPE_VIEW_CONFIGURATION_DEPTH_RANGE_EXT".."1000046000"
     )
 }
