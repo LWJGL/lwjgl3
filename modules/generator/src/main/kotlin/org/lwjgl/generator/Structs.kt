@@ -2136,10 +2136,18 @@ ${validations.joinToString("\n")}
                     val mapping = it.nativeType.charMapping
                     if (it.public)
                         println("$t/** Unsafe version of {@link #$getter}. */")
-                    println("${t}${access}static ${it.nullable("ByteBuffer")} n$getter(long $STRUCT) { return ${it.mem("ByteBufferNT${mapping.bytes}")}(memGetAddress($STRUCT + $field)); }")
-                    if (it.public)
-                        println("$t/** Unsafe version of {@link #${getter}String}. */")
-                    println("${t}${access}static ${it.nullable("String")} n${getter}String(long $STRUCT) { return ${it.mem(mapping.charset)}(memGetAddress($STRUCT + $field)); }")
+                    val capacity = getAutoSizeExpression(it.name)
+                    if (capacity == null) {
+                        println("${t}${access}static ${it.nullable("ByteBuffer")} n$getter(long $STRUCT) { return ${it.mem("ByteBufferNT${mapping.bytes}")}(memGetAddress($STRUCT + $field)); }")
+                        if (it.public)
+                            println("$t/** Unsafe version of {@link #${getter}String}. */")
+                        println("${t}${access}static ${it.nullable("String")} n${getter}String(long $STRUCT) { return ${it.mem(mapping.charset)}(memGetAddress($STRUCT + $field)); }")
+                    } else {
+                        println("${t}${access}static ${it.nullable("ByteBuffer")} n$getter(long $STRUCT) { return ${it.mem("ByteBuffer")}(memGetAddress($STRUCT + $field), $capacity); }")
+                        if (it.public)
+                            println("$t/** Unsafe version of {@link #${getter}String}. */")
+                        println("${t}${access}static ${it.nullable("String")} n${getter}String(long $STRUCT) { return ${it.mem(mapping.charset)}(memGetAddress($STRUCT + $field), $capacity); }")
+                    }
                 } else if (it.nativeType.isPointerData) {
                     val returnType = it.nativeType.javaMethodType
                     if (it.nativeType.dereference is StructType) {
