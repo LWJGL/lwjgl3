@@ -34,7 +34,9 @@ ENABLE_WARNINGS()""")
     // query.h
 
     enum.values(
-        "QUERY_OPCODES".."0"
+        "QUERY_OPCODES".."0",
+        "QUERY_ZCRX".."1",
+        "QUERY_SCQ".."2"
     )
 
     io_uring_probe.p(
