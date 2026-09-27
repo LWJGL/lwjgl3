@@ -79,10 +79,10 @@ public final class CustomKernel32 {
 
             assertEquals(
                 process.address(),
-                WinBase.GetModuleHandle(null, (ByteBuffer)null)
+                Kernel32.GetModuleHandle(null, (ByteBuffer)null)
             );
 
-            var moduleFileNameRef = WinBase.GetModuleFileName(null, process.address(), 512);
+            var moduleFileNameRef = Kernel32.GetModuleFileName(null, process.address(), 512);
 
             // Case A: External buffer
             try (var frame = stack.push()) {
@@ -129,7 +129,7 @@ public final class CustomKernel32 {
             assertEquals(stack.getPointer(), pointer);
 
             var kernel32    = KERNEL32.LoadLibrary(LastError, "kernel32.dll");
-            var kernel32Ref = WinBase.LoadLibrary(null, "kernel32.dll");
+            var kernel32Ref = Kernel32.LoadLibrary(null, "kernel32.dll");
             check(LastError);
             assertEquals(
                 kernel32.address(),
@@ -138,13 +138,13 @@ public final class CustomKernel32 {
 
             assertEquals(
                 KERNEL32.GetProcAddress(LastError, kernel32, "VirtualAlloc").address(),
-                WinBase.GetProcAddress(null, kernel32Ref, "VirtualAlloc")
+                Kernel32.GetProcAddress(null, kernel32Ref, "VirtualAlloc")
             );
             check(LastError);
 
             assertEquals(
                 KERNEL32.FreeLibrary(LastError, kernel32),
-                WinBase.FreeLibrary(null, kernel32Ref)
+                Kernel32.FreeLibrary(null, kernel32Ref)
             );
             check(LastError);
         }

@@ -204,7 +204,7 @@ public final class Library {
     }
 
     /**
-     * Loads a shared library using OS-specific APIs (e.g. {@link org.lwjgl.system.windows.WinBase#LoadLibrary LoadLibrary} or
+     * Loads a shared library using OS-specific APIs (e.g. {@link org.lwjgl.system.windows.Kernel32#LoadLibrary LoadLibrary} or
      * {@link org.lwjgl.system.linux.DynamicLinkLoader#dlopen dlopen}).
      *
      * @param context the class to use to discover the shared library in the classpath
@@ -221,7 +221,7 @@ public final class Library {
     }
 
     /**
-     * Loads a shared library using OS-specific APIs (e.g. {@link org.lwjgl.system.windows.WinBase#LoadLibrary LoadLibrary} or
+     * Loads a shared library using OS-specific APIs (e.g. {@link org.lwjgl.system.windows.Kernel32#LoadLibrary LoadLibrary} or
      * {@link org.lwjgl.system.linux.DynamicLinkLoader#dlopen dlopen}).
      *
      * @param context          the class to use to discover the shared library in the classpath

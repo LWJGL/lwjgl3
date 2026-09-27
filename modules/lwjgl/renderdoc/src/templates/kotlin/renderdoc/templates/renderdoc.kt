@@ -180,7 +180,7 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
                 org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOW |
                 org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOLOAD
             );
-            case WINDOWS -> org.lwjgl.system.windows.WinBase.GetModuleHandle(null, libraryName);
+            case WINDOWS -> org.lwjgl.system.windows.Kernel32.GetModuleHandle(null, libraryName);
         };
 
         if (module == NULL) {
@@ -191,7 +191,7 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
             case FREEBSD -> org.lwjgl.system.freebsd.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
             case LINUX   -> org.lwjgl.system.linux.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
             case MACOSX  -> org.lwjgl.system.macosx.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
-            case WINDOWS -> org.lwjgl.system.windows.WinBase.GetProcAddress(null, module, "RENDERDOC_GetAPI");
+            case WINDOWS -> org.lwjgl.system.windows.Kernel32.GetProcAddress(null, module, "RENDERDOC_GetAPI");
         };
 
         if (GetAPI == NULL) {

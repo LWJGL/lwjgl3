@@ -8,7 +8,7 @@ import org.lwjgl.system.*;
 import org.testng.annotations.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.windows.WinBase.*;
+import static org.lwjgl.system.windows.Kernel32.*;
 import static org.lwjgl.system.windows.WindowsLibrary.*;
 import static org.testng.Assert.*;
 
