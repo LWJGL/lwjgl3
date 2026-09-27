@@ -14,8 +14,8 @@ val FMOD = "FMOD".nativeClass(
     binding = simpleBinding(Module.FMOD, libraryName = "FMOD", libraryExpression = "Configuration.FMOD_LIBRARY_NAME, \"fmod\"")
 ) {
 
-    IntConstant("VERSION"..0x00020311)
-    IntConstant("BUILDNUMBER".."158528")
+    IntConstant("VERSION"..0x00020314)
+    IntConstant("BUILDNUMBER".."164239")
 
     IntConstant(
         "DEBUG_LEVEL_NONE"..0x00000000,
