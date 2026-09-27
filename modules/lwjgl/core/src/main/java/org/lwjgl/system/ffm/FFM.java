@@ -39,6 +39,7 @@ import static org.lwjgl.system.ffm.BCUtil.*;
  * <p>Global configuration options:</p>
  * <ul>
  *     <li>{@link Configuration#FFM_DEFAULT_NULLABLE_ANNOTATION}</li>
+ *     <li>{@link Configuration#FFM_CLANG_SMALLINT_ABI_COMPAT}</li>
  *     <li>{@link Configuration#FFM_UPCALL_ARENA}</li>
  *     <li>{@link Configuration#FFM_UPCALL_EXCEPTION_CATCH}</li>
  *     <li>{@link Configuration#FFM_UPCALL_EXCEPTION_HANDLER}</li>

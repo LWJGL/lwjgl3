@@ -432,6 +432,25 @@ public class Configuration<T> {
     public static final Configuration<Object> FFM_DEFAULT_NULLABLE_ANNOTATION = new Configuration<>("org.lwjgl.system.ffm.nullable", StateInit.STRING);
 
     /**
+     * Enables compatibility with Clang's small integer calling convention before version 24. Defaults to {@code false} on Linux x64 (GCC)
+     * and {@code true} on FreeBSD x64. Other platforms ignore this option.
+     *
+     * <p>This option applies on all supported JDKs. When enabled, LWJGL uses canonical unsigned layouts when available and promotes the
+     * arguments otherwise. When disabled, LWJGL uses signed byte and short layouts to avoid redundant caller-side zero-extension.</p>
+     *
+     * <p>Set this to {@code true} before using LWJGL if any native library expects the caller to zero-extend unsigned 8-bit and 16-bit arguments.
+     * This includes libraries built with {@code -msmall-int-abi-compat=clang-23}. The setting applies to all LWJGL FFM downcalls.
+     * GCC and Clang 24 or later in their default modes accept either setting.</p>
+     *
+     * <p style="font-family: monospace">
+     * Property: <b>org.lwjgl.system.ffm.clangSmallIntABICompat</b>
+     * <br>&nbsp; &nbsp;Usage: Static</p>
+     *
+     * @see org.lwjgl.system.ffm.FFMUnsigned
+     */
+    public static final Configuration<Boolean> FFM_CLANG_SMALLINT_ABI_COMPAT = new Configuration<>("org.lwjgl.system.ffm.clangSmallIntABICompat", StateInit.BOOLEAN);
+
+    /**
      * Can be set to override the default {@code Arena} type used to allocate upcalls with the FFM backend.
      *
      * <p>Supported values:</p>
