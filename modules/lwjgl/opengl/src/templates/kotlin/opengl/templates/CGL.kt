@@ -13,7 +13,7 @@ val CGL = "CGL".nativeClass(
     prefix = "CGL",
     prefixConstant = "kCGL",
     prefixMethod = "CGL",
-    binding = GLBinding.delegate("GL.getFunctionProvider()")
+    binding = GLBinding.delegate("GL.getFunctionProvider()", "GL.LIBRARY_CONFIG")
 ) {
     // -----------------------------------------------
     // CGLTypes.h

@@ -36,7 +36,7 @@ val SDL_main = "SDLMain".nativeClassSDL("SDL_main") {
     )
 
     // Windows-only
-    IgnoreMissing..bool(
+    bool(
         "RegisterApp",
 
         nullable..charUTF8.p("name"),
@@ -44,7 +44,7 @@ val SDL_main = "SDLMain".nativeClassSDL("SDL_main") {
         nullable..HINSTANCE("hInst")
     )
 
-    IgnoreMissing..void(
+    void(
         "UnregisterApp",
 
         void()

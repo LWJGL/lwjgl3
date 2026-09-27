@@ -79,13 +79,13 @@ private fun PrintWriter.printCheckFunctions(
 val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
     Module.VULKAN,
     CAPS_INSTANCE,
-    APICapabilities.PARAM_CAPABILITIES
+    APICapabilities.PARAM_CAPABILITIES, ffmConfigExpression = "VK.LIBRARY_CONFIG"
 ) {
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "VK10"
 
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.print("$t${t}long $FUNCTION_ADDRESS = ")
+        writer.print("$t${t}var $FUNCTION_ADDRESS = ")
         writer.println(if (function.has<Capabilities>())
             "${function.get<Capabilities>().expression}.${function.name};"
         else
@@ -102,7 +102,7 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
         val capName = nativeClass.capName
 
         print("""
-    private static boolean check_${nativeClass.templateName}(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_${nativeClass.templateName}(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("$capName")) {
             return false;
         }""")
@@ -119,7 +119,7 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
         if (dependencies.isNotEmpty()) {
             println()
             dependencies.forEach { (expression, index) ->
-                print("\n$t${t}int flag$index = $expression ? 0 : Integer.MIN_VALUE;")
+                print("\n$t${t}var flag$index = $expression ? 0 : Integer.MIN_VALUE;")
             }
         }
 
@@ -130,7 +130,11 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
     }
 
     init {
-        javaImport("static org.lwjgl.system.Checks.*")
+        javaImport(
+            "java.lang.foreign.*",
+            "java.util.*",
+            "static org.lwjgl.system.Checks.*"
+        )
     }
 
     override fun PrintWriter.generateJava() {
@@ -151,7 +155,7 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
         classes.asSequence()
             .filter { it.hasNativeFunctions }
             .forEach {
-                val functions = it.functions.asSequence()
+                val functions = it.functions
                     .filter { cmd ->
                         if (cmd.isInstanceFunction) {
                             if (!instanceCommands.contains(cmd.name)) {
@@ -165,7 +169,7 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
 
                 if (functions.isNotEmpty()) {
                     println("\n$t/** Function pointers for ${it.templateName} */")
-                    println("${t}public final long")
+                    println("${t}public final MemorySegment")
                     println("$t$t$functions;")
                 }
             }
@@ -178,7 +182,7 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
         )
 
         classes
-            .filter { EXTENSION_TYPES[it.templateName] ?: "instance" == "instance" }
+            .filter { (EXTENSION_TYPES[it.templateName] ?: "instance") == "instance" }
             .forEach {
                 println(it.getCapabilityJavadoc())
                 println("${t}public final boolean ${it.capName};")
@@ -189,7 +193,8 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
     $CAPS_INSTANCE(FunctionProvider provider, int apiVersion, Set<String> ext, Set<String> deviceExt) {
         this.apiVersion = apiVersion;
 
-        long[] caps = new long[${instanceCommands.size}];
+        var caps = new MemorySegment[${instanceCommands.size}];
+        Arrays.fill(caps, MemorySegment.NULL);
 """
         )
 
@@ -236,7 +241,7 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
         val isDeviceExtension = nativeClass.isDeviceExtension
         val hasDependencies = nativeClass.functions.any { it.has<DependsOn>() }
         print("""
-    private static boolean check_${nativeClass.templateName}(FunctionProvider provider, long[] caps""")
+    private static boolean check_${nativeClass.templateName}(FunctionProvider provider, MemorySegment[] caps""")
         if (isDeviceExtension || hasDependencies) {
             print(", Set<String> ext")
         } else if (!isDeviceExtension) {
@@ -263,7 +268,7 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
         if (dependencies.isNotEmpty()) {
             println()
             dependencies.forEach { (expression, index) ->
-                print("\n$t${t}int flag$index = $expression ? 0 : Integer.MIN_VALUE;")
+                print("\n$t${t}var flag$index = $expression ? 0 : Integer.MIN_VALUE;")
             }
         }
 
@@ -275,6 +280,7 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
 
     init {
         javaImport(
+            "java.lang.foreign.*",
             "java.util.*",
             "org.lwjgl.system.*",
 
@@ -300,7 +306,7 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
         classes.asSequence()
             .filter { it.hasNativeFunctions }
             .forEach {
-                val functions = it.functions.asSequence()
+                val functions = it.functions
                     .filter { cmd ->
                         if (cmd.type === DEVICE && !cmd.has<Macro>()) {
                             if (!deviceCommands.contains(cmd.name)) {
@@ -314,7 +320,7 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
 
                 if (functions.isNotEmpty()) {
                     println("\n$t/** Function pointers for ${it.templateName} */")
-                    println("${t}public final long")
+                    println("${t}public final MemorySegment")
                     println("$t$t$functions;")
                 }
             }
@@ -327,7 +333,7 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
         )
 
         classes
-            .filter { EXTENSION_TYPES[it.templateName] ?: "device" == "device" }
+            .filter { (EXTENSION_TYPES[it.templateName] ?: "device") == "device" }
             .forEach {
             println(it.getCapabilityJavadoc())
             println("${t}public final boolean ${it.capName};")
@@ -338,7 +344,8 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
     $CAPS_DEVICE(FunctionProvider provider, VKCapabilitiesInstance capsInstance, int apiVersion, Set<String> ext) {
         this.apiVersion = apiVersion;
 
-        long[] caps = new long[${deviceCommands.size}];
+        var caps = new MemorySegment[${deviceCommands.size}];
+        Arrays.fill(caps, MemorySegment.NULL);
 """
         )
 

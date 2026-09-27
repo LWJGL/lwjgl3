@@ -59,7 +59,7 @@ public class FFMCallbackOverheadTest {
     public void t0_baseline() {
         // call a empty native function that does not go back to Java
         // this is the baseline overhead without the upcall cost
-        nSDL_RunOnMainThread(noop, NULL, true);
+        SDLInit.$.RunOnMainThread(noop, NULL, true);
     }
 
     @Benchmark

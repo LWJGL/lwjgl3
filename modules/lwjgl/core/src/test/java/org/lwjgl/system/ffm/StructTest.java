@@ -3264,8 +3264,8 @@ public class StructTest {
 
         var library = Library.loadNative(StructTest.class, "org.lwjgl.sdl", Configuration.SDL_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("SDL3")), true);
 
-        var SDL_StringToGUID = MemorySegment.ofAddress(apiGetFunctionAddress(library, "SDL_StringToGUID"));
-        var SDL_GUIDToString = MemorySegment.ofAddress(apiGetFunctionAddress(library, "SDL_GUIDToString"));
+        var SDL_StringToGUID = apiGetFunctionAddress(library, "SDL_StringToGUID");
+        var SDL_GUIDToString = apiGetFunctionAddress(library, "SDL_GUIDToString");
 
         try (var arena = Arena.ofConfined()) {
             var guid = SDL.StringToGUID(SDL_StringToGUID, arena, "1234567890abcdef1234567890abcdef");

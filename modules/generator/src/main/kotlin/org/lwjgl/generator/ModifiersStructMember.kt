@@ -41,6 +41,7 @@ class AutoSizeMember(
         require(
             when (member.nativeType.mapping) {
                 PrimitiveMapping.BYTE,
+                PrimitiveMapping.USHORT,
                 PrimitiveMapping.SHORT,
                 PrimitiveMapping.INT,
                 PrimitiveMapping.LONG,

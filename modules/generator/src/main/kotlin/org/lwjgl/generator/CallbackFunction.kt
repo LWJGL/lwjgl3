@@ -15,7 +15,6 @@ class CallbackFunction internal constructor(
 ) : GeneratorTarget(module, className) {
 
     var additionalCode = ""
-    var callingConvention = module.callingConvention
 
     internal fun getSignature(name: String) =
         "${returns.name} (*${if (name === ANONYMOUS) "" else " $name"}) (${
@@ -36,8 +35,9 @@ class CallbackFunction internal constructor(
         get(): String = when (this) {
             is PointerType<*> -> "ffi_type_pointer"
             is IntegerType    -> when (mapping) {
-                PrimitiveMapping.BYTE    -> if (this.unsigned) "ffi_type_uint8" else "ffi_type_sint8"
-                PrimitiveMapping.SHORT   -> if (this.unsigned) "ffi_type_uint16" else "ffi_type_sint16"
+                PrimitiveMapping.BYTE   -> if (this.unsigned) "ffi_type_uint8" else "ffi_type_sint8"
+                PrimitiveMapping.USHORT ->  "ffi_type_uint16"
+                PrimitiveMapping.SHORT  -> "ffi_type_sint16"
                 PrimitiveMapping.INT     -> if (this.unsigned) "ffi_type_uint32" else "ffi_type_sint32"
                 PrimitiveMapping.LONG    -> if (this.unsigned) "ffi_type_uint64" else "ffi_type_sint64"
                 PrimitiveMapping.CLONG   -> if (this.unsigned) "ffi_type_ulong" else "ffi_type_slong"
@@ -175,8 +175,7 @@ ${access.modifier}interface ${className}I extends CallbackI {
     Callback.Descriptor DESCRIPTOR = new Callback.Descriptor(
         ${className}I.class,
         MethodHandles.lookup(),
-        apiCreateCIF(${if (callingConvention === CallingConvention.STDCALL) """
-            apiStdcall(),""" else ""}
+        apiCreateCIF(
             ${returns.libffi}${if (signature.isEmpty()) "" else """,
             ${signature.joinToString(", ") { it.nativeType.libffi }}"""}
         )

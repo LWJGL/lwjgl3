@@ -58,7 +58,10 @@ val VmaDeviceMemoryCallbacks = struct(Module.VMA, "VmaDeviceMemoryCallbacks") {
 }
 
 val VmaVulkanFunctions = struct(Module.VMA, "VmaVulkanFunctions", skipBuffer = true) {
-    javaImport("org.lwjgl.vulkan.*")
+    javaImport(
+        "java.lang.foreign.*",
+        "org.lwjgl.vulkan.*"
+    )
 
     nullable.."PFN_vkGetInstanceProcAddr".handle("vkGetInstanceProcAddr")
     nullable.."PFN_vkGetDeviceProcAddr".handle("vkGetDeviceProcAddr")
@@ -102,32 +105,32 @@ val VmaVulkanFunctions = struct(Module.VMA, "VmaVulkanFunctions", skipBuffer = t
         this
             .vkGetInstanceProcAddr(NULL)
             .vkGetDeviceProcAddr(NULL)
-            .vkGetPhysicalDeviceProperties(ic.vkGetPhysicalDeviceProperties)
-            .vkGetPhysicalDeviceMemoryProperties(ic.vkGetPhysicalDeviceMemoryProperties)
-            .vkAllocateMemory(dc.vkAllocateMemory)
-            .vkFreeMemory(dc.vkFreeMemory)
-            .vkMapMemory(dc.vkMapMemory)
-            .vkUnmapMemory(dc.vkUnmapMemory)
-            .vkFlushMappedMemoryRanges(dc.vkFlushMappedMemoryRanges)
-            .vkInvalidateMappedMemoryRanges(dc.vkInvalidateMappedMemoryRanges)
-            .vkBindBufferMemory(dc.vkBindBufferMemory)
-            .vkBindImageMemory(dc.vkBindImageMemory)
-            .vkGetBufferMemoryRequirements(dc.vkGetBufferMemoryRequirements)
-            .vkGetImageMemoryRequirements(dc.vkGetImageMemoryRequirements)
-            .vkCreateBuffer(dc.vkCreateBuffer)
-            .vkDestroyBuffer(dc.vkDestroyBuffer)
-            .vkCreateImage(dc.vkCreateImage)
-            .vkDestroyImage(dc.vkDestroyImage)
-            .vkCmdCopyBuffer(dc.vkCmdCopyBuffer)
-            .vkGetBufferMemoryRequirements2KHR(dc.vkGetBufferMemoryRequirements2 != NULL ? dc.vkGetBufferMemoryRequirements2 : dc.vkGetBufferMemoryRequirements2KHR)
-            .vkGetImageMemoryRequirements2KHR(dc.vkGetImageMemoryRequirements2 != NULL ? dc.vkGetImageMemoryRequirements2 : dc.vkGetImageMemoryRequirements2KHR)
-            .vkBindBufferMemory2KHR(dc.vkBindBufferMemory2 != NULL ? dc.vkBindBufferMemory2 : dc.vkBindBufferMemory2KHR)
-            .vkBindImageMemory2KHR(dc.vkBindImageMemory2 != NULL ? dc.vkBindImageMemory2 : dc.vkBindImageMemory2KHR)
-            .vkGetPhysicalDeviceMemoryProperties2KHR(ic.vkGetPhysicalDeviceMemoryProperties2 != NULL ? ic.vkGetPhysicalDeviceMemoryProperties2 : ic.vkGetPhysicalDeviceMemoryProperties2KHR)
-            .vkGetDeviceBufferMemoryRequirements(dc.vkGetDeviceBufferMemoryRequirements != NULL ? dc.vkGetDeviceBufferMemoryRequirements : dc.vkGetDeviceBufferMemoryRequirementsKHR)
-            .vkGetDeviceImageMemoryRequirements(dc.vkGetDeviceImageMemoryRequirements != NULL ? dc.vkGetDeviceImageMemoryRequirements : dc.vkGetDeviceImageMemoryRequirementsKHR)
-            .vkGetMemoryWin32HandleKHR(dc.vkGetMemoryWin32HandleKHR)
-            .vkGetPhysicalDeviceProperties2KHR(ic.vkGetPhysicalDeviceProperties2 != NULL ? ic.vkGetPhysicalDeviceProperties2 : ic.vkGetPhysicalDeviceProperties2KHR);
+            .vkGetPhysicalDeviceProperties(ic.vkGetPhysicalDeviceProperties.address())
+            .vkGetPhysicalDeviceMemoryProperties(ic.vkGetPhysicalDeviceMemoryProperties.address())
+            .vkAllocateMemory(dc.vkAllocateMemory.address())
+            .vkFreeMemory(dc.vkFreeMemory.address())
+            .vkMapMemory(dc.vkMapMemory.address())
+            .vkUnmapMemory(dc.vkUnmapMemory.address())
+            .vkFlushMappedMemoryRanges(dc.vkFlushMappedMemoryRanges.address())
+            .vkInvalidateMappedMemoryRanges(dc.vkInvalidateMappedMemoryRanges.address())
+            .vkBindBufferMemory(dc.vkBindBufferMemory.address())
+            .vkBindImageMemory(dc.vkBindImageMemory.address())
+            .vkGetBufferMemoryRequirements(dc.vkGetBufferMemoryRequirements.address())
+            .vkGetImageMemoryRequirements(dc.vkGetImageMemoryRequirements.address())
+            .vkCreateBuffer(dc.vkCreateBuffer.address())
+            .vkDestroyBuffer(dc.vkDestroyBuffer.address())
+            .vkCreateImage(dc.vkCreateImage.address())
+            .vkDestroyImage(dc.vkDestroyImage.address())
+            .vkCmdCopyBuffer(dc.vkCmdCopyBuffer.address())
+            .vkGetBufferMemoryRequirements2KHR((dc.vkGetBufferMemoryRequirements2 != MemorySegment.NULL ? dc.vkGetBufferMemoryRequirements2 : dc.vkGetBufferMemoryRequirements2KHR).address())
+            .vkGetImageMemoryRequirements2KHR((dc.vkGetImageMemoryRequirements2 != MemorySegment.NULL ? dc.vkGetImageMemoryRequirements2 : dc.vkGetImageMemoryRequirements2KHR).address())
+            .vkBindBufferMemory2KHR((dc.vkBindBufferMemory2 != MemorySegment.NULL ? dc.vkBindBufferMemory2 : dc.vkBindBufferMemory2KHR).address())
+            .vkBindImageMemory2KHR((dc.vkBindImageMemory2 != MemorySegment.NULL ? dc.vkBindImageMemory2 : dc.vkBindImageMemory2KHR).address())
+            .vkGetPhysicalDeviceMemoryProperties2KHR((ic.vkGetPhysicalDeviceMemoryProperties2 != MemorySegment.NULL ? ic.vkGetPhysicalDeviceMemoryProperties2 : ic.vkGetPhysicalDeviceMemoryProperties2KHR).address())
+            .vkGetDeviceBufferMemoryRequirements((dc.vkGetDeviceBufferMemoryRequirements != MemorySegment.NULL ? dc.vkGetDeviceBufferMemoryRequirements : dc.vkGetDeviceBufferMemoryRequirementsKHR).address())
+            .vkGetDeviceImageMemoryRequirements((dc.vkGetDeviceImageMemoryRequirements != MemorySegment.NULL ? dc.vkGetDeviceImageMemoryRequirements : dc.vkGetDeviceImageMemoryRequirementsKHR).address())
+            .vkGetMemoryWin32HandleKHR(dc.vkGetMemoryWin32HandleKHR.address())
+            .vkGetPhysicalDeviceProperties2KHR((ic.vkGetPhysicalDeviceProperties2 != MemorySegment.NULL ? ic.vkGetPhysicalDeviceProperties2 : ic.vkGetPhysicalDeviceProperties2KHR).address());
         return this;
     }""")
 }

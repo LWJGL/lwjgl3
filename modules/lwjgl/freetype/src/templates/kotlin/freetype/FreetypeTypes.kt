@@ -11,7 +11,7 @@ val FREETYPE_BINDING = simpleBinding(
     libraryExpression = """Configuration.FREETYPE_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("freetype"))""",
     bundledWithLWJGL = true
 )
-val FREETYPE_BINDING_DELEGATE = FREETYPE_BINDING.delegate("FreeType.getLibrary()")
+val FREETYPE_BINDING_DELEGATE = FREETYPE_BINDING.delegate("FreeType.getLibrary()", "FreeType.LIBRARY_CONFIG")
 
 val CID_FaceDict = typedef(struct(Module.FREETYPE, "CID_FaceDict").p, "CID_FaceDict")
 val CID_FaceInfo = typedef(struct(Module.FREETYPE, "CID_FaceInfo").p, "CID_FaceInfo")

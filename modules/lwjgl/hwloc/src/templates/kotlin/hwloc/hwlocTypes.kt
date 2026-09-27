@@ -12,7 +12,7 @@ val HWLOC_BINDING = simpleBinding(
     libraryExpression = """Configuration.HWLOC_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("hwloc"))""",
     bundledWithLWJGL = true
 )
-val HWLOC_BINDING_DELEGATE = HWLOC_BINDING.delegate("HWLoc.getLibrary()")
+val HWLOC_BINDING_DELEGATE = HWLOC_BINDING.delegate("HWLoc.getLibrary()", "HWLoc.LIBRARY_CONFIG")
 
 val hwloc_bitmap_t = "hwloc_bitmap_t".handle
 val hwloc_const_bitmap_t = "hwloc_const_bitmap_t".handle

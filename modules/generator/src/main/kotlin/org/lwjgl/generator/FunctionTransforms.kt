@@ -79,7 +79,8 @@ private class AutoSizeBytesTransform(
             "remainingSafe(${bufferParam.name})"
         else
             "${bufferParam.name}.remaining()"
-        if (type.isPointer || type.mapping === PrimitiveMapping.LONG) {
+        val isLong = type.isPointer || type.mapping === PrimitiveMapping.LONG
+        if (isLong) {
             expression = "Integer.toUnsignedLong($expression)"
         }
         val factor = param.get<AutoSize>().factor
@@ -103,14 +104,15 @@ private class AutoSizeBytesTransform(
                 }
             } catch(_: NumberFormatException) {
                 // non-numeric expressions
-                expression = if (type.mapping.let { it === PrimitiveMapping.POINTER || it === PrimitiveMapping.LONG })
+                expression = if (isLong)
                     "($expression << $byteShift) ${factor.operator} ${if (factor.expression.contains(' ')) "(${factor.expression})" else factor.expression}"
                 else
                     "(${type.javaMethodType})(((long)$expression << $byteShift) ${factor.operator} ${if (factor.expression.contains(' ')) "(${factor.expression})" else factor.expression})"
             }
         }
 
-        if ((type.mapping as PrimitiveMapping).bytes.let { if (relaxedCast) it < 4 else it != 4 })
+        // The expression is already a long if isLong
+        if (!isLong && (type.mapping as PrimitiveMapping).bytes.let { if (relaxedCast) it < 4 else it != 4 })
             expression = "(${type.javaMethodType})($expression)"
 
         return expression

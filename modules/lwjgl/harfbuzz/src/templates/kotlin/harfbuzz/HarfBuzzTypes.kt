@@ -27,7 +27,7 @@ $t$t}
 $t${t}case String name -> Library.loadNative(HarfBuzz.class, "org.lwjgl.harfbuzz", name, true);
 $t${t}case Object value -> throw new ClassCastException("Unsupported HARFBUZZ_LIBRARY_NAME value: " + value);
 $t};""")
-            generateFunctionsClass(nativeClass, "\n$t/** Contains the function pointers loaded from the harfbuzz {@link SharedLibrary}. */")
+            generateBindingInterface(nativeClass)
             println("""
     /** Returns the harfbuzz {@link SharedLibrary}. */
     public static SharedLibrary getLibrary() {
@@ -36,7 +36,7 @@ $t};""")
         }
     }
 }
-val HARFBUZZ_BINDING_DELEGATE = HARFBUZZ_BINDING.delegate("HarfBuzz.getLibrary()")
+val HARFBUZZ_BINDING_DELEGATE = HARFBUZZ_BINDING.delegate("HarfBuzz.getLibrary()", "HarfBuzz.LIBRARY_CONFIG")
 
 val HARFBUZZ_GPU_BINDING = simpleBinding(
     Module.HARFBUZZ,

@@ -8,10 +8,72 @@ class DependsOn(override val reference: String, val postfix: String? = null) : F
     override val isSpecial = false
 }
 
+/** Selects a named FFM binding interface and its instance, optionally overriding the Java method name and native symbol prefix. */
+data class FFMBinding(
+    val interfaceName: String,
+    val instanceName: String,
+    val extends: String? = null,
+    val prefix: String? = null
+) : FunctionModifier {
+    override val isSpecial = false
+
+    init {
+        for (name in listOfNotNull(interfaceName, instanceName)) {
+            require(name.isNotEmpty() && name[0].isJavaIdentifierStart() && name.all { it.isJavaIdentifierPart() } && name !in JAVA_KEYWORDS) {
+                "Invalid FFM binding identifier: $name"
+            }
+        }
+        require(interfaceName != "Binding" && instanceName != "$" && interfaceName != instanceName) {
+            "Named FFM bindings must have distinct interface and instance names, separate from Binding and $."
+        }
+    }
+
+    override fun validate(func: Func) {
+        require(func.hasFFM) {
+            "Named FFM bindings require a direct FFM binding."
+        }
+    }
+}
+
 /**
- * Can be used to mark a function as optional. FunctionProviders should ignore such functions if they're missing.
- * This is useful for functions that have been added long after the initial release of a particular extension, or
- * as a workaround for buggy drivers.
+ * Marks the start of a variadic function's arguments. The index counts native arguments, excluding the function address and other synthetic parameters.
+ *
+ * The index may equal the native argument count when no variadic arguments are passed. Variadic arguments must use their promoted C types.
+ */
+class Variadic(val firstVariadicArg: Int) : FunctionModifier {
+    override val isSpecial = false
+
+    override fun validate(func: Func) {
+        require(func.hasFFM) {
+            "Variadic functions require a direct FFM binding."
+        }
+
+        val parameters = func.getNativeParams(withExplicitFunctionAddress = false, withCaptureCallState = false).toList()
+        require(firstVariadicArg in 0..parameters.size) {
+            "Invalid first variadic argument index for ${func.name}: $firstVariadicArg"
+        }
+
+        parameters
+            .drop(firstVariadicArg)
+            .forEach {
+                require(
+                    when (it.nativeType.mapping) {
+                        PrimitiveMapping.BOOLEAN, PrimitiveMapping.BOOLEAN2,
+                        PrimitiveMapping.BYTE, PrimitiveMapping.SHORT, PrimitiveMapping.USHORT,
+                        PrimitiveMapping.FLOAT -> false
+
+                        else                   -> true
+                    }
+                ) {
+                    "Variadic argument ${func.name}.${it.name} must use its promoted C type."
+                }
+            }
+    }
+}
+
+/**
+ * Resolves the function when building capabilities, but allows the extension to be supported if the function is missing.
+ * Simple bindings resolve symbols lazily and do not need this modifier.
  */
 object IgnoreMissing : FunctionModifier {
     override val isSpecial = false
@@ -125,15 +187,7 @@ enum class CaptureCallState(val param: Parameter, val code: Code) {
     );
 
     companion object {
-        internal fun apply(func: Func): Func {
-            if (func.parameters.isNotEmpty()) {
-                when (func.parameters[0]) {
-                    errno.param        -> errno.code..func
-                    GetLastError.param -> GetLastError.code..func
-                }
-            }
-            return func
-        }
+        internal operator fun get(param: Parameter) = entries.firstOrNull { it.param === param }
 
         internal fun matches(param: Parameter) =
             param === errno.param ||

@@ -1,0 +1,213 @@
+/*
+ * Copyright LWJGL. All rights reserved.
+ * License terms: https://www.lwjgl.org/license
+ */
+package org.lwjgl.generator
+
+import java.io.*
+import java.util.concurrent.*
+
+internal val GeneratorTarget.binderConfigExpression: String
+    get() {
+        val owner = checkNotNull(module.binderConfigOwner) { "Missing binder configuration owner for $packageName.$className" }
+        return if (owner == className) "LazyInit.BINDER_CONFIG" else "$owner.LazyInit.BINDER_CONFIG"
+    }
+
+/** Entry points that do not need JNI glue and can be bound directly. */
+internal val Func.hasFFM get() = !hasCustomJNI && !has<Macro>() && !has<Address>() && !has<Reuse>()
+
+internal val Func.hasFFMFunctionAddress get() = hasExplicitFunctionAddress || nativeClass.binding !is SimpleBinding
+
+internal val Func.ffmBinding get() = modifiers[FFMBinding::class] as FFMBinding?
+
+internal val Func.ffmName: String
+    get() = name.removePrefix(ffmBinding?.prefix ?: nativeClass.ffmPrefix).let {
+        if (it.isNotEmpty() && it[0].isJavaIdentifierStart() && it !in JAVA_KEYWORDS) it else name
+    }
+
+private fun Struct.ffmClassName(packageName: String) = if (this.packageName == packageName) className else "${this.packageName}.$className"
+
+internal fun NativeType.ffmType(packageName: String): String =
+    when {
+        this is StructType -> "${definition.ffmClassName(packageName)}.FFM"
+        mapping.isPseudoBoolean() -> "boolean"
+        else -> nativeMethodTypeData
+    }
+
+internal fun StructType.ffmBinder(packageName: String): String = "${definition.ffmClassName(packageName)}.$"
+
+// Only values passed from Java to C need caller-side extension. C long also needs signedness when widened on Windows.
+internal fun NativeType.ffmIntegerAnnotation(outgoing: Boolean): String = when {
+    mapping === PrimitiveMapping.CLONG -> if (this is IntegerType && unsigned) "@FFMCLong @FFMUnsigned " else "@FFMCLong "
+    outgoing && this === char -> "@FFMCChar "
+    outgoing && this is IntegerType && unsigned && mapping.bytes < 8 -> "@FFMUnsigned "
+    else -> ""
+}
+
+private fun QualifiedType.ffmAnnotations(): String = buildString {
+    val type = nativeType
+    when {
+        type is StructType -> append("@FFMByValue ")
+        // Callback handles keep the same ownership and lifetime as the public wrappers.
+        type is PointerType<*> -> {
+            // Raw pointers may represent buffer offsets, for which zero is valid.
+            if (this@ffmAnnotations is Parameter && (!Module.CHECKS || has<Nullable>() || has<RawPointer>())) append("@FFMNullable ")
+            append("@FFMPointer ")
+        }
+        type.mapping === PrimitiveMapping.BOOLEAN2 -> append("@FFMBooleanInt(SizeCarrier.SHORT) ")
+        type.mapping === PrimitiveMapping.BOOLEAN4 -> append("@FFMBooleanInt ")
+        else -> append(type.ffmIntegerAnnotation(outgoing = this@ffmAnnotations is Parameter))
+    }
+}
+
+/** Each binding caches its downcalls after the first invocation. */
+internal fun PrintWriter.generateFFMBinding(nativeClass: NativeClass, libraryExpression: String? = null) {
+    val bindings = nativeClass.functions
+        .filter { it.hasFFM }
+        .groupBy { it.ffmBinding }
+
+    val functions = bindings[null] ?: emptyList()
+
+    val namedBindings = bindings.keys.filterNotNull()
+    require(namedBindings.map { it.interfaceName }.distinct().size == namedBindings.size) {
+        "Conflicting named FFM binding interfaces in ${nativeClass.className}."
+    }
+    require(namedBindings.map { it.instanceName }.distinct().size == namedBindings.size) {
+        "Conflicting named FFM binding instances in ${nativeClass.className}."
+    }
+
+    val hasDefaultMethods = functions.isNotEmpty()
+    val hasMethods = hasDefaultMethods || namedBindings.isNotEmpty()
+
+    val addresses = if (libraryExpression == null) emptyList() else nativeClass.functions
+        .filter { !it.hasExplicitFunctionAddress && !it.has<Macro>() && (it.hasCustomJNI || it.has<Address>()) }
+        .toList()
+
+    val config = nativeClass.binding?.ffmConfigExpression
+    // Library owners keep the configuration even when all their functions are in delegate classes (e.g. SDL).
+    if (config == null && (libraryExpression != null || hasMethods)) {
+        val binderConfig = nativeClass.module.binderConfigOwner?.let { nativeClass.binderConfigExpression }
+        val libraryConfig = if (libraryExpression != null) {
+            "apiGetFFMConfig($libraryExpression, ${binderConfig ?: "MethodHandles.lookup()"})"
+        } else {
+            binderConfig ?: "ffmConfigBuilder(MethodHandles.lookup()).build()"
+        }
+        println("\n${t}static final FFMConfig LIBRARY_CONFIG = $libraryConfig;")
+    }
+    if (!hasMethods && addresses.isEmpty()) return
+
+    if (hasDefaultMethods || addresses.isNotEmpty()) {
+        generateFFMBindingInterface(
+            nativeClass, "Binding", "$", null, functions, config ?: "LIBRARY_CONFIG",
+            addresses, libraryExpression
+        )
+    }
+
+    namedBindings.forEach {
+        generateFFMBindingInterface(
+            nativeClass, it.interfaceName, it.instanceName, it.extends, bindings.getValue(it), config ?: "LIBRARY_CONFIG",
+            prefix = it.prefix ?: nativeClass.ffmPrefix
+        )
+    }
+}
+
+private fun PrintWriter.generateFFMBindingInterface(
+    nativeClass: NativeClass,
+    interfaceName: String,
+    instanceName: String,
+    extends: String?,
+    functions: List<Func>,
+    config: String,
+    addresses: List<Func> = emptyList(),
+    libraryExpression: String? = null,
+    prefix: String = nativeClass.ffmPrefix
+) {
+    val hasMethods = functions.isNotEmpty() || extends != null
+
+    // Inherited declarations may mix symbol lookups and explicit addresses, so keep their annotations local.
+    val hasFunctionAddress = functions.isNotEmpty() && functions.all { it.hasFFMFunctionAddress } && extends == null
+
+    if (hasMethods) {
+        println("\n${t}public static final $interfaceName $instanceName = ffmGenerate($interfaceName.class, $config);")
+    }
+
+    println()
+    if (hasFunctionAddress) {
+        println("$t@FFMFunctionAddress")
+    }
+    if (prefix.isNotEmpty()) {
+        println("$t@FFMPrefix(\"$prefix\")")
+    }
+    println("${t}public interface $interfaceName${extends?.let { " extends $it" } ?: ""} {")
+
+    // Some entry points still need native glue, or expose the address of a native variable.
+    addresses.forEach {
+        println("\n$t${t}MemorySegment ${it.simpleName} = apiGetFunctionAddress($libraryExpression, ${it.functionAddress});")
+    }
+
+    functions.forEach { function ->
+        if (!hasFunctionAddress && function.hasFFMFunctionAddress) println("$t$t@FFMFunctionAddress")
+        if (function.has<Variadic>()) {
+            println("$t$t@FFMFirstVariadicArg(${function.get<Variadic>().firstVariadicArg})")
+        }
+        if (prefix.isNotEmpty() && function.functionAddress == "\"${function.ffmName}\"") println("$t$t@FFMNoPrefix")
+        else if (!function.hasFFMFunctionAddress && function.functionAddress != "\"$prefix${function.ffmName}\"") println("$t$t@FFMName(${function.functionAddress})")
+        print("$t$t${function.returns.ffmAnnotations()}${function.returns.nativeType.ffmType(nativeClass.packageName)} ${function.ffmName}(")
+        val parameters = ArrayList<String>()
+        if (function.hasFFMFunctionAddress) parameters.add("MemorySegment $FUNCTION_ADDRESS")
+        if (function.returns.isStructValue) parameters.add("SegmentAllocator __allocator")
+        function.getNativeParams(withExplicitFunctionAddress = false).forEach {
+            val callState = function.captureCallState
+            parameters.add(if (it === callState?.param)
+                "@FFMCaptureCallState(\"${callState.name}\") MemorySegment ${it.name}"
+            else
+                "${it.ffmAnnotations()}${it.nativeType.ffmType(nativeClass.packageName)} ${it.name}")
+        }
+        println(parameters.joinToString(", ") + ");")
+    }
+    println("$t}")
+}
+
+/** Struct models are shared by by-value downcalls and upcalls. */
+internal object FFMStruct {
+    private val structs = ConcurrentHashMap.newKeySet<Struct>()
+
+    operator fun contains(struct: Struct) = struct in structs
+
+    fun register(struct: Struct) {
+        if (!structs.add(struct)) return
+
+        struct.members.forEach {
+            if (it.nativeType is StructType) register(it.nativeType.definition)
+        }
+    }
+
+    fun generate(writer: PrintWriter, struct: Struct) = with(writer) {
+        val kind = if (struct.union) "Union" else "Struct"
+        println("\n$t/** Native layout model for by-value calls. */")
+        println("${t}public interface FFM {}")
+        println("\n$t/** The FFM binder for this struct. */")
+        print("${t}public static final ${kind}Binder<FFM> $ = ffm$kind(FFM.class, ${struct.binderConfigExpression})")
+        struct.generateFFMLayout(this, "$t$t")
+        println("\n$t$t.build();")
+    }
+}
+
+internal fun NativeType.ffmMapping(packageName: String): String = when {
+    this is StructType -> ffmBinder(packageName)
+    this is PointerType<*> -> "opaque.p()"
+    this is CharType -> if (mapping === CharMapping.UTF16) "uint16_t" else "uint8_t"
+    mapping === PrimitiveMapping.BOOLEAN -> "bool"
+    mapping === PrimitiveMapping.BOOLEAN2 -> "uint16_t"
+    mapping === PrimitiveMapping.BOOLEAN4 -> "uint32_t"
+    this === char -> "cchar"
+    mapping === PrimitiveMapping.BYTE -> if (this is IntegerType && unsigned) "uint8_t" else "int8_t"
+    mapping === PrimitiveMapping.USHORT -> "uint16_t"
+    mapping === PrimitiveMapping.SHORT -> "int16_t"
+    mapping === PrimitiveMapping.INT -> if (this is IntegerType && unsigned) "uint32_t" else "int32_t"
+    mapping === PrimitiveMapping.LONG || mapping === PrimitiveMapping.POINTER -> if (this is IntegerType && unsigned) "uint64_t" else "int64_t"
+    mapping === PrimitiveMapping.CLONG -> if (this is IntegerType && unsigned) "unsigned_long" else "clong"
+    mapping === PrimitiveMapping.FLOAT -> "float32"
+    mapping === PrimitiveMapping.DOUBLE -> "float64"
+    else -> error("Unsupported FFM layout member: $this")
+}

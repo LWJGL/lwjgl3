@@ -10,11 +10,6 @@ import kotlin.math.*
 
 const val EXT_FLAG = ""
 
-enum class CallingConvention(val method: String) {
-    DEFAULT("invoke"),
-    STDCALL("call") // __stdcall on Windows, default on other systems
-}
-
 enum class APICapabilities {
     NONE,
     JNI_CAPABILITIES,
@@ -29,7 +24,8 @@ enum class APICapabilities {
 abstract class APIBinding(
     module: Module,
     className: String,
-    val apiCapabilities: APICapabilities = APICapabilities.NONE
+    val apiCapabilities: APICapabilities = APICapabilities.NONE,
+    val ffmConfigExpression: String? = null
 ) : GeneratorTarget(module, className) {
 
     init {
@@ -61,6 +57,56 @@ abstract class APIBinding(
         .flatMap { it.functions }
         .filter { !it.has<Reuse>() && !it.has<Macro>() }
         .toList()
+
+    protected fun isRequiredFunction(func: Func) = !func.has<Macro>() && !func.has<IgnoreMissing>()
+
+    /** Populate optional slots without using the result to determine extension support. */
+    protected fun PrintWriter.printOptionalFunctions(
+        nativeClass: NativeClass,
+        provider: String = "provider",
+        index: (Func) -> String
+    ) {
+        val optional = nativeClass.functions.filter { !it.has<Macro>() && it.has<IgnoreMissing>() }.toList()
+        if (optional.isEmpty()) return
+
+        val separator = ",\n$t$t$t"
+        print("\n\n$t${t}checkFunctions($provider, caps, new int[] {\n$t$t$t")
+        print(optional.joinToString(separator, transform = index))
+        print("\n$t$t},\n$t$t$t")
+        print(optional.joinToString(separator) { "\"${it.name}\"" })
+        print("\n$t$t);")
+    }
+
+    protected fun PrintWriter.printRequiredFunctions(
+        nativeClass: NativeClass,
+        provider: String = "provider",
+        index: (Func) -> String,
+        include: (Func) -> Boolean = { true }
+    ) {
+        val filter: (Func) -> Boolean = { isRequiredFunction(it) && include(it) }
+        print("checkFunctions($provider, caps, new int[] {")
+        nativeClass.printPointers(this, index, filter)
+        print("},")
+        nativeClass.printPointers(this, { "\"${it.name}\"" }, filter)
+        print(")")
+    }
+
+    protected fun PrintWriter.printCapabilityCheck(
+        nativeClass: NativeClass,
+        api: String,
+        capName: String,
+        provider: String = "provider",
+        index: (Func) -> String
+    ) {
+        printOptionalFunctions(nativeClass, provider, index)
+        print("\n\n$t${t}return ")
+        if (nativeClass.functions.any(::isRequiredFunction)) {
+            printRequiredFunctions(nativeClass, provider, index)
+            println(" || reportMissing(\"$api\", \"$capName\");")
+        } else {
+            println("true;")
+        }
+    }
 
     fun addClass(clazz: NativeClass) {
         _classes.add(clazz)
@@ -104,39 +150,19 @@ abstract class APIBinding(
 /** An APIBinding without an associated capabilities class.  */
 abstract class SimpleBinding(
     module: Module,
-    private val libraryExpression: String
-) : APIBinding(module, "*") { // TODO
+    private val libraryExpression: String,
+    ffmConfigExpression: String? = null
+) : APIBinding(module, "*", ffmConfigExpression = ffmConfigExpression) {
     override fun PrintWriter.generateJava() = Unit
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}long ${if (function has Address) RESULT else FUNCTION_ADDRESS} = Functions.${function.simpleName};")
+        if (function.hasFFM && !function.hasFFMFunctionAddress) return
+        writer.println("$t${t}var ${if (function has Address) RESULT else FUNCTION_ADDRESS} = Binding.${function.simpleName}${if (function.hasCustomJNI || function.has<Address>()) ".address()" else ""};")
     }
 
     abstract fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass)
 
-    protected fun PrintWriter.generateFunctionsClass(nativeClass: NativeClass, javadoc: String) {
-        val bindingFunctions = nativeClass.functions.filter { !it.hasExplicitFunctionAddress && !it.has<Macro>() }
-        if (bindingFunctions.none())
-            return
-
-        print(javadoc)
-
-        val alignment = bindingFunctions.maxOf { it.simpleName.length }
-
-        println("""
-    public static final class Functions {
-
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            ${bindingFunctions.joinToString(separator = ",\n$t$t$t", postfix = ";") {
-            "${it.simpleName}${" ".repeat(alignment - it.simpleName.length)} = ${if (it has IgnoreMissing)
-                "apiGetFunctionAddressOptional($libraryExpression, ${it.functionAddress})"
-            else
-                "apiGetFunctionAddress($libraryExpression, ${it.functionAddress})"}"
-        }}
-
-    }""")
+    protected fun PrintWriter.generateBindingInterface(nativeClass: NativeClass) {
+        generateFFMBinding(nativeClass, libraryExpression)
     }
 }
 
@@ -157,7 +183,7 @@ fun simpleBinding(
                 println(preamble)
             }
             println("\n${t}private static final SharedLibrary $libraryReference = Library.loadNative(${nativeClass.className}.class, \"${module.java}\", $libraryExpression${if (bundledWithLWJGL) ", true" else ""});")
-            generateFunctionsClass(nativeClass, "\n$t/** Contains the function pointers loaded from the $libraryName {@link SharedLibrary}. */")
+            generateBindingInterface(nativeClass)
             println("""
     /** Returns the $libraryName {@link SharedLibrary}. */
     public static SharedLibrary getLibrary() {
@@ -169,10 +195,11 @@ fun simpleBinding(
 
 /** Creates a simple APIBinding that delegates function pointer loading to this APIBinding. */
 fun APIBinding.delegate(
-    libraryExpression: String
-) = object : SimpleBinding(module, libraryExpression) {
+    libraryExpression: String,
+    ffmConfigExpression: String
+) = object : SimpleBinding(module, libraryExpression, ffmConfigExpression) {
     override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
-        writer.generateFunctionsClass(nativeClass, "\n$t/** Contains the function pointers loaded from {@code $libraryExpression}. */")
+        writer.generateBindingInterface(nativeClass)
     }
 }
 
@@ -186,14 +213,16 @@ class NativeClass internal constructor(
     val prefixConstant: String,
     val prefixTemplate: String,
     val postfix: String,
-    val binding: APIBinding?,
-    internal val callingConvention: CallingConvention
+    val binding: APIBinding?
 ) : GeneratorTargetNative(module, className, nativeSubPath) {
     companion object {
         private val VOID_ARGS = Parameter(void, ANONYMOUS)
     }
 
     var extends: NativeClass? = null
+
+    /** Native symbol prefix used by the FFM binding, without affecting public wrapper names. */
+    var ffmPrefix: String = prefixMethod
 
     private val constantBlocks = ArrayList<ConstantBlock<*>>()
 
@@ -247,18 +276,10 @@ class NativeClass internal constructor(
             "$className#${it.name}()"
     }
 
-    internal fun registerFunctions() {
-        if (binding != null) {
-            functions.asSequence()
-                // This will generate additional signatures that cover the entire
-                // GL/GLES API. They will not be used by LWJGL, but may be useful
-                // to users. Using !it.hasCustomJNI here will eliminate them.
-                .filter { !it.hasCustomJNIWithIgnoreAddress && (!it.has<Macro>() || !it.get<Macro>().function) }
-                .forEach { JNI.register(it) }
-        }
-
-        genFunctions
-    }
+    internal val byValueStructs: Sequence<StructType>
+        get() = genFunctions.asSequence().filter { it.hasFFM }.flatMap { function ->
+            sequenceOf(function.returns.nativeType) + function.getNativeParams().map { it.nativeType }
+        }.filterIsInstance<StructType>()
 
     private fun registerLink(
         name: String,
@@ -336,7 +357,6 @@ class NativeClass internal constructor(
             val functions = this@NativeClass.functions
                 .filter { !it.has<Reuse>() }
 
-            val hasLibFFI = skipNative && functions.any { (it.returns.isStructValue || it.parameters.any { param -> param.nativeType is StructType }) && !it.has<Macro>() }
             val hasMemoryStack = (hasBuffers && functions.any { func ->
                 func.hasParam {
                     it.nativeType is PointerType<*> &&
@@ -347,18 +367,27 @@ class NativeClass internal constructor(
                         it.has<PointerArray>() ||
                         (it.nativeType is CharSequenceType && it.isInput)
                     )
-                }
-            }) || hasLibFFI
+                } || (func.parameters.isNotEmpty() && CaptureCallState.matches(func.parameters[0]) && !func.hasCustomJNI)
+            })
 
             if (module !== Module.CORE) {
                 println("import org.lwjgl.system.*;")
             }
 
+            if (hasFunctions && functions.any { !it.hasCustomJNI || (it.parameters.isNotEmpty() && CaptureCallState.matches(it.parameters[0])) }) {
+                println("import java.lang.foreign.*;")
+            }
+            if (className == module.binderConfigOwner || binding is SimpleBinding || functions.any { it.hasFFM }) {
+                println("import java.lang.invoke.*;")
+                println("import org.lwjgl.system.ffm.*;")
+                if (module !== Module.CORE) println("import org.lwjgl.system.Struct;")
+            }
+
             val staticImports = ArrayList<String>()
 
+            if (binding is SimpleBinding || functions.any { it.hasFFM && it.captureCallState != null } || (binding != null && functions.any { it.has<MapPointer>() }))
+                staticImports.add("org.lwjgl.system.APIUtil.*")
             if (hasFunctions) {
-                if (binding is SimpleBinding || (binding != null && functions.any { it.has<MapPointer>() }) || hasLibFFI)
-                    staticImports.add("org.lwjgl.system.APIUtil.*")
                 if ((binding != null && binding.apiCapabilities.ordinal >= 2) || functions.any { func ->
                         func.hasParam { param ->
                             param.nativeType is PointerType<*> && (param.has<Check>() || func.getReferenceParam<AutoSize>(param.name).let {
@@ -367,23 +396,19 @@ class NativeClass internal constructor(
                                 else
                                     it.get<AutoSize>().reference != param.name || (param.has<Nullable>() && !param.get<Nullable>().optional) // dependent auto-size
                             })
-                        } || (func.has<IgnoreMissing>() && binding?.apiCapabilities != APICapabilities.JNI_CAPABILITIES)
+                        }
                     })
                     staticImports.add("org.lwjgl.system.Checks.*")
             }
-            if (binding != null && functions.any { !it.hasCustomJNI })
-                staticImports.add("org.lwjgl.system.JNI.*")
-            if (hasLibFFI) {
-                println("import org.lwjgl.system.libffi.*;")
-                staticImports.add("org.lwjgl.system.libffi.LibFFI.*")
-            }
+            if (className == module.binderConfigOwner || binding is SimpleBinding || functions.any { it.hasFFM })
+                staticImports.add("org.lwjgl.system.ffm.FFM.*")
             if (hasMemoryStack)
                 staticImports.add("org.lwjgl.system.MemoryStack.*")
             if ((hasBuffers && functions.any {
                 it.returns.isBufferPointer || it.hasParam { param ->
                     param.nativeType.let { type -> type is PointerType<*> && type.mapping !== PointerMapping.OPAQUE_POINTER && (type.elementType !is StructType || param.has<Nullable>()) }
                 }
-            }) || hasLibFFI) {
+            })) {
                 staticImports.add("org.lwjgl.system.MemoryUtil.*")
                 if (!hasMemoryStack && functions.any { func ->
                     func.hasParam {
@@ -411,6 +436,14 @@ class NativeClass internal constructor(
         }
         println(" {")
 
+        if (className == module.binderConfigOwner) {
+            // Reading the shared configuration must not initialize this class or load its library.
+            println("""
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }""")
+        }
+
         if (hasFunctions && (binding == null || functions.any(Func::hasCustomJNI)) && (module.library != null || binding !is SimpleBinding)) {
             println(if (module.library == null)
                 "\n${t}static { Library.initialize(); }"
@@ -430,6 +463,8 @@ class NativeClass internal constructor(
         }
         if (binding is SimpleBinding) {
             binding.generateFunctionSetup(this, this@NativeClass)
+        } else {
+            generateFFMBinding(this@NativeClass)
         }
 
         constantBlocks.forEach {
@@ -666,7 +701,7 @@ class NativeClass internal constructor(
             "The $name function is already defined in ${this@NativeClass.className}."
         }
 
-        return CaptureCallState.apply(func)
+        return func
     }
 
     fun customMethod(method: String) {
@@ -723,10 +758,9 @@ fun String.nativeClass(
     prefixTemplate: String = prefix,
     postfix: String = "",
     binding: APIBinding? = null,
-    callingConvention: CallingConvention = module.callingConvention,
     init: (NativeClass.() -> Unit)? = null
 ): NativeClass {
-    val ext = NativeClass(module, this, nativeSubPath, templateName, prefix, prefixMethod, prefixConstant, prefixTemplate, postfix, binding, callingConvention)
+    val ext = NativeClass(module, this, nativeSubPath, templateName, prefix, prefixMethod, prefixConstant, prefixTemplate, postfix, binding)
     if (init != null)
         ext.init()
 

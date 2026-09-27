@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import opengl.*
 import core.linux.*
 
-val GLX = "GLX".nativeClass(Module.OPENGL, prefix = "GLX", prefixMethod = "glX", binding = GLBinding.delegate("GL.getFunctionProvider()")) {
+val GLX = "GLX".nativeClass(Module.OPENGL, prefix = "GLX", prefixMethod = "glX", binding = GLBinding.delegate("GL.getFunctionProvider()", "GL.LIBRARY_CONFIG")) {
     javaImport(
         "org.lwjgl.system.linux.*"
     )

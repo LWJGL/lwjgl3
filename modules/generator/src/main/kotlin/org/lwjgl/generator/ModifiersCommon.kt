@@ -58,7 +58,7 @@ class Expression(
 /** Marks a pointer parameter or struct member as nullable. */
 val nullable = Nullable(false)
 /** Marks a pointer parameter as optional. Similar to nullable, but the parameter either doesn't exist or it exists and is not null. */
-val optional = Nullable(true)
+val optional = Nullable(true) // TODO: disallow on struct members
 
 // DSL Extensions
 

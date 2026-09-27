@@ -465,7 +465,7 @@ public class GLFWDemo {
                 }
             })
             .paste((_, edit) -> {
-                var text = nglfwGetClipboardString(win);
+                var text = GLFW.$.GetClipboardString(win);
                 if (text != NULL) {
                     nnk_textedit_paste(edit, text, nnk_strlen(text));
                 }

@@ -7,14 +7,17 @@ package org.lwjgl.vulkan;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.util.*;
 
 import static java.lang.Math.*;
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.vulkan.VK10.*;
 import static org.lwjgl.vulkan.VK11.*;
 
@@ -44,6 +47,21 @@ import static org.lwjgl.vulkan.VK11.*;
  * @see Configuration#VULKAN_EXPLICIT_INIT
  */
 public final class VK {
+
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    static final FFMConfig LIBRARY_CONFIG = LazyInit.BINDER_CONFIG;
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+
+        @FFMPointer long GetInstanceProcAddr(MemorySegment functionAddress, @FFMNullable @FFMPointer long instance, @FFMNullable @FFMPointer long name);
+    }
 
     private static @Nullable FunctionProvider functionProvider;
 
@@ -152,7 +170,7 @@ public final class VK {
      */
     public static int getInstanceVersionSupported() {
         var EnumerateInstanceVersion = getGlobalCommands().vkEnumerateInstanceVersion;
-        if (EnumerateInstanceVersion != NULL) {
+        if (EnumerateInstanceVersion.address() != NULL) {
             try (var stack = stackPush()) {
                 var pi = stack.callocInt(1);
                 if (vkEnumerateInstanceVersion(pi) == VK_SUCCESS) {
@@ -165,16 +183,16 @@ public final class VK {
 
     static class GlobalCommands {
 
-        final long vkGetInstanceProcAddr;
+        final MemorySegment vkGetInstanceProcAddr;
 
-        final long vkCreateInstance;
-        final long vkEnumerateInstanceExtensionProperties;
-        final long vkEnumerateInstanceLayerProperties;
-        final long vkEnumerateInstanceVersion;
+        final MemorySegment vkCreateInstance;
+        final MemorySegment vkEnumerateInstanceExtensionProperties;
+        final MemorySegment vkEnumerateInstanceLayerProperties;
+        final MemorySegment vkEnumerateInstanceVersion;
 
         GlobalCommands(FunctionProvider library) {
-            vkGetInstanceProcAddr = library.getFunctionAddress("vkGetInstanceProcAddr");
-            if (vkGetInstanceProcAddr == NULL) {
+            vkGetInstanceProcAddr = MemorySegment.ofAddress(library.getFunctionAddress("vkGetInstanceProcAddr"));
+            if (vkGetInstanceProcAddr.address() == NULL) {
                 throw new IllegalArgumentException("A critical function is missing. Make sure that Vulkan is available.");
             }
 
@@ -184,14 +202,14 @@ public final class VK {
             vkEnumerateInstanceVersion = getFunctionAddress("vkEnumerateInstanceVersion", false);
         }
 
-        private long getFunctionAddress(String name) { return getFunctionAddress(name, true); }
-        private long getFunctionAddress(String name, boolean required) {
+        private MemorySegment getFunctionAddress(String name) { return getFunctionAddress(name, true); }
+        private MemorySegment getFunctionAddress(String name, boolean required) {
             try (var stack = stackPush()) {
-                var address = callPPP(NULL, memAddress(stack.ASCII(name)), vkGetInstanceProcAddr);
+                var address = BINDING.GetInstanceProcAddr(vkGetInstanceProcAddr, NULL, memAddress(stack.ASCII(name)));
                 if (address == NULL && required) {
                     throw new IllegalArgumentException("A critical function is missing. Make sure that Vulkan is available.");
                 }
-                return address;
+                return MemorySegment.ofAddress(address);
             }
         }
     }

@@ -9,15 +9,15 @@ import opencl.*
 
 val APPLE_ContextLoggingFunctions = "APPLEContextLoggingFunctions".nativeClassCL("APPLE_ContextLoggingFunctions", APPLE) {
     LongConstant(
-        "clLogMessagesToSystemLogAPPLE".."CL.getICD().clLogMessagesToSystemLogAPPLE"
+        "clLogMessagesToSystemLogAPPLE".."CL.getICD().clLogMessagesToSystemLogAPPLE.address()"
     ).noPrefix()
 
     LongConstant(
-        "clLogMessagesToStdoutAPPLE".."CL.getICD().clLogMessagesToStdoutAPPLE"
+        "clLogMessagesToStdoutAPPLE".."CL.getICD().clLogMessagesToStdoutAPPLE.address()"
     ).noPrefix()
 
     LongConstant(
-        "clLogMessagesToStderrAPPLE".."CL.getICD().clLogMessagesToStderrAPPLE"
+        "clLogMessagesToStderrAPPLE".."CL.getICD().clLogMessagesToStderrAPPLE.address()"
     ).noPrefix()
 
     private..void("LogMessagesToSystemLogAPPLE", void())

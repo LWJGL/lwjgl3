@@ -20,6 +20,20 @@ import static org.testng.Assert.*;
 @Test
 public class APIUtilTest {
 
+    public void testCheckFunctions() {
+        var zero = MemorySegment.ofAddress(0L);
+        var resolved = MemorySegment.ofAddress(1L);
+        assertFalse(Checks.checkFunctions(resolved, zero));
+        assertTrue(Checks.checkFunctions(resolved));
+
+        var caps = new MemorySegment[]{null, zero, resolved};
+        assertFalse(Checks.checkFunctions(_ -> NULL, caps, new int[]{0}, "missing"));
+        assertTrue(Checks.checkFunctions(_ -> 2L, caps, new int[]{0, 1, 2, -1}, "a", "b", "c", "d"));
+        assertEquals(caps[0].address(), 2L);
+        assertEquals(caps[1].address(), 2L);
+        assertSame(caps[2], resolved);
+    }
+
     interface CallStateBinding {
         @FFMCLong long strtol(@FFMCaptureCallState("errno") MemorySegment state, @FFMPointer long string, @FFMNullable @FFMPointer long end, int base);
     }

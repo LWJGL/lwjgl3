@@ -2013,7 +2013,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
     // Obtaining information about a driver and data source
     // ---
 
-    IgnoreMissing..NativeName("SQLDataSourcesW")..SQLRETURN(
+    NativeName("SQLDataSourcesW")..SQLRETURN(
         "DataSources",
 
         SQLHENV("EnvironmentHandle"),
@@ -2379,7 +2379,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         SQLHSTMT("StatementHandle")
     )
 
-    IgnoreMissing..SQLRETURN(
+    SQLRETURN(
         "CancelHandle",
 
         SQLSMALLINT("HandleType"),
@@ -2411,7 +2411,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         SQLHANDLE("Handle")
     )
 
-    IgnoreMissing..SQLRETURN(
+    SQLRETURN(
         "CompleteAsync",
 
         SQLSMALLINT("HandleType"),
@@ -2476,7 +2476,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         AutoSize("TableType")..SQLSMALLINT("NameLength4")
     )
 
-    IgnoreMissing..SQLRETURN(
+    SQLRETURN(
         "Transact",
 
         SQLHENV("EnvironmentHandle"),
@@ -2694,7 +2694,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         AutoSize("szTableName")..SQLSMALLINT("cchTableName")
     )
 
-    IgnoreMissing..NativeName("SQLDriversW")..SQLRETURN(
+    NativeName("SQLDriversW")..SQLRETURN(
         "Drivers",
 
         SQLHENV("EnvironmentHandle"),
@@ -2722,7 +2722,7 @@ val sql = "SQL".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL", b
         Check(1)..nullable..SQLLEN.p("StrLen_or_IndPtr")
     )
 
-    IgnoreMissing..SQLRETURN(
+    SQLRETURN(
         "AllocHandleStd",
 
         SQLSMALLINT("fHandleType"),

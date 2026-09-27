@@ -5,6 +5,7 @@
 package org.lwjgl.demo.opencl;
 
 import org.lwjgl.*;
+import org.lwjgl.glfw.*;
 import org.lwjgl.opencl.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.*;
@@ -149,15 +150,15 @@ public class Mandelbrot {
 
         var size = BufferUtils.createIntBuffer(2);
 
-        nglfwGetWindowSize(window.handle, memAddress(size), memAddress(size) + 4);
+        GLFW.$.GetWindowSize(window.handle(), memAddress(size), memAddress(size) + 4);
         ww = size.get(0);
         wh = size.get(1);
 
-        nglfwGetFramebufferSize(window.handle, memAddress(size), memAddress(size) + 4);
+        GLFW.$.GetFramebufferSize(window.handle(), memAddress(size), memAddress(size) + 4);
         fbw = size.get(0);
         fbh = size.get(1);
 
-        glfwMakeContextCurrent(window.handle);
+        glfwMakeContextCurrent(window.handle());
         var glCaps = GL.createCapabilities();
         if (!glCaps.OpenGL30) {
             throw new RuntimeException("OpenGL 3.0 is required to run this demo.");
@@ -188,34 +189,29 @@ public class Mandelbrot {
             // Create the context
             var ctxProps = BufferUtils.createPointerBuffer(7);
             switch (Platform.get()) {
-                case WINDOWS:
-                    ctxProps
-                        .put(CL_GL_CONTEXT_KHR)
-                        .put(glfwGetWGLContext(window.handle))
-                        .put(CL_WGL_HDC_KHR)
-                        .put(wglGetCurrentDC());
-                    break;
-                case FREEBSD:
-                case LINUX:
+                case WINDOWS -> ctxProps
+                    .put(CL_GL_CONTEXT_KHR)
+                    .put(glfwGetWGLContext(window.handle()))
+                    .put(CL_WGL_HDC_KHR)
+                    .put(wglGetCurrentDC());
+                case FREEBSD, LINUX -> {
                     if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
                         ctxProps
                             .put(CL_GL_CONTEXT_KHR)
-                            .put(glfwGetEGLContext(window.handle))
+                            .put(glfwGetEGLContext(window.handle()))
                             .put(CL_EGL_DISPLAY_KHR)
                             .put(glfwGetEGLDisplay());
                     } else {
                         ctxProps
                             .put(CL_GL_CONTEXT_KHR)
-                            .put(glfwGetGLXContext(window.handle))
+                            .put(glfwGetGLXContext(window.handle()))
                             .put(CL_GLX_DISPLAY_KHR)
                             .put(glfwGetX11Display());
                     }
-
-                    break;
-                case MACOSX:
-                    ctxProps
-                        .put(APPLEGLSharing.CL_CONTEXT_PROPERTY_USE_CGL_SHAREGROUP_APPLE)
-                        .put(CGLGetShareGroup(CGLGetCurrentContext()));
+                }
+                case MACOSX -> ctxProps
+                    .put(APPLEGLSharing.CL_CONTEXT_PROPERTY_USE_CGL_SHAREGROUP_APPLE)
+                    .put(CGLGetShareGroup(CGLGetCurrentContext()));
             }
             ctxProps
                 .put(CL_CONTEXT_PLATFORM)
@@ -223,7 +219,7 @@ public class Mandelbrot {
                 .put(NULL)
                 .flip();
             clContext = clCreateContext(ctxProps, device, clContextCB = CLContextCallback.create(
-                (errinfo, private_info, cb, user_data) -> log(String.format("cl_context_callback\n\tInfo: %s", memUTF8(errinfo)))
+                (errinfo, _, _, _) -> log(String.format("cl_context_callback\n\tInfo: %s", memUTF8(errinfo)))
             ), NULL, errcode_ret);
             checkCLError(errcode_ret);
 
@@ -364,7 +360,7 @@ public class Mandelbrot {
 
         setKernelConstants();
 
-        glfwSetWindowSizeCallback(window.handle, (windowHandle, width, height) -> {
+        glfwSetWindowSizeCallback(window.handle(), (_, width, height) -> {
             if (width == 0 || height == 0) {
                 return;
             }
@@ -377,7 +373,7 @@ public class Mandelbrot {
             });
         });
 
-        glfwSetFramebufferSizeCallback(window.handle, (windowHandle, width, height) -> {
+        glfwSetFramebufferSizeCallback(window.handle(), (_, width, height) -> {
             if (width == 0 || height == 0) {
                 return;
             }
@@ -390,12 +386,12 @@ public class Mandelbrot {
             });
         });
 
-        glfwSetKeyCallback(window.handle, (windowHandle, key, scancode, action, mods) -> {
+        glfwSetKeyCallback(window.handle(), (windowHandle, key, _, action, _) -> {
             switch (key) {
-                case GLFW_KEY_LEFT_CONTROL:
-                case GLFW_KEY_RIGHT_CONTROL:
+                case GLFW_KEY_LEFT_CONTROL, GLFW_KEY_RIGHT_CONTROL -> {
                     ctrlDown = action == GLFW_PRESS;
                     return;
+                }
             }
 
             if (action != GLFW_PRESS) {
@@ -403,27 +399,21 @@ public class Mandelbrot {
             }
 
             switch (key) {
-                case GLFW_KEY_ESCAPE:
-                    glfwSetWindowShouldClose(windowHandle, true);
-                    break;
-                case GLFW_KEY_D:
-                    events.offer(() -> {
-                        doublePrecision = !doublePrecision;
-                        log("DOUBLE PRECISION IS NOW: " + (doublePrecision ? "ON" : "OFF"));
-                        rebuild = true;
-                    });
-                    break;
-                case GLFW_KEY_HOME:
-                    events.offer(() -> {
-                        offsetX = -0.5;
-                        offsetY = 0.0;
-                        zoom = 1.0;
-                    });
-                    break;
+                case GLFW_KEY_ESCAPE -> glfwSetWindowShouldClose(windowHandle, true);
+                case GLFW_KEY_D -> events.offer(() -> {
+                    doublePrecision = !doublePrecision;
+                    log("DOUBLE PRECISION IS NOW: " + (doublePrecision ? "ON" : "OFF"));
+                    rebuild = true;
+                });
+                case GLFW_KEY_HOME -> events.offer(() -> {
+                    offsetX = -0.5;
+                    offsetY = 0.0;
+                    zoom = 1.0;
+                });
             }
         });
 
-        glfwSetMouseButtonCallback(window.handle, (windowHandle, button, action, mods) -> {
+        glfwSetMouseButtonCallback(window.handle(), (_, button, action, _) -> {
             if (button != GLFW_MOUSE_BUTTON_LEFT) {
                 return;
             }
@@ -441,7 +431,7 @@ public class Mandelbrot {
             }
         });
 
-        glfwSetCursorPosCallback(window.handle, (windowHandle, xpos, ypos) -> {
+        glfwSetCursorPosCallback(window.handle(), (_, xpos, ypos) -> {
             mouseX = xpos;
             mouseY = wh - ypos;
 
@@ -451,7 +441,7 @@ public class Mandelbrot {
             }
         });
 
-        glfwSetScrollCallback(window.handle, (windowHandle, xoffset, yoffset) -> {
+        glfwSetScrollCallback(window.handle(), (_, _, yoffset) -> {
             if (yoffset == 0) {
                 return;
             }
@@ -493,14 +483,14 @@ public class Mandelbrot {
     }
 
     private void log(String msg) {
-        System.err.format("[%s] %s\n", window.ID, msg);
+        System.err.format("[%s] %s\n", window.ID(), msg);
     }
 
     void renderLoop() {
         var  startTime = System.currentTimeMillis() + 5000;
         long fps       = 0;
 
-        while (!glfwWindowShouldClose(window.handle)) {
+        while (!glfwWindowShouldClose(window.handle())) {
             Runnable event;
             while ((event = events.poll()) != null) {
                 event.run();
@@ -513,7 +503,7 @@ public class Mandelbrot {
                 break;
             }
 
-            glfwSwapBuffers(window.handle);
+            glfwSwapBuffers(window.handle());
 
             if (startTime > System.currentTimeMillis()) {
                 fps++;
@@ -532,7 +522,7 @@ public class Mandelbrot {
 
         cleanup();
 
-        window.signal.countDown();
+        window.signal().countDown();
     }
 
     private interface CLReleaseFunction {
@@ -716,7 +706,7 @@ public class Mandelbrot {
         log("OpenCL COMPILER OPTIONS: " + options);
 
         CLProgramCallback buildCallback;
-        var errcode = clBuildProgram(clProgram, device, options, buildCallback = CLProgramCallback.create((program, user_data) -> {
+        var errcode = clBuildProgram(clProgram, device, options, buildCallback = CLProgramCallback.create((program, _) -> {
             log(String.format(
                 "The cl_program [0x%X] was built %s",
                 program,

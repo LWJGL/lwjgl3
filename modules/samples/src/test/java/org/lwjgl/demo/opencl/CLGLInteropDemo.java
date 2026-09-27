@@ -168,31 +168,28 @@ public final class CLGLInteropDemo {
 
             var ID     = platformID + " - " + (deviceType == CL_DEVICE_TYPE_CPU ? "CPU" : "GPU");
             var window = new GLFWWindow(glfwCreateWindow(initWidth, initHeight, ID, NULL, NULL), ID, new CountDownLatch(1));
-            glfwSetWindowPos(window.handle, 200 + initWidth * i + 32 * i, 200);
+            glfwSetWindowPos(window.handle(), 200 + initWidth * i + 32 * i, 200);
 
             windows[i] = window;
-            threads[i] = new Thread(platformID) {
-                @Override
-                public void run() {
-                    Mandelbrot demo = null;
-                    try {
-                        demo = new Mandelbrot(platform, platformCaps, window, deviceType, debugGL, maxIterations);
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    }
-
-                    try {
-                        barrier.await();
-                        if (demo != null) {
-                            demo.renderLoop();
-                        }
-                    } catch (Exception e) {
-                        e.printStackTrace();
-                    } finally {
-                        latch.countDown();
-                    }
+            threads[i] = new Thread(() -> {
+                Mandelbrot demo = null;
+                try {
+                    demo = new Mandelbrot(platform, platformCaps, window, deviceType, debugGL, maxIterations);
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
-            };
+
+                try {
+                    barrier.await();
+                    if (demo != null) {
+                        demo.renderLoop();
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                } finally {
+                    latch.countDown();
+                }
+            }, platformID);
             threads[i].start();
         }
 
@@ -203,7 +200,7 @@ public final class CLGLInteropDemo {
         }
 
         for (var window : windows) {
-            glfwShowWindow(window.handle);
+            glfwShowWindow(window.handle());
         }
 
         System.out.println("GAME ON!");
@@ -212,7 +209,7 @@ public final class CLGLInteropDemo {
             glfwPollEvents();
 
             for (var i = 0; i < windows.length; i++) {
-                if (windows[i] != null && windows[i].signal.getCount() == 0) {
+                if (windows[i] != null && windows[i].signal().getCount() == 0) {
                     windows[i].destroy();
                     windows[i] = null;
                 }
@@ -236,34 +233,37 @@ public final class CLGLInteropDemo {
 
             var param = arg.substring(1);
 
-            if ("forceCPU".equalsIgnoreCase(param)) {
-                params.add("forceCPU");
-            } else if ("debugGL".equalsIgnoreCase(param)) {
-                params.add("debugGL");
-            } else if ("iterations".equalsIgnoreCase(param)) {
-                if (args.length < i + 1 + 1) {
-                    throw new IllegalArgumentException("Invalid iterations argument specified.");
-                }
-
-                try {
-                    maxIterations = Integer.parseInt(args[++i]);
-                } catch (NumberFormatException e) {
-                    throw new IllegalArgumentException("Invalid number of iterations specified.");
-                }
-            } else if ("res".equalsIgnoreCase(param)) {
-                if (args.length < i + 2 + 1) {
-                    throw new IllegalArgumentException("Invalid res argument specified.");
-                }
-
-                try {
-                    initWidth = Integer.parseInt(args[++i]);
-                    initHeight = Integer.parseInt(args[++i]);
-
-                    if (initWidth < 1 || initHeight < 1) {
-                        throw new IllegalArgumentException("Invalid res dimensions specified.");
+            switch (param) {
+                case String p when p.equalsIgnoreCase("forceCPU") -> params.add("forceCPU");
+                case String p when p.equalsIgnoreCase("debugGL") -> params.add("debugGL");
+                case String p when p.equalsIgnoreCase("iterations") -> {
+                    if (args.length < i + 1 + 1) {
+                        throw new IllegalArgumentException("Invalid iterations argument specified.");
                     }
-                } catch (NumberFormatException e) {
-                    throw new IllegalArgumentException("Invalid res dimensions specified.");
+
+                    try {
+                        maxIterations = Integer.parseInt(args[++i]);
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Invalid number of iterations specified.", e);
+                    }
+                }
+                case String p when p.equalsIgnoreCase("res") -> {
+                    if (args.length < i + 2 + 1) {
+                        throw new IllegalArgumentException("Invalid res argument specified.");
+                    }
+
+                    try {
+                        initWidth = Integer.parseInt(args[++i]);
+                        initHeight = Integer.parseInt(args[++i]);
+
+                        if (initWidth < 1 || initHeight < 1) {
+                            throw new IllegalArgumentException("Invalid res dimensions specified.");
+                        }
+                    } catch (NumberFormatException e) {
+                        throw new IllegalArgumentException("Invalid res dimensions specified.", e);
+                    }
+                }
+                default -> {
                 }
             }
         }
@@ -293,20 +293,8 @@ public final class CLGLInteropDemo {
         return devices;
     }
 
-    public static final class GLFWWindow {
-
-        final long handle;
-
-        final String ID;
-
-        /** Used to signal that the rendering thread has completed. */
-        final CountDownLatch signal;
-
-        private GLFWWindow(long handle, String ID, CountDownLatch signal) {
-            this.handle = handle;
-            this.ID = ID;
-            this.signal = signal;
-        }
+    /** @param signal used to signal that the rendering thread has completed */
+    public record GLFWWindow(long handle, String ID, CountDownLatch signal) {
 
         void destroy() {
             glfwFreeCallbacks(handle);

@@ -23,7 +23,6 @@ import static org.lwjgl.opengl.GLX11.*;
 import static org.lwjgl.opengl.WGL.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.ffm.FFM.*;
@@ -57,6 +56,32 @@ import static org.lwjgl.system.windows.WindowsUtil.*;
  * <p>Note that the {@link #createCapabilities} method implicitly calls {@link #setCapabilities} with the newly created instance.</p>
  */
 public final class GL {
+
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    static final FFMConfig LIBRARY_CONFIG = LazyInit.BINDER_CONFIG
+        .withSymbolLookup(name -> Optional.of(apiGetFunctionAddress(getFunctionProvider(), name)));
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("gl")
+    public interface Binding {
+        @FFMNoPrefix @FFMPointer long getProcAddress(MemorySegment functionAddress, @FFMNullable @FFMPointer long functionName);
+
+        int GetError(MemorySegment functionAddress);
+        void GetIntegerv(MemorySegment functionAddress, @FFMUnsigned int pname, @FFMNullable @FFMPointer long params);
+        @FFMPointer long GetString(MemorySegment functionAddress, @FFMUnsigned int name);
+        @FFMPointer long GetStringi(MemorySegment functionAddress, @FFMUnsigned int name, @FFMUnsigned int index);
+
+        @FFMNoPrefix @FFMPointer long wglGetExtensionsStringARB(MemorySegment functionAddress, @FFMNullable @FFMPointer long hdc);
+        @FFMNoPrefix @FFMPointer long wglGetExtensionsStringEXT(MemorySegment functionAddress);
+
+        @FFMPointer long XGetClientString(MemorySegment functionAddress, @FFMNullable @FFMPointer long display, int name);
+        @FFMPointer long XQueryExtensionsString(MemorySegment functionAddress, @FFMNullable @FFMPointer long display, int screen);
+    }
 
     private static final @Nullable APIVersion MAX_VERSION;
 
@@ -165,7 +190,7 @@ public final class GL {
     private static void create(SharedLibrary OPENGL) {
         try {
             create((FunctionProvider)new SharedLibrary.Delegate(OPENGL) {
-                private final long GetProcAddress;
+                private final MemorySegment GetProcAddress;
 
                 {
                     var GetProcAddress = switch (Platform.get()) {
@@ -186,12 +211,12 @@ public final class GL {
                         GetProcAddress = library.getFunctionAddress("OSMesaGetProcAddress");
                     }
 
-                    this.GetProcAddress = GetProcAddress;
+                    this.GetProcAddress = GetProcAddress == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(GetProcAddress);
                 }
 
                 @Override
                 public long getFunctionAddress(ByteBuffer functionName) {
-                    var address = GetProcAddress == NULL ? NULL : callPP(memAddress(functionName), GetProcAddress);
+                    var address = GetProcAddress == MemorySegment.NULL ? NULL : BINDING.getProcAddress(GetProcAddress, memAddress(functionName));
                     if (address == NULL) {
                         address = library.getFunctionAddress(functionName);
                         if (address == NULL && DEBUG_FUNCTIONS) {
@@ -389,15 +414,15 @@ public final class GL {
 
         // We don't have a current ContextCapabilities when this method is called
         // so we have to use the native bindings directly.
-        var GetError    = functionProvider.getFunctionAddress("glGetError");
-        var GetString   = functionProvider.getFunctionAddress("glGetString");
-        var GetIntegerv = functionProvider.getFunctionAddress("glGetIntegerv");
+        var GetError    = functionProvider.getFunctionSegment("glGetError");
+        var GetString   = functionProvider.getFunctionSegment("glGetString");
+        var GetIntegerv = functionProvider.getFunctionSegment("glGetIntegerv");
 
-        if (GetError == NULL || GetString == NULL || GetIntegerv == NULL) {
+        if (GetError == MemorySegment.NULL || GetString == MemorySegment.NULL || GetIntegerv == MemorySegment.NULL) {
             throw new IllegalStateException("Core OpenGL functions could not be found. Make sure that the OpenGL library has been loaded correctly.");
         }
 
-        var errorCode = callI(GetError);
+        var errorCode = BINDING.GetError(GetError);
         if (errorCode != GL_NO_ERROR) {
             apiLog(String.format("An OpenGL context was in an error state before the creation of its capabilities instance. Error: 0x%X", errorCode));
         }
@@ -409,15 +434,15 @@ public final class GL {
             var version = stack.ints(0);
 
             // Try the 3.0+ version query first
-            callPV(GL_MAJOR_VERSION, memAddress(version), GetIntegerv);
-            if (callI(GetError) == GL_NO_ERROR && 3 <= (majorVersion = version.get(0))) {
+            BINDING.GetIntegerv(GetIntegerv, GL_MAJOR_VERSION, memAddress(version));
+            if (BINDING.GetError(GetError) == GL_NO_ERROR && 3 <= (majorVersion = version.get(0))) {
                 // We're on an 3.0+ context.
-                callPV(GL_MINOR_VERSION, memAddress(version), GetIntegerv);
+                BINDING.GetIntegerv(GetIntegerv, GL_MINOR_VERSION, memAddress(version));
                 minorVersion = version.get(0);
             } else {
                 // Fallback to the string query.
-                var versionString = memUTF8Safe(callP(GL_VERSION, GetString));
-                if (versionString == null || callI(GetError) != GL_NO_ERROR) {
+                var versionString = memUTF8Safe(BINDING.GetString(GetString, GL_VERSION));
+                if (versionString == null || BINDING.GetError(GetError) != GL_NO_ERROR) {
                     throw new IllegalStateException("There is no OpenGL context current in the current thread.");
                 }
 
@@ -461,7 +486,7 @@ public final class GL {
 
         if (majorVersion < 3) {
             // Parse EXTENSIONS string
-            var extensionsString = memASCIISafe(callP(GL_EXTENSIONS, GetString));
+            var extensionsString = memASCIISafe(BINDING.GetString(GetString, GL_EXTENSIONS));
             if (extensionsString != null) {
                 var tokenizer = new StringTokenizer(extensionsString);
                 while (tokenizer.hasMoreTokens()) {
@@ -473,12 +498,12 @@ public final class GL {
             try (var stack = stackPush()) {
                 var pi = stack.ints(0);
 
-                callPV(GL_NUM_EXTENSIONS, memAddress(pi), GetIntegerv);
+                BINDING.GetIntegerv(GetIntegerv, GL_NUM_EXTENSIONS, memAddress(pi));
                 var extensionCount = pi.get(0);
 
                 var GetStringi = apiGetFunctionAddress(functionProvider, "glGetStringi");
                 for (var i = 0; i < extensionCount; i++) {
-                    supportedExtensions.add(memASCII(callP(GL_EXTENSIONS, i, GetStringi)));
+                    supportedExtensions.add(memASCII(BINDING.GetStringi(GetStringi, GL_EXTENSIONS, i)));
                 }
 
                 // In real drivers, we may encounter the following weird scenarios:
@@ -487,14 +512,14 @@ public final class GL {
                 // We ignore these and go by the spec.
 
                 // Force forwardCompatible to true if the context is a forward-compatible context.
-                callPV(GL_CONTEXT_FLAGS, memAddress(pi), GetIntegerv);
+                BINDING.GetIntegerv(GetIntegerv, GL_CONTEXT_FLAGS, memAddress(pi));
                 if ((pi.get(0) & GL_CONTEXT_FLAG_FORWARD_COMPATIBLE_BIT) != 0) {
                     forwardCompatible = true;
                 } else {
                     // Force forwardCompatible to true if the context is a core profile context.
                     if ((3 < majorVersion || 1 <= minorVersion)) { // OpenGL 3.1+
                         if (3 < majorVersion || 2 <= minorVersion) { // OpenGL 3.2+
-                            callPV(GL_CONTEXT_PROFILE_MASK, memAddress(pi), GetIntegerv);
+                            BINDING.GetIntegerv(GetIntegerv, GL_CONTEXT_PROFILE_MASK, memAddress(pi));
                             if ((pi.get(0) & GL_CONTEXT_CORE_PROFILE_BIT) != 0) {
                                 forwardCompatible = true;
                             }
@@ -626,13 +651,13 @@ public final class GL {
 
         String extensionsString = null;
 
-        var wglGetExtensionsString = functionProvider.getFunctionAddress("wglGetExtensionsStringARB");
-        if (wglGetExtensionsString != NULL) {
-            extensionsString = memASCII(callPP(hdc, wglGetExtensionsString));
+        var wglGetExtensionsString = functionProvider.getFunctionSegment("wglGetExtensionsStringARB");
+        if (wglGetExtensionsString != MemorySegment.NULL) {
+            extensionsString = memASCII(BINDING.wglGetExtensionsStringARB(wglGetExtensionsString, hdc));
         } else {
-            wglGetExtensionsString = functionProvider.getFunctionAddress("wglGetExtensionsStringEXT");
-            if (wglGetExtensionsString != NULL) {
-                extensionsString = memASCII(callP(wglGetExtensionsString));
+            wglGetExtensionsString = functionProvider.getFunctionSegment("wglGetExtensionsStringEXT");
+            if (wglGetExtensionsString != MemorySegment.NULL) {
+                extensionsString = memASCII(BINDING.wglGetExtensionsStringEXT(wglGetExtensionsString));
             }
         }
 
@@ -712,11 +737,11 @@ public final class GL {
             String extensionsString;
 
             if (screen == -1) {
-                var glXGetClientString = functionProvider.getFunctionAddress("glXGetClientString");
-                extensionsString = memASCIISafe(callPP(display, GLX_EXTENSIONS, glXGetClientString));
+                var glXGetClientString = functionProvider.getFunctionSegment("glXGetClientString");
+                extensionsString = memASCIISafe(BINDING.XGetClientString(glXGetClientString, display, GLX_EXTENSIONS));
             } else {
-                var glXQueryExtensionsString = functionProvider.getFunctionAddress("glXQueryExtensionsString");
-                extensionsString = memASCIISafe(callPP(display, screen, glXQueryExtensionsString));
+                var glXQueryExtensionsString = functionProvider.getFunctionSegment("glXQueryExtensionsString");
+                extensionsString = memASCIISafe(BINDING.XQueryExtensionsString(glXQueryExtensionsString, display, screen));
             }
 
             if (extensionsString != null) {
@@ -762,7 +787,7 @@ public final class GL {
         HICON     hIconSm;
     } WNDCLASSEXW;""")
     private interface WNDCLASSEX {
-        StructBinder<WNDCLASSEX> $ = ffmStruct(WNDCLASSEX.class, MethodHandles.lookup())
+        StructBinder<WNDCLASSEX> $ = ffmStruct(WNDCLASSEX.class, LazyInit.BINDER_CONFIG)
             .m("cbSize", unsigned_int)
             .m("style", unsigned_int)
             .m("lpfnWndProc", opaque.p())
@@ -814,7 +839,7 @@ public final class GL {
         DWORD dwDamageMask;
     } PIXELFORMATDESCRIPTOR;""")
     private interface PIXELFORMATDESCRIPTOR {
-        StructBinder<PIXELFORMATDESCRIPTOR> $ = ffmStruct(PIXELFORMATDESCRIPTOR.class, MethodHandles.lookup())
+        StructBinder<PIXELFORMATDESCRIPTOR> $ = ffmStruct(PIXELFORMATDESCRIPTOR.class, LazyInit.BINDER_CONFIG)
             .m("nSize", uint16_t)
             .m("nVersion", uint16_t)
             .m("dwFlags", uint32_t)
@@ -849,7 +874,7 @@ public final class GL {
     }
 
     private interface User32 {
-        User32 $ = ffmGenerate(User32.class, ffmConfigBuilder(MethodHandles.lookup()).withFunctionProvider(Win32.USER32).build());
+        User32 $ = ffmGenerate(User32.class, apiGetFFMConfig(Win32.USER32, LazyInit.BINDER_CONFIG));
 
         @FFMName("RegisterClassExW") short RegisterClassEx(@FFMCaptureCallState("GetLastError") MemorySegment lastError, WNDCLASSEX lpwcx);
         @FFMName("UnregisterClassW") @FFMBooleanInt boolean UnregisterClass(@FFMPointer long lpClassName, @FFMNullable @FFMPointer long hInstance);
@@ -873,7 +898,7 @@ public final class GL {
     }
 
     private interface GDI32 {
-        GDI32 $ = ffmGenerate(GDI32.class, ffmConfigBuilder(MethodHandles.lookup()).withFunctionProvider(Win32.GDI32).build());
+        GDI32 $ = ffmGenerate(GDI32.class, apiGetFFMConfig(Win32.GDI32, LazyInit.BINDER_CONFIG));
 
         int ChoosePixelFormat(@FFMCaptureCallState("GetLastError") MemorySegment lastError, @FFMPointer long hdc, PIXELFORMATDESCRIPTOR ppfd);
         int DescribePixelFormat(@FFMCaptureCallState("GetLastError") MemorySegment lastError, @FFMPointer long hdc, int iPixelFormat, @FFMUnsigned int nBytes, PIXELFORMATDESCRIPTOR ppfd);
@@ -884,7 +909,7 @@ public final class GL {
     private interface Xlib {
         SharedLibrary X11 = Library.loadNative(GL.class, "org.lwjgl.opengl", null, "libX11.so.6", "libX11.so");
 
-        Xlib $ = ffmGenerate(Xlib.class, ffmConfigBuilder(MethodHandles.lookup()).withFunctionProvider(X11).build());
+        Xlib $ = ffmGenerate(Xlib.class, apiGetFFMConfig(X11, LazyInit.BINDER_CONFIG));
 
         @FFMPointer long XOpenDisplay(@FFMNullable @FFMPointer long display_name);
         int XCloseDisplay(@FFMPointer long display);

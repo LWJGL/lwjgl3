@@ -215,7 +215,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         "TF_HIGH_QUALITY".enum("32")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "LoadOpenGL",
 
         nullable.."PFNGLGETPROCADDRESS".handle("pfnGLGetProcAddress")
@@ -339,13 +339,13 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         Check(1)..ktxTexture1.p.p("newTex")
     )
 
-    IgnoreMissing..void(
+    void(
         "Texture1_Destroy",
 
         ktxTexture1.p("This")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_GetImageOffset",
 
         ktxTexture1.p("This"),
@@ -386,7 +386,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         ktx_uint32_t("level")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_LoadImageData",
 
         ktxTexture1.p("This"),
@@ -401,14 +401,14 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         "FILE".opaque.p("dstsstr")
     )*/
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_WriteToNamedFile",
 
         ktxTexture1.p("This"),
         charUTF8.const.p.const("dstname")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_WriteToMemory",
 
         ktxTexture1.p("This"),
@@ -416,7 +416,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         Check(1)..ktx_size_t.p("size")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_WriteToStream",
 
         ktxTexture1.p("This"),
@@ -431,14 +431,14 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         "FILE".opaque.p("dstsstr")
     )*/
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_WriteKTX2ToNamedFile",
 
         ktxTexture1.p("This"),
         charUTF8.const.p.const("dstname")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_WriteKTX2ToMemory",
 
         ktxTexture1.p("This"),
@@ -446,7 +446,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         Check(1)..ktx_size_t.p("size")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture1_WriteKTX2ToStream",
 
         ktxTexture1.p("This"),
@@ -502,20 +502,20 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         Check(1)..ktxTexture2.p.p("newTex")
     )
 
-    IgnoreMissing..void(
+    void(
         "Texture2_Destroy",
 
         ktxTexture2.p("This")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture2_CompressBasis",
 
         ktxTexture2.p("This"),
         ktx_uint32_t("quality")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture2_DeflateZstd",
 
         ktxTexture2.p("This"),
@@ -537,7 +537,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         Check(1)..ktx_uint32_t.p("componentByteLength")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture2_GetImageOffset",
 
         ktxTexture2.p("This"),
@@ -553,7 +553,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         ktxTexture2.p("This")
     )
 
-    IgnoreMissing..khr_df_transfer_e(
+    khr_df_transfer_e(
         "Texture2_GetTransferFunction_e",
 
         ktxTexture2.p("This")
@@ -583,7 +583,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         ktxTexture2.p("This")
     )
 
-    IgnoreMissing..khr_df_primaries_e(
+    khr_df_primaries_e(
         "Texture2_GetPrimaries_e",
 
         ktxTexture2.p("This")
@@ -699,7 +699,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         KTX_ETC1S_DEFAULT_COMPRESSION_LEVEL = p == NULL ? 0 : memGetInt(p);
     }""")
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture2_CompressAstcEx",
 
         ktxTexture2.p("This"),
@@ -712,14 +712,14 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         ktxTexture2.p("This")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture2_CompressAstc",
 
         ktxTexture2.p("This"),
         ktx_uint32_t("quality")
     )
 
-    IgnoreMissing..ktx_error_code_e(
+    ktx_error_code_e(
         "Texture2_CompressBasisEx",
 
         ktxTexture2.p("This"),
@@ -946,196 +946,175 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         bool("minified")
     )
 
-    /*void(
-        "Texture_Destroy",
+    private..void(
+        "Destroy",
 
-        ktxTexture.p("This")
+        ktxTexture.p("This"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_GetImageOffset",
+    private..ktx_error_code_e(
+        "GetImageOffset",
 
         ktxTexture.p("This"),
         ktx_uint32_t("level"),
         ktx_uint32_t("layer"),
         ktx_uint32_t("faceSlice"),
-        Check(1)..ktx_size_t.p("pOffset")
+        Check(1)..ktx_size_t.p("pOffset"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_size_t(
-        "Texture_GetDataSizeUncompressed",
-
-        ktxTexture.p("This")
-    )
-
-    ktx_size_t(
-        "Texture_GetImageSize",
+    private..ktx_size_t(
+        "GetDataSizeUncompressed",
 
         ktxTexture.p("This"),
-        ktx_uint32_t("level")
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_size_t(
-        "Texture_GetLevelSize",
+    private..ktx_size_t(
+        "GetImageSize",
 
         ktxTexture.p("This"),
-        ktx_uint32_t("level")
+        ktx_uint32_t("level"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_IterateLevels",
+    private..ktx_size_t(
+        "GetLevelSize",
 
         ktxTexture.p("This"),
-        PFNKTXITERCB("iterCb"),
-        nullable..opaque_p("userdata")
+        ktx_uint32_t("level"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_IterateLoadLevelFaces",
+    private..ktx_error_code_e(
+        "IterateLevels",
 
         ktxTexture.p("This"),
         PFNKTXITERCB("iterCb"),
-        nullable..opaque_p("userdata")
+        nullable..opaque_p("userdata"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_LoadImageData",
+    private..ktx_error_code_e(
+        "IterateLoadLevelFaces",
+
+        ktxTexture.p("This"),
+        PFNKTXITERCB("iterCb"),
+        nullable..opaque_p("userdata"),
+        EXPLICIT_FUNCTION_ADDRESS
+    )
+
+    private..ktx_error_code_e(
+        "LoadImageData",
 
         ktxTexture.p("This"),
         ktx_uint8_t.p("pBuffer"),
-        AutoSize("pBuffer")..ktx_size_t("bufSize")
+        AutoSize("pBuffer")..ktx_size_t("bufSize"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_bool_t(
-        "Texture_NeedsTranscoding",
+    private..ktx_bool_t(
+        "NeedsTranscoding",
 
-        ktxTexture.p("This")
+        ktxTexture.p("This"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_SetImageFromMemory",
+    private..ktx_error_code_e(
+        "SetImageFromMemory",
 
         ktxTexture.p("This"),
         ktx_uint32_t("level"),
         ktx_uint32_t("layer"),
         ktx_uint32_t("faceSlice"),
         ktx_uint8_t.const.p("src"),
-        AutoSize("src")..ktx_size_t("srcSize")
+        AutoSize("src")..ktx_size_t("srcSize"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_WriteToNamedFiled",
+    private..ktx_error_code_e(
+        "WriteToNamedFile",
 
         ktxTexture.p("This"),
-        charUTF8.const.p.const("dstname")
+        charUTF8.const.p.const("dstname"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_WriteToMemory",
+    private..ktx_error_code_e(
+        "WriteToMemory",
 
         ktxTexture.p("This"),
         Check(1)..ktx_uint8_t.p.p("bytes"),
-        Check(1)..ktx_size_t.p("size")
+        Check(1)..ktx_size_t.p("size"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
 
-    ktx_error_code_e(
-        "Texture_WriteToStream",
+    private..ktx_error_code_e(
+        "WriteToStream",
 
         ktxTexture.p("This"),
-        _ktxStream.p("dststr")
+        _ktxStream.p("dststr"),
+        EXPLICIT_FUNCTION_ADDRESS
     )
-     */
 
     customMethod("""
     // --- [ vtbl macros ] ---
 
     public static void ktxTexture_Destroy(@NativeType("ktxTexture *") ktxTexture This) {
-        callPV(This.address(), This.vtbl().Destroy());
+        ktxDestroy(This, This.vtbl().Destroy());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_GetImageOffset(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
-        if (CHECKS) {
-            check(pOffset, 1);
-        }
-        return callPPI(This.address(), level, layer, faceSlice, memAddress(pOffset), This.vtbl().GetImageOffset());
+    public static @NativeType("KTX_error_code") int ktxTexture_GetImageOffset(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
+        return ktxGetImageOffset(This, level, layer, faceSlice, pOffset, This.vtbl().GetImageOffset());
     }
 
-    @NativeType("ktx_size_t")
-    public static long ktxTexture_GetDataSizeUncompressed(@NativeType("ktxTexture *") ktxTexture This) {
-        return callPP(This.address(), This.vtbl().GetDataSizeUncompressed());
+    public static @NativeType("ktx_size_t") long ktxTexture_GetDataSizeUncompressed(@NativeType("ktxTexture *") ktxTexture This) {
+        return ktxGetDataSizeUncompressed(This, This.vtbl().GetDataSizeUncompressed());
     }
 
-    @NativeType("ktx_size_t")
-    public static long ktxTexture_GetImageSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
-        return callPP(This.address(), level, This.vtbl().GetImageSize());
+    public static @NativeType("ktx_size_t") long ktxTexture_GetImageSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
+        return ktxGetImageSize(This, level, This.vtbl().GetImageSize());
     }
 
-    @NativeType("ktx_size_t")
-    public static long ktxTexture_GetLevelSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
-        return callPP(This.address(), level, This.vtbl().GetLevelSize());
+    public static @NativeType("ktx_size_t") long ktxTexture_GetLevelSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
+        return ktxGetLevelSize(This, level, This.vtbl().GetLevelSize());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_IterateLevels(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
-        return callPPPI(This.address(), iterCb.address(), userdata, This.vtbl().IterateLevels());
+    public static @NativeType("KTX_error_code") int ktxTexture_IterateLevels(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
+        return ktxIterateLevels(This, iterCb, userdata, This.vtbl().IterateLevels());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_IterateLoadLevelFaces(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
-        return callPPPI(This.address(), iterCb.address(), userdata, This.vtbl().IterateLoadLevelFaces());
+    public static @NativeType("KTX_error_code") int ktxTexture_IterateLoadLevelFaces(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
+        return ktxIterateLoadLevelFaces(This, iterCb, userdata, This.vtbl().IterateLoadLevelFaces());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_LoadImageData(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
-        return callPPPI(This.address(), memAddress(pBuffer), pBuffer.remaining(), This.vtbl().LoadImageData());
+    public static @NativeType("KTX_error_code") int ktxTexture_LoadImageData(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
+        return ktxLoadImageData(This, pBuffer, This.vtbl().LoadImageData());
     }
 
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture_NeedsTranscoding(@NativeType("ktxTexture *") ktxTexture This) {
-        return callPZ(This.address(), This.vtbl().NeedsTranscoding());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture_NeedsTranscoding(@NativeType("ktxTexture *") ktxTexture This) {
+        return ktxNeedsTranscoding(This, This.vtbl().NeedsTranscoding());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_SetImageFromMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_uint8_t const *") ByteBuffer src) {
-        return callPPPI(This.address(), level, layer, faceSlice, memAddress(src), (long)src.remaining(), This.vtbl().SetImageFromMemory());
+    public static @NativeType("KTX_error_code") int ktxTexture_SetImageFromMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_uint8_t const *") ByteBuffer src) {
+        return ktxSetImageFromMemory(This, level, layer, faceSlice, src, This.vtbl().SetImageFromMemory());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") ByteBuffer dstname) {
-        if (CHECKS) {
-            checkNT1(dstname);
-        }
-        return callPPI(This.address(), memAddress(dstname), This.vtbl().WriteToNamedFile());
+    public static @NativeType("KTX_error_code") int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") ByteBuffer dstname) {
+        return ktxWriteToNamedFile(This, dstname, This.vtbl().WriteToNamedFile());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") CharSequence dstname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(dstname, true);
-            long dstnameEncoded = stack.getPointerAddress();
-            return callPPI(This.address(), dstnameEncoded, This.vtbl().WriteToNamedFile());
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+    public static @NativeType("KTX_error_code") int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") CharSequence dstname) {
+        return ktxWriteToNamedFile(This, dstname, This.vtbl().WriteToNamedFile());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_WriteToMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
-        if (CHECKS) {
-            check(bytes, 1);
-            check(size, 1);
-        }
-        return callPPPI(This.address(), memAddress(bytes), memAddress(size), This.vtbl().WriteToMemory());
+    public static @NativeType("KTX_error_code") int ktxTexture_WriteToMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
+        return ktxWriteToMemory(This, bytes, size, This.vtbl().WriteToMemory());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_WriteToStream(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktxStream *") long dststr) {
-        if (CHECKS) {
-            check(dststr);
-        }
-        return callPPI(This.address(), dststr, This.vtbl().WriteToStream());
+    public static @NativeType("KTX_error_code") int ktxTexture_WriteToStream(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktxStream *") long dststr) {
+        return ktxWriteToStream(This, dststr, This.vtbl().WriteToStream());
     }""")
 
 }

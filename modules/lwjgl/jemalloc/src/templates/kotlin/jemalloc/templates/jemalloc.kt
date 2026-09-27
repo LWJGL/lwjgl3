@@ -42,7 +42,7 @@ val jemalloc = "JEmalloc".nativeClass(Module.JEMALLOC, prefixMethod = "je_", bin
         // Force jemalloc to initialize before anyone else uses it.
         // This avoids a dangerous race when the first jemalloc functions are called concurrently.
         if (Platform.get() == Platform.WINDOWS) {
-            invokePV(invokePP(8L, apiGetFunctionAddress(JEMALLOC, "je_malloc")), apiGetFunctionAddress(JEMALLOC, "je_free"));
+            $.free($.malloc(8L));
         }
     }""")
 
@@ -254,18 +254,20 @@ val jemalloc = "JEmalloc".nativeClass(Module.JEMALLOC, prefixMethod = "je_", bin
 
     customMethod("""
     public static final class Allocator implements MemoryAllocator {
-        @Override public long getMalloc()                              { return Functions.malloc; }
-        @Override public long getCalloc()                              { return Functions.calloc; }
-        @Override public long getRealloc()                             { return Functions.realloc; }
-        @Override public long getFree()                                { return Functions.free; }
-        @Override public long getAlignedAlloc()                        { return Functions.aligned_alloc; }
-        @Override public long getAlignedFree()                         { return Functions.free; }
+        public Allocator() { }
 
-        @Override public long malloc(long size)                        { return nje_malloc(size); }
-        @Override public long calloc(long num, long size)              { return nje_calloc(num, size); }
-        @Override public long realloc(long ptr, long size)             { return nje_realloc(ptr, size); }
-        @Override public void free(long ptr)                           { nje_free(ptr); }
-        @Override public long aligned_alloc(long alignment, long size) { return nje_aligned_alloc(alignment, size); }
-        @Override public void aligned_free(long ptr)                   { nje_free(ptr); }
+        @Override public long getMalloc()                              { return JEMALLOC.getFunctionAddress("je_malloc"); }
+        @Override public long getCalloc()                              { return JEMALLOC.getFunctionAddress("je_calloc"); }
+        @Override public long getRealloc()                             { return JEMALLOC.getFunctionAddress("je_realloc"); }
+        @Override public long getFree()                                { return JEMALLOC.getFunctionAddress("je_free"); }
+        @Override public long getAlignedAlloc()                        { return JEMALLOC.getFunctionAddress("je_aligned_alloc"); }
+        @Override public long getAlignedFree()                         { return JEMALLOC.getFunctionAddress("je_free"); }
+
+        @Override public long malloc(long size)                        { return $.malloc(size); }
+        @Override public long calloc(long num, long size)              { return $.calloc(num, size); }
+        @Override public long realloc(long ptr, long size)             { return $.realloc(ptr, size); }
+        @Override public void free(long ptr)                           { $.free(ptr); }
+        @Override public long aligned_alloc(long alignment, long size) { return $.aligned_alloc(alignment, size); }
+        @Override public void aligned_free(long ptr)                   { $.free(ptr); }
     }""")
 }

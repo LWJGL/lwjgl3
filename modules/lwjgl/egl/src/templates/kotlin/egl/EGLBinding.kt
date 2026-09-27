@@ -15,13 +15,13 @@ private const val CAPABILITIES_CLASS = "EGLCapabilities"
 private val EGLBinding = Generator.register(object : APIBinding(
     Module.EGL,
     CAPABILITIES_CLASS,
-    APICapabilities.JAVA_CAPABILITIES
+    APICapabilities.JAVA_CAPABILITIES, ffmConfigExpression = "EGL.LIBRARY_CONFIG"
 ) {
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "CL10"
 
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}long $FUNCTION_ADDRESS = EGL.getCapabilities().${function.name};")
+        writer.println("$t${t}var $FUNCTION_ADDRESS = EGL.getCapabilities().${function.name};")
     }
 
     private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
@@ -29,15 +29,17 @@ private val EGLBinding = Generator.register(object : APIBinding(
 
         println("\n${t}private boolean check_${nativeClass.templateName}(Set<String> ext) {")
         print("$t${t}return ext.contains(\"$capName\") && checkExtension(\"$capName\", checkFunctions(")
-        nativeClass.printPointers(this, { it.name })
+        nativeClass.printPointers(this, filter = ::isRequiredFunction)
         println("));")
         println("$t}")
     }
 
     init {
         javaImport(
+            "java.lang.foreign.*",
             "static org.lwjgl.system.APIUtil.*",
-            "static org.lwjgl.system.Checks.*"
+            "static org.lwjgl.system.Checks.*",
+            "static org.lwjgl.system.MemoryUtil.*"
         )
     }
 
@@ -49,7 +51,7 @@ private val EGLBinding = Generator.register(object : APIBinding(
 
         val addresses = classes.getFunctionPointers()
 
-        println("${t}public final long")
+        println("${t}public final MemorySegment")
         println(addresses.joinToString(",\n$t$t", prefix = "$t$t", postfix = ";\n", transform = Func::name))
 
         classes.forEach {
@@ -59,25 +61,30 @@ private val EGLBinding = Generator.register(object : APIBinding(
 
         // Client constructor
         println("\n$t$CAPABILITIES_CLASS(FunctionProvider provider, Set<String> ext) {")
-        println(addresses.joinToString(",\n$t$t$t", prefix = "$t${t}this(ext,\n$t$t$t", postfix = "\n$t$t);\n$t}") { "provider.getFunctionAddress(${it.functionAddress})" })
+        println(addresses.joinToString(",\n$t$t$t", prefix = "$t${t}this(ext,\n$t$t$t", postfix = "\n$t$t);\n$t}") { "getFunctionAddress(provider, ${it.functionAddress})" })
 
         // Display constructor
         println("\n$t$CAPABILITIES_CLASS(EGLCapabilities caps, Set<String> ext) {")
         println(addresses.joinToString(",\n$t$t$t", prefix = "$t${t}this(ext,\n$t$t$t", postfix = "\n$t$t);\n$t}") { "caps.${it.name}" })
 
         // Common constructor
-        println("\n${t}private $CAPABILITIES_CLASS(Set<String> ext, long... functions) {")
+        println("\n${t}private $CAPABILITIES_CLASS(Set<String> ext, MemorySegment... functions) {")
         print(addresses.mapIndexed { i, function -> "${function.name} = functions[$i];" }.joinToString("\n$t$t", prefix = "$t$t", postfix = "\n"))
         for (extension in classes) {
             val capName = extension.capName
             print(
-                if (extension.hasNativeFunctions)
+                if (extension.functions.any(::isRequiredFunction))
                     "\n$t$t$capName = check_${extension.templateName}(ext);"
                 else
                     "\n$t$t$capName = ext.contains(\"$capName\");"
             )
         }
         println("""
+    }
+
+    private static MemorySegment getFunctionAddress(FunctionProvider provider, String functionName) {
+        var address = provider.getFunctionAddress(functionName);
+        return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
     }
 
     private static boolean checkExtension(String extension, boolean supported) {
@@ -90,7 +97,7 @@ private val EGLBinding = Generator.register(object : APIBinding(
     }""")
 
         for (extension in classes) {
-            if (!extension.hasNativeFunctions) {
+            if (!extension.functions.any(::isRequiredFunction)) {
                 continue
             }
 

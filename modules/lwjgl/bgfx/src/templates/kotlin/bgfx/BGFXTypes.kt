@@ -11,7 +11,7 @@ val BGFX_BINDING = simpleBinding(
     libraryExpression = """Configuration.BGFX_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("bgfx"))""",
     bundledWithLWJGL = true
 )
-val BGFX_BINDING_DELEGATE = BGFX_BINDING.delegate("BGFX.getLibrary()")
+val BGFX_BINDING_DELEGATE = BGFX_BINDING.delegate("BGFX.getLibrary()", "BGFX.LIBRARY_CONFIG")
 
 val bgfx_access_t = "bgfx_access_t".enumType
 val bgfx_attrib_t = "bgfx_attrib_t".enumType

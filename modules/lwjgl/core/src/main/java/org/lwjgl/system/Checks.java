@@ -59,7 +59,7 @@ public final class Checks {
 
     static {
         if (DEBUG_FUNCTIONS && !DEBUG) {
-            APIUtil.DEBUG_STREAM.println("[LWJGL] The DEBUG_FUNCTIONS option requires DEBUG to produce output.");
+            DEBUG_STREAM.println("[LWJGL] The DEBUG_FUNCTIONS option requires DEBUG to produce output.");
         }
     }
 
@@ -77,8 +77,17 @@ public final class Checks {
      * @return true if all function pointers are valid, false otherwise.
      */
     public static boolean checkFunctions(long... functions) {
-        for (long pointer : functions) {
+        for (var pointer : functions) {
             if (pointer == NULL) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static boolean checkFunctions(MemorySegment... functions) {
+        for (var pointer : functions) {
+            if (pointer.address() == NULL) {
                 return false;
             }
         }
@@ -96,13 +105,13 @@ public final class Checks {
      * @return true if all functions are available, false otherwise
      */
     public static boolean checkFunctions(FunctionProvider provider, PointerBuffer caps, int[] indices, String... functions) {
-        boolean available = true;
-        for (int i = 0; i < indices.length; i++) {
-            int index = indices[i];
+        var available = true;
+        for (var i = 0; i < indices.length; i++) {
+            var index = indices[i];
             if (index < 0 || caps.get(index) != NULL) {
                 continue;
             }
-            long address = provider.getFunctionAddress(functions[i]);
+            var address = provider.getFunctionAddress(functions[i]);
             if (address == NULL) {
                 available = false;
                 continue;
@@ -124,13 +133,13 @@ public final class Checks {
      * @return true if all functions are available, false otherwise
      */
     public static boolean checkFunctions(FunctionProviderLocal provider, long handle, PointerBuffer caps, int[] indices, String... functions) {
-        boolean available = true;
-        for (int i = 0; i < indices.length; i++) {
-            int index = indices[i];
+        var available = true;
+        for (var i = 0; i < indices.length; i++) {
+            var index = indices[i];
             if (index < 0 || caps.get(index) != NULL) {
                 continue;
             }
-            long address = provider.getFunctionAddress(handle, functions[i]);
+            var address = provider.getFunctionAddress(handle, functions[i]);
             if (address != NULL) {
                 caps.put(index, address);
                 continue;
@@ -151,18 +160,35 @@ public final class Checks {
      * @return true if all functions are available, false otherwise
      */
     public static boolean checkFunctions(FunctionProvider provider, long[] caps, int[] indices, String... functions) {
-        boolean available = true;
-        for (int i = 0; i < indices.length; i++) {
-            int index = indices[i];
+        var available = true;
+        for (var i = 0; i < indices.length; i++) {
+            var index = indices[i];
             if (index < 0 || caps[index] != NULL) {
                 continue;
             }
-            long address = provider.getFunctionAddress(functions[i]);
+            var address = provider.getFunctionAddress(functions[i]);
             if (address == NULL) {
                 available = false;
                 continue;
             }
             caps[index] = address;
+        }
+        return available;
+    }
+
+    public static boolean checkFunctions(FunctionProvider provider, MemorySegment[] caps, int[] indices, String... functions) {
+        var available = true;
+        for (var i = 0; i < indices.length; i++) {
+            var index = indices[i];
+            if (index < 0 || (caps[index] != null && caps[index].address() != NULL)) {
+                continue;
+            }
+            var address = provider.getFunctionAddress(functions[i]);
+            if (address == NULL) {
+                available = false;
+                continue;
+            }
+            caps[index] = MemorySegment.ofAddress(address);
         }
         return available;
     }
@@ -181,6 +207,14 @@ public final class Checks {
      */
     public static long check(long pointer) {
         if (pointer == NULL) {
+            throw new NullPointerException();
+        }
+
+        return pointer;
+    }
+
+    public static MemorySegment check(MemorySegment pointer) {
+        if (pointer.address() == NULL) {
             throw new NullPointerException();
         }
 

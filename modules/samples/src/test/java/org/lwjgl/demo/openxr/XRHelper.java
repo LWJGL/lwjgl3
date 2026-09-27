@@ -153,7 +153,7 @@ final class XRHelper {
                 XrGraphicsBindingEGLMNDX.malloc(stack)
                     .type$Default()
                     .next(NULL)
-                    .getProcAddress(EGL.getCapabilities().eglGetProcAddress)
+                    .getProcAddress(EGL.getCapabilities().eglGetProcAddress.address())
                     .display(glfwGetEGLDisplay())
                     .config(eglConfig)
                     .context(glfwGetEGLContext(window))

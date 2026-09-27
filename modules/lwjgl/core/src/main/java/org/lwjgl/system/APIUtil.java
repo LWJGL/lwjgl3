@@ -6,6 +6,7 @@ package org.lwjgl.system;
 
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
+import org.lwjgl.system.ffm.*;
 import org.lwjgl.system.freebsd.*;
 import org.lwjgl.system.libffi.*;
 import org.lwjgl.system.linux.*;
@@ -14,6 +15,7 @@ import org.lwjgl.system.windows.*;
 
 import java.io.*;
 import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.lang.reflect.*;
 import java.nio.*;
 import java.nio.file.*;
@@ -24,6 +26,7 @@ import java.util.regex.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.system.libffi.LibFFI.*;
 
 /**
@@ -140,43 +143,35 @@ public final class APIUtil {
     }
 
     public static SharedLibrary apiCreateLibrary(String name) {
-        switch (Platform.get()) {
-            case FREEBSD:
-                return new FreeBSDLibrary(name);
-            case LINUX:
-                return new LinuxLibrary(name);
-            case MACOSX:
-                return MacOSXLibrary.create(name);
-            case WINDOWS:
-                return new WindowsLibrary(name);
-            default:
-                throw new IllegalStateException();
-        }
+        return switch (Platform.get()) {
+            case FREEBSD -> new FreeBSDLibrary(name);
+            case LINUX -> new LinuxLibrary(name);
+            case MACOSX -> MacOSXLibrary.create(name);
+            case WINDOWS -> new WindowsLibrary(name);
+        };
     }
 
-    public static long apiGetFunctionAddress(FunctionProvider provider, String functionName) {
+    /** Creates a downcall configuration for a standalone binding. */
+    public static FFMConfig apiGetFFMConfig(SharedLibrary library, MethodHandles.Lookup lookup) {
+        return apiGetFFMConfig(library, ffmConfigBuilder(lookup).build());
+    }
+
+    /** Adds the library's symbol lookup while sharing the binder configuration's lookup, settings and binder registry. */
+    public static FFMConfig apiGetFFMConfig(SharedLibrary library, FFMConfig binderConfig) {
+        return binderConfig.withSymbolLookup(name -> Optional.ofNullable(apiGetFunctionAddress(library, name)));
+    }
+
+    public static @Nullable MemorySegment apiGetFunctionAddress(FunctionProvider provider, String functionName) {
         var a = provider.getFunctionAddress(functionName);
         if (a == NULL) {
             requiredFunctionMissing(functionName);
+            return null;
         }
-        return a;
+        return MemorySegment.ofAddress(a);
     }
     private static void requiredFunctionMissing(String functionName) {
         if (!Configuration.DISABLE_FUNCTION_CHECKS.get(false)) {
             throw new NullPointerException("A required function is missing: " + functionName);
-        }
-    }
-
-    public static long apiGetFunctionAddressOptional(SharedLibrary library, String functionName) {
-        var a = library.getFunctionAddress(functionName);
-        if (DEBUG_FUNCTIONS && a == NULL) {
-            optionalFunctionMissing(library, functionName);
-        }
-        return a;
-    }
-    private static void optionalFunctionMissing(SharedLibrary library, String functionName) {
-        if (DEBUG) {
-            DEBUG_STREAM.print("[LWJGL] Failed to locate address for " + library.getName() + " function " + functionName + "\n");
         }
     }
 
@@ -635,10 +630,6 @@ public final class APIUtil {
         }
 
         return cif;
-    }
-
-    public static int apiStdcall() {
-        return BITS64 || Platform.get() != Platform.WINDOWS ? FFI_DEFAULT_ABI : FFI_STDCALL;
     }
 
     public static void apiClosureRet(long ret, boolean __result) { memPutAddress(ret, __result ? 1L : 0L); }

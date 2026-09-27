@@ -83,7 +83,7 @@ class Func(
     private inline fun getParam(crossinline predicate: (Parameter) -> Boolean) = getParams(predicate).single()
     internal inline fun hasParam(crossinline predicate: (Parameter) -> Boolean) = getParams(predicate).any()
 
-    private fun getNativeParams(
+    internal fun getNativeParams(
         withExplicitFunctionAddress: Boolean = true,
         withJNIEnv: Boolean = false,
         withAutoSizeResultParams: Boolean = true,
@@ -148,13 +148,18 @@ class Func(
     internal val hasExplicitFunctionAddress
         get() = this.parameters.isNotEmpty() && this.parameters.last() === EXPLICIT_FUNCTION_ADDRESS
 
+    internal val captureCallState
+        get() = parameters.firstOrNull()?.let { CaptureCallState[it] }
+
     private val hasNativeCode
         get() = (has<Code> { nativeBeforeCall != null || nativeCall != null || nativeAfterCall != null }) || this.parameters.contains(JNI_ENV)
 
-    internal val hasCustomJNIWithIgnoreAddress get() = (this.returns.isStructValue || hasNativeCode) && (!has<Macro> { expression != null })
-
     internal val hasCustomJNI: Boolean by lazy(LazyThreadSafetyMode.NONE) {
-        (!hasFunctionAddressParam || hasNativeCode || ((nativeClass.module.library != null || nativeClass.module.key.startsWith("core.")) && (returns.isStructValue || hasParam { it.nativeType is StructType }))) && !has<Macro> { expression != null }
+        (
+        !hasFunctionAddressParam ||
+        hasNativeCode ||
+        (nativeClass.module.library != null && nativeClass.binding !is SimpleBinding && (returns.isStructValue || hasParam { it.nativeType is StructType }))
+        ) && !has<Macro> { expression != null }
     }
 
     private val isNativeOnly: Boolean by lazy(LazyThreadSafetyMode.NONE) {
@@ -168,12 +173,18 @@ class Func(
                 )
     }
 
-    private val hasUnsafeMethod by lazy(LazyThreadSafetyMode.NONE) {
-        hasFunctionAddressParam
-        && !(hasExplicitFunctionAddress && hasNativeCode)
-        && (this.returns.hasUnsafe || hasParam { it.hasUnsafe || it has MapToInt })
-        && !has<Address>()
-        && (!has<Macro> { expression != null })
+    private val hasUnsafeMethod: Boolean by lazy(LazyThreadSafetyMode.NONE) {
+        if (has<Reuse>()) {
+            get<Reuse>().source.functions.first { it.name == name }.hasUnsafeMethod
+        } else {
+            hasFunctionAddressParam
+            && !(hasExplicitFunctionAddress && hasNativeCode)
+            && (hasExplicitFunctionAddress || this.returns.hasUnsafe || hasParam { it.hasUnsafe || it has MapToInt })
+            && !has<Address>()
+            && (!has<Macro> { expression != null })
+            // Keep a wrapper only when it does work beyond FFM's downcall conversions and checks.
+            && (!hasFFM || hasFFMFunctionAddress || captureCallState != null || returns.isStructValue || hasParam { it.nativeType is StructType } || getUnsafeChecks().isNotEmpty())
+        }
     }
 
     private val ReturnValue.javaMethodType
@@ -190,7 +201,7 @@ class Func(
         }
 
     private fun ReturnValue.nativeMethodType(nullable: Boolean): String =
-        if (this.isStructValue) "void" else this.nativeType.nativeMethodType.let {
+        if (this.isStructValue) "void" else this.nativeType.nativeMethodTypeData.let {
             if (nullable && !this.nativeType.mapping.nativeMethodType.isPrimitive) it.nullable else it
         }
 
@@ -261,8 +272,12 @@ class Func(
                 "memAddressSafe($name)"
             else
                 "memAddress($name)"
-        nativeType.mapping.isPseudoBoolean() -> "$name ? 1 : 0"
-        has<MapToInt>()                      -> if (nativeType.mapping === PrimitiveMapping.BYTE) "(byte)$name" else "(short)$name"
+        nativeType.mapping.isPseudoBoolean() && (!hasFFM || hasUnsafeMethod) ->
+            if (nativeType.mapping === PrimitiveMapping.BOOLEAN2) "$name ? (short)1 : (short)0" else "$name ? 1 : 0"
+        has<MapToInt>()                      -> when (nativeType.mapping) {
+            PrimitiveMapping.BYTE -> "(byte)$name"
+            else -> "(short)$name"
+        }
         else                                 -> name
     }
 
@@ -417,8 +432,8 @@ class Func(
     private fun PrintWriter.generateChecks(mode: GenerationMode, transforms: Map<QualifiedType, Transform>? = null) {
         val checks = ArrayList<String>()
 
-        // Validate function address
-        if (hasFunctionAddressParam && (has<DependsOn>() || has<IgnoreMissing>() || (nativeClass.binding?.shouldCheckFunctionAddress(this@Func) == true)) && !hasUnsafeMethod)
+        // FFM downcalls validate the target address; JNI calls still need an explicit check.
+        if (hasFunctionAddressParam && !hasFFM && (has<DependsOn>() || nativeClass.binding?.shouldCheckFunctionAddress(this@Func) == true) && !hasUnsafeMethod)
             checks.add("check($FUNCTION_ADDRESS);")
 
         // We convert multi-byte-per-element buffers to ByteBuffer for NORMAL generation.
@@ -455,7 +470,7 @@ class Func(
         // First pass
         getNativeParams().forEach {
             if (it.nativeType.mapping === PointerMapping.OPAQUE_POINTER) {
-                if (!it.has(nullable) && !hasUnsafeMethod && it.nativeType !is WrappedPointerType && transforms?.get(it) !is SkipCheckFunctionTransform)
+                if (!hasFFM && !it.has(nullable) && !hasUnsafeMethod && it.nativeType !is WrappedPointerType && transforms?.get(it) !is SkipCheckFunctionTransform)
                     checks.add("check(${it.name});")
                 return@forEach
             }
@@ -691,23 +706,49 @@ class Func(
         }
     }
 
+    private fun getUnsafeChecks(): List<String> {
+        val checks = ArrayList<String>(4)
+        if (Module.CHECKS) {
+            if (!hasFFM && (has<DependsOn>() || nativeClass.binding!!.shouldCheckFunctionAddress(this)))
+                checks.add("check($FUNCTION_ADDRESS);")
+            getNativeParams().forEach {
+                if (it.nativeType.mapping === PointerMapping.OPAQUE_POINTER && !it.has(nullable) && it.nativeType !is WrappedPointerType) {
+                    if (!hasFFM)
+                        checks.add("check(${it.name});")
+                } else if (it.isInput && it.nativeType.hasStructValidation)
+                    checks.add(
+                        sequenceOf(
+                            if (it.has<Check>()) it.get<Check>().expression else null,
+                            getReferenceParam<AutoSize>(it.name).let { autoSize ->
+                                autoSize?.name?.let { name ->
+                                    if (autoSize.nativeType.mapping === PrimitiveMapping.INT)
+                                        name
+                                    else
+                                        "(int)$name"
+                                }
+                            }
+                        )
+                            .firstOrNull { size -> size != null }
+                            .let { size ->
+                                if (size == null)
+                                    "${it.nativeType.javaMethodType}.validate(${it.name});"
+                                else
+                                    "Struct.validate(${it.name}, $size, ${it.nativeType.javaMethodType}.SIZEOF, ${it.nativeType.javaMethodType}::validate);"
+                            }
+                            .let { validation ->
+                                if (it.has<Nullable>())
+                                    "if (${it.name} != NULL) { $validation }"
+                                else
+                                    validation
+                            }
+                    )
+            }
+        }
+        return checks
+    }
+
     private fun PrintWriter.generateUnsafeMethod(constantMacro: Boolean, hasReuse: Boolean) {
         val customJNI = hasCustomJNI
-        val useLibFFI = !customJNI && (returns.isStructValue || hasParam { it.nativeType is StructType })
-
-        if (useLibFFI) {
-            println("""
-    private static final class $name {
-        static final FFICIF CIF = apiCreateCIF(
-            ${if (nativeClass.module.callingConvention == CallingConvention.STDCALL) "apiStdcall(), " else ""}${returns.nativeType.libffiType}${
-                if (parameters.isEmpty()) 
-                    "" 
-                else 
-                    parameters.joinToString(", ", prefix = """,
-            """) { it.nativeType.libffiType }}
-        );
-    }""")
-        }
         println()
 
         if (!constantMacro) {
@@ -747,131 +788,72 @@ class Func(
         if (!hasExplicitFunctionAddress && !constantMacro)
             binding.generateFunctionAddress(this, this@Func)
 
-        if (Module.CHECKS) {
-            // Basic checks
-            val checks = ArrayList<String>(4)
-            if (has<DependsOn>() || has<IgnoreMissing>() || binding.shouldCheckFunctionAddress(this@Func))
-                checks.add("check($FUNCTION_ADDRESS);")
-            getNativeParams().forEach {
-                if (it.nativeType.mapping === PointerMapping.OPAQUE_POINTER && !it.has(nullable) && it.nativeType !is WrappedPointerType)
-                    checks.add("check(${it.name});")
-                else if (it.isInput && it.nativeType.hasStructValidation)
-                    checks.add(
-                        sequenceOf(
-                            if (it.has<Check>()) it.get<Check>().expression else null,
-                            getReferenceParam<AutoSize>(it.name).let { autoSize ->
-                                autoSize?.name?.let { name ->
-                                    if (autoSize.nativeType.mapping === PrimitiveMapping.INT)
-                                        name
-                                    else
-                                        "(int)$name"
-                                }
-                            }
-                        )
-                            .firstOrNull { size -> size != null }
-                            .let { size ->
-                                if (size == null)
-                                    "${it.nativeType.javaMethodType}.validate(${it.name});"
-                                else
-                                    "Struct.validate(${it.name}, $size, ${it.nativeType.javaMethodType}.SIZEOF, ${it.nativeType.javaMethodType}::validate);"
-                            }
-                            .let { validation ->
-                                if (it.has<Nullable>())
-                                    "if (${it.name} != NULL) { $validation }"
-                                else
-                                    validation
-                            }
-                    )
+        val checks = getUnsafeChecks()
+        if (checks.isNotEmpty()) {
+            println("$t${t}if (CHECKS) {")
+            checks.forEach {
+                print("$t$t$t")
+                println(it)
             }
-
-            if (checks.isNotEmpty()) {
-                println("$t${t}if (CHECKS) {")
-                checks.forEach {
-                    print("$t$t$t")
-                    println(it)
-                }
-                println("$t$t}")
-            }
+            println("$t$t}")
         }
 
+        val callState = if (customJNI) null else captureCallState
+        if (callState != null) {
+            println("$t${t}try (var stack = stackPush()) {")
+            println("$t$t${t}var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);")
+        }
+
+        val indent = if (callState == null) "$t$t" else "$t$t$t"
         val hasReturnStatement = !(returns.isVoid || returns.isStructValue)
-        // Native method call
-        if (useLibFFI) {
-            // TODO: This implementation takes advantage of MemoryStack's automatic alignment. Could be precomputed + hardcoded for more efficiency.
-            // TODO: This implementation has not been tested with too many different signatures and probably contains bugs.
-            println("""$t${t}MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            ${if (hasReturnStatement) { """long $RESULT = stack.n${when {
-                    returns.nativeType is PointerType<*>                   -> "pointer"
-                    returns.nativeType.mapping == PrimitiveMapping.POINTER -> "pointer"
-                    returns.nativeType.mapping == PrimitiveMapping.BOOLEAN -> "byte"
-                    else                                                   -> returns.nativeType.nativeMethodType
-                }}(${when (returns.nativeType.mapping) {
-                    PrimitiveMapping.BOOLEAN,
-                    PrimitiveMapping.BYTE  -> "(byte)"
-                    PrimitiveMapping.SHORT -> "(short)"
-                    else                   -> ""
-                }}0);
-            """
-            } else ""}${if (parameters.isEmpty()) "" else """long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * ${parameters.size});
-            ${parameters.asSequence()
-                .withIndex()
-                .joinToString("\n$t$t$t") { (i, it) ->
-                    "memPutAddress(arguments${when (i) {
-                        0    -> ""
-                        1    -> " + POINTER_SIZE"
-                        else -> " + $i * POINTER_SIZE"
-                    }}, ${
-                        if (it.nativeType is StructType) {
-                            it.name
-                        } else {
-                            "stack.n${when {
-                                it.nativeType is PointerType<*>                   -> "pointer"
-                                it.nativeType.mapping == PrimitiveMapping.POINTER -> "pointer"
-                                it.nativeType.mapping == PrimitiveMapping.BOOLEAN -> "byte"
-                                else                                              -> it.nativeType.nativeMethodType
-                            }}(${it.name})"
-                        }
-                    });"
-                }
+        // Preserve the public raw-address entry point, adapting only the ABI boundary.
+        print(indent)
+        if (hasReturnStatement) print(if (callState == null) "return " else "${returns.nativeMethodType(nullable = false)} $RESULT = ")
+        if (!customJNI) {
+            print("${ffmBinding?.instanceName ?: "$"}.$ffmName(")
+            val arguments = ArrayList<String>()
+            if (hasFFMFunctionAddress) {
+                arguments.add(if (hasExplicitFunctionAddress) "MemorySegment.ofAddress($FUNCTION_ADDRESS)" else FUNCTION_ADDRESS)
             }
-
-            """}nffi_call(${name}.CIF.address(), $FUNCTION_ADDRESS, ${if (returns.isVoid) "NULL" else RESULT}, ${if (parameters.isEmpty()) "NULL" else "arguments"});${if (hasReturnStatement) {
-                """
-
-            return memGet${when {
-                    returns.nativeType.mapping == PrimitiveMapping.BOOLEAN -> "Byte"
-                    returns.nativeType is PointerType<*>                   -> "Address"
-                    else                                                   -> returns.nativeType.nativeMethodType.upperCaseFirst
-                }}($RESULT)${if (returns.nativeType.mapping.isBoolean()) " != 0" else ""};"""
-            } else ""}
-        } finally {
-            stack.setPointer(stackPointer);
-        }""")
+            if (returns.isStructValue) {
+                val result = getParams { it has ReturnParam }.map { it.name }.singleOrNull() ?: RESULT
+                arguments.add("(__size, _) -> MemorySegment.ofAddress($result).reinterpret(__size)")
+            }
+            getNativeParams(withExplicitFunctionAddress = false).forEach {
+                val argument = if (it.isFunctionProvider) "${it.name}.$ADDRESS" else it.name
+                arguments.add(when {
+                    it === callState?.param -> "__state"
+                    it.nativeType is StructType -> "${it.nativeType.ffmBinder(nativeClass.packageName)}.ofAddress($argument)"
+                    it.nativeType.mapping.isPseudoBoolean() -> "$argument != 0"
+                    else -> argument
+                })
+            }
+            print(arguments.joinToString(", "))
         } else {
-            print("$t$t")
-            if (hasReturnStatement)
-                print("return ")
-            print(if (customJNI)
-                "n$name("
-            else
-                "${nativeClass.callingConvention.method}${getNativeParams(withExplicitFunctionAddress = false).joinToString("") { it.nativeType.jniSignatureJava }}${returns.nativeType.jniSignature}("
-            )
+            print("n$name(")
             printList(getNativeParams()) {
-                if (it.isFunctionProvider)
-                    "${it.name}.$ADDRESS"
-                else
-                    it.name
+                if (it.isFunctionProvider) "${it.name}.$ADDRESS" else it.name
             }
             if (!hasExplicitFunctionAddress) {
                 if (hasNativeParams) print(", ")
                 print(FUNCTION_ADDRESS)
             }
             if (returns.isStructValue && !hasParam { it has ReturnParam }) {
-                print(", ")
-                print(RESULT)
+                print(", $RESULT")
             }
-            println(");")
+        }
+        print(")")
+        if (!customJNI && returns.nativeType.mapping.isPseudoBoolean()) {
+            print(if (returns.nativeType.mapping === PrimitiveMapping.BOOLEAN2) " ? (short)1 : (short)0" else " ? 1 : 0")
+        }
+        println(";")
+
+        if (callState != null) {
+            println("${indent}if (${callState.param.name} != NULL) {")
+            println("$indent${t}memPutInt(${callState.param.name}, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_${callState.name}));")
+            println("$indent}")
+            if (hasReturnStatement) println("${indent}return $RESULT;")
+            println("$t$t}")
         }
 
         println("$t}")
@@ -1102,7 +1084,7 @@ class Func(
         printParams: PrintWriter.() -> Unit
     ) {
         val returnsObject = returns.nativeType is WrappedPointerType
-        val returnType = if (returnsObject || returns.nativeType.mapping == PrimitiveMapping.BOOLEAN4)
+        val returnType = if (returnsObject || returns.nativeType.mapping.isPseudoBoolean())
             returns.javaMethodType
         else
             returns.nativeMethodType(nullable = false)
@@ -1135,14 +1117,16 @@ class Func(
                 }
                 print("$name(")
             } else {
-                print(macroExpression ?: "${nativeClass.callingConvention.method}${getNativeParams(withExplicitFunctionAddress = false)
-                    .joinToString("") { it.nativeType.jniSignatureJava }
-                }${returns.nativeType.jniSignature}(")
+                print(macroExpression ?: "${ffmBinding?.instanceName ?: "$"}.$ffmName(")
             }
         }
         if (macroExpression == null) {
+            if (!hasCustomJNI && !hasUnsafeMethod && hasFFMFunctionAddress && !has<Macro>()) {
+                print(FUNCTION_ADDRESS)
+                if (hasNativeParams) print(", ")
+            }
             printParams()
-            if (!hasUnsafeMethod && hasFunctionAddressParam && !hasExplicitFunctionAddress && !has<Macro>()) {
+            if (hasCustomJNI && !hasUnsafeMethod && hasFunctionAddressParam && !hasExplicitFunctionAddress && !has<Macro>()) {
                 if (hasNativeParams) print(", ")
                 print(FUNCTION_ADDRESS)
             }
@@ -1162,7 +1146,7 @@ class Func(
             }
             print(")")
         }
-        if (returns.nativeType.mapping.isPseudoBoolean())
+        if (returns.nativeType.mapping.isPseudoBoolean() && (!hasFFM || hasUnsafeMethod))
             print(" != 0")
         println(";")
     }
@@ -1799,8 +1783,6 @@ class Func(
     internal fun generateFunctionDefinition(writer: PrintWriter) = writer.generateFunctionDefinitionImpl()
     private fun PrintWriter.generateFunctionDefinitionImpl() {
         print("typedef ${returns.toNativeType(nativeClass.binding)} (")
-        if (nativeClass.callingConvention !== CallingConvention.DEFAULT)
-            print("APIENTRY ")
         print("*${nativeName}PROC) (")
         val nativeParams = getNativeParams(withExplicitFunctionAddress = false, withJNIEnv = true, withCaptureCallState = false)
         if (nativeParams.any()) {
@@ -1868,7 +1850,13 @@ class Func(
 
         // Custom code
 
-        val code = if (has<Code>()) get() else Code.NO_CODE
+        val code = (if (has<Code>()) get<Code>() else Code.NO_CODE).let { code ->
+            captureCallState?.code?.append(
+                nativeBeforeCall = code.nativeBeforeCall,
+                nativeCall = code.nativeCall,
+                nativeAfterCall = code.nativeAfterCall
+            ) ?: code
+        }
         if (code.nativeAfterCall != null && !returns.isVoid && !returns.isStructValue)
             println("$t${returns.jniFunctionType} $RESULT;")
 

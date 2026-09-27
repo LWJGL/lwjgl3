@@ -6,8 +6,6 @@ package org.lwjgl.glfw;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 /** Utility class for GLFW callbacks. */
@@ -27,30 +25,25 @@ public final class Callbacks {
      * @param window the GLFW window
      */
     public static void glfwFreeCallbacks(@NativeType("GLFWwindow *") long window) {
-        if (Checks.CHECKS) {
-            check(window);
-        }
-
-        for (var callback : new long[] {
-            GLFW.Functions.SetWindowPosCallback,
-            GLFW.Functions.SetWindowSizeCallback,
-            GLFW.Functions.SetWindowCloseCallback,
-            GLFW.Functions.SetWindowRefreshCallback,
-            GLFW.Functions.SetWindowFocusCallback,
-            GLFW.Functions.SetWindowIconifyCallback,
-            GLFW.Functions.SetWindowMaximizeCallback,
-            GLFW.Functions.SetFramebufferSizeCallback,
-            GLFW.Functions.SetWindowContentScaleCallback,
-            GLFW.Functions.SetKeyCallback,
-            GLFW.Functions.SetCharCallback,
-            GLFW.Functions.SetCharModsCallback,
-            GLFW.Functions.SetMouseButtonCallback,
-            GLFW.Functions.SetCursorPosCallback,
-            GLFW.Functions.SetCursorEnterCallback,
-            GLFW.Functions.SetScrollCallback,
-            GLFW.Functions.SetDropCallback
+        for (var prevCB : new long[] {
+            GLFW.$.SetWindowPosCallback(window, NULL),
+            GLFW.$.SetWindowSizeCallback(window, NULL),
+            GLFW.$.SetWindowCloseCallback(window, NULL),
+            GLFW.$.SetWindowRefreshCallback(window, NULL),
+            GLFW.$.SetWindowFocusCallback(window, NULL),
+            GLFW.$.SetWindowIconifyCallback(window, NULL),
+            GLFW.$.SetWindowMaximizeCallback(window, NULL),
+            GLFW.$.SetFramebufferSizeCallback(window, NULL),
+            GLFW.$.SetWindowContentScaleCallback(window, NULL),
+            GLFW.$.SetKeyCallback(window, NULL),
+            GLFW.$.SetCharCallback(window, NULL),
+            GLFW.$.SetCharModsCallback(window, NULL),
+            GLFW.$.SetMouseButtonCallback(window, NULL),
+            GLFW.$.SetCursorPosCallback(window, NULL),
+            GLFW.$.SetCursorEnterCallback(window, NULL),
+            GLFW.$.SetScrollCallback(window, NULL),
+            GLFW.$.SetDropCallback(window, NULL)
         }) {
-            var prevCB = invokePPP(window, NULL, callback);
             if (prevCB != NULL) {
                 Callback.free(prevCB);
             }

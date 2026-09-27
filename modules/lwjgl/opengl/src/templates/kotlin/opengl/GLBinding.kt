@@ -26,7 +26,7 @@ private const val CAPABILITIES_CLASS = "GLCapabilities"
 val GLBinding = Generator.register(object : APIBinding(
     Module.OPENGL,
     CAPABILITIES_CLASS,
-    APICapabilities.JNI_CAPABILITIES
+    APICapabilities.JNI_CAPABILITIES, ffmConfigExpression = "GL.LIBRARY_CONFIG"
 ) {
 
     private val classes by lazy {
@@ -86,25 +86,6 @@ val GLBinding = Generator.register(object : APIBinding(
             }
         }
 
-    private fun PrintWriter.printCheckFunctions(
-        nativeClass: NativeClass,
-        dependencies: LinkedHashMap<String, Int>,
-        filter: (Func) -> Boolean
-    ) {
-        print("checkFunctions(provider, caps, new int[] {")
-        nativeClass.printPointers(this, { func ->
-            val index = functionOrdinals[func.name]
-            if (func.has<DependsOn>()) {
-                "flag${dependencies[getFunctionDependencyExpression(func)]} + $index"
-            } else {
-                index.toString()
-            }
-        }, filter)
-        print("},")
-        nativeClass.printPointers(this, { "\"${it.name}\"" }, filter)
-        print(")")
-    }
-
     private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
         if (nativeClass.isCore) {
             return
@@ -135,18 +116,27 @@ val GLBinding = Generator.register(object : APIBinding(
             }
         }
 
+        fun index(func: Func): String {
+            val ordinal = functionOrdinals.getValue(func.name)
+            return when {
+                func.has<DependsOn>() -> "flag${dependencies.getValue(getFunctionDependencyExpression(func))} + $ordinal"
+                func has DeprecatedGL && func.has<IgnoreMissing>() -> "fc ? Integer.MIN_VALUE : $ordinal"
+                else -> ordinal.toString()
+            }
+        }
+
+        printOptionalFunctions(nativeClass, index = ::index)
         print("\n\n$t${t}return (")
         if (hasDeprecated) {
             print("(fc || ")
-            printCheckFunctions(nativeClass, dependencies) {
+            printRequiredFunctions(nativeClass, index = ::index) {
                 it has DeprecatedGL && !it.has<DependsOn>()
             }
             print(") && ")
         }
-        printCheckFunctions(nativeClass, dependencies, if (hasDeprecated)
-            { it -> (!it.has(DeprecatedGL) || it.has<DependsOn>()) && !it.has(IgnoreMissing) }
-        else
-            { it -> !it.has(IgnoreMissing) })
+        printRequiredFunctions(nativeClass, index = ::index) {
+            !it.has(DeprecatedGL) || it.has<DependsOn>()
+        }
         println(") || reportMissing(\"GL\", \"$capName\");")
         println("$t}")
     }
@@ -157,8 +147,9 @@ val GLBinding = Generator.register(object : APIBinding(
 
     init {
         javaImport(
-            "org.lwjgl.*",
+            "java.lang.foreign.*",
             "java.util.function.IntFunction",
+            "org.lwjgl.*",
             "static org.lwjgl.system.APIUtil.*",
             "static org.lwjgl.system.Checks.*",
             "static org.lwjgl.system.MemoryUtil.*"
@@ -189,7 +180,7 @@ val GLBinding = Generator.register(object : APIBinding(
 
                 if (functions.isNotEmpty()) {
                     println("\n$t// ${it.templateName}")
-                    println("${t}public final long")
+                    println("${t}public final MemorySegment")
                     println("$t$t$functions;")
                 }
             }
@@ -212,7 +203,7 @@ val GLBinding = Generator.register(object : APIBinding(
     $CAPABILITIES_CLASS(FunctionProvider provider, Set<String> ext, boolean fc, IntFunction<PointerBuffer> bufferFactory) {
         forwardCompatible = fc;
 
-        PointerBuffer caps = bufferFactory.apply(ADDRESS_BUFFER_SIZE);""")
+        var caps = bufferFactory.apply(ADDRESS_BUFFER_SIZE);""")
 
         for (extension in classes) {
             if (extension.isCore) {
@@ -229,12 +220,17 @@ val GLBinding = Generator.register(object : APIBinding(
 
         println()
         functionOrdinals.forEach { (it, index) ->
-            print("\n$t$t$it = caps.get($index);")
+            print("\n$t$t$it = get(caps, $index);")
         }
 
         print("""
 
         addresses = ThreadLocalUtil.setupAddressBuffer(caps);
+    }
+    
+    private static MemorySegment get(PointerBuffer caps, int index) {
+        var address = caps.get(index);
+        return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
     }
 
     /** Returns the buffer of OpenGL function pointers. */

@@ -14,9 +14,9 @@ val HANDLE = "HANDLE".handle
 
 val BOOL = PrimitiveType("BOOL", PrimitiveMapping.BOOLEAN4)
 val BYTE = IntegerType("BYTE", PrimitiveMapping.BYTE)
-val WORD = IntegerType("WORD", PrimitiveMapping.SHORT, unsigned = true)
+val WORD = IntegerType("WORD", PrimitiveMapping.USHORT, unsigned = true)
 val SHORT = IntegerType("SHORT", PrimitiveMapping.SHORT)
-val USHORT = IntegerType("USHORT", PrimitiveMapping.SHORT, unsigned = true)
+val USHORT = IntegerType("USHORT", PrimitiveMapping.USHORT, unsigned = true)
 val UINT = IntegerType("UINT", PrimitiveMapping.INT, unsigned = true)
 val DWORD = IntegerType("DWORD", PrimitiveMapping.INT)
 val LONG = IntegerType("LONG", PrimitiveMapping.INT)

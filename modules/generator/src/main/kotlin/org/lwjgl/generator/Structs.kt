@@ -789,8 +789,39 @@ $indentation}"""
         }
     }
 
+    internal fun generateFFMLayout(writer: PrintWriter, indent: String): Unit = with(writer) {
+        require(!nativeLayout && members.none { it.bits != -1 }) {
+            "Cannot model the native layout of $packageName.$className for a by-value FFM call"
+        }
+        require(pack == null || members.none { it.nativeType is StructType }) {
+            "Packed nested groups require explicit member alignment and padding in the FFM layout of $packageName.$className"
+        }
+        pack?.let { print("\n$indent.pack($it)") }
+        alignas?.let { print("\n$indent.alignas($it)") }
+        members.forEach {
+            if (it is StructMemberPadding) {
+                val bytes = (it.arrayType.elementType as PrimitiveType).mapping.bytesExpression
+                print("\n$indent.padding(${if (it.condition == null) "" else "${it.condition} ? "}($bytes) * (${it.size})${if (it.condition == null) "" else " : 0"})")
+            } else if (it.nativeType is StructType && it.nativeType.definition.className === ANONYMOUS) {
+                val nested = it.nativeType.definition
+                print("\n$indent.anonymous(ffm${if (nested.union) "Union" else "Struct"}()")
+                nested.generateFFMLayout(this, "$indent$t")
+                print("\n$indent$t.build())")
+            } else {
+                val mapping = it.nativeType.ffmMapping(packageName)
+                print("\n$indent.m(\"${it.name}\", $mapping")
+                if (it is StructMemberArray) {
+                    pack?.let { alignment -> print(".withByteAlignment(Math.min($alignment, $mapping.layout().byteAlignment()))") }
+                    print(".array(${it.size})")
+                }
+                print(")")
+            }
+        }
+    }
+
     override fun PrintWriter.generateJava() = generateJava(false, 1)
     private fun PrintWriter.generateJava(nested: Boolean, level: Int) {
+        val hasFFM = this@Struct in FFMStruct
         if (alias != null) {
             usageInput = usageInput or alias.usageInput
             usageOutput = usageOutput or alias.usageOutput
@@ -819,6 +850,8 @@ $indentation}"""
 
             println("import org.jspecify.annotations.*;\n")
 
+            if (hasFFM)
+                println("import java.lang.invoke.*;")
             println("import java.nio.*;\n")
 
             if (mallocable || members.any { m ->
@@ -829,7 +862,12 @@ $indentation}"""
                     }
                 })
                 println("import org.lwjgl.*;")
-            println("import org.lwjgl.system.*;\n")
+            println("import org.lwjgl.system.*;")
+            if (hasFFM) {
+                println("import org.lwjgl.system.ffm.*;")
+                println("import org.lwjgl.system.Struct;")
+            }
+            println()
 
             fun Struct.hasChecks(): Boolean = visibleMembers.any {
                 (it is StructMemberArray && it.nativeType !is CharType) ||
@@ -849,6 +887,8 @@ $indentation}"""
             println("import static org.lwjgl.system.MemoryUtil.*;")
             if (nativeLayout || mallocable)
                 println("import static org.lwjgl.system.MemoryStack.*;")
+            if (hasFFM)
+                println("import static org.lwjgl.system.ffm.FFM.*;")
         }
 
         println()
@@ -1001,6 +1041,9 @@ $indentation}"""
         }
 
         printCustomMethods(customMethods, static = true)
+
+        if (hasFFM)
+            FFMStruct.generate(this, this@Struct)
 
         print("""
     protected $className(long address, @Nullable ByteBuffer container) {
@@ -1691,7 +1734,7 @@ ${validations.joinToString("\n")}
                             println("$t/** Unsafe version of {@link #$setter(${it.nativeType.javaMethodType}) $setter}. */")
                         println("${t}${access}static void n$setter(long $STRUCT, ${it.nullable(it.nativeType.javaMethodType)} value) { memPutAddress($STRUCT + $field, ${it.addressValue}); }")
                     } else {
-                        val javaType = it.nativeType.nativeMethodType
+                        val javaType = it.nativeType.nativeMethodTypeData
 
                         if (it.public)
                             println(
@@ -1787,7 +1830,7 @@ ${validations.joinToString("\n")}
                         setRemaining(it, prefix = "$t$t", suffix = "\n")
                         println("$t}")
 
-                        val javaType = it.nativeType.nativeMethodType
+                        val javaType = it.nativeType.nativeMethodTypeData
 
                         if (it.public)
                             println("$t/** Unsafe version of {@link #$setter(int, ${it.nativeType.javaMethodType}) $setter}. */")
@@ -2061,11 +2104,11 @@ ${validations.joinToString("\n")}
                     if (it.nativeType is FunctionType) {
                         println("${t}${access}static ${it.nullable(it.nativeType.className)} n$getter(long $STRUCT) { return ${it.construct(it.nativeType.className)}(memGetAddress($STRUCT + $field)); }")
                     } else if (it.getter != null) {
-                        println("${t}${access}static ${it.nativeType.nativeMethodType} n$getter(long $STRUCT) { return ${it.getter}; }")
+                        println("${t}${access}static ${it.nativeType.nativeMethodTypeData} n$getter(long $STRUCT) { return ${it.getter}; }")
                     } else if (it.bits != -1) {
-                        println("${t}${access}static native ${it.nativeType.nativeMethodType} n$getter(long $STRUCT);")
+                        println("${t}${access}static native ${it.nativeType.nativeMethodTypeData} n$getter(long $STRUCT);")
                     } else {
-                        val javaType = it.nativeType.nativeMethodType
+                        val javaType = it.nativeType.nativeMethodTypeData
 
                         print("${t}${access}static $javaType n$getter(long $STRUCT) { return ${getBufferMethod("Get", it, javaType)}$STRUCT + $field)")
                         if (it.nativeType.mapping === PrimitiveMapping.BOOLEAN)
@@ -2122,7 +2165,7 @@ ${validations.joinToString("\n")}
                             println("$t/** Unsafe version of {@link #$getter}. */")
                         println("${t}${access}static $bufferType n$getter(long $STRUCT) { return ${it.mem(bufferType)}($STRUCT + $field, ${getAutoSizeExpression(it.name) ?: it.size}); }")
 
-                        val javaType = it.nativeType.nativeMethodType
+                        val javaType = it.nativeType.nativeMethodTypeData
 
                         if (it.public)
                             println("$t/** Unsafe version of {@link #$getter(int) $getter}. */")
@@ -2264,8 +2307,8 @@ ${validations.joinToString("\n")}
                         generateGetterAnnotations(indent, it, bufferType, it.arrayType)
                         println("${indent}public ${it.nullable(bufferType)} $getter() { return $n$getter($ADDRESS); }")
                         printGetterJavadoc(indent, "@return the value at the specified index of the #member field.", member)
-                        generateGetterAnnotations(indent, it, it.nativeType.nativeMethodType)
-                        println("${indent}public ${it.nullable(it.nativeType.nativeMethodType)} $getter(int index) { return $n$getter($ADDRESS, index); }")
+                        generateGetterAnnotations(indent, it, it.nativeType.nativeMethodTypeData)
+                        println("${indent}public ${it.nullable(it.nativeType.nativeMethodTypeData)} $getter(int index) { return $n$getter($ADDRESS, index); }")
                     }
                 } else if (it.nativeType is CharSequenceType) {
                     printGetterJavadoc(indent, "@return a {@link ByteBuffer} view of the null-terminated string pointed to by the #member field.", member)

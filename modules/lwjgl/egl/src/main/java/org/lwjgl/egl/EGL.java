@@ -6,15 +6,18 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 import java.util.*;
 
 import static java.lang.Math.*;
 import static org.lwjgl.egl.EGL10.*;
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <p>This class must be used before any EGL function is called. It has the following responsibilities:</p>
@@ -37,6 +40,25 @@ import static org.lwjgl.system.MemoryUtil.*;
  */
 public final class EGL {
 
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    static final FFMConfig LIBRARY_CONFIG = LazyInit.BINDER_CONFIG;
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+
+        @FFMPointer long GetProcAddress(MemorySegment functionAddress, @FFMNullable @FFMPointer long functionName);
+
+        @FFMPointer long QueryString(MemorySegment functionAddress, @FFMNullable @FFMPointer long display, int name);
+
+        int GetError(MemorySegment functionAddress);
+    }
+
     private static @Nullable FunctionProvider functionProvider;
 
     private static @Nullable EGLCapabilities caps;
@@ -47,7 +69,7 @@ public final class EGL {
         }
     }
 
-    private EGL() {}
+    private EGL() { }
 
     /** Loads the EGL native library, using the default library name. */
     public static void create() {
@@ -66,17 +88,17 @@ public final class EGL {
     private static void create(SharedLibrary EGL) {
         try {
             create((FunctionProvider)new SharedLibrary.Delegate(EGL) {
-                private final long eglGetProcAddress = library.getFunctionAddress("eglGetProcAddress");
+                private final MemorySegment eglGetProcAddress = library.getFunctionSegment("eglGetProcAddress");
 
                 {
-                    if (eglGetProcAddress == NULL) {
+                    if (eglGetProcAddress == MemorySegment.NULL) {
                         throw new IllegalStateException("A core EGL function is missing. Make sure that EGL is available.");
                     }
                 }
 
                 @Override
                 public long getFunctionAddress(ByteBuffer functionName) {
-                    var address = callPP(memAddress(functionName), eglGetProcAddress);
+                    var address = BINDING.GetProcAddress(eglGetProcAddress, memAddress(functionName));
                     if (address == NULL) {
                         address = library.getFunctionAddress(functionName);
                         if (address == NULL && Checks.DEBUG_FUNCTIONS) {
@@ -152,17 +174,17 @@ public final class EGL {
 
         Set<String> supportedExtensions = new HashSet<>(32);
 
-        var QueryString = functionProvider.getFunctionAddress("eglQueryString");
+        var QueryString = functionProvider.getFunctionSegment("eglQueryString");
 
         // Available on EGL 1.5 or EGL_EXT_client_extensions
-        var extensionsString = callPP(EGL_NO_DISPLAY, EGL_EXTENSIONS, QueryString);
+        var extensionsString = BINDING.QueryString(QueryString, EGL_NO_DISPLAY, EGL_EXTENSIONS);
         if (extensionsString == NULL) {
-            callI(functionProvider.getFunctionAddress("eglGetError")); // clear error
+            BINDING.GetError(functionProvider.getFunctionSegment("eglGetError")); // clear error
         } else {
             // Available on EGL 1.5 only
-            var versionString = memASCIISafe(callPP(EGL_NO_DISPLAY, EGL_VERSION, QueryString));
+            var versionString = memASCIISafe(BINDING.QueryString(QueryString, EGL_NO_DISPLAY, EGL_VERSION));
             if (versionString == null) {
-                callI(functionProvider.getFunctionAddress("eglGetError")); // clear error
+                BINDING.GetError(functionProvider.getFunctionSegment("eglGetError")); // clear error
             } else {
                 var version = apiParseVersion(versionString);
                 addEGLVersions(version.major(), version.minor(), supportedExtensions);

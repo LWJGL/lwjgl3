@@ -706,7 +706,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     // ftbzip2.h
 
-    IgnoreMissing..FT_Error(
+    FT_Error(
         "Stream_OpenBzip2",
 
         FT_Stream("stream"),

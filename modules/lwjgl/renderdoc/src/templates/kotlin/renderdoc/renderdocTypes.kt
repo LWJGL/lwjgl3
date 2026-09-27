@@ -16,7 +16,7 @@ val RENDERDOC_BINDING = object : APIBinding(
     APICapabilities.JAVA_CAPABILITIES
 ) {
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}long $FUNCTION_ADDRESS = RENDERDOC.${function.simpleName}();")
+        writer.println("$t${t}var $FUNCTION_ADDRESS = MemorySegment.ofAddress(RENDERDOC.${function.simpleName}());")
     }
 
     override fun PrintWriter.generateJava() = throw UnsupportedOperationException("RenderDoc does not use the standard API binding generation.")

@@ -27,7 +27,7 @@ val GLFWNativeWin32 = "GLFWNativeWin32".nativeClass(Module.GLFW, nativeSubPath =
         GLFWwindow.p("window")
     )
 
-    IgnoreMissing..GLFWwindow.p(
+    GLFWwindow.p(
         "AttachWin32Window",
 
         HWND("handle"),

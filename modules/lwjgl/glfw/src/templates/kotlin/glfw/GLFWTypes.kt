@@ -11,7 +11,7 @@ val GLFW_BINDING = simpleBinding(
     libraryExpression = """Configuration.GLFW_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("glfw"))""",
     bundledWithLWJGL = true
 )
-val GLFW_BINDING_DELEGATE = GLFW_BINDING.delegate("GLFW.getLibrary()")
+val GLFW_BINDING_DELEGATE = GLFW_BINDING.delegate("GLFW.getLibrary()", "GLFW.LIBRARY_CONFIG")
 
 val GLFWmonitor = "GLFWmonitor".opaque
 val GLFWwindow = "GLFWwindow".opaque

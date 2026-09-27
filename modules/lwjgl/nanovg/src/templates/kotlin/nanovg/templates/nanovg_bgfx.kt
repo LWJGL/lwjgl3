@@ -8,9 +8,9 @@ import org.lwjgl.generator.*
 import nanovg.*
 import java.io.*
 
-val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG, prefix = "NVG", binding = object : SimpleBinding(Module.NANOVG, "BGFX.getLibrary()") {
+val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG, prefix = "NVG", binding = object : SimpleBinding(Module.NANOVG, "BGFX.getLibrary()", "BGFX.LIBRARY_CONFIG") {
     override fun generateFunctionSetup(writer:PrintWriter, nativeClass: NativeClass) {
-        writer.generateFunctionsClass(nativeClass, "\n$t/** Contains the function pointers loaded from bgfx. */")
+        writer.generateBindingInterface(nativeClass)
     }
 }) {
     javaImport("static org.lwjgl.nanovg.NanoVG.*")
@@ -102,7 +102,7 @@ val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG
 
     customMethod("""
     static {
-        MemoryAllocator allocator = getAllocator(Configuration.DEBUG_MEMORY_ALLOCATOR_INTERNAL.get(true));
+        var allocator = getAllocator(Configuration.DEBUG_MEMORY_ALLOCATOR_INTERNAL.get(true));
         org_lwjgl_nanovg_setup(
             allocator.getRealloc(),
             allocator.getFree(),
@@ -115,10 +115,13 @@ val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG
     customMethod("""
     private static class BGFX {
         private static final SharedLibrary library;
+        static final FFMConfig LIBRARY_CONFIG;
 
         static {
             try {
-                library = (SharedLibrary)Class.forName("org.lwjgl.bgfx.BGFX").getMethod("getLibrary").invoke(null);
+                var bgfx = Class.forName("org.lwjgl.bgfx.BGFX");
+                library = (SharedLibrary)bgfx.getMethod("getLibrary").invoke(null);
+                LIBRARY_CONFIG = apiGetFFMConfig(library, NanoVG.LazyInit.BINDER_CONFIG);
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }

@@ -1049,7 +1049,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     customMethod("""
     private static final int buffer_serialize_list_formats_COUNT;
     static {
-        long formats = nhb_buffer_serialize_list_formats();
+        long formats = $.buffer_serialize_list_formats();
         int count = 0;
         while (memGetAddress(formats) != NULL) {
             count++;
@@ -1394,7 +1394,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     customMethod("""
     private static final int face_list_loaders_COUNT;
     static {
-        long loaders = nhb_face_list_loaders();
+        long loaders = $.face_list_loaders();
         int count = 0;
         while (memGetAddress(loaders) != NULL) {
             count++;
@@ -2291,7 +2291,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     customMethod("""
     private static final int font_list_funcs_COUNT;
     static {
-        long funcs = nhb_font_list_funcs();
+        long funcs = $.font_list_funcs();
         int count = 0;
         while (memGetAddress(funcs) != NULL) {
             count++;
@@ -2448,96 +2448,96 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-ft.h
 
-    IgnoreMissing..hb_face_t.p(
+    hb_face_t.p(
         "ft_face_create",
 
         FT_Face("ft_face"),
         nullable..hb_destroy_func_t("destroy")
     )
 
-    IgnoreMissing..hb_face_t.p(
+    hb_face_t.p(
         "ft_face_create_cached",
 
         FT_Face("ft_face")
     )
 
-    IgnoreMissing..hb_face_t.p(
+    hb_face_t.p(
         "ft_face_create_referenced",
 
         FT_Face("ft_face")
     )
 
-    IgnoreMissing..hb_face_t.p(
+    hb_face_t.p(
         "ft_face_create_from_file_or_fail",
 
         charUTF8.const.p("file_name"),
         unsigned_int("index")
     )
 
-    IgnoreMissing..hb_face_t.p(
+    hb_face_t.p(
         "ft_face_create_from_blob_or_fail",
 
         hb_blob_t.p("blob"),
         unsigned_int("index")
     )
 
-    IgnoreMissing..hb_font_t.p(
+    hb_font_t.p(
         "ft_font_create",
 
         FT_Face("ft_face"),
         nullable..hb_destroy_func_t("destroy")
     )
 
-    IgnoreMissing..hb_font_t.p(
+    hb_font_t.p(
         "ft_font_create_referenced",
 
         FT_Face("ft_face")
     )
 
-    IgnoreMissing..FT_Face(
+    FT_Face(
         "ft_font_get_ft_face",
 
         hb_font_t.p("font")
     )
 
-    IgnoreMissing..FT_Face(
+    FT_Face(
         "ft_font_lock_face",
 
         hb_font_t.p("font")
     )
 
-    IgnoreMissing..void(
+    void(
         "ft_font_unlock_face",
 
         hb_font_t.p("font")
     )
 
-    IgnoreMissing..void(
+    void(
         "ft_font_set_load_flags",
 
         hb_font_t.p("font"),
         int("load_flags")
     )
 
-    IgnoreMissing..int(
+    int(
         "ft_font_get_load_flags",
 
         hb_font_t.p("font")
     )
 
-    IgnoreMissing..void(
+    void(
         "ft_font_changed",
 
         hb_font_t.p("font")
     )
 
-    IgnoreMissing..hb_bool_t(
+    hb_bool_t(
         "ft_hb_font_changed",
 
         hb_font_t.p("font")
     )
 
-    IgnoreMissing..void(
+    void(
         "ft_font_set_funcs",
 
         hb_font_t.p("font")
@@ -3475,7 +3475,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     customMethod("""
     private static final int shape_list_shapers_COUNT;
     static {
-        long shapers = nhb_shape_list_shapers();
+        long shapers = $.shape_list_shapers();
         int count = 0;
         while (memGetAddress(shapers) != NULL) {
             count++;

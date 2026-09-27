@@ -35,7 +35,11 @@ object Input : ParameterModifier {
 object MapToInt : ParameterModifier {
     override val isSpecial = true
     override fun validate(param: Parameter) {
-        require(param.nativeType.mapping === PrimitiveMapping.BYTE || param.nativeType.mapping === PrimitiveMapping.SHORT) {
+        require(
+            param.nativeType.mapping === PrimitiveMapping.BYTE ||
+            param.nativeType.mapping === PrimitiveMapping.USHORT ||
+            param.nativeType.mapping === PrimitiveMapping.SHORT
+        ) {
             "The MapToInt modifier can only be applied to byte or short parameters."
         }
     }
@@ -107,6 +111,7 @@ class AutoSize(
         } else {
             when (param.nativeType.mapping) {
                 PrimitiveMapping.BYTE,
+                PrimitiveMapping.USHORT,
                 PrimitiveMapping.SHORT,
                 PrimitiveMapping.INT,
                 PrimitiveMapping.LONG,

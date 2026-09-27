@@ -7,10 +7,10 @@ package opus.templates
 import opus.*
 import org.lwjgl.generator.*
 
-val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_", binding = OPUS_BINDING_DELEGATE) {
+val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_custom_", binding = OPUS_BINDING_DELEGATE) {
     javaImport("static org.lwjgl.util.opus.Opus.*")
     OpusCustomMode.p(
-        "custom_mode_create",
+        "mode_create",
 
         opus_int32("Fs"),
         int("frame_size"),
@@ -18,20 +18,20 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     void(
-        "custom_mode_destroy",
+        "mode_destroy",
 
         OpusCustomMode.p("mode")
     )
 
     int(
-        "custom_encoder_get_size",
+        "encoder_get_size",
 
         OpusCustomMode.const.p("mode"),
         int("channels")
     )
 
     int(
-        "custom_encoder_init",
+        "encoder_init",
 
         OpusCustomEncoder.p("st"),
         OpusCustomMode.const.p("mode"),
@@ -39,7 +39,7 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     OpusCustomEncoder.p(
-        "custom_encoder_create",
+        "encoder_create",
 
         OpusCustomMode.const.p("mode"),
         int("channels"),
@@ -47,13 +47,13 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     void(
-        "custom_encoder_destroy",
+        "encoder_destroy",
 
         OpusCustomEncoder.p("st")
     )
 
     int(
-        "custom_encode_float",
+        "encode_float",
 
         OpusCustomEncoder.p("st"),
         Check(
@@ -66,7 +66,7 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     int(
-        "custom_encode",
+        "encode",
 
         OpusCustomEncoder.p("st"),
         Check(
@@ -79,7 +79,7 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     int(
-        "custom_encode24",
+        "encode24",
 
         OpusCustomEncoder.p("st"),
         Check(
@@ -91,21 +91,21 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
         AutoSize("compressed")..int("maxCompressedBytes")
     )
 
-    private..int(
-        "custom_encoder_ctl",
+    ctl(
+        "encoder_ctl",
 
         OpusCustomEncoder.p("st")
     )
 
     int(
-        "custom_decoder_get_size",
+        "decoder_get_size",
 
         OpusCustomMode.const.p("mode"),
         int("channels")
     )
 
     int(
-        "custom_decoder_init",
+        "decoder_init",
 
         OpusCustomDecoder.p("st"),
         OpusCustomMode.const.p("mode"),
@@ -113,7 +113,7 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     OpusCustomDecoder.p(
-        "custom_decoder_create",
+        "decoder_create",
 
         OpusCustomMode.const.p("mode"),
         int("channels"),
@@ -121,13 +121,13 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     void(
-        "custom_decoder_destroy",
+        "decoder_destroy",
 
         OpusCustomDecoder.p("st")
     )
 
     int(
-        "custom_decode_float",
+        "decode_float",
 
         OpusCustomDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -140,7 +140,7 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     int(
-        "custom_decode",
+        "decode",
 
         OpusCustomDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -153,7 +153,7 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
     )
 
     int(
-        "custom_decode24",
+        "decode24",
 
         OpusCustomDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -165,27 +165,9 @@ val OpusCustom = "OpusCustom".nativeClass(Module.OPUS, prefix = "OPUS", prefixMe
         int("frame_size")
     )
 
-    private..int(
-        "custom_decoder_ctl",
+    ctl(
+        "decoder_ctl",
 
         OpusCustomDecoder.p("st")
     )
-
-    customMethod("""
-    public static int opus_custom_encoder_ctl(@NativeType("OpusCustomEncoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.custom_encoder_ctl);
-    }
-
-    public static int opus_custom_encoder_ctl(@NativeType("OpusCustomEncoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.custom_encoder_ctl);
-    }
-
-    public static int opus_custom_decoder_ctl(@NativeType("OpusCustomDecoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.custom_decoder_ctl);
-    }
-
-    public static int opus_custom_decoder_ctl(@NativeType("OpusCustomDecoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.custom_decoder_ctl);
-    }
-    """)
 }

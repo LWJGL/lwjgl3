@@ -18,11 +18,11 @@ public final class HelloKTX {
         // For now just verify that both ktx and ktx_read load correctly
         System.out.println("KTX_ETC1S_DEFAULT_COMPRESSION_LEVEL = " + KTX_ETC1S_DEFAULT_COMPRESSION_LEVEL);
 
-        assertNotEquals(KTX.Functions.PrintInfoForMemory, NULL);
-        assertNotEquals(KTXVulkan.Functions.Texture2_GetVkFormat, NULL);
+        assertNotEquals(KTX.getLibrary().getFunctionAddress("ktxPrintInfoForMemory"), NULL);
+        assertNotEquals(KTX.getLibrary().getFunctionAddress("ktxTexture2_GetVkFormat"), NULL);
 
-        System.out.println(Functions.Texture1_WriteKTX2ToMemory);
-        System.out.println(KTX.Functions.Texture2_CompressBasis);
+        System.out.println(KTX.getLibrary().getFunctionAddress("ktxTexture1_WriteKTX2ToMemory"));
+        System.out.println(KTX.getLibrary().getFunctionAddress("ktxTexture2_CompressBasis"));
 
         // TODO: add real KTX sample
     }

@@ -1046,7 +1046,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         nullable..GLFWcursor.p("cursor")
     )
 
-    IgnoreMissing..void(
+    void(
         "GetPreeditCursorRectangle",
 
         GLFWwindow.p("window"),
@@ -1056,7 +1056,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         Check(1)..nullable..int.p("h")
     )
 
-    IgnoreMissing..void(
+    void(
         "SetPreeditCursorRectangle",
 
         GLFWwindow.p("window"),
@@ -1066,13 +1066,13 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         int("h")
     )
 
-    IgnoreMissing..void(
+    void(
         "ResetPreeditText",
 
         GLFWwindow.p("window")
     )
 
-    IgnoreMissing..unsigned_int.p(
+    unsigned_int.p(
         "GetPreeditCandidate",
 
         GLFWwindow.p("window"),
@@ -1101,21 +1101,21 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         nullable..GLFWcharmodsfun("cbfun")
     )
 
-    IgnoreMissing..GLFWpreeditfun(
+    GLFWpreeditfun(
         "SetPreeditCallback",
 
         GLFWwindow.p("window"),
         nullable..GLFWpreeditfun("cbfun")
     )
 
-    IgnoreMissing..GLFWimestatusfun(
+    GLFWimestatusfun(
         "SetIMEStatusCallback",
 
         GLFWwindow.p("window"),
         nullable..GLFWimestatusfun("cbfun")
     )
 
-    IgnoreMissing..GLFWpreeditcandidatefun(
+    GLFWpreeditcandidatefun(
         "SetPreeditCandidateCallback",
 
         GLFWwindow.p("window"),

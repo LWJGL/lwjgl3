@@ -7,7 +7,7 @@ package opus.templates
 import opus.*
 import org.lwjgl.generator.*
 
-val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_", binding = OPUS_BINDING_DELEGATE) {
+val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_multistream_", binding = OPUS_BINDING_DELEGATE) {
     javaImport("static org.lwjgl.util.opus.Opus.*")
 
     EnumConstant(
@@ -16,21 +16,21 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     opus_int32(
-        "multistream_encoder_get_size",
+        "encoder_get_size",
 
         int("streams"),
         int("coupled_streams")
     )
 
     opus_int32(
-        "multistream_surround_encoder_get_size",
+        "surround_encoder_get_size",
 
         int("channels"),
         int("mapping_family")
     )
 
     OpusMSEncoder.p(
-        "multistream_encoder_create",
+        "encoder_create",
 
         opus_int32("Fs"),
         AutoSize("mapping")..int("channels"),
@@ -42,7 +42,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     OpusMSEncoder.p(
-        "multistream_surround_encoder_create",
+        "surround_encoder_create",
 
         opus_int32("Fs"),
         AutoSize("mapping")..int("channels"),
@@ -55,7 +55,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_encoder_init",
+        "encoder_init",
 
         OpusMSEncoder.p("st"),
         opus_int32("Fs"),
@@ -67,7 +67,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_surround_encoder_init",
+        "surround_encoder_init",
 
         OpusMSEncoder.p("st"),
         opus_int32("Fs"),
@@ -80,7 +80,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_encode",
+        "encode",
 
         OpusMSEncoder.p("st"),
         Check(
@@ -93,7 +93,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_encode24",
+        "encode24",
 
         OpusMSEncoder.p("st"),
         Check(
@@ -106,7 +106,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_encode_float",
+        "encode_float",
 
         OpusMSEncoder.p("st"),
         Check(
@@ -119,26 +119,26 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     void(
-        "multistream_encoder_destroy",
+        "encoder_destroy",
 
         OpusMSEncoder.p("st")
     )
 
-    private..int(
-        "multistream_encoder_ctl",
+    ctl(
+        "encoder_ctl",
 
         OpusMSEncoder.p("st")
     )
 
     opus_int32(
-        "multistream_decoder_get_size",
+        "decoder_get_size",
 
         int("streams"),
         int("coupled_streams")
     )
 
     OpusMSDecoder.p(
-        "multistream_decoder_create",
+        "decoder_create",
 
         opus_int32("Fs"),
         AutoSize("mapping")..int("channels"),
@@ -149,7 +149,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_decoder_init",
+        "decoder_init",
 
         OpusMSDecoder.p("st"),
         opus_int32("Fs"),
@@ -160,7 +160,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_decode",
+        "decode",
 
         OpusMSDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -174,7 +174,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_decode24",
+        "decode24",
 
         OpusMSDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -188,7 +188,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
     )
 
     int(
-        "multistream_decode_float",
+        "decode_float",
 
         OpusMSDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -201,33 +201,15 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
         int("decode_fec")
     )
 
-    private..int(
-        "multistream_decoder_ctl",
+    ctl(
+        "decoder_ctl",
 
         OpusMSDecoder.p("st")
     )
 
     void(
-        "multistream_decoder_destroy",
+        "decoder_destroy",
 
         OpusMSDecoder.p("st")
     )
-
-    customMethod("""
-    public static int opus_multistream_encoder_ctl(@NativeType("OpusMSEncoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.multistream_encoder_ctl);
-    }
-
-    public static int opus_multistream_encoder_ctl(@NativeType("OpusMSEncoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.multistream_encoder_ctl);
-    }
-
-    public static int opus_multistream_decoder_ctl(@NativeType("OpusMSDecoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.multistream_decoder_ctl);
-    }
-
-    public static int opus_multistream_decoder_ctl(@NativeType("OpusMSDecoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.multistream_decoder_ctl);
-    }
-    """)
 }

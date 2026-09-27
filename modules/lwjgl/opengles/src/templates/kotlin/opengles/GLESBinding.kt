@@ -16,7 +16,7 @@ private const val CAPABILITIES_CLASS = "GLESCapabilities"
 private val GLESBinding = register(object : APIBinding(
     Module.OPENGLES,
     CAPABILITIES_CLASS,
-    APICapabilities.JNI_CAPABILITIES
+    APICapabilities.JNI_CAPABILITIES, ffmConfigExpression = "GLES.LIBRARY_CONFIG"
 ) {
 
     private val classes by lazy { super.getClasses("GLES") }
@@ -57,25 +57,6 @@ private val GLESBinding = register(object : APIBinding(
                 expression
         }
 
-    private fun PrintWriter.printCheckFunctions(
-        nativeClass: NativeClass,
-        dependencies: LinkedHashMap<String, Int>,
-        filter: (Func) -> Boolean
-    ) {
-        print("checkFunctions(provider, caps, new int[] {")
-        nativeClass.printPointers(this, { func ->
-            val index = functionOrdinals[func.name]
-            if (func.has<DependsOn>()) {
-                "flag${dependencies[getFunctionDependencyExpression(func)]} + $index"
-            } else{
-                index.toString()
-            }
-        }, filter)
-        print("},")
-        nativeClass.printPointers(this, { "\"${it.name}\"" }, filter)
-        print(")")
-    }
-
     private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
         val capName = nativeClass.capName
 
@@ -100,9 +81,15 @@ private val GLESBinding = register(object : APIBinding(
             }
         }
 
-        print("\n\n$t${t}return ")
-        printCheckFunctions(nativeClass, dependencies) { it-> !it.has(IgnoreMissing) }
-        println(" || reportMissing(\"GLES\", \"$capName\");")
+        fun index(func: Func): String {
+            val ordinal = functionOrdinals.getValue(func.name)
+            return when {
+                func.has<DependsOn>() -> "flag${dependencies.getValue(getFunctionDependencyExpression(func))} + $ordinal"
+                else -> ordinal.toString()
+            }
+        }
+
+        printCapabilityCheck(nativeClass, "GLES", capName, index = ::index)
         println("$t}")
     }
 

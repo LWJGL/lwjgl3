@@ -1807,7 +1807,7 @@ val FMOD = "FMOD".nativeClass(
         Check(1)..FMOD_DSP.p.p("dsp")
     )
 
-    IgnoreMissing..FMOD_RESULT(
+    FMOD_RESULT(
         "System_CreateDSPConnection",
 
         FMOD_SYSTEM.p("system"),
@@ -3678,7 +3678,7 @@ val FMOD = "FMOD".nativeClass(
         FMOD_DSPCONNECTION_TYPE("type")
     )
 
-    IgnoreMissing..FMOD_RESULT(
+    FMOD_RESULT(
         "DSP_AddInputPreallocated",
 
         FMOD_DSP.p("dsp"),

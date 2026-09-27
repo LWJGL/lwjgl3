@@ -5,17 +5,32 @@
 package org.lwjgl.vulkan;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
 import java.util.*;
 
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.vulkan.VK10.*;
 
 /** Wraps a Vulkan instance handle. */
 public class VkInstance extends DispatchableHandleInstance {
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+
+        @FFMPointer long GetInstanceProcAddr(MemorySegment functionAddress, @FFMNullable @FFMPointer long instance, @FFMNullable @FFMPointer long name);
+
+        int EnumeratePhysicalDevices(MemorySegment functionAddress, @FFMNullable @FFMPointer long instance, @FFMNullable @FFMPointer long count, @FFMNullable @FFMPointer long devices);
+
+        int EnumerateDeviceExtensionProperties(MemorySegment functionAddress, @FFMNullable @FFMPointer long physicalDevice, @FFMNullable @FFMPointer long layerName, @FFMNullable @FFMPointer long count, @FFMNullable @FFMPointer long properties);
+    }
 
     /**
      * Creates a {@code VkInstance} instance for the specified native handle.
@@ -35,7 +50,7 @@ public class VkInstance extends DispatchableHandleInstance {
             : VK_API_VERSION_1_0;
 
         return new VKCapabilitiesInstance(functionName -> {
-            var address = callPPP(handle, memAddress(functionName), VK.getGlobalCommands().vkGetInstanceProcAddr);
+            var address = BINDING.GetInstanceProcAddr(VK.getGlobalCommands().vkGetInstanceProcAddr, handle, memAddress(functionName));
             if (address == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("VK instance", functionName);
             }
@@ -53,31 +68,31 @@ public class VkInstance extends DispatchableHandleInstance {
             var ip = stack.callocInt(1);
 
             var GetInstanceProcAddr                = VK.getGlobalCommands().vkGetInstanceProcAddr;
-            var EnumeratePhysicalDevices           = callPPP(instance, memAddress(stack.ASCII("vkEnumeratePhysicalDevices")), GetInstanceProcAddr);
-            var EnumerateDeviceExtensionProperties = callPPP(instance, memAddress(stack.ASCII("vkEnumerateDeviceExtensionProperties")), GetInstanceProcAddr);
+            var EnumeratePhysicalDevices           = BINDING.GetInstanceProcAddr(GetInstanceProcAddr, instance, memAddress(stack.ASCII("vkEnumeratePhysicalDevices")));
+            var EnumerateDeviceExtensionProperties = BINDING.GetInstanceProcAddr(GetInstanceProcAddr, instance, memAddress(stack.ASCII("vkEnumerateDeviceExtensionProperties")));
             if (EnumeratePhysicalDevices == NULL || EnumerateDeviceExtensionProperties == NULL) {
                 break out;
             }
 
-            var err = callPPPI(instance, memAddress(ip), NULL, EnumeratePhysicalDevices);
+            var err = BINDING.EnumeratePhysicalDevices(MemorySegment.ofAddress(EnumeratePhysicalDevices), instance, memAddress(ip), NULL);
             if (err != VK_SUCCESS || ip.get(0) == 0) {
                 break out;
             }
 
             var physicalDevices = stack.mallocPointer(ip.get(0));
-            err = callPPPI(instance, memAddress(ip), memAddress(physicalDevices), EnumeratePhysicalDevices);
+            err = BINDING.EnumeratePhysicalDevices(MemorySegment.ofAddress(EnumeratePhysicalDevices), instance, memAddress(ip), memAddress(physicalDevices));
             if (err != VK_SUCCESS) {
                 break out;
             }
 
             for (var i = 0; i < physicalDevices.remaining(); i++) {
-                err = callPPPPI(physicalDevices.get(i), NULL, memAddress(ip), NULL, EnumerateDeviceExtensionProperties);
+                err = BINDING.EnumerateDeviceExtensionProperties(MemorySegment.ofAddress(EnumerateDeviceExtensionProperties), physicalDevices.get(i), NULL, memAddress(ip), NULL);
                 if (err != VK_SUCCESS || ip.get(0) == 0) {
                     continue;
                 }
 
                 try (var deviceExtensions = VkExtensionProperties.malloc(ip.get(0))) {
-                    err = callPPPPI(physicalDevices.get(i), NULL, memAddress(ip), deviceExtensions.address(), EnumerateDeviceExtensionProperties);
+                    err = BINDING.EnumerateDeviceExtensionProperties(MemorySegment.ofAddress(EnumerateDeviceExtensionProperties), physicalDevices.get(i), NULL, memAddress(ip), deviceExtensions.address());
                     if (err != VK_SUCCESS) {
                         continue;
                     }

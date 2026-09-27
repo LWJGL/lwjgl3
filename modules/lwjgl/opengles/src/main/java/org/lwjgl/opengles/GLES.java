@@ -7,7 +7,10 @@ package org.lwjgl.opengles;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 import java.util.*;
 import java.util.function.*;
@@ -16,9 +19,9 @@ import static java.lang.Math.*;
 import static org.lwjgl.opengles.GLES30.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * This class must be used before any OpenGL ES function is called. It has the following responsibilities:
@@ -48,6 +51,30 @@ import static org.lwjgl.system.MemoryUtil.*;
  * <p>Note that the {@link #createCapabilities} method implicitly calls {@link #setCapabilities} with the newly created instance.</p>
  */
 public final class GLES {
+
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    static final FFMConfig LIBRARY_CONFIG = LazyInit.BINDER_CONFIG;
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("gl")
+    public interface Binding {
+
+        @FFMNoPrefix
+        @FFMPointer long getProcAddress(MemorySegment functionAddress, @FFMNullable @FFMPointer long functionName);
+
+        int GetError(MemorySegment functionAddress);
+
+        void GetIntegerv(MemorySegment functionAddress, @FFMUnsigned int pname, @FFMNullable @FFMPointer long params);
+
+        @FFMPointer long GetString(MemorySegment functionAddress, @FFMUnsigned int name);
+
+        @FFMPointer long GetStringi(MemorySegment functionAddress, @FFMUnsigned int name, @FFMUnsigned int index);
+    }
 
     private static final @Nullable APIVersion MAX_VERSION;
 
@@ -134,7 +161,7 @@ public final class GLES {
 
             @Override
             public long getFunctionAddress(ByteBuffer functionName) {
-                var address = GetProcAddress == NULL ? NULL : callPP(memAddress(functionName), GetProcAddress);
+                var address = GetProcAddress == NULL ? NULL : BINDING.getProcAddress(MemorySegment.ofAddress(GetProcAddress), memAddress(functionName));
                 if (address == NULL) {
                     address = library.getFunctionAddress(functionName);
                 }
@@ -313,7 +340,7 @@ public final class GLES {
             );
         }
 
-        var errorCode = callI(GetError);
+        var errorCode = BINDING.GetError(MemorySegment.ofAddress(GetError));
         if (errorCode != GL_NO_ERROR) {
             apiLog(String.format("An OpenGL ES context was in an error state before the creation of its capabilities instance. Error: [0x%X]", errorCode));
         }
@@ -325,15 +352,15 @@ public final class GLES {
             var pi = stack.ints(0);
 
             // Try the 3.0+ version query first
-            callPV(GL_MAJOR_VERSION, memAddress(pi), GetIntegerv);
-            if (callI(GetError) == GL_NO_ERROR && 3 <= (majorVersion = pi.get(0))) {
+            BINDING.GetIntegerv(MemorySegment.ofAddress(GetIntegerv), GL_MAJOR_VERSION, memAddress(pi));
+            if (BINDING.GetError(MemorySegment.ofAddress(GetError)) == GL_NO_ERROR && 3 <= (majorVersion = pi.get(0))) {
                 // We're on an 3.0+ context.
-                callPV(GL_MINOR_VERSION, memAddress(pi), GetIntegerv);
+                BINDING.GetIntegerv(MemorySegment.ofAddress(GetIntegerv), GL_MINOR_VERSION, memAddress(pi));
                 minorVersion = pi.get(0);
             } else {
                 // Fallback to the string query.
-                var versionString = memUTF8Safe(callP(GL_VERSION, GetString));
-                if (versionString == null || callI(GetError) != GL_NO_ERROR) {
+                var versionString = memUTF8Safe(BINDING.GetString(MemorySegment.ofAddress(GetString), GL_VERSION));
+                if (versionString == null || BINDING.GetError(MemorySegment.ofAddress(GetError)) != GL_NO_ERROR) {
                     throw new IllegalStateException("There is no OpenGL ES context current in the current thread.");
                 }
 
@@ -376,7 +403,7 @@ public final class GLES {
 
         if (majorVersion < 3) {
             // Parse EXTENSIONS string
-            var extensionsString = memASCIISafe(callP(GL_EXTENSIONS, GetString));
+            var extensionsString = memASCIISafe(BINDING.GetString(MemorySegment.ofAddress(GetString), GL_EXTENSIONS));
             if (extensionsString != null) {
                 var tokenizer = new StringTokenizer(extensionsString);
                 while (tokenizer.hasMoreTokens()) {
@@ -390,13 +417,13 @@ public final class GLES {
             try (var stack = stackPush()) {
                 var pi = stack.ints(0);
 
-                callPV(GL_NUM_EXTENSIONS, memAddress(pi), GetIntegerv);
+                BINDING.GetIntegerv(MemorySegment.ofAddress(GetIntegerv), GL_NUM_EXTENSIONS, memAddress(pi));
                 extensionCount = pi.get(0);
             }
 
             var GetStringi = apiGetFunctionAddress(functionProvider, "glGetStringi");
             for (var i = 0; i < extensionCount; i++) {
-                supportedExtensions.add(memASCII(callP(GL_EXTENSIONS, i, GetStringi)));
+                supportedExtensions.add(memASCII(BINDING.GetStringi(GetStringi, GL_EXTENSIONS, i)));
             }
         }
         apiFilterExtensions(supportedExtensions, Configuration.OPENGLES_EXTENSION_FILTER);

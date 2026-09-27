@@ -5,16 +5,28 @@
 package org.lwjgl.vulkan;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import java.lang.foreign.*;
 
 import static java.lang.Math.*;
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.vulkan.VK10.*;
 
 /** Wraps a Vulkan device dispatchable handle. */
 public class VkDevice extends DispatchableHandleDevice {
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+
+        @FFMPointer long GetDeviceProcAddr(MemorySegment functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long name);
+    }
 
     private final VkPhysicalDevice physicalDevice;
 
@@ -69,7 +81,7 @@ public class VkDevice extends DispatchableHandleDevice {
         }
 
         return new VKCapabilitiesDevice(functionName -> {
-            var address = callPPP(handle, memAddress(functionName), GetDeviceProcAddr);
+            var address = BINDING.GetDeviceProcAddr(MemorySegment.ofAddress(GetDeviceProcAddr), handle, memAddress(functionName));
             if (address == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("VK device", functionName);
             }

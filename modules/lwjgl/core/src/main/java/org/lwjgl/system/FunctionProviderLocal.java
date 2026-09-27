@@ -4,12 +4,28 @@
  */
 package org.lwjgl.system;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /** A platform/device/context specific provider of native function addresses. */
 public interface FunctionProviderLocal extends FunctionProvider {
+
+    /** Like {@link #getFunctionAddress(long, CharSequence)}, but returns a {@code MemorySegment} instead of a raw address. */
+    default MemorySegment getFunctionSegment(long handle, CharSequence functionName) {
+        try (var stack = stackPush()) {
+            var address = getFunctionAddress(handle, stack.ASCII(functionName));
+            return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
+        }
+    }
+
+    /** Like {@link #getFunctionAddress(long, ByteBuffer)}, but returns a {@code MemorySegment} instead of a raw address. */
+    default MemorySegment getFunctionSegment(long handle, ByteBuffer functionName) {
+        var address = getFunctionAddress(handle, functionName);
+        return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
+    }
 
     /** {@link CharSequence} version of {@link #getFunctionAddress(long, ByteBuffer)}. */
     default long getFunctionAddress(long handle, CharSequence functionName) {

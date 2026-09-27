@@ -24,7 +24,7 @@ private const val ALC_CAP_CLASS = "ALCCapabilities"
 val ALCBinding = Generator.register(object : APIBinding(
     Module.OPENAL,
     ALC_CAP_CLASS,
-    APICapabilities.JAVA_CAPABILITIES
+    APICapabilities.JAVA_CAPABILITIES, ffmConfigExpression = "ALC.LIBRARY_CONFIG"
 ) {
 
     private val classes by lazy { super.getClasses("ALC") }
@@ -53,18 +53,7 @@ val ALCBinding = Generator.register(object : APIBinding(
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "ALC10"
 
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("\t\tlong $FUNCTION_ADDRESS = ALC.getICD().${function.name};")
-    }
-
-    private fun PrintWriter.printCheckFunctions(
-        nativeClass: NativeClass,
-        filter: (Func) -> Boolean
-    ) {
-        print("checkFunctions(provider, device, caps, new int[] {")
-        nativeClass.printPointers(this, { func -> functionOrdinals[func.name].toString() }, filter)
-        print("},")
-        nativeClass.printPointers(this, { "\"${it.name}\"" }, filter)
-        print(")")
+        writer.println("\t\tvar $FUNCTION_ADDRESS = ALC.getICD().${function.name};")
     }
 
     private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
@@ -78,17 +67,17 @@ val ALCBinding = Generator.register(object : APIBinding(
         }"""
         )
 
-        print("\n\n$t${t}return ")
-        printCheckFunctions(nativeClass) { !it.has(IgnoreMissing) }
-        println(" || reportMissing(\"ALC\", \"$capName\");")
+        printCapabilityCheck(nativeClass, "ALC", capName, "provider, device") { functionOrdinals.getValue(it.name).toString() }
         println("$t}")
     }
 
     init {
         javaImport(
-            "org.lwjgl.*",
+            "java.lang.foreign.*",
             "java.util.function.IntFunction",
-            "static org.lwjgl.system.Checks.*"
+            "org.lwjgl.*",
+            "static org.lwjgl.system.Checks.*",
+            "static org.lwjgl.system.MemoryUtil.*"
         )
 
     }
@@ -114,7 +103,7 @@ val ALCBinding = Generator.register(object : APIBinding(
 
                 if (functions.isNotEmpty()) {
                     println("\n$t// ${it.templateName}")
-                    println("${t}public final long")
+                    println("${t}public final MemorySegment")
                     println("$t$t$functions;")
                 }
             }
@@ -137,7 +126,7 @@ val ALCBinding = Generator.register(object : APIBinding(
     $ALC_CAP_CLASS(FunctionProviderLocal provider, long device, Set<String> ext, IntFunction<PointerBuffer> bufferFactory) {
         this.device = device;
 
-        PointerBuffer caps = bufferFactory.apply(${functions.size});
+        var caps = bufferFactory.apply(${functions.size});
 """
         )
 
@@ -153,13 +142,18 @@ val ALCBinding = Generator.register(object : APIBinding(
 
         println()
         functionOrdinals.forEach { (it, index) ->
-            print("\n$t$t$it = caps.get($index);")
+            print("\n$t$t$it = get(caps, $index);")
         }
 
         print(
             """
 
         addresses = ThreadLocalUtil.setupAddressBuffer(caps);
+    }
+
+    private static MemorySegment get(PointerBuffer caps, int index) {
+        var address = caps.get(index);
+        return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
     }
 
     /** Returns the buffer of OpenAL function pointers. */

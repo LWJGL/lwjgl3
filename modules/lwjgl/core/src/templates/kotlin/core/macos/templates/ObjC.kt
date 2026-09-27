@@ -12,14 +12,6 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     nativeSubPath = "macos",
     binding = simpleBinding(Module.CORE_MACOS, "objc")
 ) {
-    javaImport(
-        "java.lang.foreign.Linker",
-        "java.lang.invoke.MethodHandles",
-        "org.lwjgl.system.ffm.FFMPointer",
-        "static org.lwjgl.system.ffm.FFM.*"
-    )
-    nativeImport("<objc/objc-runtime.h>")
-
     LongConstant(
         "nil"..0L
     )
@@ -863,9 +855,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     private interface LibSystem {
         LibSystem $ = ffmGenerate(
             LibSystem.class,
-            ffmConfigBuilder(MethodHandles.lookup())
-                .withSymbolLookup(Linker.nativeLinker().defaultLookup())
-                .build()
+            LazyInit.BINDER_CONFIG.withSymbolLookup(Linker.nativeLinker().defaultLookup())
         );
 
         void free(@FFMPointer long ptr);

@@ -7,7 +7,9 @@ package opus.templates
 import opus.*
 import org.lwjgl.generator.*
 
-val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_", binding = OPUS_BINDING_DELEGATE) {
+val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus_projection_", binding = OPUS_BINDING_DELEGATE) {
+    javaImport("static org.lwjgl.util.opus.Opus.*")
+
     EnumConstant(
         "PROJECTION_GET_DEMIXING_MATRIX_GAIN_REQUEST".enum("6001"),
         "PROJECTION_GET_DEMIXING_MATRIX_SIZE_REQUEST".enum("6003"),
@@ -15,14 +17,14 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     opus_int32(
-        "projection_ambisonics_encoder_get_size",
+        "ambisonics_encoder_get_size",
 
         int("channels"),
         int("mapping_family")
     )
 
     OpusProjectionEncoder.p(
-        "projection_ambisonics_encoder_create",
+        "ambisonics_encoder_create",
 
         opus_int32("Fs"),
         int("channels"),
@@ -34,7 +36,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_ambisonics_encoder_init",
+        "ambisonics_encoder_init",
         OpusProjectionEncoder.p("st"),
         opus_int32("Fs"),
         int("channels"),
@@ -45,7 +47,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_encode",
+        "encode",
 
         OpusProjectionEncoder.p("st"),
         Check(
@@ -58,7 +60,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_encode24",
+        "encode24",
 
         OpusProjectionEncoder.p("st"),
         Check(
@@ -71,7 +73,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_encode_float",
+        "encode_float",
 
         OpusProjectionEncoder.p("st"),
         Check(
@@ -83,20 +85,20 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
         AutoSize("data")..opus_int32("max_data_bytes")
     )
 
-    private..int(
-        "projection_encoder_ctl",
+    ctl(
+        "encoder_ctl",
 
         OpusProjectionEncoder.p("st")
     )
 
     int(
-        "projection_encoder_destroy",
+        "encoder_destroy",
 
         OpusProjectionEncoder.p("st")
     )
 
     opus_int32(
-        "projection_decoder_get_size",
+        "decoder_get_size",
 
         int("channels"),
         int("streams"),
@@ -104,7 +106,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     OpusProjectionDecoder.p(
-        "projection_decoder_create",
+        "decoder_create",
 
         opus_int32("Fs"),
         int("channels"),
@@ -116,7 +118,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_decoder_init",
+        "decoder_init",
 
         OpusProjectionDecoder.p("st"),
         opus_int32("Fs"),
@@ -128,7 +130,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_decode",
+        "decode",
 
         OpusProjectionDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -142,7 +144,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_decode24",
+        "decode24",
 
         OpusProjectionDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -156,7 +158,7 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
     )
 
     int(
-        "projection_decode_float",
+        "decode_float",
 
         OpusMSDecoder.p("st"),
         nullable..unsigned_char.const.p("data"),
@@ -169,39 +171,19 @@ val OpusProjection = "OpusProjection".nativeClass(Module.OPUS, prefix = "OPUS", 
         int("decode_fec")
     )
 
-    private..int(
-        "projection_decoder_ctl",
+    ctl(
+        "decoder_ctl",
 
         OpusProjectionDecoder.p("st")
     )
 
     int(
-        "projection_decoder_destroy",
+        "decoder_destroy",
 
         OpusProjectionDecoder.p("st")
     )
 
-    javaImport(
-        "static org.lwjgl.util.opus.Opus.*"
-    )
-
     customMethod("""
-    public static int opus_projection_encoder_ctl(@NativeType("OpusProjectionEncoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.projection_encoder_ctl);
-    }
-
-    public static int opus_projection_encoder_ctl(@NativeType("OpusProjectionEncoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.projection_encoder_ctl);
-    }
-
-    public static int opus_projection_decoder_ctl(@NativeType("OpusProjectionDecoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.projection_decoder_ctl);
-    }
-
-    public static int opus_projection_decoder_ctl(@NativeType("OpusProjectionDecoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.projection_decoder_ctl);
-    }
-
     public static CTLRequest OPUS_PROJECTION_GET_DEMIXING_MATRIX_GAIN(IntBuffer value) { return new CTLRequestP(OPUS_PROJECTION_GET_DEMIXING_MATRIX_GAIN_REQUEST, memAddress(value)); }
 
     public static CTLRequest OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE(IntBuffer value) { return new CTLRequestP(OPUS_PROJECTION_GET_DEMIXING_MATRIX_SIZE_REQUEST, memAddress(value)); }

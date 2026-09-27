@@ -64,12 +64,12 @@ private fun PrintWriter.printCheckFunctions(
     print(")")
 }
 
-val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, "XRCapabilities", APICapabilities.PARAM_CAPABILITIES) {
+val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, "XRCapabilities", APICapabilities.PARAM_CAPABILITIES, ffmConfigExpression = "XR.LIBRARY_CONFIG") {
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "XR10"
 
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.print("$t${t}long $FUNCTION_ADDRESS = ")
+        writer.print("$t${t}var $FUNCTION_ADDRESS = ")
         writer.println(if (function.has<Capabilities>())
             "${function.get<Capabilities>().expression}.${function.name};"
         else
@@ -81,7 +81,7 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
         val capName = nativeClass.capName
 
         print("""
-    private static boolean check_${nativeClass.templateName}(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_${nativeClass.templateName}(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("$capName")) {
             return false;
         }""")
@@ -98,7 +98,7 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
         if (dependencies.isNotEmpty()) {
             println()
             dependencies.forEach { (expression, index) ->
-                print("\n$t${t}int flag$index = $expression ? 0 : Integer.MIN_VALUE;")
+                print("\n$t${t}var flag$index = $expression ? 0 : Integer.MIN_VALUE;")
             }
         }
 
@@ -109,7 +109,11 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
     }
 
     init {
-        javaImport("static org.lwjgl.system.Checks.*")
+        javaImport(
+            "java.lang.foreign.*",
+            "java.util.*",
+            "static org.lwjgl.system.Checks.*"
+        )
 
     }
 
@@ -124,7 +128,7 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
         classes.asSequence()
             .filter { it.hasNativeFunctions }
             .forEach {
-                val functions = it.functions.asSequence()
+                val functions = it.functions
                     .filter { cmd ->
                         if (cmd.isInstanceFunction) {
                             if (!instanceCommands.contains(cmd.name)) {
@@ -138,7 +142,7 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
 
                 if (functions.isNotEmpty()) {
                     println("\n$t// ${it.templateName}")
-                    println("${t}public final long")
+                    println("${t}public final MemorySegment")
                     println("$t$t$functions;")
                 }
             }
@@ -161,7 +165,8 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
     XRCapabilities(FunctionProvider provider, long apiVersion, Set<String> ext) {
         this.apiVersion = apiVersion;
 
-        long[] caps = new long[${instanceCommands.size}];
+        var caps = new MemorySegment[${instanceCommands.size}];
+        Arrays.fill(caps, MemorySegment.NULL);
 """
         )
 

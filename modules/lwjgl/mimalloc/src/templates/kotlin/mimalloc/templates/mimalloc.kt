@@ -1124,18 +1124,20 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
 
     customMethod("""
     public static final class Allocator implements MemoryAllocator {
-        @Override public long getMalloc()                              { return Functions.malloc; }
-        @Override public long getCalloc()                              { return Functions.calloc; }
-        @Override public long getRealloc()                             { return Functions.realloc; }
-        @Override public long getFree()                                { return Functions.free; }
-        @Override public long getAlignedAlloc()                        { return Functions.aligned_alloc; }
-        @Override public long getAlignedFree()                         { return Functions.free; }
+        public Allocator() { }
 
-        @Override public long malloc(long size)                        { return nmi_malloc(size); }
-        @Override public long calloc(long num, long size)              { return nmi_calloc(num, size); }
-        @Override public long realloc(long ptr, long size)             { return nmi_realloc(ptr, size); }
-        @Override public void free(long ptr)                           { nmi_free(ptr); }
-        @Override public long aligned_alloc(long alignment, long size) { return nmi_malloc_aligned(size, alignment); }
-        @Override public void aligned_free(long ptr)                   { nmi_free(ptr); }
+        @Override public long getMalloc()                              { return MIMALLOC.getFunctionAddress("mi_malloc"); }
+        @Override public long getCalloc()                              { return MIMALLOC.getFunctionAddress("mi_calloc"); }
+        @Override public long getRealloc()                             { return MIMALLOC.getFunctionAddress("mi_realloc"); }
+        @Override public long getFree()                                { return MIMALLOC.getFunctionAddress("mi_free"); }
+        @Override public long getAlignedAlloc()                        { return MIMALLOC.getFunctionAddress("mi_aligned_alloc"); }
+        @Override public long getAlignedFree()                         { return MIMALLOC.getFunctionAddress("mi_free"); }
+
+        @Override public long malloc(long size)                        { return $.malloc(size); }
+        @Override public long calloc(long num, long size)              { return $.calloc(num, size); }
+        @Override public long realloc(long ptr, long size)             { return $.realloc(ptr, size); }
+        @Override public void free(long ptr)                           { $.free(ptr); }
+        @Override public long aligned_alloc(long alignment, long size) { return $.malloc_aligned(size, alignment); }
+        @Override public void aligned_free(long ptr)                   { $.free(ptr); }
     }""")
 }

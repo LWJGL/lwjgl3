@@ -5,9 +5,13 @@
 package org.lwjgl.glfw;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 import org.lwjgl.system.macosx.*;
 
-import static org.lwjgl.system.JNI.*;
+import java.lang.foreign.*;
+
+import static org.lwjgl.system.APIUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.system.macosx.ObjCRuntime.*;
 
 /**
@@ -21,6 +25,18 @@ import static org.lwjgl.system.macosx.ObjCRuntime.*;
  * the shared application (NSApp) before GLFW is initialized.</p>
  */
 final class EventLoop {
+
+    private static final class ObjC {
+        public static final Binding BINDING = ffmGenerate(Binding.class, apiGetFFMConfig(ObjCRuntime.getLibrary(), GLFW.LazyInit.BINDER_CONFIG));
+
+        @FFMFunctionAddress
+        public interface Binding {
+
+            @FFMPointer long currentThread(MemorySegment functionAddress, @FFMNullable @FFMPointer long receiver, @FFMNullable @FFMPointer long selector);
+
+            boolean isMainThread(MemorySegment functionAddress, @FFMNullable @FFMPointer long receiver, @FFMNullable @FFMPointer long selector);
+        }
+    }
 
     private EventLoop() {
     }
@@ -46,9 +62,9 @@ final class EventLoop {
         var objc_msgSend = ObjCRuntime.getLibrary().getFunctionAddress("objc_msgSend");
 
         var NSThread      = objc_getClass("NSThread");
-        var currentThread = invokePPP(NSThread, sel_getUid("currentThread"), objc_msgSend);
+        var currentThread = ObjC.BINDING.currentThread(MemorySegment.ofAddress(objc_msgSend), NSThread, sel_getUid("currentThread"));
 
-        return invokePPZ(currentThread, sel_getUid("isMainThread"), objc_msgSend);
+        return ObjC.BINDING.isMainThread(MemorySegment.ofAddress(objc_msgSend), currentThread, sel_getUid("isMainThread"));
     }
 
     private static boolean isJavaStartedOnFirstThread() {

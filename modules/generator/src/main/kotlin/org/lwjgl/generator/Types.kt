@@ -46,8 +46,6 @@ interface NativeType {
     val libffiType: String
     /** Data type to use when we don't have access to typedefs. */
     val abiType: String
-    /** Used to build org.lwjgl.system.JNI method names. */
-    val jniSignatureJava: String
 }
 // These interfaces simplify some implementation details and the DSL.
 interface DataType : NativeType // (all types except void & opaque types, i.e. types with known data layout)
@@ -75,8 +73,6 @@ class VoidType internal constructor(name: String) : BaseType(name, TypeMapping.V
         get() = "ffi_type_void"
     override val abiType: String
         get() = "void"
-    override val jniSignatureJava: String
-        get() = "V"
 }
 val String.void: VoidType get() = VoidType(this)
 
@@ -87,8 +83,6 @@ class OpaqueType internal constructor(name: String) : BaseType(name, TypeMapping
     override val libffiType: String
         get() = throw IllegalStateException(this.toString())
     override val abiType: String
-        get() = throw IllegalStateException(this.toString())
-    override val jniSignatureJava: String
         get() = throw IllegalStateException(this.toString())
 }
 val String.opaque get() = OpaqueType(this)
@@ -118,15 +112,6 @@ open class PrimitiveType(name: String, mapping: PrimitiveMapping) : BaseType(nam
             PrimitiveMapping.DOUBLE   -> "jdouble"
             else                      -> throw IllegalStateException(this.toString())
         }
-    override val jniSignatureJava: String
-        get() = when (mapping) {
-            PrimitiveMapping.BOOLEAN,
-            PrimitiveMapping.BOOLEAN2,
-            PrimitiveMapping.BOOLEAN4,
-            PrimitiveMapping.FLOAT,
-            PrimitiveMapping.DOUBLE -> ""
-            else                    -> throw IllegalStateException(this.toString())
-        }
 }
 
 // Specialization for integers.
@@ -134,20 +119,22 @@ open class IntegerType(name: String, mapping: PrimitiveMapping, val unsigned: Bo
     init {
         when (mapping) {
             PrimitiveMapping.BYTE,
-            PrimitiveMapping.SHORT,
             PrimitiveMapping.INT,
             PrimitiveMapping.LONG,
             PrimitiveMapping.CLONG,
             PrimitiveMapping.POINTER -> {}
-            else -> throw IllegalArgumentException("Invalid integer type mapping: $name -> $mapping")
+            PrimitiveMapping.USHORT   -> if (!unsigned) throw IllegalArgumentException("The USHORT mapping cannot be signed")
+            PrimitiveMapping.SHORT   -> if (unsigned) throw IllegalArgumentException("The SHORT mapping cannot be unsigned")
+            else                     -> throw IllegalArgumentException("Invalid integer type mapping: $name -> $mapping")
         }
     }
     override val p by lazy { PointerType(this.name, this.mapping.toPointer, elementType = this) }
     override val const by lazy { IntegerType(this.name.const, this.mapping, unsigned) }
     override val libffiType: String
         get() = when (mapping) {
-            PrimitiveMapping.BYTE    -> if (unsigned) "ffi_type_uint8" else "ffi_type_sint8"
-            PrimitiveMapping.SHORT   -> if (unsigned) "ffi_type_uint16" else "ffi_type_sint16"
+            PrimitiveMapping.BYTE   -> if (unsigned) "ffi_type_uint8" else "ffi_type_sint8"
+            PrimitiveMapping.USHORT -> "ffi_type_uint16"
+            PrimitiveMapping.SHORT  -> "ffi_type_sint16"
             PrimitiveMapping.INT     -> if (unsigned) "ffi_type_uint32" else "ffi_type_sint32"
             PrimitiveMapping.LONG    -> if (unsigned) "ffi_type_uint64" else "ffi_type_sint64"
             PrimitiveMapping.CLONG   -> if (unsigned) "ffi_type_ulong" else "ffi_type_slong"
@@ -157,24 +144,13 @@ open class IntegerType(name: String, mapping: PrimitiveMapping, val unsigned: Bo
     override val abiType: String
         get() = when (mapping) {
             PrimitiveMapping.BYTE    -> if (unsigned) "uint8_t" else "jbyte"
-            PrimitiveMapping.SHORT   -> if (unsigned) "uint16_t" else "jshort"
+            PrimitiveMapping.USHORT   -> "uint16_t"
+            PrimitiveMapping.SHORT   -> "jshort"
             // 32/64-bit integers: no need to distinguish between signed/unsigned (they are ABI compatible)
             PrimitiveMapping.INT     -> "jint"
             PrimitiveMapping.LONG    -> "jlong"
             PrimitiveMapping.CLONG   -> "long"
             PrimitiveMapping.POINTER -> "uintptr_t"
-            else                     -> throw IllegalStateException(this.toString())
-        }
-    override val jniSignatureJava: String
-        get() = when (mapping) {
-            // Most ABIs pass 8-bit & 16-bit parameters as 32-bit values.
-            // An explicit cast is required to zero-extend the jbyte/jshort arguments.
-            PrimitiveMapping.BYTE    -> if (unsigned) "U" else "B"
-            PrimitiveMapping.SHORT   -> if (unsigned) "C" else "S" // jshort/jchar for signed/unsigned
-            PrimitiveMapping.INT     -> ""
-            PrimitiveMapping.LONG    -> "J" // int64_t
-            PrimitiveMapping.CLONG   -> "N" // long
-            PrimitiveMapping.POINTER -> "P" // uintptr_t
             else                     -> throw IllegalStateException(this.toString())
         }
 }
@@ -219,8 +195,6 @@ class CArrayType<T : DataType> internal constructor(
         get() = "apiCreateArray(${elementType.libffiType}, $size)" // TODO
     override val abiType: String
         get() = throw IllegalStateException(this.toString())
-    override val jniSignatureJava: String
-        get() = throw IllegalStateException(this.toString())
 
     val size: String get() = dimensions.joinToString(" * ")
     val def: String get() = dimensions.joinToString("") { "[$it]" }
@@ -251,8 +225,6 @@ class StructType internal constructor(
         }})"
     override val abiType: String
         get() = "uintptr_t"
-    override val jniSignatureJava: String
-        get() = "P"
 }
 
 // Java instance passed as jobject to native code
@@ -263,8 +235,6 @@ class JObjectType(name: String, type: KClass<*>) : BaseType(name, TypeMapping(na
         get() = throw IllegalStateException(this.toString())
     override val abiType: String
         get() = mapping.jniFunctionType
-    override val jniSignatureJava: String
-        get() = throw IllegalStateException(this.toString())
 }
 val KClass<*>.jobject: JObjectType get() = JObjectType("jobject", this)
 
@@ -301,8 +271,6 @@ open class PointerType<T : NativeType> internal constructor(
         get() = "ffi_type_pointer"
     override val abiType: String
         get() = "uintptr_t"
-    override val jniSignatureJava: String
-        get() = "P"
 }
 internal val NativeType.dereference get() = (if (this is PointerType<*>) this.elementType else this)
 internal val NativeType.hasStructValidation
@@ -416,8 +384,9 @@ open class PrimitiveMapping internal constructor(
     javaMethodType: KClass<*>,
     val toPointer: PointerMapping,
     val bytes: Int,
-    val bytesExpression: String = bytes.toString()
-) : TypeMapping(jniFunctionType, javaMethodType, javaMethodType) {
+    val bytesExpression: String = bytes.toString(),
+    nativeMethodType: KClass<*> = javaMethodType
+) : TypeMapping(jniFunctionType, nativeMethodType, javaMethodType) {
 
     companion object {
         val BOOLEAN = PrimitiveMapping("jboolean", Boolean::class, PointerMapping.DATA_BOOLEAN, 1)
@@ -425,6 +394,7 @@ open class PrimitiveMapping internal constructor(
         val BOOLEAN4 = PrimitiveMapping("jint", Int::class, PointerMapping.DATA_INT, 4)
 
         val BYTE = PrimitiveMapping("jbyte", Byte::class, PointerMapping.DATA_BYTE, 1)
+        val USHORT = PrimitiveMapping("jshort", Short::class, PointerMapping.DATA_SHORT, 2)
         val SHORT = PrimitiveMapping("jshort", Short::class, PointerMapping.DATA_SHORT, 2)
         val INT = PrimitiveMapping("jint", Int::class, PointerMapping.DATA_INT, 4)
         val LONG = PrimitiveMapping("jlong", Long::class, PointerMapping.DATA_LONG, 8)
@@ -521,7 +491,6 @@ internal val String.nullable: String get() {
     }
 }
 
-
 /** The JNI function argument type. */
 internal val NativeType.jniFunctionType
     get() = mapping.jniFunctionType
@@ -529,6 +498,12 @@ internal val NativeType.jniFunctionType
 /** The native method argument type. */
 internal val NativeType.nativeMethodType
     get() = mapping.nativeMethodName
+
+internal val NativeType.nativeMethodTypeData
+    get() = if (mapping === PrimitiveMapping.USHORT)
+        PrimitiveMapping.SHORT.nativeMethodName
+    else
+        mapping.nativeMethodName
 
 /** The Java method argument type. */
 internal val NativeType.javaMethodType
@@ -547,15 +522,6 @@ internal val NativeType.jniSignatureStrict
         Void.TYPE           -> "V"
         else                -> "L${this.mapping.nativeMethodType.name};"
     }
-internal val NativeType.jniSignature: String
-    get() {
-        val sig = jniSignatureJava
-        return if (sig.isNotEmpty())
-            sig
-        else
-            jniSignatureStrict
-    }
-
 internal fun NativeType.annotation(type: String) = if (type == name)
     null
 else

@@ -205,7 +205,7 @@ val OpusEnc = "OpusEnc".nativeClass(Module.OPUS, prefix = "OPE", prefixMethod = 
         OggOpusEnc.p("enc")
     )
 
-    private..int(
+    ctl(
         "encoder_ctl",
 
         OggOpusEnc.p("enc")
@@ -230,14 +230,6 @@ val OpusEnc = "OpusEnc".nativeClass(Module.OPUS, prefix = "OPE", prefixMethod = 
     )
 
     customMethod("""
-    public static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, int request) {
-        return new CTLRequestV(request).apply(enc, Functions.encoder_ctl);
-    }
-
-    public static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, CTLRequest request) {
-        return request.apply(enc, Functions.encoder_ctl);
-    }
-
     public static CTLRequest OPE_SET_DECISION_DELAY_REQUEST(int value) { return new CTLRequestI(OPE_SET_DECISION_DELAY_REQUEST, value); }
     public static CTLRequest OPE_GET_DECISION_DELAY_REQUEST(IntBuffer __result) { return new CTLRequestP(OPE_GET_DECISION_DELAY_REQUEST, memAddress(__result)); }
 

@@ -8,7 +8,12 @@ import org.lwjgl.*;
 import org.lwjgl.llvm.*;
 import org.lwjgl.system.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.lang.reflect.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 import java.util.concurrent.*;
 
 import static org.lwjgl.llvm.LLVMAnalysis.*;
@@ -20,6 +25,12 @@ import static org.lwjgl.system.MemoryUtil.*;
 import static org.testng.Assert.*;
 
 public final class HelloLLVM {
+
+    @FFMFunctionAddress
+    interface Sum {
+        Sum INSTANCE = ffmGenerate(Sum.class, MethodHandles.lookup());
+        int sum(MemorySegment functionAddress, int x, int y);
+    }
 
     private HelloLLVM() { }
 
@@ -36,7 +47,7 @@ public final class HelloLLVM {
         }
 
         var module = LLVMModuleCreateWithName("LWJGL");
-        if (LLVMCore.Functions.SetSourceFileName != NULL) { // LLVM 7+
+        if (LLVMCore.getLibrary().getFunctionAddress("LLVMSetSourceFileName") != NULL) { // LLVM 7+
             LLVMSetSourceFileName(module, "lwjgl.c");
         }
 
@@ -144,7 +155,7 @@ public final class HelloLLVM {
             var x = rand.nextInt();
             var y = rand.nextInt();
 
-            var result = JNI.invokeI(x, y, functionAddress);
+            var result = Sum.INSTANCE.sum(MemorySegment.ofAddress(functionAddress), x, y);
 
             assertEquals(result, x + y);
         }
@@ -160,7 +171,7 @@ public final class HelloLLVM {
             if (!message.isEmpty()) {
                 System.err.println("Error: " + message);
             }
-            nLLVMDisposeMessage(error.get(0));
+            LLVMCore.$.DisposeMessage(error.get(0));
             error.put(0, NULL);
         }
         if (result) {

@@ -15,7 +15,7 @@ val uint8_tASCII = CharType("uint8_t", CharMapping.ASCII)
 
 val UInt8 = IntegerType("UInt8", PrimitiveMapping.BYTE, unsigned = true)
 val SInt8 = IntegerType("SInt8", PrimitiveMapping.BYTE)
-val UInt16 = IntegerType("UInt16", PrimitiveMapping.SHORT, unsigned = true)
+val UInt16 = IntegerType("UInt16", PrimitiveMapping.USHORT, unsigned = true)
 val SInt16 = IntegerType("SInt16", PrimitiveMapping.SHORT)
 val UInt32 = IntegerType("UInt32", PrimitiveMapping.INT, unsigned = true)
 val SInt32 = IntegerType("SInt32", PrimitiveMapping.INT)

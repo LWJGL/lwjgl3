@@ -10,8 +10,9 @@ enum class Module(
     val key: String,
     val packageName: String,
     packageInfo: String,
-    internal val callingConvention: CallingConvention = CallingConvention.DEFAULT,
-    internal val library: JNILibrary? = null
+    internal val library: JNILibrary? = null,
+    /** The class whose nested LazyInit owns the package lookup and binder registry. Omit for standalone downcalls. */
+    internal val binderConfigOwner: String? = null
 ) {
     CORE("core", "org.lwjgl.system", ""),
     CORE_JNI(
@@ -45,13 +46,13 @@ enum class Module(
     CORE_MACOS(
         "core.macos",
         "org.lwjgl.system.macosx",
-        "Contains bindings to native APIs specific to the macOS operating system."
+        "Contains bindings to native APIs specific to the macOS operating system.",
+        binderConfigOwner = "ObjCRuntime"
     ),
     CORE_WINDOWS(
         "core.windows",
         "org.lwjgl.system.windows",
-        "Contains bindings to native APIs specific to the Windows operating system.",
-        CallingConvention.STDCALL
+        "Contains bindings to native APIs specific to the Windows operating system."
     ),
 
     ASSIMP(
@@ -73,7 +74,8 @@ enum class Module(
             url("https://assimp-docs.readthedocs.io/en/latest/", "Documentation"),
             url("https://github.com/assimp/assimp", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "Assimp"
     ),
     BGFX(
         "bgfx",
@@ -97,7 +99,8 @@ enum class Module(
             url("https://bkaradzic.github.io/bgfx/bgfx.html", "Documentation"),
             url("https://github.com/bkaradzic/bgfx", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "BGFX"
     ),
     EGL(
         "egl",
@@ -114,7 +117,7 @@ enum class Module(
             url("https://github.com/KhronosGroup/EGL-Registry", "Source Repository")
         )}
         """,
-        CallingConvention.STDCALL
+        binderConfigOwner = "EGL"
     ),
     FMOD(
         "fmod",
@@ -135,7 +138,7 @@ enum class Module(
         options. For example, setting {@link org.lwjgl.system.Configuration\#FMOD_LIBRARY_NAME FMOD_LIBRARY_NAME} to "fmodL" will load the logging version of
         the FMOD core library.
         """,
-        CallingConvention.STDCALL
+        binderConfigOwner = "FMODStudio"
     ),
     FREETYPE(
         "freetype",
@@ -151,7 +154,8 @@ enum class Module(
             url("https://freetype.org/freetype2/docs/documentation.html", "Documentation"),
             url("https://github.com/freetype/freetype", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "FreeType"
     ),
     GLFW(
         "glfw",
@@ -177,7 +181,8 @@ enum class Module(
             url("https://www.glfw.org/documentation.html", "Documentation"),
             url("https://github.com/glfw/glfw", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "GLFW"
     ),
     HARFBUZZ(
         "harfbuzz",
@@ -193,7 +198,8 @@ enum class Module(
             url("https://harfbuzz.github.io/user-manual.html", "Documentation"),
             url("https://github.com/harfbuzz/harfbuzz", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "HarfBuzz"
     ),
     HWLOC(
         "hwloc",
@@ -217,13 +223,13 @@ enum class Module(
             url("https://www.open-mpi.org/projects/hwloc/doc/", "Documentation"),
             url("https://github.com/open-mpi/hwloc", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "HWLoc"
     ),
     JAWT(
         "jawt",
         "org.lwjgl.system.jawt",
-        "Contains bindings to the AWT native interface (jawt.h).",
-        CallingConvention.STDCALL
+        "Contains bindings to the AWT native interface (jawt.h)."
     ),
     JEMALLOC(
         "jemalloc",
@@ -253,7 +259,8 @@ enum class Module(
             url("https://jemalloc.net/jemalloc.3.html", "Documentation"),
             url("https://github.com/jemalloc/jemalloc", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "JEmalloc"
     ),
     KTX(
         "ktx",
@@ -273,7 +280,7 @@ enum class Module(
             url("https://github.com/KhronosGroup/KTX-Software", "Source Repository")
         )}
         """,
-        CallingConvention.STDCALL
+        binderConfigOwner = "KTX"
     ),
     LLVM(
         "llvm",
@@ -292,7 +299,8 @@ enum class Module(
             url("https://github.com/llvm/llvm-project", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLLVM")
+        library = JNILibrary.create("LibLLVM"),
+        binderConfigOwner = "LLVMCore"
     ),
     LMDB(
         "lmdb",
@@ -312,7 +320,8 @@ enum class Module(
             url("https://github.com/LMDB/lmdb", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLMDB", setupAllocator = true)
+        library = JNILibrary.create("LibLMDB", setupAllocator = true),
+        binderConfigOwner = "LMDB"
     ),
     LZ4(
         "lz4",
@@ -327,13 +336,15 @@ enum class Module(
             url("https://github.com/lz4/lz4", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLZ4", setupAllocator = true)
+        library = JNILibrary.create("LibLZ4", setupAllocator = true),
+        binderConfigOwner = "LZ4"
     ),
     MESHOPTIMIZER(
         "meshoptimizer",
         "org.lwjgl.util.meshoptimizer",
         "Contains bindings to ${url("https://github.com/zeux/meshoptimizer", "meshoptimizer")}, a library that provides algorithms to help optimize meshes.",
-        library = JNILibrary.create("LibMeshOptimizer")
+        library = JNILibrary.create("LibMeshOptimizer"),
+        binderConfigOwner = "MeshOptimizer"
     ),
     MIMALLOC(
         "mimalloc",
@@ -356,13 +367,15 @@ enum class Module(
             url("https://microsoft.github.io/mimalloc/topics.html", "Documentation"),
             url("https://github.com/microsoft/mimalloc", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "mimalloc"
     ),
     MSDFGEN(
         "msdfgen",
         "org.lwjgl.util.msdfgen",
         "Contains bindings to ${url("https://github.com/Chlumsky/msdfgen", "msdfgen")}, a multi-channel signed distance field generator library.",
-        library = JNILibrary.create("LibMsdfGen")
+        library = JNILibrary.create("LibMsdfGen"),
+        binderConfigOwner = "MSDFGen"
     ),
     NANOVG(
         "nanovg",
@@ -371,7 +384,8 @@ enum class Module(
         Contains bindings to ${url("https://github.com/memononen/nanovg", "NanoVG")}, a small antialiased vector graphics rendering library for OpenGL. It has
         lean API modeled after HTML5 canvas API. It is aimed to be a practical and fun toolset for building scalable user interfaces and visualizations.
         """,
-        library = JNILibrary.create("LibNanoVG", setupAllocator = true)
+        library = JNILibrary.create("LibNanoVG", setupAllocator = true),
+        binderConfigOwner = "NanoVG"
     ),
     NFD(
         "nfd",
@@ -402,7 +416,8 @@ enum class Module(
             url("https://github.com/Immediate-Mode-UI/Nuklear", "Source Repository")
         )}
         """,
-        library = JNILibrary.simple()
+        library = JNILibrary.simple(),
+        binderConfigOwner = "Nuklear"
     ),
     ODBC(
         "odbc",
@@ -422,8 +437,7 @@ enum class Module(
         ${ul(
             url("https://learn.microsoft.com/en-us/sql/odbc/reference/odbc-programmer-s-reference", "Documentation")
         )}
-        """,
-        CallingConvention.STDCALL
+        """
     ),
     OPENAL(
         "openal",
@@ -446,7 +460,8 @@ enum class Module(
             url("https://www.openal.org/documentation/OpenAL_Programmers_Guide.pdf", "Programmer's Guide"),
             url("https://github.com/kcat/openal-soft", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "ALC"
     ),
     OPENCL(
         "opencl",
@@ -462,7 +477,7 @@ enum class Module(
             url("https://github.com/KhronosGroup/OpenCL-Headers", "Source Repository (headers)")
         )}
         """,
-        CallingConvention.STDCALL
+        binderConfigOwner = "CL"
     ),
     OPENGL(
         "opengl",
@@ -505,8 +520,8 @@ enum class Module(
             url("https://github.com/KhronosGroup/OpenGL-Registry", "Source Repository")
         )}
         """,
-        CallingConvention.STDCALL,
-        library = JNILibrary.create("GL", custom = true)
+        library = JNILibrary.create("GL", custom = true),
+        binderConfigOwner = "GL"
     ),
     OPENGLES(
         "opengles",
@@ -524,8 +539,8 @@ enum class Module(
             url("https://github.com/KhronosGroup/OpenGL-Registry", "Source Repository")
         )}
         """,
-        CallingConvention.STDCALL,
-        library = JNILibrary.create("GLES", custom = true)
+        library = JNILibrary.create("GLES", custom = true),
+        binderConfigOwner = "GLES"
     ),
     OPENXR(
         "openxr",
@@ -543,7 +558,7 @@ enum class Module(
             url("https://github.com/KhronosGroup/OpenXR-SDK", "Source Repository (loader)"),
         )}
         """,
-        CallingConvention.STDCALL
+        binderConfigOwner = "XR"
     ),
     OPUS(
         "opus",
@@ -556,13 +571,15 @@ enum class Module(
             url("https://opus-codec.org/docs/", "Documentation"),
             url("https://github.com/xiph/opus", "Source Repository")
         )}
-        """
+        """,
+        binderConfigOwner = "Opus"
     ),
     PAR(
         "par",
         "org.lwjgl.util.par",
         "Contains bindings to the ${url("https://github.com/prideout/par", "par")} library.",
-        library = JNILibrary.create("LibPar", setupAllocator = true)
+        library = JNILibrary.create("LibPar", setupAllocator = true),
+        binderConfigOwner = "ParShapes"
     ),
     REMOTERY(
         "remotery",
@@ -586,7 +603,8 @@ git branch -D @{-1}""")}"""}()}
 
         Now open {@code vis/index.html} in your favorite browser to view the profiler.
         """,
-        library = JNILibrary.create("LibRemotery")
+        library = JNILibrary.create("LibRemotery"),
+        binderConfigOwner = "Remotery"
     ),
     RENDERDOC(
         "renderdoc",
@@ -612,7 +630,8 @@ git branch -D @{-1}""")}"""}()}
         Contains bindings to the ${url("https://github.com/mjansson/rpmalloc", "rpmalloc")} library. rpmalloc is a public domain cross platform lock free
         thread caching 16-byte aligned memory allocator implemented in C.
         """,
-        library = JNILibrary.create("LibRPmalloc")
+        library = JNILibrary.create("LibRPmalloc"),
+        binderConfigOwner = "RPmalloc"
     ),
     SDL(
         "sdl",
@@ -685,7 +704,8 @@ git branch -D @{-1}""")}"""}()}
             .joinToString(separator = "\n")
         }
         </table>
-        """
+        """,
+        binderConfigOwner = "SDL"
     ),
     SHADERC(
         "shaderc",
@@ -704,7 +724,8 @@ git branch -D @{-1}""")}"""}()}
             "an API supporting standard concurrency patterns across multiple operating systems",
             "increased functionality such as file \\#include support"
         )}
-        """
+        """,
+        binderConfigOwner = "Shaderc"
     ),
     SPNG(
         "spng",
@@ -719,7 +740,8 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/randy408/libspng/", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibSPNG", setupAllocator = true)
+        library = JNILibrary.create("LibSPNG", setupAllocator = true),
+        binderConfigOwner = "SPNG"
     ),
     SPVC(
         "spvc",
@@ -727,7 +749,8 @@ git branch -D @{-1}""")}"""}()}
         """
         Contains bindings to ${url("https://github.com/KhronosGroup/SPIRV-Cross", "SPIRV-Cross")}, a library for performing reflection on SPIR-V and
         disassembling SPIR-V back to high level languages.
-        """
+        """,
+        binderConfigOwner = "Spvc"
     ),
     STB(
         "stb",
@@ -746,7 +769,8 @@ git branch -D @{-1}""")}"""}()}
             "Computing Perlin noise."
         )}
         """,
-        library = JNILibrary.create("LibSTB", setupAllocator = true)
+        library = JNILibrary.create("LibSTB", setupAllocator = true),
+        binderConfigOwner = "STBImage"
     ),
     TINYEXR(
         "tinyexr",
@@ -782,7 +806,8 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibVma", setupAllocator = true, cpp = true)
+        library = JNILibrary.create("LibVma", setupAllocator = true, cpp = true),
+        binderConfigOwner = "Vma"
     ),
     VULKAN(
         "vulkan",
@@ -805,7 +830,7 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/KhronosGroup/Vulkan-Headers", "Source Repository (headers)")
         )}
         """,
-        CallingConvention.STDCALL
+        binderConfigOwner = "VK"
     ),
     XXHASH(
         "xxhash",
@@ -822,7 +847,8 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/Cyan4973/xxHash", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibXXHash", setupAllocator = true)
+        library = JNILibrary.create("LibXXHash", setupAllocator = true),
+        binderConfigOwner = "XXHash"
     ),
     YOGA(
         "yoga",
@@ -850,7 +876,8 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/facebook/yoga", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibYoga")
+        library = JNILibrary.create("LibYoga"),
+        binderConfigOwner = "Yoga"
     ),
     ZSTD(
         "zstd",
@@ -869,7 +896,8 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/facebook/zstd", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibZstd", setupAllocator = true)
+        library = JNILibrary.create("LibZstd", setupAllocator = true),
+        binderConfigOwner = "Zstd"
     );
 
     companion object {

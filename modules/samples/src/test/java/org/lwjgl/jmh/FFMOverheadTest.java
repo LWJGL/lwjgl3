@@ -13,7 +13,6 @@ import java.lang.foreign.*;
 import java.lang.invoke.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.ffm.FFM.*;
 
 /*
@@ -68,6 +67,13 @@ public class FFMOverheadTest {
         .downcallHandle(FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT), Linker.Option.critical(false))
         .bindTo(FUNCTION_NOOP_PARAMS);
 
+    @FFMFunctionAddress
+    interface RawFunctions {
+        RawFunctions INSTANCE = ffmGenerate(RawFunctions.class, ffmConfigBuilder(MethodHandles.lookup()).withChecks(false).build());
+        void noop(MemorySegment functionAddress);
+        void noop_params(MemorySegment functionAddress, @FFMPointer long param0, @FFMPointer long param1, int param2);
+    }
+
     private interface FFMBindings {
         @FFMName("org_lwjgl_system_noop")
         void noop();
@@ -102,17 +108,17 @@ public class FFMOverheadTest {
     private int           param2 = 32;
 
     @Benchmark
-    public void b00_noop_jni() {
-        invokeV(FUNCTION_NOOP.address());
+    public void b00_noop_raw() {
+        RawFunctions.INSTANCE.noop(FUNCTION_NOOP);
     }
 
     @Benchmark
-    public void b10_noop_params_jni() {
-        invokePPV(param0.address(), param1.address(), param2, FUNCTION_NOOP.address());
+    public void b10_noop_params_raw() {
+        RawFunctions.INSTANCE.noop_params(FUNCTION_NOOP_PARAMS, param0.address(), param1.address(), param2);
     }
 
     @Benchmark
-    public void b20_noop_params_checked_jni() {
+    public void b20_noop_params_checked_raw() {
         if (CHECKS) {
             if (MemorySegment.NULL.equals(param0)) {
                 throw new IllegalArgumentException("MemorySegment argument <param0> cannot be NULL");
@@ -121,7 +127,7 @@ public class FFMOverheadTest {
                 throw new IllegalArgumentException("MemorySegment argument <param1> cannot be NULL");
             }
         }
-        invokePPV(param0.address(), param1.address(), param2, FUNCTION_NOOP.address());
+        RawFunctions.INSTANCE.noop_params(FUNCTION_NOOP_PARAMS, param0.address(), param1.address(), param2);
     }
 
     @Benchmark

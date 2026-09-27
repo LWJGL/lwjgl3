@@ -4,7 +4,6 @@
  */
 package org.lwjgl.generator
 
-import org.lwjgl.generator.JNI.generateJavaFFM
 import java.io.*
 import java.lang.reflect.*
 import java.nio.*
@@ -79,7 +78,7 @@ fun main(args: Array<String>) {
 
             // Generate utility classes. These are auto-registered during the process above.
 
-            CountDownLatch(4).let { latch ->
+            CountDownLatch(3).let { latch ->
                 fun submit(work: () -> Unit) {
                     pool.submit {
                         try {
@@ -105,16 +104,6 @@ fun main(args: Array<String>) {
                 submit { generateRegistered("struct", Generator.structs) }
                 submit { generateRegistered("callback", Generator.callbacks) }
                 submit { generateRegistered("custom class", Generator.customClasses) }
-
-                Generator.callbacks.forEach {
-                    if (it.module.enabled)
-                        JNI.register(it)
-                }
-
-                submit {
-                    generateSimple(JNI) { it.generateJava() }
-                    generateSimple(JNI, version = "25", forceSkipNative = true) { it.generateJavaFFM() }
-                }
 
                 latch.await()
             }
@@ -277,9 +266,14 @@ class Generator(private val moduleRoot: String) {
         tokens[module] = packageTokens
         functions[module] = packageFunctions
 
+        for (nativeClass in classes) {
+            for (struct in nativeClass.byValueStructs) {
+                FFMStruct.register(struct.definition)
+            }
+        }
+
         // Generate the template code
         classes.forEach {
-            it.registerFunctions()
             generate(it, max(moduleLastModified, GENERATOR_LAST_MODIFIED))
         }
     }

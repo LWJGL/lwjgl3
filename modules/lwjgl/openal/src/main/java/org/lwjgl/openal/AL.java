@@ -7,16 +7,18 @@ package org.lwjgl.openal;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
 import java.util.*;
 import java.util.function.*;
 
 import static org.lwjgl.openal.AL10.*;
 import static org.lwjgl.openal.EXTThreadLocalContext.*;
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * This class must be used before any OpenAL function is called. It has the following responsibilities:
@@ -44,13 +46,28 @@ import static org.lwjgl.system.MemoryUtil.*;
  */
 public final class AL {
 
+    public static final Binding BINDING = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+
+        @FFMPointer long GetProcAddress(MemorySegment functionAddress, @FFMNullable @FFMPointer long functionName);
+
+        @FFMPointer long GetString(MemorySegment functionAddress, int param);
+
+        int GetError(MemorySegment functionAddress);
+
+        boolean IsExtensionPresent(MemorySegment functionAddress, @FFMNullable @FFMPointer long extensionName);
+    }
+
     private static @Nullable ALCapabilities processCaps;
 
     private static final ThreadLocal<@Nullable ALCapabilities> capabilitiesTLS = new ThreadLocal<>();
 
     private static ICD icd = new ICDStatic();
 
-    private AL() {}
+    private AL() { }
 
     static void init() {
     }
@@ -137,28 +154,28 @@ public final class AL {
         // We'll use alGetProcAddress for both core and extension entry points.
         // To do that, we need to first grab the alGetProcAddress function from
         // the OpenAL native library.
-        var alGetProcAddress = ALC.getFunctionProvider().getFunctionAddress(NULL, "alGetProcAddress");
-        if (alGetProcAddress == NULL) {
+        var alGetProcAddress = ALC.getFunctionProvider().getFunctionSegment(NULL, "alGetProcAddress");
+        if (alGetProcAddress == MemorySegment.NULL) {
             throw new RuntimeException("A core AL function is missing. Make sure that the OpenAL library has been loaded correctly.");
         }
 
         FunctionProvider functionProvider = functionName -> {
-            var address = invokePP(memAddress(functionName), alGetProcAddress);
+            var address = BINDING.GetProcAddress(alGetProcAddress, memAddress(functionName));
             if (address == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("AL", functionName);
             }
             return address;
         };
 
-        var GetString = functionProvider.getFunctionAddress("alGetString");
-        var GetError  = functionProvider.getFunctionAddress("alGetError");
-        var  IsExtensionPresent = functionProvider.getFunctionAddress("alIsExtensionPresent");
-        if (GetString == NULL || GetError == NULL || IsExtensionPresent == NULL) {
+        var GetString          = functionProvider.getFunctionSegment("alGetString");
+        var GetError           = functionProvider.getFunctionSegment("alGetError");
+        var IsExtensionPresent = functionProvider.getFunctionSegment("alIsExtensionPresent");
+        if (GetString == MemorySegment.NULL || GetError == MemorySegment.NULL || IsExtensionPresent == MemorySegment.NULL) {
             throw new IllegalStateException("Core OpenAL functions could not be found. Make sure that the OpenAL library has been loaded correctly.");
         }
 
-        var versionString = memASCIISafe(invokeP(AL_VERSION, GetString));
-        if (versionString == null || invokeI(GetError) != AL_NO_ERROR) {
+        var versionString = memASCIISafe(BINDING.GetString(GetString, AL_VERSION));
+        if (versionString == null || BINDING.GetError(GetError) != AL_NO_ERROR) {
             throw new IllegalStateException("There is no OpenAL context current in the current thread or process.");
         }
 
@@ -183,7 +200,7 @@ public final class AL {
         }
 
         // Parse EXTENSIONS string
-        var extensionsString = memASCIISafe(invokeP(AL_EXTENSIONS, GetString));
+        var extensionsString = memASCIISafe(BINDING.GetString(GetString, AL_EXTENSIONS));
         if (extensionsString != null) {
             var stack = stackGet();
 
@@ -191,7 +208,7 @@ public final class AL {
             while (tokenizer.hasMoreTokens()) {
                 var extName = tokenizer.nextToken();
                 try (var frame = stack.push()) {
-                    if (invokePZ(memAddress(frame.ASCII(extName, true)), IsExtensionPresent)) {
+                    if (BINDING.IsExtensionPresent(IsExtensionPresent, memAddress(frame.ASCII(extName, true)))) {
                         supportedExtensions.add(extName);
                     }
                 }
@@ -220,7 +237,7 @@ public final class AL {
 
     /** Function pointer provider. */
     private interface ICD {
-        default void set(@Nullable ALCapabilities caps) {}
+        default void set(@Nullable ALCapabilities caps) { }
         @Nullable ALCapabilities get();
     }
 

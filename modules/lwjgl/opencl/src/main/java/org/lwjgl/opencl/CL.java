@@ -6,16 +6,19 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 import java.util.*;
 
 import static java.lang.Math.*;
 import static org.lwjgl.opencl.CL10.*;
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * This class loads the OpenCL library (usually via the ICD loader) into the JVM process.
@@ -31,6 +34,27 @@ import static org.lwjgl.system.MemoryUtil.*;
  * be cached in user code.</p>
  */
 public final class CL {
+
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    static final FFMConfig LIBRARY_CONFIG = LazyInit.BINDER_CONFIG;
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+
+        int GetPlatformIDs(MemorySegment functionAddress, @FFMUnsigned int numEntries, @FFMNullable @FFMPointer long platforms, @FFMNullable @FFMPointer long numPlatforms);
+
+        int GetPlatformInfo(MemorySegment functionAddress, @FFMNullable @FFMPointer long platform, @FFMUnsigned int paramName, @FFMUnsigned long paramValueSize, @FFMNullable @FFMPointer long paramValue, @FFMNullable @FFMPointer long paramValueSizeRet);
+
+        @FFMPointer long GetExtensionFunctionAddress(MemorySegment functionAddress, @FFMNullable @FFMPointer long functionName);
+
+        @FFMPointer long GetExtensionFunctionAddressForPlatform(MemorySegment functionAddress, @FFMNullable @FFMPointer long platform, @FFMNullable @FFMPointer long functionName);
+    }
 
     private static @Nullable FunctionProviderLocal functionProvider;
 
@@ -68,20 +92,23 @@ public final class CL {
 
     private static class SharedLibraryCL extends SharedLibrary.Delegate implements FunctionProviderLocal {
 
-        private final long clGetExtensionFunctionAddress;
-        private final long clGetExtensionFunctionAddressForPlatform;
+        private final MemorySegment clGetExtensionFunctionAddress;
+        private final MemorySegment clGetExtensionFunctionAddressForPlatform;
 
         // NULL if multiple platforms are available.
         private final long platform;
 
         SharedLibraryCL(SharedLibrary library) {
-            super(library);
-
-            clGetExtensionFunctionAddress = library.getFunctionAddress("clGetExtensionFunctionAddress");
-            clGetExtensionFunctionAddressForPlatform = library.getFunctionAddress("clGetExtensionFunctionAddressForPlatform");
-            if (clGetExtensionFunctionAddress == NULL && clGetExtensionFunctionAddressForPlatform == NULL) {
+            var clGetExtensionFunctionAddress = library.getFunctionSegment("clGetExtensionFunctionAddress");
+            var clGetExtensionFunctionAddressForPlatform = library.getFunctionSegment("clGetExtensionFunctionAddressForPlatform");
+            if (clGetExtensionFunctionAddress == MemorySegment.NULL && clGetExtensionFunctionAddressForPlatform == MemorySegment.NULL) {
                 throw new IllegalStateException("A core OpenCL function is missing. Make sure that OpenCL is available.");
             }
+
+            this.clGetExtensionFunctionAddress = clGetExtensionFunctionAddress;
+            this.clGetExtensionFunctionAddressForPlatform = clGetExtensionFunctionAddressForPlatform;
+
+            super(library);
 
             /*
             We'll use clGetExtensionFunctionAddress, even if it has been deprecated, because clGetExtensionFunctionAddressForPlatform is pointless
@@ -89,27 +116,27 @@ public final class CL {
             supports OpenCL 1.2 or higher.
             */
             var platform = NULL;
-            if (clGetExtensionFunctionAddressForPlatform != NULL) {
-                var clGetPlatformIDs = library.getFunctionAddress("clGetPlatformIDs");
-                if (clGetPlatformIDs == NULL) {
+            if (clGetExtensionFunctionAddressForPlatform != MemorySegment.NULL) {
+                var clGetPlatformIDs = library.getFunctionSegment("clGetPlatformIDs");
+                if (clGetPlatformIDs == MemorySegment.NULL) {
                     throw new IllegalStateException("A core OpenCL function is missing. Make sure that OpenCL is available.");
                 }
 
                 try (var stack = stackPush()) {
                     var pi = stack.ints(0);
-                    callPPI(0, NULL, memAddress(pi), clGetPlatformIDs);
+                    BINDING.GetPlatformIDs(clGetPlatformIDs, 0, NULL, memAddress(pi));
 
                     var platforms = pi.get(0);
 
                     if (platforms == 1) {
                         var pp = stack.pointers(0);
 
-                        callPPI(1, memAddress(pp), NULL, clGetPlatformIDs);
+                        BINDING.GetPlatformIDs(clGetPlatformIDs, 1, memAddress(pp), NULL);
                         var cl_platform_id = pp.get(0);
                         if (supportsOpenCL12(stack, cl_platform_id)) {
                             platform = cl_platform_id;
                         }
-                    } else if (clGetExtensionFunctionAddress == NULL) {
+                    } else if (clGetExtensionFunctionAddress == MemorySegment.NULL) {
                         throw new IllegalStateException();
                     }
                 }
@@ -118,14 +145,14 @@ public final class CL {
         }
 
         private boolean supportsOpenCL12(MemoryStack stack, long platform) {
-            var clGetPlatformInfo = library.getFunctionAddress("clGetPlatformInfo");
-            if (clGetPlatformInfo == NULL) {
+            var clGetPlatformInfo = library.getFunctionSegment("clGetPlatformInfo");
+            if (clGetPlatformInfo == MemorySegment.NULL) {
                 return false;
             }
 
             var pp = stack.mallocPointer(1);
 
-            var errcode = callPPPPI(platform, CL_PLATFORM_VERSION, 0L, NULL, memAddress(pp), clGetPlatformInfo);
+            var errcode = BINDING.GetPlatformInfo(clGetPlatformInfo, platform, CL_PLATFORM_VERSION, 0L, NULL, memAddress(pp));
             if (errcode != CL_SUCCESS) {
                 return false;
             }
@@ -134,7 +161,7 @@ public final class CL {
 
             var version = stack.malloc(bytes);
 
-            errcode = callPPPPI(platform, CL_PLATFORM_VERSION, (long)bytes, memAddress(version), NULL, clGetPlatformInfo);
+            errcode = BINDING.GetPlatformInfo(clGetPlatformInfo, platform, CL_PLATFORM_VERSION, (long)bytes, memAddress(version), NULL);
             if (errcode != CL_SUCCESS) {
                 return false;
             }
@@ -148,8 +175,8 @@ public final class CL {
             var nameEncoded = memAddress(functionName);
 
             var address = platform == NULL
-                ? callPP(nameEncoded, clGetExtensionFunctionAddress)
-                : callPPP(platform, nameEncoded, clGetExtensionFunctionAddressForPlatform);
+                ? BINDING.GetExtensionFunctionAddress(clGetExtensionFunctionAddress, nameEncoded)
+                : BINDING.GetExtensionFunctionAddressForPlatform(clGetExtensionFunctionAddressForPlatform, platform, nameEncoded);
 
             if (address == NULL) {
                 address = library.getFunctionAddress(functionName);
@@ -163,7 +190,7 @@ public final class CL {
 
         @Override
         public long getFunctionAddress(long handle, ByteBuffer functionName) {
-            var address = callPPP(handle, memAddress(functionName), clGetExtensionFunctionAddressForPlatform);
+            var address = BINDING.GetExtensionFunctionAddressForPlatform(clGetExtensionFunctionAddressForPlatform, handle, memAddress(functionName));
             return address != NULL ? address : getFunctionAddress(functionName);
         }
     }
@@ -328,7 +355,6 @@ public final class CL {
             }
         }
     }
-
 
     private static String getPlatformInfoStringASCII(long cl_platform_id, int param_name) {
         try (var stack = stackPush()) {

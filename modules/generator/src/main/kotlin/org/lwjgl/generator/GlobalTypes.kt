@@ -21,7 +21,7 @@ val double = PrimitiveType("double", PrimitiveMapping.DOUBLE)
 val int8_t = IntegerType("int8_t", PrimitiveMapping.BYTE)
 val uint8_t = IntegerType("uint8_t", PrimitiveMapping.BYTE, unsigned = true)
 val int16_t = IntegerType("int16_t", PrimitiveMapping.SHORT)
-val uint16_t = IntegerType("uint16_t", PrimitiveMapping.SHORT, unsigned = true)
+val uint16_t = IntegerType("uint16_t", PrimitiveMapping.USHORT, unsigned = true)
 val int32_t = IntegerType("int32_t", PrimitiveMapping.INT)
 val uint32_t = IntegerType("uint32_t", PrimitiveMapping.INT, unsigned = true)
 val int64_t = IntegerType("int64_t", PrimitiveMapping.LONG)
@@ -35,7 +35,7 @@ val uintptr_t = IntegerType("uintptr_t", PrimitiveMapping.POINTER, unsigned = tr
 val va_list = "va_list".handle
 
 val unsigned_char = IntegerType("unsigned char", PrimitiveMapping.BYTE, unsigned = true)
-val unsigned_short = IntegerType("unsigned short", PrimitiveMapping.SHORT, unsigned = true)
+val unsigned_short = IntegerType("unsigned short", PrimitiveMapping.USHORT, unsigned = true)
 val unsigned_int = IntegerType("unsigned int", PrimitiveMapping.INT, unsigned = true)
 val unsigned_long = IntegerType("unsigned long", PrimitiveMapping.CLONG, unsigned = true)
 val unsigned_long_int = IntegerType("unsigned long int", PrimitiveMapping.CLONG, unsigned = true)

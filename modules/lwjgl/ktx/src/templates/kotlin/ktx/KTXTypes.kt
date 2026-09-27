@@ -12,7 +12,7 @@ val KTX_BINDING = simpleBinding(
     libraryExpression = """Configuration.KTX_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("ktx"))""",
     bundledWithLWJGL = true
 )
-val KTX_BINDING_DELEGATE = KTX_BINDING.delegate("KTX.getLibrary()")
+val KTX_BINDING_DELEGATE = KTX_BINDING.delegate("KTX.getLibrary()", "KTX.LIBRARY_CONFIG")
 
 val ktx_bool_t = typedef(bool, "ktx_bool_t")
 val ktx_uint8_t = typedef(uint8_t, "ktx_uint8_t")
@@ -115,9 +115,7 @@ val PFNKTXITERCB = Module.KTX.callback {
         nullable..opaque_p("userdata"),
 
         nativeType = "PFNKTXITERCB"
-    ) {
-        callingConvention = CallingConvention.DEFAULT
-    }
+    )
 }
 
 val ktxTexture_vtbl = struct(Module.KTX, "ktxTexture_vtbl", nativeName = "struct ktxTexture_vtbl", mutable = false) {
@@ -411,35 +409,35 @@ val ktxVulkanFunctions = struct(Module.KTX, "ktxVulkanFunctions") {
         VKCapabilitiesDevice   dc = device.getCapabilities();
         this
             .vkGetInstanceProcAddr(VK.getFunctionProvider().getFunctionAddress("vkGetInstanceProcAddr"))
-            .vkGetDeviceProcAddr(dc.vkGetDeviceProcAddr)
-            .vkAllocateCommandBuffers(dc.vkAllocateCommandBuffers)
-            .vkAllocateMemory(dc.vkAllocateMemory)
-            .vkBeginCommandBuffer(dc.vkBeginCommandBuffer)
-            .vkBindBufferMemory(dc.vkBindBufferMemory)
-            .vkBindImageMemory(dc.vkBindImageMemory)
-            .vkCmdBlitImage(dc.vkCmdBlitImage)
-            .vkCmdCopyBufferToImage(dc.vkCmdCopyBufferToImage)
-            .vkCmdPipelineBarrier(dc.vkCmdPipelineBarrier)
-            .vkCreateImage(dc.vkCreateImage)
-            .vkDestroyImage(dc.vkDestroyImage)
-            .vkCreateBuffer(dc.vkCreateBuffer)
-            .vkDestroyBuffer(dc.vkDestroyBuffer)
-            .vkCreateFence(dc.vkCreateFence)
-            .vkDestroyFence(dc.vkDestroyFence)
-            .vkEndCommandBuffer(dc.vkEndCommandBuffer)
-            .vkFreeCommandBuffers(dc.vkFreeCommandBuffers)
-            .vkFreeMemory(dc.vkFreeMemory)
-            .vkGetBufferMemoryRequirements(dc.vkGetBufferMemoryRequirements)
-            .vkGetImageMemoryRequirements(dc.vkGetImageMemoryRequirements)
-            .vkGetImageSubresourceLayout(dc.vkGetImageSubresourceLayout)
-            .vkGetPhysicalDeviceImageFormatProperties(ic.vkGetPhysicalDeviceImageFormatProperties)
-            .vkGetPhysicalDeviceFormatProperties(ic.vkGetPhysicalDeviceFormatProperties)
-            .vkGetPhysicalDeviceMemoryProperties(ic.vkGetPhysicalDeviceMemoryProperties)
-            .vkMapMemory(dc.vkMapMemory)
-            .vkQueueSubmit(dc.vkQueueSubmit)
-            .vkQueueWaitIdle(dc.vkQueueWaitIdle)
-            .vkUnmapMemory(dc.vkUnmapMemory)
-            .vkWaitForFences(dc.vkWaitForFences);
+            .vkGetDeviceProcAddr(dc.vkGetDeviceProcAddr.address())
+            .vkAllocateCommandBuffers(dc.vkAllocateCommandBuffers.address())
+            .vkAllocateMemory(dc.vkAllocateMemory.address())
+            .vkBeginCommandBuffer(dc.vkBeginCommandBuffer.address())
+            .vkBindBufferMemory(dc.vkBindBufferMemory.address())
+            .vkBindImageMemory(dc.vkBindImageMemory.address())
+            .vkCmdBlitImage(dc.vkCmdBlitImage.address())
+            .vkCmdCopyBufferToImage(dc.vkCmdCopyBufferToImage.address())
+            .vkCmdPipelineBarrier(dc.vkCmdPipelineBarrier.address())
+            .vkCreateImage(dc.vkCreateImage.address())
+            .vkDestroyImage(dc.vkDestroyImage.address())
+            .vkCreateBuffer(dc.vkCreateBuffer.address())
+            .vkDestroyBuffer(dc.vkDestroyBuffer.address())
+            .vkCreateFence(dc.vkCreateFence.address())
+            .vkDestroyFence(dc.vkDestroyFence.address())
+            .vkEndCommandBuffer(dc.vkEndCommandBuffer.address())
+            .vkFreeCommandBuffers(dc.vkFreeCommandBuffers.address())
+            .vkFreeMemory(dc.vkFreeMemory.address())
+            .vkGetBufferMemoryRequirements(dc.vkGetBufferMemoryRequirements.address())
+            .vkGetImageMemoryRequirements(dc.vkGetImageMemoryRequirements.address())
+            .vkGetImageSubresourceLayout(dc.vkGetImageSubresourceLayout.address())
+            .vkGetPhysicalDeviceImageFormatProperties(ic.vkGetPhysicalDeviceImageFormatProperties.address())
+            .vkGetPhysicalDeviceFormatProperties(ic.vkGetPhysicalDeviceFormatProperties.address())
+            .vkGetPhysicalDeviceMemoryProperties(ic.vkGetPhysicalDeviceMemoryProperties.address())
+            .vkMapMemory(dc.vkMapMemory.address())
+            .vkQueueSubmit(dc.vkQueueSubmit.address())
+            .vkQueueWaitIdle(dc.vkQueueWaitIdle.address())
+            .vkUnmapMemory(dc.vkUnmapMemory.address())
+            .vkWaitForFences(dc.vkWaitForFences.address());
         return this;
     }""")
 }

@@ -21,20 +21,20 @@ val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
         "SANDBOX_MACOS".enum
     )
 
-    IgnoreMissing..void(
+    void(
         "SetWindowsMessageHook",
 
         nullable..SDL_WindowsMessageHook("callback"),
         nullable..opaque_p("userdata")
     )
 
-    IgnoreMissing..int(
+    int(
         "GetDirect3D9AdapterIndex",
 
         SDL_DisplayID("displayID")
     )
 
-    IgnoreMissing..bool(
+    bool(
         "GetDXGIOutputInfo",
 
         SDL_DisplayID("displayID"),
@@ -42,21 +42,21 @@ val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
         Check(1)..int.p("outputIndex")
     )
 
-    IgnoreMissing..void(
+    void(
         "SetX11EventHook",
 
         nullable..SDL_X11EventHook("callback"),
         nullable..opaque_p("userdata")
     )
 
-    IgnoreMissing..bool(
+    bool(
         "SetLinuxThreadPriority",
 
         Sint64("threadID"),
         int("priority")
     )
 
-    IgnoreMissing..bool(
+    bool(
         "SetLinuxThreadPriorityAndPolicy",
 
         Sint64("threadID"),
@@ -64,7 +64,7 @@ val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
         int("schedPolicy")
     )
 
-    /*IgnoreMissing..bool(
+    /*bool(
         "SetiOSAnimationCallback",
 
         SDL_Window.p("window"),
@@ -73,73 +73,73 @@ val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
         nullable..opaque_p("callbackParam")
     )
 
-    IgnoreMissing..void(
+    void(
         "SetiOSEventPump",
 
         bool("enabled")
     )*/
 
-    /*IgnoreMissing..opaque_p(
+    /*opaque_p(
         "GetAndroidJNIEnv",
 
         void()
     )
 
-    IgnoreMissing..opaque_p(
+    opaque_p(
         "GetAndroidActivity",
 
         void()
     )
 
-    IgnoreMissing..int(
+    int(
         "GetAndroidSDKVersion",
 
         void()
     )
 
-    IgnoreMissing..bool(
+    bool(
         "IsChromebook",
 
         void()
     )
 
-    IgnoreMissing..bool(
+    bool(
         "IsDeXMode",
 
         void()
     )
 
-    IgnoreMissing..void(
+    void(
         "SendAndroidBackButton",
 
         void()
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetAndroidInternalStoragePath",
 
         void()
     )
 
-    IgnoreMissing..Uint32(
+    Uint32(
         "GetAndroidExternalStorageState",
 
         void()
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetAndroidExternalStoragePath",
 
         void()
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetAndroidCachePath",
 
         void()
     )
 
-    IgnoreMissing..bool(
+    bool(
         "RequestAndroidPermission",
 
         charUTF8.const.p("permission"),
@@ -147,7 +147,7 @@ val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
         nullable..opaque_p("userdata")
     )
 
-    IgnoreMissing..bool(
+    bool(
         "ShowAndroidToast",
 
         charUTF8.const.p("message"),
@@ -157,7 +157,7 @@ val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
         int("yoffset")
     )
 
-    IgnoreMissing..bool(
+    bool(
         "SendAndroidMessage",
 
         Uint32("command"),
@@ -181,13 +181,13 @@ val SDL_system = "SDLSystem".nativeClassSDL("SDL_system") {
     void("OnApplicationDidEnterForeground", void())
     void("OnApplicationDidChangeStatusBarOrientation", void())*/
 
-    /*IgnoreMissing..bool(
+    /*bool(
         "GetGDKTaskQueue",
 
         Check(1)..XTaskQueueHandle.p("outTaskQueue")
     )
 
-    IgnoreMissing..bool(
+    bool(
         "GetGDKDefaultUser",
 
         Check(1)..XUserHandle.p("outUserHandle")

@@ -63,7 +63,7 @@ public class Gears {
         try (var stack = stackPush()) {
             var funcs = stack.mallocPointer(4);
 
-            nSDL_GetMemoryFunctions(
+            SDLStdinc.$.GetMemoryFunctions(
                 memAddress(funcs, 0),
                 memAddress(funcs, 1),
                 memAddress(funcs, 2),

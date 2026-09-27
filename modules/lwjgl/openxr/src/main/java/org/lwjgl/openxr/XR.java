@@ -7,14 +7,17 @@ package org.lwjgl.openxr;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.util.*;
 
 import static java.lang.Math.*;
 import static org.lwjgl.openxr.XR10.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * This class loads the OpenXR library into the JVM process.
@@ -23,6 +26,21 @@ import static org.lwjgl.system.MemoryUtil.*;
  * @see Configuration#OPENXR_EXPLICIT_INIT
  */
 public final class XR {
+
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    static final FFMConfig LIBRARY_CONFIG = LazyInit.BINDER_CONFIG;
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+
+        int GetInstanceProcAddr(MemorySegment functionAddress, @FFMNullable @FFMPointer long instance, @FFMNullable @FFMPointer long name, @FFMNullable @FFMPointer long function);
+    }
 
     private static @Nullable FunctionProvider functionProvider;
 
@@ -107,16 +125,16 @@ public final class XR {
 
     static class GlobalCommands {
 
-        final long xrGetInstanceProcAddr;
+        final MemorySegment xrGetInstanceProcAddr;
 
-        final long xrCreateInstance;
-        final long xrEnumerateInstanceExtensionProperties;
-        final long xrEnumerateApiLayerProperties;
-        final long xrInitializeLoaderKHR;
+        final MemorySegment xrCreateInstance;
+        final MemorySegment xrEnumerateInstanceExtensionProperties;
+        final MemorySegment xrEnumerateApiLayerProperties;
+        final MemorySegment xrInitializeLoaderKHR;
 
         GlobalCommands(FunctionProvider library) {
-            xrGetInstanceProcAddr = library.getFunctionAddress("xrGetInstanceProcAddr");
-            if (xrGetInstanceProcAddr == NULL) {
+            xrGetInstanceProcAddr = library.getFunctionSegment("xrGetInstanceProcAddr");
+            if (xrGetInstanceProcAddr == MemorySegment.NULL) {
                 throw new IllegalArgumentException("A critical function is missing. Make sure that OpenXR is available.");
             }
 
@@ -126,17 +144,17 @@ public final class XR {
             xrInitializeLoaderKHR = getFunctionAddress("xrInitializeLoaderKHR", false);
         }
 
-        private long getFunctionAddress(String name) { return getFunctionAddress(name, true); }
-        private long getFunctionAddress(String name, boolean required) {
+        private MemorySegment getFunctionAddress(String name) { return getFunctionAddress(name, true); }
+        private MemorySegment getFunctionAddress(String name, boolean required) {
             try (var stack = stackPush()) {
                 var pp = stack.mallocPointer(1);
 
-                var result = callPPPI(NULL, memAddress(stack.ASCII(name)), pp.address(), xrGetInstanceProcAddr);
+                var result = BINDING.GetInstanceProcAddr(xrGetInstanceProcAddr, NULL, memAddress(stack.ASCII(name)), pp.address());
                 if (result != XR_SUCCESS && required) {
                     throw new IllegalArgumentException("A critical function is missing. Make sure that OpenXR is available.");
                 }
 
-                return result == XR_SUCCESS ? pp.get(0) : NULL;
+                return result == XR_SUCCESS && pp.get(0) != NULL ? MemorySegment.ofAddress(pp.get(0)) : MemorySegment.NULL;
             }
         }
     }

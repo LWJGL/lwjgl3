@@ -182,7 +182,7 @@ val Opus = "Opus".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus
         OpusEncoder.p("st")
     )
 
-    private..int(
+    ctl(
         "encoder_ctl",
 
         OpusEncoder.p("st")
@@ -252,7 +252,7 @@ val Opus = "Opus".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus
         int("decode_fec")
     )
 
-    private..int(
+    ctl(
         "decoder_ctl",
 
         OpusDecoder.p("st")
@@ -288,7 +288,7 @@ val Opus = "Opus".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus
         OpusDREDDecoder.p("dec")
     )
 
-    private..int(
+    ctl(
         "dred_decoder_ctl",
 
         OpusDREDDecoder.p("dred_dec")
@@ -538,195 +538,47 @@ val Opus = "Opus".nativeClass(Module.OPUS, prefix = "OPUS", prefixMethod = "opus
         void()
     )
 
-    javaImport(
-        "org.lwjgl.system.libffi.*",
-        "static org.lwjgl.system.MemoryStack.*",
-        "static org.lwjgl.system.libffi.LibFFI.*"
-    )
-
     customMethod("""
-    public abstract static class CTLRequest {
-        protected final FFICIF cif;
-        protected final int    request;
-
-        CTLRequest(FFICIF cif, int request) {
-            this.cif = cif;
-            this.request = request;
-        }
-
-        abstract int apply(long st, long __functionAddress);
+    /** Common interface for the typed variadic CTL entry points. */
+    public interface CTL {
+        int ctl(long st, int request);
+        int ctl(long st, int request, int value);
+        int ctl(long st, int request, long address);
+        int ctl(long st, int request, long address, int value);
     }
 
-    public static class CTLRequestV extends CTLRequest {
-        private static final FFICIF CIF = apiCreateCIFVar(
-            FFI_DEFAULT_ABI, 2, ffi_type_sint,
-            ffi_type_pointer, ffi_type_sint
-        );
+    public sealed interface CTLRequest permits CTLRequestV, CTLRequestI, CTLRequestP, CTLRequestPI {
+        int request();
 
-        CTLRequestV(int request) {
-            super(CIF, request);
-        }
+        int invoke(CTL binding, long st);
+    }
 
+    public record CTLRequestV(int request) implements CTLRequest {
         @Override
-        int apply(long st, long __functionAddress) {
-            try (MemoryStack stack = stackPush()) {
-                ByteBuffer arguments = stack.malloc(POINTER_SIZE + Integer.BYTES);
-                PointerBuffer.put(arguments, 0, st);
-                arguments.putInt(POINTER_SIZE, request);
-
-                ByteBuffer rvalue = stack.calloc(POINTER_SIZE, POINTER_SIZE);
-
-                long avalues = memAddress(arguments);
-
-                ffi_call(
-                    cif, __functionAddress, rvalue,
-                    stack.mallocPointer(2)
-                        .put(0, avalues)
-                        .put(1, avalues + POINTER_SIZE)
-                );
-                return rvalue.getInt(0);
-            }
+        public int invoke(CTL binding, long st) {
+            return binding.ctl(st, request);
         }
     }
 
-    public static class CTLRequestI extends CTLRequest {
-        private static final FFICIF CIF = apiCreateCIFVar(
-            FFI_DEFAULT_ABI, 2, ffi_type_sint,
-            ffi_type_pointer, ffi_type_sint, ffi_type_sint32
-        );
-
-        private int value;
-
-        CTLRequestI(int request, int value) {
-            super(CIF, request);
-            this.value = value;
-        }
-
+    public record CTLRequestI(int request, int value) implements CTLRequest {
         @Override
-        int apply(long st, long __functionAddress) {
-            try (MemoryStack stack = stackPush()) {
-                ByteBuffer arguments = stack.malloc(POINTER_SIZE + 2 * Integer.BYTES);
-                PointerBuffer.put(arguments, 0, st);
-                arguments.putInt(POINTER_SIZE, request);
-                arguments.putInt(POINTER_SIZE + Integer.BYTES, value);
-
-                ByteBuffer rvalue = stack.calloc(POINTER_SIZE, POINTER_SIZE);
-
-                long avalues = memAddress(arguments);
-
-                ffi_call(
-                    cif, __functionAddress, rvalue,
-                    stack.mallocPointer(3)
-                        .put(0, avalues)
-                        .put(1, avalues + POINTER_SIZE)
-                        .put(2, avalues + POINTER_SIZE + Integer.BYTES)
-                );
-                return rvalue.getInt(0);
-            }
+        public int invoke(CTL binding, long st) {
+            return binding.ctl(st, request, value);
         }
     }
 
-    public static class CTLRequestP extends CTLRequest {
-        private static final FFICIF CIF = apiCreateCIFVar(
-            FFI_DEFAULT_ABI, 2, ffi_type_sint,
-            ffi_type_pointer, ffi_type_sint, ffi_type_pointer
-        );
-
-        private long address;
-
-        CTLRequestP(int request, long address) {
-            super(CIF, request);
-            this.address = address;
-        }
-
+    public record CTLRequestP(int request, long address) implements CTLRequest {
         @Override
-        int apply(long st, long __functionAddress) {
-            try (MemoryStack stack = stackPush()) {
-                ByteBuffer arguments = stack.malloc(POINTER_SIZE * 2 + Integer.BYTES);
-                PointerBuffer.put(arguments, 0, st);
-                PointerBuffer.put(arguments, POINTER_SIZE, address);
-                arguments.putInt(POINTER_SIZE * 2, request);
-
-                ByteBuffer rvalue = stack.calloc(POINTER_SIZE, POINTER_SIZE);
-
-                long avalues = memAddress(arguments);
-
-                ffi_call(
-                    cif, __functionAddress, rvalue,
-                    stack.mallocPointer(3)
-                        .put(0, avalues)
-                        .put(1, avalues + POINTER_SIZE * 2)
-                        .put(2, avalues + POINTER_SIZE)
-                );
-                return rvalue.getInt(0);
-            }
+        public int invoke(CTL binding, long st) {
+            return binding.ctl(st, request, address);
         }
     }
 
-    public static class CTLRequestPI extends CTLRequest {
-        private static final FFICIF CIF = apiCreateCIFVar(
-            FFI_DEFAULT_ABI, 2, ffi_type_sint,
-            ffi_type_pointer, ffi_type_sint, ffi_type_pointer, ffi_type_sint32
-        );
-
-        private long address;
-        private int value;
-
-        CTLRequestPI(int request, long address, int value) {
-            super(CIF, request);
-
-            this.address = address;
-            this.value = value;
-        }
-
+    public record CTLRequestPI(int request, long address, int value) implements CTLRequest {
         @Override
-        int apply(long st, long __functionAddress) {
-            try (MemoryStack stack = stackPush()) {
-                ByteBuffer arguments = stack.malloc(POINTER_SIZE * 2 + Integer.BYTES * 2);
-                PointerBuffer.put(arguments, 0, st);
-                PointerBuffer.put(arguments, POINTER_SIZE, address);
-                arguments.putInt(POINTER_SIZE * 2, request);
-                arguments.putInt(POINTER_SIZE * 2 + Integer.BYTES, value);
-
-                ByteBuffer rvalue = stack.calloc(POINTER_SIZE, POINTER_SIZE);
-
-                long avalues = memAddress(arguments);
-
-                ffi_call(
-                    cif, __functionAddress, rvalue,
-                    stack.mallocPointer(4)
-                        .put(0, avalues)
-                        .put(1, avalues + POINTER_SIZE * 2)
-                        .put(2, avalues + POINTER_SIZE)
-                        .put(3, avalues + POINTER_SIZE * 2 + Integer.BYTES)
-                );
-                return rvalue.getInt(0);
-            }
+        public int invoke(CTL binding, long st) {
+            return binding.ctl(st, request, address, value);
         }
-    }
-
-    public static int opus_encoder_ctl(@NativeType("OpusEncoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.encoder_ctl);
-    }
-
-    public static int opus_encoder_ctl(@NativeType("OpusEncoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.encoder_ctl);
-    }
-
-    public static int opus_decoder_ctl(@NativeType("OpusDecoder *") long st, int request) {
-        return new CTLRequestV(request).apply(st, Functions.decoder_ctl);
-    }
-
-    public static int opus_decoder_ctl(@NativeType("OpusDecoder *") long st, CTLRequest request) {
-        return request.apply(st, Functions.decoder_ctl);
-    }
-
-    public static int opus_dred_decoder_ctl(@NativeType("OpusDredDecoder *") long dred_dec, int request) {
-        return new CTLRequestV(request).apply(dred_dec, Functions.dred_decoder_ctl);
-    }
-
-    public static int opus_dred_decoder_ctl(@NativeType("OpusDredDecoder *") long dred_dec, CTLRequest request) {
-        return request.apply(dred_dec, Functions.dred_decoder_ctl);
     }
 
     public static CTLRequest OPUS_SET_COMPLEXITY(int value) { return new CTLRequestI(OPUS_SET_COMPLEXITY_REQUEST, value); }

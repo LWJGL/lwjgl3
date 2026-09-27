@@ -123,7 +123,7 @@ val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefi
 
     ArrayElementsRoutines("Boolean", jboolean, jbooleanArray)
     ArrayElementsRoutines("Byte", jbyte, jbyteArray)
-    ArrayElementsRoutines("Char", IntegerType("jchar", PrimitiveMapping.SHORT, unsigned = true), jcharArray)
+    ArrayElementsRoutines("Char", IntegerType("jchar", PrimitiveMapping.USHORT, unsigned = true), jcharArray)
     ArrayElementsRoutines("Short", jshort, jshortArray)
     ArrayElementsRoutines("Int", jint, jintArray)
     ArrayElementsRoutines("Long", jlong, jlongArray)
@@ -154,7 +154,7 @@ val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefi
 
     ArrayRegionRoutines("Boolean", jboolean, jbooleanArray)
     ArrayRegionRoutines("Byte", jbyte, jbyteArray)
-    ArrayRegionRoutines("Char", IntegerType("jchar", PrimitiveMapping.SHORT, unsigned = true), jcharArray)
+    ArrayRegionRoutines("Char", IntegerType("jchar", PrimitiveMapping.USHORT, unsigned = true), jcharArray)
     ArrayRegionRoutines("Short", jshort, jshortArray)
     ArrayRegionRoutines("Int", jint, jintArray)
     ArrayRegionRoutines("Long", jlong, jlongArray)

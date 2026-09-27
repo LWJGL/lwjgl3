@@ -7,16 +7,19 @@ package org.lwjgl.openal;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 import java.util.*;
 import java.util.function.*;
 
 import static org.lwjgl.openal.ALC10.*;
 import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * This class must be used before any OpenAL function is called. It has the following responsibilities:
@@ -38,6 +41,27 @@ import static org.lwjgl.system.MemoryUtil.*;
  * @see AL
  */
 public final class ALC {
+
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    static final FFMConfig LIBRARY_CONFIG = LazyInit.BINDER_CONFIG;
+
+    public static final Binding BINDING = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+
+        @FFMPointer long GetProcAddress(MemorySegment functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long functionName);
+
+        void GetIntegerv(MemorySegment functionAddress, @FFMNullable @FFMPointer long device, int param, int size, @FFMNullable @FFMPointer long values);
+
+        @FFMPointer long GetString(MemorySegment functionAddress, @FFMNullable @FFMPointer long device, int param);
+
+        boolean IsExtensionPresent(MemorySegment functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long extensionName);
+    }
 
     private static @Nullable FunctionProviderLocal functionProvider;
 
@@ -67,13 +91,15 @@ public final class ALC {
 
     private static class SharedLibraryAL extends SharedLibrary.Delegate implements FunctionProviderLocal {
 
-        private final long alcGetProcAddress = getFunctionAddress("alcGetProcAddress");
+        private final MemorySegment alcGetProcAddress;
 
         protected SharedLibraryAL(SharedLibrary library) {
-            super(library);
-            if (alcGetProcAddress == NULL) {
+            var alcGetProcAddress = library.getFunctionSegment("alcGetProcAddress");
+            if (alcGetProcAddress == MemorySegment.NULL) {
                 throw new RuntimeException("A core ALC function is missing. Make sure that the OpenAL library has been loaded correctly.");
             }
+            this.alcGetProcAddress = alcGetProcAddress;
+            super(library);
         }
 
         @Override
@@ -87,7 +113,7 @@ public final class ALC {
 
         @Override
         public long getFunctionAddress(long handle, ByteBuffer functionName) {
-            var address = invokePPP(handle, memAddress(functionName), alcGetProcAddress);
+            var address = BINDING.GetProcAddress(alcGetProcAddress, handle, memAddress(functionName));
             if (address == NULL) {
                 address = library.getFunctionAddress(functionName);
             }
@@ -224,11 +250,11 @@ public final class ALC {
 
         // We don't have an ALCCapabilities instance when this method is called
         // so we have to use the native bindings directly.
-        var GetIntegerv        = functionProvider.getFunctionAddress("alcGetIntegerv");
-        var GetString          = functionProvider.getFunctionAddress("alcGetString");
-        var IsExtensionPresent = functionProvider.getFunctionAddress("alcIsExtensionPresent");
+        var GetIntegerv        = functionProvider.getFunctionSegment("alcGetIntegerv");
+        var GetString          = functionProvider.getFunctionSegment("alcGetString");
+        var IsExtensionPresent = functionProvider.getFunctionSegment("alcIsExtensionPresent");
 
-        if (GetIntegerv == NULL || GetString == NULL || IsExtensionPresent == NULL) {
+        if (GetIntegerv == MemorySegment.NULL || GetString == MemorySegment.NULL || IsExtensionPresent == MemorySegment.NULL) {
             throw new IllegalStateException("Core ALC functions could not be found. Make sure that OpenAL has been loaded.");
         }
 
@@ -238,10 +264,10 @@ public final class ALC {
         try (var stack = stackPush()) {
             var version = stack.mallocInt(1);
 
-            invokePPV(device, ALC_MAJOR_VERSION, 1, memAddress(version), GetIntegerv);
+            BINDING.GetIntegerv(GetIntegerv, device, ALC_MAJOR_VERSION, 1, memAddress(version));
             majorVersion = version.get(0);
 
-            invokePPV(device, ALC_MINOR_VERSION, 1, memAddress(version), GetIntegerv);
+            BINDING.GetIntegerv(GetIntegerv, device, ALC_MINOR_VERSION, 1, memAddress(version));
             minorVersion = version.get(0);
         }
 
@@ -261,13 +287,13 @@ public final class ALC {
         }
 
         // Parse EXTENSIONS string
-        var extensionsString = memASCIISafe(invokePP(device, ALC_EXTENSIONS, GetString));
+        var extensionsString = memASCIISafe(BINDING.GetString(GetString, device, ALC_EXTENSIONS));
         if (extensionsString != null) {
             var tokenizer = new StringTokenizer(extensionsString);
             while (tokenizer.hasMoreTokens()) {
                 var extName = tokenizer.nextToken();
                 try (var stack = stackPush()) {
-                    if (invokePPZ(device, memAddress(stack.ASCII(extName, true)), IsExtensionPresent)) {
+                    if (BINDING.IsExtensionPresent(IsExtensionPresent, device, memAddress(stack.ASCII(extName, true)))) {
                         supportedExtensions.add(extName);
                     }
                 }
