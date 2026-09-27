@@ -54,6 +54,26 @@ public class StackTest {
         }
     }
 
+    public void testFailedAllocation() {
+        try (var stack = MemoryStack.create(64).push()) {
+            var first = stack.allocate(16, 8);
+            var pointer = stack.getPointer();
+            expectThrows(IndexOutOfBoundsException.class, () -> stack.allocate(-16, 8));
+            assertEquals(stack.getPointer(), pointer);
+            if (DEBUG) {
+                expectThrows(IllegalArgumentException.class, () -> stack.malloc(Integer.MIN_VALUE, 8));
+                assertEquals(stack.getPointer(), pointer);
+                for (var alignment : new long[]{0, 3, -1, Long.MIN_VALUE}) {
+                    expectThrows(IllegalArgumentException.class, () -> stack.allocate(8, alignment));
+                    assertEquals(stack.getPointer(), pointer);
+                }
+            }
+            expectThrows(IndexOutOfBoundsException.class, () -> stack.allocate(64, 8));
+            assertEquals(stack.getPointer(), pointer);
+            assertEquals(stack.allocate(8, 8).address(), first.address() - 8);
+        }
+    }
+
     public void testExternalMemory() {
         var buffer = memAlloc(32);
         for (var i = 0; i < 8; i++) {

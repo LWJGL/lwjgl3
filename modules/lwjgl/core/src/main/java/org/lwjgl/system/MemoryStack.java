@@ -6,7 +6,9 @@ package org.lwjgl.system;
 
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 import java.util.*;
 
@@ -23,7 +25,7 @@ import static org.lwjgl.system.StackWalkUtil.*;
  * @see Configuration#STACK_SIZE
  * @see Configuration#DEBUG_STACK
  */
-public class MemoryStack extends Pointer.Default implements AutoCloseable {
+public class MemoryStack extends Pointer.Default implements StackAllocator<MemoryStack>, AutoCloseable {
 
     private static final int DEFAULT_STACK_SIZE   = Configuration.STACK_SIZE.get(64) * 1024;
     private static final int DEFAULT_STACK_FRAMES = 8;
@@ -65,7 +67,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     };
 
     @SuppressWarnings({"FieldCanBeLocal", "unused"})
-    private final @Nullable ByteBuffer container;
+    private final @Nullable ByteBuffer    container;
+    private final           MemorySegment segment;
 
     private final int size;
 
@@ -86,6 +89,7 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     protected MemoryStack(@Nullable ByteBuffer container, long address, int size) {
         super(address);
         this.container = container;
+        this.segment = MemorySegment.ofAddress(address).reinterpret(size);
 
         this.size = size;
         this.pointer = address + size;
@@ -315,7 +319,13 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
     }
 
     private static void checkAlignment(int alignment) {
-        if (Integer.bitCount(alignment) != 1) {
+        if (alignment <= 0 || (alignment & (alignment - 1)) != 0) {
+            throw new IllegalArgumentException("Alignment must be a power-of-two value.");
+        }
+    }
+
+    private static void checkAlignment(long alignment) {
+        if (alignment <= 0L || (alignment & (alignment - 1L)) != 0L) {
             throw new IllegalArgumentException("Alignment must be a power-of-two value.");
         }
     }
@@ -367,6 +377,75 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
         var address = nmalloc(alignment, bytes);
         memSet(address, 0, bytes);
         return address;
+    }
+
+    // -------------------------------------------------
+
+    /** Same as {@link Arena#allocate(long)}, but with {@link ValueLayout#ADDRESS} alignment and no zero-initialization. */
+    @Override
+    public MemorySegment allocate(long byteSize) {
+        return allocate(byteSize, POINTER_SIZE);
+    }
+
+    /** Same as {@link Arena#allocate(long, long)}, but without zero-initialization. */
+    @Override
+    public MemorySegment allocate(long byteSize, long byteAlignment) {
+        if (DEBUG) {
+            checkAlignment(byteAlignment);
+        }
+
+        // Align address to the specified alignment
+        var address = (pointer - byteSize) & -byteAlignment;
+
+        var slice = segment.asSlice(address - this.address, byteSize, 1L);
+        pointer = address;
+        return slice;
+    }
+
+    // allocate(MemoryLayout) and allocate(MemoryLayout, long) below have the same implementation
+    // as Arena, the overrides exist simply to document the lack of zero-initialization.
+
+    /** Same as {@link Arena#allocate(MemoryLayout)}, but without zero-initialization. */
+    @Override
+    public MemorySegment allocate(MemoryLayout layout) {
+        Objects.requireNonNull(layout);
+        return allocate(layout.byteSize(), layout.byteAlignment());
+    }
+
+    /** Same as {@link Arena#allocate(MemoryLayout, long)}, but without zero-initialization. */
+    @Override
+    public MemorySegment allocate(MemoryLayout elementLayout, long count) {
+        // TODO: these checks (and the ones in MemoryLayout.sequenceLayout) are overkill, consider eliminating in non-DEBUG mode. (bytecode-gen?)
+        Objects.requireNonNull(elementLayout);
+        if (count < 0) {
+            throw new IllegalArgumentException("Negative array size");
+        }
+        var layout = MemoryLayout.sequenceLayout(count, elementLayout);
+        return allocate(layout.byteSize(), layout.byteAlignment());
+    }
+
+    /** Same as {@link Arena#allocate(long)}. */
+    public MemorySegment calloc(long byteSize) {
+        return allocate(byteSize)
+            .fill((byte)0);
+    }
+
+    /** Same as {@link Arena#allocate(long, long)}. */
+    public MemorySegment calloc(long byteSize, long byteAlignment) {
+        return allocate(byteSize, byteAlignment)
+            .fill((byte)0);
+    }
+
+    /** Same as {@link Arena#allocate(MemoryLayout)}. */
+    public MemorySegment calloc(MemoryLayout layout) {
+        return allocate(layout)
+            .fill((byte)0);
+    }
+
+    /** Same as {@link Arena#allocate(MemoryLayout, long)}. */
+    public MemorySegment calloc(MemoryLayout elementLayout, long count) {
+        return allocate(elementLayout, count)
+            .fill((byte)0);
     }
 
     // -------------------------------------------------

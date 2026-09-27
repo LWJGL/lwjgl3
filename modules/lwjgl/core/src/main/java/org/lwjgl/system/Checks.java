@@ -7,6 +7,7 @@ package org.lwjgl.system;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import static java.util.Objects.*;
@@ -341,6 +342,20 @@ public final class Checks {
         checkBuffer(buf.remaining(), (int)size);
     }
 
+    /**
+     * Helper method to ensure a segment has enough capacity.
+     *
+     * @param segment the segment to check
+     * @param size    the minimum segment capacity
+     *
+     * @throws IllegalArgumentException if {@code segment.byteSize() < size}
+     */
+    public static void check(MemorySegment segment, long size) {
+        if (segment.byteSize() < size) {
+            throwIAE(segment.byteSize(), size);
+        }
+    }
+
     public static void checkSafe(@Nullable Buffer buf, int size) {
         if (buf != null) {
             checkBuffer(buf.remaining(), size);
@@ -402,6 +417,10 @@ public final class Checks {
 
     private static void throwIAE(int bufferSize, int minimumSize) {
         throw new IllegalArgumentException("Number of remaining elements is " + bufferSize + ", must be at least " + minimumSize);
+    }
+
+    private static void throwIAE(long segmentSize, long minimumSize) {
+        throw new IllegalArgumentException("MemorySegment size is " + segmentSize + ", must be at least " + minimumSize);
     }
 
     private static void throwIAEGT(int bufferSize, int maximumSize) {

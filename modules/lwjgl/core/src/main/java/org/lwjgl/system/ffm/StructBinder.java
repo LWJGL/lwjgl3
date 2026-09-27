@@ -64,12 +64,12 @@ public non-sealed interface StructBinder<T> extends GroupBinder<StructLayout, T>
     }
 
     @Override
-    default StructArray<T> malloc(SegmentStack stack, long elementCount) {
+    default StructArray<T> malloc(MemoryStack stack, long elementCount) {
         return new StructArray<>(this, stack.allocate(layout(), elementCount));
     }
 
     @Override
-    default StructArray<T> allocate(SegmentStack stack, long elementCount) {
+    default StructArray<T> allocate(MemoryStack stack, long elementCount) {
         return new StructArray<>(this, stack.calloc(layout(), elementCount));
     }
 
