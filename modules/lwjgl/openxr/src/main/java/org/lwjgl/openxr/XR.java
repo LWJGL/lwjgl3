@@ -136,7 +136,7 @@ public final class XR {
                     throw new IllegalArgumentException("A critical function is missing. Make sure that OpenXR is available.");
                 }
 
-                return pp.get(0);
+                return result == XR_SUCCESS ? pp.get(0) : NULL;
             }
         }
     }
