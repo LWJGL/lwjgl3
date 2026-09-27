@@ -13,6 +13,7 @@ import org.lwjgl.system.macosx.*;
 import org.lwjgl.system.windows.*;
 
 import java.io.*;
+import java.lang.foreign.*;
 import java.lang.reflect.*;
 import java.nio.*;
 import java.nio.file.*;
@@ -40,9 +41,29 @@ public final class APIUtil {
      */
     public static final PrintStream DEBUG_STREAM = getDebugStream();
 
+    /** Size of the native call-state capture buffer. */
+    public static final int CAPTURE_STATE_LAYOUT_SIZE;
+
+    /** Alignment of the native call-state capture buffer. */
+    public static final int CAPTURE_STATE_LAYOUT_ALIGNMENT;
+
+    /** Offset of {@code errno} in the native call-state capture buffer. */
+    public static final long CAPTURE_STATE_OFFSET_errno;
+
+    /** Offset of {@code GetLastError} in the native call-state capture buffer, or -1 on non-Windows platforms. */
+    public static final long CAPTURE_STATE_OFFSET_GetLastError;
+
     private static final Pattern API_VERSION_PATTERN;
 
     static {
+        var captureStateLayout = Linker.Option.captureStateLayout();
+        CAPTURE_STATE_LAYOUT_SIZE = (int)captureStateLayout.byteSize();
+        CAPTURE_STATE_LAYOUT_ALIGNMENT = (int)captureStateLayout.byteAlignment();
+        CAPTURE_STATE_OFFSET_errno = captureStateLayout.byteOffset(MemoryLayout.PathElement.groupElement("errno"));
+        CAPTURE_STATE_OFFSET_GetLastError = Platform.get() == Platform.WINDOWS
+            ? captureStateLayout.byteOffset(MemoryLayout.PathElement.groupElement("GetLastError"))
+            : -1L;
+
         var PREFIX         = "[^\\d\\n\\r]*";
         var VERSION        = "(\\d+)[.](\\d+)(?:[.](\\S+))?";
         var IMPLEMENTATION = "(?:\\s+(.+?))?\\s*";

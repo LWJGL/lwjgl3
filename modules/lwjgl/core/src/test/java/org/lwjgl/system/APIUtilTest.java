@@ -5,13 +5,44 @@
 package org.lwjgl.system;
 
 import org.jspecify.annotations.*;
+import org.lwjgl.system.ffm.*;
 import org.testng.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
+
 import static org.lwjgl.system.APIUtil.*;
+import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.testng.Assert.*;
 
 @Test
 public class APIUtilTest {
+
+    interface CallStateBinding {
+        @FFMCLong long strtol(@FFMCaptureCallState("errno") MemorySegment state, @FFMPointer long string, @FFMNullable @FFMPointer long end, int base);
+    }
+
+    public void testCapturedErrno() {
+        var binding = ffmGenerate(CallStateBinding.class, ffmConfigBuilder(MethodHandles.lookup())
+            .withSymbolLookup(Linker.nativeLinker().defaultLookup())
+            .build());
+
+        try (var stack = stackPush()) {
+            var state = MemorySegment
+                .ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE))
+                .reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+
+            state.fill((byte)0);
+
+            // Overflow a native long on every supported platform to set errno to ERANGE.
+            var string = stack.ASCII("99999999999999999999999999999999999999");
+            binding.strtol(state, memAddress(string), NULL, 10);
+
+            assertNotEquals(state.get(ValueLayout.JAVA_INT, CAPTURE_STATE_OFFSET_errno), 0);
+        }
+    }
 
     public void testParse() {
         test("1.2", 1, 2, null, null);
