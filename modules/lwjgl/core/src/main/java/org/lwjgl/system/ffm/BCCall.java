@@ -9,6 +9,7 @@ import org.lwjgl.system.*;
 import java.lang.classfile.*;
 import java.lang.constant.*;
 import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.lang.reflect.*;
 import java.util.stream.*;
 
@@ -27,10 +28,11 @@ abstract sealed class BCCall
         this.config = config;
     }
 
-    protected static ClassDesc getClassDescWrapper(Method method) {
+    /** Hidden classes belong to the package of the lookup that defines them. */
+    protected static ClassDesc getClassDescWrapper(MethodHandles.Lookup lookup, Method method) {
         var declaringClass = method.getDeclaringClass();
         return ClassDesc.of(
-            declaringClass.getPackageName(),
+            lookup.lookupClass().getPackageName(),
             declaringClass.getSimpleName() + "$" + method.getName() // TODO: do we need to handle multiple overloads?
         );
     }

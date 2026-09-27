@@ -58,7 +58,14 @@ The bootstraping methods for each of these may be found in the `org.lwjgl.system
 * `ffmStruct` for struct binders
 * `ffmUnion` for union binders
 
-Binding interfaces must be associated with an `FFMConfig` instance. Use `ffmConfigBuilder` to create `FFMConfig` instances and `ffmConfig` to register them to the appropriate package or class level scope.
+Each binding is generated with an `FFMConfig` instance. Use `ffmConfigBuilder` to create `FFMConfig` instances and `ffmConfig` to register them to the appropriate package or class level scope.
+
+The generated classes are hidden classes, defined with a `MethodHandles.Lookup` that has full privilege access, usually `MethodHandles.lookup()`. They belong to the package of the lookup class, so they can implement the interfaces that this package can access. Each `FFMConfig` is created with such a lookup, and all bootstrapping methods are overloaded the same way:
+
+* `(Class)` uses the configuration registered for the interface, and its lookup.
+* `(Class, Lookup)` uses a default configuration, created with the lookup.
+* `(Class, FFMConfig)` uses the configuration, and its lookup.
+* `(Class, FFMConfig, Lookup)` uses the configuration, but defines the generated classes with the lookup. It is only needed when a configuration is shared with interfaces that its lookup cannot access, e.g. non-public interfaces in another package.
 
 It is recommended to use static imports for the `FFM` class or methods.
 

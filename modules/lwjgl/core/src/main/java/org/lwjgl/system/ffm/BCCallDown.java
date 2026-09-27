@@ -29,6 +29,8 @@ final class BCCallDown extends BCCall {
     private final Method      method;
     private final Parameter[] parameters;
 
+    private final MethodHandles.Lookup lookup;
+
     private final boolean hasFunctionAddress;
 
     private final @Nullable String nativeName;
@@ -47,10 +49,11 @@ final class BCCallDown extends BCCall {
 
     private final MethodHandle ffm;
 
-    BCCallDown(FFMConfig config, Method method) {
+    BCCallDown(FFMConfig config, Method method, MethodHandles.Lookup lookup) {
         super(config);
 
         this.method = method;
+        this.lookup = lookup;
 
         parameters = method.getParameters();
 
@@ -337,7 +340,7 @@ final class BCCallDown extends BCCall {
 
         var classData = getClassData();
 
-        var thisClass = getClassDescWrapper(method);
+        var thisClass = ClassDesc.of(lookup.lookupClass().getPackageName(), method.getDeclaringClass().getSimpleName() + "$" + method.getName());
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
             startHiddenClass(classBuilder);
 
@@ -545,7 +548,7 @@ final class BCCallDown extends BCCall {
 
         // Store the target handle as class data in the hidden class.
         try {
-            var wrapperLookup = config.lookup.defineHiddenClassWithClassData(bytecode, classData, true);
+            var wrapperLookup = lookup.defineHiddenClassWithClassData(bytecode, classData, true);
             return wrapperLookup.findStatic(
                 wrapperLookup.lookupClass(),
                 method.getName(),

@@ -57,6 +57,25 @@ import static org.lwjgl.system.ffm.BCUtil.*;
  *     <li>{@link #ffmStruct}</li>
  *     <li>{@link #ffmUnion}</li>
  * </ul>
+ *
+ * <h2 id="lookups">Configurations and lookups</h2>
+ *
+ * <p>The bootstrapping methods generate hidden classes, which they define with a {@link MethodHandles.Lookup}. A hidden class belongs to the package, module
+ * and class loader of the lookup class, so it can implement the interfaces that this package can access. The lookup must have full privilege access, e.g.
+ * the result of {@link MethodHandles#lookup()} in the class that bootstraps the bindings.</p>
+ *
+ * <p>Each {@link FFMConfig} is created with such a lookup, see {@link #ffmConfigBuilder}. All bootstrapping methods are overloaded the same way:</p>
+ * <ul>
+ *     <li>{@code (Class)}: uses the configuration registered for the interface with {@link #ffmConfig}, and its lookup.</li>
+ *     <li>{@code (Class, Lookup)}: uses a default configuration, created with the specified lookup.</li>
+ *     <li>{@code (Class, FFMConfig)}: uses the specified configuration, and its lookup.</li>
+ *     <li>{@code (Class, FFMConfig, Lookup)}: uses the specified configuration, but defines the generated classes with the specified lookup. Use it only
+ *     when the configuration is shared with interfaces that its lookup cannot access, e.g. non-public interfaces in another package.</li>
+ * </ul>
+ *
+ * <p>Share a configuration across related bindings to reuse its lookup and binder registry. If library loading must be deferred, create the configuration
+ * independently of the library and supply the symbols with {@link FFMConfig#withSymbolLookup} when the library is available. A configuration does not
+ * expose its lookup.</p>
  */
 public final class FFM {
 
@@ -101,10 +120,10 @@ public final class FFM {
     }
 
     @SuppressWarnings("unchecked")
-    private static <T> T generate(Class<T> bindingInterface, FFMConfig config) throws Exception {
+    private static <T> T generate(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) throws Exception {
         var methods = bindingInterface.getMethods();
 
-        var thisClass = ClassDesc.of(bindingInterface.getPackageName(), bindingInterface.getSimpleName() + "Impl");
+        var thisClass = ClassDesc.of(lookup.lookupClass().getPackageName(), bindingInterface.getSimpleName() + "Impl");
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
             startHiddenClass(classBuilder)
                 .withInterfaceSymbols(bindingInterface.describeConstable().orElseThrow());
@@ -135,7 +154,7 @@ public final class FFM {
         });
 
         return (
-            (Class<T>)(config.lookup
+            (Class<T>)(lookup
                 .defineHiddenClassWithClassData(bytecode, List.of(config, methods), false)
                 .lookupClass())
         )
@@ -152,40 +171,41 @@ public final class FFM {
         if (config.debugGenerator) {
             apiLog("BOOTSTRAPPING DOWNCALL#" + methodIndex + ": " + name);
         }
-        return new BCCallDown(config, method)
+        return new BCCallDown(config, method, lookup)
             .bootstrap();
     }
 
     static Field findBinderField(Class<?> targetType) {
-        Field field = null;
+        // A nested interface may keep its binder on the enclosing class.
+        for (var owner = targetType; owner != null; owner = owner.getEnclosingClass()) {
+            Field field = null;
+            for (var targetField : owner.getDeclaredFields()) {
+                var modifiers = targetField.getModifiers();
 
-        for (var targetField : targetType.getDeclaredFields()) {
-            var modifiers = targetField.getModifiers();
+                if (!(Modifier.isPublic(modifiers) && Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers))) {
+                    continue;
+                }
 
-            if (!(Modifier.isPublic(modifiers) && Modifier.isStatic(modifiers) && Modifier.isFinal(modifiers))) {
-                throw new IllegalStateException(targetType + " is not an interface");
-            }
-
-            var binderType = targetField.getGenericType();
-            if (binderType instanceof ParameterizedType binderTypeGeneric) {
-                var binderTypeArguments = binderTypeGeneric.getActualTypeArguments();
-                if (binderTypeArguments.length == 1 && binderTypeArguments[0].equals(targetType)) {
-                    var binderClass = (Class<?>)binderTypeGeneric.getRawType();
-                    if (GroupBinder.class.isAssignableFrom(binderClass) || UpcallBinder.class.isAssignableFrom(binderClass)) {
-                        if (field != null) {
-                            throw new IllegalStateException("Multiple binder fields found for " + targetType);
+                var binderType = targetField.getGenericType();
+                if (binderType instanceof ParameterizedType binderTypeGeneric) {
+                    var binderTypeArguments = binderTypeGeneric.getActualTypeArguments();
+                    if (binderTypeArguments.length == 1 && binderTypeArguments[0].equals(targetType)) {
+                        var binderClass = (Class<?>)binderTypeGeneric.getRawType();
+                        if (GroupBinder.class.isAssignableFrom(binderClass) || UpcallBinder.class.isAssignableFrom(binderClass)) {
+                            if (field != null) {
+                                throw new IllegalStateException("Multiple binder fields found for " + targetType);
+                            }
+                            field = targetField;
                         }
-                        field = targetField;
                     }
                 }
             }
+            if (field != null) {
+                return field;
+            }
         }
 
-        if (field == null) {
-            throw new IllegalStateException("No binder field found for " + targetType);
-        }
-
-        return field;
+        throw new IllegalStateException("No binder field found for " + targetType);
     }
 
     /** Registers the binder field without initializing its declaring class. Call {@link FFMConfig.BinderField#binder()} to read it. */
@@ -307,25 +327,116 @@ public final class FFM {
     public static final Mapping.Double float64 = jdouble.typedef("double");
 
     /**
-     * Creates a {@link StructBinder} builder for the specified struct interface, with the default state.
+     * Creates a {@link StructBinder} builder for the specified struct interface, using the configuration registered for the interface when the binder is
+     * built.
      *
      * @param structInterface the struct interface
      *
      * @return the struct binder builder
+     *
+     * @see ##lookups Configurations and lookups
      */
     public static <T> StructBinderBuilder<T> ffmStruct(Class<T> structInterface) {
-        return new StructBinderBuilder<>(structInterface);
+        return new StructBinderBuilder<>(structInterface, null, null);
     }
 
     /**
-     * Creates a {@link UnionBinder} builder for the specified union interface, with the default state.
+     * Creates a {@link StructBinder} builder for the specified struct interface, using a default configuration created with the specified lookup.
+     *
+     * @param structInterface the struct interface
+     * @param lookup          a lookup with full privilege access, which defines the generated classes
+     *
+     * @return the struct binder builder
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> StructBinderBuilder<T> ffmStruct(Class<T> structInterface, MethodHandles.Lookup lookup) {
+        return new StructBinderBuilder<>(structInterface, ffmConfigBuilder(lookup).build(), null);
+    }
+
+    /**
+     * Creates a {@link StructBinder} builder for the specified struct interface, using the specified configuration.
+     *
+     * @param structInterface the struct interface
+     * @param config          the binding configuration, whose lookup defines the generated classes
+     *
+     * @return the struct binder builder
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> StructBinderBuilder<T> ffmStruct(Class<T> structInterface, FFMConfig config) {
+        return new StructBinderBuilder<>(structInterface, config, null);
+    }
+
+    /**
+     * Creates a {@link StructBinder} builder for the specified struct interface, using a configuration that is shared with interfaces in other packages.
+     *
+     * @param structInterface the struct interface
+     * @param config          the shared binding configuration
+     * @param lookup          a lookup with full privilege access, which defines the generated classes instead of the lookup of {@code config}
+     *
+     * @return the struct binder builder
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> StructBinderBuilder<T> ffmStruct(Class<T> structInterface, FFMConfig config, MethodHandles.Lookup lookup) {
+        return new StructBinderBuilder<>(structInterface, config, lookup);
+    }
+
+    /**
+     * Creates a {@link UnionBinder} builder for the specified union interface, using the configuration registered for the interface when the binder is built.
      *
      * @param unionInterface the union interface
      *
      * @return the union binder builder
+     *
+     * @see ##lookups Configurations and lookups
      */
     public static <T> UnionBinderBuilder<T> ffmUnion(Class<T> unionInterface) {
-        return new UnionBinderBuilder<>(unionInterface);
+        return new UnionBinderBuilder<>(unionInterface, null, null);
+    }
+
+    /**
+     * Creates a {@link UnionBinder} builder for the specified union interface, using a default configuration created with the specified lookup.
+     *
+     * @param unionInterface the union interface
+     * @param lookup         a lookup with full privilege access, which defines the generated classes
+     *
+     * @return the union binder builder
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> UnionBinderBuilder<T> ffmUnion(Class<T> unionInterface, MethodHandles.Lookup lookup) {
+        return new UnionBinderBuilder<>(unionInterface, ffmConfigBuilder(lookup).build(), null);
+    }
+
+    /**
+     * Creates a {@link UnionBinder} builder for the specified union interface, using the specified configuration.
+     *
+     * @param unionInterface the union interface
+     * @param config         the binding configuration, whose lookup defines the generated classes
+     *
+     * @return the union binder builder
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> UnionBinderBuilder<T> ffmUnion(Class<T> unionInterface, FFMConfig config) {
+        return new UnionBinderBuilder<>(unionInterface, config, null);
+    }
+
+    /**
+     * Creates a {@link UnionBinder} builder for the specified union interface, using a configuration that is shared with interfaces in other packages.
+     *
+     * @param unionInterface the union interface
+     * @param config         the shared binding configuration
+     * @param lookup         a lookup with full privilege access, which defines the generated classes instead of the lookup of {@code config}
+     *
+     * @return the union binder builder
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> UnionBinderBuilder<T> ffmUnion(Class<T> unionInterface, FFMConfig config, MethodHandles.Lookup lookup) {
+        return new UnionBinderBuilder<>(unionInterface, config, lookup);
     }
 
     /**
@@ -345,12 +456,14 @@ public final class FFM {
 
         final Class<T> groupInterface;
         final Field    binderField;
+        final @Nullable FFMConfig config;
+        final MethodHandles.@Nullable Lookup lookup;
 
         @Nullable BiPredicate<T, Object> equals;
         @Nullable ToIntFunction<T>       hashCode;
         @Nullable Function<T, String>    toString;
 
-        protected GroupBinderBuilder(Class<T> groupInterface) {
+        protected GroupBinderBuilder(Class<T> groupInterface, @Nullable FFMConfig config, MethodHandles.@Nullable Lookup lookup) {
             if (!groupInterface.isInterface()) {
                 throw new UnsupportedOperationException("The binder must be parameterized with an interface");
             }
@@ -369,6 +482,8 @@ public final class FFM {
 
             this.groupInterface = groupInterface;
             this.binderField = FFM.findBinderField(groupInterface); // test binder field to report any errors early
+            this.config = config;
+            this.lookup = lookup;
         }
 
         /**
@@ -440,7 +555,7 @@ public final class FFM {
 
     /** A builder for {@link StructBinder} instances. */
     public static final class StructBinderBuilder<T> extends GroupBinderBuilder<T, StructLayout, StructBinder<T>, StructBinderBuilder<T>> {
-        StructBinderBuilder(Class<T> structInterface) { super(structInterface); }
+        StructBinderBuilder(Class<T> structInterface, @Nullable FFMConfig config, MethodHandles.@Nullable Lookup lookup) { super(structInterface, config, lookup); }
         @Override StructBinderBuilder<T> self()       { return this; }
         @Override BCGroup.Kind kind()                 { return BCGroup.Kind.STRUCT; }
 
@@ -458,7 +573,7 @@ public final class FFM {
 
     /** A builder for {@link UnionBinder} instances. */
     public static final class UnionBinderBuilder<T> extends GroupBinderBuilder<T, UnionLayout, UnionBinder<T>, UnionBinderBuilder<T>> {
-        UnionBinderBuilder(Class<T> UnionInterface) { super(UnionInterface); }
+        UnionBinderBuilder(Class<T> UnionInterface, @Nullable FFMConfig config, MethodHandles.@Nullable Lookup lookup) { super(UnionInterface, config, lookup); }
         @Override UnionBinderBuilder<T> self()      { return this; }
         @Override BCGroup.Kind kind()               { return BCGroup.Kind.UNION; }
 
@@ -630,14 +745,64 @@ public final class FFM {
     }
 
     /**
-     * Generates a class that implements the {@link UpcallBinder} interface for the specified upcall interface, then returns a new instance of that class.
+     * Generates a class that implements the {@link UpcallBinder} interface for the specified upcall interface, using the configuration registered for the
+     * interface, then returns a new instance of that class.
      *
      * @param upcallInterface the upcall interface
      *
      * @return the {@code UpcallBinder} implementation
+     *
+     * @see ##lookups Configurations and lookups
      */
     public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface) {
-        return ffmUpcall(upcallInterface, null);
+        var config = getConfig(upcallInterface);
+        return upcall(upcallInterface, config, config.lookup, null);
+    }
+
+    /**
+     * Generates a class that implements the {@link UpcallBinder} interface for the specified upcall interface, using a default configuration created with the
+     * specified lookup, then returns a new instance of that class.
+     *
+     * @param upcallInterface the upcall interface
+     * @param lookup          a lookup with full privilege access, which defines the generated classes
+     *
+     * @return the {@code UpcallBinder} implementation
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, MethodHandles.Lookup lookup) {
+        return upcall(upcallInterface, ffmConfigBuilder(lookup).build(), lookup, null);
+    }
+
+    /**
+     * Generates a class that implements the {@link UpcallBinder} interface for the specified upcall interface, using the specified configuration, then returns
+     * a new instance of that class.
+     *
+     * @param upcallInterface the upcall interface
+     * @param config          the binding configuration, whose lookup defines the generated classes
+     *
+     * @return the {@code UpcallBinder} implementation
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, FFMConfig config) {
+        return upcall(upcallInterface, config, config.lookup, null);
+    }
+
+    /**
+     * Generates a class that implements the {@link UpcallBinder} interface for the specified upcall interface, using a configuration that is shared with
+     * interfaces in other packages, then returns a new instance of that class.
+     *
+     * @param upcallInterface the upcall interface
+     * @param config          the shared binding configuration
+     * @param lookup          a lookup with full privilege access, which defines the generated classes instead of the lookup of {@code config}
+     *
+     * @return the {@code UpcallBinder} implementation
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, FFMConfig config, MethodHandles.Lookup lookup) {
+        return upcall(upcallInterface, config, lookup, null);
     }
 
     /**
@@ -652,14 +817,16 @@ public final class FFM {
      * @return the {@code UpcallBinder} implementation
      */
     public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, @Nullable FFICIF cif) {
+        // LWJGL 3 interop
         var config = getConfig(upcallInterface);
+        return upcall(upcallInterface, config, config.lookup, cif);
+    }
+
+    private static <T> UpcallBinder<T> upcall(Class<T> upcallInterface, FFMConfig config, MethodHandles.Lookup lookup, @Nullable FFICIF cif) {
         if (config.debugGenerator) {
             apiLog("BOOTSTRAPPING UPCALL " + upcallInterface);
         }
-
-        // LWJGL 3 interop
-        return new BCCallUp(config, upcallInterface, cif)
-            .bootstrap();
+        return new BCCallUp(config, lookup, upcallInterface, cif).bootstrap();
     }
 
     /**
@@ -713,17 +880,19 @@ public final class FFM {
     }
 
     /**
-     * Generates a class that implements the specified binding interface, using the {@link FFMConfig} registered for this interface.
+     * Generates a class that implements the specified binding interface, using the configuration registered for the interface.
      *
      * @param bindingInterface the binding interface
      *
      * @return the generated binding implementation
      *
      * @throws IllegalStateException if no {@code FFMConfig} is registered for the specified interface
+     * @see ##lookups Configurations and lookups
      */
     public static <T> T ffmGenerate(Class<T> bindingInterface) {
         try {
-            return generate(bindingInterface, getConfig(bindingInterface));
+            var config = getConfig(bindingInterface);
+            return generate(bindingInterface, config, config.lookup);
         } catch (RuntimeException | Error e) {
             throw e;
         } catch (Throwable t) {
@@ -732,18 +901,55 @@ public final class FFM {
     }
 
     /**
-     * Generates a class that implements the specified binding interface, using the specified {@link FFMConfig}.
+     * Generates a class that implements the specified binding interface, using a default configuration created with the specified lookup.
+     *
+     * <p>The default configuration has no {@link SymbolLookup}, so all functions must be called through explicit addresses, see
+     * {@link FFMFunctionAddress}.</p>
      *
      * @param bindingInterface the binding interface
-     * @param config           the binding configuration
+     * @param lookup           a lookup with full privilege access, which defines the generated classes
      *
      * @return the generated binding implementation
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> T ffmGenerate(Class<T> bindingInterface, MethodHandles.Lookup lookup) {
+        return ffmGenerate(bindingInterface, ffmConfigBuilder(lookup).build());
+    }
+
+    /**
+     * Generates a class that implements the specified binding interface, using the specified configuration.
+     *
+     * @param bindingInterface the binding interface
+     * @param config           the binding configuration, whose lookup defines the generated classes
+     *
+     * @return the generated binding implementation
+     *
+     * @see ##lookups Configurations and lookups
      */
     public static <T> T ffmGenerate(Class<T> bindingInterface, FFMConfig config) {
+        return ffmGenerate(bindingInterface, config, config.lookup);
+    }
+
+    /**
+     * Generates a class that implements the specified binding interface, using a configuration that is shared with interfaces in other packages.
+     *
+     * <p>Bindings in different packages or modules may share a configuration, including the binders registered with it. Use this method only for interfaces
+     * that the lookup of the configuration cannot access, otherwise use {@link #ffmGenerate(Class, FFMConfig)}.</p>
+     *
+     * @param bindingInterface the binding interface
+     * @param config           the shared binding configuration
+     * @param lookup           a lookup with full privilege access, which defines the generated classes instead of the lookup of {@code config}
+     *
+     * @return the generated binding implementation
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> T ffmGenerate(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) {
         // automatically register binding config
         var previous = BINDING_CONFIGS.put(bindingInterface, config);
         try {
-            return generate(bindingInterface, config);
+            return generate(bindingInterface, config, lookup);
         } catch (RuntimeException | Error e) {
             throw e;
         } catch (Throwable t) {
@@ -927,7 +1133,16 @@ public final class FFM {
         }
     }
 
-    /** Creates a builder for {@link FFMConfig} instances, with the default state. */
+    /**
+     * Creates a builder for {@link FFMConfig} instances, with the default state.
+     *
+     * @param lookup a lookup with full privilege access, usually {@code MethodHandles.lookup()}. It defines the classes generated with the configuration, which
+     *               belong to its package.
+     *
+     * @return the configuration builder
+     *
+     * @see ##lookups Configurations and lookups
+     */
     public static FFMConfigBuilder ffmConfigBuilder(MethodHandles.Lookup lookup) {
         return new FFMConfigBuilder(lookup);
     }

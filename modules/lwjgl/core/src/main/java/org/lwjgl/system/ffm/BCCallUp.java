@@ -10,6 +10,7 @@ import org.lwjgl.system.libffi.*;
 import java.lang.classfile.*;
 import java.lang.constant.*;
 import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.lang.reflect.*;
 import java.util.*;
 
@@ -29,6 +30,9 @@ final class BCCallUp extends BCCall {
 
     private final Class<?> upcallInterface;
 
+    /** Defines the generated classes. */
+    private final MethodHandles.Lookup lookup;
+
     private final Method      method;
     private final Parameter[] parameters;
 
@@ -39,8 +43,10 @@ final class BCCallUp extends BCCall {
 
     final FunctionDescriptor descriptor;
 
-    BCCallUp(FFMConfig config, Class<?> upcallInterface, @Nullable FFICIF cif) {
+    BCCallUp(FFMConfig config, MethodHandles.Lookup lookup, Class<?> upcallInterface, @Nullable FFICIF cif) {
         super(config);
+
+        this.lookup = lookup;
 
         this.upcallInterface = upcallInterface;
 
@@ -216,7 +222,7 @@ final class BCCallUp extends BCCall {
         var classData = getClassData(switch (featureFlags) {
             case 0 -> {
                 try {
-                    yield config.lookup.unreflect(method);
+                    yield lookup.unreflect(method);
                 } catch (IllegalAccessException e) {
                     throw new RuntimeException(e);
                 }
@@ -224,7 +230,7 @@ final class BCCallUp extends BCCall {
             default -> bridgeDescriptor;
         });
 
-        var thisClass = getClassDescWrapper(method);
+        var thisClass = getClassDescWrapper(lookup, method);
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
             startHiddenClass(classBuilder)
                 .withInterfaceSymbols(CD_UpcallBinder);
@@ -381,7 +387,7 @@ final class BCCallUp extends BCCall {
 
         // Store the target handle as class data in the hidden class.
         try {
-            var wrapperLookup = config.lookup.defineHiddenClassWithClassData(bytecode, classData, true);
+            var wrapperLookup = lookup.defineHiddenClassWithClassData(bytecode, classData, true);
             return ((Class<UpcallBinder<T>>)wrapperLookup.lookupClass())
                 .getDeclaredConstructor()
                 .newInstance();

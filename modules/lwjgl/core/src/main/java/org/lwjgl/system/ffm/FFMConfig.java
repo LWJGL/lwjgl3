@@ -19,6 +19,9 @@ import java.util.function.*;
  *
  * <p>It also acts as a registry for {@link Binder} instances. An opaque pointer accessor can register a binder field before its declaring class
  * is initialized. Requesting the binder from this registry initializes the class if necessary.</p>
+ *
+ * <p>A configuration is created with a {@link MethodHandles.Lookup}, which defines the classes generated with it. The lookup is not exposed, see
+ * {@linkplain FFM##lookups configurations and lookups}.</p>
  */
 public final class FFMConfig {
 
@@ -60,7 +63,7 @@ public final class FFMConfig {
         }
     }
 
-    final ConcurrentHashMap<Class<?>, BinderField> binders = new ConcurrentHashMap<>();
+    final ConcurrentHashMap<Class<?>, BinderField> binders;
 
     final @Nullable Class<? extends Annotation>
                                       nullableAnnotation;
@@ -77,7 +80,7 @@ public final class FFMConfig {
     /**
      * Creates a new binding configuration.
      *
-     * @param lookup           the {@code MethodHandles.Lookup} to use for method handle creation.
+     * @param lookup           the {@code MethodHandles.Lookup} that defines the generated classes.
      * @param symbolLookup     the {@code SymbolLookup} to use. Required if there are functions without the {@link FFMFunctionAddress} annotation.
      * @param traceConsumer    the consumer to use for tracing native function calls. Optional.
      * @param tracingFilter    can be used to limit tracing instrumentation to specific methods. Optional.
@@ -98,6 +101,7 @@ public final class FFMConfig {
     ) {
         this.nullableAnnotation = nullableAnnotation;
         this.lookup = lookup;
+        this.binders = new ConcurrentHashMap<>();
         this.symbolLookup = symbolLookup;
         this.traceConsumer = traceConsumer;
         this.tracingFilter = tracingFilter;
@@ -108,13 +112,27 @@ public final class FFMConfig {
         this.nullableAnnotationOnType = validateNullableAnnotationClass(nullableAnnotation);
     }
 
+    private FFMConfig(FFMConfig config, SymbolLookup symbolLookup) {
+        this.lookup = config.lookup;
+        this.binders = config.binders;
+        this.nullableAnnotation = config.nullableAnnotation;
+        this.nullableAnnotationOnType = config.nullableAnnotationOnType;
+        this.symbolLookup = symbolLookup;
+        this.traceConsumer = config.traceConsumer;
+        this.tracingFilter = config.tracingFilter;
+        this.criticalOverride = config.criticalOverride;
+        this.checks = config.checks;
+        this.debugGenerator = config.debugGenerator;
+    }
+
     /**
-     * Returns the {@link MethodHandles.Lookup} associated with this configuration.
+     * Returns a configuration with the specified symbol lookup, sharing this configuration's binder registry, class lookup and generation settings.
      *
-     * @return the lookup instance
+     * <p>Use a library-independent configuration for structs, unions and callbacks. Once a library has loaded, use this method to supply its symbols
+     * to downcalls. The original configuration does not retain the library or its symbol lookup.</p>
      */
-    public MethodHandles.Lookup getLookup() {
-        return lookup;
+    public FFMConfig withSymbolLookup(SymbolLookup symbolLookup) {
+        return new FFMConfig(this, Objects.requireNonNull(symbolLookup));
     }
 
     /**

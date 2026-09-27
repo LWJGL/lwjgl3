@@ -100,12 +100,14 @@ final class BCGroup {
 
     private static MethodHandles.Lookup bootstrapImplementation(
         FFMConfig config,
+        MethodHandles.Lookup lookup,
         Class<?> groupInterface,
         GroupLayout layout,
         FFM.GroupBinderBuilder<?, ?, ?, ?> builder
     ) {
+        // Hidden classes belong to the package of the lookup that defines them
         var thisClass = ClassDesc.of(
-            groupInterface.getPackageName(),
+            lookup.lookupClass().getPackageName(),
             groupInterface.getSimpleName() + "Impl"
         );
         var bytecode = of().build(thisClass, classBuilder -> {
@@ -273,25 +275,13 @@ final class BCGroup {
                                     default -> throw methodException("Unsupported String getter layout: " + memberLayout, method);
                                 }
                             } else {
-                                String    name;
-                                ClassDesc type;
+                                var binderRef = binderRef(config, builder, groupInterface, returnType);
 
-                                if (returnType == groupInterface) {
-                                    // recursive member
-                                    name = builder.binderField.getName();
-                                    type = builder.kind().binderDesc();
-                                } else {
-                                    var binderField = FFM.lookupBinder(config, returnType);
-                                    name = binderField.field.getName();
-                                    type = groupDesc(binderField);
-                                }
-
-                                var returnTypeDesc = returnType.describeConstable().orElseThrow();
                                 switch (memberLayout) {
                                     case AddressLayout _ -> {
                                         // TODO: check actual target of memberLayout
                                         // pointer to group, dereference memory address
-                                        cb.getstatic(returnTypeDesc, name, type);
+                                        cb.getstatic(binderRef.owner(), binderRef.name(), binderRef.type());
                                         member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long)
                                             .invokeinterface(CD_GroupBinder, isNullable(config, method) ? "ofAddressSafe" : "ofAddress", MTD_Object_long)
                                         /*.checkcast(returnType.describeConstable().orElseThrow())*/
@@ -302,7 +292,7 @@ final class BCGroup {
                                             throw methodException("Nested group members cannot be nullable", method);
                                         }
                                         // nested group, return view of member address
-                                        cb.getstatic(returnTypeDesc, name, type);
+                                        cb.getstatic(binderRef.owner(), binderRef.name(), binderRef.type());
                                         member.buildAddress(cb, thisClass)
                                             .invokeinterface(CD_GroupBinder, "ofAddress", MTD_Object_long)
                                         /*.checkcast(returnType.describeConstable().orElseThrow())*/
@@ -470,26 +460,14 @@ final class BCGroup {
                                     }, MTD_int_String_boolean_long_int)
                                     .pop();
                             } else {
-                                String    name;
-                                ClassDesc type;
+                                var binderRef = binderRef(config, builder, groupInterface, parameterType);
 
-                                if (parameterType == groupInterface) {
-                                    // recursive member
-                                    name = builder.binderField.getName();
-                                    type = builder.kind().binderDesc();
-                                } else {
-                                    var binderField = FFM.lookupBinder(config, parameterType);
-                                    name = binderField.field.getName();
-                                    type = groupDesc(binderField);
-                                }
-
-                                var parameterTypeDesc = parameterType.describeConstable().orElseThrow();
                                 switch (memberLayout) {
                                     case AddressLayout _ -> {
                                         // TODO: check actual target of memberLayout
                                         // pointer to group, put memory address
                                         member.buildSetter(cb, thisClass, ValueLayout.ADDRESS, "putAddress", MTD_void_long_long, bcb -> bcb
-                                            .getstatic(parameterTypeDesc, name, type)
+                                            .getstatic(binderRef.owner(), binderRef.name(), binderRef.type())
                                             .aload(param0)
                                             .invokeinterface(CD_GroupBinder, isNullable(config, parameter) ? "addressOfSafe" : "addressOf", MTD_long_Object));
                                     }
@@ -499,7 +477,7 @@ final class BCGroup {
                                         }
                                         // nested group, copy entire layout
                                         cb
-                                            .getstatic(parameterTypeDesc, name, type)
+                                            .getstatic(binderRef.owner(), binderRef.name(), binderRef.type())
                                             .dup();
                                         member.buildAddress(cb, thisClass)
                                             .invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true)
@@ -700,7 +678,7 @@ final class BCGroup {
 
         // Store constants as class data in the hidden class.
         try {
-            return config.lookup.defineHiddenClassWithClassData(bytecode, List.of(
+            return lookup.defineHiddenClassWithClassData(bytecode, List.of(
                 layout,
                 memBackend(),
                 builder.equals != null ? builder.equals : EMPTY_SLOT,
@@ -837,6 +815,31 @@ final class BCGroup {
             case UnionBinder<?> _ -> CD_UnionBinder;
             case UpcallBinder<?> upcallBinder -> throw new UnsupportedOperationException("Unsupported binder type: " + upcallBinder.getClass());
         };
+    }
+
+    /** The static field that holds the binder of a group member type. */
+    private record BinderRef(
+        String name,
+        ClassDesc owner,
+        ClassDesc type
+    ) { }
+
+    private static BinderRef binderRef(FFMConfig config, FFM.GroupBinderBuilder<?, ?, ?, ?> builder, Class<?> groupInterface, Class<?> memberType) {
+        if (memberType == groupInterface) {
+            // recursive member
+            return new BinderRef(
+                builder.binderField.getName(),
+                builder.binderField.getDeclaringClass().describeConstable().orElseThrow(),
+                builder.kind().binderDesc()
+            );
+        }
+
+        var binderField = FFM.lookupBinder(config, memberType);
+        return new BinderRef(
+            binderField.field.getName(),
+            binderField.field.getDeclaringClass().describeConstable().orElseThrow(),
+            groupDesc(binderField)
+        );
     }
 
     private static void buildNullPointerCheck(CodeBuilder cb) {
@@ -978,7 +981,8 @@ final class BCGroup {
 
         var kind = builder.kind();
 
-        var config = FFM.getConfig(groupInterface);
+        var config = builder.config == null ? FFM.getConfig(groupInterface) : builder.config;
+        var lookup = builder.lookup == null ? config.lookup : builder.lookup;
 
         // TODO: test each member individually
         var hasTracing   = config.traceConsumer != null/* && (config.tracingFilter == null || config.tracingFilter.test(method))*/;
@@ -990,7 +994,7 @@ final class BCGroup {
             //printDebug(method, parameters, descriptor);
         }
 
-        var implementationLookup = bootstrapImplementation(config, groupInterface, layout, builder);
+        var implementationLookup = bootstrapImplementation(config, lookup, groupInterface, layout, builder);
 
         MethodHandle implementationConstructor;
         MethodHandle implementationAddress;
@@ -1016,7 +1020,7 @@ final class BCGroup {
         }
 
         var binderClass = ClassDesc.of(
-            groupInterface.getPackageName(),
+            lookup.lookupClass().getPackageName(),
             groupInterface.getSimpleName() + "Binder"
         );
         var bytecode = of().build(binderClass, classBuilder -> {
@@ -1093,7 +1097,7 @@ final class BCGroup {
 
         // Store constants as class data in the hidden class.
         try {
-            var wrapperLookup = config.lookup.defineHiddenClassWithClassData(bytecode,
+            var wrapperLookup = lookup.defineHiddenClassWithClassData(bytecode,
                 List.of(
                     layout,
                     memBackend(),
