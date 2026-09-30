@@ -27,11 +27,17 @@ final class BCUtil {
 
     static final Object EMPTY_SLOT = new Object();
 
-    static ClassBuilder startHiddenClass(ClassBuilder classBuilder) {
-        return classBuilder
+    static ClassBuilder startHiddenClass(ClassBuilder classBuilder, boolean defaultConstructor) {
+        var builder = classBuilder
             .withVersion(latestMajorVersion(), latestMinorVersion())
             .withFlags(AccessFlag.PUBLIC, AccessFlag.FINAL)
-            .withSuperclass(CD_Object)
+            .withSuperclass(CD_Object);
+
+        if (!defaultConstructor) {
+            return builder;
+        }
+
+        return builder
             // public <init>() { super(); }
             .withMethod(INIT_NAME, MTD_void, ACC_PUBLIC, mb -> mb
                 .withCode(cb -> cb
@@ -97,6 +103,10 @@ final class BCUtil {
             }
         }
         return name;
+    }
+
+    static boolean hasFunctionAddress(Method method) {
+        return method.isAnnotationPresent(FFMFunctionAddress.class) || method.getDeclaringClass().isAnnotationPresent(FFMFunctionAddress.class);
     }
 
     private static void checkFFMNullableOnPrimitive(AnnotatedElement element, Class<?> type) {

@@ -9,16 +9,13 @@ import org.lwjgl.system.*;
 import org.lwjgl.system.ffm.mapping.*;
 import org.lwjgl.system.libffi.*;
 
-import java.io.*;
 import java.lang.annotation.Annotation;
 import java.lang.classfile.*;
-import java.lang.classfile.attribute.*;
 import java.lang.constant.*;
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.lang.reflect.*;
 import java.nio.charset.*;
-import java.nio.file.*;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.function.*;
@@ -54,6 +51,7 @@ import static org.lwjgl.system.ffm.BCUtil.*;
  * <p>Bootstrapping methods:</p>
  * <ul>
  *     <li>{@link #ffmGenerate}</li>
+ *     <li>{@link #ffmGenerateFactory}</li>
  *     <li>{@link #ffmUpcall}</li>
  *     <li>{@link #ffmStruct}</li>
  *     <li>{@link #ffmUnion}</li>
@@ -122,12 +120,42 @@ public final class FFM {
 
     @SuppressWarnings("unchecked")
     private static <T> T generate(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) throws Exception {
-        var methods = bindingInterface.getMethods();
+        return ((Class<T>)generateClass(bindingInterface, config, lookup, bindingInterface.getMethods(), false).lookupClass())
+            .getDeclaredConstructor()
+            .newInstance();
+    }
 
+    private static MethodHandles.Lookup generateClass(Class<?> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup, Method[] methods, boolean factory) throws IllegalAccessException {
         var thisClass = ClassDesc.of(lookup.lookupClass().getPackageName(), bindingInterface.getSimpleName() + "Impl");
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
-            startHiddenClass(classBuilder)
+            startHiddenClass(classBuilder, !factory)
                 .withInterfaceSymbols(bindingInterface.describeConstable().orElseThrow());
+
+            if (factory) {
+                // Copy targets into trusted final fields; the input array is not retained.
+                var methodTypeDesc = MethodTypeDesc.of(CD_void, CD_MemorySegment.arrayType());
+                classBuilder.withMethod(INIT_NAME, methodTypeDesc, ACC_PUBLIC, mb -> mb.withCode(cb -> {
+                    for (var m = 0; m < methods.length; m++) {
+                        var method = methods[m];
+                        if (!method.isDefault() && !Modifier.isStatic(method.getModifiers()) && !hasFunctionAddress(method)) {
+                            var addressField = "address$" + m;
+                            classBuilder.withField(addressField, CD_MemorySegment, ACC_PRIVATE | ACC_FINAL);
+                            cb
+                                .aload(cb.receiverSlot())
+                                .aload(cb.parameterSlot(0))
+                                .loadConstant(m)
+                                .aaload()
+                                .putfield(thisClass, addressField, CD_MemorySegment);
+                        }
+                    }
+
+                    cb
+                        .aload(cb.receiverSlot())
+                        .invokespecial(CD_Object, INIT_NAME, MTD_void);
+
+                    cb.return_();
+                }));
+            }
 
             for (var m = 0; m < methods.length; m++) {
                 var method = methods[m];
@@ -137,42 +165,50 @@ public final class FFM {
 
                 var methodTypeDesc = getMethodTypeDesc(method);
 
+                var addressField = factory && !hasFunctionAddress(method)
+                    ? "address$" + m
+                    : null;
+
                 var condy = DynamicConstantDesc.<MethodHandle>ofNamed(DMHD_FFM_bootstrapDowncall, method.getName(), CD_MethodHandle, (Integer)m);
                 classBuilder.withMethod(method.getName(), methodTypeDesc, ACC_PUBLIC, mb -> mb.withCode(cb -> {
                     // Do the Condy lookup
                     cb.ldc(condy);
+
+                    if (addressField != null) {
+                        cb
+                            .aload(cb.receiverSlot())
+                            .getfield(thisClass, addressField, CD_MemorySegment);
+                    }
                     // Pass arguments unmodified
                     for (var p = 0; p < methodTypeDesc.parameterCount(); p++) {
                         cb.loadLocal(TypeKind.from(methodTypeDesc.parameterType(p)), cb.parameterSlot(p));
                     }
                     cb
                         // Invoke the generated method handle
-                        .invokevirtual(CD_MethodHandle, "invokeExact", methodTypeDesc)
+                        .invokevirtual(CD_MethodHandle, "invokeExact", addressField != null
+                            ? methodTypeDesc.insertParameterTypes(0, CD_MemorySegment)
+                            : methodTypeDesc)
                         // Return result if non-void, also unmodified
                         .return_(TypeKind.from(methodTypeDesc.returnType()));
                 }));
             }
         });
 
-        return (
-            (Class<T>)(lookup
-                .defineHiddenClassWithClassData(bytecode, List.of(config, methods), false)
-                .lookupClass())
-        )
-            .getDeclaredConstructor()
-            .newInstance();
+        // Initialize default-method interfaces while the binding configuration is registered, before a factory escapes.
+        return lookup.defineHiddenClassWithClassData(bytecode, List.of(config, methods, factory), factory);
     }
 
     /** The Condy boostrap method for downcalls, called the first time the LDC bytecode is executed. [INTERNAL API] */
     @SuppressWarnings("unused")
     public static MethodHandle bootstrapDowncall(MethodHandles.Lookup lookup, String name, Class<?> bootstrapClass, int methodIndex) throws IllegalAccessException {
-        var config = classDataAt(lookup, DEFAULT_NAME, FFMConfig.class, 0);
-        var method = classDataAt(lookup, DEFAULT_NAME, Method[].class, 1)[methodIndex];
+        var config  = classDataAt(lookup, DEFAULT_NAME, FFMConfig.class, 0);
+        var method  = classDataAt(lookup, DEFAULT_NAME, Method[].class, 1)[methodIndex];
+        var factory = classDataAt(lookup, DEFAULT_NAME, Boolean.class, 2);
 
         if (config.debugGenerator) {
             apiLog("BOOTSTRAPPING DOWNCALL#" + methodIndex + ": " + name);
         }
-        return new BCCallDown(config, method, lookup)
+        return new BCCallDown(config, method, lookup, factory)
             .bootstrap();
     }
 
@@ -457,7 +493,9 @@ public final class FFM {
 
         final Class<T> groupInterface;
         final Field    binderField;
+
         final @Nullable FFMConfig config;
+
         final MethodHandles.@Nullable Lookup lookup;
 
         @Nullable BiPredicate<T, Object> equals;
@@ -556,9 +594,12 @@ public final class FFM {
 
     /** A builder for {@link StructBinder} instances. */
     public static final class StructBinderBuilder<T> extends GroupBinderBuilder<T, StructLayout, StructBinder<T>, StructBinderBuilder<T>> {
-        StructBinderBuilder(Class<T> structInterface, @Nullable FFMConfig config, MethodHandles.@Nullable Lookup lookup) { super(structInterface, config, lookup); }
-        @Override StructBinderBuilder<T> self()       { return this; }
-        @Override BCGroup.Kind kind()                 { return BCGroup.Kind.STRUCT; }
+        StructBinderBuilder(Class<T> structInterface, @Nullable FFMConfig config, MethodHandles.@Nullable Lookup lookup) {
+            super(structInterface, config, lookup);
+        }
+
+        @Override StructBinderBuilder<T> self() { return this; }
+        @Override BCGroup.Kind kind()           { return BCGroup.Kind.STRUCT; }
 
         /**
          * Generates a class that implements the {@link StructBinder} interface for the struct type using the current builder state, then returns a new instance
@@ -574,9 +615,12 @@ public final class FFM {
 
     /** A builder for {@link UnionBinder} instances. */
     public static final class UnionBinderBuilder<T> extends GroupBinderBuilder<T, UnionLayout, UnionBinder<T>, UnionBinderBuilder<T>> {
-        UnionBinderBuilder(Class<T> UnionInterface, @Nullable FFMConfig config, MethodHandles.@Nullable Lookup lookup) { super(UnionInterface, config, lookup); }
-        @Override UnionBinderBuilder<T> self()      { return this; }
-        @Override BCGroup.Kind kind()               { return BCGroup.Kind.UNION; }
+        UnionBinderBuilder(Class<T> UnionInterface, @Nullable FFMConfig config, MethodHandles.@Nullable Lookup lookup) {
+            super(UnionInterface, config, lookup);
+        }
+
+        @Override UnionBinderBuilder<T> self() { return this; }
+        @Override BCGroup.Kind kind()          { return BCGroup.Kind.UNION; }
 
         /**
          * Generates a class that implements the {@link UnionBinder} interface for the union type using the current builder state, then returns a new instance
@@ -957,6 +1001,92 @@ public final class FFM {
             throw new RuntimeException(t);
         } finally {
             // reset previous binding config
+            ffmConfig(bindingInterface, previous);
+        }
+    }
+
+    /**
+     * Generates a reusable binding factory, using the configuration registered for the interface.
+     *
+     * @param bindingInterface the binding interface
+     *
+     * @return a factory that reuses one hidden implementation class for all its instances
+     *
+     * @see #ffmGenerateFactory(Class, FFMConfig, MethodHandles.Lookup)
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> BindingFactory<T> ffmGenerateFactory(Class<T> bindingInterface) {
+        return ffmGenerateFactory(bindingInterface, getConfig(bindingInterface));
+    }
+
+    /**
+     * Generates a reusable binding factory, using a default configuration created with the specified lookup.
+     *
+     * @param bindingInterface the binding interface
+     * @param lookup           a lookup with full privilege access, which defines the generated classes
+     *
+     * @return a factory that reuses one hidden implementation class for all its instances
+     *
+     * @see #ffmGenerateFactory(Class, FFMConfig, MethodHandles.Lookup)
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> BindingFactory<T> ffmGenerateFactory(Class<T> bindingInterface, MethodHandles.Lookup lookup) {
+        return ffmGenerateFactory(bindingInterface, ffmConfigBuilder(lookup).build());
+    }
+
+    /**
+     * Generates a reusable binding factory, using the specified configuration.
+     *
+     * @param bindingInterface the binding interface
+     * @param config           the fixed binding configuration, whose lookup defines the generated classes
+     *
+     * @return a factory that reuses one hidden implementation class for all its instances
+     *
+     * @see #ffmGenerateFactory(Class, FFMConfig, MethodHandles.Lookup)
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> BindingFactory<T> ffmGenerateFactory(Class<T> bindingInterface, FFMConfig config) {
+        return ffmGenerateFactory(bindingInterface, config, config.lookup);
+    }
+
+    /**
+     * Generates a reusable binding factory, using a configuration that is shared with interfaces in other packages.
+     *
+     * <p>Only the {@link SymbolLookup} varies between instances created by the factory. Each instance resolves its function addresses eagerly and stores
+     * them in final fields of the hidden implementation class. Downcall handles and any argument/return transformations are linked lazily and shared by all
+     * instances. Methods annotated with {@link FFMFunctionAddress} continue to receive their target as an explicit argument.</p>
+     *
+     * <p>Retain and reuse the returned factory: each call to this method defines a new implementation class. The existing {@link #ffmGenerate} methods
+     * continue to generate independent implementations with lazy symbol resolution.</p>
+     *
+     * @param bindingInterface the binding interface
+     * @param config           the fixed binding configuration; its {@code symbolLookup} is replaced by the lookup supplied to {@link BindingFactory#create}
+     * @param lookup           a lookup with full privilege access, which defines the generated classes instead of the lookup of {@code config}
+     *
+     * @return the reusable binding factory
+     *
+     * @see ##lookups Configurations and lookups
+     */
+    public static <T> BindingFactory<T> ffmGenerateFactory(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) {
+        var previous = BINDING_CONFIGS.put(bindingInterface, config);
+        try {
+            var methods = bindingInterface.getMethods();
+            var symbols = new String[methods.length];
+            for (var m = 0; m < methods.length; m++) {
+                var method = methods[m];
+                if (!method.isDefault() && !Modifier.isStatic(method.getModifiers()) && !hasFunctionAddress(method)) {
+                    symbols[m] = getNativeName(method);
+                }
+            }
+            var implementation = generateClass(bindingInterface, config, lookup, methods, true);
+            return new BindingFactory<>(implementation.findConstructor(
+                implementation.lookupClass(), MethodType.methodType(void.class, MemorySegment[].class)
+            ), symbols);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable t) {
+            throw new RuntimeException(t);
+        } finally {
             ffmConfig(bindingInterface, previous);
         }
     }

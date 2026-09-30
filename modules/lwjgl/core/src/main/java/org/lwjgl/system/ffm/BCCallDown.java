@@ -49,15 +49,27 @@ final class BCCallDown extends BCCall {
 
     private final MethodHandle ffm;
 
-    BCCallDown(FFMConfig config, Method method, MethodHandles.Lookup lookup) {
+    BCCallDown(FFMConfig config, Method method, MethodHandles.Lookup lookup, boolean factory) {
         super(config);
 
         this.method = method;
         this.lookup = lookup;
 
-        parameters = method.getParameters();
+        var parameters      = method.getParameters();
+        var explicitAddress = hasFunctionAddress(method);
+        if (explicitAddress) {
+            if (parameters.length == 0 || parameters[0].getType() != MemorySegment.class) {
+                throw new IllegalStateException("Missing FFMFunctionAddress parameter");
+            }
+            if (DEBUG && Arrays.stream(parameters[0].getAnnotations()).anyMatch(it -> "org.lwjgl.system.ffm".equals(it.annotationType().getPackage().getName()))) {
+                throw new IllegalStateException("FFMFunctionAddress parameters cannot have FFM annotations");
+            }
+            parameters = Arrays.copyOfRange(parameters, 1, parameters.length);
+        }
 
-        hasFunctionAddress = hasFunctionAddress();
+        // Keep the target separate from the parameters transformed below, regardless of how it is supplied.
+        this.parameters = parameters;
+        hasFunctionAddress = explicitAddress || factory;
         nativeName = hasFunctionAddress ? null : getNativeName(method);
 
         featureFlagOffsets = new int[FF_LAST.ordinal()];
@@ -84,24 +96,15 @@ final class BCCallDown extends BCCall {
             var parameter = parameters[i];
 
             if (parameter.getType() == MemorySegment.class) {
-                if (i == 0 && hasFunctionAddress) {
-                    if (DEBUG && Arrays.stream(parameter.getAnnotations()).anyMatch(it -> "org.lwjgl.system.ffm".equals(it.annotationType().getPackage().getName()))) {
-                        throw new IllegalStateException("FFMFunctionAddress parameters cannot have FFM annotations");
-                    }
-                    continue;
-                }
-
                 var ccs = parameter.getAnnotation(FFMCaptureCallState.class);
                 if (ccs != null) {
-                    if (i != (hasFunctionAddress ? 1 : 0) + (allocatorClass != null ? 1 : 0)) {
+                    if (i != (allocatorClass != null ? 1 : 0)) {
                         throw new IllegalStateException("Invalid position of FFMCaptureCallState parameter");
                     }
 
                     captureCallState = Linker.Option.captureCallState(ccs.value());
                     continue;
                 }
-            } else if (i == 0 && hasFunctionAddress) {
-                throw new IllegalStateException("Missing FFMFunctionAddress parameter");
             }
 
             if (parameter.isAnnotationPresent(FFMFirstVariadicArg.class)) {
@@ -112,7 +115,7 @@ final class BCCallDown extends BCCall {
             }
 
             if (SegmentAllocator.class.isAssignableFrom(parameter.getType())) {
-                if (i != (hasFunctionAddress ? 1 : 0)) {
+                if (i != 0) {
                     throw new IllegalStateException("Invalid position of SegmentAllocator/Arena parameter");
                 }
                 allocatorClass = parameter.getType();
@@ -238,12 +241,6 @@ final class BCCallDown extends BCCall {
             .downcallHandle(descriptor, createOptions());
     }
 
-    private boolean hasFunctionAddress() {
-        return
-            method.getAnnotation(FFMFunctionAddress.class) != null ||
-            method.getDeclaringClass().getAnnotation(FFMFunctionAddress.class) != null;
-    }
-
     private Linker.@Nullable Option getFirstVariadicArgOption() {
         var annotation = method.getAnnotation(FFMFirstVariadicArg.class);
         return annotation != null
@@ -318,7 +315,7 @@ final class BCCallDown extends BCCall {
 
     MethodHandle bootstrap() {
         if (config.debugGenerator) {
-            printDebug(method, parameters, descriptor);
+            printDebug(method, method.getParameters(), descriptor);
         }
 
         if (featureFlags != 0) {
@@ -340,19 +337,24 @@ final class BCCallDown extends BCCall {
 
         var classData = getClassData();
 
+        var methodType = methodType(method.getReturnType(), Arrays.stream(parameters).map(Parameter::getType).toArray(Class<?>[]::new));
+        var wrapperType = hasFunctionAddress
+            ? methodType.insertParameterTypes(0, MemorySegment.class)
+            : methodType;
+
         var thisClass = ClassDesc.of(lookup.lookupClass().getPackageName(), method.getDeclaringClass().getSimpleName() + "$" + method.getName());
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
-            startHiddenClass(classBuilder);
+            startHiddenClass(classBuilder, true);
 
             var nativeMethodTypeDesc = ffm.type().describeConstable().orElseThrow();
             if (hasFeature(FF_TRACING)) {
                 trace(classBuilder, nativeMethodTypeDesc);
             }
 
-            var methodTypeDesc = getMethodTypeDesc(method);
+            var methodTypeDesc = methodType.describeConstable().orElseThrow();
 
             classBuilder
-                .withMethod(method.getName(), methodTypeDesc, ACC_PUBLIC | ACC_STATIC, mb -> mb.withCode(cb -> {
+                .withMethod(method.getName(), wrapperType.describeConstable().orElseThrow(), ACC_PUBLIC | ACC_STATIC, mb -> mb.withCode(cb -> {
                     var virtualParameterCount = getVirtualParameterCount();
 
                     if (config.checks) {
@@ -361,7 +363,7 @@ final class BCCallDown extends BCCall {
                             var parameter = parameters[p];
                             var type      = parameter.getType();
                             if ((isPointerType(parameter, type) || needsBinder(type)) && !isNullable(config, parameter)) {
-                                var slot = cb.parameterSlot(p);
+                                var slot = getParameterSlot(cb, p);
 
                                 Opcode ifThenOpcode;
                                 if (type == MemorySegment.class) {
@@ -405,7 +407,7 @@ final class BCCallDown extends BCCall {
                         if (returnAnnotation != null) {
                             returnTransform = BCReturnTransform.create(
                                 bcb,
-                                methodTypeDesc, method, parameters,
+                                methodTypeDesc, method, parameters, hasFunctionAddress ? 1 : 0,
                                 returnAnnotation,
                                 allocatorSlot
                             );
@@ -416,7 +418,9 @@ final class BCCallDown extends BCCall {
                             // Load target handle via Condy, using MethodHandles::classData as the bootstrap method.
                             bcb.ldc(condyCDataAt(CD_MethodHandle, 0));
                         }
-                        if (!hasFunctionAddress) {
+                        if (hasFunctionAddress) {
+                            bcb.aload(bcb.parameterSlot(0));
+                        } else {
                             // Pass the function address manually, to avoid bindTo's additional lambda form.
                             bcb.ldc(condyCDataAt(CD_MemorySegment, 1));
                         }
@@ -428,12 +432,11 @@ final class BCCallDown extends BCCall {
                         }
 
                         // Pass arguments, transform if necessary
-                        //var firstNativeParameterIndex = getFirstNativeParameterIndex();
                         for (var p = 0; p < methodTypeDesc.parameterCount(); p++) {
                             var parameter = parameters[p];
                             var type      = parameter.getType();
 
-                            var slot = bcb.parameterSlot(p);
+                            var slot = getParameterSlot(bcb, p);
 
                             if (SegmentAllocator.class.isAssignableFrom(type)) {
                                 if (hasFeature(FF_BY_VALUE)) {
@@ -552,7 +555,7 @@ final class BCCallDown extends BCCall {
             return wrapperLookup.findStatic(
                 wrapperLookup.lookupClass(),
                 method.getName(),
-                methodType(method.getReturnType(), method.getParameterTypes())
+                wrapperType
             );
         } catch (Error | RuntimeException e) {
             printModel(ClassFile.of().parse(bytecode));
@@ -584,7 +587,7 @@ final class BCCallDown extends BCCall {
         } else {
             // stack.push();
             cb
-                .aload(cb.parameterSlot(hasFunctionAddress ? 1 : 0))
+                .aload(getParameterSlot(cb, 0))
                 .invokeinterface(CD_StackAllocator, "push", MTD_StackAllocator)
                 .pop();
         }
@@ -691,9 +694,6 @@ final class BCCallDown extends BCCall {
 
     private int getVirtualParameterCount() {
         var index = 0;
-        if (hasFunctionAddress) {
-            index++;
-        }
         if (allocatorClass != null) {
             index++;
         }
@@ -703,23 +703,13 @@ final class BCCallDown extends BCCall {
         return index;
     }
 
-    private int getFirstNativeParameterIndex() {
-        var index = 0;
-        if (hasFunctionAddress) {
-            index++;
-        }
-        if (allocatorClass != null) {
-            // TODO: only if there is a struct value returned or passed by-value
-        }
-        if (captureCallState != null) {
-            index++;
-        }
-        return index;
+    private int getParameterSlot(CodeBuilder cb, int parameterIndex) {
+        return cb.parameterSlot(parameterIndex + (hasFunctionAddress ? 1 : 0));
     }
 
     private int getStackSlot(CodeBuilder cb) {
         return allocatorClass != null
-            ? cb.parameterSlot(hasFunctionAddress ? 1 : 0)
+            ? getParameterSlot(cb, 0)
             : cb.allocateLocal(TypeKind.REFERENCE);
     }
 
@@ -727,7 +717,7 @@ final class BCCallDown extends BCCall {
         if (allocatorClass == null || !Arena.class.isAssignableFrom(allocatorClass)) {
             throw new IllegalStateException("Allocating upcalls requires an Arena parameter");
         }
-        return cb.parameterSlot(hasFunctionAddress ? 1 : 0);
+        return getParameterSlot(cb, 0);
     }
 
     private List<Object> getClassData() {

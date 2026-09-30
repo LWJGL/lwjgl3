@@ -1024,7 +1024,7 @@ final class BCGroup {
             groupInterface.getSimpleName() + "Binder"
         );
         var bytecode = of().build(binderClass, classBuilder -> {
-            startHiddenClass(classBuilder)
+            startHiddenClass(classBuilder, true)
                 .withInterfaceSymbols(kind.binderDesc());
 
             var groupDesc       = groupInterface.describeConstable().orElseThrow();

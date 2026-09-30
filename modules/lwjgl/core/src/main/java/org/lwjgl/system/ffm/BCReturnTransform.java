@@ -20,7 +20,7 @@ record BCReturnTransform(
 
     static BCReturnTransform create(
         CodeBuilder cb,
-        MethodTypeDesc methodTypeDesc, Method method, Parameter[] parameters,
+        MethodTypeDesc methodTypeDesc, Method method, Parameter[] parameters, int parameterOffset,
         FFMReturn returnAnnotation, int allocatorSlot
     ) {
         var bufferIndex = returnAnnotation.value();
@@ -60,7 +60,7 @@ record BCReturnTransform(
                 .allocateSingle(cb)
                 .astore(bufferSlot);
         } else {
-            var slot = cb.parameterSlot(sizeInputIndex);
+            var slot = cb.parameterSlot(sizeInputIndex + parameterOffset);
             var kind = TypeKind.from(methodTypeDesc.parameterType(sizeInputIndex));
 
             cb

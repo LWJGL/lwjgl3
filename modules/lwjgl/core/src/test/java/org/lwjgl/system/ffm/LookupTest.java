@@ -20,6 +20,11 @@ public class LookupTest {
     private static final String THIS_PACKAGE   = LookupTest.class.getPackageName();
     private static final String CONFIG_PACKAGE = SharedBindings.class.getPackageName();
 
+    public interface Binding {
+        @FFMName("strlen")
+        long length(@FFMPointer long string);
+    }
+
     @FunctionalInterface
     public interface Callback {
         int invoke(int value);
@@ -49,6 +54,22 @@ public class LookupTest {
             FFM number(int number);
             float real();
         }
+    }
+
+    public void testFactory() {
+        var defaultConfig = ffmGenerateFactory(Binding.class, MethodHandles.lookup());
+        var sharedConfig  = ffmGenerateFactory(Binding.class, SharedBindings.CONFIG);
+
+        var libc = Linker.nativeLinker().defaultLookup();
+        try (var arena = Arena.ofConfined()) {
+            var string = arena.allocateFrom("lookup").address();
+            for (var factory : new BindingFactory<?>[] { defaultConfig, sharedConfig }) {
+                assertEquals(((Binding)factory.create(libc)).length(string), 6L);
+            }
+        }
+
+        assertEquals(defaultConfig.create(libc).getClass().getPackageName(), THIS_PACKAGE);
+        assertEquals(sharedConfig.create(libc).getClass().getPackageName(), CONFIG_PACKAGE);
     }
 
     public void testUpcall() throws Throwable {

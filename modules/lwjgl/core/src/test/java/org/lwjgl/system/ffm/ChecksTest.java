@@ -36,6 +36,21 @@ public class ChecksTest {
         void freeFFMNullable(@FFMNullable MemorySegment ptr);
     }
 
+    @FFMFunctionAddress
+    interface ExplicitDowncall {
+        void invoke(MemorySegment functionAddress);
+    }
+
+    public void testNullFunctionAddressWithoutChecks() {
+        var binding = ffmGenerate(ExplicitDowncall.class, ffmConfigBuilder(MethodHandles.lookup()).withChecks(false).build());
+        assertThrows(IllegalArgumentException.class, () -> binding.invoke(MemorySegment.NULL));
+        assertThrows(IllegalArgumentException.class, () -> binding.invoke(MemorySegment.ofAddress(0L).reinterpret(8L)));
+        assertThrows(NullPointerException.class, () -> {
+            //noinspection DataFlowIssue
+            binding.invoke(null);
+        });
+    }
+
     public void testNullable() {
         var stdlib = ffmGenerate(MyStdlib.class);
 

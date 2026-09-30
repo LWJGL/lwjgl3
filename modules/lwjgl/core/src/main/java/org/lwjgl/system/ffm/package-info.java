@@ -49,6 +49,11 @@
  *     <li>The {@code MethodHandle} instances created via Condy are also treated as constants by the JVM.</li>
  * </ul>
  *
+ * <p>Use {@link org.lwjgl.system.ffm.FFM#ffmGenerateFactory} when multiple instances of the same binding must call different native targets. Retaining one
+ * {@link org.lwjgl.system.ffm.BindingFactory} keeps a single hidden implementation class for all those instances. Each instance eagerly resolves its addresses
+ * through a supplied {@link java.lang.foreign.SymbolLookup} and stores them in final fields. The configuration and lazily linked downcall adapters are shared;
+ * only symbol lookup varies between instances. The generated methods pass their instance's address to the shared adapter.</p>
+ *
  * <p>Downcalls support the specification of 3 virtual parameters, which must be present in a strict order before other parameters:</p>
  * <ul>
  *     <li>
@@ -76,8 +81,8 @@
  * two classes generated:</p>
  * <ul>
  *     <li>The upcall or struct/union implementation itself.</li>
- *     <li>A binder implementation, which is used to allocate and access the corresponding type. The binder instance must be declared as a field in the
- *     interface and functions like a factory API for the type.</li>
+ *     <li>A binder implementation that allocates and accesses instances of the type. Declare the binder as a {@code public static final} field on the
+ *     interface or, for a nested interface, on an enclosing class.</li>
  * </ul>
  * <p>See {@link org.lwjgl.system.ffm.UpcallBinder} and {@link org.lwjgl.system.ffm.GroupBinder} for details.</p>
  */

@@ -232,7 +232,7 @@ final class BCCallUp extends BCCall {
 
         var thisClass = getClassDescWrapper(lookup, method);
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
-            startHiddenClass(classBuilder)
+            startHiddenClass(classBuilder, true)
                 .withInterfaceSymbols(CD_UpcallBinder);
 
             classBuilder
