@@ -10,12 +10,10 @@ plugins {
     signing
 }
 
-val lwjglVersion: String by project
-val signingKeyId: String by project
-val signingKey: String by project
-val signingPassword: String by project
-val sonatypeUsername: String by project
-val sonatypePassword: String by project
+val lwjglVersion = project.property("lwjglVersion") as String
+val signingKeyId = project.property("signingKeyId") as String
+val signingKey = project.property("signingKey") as String
+val signingPassword = project.property("signingPassword") as String
 
 defaultTasks = mutableListOf("publish")
 layout.buildDirectory.set(layout.projectDirectory.dir("bin/MAVEN"))
@@ -332,8 +330,9 @@ fun PublishingExtension.setupRepository() {
 
             if (deployment.type !== BuildType.LOCAL) {
                 credentials {
-                    username = sonatypeUsername
-                    password = sonatypePassword
+                    // looked up here so that LOCAL builds do not require them
+                    username = project.property("sonatypeUsername") as String
+                    password = project.property("sonatypePassword") as String
                 }
             }
         }
