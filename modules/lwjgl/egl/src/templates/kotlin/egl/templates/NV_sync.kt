@@ -33,7 +33,7 @@ val NV_sync = "NVSync".nativeClassEGL("NV_sync", postfix = NV) {
 
         EGLDisplay("dpy"),
         EGLenum("condition"),
-        noneTerminated..EGLint.const.p("attrib_list")
+        nullable..noneTerminated..EGLint.const.p("attrib_list")
     )
 
     EGLBoolean(

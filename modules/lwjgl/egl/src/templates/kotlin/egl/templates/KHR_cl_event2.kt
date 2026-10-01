@@ -19,6 +19,6 @@ val KHR_cl_event2 = "KHRCLEvent2".nativeClassEGL("KHR_cl_event2", postfix = KHR)
 
         EGLDisplay("dpy"),
         EGLenum("type"),
-        noneTerminated..EGLAttribKHR.const.p("attrib_list")
+        nullable..noneTerminated..EGLAttribKHR.const.p("attrib_list")
     )
 }
