@@ -29,7 +29,10 @@ val GLBinding = Generator.register(object : APIBinding(
     APICapabilities.JNI_CAPABILITIES
 ) {
 
-    private val classes by lazy { super.getClasses("GL") }
+    private val classes by lazy {
+        // Platform variants of the same template share capabilities and function pointers.
+        super.getClasses("GL").distinctBy { it.templateName }
+    }
 
     private val functions by lazy {
         classes

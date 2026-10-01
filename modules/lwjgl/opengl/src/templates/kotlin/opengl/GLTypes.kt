@@ -103,7 +103,15 @@ val GLDEBUGPROCARB = Module.OPENGL.callback {
 }
 // ARB_shader_objects
 val GLcharARB = CharType("GLcharARB", CharMapping.UTF8)
-val GLhandleARB = IntegerType("GLhandleARB", PrimitiveMapping.INT, unsigned = true)
+/*
+#ifdef __APPLE__
+    typedef void *GLhandleARB;
+#else
+    typedef unsigned int GLhandleARB;
+#endif
+*/
+val GLhandleARB = typedef(unsigned_int, "GLhandleARB")
+val GLhandleARB_APPLE = "GLhandleARB".handle
 // ARB_sync
 val GLsync = "GLsync".handle
 // EXT_EGL_image_storage
