@@ -234,7 +234,7 @@ class Func(
                 javaMethodType
         ).let {
             if (annotate) {
-                nativeType.annotate(if (nativeType.isReference && has(nullable)) {
+                nativeType.annotate(it, if (nativeType.isReference && has(nullable)) {
                     it.nullable
                 } else {
                     it
@@ -1530,9 +1530,7 @@ class Func(
             else {
                 val space = it.lastIndexOf(' ')
                 val type = it.substring(startIndex = 0, endIndex = space)
-                    .let { type -> if (nullable) type.nullable else type }
-
-                "${nativeType.annotate(type)} ${it.substring(space + 1)}"
+                "${nativeType.annotate(type, if (nullable) type.nullable else type)} ${it.substring(space + 1)}"
             }
         }
     }

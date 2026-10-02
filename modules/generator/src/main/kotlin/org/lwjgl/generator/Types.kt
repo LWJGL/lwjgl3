@@ -583,11 +583,11 @@ internal fun NativeType.annotation(type: String) = if (type == name)
 else
     "@NativeType(\"$name${if (this !is CArrayType<*>) "" else this.def
     }\")"
-internal fun NativeType.annotate(type: String) = annotation(type).let {
+internal fun NativeType.annotate(type: String, text: String = type) = annotation(type).let {
     if (it == null)
-        type
+        text
     else
-        "$it $type"
+        "$it $text"
 }
 
 internal val NativeType.castAddressToPointer
