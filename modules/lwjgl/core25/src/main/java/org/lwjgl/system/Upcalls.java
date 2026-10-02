@@ -146,6 +146,7 @@ final class Upcalls {
 
     private static final MethodHandle WRAP_EXCEPTION_V;
     private static final MethodHandle WRAP_EXCEPTION_B;
+    private static final MethodHandle WRAP_EXCEPTION_C;
     private static final MethodHandle WRAP_EXCEPTION_S;
     private static final MethodHandle WRAP_EXCEPTION_I;
     private static final MethodHandle WRAP_EXCEPTION_J;
@@ -159,6 +160,7 @@ final class Upcalls {
         try {
             WRAP_EXCEPTION_V = lookup.findStatic(Upcalls.class, "wrapExceptionV", MethodType.methodType(void.class, Throwable.class));
             WRAP_EXCEPTION_B = lookup.findStatic(Upcalls.class, "wrapExceptionB", MethodType.methodType(byte.class, Throwable.class));
+            WRAP_EXCEPTION_C = lookup.findStatic(Upcalls.class, "wrapExceptionC", MethodType.methodType(char.class, Throwable.class));
             WRAP_EXCEPTION_S = lookup.findStatic(Upcalls.class, "wrapExceptionS", MethodType.methodType(short.class, Throwable.class));
             WRAP_EXCEPTION_I = lookup.findStatic(Upcalls.class, "wrapExceptionI", MethodType.methodType(int.class, Throwable.class));
             WRAP_EXCEPTION_J = lookup.findStatic(Upcalls.class, "wrapExceptionJ", MethodType.methodType(long.class, Throwable.class));
@@ -174,6 +176,7 @@ final class Upcalls {
         return descriptor.returnLayout()
             .map(it -> switch (it) {
                 case ValueLayout.OfByte _ -> WRAP_EXCEPTION_B;
+                case ValueLayout.OfChar _ -> WRAP_EXCEPTION_C;
                 case ValueLayout.OfShort _ -> WRAP_EXCEPTION_S;
                 case ValueLayout.OfInt _ -> WRAP_EXCEPTION_I;
                 case ValueLayout.OfLong _ -> WRAP_EXCEPTION_J;
@@ -231,6 +234,11 @@ final class Upcalls {
     private static byte wrapExceptionB(Throwable t) {
         wrapException(t);
         return (byte)0;
+    }
+
+    private static char wrapExceptionC(Throwable t) {
+        wrapException(t);
+        return (char)0;
     }
 
     private static short wrapExceptionS(Throwable t) {
