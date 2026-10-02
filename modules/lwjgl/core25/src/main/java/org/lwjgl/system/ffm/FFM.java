@@ -705,6 +705,9 @@ public final class FFM {
      * Runs the specified runnable within the scope of the specified arena. If the bindings generator needs to allocate memory before this method returns, it
      * will use this arena.
      *
+     * <p>Explicitly free each {@link Callback} created in this scope after native code has stopped using it and before closing the arena.
+     * Closing the arena releases the native stubs but leaves the callbacks registered with LWJGL.</p>
+     *
      * <p>This method is used for integration with LWJGL 3 callbacks. It should not be used for custom bindings.</p>
      *
      * @param arena    the arena
@@ -720,6 +723,9 @@ public final class FFM {
     /**
      * Runs the specified operation within the scope of the specified arena. If the bindings generator needs to allocate memory before this method returns, it
      * will use this arena.
+     *
+     * <p>Explicitly free each {@link Callback} created in this scope after native code has stopped using it and before closing the arena.
+     * Closing the arena releases the native stubs but leaves the callbacks registered with LWJGL.</p>
      *
      * <p>This method is used for integration with LWJGL 3 callbacks. It should not be used for custom bindings.</p>
      *

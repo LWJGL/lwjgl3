@@ -450,6 +450,9 @@ public class Configuration<T> {
      * <p>For new applications, it is recommended to use the {@code ffmScoped*} methods when creating upcalls. Within the scope of such a call, LWJGL will use
      * the specified arena to allocate upcalls and this option becomes irrelevant.</p>
      *
+     * <p>All arena types require explicit callback cleanup, including {@code auto}. When supplying an arena, free each callback before closing the arena.
+     * Closing the arena releases the native stubs but leaves the callbacks registered with LWJGL.</p>
+     *
      * <p style="font-family: monospace">
      * Property: <b>org.lwjgl.system.ffm.upcall.arena</b><br>
      * &nbsp; &nbsp; Type: String<br>

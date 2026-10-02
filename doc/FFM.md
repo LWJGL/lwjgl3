@@ -21,9 +21,9 @@ This backend is implemented using the new runtime bindings generator in the core
 * Upcalls that return a struct by-value cannot be used in multiple threads concurrently.
   - Currently, this is relevant only to `YGMeasureFunc` in the Yoga module.
 * Upcalls must be allocated in an FFM `Arena`.
-  - By default, this is done implicitly by LWJGL. Freeing the upcall instance will close the arena, which will release the associated resources.
+  - By default, LWJGL creates an arena for each upcall. Freeing the upcall closes an implicit confined or shared arena; an automatic arena is managed by the garbage collector.
   - Use `Configuration.FFM_UPCALL_ARENA` to change the implicit arena type.
-  - The `ffmScoped*` methods can be used to specify a user managed arena for upcall allocation, which is highly recommended.
+  - The `ffmScoped*` methods can be used to specify a user managed arena for upcall allocation, which is highly recommended. The caller closes this arena; `Callback.free()` still removes the callback from LWJGL's registry.
 
 If an application faces unexpected compatibility or performance issues with the FFM backend, LWJGL publishes an additional core module artifact that is missing the FFM backend. The coordinates are `org.lwjgl:lwjgl:<version>:unsafe`, so simply add the `unsafe` classifier to the core module dependency to revert back to the JNI/Unsafe backend.
 

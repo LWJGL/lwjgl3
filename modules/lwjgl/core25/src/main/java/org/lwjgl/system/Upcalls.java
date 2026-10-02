@@ -20,44 +20,47 @@ final class Upcalls {
 
     private static final boolean DEBUG_ALLOCATOR = Configuration.DEBUG_MEMORY_ALLOCATOR.get(false);
 
-    private static final ConcurrentHashMap<Class<?>, Class<?>>        CALLBACK_INTERFACE_CACHE = new ConcurrentHashMap<>();
-    private static final ConcurrentHashMap<Class<?>, UpcallBinder<?>> BINDER_CACHE             = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<Class<?>, UpcallBinder<?>> BINDER_CACHE = new ConcurrentHashMap<>();
 
     private record Upcall(
-        Arena arena,
+        @Nullable Arena arena,
         Object javaCallback
     ) { }
 
     private static final ConcurrentHashMap<Long, Upcall> UPCALL_REGISTRY = new ConcurrentHashMap<>();
 
-    private enum ArenaType {
-        AUTO {
-            @Override Arena create() { return Arena.ofAuto(); }
-            @Override boolean isCloseable() { return false; }
-        },
-        CONFINED {
-            @Override Arena create() { return Arena.ofConfined(); }
-            @Override boolean isCloseable() { return true; }
-        },
-        SHARED {
-            @Override Arena create() { return Arena.ofShared(); }
-            @Override boolean isCloseable() { return true; }
-        };
+    private sealed interface ArenaType {
+        Arena create();
+        boolean isCloseable();
 
-        abstract Arena create();
-        abstract boolean isCloseable();
+        final class Auto implements ArenaType {
+            @Override public Arena create()        { return Arena.ofAuto(); }
+            @Override public boolean isCloseable() { return false; }
+        }
+
+        final class Confined implements ArenaType {
+            @Override public Arena create()        { return Arena.ofConfined(); }
+            @Override public boolean isCloseable() { return true; }
+        }
+
+        final class Shared implements ArenaType {
+            @Override public Arena create()        { return Arena.ofShared(); }
+            @Override public boolean isCloseable() { return true; }
+        }
     }
 
     private static final ArenaType ARENA_TYPE = switch (Configuration.FFM_UPCALL_ARENA.get("auto")) {
-        case "auto" -> ArenaType.AUTO;
-        case "confined" -> ArenaType.CONFINED;
-        case "shared" -> ArenaType.SHARED;
+        case "auto" -> new ArenaType.Auto();
+        case "confined" -> new ArenaType.Confined();
+        case "shared" -> new ArenaType.Shared();
         default -> throw new IllegalArgumentException("Unsupported arena type specified: " + Configuration.FFM_UPCALL_ARENA.get());
     };
 
+    private static final Arena UNBOUND_ARENA = Arena.ofConfined();
+
     static {
         apiLog("FFM upcalls enabled");
-        apiLogMore("Arena: " + ARENA_TYPE.name().toLowerCase());
+        apiLogMore("Arena: " + Configuration.FFM_UPCALL_ARENA.get("auto"));
         apiLogMore("Registry: ConcurrentHashMap");
 
         MemoryUtil.getAllocator();
@@ -76,11 +79,9 @@ final class Upcalls {
                 return ffmUpcall(it, callbackDescriptor.cif);
             });
 
-        var descriptor = binder.descriptor();
-
-        var scopedArena = ffmScopedArena();
-        var arena = scopedArena.isBound()
-            ? scopedArena.get()
+        var scopedArena = ffmScopedArena().orElse(UNBOUND_ARENA);
+        var arena = scopedArena != UNBOUND_ARENA
+            ? scopedArena
             : ARENA_TYPE.create();
 
         var handle = binder
@@ -91,6 +92,8 @@ final class Upcalls {
         if (stack != null) {
             handle = handle.bindTo(arena.allocate(stack));
         }
+
+        var descriptor = binder.descriptor();
 
         if (Configuration.FFM_UPCALL_EXCEPTION_CATCH.get(true)) {
             handle = MethodHandles.catchException(handle, Throwable.class, wrapException(descriptor));
@@ -118,7 +121,7 @@ final class Upcalls {
             MemoryManage.DebugAllocator.track(upcall.address(), 1024L); // underestimated, but roughly accurate
         }
 
-        UPCALL_REGISTRY.put(upcall.address(), new Upcall(arena, instance));
+        UPCALL_REGISTRY.put(upcall.address(), new Upcall(scopedArena == UNBOUND_ARENA ? arena : null, instance));
 
         return upcall.address();
     }
@@ -134,7 +137,7 @@ final class Upcalls {
         }
 
         var upcall = UPCALL_REGISTRY.remove(functionPointer);
-        if (upcall != null && ARENA_TYPE.isCloseable()) {
+        if (ARENA_TYPE.isCloseable() && upcall != null && upcall.arena != null) {
             upcall.arena.close();
         }
     }
