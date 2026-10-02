@@ -82,17 +82,9 @@ final class IntegerMappings {
 
     private static final boolean CLONG32 = Platform.get() == Platform.WINDOWS;
     static Mapping.CLong createCLong(String name, boolean signed) {
-        if (CLONG32) {
-            var layout = ValueLayout.JAVA_INT.withName(name);
-            var p      = new Mapping.Pointer(layout);
-            return signed
-                ? new CLong32S(layout, p)
-                : new CLong32U(layout, p);
-        } else {
-            var layout = ValueLayout.JAVA_LONG.withName(name);
-            var p      = new Mapping.Pointer(layout);
-            return new CLong64Impl(layout, p, signed);
-        }
+        return CLONG32
+            ? CLong32.create(ValueLayout.JAVA_INT.withName(name), signed)
+            : CLong64.create(ValueLayout.JAVA_LONG.withName(name), signed);
     }
 
     sealed interface CLong32 extends Mapping.CLong permits CLong32S, CLong32U {

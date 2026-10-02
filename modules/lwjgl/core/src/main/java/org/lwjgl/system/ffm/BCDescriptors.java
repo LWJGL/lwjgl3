@@ -5,6 +5,7 @@
 package org.lwjgl.system.ffm;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.mapping.*;
 
 import java.lang.constant.*;
 import java.lang.foreign.*;
@@ -32,6 +33,8 @@ final class BCDescriptors {
         CD_GroupBinder              = GroupBinder.class.describeConstable().orElseThrow(),
         CD_GroupLayout              = GroupLayout.class.describeConstable().orElseThrow(),
         CD_Linker                   = Linker.class.describeConstable().orElseThrow(),
+        CD_Mapping$Struct           = Mapping.Struct.class.describeConstable().orElseThrow(),
+        CD_Mapping$Union            = Mapping.Union.class.describeConstable().orElseThrow(),
         CD_MemoryBackend            = MemoryBackend.class.describeConstable().orElseThrow(),
         CD_MemoryLayout             = MemoryLayout.class.describeConstable().orElseThrow(),
         CD_MemorySegment            = MemorySegment.class.describeConstable().orElseThrow(),

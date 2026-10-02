@@ -24,7 +24,6 @@ import java.util.stream.*;
 import static java.lang.Math.*;
 import static java.lang.classfile.ClassFile.*;
 import static java.lang.constant.ConstantDescs.*;
-import static java.lang.foreign.MemoryLayout.*;
 import static java.lang.invoke.MethodHandles.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.ffm.BCDescriptors.*;
@@ -57,6 +56,9 @@ import static org.lwjgl.system.ffm.BCUtil.*;
  *     <li>{@link #ffmUnion}</li>
  * </ul>
  *
+ * <p>Use {@link #ffmStruct()} and {@link #ffmUnion()} to define group mappings without generating classes. Call {@code build()} for an anonymous
+ * mapping or {@code build(name)} for a named type.</p>
+ *
  * <h2 id="lookups">Configurations and lookups</h2>
  *
  * <p>The bootstrapping methods generate hidden classes, which they define with a {@link MethodHandles.Lookup}. A hidden class belongs to the package, module
@@ -88,9 +90,6 @@ public final class FFM {
     // TODO: consider GC issues (the FFMConfig holds expensive resources), make weak maybe?
     // TODO: make external? i.e. the user provides the AnnotatedElement to FFMConfig mapping and is responsible for its lifecycle.
     static final ConcurrentHashMap<AnnotatedElement, FFMConfig> BINDING_CONFIGS = new ConcurrentHashMap<>();
-
-    static final String ANONYMOUS_MEMBER_PREFIX = "__anonymous__";
-    static final String PADDING_MEMBER_PREFIX   = "__padding__";
 
     // LWJGL 3 interop
     static final ScopedValue<Arena> ARENA = ScopedValue.newInstance();
@@ -476,8 +475,30 @@ public final class FFM {
         return new UnionBinderBuilder<>(unionInterface, config, lookup);
     }
 
+    /** Creates a builder for a struct mapping without generating a struct binder. */
+    public static StructMappingBuilder ffmStruct() {
+        return new StructMappingBuilder();
+    }
+
+    /** Creates a builder for a union mapping without generating a union binder. */
+    public static UnionMappingBuilder ffmUnion() {
+        return new UnionMappingBuilder();
+    }
+
     /**
      * Base class for struct/union binder builders.
+     *
+     * <p>Primitive accessors use the member's native type. Integer members may also use a wider {@code int} or {@code long} carrier. Getters extend
+     * according to signedness and setters truncate to the member width. Fixed-width 8-, 16- and 32-bit integers also support {@code boolean} accessors, with
+     * any nonzero value interpreted as true. Unsigned 16-bit integers support both {@code char} and {@code short}. C {@code long}, its unsigned counterpart,
+     * pointer-sized integers and addresses use {@code long}.</p>
+     *
+     * <p>A nested group accessor requires the same group kind, member layouts and size as its binder, with at least the binder's alignment.
+     * A pointer accessed through a group binder must either be opaque or target a group that meets these requirements, independently of the pointer's
+     * alignment. For mutually recursive groups, declare the pointers with {@code opaque.p()} and use the group interfaces as accessor types. Generating these
+     * accessors does not initialize the referenced binders.</p>
+     *
+     * <p>A {@link MemorySegment} getter for an opaque pointer returns a zero-length segment unless {@link FFMSize} supplies a byte count.</p>
      *
      * @see StructBinderBuilder
      * @see UnionBinderBuilder
@@ -488,7 +509,7 @@ public final class FFM {
         M extends GroupBinder<L, T>,
         SELF extends GroupBinderBuilder<T, L, M, SELF>
         >
-        extends GroupLayoutBuilder<L, M, SELF>
+        extends GroupMappingBuilder<L, SELF>
         permits StructBinderBuilder, UnionBinderBuilder {
 
         final Class<T> groupInterface;
@@ -532,12 +553,7 @@ public final class FFM {
          * @return the {@code GroupBinder} implementation
          */
         public M build() {
-            return mapping(layout(getNativeName(groupInterface)));
-        }
-
-        @Override
-        M mapping(L layout) {
-            return BCGroup.bootstrap(this, layout);
+            return BCGroup.bootstrap(this, group(getNativeName(groupInterface)));
         }
 
         /**
@@ -634,20 +650,21 @@ public final class FFM {
         }
     }
 
-    /** Base class for struct/union layout construction. */
-    public abstract static sealed class GroupLayoutBuilder<
+    /**
+     * Base class for struct and union mapping construction. Building an invalid group throws {@link IllegalStateException}. This includes duplicate field names
+     * (also those promoted from anonymous groups) and missing padding between members.
+     */
+    public abstract static sealed class GroupMappingBuilder<
         L extends GroupLayout,
-        M extends GroupMapping<L>,
-        SELF extends GroupLayoutBuilder<L, M, SELF>
+        SELF extends GroupMappingBuilder<L, SELF>
         >
-        permits GroupBinderBuilder, StructLayoutBuilder, UnionLayoutBuilder {
+        permits GroupBinderBuilder, StructMappingBuilder, UnionMappingBuilder {
 
-        final SequencedMap<String, MemoryLayout> members = new LinkedHashMap<>();
+        /** The group members, in layout order. The group mapping, and its layout, are created from these members. */
+        private final List<GroupMapping.Member> members = new ArrayList<>();
 
         protected boolean automaticPadding = true;
         protected boolean checkPadding     = true;
-
-        private int virtualMemberIndex;
 
         protected long sizeof;
         protected long alignof;
@@ -655,10 +672,10 @@ public final class FFM {
         protected long packAlignment = Long.MAX_VALUE;
         private   long alignas;
 
+        protected GroupMappingBuilder() { }
+
         abstract SELF self();
         abstract BCGroup.Kind kind();
-
-        abstract M mapping(L layout);
 
         /** Enables or disables automatic padding calculation. */
         public SELF automaticPadding(boolean enabled) {
@@ -672,28 +689,81 @@ public final class FFM {
             return self();
         }
 
-        /** Configures the group pack alignment. */
+        /**
+         * Limits the alignment of subsequently added members to the specified power of two.
+         *
+         * <p>Value members with a greater alignment are realigned automatically. Nested groups and arrays must already have an alignment no greater than
+         * the pack alignment. Inline struct and union builders have their own packing settings. For a packed array, align the element first, e.g.
+         * {@code int32_t.withByteAlignment(1).array(4)}.</p>
+         *
+         * <p>Packing the enclosing group does not change the offsets or size of a separately declared nested type. When modeling such a type at a lower
+         * alignment, preserve its internal and trailing padding explicitly. For example, a byte followed by a naturally aligned 32-bit integer can be placed at
+         * an odd address using {@code .struct("inner", s -> s.pack(1).m("tag", int8_t).padding(3).m("x", int32_t))}.</p>
+         *
+         * @throws IllegalArgumentException if the alignment is not a positive power of two
+         */
         public SELF pack(long alignment) {
-            this.packAlignment = alignment;
+            this.packAlignment = checkAlignment(alignment);
             return self();
         }
-        protected MemoryLayout pack(MemoryLayout layout) {
-            var layoutAlignment = layout.byteAlignment();
-            if (packAlignment < layoutAlignment) {
-                return layout.withByteAlignment(packAlignment);
-            }
-            return layout;
-        }
 
-        /** Configures the group alignment. */
+        /**
+         * Configures the minimum group alignment.
+         *
+         * @throws IllegalArgumentException if the alignment is not a positive power of two
+         */
         public SELF alignas(long alignment) {
-            this.alignas = alignment;
+            this.alignas = checkAlignment(alignment);
             return self();
         }
 
-        /** Adds a new member to this group. */
+        private static long checkAlignment(long alignment) {
+            if (alignment <= 0L || (alignment & (alignment - 1L)) != 0L) {
+                throw new IllegalArgumentException("Alignment must be a positive power of two: " + alignment);
+            }
+            return alignment;
+        }
+
+        /**
+         * Adds a named member to this group.
+         *
+         * @throws IllegalArgumentException      if the name is blank or contains a dot
+         * @throws UnsupportedOperationException if a nested group or array exceeds the configured {@link #pack pack alignment}
+         */
         public SELF m(String name, DataMapping<?> mapping) {
-            var layout = pack(mapping.layout());
+            return add(Objects.requireNonNull(name, "name"), mapping);
+        }
+
+        /**
+         * Adds a nested group and promotes its members to this scope.
+         *
+         * @throws UnsupportedOperationException if the group exceeds the configured {@link #pack pack alignment}
+         */
+        public SELF anonymous(GroupMapping<?> mapping) {
+            return add(null, mapping);
+        }
+
+        private SELF add(@Nullable String name, DataMapping<?> mapping) {
+            var layout = Objects.requireNonNull(mapping, "mapping").layout();
+            if (layout.byteAlignment() > packAlignment) {
+                // Aggregate alignment is always explicit, even when only the outer layout is over-aligned.
+                if (!(layout instanceof ValueLayout)) {
+                    var member = name == null ? "Anonymous group" : "Group member '" + name + "'";
+                    throw new UnsupportedOperationException(
+                        member + " has alignment " + layout.byteAlignment() + ". Nested groups and arrays must be declared with an alignment " +
+                        "no greater than the pack alignment (" + packAlignment + "). " +
+                        (layout instanceof SequenceLayout
+                            ? "Align the element before creating the array, e.g. int32_t.withByteAlignment(1).array(4)"
+                            : "Specify pack on the nested group and preserve any required internal and trailing padding")
+                    );
+                }
+                mapping = mapping.withByteAlignment(packAlignment);
+                layout = mapping.layout();
+            }
+
+            var member = name == null
+                ? new GroupMapping.Anonymous((GroupMapping<?>)mapping)
+                : new GroupMapping.Field(name, mapping);
 
             switch (kind()) {
                 case STRUCT -> {
@@ -711,82 +781,111 @@ public final class FFM {
                 }
             }
 
-            var previous = members.put(name, layout.withName(name));
-            if (previous != null) {
-                throw new IllegalStateException("group member '" + name + "' is already defined");
-            }
+            members.add(member);
             return self();
         }
 
         /** Adds an anonymous struct member. Its members are promoted to the scope of this group. */
-        public SELF struct(Consumer<StructLayoutBuilder> builder) { return struct(ANONYMOUS_MEMBER_PREFIX + virtualMemberIndex++, builder); }
-        /** Adds a named struct member without requiring a Java interface for the nested struct type. */
-        public SELF struct(String name, Consumer<StructLayoutBuilder> builder) {
-            var nested = new StructLayoutBuilder();
+        public SELF struct(Consumer<StructMappingBuilder> builder) {
+            var nested = ffmStruct();
             builder.accept(nested);
-            return m(name, nested.mapping(nested.layout(null)));
+            return anonymous(nested.build());
+        }
+
+        /** Adds a named struct member without requiring a Java interface for the nested struct type. */
+        public SELF struct(String name, Consumer<StructMappingBuilder> builder) {
+            var nested = ffmStruct();
+            builder.accept(nested);
+            return m(name, nested.build());
         }
 
         /** Adds an anonymous union member. Its members are promoted to the scope of this group. */
-        public SELF union(Consumer<UnionLayoutBuilder> builder) { return union(ANONYMOUS_MEMBER_PREFIX + virtualMemberIndex++, builder); }
-        /** Adds a named union member without requiring a Java interface for the nested union type. */
-        public SELF union(String name, Consumer<UnionLayoutBuilder> builder) {
-            var nested = new UnionLayoutBuilder();
+        public SELF union(Consumer<UnionMappingBuilder> builder) {
+            var nested = ffmUnion();
             builder.accept(nested);
-            return m(name, nested.mapping(nested.layout(null)));
+            return anonymous(nested.build());
         }
 
-        /** Adds padding before the next member of this group. */
+        /** Adds a named union member without requiring a Java interface for the nested union type. */
+        public SELF union(String name, Consumer<UnionMappingBuilder> builder) {
+            var nested = ffmUnion();
+            builder.accept(nested);
+            return m(name, nested.build());
+        }
+
+        /**
+         * Adds the specified number of padding bytes. Zero has no effect.
+         *
+         * @throws IllegalArgumentException if the padding is negative
+         */
         public SELF padding(long padding) {
-            members.put(PADDING_MEMBER_PREFIX + virtualMemberIndex++, paddingLayout(padding));
-            sizeof += padding;
+            if (padding == 0L) {
+                return self();
+            }
+            members.add(new GroupMapping.Padding(padding));
+            sizeof = kind() == BCGroup.Kind.STRUCT ? sizeof + padding : max(sizeof, padding);
             return self();
         }
 
-        protected L layout(@Nullable String name) {
-            var byteAlignment = Math.max(1L, max(this.alignof, this.alignas));
+        /** Creates a snapshot, including any tail padding, without changing the builder. */
+        GroupMapping<L> group(@Nullable String name) {
+            var byteAlignment = max(1L, max(alignof, alignas));
 
+            var snapshot = members;
             if (automaticPadding) {
                 var sizeofAligned = align(sizeof, byteAlignment);
                 if (sizeofAligned != sizeof) {
-                    padding(kind().paddingSize(sizeof, sizeofAligned));
-                    sizeof = sizeofAligned;
+                    var padded = members.toArray(new GroupMapping.Member[members.size() + 1]);
+                    padded[members.size()] = new GroupMapping.Padding(kind().paddingSize(sizeof, sizeofAligned));
+                    snapshot = List.of(padded);
                 }
             }
 
-            var layout = kind().layout(members.values().toArray(new MemoryLayout[0]));
-            if (name != null) {
-                layout = layout.withName(name);
-            }
-            if (layout.byteAlignment() < byteAlignment) {
-                layout = layout.withByteAlignment(byteAlignment);
+            GroupMapping<?> mapping;
+            try {
+                mapping = kind().mapping(name, snapshot, byteAlignment);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalStateException(e.getMessage(), e);
             }
 
             if (checkPadding) {
+                var layout = mapping.layout();
                 if (!isAligned(layout.byteSize(), layout.byteAlignment())) {
                     throw new IllegalStateException("Group size is not a multiple of its alignment");
                 }
             }
 
-            //noinspection unchecked
-            return (L)layout;
+            // Each permitted builder fixes both the layout type and the corresponding group kind.
+            @SuppressWarnings("unchecked")
+            var group = (GroupMapping<L>)mapping;
+            return group;
         }
     }
 
-    /** A layout-only builder for nested or anonymous struct members. */
-    public static final class StructLayoutBuilder extends GroupLayoutBuilder<StructLayout, Mapping.Struct, StructLayoutBuilder> {
-        StructLayoutBuilder()                                 { }
-        @Override StructLayoutBuilder self()                  { return this; }
-        @Override BCGroup.Kind kind()                         { return BCGroup.Kind.STRUCT; }
-        @Override Mapping.Struct mapping(StructLayout layout) { return new Mapping.Struct(layout); }
+    /** A builder for struct mappings that do not require a Java interface, e.g. nested or anonymous struct members. */
+    public static final class StructMappingBuilder extends GroupMappingBuilder<StructLayout, StructMappingBuilder> {
+        StructMappingBuilder()                { }
+        @Override StructMappingBuilder self() { return this; }
+        @Override BCGroup.Kind kind()         { return BCGroup.Kind.STRUCT; }
+
+        /** Builds an anonymous struct mapping. */
+        public Mapping.Struct build() { return (Mapping.Struct)group(null); }
+
+        /** Builds a named struct mapping. */
+        public Mapping.Struct build(String name) { return (Mapping.Struct)group(Objects.requireNonNull(name)); }
     }
 
-    /** A layout-only builder for nested or anonymous union members. */
-    public static final class UnionLayoutBuilder extends GroupLayoutBuilder<UnionLayout, Mapping.Union, UnionLayoutBuilder> {
-        UnionLayoutBuilder()                                { }
-        @Override UnionLayoutBuilder self()                 { return this; }
-        @Override BCGroup.Kind kind()                       { return BCGroup.Kind.UNION; }
-        @Override Mapping.Union mapping(UnionLayout layout) { return new Mapping.Union(layout); }
+    /** A builder for union mappings that do not require a Java interface, e.g. nested or anonymous union members. */
+    public static final class UnionMappingBuilder extends GroupMappingBuilder<UnionLayout, UnionMappingBuilder> {
+        UnionMappingBuilder()                { }
+        @Override UnionMappingBuilder self() { return this; }
+        @Override BCGroup.Kind kind()        { return BCGroup.Kind.UNION; }
+
+        /** Builds an anonymous union mapping. */
+        public Mapping.Union build() { return (Mapping.Union)group(null); }
+
+        /** Builds a named union mapping. */
+        public Mapping.Union build(String name) { return (Mapping.Union)group(Objects.requireNonNull(name)); }
     }
 
     /**

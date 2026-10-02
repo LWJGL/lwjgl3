@@ -53,6 +53,11 @@ public class MappingTest {
         check(cint, "int");
         check(cint.p(), "int *");
         check(cint.p().p(), "int **");
+        check(opaque.p(), "void *");
+        check(opaque.p().p(), "void **");
+        assertTrue(opaque.typedef("Handle").p().layout().targetLayout().isEmpty());
+        assertEquals(opaque.p().p().layout().targetLayout().orElseThrow(), opaque.p().layout());
+        assertEquals(size_t.p().layout().targetLayout().orElseThrow(), size_t.layout());
     }
 
     public void testArrayNames() {
@@ -69,6 +74,17 @@ public class MappingTest {
         check(cint.cconst().p(), "int const *");
         check(cint.cconst().p().cconst(), "int const * const");
         check(cint.cconst().p().cconst().p(), "int const * const *");
+    }
+
+    public void testConstMembers() {
+        Mapping.Pointer pointer = opaque.p().cconst();
+        Mapping.Boolean flag    = bool.cconst();
+
+        var group = ffmStruct().m("ptr", pointer).m("flag", flag).build();
+        check(group.member("ptr"), "void * const");
+        check(group.member("flag"), "bool const");
+        assertTrue(pointer.layout().targetLayout().isEmpty());
+        assertEquals(cint.p().cconst().layout().targetLayout().orElseThrow(), cint.layout());
     }
 
     private static <L extends MemoryLayout> void check(Mapping<L> actual, String expected) {

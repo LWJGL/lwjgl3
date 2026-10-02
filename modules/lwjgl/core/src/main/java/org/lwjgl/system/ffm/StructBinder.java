@@ -5,6 +5,7 @@
 package org.lwjgl.system.ffm;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.mapping.*;
 
 import java.lang.foreign.*;
 import java.util.function.*;
@@ -15,8 +16,11 @@ import java.util.function.*;
  * <p>Struct binder implementations can be created using the builder returned by {@link FFM#ffmStruct ffmStruct}.</p>
  */
 public non-sealed interface StructBinder<T> extends GroupBinder<StructLayout, T> {
-    @Override
-    StructBinder<T> withByteAlignment(long byteAlignment);
+    @Override Mapping.Struct mapping();
+
+    @Override default Mapping.Struct withByteAlignment(long byteAlignment) { return mapping().withByteAlignment(byteAlignment); }
+    @Override default Mapping.Struct typedef(String name)                  { return mapping().typedef(name); }
+    @Override default Mapping.Struct cconst()                              { return mapping().cconst(); }
 
     @Override
     default StructBinder<T> set(MemorySegment segment, T value) {

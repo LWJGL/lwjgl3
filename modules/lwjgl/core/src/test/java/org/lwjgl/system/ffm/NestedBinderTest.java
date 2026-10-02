@@ -72,6 +72,132 @@ public class NestedBinderTest {
         }
     }
 
+    @FunctionalInterface
+    public interface Callback {
+        UpcallBinder<Callback> $ = ffmUpcall(Callback.class);
+
+        void invoke();
+    }
+
+    public void testUnregisteredBinders() {
+        var config = SharedBindings.CONFIG;
+        // Building a binder does not register its field.
+        assertNotNull(Holder.$);
+        assertNotNull(Choice.$);
+        assertNotNull(Callback.$);
+
+        var struct = expectThrows(NullPointerException.class, () -> config.getStructBinder(Holder.FFM.class));
+        var union  = expectThrows(NullPointerException.class, () -> config.getUnionBinder(Choice.FFM.class));
+        var upcall = expectThrows(NullPointerException.class, () -> config.getUpcallBinder(Callback.class));
+        assertEquals(struct.getMessage(), "No binder registered for " + Holder.FFM.class.getName());
+        assertEquals(union.getMessage(), "No binder registered for " + Choice.FFM.class.getName());
+        assertEquals(upcall.getMessage(), "No binder registered for " + Callback.class.getName());
+    }
+
+    public interface Parent {
+        StructBinder<Parent> $ = ffmStruct(Parent.class).m("child", opaque.p()).build();
+
+        @Nullable Child child();
+        Parent child(@Nullable Child child);
+    }
+
+    public interface Child {
+        StructBinder<Child> $ = ffmStruct(Child.class).m("parent", opaque.p()).build();
+
+        @Nullable Parent parent();
+        Child parent(@Nullable Parent parent);
+    }
+
+    public void testMutuallyRecursiveStructs() {
+        var config = SharedBindings.CONFIG;
+        try (var arena = Arena.ofConfined()) {
+            var parent = Parent.$.allocate(arena);
+            assertTrue(config.hasBinder(Child.class));
+            var childBinder = config.getStructBinder(Child.class);
+            assertSame(childBinder, Child.$);
+            assertSame(config.getStructBinder(Parent.class), Parent.$);
+
+            var child = childBinder.allocate(arena);
+            parent.child(child);
+            child.parent(parent);
+            assertEquals(Parent.$.addressOf(parent.child().parent()), Parent.$.addressOf(parent));
+            assertEquals(Child.$.addressOf(child.parent().child()), Child.$.addressOf(child));
+
+            child.parent(null);
+            assertNull(parent.child().parent());
+            parent.child(null);
+            assertNull(parent.child());
+        }
+    }
+
+    public interface TypedParent {
+        StructBinder<TypedParent> $ = ffmStruct(TypedParent.class)
+            .m("child", ffmStruct().m("parent", opaque.p()).build().p())
+            .build();
+
+        TypedChild child();
+    }
+
+    public interface TypedChild {
+        StructBinder<TypedChild> $ = ffmStruct(TypedChild.class)
+            .m("parent", ffmStruct().m("child", opaque.p()).build().p())
+            .build();
+
+        TypedParent parent();
+    }
+
+    public interface Root {
+        StructBinder<Root> $ = ffmStruct(Root.class).m("parent", opaque.p()).build();
+
+        TypedParent parent();
+    }
+
+    public void testTypedPointerInitializationCycle() {
+        var config = SharedBindings.CONFIG;
+        try (var arena = Arena.ofConfined()) {
+            var root = Root.$.allocate(arena);
+            assertFalse(config.hasBinder(Root.class));
+            assertTrue(config.hasBinder(TypedParent.class));
+
+            var error = expectThrows(ExceptionInInitializerError.class, () -> config.getStructBinder(TypedParent.class));
+            assertTrue(error.getCause() instanceof IllegalStateException);
+            var message = error.getCause().getMessage();
+            assertTrue(message.contains(TypedParent.class.getName() + ".$"), message);
+            assertTrue(message.contains("opaque.p()"), message);
+
+            assertTrue(config.hasBinder(TypedParent.class));
+            assertThrows(NoClassDefFoundError.class, () -> config.getStructBinder(TypedParent.class));
+            assertThrows(NoClassDefFoundError.class, root::parent);
+        }
+    }
+
+    public static class ListNode {
+        // Both binders are on the same class. The first one cannot read the second field during initialization.
+        public static final UnionBinder<Link> LINK = ffmUnion(Link.class).m("node", opaque.p()).build();
+        public static final StructBinder<Node> NODE = ffmStruct(Node.class).m("link", opaque.p()).build();
+
+        public interface Link {
+            Node node();
+            Link node(Node node);
+        }
+
+        public interface Node {
+            Link link();
+            Node link(Link link);
+        }
+    }
+
+    public void testMutuallyRecursiveEnclosingBinders() {
+        try (var arena = Arena.ofConfined()) {
+            var link = ListNode.LINK.allocate(arena);
+            var node = ListNode.NODE.allocate(arena).link(link);
+            link.node(node);
+            assertEquals(ListNode.LINK.addressOf(link.node().link()), ListNode.LINK.addressOf(link));
+            assertSame(SharedBindings.CONFIG.getUnionBinder(ListNode.Link.class), ListNode.LINK);
+            assertSame(SharedBindings.CONFIG.getStructBinder(ListNode.Node.class), ListNode.NODE);
+        }
+    }
+
     public void testEnclosingBinderAccessors() {
         try (var arena = Arena.ofConfined()) {
             var element = Element.$.allocate(arena).value(42);

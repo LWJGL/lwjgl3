@@ -4,9 +4,11 @@
  */
 package org.lwjgl.system.ffm.mapping;
 
+import org.jspecify.annotations.*;
 import org.lwjgl.system.ffm.*;
 
 import java.lang.foreign.*;
+import java.util.*;
 
 @SuppressWarnings("MethodMayBeStatic")
 public interface Mapping<L extends MemoryLayout> {
@@ -161,7 +163,7 @@ public interface Mapping<L extends MemoryLayout> {
 
         @Override public Boolean withByteAlignment(long byteAlignment) { return new Boolean(layout.withByteAlignment(byteAlignment)); }
         @Override public Boolean typedef(String name)                  { return new Boolean(layout.withName(name)); }
-        @Override public Mapping<ValueLayout.OfBoolean> cconst()       { return new Boolean(layout.withName(Mappings.nameConst(layout))); }
+        @Override public Boolean cconst()                              { return new Boolean(layout.withName(Mappings.nameConst(layout))); }
 
         public boolean get(MemorySegment segment, long offset)         { return segment.get(ValueLayout.JAVA_BOOLEAN, offset); }
         public boolean getAtIndex(MemorySegment segment, long index)   { return segment.getAtIndex(ValueLayout.JAVA_BOOLEAN, index); }
@@ -516,82 +518,305 @@ public interface Mapping<L extends MemoryLayout> {
             this(ValueLayout.ADDRESS.withName(name));
         }
 
+        /** An opaque type has no known extent, so its pointer has no target layout. */
+        @Override public Pointer p()                 { return new Pointer(ValueLayout.ADDRESS.withName(Pointer.pointerName(layout))); }
         @Override public Opaque typedef(String name) { return new Opaque(name); }
         @Override public Opaque cconst()             { return new Opaque(layout().withName(Mappings.nameConst(layout()))); }
     }
 
-    /** Mapping from {@link ValueLayout#ADDRESS} to a C pointer. */
+    /** Mapping from {@link ValueLayout#ADDRESS} to a C pointer. An absent target layout denotes a pointer to an opaque type. */
     record Pointer(AddressLayout layout) implements DataMapping<AddressLayout> {
         public Pointer {
             Mappings.check(layout);
-            if (layout.targetLayout().isEmpty()) {
-                throw new IllegalArgumentException("Pointer layout must have a target layout");
-            }
         }
 
         Pointer(MemoryLayout targetLayout) {
-            var name = targetLayout.name().orElseThrow();
-            this(ValueLayout.ADDRESS
-                .withTargetLayout(targetLayout)
-                .withName(name + (name.endsWith("*") ? "*" : " *")));
+            this(ValueLayout.ADDRESS.withTargetLayout(targetLayout).withName(pointerName(targetLayout)));
+        }
+
+        private static String pointerName(MemoryLayout targetLayout) {
+            var name = Mappings.typeName(targetLayout);
+            return name + (name.endsWith("*") ? "*" : " *");
         }
 
         @Override public Pointer withByteAlignment(long byteAlignment) { return new Pointer(layout.withByteAlignment(byteAlignment)); }
         @Override public Pointer typedef(String name)                  { return new Pointer(layout.withName(name)); }
-        @Override public Mapping<AddressLayout> cconst()               { return new Pointer(layout.withName(Mappings.nameConst(layout))); }
-    }
-
-    /** Mapping from {@link SequenceLayout} to a C array. */
-    record Sequence(SequenceLayout layout) implements DataMapping<SequenceLayout> {
-        public Sequence {
-            Mappings.check(layout);
-        }
-        public Sequence(DataMapping<?> elementMapping, long elementCount) {
-            var name = elementMapping.layout().name().orElseThrow();
-            this(name + "[" + elementCount + "]", elementMapping, elementCount);
-        }
-
-        public Sequence(String name, DataMapping<?> elementMapping, long elementCount) {
-            this(MemoryLayout
-                .sequenceLayout(elementCount, elementMapping.layout())
-                .withName(name)
-            );
-        }
-
-        @Override public Sequence withByteAlignment(long byteAlignment) { return new Sequence(layout.withByteAlignment(byteAlignment)); }
-        @Override public Sequence typedef(String name)                  { return new Sequence(layout.withName(name)); }
-        @Override public Sequence cconst()                              { return new Sequence(layout.withName(Mappings.nameConst(layout))); }
+        @Override public Pointer cconst()                              { return new Pointer(layout.withName(Mappings.nameConst(layout))); }
     }
 
     /**
-     * Mapping from {@link StructLayout} to a C struct.
+     * Mapping to a C array.
+     *
+     * <p>The sequence layout is derived from the element mapping and the element count. Group binders are stored as their underlying mappings.</p>
+     */
+    final class Sequence implements DataMapping<SequenceLayout> {
+        private final DataMapping<?> elementMapping;
+        private final SequenceLayout layout;
+
+        /**
+         * Creates a sequence mapping named after the element type, e.g. {@code uint8_t[4]}, with natural alignment.
+         *
+         * @param elementMapping the element mapping
+         * @param elementCount   the number of elements
+         */
+        public Sequence(DataMapping<?> elementMapping, long elementCount) {
+            this(Mappings.typeName(elementMapping.layout()) + "[" + elementCount + "]", elementMapping, elementCount);
+        }
+
+        /**
+         * Creates a sequence mapping with natural alignment.
+         *
+         * @param name           the sequence type name
+         * @param elementMapping the element mapping
+         * @param elementCount   the number of elements
+         */
+        public Sequence(String name, DataMapping<?> elementMapping, long elementCount) {
+            this(name, elementMapping, elementCount, elementMapping.layout().byteAlignment());
+        }
+
+        /**
+         * Creates a sequence mapping with the specified alignment.
+         *
+         * @param name           the sequence type name
+         * @param elementMapping the element mapping
+         * @param elementCount   the number of elements
+         * @param byteAlignment  the sequence alignment, must not be less than the element alignment
+         *
+         * @throws IllegalArgumentException if the alignment is invalid
+         */
+        public Sequence(String name, DataMapping<?> elementMapping, long elementCount, long byteAlignment) {
+            this.elementMapping = elementMapping instanceof GroupBinder<?, ?> binder ? binder.mapping() : elementMapping;
+
+            var layout = MemoryLayout
+                .sequenceLayout(elementCount, this.elementMapping.layout())
+                .withName(name);
+            this.layout = Mappings.withByteAlignment(layout, byteAlignment);
+        }
+
+        /**
+         * Returns the element mapping.
+         *
+         * @return the element mapping
+         */
+        public DataMapping<?> elementMapping() { return elementMapping; }
+
+        /**
+         * Returns the number of elements.
+         *
+         * @return the element count
+         */
+        public long elementCount() { return layout.elementCount(); }
+
+        @Override public SequenceLayout layout() { return layout; }
+
+        private Sequence(SequenceLayout layout, DataMapping<?> elementMapping) {
+            this.layout = layout;
+            this.elementMapping = elementMapping;
+        }
+
+        @Override
+        public Sequence withByteAlignment(long byteAlignment) {
+            var aligned = Mappings.withByteAlignment(layout, byteAlignment);
+            return aligned == layout ? this : new Sequence(aligned, elementMapping);
+        }
+
+        @Override public Sequence typedef(String name) { return new Sequence(layout.withName(name), elementMapping); }
+        @Override public Sequence cconst()             { return typedef(Mappings.nameConst(layout)); }
+
+        @Override
+        public boolean equals(Object o) {
+            return this == o || (o instanceof Sequence other && layout.equals(other.layout) && elementMapping.equals(other.elementMapping));
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * layout.hashCode() + elementMapping.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "Sequence[layout=" + layout + ", elementMapping=" + elementMapping + "]";
+        }
+    }
+
+    /**
+     * Mapping to a C struct.
+     *
+     * <p>The struct layout is derived from the struct members.</p>
      *
      * <p>Using a {@link StructBinder} directly is usually preferred over this mapping.</p>
      */
-    record Struct(StructLayout layout) implements GroupMapping<StructLayout> {
-        public Struct(String name, StructLayout layout) {
-            this(layout.withName(name));
+    final class Struct implements GroupMapping<StructLayout> {
+        private final List<Member> members;
+        private final StructLayout layout;
+
+        /**
+         * Creates a struct mapping with natural alignment.
+         *
+         * @param name    the struct type name, or {@code null} for an anonymous struct
+         * @param members the struct members
+         *
+         * @throws IllegalArgumentException if field names, including those promoted from anonymous groups, are not unique or a member is misaligned
+         */
+        public Struct(@Nullable String name, List<? extends Member> members) {
+            var copy = List.<Member>copyOf(members);
+            this(createLayout(name, copy), copy);
         }
 
-        @Override public Struct withByteAlignment(long byteAlignment) { return new Struct(layout.withByteAlignment(byteAlignment)); }
-        @Override public Struct typedef(String name)                  { return new Struct(layout.withName(name)); }
-        @Override public Struct cconst()                              { return new Struct(layout.withName(Mappings.nameConst(layout))); }
+        /**
+         * Creates a struct mapping with the specified alignment.
+         *
+         * @param name          the struct type name, or {@code null} for an anonymous struct
+         * @param members       the struct members
+         * @param byteAlignment the struct alignment, must not be less than the natural alignment
+         *
+         * @throws IllegalArgumentException if field names, including those promoted from anonymous groups, are not unique, a member is misaligned or
+         *                                  the struct alignment is invalid
+         */
+        public Struct(@Nullable String name, List<? extends Member> members, long byteAlignment) {
+            var copy   = List.<Member>copyOf(members);
+            var layout = createLayout(name, copy);
+            this(Mappings.withByteAlignment(layout, byteAlignment), copy);
+        }
+
+        private static StructLayout createLayout(@Nullable String name, List<Member> members) {
+            var layouts = Mappings.memberLayouts(members);
+            StructLayout layout;
+            try {
+                layout = MemoryLayout.structLayout(layouts);
+            } catch (IllegalArgumentException e) {
+                // Only retrace the offsets when layout construction fails.
+                long offset = 0L;
+                for (int i = 0; i < layouts.length; i++) {
+                    var member = layouts[i];
+                    var alignment = member.byteAlignment();
+                    var remainder = offset % alignment;
+                    if (remainder != 0L) {
+                        var label = members.get(i) instanceof Field field ? "Member '" + field.name() + "'" : "Anonymous group (index " + i + ")";
+                        var padding = alignment - remainder;
+                        throw new IllegalArgumentException(
+                            label + " at byte offset " + offset + " requires alignment " + alignment + ". Insert " +
+                            padding + (padding == 1L ? " byte" : " bytes") + " of padding before it.", e
+                        );
+                    }
+                    offset += member.byteSize();
+                    if (offset < 0L) {
+                        break; // layout size overflow
+                    }
+                }
+                throw e;
+            }
+            return name == null ? layout : layout.withName(name);
+        }
+
+        private Struct(StructLayout layout, List<Member> members) {
+            this.layout = layout;
+            this.members = members;
+        }
+
+        @Override public StructLayout layout()  { return layout; }
+        @Override public List<Member> members() { return members; }
+
+        @Override
+        public Struct withByteAlignment(long byteAlignment) {
+            var aligned = Mappings.withByteAlignment(layout, byteAlignment);
+            return aligned == layout ? this : new Struct(aligned, members);
+        }
+
+        @Override public Struct typedef(String name) { return new Struct(layout.withName(name), members); }
+        @Override public Struct cconst()             { return typedef(Mappings.nameConst(layout)); }
+
+        @Override
+        public boolean equals(Object o) {
+            return this == o || (o instanceof Struct other && layout.equals(other.layout) && members.equals(other.members));
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * layout.hashCode() + members.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "Struct[layout=" + layout + ", members=" + members + "]";
+        }
     }
 
     /**
-     * Mapping from {@link UnionLayout} to a C union.
+     * Mapping to a C union.
+     *
+     * <p>The union layout is derived from the union members.</p>
      *
      * <p>Using a {@link UnionBinder} directly is usually preferred over this mapping.</p>
-     *
      */
-    record Union(UnionLayout layout) implements GroupMapping<UnionLayout> {
-        public Union(String name, UnionLayout layout) {
-            this(layout.withName(name));
+    final class Union implements GroupMapping<UnionLayout> {
+        private final List<Member> members;
+        private final UnionLayout layout;
+
+        /**
+         * Creates a union mapping with natural alignment.
+         *
+         * @param name    the union type name, or {@code null} for an anonymous union
+         * @param members the union members
+         *
+         * @throws IllegalArgumentException if field names, including those promoted from anonymous groups, are not unique
+         */
+        public Union(@Nullable String name, List<? extends Member> members) {
+            var copy = List.<Member>copyOf(members);
+            this(createLayout(name, copy), copy);
         }
 
-        @Override public Union withByteAlignment(long byteAlignment) { return new Union(layout.withByteAlignment(byteAlignment)); }
-        @Override public Union typedef(String name)                  { return new Union(layout.withName(name)); }
-        @Override public Union cconst()                              { return new Union(layout.withName(Mappings.nameConst(layout))); }
+        /**
+         * Creates a union mapping with the specified alignment.
+         *
+         * @param name          the union type name, or {@code null} for an anonymous union
+         * @param members       the union members
+         * @param byteAlignment the union alignment, must not be less than the natural alignment
+         *
+         * @throws IllegalArgumentException if field names, including those promoted from anonymous groups, are not unique or the alignment is invalid
+         */
+        public Union(@Nullable String name, List<? extends Member> members, long byteAlignment) {
+            var copy   = List.<Member>copyOf(members);
+            var layout = createLayout(name, copy);
+            this(Mappings.withByteAlignment(layout, byteAlignment), copy);
+        }
+
+        private static UnionLayout createLayout(@Nullable String name, List<Member> members) {
+            var layout = MemoryLayout.unionLayout(Mappings.memberLayouts(members));
+            return name == null ? layout : layout.withName(name);
+        }
+
+        private Union(UnionLayout layout, List<Member> members) {
+            this.layout = layout;
+            this.members = members;
+        }
+
+        @Override public UnionLayout layout()   { return layout; }
+        @Override public List<Member> members() { return members; }
+
+        @Override
+        public Union withByteAlignment(long byteAlignment) {
+            var aligned = Mappings.withByteAlignment(layout, byteAlignment);
+            return aligned == layout ? this : new Union(aligned, members);
+        }
+
+        @Override public Union typedef(String name) { return new Union(layout.withName(name), members); }
+        @Override public Union cconst()             { return typedef(Mappings.nameConst(layout)); }
+
+        @Override
+        public boolean equals(Object o) {
+            return this == o || (o instanceof Union other && layout.equals(other.layout) && members.equals(other.members));
+        }
+
+        @Override
+        public int hashCode() {
+            return 31 * layout.hashCode() + members.hashCode();
+        }
+
+        @Override
+        public String toString() {
+            return "Union[layout=" + layout + ", members=" + members + "]";
+        }
     }
 
 }

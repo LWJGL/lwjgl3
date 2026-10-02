@@ -6,6 +6,7 @@ package org.lwjgl.system.ffm;
 
 import org.jspecify.annotations.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.mapping.*;
 
 import java.lang.classfile.*;
 import java.lang.classfile.attribute.*;
@@ -15,7 +16,6 @@ import java.lang.invoke.*;
 import java.lang.reflect.*;
 import java.util.*;
 import java.util.function.*;
-import java.util.stream.*;
 
 import static java.lang.classfile.ClassFile.*;
 import static java.lang.constant.ConstantDescs.*;
@@ -29,13 +29,12 @@ import static org.lwjgl.system.ffm.BCUtil.*;
 
 final class BCGroup {
 
-    private static final Collector<@Nullable CharSequence, ?, String> SEMI_COLON = Collectors.joining(";");
-
     private static final int CDATA_LAYOUT  = 0;
     private static final int CDATA_BACKEND = 1;
 
     private static final int CDATA_ADDRESS     = 2;
     private static final int CDATA_CONSTRUCTOR = 3;
+    private static final int CDATA_MAPPING     = 4;
 
     private static final int CDATA_IMPL_EQUALS   = 2;
     private static final int CDATA_IMPL_HASHCODE = 3;
@@ -44,11 +43,48 @@ final class BCGroup {
     private BCGroup() {
     }
 
-    private record Member(
-        String name,
-        MemoryLayout layout,
-        long offset
-    ) {
+    /** Matching MemoryBackend loads and stores for each native storage type. */
+    private enum Access {
+        BYTE   (ValueLayout.JAVA_BYTE,   "getByte",    MTD_byte_long,   "putByte",    MTD_void_long_byte),
+        SHORT  (ValueLayout.JAVA_SHORT,  "getShort",   MTD_short_long,  "putShort",   MTD_void_long_short),
+        INT    (ValueLayout.JAVA_INT,    "getInt",     MTD_int_long,    "putInt",     MTD_void_long_int),
+        LONG   (ValueLayout.JAVA_LONG,   "getLong",    MTD_long_long,   "putLong",    MTD_void_long_long),
+        ADDRESS(ValueLayout.ADDRESS,     "getAddress", MTD_long_long,   "putAddress", MTD_void_long_long),
+        FLOAT  (ValueLayout.JAVA_FLOAT,  "getFloat",   MTD_float_long,  "putFloat",   MTD_void_long_float),
+        DOUBLE (ValueLayout.JAVA_DOUBLE, "getDouble",  MTD_double_long, "putDouble",  MTD_void_long_double);
+
+        final long           alignment;
+        final String         get, put;
+        final MethodTypeDesc getType, putType;
+
+        Access(ValueLayout layout, String get, MethodTypeDesc getType, String put, MethodTypeDesc putType) {
+            this.alignment = layout.byteAlignment();
+            this.get = get;
+            this.getType = getType;
+            this.put = put;
+            this.putType = putType;
+        }
+    }
+
+    /** A member resolved at generation time, including its enclosing groups' offsets. */
+    private static final class Member {
+        final String         name;
+        final DataMapping<?> mapping;
+        final long           offset;
+
+        List<Method> methods = List.of();
+
+        Member(String name, DataMapping<?> mapping, long offset) {
+            this.name = name;
+            this.mapping = mapping;
+            this.offset = offset;
+        }
+
+        /** Returns the member layout. Its alignment matches the member layout in the group layout, but it is named after the member type. */
+        MemoryLayout layout() {
+            return mapping.layout();
+        }
+
         CodeBuilder buildAddress(CodeBuilder cb, ClassDesc thisClass) {
             cb
                 .aload(cb.receiverSlot())
@@ -63,32 +99,119 @@ final class BCGroup {
             return cb;
         }
 
-        private String accessorName(ValueLayout naturalLayout, String accessor) {
-            return naturalLayout.byteAlignment() <= layout.byteAlignment()
-                ? accessor
-                : accessor + "Unaligned";
+        private Access access() {
+            return switch (layout()) {
+                case ValueLayout.OfBoolean _, ValueLayout.OfByte _ -> Access.BYTE;
+                case ValueLayout.OfChar _, ValueLayout.OfShort _ -> Access.SHORT;
+                case ValueLayout.OfInt _ -> Access.INT;
+                case ValueLayout.OfLong _ -> Access.LONG;
+                case AddressLayout _ -> Access.ADDRESS;
+                case ValueLayout.OfFloat _ -> Access.FLOAT;
+                case ValueLayout.OfDouble _ -> Access.DOUBLE;
+                default -> throw new AssertionError(layout());
+            };
         }
 
-        CodeBuilder buildGetter(CodeBuilder cb, ClassDesc thisClass, ValueLayout naturalLayout, String accessor, MethodTypeDesc type) {
-            cb.ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND));
-            buildAddress(cb, thisClass);
-            return cb.invokeinterface(CD_MemoryBackend, accessorName(naturalLayout, accessor), type);
+        private String accessorName(Access access, String name) {
+            return access.alignment <= layout().byteAlignment() ? name : name + "Unaligned";
         }
 
-        CodeBuilder buildSetter(CodeBuilder cb, ClassDesc thisClass, ValueLayout naturalLayout, String accessor, MethodTypeDesc type, Function<CodeBuilder, CodeBuilder> codeValue) {
+        /** Pushes the memory backend and member address, ready for a load or store. */
+        CodeBuilder buildAccess(CodeBuilder cb, ClassDesc thisClass) {
             cb.ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND));
-            buildAddress(cb, thisClass);
-            codeValue.apply(cb);
-            return cb.invokeinterface(CD_MemoryBackend, accessorName(naturalLayout, accessor), type);
+            return buildAddress(cb, thisClass);
         }
 
-        CodeBuilder buildSetter(CodeBuilder cb, ClassDesc thisClass, ValueLayout naturalLayout, String accessor, MethodTypeDesc type, ObjIntConsumer<CodeBuilder> codeValue) {
-            cb.ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND));
-            buildAddress(cb, thisClass);
-            codeValue.accept(cb, cb.parameterSlot(0));
-            return cb.invokeinterface(CD_MemoryBackend, accessorName(naturalLayout, accessor), type);
+        CodeBuilder buildLoad(CodeBuilder cb, ClassDesc thisClass) {
+            var access = access();
+            return buildAccess(cb, thisClass)
+                .invokeinterface(CD_MemoryBackend, accessorName(access, access.get), access.getType);
+        }
+
+        void buildStore(CodeBuilder cb) {
+            var access = access();
+            cb.invokeinterface(CD_MemoryBackend, accessorName(access, access.put), access.putType);
+        }
+
+        /** Resolve the carrier before dispatching on the layout. Native integers can share storage with other types. */
+        MemoryLayout accessorLayout(Class<?> carrier, Method method) {
+            var layout = layout();
+            boolean valid;
+            if (mapping instanceof Mapping.CLong || mapping instanceof Mapping.Size) {
+                valid = carrier == long.class;
+            } else if (!carrier.isPrimitive()) {
+                return layout;
+            } else {
+                valid = switch (layout) {
+                    case ValueLayout.OfBoolean _ -> carrier == boolean.class;
+                    case ValueLayout.OfByte _ -> carrier == byte.class || carrier == boolean.class || carrier == int.class || carrier == long.class;
+                    case ValueLayout.OfShort _, ValueLayout.OfChar _ ->
+                        carrier == short.class || carrier == boolean.class || carrier == int.class || carrier == long.class ||
+                        (carrier == char.class && mapping instanceof IntegerMapping<?> integer && !integer.signed());
+                    case ValueLayout.OfInt _ -> carrier == int.class || carrier == boolean.class || carrier == long.class;
+                    case ValueLayout.OfLong _, AddressLayout _ -> carrier == long.class;
+                    case ValueLayout.OfFloat _ -> carrier == float.class;
+                    case ValueLayout.OfDouble _ -> carrier == double.class;
+                    default -> false;
+                };
+            }
+            if (!valid) {
+                throw methodException("Cannot access member '" + name + "' of type " + layout + " as " + carrier.getName(), method);
+            }
+            return layout;
+        }
+
+        private boolean needsConversion(Class<?> carrier) {
+            return switch (layout()) {
+                case ValueLayout.OfByte _ -> carrier == int.class || carrier == long.class;
+                case ValueLayout.OfShort _, ValueLayout.OfChar _ -> carrier == char.class || carrier == int.class || carrier == long.class;
+                case ValueLayout.OfInt _ -> carrier == long.class;
+                default -> false;
+            };
+        }
+
+        /** Size references always interpret the native integer as an unsigned count, regardless of its Java getters. */
+        void buildPrimitiveGetter(CodeBuilder cb, ClassDesc thisClass, Class<?> carrier, boolean size) {
+            buildLoad(cb, thisClass);
+            if (carrier == boolean.class) {
+                cb.ifThenElse(Opcode.IFNE, CodeBuilder::iconst_1, CodeBuilder::iconst_0);
+            } else if (needsConversion(carrier)) {
+                var unsigned = size || mapping instanceof IntegerMapping<?> integer && !integer.signed();
+                if (unsigned) {
+                    switch (layout()) {
+                        case ValueLayout.OfByte _ -> cb.loadConstant(0xFF).iand();
+                        case ValueLayout.OfShort _, ValueLayout.OfChar _ -> cb.i2c();
+                        default -> { }
+                    }
+                }
+                if (carrier == long.class) {
+                    cb.i2l();
+                    if (unsigned && layout() instanceof ValueLayout.OfInt) {
+                        cb
+                            .loadConstant(0xFFFF_FFFFL)
+                            .land();
+                    }
+                }
+            }
+        }
+
+        void buildPrimitiveSetter(CodeBuilder cb, ClassDesc thisClass, Class<?> carrier) {
+            buildAccess(cb, thisClass).loadLocal(TypeKind.from(carrier), cb.parameterSlot(0));
+            if (needsConversion(carrier)) {
+                if (carrier == long.class) {
+                    cb.l2i();
+                }
+                switch (layout()) {
+                    case ValueLayout.OfByte _ -> cb.i2b();
+                    case ValueLayout.OfShort _, ValueLayout.OfChar _ -> cb.i2s();
+                    default -> { }
+                }
+            }
+            buildStore(cb);
         }
     }
+
+    private record Getter(Member member, Method method) { }
 
     private static RuntimeException memberException(String message, Class<?> groupInterface, String member) {
         return new IllegalStateException(String.format("%s (%s::%s)", message, groupInterface.getSimpleName(), member));
@@ -98,19 +221,19 @@ final class BCGroup {
         return new IllegalStateException(String.format("%s (%s::%s)", message, method.getDeclaringClass(), method.getName()));
     }
 
-    private static MethodHandles.Lookup bootstrapImplementation(
+    static byte[] generateImplementation(
         FFMConfig config,
         MethodHandles.Lookup lookup,
-        Class<?> groupInterface,
-        GroupLayout layout,
+        GroupMapping<?> group,
         FFM.GroupBinderBuilder<?, ?, ?, ?> builder
     ) {
+        var groupInterface = builder.groupInterface;
         // Hidden classes belong to the package of the lookup that defines them
         var thisClass = ClassDesc.of(
             lookup.lookupClass().getPackageName(),
             groupInterface.getSimpleName() + "Impl"
         );
-        var bytecode = of().build(thisClass, classBuilder -> {
+        return of().build(thisClass, classBuilder -> {
             var groupDesc = groupInterface.describeConstable().orElseThrow();
 
             // Group extends java.lang.Record. Currently this does not add much value,
@@ -130,9 +253,7 @@ final class BCGroup {
                     .return_()
                 ));
 
-            // member -> list of methods that access the member
-            // sorted by layout member order
-            var memberMap = compileMemberAccessors(groupInterface, layout);
+            var memberMap = compileMemberAccessors(groupInterface, group);
 
             // Don't need canonical getters if all of equals, hashCode, toString are provided
             var hasPrivateGetters =
@@ -141,14 +262,11 @@ final class BCGroup {
                 builder.toString == null;
 
             // GENERATE GETTERS
-            var getters = new LinkedHashMap<Member, Method>(memberMap.size());
-            for (var entry : memberMap.entrySet()) {
-                var member  = entry.getKey();
-                var methods = entry.getValue();
-
-                var getterCount       = 0;
-                var nonCanonicalCount = 0;
-                for (var method : methods) {
+            var getters = new ArrayList<Getter>();
+            for (var member : memberMap.values()) {
+                Method canonical = null;
+                int getterCount = 0;
+                for (var method : member.methods) {
                     if (method.getParameterCount() != 0) {
                         continue; // setter
                     }
@@ -157,89 +275,58 @@ final class BCGroup {
                     }
 
                     getterCount++;
-                    nonCanonicalCount += registerCanonicalGetter(groupInterface, method, getters, member);
+                    if (method.isAnnotationPresent(FFMCanonical.class)) {
+                        if (canonical != null && canonical.isAnnotationPresent(FFMCanonical.class)) {
+                            throw memberException("Multiple canonical getters found", groupInterface, member.name);
+                        }
+                        canonical = method;
+                    } else if (canonical == null || (member.name.equals(method.getName()) && !canonical.isAnnotationPresent(FFMCanonical.class))) {
+                        canonical = method;
+                    }
 
                     var descriptor = getMethodTypeDesc(method);
                     classBuilder.withMethod(method.getName(), descriptor, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> {
-                            var memberLayout = member.layout();
-
-                            // TODO: handle clong
-                            var returnType = method.getReturnType();
-                            if (returnType == boolean.class) {
-                                switch (memberLayout) {
-                                    case ValueLayout.OfBoolean _,
-                                         ValueLayout.OfByte _ -> member.buildGetter(cb, thisClass, ValueLayout.JAVA_BYTE, "getByte", MTD_byte_long);
-                                    case ValueLayout.OfShort _ -> member.buildGetter(cb, thisClass, ValueLayout.JAVA_SHORT, "getShort", MTD_short_long);
-                                    case ValueLayout.OfInt _ -> member.buildGetter(cb, thisClass, ValueLayout.JAVA_INT, "getInt", MTD_int_long);
-                                    default -> throw methodException("Unsupported boolean getter layout: " + memberLayout, method);
-                                }
-                                cb.ireturn();
-                            } else if (returnType == byte.class) {
-                                member.buildGetter(cb, thisClass, ValueLayout.JAVA_BYTE, "getByte", MTD_byte_long)
-                                    .ireturn();
-                            } else if (returnType == short.class) {
-                                member.buildGetter(cb, thisClass, ValueLayout.JAVA_SHORT, "getShort", MTD_short_long)
-                                    .ireturn();
-                            } else if (returnType == int.class) {
-                                member.buildGetter(cb, thisClass, ValueLayout.JAVA_INT, "getInt", MTD_int_long)
-                                    .ireturn();
-                            } else if (returnType == long.class) {
-                                switch (memberLayout) {
-                                    case AddressLayout _ -> member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long);
-                                    case ValueLayout.OfInt _ -> {
-                                        member.buildGetter(cb, thisClass, ValueLayout.JAVA_INT, "getInt", MTD_int_long);
-                                        cb.i2l();
-                                    }
-                                    case ValueLayout.OfLong _ -> member.buildGetter(cb, thisClass, ValueLayout.JAVA_LONG, "getLong", MTD_long_long);
-                                    default -> throw methodException("Unsupported long getter layout: " + memberLayout, method);
-                                }
-                                cb.lreturn();
-                            } else if (returnType == float.class) {
-                                member.buildGetter(cb, thisClass, ValueLayout.JAVA_FLOAT, "getFloat", MTD_float_long)
-                                    .freturn();
-                            } else if (returnType == double.class) {
-                                member.buildGetter(cb, thisClass, ValueLayout.JAVA_DOUBLE, "getDouble", MTD_double_long)
-                                    .dreturn();
+                            var returnType   = method.getReturnType();
+                            var memberLayout = member.accessorLayout(returnType, method);
+                            if (returnType.isPrimitive()) {
+                                member.buildPrimitiveGetter(cb, thisClass, returnType, false);
                             } else if (returnType == MemorySegment.class) {
+                                var autoSize = method.getAnnotation(FFMSize.class);
                                 switch (memberLayout) {
-                                    case AddressLayout addressLayout -> {
-                                        member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long)
-                                            .dup2();
-                                        if (isNullable(config, method)) {
-                                            cb
-                                                .lconst_0()
-                                                .lcmp()
-                                                .ifThenElse(Opcode.IFEQ,
-                                                    bcb -> bcb
-                                                        .pop2()
-                                                        .aconst_null(),
-                                                    bcb -> {
-                                                        bcb.invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true);
-                                                        buildMemorySegmentReinterpret(bcb, groupDesc, memberMap, method, addressLayout);
-                                                    }
-                                                );
-                                        } else {
-                                            cb
-                                                .invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true)
-                                                .dup_x2()
-                                                .pop()
-                                                .lconst_0()
-                                                .lcmp()
-                                                .ifThen(Opcode.IFNE, bcb -> buildMemorySegmentReinterpret(bcb, groupDesc, memberMap, method, addressLayout));
+                                    case AddressLayout address -> {
+                                        var target   = address.targetLayout();
+                                        var nullable = isNullable(config, method);
+                                        member.buildLoad(cb, thisClass);
+                                        if (nullable || target.isPresent() || autoSize != null) {
+                                            // Never give a null pointer a nonzero extent.
+                                            cb.dup2().lconst_0().lcmp().ifThen(Opcode.IFEQ, bcb -> {
+                                                bcb.pop2();
+                                                if (nullable) {
+                                                    bcb.aconst_null();
+                                                } else {
+                                                    bcb.getstatic(CD_MemorySegment, "NULL", CD_MemorySegment);
+                                                }
+                                                bcb.areturn();
+                                            });
+                                        }
+                                        cb.invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true);
+                                        if (autoSize != null) {
+                                            buildAutoSize(cb, thisClass, memberMap, method, autoSize, target.orElse(ValueLayout.JAVA_BYTE))
+                                                .invokeinterface(CD_MemorySegment, "reinterpret", MTD_MemorySegment_long);
+                                        } else if (target.isPresent()) {
+                                            cb.loadConstant(target.get().byteSize())
+                                                .invokeinterface(CD_MemorySegment, "reinterpret", MTD_MemorySegment_long);
                                         }
                                     }
                                     case SequenceLayout sequenceLayout -> {
                                         member.buildAddress(cb, thisClass)
                                             .invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true);
-                                        var autoSize = method.getAnnotation(FFMSize.class);
                                         if (autoSize != null) {
-                                            buildAutoSize(cb, groupDesc, memberMap, method, autoSize, sequenceLayout.elementLayout())
-                                                .invokeinterface(CD_MemorySegment, "reinterpret", MTD_MemorySegment_long);
+                                            buildAutoSize(cb, thisClass, memberMap, method, autoSize, sequenceLayout.elementLayout());
                                         } else {
-                                            cb
-                                                .loadConstant(sequenceLayout.byteSize())
-                                                .invokeinterface(CD_MemorySegment, "reinterpret", MTD_MemorySegment_long);
+                                            cb.loadConstant(sequenceLayout.byteSize());
                                         }
+                                        cb.invokeinterface(CD_MemorySegment, "reinterpret", MTD_MemorySegment_long);
                                     }
                                     default -> throw methodException("Unsupported MemorySegment getter layout: " + memberLayout, method);
                                 }
@@ -249,7 +336,7 @@ final class BCGroup {
                                 switch (memberLayout) {
                                     // pointer to string
                                     case AddressLayout _ -> {
-                                        member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long);
+                                        member.buildLoad(cb, thisClass);
                                         if (isNullable(config, method)) {
                                             cb
                                                 .dup2()
@@ -259,30 +346,29 @@ final class BCGroup {
                                                     bcb -> bcb
                                                         .pop2()
                                                         .aconst_null(),
-                                                    bcb -> buildStringGetter(bcb, groupDesc, memberMap, method, charset)
+                                                    bcb -> buildStringGetter(bcb, thisClass, memberMap, method, charset)
                                                 )
                                                 .areturn();
                                         } else {
                                             buildNullPointerCheck(cb);
-                                            buildStringGetter(cb, groupDesc, memberMap, method, charset);
+                                            buildStringGetter(cb, thisClass, memberMap, method, charset);
                                         }
                                     }
                                     // character array
                                     case SequenceLayout _ -> {
                                         member.buildAddress(cb, thisClass);
-                                        buildStringGetter(cb, groupDesc, memberMap, method, charset);
+                                        buildStringGetter(cb, thisClass, memberMap, method, charset);
                                     }
                                     default -> throw methodException("Unsupported String getter layout: " + memberLayout, method);
                                 }
                             } else {
-                                var binderRef = binderRef(config, builder, groupInterface, returnType);
+                                var field = binderField(config, builder, group, returnType, memberLayout, method);
 
                                 switch (memberLayout) {
                                     case AddressLayout _ -> {
-                                        // TODO: check actual target of memberLayout
                                         // pointer to group, dereference memory address
-                                        cb.getstatic(binderRef.owner(), binderRef.name(), binderRef.type());
-                                        member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long)
+                                        loadBinder(cb, field);
+                                        member.buildLoad(cb, thisClass)
                                             .invokeinterface(CD_GroupBinder, isNullable(config, method) ? "ofAddressSafe" : "ofAddress", MTD_Object_long)
                                         /*.checkcast(returnType.describeConstable().orElseThrow())*/
                                         ;
@@ -292,7 +378,7 @@ final class BCGroup {
                                             throw methodException("Nested group members cannot be nullable", method);
                                         }
                                         // nested group, return view of member address
-                                        cb.getstatic(binderRef.owner(), binderRef.name(), binderRef.type());
+                                        loadBinder(cb, field);
                                         member.buildAddress(cb, thisClass)
                                             .invokeinterface(CD_GroupBinder, "ofAddress", MTD_Object_long)
                                         /*.checkcast(returnType.describeConstable().orElseThrow())*/
@@ -307,14 +393,17 @@ final class BCGroup {
                         })
                     );
                 }
-                if (hasPrivateGetters && 1 < getterCount && getterCount == nonCanonicalCount) {
-                    throw memberException("Failed to find canonical getter for layout member", groupInterface, member.name);
+                if (canonical != null) {
+                    if (hasPrivateGetters && getterCount > 1 && !member.name.equals(canonical.getName()) && !canonical.isAnnotationPresent(FFMCanonical.class)) {
+                        throw memberException("Failed to find canonical getter for layout member", groupInterface, member.name);
+                    }
+                    getters.add(new Getter(member, canonical));
                 }
             }
 
             classBuilder
                 .with(RecordAttribute.of(
-                    getters.sequencedValues().stream()
+                    getters.stream().map(Getter::method)
                         .map(getter -> RecordComponentInfo.of(
                             getter.getName(),
                             getter.getReturnType().describeConstable().orElseThrow()
@@ -324,22 +413,22 @@ final class BCGroup {
 
             // Generate private getters for pointer members
             if (hasPrivateGetters) {
-                for (var entry : getters.sequencedEntrySet()) {
-                    var member = entry.getKey();
+                for (var getter : getters) {
+                    var member = getter.member();
 
                     var memberLayout = member.layout();
                     if (!(memberLayout instanceof AddressLayout)) {
                         continue;
                     }
 
-                    var method = entry.getValue();
+                    var method = getter.method();
                     if (method.getReturnType() == long.class) {
                         continue;
                     }
 
                     if (builder.equals == null || builder.hashCode == null) {
                         classBuilder.withMethod("__address__" + method.getName(), MTD_long, ACC_PRIVATE | ACC_FINAL, mb -> mb.withCode(cb -> {
-                                member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long)
+                                member.buildLoad(cb, thisClass)
                                     .lreturn();
                             })
                         );
@@ -347,7 +436,7 @@ final class BCGroup {
 
                     if (builder.toString == null) {
                         classBuilder.withMethod("__toString__" + method.getName(), MTD_String, ACC_PRIVATE | ACC_FINAL, mb -> mb.withCode(cb -> {
-                                member.buildGetter(cb, thisClass, ValueLayout.ADDRESS, "getAddress", MTD_long_long)
+                                member.buildLoad(cb, thisClass)
                                     .invokestatic(CD_Long, "toHexString", MTD_String_long)
                                     .invokedynamic(DCSD_StringConcatFactory_makeConcatWithConstants_AddressToHexString)
                                     .areturn();
@@ -358,8 +447,8 @@ final class BCGroup {
             }
 
             // GENERATE SETTERS
-            for (var entry : memberMap.entrySet()) {
-                for (var method : entry.getValue()) {
+            for (var member : memberMap.values()) {
+                for (var method : member.methods) {
                     if (method.getParameterCount() == 0) {
                         continue; // getter
                     }
@@ -371,68 +460,39 @@ final class BCGroup {
                     }
                     var descriptor = getMethodTypeDesc(method);
                     classBuilder.withMethod(method.getName(), descriptor, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> {
-                            var member       = entry.getKey();
-                            var memberLayout = member.layout();
-
-                            var param0 = cb.parameterSlot(0);
-
-                            // TODO: handle clong
+                            var param0        = cb.parameterSlot(0);
                             var parameter     = method.getParameters()[0];
                             var parameterType = parameter.getType();
-                            if (parameterType == boolean.class) {
-                                switch (memberLayout) {
-                                    case ValueLayout.OfBoolean _,
-                                         ValueLayout.OfByte _ ->
-                                        member.buildSetter(cb, thisClass, ValueLayout.JAVA_BYTE, "putByte", MTD_void_long_byte, CodeBuilder::iload);
-                                    case ValueLayout.OfShort _ ->
-                                        member.buildSetter(cb, thisClass, ValueLayout.JAVA_SHORT, "putShort", MTD_void_long_short, CodeBuilder::iload);
-                                    case ValueLayout.OfInt _ ->
-                                        member.buildSetter(cb, thisClass, ValueLayout.JAVA_INT, "putInt", MTD_void_long_int, CodeBuilder::iload);
-                                    default -> throw methodException("Unsupported boolean setter layout: " + memberLayout, method);
+                            var memberLayout  = member.accessorLayout(parameterType, method);
+                            var autoSize      = parameter.getAnnotation(FFMSize.class);
+                            if (autoSize != null) {
+                                if (parameterType != String.class) {
+                                    throw methodException("FFMSize requires a String setter parameter", method);
                                 }
-                            } else if (parameterType == byte.class) {
-                                member.buildSetter(cb, thisClass, ValueLayout.JAVA_BYTE, "putByte", MTD_void_long_byte, CodeBuilder::iload);
-                            } else if (parameterType == short.class) {
-                                member.buildSetter(cb, thisClass, ValueLayout.JAVA_SHORT, "putShort", MTD_void_long_short, CodeBuilder::iload);
-                            } else if (parameterType == int.class) {
-                                member.buildSetter(cb, thisClass, ValueLayout.JAVA_INT, "putInt", MTD_void_long_int, CodeBuilder::iload);
-                            } else if (parameterType == long.class) {
-                                switch (memberLayout) {
-                                    case AddressLayout _ ->
-                                        member.buildSetter(cb, thisClass, ValueLayout.ADDRESS, "putAddress", MTD_void_long_long, CodeBuilder::lload);
-                                    case ValueLayout.OfInt _ -> member.buildSetter(cb, thisClass, ValueLayout.JAVA_INT, "putInt", MTD_void_long_int, bcb -> bcb
-                                        .lload(param0)
-                                        .l2i());
-                                    case ValueLayout.OfLong _ ->
-                                        member.buildSetter(cb, thisClass, ValueLayout.JAVA_LONG, "putLong", MTD_void_long_long, CodeBuilder::lload);
-                                    default -> throw methodException("Unsupported long setter layout: " + memberLayout, method);
-                                }
-                            } else if (parameterType == float.class) {
-                                member.buildSetter(cb, thisClass, ValueLayout.JAVA_FLOAT, "putFloat", MTD_void_long_float, CodeBuilder::fload);
-                            } else if (parameterType == double.class) {
-                                member.buildSetter(cb, thisClass, ValueLayout.JAVA_DOUBLE, "putDouble", MTD_void_long_double, CodeBuilder::dload);
+                                sizeMember(memberMap, method, autoSize);
+                            }
+                            if (parameterType.isPrimitive()) {
+                                member.buildPrimitiveSetter(cb, thisClass, parameterType);
                             } else if (parameterType == MemorySegment.class) {
-                                // TODO: support nullable
-                                // TODO: check actual target of memberLayout
-                                member.buildSetter(cb, thisClass, ValueLayout.ADDRESS, "putAddress", MTD_void_long_long, bcb -> {
-                                    bcb.aload(param0);
-                                    if (isNullable(config, parameter)) {
-                                        if (!parameter.isAnnotationPresent(FFMNullable.class)) {
-                                            bcb.ifThenElse(Opcode.IFNULL,
-                                                CodeBuilder::lconst_0,
-                                                b1 -> b1
-                                                    .aload(param0)
-                                                    .invokeinterface(CD_MemorySegment, "address", MTD_long)
-                                            );
-                                        } else {
-                                            bcb.invokeinterface(CD_MemorySegment, "address", MTD_long);
-                                        }
-                                    } else {
-                                        bcb.invokeinterface(CD_MemorySegment, "address", MTD_long);
-                                        buildNullPointerCheck(bcb);
+                                if (!(memberLayout instanceof AddressLayout)) {
+                                    throw methodException("Unsupported MemorySegment setter layout: " + memberLayout, method);
+                                }
+                                member.buildAccess(cb, thisClass).aload(param0);
+                                var nullable = isNullable(config, parameter);
+                                if (nullable && !parameter.isAnnotationPresent(FFMNullable.class)) {
+                                    cb.ifThenElse(Opcode.IFNULL,
+                                        CodeBuilder::lconst_0,
+                                        bcb -> bcb
+                                            .aload(param0)
+                                            .invokeinterface(CD_MemorySegment, "address", MTD_long)
+                                    );
+                                } else {
+                                    cb.invokeinterface(CD_MemorySegment, "address", MTD_long);
+                                    if (!nullable) {
+                                        buildNullPointerCheck(cb);
                                     }
-                                    return bcb;
-                                });
+                                }
+                                member.buildStore(cb);
                             } else if (parameterType == String.class) {
                                 if (!(memberLayout instanceof SequenceLayout sequenceLayout)) {
                                     throw methodException("Unsupported String setter layout: " + memberLayout, method);
@@ -446,7 +506,7 @@ final class BCGroup {
                                 cb
                                     .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
                                     .aload(param0);
-                                if (parameter.isAnnotationPresent(FFMSize.class)) {
+                                if (autoSize != null) {
                                     cb.iconst_0();
                                 } else {
                                     cb.iconst_1();
@@ -460,25 +520,22 @@ final class BCGroup {
                                     }, MTD_int_String_boolean_long_int)
                                     .pop();
                             } else {
-                                var binderRef = binderRef(config, builder, groupInterface, parameterType);
+                                var field = binderField(config, builder, group, parameterType, memberLayout, method);
 
                                 switch (memberLayout) {
                                     case AddressLayout _ -> {
-                                        // TODO: check actual target of memberLayout
                                         // pointer to group, put memory address
-                                        member.buildSetter(cb, thisClass, ValueLayout.ADDRESS, "putAddress", MTD_void_long_long, bcb -> bcb
-                                            .getstatic(binderRef.owner(), binderRef.name(), binderRef.type())
+                                        loadBinder(member.buildAccess(cb, thisClass), field)
                                             .aload(param0)
-                                            .invokeinterface(CD_GroupBinder, isNullable(config, parameter) ? "addressOfSafe" : "addressOf", MTD_long_Object));
+                                            .invokeinterface(CD_GroupBinder, isNullable(config, parameter) ? "addressOfSafe" : "addressOf", MTD_long_Object);
+                                        member.buildStore(cb);
                                     }
                                     case GroupLayout _ -> {
                                         if (DEBUG && isNullable(config, parameter)) {
                                             throw methodException("Nested group members cannot be nullable", method);
                                         }
                                         // nested group, copy entire layout
-                                        cb
-                                            .getstatic(binderRef.owner(), binderRef.name(), binderRef.type())
-                                            .dup();
+                                        loadBinder(cb, field).dup();
                                         member.buildAddress(cb, thisClass)
                                             .invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true)
                                             .invokeinterface(CD_GroupBinder, "reinterpret", MTD_MemorySegment_MemorySegment)
@@ -577,6 +634,7 @@ final class BCGroup {
             // GENERATE optional capabilities
 
             if (Group.class.isAssignableFrom(groupInterface)) {
+                var layout = group.layout();
                 var layoutDesc = switch (layout) {
                     case StructLayout _ -> CD_StructLayout;
                     case UnionLayout _ -> CD_UnionLayout;
@@ -671,7 +729,15 @@ final class BCGroup {
                     .return_()));
             }
         });
+    }
 
+    private static MethodHandles.Lookup bootstrapImplementation(
+        FFMConfig config,
+        MethodHandles.Lookup lookup,
+        GroupMapping<?> group,
+        FFM.GroupBinderBuilder<?, ?, ?, ?> builder
+    ) {
+        var bytecode = generateImplementation(config, lookup, group, builder);
         if (config.debugGenerator) {
             printModel(of().parse(bytecode));
         }
@@ -679,7 +745,7 @@ final class BCGroup {
         // Store constants as class data in the hidden class.
         try {
             return lookup.defineHiddenClassWithClassData(bytecode, List.of(
-                layout,
+                group.layout(),
                 memBackend(),
                 builder.equals != null ? builder.equals : EMPTY_SLOT,
                 builder.hashCode != null ? builder.hashCode : EMPTY_SLOT,
@@ -694,13 +760,9 @@ final class BCGroup {
         }
     }
 
-    private static SequencedMap<Member, List<Method>> compileMemberAccessors(Class<?> groupInterface, GroupLayout layout) {
-        var layoutMembers = new LinkedHashMap<String, Member>(layout.memberLayouts().size());
-
-        collectLayoutMembers(groupInterface, layout, "", 0L, layoutMembers);
-
-        // extra map because getMethods() order is not guaranteed and we need to respect layout order
-        var methods = new HashMap<String, List<Method>>(layout.memberLayouts().size());
+    private static Map<String, Member> compileMemberAccessors(Class<?> groupInterface, GroupMapping<?> group) {
+        // Generated by-value interfaces are empty. Resolve paths only when the first accessor needs them.
+        Map<String, Member> members = null;
         for (var method : groupInterface.getMethods()) {
             if (Modifier.isStatic(method.getModifiers()) || method.isDefault()) {
                 continue; // skip static/default interface methods
@@ -717,64 +779,54 @@ final class BCGroup {
             }
 
             checkAccessorAliasing(groupInterface, method);
+            if (method.isAnnotationPresent(FFMSize.class) && (
+                method.getParameterCount() != 0 ||
+                (method.getReturnType() != MemorySegment.class && method.getReturnType() != String.class)
+            )) {
+                throw methodException("FFMSize requires a MemorySegment or String getter", method);
+            }
             var name = getNativeName(method);
 
-            methods
-                .computeIfAbsent(name, _ -> new ArrayList<>(4))
-                .add(method);
-        }
-
-        var members = new LinkedHashMap<Member, List<Method>>(layout.memberLayouts().size());
-
-        for (var path : layoutMembers.sequencedValues()) {
-            var memberMethods = methods.get(path.name());
-            if (memberMethods != null) {
-                members.put(path, memberMethods);
+            if (members == null) {
+                members = LinkedHashMap.newLinkedHashMap(group.members().size());
+                collectLayoutMembers(group, "", 0L, members);
             }
-        }
-
-        for (var entry : methods.entrySet()) {
-            if (!layoutMembers.containsKey(entry.getKey())) {
-                throw memberException("No layout member found with this name", groupInterface, entry.getKey());
+            var member = members.get(name);
+            if (member == null) {
+                throw memberException("No layout member found with this name", groupInterface, name);
             }
+            if (member.methods.isEmpty()) {
+                member.methods = new ArrayList<>(2);
+            }
+            member.methods.add(method);
         }
-
-        return members;
+        return members == null ? Map.of() : members;
     }
-    private static void collectLayoutMembers(Class<?> groupInterface, GroupLayout groupLayout, String prefix, long baseOffset, LinkedHashMap<String, Member> map) {
-        for (var member : groupLayout.memberLayouts()) {
-            var name = member.name().orElse(null);
-            if (name == null) {
-                if (!(member instanceof PaddingLayout)) {
-                    throw memberException("Unnamed member is not padding", groupInterface, member.toString());
+
+    private static void collectLayoutMembers(GroupMapping<?> group, String prefix, long offset, Map<String, Member> map) {
+        var struct = group.layout() instanceof StructLayout;
+        var layouts = group.layout().memberLayouts();
+        var members = group.members();
+        for (var i = 0; i < members.size(); i++) {
+            switch (members.get(i)) {
+                case GroupMapping.Padding _ -> { }
+                case GroupMapping.Anonymous(var nested) ->
+                    collectLayoutMembers(nested, prefix, offset, map);
+                case GroupMapping.Field(var name, var mapping) -> {
+                    var path = prefix + name;
+                    map.put(path, new Member(path, mapping, offset));
+                    if (mapping instanceof GroupMapping<?> nested) {
+                        collectLayoutMembers(nested, path + ".", offset, map);
+                    }
                 }
-                continue;
             }
-
-            var path = MemoryLayout.PathElement.groupElement(name);
-
-            var memberLayout = Objects.requireNonNull(groupLayout.select(path));
-            var memberOffset = baseOffset + groupLayout.byteOffset(path);
-
-            if (name.startsWith(FFM.ANONYMOUS_MEMBER_PREFIX)) {
-                if (!(memberLayout instanceof GroupLayout nestedGroupLayout)) {
-                    throw memberException("Anonymous member is not a nested group layout", groupInterface, name);
-                }
-                collectLayoutMembers(groupInterface, nestedGroupLayout, prefix, memberOffset, map); // promote with same prefix
-                continue;
-            }
-
-            var memberName = prefix + name;
-            var previous   = map.put(memberName, new Member(memberName, memberLayout, memberOffset));
-            if (previous != null) {
-                throw memberException("Ambiguous promoted layout member", groupInterface, memberName);
-            }
-
-            if (memberLayout instanceof GroupLayout nestedGroupLayout) {
-                collectLayoutMembers(groupInterface, nestedGroupLayout, memberName + ".", memberOffset, map);
+            // Padding is explicit. All union members start at the same address.
+            if (struct) {
+                offset += layouts.get(i).byteSize();
             }
         }
     }
+
     private static void checkAccessorAliasing(Class<?> groupInterface, Method method) {
         if (switch (method.getName()) {
             case "equals", "hashCode", "toString" -> true;
@@ -789,56 +841,52 @@ final class BCGroup {
         }
     }
 
-    private static int registerCanonicalGetter(Class<?> groupInterface, Method method, LinkedHashMap<Member, Method> getters, Member member) {
-        var memberName = member.name();
-        if (method.isAnnotationPresent(FFMCanonical.class)) {
-            var canonical = getters.get(member);
-            if (canonical != null && canonical.isAnnotationPresent(FFMCanonical.class)) {
-                throw memberException("Multiple canonical getters found", groupInterface, memberName);
-            }
-            getters.put(member, method);
-        } else if (memberName.equals(method.getName())) {
-            var canonical = getters.get(member);
-            if (canonical == null || !canonical.isAnnotationPresent(FFMCanonical.class)) {
-                getters.put(member, method);
-            }
-        } else {
-            getters.putIfAbsent(member, method);
-            return 1;
+    /** Resolves the binder field for a group accessor and validates any layout specified by the member. */
+    private static Field binderField(
+        FFMConfig config, FFM.GroupBinderBuilder<?, ?, ?, ?> builder, GroupMapping<?> group,
+        Class<?> memberType, MemoryLayout memberLayout, Method method
+    ) {
+        // For a direct self-reference the builder already has the field and the layout.
+        var ref = memberType == builder.groupInterface ? null : FFM.lookupBinder(config, memberType);
+        var field = ref == null ? builder.binderField : ref.field;
+        if (!GroupBinder.class.isAssignableFrom(field.getType())) {
+            throw methodException("Expected a group binder, found " + field.getType().getSimpleName(), method);
         }
-        return 0;
+
+        var target = memberLayout instanceof AddressLayout address ? address.targetLayout().orElse(null) : memberLayout;
+        if (target == null) {
+            // Opaque pointers only need the field descriptor. Reading the binder here can cause an initialization cycle.
+            return field;
+        }
+
+        var layout = ref == null ? group.layout() : ((GroupBinder<?, ?>)ref.binder()).layout();
+        if (target instanceof GroupLayout nested) {
+            checkNested(layout, nested, method);
+        } else if (memberLayout instanceof AddressLayout) {
+            throw methodException("Expected a pointer to group " + layout + ", found a pointer to " + target, method);
+        }
+        return field;
     }
 
-    private static ClassDesc groupDesc(FFMConfig.BinderField binderField) {
-        return switch (binderField.binder()) {
-            case StructBinder<?> _ -> CD_StructBinder;
-            case UnionBinder<?> _ -> CD_UnionBinder;
-            case UpcallBinder<?> upcallBinder -> throw new UnsupportedOperationException("Unsupported binder type: " + upcallBinder.getClass());
-        };
-    }
-
-    /** The static field that holds the binder of a group member type. */
-    private record BinderRef(
-        String name,
-        ClassDesc owner,
-        ClassDesc type
-    ) { }
-
-    private static BinderRef binderRef(FFMConfig config, FFM.GroupBinderBuilder<?, ?, ?, ?> builder, Class<?> groupInterface, Class<?> memberType) {
-        if (memberType == groupInterface) {
-            // recursive member
-            return new BinderRef(
-                builder.binderField.getName(),
-                builder.binderField.getDeclaringClass().describeConstable().orElseThrow(),
-                builder.kind().binderDesc()
+    private static void checkNested(GroupLayout layout, GroupLayout member, Method method) {
+        if (member.byteSize() != layout.byteSize() || member.byteAlignment() < layout.byteAlignment()) {
+            throw methodException(
+                "Nested member has size " + member.byteSize() + " and alignment " + member.byteAlignment() +
+                ", but its binder requires size " + layout.byteSize() + " and alignment " + layout.byteAlignment(),
+                method
             );
         }
+        // The member name and any stronger alignment belong to the enclosing group.
+        if ((member instanceof StructLayout) != (layout instanceof StructLayout) || !member.memberLayouts().equals(layout.memberLayouts())) {
+            throw methodException("Nested layout " + member + " does not match binder layout " + layout, method);
+        }
+    }
 
-        var binderField = FFM.lookupBinder(config, memberType);
-        return new BinderRef(
-            binderField.field.getName(),
-            binderField.field.getDeclaringClass().describeConstable().orElseThrow(),
-            groupDesc(binderField)
+    private static CodeBuilder loadBinder(CodeBuilder cb, Field field) {
+        return cb.getstatic(
+            field.getDeclaringClass().describeConstable().orElseThrow(),
+            field.getName(),
+            field.getType().describeConstable().orElseThrow()
         );
     }
 
@@ -857,47 +905,22 @@ final class BCGroup {
         }
     }
 
+    private static Member sizeMember(Map<String, Member> memberMap, Method method, FFMSize autoSize) {
+        var count = memberMap.get(autoSize.value());
+        if (count == null) {
+            throw methodException("Unknown FFMSize member '" + autoSize.value() + "'", method);
+        }
+        if (!(count.mapping instanceof IntegerMapping<?>)) {
+            throw methodException("FFMSize member '" + autoSize.value() + "' must be an integer", method);
+        }
+        return count;
+    }
+
     private static <T extends CodeBuilder> T buildAutoSize(
-        T cb, ClassDesc groupDesc, SequencedMap<Member, List<Method>> memberMap, Method method,
+        T cb, ClassDesc thisClass, Map<String, Member> memberMap, Method method,
         FFMSize autoSize, MemoryLayout elementLayout
     ) {
-        // TODO: simplify?
-        var sizeGetter = memberMap
-            .sequencedEntrySet()
-            .stream()
-            .filter(it -> it.getKey().name().equals(autoSize.value()))
-            .findFirst()
-            .orElseThrow(() -> methodException("The FFMSize reference \"" + autoSize.value() + "\" was not found", method))
-            .getValue()
-            .stream()
-            .filter(it -> it.getReturnType().isPrimitive())
-            .findFirst()
-            .orElseThrow(() -> methodException("No primitive type getter for FFMSize reference \"" + autoSize.value() + "\"", method));
-
-        var mtd = getMethodTypeDesc(sizeGetter);
-        cb
-            .aload(cb.receiverSlot())
-            .invokeinterface(groupDesc, sizeGetter.getName(), mtd);
-        if (mtd.returnType() != CD_long) {
-            if (mtd.returnType() == CD_int) {
-                cb
-                    .i2l()
-                    .loadConstant(0xFFFF_FFFFL)
-                    .land();
-            } else if (mtd.returnType() == CD_short || mtd.returnType() == CD_char) {
-                cb
-                    .loadConstant(0xFFFF)
-                    .iand()
-                    .i2l();
-            } else if (mtd.returnType() == CD_byte) {
-                cb
-                    .loadConstant(0xFF)
-                    .iand()
-                    .i2l();
-            } else {
-                throw methodException("Unsupported FFMSize getter type: " + sizeGetter, method);
-            }
-        }
+        sizeMember(memberMap, method, autoSize).buildPrimitiveGetter(cb, thisClass, long.class, true);
         var byteSize = elementLayout.byteSize();
         if (byteSize != 1L) {
             cb
@@ -907,25 +930,8 @@ final class BCGroup {
         return cb;
     }
 
-    private static <T extends CodeBuilder> T buildMemorySegmentReinterpret(
-        T cb, ClassDesc groupDesc, SequencedMap<Member, List<Method>> memberMap, Method method,
-        AddressLayout addressLayout
-    ) {
-        var targetLayout = addressLayout.targetLayout().orElseThrow();
-        var autoSize     = method.getAnnotation(FFMSize.class);
-        if (autoSize != null) {
-            buildAutoSize(cb, groupDesc, memberMap, method, autoSize, targetLayout)
-                .invokeinterface(CD_MemorySegment, "reinterpret", MTD_MemorySegment_long);
-        } else {
-            cb
-                .loadConstant(targetLayout.byteSize())
-                .invokeinterface(CD_MemorySegment, "reinterpret", MTD_MemorySegment_long);
-        }
-        return cb;
-    }
-
     private static <T extends CodeBuilder> T buildStringGetter(
-        T cb, ClassDesc groupDesc, SequencedMap<Member, List<Method>> memberMap, Method method,
+        T cb, ClassDesc thisClass, Map<String, Member> memberMap, Method method,
         FFMCharset.Type charset
     ) {
         var accessor = switch (charset) {
@@ -941,7 +947,7 @@ final class BCGroup {
 
         var autoSize = method.getAnnotation(FFMSize.class);
         if (autoSize != null) {
-            buildAutoSize(cb, groupDesc, memberMap, method, autoSize, ValueLayout.JAVA_BYTE)
+            buildAutoSize(cb, thisClass, memberMap, method, autoSize, ValueLayout.JAVA_BYTE)
                 .l2i()
                 .invokeinterface(CD_MemoryBackend, accessor, MTD_String_long_int);
         } else {
@@ -976,7 +982,7 @@ final class BCGroup {
     }
 
     @SuppressWarnings("unchecked")
-    static <T, L extends GroupLayout, M extends GroupBinder<L, T>> M bootstrap(FFM.GroupBinderBuilder<T, L, M, ?> builder, L layout) {
+    static <T, L extends GroupLayout, M extends GroupBinder<L, T>> M bootstrap(FFM.GroupBinderBuilder<T, L, M, ?> builder, GroupMapping<L> group) {
         var groupInterface = builder.groupInterface;
 
         var kind = builder.kind();
@@ -994,7 +1000,9 @@ final class BCGroup {
             //printDebug(method, parameters, descriptor);
         }
 
-        var implementationLookup = bootstrapImplementation(config, lookup, groupInterface, layout, builder);
+        var implementationLookup = bootstrapImplementation(config, lookup, group, builder);
+
+        var layout = group.layout();
 
         MethodHandle implementationConstructor;
         MethodHandle implementationAddress;
@@ -1033,6 +1041,10 @@ final class BCGroup {
             classBuilder
                 .withMethod("layout", MTD_GroupLayout, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> cb
                     .ldc(condyCDataAt(kind.layoutDesc(), CDATA_LAYOUT))
+                    .areturn())
+                )
+                .withMethod("mapping", MethodTypeDesc.of(kind.mappingDesc()), ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> cb
+                    .ldc(condyCDataAt(kind.mappingDesc(), CDATA_MAPPING))
                     .areturn())
                 )
                 .withMethod("addressOf", MTD_long_Object, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> cb
@@ -1102,7 +1114,8 @@ final class BCGroup {
                     layout,
                     memBackend(),
                     implementationAddress,
-                    implementationConstructor
+                    implementationConstructor,
+                    group
                 ), true);
 
             return ((Class<M>)wrapperLookup.lookupClass())
@@ -1117,28 +1130,20 @@ final class BCGroup {
         }
     }
 
-    private static String[] getBootstrapArgs(LinkedHashMap<Member, Method> getters) {
-        var bootstrapNames = getters.sequencedKeySet().stream()
-            .map(Member::name)
-            .collect(SEMI_COLON);
-
-        var bootstrapArgsBuilder = Stream.<String>builder()
-            .add(bootstrapNames);
-
-        getters
-            .sequencedEntrySet()
-            .forEach(entry -> {
-                var member = entry.getKey();
-                var method = entry.getValue();
-
-                bootstrapArgsBuilder.add(member.layout instanceof AddressLayout && method.getReturnType() != long.class
-                    ? "__address__" + method.getName()
-                    : method.getName());
-            });
-
-        return bootstrapArgsBuilder
-            .build()
-            .toArray(String[]::new);
+    private static String[] getBootstrapArgs(List<Getter> getters) {
+        var names = new StringJoiner(";");
+        var args = new String[getters.size() + 1];
+        int i = 1;
+        for (var getter : getters) {
+            var member = getter.member();
+            var method = getter.method();
+            names.add(member.name);
+            args[i++] = member.layout() instanceof AddressLayout && method.getReturnType() != long.class
+                ? "__address__" + method.getName()
+                : method.getName();
+        }
+        args[0] = names.toString();
+        return args;
     }
 
     private static <T extends CodeBuilder> T buildConstructor(T cb, MethodTypeDesc constructorDesc, Function<T, T> codeAddress) {
@@ -1447,20 +1452,23 @@ final class BCGroup {
     enum Kind {
 
         STRUCT {
-            @Override GroupLayout layout(MemoryLayout... members) { return MemoryLayout.structLayout(members); }
+            @Override GroupMapping<?> mapping(@Nullable String name, List<GroupMapping.Member> members, long byteAlignment) { return new Mapping.Struct(name, members, byteAlignment); }
+            @Override ClassDesc mappingDesc() { return CD_Mapping$Struct; }
             @Override ClassDesc layoutDesc() { return CD_StructLayout; }
             @Override ClassDesc binderDesc() { return CD_StructBinder; }
             @Override long paddingSize(long sizeof, long sizeOfAligned) { return sizeOfAligned - sizeof; }
         },
 
         UNION {
-            @Override GroupLayout layout(MemoryLayout... members) { return MemoryLayout.unionLayout(members); }
+            @Override GroupMapping<?> mapping(@Nullable String name, List<GroupMapping.Member> members, long byteAlignment) { return new Mapping.Union(name, members, byteAlignment); }
+            @Override ClassDesc mappingDesc() { return CD_Mapping$Union; }
             @Override ClassDesc layoutDesc() { return CD_UnionLayout; }
             @Override ClassDesc binderDesc() { return CD_UnionBinder; }
             @Override long paddingSize(long sizeof, long sizeOfAligned) { return sizeOfAligned; }
         };
 
-        abstract GroupLayout layout(MemoryLayout... members);
+        abstract GroupMapping<?> mapping(@Nullable String name, List<GroupMapping.Member> members, long byteAlignment);
+        abstract ClassDesc mappingDesc();
         abstract ClassDesc layoutDesc();
         abstract ClassDesc binderDesc();
         abstract long paddingSize(long sizeof, long sizeOfAligned);

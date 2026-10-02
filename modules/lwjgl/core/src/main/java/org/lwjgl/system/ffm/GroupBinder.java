@@ -30,6 +30,12 @@ public sealed interface GroupBinder<L extends GroupLayout, T>
     extends Binder<T>, GroupMapping<L>
     permits StructBinder, UnionBinder {
 
+    /** Returns the immutable group mapping used to generate this binder. Transformations of a binder return ordinary mappings. */
+    GroupMapping<L> mapping();
+
+    @Override
+    default List<Member> members() { return mapping().members(); }
+
     // core methods, bytecode generated at runtime
 
     /**

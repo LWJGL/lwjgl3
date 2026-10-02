@@ -10,6 +10,7 @@ import org.lwjgl.system.ffm.mapping.*;
 import org.testng.annotations.*;
 
 import java.lang.annotation.*;
+import java.lang.classfile.*;
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.nio.*;
@@ -208,14 +209,24 @@ public class StructTest {
     }
 
     public void testLayoutPaddingInvalid() {
-        interface StructWithPaddingInternal {
-            StructBinder<StructWithPaddingInternal> $ = ffmStruct(StructWithPaddingInternal.class)
-                .automaticPadding(false)
-                .m("a", int32_t)
-                .m("b", int64_t)
-                .build();
-        }
-        assertThrows(() -> Objects.requireNonNull(StructWithPaddingInternal.$));
+        var error = expectThrows(IllegalStateException.class, () -> ffmStruct()
+            .automaticPadding(false)
+            .m("a", int32_t)
+            .m("b", int64_t)
+            .build());
+        assertEquals(error.getMessage(), "Member 'b' at byte offset 4 requires alignment 8. Insert 4 bytes of padding before it.");
+        assertTrue(error.getCause() instanceof IllegalArgumentException);
+
+        var members = List.of(new GroupMapping.Field("a", int32_t), new GroupMapping.Field("b", int64_t));
+        var missing = expectThrows(IllegalArgumentException.class, () -> new Mapping.Struct("S", members));
+        assertEquals(missing.getMessage(), error.getMessage());
+        assertTrue(missing.getCause() instanceof IllegalArgumentException);
+
+        var anonymous = new GroupMapping.Anonymous(ffmUnion().m("b", int32_t).build());
+        var misaligned = expectThrows(IllegalArgumentException.class, () -> new Mapping.Struct("S", List.of(
+            new GroupMapping.Field("a", int16_t), new GroupMapping.Padding(1), anonymous
+        ), 4));
+        assertEquals(misaligned.getMessage(), "Anonymous group (index 2) at byte offset 3 requires alignment 4. Insert 1 byte of padding before it.");
 
         interface StructWithPaddingTail {
             StructBinder<StructWithPaddingTail> $ = ffmStruct(StructWithPaddingTail.class)
@@ -669,6 +680,181 @@ public class StructTest {
         assertEquals(U.$.sizeof(), 8L);
     }
 
+    public void testLayoutCustomPackAlignmentNested() {
+        interface Inner {
+            StructBinder<Inner> $ = ffmStruct(Inner.class)
+                .m("a", int32_t)
+                .build();
+        }
+
+        // nested groups and arrays with a greater alignment are not realigned
+        assertThrows(UnsupportedOperationException.class, () -> ffmStruct().pack(1L).m("inner", Inner.$));
+        assertThrows(UnsupportedOperationException.class, () -> ffmStruct().pack(1L).m("array", int32_t.array(4)));
+        assertThrows(UnsupportedOperationException.class, () -> ffmStruct().pack(1L).struct(s -> s.m("a", int32_t)));
+        assertThrows(UnsupportedOperationException.class, () -> ffmUnion().pack(2L).union("u", u -> u.m("a", int64_t)));
+
+        // they must be declared with a matching alignment
+        interface InnerPacked {
+            StructBinder<InnerPacked> $ = ffmStruct(InnerPacked.class)
+                .pack(1L)
+                .m("a", int32_t)
+                .build();
+
+            int a();
+
+            InnerPacked a(int value);
+        }
+
+        interface Packed {
+            StructBinder<Packed> $ = ffmStruct(Packed.class)
+                .pack(1L)
+                .m("tag", int8_t)
+                .m("inner", InnerPacked.$)
+                .m("array", int32_t.withByteAlignment(1L).array(4))
+                .struct(s -> s
+                    .pack(1L)
+                    .m("x", int64_t))
+                .build();
+
+            InnerPacked inner();
+            long x();
+
+            Packed x(long value);
+        }
+
+        assertSame(Packed.$.member("inner"), InnerPacked.$.mapping());
+        assertEquals(Packed.$.alignof(), 1L);
+        assertEquals(Packed.$.sizeof(), 29L);
+
+        try (var arena = Arena.ofConfined()) {
+            var segment = Packed.$.allocateSegment(arena);
+            var packed  = Packed.$.get(segment).x(0x0123_4567_89AB_CDEFL);
+
+            packed.inner().a(0x1234_5678);
+
+            assertEquals(packed.inner().a(), 0x1234_5678);
+            assertEquals(packed.x(), 0x0123_4567_89AB_CDEFL);
+
+            assertEquals(segment.get(ValueLayout.JAVA_INT_UNALIGNED, 1L), 0x1234_5678);
+            assertEquals(segment.get(ValueLayout.JAVA_LONG_UNALIGNED, 21L), 0x0123_4567_89AB_CDEFL);
+        }
+    }
+
+    public void testPackValidation() {
+        for (long alignment : new long[] { -1, 0, 3, Long.MIN_VALUE }) {
+            assertThrows(IllegalArgumentException.class, () -> ffmStruct().pack(alignment));
+            assertThrows(IllegalArgumentException.class, () -> ffmStruct().m("x", int32_t).alignas(alignment));
+        }
+
+        var group = ffmStruct().alignas(8).m("x", int16_t).build();
+        var array = int16_t.array(4).withByteAlignment(8);
+        var builder = ffmStruct().pack(4);
+
+        var error = expectThrows(UnsupportedOperationException.class, () -> builder.anonymous(group));
+        assertTrue(error.getMessage().contains("Anonymous group"));
+        assertTrue(error.getMessage().contains("no greater than"));
+        var arrayError = expectThrows(UnsupportedOperationException.class, () -> builder.m("array", array));
+        assertTrue(arrayError.getMessage().contains("withByteAlignment"));
+
+        var packed = builder
+            .anonymous(group.withByteAlignment(2))
+            .m("array", array.withByteAlignment(4))
+            .build();
+        assertEquals(packed.layout().byteAlignment(), 4L);
+        assertSame(packed.member("x"), int16_t);
+    }
+
+    public void testPackPreservesInnerPadding() {
+        // A separately declared inner type keeps its original offsets when embedded in a packed struct.
+        interface Outer {
+            StructBinder<Outer> $ = ffmStruct(Outer.class)
+                .pack(1)
+                .m("prefix", int8_t)
+                .struct("inner", s -> s.pack(1).m("tag", int8_t).padding(3).m("x", int32_t))
+                .m("suffix", int8_t)
+                .build();
+
+            @FFMName("inner.x") Outer x(int value);
+        }
+
+        var layout = Outer.$.layout();
+        assertEquals(layout.byteSize(), 10L);
+        assertEquals(layout.byteOffset(groupElement("inner"), groupElement("x")), 5L);
+        assertEquals(layout.byteOffset(groupElement("suffix")), 9L);
+        try (var arena = Arena.ofConfined()) {
+            var segment = Outer.$.allocateSegment(arena);
+            Outer.$.get(segment).x(0x1234_5678);
+            assertEquals(segment.get(ValueLayout.JAVA_INT_UNALIGNED, 5), 0x1234_5678);
+        }
+
+        var repacked = ffmStruct().pack(1)
+            .m("prefix", int8_t)
+            .struct("inner", s -> s.pack(1).m("tag", int8_t).m("x", int32_t))
+            .m("suffix", int8_t)
+            .build().layout();
+        assertEquals(repacked.byteSize(), 7L);
+        assertEquals(repacked.byteOffset(groupElement("inner"), groupElement("x")), 2L);
+        assertEquals(repacked.byteOffset(groupElement("suffix")), 6L);
+    }
+
+    public void testNestedBinderCompatibility() {
+        interface Inner {
+            StructBinder<Inner> $ = ffmStruct(Inner.class).m("x", int32_t).build();
+
+            int x();
+        }
+        interface Read {
+            StructBinder<Read> $ = ffmStruct(Read.class).m("inner", Inner.$).build();
+
+            Inner inner();
+        }
+        interface Write {
+            StructBinder<Write> $ = ffmStruct(Write.class).m("inner", Inner.$).build();
+
+            Write inner(Inner inner);
+        }
+
+        var packed = ffmStruct().pack(1).m("x", int32_t).build();
+        var small = ffmStruct().m("x", int16_t).build();
+        var large = ffmStruct().m("x", int64_t).build();
+        var different = ffmStruct().m("x", float32).build();
+        var union = ffmUnion().m("x", int32_t).build();
+        for (var mapping : List.of(
+            packed, small, large, different, union, packed.p(), different.p(), union.p(),
+            Inner.$.p().p(), opaque.p().p(), uint8_t.p(), size_t.p(), float32.p(), Inner.$.array(2).p()
+        )) {
+            assertThrows(IllegalStateException.class, () -> ffmStruct(Read.class).m("inner", mapping).build());
+            assertThrows(IllegalStateException.class, () -> ffmStruct(Write.class).m("inner", mapping).build());
+        }
+
+        // Equivalent mappings need no binder or matching type name.
+        var same = ffmStruct().m("x", int32_t).build("Other");
+        ffmStruct(Read.class).m("inner", same).build();
+        ffmStruct(Write.class).m("inner", same.p()).build();
+        ffmStruct(Read.class).m("inner", opaque.p()).build();
+        ffmStruct(Write.class).m("inner", opaque.p()).build();
+
+        // Stronger alignment is fine. A packed pointer also imposes no alignment restriction on the pointee.
+        ffmStruct(Read.class).m("inner", Inner.$.withByteAlignment(8)).build();
+        ffmStruct(Write.class).pack(1).m("inner", Inner.$.p()).build();
+    }
+
+    public void testOpaqueGroupAccessorRejectsUpcallBinder() {
+        interface Callback {
+            UpcallBinder<Callback> $ = ffmUpcall(Callback.class);
+
+            void invoke();
+        }
+        interface Holder {
+            StructBinder<Holder> $ = ffmStruct(Holder.class).m("callback", opaque.p()).build();
+
+            Callback callback();
+        }
+
+        var error = expectThrows(IllegalStateException.class, () -> ffmStruct(Holder.class).m("callback", opaque.p()).build());
+        assertEquals(error.getMessage(), "Expected a group binder, found UpcallBinder (" + Holder.class + "::callback)");
+    }
+
     public void testFFMInterop() {
         interface S {
             StructBinder<S> $ = ffmStruct(S.class)
@@ -1029,14 +1215,16 @@ public class StructTest {
             byte Level();
             byte Associativity();
             short LineSize();
-            int Size();
-            int Type();
+            long Size(); // uint32_t, zero-extended
+            long Type(); // uint32_t, zero-extended
+
+            @FFMName("Size") int SizeInt();
 
             CacheDesc Level(byte value);
             CacheDesc Associativity(byte value);
             CacheDesc LineSize(short value);
-            CacheDesc Size(int value);
-            CacheDesc Type(int value);
+            CacheDesc Size(long value);
+            CacheDesc Type(long value);
         }
 
         interface Info {
@@ -1056,15 +1244,17 @@ public class StructTest {
                 .build();
 
             int Relationship();
+            @FFMName("Relationship") long RelationshipLong();
             @FFMName("ProcessorCore.Flags") byte Flags();
-            @FFMName("NumaNode.NodeNumber") int NumaNode();
+            @FFMName("NumaNode.NodeNumber") @FFMCanonical int NumaNode();
+            @FFMName("NumaNode.NodeNumber") long NumaNodeLong();
             CacheDesc Cache();
 
             @FFMName("Cache.Level") byte Cache_Level();
             @FFMName("Cache.Associativity") byte Cache_Associativity();
             @FFMName("Cache.LineSize") short Cache_LineSize();
-            @FFMName("Cache.Size") int Cache_Size();
-            @FFMName("Cache.Type") int Cache_Type();
+            @FFMName("Cache.Size") long Cache_Size();
+            @FFMName("Cache.Type") long Cache_Type();
 
             Info Relationship(int value);
         }
@@ -1098,14 +1288,137 @@ public class StructTest {
             assertEquals(info.Cache().Level(), (byte)1);
             assertEquals(info.Cache().Associativity(), (byte)2);
             assertEquals(info.Cache().LineSize(), (short)64);
-            assertEquals(info.Cache().Size(), 32);
-            assertEquals(info.Cache().Type(), 0);
+            assertEquals(info.Cache().Size(), 32L);
+            assertEquals(info.Cache().Type(), 0L);
 
             assertEquals(info.Cache_Level(), (byte)1);
             assertEquals(info.Cache_Associativity(), (byte)2);
             assertEquals(info.Cache_LineSize(), (short)64);
-            assertEquals(info.Cache_Size(), 32);
-            assertEquals(info.Cache_Type(), 0);
+            assertEquals(info.Cache_Size(), 32L);
+            assertEquals(info.Cache_Type(), 0L);
+
+            // uint32_t values that do not fit in a Java int
+            info.Relationship(-1);
+            assertEquals(info.Relationship(), -1);
+            assertEquals(info.RelationshipLong(), 0xFFFF_FFFFL);
+
+            cache
+                .Size(0xFFFF_FFF0L)
+                .Type(0x8000_0000L);
+
+            assertEquals(cache.Size(), 0xFFFF_FFF0L);
+            assertEquals(cache.SizeInt(), 0xFFFF_FFF0);
+            assertEquals(cache.Type(), 0x8000_0000L);
+
+            // nested binder member
+            assertEquals(info.Cache_Size(), 0xFFFF_FFF0L);
+            assertEquals(info.Cache_Type(), 0x8000_0000L);
+
+            // nested layout builder member
+            assertEquals(info.NumaNodeLong(), Integer.toUnsignedLong(info.NumaNode()));
+            cache
+                .Level((byte)0xFF)          // sign bit on big-endian
+                .LineSize((short)0x8000);   // sign bit on little-endian
+            assertTrue(info.NumaNode() < 0);
+            assertEquals(info.NumaNodeLong(), Integer.toUnsignedLong(info.NumaNode()));
+        }
+
+        interface Promoted {
+            StructBinder<Promoted> $ = ffmStruct(Promoted.class)
+                .m("s8", int8_t)
+                .m("u8", uint8_t)
+                .m("s16", int16_t)
+                .m("u16", uint16_t)
+                .m("s32", int32_t)
+                .m("u32", uint32_t)
+                .m("t32", uint32_t.typedef("DWORD"))
+                .build();
+
+            @FFMCanonical int s8();
+            @FFMCanonical int u8();
+            @FFMCanonical int s16();
+            @FFMCanonical int u16();
+            @FFMCanonical int s32();
+            @FFMCanonical int u32();
+            @FFMCanonical int t32();
+
+            @FFMName("s8") long s8L();
+            @FFMName("u8") long u8L();
+            @FFMName("s16") long s16L();
+            @FFMName("u16") long u16L();
+            @FFMName("s32") long s32L();
+            @FFMName("u32") long u32L();
+            @FFMName("t32") long t32L();
+
+            Promoted s8(int value);
+            Promoted u8(int value);
+            Promoted s16(int value);
+            Promoted u16(int value);
+            Promoted u32(int value);
+
+            @FFMName("u8") Promoted u8L(long value);
+            @FFMName("u16") Promoted u16L(long value);
+            @FFMName("s32") Promoted s32L(long value);
+            @FFMName("u32") Promoted u32L(long value);
+            @FFMName("t32") Promoted t32L(long value);
+        }
+
+        // members correspond 1-to-1 with member layouts
+        var members = Promoted.$.members();
+        assertEquals(members.size(), Promoted.$.layout().memberLayouts().size());
+        for (var i = 0; i < members.size(); i++) {
+            assertEquals(members.get(i).layout(), Promoted.$.layout().memberLayouts().get(i));
+        }
+        assertSame(Promoted.$.member("u8"), uint8_t);
+        assertEquals(members.get(4), new GroupMapping.Padding(2L)); // between u16 and s32
+        assertSame(CacheDesc.$.member("Size"), uint32_t);
+
+        try (var arena = Arena.ofConfined()) {
+            var p = Promoted.$.allocate(arena)
+                .s8(0xFF)
+                .u8(0xFF)
+                .s16(0xFFFF)
+                .u16(0xFFFF)
+                .s32L(0xFFFF_FFFFL)
+                .u32L(0xFFFF_FFFFL)
+                .t32L(0x8000_0000L);
+
+            assertEquals(p.s8(), -1);
+            assertEquals(p.u8(), 0xFF);
+            assertEquals(p.s16(), -1);
+            assertEquals(p.u16(), 0xFFFF);
+            assertEquals(p.s32(), -1);
+            assertEquals(p.u32(), -1);
+            assertEquals(p.t32(), 0x8000_0000);
+
+            assertEquals(p.s8L(), -1L);
+            assertEquals(p.u8L(), 0xFFL);
+            assertEquals(p.s16L(), -1L);
+            assertEquals(p.u16L(), 0xFFFFL);
+            assertEquals(p.s32L(), -1L);
+            assertEquals(p.u32L(), 0xFFFF_FFFFL);
+            assertEquals(p.t32L(), 0x8000_0000L);
+
+            // setters truncate to the member size
+            p
+                .u8(0x1_80)
+                .u16(0x1_8000)
+                .u32(0x8000_0000);
+            assertEquals(p.u8(), 0x80);
+            assertEquals(p.u16(), 0x8000);
+            assertEquals(p.u32L(), 0x8000_0000L);
+
+            p
+                .u8L(0x1_7FL)
+                .u16L(0x1_7FFFL)
+                .u32L(0x1_0000_0001L);
+            assertEquals(p.u8(), 0x7F);
+            assertEquals(p.u16(), 0x7FFF);
+            assertEquals(p.u32L(), 1L);
+
+            // neighboring members are not touched by narrow setters
+            assertEquals(p.s8(), -1);
+            assertEquals(p.s16(), -1);
         }
     }
 
@@ -1336,6 +1649,226 @@ public class StructTest {
         }
     }
 
+    public void testGroupMapping() {
+        interface S {
+            StructBinder<S> $ = ffmStruct(S.class).m("x", uint32_t).build();
+        }
+        interface U {
+            UnionBinder<U> $ = ffmUnion(U.class).m("x", uint32_t).build();
+        }
+
+        Mapping.Struct struct = S.$.mapping();
+        Mapping.Union  union  = U.$.mapping();
+        assertEquals(struct, ffmStruct().m("x", uint32_t).build("S"));
+        assertEquals(union, ffmUnion().m("x", uint32_t).build("U"));
+        for (GroupBinder<?, ?> binder : List.of(S.$, U.$)) {
+            var mapping = binder.mapping();
+            assertSame(mapping.layout(), binder.layout());
+            assertSame(mapping.members(), binder.members());
+            assertSame(binder.withByteAlignment(4), mapping);
+            assertSame(binder.withByteAlignment(8).members(), mapping.members());
+            assertEquals(binder.withByteAlignment(8).layout().byteAlignment(), 8L);
+            assertSame(binder.typedef("Alias").members(), mapping.members());
+            assertEquals(binder.typedef("Alias").layout().name().orElseThrow(), "Alias");
+            assertSame(binder.cconst().member("x"), uint32_t);
+            assertEquals(binder.cconst().layout().name().orElseThrow(), binder.layout().name().orElseThrow() + " const");
+            assertThrows(UnsupportedOperationException.class, () -> mapping.members().clear());
+        }
+    }
+
+    public void testAnonymousMapping() {
+        var promoted = ffmUnion().m("x", uint32_t).build("Named");
+        var group = ffmStruct()
+            .m("__anonymous__0", int32_t)
+            .anonymous(promoted)
+            .union("nested", u -> u.m("hidden", int32_t))
+            .build();
+        assertSame(group.member("__anonymous__0"), int32_t);
+        assertSame(group.member("x"), uint32_t);
+        assertEquals(group.members().get(1), new GroupMapping.Anonymous(promoted));
+        assertTrue(group.layout().memberLayouts().get(1).name().isEmpty());
+        assertSame(group.member("nested.hidden"), int32_t);
+        for (var name : List.of("hidden", "nested.unknown", "x.y", ".x", "nested.", "nested..hidden")) {
+            assertThrows(IllegalArgumentException.class, () -> group.member(name));
+        }
+        assertThrows(IllegalStateException.class, () -> ffmStruct().m("x", int32_t).anonymous(promoted).build());
+
+        assertEquals(group.p().layout().name().orElseThrow(), "struct *");
+        assertEquals(group.cconst().layout().name().orElseThrow(), "struct const");
+        assertEquals(group.array(2).layout().name().orElseThrow(), "struct[2]");
+        assertSame(group.array(2).elementMapping(), group);
+        assertEquals(ffmUnion().m("x", uint32_t).build().array(2).layout().name().orElseThrow(), "union[2]");
+    }
+
+    public void testMappingBuilderSnapshot() {
+        var builder = ffmStruct().m("a", int32_t).m("b", int8_t);
+        var first = builder.build();
+        assertEquals(builder.build(), first);
+
+        var next = builder.m("c", int8_t).build();
+        assertEquals(next.layout().byteOffset(groupElement("c")), 5L);
+        assertEquals(next.layout().byteSize(), 8L);
+        assertEquals(first.members().getLast(), new GroupMapping.Padding(3L));
+        assertEquals(next.members().getLast(), new GroupMapping.Padding(2L));
+
+        assertEquals(ffmUnion().m("x", int32_t).padding(8).build().layout().byteSize(), 8L);
+    }
+
+    public void testMemberValidation() {
+        assertThrows(NullPointerException.class, () -> new GroupMapping.Field(null, int32_t));
+        assertThrows(NullPointerException.class, () -> new GroupMapping.Field("x", null));
+        assertThrows(NullPointerException.class, () -> new GroupMapping.Anonymous(null));
+        for (var name : List.of("", " ", "a.b")) {
+            assertThrows(IllegalArgumentException.class, () -> new GroupMapping.Field(name, int32_t));
+            assertThrows(IllegalArgumentException.class, () -> ffmUnion().m(name, int32_t));
+        }
+        assertThrows(IllegalArgumentException.class, () -> new GroupMapping.Padding(0));
+        assertThrows(IllegalArgumentException.class, () -> new GroupMapping.Padding(-1));
+
+        var builder = ffmStruct().m("x", int8_t);
+        assertThrows(IllegalArgumentException.class, () -> builder.padding(-1));
+        assertEquals(builder.padding(0).m("y", int32_t).build(), ffmStruct().m("x", int8_t).m("y", int32_t).build());
+        assertTrue(ffmUnion().padding(0).build().members().isEmpty());
+    }
+
+    public void testDuplicateMemberNames() {
+        var x = new GroupMapping.Field("x", uint32_t);
+        var promoted = new GroupMapping.Anonymous(ffmUnion().struct(s -> s.m("x", int32_t)).build());
+        assertThrows(IllegalArgumentException.class, () -> new Mapping.Struct("Dup", List.of(x, x)));
+        assertThrows(IllegalArgumentException.class, () -> new Mapping.Union("Dup", List.of(promoted, x)));
+        assertThrows(IllegalArgumentException.class, () -> new Mapping.Struct("Dup", List.of(promoted, x), 4));
+        assertThrows(IllegalArgumentException.class, () -> new Mapping.Union("Dup", List.of(x, x), 4));
+        assertThrows(IllegalStateException.class, () -> ffmStruct().m("x", int32_t).m("x", uint32_t).build());
+        assertThrows(IllegalStateException.class, () -> ffmUnion().anonymous(promoted.mapping()).m("x", uint32_t).build());
+
+        var builder = ffmStruct();
+        for (int i = 0; i < 128; i++) {
+            // Each pair has the same String hash code.
+            builder.m("Aa" + i, int32_t).m("BB" + i, uint32_t);
+        }
+        assertEquals(builder.build().members().size(), 256);
+        assertThrows(IllegalStateException.class, () -> builder.m("BB127", int32_t).build());
+    }
+
+    public void testAggregateAlignment() {
+        var members = List.of(new GroupMapping.Field("x", int32_t));
+        var struct = new Mapping.Struct("Inner", members, 8);
+        var union = new Mapping.Union("Choice", members, 8);
+        var array = uint16_t.array(3).withByteAlignment(8);
+
+        assertEquals(struct.withByteAlignment(4).layout().byteAlignment(), 4L);
+        assertEquals(union.withByteAlignment(4).layout().byteAlignment(), 4L);
+        assertEquals(array.withByteAlignment(2).layout().byteAlignment(), 2L);
+
+        checkInvalidAlignment("Inner", 4, () -> struct.withByteAlignment(1));
+        checkInvalidAlignment("Choice", 4, () -> union.withByteAlignment(1));
+        checkInvalidAlignment("uint16_t[3]", 2, () -> array.withByteAlignment(1));
+        checkInvalidAlignment("Inner", 4, () -> new Mapping.Struct("Inner", members, 1));
+        checkInvalidAlignment("Choice", 4, () -> new Mapping.Union("Choice", members, 1));
+        checkInvalidAlignment("Values", 2, () -> new Mapping.Sequence("Values", uint16_t, 3, 1));
+    }
+
+    private static void checkInvalidAlignment(String type, int minimum, ThrowingRunnable action) {
+        var message = expectThrows(IllegalArgumentException.class, action).getMessage();
+        assertTrue(message.contains("alignment 1"), message);
+        assertTrue(message.contains(type), message);
+        assertTrue(message.contains("at least " + minimum), message);
+    }
+
+    public void testBinderAsMapping() {
+        interface Inner {
+            StructBinder<Inner> $ = ffmStruct(Inner.class).m("x", int32_t).build();
+        }
+
+        var binder = Inner.$;
+        var mapping = binder.mapping();
+        assertEquals(ffmStruct().m("i", binder).build(), ffmStruct().m("i", mapping).build());
+        assertEquals(ffmUnion().anonymous(binder).build(), ffmUnion().anonymous(mapping).build());
+        assertEquals(binder.array(2), mapping.array(2));
+        assertSame(binder.array(2).elementMapping(), mapping);
+    }
+
+    public void testSequenceMapping() {
+        var array = uint8_t.array(4);
+
+        assertSame(array.elementMapping(), uint8_t);
+        assertEquals(array.elementCount(), 4L);
+        assertEquals(array.layout(), MemoryLayout.sequenceLayout(4L, uint8_t.layout()).withName("uint8_t[4]"));
+        assertEquals(array, uint8_t.array(4));
+
+        var aligned = array.withByteAlignment(4L);
+        assertSame(aligned.elementMapping(), uint8_t);
+        assertEquals(aligned.layout().byteAlignment(), 4L);
+        assertEquals(aligned.layout().name().orElseThrow(), "uint8_t[4]");
+
+        var named = array.typedef("GUID_Data4");
+        assertSame(named.elementMapping(), uint8_t);
+        assertEquals(named.layout().name().orElseThrow(), "GUID_Data4");
+
+        // multidimensional arrays keep the element mapping at every level
+        var matrix = float32.array(4).array(3);
+        assertEquals(matrix.layout().name().orElseThrow(), "float[4][3]");
+        assertSame(((Mapping.Sequence)matrix.elementMapping()).elementMapping(), float32);
+
+        // group member arrays keep the element mapping
+        interface S {
+            StructBinder<S> $ = ffmStruct(S.class)
+                .m("data", uint16_t.array(8))
+                .build();
+        }
+        assertSame(((Mapping.Sequence)S.$.member("data")).elementMapping(), uint16_t);
+    }
+
+    public void testUnionTailPadding() {
+        var members = int32_t.array(17);
+        var union = ffmUnion()
+            .m("array", members)
+            .m("value", int64_t)
+            .build();
+        var layout = union.layout();
+
+        assertEquals(layout.byteSize(), 72L);
+        assertEquals(layout.byteAlignment(), 8L);
+        assertEquals(layout.byteOffset(groupElement("array")), 0L);
+        assertEquals(layout.byteOffset(groupElement("value")), 0L);
+        assertEquals(MemoryLayout.sequenceLayout(2, layout).byteSize(), 144L);
+
+        var nested = ffmStruct()
+            .m("prefix", int32_t)
+            .m("union", union)
+            .m("suffix", int32_t)
+            .build()
+            .layout();
+
+        assertEquals(nested.byteSize(), 88L);
+        assertEquals(nested.byteOffset(groupElement("union")), 8L);
+        assertEquals(nested.byteOffset(groupElement("suffix")), 80L);
+
+        layout = ffmUnion()
+            .alignas(32)
+            .m("array", members)
+            .m("value", int64_t)
+            .build()
+            .layout();
+        assertEquals(layout.byteSize(), 96L);
+        assertEquals(layout.byteAlignment(), 32L);
+
+        layout = ffmUnion()
+            .pack(4)
+            .m("array", members)
+            .m("value", int64_t)
+            .build()
+            .layout();
+        assertEquals(layout.byteSize(), 68L);
+        assertEquals(layout.byteAlignment(), 4L);
+
+        var builder = ffmUnion()
+            .m("array", members)
+            .m("value", int64_t);
+        assertEquals(builder.build().layout().byteSize(), 72L);
+        assertEquals(builder.build().layout().byteSize(), 72L);
+    }
+
     public void testUnionInheritance() {
         interface BaseEvent {
             int type();
@@ -1425,6 +1958,293 @@ public class StructTest {
             assertEquals(event.mouse().type(), event.type());
             assertEquals(event.mouse().timestamp(), event.common().timestamp());
         }
+    }
+
+    public void testPrimitiveAccessorValidation() {
+        interface Read {
+            StructBinder<Read> $ = ffmStruct(Read.class).m("x", int16_t).build();
+
+            short x();
+        }
+        interface Write {
+            StructBinder<Write> $ = ffmStruct(Write.class).m("x", int16_t).build();
+
+            Write x(short value);
+        }
+        interface Address {
+            StructBinder<Address> $ = ffmStruct(Address.class).m("x", int8_t.p()).build();
+
+            Address x(MemorySegment value);
+        }
+
+        // Reject a two-byte access to a one-byte field before it can touch the next member.
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Read.class).m("x", uint8_t).m("y", uint8_t).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Write.class).m("x", uint8_t).m("y", uint8_t).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Write.class).m("x", int32_t).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Read.class).m("x", float32).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Address.class).m("x", uint8_t).build());
+    }
+
+    public void testNativeIntegerCarriers() {
+        interface Read {
+            StructBinder<Read> $ = ffmStruct(Read.class).m("x", int32_t).build();
+
+            int x();
+        }
+        interface Write {
+            StructBinder<Write> $ = ffmStruct(Write.class).m("x", int32_t).build();
+
+            Write x(boolean value);
+        }
+
+        for (var mapping : List.of(clong, unsigned_long, size_t, ptrdiff_t, intptr_t, uintptr_t)) {
+            assertThrows(IllegalStateException.class, () -> ffmStruct(Read.class).m("x", mapping).build());
+            assertThrows(IllegalStateException.class, () -> ffmStruct(Write.class).m("x", mapping).build());
+        }
+    }
+
+    public void testSizeIsNotAPointer() {
+        interface Read {
+            StructBinder<Read> $ = ffmStruct(Read.class).m("x", int32_t.p()).build();
+
+            MemorySegment x();
+        }
+        interface Write {
+            StructBinder<Write> $ = ffmStruct(Write.class).m("x", int32_t.p()).build();
+
+            Write x(MemorySegment value);
+        }
+        interface Text {
+            StructBinder<Text> $ = ffmStruct(Text.class).m("x", uint8_t.p()).build();
+
+            String x();
+        }
+        interface Node {
+            StructBinder<Node> $ = ffmStruct(Node.class).m("x", opaque.p()).build();
+
+            Node x();
+        }
+        interface Link {
+            StructBinder<Link> $ = ffmStruct(Link.class).m("x", opaque.p()).build();
+
+            Link x(Link value);
+        }
+
+        for (var mapping : List.of(size_t, ptrdiff_t, intptr_t, uintptr_t)) {
+            for (var type : List.of(Read.class, Write.class, Text.class, Node.class, Link.class)) {
+                assertThrows(IllegalStateException.class, () -> ffmStruct(type).m("x", mapping).build());
+            }
+        }
+    }
+
+    public void testUnsignedShortCarriers() {
+        interface S {
+            StructBinder<S> $ = ffmStruct(S.class).m("x", uint16_t).m("y", jchar).build();
+
+            char x();
+            short y();
+            @FFMName("y") boolean flag();
+
+            S x(char value);
+            S y(short value);
+            @FFMName("y") S flag(boolean value);
+        }
+
+        try (var arena = Arena.ofConfined()) {
+            var s = S.$.allocate(arena).x((char)0xFFFF).y((short)-1);
+            assertEquals(s.x(), (char)0xFFFF);
+            assertEquals(s.y(), (short)-1);
+            assertTrue(s.flag());
+            assertEquals(s.flag(false).y(), (short)0);
+        }
+        assertThrows(IllegalStateException.class, () -> ffmStruct(S.class).m("x", int16_t).m("y", jchar).build());
+    }
+
+    public void testCharConversions() {
+        interface S {
+            StructBinder<S> $ = ffmStruct(S.class).m("x", uint16_t).padding(1).m("y", jchar.withByteAlignment(1)).build();
+
+            char x();
+            char y();
+            S x(char value);
+            S y(char value);
+        }
+
+        // A memory round trip alone misses an unsigned int passed to a backend method expecting a signed short.
+        var bytes = BCGroup.generateImplementation(getConfig(S.class), MethodHandles.lookup(), S.$.mapping(), ffmStruct(S.class));
+        for (var method : ClassFile.of().parse(bytes).methods()) {
+            if (method.methodName().equalsString("x") || method.methodName().equalsString("y")) {
+                var conversion = method.methodType().equalsString("()C") ? Opcode.I2C : Opcode.I2S;
+                assertTrue(
+                    method.code().orElseThrow().elementStream().anyMatch(e -> e instanceof Instruction i && i.opcode() == conversion),
+                    "Missing " + conversion + " in " + method
+                );
+            }
+        }
+        try (var arena = Arena.ofConfined()) {
+            var s = S.$.allocate(arena);
+            for (char value : new char[] { 0x7FFF, 0x8000, 0xFFFF }) {
+                assertEquals(s.x(value).x(), value);
+                assertEquals(s.y(value).y(), value);
+            }
+        }
+    }
+
+    public void testOpaquePointerExtent() {
+        interface S {
+            StructBinder<S> $ = ffmStruct(S.class)
+                .m("data", opaque.p())
+                .m("count", size_t)
+                .m("indirect", opaque.p().p())
+                .m("sizes", size_t.p())
+                .build();
+
+            MemorySegment data();
+            @FFMName("data") @FFMSize("count") MemorySegment bytes();
+            @FFMName("data") @MyNullable MemorySegment optional();
+            MemorySegment indirect();
+            MemorySegment sizes();
+
+            S data(MemorySegment value);
+            S count(long count);
+            S indirect(MemorySegment value);
+            S sizes(MemorySegment value);
+        }
+
+        try (var arena = Arena.ofConfined()) {
+            var data = arena.allocate(32);
+            var s = S.$.allocate(arena).count(32);
+            assertEqualsSegment(s.data(), MemorySegment.NULL);
+            assertEqualsSegment(s.bytes(), MemorySegment.NULL);
+            assertNull(s.optional());
+            s.data(data).indirect(data).sizes(data);
+            assertEqualsSegment(s.optional(), s.data());
+            assertEquals(s.data().address(), data.address());
+            assertEquals(s.data().byteSize(), 0L);
+            assertEqualsSegment(s.bytes(), data);
+            assertEquals(s.indirect().byteSize(), Pointer.POINTER_SIZE);
+            assertEquals(s.sizes().byteSize(), Pointer.POINTER_SIZE);
+        }
+    }
+
+    public void testFFMSizeValidation() {
+        interface Read {
+            StructBinder<Read> $ = ffmStruct(Read.class).m("x", int64_t).build();
+
+            @FFMSize("count") long x();
+        }
+        interface Write {
+            StructBinder<Write> $ = ffmStruct(Write.class).m("x", int64_t).build();
+
+            Write x(@FFMSize("count") long value);
+        }
+        interface Text {
+            StructBinder<Text> $ = ffmStruct(Text.class).m("x", uint8_t.array(4)).m("count", uint8_t).build();
+
+            Text x(@FFMSize("count") String value);
+        }
+
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Read.class).m("x", int64_t).m("count", uint8_t).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Write.class).m("x", int64_t).m("count", uint8_t).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Text.class).m("x", uint8_t.array(4)).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(Text.class).m("x", uint8_t.array(4)).m("count", float32).build());
+    }
+
+    public void testPrimitiveAccessorConversions() {
+        interface S {
+            StructBinder<S> $ = ffmStruct(S.class).pack(1)
+                .m("x", uint8_t)
+                .m("y", int16_t)
+                .m("letter", jchar)
+                .m("flag", int32_t)
+                .build();
+
+            int x();
+            int y();
+            char letter();
+            @FFMName("letter") long code();
+            boolean flag();
+
+            S x(long value);
+            S y(long value);
+            S letter(char value);
+            S flag(boolean value);
+        }
+
+        try (var arena = Arena.ofConfined()) {
+            var segment = S.$.allocateSegment(arena);
+            var s = S.$.get(segment).flag(true).letter((char)0xFFFF).y(-2).x(0x1FF);
+            assertEquals(s.x(), 255);
+            assertEquals(s.y(), -2);
+            assertEquals(s.letter(), (char)0xFFFF);
+            assertEquals(s.code(), 65535L);
+            assertTrue(s.flag());
+            segment.set(ValueLayout.JAVA_INT_UNALIGNED, 5, 2);
+            assertTrue(s.flag());
+            assertFalse(s.flag(false).flag());
+        }
+    }
+
+    public void testFFMSizeNativeWidth() {
+        interface Widened {
+            StructBinder<Widened> $ = ffmStruct(Widened.class)
+                .m("data", uint8_t.p())
+                .m("count", int8_t)
+                .build();
+
+            @FFMSize("count") MemorySegment data();
+            int count();
+
+            Widened data(MemorySegment data);
+            Widened count(int count);
+        }
+        interface Aliased {
+            StructBinder<Aliased> $ = ffmStruct(Aliased.class)
+                .m("data", uint8_t.p())
+                .m("count", int8_t)
+                .build();
+
+            @FFMSize("count") MemorySegment data();
+            long count();
+            @FFMName("count") byte countByte();
+        }
+
+        try (var arena = Arena.ofConfined()) {
+            var segment = Widened.$.allocateSegment(arena);
+            var data = arena.allocate(255);
+            var widened = Widened.$.get(segment).data(data).count(255);
+            var aliased = Aliased.$.get(segment);
+            assertEquals(widened.count(), -1);
+            assertEquals(aliased.count(), -1L);
+            assertEquals(aliased.countByte(), (byte)-1);
+            assertEqualsSegment(widened.data(), data);
+            assertEqualsSegment(aliased.data(), data);
+        }
+    }
+
+    public void testFFMSizeWithoutGetter() {
+        interface S {
+            StructBinder<S> $ = ffmStruct(S.class).pack(1)
+                .m("tag", uint8_t)
+                .struct("header", h -> h.pack(1).union(u -> u.pack(1).m("count", int16_t)))
+                .m("data", uint16_t.withByteAlignment(1).array(0xFFFF))
+                .build();
+
+            @FFMSize("header.count") MemorySegment data();
+        }
+
+        try (var arena = Arena.ofConfined()) {
+            var segment = S.$.allocateSegment(arena);
+            assertEquals(S.$.member("header.count"), int16_t.withByteAlignment(1));
+            segment.set(ValueLayout.JAVA_SHORT_UNALIGNED, 1, (short)-1);
+            assertEqualsSegment(S.$.get(segment).data(), segment.asSlice(3));
+        }
+
+        assertThrows(IllegalStateException.class, () -> ffmStruct(S.class).m("data", uint16_t.p()).build());
+        assertThrows(IllegalStateException.class, () -> ffmStruct(S.class)
+            .struct("header", h -> h.m("count", float32))
+            .m("data", uint16_t.p())
+            .build());
     }
 
     public void testFFMSize() {

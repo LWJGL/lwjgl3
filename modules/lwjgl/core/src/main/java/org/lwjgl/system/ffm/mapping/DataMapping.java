@@ -21,6 +21,8 @@ public interface DataMapping<L extends MemoryLayout> extends Mapping<L> {
      * @param byteAlignment the new byte alignment
      *
      * @return the new mapping
+     *
+     * @throws IllegalArgumentException if the alignment is not a positive power of two or is less than the alignment of an array element or group member
      */
     DataMapping<L> withByteAlignment(long byteAlignment);
 

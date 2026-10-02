@@ -5,6 +5,7 @@
 package org.lwjgl.system.ffm;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.mapping.*;
 
 import java.lang.foreign.*;
 import java.util.function.*;
@@ -15,8 +16,11 @@ import java.util.function.*;
  * <p>Union binder implementations can be created using the builder returned by {@link FFM#ffmUnion ffmUnion}.</p>
  */
 public non-sealed interface UnionBinder<T> extends GroupBinder<UnionLayout, T> {
-    @Override
-    UnionBinder<T> withByteAlignment(long byteAlignment);
+    @Override Mapping.Union mapping();
+
+    @Override default Mapping.Union withByteAlignment(long byteAlignment) { return mapping().withByteAlignment(byteAlignment); }
+    @Override default Mapping.Union typedef(String name)                  { return mapping().typedef(name); }
+    @Override default Mapping.Union cconst()                              { return mapping().cconst(); }
 
     @Override
     default UnionBinder<T> set(MemorySegment segment, T value) {
