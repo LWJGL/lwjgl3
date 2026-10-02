@@ -7,7 +7,6 @@ package org.lwjgl.system.ffm;
 import org.jspecify.annotations.*;
 import org.lwjgl.system.*;
 import org.lwjgl.system.ffm.mapping.*;
-import org.lwjgl.system.libffi.*;
 
 import java.lang.annotation.Annotation;
 import java.lang.classfile.*;
@@ -900,7 +899,7 @@ public final class FFM {
      */
     public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface) {
         var config = getConfig(upcallInterface);
-        return upcall(upcallInterface, config, config.lookup, null);
+        return upcall(upcallInterface, config, config.lookup);
     }
 
     /**
@@ -915,7 +914,7 @@ public final class FFM {
      * @see ##lookups Configurations and lookups
      */
     public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, MethodHandles.Lookup lookup) {
-        return upcall(upcallInterface, ffmConfigBuilder(lookup).build(), lookup, null);
+        return upcall(upcallInterface, ffmConfigBuilder(lookup).build(), lookup);
     }
 
     /**
@@ -930,7 +929,7 @@ public final class FFM {
      * @see ##lookups Configurations and lookups
      */
     public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, FFMConfig config) {
-        return upcall(upcallInterface, config, config.lookup, null);
+        return upcall(upcallInterface, config, config.lookup);
     }
 
     /**
@@ -946,31 +945,14 @@ public final class FFM {
      * @see ##lookups Configurations and lookups
      */
     public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, FFMConfig config, MethodHandles.Lookup lookup) {
-        return upcall(upcallInterface, config, lookup, null);
+        return upcall(upcallInterface, config, lookup);
     }
 
-    /**
-     * Generates a class that implements the {@link UpcallBinder} interface for the specified upcall interface and associated libffi call interface, then
-     * returns a new instance of that class.
-     *
-     * <p>This method is used for integration with LWJGL 3 callbacks. It should not be used for custom bindings.</p>
-     *
-     * @param upcallInterface the upcall interface
-     * @param cif             the libffi call interface
-     *
-     * @return the {@code UpcallBinder} implementation
-     */
-    public static <T> UpcallBinder<T> ffmUpcall(Class<T> upcallInterface, @Nullable FFICIF cif) {
-        // LWJGL 3 interop
-        var config = getConfig(upcallInterface);
-        return upcall(upcallInterface, config, config.lookup, cif);
-    }
-
-    private static <T> UpcallBinder<T> upcall(Class<T> upcallInterface, FFMConfig config, MethodHandles.Lookup lookup, @Nullable FFICIF cif) {
+    private static <T> UpcallBinder<T> upcall(Class<T> upcallInterface, FFMConfig config, MethodHandles.Lookup lookup) {
         if (config.debugGenerator) {
             apiLog("BOOTSTRAPPING UPCALL " + upcallInterface);
         }
-        return new BCCallUp(config, lookup, upcallInterface, cif).bootstrap();
+        return new BCCallUp(config, lookup, upcallInterface).bootstrap();
     }
 
     /**

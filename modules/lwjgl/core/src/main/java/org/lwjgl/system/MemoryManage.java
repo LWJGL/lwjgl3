@@ -8,7 +8,6 @@ import org.jspecify.annotations.*;
 import org.lwjgl.system.ffm.*;
 
 import java.lang.foreign.*;
-import java.lang.invoke.*;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
@@ -17,7 +16,6 @@ import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.StackWalkUtil.*;
 import static org.lwjgl.system.ffm.FFM.*;
-import static org.lwjgl.system.libffi.LibFFI.*;
 
 /** Provides {@link MemoryAllocator} implementations for {@link MemoryUtil} to use. */
 final class MemoryManage {
@@ -129,24 +127,29 @@ final class MemoryManage {
 
         private final MemoryAllocator allocator;
 
-        private final long[] callbacks;
+        private final Arena arena;
+
+        private final MemorySegment malloc;
+        private final MemorySegment calloc;
+        private final MemorySegment realloc;
+        private final MemorySegment free;
+        private final MemorySegment aligned_alloc;
+        private final MemorySegment aligned_free;
 
         DebugAllocator(MemoryAllocator allocator) {
             this.allocator = allocator;
 
-            this.callbacks = new long[] {
-                ((CallbackPP)this::malloc).address(),
-                ((CallbackPPP)this::calloc).address(),
-                ((CallbackPPP)this::realloc).address(),
-                ((CallbackIV)this::free).address(),
-                ((CallbackPPP)this::aligned_alloc).address(),
-                ((CallbackIV)this::aligned_free).address()
-            };
+            this.arena = Arena.ofShared();
+
+            this.malloc = UpcallPP.$.allocate(arena, this::malloc);
+            this.calloc = UpcallPPP.$.allocate(arena, this::calloc);
+            this.realloc = UpcallPPP.$.allocate(arena, this::realloc);
+            this.free = UpcallPV.$.allocate(arena, this::free);
+            this.aligned_alloc = UpcallPPP.$.allocate(arena, this::aligned_alloc);
+            this.aligned_free = UpcallPV.$.allocate(arena, this::aligned_free);
 
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-                for (var callback : callbacks) {
-                    Callback.free(callback);
-                }
+                arena.close();
 
                 if (ALLOCATIONS.isEmpty()) {
                     return;
@@ -189,45 +192,29 @@ final class MemoryManage {
         }
 
         @FunctionalInterface
-        public interface CallbackPP extends CallbackI {
-            Callback.Descriptor DESCRIPTOR = new Callback.Descriptor(CallbackPP.class, MethodHandles.lookup(), apiCreateCIF(ffi_type_pointer, ffi_type_pointer));
-            @Override default Callback.Descriptor getDescriptor() { return DESCRIPTOR; }
-            @Override default void callback(long ret, long args) {
-                long size = memGetAddress(memGetAddress(args));
-                memPutAddress(ret, invoke(size));
-            }
-            long invoke(long size);
+        interface UpcallPP {
+            UpcallBinder<UpcallPP> $ = ffmUpcall(UpcallPP.class, CoreNative.LazyInit.BINDER_CONFIG);
+            @FFMPointer long invoke(@FFMPointer long size);
         }
 
         @FunctionalInterface
-        public interface CallbackPPP extends CallbackI {
-            Callback.Descriptor DESCRIPTOR = new Callback.Descriptor(CallbackPPP.class, MethodHandles.lookup(), apiCreateCIF(ffi_type_pointer, ffi_type_pointer, ffi_type_pointer));
-            @Override default Callback.Descriptor getDescriptor() { return DESCRIPTOR; }
-            @Override default void callback(long ret, long args) {
-                long num  = memGetAddress(memGetAddress(args));
-                long size = memGetAddress(memGetAddress(args + POINTER_SIZE));
-                memPutAddress(ret, invoke(num, size));
-            }
-            long invoke(long num, long size);
+        interface UpcallPPP {
+            UpcallBinder<UpcallPPP> $ = ffmUpcall(UpcallPPP.class, CoreNative.LazyInit.BINDER_CONFIG);
+            @FFMPointer long invoke(@FFMPointer long num, @FFMPointer long size);
         }
 
         @FunctionalInterface
-        public interface CallbackIV extends CallbackI {
-            Callback.Descriptor DESCRIPTOR = new Callback.Descriptor(CallbackIV.class, MethodHandles.lookup(), apiCreateCIF(ffi_type_void, ffi_type_pointer));
-            @Override default Callback.Descriptor getDescriptor() { return DESCRIPTOR; }
-            @Override default void callback(long ret, long args) {
-                long ptr = memGetAddress(memGetAddress(args));
-                invoke(ptr);
-            }
-            void invoke(long ptr);
+        interface UpcallPV {
+            UpcallBinder<UpcallPV> $ = ffmUpcall(UpcallPV.class, CoreNative.LazyInit.BINDER_CONFIG);
+            void invoke(@FFMPointer long ptr);
         }
 
-        @Override public long getMalloc()       { return callbacks[0]; }
-        @Override public long getCalloc()       { return callbacks[1]; }
-        @Override public long getRealloc()      { return callbacks[2]; }
-        @Override public long getFree()         { return callbacks[3]; }
-        @Override public long getAlignedAlloc() { return callbacks[4]; }
-        @Override public long getAlignedFree()  { return callbacks[5]; }
+        @Override public long getMalloc()       { return malloc.address(); }
+        @Override public long getCalloc()       { return calloc.address(); }
+        @Override public long getRealloc()      { return realloc.address(); }
+        @Override public long getFree()         { return free.address(); }
+        @Override public long getAlignedAlloc() { return aligned_alloc.address(); }
+        @Override public long getAlignedFree()  { return aligned_free.address(); }
 
         @Override public long malloc(long size) {
             return track(allocator.malloc(size), size);

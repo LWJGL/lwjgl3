@@ -103,12 +103,12 @@ final class BCDescriptors {
         MTD_MemorySegment_String_Charset         = MethodTypeDesc.of(CD_MemorySegment, CD_String, CD_Charset),
         MTD_MethodHandle                         = MethodTypeDesc.of(CD_MethodHandle),
         MTD_MethodHandles$Lookup                 = MethodTypeDesc.of(CD_MethodHandles_Lookup),
-        MTD_MethodHandle_Class_String_MethodType = MethodTypeDesc.of(CD_MethodHandle, CD_Class, CD_String, CD_MethodType),
         MTD_Object                               = MethodTypeDesc.of(CD_Object),
         MTD_Object_long                          = MethodTypeDesc.of(CD_Object, CD_long),
         MTD_Object_MemorySegment                 = MethodTypeDesc.of(CD_Object, CD_MemorySegment),
         MTD_Object_MemorySegment_long            = MethodTypeDesc.of(CD_Object, CD_MemorySegment, CD_long),
         MTD_Object_Object                        = MethodTypeDesc.of(CD_Object, CD_Object),
+        MTD_Object_Object_long                   = MethodTypeDesc.of(CD_Object, CD_Object, CD_long),
         MTD_Object_Object_Object                 = MethodTypeDesc.of(CD_Object, CD_Object, CD_Object),
         MTD_short_long                           = MethodTypeDesc.of(CD_short, CD_long),
         MTD_short_ValueLayout$OfShort_long       = MethodTypeDesc.of(CD_short, CD_ValueLayout$OfShort, CD_long),
@@ -144,6 +144,20 @@ final class BCDescriptors {
 
     static final DirectMethodHandleDesc
         DMHD_FFM_bootstrapDowncall                       = ofConstantBootstrap(CD_FFM, "bootstrapDowncall", CD_MethodHandle, CD_int),
+        DMHD_UpcallContainerFactory_bootstrap            = ofMethod(
+            DirectMethodHandleDesc.Kind.STATIC,
+            UpcallContainerFactory.class.describeConstable().orElseThrow(),
+            "bootstrap",
+            MethodTypeDesc.of(
+                CD_MethodHandle,
+                CD_MethodHandles_Lookup,
+                CD_String,
+                CD_Class,
+                CD_Class,
+                CD_String,
+                CD_MethodType
+            )
+        ),
         DMHD_StringConcatFactory_makeConcatWithConstants = ofMethod(
             DirectMethodHandleDesc.Kind.STATIC,
             StringConcatFactory.class.describeConstable().orElseThrow(),

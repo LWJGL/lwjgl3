@@ -14,6 +14,11 @@ class CallbackFunction internal constructor(
     vararg val signature: Parameter
 ) : GeneratorTarget(module, className) {
 
+    init {
+        (returns as? StructType)?.definition?.let { FFMStruct.register(it) }
+        signature.forEach { (it.nativeType as? StructType)?.definition?.let { struct -> FFMStruct.register(struct) } }
+    }
+
     var additionalCode = ""
 
     internal fun getSignature(name: String) =
@@ -31,49 +36,13 @@ class CallbackFunction internal constructor(
     else
         nativeType
 
-    private val NativeType.libffi
-        get(): String = when (this) {
-            is PointerType<*> -> "ffi_type_pointer"
-            is IntegerType    -> when (mapping) {
-                PrimitiveMapping.BYTE   -> if (this.unsigned) "ffi_type_uint8" else "ffi_type_sint8"
-                PrimitiveMapping.USHORT ->  "ffi_type_uint16"
-                PrimitiveMapping.SHORT  -> "ffi_type_sint16"
-                PrimitiveMapping.INT     -> if (this.unsigned) "ffi_type_uint32" else "ffi_type_sint32"
-                PrimitiveMapping.LONG    -> if (this.unsigned) "ffi_type_uint64" else "ffi_type_sint64"
-                PrimitiveMapping.CLONG   -> if (this.unsigned) "ffi_type_ulong" else "ffi_type_slong"
-                PrimitiveMapping.POINTER -> "ffi_type_pointer"
-                else                     -> throw IllegalArgumentException("Unsupported callback native type: $this")
-            }
-            is PrimitiveType  -> when (mapping) {
-                PrimitiveMapping.BOOLEAN  -> "ffi_type_uint8"
-                PrimitiveMapping.BOOLEAN2 -> "ffi_type_uint16"
-                PrimitiveMapping.BOOLEAN4 -> "ffi_type_uint32"
-                PrimitiveMapping.FLOAT    -> "ffi_type_float"
-                PrimitiveMapping.DOUBLE   -> "ffi_type_double"
-                else                      -> throw IllegalArgumentException("Unsupported callback native type: $this")
-            }
-            is StructType     -> if (this.definition.nativeLayout)
-                throw IllegalArgumentException("Unsupported struct type with native layout: $this")
-            else
-                "apiCreate${if (this.definition.union) "Union" else "Struct"}(${
-                    this.definition.members.joinToString(", ") { member ->
-                        if (member is StructMemberArray) {
-                            "apiCreateArray(${member.nativeType.libffi}, ${member.size})"
-                        } else {
-                            member.nativeType.libffi
-                        }
-                    }
-                })"
-            is VoidType       -> "ffi_type_void"
-            else              -> throw IllegalArgumentException("Unsupported native type: $this")
-        }
-
-    private val NativeType.memGetType
-        get() = if (isPointer) "Address" else when (mapping) {
-            PrimitiveMapping.BOOLEAN -> "Byte"
-            PrimitiveMapping.CLONG   -> "CLong"
-            else                     -> (mapping as PrimitiveMapping).javaMethodName.upperCaseFirst
-        }
+    private fun NativeType.ffmAnnotation(outgoing: Boolean) = when {
+        this is StructType -> "@FFMByValue "
+        this is PointerType<*> || mapping === PrimitiveMapping.POINTER -> "@FFMPointer "
+        mapping === PrimitiveMapping.BOOLEAN2 -> "@FFMBooleanInt(SizeCarrier.SHORT) "
+        mapping === PrimitiveMapping.BOOLEAN4 -> "@FFMBooleanInt "
+        else -> ffmIntegerAnnotation(outgoing)
+    }
 
     private fun PrintWriter.generateDocumentation() {
         println("Callback function: {@link #invoke ${if (nativeTypeName === ANONYMOUS) "(* anonymous)" else nativeTypeName}}".toJavaDoc(indentation = ""))
@@ -86,63 +55,40 @@ class CallbackFunction internal constructor(
         print("""import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import java.lang.invoke.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 """)
         preamble.printJava(this)
 
         generateDocumentation()
-        println("""${access.modifier}abstract class $className extends Callback implements ${className}I {""")
-        print("""
-    /**
-     * Creates a {@code $className} instance from the specified function pointer.
-     *
-     * @return the new {@code $className}
-     */
-    public static $className create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+        print("""@FunctionalInterface
+@NativeType("$nativeType")
+${access.modifier}interface $className extends Callback {
+
+    UpcallBinder<$className> $ = ffmUpcall($className.class, $binderConfigExpression);
+
+    @Override
+    default UpcallBinder<$className> binder() { return $; }
+
+    /** Creates a {@code $className} instance from the specified function pointer. */
+    static $className create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable $className createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable $className createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code $className} instance that delegates to the specified {@code ${className}I} instance. */
-    public static $className create(${className}I instance) { return create(instance, instance.address()); }
+    /** Creates a {@code $className} instance that delegates to the specified callback. */
+    static $className create($className instance) { return $.container(instance, instance.address()); }
 
-    private static $className create(${className}I instance, long functionPointer) {
-        return instance instanceof $className
-            ? ($className)instance
-            : new $className(functionPointer) {
-                @Override public ${if (returns is StructType) "void" else returns.nativeMethodType} invoke(${
-            signature.asSequence()
-                .map {
-                    "${
-                        if (it.nativeType.mapping.isPseudoBoolean()) "boolean"
-                        else if (it.nativeType is StructType)
-                            it.nativeType.definition.className
-                        else
-                            it.nativeType.nativeMethodType
-                    } ${if (it.name == "instance") "_instance" else it.name}"
-                }
-                .let { if (returns is StructType) it + "${returns.javaMethodType} $RESULT" else it }
-                .joinToString(", ")
-        }) {
-                    ${if (returns.mapping !== TypeMapping.VOID && returns !is StructType) "return " else ""}instance.invoke(${
-            signature.asSequence()
-                .map { if (it.name == "instance") "_instance" else it.name }
-                .let { if (returns is StructType) it + RESULT else it }
-                .joinToString(", ")
-        });
-                }
-            };
-    }
-
-    protected $className() {
-        super(DESCRIPTOR);
-    }
-
-    $className(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code ${getSignature(nativeTypeName)}} */
+    ${if (returns is StructType) "void" else "${if (returns.mapping.isPseudoBoolean()) "" else returns.ffmAnnotation(outgoing = true)}${returns.annotate(returns.nativeMethodType)}"} invoke(${signature.asSequence()
+            .map { "${it.nativeType.ffmAnnotation(outgoing = false)}${it.nativeType.annotate(if (it.nativeType.mapping.isPseudoBoolean()) "boolean" else if (it.nativeType is StructType) it.nativeType.definition.className else it.nativeType.nativeMethodType)} ${it.name}" }
+            .let { if (returns is StructType) it + "@FFMUpcallReturn ${returns.annotate(returns.javaMethodType)} $RESULT" else it }
+            .joinToString(", ")});
 """)
         if (additionalCode.isNotEmpty()) {
             print("\n$t")
@@ -154,81 +100,4 @@ import static org.lwjgl.system.MemoryUtil.*;
 }""")
     }
 
-    internal fun PrintWriter.generateInterface() {
-        print(HEADER)
-        println("package $packageName;\n")
-
-        println("import org.lwjgl.system.*;\n")
-        println("import java.lang.invoke.*;\n")
-        println("import static org.lwjgl.system.APIUtil.*;")
-        if (signature.isNotEmpty()) {
-            println("import static org.lwjgl.system.MemoryUtil.*;")
-        }
-        println("import static org.lwjgl.system.libffi.LibFFI.*;")
-        println()
-
-        generateDocumentation()
-        print("""@FunctionalInterface
-@NativeType("$nativeType")
-${access.modifier}interface ${className}I extends CallbackI {
-
-    Callback.Descriptor DESCRIPTOR = new Callback.Descriptor(
-        ${className}I.class,
-        MethodHandles.lookup(),
-        apiCreateCIF(
-            ${returns.libffi}${if (signature.isEmpty()) "" else """,
-            ${signature.joinToString(", ") { it.nativeType.libffi }}"""}
-        )
-    );
-
-    @Override
-    default Callback.Descriptor getDescriptor() { return DESCRIPTOR; }
-
-    @Override
-    default void callback(long ret, long args) {
-        """)
-        if (returns.mapping !== TypeMapping.VOID && returns !is StructType) {
-            print("${returns.nativeMethodType} $RESULT = ")
-        }
-        print("""invoke(${if (signature.none() && returns !is StructType) "" else signature.asSequence()
-            .mapIndexed { i, it ->
-                val arg = "memGetAddress(args${
-                    when (i) {
-                        0    -> ""
-                        1    -> " + POINTER_SIZE"
-                        else -> " + $i * POINTER_SIZE"
-                    }
-                })"
-                if (it.nativeType is StructType) {
-                    "${it.nativeType.definition.className}.create($arg)"
-                } else {
-                    "memGet${it.nativeType.memGetType}($arg)${if (it.nativeType.mapping.isBoolean()) " != 0" else ""}"
-                }
-            }
-            .let { if (returns is StructType) it + "${returns.javaMethodType}.create(ret)" else it }
-            .joinToString(",\n$t$t$t", prefix = "\n$t$t$t", postfix = "\n$t$t")
-        });""")
-        if (returns.mapping !== TypeMapping.VOID && returns !is StructType) {
-            print("\n$t${t}apiClosureRet${if (returns.isPointer) "P" else if (returns.mapping === PrimitiveMapping.LONG) "L" else ""}(ret, $RESULT);")
-        }
-        print("""
-    }
-""")
-        print("""
-    /** {@code ${getSignature(nativeTypeName)}} */
-    ${if (returns is StructType) "void" else returns.annotate(returns.nativeMethodType)} invoke(${signature.asSequence()
-            .map { "${it.nativeType.annotate(if (it.nativeType.mapping.isPseudoBoolean()) "boolean" else if (it.nativeType is StructType) it.nativeType.definition.className else it.nativeType.nativeMethodType)} ${it.name}" }
-            .let { if (returns is StructType) it + "${returns.annotate(returns.javaMethodType)} $RESULT" else it }
-            .joinToString(", ")});
-
-}""")
-    }
-}
-
-internal class CallbackInterface(
-    val callback: CallbackFunction
-) : GeneratorTarget(callback.module, "${callback.className}I") {
-    override fun PrintWriter.generateJava() = callback.run {
-        this@generateJava.generateInterface()
-    }
 }

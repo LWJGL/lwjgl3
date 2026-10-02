@@ -175,6 +175,10 @@ internal object FFMStruct {
     operator fun contains(struct: Struct) = struct in structs
 
     fun register(struct: Struct) {
+        struct.alias?.let {
+            register(it)
+            return
+        }
         if (!structs.add(struct)) return
 
         struct.members.forEach {

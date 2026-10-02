@@ -27,7 +27,7 @@ public class YogaConfig {
         }
     }
 
-    void setOnCloneNode(@Nullable YGCloneNodeFuncI callback) {
+    void setOnCloneNode(@Nullable YGCloneNodeFunc callback) {
         if (cloneNodeFunc != null) {
             cloneNodeFunc.free();
         }

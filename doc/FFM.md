@@ -1,8 +1,8 @@
 # Foreign Function and Memory API (FFM) support
 
-Starting with `3.4.0`, when LWJGL runs on JDK 25 or later, a new backend is available that implements foreign function downcalls/upcalls and off-heap memory accesses using the JDK's FFM API. It is a full replacement for the traditional bindings based on JNI for downcalls, libffi+JNI for upcalls and `sun.misc.Unsafe` for off-heap memory accesses.
+LWJGL callbacks use the JDK's FFM API for upcalls. The FFM backend can also handle foreign function downcalls and off-heap memory accesses.
 
-With the new backend, LWJGL is fully functional when running with `--sun-misc-unsafe-memory-access=deny`.
+With the FFM backend for downcalls and memory access, LWJGL is fully functional when running with `--sun-misc-unsafe-memory-access=deny`.
 
 This backend is implemented using the new runtime bindings generator in the core module and the `org.lwjgl.system.ffm` package. The API is available to users, under preview status. It can be used to easily define and access custom bindings, for APIs not supported by LWJGL.
 

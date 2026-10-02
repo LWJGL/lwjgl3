@@ -451,7 +451,7 @@ public class Configuration<T> {
     public static final Configuration<Boolean> FFM_CLANG_SMALLINT_ABI_COMPAT = new Configuration<>("org.lwjgl.system.ffm.clangSmallIntABICompat", StateInit.BOOLEAN);
 
     /**
-     * Can be set to override the default {@code Arena} type used to allocate upcalls with the FFM backend.
+     * Can be set to override the default {@code Arena} type used to allocate upcalls.
      *
      * <p>Supported values:</p>
      * <ul>
@@ -480,7 +480,7 @@ public class Configuration<T> {
     public static final Configuration<String> FFM_UPCALL_ARENA = new Configuration<>("org.lwjgl.system.ffm.upcall.arena", StateInit.STRING);
 
     /**
-     * When set to true, uncaught exceptions from upcalls with the FFM backend will be caught and passed to {@link #FFM_UPCALL_EXCEPTION_HANDLER}.
+     * When set to true, uncaught exceptions from upcalls will be caught and passed to {@link #FFM_UPCALL_EXCEPTION_HANDLER}.
      *
      * <p>If this option is not set, it defaults to true.</p>
      *
@@ -494,7 +494,7 @@ public class Configuration<T> {
     public static final Configuration<Boolean> FFM_UPCALL_EXCEPTION_CATCH = new Configuration<>("org.lwjgl.system.ffm.upcall.exception.catch", StateInit.BOOLEAN);
 
     /**
-     * Can be set to override the exception handler used for uncaught exceptions from upcalls with the FFM backend.
+     * Can be set to override the exception handler used for uncaught exceptions from upcalls.
      *
      * <p>Supported values:</p>
      * <ul>

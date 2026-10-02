@@ -21,12 +21,9 @@ public class FFMCallbackOverheadTest {
         Configuration.FFM_UPCALL_ARENA.set("auto"); // for t2
     }
 
-    private static final SDL_MainThreadCallback upcall = new SDL_MainThreadCallback() {
-        @Override
-        public void invoke(long userdata) {
-            // intentionally empty
-        }
-    };
+    private static final SDL_MainThreadCallback upcall = SDL_MainThreadCallback.create(_ -> {
+        // intentionally empty
+    });
 
     private static final long noop = SymbolLookup
         .libraryLookup("lwjgl", Arena.global())
@@ -57,27 +54,24 @@ public class FFMCallbackOverheadTest {
 
     @Benchmark
     public void t0_baseline() {
-        // call a empty native function that does not go back to Java
+        // call an empty native function that does not go back to Java
         // this is the baseline overhead without the upcall cost
         SDLInit.$.RunOnMainThread(noop, NULL, true);
     }
 
     @Benchmark
     public void t1_java() {
-        // call an empty JNI/FFM upcall
+        // call an empty FFM upcall
         // java - baseline = Java upcall overhead
         SDL_RunOnMainThread(upcall, NULL, true);
     }
 
     //@Benchmark
     public void t2_setup() {
-        // this measures the upcall setup/cleanup overhead for JNI/FFM
-        try (var callback = new SDL_MainThreadCallback() {
-            @Override
-            public void invoke(long userdata) {
-                // intentionally empty
-            }
-        }) {
+        // this measures the upcall setup/cleanup overhead for FFM
+        try (var callback = SDL_MainThreadCallback.create(_ -> {
+            // intentionally empty
+        })) {
             SDL_RunOnMainThread(callback, NULL, true);
         }
     }
@@ -85,14 +79,13 @@ public class FFMCallbackOverheadTest {
     //@Benchmark
     public void t3_setup_scoped() {
         try (var arena = Arena.ofConfined()) {
-            var callback = ffmScopedCall(arena, () -> new SDL_MainThreadCallback() {
-                @Override
-                public void invoke(long userdata) {
+            ffmScopedRun(arena, () -> {
+                try (var callback = SDL_MainThreadCallback.create((_) -> {
                     // intentionally empty
+                })) {
+                    SDL_RunOnMainThread(callback, NULL, true);
                 }
             });
-            SDL_RunOnMainThread(callback, NULL, true);
-            callback.free();
         }
     }
 

@@ -40,18 +40,15 @@ public final class GLUtil {
 
         if (caps.OpenGL43) {
             apiLog("[GL] Using OpenGL 4.3 for error logging.");
-            var proc = GLDebugMessageCallback.create((source, type, id, severity, length, message, userParam) -> {
-                var sb = new StringBuilder(300);
-
-                sb.append("[LWJGL] OpenGL debug message\n");
-                printDetail(sb, "ID", "0x" + Integer.toHexString(id).toUpperCase());
-                printDetail(sb, "Source", getDebugSource(source));
-                printDetail(sb, "Type", getDebugType(type));
-                printDetail(sb, "Severity", getDebugSeverity(severity));
-                printDetail(sb, "Message", GLDebugMessageCallback.getMessage(length, message));
-
-                stream.print(sb);
-            });
+            var proc = GLDebugMessageCallback.create((source, type, id, severity, length, message, _) ->
+                stream.printf("""
+                              [LWJGL] OpenGL debug message
+                              \tID: 0x%X
+                              \tSource: %s
+                              \tType: %s
+                              \tSeverity: %s
+                              \tMessage: %s
+                              """, id, getDebugSource(source), getDebugType(type), getDebugSeverity(severity), GLDebugMessageCallback.getMessage(length, message)));
             glDebugMessageCallback(proc, NULL);
             if ((glGetInteger(GL_CONTEXT_FLAGS) & GL_CONTEXT_FLAG_DEBUG_BIT) == 0) {
                 apiLog("[GL] Warning: A non-debug context may not produce any debug output.");
@@ -62,18 +59,15 @@ public final class GLUtil {
 
         if (caps.GL_KHR_debug) {
             apiLog("[GL] Using KHR_debug for error logging.");
-            var proc = GLDebugMessageCallback.create((source, type, id, severity, length, message, userParam) -> {
-                var sb = new StringBuilder(300);
-
-                sb.append("[LWJGL] OpenGL debug message\n");
-                printDetail(sb, "ID", "0x" + Integer.toHexString(id).toUpperCase());
-                printDetail(sb, "Source", getDebugSource(source));
-                printDetail(sb, "Type", getDebugType(type));
-                printDetail(sb, "Severity", getDebugSeverity(severity));
-                printDetail(sb, "Message", GLDebugMessageCallback.getMessage(length, message));
-
-                stream.print(sb);
-            });
+            var proc = GLDebugMessageCallback.create((source, type, id, severity, length, message, _) ->
+                stream.printf("""
+                              [LWJGL] OpenGL debug message
+                              \tID: 0x%X
+                              \tSource: %s
+                              \tType: %s
+                              \tSeverity: %s
+                              \tMessage: %s
+                              """, id, getDebugSource(source), getDebugType(type), getDebugSeverity(severity), GLDebugMessageCallback.getMessage(length, message)));
             KHRDebug.glDebugMessageCallback(proc, NULL);
             if (caps.OpenGL30 && (glGetInteger(GL_CONTEXT_FLAGS) & GL_CONTEXT_FLAG_DEBUG_BIT) == 0) {
                 apiLog("[GL] Warning: A non-debug context may not produce any debug output.");
@@ -84,50 +78,35 @@ public final class GLUtil {
 
         if (caps.GL_ARB_debug_output) {
             apiLog("[GL] Using ARB_debug_output for error logging.");
-            var proc = GLDebugMessageARBCallback.create((source, type, id, severity, length, message, userParam) -> {
-                var sb = new StringBuilder(300);
-
-                sb.append("[LWJGL] ARB_debug_output message\n");
-                printDetail(sb, "ID", "0x" + Integer.toHexString(id).toUpperCase());
-                printDetail(sb, "Source", getSourceARB(source));
-                printDetail(sb, "Type", getTypeARB(type));
-                printDetail(sb, "Severity", getSeverityARB(severity));
-                printDetail(sb, "Message", GLDebugMessageARBCallback.getMessage(length, message));
-
-                stream.print(sb);
-            });
+            var proc = GLDebugMessageARBCallback.create((source, type, id, severity, length, message, _) ->
+                stream.printf("""
+                              [LWJGL] ARB_debug_output message
+                              \tID: 0x%X
+                              \tSource: %s
+                              \tType: %s
+                              \tSeverity: %s
+                              \tMessage: %s
+                              """, id, getSourceARB(source), getTypeARB(type), getSeverityARB(severity), GLDebugMessageARBCallback.getMessage(length, message)));
             glDebugMessageCallbackARB(proc, NULL);
             return proc;
         }
 
         if (caps.GL_AMD_debug_output) {
             apiLog("[GL] Using AMD_debug_output for error logging.");
-            var proc = GLDebugMessageAMDCallback.create((id, category, severity, length, message, userParam) -> {
-                var sb = new StringBuilder(300);
-
-                sb.append("[LWJGL] AMD_debug_output message\n");
-                printDetail(sb, "ID", "0x" + Integer.toHexString(id).toUpperCase());
-                printDetail(sb, "Category", getCategoryAMD(category));
-                printDetail(sb, "Severity", getSeverityAMD(severity));
-                printDetail(sb, "Message", GLDebugMessageAMDCallback.getMessage(length, message));
-
-                stream.print(sb);
-            });
+            var proc = GLDebugMessageAMDCallback.create((id, category, severity, length, message, _) ->
+                stream.printf("""
+                              [LWJGL] AMD_debug_output message
+                              \tID: 0x%X
+                              \tCategory: %s
+                              \tSeverity: %s
+                              \tMessage: %s
+                              """, id, getCategoryAMD(category), getSeverityAMD(severity), GLDebugMessageAMDCallback.getMessage(length, message)));
             glDebugMessageCallbackAMD(proc, NULL);
             return proc;
         }
 
         apiLog("[GL] No debug output implementation is available.");
         return null;
-    }
-
-    private static void printDetail(StringBuilder sb, String type, String message) {
-        sb
-            .append("\t")
-            .append(type)
-            .append(": ")
-            .append(message)
-            .append("\n");
     }
 
     private static String getDebugSource(int source) {

@@ -4,9 +4,6 @@
  */
 package org.lwjgl.system.ffm;
 
-import org.jspecify.annotations.*;
-import org.lwjgl.system.libffi.*;
-
 import java.lang.classfile.*;
 import java.lang.constant.*;
 import java.lang.foreign.*;
@@ -16,17 +13,17 @@ import java.util.*;
 
 import static java.lang.classfile.ClassFile.*;
 import static java.lang.constant.ConstantDescs.*;
-import static java.lang.foreign.MemoryLayout.*;
 import static org.lwjgl.system.ffm.BCCall.FeatureFlag.*;
 import static org.lwjgl.system.ffm.BCDescriptors.*;
 import static org.lwjgl.system.ffm.BCUtil.*;
-import static org.lwjgl.system.libffi.LibFFI.*;
 
 final class BCCallUp extends BCCall {
 
-    // TODO: remove in LWJGL 4, used for interop with LWJGL 3 upcalls only
     private static final int FF_ACCEPTS_STRUCT_BY_VALUE = 1 << 30;
     private static final int FF_RETURNS_STRUCT_BY_VALUE = 1 << 31;
+
+    // Slot 1 holds either the unadapted method handle or the aggregate result layout used by stack() and bind().
+    static final DynamicConstantDesc<MemoryLayout> RETURN_LAYOUT = condyCDataAt(CD_MemoryLayout, 1);
 
     private final Class<?> upcallInterface;
 
@@ -36,14 +33,13 @@ final class BCCallUp extends BCCall {
     private final Method      method;
     private final Parameter[] parameters;
 
-    private final int   featureFlags;
-    private final int[] featureFlagOffsets;
+    private final int featureFlags;
 
     private final LinkedHashMap<Class<?>, Integer> binders;
 
     final FunctionDescriptor descriptor;
 
-    BCCallUp(FFMConfig config, MethodHandles.Lookup lookup, Class<?> upcallInterface, @Nullable FFICIF cif) {
+    BCCallUp(FFMConfig config, MethodHandles.Lookup lookup, Class<?> upcallInterface) {
         super(config);
 
         this.lookup = lookup;
@@ -65,28 +61,39 @@ final class BCCallUp extends BCCall {
         //   - The FFM-compatible method exists in the interface, implemented as default.
         //       * Just use the existing method
         method = Arrays.stream(upcallInterface.getDeclaredMethods())
-            .filter(m -> !m.isDefault())
+            .filter(m -> Modifier.isAbstract(m.getModifiers()))
             .findFirst()
             .orElseThrow(); // guaranteed to find exactly 1 with @FunctionalInterface
 
         parameters = method.getParameters();
 
-        featureFlagOffsets = new int[FF_LAST.ordinal()];
         binders = new LinkedHashMap<>();
 
         var hasTracing   = config.traceConsumer != null && (config.tracingFilter == null || config.tracingFilter.test(method));
         var featureFlags = hasTracing ? FF_TRACING.mask : 0;
 
         var argLayouts = new ArrayList<MemoryLayout>(parameters.length);
+        MemoryLayout resLayout = null;
         for (var i = 0; i < parameters.length; i++) {
             var parameter = parameters[i];
             var type      = parameter.getType();
+            if (parameter.isAnnotationPresent(FFMUpcallReturn.class)) {
+                if (i != parameters.length - 1 || method.getReturnType() != void.class || !org.lwjgl.system.Struct.class.isAssignableFrom(type)) {
+                    throw new IllegalStateException("FFMUpcallReturn requires the final struct parameter of a void callback: " + method);
+                }
+                featureFlags |= FF_RETURNS_STRUCT_BY_VALUE;
+                resLayout = layoutFromStruct(type);
+                continue;
+            }
             if (isPointerType(parameter, type)) {
                 if (type == long.class) {
                     if (parameter.isAnnotationPresent(FFMCLong.class)) {
                         throw new IllegalStateException("Cannot use both FFMCLong and FFMPointer");
                     }
+                    featureFlags |= FF_TYPE_CONVERSION.mask;
                 }
+                argLayouts.add(ValueLayout.ADDRESS);
+                continue;
             } else if (CLONG32 && type == long.class && parameter.isAnnotationPresent(FFMCLong.class)) {
                 featureFlags |= FF_TYPE_CONVERSION.mask;
                 argLayouts.add(ValueLayout.JAVA_INT);
@@ -94,38 +101,30 @@ final class BCCallUp extends BCCall {
             } else if (type == String.class) {
                 featureFlags |= FF_TYPE_CONVERSION.mask;
             } else if (type == boolean.class) {
-                var booleanInt = parameter.getAnnotation(FFMBooleanInt.class);
-                if (booleanInt != null) {
+                if (parameter.isAnnotationPresent(FFMBooleanInt.class)) {
                     featureFlags |= FF_TYPE_CONVERSION.mask;
-                } else if (cif != null) {
-                    // LWJGL 3 interop
-                    var layout = memoryLayoutFrom(FFIType.create(cif.arg_types().get(i)));
-                    if (layout != ValueLayout.JAVA_BYTE) { // TODO: test
-                        featureFlags |= FF_TYPE_CONVERSION.mask;
-                        argLayouts.add(layout);
-                        continue;
-                    }
                 }
             } else if (needsBinder(type)) {
+                if (!(config.binders.get(type).binder() instanceof GroupBinder<?, ?> group)) {
+                    throw new IllegalStateException("Upcall arguments must be raw pointer values: " + parameter);
+                }
+                binders.putIfAbsent(type, binders.size());
                 featureFlags |= FF_BINDER.mask;
-                argLayouts.add(ValueLayout.ADDRESS);
+                argLayouts.add(parameter.isAnnotationPresent(FFMByValue.class)
+                    ? group.layout()
+                    : ValueLayout.ADDRESS.withTargetLayout(group.layout()));
                 continue;
             } else if (org.lwjgl.system.Struct.class.isAssignableFrom(type)) {
-                // LWJGL 3 interop
-                Objects.requireNonNull(cif);
-                if (i == parameters.length - 1 && method.getReturnType() == void.class && cif.rtype().type() == FFI_TYPE_STRUCT) {
-                    featureFlags |= FF_RETURNS_STRUCT_BY_VALUE;
-                } else {
-                    featureFlags |= FF_ACCEPTS_STRUCT_BY_VALUE;
-                    argLayouts.add(memoryLayoutFrom(FFIType.create(cif.arg_types().get(i))));
+                if (!parameter.isAnnotationPresent(FFMByValue.class)) {
+                    throw new IllegalStateException("LWJGL struct callback parameters must be annotated with @FFMByValue: " + parameter);
                 }
+                featureFlags |= FF_ACCEPTS_STRUCT_BY_VALUE;
+                argLayouts.add(layoutFromStruct(type));
                 continue;
             }
 
             argLayouts.add(valueLayout(parameter));
         }
-
-        MemoryLayout resLayout = null;
 
         var type = method.getReturnType();
         if (type != void.class) {
@@ -134,13 +133,15 @@ final class BCCallUp extends BCCall {
             } else if (type == boolean.class) {
                 if (method.isAnnotationPresent(FFMBooleanInt.class)) {
                     featureFlags |= FF_TYPE_CONVERSION.mask;
-                    resLayout = valueLayout(method, type);
-                } else if (cif != null) {
-                    // LWJGL 3 interop
-                    featureFlags |= FF_TYPE_CONVERSION.mask;
-                    resLayout = memoryLayoutFrom(cif.rtype());
                 }
-            } else if (type == long.class && (CLONG32 && method.isAnnotationPresent(FFMCLong.class))) {
+                resLayout = valueLayout(method, type);
+            } else if (type == long.class && method.isAnnotationPresent(FFMPointer.class)) {
+                if (method.isAnnotationPresent(FFMCLong.class)) {
+                    throw new IllegalStateException("Cannot use both FFMCLong and FFMPointer");
+                }
+                featureFlags |= FF_TYPE_CONVERSION.mask;
+                resLayout = ValueLayout.ADDRESS;
+            } else if (type == long.class && CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
                 featureFlags |= FF_TYPE_CONVERSION.mask;
                 resLayout = ValueLayout.JAVA_INT;
             } else if (needsBinder(type)) {
@@ -161,10 +162,6 @@ final class BCCallUp extends BCCall {
             } else {
                 resLayout = valueLayout(method, type);
             }
-        } else if ((featureFlags & FF_RETURNS_STRUCT_BY_VALUE) != 0) {
-            // LWJGL 3 interop
-            // The group layout must be accurate, because of ABI idiosyncrasies.
-            resLayout = groupLayoutFrom(Objects.requireNonNull(cif).rtype());
         }
 
         this.featureFlags = featureFlags;
@@ -173,6 +170,20 @@ final class BCCallUp extends BCCall {
         this.descriptor = resLayout == null
             ? FunctionDescriptor.ofVoid(argLayoutsArray)
             : FunctionDescriptor.of(resLayout, argLayoutsArray);
+    }
+
+    private static GroupLayout layoutFromStruct(Class<?> type) {
+        try {
+            var layout = ((GroupBinder<?, ?>)type.getField("$").get(null)).layout();
+            var size = type.getField("SIZEOF").getInt(null);
+            var alignment = type.getField("ALIGNOF").getInt(null);
+            if (layout.byteSize() != size || layout.byteAlignment() != alignment) {
+                throw new IllegalStateException("FFM binder layout does not match " + type.getName());
+            }
+            return layout;
+        } catch (ReflectiveOperationException | ClassCastException e) {
+            throw new IllegalStateException("Missing FFM binder for " + type.getName(), e);
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -189,11 +200,10 @@ final class BCCallUp extends BCCall {
                     .insertParameterTypes(0, upcallInterface);
 
                 if ((featureFlags & FF_RETURNS_STRUCT_BY_VALUE) != 0) {
-                    // LWJGL 3 interop
                     type = type.insertParameterTypes(1, MemorySegment.class);
                 }
 
-                yield type;
+                yield type.describeConstable().orElseThrow();
             }
         };
 
@@ -212,6 +222,13 @@ final class BCCallUp extends BCCall {
                 return HANDLE;
             }
 
+            @Override
+            public T container(T delegate, long address) {
+                return <CONTAINER CONSTRUCTOR CONDY>.invokeExact(delegate, address);
+            }
+
+            // BCUpcallReceiver emits bind() and the instance method that handles exceptions.
+
             // optional (created when featureFlags != 0)
             public static void bridge(T upcall, ...FFM-compatible params...) {
                 upcall.invoke(...upcall params...);
@@ -219,16 +236,31 @@ final class BCCallUp extends BCCall {
         };
         */
 
-        var classData = getClassData(switch (featureFlags) {
-            case 0 -> {
-                try {
-                    yield lookup.unreflect(method);
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(e);
-                }
+        var classData = new ArrayList<>(2 + binders.size());
+        classData.add(descriptor);
+        if (featureFlags == 0) {
+            try {
+                classData.add(lookup.unreflect(method));
+            } catch (IllegalAccessException e) {
+                throw new RuntimeException(e);
             }
-            default -> bridgeDescriptor;
-        });
+        } else if (descriptor.returnLayout().orElse(null) instanceof GroupLayout layout) {
+            classData.add(layout);
+        }
+
+        var binderOffset = classData.size();
+        for (var type : binders.sequencedKeySet()) {
+            classData.add(config.binders.get(type).binder());
+        }
+
+        var containerConstructor = DynamicConstantDesc.ofNamed(
+            DMHD_UpcallContainerFactory_bootstrap,
+            DEFAULT_NAME,
+            CD_MethodHandle,
+            upcallInterface.describeConstable().orElseThrow(),
+            method.getName(),
+            getMethodTypeDesc(method)
+        );
 
         var thisClass = getClassDescWrapper(lookup, method);
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
@@ -243,15 +275,9 @@ final class BCCallUp extends BCCall {
                             .ldc(condyCDataAt(CD_FunctionDescriptor, 0))
                             .putstatic(thisClass, "DESCRIPTOR", CD_FunctionDescriptor);
                         if (featureFlags == 0) {
-                            cb
-                                .ldc(condyCDataAt(CD_MethodHandle, 1));
+                            cb.ldc(condyCDataAt(CD_MethodHandle, 1));
                         } else {
-                            cb
-                                .invokestatic(CD_MethodHandles, "lookup", MTD_MethodHandles$Lookup)
-                                .ldc(cb.constantPool().classEntry(thisClass))
-                                .ldc("bridge")
-                                .ldc(condyCDataAt(CD_MethodType, 1))
-                                .invokevirtual(CD_MethodHandles_Lookup, "findStatic", MTD_MethodHandle_Class_String_MethodType);
+                            cb.ldc(MethodHandleDesc.ofMethod(DirectMethodHandleDesc.Kind.STATIC, thisClass, "bridge", bridgeDescriptor));
                         }
                         cb
                             .putstatic(thisClass, "HANDLE", CD_MethodHandle)
@@ -265,9 +291,15 @@ final class BCCallUp extends BCCall {
                 .withMethod("handle", MTD_MethodHandle, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> cb
                     .getstatic(thisClass, "HANDLE", CD_MethodHandle)
                     .areturn())
+                )
+                .withMethod("container", MTD_Object_Object_long, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> cb
+                    .ldc(containerConstructor)
+                    .aload(cb.parameterSlot(0))
+                    .lload(cb.parameterSlot(1))
+                    .invokevirtual(CD_MethodHandle, "invokeExact", MTD_Object_Object_long)
+                    .areturn())
                 );
 
-            // LWJGL 3 interop
             classBuilder.withMethod("stack", MTD_MemoryLayout, ACC_PUBLIC | ACC_FINAL, mb -> mb.withCode(cb -> {
                 if ((featureFlags & FF_RETURNS_STRUCT_BY_VALUE) == 0) {
                     cb
@@ -275,14 +307,17 @@ final class BCCallUp extends BCCall {
                         .areturn();
                 } else {
                     cb
-                        .ldc(condyCDataAt(CD_MemoryLayout, 2))
+                        .ldc(RETURN_LAYOUT)
                         .areturn();
                 }
             }));
 
+            BCUpcallReceiver.generate(classBuilder, thisClass, upcallInterface.describeConstable().orElseThrow(), descriptor,
+                featureFlags == 0 ? method.getName() : null, (featureFlags & FF_RETURNS_STRUCT_BY_VALUE) != 0, false);
+
             if (featureFlags != 0) {
                 var methodTypeDesc = getMethodTypeDesc(method);
-                classBuilder.withMethod("bridge", bridgeDescriptor.describeConstable().orElseThrow(), ACC_PUBLIC | ACC_STATIC, mb -> mb.withCode(cb -> {
+                classBuilder.withMethod("bridge", bridgeDescriptor, ACC_PUBLIC | ACC_STATIC, mb -> mb.withCode(cb -> {
                     cb.aload(cb.parameterSlot(0));
 
                     var paramOffset = (featureFlags & FF_RETURNS_STRUCT_BY_VALUE) == 0 ? 1 : 2;
@@ -292,7 +327,7 @@ final class BCCallUp extends BCCall {
                         var type = parameter.getType();
 
                         if (p == methodTypeDesc.parameterCount() - 1 && (featureFlags & FF_RETURNS_STRUCT_BY_VALUE) != 0) {
-                            // LWJGL 3 interop (this is the last __result parameter)
+                            // The final parameter receives the struct returned by value.
                             continue;
                         }
 
@@ -318,7 +353,11 @@ final class BCCallUp extends BCCall {
                                 cb.ifThenElse(Opcode.IFEQ, CodeBuilder::iconst_0, CodeBuilder::iconst_1);
                             }
                         } else if (type == long.class) {
-                            if (CLONG32 && parameter.isAnnotationPresent(FFMCLong.class)) {
+                            if (parameter.isAnnotationPresent(FFMPointer.class)) {
+                                cb
+                                    .aload(slot)
+                                    .invokeinterface(CD_MemorySegment, "address", MTD_long);
+                            } else if (CLONG32 && parameter.isAnnotationPresent(FFMCLong.class)) {
                                 cb
                                     .iload(slot)
                                     .i2l();
@@ -326,14 +365,12 @@ final class BCCallUp extends BCCall {
                                 cb.lload(slot);
                             }
                         } else if (needsBinder(type)) {
-                            cb
-                                .ldc(condyCDataAt(CD_GroupBinder, featureFlagOffsets[FF_BINDER.ordinal()] + binders.get(type)))
-                                .swap() // MemorySegment, GroupBinder -> GroupBinder, MemorySegment
+                            cb.ldc(condyCDataAt(CD_GroupBinder, binderOffset + binders.get(type)))
+                                .aload(slot)
                                 .invokeinterface(CD_GroupBinder, "get", MTD_Object_MemorySegment)
-                            /*.checkcast(type.describeConstable().orElseThrow())*/
-                            ;
+                                .checkcast(type.describeConstable().orElseThrow());
                         } else if (org.lwjgl.system.Struct.class.isAssignableFrom(type)) {
-                            // LWJGL 3 interop (convert bridge's MemorySegment parameter to LWJGL 3 struct instance)
+                            // Convert the bridge's MemorySegment parameter to an LWJGL struct instance.
                             var groupDesc = methodTypeDesc.parameterType(p);
                             cb
                                 .aload(slot)
@@ -346,7 +383,6 @@ final class BCCallUp extends BCCall {
                     }
 
                     if ((featureFlags & FF_RETURNS_STRUCT_BY_VALUE) != 0) {
-                        // LWJGL 3 interop
                         var groupDesc = methodTypeDesc.parameterType(parameters.length - 1);
                         cb
                             .aload(cb.parameterSlot(1)) // __result
@@ -357,19 +393,20 @@ final class BCCallUp extends BCCall {
                     cb.invokeinterface(upcallInterface.describeConstable().orElseThrow(), method.getName(), methodTypeDesc);
 
                     if ((featureFlags & FF_RETURNS_STRUCT_BY_VALUE) != 0) {
-                        // LWJGL 3 interop
                         cb.aload(cb.parameterSlot(1));
                     } else {
                         var type = method.getReturnType();
                         if (type != void.class) {
                             // Return result if non-void, transform if necessary
                             if (type == long.class) {
-                                if (CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
+                                if (method.isAnnotationPresent(FFMPointer.class)) {
+                                    cb.invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true);
+                                } else if (CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
                                     cb.l2i();
                                 }
                             } else if (needsBinder(type)) {
                                 cb
-                                    .ldc(condyCDataAt(CD_GroupBinder, featureFlagOffsets[FF_BINDER.ordinal()] + binders.get(type)))
+                                    .ldc(condyCDataAt(CD_GroupBinder, binderOffset + binders.get(type)))
                                     .swap() // Group, GroupBinder -> GroupBinder, Group
                                     .invokeinterface(CD_GroupBinder, "asSegment", MTD_MemorySegment_Object);
                             }
@@ -398,66 +435,6 @@ final class BCCallUp extends BCCall {
             printModel(ClassFile.of().parse(bytecode));
             throw new RuntimeException(e);
         }
-    }
-
-    private List<Object> getClassData(Object method) {
-        var list = new ArrayList<>(4);
-
-        list.add(descriptor);
-        list.add(method);
-
-        if ((featureFlags & FF_RETURNS_STRUCT_BY_VALUE) != 0) {
-            list.add(descriptor.returnLayout().orElseThrow());
-        }
-
-        if (FF_BINDER.isSet(featureFlags)) {
-            featureFlagOffsets[FF_BINDER.ordinal()] = list.size();
-            for (var type : binders.sequencedKeySet()) {
-                list.add(config.binders.get(type).binder());
-            }
-        }
-
-        return list;
-    }
-
-    // LWJGL 3 interop
-    private static GroupLayout groupLayoutFrom(FFIType groupType) {
-        // deref: FFIType **elements
-        var elements = MemorySegment
-            .ofAddress(groupType.address() + FFIType.ELEMENTS)
-            .reinterpret(ValueLayout.ADDRESS.byteSize())
-            .get(ValueLayout.ADDRESS, 0L)
-            .reinterpret(Long.MAX_VALUE);
-
-        var members = new ArrayList<MemoryLayout>();
-
-        var index = 0;
-        while (true) {
-            var element = elements.getAtIndex(ValueLayout.ADDRESS, index++);
-            if (MemorySegment.NULL.equals(element)) {
-                break;
-            }
-
-            var elementType = FFIType.create(element.address());
-            members.add(memoryLayoutFrom(elementType));
-        }
-
-        return structLayout(members.toArray(MemoryLayout[]::new));
-    }
-
-    // LWJGL 3 interop
-    private static MemoryLayout memoryLayoutFrom(FFIType type) {
-        return switch (type.type()) {
-            case FFI_TYPE_UINT8, FFI_TYPE_SINT8 -> ValueLayout.JAVA_BYTE;
-            case FFI_TYPE_UINT16, FFI_TYPE_SINT16 -> ValueLayout.JAVA_SHORT;
-            case FFI_TYPE_INT, FFI_TYPE_UINT32, FFI_TYPE_SINT32 -> ValueLayout.JAVA_INT;
-            case FFI_TYPE_UINT64, FFI_TYPE_SINT64 -> ValueLayout.JAVA_LONG;
-            case FFI_TYPE_FLOAT -> ValueLayout.JAVA_FLOAT;
-            case FFI_TYPE_DOUBLE -> ValueLayout.JAVA_DOUBLE;
-            case FFI_TYPE_STRUCT -> groupLayoutFrom(type);
-            case FFI_TYPE_POINTER -> ValueLayout.ADDRESS;
-            default -> throw new IllegalStateException("Unsupported libffi type: " + type.type());
-        };
     }
 
 }

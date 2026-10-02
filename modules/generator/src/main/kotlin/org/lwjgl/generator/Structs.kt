@@ -139,7 +139,7 @@ class Struct(
     /** when false, setters methods will not be generated. */
     private val mutable: Boolean,
     /** if specified, this struct aliases it. */
-    private val alias: Struct?,
+    internal val alias: Struct?,
     /** if specified, this struct is a subtype of it. */
     internal val parentStruct: Struct?,
     /** when true, the struct layout will be built using native code. */
@@ -220,6 +220,7 @@ class Struct(
         copy.customMethodsBuffer.addAll(customMethodsBuffer)
 
         copy.members.addAll(members)
+        if (this in FFMStruct) FFMStruct.register(copy)
 
         return copy
     }
@@ -953,7 +954,7 @@ $indentation}"""
                         print("\n$t$t${member.nativeType.javaMethodType}.createSafe(NULL);")
                         classInitSet.add(member.nativeType)
                     } else if (member.nativeType is FunctionType) {
-                        print("\n$t${t}java.util.Objects.requireNonNull(${member.nativeType.javaMethodType}.DESCRIPTOR);")
+                        print("\n$t${t}java.util.Objects.requireNonNull(${member.nativeType.javaMethodType}.$);")
                         classInitSet.add(member.nativeType)
                     }
                 }

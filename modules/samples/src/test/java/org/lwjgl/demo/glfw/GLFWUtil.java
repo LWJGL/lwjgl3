@@ -25,8 +25,8 @@ public final class GLFWUtil {
      */
     public static void glfwInvoke(
         long window,
-        @Nullable GLFWWindowSizeCallbackI windowSizeCB,
-        @Nullable GLFWFramebufferSizeCallbackI framebufferSizeCB
+        @Nullable GLFWWindowSizeCallback windowSizeCB,
+        @Nullable GLFWFramebufferSizeCallback framebufferSizeCB
     ) {
         try (var stack = stackPush()) {
             var w = stack.mallocInt(1);

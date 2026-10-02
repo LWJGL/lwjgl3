@@ -92,7 +92,6 @@ val GLFWerrorfun = Module.GLFW.callback {
     ) {
         javaImport(
             "java.io.PrintStream",
-            "java.util.Map",
             "static org.lwjgl.glfw.GLFW.*"
         )
         additionalCode = """
@@ -105,7 +104,7 @@ val GLFWerrorfun = Module.GLFW.callback {
      *
      * @return the description as a String
      */
-    public static String getDescription(long description) {
+    static String getDescription(long description) {
         return memUTF8(description);
     }
 
@@ -114,7 +113,7 @@ val GLFWerrorfun = Module.GLFW.callback {
      *
      * @return the GLFWerrorCallback
      */
-    public static GLFWErrorCallback createPrint() {
+    static GLFWErrorCallback createPrint() {
         return createPrint(APIUtil.DEBUG_STREAM);
     }
 
@@ -125,34 +124,30 @@ val GLFWerrorfun = Module.GLFW.callback {
      *
      * @return the GLFWerrorCallback
      */
-    public static GLFWErrorCallback createPrint(PrintStream stream) {
-        return new GLFWErrorCallback() {
-            private Map<Integer, String> ERROR_CODES = APIUtil.apiClassTokens((field, value) -> 0x10000 < value && value < 0x20000, null, GLFW.class);
+    static GLFWErrorCallback createPrint(PrintStream stream) {
+        var ERROR_CODES = APIUtil.apiClassTokens((_, value) -> 0x10000 < value && value < 0x20000, null, GLFW.class);
+        return create((GLFWErrorCallback)(error, description) -> {
+            var msg = getDescription(description);
 
-            @Override
-            public void invoke(int error, long description) {
-                String msg = getDescription(description);
+            var sb = new StringBuilder(512);
+            sb
+                .append("[LWJGL] ")
+                .append(ERROR_CODES.get(error))
+                .append(" error\n")
+                .append("\tDescription : ")
+                .append(msg)
+                .append("\n")
+                .append("\tStacktrace  :\n");
 
-                StringBuilder sb = new StringBuilder(512);
-                sb
-                    .append("[LWJGL] ")
-                    .append(ERROR_CODES.get(error))
-                    .append(" error\n")
-                    .append("\tDescription : ")
-                    .append(msg)
-                    .append("\n")
-                    .append("\tStacktrace  :\n");
-
-                StackTraceElement[] stack = Thread.currentThread().getStackTrace();
-                for (int i = 4; i < stack.length; i++) {
-                    sb.append("\t\t");
-                    sb.append(stack[i]);
-                    sb.append("\n");
-                }
-
-                stream.print(sb);
+            var stack = Thread.currentThread().getStackTrace();
+            for (int i = 4; i < stack.length; i++) {
+                sb.append("\t\t");
+                sb.append(stack[i]);
+                sb.append("\n");
             }
-        };
+
+            stream.print(sb);
+        });
     }
 
     /**
@@ -160,17 +155,14 @@ val GLFWerrorfun = Module.GLFW.callback {
      *
      * @return the GLFWerrorCallback
      */
-    public static GLFWErrorCallback createThrow() {
-        return new GLFWErrorCallback() {
-            @Override
-            public void invoke(int error, long description) {
-                throw new IllegalStateException(String.format("GLFW error [0x%X]: %s", error, getDescription(description)));
-            }
-        };
+    static GLFWErrorCallback createThrow() {
+        return create((GLFWErrorCallback)(error, description) -> {
+            throw new IllegalStateException(String.format("GLFW error [0x%X]: %s", error, getDescription(description)));
+        });
     }
 
     /** See {@link GLFW#glfwSetErrorCallback SetErrorCallback}. */
-    public GLFWErrorCallback set() {
+    default GLFWErrorCallback set() {
         glfwSetErrorCallback(this);
         return this;
     }
@@ -197,7 +189,7 @@ val GLFWmonitorfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetMonitorCallback SetMonitorCallback}. */
-    public GLFWMonitorCallback set() {
+    default GLFWMonitorCallback set() {
         glfwSetMonitorCallback(this);
         return this;
     }
@@ -217,7 +209,7 @@ val GLFWjoystickfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetJoystickCallback SetJoystickCallback}. */
-    public GLFWJoystickCallback set() {
+    default GLFWJoystickCallback set() {
         glfwSetJoystickCallback(this);
         return this;
     }
@@ -238,7 +230,7 @@ val GLFWwindowposfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowPosCallback SetWindowPosCallback}. */
-    public GLFWWindowPosCallback set(long window) {
+    default GLFWWindowPosCallback set(long window) {
         glfwSetWindowPosCallback(window, this);
         return this;
     }
@@ -259,7 +251,7 @@ val GLFWwindowsizefun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowSizeCallback SetWindowSizeCallback}. */
-    public GLFWWindowSizeCallback set(long window) {
+    default GLFWWindowSizeCallback set(long window) {
         glfwSetWindowSizeCallback(window, this);
         return this;
     }
@@ -278,7 +270,7 @@ val GLFWwindowclosefun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowCloseCallback SetWindowCloseCallback}. */
-    public GLFWWindowCloseCallback set(long window) {
+    default GLFWWindowCloseCallback set(long window) {
         glfwSetWindowCloseCallback(window, this);
         return this;
     }
@@ -297,7 +289,7 @@ val GLFWwindowrefreshfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowRefreshCallback SetWindowRefreshCallback}. */
-    public GLFWWindowRefreshCallback set(long window) {
+    default GLFWWindowRefreshCallback set(long window) {
         glfwSetWindowRefreshCallback(window, this);
         return this;
     }
@@ -317,7 +309,7 @@ val GLFWwindowfocusfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowFocusCallback SetWindowFocusCallback}. */
-    public GLFWWindowFocusCallback set(long window) {
+    default GLFWWindowFocusCallback set(long window) {
         glfwSetWindowFocusCallback(window, this);
         return this;
     }
@@ -337,7 +329,7 @@ val GLFWwindowiconifyfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowIconifyCallback SetWindowIconifyCallback}. */
-    public GLFWWindowIconifyCallback set(long window) {
+    default GLFWWindowIconifyCallback set(long window) {
         glfwSetWindowIconifyCallback(window, this);
         return this;
     }
@@ -357,7 +349,7 @@ val GLFWwindowmaximizefun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowMaximizeCallback SetWindowMaximizeCallback}. */
-    public GLFWWindowMaximizeCallback set(long window) {
+    default GLFWWindowMaximizeCallback set(long window) {
         glfwSetWindowMaximizeCallback(window, this);
         return this;
     }
@@ -378,7 +370,7 @@ val GLFWframebuffersizefun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetFramebufferSizeCallback SetFramebufferSizeCallback}. */
-    public GLFWFramebufferSizeCallback set(long window) {
+    default GLFWFramebufferSizeCallback set(long window) {
         glfwSetFramebufferSizeCallback(window, this);
         return this;
     }
@@ -399,7 +391,7 @@ val GLFWwindowcontentscalefun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetWindowContentScaleCallback SetWindowContentScaleCallback}. */
-    public GLFWWindowContentScaleCallback set(long window) {
+    default GLFWWindowContentScaleCallback set(long window) {
         glfwSetWindowContentScaleCallback(window, this);
         return this;
     }
@@ -422,7 +414,7 @@ val GLFWkeyfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetKeyCallback SetKeyCallback}. */
-    public GLFWKeyCallback set(long window) {
+    default GLFWKeyCallback set(long window) {
         glfwSetKeyCallback(window, this);
         return this;
     }
@@ -442,7 +434,7 @@ val GLFWcharfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetCharCallback SetCharCallback}. */
-    public GLFWCharCallback set(long window) {
+    default GLFWCharCallback set(long window) {
         glfwSetCharCallback(window, this);
         return this;
     }
@@ -463,7 +455,7 @@ val GLFWcharmodsfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetCharModsCallback SetCharModsCallback}. */
-    public GLFWCharModsCallback set(long window) {
+    default GLFWCharModsCallback set(long window) {
         glfwSetCharModsCallback(window, this);
         return this;
     }
@@ -488,7 +480,7 @@ val GLFWpreeditfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetPreeditCallback SetPreeditCallback}. */
-    public GLFWPreeditCallback set(long window) {
+    default GLFWPreeditCallback set(long window) {
         glfwSetPreeditCallback(window, this);
         return this;
     }
@@ -507,7 +499,7 @@ val GLFWimestatusfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetIMEStatusCallback SetIMEStatusCallback}. */
-    public GLFWIMEStatusCallback set(long window) {
+    default GLFWIMEStatusCallback set(long window) {
         glfwSetIMEStatusCallback(window, this);
         return this;
     }
@@ -530,7 +522,7 @@ val GLFWpreeditcandidatefun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetPreeditCandidateCallback SetPreeditCandidateCallback}. */
-    public GLFWPreeditCandidateCallback set(long window) {
+    default GLFWPreeditCandidateCallback set(long window) {
         glfwSetPreeditCandidateCallback(window, this);
         return this;
     }
@@ -552,7 +544,7 @@ val GLFWmousebuttonfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetMouseButtonCallback SetMouseButtonCallback}. */
-    public GLFWMouseButtonCallback set(long window) {
+    default GLFWMouseButtonCallback set(long window) {
         glfwSetMouseButtonCallback(window, this);
         return this;
     }
@@ -573,7 +565,7 @@ val GLFWcursorposfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetCursorPosCallback SetCursorPosCallback}. */
-    public GLFWCursorPosCallback set(long window) {
+    default GLFWCursorPosCallback set(long window) {
         glfwSetCursorPosCallback(window, this);
         return this;
     }
@@ -593,7 +585,7 @@ val GLFWcursorenterfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetCursorEnterCallback SetCursorEnterCallback}. */
-    public GLFWCursorEnterCallback set(long window) {
+    default GLFWCursorEnterCallback set(long window) {
         glfwSetCursorEnterCallback(window, this);
         return this;
     }
@@ -614,7 +606,7 @@ val GLFWscrollfun = Module.GLFW.callback {
         javaImport("static org.lwjgl.glfw.GLFW.*")
         additionalCode = """
     /** See {@link GLFW#glfwSetScrollCallback SetScrollCallback}. */
-    public GLFWScrollCallback set(long window) {
+    default GLFWScrollCallback set(long window) {
         glfwSetScrollCallback(window, this);
         return this;
     }
@@ -649,7 +641,7 @@ val GLFWdropfun = Module.GLFW.callback {
     }
 
     /** See {@link GLFW#glfwSetDropCallback SetDropCallback}. */
-    public GLFWDropCallback set(long window) {
+    default GLFWDropCallback set(long window) {
         glfwSetDropCallback(window, this);
         return this;
     }

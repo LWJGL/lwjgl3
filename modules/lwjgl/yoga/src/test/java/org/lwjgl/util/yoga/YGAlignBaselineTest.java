@@ -14,7 +14,7 @@ import static org.testng.AssertJUnit.assertEquals;
 
 public class YGAlignBaselineTest {
 
-    private static YGBaselineFuncI getBaselineFunc() {
+    private static YGBaselineFunc getBaselineFunc() {
         return (_, _, height) -> height / 2;
     }
 

@@ -42,8 +42,6 @@ interface NativeType {
     val p : PointerType<out NativeType>
     val const : NativeType
 
-    /** Data type used for libffi calls. */
-    val libffiType: String
     /** Data type to use when we don't have access to typedefs. */
     val abiType: String
 }
@@ -69,8 +67,6 @@ abstract class BaseType internal constructor(
 class VoidType internal constructor(name: String) : BaseType(name, TypeMapping.VOID) {
     override val p by lazy { PointerType(name, PointerMapping.DATA_BYTE, elementType = this) }
     override val const by lazy { VoidType(this.name.const) }
-    override val libffiType: String
-        get() = "ffi_type_void"
     override val abiType: String
         get() = "void"
 }
@@ -80,8 +76,6 @@ val String.void: VoidType get() = VoidType(this)
 class OpaqueType internal constructor(name: String) : BaseType(name, TypeMapping.VOID) {
     override val p by lazy { PointerType(this.name, PointerMapping.OPAQUE_POINTER, elementType = this) }
     override val const by lazy { OpaqueType(this.name.const) }
-    override val libffiType: String
-        get() = throw IllegalStateException(this.toString())
     override val abiType: String
         get() = throw IllegalStateException(this.toString())
 }
@@ -93,16 +87,6 @@ open class PrimitiveType(name: String, mapping: PrimitiveMapping) : BaseType(nam
     override val mapping: PrimitiveMapping get() = super.mapping as PrimitiveMapping
     override val p: PointerType<out PrimitiveType> by lazy { PointerType(this.name, this.mapping.toPointer, elementType = this) }
     override val const by lazy { PrimitiveType(this.name.const, this.mapping) }
-    override val libffiType: String
-        get() = when (mapping) {
-            PrimitiveMapping.BOOLEAN  -> "ffi_type_uint8"
-            PrimitiveMapping.BOOLEAN2 -> "ffi_type_uint16"
-            PrimitiveMapping.BOOLEAN4 -> "ffi_type_uint32"
-            PrimitiveMapping.POINTER  -> "ffi_type_pointer"
-            PrimitiveMapping.FLOAT    -> "ffi_type_float"
-            PrimitiveMapping.DOUBLE   -> "ffi_type_double"
-            else                      -> throw IllegalStateException(this.toString())
-        }
     override val abiType: String
         get() = when (mapping) {
             PrimitiveMapping.BOOLEAN  -> "jboolean"
@@ -130,17 +114,6 @@ open class IntegerType(name: String, mapping: PrimitiveMapping, val unsigned: Bo
     }
     override val p by lazy { PointerType(this.name, this.mapping.toPointer, elementType = this) }
     override val const by lazy { IntegerType(this.name.const, this.mapping, unsigned) }
-    override val libffiType: String
-        get() = when (mapping) {
-            PrimitiveMapping.BYTE   -> if (unsigned) "ffi_type_uint8" else "ffi_type_sint8"
-            PrimitiveMapping.USHORT -> "ffi_type_uint16"
-            PrimitiveMapping.SHORT  -> "ffi_type_sint16"
-            PrimitiveMapping.INT     -> if (unsigned) "ffi_type_uint32" else "ffi_type_sint32"
-            PrimitiveMapping.LONG    -> if (unsigned) "ffi_type_uint64" else "ffi_type_sint64"
-            PrimitiveMapping.CLONG   -> if (unsigned) "ffi_type_ulong" else "ffi_type_slong"
-            PrimitiveMapping.POINTER -> "ffi_type_pointer"
-            else                     -> throw IllegalStateException(this.toString())
-        }
     override val abiType: String
         get() = when (mapping) {
             PrimitiveMapping.BYTE    -> if (unsigned) "uint8_t" else "jbyte"
@@ -164,13 +137,6 @@ class CharType(name: String, mapping: CharMapping) : PrimitiveType(name, mapping
     /** Converts CharType to CharSequenceType. */
     override val p by lazy { CharSequenceType(this.name, PointerMapping.DATA_BYTE, elementType = this) }
     override val const by lazy { CharType(this.name.const, this.mapping) }
-    override val libffiType: String
-        get() = when (mapping) {
-            CharMapping.ASCII,
-            CharMapping.UTF8  -> "ffi_type_uchar"
-            CharMapping.UTF16 -> "ffi_type_ushort"
-            else              -> throw IllegalStateException(this.toString())
-        }
     override val abiType: String
         get() = when (mapping) {
             CharMapping.ASCII,
@@ -191,8 +157,6 @@ class CArrayType<T : DataType> internal constructor(
     }*/
     override val p: PointerType<out NativeType> get() { throw UnsupportedOperationException() }
     override val const: NativeType get() { throw UnsupportedOperationException() }
-    override val libffiType: String
-        get() = "apiCreateArray(${elementType.libffiType}, $size)" // TODO
     override val abiType: String
         get() = throw IllegalStateException(this.toString())
 
@@ -215,14 +179,6 @@ class StructType internal constructor(
         get() = definition.className
     override val p by lazy { PointerType(this.name, PointerMapping.DATA_POINTER, elementType = this) }
     override val const by lazy { StructType(definition, this.name.const) }
-    override val libffiType: String
-        get() = "apiCreate${if (definition.union) "Union" else "Struct"}(${definition.members.joinToString(", ") {
-            if (it is StructMemberArray) {
-                "apiCreateArray(${it.nativeType.libffiType}, ${it.size})"
-            } else {
-                it.nativeType.libffiType
-            }
-        }})"
     override val abiType: String
         get() = "uintptr_t"
 }
@@ -231,8 +187,6 @@ class StructType internal constructor(
 class JObjectType(name: String, type: KClass<*>) : BaseType(name, TypeMapping(name, type, type)), ReferenceType {
     override val p: PointerType<out NativeType> get() { throw UnsupportedOperationException() }
     override val const: NativeType get() { throw UnsupportedOperationException() }
-    override val libffiType: String
-        get() = throw IllegalStateException(this.toString())
     override val abiType: String
         get() = mapping.jniFunctionType
 }
@@ -267,8 +221,6 @@ open class PointerType<T : NativeType> internal constructor(
     override val p by lazy { PointerType(this.name, PointerMapping.DATA_POINTER, elementType = this) }
     /** Returns `<element type> * const` */
     override val const by lazy { PointerType(this.name.const, this.mapping, true, elementType) }
-    override val libffiType: String
-        get() = "ffi_type_pointer"
     override val abiType: String
         get() = "uintptr_t"
 }
@@ -310,8 +262,6 @@ class FunctionType internal constructor(
     val function: CallbackFunction,
     name: String = function.nativeType
 ) : WrappedPointerType(function.className, name) {
-    override val javaMethodType
-        get() = "${super.javaMethodType}I"
     override val const by lazy { FunctionType(function, name.const) }
 }
 

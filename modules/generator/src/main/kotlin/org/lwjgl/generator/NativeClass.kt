@@ -632,7 +632,6 @@ class NativeClass internal constructor(
         if (init != null)
             callback.init()
         Generator.register(callback)
-        Generator.register(CallbackInterface(callback))
         return FunctionType(callback)
     }
 

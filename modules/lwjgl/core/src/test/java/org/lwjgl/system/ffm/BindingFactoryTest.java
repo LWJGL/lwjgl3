@@ -14,6 +14,7 @@ import java.lang.reflect.*;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.*;
+import java.util.function.*;
 
 import static java.lang.foreign.ValueLayout.*;
 import static java.lang.invoke.MethodHandles.*;
@@ -185,6 +186,43 @@ public class BindingFactoryTest {
             var booleanCall = Linker.nativeLinker().downcallHandle(booleanStub, BooleanCallback.$.descriptor());
             assertEquals(booleanCall.invokeWithArguments(true), false);
             assertEquals(booleanCall.invokeWithArguments(false), true);
+        }
+    }
+
+    @FunctionalInterface
+    public interface FloatCallback {
+        float invoke();
+    }
+
+    @FunctionalInterface
+    public interface PointCallback {
+        @FFMByValue Point invoke();
+    }
+
+    public void testUpcallExceptionResults() throws Throwable {
+        var failure = new IllegalStateException();
+        var caught = new ArrayList<Throwable>();
+        try (var arena = Arena.ofConfined()) {
+            // A custom binder need not be stored in a static field on the callback interface.
+            var longs = ffmUpcall(LongSupplier.class, lookup());
+            var floats = ffmUpcall(FloatCallback.class, lookup());
+            var doubles = ffmUpcall(DoubleSupplier.class, lookup());
+            var points = ffmUpcall(PointCallback.class, lookup());
+
+            var l = longs.bind((LongSupplier)() -> { throw failure; }, arena, caught::add);
+            var f = floats.bind((FloatCallback)() -> { throw failure; }, arena, caught::add);
+            var d = doubles.bind((DoubleSupplier)() -> { throw failure; }, arena, caught::add);
+            var b = BooleanCallback.$.bind((BooleanCallback)value -> { throw failure; }, arena, caught::add);
+            var p = PointerCallback.$.bind((PointerCallback)value -> { throw failure; }, arena, caught::add);
+            var s = points.bind((PointCallback)() -> { throw failure; }, arena, caught::add);
+
+            assertEquals((long)l.invokeExact(), 0L);
+            assertEquals((float)f.invokeExact(), 0.0f);
+            assertEquals((double)d.invokeExact(), 0.0);
+            assertFalse((boolean)b.invokeExact(true));
+            assertSame((MemorySegment)p.invokeExact(MemorySegment.NULL), MemorySegment.NULL);
+            assertEquals(Point.$.get((MemorySegment)s.invokeExact()).value(), 0L);
+            assertEquals(caught, Collections.nCopies(6, failure));
         }
     }
 

@@ -4,119 +4,37 @@
  */
 package org.lwjgl.system;
 
-import org.jspecify.annotations.*;
-import org.lwjgl.system.libffi.*;
-
-import java.lang.invoke.*;
-
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.Upcalls.*;
+import org.lwjgl.system.ffm.*;
 
 /**
- * Base class for dynamically created native functions that call into Java code.
+ * Interface for dynamically created native functions that call into Java code (upcalls).
  *
- * <p>Callback instances use native resources and must be explicitly freed when no longer used by calling the {@link #free} method.</p>
+ * <p>Pointers to such functions can be passed to native APIs as callbacks.</p>
+ *
+ * <p>Use a generated {@code create} factory to obtain a callback with a stable address that can be freed. Calling {@link #address()} directly on a
+ * delegate creates a new upcall each time. Use the generated {@code create(long)} factory to obtain a freeable callback from a function pointer.</p>
+ *
+ * <p>Once native code has stopped using an upcall, explicitly free it by calling {@link #free()} on its container or {@link #free(long)} on its address.
+ * This also applies to upcalls created with {@code ffmScopedRun} or {@code ffmScopedCall}. Free them before closing the supplied arena.</p>
  */
-public abstract class Callback implements Pointer, NativeResource {
+public interface Callback extends Pointer, NativeResource {
 
-    private long address;
+    /** Returns the upcall binder for this callback type. [INTERNAL API] */
+    UpcallBinder<?> binder();
 
-    /**
-     * Creates a callback instance using the specified libffi CIF.
-     *
-     * @param descriptor the callback descriptor
-     */
-    @SuppressWarnings("this-escape")
-    protected Callback(Descriptor descriptor) {
-        this.address = upcallCreate(descriptor, this);
-    }
-
-    /**
-     * Creates a callback instance using the specified function address
-     *
-     * @param address the function address
-     */
-    protected Callback(long address) {
-        if (CHECKS) {
-            check(address);
-        }
-        this.address = address;
+    @Override
+    default long address() {
+        return Upcalls.create(binder(), this);
     }
 
     @Override
-    public long address() {
-        return address;
+    default void free() {
+        throw new IllegalStateException("Create a callback container before freeing it");
     }
 
-    @Override
-    public void free() {
-        free(address());
-    }
-
-    /**
-     * Converts the specified function pointer to the {@code CallbackI} instance associated with it.
-     *
-     * @param functionPointer a function pointer
-     * @param <T>             the {@code CallbackI} instance type
-     *
-     * @return the {@code CallbackI} instance
-     */
-    public static <T extends CallbackI> T get(long functionPointer) {
-        return upcallGet(functionPointer);
-    }
-
-    /** Like {@link #get}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static <T extends CallbackI> @Nullable T getSafe(long functionPointer) {
-        return functionPointer == NULL ? null : get(functionPointer);
-    }
-
-    /**
-     * Frees any resources held by the specified function pointer.
-     *
-     * @param functionPointer the function pointer
-     */
-    public static void free(long functionPointer) {
-        upcallFree(functionPointer);
-    }
-
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof Callback)) {
-            return false;
-        }
-
-        Callback that = (Callback)o;
-
-        return address == that.address();
-    }
-
-    public int hashCode() {
-        return (int)(address ^ (address >>> 32));
-    }
-
-    @Override
-    public String toString() {
-        return String.format("%s pointer [0x%X]", getClass().getSimpleName(), address);
-    }
-
-    /** An upcall descriptor. [INTERNAL API] */
-    public static final class Descriptor {
-
-        final Class<? extends CallbackI> type;
-
-        final MethodHandles.Lookup lookup;
-
-        final FFICIF cif;
-
-        public Descriptor(Class<? extends CallbackI> type, MethodHandles.Lookup lookup, FFICIF cif) {
-            this.type = type;
-            this.lookup = lookup;
-            this.cif = cif;
-        }
-
+    /** Frees any resources held by the specified function pointer. */
+    static void free(long functionPointer) {
+        Upcalls.free(functionPointer);
     }
 
 }

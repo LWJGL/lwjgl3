@@ -1081,11 +1081,11 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         return ktxGetLevelSize(This, level, This.vtbl().GetLevelSize());
     }
 
-    public static @NativeType("KTX_error_code") int ktxTexture_IterateLevels(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
+    public static @NativeType("KTX_error_code") int ktxTexture_IterateLevels(@NativeType("ktxTexture *") ktxTexture This, PFNKTXITERCB iterCb, @NativeType("void *") long userdata) {
         return ktxIterateLevels(This, iterCb, userdata, This.vtbl().IterateLevels());
     }
 
-    public static @NativeType("KTX_error_code") int ktxTexture_IterateLoadLevelFaces(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
+    public static @NativeType("KTX_error_code") int ktxTexture_IterateLoadLevelFaces(@NativeType("ktxTexture *") ktxTexture This, PFNKTXITERCB iterCb, @NativeType("void *") long userdata) {
         return ktxIterateLoadLevelFaces(This, iterCb, userdata, This.vtbl().IterateLoadLevelFaces());
     }
 

@@ -279,13 +279,13 @@ class YogaNode {
         return data;
     }
 
-    void setMeasureFunction(YGMeasureFuncI measureFunction) {
+    void setMeasureFunction(YGMeasureFunc measureFunction) {
         var func = YGMeasureFunc.create(measureFunction);
         this.measureFunc = func;
         YGNodeSetMeasureFunc(node, func);
     }
 
-    void setBaselineFunction(YGBaselineFuncI baselineFunc) {
+    void setBaselineFunction(YGBaselineFunc baselineFunc) {
         var func = YGBaselineFunc.create(baselineFunc);
         this.baselineFunc = func;
         YGNodeSetBaselineFunc(node, func);
