@@ -13,8 +13,6 @@ val ClangIndex = "ClangIndex".nativeClass(
     prefixMethod = "clang_",
     binding = CLANG_BINDING
 ) {
-    nativeImport("clang-c/Index.h")
-
     ints(
         "CINDEX_VERSION_MAJOR".."0",
         "CINDEX_VERSION_MINOR".."64",

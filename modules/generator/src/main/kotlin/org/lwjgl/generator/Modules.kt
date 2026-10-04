@@ -291,7 +291,6 @@ enum class Module(
             url("https://github.com/llvm/llvm-project", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLLVM"),
         binderConfigOwner = "LLVMCore"
     ),
     LMDB(

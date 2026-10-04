@@ -13,8 +13,6 @@ val ClangDocumentation = "ClangDocumentation".nativeClass(
     prefixMethod = "clang_",
     binding = CLANG_BINDING_DELEGATE
 ) {
-    nativeImport("clang-c/Documentation.h")
-
     CXCommentKind.values(
         "Comment_Null".."0",
         "Comment_Text",

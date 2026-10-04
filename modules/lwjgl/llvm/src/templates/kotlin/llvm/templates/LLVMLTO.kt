@@ -13,12 +13,6 @@ val LLVMLTO = "LLVMLTO".nativeClass(
     prefixMethod = "lto_",
     binding = LTO_BINDING
 ) {
-    nativeDirective("""
-typedef struct {
-  const char *Buffer;
-  size_t Size;
-} LTOObjectBuffer;""")
-
     ints("API_VERSION".."30")
 
     lto_symbol_attributes.values(

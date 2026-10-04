@@ -134,8 +134,7 @@ enum class Module(
     ),
     LLVM(
         "lwjgl-llvm", "LWJGL - LLVM/Clang bindings",
-        "A collection of modular and reusable compiler and toolchain technologies.",
-        *Platforms.ALL
+        "A collection of modular and reusable compiler and toolchain technologies."
     ),
     LMDB(
         "lwjgl-lmdb", "LWJGL - LMDB bindings",

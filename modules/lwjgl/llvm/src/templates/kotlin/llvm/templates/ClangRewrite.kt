@@ -13,7 +13,6 @@ val ClangRewrite = "ClangRewrite".nativeClass(
     prefixMethod = "clang_CXRewriter_",
     binding = CLANG_BINDING_DELEGATE
 ) {
-    nativeImport("clang-c/Rewrite.h")
     CXRewriter(
         "create",
 

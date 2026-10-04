@@ -13,8 +13,6 @@ val ClangCompilationDatabase = "ClangCompilationDatabase".nativeClass(
     prefixMethod = "clang_",
     binding = CLANG_BINDING_DELEGATE
 ) {
-    nativeImport("clang-c/CXCompilationDatabase.h")
-
    CXCompilationDatabase_Error.values(
         "CompilationDatabase_NoError".."0",
         "CompilationDatabase_CanNotLoadDatabase"

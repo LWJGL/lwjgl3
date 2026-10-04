@@ -1620,7 +1620,7 @@
         <release-module name="ktx" native-library="ktx" title="KTX" if:true="${binding.ktx}"/>
 
         <!-- LLVM -->
-        <release-module name="llvm" native-library="lwjgl_llvm" title="LLVM/Clang" if:true="${binding.llvm}"/>
+        <release-module name="llvm" title="LLVM/Clang" if:true="${binding.llvm}"/>
 
         <!-- LMDB -->
         <release-module name="lmdb" native-library="lwjgl_lmdb" title="LMDB" if:true="${binding.lmdb}"/>
