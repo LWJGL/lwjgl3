@@ -7,14 +7,7 @@ package rpmalloc.templates
 import org.lwjgl.generator.*
 import rpmalloc.*
 
-val rpmalloc = "RPmalloc".nativeClass(Module.RPMALLOC, prefix = "RP", prefixConstant = "RPMALLOC_") {
-    nativeDirective("""DISABLE_WARNINGS()
-//#define ENABLE_STATISTICS 1
-#define RPMALLOC_FIRST_CLASS_HEAPS 1
-//#define RPMALLOC_HEAP_STATISTICS 1
-#define ENABLE_OVERRIDE 0
-#include "rpmalloc.c"
-ENABLE_WARNINGS()""")
+val rpmalloc = "RPmalloc".nativeClass(Module.RPMALLOC, prefix = "RP", prefixConstant = "RPMALLOC_", binding = RPMALLOC_BINDING) {
 
     strings("VERSION".."2.0.1")
 
@@ -33,16 +26,6 @@ ENABLE_WARNINGS()""")
         "NO_PRESERVE".."1",
         "GROW_OR_FAIL".."2"
     )
-
-    arrayOf(
-        "malloc",
-        "calloc",
-        "realloc",
-        "free",
-        "aligned_alloc"
-    ).forEach {
-        Code(nativeCall = "${t}return (jlong)(uintptr_t)&rp$it;")..internal..opaque_p("${it}_address", void())
-    }
 
     intb(
         "malloc_initialize",
@@ -266,18 +249,20 @@ ENABLE_WARNINGS()""")
 
     customMethod("""
     public static final class Allocator implements MemoryAllocator {
-        @Override public long getMalloc()                              { return rpmalloc_address(); }
-        @Override public long getCalloc()                              { return rpcalloc_address(); }
-        @Override public long getRealloc()                             { return rprealloc_address(); }
-        @Override public long getFree()                                { return rpfree_address(); }
-        @Override public long getAlignedAlloc()                        { return rpaligned_alloc_address(); }
-        @Override public long getAlignedFree()                         { return rpfree_address(); }
+        public Allocator() { }
 
-        @Override public long malloc(long size)                        { return nrpmalloc(size); }
-        @Override public long calloc(long num, long size)              { return nrpcalloc(num, size); }
-        @Override public long realloc(long ptr, long size)             { return nrprealloc(ptr, size); }
-        @Override public void free(long ptr)                           { nrpfree(ptr); }
-        @Override public long aligned_alloc(long alignment, long size) { return nrpaligned_alloc(alignment, size); }
-        @Override public void aligned_free(long ptr)                   { nrpfree(ptr); }
+        @Override public long getMalloc()                              { return getLibrary().getFunctionAddress("rpmalloc"); }
+        @Override public long getCalloc()                              { return getLibrary().getFunctionAddress("rpcalloc"); }
+        @Override public long getRealloc()                             { return getLibrary().getFunctionAddress("rprealloc"); }
+        @Override public long getFree()                                { return getLibrary().getFunctionAddress("rpfree"); }
+        @Override public long getAlignedAlloc()                        { return getLibrary().getFunctionAddress("rpaligned_alloc"); }
+        @Override public long getAlignedFree()                         { return getLibrary().getFunctionAddress("rpfree"); }
+
+        @Override public long malloc(long size)                        { return $.malloc(size); }
+        @Override public long calloc(long num, long size)              { return $.calloc(num, size); }
+        @Override public long realloc(long ptr, long size)             { return $.realloc(ptr, size); }
+        @Override public void free(long ptr)                           { $.free(ptr); }
+        @Override public long aligned_alloc(long alignment, long size) { return $.aligned_alloc(alignment, size); }
+        @Override public void aligned_free(long ptr)                   { $.free(ptr); }
     }""")
 }

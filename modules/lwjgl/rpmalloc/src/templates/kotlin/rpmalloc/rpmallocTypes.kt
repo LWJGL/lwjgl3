@@ -6,6 +6,13 @@ package rpmalloc
 
 import org.lwjgl.generator.*
 
+val RPMALLOC_BINDING = simpleBinding(
+    Module.RPMALLOC,
+    libraryExpression = """Configuration.RPMALLOC_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_rpmalloc"))""",
+    bundledWithLWJGL = true,
+    exportSymbols = true
+)
+
 val rpmalloc_heap_t = "rpmalloc_heap_t".opaque
 
 val rpmalloc_interface_t = struct(Module.RPMALLOC, "rpmalloc_interface_t", nativeName = "rpmalloc_interface_t", skipBuffer = true) {

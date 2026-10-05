@@ -242,8 +242,10 @@
         </build>
 
         <!-- rpmalloc -->
-        <build module="rpmalloc" if:true="${binding.rpmalloc}">
+        <build module="rpmalloc" simple="false" if:true="${binding.rpmalloc}">
             <source>
+                <arg value="/I${src.main}"/>
+                <fileset dir="." includes="${src.main}/lwjgl_rpmalloc.c"/>
                 <arg line="/std:c11 /experimental:c11atomics" unless:set="useClang"/>
             </source>
             <linkargs>

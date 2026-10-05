@@ -626,6 +626,8 @@ public class Configuration<T> {
     public static final Configuration<String> REMOTERY_LIBRARY_NAME              = new Configuration<>("org.lwjgl.remotery.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the RenderDoc library (<b>org.lwjgl.renderdoc.libname</b>). */
     public static final Configuration<String> RENDERDOC_LIBRARY_NAME             = new Configuration<>("org.lwjgl.renderdoc.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the rpmalloc library (<b>org.lwjgl.rpmalloc.libname</b>). */
+    public static final Configuration<String> RPMALLOC_LIBRARY_NAME              = new Configuration<>("org.lwjgl.rpmalloc.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the SDL library (<b>org.lwjgl.sdl.libname</b>). */
     public static final Configuration<String> SDL_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.sdl.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the Shaderc libshaderc library (<b>org.lwjgl.shaderc.libname</b>). */
