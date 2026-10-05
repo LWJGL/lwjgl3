@@ -45,6 +45,7 @@
 
                 <source/>
                 <fileset dir="." includes="${src.generated}/*" if:true="@{simple}"/>
+                <fileset dir="." includes="${src.main}/*.c*" if:true="@{simple}" if:set="native-exports"/>
 
                 <regexpmapper from="([\w\-]+)\.(?:c(?:c|pp)?|m)$" to="\1.o"/>
             </apply>
@@ -56,7 +57,7 @@
         <attribute name="linker" default="clang"/>
         <attribute name="lang" default="c"/>
         <attribute name="flags" default="-Werror -Wfatal-errors"/>
-        <attribute name="simple" default="false"/>
+        <attribute name="simple" default="true"/>
         <element name="beforeCompile" optional="true"/>
         <element name="source" optional="true"/>
         <element name="beforeLink" optional="true"/>
@@ -76,6 +77,9 @@
 
             <local name="dest"/>
             <property name="dest" value="${bin.native}/@{module}"/>
+
+            <local name="native-exports"/>
+            <available file="${bin.native}/@{module}/exports.list" type="file" property="native-exports"/>
 
             <beforeCompile/>
             <compile lang="@{lang}" flags="@{flags}" simple="@{simple}">
@@ -127,13 +131,6 @@
         </sequential>
     </macrodef>
 
-    <macrodef name="build_simple">
-        <attribute name="module"/>
-        <sequential>
-            <build module="@{module}" simple="true" if:true="${binding.@{module}}"/>
-        </sequential>
-    </macrodef>
-
     <target name="compile-native-platform">
         <sequential if:set="clang.version.print">
             <echo message="${sdkroot}" taskname="SDK Root"/>
@@ -146,7 +143,7 @@
         <parallel threadsPerProcessor="2">
 
         <!-- CORE -->
-        <build module="core" flags="-Werror -Wfatal-errors -Wall -Wextra -pedantic">
+        <build module="core" simple="false" flags="-Werror -Wfatal-errors -Wall -Wextra -pedantic">
             <source>
                 <fileset dir=".">
                     <include name="${src.main}/*.c"/>
@@ -161,7 +158,7 @@
         </build>
 
         <!-- LMDB -->
-        <build module="lmdb" simple="true" if:true="${binding.lmdb}">
+        <build module="lmdb" if:true="${binding.lmdb}">
             <beforeCompile>
                 <compile>
                     <arg value="-I${src.main.rel}"/>
@@ -171,7 +168,7 @@
         </build>
 
         <!-- LZ4 -->
-        <build module="lz4" simple="true" if:true="${binding.lz4}">
+        <build module="lz4" if:true="${binding.lz4}">
             <beforeCompile>
                 <compile>
                     <arg value="-I${src.main.rel}"/>
@@ -183,7 +180,7 @@
         </build>
 
         <!-- meshoptimizer -->
-        <build module="meshoptimizer" simple="true" lang="c++" if:true="${binding.meshoptimizer}">
+        <build module="meshoptimizer" lang="c++" if:true="${binding.meshoptimizer}">
             <beforeCompile>
                 <compile lang="c++" flags="-DMESHOPTIMIZER_NO_WRAPPERS">
                     <arg value="-I${src.main.rel}"/>
@@ -193,7 +190,7 @@
         </build>
 
         <!-- msdfgen -->
-        <build module="msdfgen" simple="true" linker="clang++" if:true="${binding.msdfgen}">
+        <build module="msdfgen" linker="clang++" if:true="${binding.msdfgen}">
             <beforeCompile>
                 <compile flags="-DMSDFGEN_DYNAMIC_FREETYPE" lang="c++">
                     <arg value="-I${src.main.rel}"/>
@@ -204,14 +201,14 @@
         </build>
 
         <!-- NanoVG -->
-        <build module="nanovg" simple="true" if:true="${binding.nanovg}">
+        <build module="nanovg" if:true="${binding.nanovg}">
             <source>
                 <arg value="-I${module.lwjgl.rel}/stb/src/main/c"/>
             </source>
         </build>
 
         <!-- NativeFileDialog -->
-        <build module="nfd" simple="true" if:true="${binding.nfd}">
+        <build module="nfd" if:true="${binding.nfd}">
             <source>
                 <arg value="-I${src.main.rel}/include"/>
                 <fileset dir="." includes="${src.main}/nfd_cocoa.m"/>
@@ -223,10 +220,10 @@
         </build>
 
         <!-- Nuklear -->
-        <build_simple module="nuklear"/>
+        <build module="nuklear" if:true="${binding.nuklear}"/>
 
         <!-- OpenGL -->
-        <build module="opengl">
+        <build module="opengl" simple="false">
             <source>
                 <arg value="-I${src.main.rel}"/>
                 <fileset dir="." includes="${src.generated}/*" excludes="${src.generated}/org_lwjgl_opengl_WGL.c"/>
@@ -234,13 +231,13 @@
         </build>
 
         <!-- OpenGL ES -->
-        <build_simple module="opengles"/>
+        <build module="opengles" if:true="${binding.opengles}"/>
 
         <!-- Par -->
-        <build_simple module="par"/>
+        <build module="par" if:true="${binding.par}"/>
 
         <!-- Remotery -->
-        <build module="remotery" simple="true" if:true="${binding.remotery}">
+        <build module="remotery" if:true="${binding.remotery}">
             <source>
                 <arg value="-I${module.lwjgl.rel}/vulkan/src/main/c"/>
             </source>
@@ -250,10 +247,10 @@
         </build>
 
         <!-- rpmalloc -->
-        <build_simple module="rpmalloc"/>
+        <build module="rpmalloc" if:true="${binding.rpmalloc}"/>
 
         <!-- spng -->
-        <build module="spng" simple="true" if:true="${binding.spng}">
+        <build module="spng" if:true="${binding.spng}">
             <source>
                 <arg value="-I${module.lwjgl.rel}/core/src/main/c/dependencies/miniz"/>
                 <arg value="-msse4.1" if:set="build.arch.x64"/>
@@ -262,10 +259,10 @@
         </build>
 
         <!-- stb -->
-        <build_simple module="stb"/>
+        <build module="stb" if:true="${binding.stb}"/>
 
         <!-- tinyexr -->
-        <build module="tinyexr" simple="true" linker="clang++" if:true="${binding.tinyexr}">
+        <build module="tinyexr" linker="clang++" if:true="${binding.tinyexr}">
             <beforeCompile>
                 <compile lang="c++">
                     <arg value="-I${src.main.rel}"/>
@@ -280,7 +277,7 @@
         </build>
 
         <!-- tiny file dialogs -->
-        <build module="tinyfd" simple="true" if:true="${binding.tinyfd}">
+        <build module="tinyfd" if:true="${binding.tinyfd}">
             <beforeCompile>
                 <compile>
                     <arg value="-I${src.main.rel}"/>
@@ -290,7 +287,7 @@
         </build>
 
         <!-- Vulkan Memory Allocator -->
-        <build module="vma" lang="c++" if:true="${binding.vma}">
+        <build module="vma" simple="false" lang="c++" if:true="${binding.vma}">
             <source>
                 <arg value="-I${src.main.rel}"/>
                 <arg value="-I${module.lwjgl.rel}/vulkan/src/main/c"/>
@@ -299,10 +296,10 @@
         </build>
 
         <!-- xxHash -->
-        <build_simple module="xxhash"/>
+        <build module="xxhash" if:true="${binding.xxhash}"/>
 
         <!-- yoga -->
-        <build module="yoga" simple="true" lang="c++" if:true="${binding.yoga}">
+        <build module="yoga" lang="c++" if:true="${binding.yoga}">
             <beforeCompile>
                 <compile lang="c++">
                     <arg value="-I${src.main.rel}"/>
@@ -312,7 +309,7 @@
         </build>
 
         <!-- zstd -->
-        <build module="zstd" simple="true" if:true="${binding.zstd}">
+        <build module="zstd" if:true="${binding.zstd}">
             <beforeCompile>
                 <compile flags="-DZSTD_MULTITHREAD -DZSTD_DISABLE_ASM">
                     <arg value="-I${module.lwjgl.rel}/xxhash/src/main/c"/>
