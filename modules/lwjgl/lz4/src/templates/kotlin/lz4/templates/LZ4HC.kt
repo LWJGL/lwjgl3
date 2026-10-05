@@ -7,13 +7,7 @@ package lz4.templates
 import org.lwjgl.generator.*
 import lz4.*
 
-val LZ4HC = "LZ4HC".nativeClass(Module.LZ4, prefix = "LZ4HC", prefixMethod = "LZ4_") {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#define LZ4_HC_STATIC_LINKING_ONLY
-#include "lz4hc.h"
-ENABLE_WARNINGS()""")
-
+val LZ4HC = "LZ4HC".nativeClass(Module.LZ4, prefix = "LZ4HC", prefixMethod = "LZ4_", binding = LZ4_BINDING_DELEGATE) {
     ints(
         "CLEVEL_MIN".."2",
         "CLEVEL_DEFAULT".."9",

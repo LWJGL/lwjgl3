@@ -7,13 +7,7 @@ package lz4.templates
 import org.lwjgl.generator.*
 import lz4.*
 
-val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod = "LZ4F_") {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#define LZ4F_STATIC_LINKING_ONLY
-#include "lz4frame.h"
-ENABLE_WARNINGS()""")
-
+val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod = "LZ4F_", binding = LZ4_BINDING_DELEGATE) {
     ints(
         "VERSION".."100"
     )
@@ -309,7 +303,10 @@ ENABLE_WARNINGS()""")
         nullable..LZ4F_compressOptions_t.const.p("cOptPtr")
     )
 
-    macro..LZ4F_CustomMem("defaultCMem", void())
+    customMethod("""
+    /** {@code LZ4F_CustomMem LZ4F_defaultCMem(void)} */
+    public static final LZ4FCustomMem LZ4F_defaultCMem = LZ4FCustomMem.create();
+    """)
 
     LZ4F_cctx.p(
         "createCompressionContext_advanced",

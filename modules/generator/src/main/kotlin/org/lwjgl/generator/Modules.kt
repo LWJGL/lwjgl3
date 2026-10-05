@@ -326,7 +326,6 @@ enum class Module(
             url("https://github.com/lz4/lz4", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLZ4", setupAllocator = true),
         binderConfigOwner = "LZ4"
     ),
     MESHOPTIMIZER(

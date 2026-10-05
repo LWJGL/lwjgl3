@@ -6,6 +6,16 @@ package lz4
 
 import org.lwjgl.generator.*
 
+val LZ4_BINDING = simpleBinding(
+    Module.LZ4,
+    libraryExpression = """Configuration.LZ4_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_lz4"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
+val LZ4_BINDING_DELEGATE = LZ4_BINDING.delegate("LZ4.getLibrary()", "LZ4.LIBRARY_CONFIG")
+
 val LZ4_i8 = typedef(int8_t, "LZ4_i8")
 val LZ4_byte = typedef(uint8_t, "LZ4_byte")
 val LZ4_u16 = typedef(uint16_t, "LZ4_u16")

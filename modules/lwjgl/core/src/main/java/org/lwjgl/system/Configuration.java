@@ -590,6 +590,8 @@ public class Configuration<T> {
     public static final Configuration<String> LLVM_LTO_LIBRARY_NAME              = new Configuration<>("org.lwjgl.llvm.lto.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the LMDB library (<b>org.lwjgl.lmdb.libname</b>). */
     public static final Configuration<String> LMDB_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.lmdb.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the LZ4 library (<b>org.lwjgl.lz4.libname</b>). */
+    public static final Configuration<String> LZ4_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.lz4.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the mimalloc library (<b>org.lwjgl.system.mimalloc.libname</b>). */
     public static final Configuration<String> MIMALLOC_LIBRARY_NAME              = new Configuration<>("org.lwjgl.system.mimalloc.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the ODBC library (<b>org.lwjgl.odbc.libname</b>). */
