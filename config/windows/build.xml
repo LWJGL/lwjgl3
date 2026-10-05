@@ -192,13 +192,11 @@
 
         <!-- msdfgen -->
         <build module="msdfgen" if:true="${binding.msdfgen}">
-            <beforeCompile>
-                <compile flags="/DMSDFGEN_DYNAMIC_FREETYPE">
-                    <arg value="/I${src.main}"/>
-                    <fileset dir="." includes="${src.main}/core/*.cpp"/>
-                    <fileset dir="." includes="${src.main}/ext/*.cpp"/>
-                </compile>
-            </beforeCompile>
+            <source>
+                <arg value="/DMSDFGEN_DYNAMIC_FREETYPE"/>
+                <fileset dir="." includes="${src.main}/core/*.cpp"/>
+                <fileset dir="." includes="${src.main}/ext/*.cpp"/>
+            </source>
         </build>
 
         <!-- NanoVG -->

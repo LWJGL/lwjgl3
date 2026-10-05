@@ -175,14 +175,12 @@
         </build>
 
         <!-- msdfgen -->
-        <build module="msdfgen" linker="clang++" if:true="${binding.msdfgen}">
-            <beforeCompile>
-                <compile flags="-DMSDFGEN_DYNAMIC_FREETYPE" lang="c++">
-                    <arg value="-I${src.main.rel}"/>
-                    <fileset dir="." includes="${src.main}/core/*.cpp"/>
-                    <fileset dir="." includes="${src.main}/ext/*.cpp"/>
-                </compile>
-            </beforeCompile>
+        <build module="msdfgen" lang="c++" if:true="${binding.msdfgen}">
+            <source>
+                <arg value="-DMSDFGEN_DYNAMIC_FREETYPE"/>
+                <fileset dir="." includes="${src.main}/core/*.cpp"/>
+                <fileset dir="." includes="${src.main}/ext/*.cpp"/>
+            </source>
             <link>
                 <arg value="-ldl"/>
             </link>

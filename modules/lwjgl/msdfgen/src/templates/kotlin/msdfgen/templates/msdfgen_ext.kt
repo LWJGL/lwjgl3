@@ -7,10 +7,7 @@ package msdfgen.templates
 import msdfgen.*
 import org.lwjgl.generator.*
 
-val msdfGenExt = "MSDFGenExt".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMethod = "msdf_") {
-    nativeDirective("""
-#define MSDFGEN_DYNAMIC_FREETYPE
-#include "msdfgen-ext-c.h"""")
+val msdfGenExt = "MSDFGenExt".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMethod = "msdf_", binding = MSDFGEN_BINDING.delegate("MSDFGen.getLibrary()", "MSDFGen.LIBRARY_CONFIG")) {
 
     ints(
         "FONT_SCALING_NONE".."0",

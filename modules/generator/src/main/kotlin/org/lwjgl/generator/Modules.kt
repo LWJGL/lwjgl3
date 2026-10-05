@@ -362,7 +362,6 @@ enum class Module(
         "msdfgen",
         "org.lwjgl.util.msdfgen",
         "Contains bindings to ${url("https://github.com/Chlumsky/msdfgen", "msdfgen")}, a multi-channel signed distance field generator library.",
-        library = JNILibrary.create("LibMsdfGen"),
         binderConfigOwner = "MSDFGen"
     ),
     NANOVG(

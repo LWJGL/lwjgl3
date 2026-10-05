@@ -7,9 +7,7 @@ package msdfgen.templates
 import msdfgen.*
 import org.lwjgl.generator.*
 
-val msdfGen = "MSDFGen".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMethod = "msdf_") {
-    nativeImport("msdfgen-c.h")
-
+val msdfGen = "MSDFGen".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMethod = "msdf_", binding = MSDFGEN_BINDING) {
     // Constants
 
     ints("FALSE".."0")

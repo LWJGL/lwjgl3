@@ -6,6 +6,13 @@ package msdfgen
 
 import org.lwjgl.generator.*
 
+val MSDFGEN_BINDING = simpleBinding(
+    Module.MSDFGEN,
+    libraryExpression = """Configuration.MSDFGEN_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_msdfgen"))""",
+    bundledWithLWJGL = true,
+    exportSymbols = true
+)
+
 val msdf_shape_handle = "msdf_shape_handle".handle
 val msdf_shape_const_handle = "msdf_shape_const_handle".handle
 
