@@ -85,6 +85,9 @@
             <local name="lib.arch"/>
             <property name="lib.arch" value="${lib.native}/${module.@{module}.path}"/>
 
+            <local name="exported_symbols_list"/>
+            <available file="${bin.native}/@{module}/exports.list" type="file" property="exported_symbols_list"/>
+
             <local name="lib-uptodate"/>
             <uptodate property="lib-uptodate" targetfile="${lib.arch}/lib${name}.dylib">
                 <srcfiles file="config/${platform}/build.xml"/>
@@ -110,6 +113,7 @@
                 <arg line='-dynamiclib -Wl,-no_compact_unwind -mmacosx-version-min=${macosx-version-min} -o ${lib.arch}/lib${name}.dylib -O3 -flto=auto -fPIC'/>
                 <arg line="-target x64-apple-darwin -arch x86_64" unless:set="build.arch.arm"/>
                 <arg line="-target aarch64-apple-darwin -arch arm64" if:set="build.arch.arm"/>
+                <arg value="-Wl,-exported_symbols_list,${bin.native}/@{module}/exports.list" if:set="exported_symbols_list"/>
                 <fileset dir="${dest}" includes="*.o"/>
                 <link/>
             </apply>

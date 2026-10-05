@@ -150,8 +150,11 @@ abstract class APIBinding(
 /** An APIBinding without an associated capabilities class.  */
 abstract class SimpleBinding(
     module: Module,
-    private val libraryExpression: String,
-    ffmConfigExpression: String? = null
+    internal val libraryExpression: String,
+    ffmConfigExpression: String? = null,
+    val setupAllocator: Boolean = false,
+    /** Generates linker export files for a library compiled inside LWJGL. */
+    val exportSymbols: Boolean = false
 ) : APIBinding(module, "*", ffmConfigExpression = ffmConfigExpression) {
     override fun PrintWriter.generateJava() = Unit
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
@@ -172,8 +175,10 @@ fun simpleBinding(
     libraryName: String = module.name.lowercase(),
     libraryExpression: String = "\"$libraryName\"",
     bundledWithLWJGL: Boolean = false,
-    preamble: String? = null
-) = object : SimpleBinding(module, libraryName.uppercase()) {
+    preamble: String? = null,
+    setupAllocator: Boolean = false,
+    exportSymbols: Boolean = false
+) = object : SimpleBinding(module, libraryName.uppercase(), setupAllocator = setupAllocator, exportSymbols = exportSymbols) {
     // TODO: Sync HARFBUZZ_BINDING if this changes
     override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
         val libraryReference = libraryName.uppercase()
@@ -183,6 +188,9 @@ fun simpleBinding(
                 println(preamble)
             }
             println("\n${t}private static final SharedLibrary $libraryReference = Library.loadNative(${nativeClass.className}.class, \"${module.java}\", $libraryExpression${if (bundledWithLWJGL) ", true" else ""});")
+            if (setupAllocator) {
+                println("\n${t}static { apiSetupAllocator($libraryReference); }")
+            }
             generateBindingInterface(nativeClass)
             println("""
     /** Returns the $libraryName {@link SharedLibrary}. */
@@ -197,7 +205,7 @@ fun simpleBinding(
 fun APIBinding.delegate(
     libraryExpression: String,
     ffmConfigExpression: String
-) = object : SimpleBinding(module, libraryExpression, ffmConfigExpression) {
+) = object : SimpleBinding(module, libraryExpression, ffmConfigExpression, exportSymbols = (this@delegate as? SimpleBinding)?.exportSymbols == true) {
     override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
         writer.generateBindingInterface(nativeClass)
     }

@@ -68,10 +68,16 @@ class Func(
     }
 
     private var ifDirective: String? = null
-    /** Can be used to guard the native stub generation with a preprocessor directive. */
-    fun ifDirective(ifDirective: String?) {
+    internal var exportIf: (NativeBuild) -> Boolean = { true }
+        private set
+
+    /** Guards native code with a preprocessor directive. Linker export lists need the equivalent build predicate. */
+    fun ifDirective(ifDirective: String?, exportIf: (NativeBuild) -> Boolean = { true }) {
         this.ifDirective = ifDirective
+        this.exportIf = exportIf
     }
+
+    fun nativePlatform(platform: String) = ifDirective("def LWJGL_${platform.uppercase()}") { it.platform == platform }
 
     private val hasNativeParams = getNativeParams().any()
 
@@ -916,6 +922,27 @@ class Func(
         }
 
         println(") {")
+
+        if (constantMacro && has<Address>() && nativeClass.binding is SimpleBinding) {
+            val library = nativeClass.binding.libraryExpression
+            val address = "$library.getFunctionAddress(\"$nativeName\")"
+            if (returns.isStructValue) {
+                println("$t${t}memCopy($address, $RESULT.address(), ${returns.javaMethodType}.SIZEOF);")
+                println("$t${t}return $RESULT;\n$t}")
+                return
+            }
+            val value = if (returns.nativeType.isPointerData) {
+                if (returns.nativeType.dereference is StructType) {
+                    "${returns.javaMethodType}.create($address)"
+                } else {
+                    "mem${(returns.nativeType.mapping as PointerMapping).javaMethodName}($address, 1)"
+                }
+            } else {
+                address
+            }
+            println("$t${t}return $value;\n$t}")
+            return
+        }
 
         if (hasReuse) {
             print("$t$t")

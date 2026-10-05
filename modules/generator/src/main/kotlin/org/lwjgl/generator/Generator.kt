@@ -43,7 +43,15 @@ fun main(args: Array<String>) {
         "Invalid module root path: ${args[0]}"
     }
 
-    Generator(args[0]).apply {
+    val nativeBuild = System.getProperty("native.output")?.let {
+        NativeBuild(
+            requireNotNull(System.getProperty("native.platform")) { "Native build platform not specified" },
+            requireNotNull(System.getProperty("native.arch")) { "Native build architecture not specified" },
+            Paths.get(it)
+        )
+    }
+
+    Generator(args[0], nativeBuild).apply {
         // We discover templates reflectively.
         // For a package passed to the generate function, we  search for <package>.templates.* class files and run any public static methods that return
         // NativeClass objects.
@@ -116,7 +124,19 @@ fun main(args: Array<String>) {
     }
 }
 
-class Generator(private val moduleRoot: String) {
+/** A native build, for which the generator writes export lists. The Ant build provides its platform, architecture and output directory. */
+class NativeBuild(val platform: String, val arch: String, val output: Path) {
+    init {
+        require(platform in arrayOf("freebsd", "linux", "macos", "windows")) {
+            "Unsupported native build platform: $platform"
+        }
+    }
+
+    /** Native code in a subdirectory, e.g. linux for core.linux, is compiled on the platform with that name only. */
+    internal fun compiles(nativeClass: NativeClass) = nativeClass.nativeSubPath.isEmpty() || nativeClass.nativeSubPath == platform
+}
+
+class Generator(private val moduleRoot: String, private val nativeBuild: NativeBuild?) {
 
     companion object {
         // package -> #name -> class#prefix_name
@@ -272,9 +292,16 @@ class Generator(private val moduleRoot: String) {
             }
         }
 
+        val symbols = sortedSetOf<String>()
+
         // Generate the template code
-        classes.forEach {
-            generate(it, max(moduleLastModified, GENERATOR_LAST_MODIFIED))
+        classes.forEach { nativeClass ->
+            generate(nativeClass, max(moduleLastModified, GENERATOR_LAST_MODIFIED))
+            registerNativeSymbols(nativeClass, symbols)
+        }
+
+        if (symbols.isNotEmpty() && nativeBuild != null) {
+            generateNativeSymbols(nativeBuild, module, symbols)
         }
     }
 
@@ -345,6 +372,48 @@ class Generator(private val moduleRoot: String) {
         val targetFile =
             "${target.nativeSubPath.let { if (it.isEmpty()) "" else "$it/" }}${target.nativeFileName}.${if (target.cpp) "cpp" else "c"}"
         generate(Paths.get("$moduleRoot/${target.module.path}/src/generated/c/$targetFile"))
+    }
+
+    private fun registerNativeSymbols(nativeClass: NativeClass, symbols: TreeSet<String>) {
+        val build = nativeBuild ?: return
+        val binding = nativeClass.binding
+        if (binding !is SimpleBinding || !binding.exportSymbols || !build.compiles(nativeClass)) {
+            return
+        }
+
+        if (binding.setupAllocator) {
+            symbols.add("lwjgl_setup_malloc")
+        }
+
+        nativeClass.functions
+            .filter { it.exportIf(build) }
+            .filter { (it.hasFFM && !it.hasFFMFunctionAddress) || (it.has<Macro>() && it.has<Address>()) }
+            .forEach { symbols.add(it.nativeName) }
+    }
+
+    private fun generateNativeSymbols(build: NativeBuild, module: Module, symbols: SortedSet<String>) {
+        val output = build.output.resolve(module.path)
+        when (build.platform) {
+            "freebsd", "linux" -> generateOutput(symbols, output.resolve("version.script")) { writer ->
+                writer.print(HEADER)
+                writer.println("{\n${t}global:")
+                forEach { writer.println("$t$t$it;") }
+                writer.println("${t}local: *;\n};")
+            }
+            "macos" -> generateOutput(symbols, output.resolve("exports.list")) { writer ->
+                writer.println("""# Copyright LWJGL. All rights reserved.
+# License terms: https://www.lwjgl.org/license
+# MACHINE GENERATED FILE, DO NOT EDIT""")
+                forEach { writer.println("_$it") }
+            }
+            "windows" -> generateOutput(symbols, output.resolve("exports.def")) { writer ->
+                writer.println("""; Copyright LWJGL. All rights reserved.
+; License terms: https://www.lwjgl.org/license
+; MACHINE GENERATED FILE, DO NOT EDIT""")
+                writer.println("EXPORTS")
+                forEach { writer.println("    $it") }
+            }
+        }
     }
 
 }

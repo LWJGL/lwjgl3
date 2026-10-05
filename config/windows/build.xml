@@ -95,6 +95,9 @@
             <local name="lib.arch"/>
             <property name="lib.arch" value="${lib.native}/${module.@{module}.path}"/>
 
+            <local name="module-definitions"/>
+            <available file="${bin.native}/@{module}/exports.def" type="file" property="module-definitions"/>
+
             <local name="lib-uptodate"/>
             <uptodate property="lib-uptodate" targetfile="${lib.arch}/${name}.dll">
                 <srcfiles file="config/${platform}/build.xml"/>
@@ -126,6 +129,7 @@
                 <arg value="/INCREMENTAL:NO"/>
                 <arg value="/LTCG"/>
                 <arg value="/CETCOMPAT" if:set="build.arch.x64"/>
+                <arg value="/DEF:${bin.native}/@{module}/exports.def" if:set="module-definitions"/>
 
                 <linkargs/>
             </apply>

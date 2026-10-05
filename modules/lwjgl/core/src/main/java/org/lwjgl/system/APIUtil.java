@@ -172,6 +172,40 @@ public final class APIUtil {
         }
     }
 
+    private interface AllocatorBinding {
+        AllocatorBinding $ = ffmGenerate(AllocatorBinding.class, CoreNative.LazyInit.BINDER_CONFIG);
+
+        @FFMFunctionAddress
+        void setupMalloc(
+            MemorySegment functionAddress,
+            @FFMPointer long malloc,
+            @FFMPointer long calloc,
+            @FFMPointer long realloc,
+            @FFMPointer long free,
+            @FFMPointer long aligned_alloc,
+            @FFMPointer long aligned_free
+        );
+    }
+
+    /** Installs LWJGL's allocator hooks when the shared library exports {@code lwjgl_setup_malloc}. */
+    public static void apiSetupAllocator(SharedLibrary library) {
+        var address = library.getFunctionAddress("lwjgl_setup_malloc");
+        if (address == NULL) {
+            return; // Custom builds may use their own allocator.
+        }
+
+        var allocator = getAllocator(Configuration.DEBUG_MEMORY_ALLOCATOR_INTERNAL.get(true));
+        AllocatorBinding.$.setupMalloc(
+            MemorySegment.ofAddress(address),
+            allocator.getMalloc(),
+            allocator.getCalloc(),
+            allocator.getRealloc(),
+            allocator.getFree(),
+            allocator.getAlignedAlloc(),
+            allocator.getAlignedFree()
+        );
+    }
+
     public static @Nullable ByteBuffer apiGetMappedBuffer(@Nullable ByteBuffer buffer, long mappedAddress, int capacity) {
         if (buffer != null && memAddress(buffer) == mappedAddress && buffer.capacity() == capacity) {
             return buffer;

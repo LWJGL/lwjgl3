@@ -97,9 +97,15 @@
             <local name="lib.arch"/>
             <property name="lib.arch" value="${lib.native}/${module.@{module}.path}"/>
 
+            <local name="version.script"/>
+            <condition property="version.script" value="${bin.native}/@{module}/version.script" else="config/${platform}/version.script">
+                <available file="${bin.native}/@{module}/version.script" type="file"/>
+            </condition>
+
             <local name="lib-uptodate"/>
             <uptodate property="lib-uptodate" targetfile="${lib.arch}/lib${name}.so">
                 <srcfiles file="config/${platform}/build.xml"/>
+                <srcfiles file="${version.script}"/>
                 <srcfiles dir="${dest}" includes="**"/>
             </uptodate>
             <local name="lib-dependencies-uptodate"/>
@@ -109,9 +115,6 @@
                 <istrue value="${build.offline}"/>
             </or>
             </condition>
-
-            <local name="version.script"/>
-            <property name="version.script" location="config/${platform}/version.script"/>
 
             <local name="gcc"/>
             <condition property="gcc" value="@{gcc.exec}" else="@{gpp.exec}">
