@@ -407,8 +407,8 @@ public class Configuration<T> {
      *
      * <p>Supported values:</p>
      * <ul>
-     * <li><em>auto</em> - LWJGL will try calling {@link Class#forName} with a list of popular nullable annotation classes. The first one available will become
-     * the default nullable annotation.</li>
+     * <li><em>auto</em> - LWJGL will try calling {@link Class#forName(String) Class.forName} with a list of popular nullable annotation classes. The first one
+     * available will become the default nullable annotation.</li>
      * <li><em>none</em> - No nullable annotation will be set by default. If necessary, the {@code FFMConfig} builder can be used to configure a nullable
      * annotation per binding.</li>
      * <li><em>&lt;classpath&gt;</em> - An annotation class.</li>
@@ -527,88 +527,26 @@ public class Configuration<T> {
      */
     public static final Configuration<Object> FFM_UPCALL_EXCEPTION_HANDLER = new Configuration<>("org.lwjgl.system.ffm.upcall.exception.handler", StateInit.STRING);
 
-    // -- ASSIMP
+    // -- Library name overrides
 
     /** Similar to {@link #LIBRARY_NAME} for the AssImp library (<b>org.lwjgl.assimp.libname</b>). */
-    public static final Configuration<String> ASSIMP_LIBRARY_NAME = new Configuration<>("org.lwjgl.assimp.libname", StateInit.STRING);
-
+    public static final Configuration<String> ASSIMP_LIBRARY_NAME                = new Configuration<>("org.lwjgl.assimp.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the Draco library (<b>org.lwjgl.assimp.draco.libname</b>). */
-    public static final Configuration<String> ASSIMP_DRACO_LIBRARY_NAME = new Configuration<>("org.lwjgl.assimp.draco.libname", StateInit.STRING);
-
-    // -- BGFX
-
+    public static final Configuration<String> ASSIMP_DRACO_LIBRARY_NAME          = new Configuration<>("org.lwjgl.assimp.draco.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the BGFX library (<b>org.lwjgl.bgfx.libname</b>). */
-    public static final Configuration<String> BGFX_LIBRARY_NAME = new Configuration<>("org.lwjgl.bgfx.libname", StateInit.STRING);
-
-    // -- EGL
-
-    /**
-     * Set this property to false to disable automatic initialization of the EGL library.
-     *
-     * <p>By default, LWJGL will automatically initialize the EGL library when it is first accessed.</p>
-     *
-     * <p style="font-family: monospace">
-     * Property: <b>org.lwjgl.egl.explicitInit</b>
-     * <br>&nbsp; &nbsp;Usage: Static</p>
-     */
-    public static final Configuration<Boolean> EGL_EXPLICIT_INIT = new Configuration<>("org.lwjgl.egl.explicitInit", StateInit.BOOLEAN);
-
+    public static final Configuration<String> BGFX_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.bgfx.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the EGL library (<b>org.lwjgl.egl.libname</b>). */
-    public static final Configuration<String> EGL_LIBRARY_NAME = new Configuration<>("org.lwjgl.egl.libname", StateInit.STRING);
-
-    /** Returns the default EGL library names for the current platform. */
-    public static String[] EGL_LIBRARY_NAME_DEFAULTS() {
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                return new String[] {"libEGL.so.1"};
-            case MACOSX:
-                return new String[] {"EGL"};
-            case WINDOWS:
-                return new String[] {"libEGL", "EGL"};
-        }
-        throw new IllegalStateException();
-    }
-
-    /** Similar to {@link #OPENGL_EXTENSION_FILTER} for the EGL library (<b>org.lwjgl.egl.extensionFilter</b>). */
-    public static final Configuration<Object> EGL_EXTENSION_FILTER = new Configuration<>("org.lwjgl.egl.extensionFilter", StateInit.STRING);
-
-    // -- FMOD
-
+    public static final Configuration<String> EGL_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.egl.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the FMOD Core library (<b>org.lwjgl.fmod.libname</b>). */
-    public static final Configuration<String> FMOD_LIBRARY_NAME = new Configuration<>("org.lwjgl.fmod.libname", StateInit.STRING);
-
+    public static final Configuration<String> FMOD_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.fmod.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the FMOD Studio library (<b>org.lwjgl.fmod.studio.libname</b>). */
-    public static final Configuration<String> FMOD_STUDIO_LIBRARY_NAME = new Configuration<>("org.lwjgl.fmod.studio.libname", StateInit.STRING);
-
+    public static final Configuration<String> FMOD_STUDIO_LIBRARY_NAME           = new Configuration<>("org.lwjgl.fmod.studio.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the FMOD FSBank library (<b>org.lwjgl.fmod.fsbank.libname</b>). */
-    public static final Configuration<String> FMOD_FSBANK_LIBRARY_NAME = new Configuration<>("org.lwjgl.fmod.fsbank.libname", StateInit.STRING);
-
-    // -- FREETYPE
+    public static final Configuration<String> FMOD_FSBANK_LIBRARY_NAME           = new Configuration<>("org.lwjgl.fmod.fsbank.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the FreeType library (<b>org.lwjgl.freetype.libname</b>). */
-    public static final Configuration<String> FREETYPE_LIBRARY_NAME = new Configuration<>("org.lwjgl.freetype.libname", StateInit.STRING);
-
-    // -- GLFW
-
+    public static final Configuration<String> FREETYPE_LIBRARY_NAME              = new Configuration<>("org.lwjgl.freetype.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the GLFW library (<b>org.lwjgl.glfw.libname</b>). */
-    public static final Configuration<String> GLFW_LIBRARY_NAME = new Configuration<>("org.lwjgl.glfw.libname", StateInit.STRING);
-
-    /**
-     * macOS only: Set this property to false to disable first thread detection on {@code glfwInit}.
-     *
-     * <p>By default, LWJGL will check if {@code glfwInit} is called on the first thread of the process. If not, an {@link IllegalStateException} will be
-     * thrown.</p>
-     *
-     * <p>The JVM can be launched with {@code -XstartOnFirstThread} to make the main thread the first thread of the process.</p>
-     *
-     * <p style="font-family: monospace">
-     * Property: <b>org.lwjgl.glfw.checkThread0</b>
-     * <br>&nbsp; &nbsp;Usage: Dynamic</p>
-     */
-    public static final Configuration<Boolean> GLFW_CHECK_THREAD0 = new Configuration<>("org.lwjgl.glfw.checkThread0", StateInit.BOOLEAN);
-
-    // -- HARFBUZZ
-
+    public static final Configuration<String> GLFW_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.glfw.libname", StateInit.STRING);
     /**
      * Similar to {@link #LIBRARY_NAME} for the HarfBuzz library (<b>org.lwjgl.harfbuzz.libname</b>).
      *
@@ -629,54 +567,127 @@ public class Configuration<T> {
      * &nbsp; &nbsp; Type: String or a {@link SharedLibrary} instance<br>
      * &nbsp; &nbsp;Usage: Dynamic</p>
      */
-    public static final Configuration<Object> HARFBUZZ_LIBRARY_NAME = new Configuration<>("org.lwjgl.harfbuzz.libname", StateInit.STRING);
-
+    public static final Configuration<Object> HARFBUZZ_LIBRARY_NAME              = new Configuration<>("org.lwjgl.harfbuzz.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the HarfBuzz gpu library (<b>org.lwjgl.harfbuzz.gpu.libname</b>). */
-    public static final Configuration<String> HARFBUZZ_GPU_LIBRARY_NAME = new Configuration<>("org.lwjgl.harfbuzz.gpu.libname", StateInit.STRING);
-
+    public static final Configuration<String> HARFBUZZ_GPU_LIBRARY_NAME          = new Configuration<>("org.lwjgl.harfbuzz.gpu.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the HarfBuzz raster library (<b>org.lwjgl.harfbuzz.raster.libname</b>). */
-    public static final Configuration<String> HARFBUZZ_RASTER_LIBRARY_NAME = new Configuration<>("org.lwjgl.harfbuzz.raster.libname", StateInit.STRING);
-
+    public static final Configuration<String> HARFBUZZ_RASTER_LIBRARY_NAME       = new Configuration<>("org.lwjgl.harfbuzz.raster.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the HarfBuzz vector library (<b>org.lwjgl.harfbuzz.vector.libname</b>). */
-    public static final Configuration<String> HARFBUZZ_VECTOR_LIBRARY_NAME = new Configuration<>("org.lwjgl.harfbuzz.vector.libname", StateInit.STRING);
-
-    // -- HWLOC
-
+    public static final Configuration<String> HARFBUZZ_VECTOR_LIBRARY_NAME       = new Configuration<>("org.lwjgl.harfbuzz.vector.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the hwloc library (<b>org.lwjgl.hwloc.libname</b>). */
-    public static final Configuration<String> HWLOC_LIBRARY_NAME = new Configuration<>("org.lwjgl.hwloc.libname", StateInit.STRING);
-
-    // -- JAWT
-
+    public static final Configuration<String> HWLOC_LIBRARY_NAME                 = new Configuration<>("org.lwjgl.hwloc.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the jawt library (<b>org.lwjgl.system.jawt.libname</b>). */
-    public static final Configuration<String> JAWT_LIBRARY_NAME = new Configuration<>("org.lwjgl.system.jawt.libname", StateInit.STRING);
-
-    // -- JEMALLOC
-
+    public static final Configuration<String> JAWT_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.system.jawt.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the jemalloc library (<b>org.lwjgl.system.jemalloc.libname</b>). */
-    public static final Configuration<String> JEMALLOC_LIBRARY_NAME = new Configuration<>("org.lwjgl.system.jemalloc.libname", StateInit.STRING);
-
-    // -- KTX
-
+    public static final Configuration<String> JEMALLOC_LIBRARY_NAME              = new Configuration<>("org.lwjgl.system.jemalloc.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the KTX library (<b>org.lwjgl.ktx.libname</b>). */
-    public static final Configuration<String> KTX_LIBRARY_NAME = new Configuration<>("org.lwjgl.ktx.libname", StateInit.STRING);
-
-    // -- LLVM
-
+    public static final Configuration<String> KTX_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.ktx.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the LLVM library (<b>org.lwjgl.llvm.libname</b>). */
-    public static final Configuration<String> LLVM_LIBRARY_NAME = new Configuration<>("org.lwjgl.llvm.libname", StateInit.STRING);
-
+    public static final Configuration<String> LLVM_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.llvm.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the LLVM/Clang Library (<b>org.lwjgl.llvm.clang.libname</b>). */
-    public static final Configuration<String> LLVM_CLANG_LIBRARY_NAME = new Configuration<>("org.lwjgl.llvm.clang.libname", StateInit.STRING);
-
+    public static final Configuration<String> LLVM_CLANG_LIBRARY_NAME            = new Configuration<>("org.lwjgl.llvm.clang.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the LLVM/LTO library (<b>org.lwjgl.llvm.clang.libname</b>). */
-    public static final Configuration<String> LLVM_LTO_LIBRARY_NAME = new Configuration<>("org.lwjgl.llvm.lto.libname", StateInit.STRING);
-
-    // -- MIMALLOC
-
+    public static final Configuration<String> LLVM_LTO_LIBRARY_NAME              = new Configuration<>("org.lwjgl.llvm.lto.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the mimalloc library (<b>org.lwjgl.system.mimalloc.libname</b>). */
-    public static final Configuration<String> MIMALLOC_LIBRARY_NAME = new Configuration<>("org.lwjgl.system.mimalloc.libname", StateInit.STRING);
+    public static final Configuration<String> MIMALLOC_LIBRARY_NAME              = new Configuration<>("org.lwjgl.system.mimalloc.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the ODBC library (<b>org.lwjgl.odbc.libname</b>). */
+    public static final Configuration<String> ODBC_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.odbc.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the OpenAL library (<b>org.lwjgl.openal.libname</b>). */
+    public static final Configuration<String> OPENAL_LIBRARY_NAME                = new Configuration<>("org.lwjgl.openal.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the OpenCL library (<b>org.lwjgl.opencl.libname</b>). */
+    public static final Configuration<String> OPENCL_LIBRARY_NAME                = new Configuration<>("org.lwjgl.opencl.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the OpenGL library (<b>org.lwjgl.opengl.libname</b>). */
+    public static final Configuration<String> OPENGL_LIBRARY_NAME                = new Configuration<>("org.lwjgl.opengl.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the OpenGL ES library (<b>org.lwjgl.opengles.libname</b>). */
+    public static final Configuration<String> OPENGLES_LIBRARY_NAME              = new Configuration<>("org.lwjgl.opengles.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the OSMesa library (<b>org.lwjgl.opengl.osmesa.libname</b>). */
+    public static final Configuration<String> OPENGL_OSMESA_LIBRARY_NAME         = new Configuration<>("org.lwjgl.opengl.osmesa.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the OpenXR library (<b>org.lwjgl.openxr.libname</b>). */
+    public static final Configuration<String> OPENXR_LIBRARY_NAME                = new Configuration<>("org.lwjgl.openxr.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the Opus library (<b>org.lwjgl.opus.libname</b>). */
+    public static final Configuration<String> OPUS_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.opus.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the RenderDoc library (<b>org.lwjgl.renderdoc.libname</b>). */
+    public static final Configuration<String> RENDERDOC_LIBRARY_NAME             = new Configuration<>("org.lwjgl.renderdoc.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the SDL library (<b>org.lwjgl.sdl.libname</b>). */
+    public static final Configuration<String> SDL_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.sdl.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the Shaderc libshaderc library (<b>org.lwjgl.shaderc.libname</b>). */
+    public static final Configuration<String> SHADERC_LIBRARY_NAME               = new Configuration<>("org.lwjgl.shaderc.libname", StateInit.STRING);
+    /**
+     * Similar to {@link #LIBRARY_NAME} for the glslang library (<b>org.lwjgl.shaderc.glslang.libname</b>).
+     *
+     * <p>The Shaderc shared library provided by LWJGL is built with the glslang API exposed. This option can be set to use the glslang bindings with a
+     * third-party shared library.</p>
+     */
+    public static final Configuration<String> GLSLANG_LIBRARY_NAME               = new Configuration<>("org.lwjgl.shaderc.glslang.libname", StateInit.STRING);
+    /**
+     * Similar to {@link #LIBRARY_NAME} for the glslang default resource limits library (<b>org.lwjgl.shaderc.glslang_resource.libname</b>).
+     *
+     * <p>The Shaderc shared library provided by LWJGL is built with the glslang API exposed. This option can be set to use the glslang bindings with a
+     * third-party shared library.</p>
+     */
+    public static final Configuration<String> GLSLANG_RESOURCE_LIBRARY_NAME      = new Configuration<>("org.lwjgl.shaderc.glslang_resource.libname", StateInit.STRING);
+    /**
+     * Similar to {@link #LIBRARY_NAME} for the SPIRV Tools library (<b>org.lwjgl.shaderc.spirv_tools.libname</b>).
+     *
+     * <p>The Shaderc shared library provided by LWJGL is built with the SPIRV Tools API exposed. This option can be set to use the SPIRV Tools bindings with a
+     * third-party shared library.</p>
+     */
+    public static final Configuration<String> SPIRV_TOOLS_LIBRARY_NAME           = new Configuration<>("org.lwjgl.shaderc.spirv_tools.libname", StateInit.STRING);
+    /**
+     * Similar to {@link #LIBRARY_NAME} for the SPIRV Tools Optimizer library (<b>org.lwjgl.shaderc.spirv_tools_optimizer.libname</b>).
+     *
+     * <p>The Shaderc shared library provided by LWJGL is built with the SPIRV Tools API exposed. This option can be set to use the SPIRV Tools bindings with a
+     * third-party shared library.</p>
+     */
+    public static final Configuration<String> SPIRV_TOOLS_OPTIMIZER_LIBRARY_NAME = new Configuration<>("org.lwjgl.shaderc.spirv_tools_optimizer.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the SPIRV-Cross library (<b>org.lwjgl.spvc.libname</b>). */
+    public static final Configuration<String> SPVC_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.spvc.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the Vulkan library (<b>org.lwjgl.vulkan.libname</b>). */
+    public static final Configuration<String> VULKAN_LIBRARY_NAME                = new Configuration<>("org.lwjgl.vulkan.libname", StateInit.STRING);
+
+    // -- EGL
+
+    /**
+     * Set this property to false to disable automatic initialization of the EGL library.
+     *
+     * <p>By default, LWJGL will automatically initialize the EGL library when it is first accessed.</p>
+     *
+     * <p style="font-family: monospace">
+     * Property: <b>org.lwjgl.egl.explicitInit</b>
+     * <br>&nbsp; &nbsp;Usage: Static</p>
+     */
+    public static final Configuration<Boolean> EGL_EXPLICIT_INIT = new Configuration<>("org.lwjgl.egl.explicitInit", StateInit.BOOLEAN);
+
+    /** Returns the default EGL library names for the current platform. */
+    public static String[] EGL_LIBRARY_NAME_DEFAULTS() {
+        return switch (Platform.get()) {
+            case FREEBSD, LINUX -> new String[] {"libEGL.so.1"};
+            case MACOSX -> new String[] {"EGL"};
+            case WINDOWS -> new String[] {"libEGL", "EGL"};
+        };
+    }
+
+    /** Similar to {@link #OPENGL_EXTENSION_FILTER} for the EGL library (<b>org.lwjgl.egl.extensionFilter</b>). */
+    public static final Configuration<Object> EGL_EXTENSION_FILTER = new Configuration<>("org.lwjgl.egl.extensionFilter", StateInit.STRING);
+
+    // -- GLFW
+
+    /**
+     * macOS only: Set this property to false to disable first thread detection on {@code glfwInit}.
+     *
+     * <p>By default, LWJGL will check if {@code glfwInit} is called on the first thread of the process. If not, an {@link IllegalStateException} will be
+     * thrown.</p>
+     *
+     * <p>The JVM can be launched with {@code -XstartOnFirstThread} to make the main thread the first thread of the process.</p>
+     *
+     * <p style="font-family: monospace">
+     * Property: <b>org.lwjgl.glfw.checkThread0</b>
+     * <br>&nbsp; &nbsp;Usage: Dynamic</p>
+     */
+    public static final Configuration<Boolean> GLFW_CHECK_THREAD0 = new Configuration<>("org.lwjgl.glfw.checkThread0", StateInit.BOOLEAN);
 
     // -- NativeFileDialog
+
     /**
      * Set to true to enable NativeFileDialog's XDG Desktop Portal backend on Linux.
      *
@@ -686,18 +697,10 @@ public class Configuration<T> {
      */
     public static final Configuration<Boolean> NFD_LINUX_PORTAL = new Configuration<>("org.lwjgl.nfd.linux.portal", StateInit.BOOLEAN);
 
-    // -- ODBC
-
-    /** Similar to {@link #LIBRARY_NAME} for the ODBC library (<b>org.lwjgl.odbc.libname</b>). */
-    public static final Configuration<String> ODBC_LIBRARY_NAME = new Configuration<>("org.lwjgl.odbc.libname", StateInit.STRING);
-
     // -- OPENAL
 
     /** Similar to {@link #EGL_EXPLICIT_INIT} for the OpenAL library (<b>org.lwjgl.openal.explicitInit</b>). */
     public static final Configuration<Boolean> OPENAL_EXPLICIT_INIT = new Configuration<>("org.lwjgl.openal.explicitInit", StateInit.BOOLEAN);
-
-    /** Similar to {@link #LIBRARY_NAME} for the OpenAL library (<b>org.lwjgl.openal.libname</b>). */
-    public static final Configuration<String> OPENAL_LIBRARY_NAME = new Configuration<>("org.lwjgl.openal.libname", StateInit.STRING);
 
     /** Similar to {@link #OPENGL_EXTENSION_FILTER} for the OpenAL library (<b>org.lwjgl.openal.extensionFilter</b>). */
     public static final Configuration<Object> OPENAL_EXTENSION_FILTER = new Configuration<>("org.lwjgl.openal.extensionFilter", StateInit.STRING);
@@ -707,9 +710,6 @@ public class Configuration<T> {
     /** Similar to {@link #EGL_EXPLICIT_INIT} for the OpenCL library (<b>org.lwjgl.opencl.explicitInit</b>). */
     public static final Configuration<Boolean> OPENCL_EXPLICIT_INIT = new Configuration<>("org.lwjgl.opencl.explicitInit", StateInit.BOOLEAN);
 
-    /** Similar to {@link #LIBRARY_NAME} for the OpenCL library (<b>org.lwjgl.opencl.libname</b>). */
-    public static final Configuration<String> OPENCL_LIBRARY_NAME = new Configuration<>("org.lwjgl.opencl.libname", StateInit.STRING);
-
     /** Similar to {@link #OPENGL_EXTENSION_FILTER} for the OpenCL library (<b>org.lwjgl.opencl.extensionFilter</b>). */
     public static final Configuration<Object> OPENCL_EXTENSION_FILTER = new Configuration<>("org.lwjgl.opencl.extensionFilter", StateInit.STRING);
 
@@ -718,38 +718,22 @@ public class Configuration<T> {
     /** Similar to {@link #EGL_EXPLICIT_INIT} for the OpenGL library (<b>org.lwjgl.opengl.explicitInit</b>). */
     public static final Configuration<Boolean> OPENGL_EXPLICIT_INIT = new Configuration<>("org.lwjgl.opengl.explicitInit", StateInit.BOOLEAN);
 
-    /** Similar to {@link #LIBRARY_NAME} for the OpenGL library (<b>org.lwjgl.opengl.libname</b>). */
-    public static final Configuration<String> OPENGL_LIBRARY_NAME = new Configuration<>("org.lwjgl.opengl.libname", StateInit.STRING);
-
     /** Returns the default OpenGL library names for the current platform. */
     public static String[] OPENGL_LIBRARY_NAME_DEFAULTS() {
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                return new String[] {"libGLX.so.0", "libGL.so.1", "libGL.so"};
-            case MACOSX:
-                return new String[] {"/System/Library/Frameworks/OpenGL.framework/Versions/Current/OpenGL"};
-            case WINDOWS:
-                return new String[] {"opengl32"};
-        }
-        throw new IllegalStateException();
+        return switch (Platform.get()) {
+            case FREEBSD, LINUX -> new String[] {"libGLX.so.0", "libGL.so.1", "libGL.so"};
+            case MACOSX -> new String[] {"/System/Library/Frameworks/OpenGL.framework/Versions/Current/OpenGL"};
+            case WINDOWS -> new String[] {"opengl32"};
+        };
     }
-
-    /** Similar to {@link #LIBRARY_NAME} for the OSMesa library (<b>org.lwjgl.opengl.osmesa.libname</b>). */
-    public static final Configuration<String> OPENGL_OSMESA_LIBRARY_NAME = new Configuration<>("org.lwjgl.opengl.osmesa.libname", StateInit.STRING);
 
     /** Returns the default OSMEsa library names for the current platform. */
     public static String[] OPENGL_OSMESA_LIBRARY_NAME_DEFAULTS() {
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                return new String[] {"libOSMesa.so.8", "libOSMesa.so.6", "libOSMesa.so"};
-            case MACOSX:
-                return new String[] {"libOSMesa.8.dylib"};
-            case WINDOWS:
-                return new String[] {"libOSMesa", "OSMesa"};
-        }
-        throw new IllegalStateException();
+        return switch (Platform.get()) {
+            case FREEBSD, LINUX -> new String[] {"libOSMesa.so.8", "libOSMesa.so.6", "libOSMesa.so"};
+            case MACOSX -> new String[] {"libOSMesa.8.dylib"};
+            case WINDOWS -> new String[] {"libOSMesa", "OSMesa"};
+        };
     }
 
     /**
@@ -811,21 +795,13 @@ public class Configuration<T> {
     /** Similar to {@link #EGL_EXPLICIT_INIT} for the OpenGL ES library (<b>org.lwjgl.opengles.explicitInit</b>). */
     public static final Configuration<Boolean> OPENGLES_EXPLICIT_INIT = new Configuration<>("org.lwjgl.opengles.explicitInit", StateInit.BOOLEAN);
 
-    /** Similar to {@link #LIBRARY_NAME} for the OpenGL ES library (<b>org.lwjgl.opengles.libname</b>). */
-    public static final Configuration<String> OPENGLES_LIBRARY_NAME = new Configuration<>("org.lwjgl.opengles.libname", StateInit.STRING);
-
     /** Returns the default OpenGL ES library names for the current platform. */
     public static String[] OPENGLES_LIBRARY_NAME_DEFAULTS() {
-        switch (Platform.get()) {
-            case FREEBSD:
-            case LINUX:
-                return new String[] {"libGLESv2.so.2"};
-            case MACOSX:
-                return new String[] {"GLESv2"};
-            case WINDOWS:
-                return new String[] {"libGLESv2", "GLESv2"};
-        }
-        throw new IllegalStateException();
+        return switch (Platform.get()) {
+            case FREEBSD, LINUX -> new String[] {"libGLESv2.so.2"};
+            case MACOSX -> new String[] {"GLESv2"};
+            case WINDOWS -> new String[] {"libGLESv2", "GLESv2"};
+        };
     }
 
     /** Similar to {@link #OPENGL_MAXVERSION} for the OpenGL ES library (<b>org.lwjgl.opengles.maxVersion</b>). */
@@ -859,73 +835,12 @@ public class Configuration<T> {
     /** Similar to {@link #EGL_EXPLICIT_INIT} for the OpenXR library (<b>org.lwjgl.openxr.explicitInit</b>). */
     public static final Configuration<Boolean> OPENXR_EXPLICIT_INIT = new Configuration<>("org.lwjgl.openxr.explicitInit", StateInit.BOOLEAN);
 
-    /** Similar to {@link #LIBRARY_NAME} for the OpenXR library (<b>org.lwjgl.openxr.libname</b>). */
-    public static final Configuration<String> OPENXR_LIBRARY_NAME = new Configuration<>("org.lwjgl.openxr.libname", StateInit.STRING);
-
-    // -- OPUS
-
-    /** Similar to {@link #LIBRARY_NAME} for the Opus library (<b>org.lwjgl.opus.libname</b>). */
-    public static final Configuration<String> OPUS_LIBRARY_NAME = new Configuration<>("org.lwjgl.opus.libname", StateInit.STRING);
-
-    // -- RENDERDOC
-
-    /** Similar to {@link #LIBRARY_NAME} for the RenderDoc library (<b>org.lwjgl.renderdoc.libname</b>). */
-    public static final Configuration<String> RENDERDOC_LIBRARY_NAME = new Configuration<>("org.lwjgl.renderdoc.libname", StateInit.STRING);
-
-    // -- SDL
-
-    /** Similar to {@link #LIBRARY_NAME} for the SDL library (<b>org.lwjgl.sdl.libname</b>). */
-    public static final Configuration<String> SDL_LIBRARY_NAME = new Configuration<>("org.lwjgl.sdl.libname", StateInit.STRING);
-
-    // -- SHADERC
-
-    /** Similar to {@link #LIBRARY_NAME} for the Shaderc libshaderc library (<b>org.lwjgl.shaderc.libname</b>). */
-    public static final Configuration<String> SHADERC_LIBRARY_NAME = new Configuration<>("org.lwjgl.shaderc.libname", StateInit.STRING);
-
-    /**
-     * Similar to {@link #LIBRARY_NAME} for the glslang library (<b>org.lwjgl.shaderc.glslang.libname</b>).
-     *
-     * <p>The Shaderc shared library provided by LWJGL is built with the glslang API exposed. This option can be set to use the glslang bindings with a
-     * third-party shared library.</p>
-     */
-    public static final Configuration<String> GLSLANG_LIBRARY_NAME = new Configuration<>("org.lwjgl.shaderc.glslang.libname", StateInit.STRING);
-
-    /**
-     * Similar to {@link #LIBRARY_NAME} for the glslang default resource limits library (<b>org.lwjgl.shaderc.glslang_resource.libname</b>).
-     *
-     * <p>The Shaderc shared library provided by LWJGL is built with the glslang API exposed. This option can be set to use the glslang bindings with a
-     * third-party shared library.</p>
-     */
-    public static final Configuration<String> GLSLANG_RESOURCE_LIBRARY_NAME = new Configuration<>("org.lwjgl.shaderc.glslang_resource.libname", StateInit.STRING);
-
-    /**
-     * Similar to {@link #LIBRARY_NAME} for the SPIRV Tools library (<b>org.lwjgl.shaderc.spirv_tools.libname</b>).
-     *
-     * <p>The Shaderc shared library provided by LWJGL is built with the SPIRV Tools API exposed. This option can be set to use the SPIRV Tools bindings with a
-     * third-party shared library.</p>
-     */
-    public static final Configuration<String> SPIRV_TOOLS_LIBRARY_NAME = new Configuration<>("org.lwjgl.shaderc.spirv_tools.libname", StateInit.STRING);
-
-    /**
-     * Similar to {@link #LIBRARY_NAME} for the SPIRV Tools Optimizer library (<b>org.lwjgl.shaderc.spirv_tools_optimizer.libname</b>).
-     *
-     * <p>The Shaderc shared library provided by LWJGL is built with the SPIRV Tools API exposed. This option can be set to use the SPIRV Tools bindings with a
-     * third-party shared library.</p>
-     */
-    public static final Configuration<String> SPIRV_TOOLS_OPTIMIZER_LIBRARY_NAME = new Configuration<>("org.lwjgl.shaderc.spirv_tools_optimizer.libname", StateInit.STRING);
-
-    // -- SPVC
-
-    /** Similar to {@link #LIBRARY_NAME} for the SPIRV-Cross library (<b>org.lwjgl.spvc.libname</b>). */
-    public static final Configuration<String> SPVC_LIBRARY_NAME = new Configuration<>("org.lwjgl.spvc.libname", StateInit.STRING);
-
     // -- VULKAN
 
     /** Similar to {@link #EGL_EXPLICIT_INIT} for the Vulkan library (<b>org.lwjgl.vulkan.explicitInit</b>). */
     public static final Configuration<Boolean> VULKAN_EXPLICIT_INIT = new Configuration<>("org.lwjgl.vulkan.explicitInit", StateInit.BOOLEAN);
 
-    /** Similar to {@link #LIBRARY_NAME} for the Vulkan library (<b>org.lwjgl.vulkan.libname</b>). */
-    public static final Configuration<String> VULKAN_LIBRARY_NAME = new Configuration<>("org.lwjgl.vulkan.libname", StateInit.STRING);
+    // -------------------------------------------------------------------
 
     private interface StateInit<T> extends Function<String, @Nullable T> {
         StateInit<Boolean> BOOLEAN = property -> {
