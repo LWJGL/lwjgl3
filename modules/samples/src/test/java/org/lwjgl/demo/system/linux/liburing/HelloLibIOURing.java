@@ -235,6 +235,7 @@ public class HelloLibIOURing {
                     if (submissionRingAddress != NULL) {
                         nmunmap(NULL, submissionRingAddress, submissionRingSize);
                     }
+                    throw e;
                 }
 
                 submissionRing = new SubmissionRing(submissionRingAddress, params);
