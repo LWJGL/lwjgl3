@@ -6,6 +6,13 @@ package nuklear
 
 import org.lwjgl.generator.*
 
+val NUKLEAR_BINDING = simpleBinding(
+    Module.NUKLEAR,
+    libraryExpression = """Configuration.NUKLEAR_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_nuklear"))""",
+    bundledWithLWJGL = true,
+    exportSymbols = true
+)
+
 val Int.NK_FLAG: String
     get() = "1 << $this"
 
@@ -1329,23 +1336,17 @@ fun NK_CONFIGURATION_STACK(address: PointerType<*>, old_value: DataType, javaNam
         throw IllegalArgumentException()
 
     val element = struct(Module.NUKLEAR, "NkConfigStack${javaName}Element", nativeName = "struct nk_config_stack_${name}_element", mutable = false) {
-        access = Access.INTERNAL
-
         address("pValues") // address
         old_value("old_value")
     }
 
     return struct(Module.NUKLEAR, "NkConfigStack$javaName", nativeName = "struct nk_config_stack_$name", mutable = false) {
-        access = Access.INTERNAL
-
         int("head")
         element("elements")[size]
     }
 }
 
 val nk_configuration_stacks = struct(Module.NUKLEAR, "NkConfigurationStacks", nativeName = "struct nk_configuration_stacks", mutable = false, skipBuffer = true) {
-    access = Access.INTERNAL
-
     NK_CONFIGURATION_STACK(nk_style_item.p, nk_style_item, "StyleItem", "style_item", size = 16)("style_items")
     NK_CONFIGURATION_STACK(float.p, float, "Float", "float", size = 32)("floats")
     NK_CONFIGURATION_STACK(nk_vec2.p, nk_vec2, "Vec2", "vec2", size = 16)("vectors")

@@ -184,11 +184,13 @@ public class GLFWDemo {
 
         default_font
             .width((_, _, text, len) -> {
+                var nk = Nuklear.$;
+
                 float text_width = 0;
                 try (var stack = stackPush()) {
                     var unicode = stack.mallocInt(1);
 
-                    var glyph_len = nnk_utf_decode(text, memAddress(unicode), len);
+                    var glyph_len = nk.utf_decode(text, memAddress(unicode), len);
                     var text_len  = glyph_len;
 
                     if (glyph_len == 0) {
@@ -206,7 +208,7 @@ public class GLFWDemo {
                         text_width += advance.get(0) * scale;
 
                         /* offset next glyph */
-                        glyph_len = nnk_utf_decode(text + text_len, memAddress(unicode), len - text_len);
+                        glyph_len = nk.utf_decode(text + text_len, memAddress(unicode), len - text_len);
                         text_len += glyph_len;
                     }
                 }
@@ -467,7 +469,8 @@ public class GLFWDemo {
             .paste((_, edit) -> {
                 var text = GLFW.$.GetClipboardString(win);
                 if (text != NULL) {
-                    nnk_textedit_paste(edit, text, nnk_strlen(text));
+                    var nk = Nuklear.$;
+                    nk.textedit_paste(edit, text, nk.strlen(text));
                 }
             });
 

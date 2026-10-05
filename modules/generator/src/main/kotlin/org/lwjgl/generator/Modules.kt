@@ -397,7 +397,6 @@ enum class Module(
             url("https://github.com/Immediate-Mode-UI/Nuklear", "Source Repository")
         )}
         """,
-        library = JNILibrary.simple(),
         binderConfigOwner = "Nuklear"
     ),
     ODBC(

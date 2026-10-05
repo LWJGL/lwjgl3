@@ -265,7 +265,7 @@
         </build>
 
         <!-- Nuklear -->
-        <build module="nuklear">
+        <build module="nuklear" if:true="${binding.nuklear}">
             <link>
                 <arg value="-lm"/>
             </link>

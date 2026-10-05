@@ -48,7 +48,7 @@ class Calculator {
         dfs.setDecimalSeparator('.');
         format.setDecimalFormatSymbols(dfs);
 
-        numberFilter = NkPluginFilter.create(Nuklear::nnk_filter_float);
+        numberFilter = NkPluginFilter.create(Nuklear.$::filter_float);
     }
 
     void layout(NkContext ctx, int x, int y) {
