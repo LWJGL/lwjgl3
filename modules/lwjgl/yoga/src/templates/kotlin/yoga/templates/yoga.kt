@@ -7,13 +7,8 @@ package yoga.templates
 import org.lwjgl.generator.*
 import yoga.*
 
-val yoga = "Yoga".nativeClass(Module.YOGA, prefix = "YG", prefixConstant = "YG", prefixMethod = "YG") {
-    nativeDirective("""
-DISABLE_WARNINGS()
-#include <yoga/Yoga.h>
-ENABLE_WARNINGS()""")
+val yoga = "Yoga".nativeClass(Module.YOGA, prefix = "YG", prefixConstant = "YG", prefixMethod = "YG", binding = YOGA_BINDING) {
 
-    cpp = true
     // YGConfig.h
 
     YGConfigRef(
@@ -883,16 +878,16 @@ ENABLE_WARNINGS()""")
 
     // Pre-defined YGValue structs
 
-    macro..YGValue(
+    macro..Address..YGValue(
         "ValueAuto",
 
         void()
     )
-    macro..YGValue(
+    macro..Address..YGValue(
         "ValueUndefined",
         void()
     )
-    macro..YGValue(
+    macro..Address..YGValue(
         "ValueZero",
 
         void()

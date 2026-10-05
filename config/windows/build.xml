@@ -301,13 +301,10 @@
 
         <!-- yoga -->
         <build module="yoga" if:true="${binding.yoga}">
-            <beforeCompile>
-                <compile>
-                    <arg value="/std:c++20"/>
-                    <arg value="/I${src.main}"/>
-                    <fileset dir="." includes="${src.main}/**/*.cpp"/>
-                </compile>
-            </beforeCompile>
+            <source>
+                <arg value="/std:c++20"/>
+                <fileset dir="." includes="${src.main}/yoga/**/*.cpp"/>
+            </source>
         </build>
 
         <!-- zstd -->

@@ -5,13 +5,11 @@
 package org.lwjgl.demo.util.yoga;
 
 import org.jspecify.annotations.*;
-import org.lwjgl.system.*;
 import org.lwjgl.system.ffm.*;
 import org.lwjgl.util.yoga.*;
 
 import java.lang.foreign.*;
 import java.lang.invoke.*;
-import java.util.*;
 
 import static java.lang.Math.*;
 import static org.lwjgl.system.ffm.FFM.*;
@@ -20,18 +18,13 @@ import static org.testng.AssertJUnit.*;
 
 // FFM port of YGIntrinsicSizeTest::test_contains_inner_text_long_word to test upcall that returns a struct by-value.
 @NullMarked
-public class YGMeasureFuncTest {
-
-    static final SymbolLookup YOGA = SymbolLookup.libraryLookup(
-        Objects.requireNonNull(Library.loadNative(Yoga.class, "org.lwjgl.yoga", "lwjgl_yoga", true).getPath()),
-        Arena.global()
-    );
+public final class YGMeasureFuncTest {
 
     static {
         ffmConfig(
             YGMeasureFuncTest.class,
             ffmConfigBuilder(MethodHandles.lookup())
-                .withSymbolLookup(YOGA)
+                .withFunctionProvider(Yoga.getLibrary())
                 .build()
         );
     }
@@ -56,57 +49,9 @@ public class YGMeasureFuncTest {
         @FFMByValue YGSize invoke(@FFMPointer long node, float width, int widthMode, float height, int heightMode);
     }
 
-    @FFMCharset(FFMCharset.Type.UTF8)
-    @FFMJNI
     @FFMPrefix("YG")
-    interface MyYoga {
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_YGConfigNew")
-        @FFMPointer long ConfigNew();
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeNewWithConfig")
-        @FFMPointer long NodeNewWithConfig(@FFMPointer long config);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeStyleSetAlignItems")
-        void NodeStyleSetAlignItems(@FFMPointer long node, int alignItems);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeStyleSetPositionType")
-        void NodeStyleSetPositionType(@FFMPointer long node, int positionType);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeStyleSetWidth")
-        void NodeStyleSetWidth(@FFMPointer long node, float width);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeStyleSetHeight")
-        void NodeStyleSetHeight(@FFMPointer long node, float height);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeStyleSetFlexDirection")
-        void NodeStyleSetFlexDirection(@FFMPointer long node, int flexDirection);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeInsertChild")
-        void NodeInsertChild(@FFMPointer long node, @FFMPointer long child, long index);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeSetMeasureFunc")
+    interface MyYoga extends Yoga.Binding {
         void NodeSetMeasureFunc(Arena arena, @FFMPointer long node, @Nullable YGMeasureFunc measureFunc);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeStyleSetDirection")
-        void NodeStyleSetDirection(@FFMPointer long node, int direction);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeStyleGetDirection")
-        int NodeStyleGetDirection(@FFMPointer long node);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeCalculateLayout")
-        void NodeCalculateLayout(@FFMPointer long node, float availableWidth, float availableHeight, int ownerDirection);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeLayoutGetLeft")
-        float NodeLayoutGetLeft(@FFMPointer long node);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeLayoutGetTop")
-        float NodeLayoutGetTop(@FFMPointer long node);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeLayoutGetWidth")
-        float NodeLayoutGetWidth(@FFMPointer long node);
-
-        @FFMName("Java_org_lwjgl_util_yoga_Yoga_nYGNodeLayoutGetHeight")
-        float NodeLayoutGetHeight(@FFMPointer long node);
     }
 
     private static final MyYoga YG = ffmGenerate(MyYoga.class);
@@ -118,10 +63,19 @@ public class YGMeasureFuncTest {
     }
 
     static void main() {
-        var config = YG.ConfigNew();
+        try (var arena = Arena.ofConfined()) {
+            var config = YG.ConfigNew();
+            var root = YG.NodeNewWithConfig(config);
+            try {
+                testLayout(arena, config, root);
+            } finally {
+                YG.NodeFreeRecursive(root);
+                YG.ConfigFree(config);
+            }
+        }
+    }
 
-        var root = YG.NodeNewWithConfig(config);
-
+    private static void testLayout(Arena arena, long config, long root) {
         YG.NodeStyleSetAlignItems(root, YGAlignFlexStart);
         YG.NodeStyleSetPositionType(root, YGPositionTypeAbsolute);
         YG.NodeStyleSetWidth(root, 2000f);
@@ -132,41 +86,32 @@ public class YGMeasureFuncTest {
         YG.NodeStyleSetFlexDirection(root_child0, YGFlexDirectionRow);
         YG.NodeInsertChild(root, root_child0, 0);
 
-        try (var arena = Arena.ofConfined()) {
-            var text = "LoremipsumdolorsitametconsecteturadipiscingelitSedeleifasdfettortoracauctorFuscerhoncusipsumtemporerosaliquamconsequatPraesentsoda";
+        var text = "LoremipsumdolorsitametconsecteturadipiscingelitSedeleifasdfettortoracauctorFuscerhoncusipsumtemporerosaliquamconsequatPraesentsoda";
 
-            var __result = YGSize.$.allocate(arena);
-            YG.NodeSetMeasureFunc(arena, root_child0, (_, width, widthMode, height, heightMode) -> {
-                float measuredWidth;
-                float measuredHeight;
+        var __result = YGSize.$.allocate(arena);
+        YG.NodeSetMeasureFunc(arena, root_child0, (_, width, widthMode, height, heightMode) -> {
+            var measuredWidth = switch (widthMode) {
+                case YGMeasureModeExactly -> width;
+                case YGMeasureModeAtMost -> min(text.length() * widthPerChar, width);
+                default -> text.length() * widthPerChar;
+            };
 
-                if (widthMode == YGMeasureModeExactly) {
-                    measuredWidth = width;
-                } else if (widthMode == YGMeasureModeAtMost) {
-                    measuredWidth = Math.min(text.length() * widthPerChar, width);
-                } else {
-                    measuredWidth = text.length() * widthPerChar;
-                }
+            var measuredHeight = switch (heightMode) {
+                case YGMeasureModeExactly -> height;
+                case YGMeasureModeAtMost -> min(calculateHeight(text, max(measuredWidth, getWidestWordWidth(text))), height);
+                default -> calculateHeight(text, max(measuredWidth, getWidestWordWidth(text)));
+            };
 
-                if (heightMode == YGMeasureModeExactly) {
-                    measuredHeight = height;
-                } else if (heightMode == YGMeasureModeAtMost) {
-                    measuredHeight = Math.min(calculateHeight(text, max(measuredWidth, getWidestWordWidth(text))), height);
-                } else {
-                    measuredHeight = calculateHeight(text, max(measuredWidth, getWidestWordWidth(text)));
-                }
+            System.out.println("measuredWidth = " + measuredWidth);
+            System.out.println("measuredHeight = " + measuredHeight);
 
-                System.out.println("measuredWidth = " + measuredWidth);
-                System.out.println("measuredHeight = " + measuredHeight);
+            return __result
+                .width(measuredWidth)
+                .height(measuredHeight);
+        });
 
-                return __result
-                    .width(measuredWidth)
-                    .height(measuredHeight);
-            });
-
-            YG.NodeStyleSetDirection(root, YGDirectionLTR);
-            YG.NodeCalculateLayout(root, YGUndefined, YGUndefined, YG.NodeStyleGetDirection(root));
-        }
+        YG.NodeStyleSetDirection(root, YGDirectionLTR);
+        YG.NodeCalculateLayout(root, YGUndefined, YGUndefined, YG.NodeStyleGetDirection(root));
 
         assertEquals(0f, YG.NodeLayoutGetLeft(root), 0.0f);
         assertEquals(0f, YG.NodeLayoutGetTop(root), 0.0f);

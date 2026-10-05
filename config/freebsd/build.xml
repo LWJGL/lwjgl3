@@ -332,13 +332,10 @@
         <build module="xxhash" if:true="${binding.xxhash}"/>
 
         <!-- yoga -->
-        <build module="yoga" lang="c++" if:true="${binding.yoga}">
-            <beforeCompile>
-                <compile lang="c++">
-                    <arg value="-I${src.main.rel}"/>
-                    <fileset dir="." includes="${src.main}/**/*.cpp"/>
-                </compile>
-            </beforeCompile>
+        <build module="yoga" flags="" lang="c++" if:true="${binding.yoga}">
+            <source>
+                <fileset dir="." includes="${src.main}/yoga/**/*.cpp"/>
+            </source>
         </build>
 
         <!-- zstd -->

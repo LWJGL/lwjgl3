@@ -843,7 +843,6 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/facebook/yoga", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibYoga"),
         binderConfigOwner = "Yoga"
     ),
     ZSTD(

@@ -6,6 +6,13 @@ package yoga
 
 import org.lwjgl.generator.*
 
+val YOGA_BINDING = simpleBinding(
+    Module.YOGA,
+    libraryExpression = """Configuration.YOGA_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_yoga"))""",
+    bundledWithLWJGL = true,
+    exportSymbols = true
+)
+
 val YGNodeRef = "YGNodeRef".handle
 val YGNodeConstRef = "YGNodeConstRef".handle
 
