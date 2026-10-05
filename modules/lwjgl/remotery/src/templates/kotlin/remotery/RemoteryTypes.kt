@@ -101,7 +101,7 @@ val rmtFreePtr = Module.REMOTERY.callback {
 }
 
 val rmtInputHandlerPtr = Module.REMOTERY.callback {
-    opaque_p(
+    void(
         "RMTInputHandler",
 
         charUTF8.const.p("text"),
@@ -200,13 +200,13 @@ val rmtProperty = struct(Module.REMOTERY, "RMTProperty", nativeName = "rmtProper
 }
 
 val rmtSampleIterator = struct(Module.REMOTERY, "RMTSampleIterator", nativeName = "rmtSampleIterator", mutable = false, skipBuffer = true) {
-    rmtSample.p("sample")
-    rmtSample.p("initial").private()
+    nullable..rmtSample.p("sample")
+    nullable..rmtSample.p("initial").private()
 }
 
 val rmtPropertyIterator = struct(Module.REMOTERY, "RMTPropertyIterator", nativeName = "rmtPropertyIterator", mutable = false, skipBuffer = true) {
-    rmtProperty.p("property")
-    rmtProperty.p("initial").private()
+    nullable..rmtProperty.p("property")
+    nullable..rmtProperty.p("initial").private()
 }
 
 // Metal
@@ -233,7 +233,6 @@ val rmtVulkanFunctions = struct(Module.REMOTERY, "RMTVulkanFunctions", nativeNam
 }
 
 val rmtVulkanBind = struct(Module.REMOTERY, "RMTVulkanBind", nativeName = "rmtVulkanBind", mutable = false) {
-    "VkInstance".handle("instance")
     "VkPhysicalDevice".handle("physical_device")
     "VkDevice".handle("device")
     "VkQueue".handle("queue")
