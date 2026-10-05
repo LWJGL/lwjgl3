@@ -140,7 +140,7 @@ public final class CL {
             }
 
             var apiVersion = apiParseVersion(memASCII(version, bytes - 1));
-            return 1 < apiVersion.major || 2 <= apiVersion.minor;
+            return 1 < apiVersion.major() || 2 <= apiVersion.minor();
         }
 
         @Override
@@ -258,7 +258,7 @@ public final class CL {
 
         // Parse PLATFORM_VERSION string
         var version = apiParseVersion(getPlatformInfoStringASCII(cl_platform_id, CL_PLATFORM_VERSION));
-        addCLVersions(version.major, version.minor, supportedExtensions);
+        addCLVersions(version.major(), version.minor(), supportedExtensions);
 
         apiFilterExtensions(supportedExtensions, Configuration.OPENCL_EXTENSION_FILTER);
 
@@ -283,7 +283,7 @@ public final class CL {
 
         // Parse DEVICE_VERSION string
         var version = apiParseVersion(getDeviceInfoStringASCII(cl_device_id, CL_DEVICE_VERSION));
-        addCLVersions(version.major, version.minor, supportedExtensions);
+        addCLVersions(version.major(), version.minor(), supportedExtensions);
 
         return new CLCapabilities(platformCapabilities, supportedExtensions);
     }

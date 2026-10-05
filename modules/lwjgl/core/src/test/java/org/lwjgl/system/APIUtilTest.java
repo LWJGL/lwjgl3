@@ -35,9 +35,9 @@ public class APIUtilTest {
     private static void test(String versionString, int major, int minor, @Nullable String revision, @Nullable String implementation) {
         var version = apiParseVersion(versionString);
 
-        assertEquals(version.major, major);
-        assertEquals(version.minor, minor);
-        assertEquals(version.revision, revision);
-        assertEquals(version.implementation, implementation);
+        assertEquals(version.major(), major);
+        assertEquals(version.minor(), minor);
+        assertEquals(version.revision(), revision);
+        assertEquals(version.implementation(), implementation);
     }
 }

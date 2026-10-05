@@ -422,8 +422,8 @@ public final class GL {
 
                 var apiVersion = apiParseVersion(versionString);
 
-                majorVersion = apiVersion.major;
-                minorVersion = apiVersion.minor;
+                majorVersion = apiVersion.major();
+                minorVersion = apiVersion.minor();
             }
         }
 
@@ -442,15 +442,15 @@ public final class GL {
 
         var maxMajor = min(majorVersion, GL_VERSIONS.length);
         if (MAX_VERSION != null) {
-            maxMajor = min(MAX_VERSION.major, maxMajor);
+            maxMajor = min(MAX_VERSION.major(), maxMajor);
         }
         for (var M = 1; M <= maxMajor; M++) {
             var maxMinor = GL_VERSIONS[M - 1];
             if (M == majorVersion) {
                 maxMinor = min(minorVersion, maxMinor);
             }
-            if (MAX_VERSION != null && M == MAX_VERSION.major) {
-                maxMinor = min(MAX_VERSION.minor, maxMinor);
+            if (MAX_VERSION != null && M == MAX_VERSION.major()) {
+                maxMinor = min(MAX_VERSION.minor(), maxMinor);
             }
 
             for (var m = M == 1 ? 1 : 0; m <= maxMinor; m++) {

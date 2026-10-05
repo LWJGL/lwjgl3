@@ -339,8 +339,8 @@ public final class GLES {
 
                 var version = apiParseVersion(versionString);
 
-                majorVersion = version.major;
-                minorVersion = version.minor;
+                majorVersion = version.major();
+                minorVersion = version.minor();
             }
         }
 
@@ -358,15 +358,15 @@ public final class GLES {
 
         var maxMajor = min(majorVersion, GL_VERSIONS.length);
         if (MAX_VERSION != null) {
-            maxMajor = min(MAX_VERSION.major, maxMajor);
+            maxMajor = min(MAX_VERSION.major(), maxMajor);
         }
         for (var M = 2; M <= maxMajor; M++) {
             var maxMinor = GL_VERSIONS[M - 1];
             if (M == majorVersion) {
                 maxMinor = min(minorVersion, maxMinor);
             }
-            if (MAX_VERSION != null && M == MAX_VERSION.major) {
-                maxMinor = min(MAX_VERSION.minor, maxMinor);
+            if (MAX_VERSION != null && M == MAX_VERSION.major()) {
+                maxMinor = min(MAX_VERSION.minor(), maxMinor);
             }
 
             for (var m = 0; m <= maxMinor; m++) {

@@ -164,8 +164,8 @@ public final class AL {
 
         var apiVersion = apiParseVersion(versionString);
 
-        var majorVersion = apiVersion.major;
-        var minorVersion = apiVersion.minor;
+        var majorVersion = apiVersion.major();
+        var minorVersion = apiVersion.minor();
 
         int[][] AL_VERSIONS = {
             {0, 1}  // OpenAL 1

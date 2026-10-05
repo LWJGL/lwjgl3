@@ -182,28 +182,22 @@ public final class APIUtil {
         return bytes;
     }
 
-    /** A data class for API versioning information. */
-    public static class APIVersion implements Comparable<APIVersion> {
-
-        /** Returns the API major version. */
-        public final int major;
-        /** Returns the API minor version. */
-        public final int minor;
-
-        /** Returns the API revision. May be null. */
-        public final @Nullable String revision;
-        /** Returns the API implementation-specific versioning information. May be null. */
-        public final @Nullable String implementation;
-
+    /**
+     * API versioning information.
+     *
+     * @param major          the API major version.
+     * @param minor          the API minor version.
+     * @param revision       the API revision. May be null.
+     * @param implementation the API implementation-specific versioning information. May be null.
+     */
+    public record APIVersion(
+        int major,
+        int minor,
+        @Nullable String revision,
+        @Nullable String implementation
+    ) implements Comparable<APIVersion> {
         public APIVersion(int major, int minor) {
             this(major, minor, null, null);
-        }
-
-        public APIVersion(int major, int minor, @Nullable String revision, @Nullable String implementation) {
-            this.major = major;
-            this.minor = minor;
-            this.revision = revision;
-            this.implementation = implementation;
         }
 
         @Override
@@ -217,32 +211,6 @@ public final class APIUtil {
                 sb.append(" (").append(implementation).append(')');
             }
             return sb.toString();
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (!(o instanceof APIVersion)) {
-                return false;
-            }
-
-            APIVersion that = (APIVersion)o;
-
-            return this.major == that.major &&
-                   this.minor == that.major &&
-                   Objects.equals(this.revision, that.revision) &&
-                   Objects.equals(this.implementation, that.implementation);
-        }
-
-        @Override
-        public int hashCode() {
-            int result = major;
-            result = 31 * result + minor;
-            result = 31 * result + (revision != null ? revision.hashCode() : 0);
-            result = 31 * result + (implementation != null ? implementation.hashCode() : 0);
-            return result;
         }
 
         @Override

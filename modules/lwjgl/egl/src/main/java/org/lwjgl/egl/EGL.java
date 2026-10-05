@@ -165,7 +165,7 @@ public final class EGL {
                 callI(functionProvider.getFunctionAddress("eglGetError")); // clear error
             } else {
                 var version = apiParseVersion(versionString);
-                addEGLVersions(version.major, version.minor, supportedExtensions);
+                addEGLVersions(version.major(), version.minor(), supportedExtensions);
             }
         }
         apiFilterExtensions(supportedExtensions, Configuration.EGL_EXTENSION_FILTER);
@@ -188,7 +188,7 @@ public final class EGL {
             throw new IllegalArgumentException("Invalid EGLDisplay handle specified.");
         }
         var version = apiParseVersion(versionString);
-        return createDisplayCapabilities(dpy, version.major, version.minor);
+        return createDisplayCapabilities(dpy, version.major(), version.minor());
     }
 
     /**
