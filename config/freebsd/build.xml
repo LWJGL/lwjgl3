@@ -322,11 +322,9 @@
         <build module="tinyfd" if:true="${binding.tinyfd}"/>
 
         <!-- Vulkan Memory Allocator -->
-        <build module="vma" simple="false" lang="c++" flags="-Werror -Wfatal-errors -Wno-nullability-completeness" if:true="${binding.vma}">
+        <build module="vma" lang="c++" flags="-Werror -Wfatal-errors -Wno-nullability-completeness" if:true="${binding.vma}">
             <source>
-                <arg value="-I${src.main.rel}"/>
                 <arg value="-I${module.lwjgl.rel}/vulkan/src/main/c"/>
-                <fileset dir="." includes="${src.generated}/*.cpp"/>
             </source>
         </build>
 

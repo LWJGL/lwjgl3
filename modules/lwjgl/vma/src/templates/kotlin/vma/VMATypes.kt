@@ -7,6 +7,14 @@ package vma
 import org.lwjgl.generator.*
 import vulkan.*
 
+val VMA_BINDING = simpleBinding(
+    Module.VMA,
+    libraryExpression = """Configuration.VMA_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_vma"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
 val VmaAllocation = "VmaAllocation".handle
 val VmaAllocator = "VmaAllocator".handle
 val VmaDefragmentationContext = "VmaDefragmentationContext".handle

@@ -8,38 +8,8 @@ import org.lwjgl.generator.*
 import vma.*
 import vulkan.*
 
-val VMA = "Vma".nativeClass(Module.VMA, "Vma", prefix = "VMA") {
-    nativeDirective(
-        """#include "lwjgl_malloc.h"
-DISABLE_WARNINGS()
-#ifdef __clang__
-    _Pragma("GCC diagnostic ignored \"-Wnullability-completeness\"")
-#endif
-#define VMA_IMPLEMENTATION
-#define VMA_STATIC_VULKAN_FUNCTIONS 0
-#define VMA_DYNAMIC_VULKAN_FUNCTIONS 0
-#define VMA_SYSTEM_ALIGNED_MALLOC(size, alignment) org_lwjgl_aligned_alloc((alignment), (size))
-#define VMA_SYSTEM_ALIGNED_FREE(ptr) org_lwjgl_aligned_free(ptr)
-#define VMA_VULKAN_VERSION 1004000
-#define VMA_DEDICATED_ALLOCATION 1
-#define VMA_BIND_MEMORY2 1
-#define VMA_GET_PHYSICAL_DEVICE_PROPERTIES2 1
-#define VMA_MEMORY_BUDGET 1
-#define VMA_BUFFER_DEVICE_ADDRESS 1
-#define VMA_MEMORY_PRIORITY 1
-#define VMA_KHR_MAINTENANCE4 1
-#define VMA_KHR_MAINTENANCE5 1
-#define VMA_EXTERNAL_MEMORY 1
-#ifdef LWJGL_WINDOWS
-    #define VMA_EXTERNAL_MEMORY_WIN32 1
-    #define VK_USE_PLATFORM_WIN32_KHR 1
-#endif
-#include "vk_mem_alloc.h"
-ENABLE_WARNINGS()"""
-    )
+val VMA = "Vma".nativeClass(Module.VMA, "Vma", prefix = "VMA", binding = VMA_BINDING) {
     javaImport("org.lwjgl.vulkan.*")
-
-    cpp = true
 
     ints(
         "VERSION".."VK10.VK_MAKE_VERSION(3, 4, 0)"
@@ -382,7 +352,7 @@ ENABLE_WARNINGS()"""
         VmaAllocation("allocation"),
         nullable.."HANDLE".handle("hTargetProcess"),
         Check(1).."HANDLE".handle.p("pHandle")
-    ).ifDirective("def LWJGL_WINDOWS")
+    ).nativePlatform("windows")
 
     VkResult(
         "GetMemoryWin32Handle2",
@@ -392,7 +362,7 @@ ENABLE_WARNINGS()"""
         VkExternalMemoryHandleTypeFlagBits("handleType"),
         nullable.."HANDLE".handle("hTargetProcess"),
         Check(1).."HANDLE".handle.p("pHandle")
-    ).ifDirective("def LWJGL_WINDOWS")
+    ).nativePlatform("windows")
 
     VkResult(
         "MapMemory",

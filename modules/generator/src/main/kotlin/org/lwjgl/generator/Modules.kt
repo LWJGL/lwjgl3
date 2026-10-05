@@ -774,7 +774,6 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibVma", setupAllocator = true, cpp = true),
         binderConfigOwner = "Vma"
     ),
     VULKAN(
