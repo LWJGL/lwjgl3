@@ -189,15 +189,7 @@
         </build>
 
         <!-- LMDB -->
-        <build module="lmdb" if:true="${binding.lmdb}">
-            <beforeCompile>
-                <compile>
-                    <arg value="-I${src.main.rel}"/>
-                    <arg value="-DMDB_USE_ROBUST=0"/>
-                    <fileset dir="." includes="${src.main}/*.c"/>
-                </compile>
-            </beforeCompile>
-        </build>
+        <build module="lmdb" flags="-DMDB_USE_ROBUST=0" if:true="${binding.lmdb}"/>
 
         <!-- LZ4 -->
         <build module="lz4" if:true="${binding.lz4}">

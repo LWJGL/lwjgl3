@@ -7,12 +7,7 @@ package lmdb.templates
 import org.lwjgl.generator.*
 import lmdb.*
 
-val lmdb = "LMDB".nativeClass(Module.LMDB, prefix = "MDB", prefixMethod = "mdb_") {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#define MDB_DEVEL 2
-#include "lmdb.h"
-ENABLE_WARNINGS()""")
+val lmdb = "LMDB".nativeClass(Module.LMDB, prefix = "MDB", prefixMethod = "mdb_", binding = LMDB_BINDING) {
 
     ints(
         "VERSION_MAJOR".."1",

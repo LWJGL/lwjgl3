@@ -169,12 +169,6 @@
 
         <!-- LMDB -->
         <build module="lmdb" if:true="${binding.lmdb}">
-            <beforeCompile>
-                <compile flags="/W0">
-                    <arg value="/I${src.main}"/>
-                    <fileset dir="." includes="${src.main}/*.c"/>
-                </compile>
-            </beforeCompile>
             <linkargs>
                 <arg value="Advapi32.lib"/>
             </linkargs>

@@ -138,6 +138,7 @@ static NtCloseFunc *NtClose;
 #include <string.h>
 #include <time.h>
 
+#define LWJGL_MALLOC_IMPLEMENTATION
 #include "lwjgl_malloc.h"
 #define LMDB_MALLOC(sz)           org_lwjgl_malloc(sz)
 #define LMDB_CALLOC(n,sz)         org_lwjgl_calloc(n,sz)

@@ -311,7 +311,6 @@ enum class Module(
             url("https://github.com/LMDB/lmdb", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibLMDB", setupAllocator = true),
         binderConfigOwner = "LMDB"
     ),
     LZ4(

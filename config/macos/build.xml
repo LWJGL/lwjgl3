@@ -158,14 +158,7 @@
         </build>
 
         <!-- LMDB -->
-        <build module="lmdb" if:true="${binding.lmdb}">
-            <beforeCompile>
-                <compile>
-                    <arg value="-I${src.main.rel}"/>
-                    <fileset dir="." includes="${src.main}/*.c"/>
-                </compile>
-            </beforeCompile>
-        </build>
+        <build module="lmdb" if:true="${binding.lmdb}"/>
 
         <!-- LZ4 -->
         <build module="lz4" if:true="${binding.lz4}">

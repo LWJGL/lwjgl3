@@ -6,6 +6,14 @@ package lmdb
 
 import org.lwjgl.generator.*
 
+val LMDB_BINDING = simpleBinding(
+    Module.LMDB,
+    libraryExpression = """Configuration.LMDB_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_lmdb"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
 val MDB_env = "MDB_env".opaque
 
 val mdb_mode_t = typedef(int, "mdb_mode_t") // TODO: mode_t on Linux
