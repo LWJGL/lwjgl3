@@ -754,8 +754,7 @@ git branch -D @{-1}""")}"""}()}
         Contains bindings to the ${url("https://github.com/syoyo/tinyexr", "Tiny OpenEXR")} image library.
 
         tinyexr is a small, single header-only library to load and save OpenEXR(.exr) images.
-        """,
-        library = JNILibrary.create("LibTinyEXR", setupAllocator = true, cpp = true)
+        """
     ),
     TINYFD(
         "tinyfd",

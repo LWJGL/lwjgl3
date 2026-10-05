@@ -110,7 +110,7 @@ public final class HelloTinyEXR {
     private static void check(int result, PointerBuffer err) {
         if (result < 0) {
             var msg = err.getStringASCII(0);
-            nFreeEXRErrorMessage(err.get(0));
+            TinyEXR.$.FreeEXRErrorMessage(err.get(0));
             throw new IllegalStateException("EXR error: " + result + " | " + msg);
         }
     }

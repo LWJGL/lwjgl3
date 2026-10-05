@@ -738,6 +738,15 @@ extern const char* EXRGetSpectralUnits(const EXRHeader *exr_header);
 #include <cstring>
 #include <sstream>
 
+// LWJGL
+#undef malloc
+#undef calloc
+#undef free
+
+# define malloc(s) (org_lwjgl_malloc(s))
+# define calloc(n,s) (org_lwjgl_calloc(n,s))
+# define free(p)   (org_lwjgl_free(p))
+
 //#include <iostream> // debug
 
 #include <limits>

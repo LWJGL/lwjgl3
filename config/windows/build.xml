@@ -272,15 +272,10 @@
 
         <!-- tinyexr -->
         <build module="tinyexr" if:true="${binding.tinyexr}">
-            <beforeCompile>
-                <compile>
-                    <arg value="/I${src.main}"/>
-                    <arg value="/I${module.lwjgl}\core\src\main\c\dependencies\miniz"/>
-
-                    <fileset dir="." includes="${src.main}/*"/>
-                    <fileset dir="." includes="${module.lwjgl}\core\src\main\c\dependencies\miniz\*.c"/>
-                </compile>
-            </beforeCompile>
+            <source>
+                <arg value="/I${module.lwjgl}/core/src/main/c/dependencies/miniz"/>
+                <fileset dir="." includes="${module.lwjgl}/core/src/main/c/dependencies/miniz/*.c"/>
+            </source>
         </build>
 
         <!-- tiny file dialogs -->

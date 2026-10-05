@@ -340,18 +340,15 @@
         </build>
 
         <!-- tinyexr -->
-        <build module="tinyexr" linker="g++" if:true="${binding.tinyexr}">
+        <build module="tinyexr" lang="c++" if:true="${binding.tinyexr}">
             <beforeCompile>
-                <compile lang="c++">
-                    <arg value="-I${src.main.rel}"/>
-                    <arg value="-I${module.lwjgl.rel}/core/src/main/c/dependencies/miniz"/>
-                    <fileset dir="." includes="${src.main}/*.cc"/>
-                    <fileset dir="." includes="${src.generated}/*.cpp"/>
-                </compile>
                 <compile>
                     <fileset dir="." includes="${module.lwjgl}/core/src/main/c/dependencies/miniz/*.c"/>
                 </compile>
             </beforeCompile>
+            <source>
+                <arg value="-I${module.lwjgl.rel}/core/src/main/c/dependencies/miniz"/>
+            </source>
         </build>
 
         <!-- tiny file dialogs -->

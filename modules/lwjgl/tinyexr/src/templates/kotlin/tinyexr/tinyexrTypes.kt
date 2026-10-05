@@ -6,6 +6,14 @@ package tinyexr
 
 import org.lwjgl.generator.*
 
+val TINYEXR_BINDING = simpleBinding(
+    Module.TINYEXR,
+    libraryExpression = """Configuration.TINYEXR_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_tinyexr"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
 val EXRVersion = struct(Module.TINYEXR, "EXRVersion") {
     int("version")
     intb("tiled")
