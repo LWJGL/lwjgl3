@@ -7,11 +7,8 @@ package remotery.templates
 import org.lwjgl.generator.*
 import remotery.*
 
-val RemoteryVulkan = "RemoteryVulkan".nativeClass(Module.REMOTERY, prefix = "RMT_") {
-    remoteryIncludes("h")
-    nativeImport("<vulkan/vulkan.h>")
-
-    void(
+val RemoteryVulkan = "RemoteryVulkan".nativeClass(Module.REMOTERY, prefix = "RMT_", binding = REMOTERY_BINDING_DELEGATE) {
+    NativeName("_rmt_BindVulkan")..rmtError(
         "BindVulkan",
 
         "VkInstance".handle("instance"),
@@ -22,15 +19,13 @@ val RemoteryVulkan = "RemoteryVulkan".nativeClass(Module.REMOTERY, prefix = "RMT
         Check(1)..rmtVulkanBind.p.p("out_bind")
     )
 
-    void(
+    NativeName("_rmt_UnbindVulkan")..void(
         "UnbindVulkan",
 
         rmtVulkanBind.p("bind")
     )
 
-    Code(
-        nativeCall = "${t}_rmt_BeginVulkanSample(bind, command_buffer, name, hash_cache);"
-    )..void(
+    NativeName("_rmt_BeginVulkanSample")..void(
         "BeginVulkanSample",
 
         rmtVulkanBind.p("bind"),
@@ -39,5 +34,5 @@ val RemoteryVulkan = "RemoteryVulkan".nativeClass(Module.REMOTERY, prefix = "RMT
         Check(1)..nullable..rmtU32.p("hash_cache")
     )
 
-    void("EndVulkanSample")
+    NativeName("_rmt_EndVulkanSample")..void("EndVulkanSample")
 }

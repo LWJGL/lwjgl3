@@ -224,8 +224,10 @@
         <build module="par" if:true="${binding.par}"/>
 
         <!-- Remotery -->
-        <build module="remotery" if:true="${binding.remotery}">
+        <build module="remotery" simple="false" if:true="${binding.remotery}">
             <source>
+                <arg value="-I${src.main.rel}"/>
+                <fileset dir="." includes="${src.main}/lwjgl_remotery.c"/>
                 <arg value="-I${module.lwjgl.rel}/vulkan/src/main/c"/>
             </source>
             <link>

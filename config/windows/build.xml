@@ -233,15 +233,13 @@
         <build module="par" if:true="${binding.par}"/>
 
         <!-- Remotery -->
-        <sequential if:true="${binding.remotery}">
-            <build module="remotery" simple="false">
-                <source>
-                    <arg value="/I${src.main}"/>
-                    <arg value="/I${module.lwjgl}\vulkan\src\main\c"/>
-                <fileset dir="." includes="${src.generated}/*.c" excludes="**/*Metal.c"/>
-                </source>
-            </build>
-        </sequential>
+        <build module="remotery" simple="false" if:true="${binding.remotery}">
+            <source>
+                <arg value="/I${src.main}"/>
+                <arg value="/I${module.lwjgl}\vulkan\src\main\c"/>
+                <fileset dir="." includes="${src.main}/lwjgl_remotery.c"/>
+            </source>
+        </build>
 
         <!-- rpmalloc -->
         <build module="rpmalloc" if:true="${binding.rpmalloc}">

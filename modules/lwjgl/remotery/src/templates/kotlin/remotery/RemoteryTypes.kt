@@ -6,23 +6,14 @@ package remotery
 
 import org.lwjgl.generator.*
 
-fun NativeClass.remoteryIncludes(type: String) {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#define RMT_USE_OPENGL 1
-#define RMT_USE_VULKAN 1
-#define RMT_ASSUME_LITTLE_ENDIAN 1
-#ifdef LWJGL_LINUX
-    #define RMT_USE_POSIX_THREADNAMES 1
-#elif LWJGL_MACOS
-    #define RMT_USE_METAL 1
-#endif
-#include "Remotery.$type"${if (type == "h") "" else """
-#ifdef LWJGL_MACOS
-    #include "RemoteryMetal.mm"
-#endif"""}
-ENABLE_WARNINGS()""")
-}
+val REMOTERY_BINDING = simpleBinding(
+    Module.REMOTERY,
+    libraryExpression = """Configuration.REMOTERY_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_remotery"))""",
+    bundledWithLWJGL = true,
+    exportSymbols = true
+)
+
+val REMOTERY_BINDING_DELEGATE = REMOTERY_BINDING.delegate("Remotery.getLibrary()", "Remotery.LIBRARY_CONFIG")
 
 // Boolean
 val rmtBool = PrimitiveType("rmtBool", PrimitiveMapping.BOOLEAN4)

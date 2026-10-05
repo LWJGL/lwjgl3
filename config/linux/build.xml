@@ -294,7 +294,7 @@
             <source>
                 <arg value="-I${src.main.rel}"/>
                 <arg value="-I${module.lwjgl.rel}/vulkan/src/main/c"/>
-                <fileset dir="." includes="${src.generated}/*.c" excludes="**/*Metal.c"/>
+                <fileset dir="." includes="${src.main}/lwjgl_remotery.c"/>
             </source>
             <link>
                 <arg value="-ldl"/>

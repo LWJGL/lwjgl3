@@ -8,8 +8,7 @@ import org.lwjgl.generator.*
 import remotery.*
 
 // Prefixed with an underscore to avoid a nameclash with the Remotery type
-val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
-    remoteryIncludes("c")
+val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_", binding = REMOTERY_BINDING) {
 
     ints("TRUE".."1")
     ints("FALSE".."0")
@@ -116,51 +115,49 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
         void()
     )
 
-    rmtSettings.p(
+    NativeName("_rmt_Settings")..rmtSettings.p(
         "Settings",
 
         void()
     )
 
-    rmtError(
+    NativeName("_rmt_CreateGlobalInstance")..rmtError(
         "CreateGlobalInstance",
 
         Check(1)..Remotery.p.p("remotery")
     )
 
-    void(
+    NativeName("_rmt_DestroyGlobalInstance")..void(
         "DestroyGlobalInstance",
 
         Remotery.p("remotery")
     )
 
-    void(
+    NativeName("_rmt_SetGlobalInstance")..void(
         "SetGlobalInstance",
 
         Remotery.p("remotery")
     )
 
-    Remotery.p(
+    NativeName("_rmt_GetGlobalInstance")..Remotery.p(
         "GetGlobalInstance",
 
         void()
     )
 
-    void(
+    NativeName("_rmt_SetCurrentThreadName")..void(
         "SetCurrentThreadName",
 
         rmtPStr("thread_name")
     )
 
-    void(
+    NativeName("_rmt_LogText")..void(
         "LogText",
 
         rmtPStr("text")
     )
 
-    Code(
-        nativeCall = "${t}_rmt_BeginCPUSample(name, flags, hash_cache);"
-    )..void(
+    NativeName("_rmt_BeginCPUSample")..void(
         "BeginCPUSample",
 
         rmtPStr("name"),
@@ -168,88 +165,88 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
         Check(1)..nullable..rmtU32.p("hash_cache")
     )
 
-    void("EndCPUSample")
+    NativeName("_rmt_EndCPUSample")..void("EndCPUSample")
 
-    rmtError(
+    NativeName("_rmt_MarkFrame")..rmtError(
         "MarkFrame",
 
         void()
     )
 
-    rmtError(
+    NativeName("_rmt_PropertySnapshotAll")..rmtError(
         "PropertySnapshotAll",
 
         void()
     )
 
-    void(
+    NativeName("_rmt_PropertyFrameResetAll")..void(
         "PropertyFrameResetAll",
 
         void()
     )
 
-    void(
+    NativeName("_rmt_IterateChildren")..void(
         "IterateChildren",
 
         rmtSampleIterator.p("iter"),
         nullable..rmtSample.p("sample")
     )
 
-    rmtBool(
+    NativeName("_rmt_IterateNext")..rmtBool(
         "IterateNext",
 
         rmtSampleIterator.p("iter")
     )
 
-    charUTF8.const.p(
+    NativeName("_rmt_SampleTreeGetThreadName")..charUTF8.const.p(
         "SampleTreeGetThreadName",
 
         rmtSampleTree.p("sample_tree")
     )
 
-    rmtSample.p(
+    NativeName("_rmt_SampleTreeGetRootSample")..rmtSample.p(
         "SampleTreeGetRootSample",
 
         rmtSampleTree.p("sample_tree")
     )
 
-    charUTF8.const.p(
+    NativeName("_rmt_SampleGetName")..charUTF8.const.p(
         "SampleGetName",
 
         rmtSample.p("sample")
     )
 
-    rmtU32(
+    NativeName("_rmt_SampleGetNameHash")..rmtU32(
         "SampleGetNameHash",
 
         rmtSample.p("sample")
     )
 
-    rmtU32(
+    NativeName("_rmt_SampleGetCallCount")..rmtU32(
         "SampleGetCallCount",
 
         rmtSample.p("sample")
     )
 
-    rmtU64(
+    NativeName("_rmt_SampleGetStart")..rmtU64(
         "SampleGetStart",
 
         rmtSample.p("sample")
     )
 
-    rmtU64(
+    NativeName("_rmt_SampleGetTime")..rmtU64(
         "SampleGetTime",
 
         rmtSample.p("sample")
     )
 
-    rmtU64(
+    NativeName("_rmt_SampleGetSelfTime")..rmtU64(
         "SampleGetSelfTime",
 
         rmtSample.p("sample")
     )
 
-    void(
+    NativeName("_rmt_SampleGetColour")..void(
         "SampleGetColour",
 
         rmtSample.p("sample"),
@@ -258,74 +255,74 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
         Check(1)..rmtU8.p("b")
     )
 
-    rmtSampleType(
+    NativeName("_rmt_SampleGetType")..rmtSampleType(
         "SampleGetType",
 
         rmtSample.p("sample")
     )
 
-    void(
+    NativeName("_rmt_PropertyIterateChildren")..void(
         "PropertyIterateChildren",
 
         rmtPropertyIterator.p("iter"),
         nullable..rmtProperty.p("sample")
     )
 
-    rmtBool(
+    NativeName("_rmt_PropertyIterateNext")..rmtBool(
         "PropertyIterateNext",
 
         rmtPropertyIterator.p("iter")
     )
 
-    rmtPropertyType(
+    NativeName("_rmt_PropertyGetType")..rmtPropertyType(
         "PropertyGetType",
 
         rmtProperty.p("property")
     )
 
-    charUTF8.const.p(
+    NativeName("_rmt_PropertyGetNameHash")..rmtU32(
+        "PropertyGetNameHash",
+
+        rmtProperty.p("property")
+    )
+
+    NativeName("_rmt_PropertyGetName")..charUTF8.const.p(
         "PropertyGetName",
 
         rmtProperty.p("property")
     )
 
-    charUTF8.const.p(
+    NativeName("_rmt_PropertyGetDescription")..charUTF8.const.p(
         "PropertyGetDescription",
 
         rmtProperty.p("property")
     )
 
-    rmtPropertyValue(
+    NativeName("_rmt_PropertyGetValue")..rmtPropertyValue(
         "PropertyGetValue",
 
         rmtProperty.p("property")
     )
 
-    void(
-        "_rmt_PropertySetValue",
+    NativeName("_rmt_PropertySetValue")..void(
+        "PropertySetValue",
 
-        rmtProperty.p("property"),
-
-        noPrefix = true
+        rmtProperty.p("property")
     )
 
-    void(
-        "_rmt_PropertyAddValue",
+    NativeName("_rmt_PropertyAddValue")..void(
+        "PropertyAddValue",
 
         rmtProperty.p("property"),
-        rmtPropertyValue("add_value"),
-
-        noPrefix = true
+        rmtPropertyValue("add_value")
     )
 
-    rmtU32(
-        "_rmt_HashString32",
+    NativeName("_rmt_HashString32")..rmtU32(
+        "HashString32",
 
         charUTF8.const.p("s"),
         int("len"),
-        rmtU32("seed"),
-
-        noPrefix = true
+        rmtU32("seed")
     )
 
     customMethod("""
@@ -417,10 +414,10 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
      * @see #rmt_PropertyDefine(int, int, RMTPropertyValue, String, String, RMTProperty, MemoryStack) rmt_PropertyDefine
      */
     public static RMTProperty rmt_PropertyDefine_S32(String name, int default_value, int flags, String desc, @Nullable RMTProperty parent, MemoryStack frame) {
-        RMTProperty __result = RMTProperty.malloc(frame);
-        ByteBuffer nameBuffer = frame.UTF8(name);
-        ByteBuffer descBuffer = frame.UTF8(desc);
-        try (MemoryStack tmp = frame.push()) {
+        var __result = RMTProperty.malloc(frame);
+        var nameBuffer = frame.UTF8(name);
+        var descBuffer = frame.UTF8(desc);
+        try (var tmp = frame.push()) {
             return rmt_PropertyDefine(
                 RMT_PropertyType_rmtS32,
                 flags,
@@ -442,10 +439,10 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
      * @see #rmt_PropertyDefine(int, int, RMTPropertyValue, String, String, RMTProperty, MemoryStack) rmt_PropertyDefine
      */
     public static RMTProperty rmt_PropertyDefine_U32(String name, int default_value, int flags, String desc, @Nullable RMTProperty parent, MemoryStack frame) {
-        RMTProperty __result = RMTProperty.malloc(frame);
-        ByteBuffer nameBuffer = frame.UTF8(name);
-        ByteBuffer descBuffer = frame.UTF8(desc);
-        try (MemoryStack tmp = frame.push()) {
+        var __result = RMTProperty.malloc(frame);
+        var nameBuffer = frame.UTF8(name);
+        var descBuffer = frame.UTF8(desc);
+        try (var tmp = frame.push()) {
             return rmt_PropertyDefine(
                 RMT_PropertyType_rmtU32,
                 flags,
@@ -467,10 +464,10 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
      * @see #rmt_PropertyDefine(int, int, RMTPropertyValue, String, String, RMTProperty, MemoryStack) rmt_PropertyDefine
      */
     public static RMTProperty rmt_PropertyDefine_F32(String name, float default_value, int flags, String desc, @Nullable RMTProperty parent, MemoryStack frame) {
-        RMTProperty __result = RMTProperty.malloc(frame);
-        ByteBuffer nameBuffer = frame.UTF8(name);
-        ByteBuffer descBuffer = frame.UTF8(desc);
-        try (MemoryStack tmp = frame.push()) {
+        var __result = RMTProperty.malloc(frame);
+        var nameBuffer = frame.UTF8(name);
+        var descBuffer = frame.UTF8(desc);
+        try (var tmp = frame.push()) {
             return rmt_PropertyDefine(
                 RMT_PropertyType_rmtF32,
                 flags,
@@ -492,10 +489,10 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
      * @see #rmt_PropertyDefine(int, int, RMTPropertyValue, String, String, RMTProperty, MemoryStack) rmt_PropertyDefine
      */
     public static RMTProperty rmt_PropertyDefine_S64(String name, long default_value, int flags, String desc, @Nullable RMTProperty parent, MemoryStack frame) {
-        RMTProperty __result = RMTProperty.malloc(frame);
-        ByteBuffer nameBuffer = frame.UTF8(name);
-        ByteBuffer descBuffer = frame.UTF8(desc);
-        try (MemoryStack tmp = frame.push()) {
+        var __result = RMTProperty.malloc(frame);
+        var nameBuffer = frame.UTF8(name);
+        var descBuffer = frame.UTF8(desc);
+        try (var tmp = frame.push()) {
             return rmt_PropertyDefine(
                 RMT_PropertyType_rmtS64,
                 flags,
@@ -517,10 +514,10 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
      * @see #rmt_PropertyDefine(int, int, RMTPropertyValue, String, String, RMTProperty, MemoryStack) rmt_PropertyDefine
      */
     public static RMTProperty rmt_PropertyDefine_U64(String name, long default_value, int flags, String desc, @Nullable RMTProperty parent, MemoryStack frame) {
-        RMTProperty __result = RMTProperty.malloc(frame);
-        ByteBuffer nameBuffer = frame.UTF8(name);
-        ByteBuffer descBuffer = frame.UTF8(desc);
-        try (MemoryStack tmp = frame.push()) {
+        var __result = RMTProperty.malloc(frame);
+        var nameBuffer = frame.UTF8(name);
+        var descBuffer = frame.UTF8(desc);
+        try (var tmp = frame.push()) {
             return rmt_PropertyDefine(
                 RMT_PropertyType_rmtU64,
                 flags,
@@ -542,10 +539,10 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
      * @see #rmt_PropertyDefine(int, int, RMTPropertyValue, String, String, RMTProperty, MemoryStack) rmt_PropertyDefine
      */
     public static RMTProperty rmt_PropertyDefine_F64(String name, double default_value, int flags, String desc, @Nullable RMTProperty parent, MemoryStack frame) {
-        RMTProperty __result = RMTProperty.malloc(frame);
-        ByteBuffer nameBuffer = frame.UTF8(name);
-        ByteBuffer descBuffer = frame.UTF8(desc);
-        try (MemoryStack tmp = frame.push()) {
+        var __result = RMTProperty.malloc(frame);
+        var nameBuffer = frame.UTF8(name);
+        var descBuffer = frame.UTF8(desc);
+        try (var tmp = frame.push()) {
             return rmt_PropertyDefine(
                 RMT_PropertyType_rmtF64,
                 flags,
@@ -561,37 +558,37 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
 
     public static void rmt_PropertySet_Bool(RMTProperty property, boolean value) {
         property.value().Bool(value);
-        _rmt_PropertySetValue(property);
+        rmt_PropertySetValue(property);
     }
 
     public static void rmt_PropertySet_S32(RMTProperty property, int value) {
         property.value().S32(value);
-        _rmt_PropertySetValue(property);
+        rmt_PropertySetValue(property);
     }
 
     public static void rmt_PropertySet_U32(RMTProperty property, int value) {
         property.value().U32(value);
-        _rmt_PropertySetValue(property);
+        rmt_PropertySetValue(property);
     }
 
     public static void rmt_PropertySet_F32(RMTProperty property, float value) {
         property.value().F32(value);
-        _rmt_PropertySetValue(property);
+        rmt_PropertySetValue(property);
     }
 
     public static void rmt_PropertySet_S64(RMTProperty property, long value) {
         property.value().S64(value);
-        _rmt_PropertySetValue(property);
+        rmt_PropertySetValue(property);
     }
 
     public static void rmt_PropertySet_U64(RMTProperty property, long value) {
         property.value().U64(value);
-        _rmt_PropertySetValue(property);
+        rmt_PropertySetValue(property);
     }
 
     public static void rmt_PropertySet_F64(RMTProperty property, double value) {
         property.value().F64(value);
-        _rmt_PropertySetValue(property);
+        rmt_PropertySetValue(property);
     }
 
     public static void rmt_PropertyAdd_S32(RMTProperty property, int add_value, MemoryStack frame) {
@@ -599,15 +596,15 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
     }
     public static void rmt_PropertyAdd_S32(RMTProperty property, RMTPropertyValue add_value) {
         property.value().S32(property.value().S32() + add_value.S32());
-        _rmt_PropertyAddValue(property, add_value);
+        rmt_PropertyAddValue(property, add_value);
     }
-    
+
     public static void rmt_PropertyAdd_U32(RMTProperty property, int add_value, MemoryStack frame) {
         rmt_PropertyAdd_U32(property, RMTPropertyValue.malloc(frame).U32(add_value));
     }
     public static void rmt_PropertyAdd_U32(RMTProperty property, RMTPropertyValue add_value) {
         property.value().U32(property.value().U32() + add_value.U32());
-        _rmt_PropertyAddValue(property, add_value);
+        rmt_PropertyAddValue(property, add_value);
     }
 
     public static void rmt_PropertyAdd_F32(RMTProperty property, float add_value, MemoryStack frame) {
@@ -615,7 +612,7 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
     }
     public static void rmt_PropertyAdd_F32(RMTProperty property, RMTPropertyValue add_value) {
         property.value().F32(property.value().F32() + add_value.F32());
-        _rmt_PropertyAddValue(property, add_value);
+        rmt_PropertyAddValue(property, add_value);
     }
 
     public static void rmt_PropertyAdd_S64(RMTProperty property, long add_value, MemoryStack frame) {
@@ -623,7 +620,7 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
     }
     public static void rmt_PropertyAdd_S64(RMTProperty property, RMTPropertyValue add_value) {
         property.value().S64(property.value().S64() + add_value.S64());
-        _rmt_PropertyAddValue(property, add_value);
+        rmt_PropertyAddValue(property, add_value);
     }
 
     public static void rmt_PropertyAdd_U64(RMTProperty property, long add_value, MemoryStack frame) {
@@ -631,7 +628,7 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
     }
     public static void rmt_PropertyAdd_U64(RMTProperty property, RMTPropertyValue add_value) {
         property.value().U64(property.value().U64() + add_value.U64());
-        _rmt_PropertyAddValue(property, add_value);
+        rmt_PropertyAddValue(property, add_value);
     }
 
     public static void rmt_PropertyAdd_F64(RMTProperty property, double add_value, MemoryStack frame) {
@@ -639,7 +636,12 @@ val _Remotery = "Remotery".nativeClass(Module.REMOTERY, prefix = "RMT_") {
     }
     public static void rmt_PropertyAdd_F64(RMTProperty property, RMTPropertyValue add_value) {
         property.value().F64(property.value().F64() + add_value.F64());
-        _rmt_PropertyAddValue(property, add_value);
+        rmt_PropertyAddValue(property, add_value);
+    }
+
+    public static void rmt_PropertyReset(RMTProperty property) {
+        property.value(property.defaultValue());
+        rmt_PropertySetValue(property);
     }""")
 
 }

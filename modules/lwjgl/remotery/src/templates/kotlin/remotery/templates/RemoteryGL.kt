@@ -7,21 +7,17 @@ package remotery.templates
 import org.lwjgl.generator.*
 import remotery.*
 
-val RemoteryGL = "RemoteryGL".nativeClass(Module.REMOTERY, prefix = "RMT_") {
-    remoteryIncludes("h")
+val RemoteryGL = "RemoteryGL".nativeClass(Module.REMOTERY, prefix = "RMT_", binding = REMOTERY_BINDING_DELEGATE) {
+    NativeName("_rmt_BindOpenGL")..void("BindOpenGL")
 
-    void("BindOpenGL")
+    NativeName("_rmt_UnbindOpenGL")..void("UnbindOpenGL")
 
-    void("UnbindOpenGL")
-
-    Code(
-        nativeCall = "${t}_rmt_BeginOpenGLSample(name, hash_cache);"
-    )..void(
+    NativeName("_rmt_BeginOpenGLSample")..void(
         "BeginOpenGLSample",
 
         rmtPStr("name"),
         Check(1)..nullable..rmtU32.p("hash_cache")
     )
 
-    void("EndOpenGLSample")
+    NativeName("_rmt_EndOpenGLSample")..void("EndOpenGLSample")
 }

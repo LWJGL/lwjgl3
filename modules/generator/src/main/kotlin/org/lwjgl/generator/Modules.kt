@@ -582,7 +582,6 @@ git branch -D @{-1}""")}"""}()}
 
         Now open {@code vis/index.html} in your favorite browser to view the profiler.
         """,
-        library = JNILibrary.create("LibRemotery"),
         binderConfigOwner = "Remotery"
     ),
     RENDERDOC(

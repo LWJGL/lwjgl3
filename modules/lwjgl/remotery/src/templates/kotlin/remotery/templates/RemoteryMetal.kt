@@ -7,25 +7,21 @@ package remotery.templates
 import org.lwjgl.generator.*
 import remotery.*
 
-val RemoteryMetal = "RemoteryMetal".nativeClass(Module.REMOTERY, prefix = "RMT_") {
-    remoteryIncludes("h")
-
-    void(
+val RemoteryMetal = "RemoteryMetal".nativeClass(Module.REMOTERY, nativeSubPath = "macos", prefix = "RMT_", binding = REMOTERY_BINDING_DELEGATE) {
+    NativeName("_rmt_BindMetal")..void(
         "BindMetal",
 
         id("command_buffer")
     )
 
-    void("UnbindMetal")
+    NativeName("_rmt_UnbindMetal")..void("UnbindMetal")
 
-    Code(
-        nativeCall = "${t}_rmt_BeginMetalSample(name, hash_cache);"
-    )..void(
+    NativeName("_rmt_BeginMetalSample")..rmtError(
         "BeginMetalSample",
 
         rmtPStr("name"),
         Check(1)..nullable..rmtU32.p("hash_cache")
     )
 
-    void("EndMetalSample")
+    NativeName("_rmt_EndMetalSample")..void("EndMetalSample")
 }
