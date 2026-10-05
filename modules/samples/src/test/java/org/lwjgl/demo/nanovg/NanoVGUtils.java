@@ -207,6 +207,7 @@ class NanoVGUtils {
 
             HttpURLConnection con = (HttpURLConnection) url.openConnection();
             con.setRequestProperty("Accept-Encoding", "gzip");
+            con.setRequestProperty("User-Agent", "LWJGL SVGDemo");
             InputStream is = con.getInputStream();
             if ("gzip".equals(con.getContentEncoding())) {
                 is = new GZIPInputStream(is);
