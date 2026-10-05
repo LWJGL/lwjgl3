@@ -255,7 +255,12 @@
         </build>
 
         <!-- stb -->
-        <build module="stb" if:true="${binding.stb}"/>
+        <build module="stb" simple="false" if:true="${binding.stb}">
+            <source>
+                <arg value="-I${src.main.rel}"/>
+                <fileset dir="." includes="${src.main}/lwjgl_*.c"/>
+            </source>
+        </build>
 
         <!-- tinyexr -->
         <build module="tinyexr" linker="clang++" if:true="${binding.tinyexr}">

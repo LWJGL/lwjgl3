@@ -328,6 +328,9 @@
         <!-- stb -->
         <build module="stb" simple="false" if:true="${binding.stb}">
             <source>
+                <arg value="-I${src.main.rel}"/>
+                <fileset dir="." includes="${src.main}/lwjgl_*.c"/>
+
                 <arg value="-isystem${src.main.rel}"/>
                 <fileset dir="." includes="${src.generated}/*.c"/>
             </source>

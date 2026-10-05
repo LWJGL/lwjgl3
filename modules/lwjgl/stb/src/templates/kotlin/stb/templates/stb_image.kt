@@ -7,21 +7,7 @@ package stb.templates
 import org.lwjgl.generator.*
 import stb.*
 
-val stb_image = "STBImage".nativeClass(Module.STB, prefix = "STBI_") {
-    includeSTBAPI(
-        """#include "lwjgl_malloc.h"
-#define STBI_MALLOC(sz)    org_lwjgl_malloc(sz)
-#define STBI_REALLOC(p,sz) org_lwjgl_realloc(p,sz)
-#define STBI_FREE(p)       org_lwjgl_free(p)
-#define STBI_FAILURE_USERMSG
-#define STBI_ASSERT(x)
-#define STB_IMAGE_IMPLEMENTATION
-#define STB_IMAGE_STATIC
-#ifdef LWJGL_WINDOWS
-    #define STBI_WINDOWS_UTF8
-#endif
-#include "stb_image.h"""")
-
+val stb_image = "STBImage".nativeClass(Module.STB, prefix = "STBI_", binding = STB_BINDING_DELEGATE) {
     enum.values(
         "default",
         "grey",

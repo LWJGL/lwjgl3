@@ -745,8 +745,7 @@ git branch -D @{-1}""")}"""}()}
             "Computing Perlin noise."
         )}
         """,
-        library = JNILibrary.create("LibSTB", setupAllocator = true),
-        binderConfigOwner = "STBImage"
+        binderConfigOwner = "STB"
     ),
     TINYEXR(
         "tinyexr",

@@ -6,10 +6,15 @@ package stb
 
 import org.lwjgl.generator.*
 
-fun GeneratorTargetNative.includeSTBAPI(directives: String) = nativeDirective(
-    """DISABLE_WARNINGS()
-$directives
-ENABLE_WARNINGS()""")
+val STB_BINDING = simpleBinding(
+    Module.STB,
+    libraryExpression = """Configuration.STB_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_stb"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
+val STB_BINDING_DELEGATE = STB_BINDING.delegate("STB.getLibrary()", "STB.LIBRARY_CONFIG")
 
 // stb_image.h
 
@@ -295,8 +300,34 @@ val stbtt_pack_range = struct(Module.STB, "STBTTPackRange", nativeName = "stbtt_
     unsigned_char("v_oversample")
 }
 
+val stbtt__buf = struct(Module.STB, "STBTTBuf", nativeName = "stbtt__buf", mutable = false) {
+    access = Access.INTERNAL
+
+    unsigned_char.p("data").private()
+    int("cursor").private()
+    int("size").private()
+}
 val stbtt_fontinfo = struct(Module.STB, "STBTTFontinfo", nativeName = "stbtt_fontinfo", mutable = false) {
-    includeSTBAPI("#include \"stb_truetype.h\"")
+    opaque_p("userdata").private()
+    unsigned_char.p("data").private()
+    int("fontstart").private()
+    int("numGlyphs").private()
+    int("loca").private()
+    int("head").private()
+    int("glyf").private()
+    int("hhea").private()
+    int("hmtx").private()
+    int("kern").private()
+    int("gpos").private()
+    int("svg").private()
+    int("index_map").private()
+    int("indexToLocFormat").private()
+    stbtt__buf("cff").private()
+    stbtt__buf("charstrings").private()
+    stbtt__buf("gsubrs").private()
+    stbtt__buf("subrs").private()
+    stbtt__buf("fontdicts").private()
+    stbtt__buf("fdselect").private()
 }
 
 val stbtt_kerningentry = struct(Module.STB, "STBTTKerningentry", nativeName = "stbtt_kerningentry", mutable = false) {

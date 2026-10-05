@@ -7,17 +7,7 @@ package stb.templates
 import org.lwjgl.generator.*
 import stb.*
 
-val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefixMethod = "stbtt_") {
-    includeSTBAPI(
-        """#include "lwjgl_malloc.h"
-#define STBTT_malloc(x,u)  ((void)(u),org_lwjgl_malloc(x))
-#define STBTT_free(x,u)    ((void)(u),org_lwjgl_free(x))
-#define STBTT_assert
-#define STB_TRUETYPE_IMPLEMENTATION
-#define STBTT_STATIC
-#include "stb_rect_pack.h"
-#include "stb_truetype.h"""")
-
+val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefixMethod = "stbtt_", binding = STB_BINDING_DELEGATE) {
     // TEXTURE BAKING API
 
     int(

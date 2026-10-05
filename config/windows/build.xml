@@ -263,7 +263,12 @@
         </build>
 
         <!-- stb -->
-        <build module="stb" if:true="${binding.stb}"/>
+        <build module="stb" simple="false" if:true="${binding.stb}">
+            <source>
+                <arg value="/I${src.main}"/>
+                <fileset dir="." includes="${src.main}/lwjgl_*.c"/>
+            </source>
+        </build>
 
         <!-- tinyexr -->
         <build module="tinyexr" if:true="${binding.tinyexr}">

@@ -7,16 +7,7 @@ package stb.templates
 import org.lwjgl.generator.*
 import stb.*
 
-val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR", prefixMethod = "stbir_") {
-    includeSTBAPI(
-        """#include "lwjgl_malloc.h"
-#define STBIR_MALLOC(size,user_data) org_lwjgl_malloc(size)
-#define STBIR_FREE(ptr,user_data)    org_lwjgl_free(ptr)
-#define STBIR_ASSERT(x)
-#define STB_IMAGE_RESIZE_IMPLEMENTATION
-#define STB_IMAGE_RESIZE_STATIC
-#include "stb_image_resize2.h"""")
-
+val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR", prefixMethod = "stbir_", binding = STB_BINDING_DELEGATE) {
     stbir_pixel_layout.values(
         "1CHANNEL".."1",
         "2CHANNEL",

@@ -664,6 +664,8 @@ public class Configuration<T> {
     public static final Configuration<String> SPNG_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.spng.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the SPIRV-Cross library (<b>org.lwjgl.spvc.libname</b>). */
     public static final Configuration<String> SPVC_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.spvc.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the stb library (<b>org.lwjgl.stb.libname</b>). */
+    public static final Configuration<String> STB_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.stb.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the Vulkan library (<b>org.lwjgl.vulkan.libname</b>). */
     public static final Configuration<String> VULKAN_LIBRARY_NAME                = new Configuration<>("org.lwjgl.vulkan.libname", StateInit.STRING);
 

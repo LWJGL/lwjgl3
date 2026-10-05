@@ -7,12 +7,7 @@ package stb.templates
 import org.lwjgl.generator.*
 import stb.*
 
-val stb_rect_pack = "STBRectPack".nativeClass(Module.STB, prefix = "STBRP", prefixMethod = "stbrp_") {
-    includeSTBAPI(
-        """#define STBRP_ASSERT
-#define STB_RECT_PACK_IMPLEMENTATION
-#include "stb_rect_pack.h"""")
-
+val stb_rect_pack = "STBRectPack".nativeClass(Module.STB, prefix = "STBRP", prefixMethod = "stbrp_", binding = STB_BINDING_DELEGATE) {
     ints(
         "_MAXVAL"..0x7fffffff
     )

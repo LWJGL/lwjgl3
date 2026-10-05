@@ -8,14 +8,7 @@ import org.lwjgl.generator.*
 import stb.*
 
 // Prefixed with an underscore to avoid a nameclash with the stb_vorbis type
-val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis_", prefixConstant = "VORBIS_") {
-    includeSTBAPI(
-        """#include "lwjgl_malloc.h"
-#ifdef LWJGL_LINUX
-    #include <alloca.h>
-#endif
-#include "stb_vorbis.c"""")
-
+val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis_", prefixConstant = "VORBIS_", binding = STB_BINDING_DELEGATE) {
     "enum STBVorbisError".enum(
         "_no_error",
 

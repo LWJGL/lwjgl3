@@ -7,13 +7,7 @@ package stb.templates
 import org.lwjgl.generator.*
 import stb.*
 
-val stb_dxt = "STBDXT".nativeClass(Module.STB, prefix = "STB", prefixMethod = "stb_") {
-    includeSTBAPI(
-        """#define STB_DXT_IMPLEMENTATION
-#define STB_DXT_STATIC
-#include <string.h>
-#include "stb_dxt.h"""")
-
+val stb_dxt = "STBDXT".nativeClass(Module.STB, prefix = "STB", prefixMethod = "stb_", binding = STB_BINDING_DELEGATE) {
     ints(
         "DXT_NORMAL"..0,
         "DXT_DITHER"..1,
