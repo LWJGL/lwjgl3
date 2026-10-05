@@ -668,6 +668,8 @@ public class Configuration<T> {
     public static final Configuration<String> STB_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.stb.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the tinyexr library (<b>org.lwjgl.tinyexr.libname</b>). */
     public static final Configuration<String> TINYEXR_LIBRARY_NAME               = new Configuration<>("org.lwjgl.tinyexr.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the tinyfd library (<b>org.lwjgl.tinyfd.libname</b>). */
+    public static final Configuration<String> TINYFD_LIBRARY_NAME                = new Configuration<>("org.lwjgl.tinyfd.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the Vulkan library (<b>org.lwjgl.vulkan.libname</b>). */
     public static final Configuration<String> VULKAN_LIBRARY_NAME                = new Configuration<>("org.lwjgl.vulkan.libname", StateInit.STRING);
 

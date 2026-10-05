@@ -352,14 +352,7 @@
         </build>
 
         <!-- tiny file dialogs -->
-        <build module="tinyfd" if:true="${binding.tinyfd}">
-            <beforeCompile>
-                <compile>
-                    <arg value="-I${src.main.rel}"/>
-                    <fileset dir="." includes="${src.main}/*.c"/>
-                </compile>
-            </beforeCompile>
-        </build>
+        <build module="tinyfd" if:true="${binding.tinyfd}"/>
 
         <!-- Vulkan Memory Allocator -->
         <build module="vma" simple="false" lang="c++" if:true="${binding.vma}">

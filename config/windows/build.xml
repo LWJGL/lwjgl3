@@ -280,12 +280,6 @@
 
         <!-- tiny file dialogs -->
         <build module="tinyfd" if:true="${binding.tinyfd}">
-            <beforeCompile>
-                <compile>
-                    <arg value="/I${src.main}"/>
-                    <fileset dir="." includes="${src.main}/*.c"/>
-                </compile>
-            </beforeCompile>
             <linkargs>
                 <arg value="Comdlg32.lib"/>
                 <arg value="Ole32.lib"/>

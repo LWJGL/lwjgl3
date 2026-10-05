@@ -6,8 +6,18 @@ package tinyfd.templates
 
 import org.lwjgl.generator.*
 
-val tinyfiledialogs = "TinyFileDialogs".nativeClass(Module.TINYFD, prefix = "tinyfd_") {
-    nativeImport("tinyfiledialogs.h")
+val tinyfiledialogs = "TinyFileDialogs".nativeClass(Module.TINYFD, prefix = "tinyfd_", binding = simpleBinding(
+    Module.TINYFD,
+    libraryExpression = """Configuration.TINYFD_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_tinyfd"))""",
+    bundledWithLWJGL = true,
+    exportSymbols = true
+)) {
+    customMethod("""
+    static {
+        if (Platform.get() == Platform.WINDOWS) {
+            tinyfd_setGlobalInt("tinyfd_winUtf8", 1);
+        }
+    }""")
 
     strings(
         "version".."tinyfd_version",
