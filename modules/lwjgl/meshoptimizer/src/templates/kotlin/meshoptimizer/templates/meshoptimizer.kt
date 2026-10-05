@@ -7,11 +7,8 @@ package meshoptimizer.templates
 import meshoptimizer.*
 import org.lwjgl.generator.*
 
-val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "meshopt", prefixMethod = "meshopt_") {
-    nativeImport("meshoptimizer.h")
+val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "meshopt", prefixMethod = "meshopt_", binding = MESHOPTIMIZER_BINDING) {
     javaImport("static java.lang.Float.*")
-
-    cpp = true
 
     ints("MESHOPTIMIZER_VERSION".."1020").noPrefix()
 
@@ -912,14 +909,14 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         unsigned_int("options")
     )
 
-    NativeName("meshopt_quantizeUnorm")..internal..int(
+    internal..int(
         "quantizeUnorm_ref",
 
         float("v"),
         int("N")
     )
 
-    NativeName("meshopt_quantizeSnorm")..internal..int(
+    internal..int(
         "quantizeSnorm_ref",
 
         float("v"),

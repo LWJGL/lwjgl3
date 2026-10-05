@@ -185,12 +185,9 @@
 
         <!-- meshoptimizer -->
         <build module="meshoptimizer" if:true="${binding.meshoptimizer}">
-            <beforeCompile>
-                <compile flags="/DMESHOPTIMIZER_NO_WRAPPERS">
-                    <arg value="/I${src.main}"/>
-                    <fileset dir="." includes="${src.main}/*.cpp"/>
-                </compile>
-            </beforeCompile>
+            <source>
+                <arg value="/DMESHOPTIMIZER_NO_WRAPPERS"/>
+            </source>
         </build>
 
         <!-- msdfgen -->

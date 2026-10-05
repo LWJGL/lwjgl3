@@ -33,7 +33,7 @@ public final class HelloMeshOptimizer {
         var vertexBuffer = mesh.points(mesh.npoints() * 3);
         var normalBuffer = Objects.requireNonNull(mesh.normals(mesh.npoints() * 3));
 
-        nmeshopt_setAllocator(
+        MeshOptimizer.$.setAllocator(
             MemoryUtil.getAllocator(true).getMalloc(),
             MemoryUtil.getAllocator(true).getFree()
         );

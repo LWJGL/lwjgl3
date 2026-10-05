@@ -202,12 +202,9 @@
 
         <!-- meshoptimizer -->
         <build module="meshoptimizer" lang="c++" if:true="${binding.meshoptimizer}">
-            <beforeCompile>
-                <compile lang="c++" flags="-DMESHOPTIMIZER_NO_WRAPPERS">
-                    <arg value="-I${src.main.rel}"/>
-                    <fileset dir="." includes="${src.main}/*.cpp"/>
-                </compile>
-            </beforeCompile>
+            <source>
+                <arg value="-DMESHOPTIMIZER_NO_WRAPPERS"/>
+            </source>
         </build>
 
         <!-- msdfgen -->

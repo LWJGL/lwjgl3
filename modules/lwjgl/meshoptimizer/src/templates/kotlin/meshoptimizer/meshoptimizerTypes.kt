@@ -6,6 +6,13 @@ package meshoptimizer
 
 import org.lwjgl.generator.*
 
+val MESHOPTIMIZER_BINDING = simpleBinding(
+    Module.MESHOPTIMIZER,
+    libraryExpression = """Configuration.MESHOPTIMIZER_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_meshoptimizer"))""",
+    bundledWithLWJGL = true,
+    exportSymbols = true
+)
+
 val meshopt_EncodeExpMode = "enum meshopt_EncodeExpMode".enum
 
 val meshopt_Stream = struct(Module.MESHOPTIMIZER, "MeshoptStream", nativeName = "struct meshopt_Stream") {

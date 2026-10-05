@@ -332,7 +332,6 @@ enum class Module(
         "meshoptimizer",
         "org.lwjgl.util.meshoptimizer",
         "Contains bindings to ${url("https://github.com/zeux/meshoptimizer", "meshoptimizer")}, a library that provides algorithms to help optimize meshes.",
-        library = JNILibrary.create("LibMeshOptimizer"),
         binderConfigOwner = "MeshOptimizer"
     ),
     MIMALLOC(
