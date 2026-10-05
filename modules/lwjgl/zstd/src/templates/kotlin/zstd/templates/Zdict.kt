@@ -7,13 +7,7 @@ package zstd.templates
 import org.lwjgl.generator.*
 import zstd.*
 
-val Zdict = "Zdict".nativeClass(Module.ZSTD, prefix = "ZDICT", prefixMethod = "ZDICT_") {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#define ZDICT_STATIC_LINKING_ONLY
-#include "zdict.h"
-ENABLE_WARNINGS()""")
-
+val Zdict = "Zdict".nativeClass(Module.ZSTD, prefix = "ZDICT", prefixMethod = "ZDICT_", binding = ZSTD_BINDING_DELEGATE) {
     ints(
         "CONTENTSIZE_MIN".."128",
         "DICTSIZE_MIN".."256"

@@ -862,7 +862,6 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/facebook/zstd", "Source Repository")
         )}
         """,
-        library = JNILibrary.create("LibZstd", setupAllocator = true),
         binderConfigOwner = "Zstd"
     );
 

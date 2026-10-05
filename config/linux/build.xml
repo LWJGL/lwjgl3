@@ -375,18 +375,16 @@
         </build>
 
         <!-- zstd -->
-        <build module="zstd" if:true="${binding.zstd}">
-            <beforeCompile>
-                <compile flags="-DZSTD_MULTITHREAD">
-                    <arg value="-I${module.lwjgl.rel}/xxhash/src/main/c"/>
-                    <fileset dir="." includes="${src.main}/common/*.c"/>
-                    <fileset dir="." includes="${src.main}/compress/*.c"/>
-                    <fileset dir="." includes="${src.main}/decompress/*.c"/>
-                    <fileset dir="." includes="${src.main}/decompress/*.S" if:set="build.arch.x64"/>
-                    <fileset dir="." includes="${src.main}/dictBuilder/*.c"/>
-                    <fileset dir="." includes="${module.lwjgl}/xxhash/src/main/c/xxhash.c"/>
-                </compile>
-            </beforeCompile>
+        <build module="zstd" flags="-DZSTD_MULTITHREAD" if:true="${binding.zstd}">
+            <source>
+                <arg value="-I${module.lwjgl.rel}/xxhash/src/main/c"/>
+                <fileset dir="." includes="${src.main}/common/*.c"/>
+                <fileset dir="." includes="${src.main}/compress/*.c"/>
+                <fileset dir="." includes="${src.main}/decompress/*.c"/>
+                <fileset dir="." includes="${src.main}/decompress/*.S" if:set="build.arch.x64"/>
+                <fileset dir="." includes="${src.main}/dictBuilder/*.c"/>
+                <fileset dir="." includes="${module.lwjgl}/xxhash/src/main/c/xxhash.c"/>
+            </source>
         </build>
 
         </parallel>

@@ -61,11 +61,11 @@
 #ifndef ZSTD_DEPS_MALLOC
 #define ZSTD_DEPS_MALLOC
 
-#include <stdlib.h>
+#include "lwjgl_malloc.h"
 
-#define ZSTD_malloc(s) malloc(s)
-#define ZSTD_calloc(n,s) calloc((n), (s))
-#define ZSTD_free(p) free((p))
+#define ZSTD_malloc(s) org_lwjgl_malloc(s)
+#define ZSTD_calloc(n,s) org_lwjgl_calloc((n), (s))
+#define ZSTD_free(p) org_lwjgl_free((p))
 
 #endif /* ZSTD_DEPS_MALLOC */
 #endif /* ZSTD_DEPS_NEED_MALLOC */

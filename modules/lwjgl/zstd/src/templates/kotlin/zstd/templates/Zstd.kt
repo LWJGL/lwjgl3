@@ -7,13 +7,7 @@ package zstd.templates
 import org.lwjgl.generator.*
 import zstd.*
 
-val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_") {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#define ZSTD_STATIC_LINKING_ONLY
-#include "zstd.h"
-ENABLE_WARNINGS()""")
-
+val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_", binding = ZSTD_BINDING) {
     ints(
         "VERSION_MAJOR".."1",
         "VERSION_MINOR".."5",

@@ -7,12 +7,7 @@ package zstd.templates
 import org.lwjgl.generator.*
 import zstd.*
 
-val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_") {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#define ZSTD_STATIC_LINKING_ONLY
-#include "zstd.h"
-ENABLE_WARNINGS()""")
+val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_", binding = ZSTD_BINDING_DELEGATE) {
     javaImport("static org.lwjgl.util.zstd.Zstd.*")
 
     ZSTD_dictContentType_e.values(

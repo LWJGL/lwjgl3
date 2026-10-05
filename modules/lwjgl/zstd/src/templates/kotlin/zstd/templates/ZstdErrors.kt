@@ -7,13 +7,7 @@ package zstd.templates
 import org.lwjgl.generator.*
 import zstd.*
 
-val ZstdErrors = "ZstdErrors".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_") {
-    /*nativeDirective(
-        """DISABLE_WARNINGS()
-#include "zstd_errors.h"
-ENABLE_WARNINGS()""")*/
-    nativeImport("zstd_errors.h")
-
+val ZstdErrors = "ZstdErrors".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_", binding = ZSTD_BINDING_DELEGATE) {
     ZSTD_ErrorCode.values(
         "error_no_error".."0",
         "error_GENERIC".."1",

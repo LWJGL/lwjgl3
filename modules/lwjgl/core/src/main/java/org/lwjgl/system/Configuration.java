@@ -676,6 +676,8 @@ public class Configuration<T> {
     public static final Configuration<String> VULKAN_LIBRARY_NAME                = new Configuration<>("org.lwjgl.vulkan.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the yoga library (<b>org.lwjgl.yoga.libname</b>). */
     public static final Configuration<String> YOGA_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.yoga.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the zstd library (<b>org.lwjgl.zstd.libname</b>). */
+    public static final Configuration<String> ZSTD_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.zstd.libname", StateInit.STRING);
 
     // -- EGL
 

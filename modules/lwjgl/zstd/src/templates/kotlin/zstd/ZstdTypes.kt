@@ -6,6 +6,16 @@ package zstd
 
 import org.lwjgl.generator.*
 
+val ZSTD_BINDING = simpleBinding(
+    Module.ZSTD,
+    libraryExpression = """Configuration.ZSTD_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_zstd"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
+val ZSTD_BINDING_DELEGATE = ZSTD_BINDING.delegate("Zstd.getLibrary()", "Zstd.LIBRARY_CONFIG")
+
 val ZSTD_CCtx = "ZSTD_CCtx".opaque
 val ZSTD_CCtx_params = "ZSTD_CCtx_params".opaque
 val ZSTD_CDict = "ZSTD_CDict".opaque
