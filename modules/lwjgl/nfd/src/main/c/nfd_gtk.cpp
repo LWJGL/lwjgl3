@@ -19,6 +19,9 @@
 
 #include "nfd.h"
 
+#define LWJGL_MALLOC_IMPLEMENTATION
+#include "lwjgl_malloc.h"
+
 /*
 Define NFD_CASE_SENSITIVE_FILTER if you want file filters to be case-sensitive.  The default
 is case-insensitive.  While Linux uses a case-sensitive filesystem and is designed for
@@ -53,7 +56,7 @@ void NFDi_SetError(const char* msg) {
 
 template <typename T = void>
 T* NFDi_Malloc(size_t bytes) {
-    void* ptr = malloc(bytes);
+    void* ptr = LWJGL_MALLOC(malloc)(bytes);
     if (!ptr) NFDi_SetError("NFDi_Malloc failed.");
 
     return static_cast<T*>(ptr);
@@ -62,7 +65,7 @@ T* NFDi_Malloc(size_t bytes) {
 template <typename T>
 void NFDi_Free(T* ptr) {
     assert(ptr);
-    free(static_cast<void*>(ptr));
+    LWJGL_MALLOC(free)(static_cast<void*>(ptr));
 }
 
 template <typename T>

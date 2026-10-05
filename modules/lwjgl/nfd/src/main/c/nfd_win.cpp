@@ -30,6 +30,9 @@ struct IUnknown;  // Workaround for "combaseapi.h(229): error C2187: syntax erro
 #include <windows.h>
 #include "nfd.h"
 
+#define LWJGL_MALLOC_IMPLEMENTATION
+#include "lwjgl_malloc.h"
+
 namespace {
 
 /* current error */
@@ -41,7 +44,7 @@ void NFDi_SetError(const char* msg) {
 
 template <typename T = void>
 T* NFDi_Malloc(size_t bytes) {
-    void* ptr = malloc(bytes);
+    void* ptr = LWJGL_MALLOC(malloc)(bytes);
     if (!ptr) NFDi_SetError("NFDi_Malloc failed.");
 
     return static_cast<T*>(ptr);
@@ -50,7 +53,7 @@ T* NFDi_Malloc(size_t bytes) {
 template <typename T>
 void NFDi_Free(T* ptr) {
     assert(ptr);
-    free(static_cast<void*>(ptr));
+    LWJGL_MALLOC(free)(static_cast<void*>(ptr));
 }
 
 /* guard objects */

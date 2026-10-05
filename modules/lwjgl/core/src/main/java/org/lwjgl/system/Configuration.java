@@ -600,6 +600,8 @@ public class Configuration<T> {
     public static final Configuration<String> MSDFGEN_LIBRARY_NAME               = new Configuration<>("org.lwjgl.msdfgen.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the nanovg library (<b>org.lwjgl.nanovg.libname</b>). */
     public static final Configuration<String> NANOVG_LIBRARY_NAME                = new Configuration<>("org.lwjgl.nanovg.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the nfd library (<b>org.lwjgl.nfd.libname</b>). */
+    public static final Configuration<String> NFD_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.nfd.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the ODBC library (<b>org.lwjgl.odbc.libname</b>). */
     public static final Configuration<String> ODBC_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.odbc.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the OpenAL library (<b>org.lwjgl.openal.libname</b>). */

@@ -28,6 +28,9 @@
 
 #include "nfd.h"
 
+#define LWJGL_MALLOC_IMPLEMENTATION
+#include "lwjgl_malloc.h"
+
 /*
 Define NFD_APPEND_EXTENSION if you want the file extension to be appended when missing. Linux
 programs usually don't append the file extension, but for consistency with other OSes you might want
@@ -47,7 +50,7 @@ namespace {
 
 template <typename T = void>
 T* NFDi_Malloc(size_t bytes) {
-    void* ptr = malloc(bytes);
+    void* ptr = LWJGL_MALLOC(malloc)(bytes);
     assert(ptr);  // Linux malloc never fails
 
     return static_cast<T*>(ptr);
@@ -56,7 +59,7 @@ T* NFDi_Malloc(size_t bytes) {
 template <typename T>
 void NFDi_Free(T* ptr) {
     assert(ptr);
-    free(static_cast<void*>(ptr));
+    LWJGL_MALLOC(free)(static_cast<void*>(ptr));
 }
 
 template <typename T>

@@ -9,6 +9,9 @@
 #include <Availability.h>
 #include "nfd.h"
 
+#define LWJGL_MALLOC_IMPLEMENTATION
+#include "lwjgl_malloc.h"
+
 // MacOS is deprecating the allowedFileTypes property in favour of allowedContentTypes, so we have
 // to introduce this breaking change.  Define NFD_MACOS_ALLOWEDCONTENTTYPES to 1 to have it set the
 // allowedContentTypes property of the SavePanel or OpenPanel. Define
@@ -35,7 +38,7 @@ static void NFDi_SetError(const char* msg) {
 }
 
 static void* NFDi_Malloc(size_t bytes) {
-    void* ptr = malloc(bytes);
+    void* ptr = LWJGL_MALLOC(malloc)(bytes);
     if (!ptr) NFDi_SetError("NFDi_Malloc failed.");
 
     return ptr;
@@ -43,7 +46,7 @@ static void* NFDi_Malloc(size_t bytes) {
 
 static void NFDi_Free(void* ptr) {
     assert(ptr);
-    free(ptr);
+    LWJGL_MALLOC(free)(ptr);
 }
 
 #if NFD_MACOS_ALLOWEDCONTENTTYPES == 1

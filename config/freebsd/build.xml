@@ -199,24 +199,19 @@
         </build>
 
         <!-- NativeFileDialog -->
-        <build module="nfd" linker="clang++" if:true="${binding.nfd}">
-            <beforeCompile>
-                <compile lang="c++">
-                    <arg value="-I/usr/local/include"/>
-                    <arg value="-I/usr/local/include/gtk-3.0"/>
-                    <arg value="-I/usr/local/include/glib-2.0"/>
-                    <arg value="-I/usr/local/include/pango-1.0"/>
-                    <arg value="-I/usr/local/include/harfbuzz"/>
-                    <arg value="-I/usr/local/include/cairo"/>
-                    <arg value="-I/usr/local/include/gdk-pixbuf-2.0"/>
-                    <arg value="-I/usr/local/include/atk-1.0"/>
-                    <arg value="-I/usr/local/lib/glib-2.0/include"/>
-                    <arg value="-I${src.main.rel}/include"/>
-                    <fileset dir="." includes="${src.main}/nfd_gtk.cpp"/>
-                </compile>
-            </beforeCompile>
+        <build module="nfd" simple="false" lang="c++" if:true="${binding.nfd}">
             <source>
+                <arg value="-I/usr/local/include"/>
+                <arg value="-I/usr/local/include/gtk-3.0"/>
+                <arg value="-I/usr/local/include/glib-2.0"/>
+                <arg value="-I/usr/local/include/pango-1.0"/>
+                <arg value="-I/usr/local/include/harfbuzz"/>
+                <arg value="-I/usr/local/include/cairo"/>
+                <arg value="-I/usr/local/include/gdk-pixbuf-2.0"/>
+                <arg value="-I/usr/local/include/atk-1.0"/>
+                <arg value="-I/usr/local/lib/glib-2.0/include"/>
                 <arg value="-I${src.main.rel}/include"/>
+                <fileset dir="." includes="${src.main}/nfd_gtk.cpp"/>
             </source>
             <link>
                 <arg value="-L/usr/local/lib"/>
@@ -226,16 +221,11 @@
                 <arg value="-lgdk-3"/>
             </link>
         </build>
-        <build module="nfd" suffix="_portal" linker="clang++" if:true="${binding.nfd}">
-            <beforeCompile>
-                <compile lang="c++">
-                    <arg line="-I/usr/local/include/dbus-1.0 -I/usr/local/lib/dbus-1.0/include"/>
-                    <arg value="-I${src.main.rel}/include"/>
-                    <fileset dir="." includes="${src.main}/nfd_portal.cpp"/>
-                </compile>
-            </beforeCompile>
+        <build module="nfd" simple="false" suffix="_portal" lang="c++" if:true="${binding.nfd}">
             <source>
+                <arg line="-I/usr/local/include/dbus-1.0 -I/usr/local/lib/dbus-1.0/include"/>
                 <arg value="-I${src.main.rel}/include"/>
+                <fileset dir="." includes="${src.main}/nfd_portal.cpp"/>
             </source>
             <link>
                 <arg value="-L/usr/local/lib"/>

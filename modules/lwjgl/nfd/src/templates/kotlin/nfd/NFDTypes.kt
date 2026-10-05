@@ -6,6 +6,14 @@ package nfd
 
 import org.lwjgl.generator.*
 
+val NFD_BINDING = simpleBinding(
+    Module.NFD,
+    libraryExpression = """Configuration.NFD_LIBRARY_NAME.get(Platform.mapLibraryNameBundled((Platform.get() == Platform.FREEBSD || Platform.get() == Platform.LINUX) && Configuration.NFD_LINUX_PORTAL.get(false) ? "lwjgl_nfd_portal" : "lwjgl_nfd"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
 val nfdchar_t = CharType("nfdchar_t", CharMapping.UTF8)
 
 val nfdpathset_t = "nfdpathset_t".opaque
@@ -21,7 +29,9 @@ val nfdfilteritem_t = struct(Module.NFD, "NFDFilterItem", nativeName = "nfdfilte
 }
 
 val nfdpathsetenum_t = struct(Module.NFD, "NFDPathSetEnum", nativeName = "nfdpathsetenum_t", mutable = false) {
-    nativeImport("nfd.h")
+    opaque_p("ptr")
+    // The portal backend stores two leading pointers, ten ints and two trailing pointers.
+    padding("3 * POINTER_SIZE + 10 * 4", "(Platform.get() == Platform.FREEBSD || Platform.get() == Platform.LINUX) && Configuration.NFD_LINUX_PORTAL.get(false)")
 }
 
 val nfdwindowhandle_t = struct(Module.NFD, "NFDWindowHandle", nativeName = "nfdwindowhandle_t") {

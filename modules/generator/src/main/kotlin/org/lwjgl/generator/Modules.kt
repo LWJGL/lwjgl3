@@ -379,12 +379,7 @@ enum class Module(
         """
         Contains bindings to ${url("https://github.com/btzy/nativefiledialog-extended", "Native File Dialog Extended")}, a small C library that portably
         invokes native file open, folder select and file save dialogs. Write dialog code once and have it pop up native dialogs on all supported platforms.
-        """,
-        library = JNILibrary.create(
-            "LibNFD",
-            libraryName = "(Platform.get() == Platform.FREEBSD || Platform.get() == Platform.LINUX) && Configuration.NFD_LINUX_PORTAL.get(false) ? \"lwjgl_nfd_portal\" : \"lwjgl_nfd\"",
-            setupAllocator = true
-        )
+        """
     ),
     NUKLEAR(
         "nuklear",
