@@ -7,6 +7,14 @@ package spng;
 
 import org.lwjgl.generator.*
 
+val SPNG_BINDING = simpleBinding(
+    Module.SPNG,
+    libraryExpression = """Configuration.SPNG_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_spng"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
 val spng_ctx = "spng_ctx".opaque
 
 val spng_option = "enum spng_option".enum

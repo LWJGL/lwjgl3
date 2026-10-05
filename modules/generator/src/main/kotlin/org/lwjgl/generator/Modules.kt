@@ -717,7 +717,6 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/randy408/libspng/", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibSPNG", setupAllocator = true),
         binderConfigOwner = "SPNG"
     ),
     SPVC(

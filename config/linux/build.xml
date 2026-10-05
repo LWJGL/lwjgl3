@@ -313,8 +313,10 @@
         </build>
 
         <!-- spng -->
-        <build module="spng" if:true="${binding.spng}">
+        <build module="spng" simple="false" if:true="${binding.spng}">
             <source>
+                <arg value="-I${src.main.rel}"/>
+                <fileset dir="." includes="${src.main}/lwjgl_spng.c"/>
                 <arg value="-I${module.lwjgl.rel}/core/src/main/c/dependencies/miniz"/>
                 <fileset dir="." includes="${module.lwjgl}/core/src/main/c/dependencies/miniz/*.c"/>
             </source>

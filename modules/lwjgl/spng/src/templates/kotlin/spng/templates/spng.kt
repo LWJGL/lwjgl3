@@ -7,14 +7,7 @@ package spng.templates;
 import org.lwjgl.generator.*
 import spng.*
 
-val spng = "SPNG".nativeClass(Module.SPNG, prefix = "SPNG", prefixMethod = "spng_") {
-    // This is pretty ugly, not sure if there is a better way to handle this.
-    nativeDirective("""
-#define SPNG_STATIC
-#define SPNG_USE_MINIZ
-#define SPNG_SSE 4
-
-#include "spng.c"""")
+val spng = "SPNG".nativeClass(Module.SPNG, prefix = "SPNG", prefixMethod = "spng_", binding = SPNG_BINDING) {
 
     ints(
         "VERSION_MAJOR".."0",

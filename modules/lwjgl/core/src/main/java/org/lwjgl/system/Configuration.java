@@ -660,6 +660,8 @@ public class Configuration<T> {
      * third-party shared library.</p>
      */
     public static final Configuration<String> SPIRV_TOOLS_OPTIMIZER_LIBRARY_NAME = new Configuration<>("org.lwjgl.shaderc.spirv_tools_optimizer.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the spng library (<b>org.lwjgl.spng.libname</b>). */
+    public static final Configuration<String> SPNG_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.spng.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the SPIRV-Cross library (<b>org.lwjgl.spvc.libname</b>). */
     public static final Configuration<String> SPVC_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.spvc.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the Vulkan library (<b>org.lwjgl.vulkan.libname</b>). */
