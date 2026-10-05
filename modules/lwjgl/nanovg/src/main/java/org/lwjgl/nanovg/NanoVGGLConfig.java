@@ -18,30 +18,30 @@ final class NanoVGGLConfig {
 
     // Use reflection to be able to compile without GL or GLES.
 
-    static void configGL(long pointersAddress) {
-        config(pointersAddress, getFunctionProvider("org.lwjgl.opengl.GL"));
+    static long configGL(MemoryStack stack) {
+        return config(stack, getFunctionProvider("org.lwjgl.opengl.GL"));
     }
 
-    static void configGLES(long pointersAddress) {
-        config(pointersAddress, getFunctionProvider("org.lwjgl.opengles.GLES"));
+    static long configGLES(MemoryStack stack) {
+        return config(stack, getFunctionProvider("org.lwjgl.opengles.GLES"));
     }
 
     private static FunctionProvider getFunctionProvider(String className) {
         try {
-            Class<?> c = Class.forName(className);
+            var c = Class.forName(className);
 
             // verify context is current
-            Method getCapabilities = c.getMethod("getCapabilities");
+            var getCapabilities = c.getMethod("getCapabilities");
             getCapabilities.invoke(null);
 
-            Method getFunctionProvider = c.getMethod("getFunctionProvider");
+            var getFunctionProvider = c.getMethod("getFunctionProvider");
             return (FunctionProvider)getFunctionProvider.invoke(null);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
 
-    private static void config(long pointersAddress, FunctionProvider fp) {
+    private static long config(MemoryStack stack, FunctionProvider fp) {
         String[] functions = {
             "glActiveTexture",
             "glAttachShader",
@@ -112,10 +112,11 @@ final class NanoVGGLConfig {
             "glVertexAttribPointer"
         };
 
-        PointerBuffer pointers = memPointerBuffer(pointersAddress, functions.length);
-        for (int i = 0; i < functions.length; i++) {
+        var pointers = stack.mallocPointer(functions.length);
+        for (var i = 0; i < functions.length; i++) {
             pointers.put(i, fp.getFunctionAddress(functions[i]));
         }
+        return pointers.address();
     }
 
 }

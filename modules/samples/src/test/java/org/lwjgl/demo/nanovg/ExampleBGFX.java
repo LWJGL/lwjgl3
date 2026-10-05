@@ -6,6 +6,7 @@ package org.lwjgl.demo.nanovg;
 
 import org.lwjgl.bgfx.*;
 import org.lwjgl.glfw.*;
+import org.lwjgl.stb.*;
 import org.lwjgl.system.*;
 
 import java.util.*;
@@ -17,7 +18,6 @@ import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.nanovg.NanoVG.*;
 import static org.lwjgl.nanovg.NanoVGBGFX.*;
-import static org.lwjgl.stb.STBImageWrite.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -147,7 +147,7 @@ public final class ExampleBGFX extends Demo {
                                 flipHorizontal(image, _width, _height, _pitch);
                             }
 
-                            nstbi_write_png(_filePath, _width, _height, 4, _data, _pitch);
+                            STBImageWrite.$.write_png(_filePath, _width, _height, 4, _data, _pitch);
                         })
                         .capture_begin((_, _, _, _, _, _) -> { throw new UnsupportedOperationException(); })
                         .capture_frame((_, _, _) -> { throw new UnsupportedOperationException(); })

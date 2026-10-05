@@ -7,14 +7,7 @@ package nanovg.templates
 import org.lwjgl.generator.*
 import nanovg.*
 
-val nanosvg = "NanoSVG".nativeClass(Module.NANOVG, prefix = "NSVG") {
-    includeNanoVGAPI("""#define NANOSVG_IMPLEMENTATION
-#include "nanosvg.h"
-#define NANOSVGRAST_IMPLEMENTATION
-#include "nanosvgrast.h"""")
-
-    // nanosvg.h
-
+val nanosvg = "NanoSVG".nativeClass(Module.NANOVG, prefix = "NSVG", binding = NANOVG_BINDING_DELEGATE) {
     "enum NSVGpaintType".enum(
         "PAINT_UNDEF".."-1",
         "PAINT_NONE".."0",

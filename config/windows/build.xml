@@ -200,9 +200,11 @@
         </build>
 
         <!-- NanoVG -->
-        <build module="nanovg" if:true="${binding.nanovg}">
+        <build module="nanovg" simple="false" if:true="${binding.nanovg}">
             <source>
+                <arg value="/I${src.main}"/>
                 <arg value="/I${module.lwjgl}\stb\src\main\c"/>
+                <fileset dir="." includes="${src.main}/lwjgl_*.c"/>
             </source>
         </build>
 

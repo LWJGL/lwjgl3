@@ -7,12 +7,7 @@ package nanovg.templates
 import org.lwjgl.generator.*
 import nanovg.*
 
-val nanovg_gl3 = "NanoVGGL3".dependsOn(Module.OPENGL)?.nativeClass(Module.NANOVG, prefix = "NVG") {
-    includeNanoVGAPI("""#define NANOVG_GL3_IMPLEMENTATION
-#include "nanovg.h"
-#include "nanovg_gl.h"
-#include "nanovg_gl_utils.h"""")
-
+val nanovg_gl3 = "NanoVGGL3".dependsOn(Module.OPENGL)?.nativeClass(Module.NANOVG, prefix = "NVG", prefixMethod = "nvgl", binding = NANOVG_BINDING_DELEGATE) {
     NVGcreateFlags.values(
         "ANTIALIAS".."1<<0",
         "STENCIL_STROKES".."1<<1",
@@ -26,7 +21,7 @@ val nanovg_gl3 = "NanoVGGL3".dependsOn(Module.OPENGL)?.nativeClass(Module.NANOVG
     val ctx = NVGcontext.p("ctx")
 
     NativeName("nvglCreateImageFromHandleGL3")..int(
-        "lCreateImageFromHandle",
+        "CreateImageFromHandle",
 
         ctx,
         GLuint("textureId"),
@@ -36,27 +31,34 @@ val nanovg_gl3 = "NanoVGGL3".dependsOn(Module.OPENGL)?.nativeClass(Module.NANOVG
     )
 
     NativeName("nvglImageHandleGL3")..GLuint(
-        "lImageHandle",
+        "ImageHandle",
 
         ctx,
         int("image")
     )
 
-    NativeName("nvgCreateGL3")..NVGcontext.p(
-        "Create",
+    Code(
+        javaInit = statement("$t${t}var stack = MemoryStack.stackGet(); var stackPointer = stack.getPointer();", ApplyTo.ALTERNATIVE),
+        javaFinally = statement("$t$t${t}stack.setPointer(stackPointer);", ApplyTo.ALTERNATIVE)
+    )..NativeName("nvgCreateGL3")..NVGcontext.p(
+        "nvgCreate",
 
-        JNI_ENV,
-        int("flags")
+        Expression("NanoVGGLConfig.configGL(stack)", skipNormal = true)..Unsafe..void.p("functions"),
+        int("flags"),
+
+        noPrefix = true
     )
 
     NativeName("nvgDeleteGL3")..void(
-        "Delete",
+        "nvgDelete",
 
-        ctx
+        ctx,
+
+        noPrefix = true
     )
 
     NativeName("nvgluCreateFramebufferGL3")..NVGLUframebuffer.p(
-        "luCreateFramebuffer",
+        "uCreateFramebuffer",
 
         ctx,
         int("w"),
@@ -65,14 +67,14 @@ val nanovg_gl3 = "NanoVGGL3".dependsOn(Module.OPENGL)?.nativeClass(Module.NANOVG
     )
 
     NativeName("nvgluBindFramebufferGL3")..void(
-        "luBindFramebuffer",
+        "uBindFramebuffer",
 
         ctx,
         Input..nullable..NVGLUframebuffer.p("fb")
     )
 
     NativeName("nvgluDeleteFramebufferGL3")..void(
-        "luDeleteFramebuffer",
+        "uDeleteFramebuffer",
 
         ctx,
         Input..NVGLUframebuffer.p("fb")

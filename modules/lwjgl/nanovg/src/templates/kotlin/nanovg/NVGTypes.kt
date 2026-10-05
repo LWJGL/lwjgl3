@@ -6,14 +6,14 @@ package nanovg
 
 import org.lwjgl.generator.*
 
-fun GeneratorTargetNative.includeNanoVGAPI(directives: String) = nativeDirective(
-    """#include "lwjgl_malloc.h"
-#define NVG_MALLOC(sz)     org_lwjgl_malloc(sz)
-#define NVG_REALLOC(p,sz)  org_lwjgl_realloc(p,sz)
-#define NVG_FREE(p)        org_lwjgl_free(p)
-DISABLE_WARNINGS()
-$directives
-ENABLE_WARNINGS()""")
+val NANOVG_BINDING = simpleBinding(
+    Module.NANOVG,
+    libraryExpression = """Configuration.NANOVG_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_nanovg"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+val NANOVG_BINDING_DELEGATE = NANOVG_BINDING.delegate("NanoVG.getLibrary()", "NanoVG.LIBRARY_CONFIG")
 
 val NVGcontext = "NVGcontext".opaque
 

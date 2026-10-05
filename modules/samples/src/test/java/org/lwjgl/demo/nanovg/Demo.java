@@ -976,13 +976,15 @@ class Demo {
         nvgTextAlign(vg, NVG_ALIGN_LEFT | NVG_ALIGN_TOP);
         nvgTextMetrics(vg, null, null, lineh);
 
+        var nvg = NanoVG.$;
+
         // The text break API can be used to fill a large buffer of rows,
         // or to iterate over the text just few lines (or just one) at a time.
         // The "next" variable of the last returned item tells where to continue.
         var start       = memAddress(paragraph);
         var end         = start + paragraph.remaining();
         int nrows, lnum = 0;
-        while ((nrows = nnvgTextBreakLines(vg, start, end, width, memAddress(rows), 3)) != 0) {
+        while ((nrows = nvg.TextBreakLines(vg, start, end, width, memAddress(rows), 3)) != 0) {
             for (var i = 0; i < nrows; i++) {
                 var row = rows.get(i);
                 var hit = mx > x && mx < (x + width) && my >= y && my < (y + lineh.get(0));
@@ -993,7 +995,7 @@ class Demo {
                 nvgFill(vg);
 
                 nvgFillColor(vg, rgba(255, 255, 255, 255, colorA));
-                nnvgText(vg, x, y, row.start(), row.end());
+                nvg.Text(vg, x, y, row.start(), row.end());
 
                 if (hit) {
                     drawCaret(vg, row, lineh.get(0), x, y, mx);
@@ -1048,7 +1050,7 @@ class Demo {
 
         var px = x;
 
-        var nglyphs = nnvgTextGlyphPositions(vg, x, y, row.start(), row.end(), memAddress(glyphs), 100);
+        var nglyphs = NanoVG.$.TextGlyphPositions(vg, x, y, row.start(), row.end(), memAddress(glyphs), 100);
         for (var j = 0; j < nglyphs; j++) {
             var glyphPosition = glyphs.get(j);
 

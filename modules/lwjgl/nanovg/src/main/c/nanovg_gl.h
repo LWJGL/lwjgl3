@@ -38,23 +38,19 @@ enum NVGcreateFlags {
 #  define NANOVG_GL2 1
 #  define NANOVG_GL_IMPLEMENTATION 1
 #  define EXT(name) name##GL2
-#  define CONFIG_METHOD "configGL"
 #elif defined NANOVG_GL3_IMPLEMENTATION
 #  define NANOVG_GL3 1
 #  define NANOVG_GL_IMPLEMENTATION 1
 #  define NANOVG_GL_USE_UNIFORMBUFFER 1
 #  define EXT(name) name##GL3
-#  define CONFIG_METHOD "configGL"
 #elif defined NANOVG_GLES2_IMPLEMENTATION
 #  define NANOVG_GLES2 1
 #  define NANOVG_GL_IMPLEMENTATION 1
 #  define EXT(name) name##GLES2
-#  define CONFIG_METHOD "configGLES"
 #elif defined NANOVG_GLES3_IMPLEMENTATION
 #  define NANOVG_GLES3 1
 #  define NANOVG_GL_IMPLEMENTATION 1
 #  define EXT(name) name##GLES3
-#  define CONFIG_METHOD "configGLES"
 #endif
 
 #define NANOVG_GL_USE_STATE_FILTER (1)
@@ -80,7 +76,6 @@ enum NVGimageFlagsGL {
 #include <string.h>
 #include <math.h>
 #include "nanovg.h"
-#include <jni.h>
 
 // ---------- LWJGL --------------
 
@@ -1849,20 +1844,15 @@ static void glnvg__renderDelete(void* uptr)
 }
 
 
-NVGcontext* EXT(nvgCreate)(JNIEnv* env, int flags)
+NVGcontext* EXT(nvgCreate)(void const * const functions, int flags)
 {
-	jclass NanoVGGLConfig = (*env)->FindClass(env, "org/lwjgl/nanovg/NanoVGGLConfig");
-	jmethodID config = (*env)->GetStaticMethodID(env, NanoVGGLConfig, CONFIG_METHOD, "(J)V");
-
 	NVGparams params;
 	NVGcontext* ctx = NULL;
 	GLNVGcontext* gl = (GLNVGcontext*)NVG_MALLOC(sizeof(GLNVGcontext));
 	if (gl == NULL) goto error;
 	memset(gl, 0, sizeof(GLNVGcontext));
 
-	(*env)->CallStaticVoidMethod(env, NanoVGGLConfig, config, (jlong)(uintptr_t)&gl->ActiveTexture);
-	if ( (*env)->ExceptionCheck(env) )
-		goto error;
+	memcpy(&gl->ActiveTexture, functions, sizeof(GLNVGcontext) - offsetof(GLNVGcontext, ActiveTexture));
 
 	memset(&params, 0, sizeof(params));
 	params.renderCreate = glnvg__renderCreate;

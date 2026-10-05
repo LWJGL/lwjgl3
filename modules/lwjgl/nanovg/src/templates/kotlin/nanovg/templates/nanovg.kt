@@ -7,21 +7,7 @@ package nanovg.templates
 import org.lwjgl.generator.*
 import nanovg.*
 
-val nanovg = "NanoVG".nativeClass(Module.NANOVG, prefix = "NVG") {
-    includeNanoVGAPI("""#define STBI_MALLOC(sz)    org_lwjgl_malloc(sz)
-#define STBI_REALLOC(p,sz) org_lwjgl_realloc(p,sz)
-#define STBI_FREE(p)       org_lwjgl_free(p)
-#define STBI_FAILURE_USERMSG
-#define STBI_ASSERT(x)
-#define STB_IMAGE_IMPLEMENTATION
-#define STB_IMAGE_STATIC
-#define STBTT_malloc(x,u)  ((void)(u),org_lwjgl_malloc(x))
-#define STBTT_free(x,u)    ((void)(u),org_lwjgl_free(x))
-#define STBTT_assert
-#define STB_TRUETYPE_IMPLEMENTATION
-#define STBTT_STATIC
-#include "nanovg.c"""")
-
+val nanovg = "NanoVG".nativeClass(Module.NANOVG, prefix = "NVG", binding = NANOVG_BINDING) {
     floats(
         "PI"..3.14159265358979323846264338327f
     )
