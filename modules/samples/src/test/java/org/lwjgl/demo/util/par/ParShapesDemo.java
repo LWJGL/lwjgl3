@@ -570,7 +570,7 @@ public final class ParShapesDemo {
             switch (result) {
                 case NFD_OKAY -> {
                     var path = pp.get(0);
-                    npar_shapes_export(mesh.address(), path);
+                    ParShapes.$.export(mesh.address(), path);
                     NFD_FreePath(path);
                 }
                 case NFD_ERROR -> System.err.format("Error: %s\n", NFD_GetError());

@@ -620,6 +620,8 @@ public class Configuration<T> {
     public static final Configuration<String> OPENXR_LIBRARY_NAME                = new Configuration<>("org.lwjgl.openxr.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the Opus library (<b>org.lwjgl.opus.libname</b>). */
     public static final Configuration<String> OPUS_LIBRARY_NAME                  = new Configuration<>("org.lwjgl.opus.libname", StateInit.STRING);
+    /** Similar to {@link #LIBRARY_NAME} for the par library (<b>org.lwjgl.par.libname</b>). */
+    public static final Configuration<String> PAR_LIBRARY_NAME                   = new Configuration<>("org.lwjgl.par.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the RenderDoc library (<b>org.lwjgl.renderdoc.libname</b>). */
     public static final Configuration<String> RENDERDOC_LIBRARY_NAME             = new Configuration<>("org.lwjgl.renderdoc.libname", StateInit.STRING);
     /** Similar to {@link #LIBRARY_NAME} for the SDL library (<b>org.lwjgl.sdl.libname</b>). */

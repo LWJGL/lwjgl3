@@ -7,12 +7,7 @@ package par.templates
 import org.lwjgl.generator.*
 import par.*
 
-val par_octasphere = "ParOctasphere".nativeClass(Module.PAR, prefix = "par_octasphere_") {
-    nativeDirective(
-        """#define PAR_OCTASPHERE_IMPLEMENTATION
-DISABLE_WARNINGS()
-#include "par_octasphere.h"
-ENABLE_WARNINGS()""")
+val par_octasphere = "ParOctasphere".nativeClass(Module.PAR, prefix = "par_octasphere_", binding = PAR_BINDING.delegate("ParShapes.getLibrary()", "ParShapes.LIBRARY_CONFIG")) {
 
     ints("PAR_OCTASPHERE_MAX_SUBDIVISIONS".."5")
 

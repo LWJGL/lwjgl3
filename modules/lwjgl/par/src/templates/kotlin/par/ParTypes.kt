@@ -6,6 +6,14 @@ package par
 
 import org.lwjgl.generator.*
 
+val PAR_BINDING = simpleBinding(
+    Module.PAR,
+    libraryExpression = """Configuration.PAR_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_par"))""",
+    bundledWithLWJGL = true,
+    setupAllocator = true,
+    exportSymbols = true
+)
+
 // par_octasphere
 
 val par_octasphere_uv_mode = "par_octasphere_uv_mode".enum

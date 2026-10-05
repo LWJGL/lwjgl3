@@ -7,17 +7,7 @@ package par.templates
 import org.lwjgl.generator.*
 import par.*
 
-val par_streamlines = "ParStreamlines".nativeClass(Module.PAR, prefix = "parsl_", prefixConstant = "PARSL_") {
-    nativeDirective(
-        """#include "lwjgl_malloc.h"
-#define PAR_MALLOC(T, N) ((T*) org_lwjgl_malloc(N * sizeof(T)))
-#define PAR_CALLOC(T, N) ((T*) org_lwjgl_calloc(N, sizeof(T)))
-#define PAR_REALLOC(T, BUF, N) ((T*) org_lwjgl_realloc(BUF, sizeof(T) * N))
-#define PAR_FREE(BUF) org_lwjgl_free(BUF)
-DISABLE_WARNINGS()
-#define PAR_STREAMLINES_IMPLEMENTATION
-#include "par_streamlines.h"
-ENABLE_WARNINGS()""")
+val par_streamlines = "ParStreamlines".nativeClass(Module.PAR, prefix = "parsl_", prefixConstant = "PARSL_", binding = PAR_BINDING.delegate("ParShapes.getLibrary()", "ParShapes.LIBRARY_CONFIG")) {
 
     "parsl_u_mode".enum(
         "PAR_U_MODE_NORMALIZED_DISTANCE",

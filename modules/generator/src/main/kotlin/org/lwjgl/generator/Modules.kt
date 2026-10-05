@@ -558,7 +558,6 @@ enum class Module(
         "par",
         "org.lwjgl.util.par",
         "Contains bindings to the ${url("https://github.com/prideout/par", "par")} library.",
-        library = JNILibrary.create("LibPar", setupAllocator = true),
         binderConfigOwner = "ParShapes"
     ),
     REMOTERY(
