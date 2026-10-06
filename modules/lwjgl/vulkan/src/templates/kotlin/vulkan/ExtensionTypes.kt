@@ -1585,7 +1585,7 @@ val VkImportMemoryWin32HandleInfoNV = struct(Module.VULKAN, "VkImportMemoryWin32
     Expression("#STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkExternalMemoryHandleTypeFlagsNV("handleType")
-    HANDLE("handle")
+    nullable..HANDLE("handle")
 }
 
 val VkExportMemoryWin32HandleInfoNV = struct(Module.VULKAN, "VkExportMemoryWin32HandleInfoNV") {
@@ -1857,8 +1857,8 @@ val VkImportMemoryWin32HandleInfoKHR = struct(Module.VULKAN, "VkImportMemoryWin3
     Expression("#STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkExternalMemoryHandleTypeFlagBits("handleType")
-    HANDLE("handle")
-    LPCWSTR("name")
+    nullable..HANDLE("handle")
+    nullable..LPCWSTR("name")
 }
 
 val VkExportMemoryWin32HandleInfoKHR = struct(Module.VULKAN, "VkExportMemoryWin32HandleInfoKHR") {
@@ -1942,8 +1942,8 @@ val VkImportSemaphoreWin32HandleInfoKHR = struct(Module.VULKAN, "VkImportSemapho
     VkSemaphore("semaphore")
     VkSemaphoreImportFlags("flags")
     VkExternalSemaphoreHandleTypeFlagBits("handleType")
-    HANDLE("handle")
-    LPCWSTR("name")
+    nullable..HANDLE("handle")
+    nullable..LPCWSTR("name")
 }
 
 val VkExportSemaphoreWin32HandleInfoKHR = struct(Module.VULKAN, "VkExportSemaphoreWin32HandleInfoKHR") {
@@ -2400,8 +2400,8 @@ val VkImportFenceWin32HandleInfoKHR = struct(Module.VULKAN, "VkImportFenceWin32H
     VkFence("fence")
     VkFenceImportFlags("flags")
     VkExternalFenceHandleTypeFlagBits("handleType")
-    HANDLE("handle")
-    LPCWSTR("name")
+    nullable..HANDLE("handle")
+    nullable..LPCWSTR("name")
 }
 
 val VkExportFenceWin32HandleInfoKHR = struct(Module.VULKAN, "VkExportFenceWin32HandleInfoKHR") {
