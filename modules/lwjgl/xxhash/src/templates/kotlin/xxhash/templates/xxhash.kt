@@ -7,19 +7,7 @@ package xxhash.templates
 import org.lwjgl.generator.*
 import xxhash.*
 
-val xxhash = "XXHash".nativeClass(Module.XXHASH, prefix = "XXH", prefixMethod = "XXH") {
-    nativeDirective(
-        """DISABLE_WARNINGS()
-#include "lwjgl_malloc.h"
-#if defined(LWJGL_x64)
-    #include "xxh_x86dispatch.c"
-    #include "xxh_x86dispatch.h"
-#else
-    #define XXH_INLINE_ALL
-    #include "xxhash.h"
-#endif
-ENABLE_WARNINGS()""")
-
+val xxhash = "XXHash".nativeClass(Module.XXHASH, prefix = "XXH", prefixMethod = "XXH", binding = XXHASH_BINDING) {
     XXH_errorcode.values(
         "OK",
         "ERROR"
@@ -330,13 +318,20 @@ ENABLE_WARNINGS()""")
         XXH128_canonical_t.const.p("src")
     )
 
-    void(
-        "3_INITSTATE",
+    customMethod("""
+    /** {@code void XXH3_INITSTATE(XXH3_state_t * statePtr)} */
+    public static void nXXH3_INITSTATE(long statePtr) {
+        memPutLong(statePtr + XXH3State.SEED, 0L);
+        memPutAddress(statePtr + XXH3State.EXTSECRET, NULL);
+    }
 
-        XXH3_state_t.p("statePtr")
-    )
+    /** {@code void XXH3_INITSTATE(XXH3_state_t * statePtr)} */
+    public static void XXH3_INITSTATE(@NativeType("XXH3_state_t *") XXH3State statePtr) {
+        nXXH3_INITSTATE(statePtr.address());
+    }
+    """)
 
-    XXH128_hash_t(
+    NativeName("XXH3_128bits_withSeed")..XXH128_hash_t(
         "128",
 
         void.const.p("data"),

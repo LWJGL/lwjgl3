@@ -39,7 +39,7 @@
 
                 <source/>
                 <fileset dir="." includes="${src.generated}/*" if:true="@{simple}"/>
-                <fileset dir="." includes="${src.main}/*.c*" if:true="@{simple}" if:set="native-exports"/>
+                <fileset dir="." includes="${src.main}/*.c*" if:true="@{simple}"/>
 
                 <regexpmapper from="([\w\-]+)\.(?:c|cc|cpp|S)$" to="\1.o"/>
             </apply>
@@ -72,9 +72,6 @@
 
             <local name="dest"/>
             <property name="dest" value="${bin.native}/@{module}@{suffix}"/>
-
-            <local name="native-exports"/>
-            <available file="${bin.native}/@{module}/version.script" type="file" property="native-exports"/>
 
             <beforeCompile/>
             <compile lang="@{lang}" flags="@{flags}" simple="@{simple}">
@@ -329,7 +326,12 @@
         </build>
 
         <!-- xxHash -->
-        <build module="xxhash" if:true="${binding.xxhash}"/>
+        <build module="xxhash" simple="false" if:true="${binding.xxhash}">
+            <source>
+                <arg value="-I${src.main.rel}"/>
+                <fileset dir="." includes="${src.main}/lwjgl_*.c"/>
+            </source>
+        </build>
 
         <!-- yoga -->
         <build module="yoga" flags="" lang="c++" if:true="${binding.yoga}">

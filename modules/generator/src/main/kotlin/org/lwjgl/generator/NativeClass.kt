@@ -156,6 +156,9 @@ abstract class SimpleBinding(
     /** Generates linker export files for a library compiled inside LWJGL. */
     val exportSymbols: Boolean = false
 ) : APIBinding(module, "*", ffmConfigExpression = ffmConfigExpression) {
+    /** Additional native exports, keyed by target architecture. */
+    open val extraSymbols: Map<String, Set<String>> = emptyMap()
+
     override fun PrintWriter.generateJava() = Unit
     override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
         if (function.hasFFM && !function.hasFFMFunctionAddress) return

@@ -5,6 +5,52 @@
 package xxhash
 
 import org.lwjgl.generator.*
+import java.io.*
+
+val XXHASH_BINDING = object : SimpleBinding(
+    Module.XXHASH,
+    "XXHASH",
+    setupAllocator = true,
+    exportSymbols = true
+) {
+    override val extraSymbols = mapOf("x64" to setOf(
+        "XXH3_64bits_dispatch",
+        "XXH3_64bits_withSeed_dispatch",
+        "XXH3_64bits_withSecret_dispatch",
+        "XXH3_64bits_update_dispatch",
+        "XXH3_128bits_dispatch",
+        "XXH3_128bits_withSeed_dispatch",
+        "XXH3_128bits_withSecret_dispatch",
+        "XXH3_128bits_update_dispatch"
+    ))
+
+    override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
+        with(writer) {
+            println("""
+    private static final SharedLibrary XXHASH = new SharedLibrary.Delegate(Library.loadNative(XXHash.class, "org.lwjgl.xxhash", Configuration.XXHASH_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_xxhash")), true)) {
+        @Override
+        public long getFunctionAddress(ByteBuffer functionName) {
+            return getFunctionAddress(memASCII(memAddress(functionName)));
+        }
+
+        @Override
+        public long getFunctionAddress(CharSequence functionName) {
+            // Prefer upstream dispatch entry points when the library provides them.
+            long address = functionName.toString().startsWith("XXH3_") ? library.getFunctionAddress(functionName + "_dispatch") : NULL;
+            return address == NULL ? library.getFunctionAddress(functionName) : address;
+        }
+    };
+
+    static { apiSetupAllocator(XXHASH); }""")
+            generateBindingInterface(nativeClass)
+            println("""
+    /** Returns the xxhash {@link SharedLibrary}. */
+    public static SharedLibrary getLibrary() {
+        return XXHASH;
+    }""")
+        }
+    }
+}
 
 val XXH32_hash_t = typedef(uint32_t, "XXH32_hash_t")
 val XXH64_hash_t = typedef(uint64_t, "XXH64_hash_t")

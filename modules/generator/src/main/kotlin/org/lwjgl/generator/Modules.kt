@@ -814,7 +814,6 @@ git branch -D @{-1}""")}"""}()}
             url("https://github.com/Cyan4973/xxHash", "Source Repository"),
         )}
         """,
-        library = JNILibrary.create("LibXXHash", setupAllocator = true),
         binderConfigOwner = "XXHash"
     ),
     YOGA(

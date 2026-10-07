@@ -301,6 +301,9 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
         }
 
         if (symbols.isNotEmpty() && nativeBuild != null) {
+            classes.mapNotNull { it.binding as? SimpleBinding }.filter { it.exportSymbols }.forEach { binding ->
+                binding.extraSymbols[nativeBuild.arch]?.let(symbols::addAll)
+            }
             generateNativeSymbols(nativeBuild, module, symbols)
         }
     }
