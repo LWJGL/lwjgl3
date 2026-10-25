@@ -1270,7 +1270,8 @@ class Func(
 
             // Transform the AutoSize parameter, if there is one
             getParams(hasReference<AutoSize>(param)).forEach {
-                transforms[it] = Expression1Transform
+                val factor = it.get<AutoSize>().factor
+                transforms[it] = if (factor == null) Expression1Transform else ExpressionTransform(factor.scale("1"))
             }
 
             // Transform the returnValue parameter
