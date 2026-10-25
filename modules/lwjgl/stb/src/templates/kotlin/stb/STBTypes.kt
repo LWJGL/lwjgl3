@@ -73,7 +73,7 @@ val stbir_filter = "stbir_filter".enumType
 val stbir_pixel_layout = "stbir_pixel_layout".enumType
 
 val stbir_input_callback = Module.STB.callback {
-    void(
+    void.const.p(
         "STBIRInputCallback",
 
         nullable..void.p("optional_output"),
@@ -93,7 +93,6 @@ val stbir_output_callback = Module.STB.callback {
 
         void.const.p("output_ptr"),
         int("num_pixels"),
-        int("x"),
         int("y"),
         nullable..opaque_p("context"),
 
