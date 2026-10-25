@@ -1153,7 +1153,7 @@ val GL45C = "GL45C".nativeClassGL("GL45C") {
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLfloat.p("params")
     )
 
@@ -1162,7 +1162,7 @@ val GL45C = "GL45C".nativeClassGL("GL45C") {
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("3", "params")..GLsizei("bufSize"),
         ReturnParam..GLdouble.p("params")
     )
 
@@ -1171,7 +1171,7 @@ val GL45C = "GL45C".nativeClassGL("GL45C") {
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLint.p("params")
     )
 
@@ -1180,7 +1180,7 @@ val GL45C = "GL45C".nativeClassGL("GL45C") {
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLuint.p("params")
     )
 }

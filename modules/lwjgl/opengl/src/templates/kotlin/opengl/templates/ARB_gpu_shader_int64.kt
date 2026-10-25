@@ -127,7 +127,7 @@ val ARB_gpu_shader_int64 = "ARBGPUShaderInt64".nativeClassGL("ARB_gpu_shader_int
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("3", "params")..GLsizei("bufSize"),
         ReturnParam..GLint64.p("params")
     )
 
@@ -136,7 +136,7 @@ val ARB_gpu_shader_int64 = "ARBGPUShaderInt64".nativeClassGL("ARB_gpu_shader_int
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("3", "params")..GLsizei("bufSize"),
         ReturnParam..GLuint64.p("params")
     )
 }

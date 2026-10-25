@@ -201,7 +201,7 @@ val ARB_robustness = "ARBRobustness".nativeClassGL("ARB_robustness", postfix = A
 
         src["program"],
         src["location"],
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLfloat.p("params")
     )
 
@@ -211,7 +211,7 @@ val ARB_robustness = "ARBRobustness".nativeClassGL("ARB_robustness", postfix = A
 
         src["program"],
         src["location"],
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLint.p("params")
     )
 
@@ -221,7 +221,7 @@ val ARB_robustness = "ARBRobustness".nativeClassGL("ARB_robustness", postfix = A
 
         src["program"],
         src["location"],
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLuint.p("params")
     )
 
@@ -231,7 +231,7 @@ val ARB_robustness = "ARBRobustness".nativeClassGL("ARB_robustness", postfix = A
 
         src["program"],
         src["location"],
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("3", "params")..GLsizei("bufSize"),
         ReturnParam..GLdouble.p("params")
     )
 }
