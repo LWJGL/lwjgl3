@@ -422,7 +422,7 @@ MSDF_API void msdf_contour_free(msdf_contour_handle contour) {
 // msdf_segment
 
 MSDF_API int msdf_segment_alloc(const int type, msdf_segment_handle* segment) {
-    if(type < 0 || type >= MSDF_SEGMENT_TYPE_MAX) {
+    if(type < 0 || type > MSDF_SEGMENT_TYPE_MAX) {
         return MSDF_ERR_INVALID_TYPE;
     }
     if(segment == nullptr) {
@@ -866,7 +866,7 @@ MSDF_API int msdf_render_sdf(msdf_bitmap_t* output, msdf_bitmap_t* sdf) {
             break;
         case MSDF_BITMAP_TYPE_MTSDF:
             switch (sdf->type) {
-                case MSDF_BITMAP_TYPE_MSDF:
+                case MSDF_BITMAP_TYPE_MTSDF:
                     msdfgen::renderSDF(*static_cast<msdfgen::Bitmap<float, 4>*>(output->handle), *static_cast<const msdfgen::Bitmap<float, 4>*>(sdf->handle));
                     return MSDF_SUCCESS;
             }

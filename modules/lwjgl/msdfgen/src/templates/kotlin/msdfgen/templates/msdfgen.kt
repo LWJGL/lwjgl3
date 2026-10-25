@@ -101,7 +101,7 @@ val msdfGen = "MSDFGen".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMetho
     void(
         "bitmap_free",
 
-        msdf_bitmap.p("bitmap")
+        nullable..msdf_bitmap.p("bitmap")
     )
 
     // msdf_shape
@@ -237,7 +237,7 @@ val msdfGen = "MSDFGen".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMetho
     void(
         "shape_free",
 
-        msdf_shape_handle("shape")
+        nullable..msdf_shape_handle("shape")
     )
 
     // msdf_contour
@@ -310,7 +310,7 @@ val msdfGen = "MSDFGen".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMetho
     void(
         "contour_free",
 
-        msdf_contour_handle("contour")
+        nullable..msdf_contour_handle("contour")
     )
 
     // msdf_segment
@@ -414,7 +414,7 @@ val msdfGen = "MSDFGen".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefixMetho
     void(
         "segment_free",
 
-        msdf_segment_handle("segment")
+        nullable..msdf_segment_handle("segment")
     )
 
     // Error correction functions
