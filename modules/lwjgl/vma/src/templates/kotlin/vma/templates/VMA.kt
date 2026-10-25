@@ -409,7 +409,7 @@ ENABLE_WARNINGS()"""
         VmaAllocation("allocation")
     )
 
-    void(
+    VkResult(
         "FlushAllocation",
 
         VmaAllocator("allocator"),
@@ -418,7 +418,7 @@ ENABLE_WARNINGS()"""
         VkDeviceSize("size")
     )
 
-    void(
+    VkResult(
         "InvalidateAllocation",
 
         VmaAllocator("allocator"),

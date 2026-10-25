@@ -126,7 +126,8 @@ val VmaVulkanFunctions = struct(Module.VMA, "VmaVulkanFunctions", skipBuffer = t
             .vkGetPhysicalDeviceMemoryProperties2KHR(ic.vkGetPhysicalDeviceMemoryProperties2 != NULL ? ic.vkGetPhysicalDeviceMemoryProperties2 : ic.vkGetPhysicalDeviceMemoryProperties2KHR)
             .vkGetDeviceBufferMemoryRequirements(dc.vkGetDeviceBufferMemoryRequirements != NULL ? dc.vkGetDeviceBufferMemoryRequirements : dc.vkGetDeviceBufferMemoryRequirementsKHR)
             .vkGetDeviceImageMemoryRequirements(dc.vkGetDeviceImageMemoryRequirements != NULL ? dc.vkGetDeviceImageMemoryRequirements : dc.vkGetDeviceImageMemoryRequirementsKHR)
-            .vkGetMemoryWin32HandleKHR(dc.vkGetMemoryWin32HandleKHR);
+            .vkGetMemoryWin32HandleKHR(dc.vkGetMemoryWin32HandleKHR)
+            .vkGetPhysicalDeviceProperties2KHR(ic.vkGetPhysicalDeviceProperties2 != NULL ? ic.vkGetPhysicalDeviceProperties2 : ic.vkGetPhysicalDeviceProperties2KHR);
         return this;
     }""")
 }
