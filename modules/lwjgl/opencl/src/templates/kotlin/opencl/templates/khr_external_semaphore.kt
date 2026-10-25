@@ -26,6 +26,17 @@ val khr_external_semaphore = "KHRExternalSemaphore".nativeClassCL("khr_external_
     IntConstant(
         "SEMAPHORE_EXPORTABLE_KHR"..0x2054
     )
+
+    cl_int(
+        "GetSemaphoreHandleForTypeKHR",
+
+        cl_semaphore_khr("sema_object"),
+        cl_device_id("device"),
+        cl_external_semaphore_handle_type_khr("handle_type"),
+        AutoSize("handle_ptr")..size_t("handle_size"),
+        nullable..void.p("handle_ptr"),
+        Check(1)..nullable..size_t.p("handle_size_ret")
+    )
 }
 
 val khr_external_semaphore_opaque_fd = "KHRExternalSemaphoreOpaqueFD".nativeClassCL("khr_external_semaphore_opaque_fd", KHR) {
