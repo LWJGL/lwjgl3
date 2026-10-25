@@ -84,7 +84,7 @@ val SQLINTERVAL = typedef(int, "SQLINTERVAL")
 val SQL_INTERVAL_STRUCT = struct(Module.ODBC, "SQL_INTERVAL_STRUCT") {
     SQLINTERVAL("interval_type")
     SQLSMALLINT("interval_sign")
-    struct {
+    union {
         SQL_YEAR_MONTH_STRUCT("year_month")
         SQL_DAY_SECOND_STRUCT("day_second")
     }("intval")
