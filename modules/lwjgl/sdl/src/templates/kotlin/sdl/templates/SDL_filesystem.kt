@@ -32,6 +32,10 @@ val SDL_filesystem = "SDLFileSystem".nativeClassSDL("SDL_filesystem") {
         "PATHTYPE_OTHER".enum
     )
 
+    IntConstant(
+        "GLOB_CASEINSENSITIVE".."1 << 0"
+    )
+
     EnumConstant(
         "ENUM_CONTINUE".enum("0"),
         "ENUM_SUCCESS".enum,
