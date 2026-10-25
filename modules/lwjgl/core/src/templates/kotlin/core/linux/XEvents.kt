@@ -207,6 +207,7 @@ val XEvent = union(Module.CORE_LINUX, "XEvent", mutable = false) {
 		XAnyEvent copy "serial"
 		XAnyEvent copy "send_event"
 		XAnyEvent copy "display"
+		Window("event")
 		XAnyEvent copy "window"
 		int("x")
 		int("y")
@@ -329,7 +330,7 @@ val XEvent = union(Module.CORE_LINUX, "XEvent", mutable = false) {
 		XAnyEvent copy "window"
 		Atom("message_type")
 		int("format")
-		struct {
+		union {
 			char("b")[20]
 			short("s")[10]
 			long("l")[5]

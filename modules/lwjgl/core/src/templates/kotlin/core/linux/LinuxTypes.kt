@@ -64,6 +64,8 @@ val epoll_data_t = union(Module.CORE_LINUX, "EpollData", nativeName = "epoll_dat
 }
 
 val epoll_event = struct(Module.CORE_LINUX, "EpollEvent", nativeName = "struct epoll_event") {
+    pack("Platform.getArchitecture() == Platform.Architecture.X64 ? 1 : DEFAULT_PACK_ALIGNMENT")
+
     uint32_t("events")
     epoll_data_t("data")
 }
@@ -96,7 +98,7 @@ val sockaddr = struct(Module.CORE_LINUX, "Sockaddr", nativeName = "struct sockad
 }
 
 val cmsghdr = struct(Module.CORE_LINUX, "CMsghdr", nativeName = "struct cmsghdr") {
-    socklen_t("cmsg_len")
+    size_t("cmsg_len")
     int("cmsg_level")
     int("cmsg_type")
     char("cmsg_data")[0]
