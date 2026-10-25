@@ -114,6 +114,19 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
     )
 
     hb_bool_t(
+        "color_has_paint",
+
+        hb_face_t.p("face")
+    )
+
+    hb_bool_t(
+        "color_glyph_has_paint",
+
+        hb_face_t.p("face"),
+        hb_codepoint_t("glyph")
+    )
+
+    hb_bool_t(
         "color_has_svg",
 
         hb_face_t.p("face")
@@ -348,6 +361,18 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
         AutoSize("language_tags")..unsigned_int("language_count"),
         hb_tag_t.const.p("language_tags"),
         Check(1)..nullable..unsigned_int.p("language_index")
+    )
+
+    hb_bool_t(
+        "layout_script_select_language2",
+
+        hb_face_t.p("face"),
+        hb_tag_t("table_tag"),
+        unsigned_int("script_index"),
+        AutoSize("language_tags")..unsigned_int("language_count"),
+        hb_tag_t.const.p("language_tags"),
+        Check(1)..nullable..unsigned_int.p("language_index"),
+        Check(1)..nullable..hb_tag_t.p("chosen_language")
     )
 
     hb_bool_t(

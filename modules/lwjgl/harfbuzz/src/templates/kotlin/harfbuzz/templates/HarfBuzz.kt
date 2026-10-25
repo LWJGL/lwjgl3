@@ -3004,7 +3004,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         nullable..opaque_p("paint_data")
     )
 
-    void(
+    hb_bool_t(
         "paint_color_glyph",
 
         hb_paint_funcs_t.p("funcs"),

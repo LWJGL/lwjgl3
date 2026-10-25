@@ -595,7 +595,7 @@ val hb_font_draw_glyph_or_fail_func_t = Module.HARFBUZZ.callback {
 
 // TODO: remove in LWJGL 4
 val hb_font_paint_glyph_func_t = Module.HARFBUZZ.callback {
-    void(
+    hb_bool_t(
         "hb_font_paint_glyph_func_t",
 
         hb_font_t.p("font"),
@@ -659,7 +659,7 @@ val hb_paint_pop_transform_func_t = Module.HARFBUZZ.callback {
 }
 
 val hb_paint_color_glyph_func_t = Module.HARFBUZZ.callback {
-    void(
+    hb_bool_t(
         "hb_paint_color_glyph_func_t",
 
         hb_paint_funcs_t.p("funcs"),
@@ -935,7 +935,7 @@ val hb_paint_pop_group_func_t = Module.HARFBUZZ.callback {
 }
 
 val hb_paint_custom_palette_color_func_t = Module.HARFBUZZ.callback {
-    void(
+    hb_bool_t(
         "hb_paint_custom_palette_color_func_t",
 
         hb_paint_funcs_t.p("funcs"),
@@ -953,9 +953,9 @@ val hb_paint_sweep_gradient_tile_func_t = Module.HARFBUZZ.callback {
         "hb_paint_sweep_gradient_tile_func_t",
 
         float("a0"),
-        hb_color_t.p("c0"),
+        hb_color_t("c0"),
         float("a1"),
-        hb_color_t.p("c1"),
+        hb_color_t("c1"),
         nullable..opaque_p("user_data"),
 
         nativeType = "hb_paint_sweep_gradient_tile_func_t"

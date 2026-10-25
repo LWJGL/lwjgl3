@@ -188,7 +188,7 @@ val hb_raster = "HarfBuzzRaster".nativeClass(Module.HARFBUZZ, prefix = "HB_RASTE
     hb_draw_funcs_t.p(
         "draw_get_funcs",
 
-        void()
+        hb_raster_draw_t.const.p("draw")
     )
 
     void(
@@ -196,13 +196,25 @@ val hb_raster = "HarfBuzzRaster".nativeClass(Module.HARFBUZZ, prefix = "HB_RASTE
 
         hb_raster_draw_t.p("draw"),
         hb_font_t.p("font"),
-        hb_codepoint_t("glyph"),
-        float("pen_x"),
-        float("pen_y")
+        hb_codepoint_t("glyph")
+    )
+
+    hb_bool_t(
+        "draw_glyph_or_fail",
+
+        hb_raster_draw_t.p("draw"),
+        hb_font_t.p("font"),
+        hb_codepoint_t("glyph")
     )
 
     hb_raster_image_t.p(
         "draw_render",
+
+        hb_raster_draw_t.p("draw")
+    )
+
+    void(
+        "draw_clear",
 
         hb_raster_draw_t.p("draw")
     )
@@ -317,6 +329,38 @@ val hb_raster = "HarfBuzzRaster".nativeClass(Module.HARFBUZZ, prefix = "HB_RASTE
         hb_color_t("foreground")
     )
 
+    hb_color_t(
+        "paint_get_foreground",
+
+        hb_raster_paint_t.const.p("paint")
+    )
+
+    void(
+        "paint_set_background",
+
+        hb_raster_paint_t.p("paint"),
+        hb_color_t("background")
+    )
+
+    hb_color_t(
+        "paint_get_background",
+
+        hb_raster_paint_t.const.p("paint")
+    )
+
+    void(
+        "paint_set_palette",
+
+        hb_raster_paint_t.p("paint"),
+        unsigned("palette")
+    )
+
+    unsigned(
+        "paint_get_palette",
+
+        hb_raster_paint_t.const.p("paint")
+    )
+
     void(
         "paint_clear_custom_palette_colors",
 
@@ -334,23 +378,33 @@ val hb_raster = "HarfBuzzRaster".nativeClass(Module.HARFBUZZ, prefix = "HB_RASTE
     hb_paint_funcs_t.p(
         "paint_get_funcs",
 
-        void()
+        hb_raster_paint_t.const.p("paint")
     )
 
-    hb_bool_t(
+    void(
         "paint_glyph",
 
         hb_raster_paint_t.p("paint"),
         hb_font_t.p("font"),
-        hb_codepoint_t("glyph"),
-        float("pen_x"),
-        float("pen_y"),
-        unsigned_int("palette"),
-        hb_color_t("foreground")
+        hb_codepoint_t("glyph")
+    )
+
+    hb_bool_t(
+        "paint_glyph_or_fail",
+
+        hb_raster_paint_t.p("paint"),
+        hb_font_t.p("font"),
+        hb_codepoint_t("glyph")
     )
 
     hb_raster_image_t.p(
         "paint_render",
+
+        hb_raster_paint_t.p("paint")
+    )
+
+    void(
+        "paint_clear",
 
         hb_raster_paint_t.p("paint")
     )
