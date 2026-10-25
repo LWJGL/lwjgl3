@@ -31,7 +31,9 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
 
         Check("vertex_count")..unsigned_int.p("destination"),
         nullable..unsigned_int.const.p("indices"),
-        AutoSize("indices")..size_t("index_count"),
+        AutoSize("indices", factor = AutoSizeFactor.custom {
+            "indices == null ? vertex_count : $it" to it
+        })..size_t("index_count"),
         size_t("vertex_count"),
         meshopt_Stream.const.p("streams"),
         AutoSize("streams")..size_t("stream_count")
@@ -42,7 +44,9 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
 
         Check("vertex_count")..unsigned_int.p("destination"),
         nullable..unsigned_int.const.p("indices"),
-        AutoSize("indices")..size_t("index_count"),
+        AutoSize("indices", factor = AutoSizeFactor.custom {
+            "indices == null ? vertex_count : $it" to it
+        })..size_t("index_count"),
         Check("vertex_count * (vertex_positions_stride >>> 2)")..float.const.p("vertex_positions"),
         size_t("vertex_count"),
         size_t("vertex_positions_stride"),
@@ -288,7 +292,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         nullable..unsigned_int.const.p("vertices"),
         AutoSize("vertices")..size_t("vertex_count"),
         unsigned_char.const.p("triangles"),
-        AutoSize("triangles")..size_t("triangle_count")
+        AutoSize(3, "triangles")..size_t("triangle_count")
     )
 
     size_t(
@@ -301,10 +305,10 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
     int(
         "decodeMeshlet",
 
-        Check("vertex_count * vertex_size")..nullable..void.p("vertices"),
+        Check("(vertex_count * vertex_size + 3) & ~3L")..nullable..void.p("vertices"),
         size_t("vertex_count"),
         size_t("vertex_size"),
-        Check("triangle_count * triangle_size")..void.p("triangles"),
+        Check("(triangle_count * triangle_size + 3) & ~3L")..void.p("triangles"),
         size_t("triangle_count"),
         size_t("triangle_size"),
         unsigned_char.const.p("buffer"),
@@ -314,10 +318,10 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
     int(
         "decodeMeshletRaw",
 
-        nullable..unsigned_int.p("vertices"),
-        AutoSize("vertices")..size_t("vertex_count"),
-        unsigned_int.p("triangles"),
-        AutoSize("triangles")..size_t("triangle_count"),
+        Check("(vertex_count + 3) & ~3L")..nullable..unsigned_int.p("vertices"),
+        size_t("vertex_count"),
+        Check("(triangle_count + 3) & ~3L")..unsigned_int.p("triangles"),
+        size_t("triangle_count"),
         unsigned_char.const.p("buffer"),
         AutoSize("buffer")..size_t("buffer_size")
     )
@@ -826,7 +830,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         Unsafe..int.p("omm_indices"),
         unsigned_int.const.p("indices"),
         AutoSize("indices")..size_t("index_count"),
-        Check("vertex_count * vertex_uvs_stride")..float.const.p("vertex_uvs"),
+        Check("vertex_count * (vertex_uvs_stride >>> 2)")..float.const.p("vertex_uvs"),
         size_t("vertex_count"),
         size_t("vertex_uvs_stride"),
         unsigned_int("texture_width"),
@@ -844,7 +848,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         Check(2)..float.const.p("uv0"),
         Check(2)..float.const.p("uv1"),
         Check(2)..float.const.p("uv2"),
-        Check("texture_pitch * texture_height")..unsigned_char.const.p("texture_data"),
+        Check("(texture_height - 1L) * texture_pitch + (texture_width - 1L) * texture_stride + 1L")..unsigned_char.const.p("texture_data"),
         size_t("texture_stride"),
         size_t("texture_pitch"),
         unsigned_int("texture_width"),
@@ -887,6 +891,11 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
      */
     //void generateTangents(float* result, const unsigned int* indices, size_t index_count, const float* vertex_positions, size_t vertex_count, size_t vertex_positions_stride, const float* vertex_normals, size_t vertex_normals_stride, const float* vertex_uvs, size_t vertex_uvs_stride, unsigned int options);
 
+    IntConstant(
+        "TangentCompatible".."1 << 0",
+        "TangentZeroFallback".."1 << 1"
+    )
+
     void(
         "generateTangents",
 
@@ -917,7 +926,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         int("N")
     )
 
-    NativeName("meshopt_quantizeHalf")..internal..short(
+    NativeName("meshopt_quantizeHalf")..internal..unsigned_short(
         "quantizeHalf_ref",
 
         float("v")
