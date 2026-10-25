@@ -72,6 +72,7 @@ val OpusMultistream = "OpusMultistream".nativeClass(Module.OPUS, prefix = "OPUS"
         OpusMSEncoder.p("st"),
         opus_int32("Fs"),
         AutoSize("mapping")..int("channels"),
+        int("mapping_family"),
         Check(1)..int.p("streams"),
         Check(1)..int.p("coupled_streams"),
         unsigned_char.const.p("mapping"),
