@@ -131,10 +131,6 @@ class AutoSizeResultParam(val expression: String?) : ParameterModifier {
                     throw IllegalArgumentException("The AutoSizeResult modifier on output parameters can only be applied to integer pointer types.")
                 }
             }
-
-            require(!(param has nullable)) {
-                "The AutoSizeResult modifier cannot be applied to nullable parameters."
-            }
         } else {
             if (param.nativeType.mapping.nativeMethodType.isPrimitive) {
                 when (param.nativeType.mapping) {

@@ -346,6 +346,8 @@ class Func(
             if (it.has<AutoSizeResultParam>()) {
                 if (!returns.nativeType.isPointerData)
                     it.error("Return type is not an array: AutoSizeResult")
+                if (it.has(nullable) && (!it.isAutoSizeResultOut || getParams { param -> param.isAutoSizeResultOut }.count() != 1))
+                    it.error("Multiple AutoSizeResult parameters must not be nullable.")
             }
 
             if (it.isBufferPointer
