@@ -419,7 +419,7 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
         opaque_p("object"),
         charUTF8.const.p("key"),
         RENDERDOC_AnnotationType("valueType"),
-        AutoSize("value")..uint32_t("valueVectorWidth"),
+        uint32_t("valueVectorWidth"),
         nullable..RENDERDOC_AnnotationValue.const.p("value")
     )
 
@@ -430,7 +430,7 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
         opaque_p("queueOrCommandBuffer"),
         charUTF8.const.p("key"),
         RENDERDOC_AnnotationType("valueType"),
-        AutoSize("value")..uint32_t("valueVectorWidth"),
+        uint32_t("valueVectorWidth"),
         nullable..RENDERDOC_AnnotationValue.const.p("value")
     )
 }
