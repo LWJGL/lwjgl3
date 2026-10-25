@@ -48,7 +48,7 @@ val EXT_robustness = "EXTRobustness".nativeClassGLES("EXT_robustness", postfix =
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLfloat.p("params")
     )
 
@@ -57,7 +57,7 @@ val EXT_robustness = "EXTRobustness".nativeClassGLES("EXT_robustness", postfix =
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLint.p("params")
     )
 }

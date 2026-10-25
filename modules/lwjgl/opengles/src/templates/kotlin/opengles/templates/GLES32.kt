@@ -481,7 +481,7 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
         ReturnParam..GLfloat.p("params")
     )
 
@@ -490,8 +490,8 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
-        ReturnParam..GLfloat.p("params")
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
+        ReturnParam..GLint.p("params")
     )
 
     void(
@@ -499,8 +499,8 @@ val GLES32 = "GLES32".nativeClassGLES("GLES32", postfix = "") {
 
         GLuint("program"),
         GLint("location"),
-        AutoSize("params")..GLsizei("bufSize"),
-        ReturnParam..GLfloat.p("params")
+        AutoSizeShl("2", "params")..GLsizei("bufSize"),
+        ReturnParam..GLuint.p("params")
     )
 
     // OES_sample_shading

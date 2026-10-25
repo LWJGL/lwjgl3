@@ -602,7 +602,7 @@ val NV_path_rendering = "NVPathRendering".nativeClassGLES("NV_path_rendering", p
         PathGlyphsNV["fontStyle"],
         GLuint("pathParameterTemplate"),
         GLfloat("emScale"),
-        GLuint("baseAndCount")
+        Check(2)..GLuint.p("baseAndCount")
     )
 
     IgnoreMissing..void(
