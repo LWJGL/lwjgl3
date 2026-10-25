@@ -24,4 +24,10 @@ val QCOM_shading_rate = "QCOMShadingRate".nativeClassGLES("QCOM_shading_rate", p
         "SHADING_RATE_4X2_PIXELS_QCOM"..0x96AC,
         "SHADING_RATE_4X4_PIXELS_QCOM"..0x96AE
     )
+
+    void(
+        "ShadingRateQCOM",
+
+        GLenum("rate"),
+    )
 }
