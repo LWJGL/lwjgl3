@@ -62,14 +62,14 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     id(
         "object_copy",
 
-        id("obj"),
+        nullable..id("obj"),
         size_t("size")
     )
 
     id(
         "object_dispose",
 
-        id("obj")
+        nullable..id("obj")
     )
 
     Class(
@@ -83,6 +83,12 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
         nullable..id("obj"),
         Class("cls")
+    )
+
+    BOOL(
+        "object_isClass",
+
+        nullable..id("obj")
     )
 
     charUTF8.const.p(
@@ -107,25 +113,41 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     void(
         "object_setIvar",
 
-        id("obj"),
+        nullable..id("obj"),
         Ivar("ivar"),
-        id("value")
+        nullable..id("value")
+    )
+
+    void(
+        "object_setIvarWithStrongDefault",
+
+        nullable..id("obj"),
+        Ivar("ivar"),
+        nullable..id("value")
     )
 
     Ivar(
         "object_setInstanceVariable",
 
-        id("obj"),
+        nullable..id("obj"),
         charUTF8.const.p("name"),
-        Unsafe..void.p("value")
+        Unsafe..nullable..void.p("value")
+    )
+
+    Ivar(
+        "object_setInstanceVariableWithStrongDefault",
+
+        nullable..id("obj"),
+        charUTF8.const.p("name"),
+        Unsafe..nullable..void.p("value")
     )
 
     Ivar(
         "object_getInstanceVariable",
 
-        id("obj"),
+        nullable..id("obj"),
         charUTF8.const.p("name"),
-        Check(1)..void.p.p("outValue")
+        Check(1)..nullable..void.p.p("outValue")
     )
 
     // Obtaining Class Definitions
@@ -148,7 +170,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         charUTF8.const.p("name")
     )
 
-    Class(
+    Nonnull..Class(
         "objc_getRequiredClass",
 
         charUTF8.const.p("name")
@@ -164,12 +186,12 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     Class.p(
         "objc_copyClassList",
 
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     // Working with Classes
 
-    charUTF8.const.p(
+    Nonnull..charUTF8.const.p(
         "class_getName",
 
         nullable..Class("cls")
@@ -192,13 +214,13 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     int(
         "class_getVersion",
 
-        Class("cls")
+        nullable..Class("cls")
     )
 
     void(
         "class_setVersion",
 
-        Class("cls"),
+        nullable..Class("cls"),
         int("version")
     )
 
@@ -211,14 +233,14 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     Ivar(
         "class_getInstanceVariable",
 
-        Class("cls"),
+        nullable..Class("cls"),
         charUTF8.const.p("name")
     )
 
     Ivar(
         "class_getClassVariable",
 
-        Class("cls"),
+        nullable..Class("cls"),
         charUTF8.const.p("name")
     )
 
@@ -226,20 +248,20 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         "class_copyIvarList",
 
         nullable..Class("cls"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     Method(
         "class_getInstanceMethod",
 
-        Class("cls"),
+        nullable..Class("cls"),
         SEL("name")
     )
 
     Method(
         "class_getClassMethod",
 
-        Class("cls"),
+        nullable..Class("cls"),
         SEL("name")
     )
 
@@ -255,7 +277,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     BOOL(
         "class_respondsToSelector",
 
-        Class("cls"),
+        nullable..Class("cls"),
         SEL("name")
     )
 
@@ -263,21 +285,21 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         "class_copyMethodList",
 
         nullable..Class("cls"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     BOOL(
         "class_conformsToProtocol",
 
-        Class("cls"),
-        Protocol.p("protocol")
+        nullable..Class("cls"),
+        nullable..Protocol.p("protocol")
     )
 
     Protocol.p.p(
         "class_copyProtocolList",
 
         nullable..Class("cls"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     objc_property_t(
@@ -291,86 +313,86 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         "class_copyPropertyList",
 
         nullable..Class("cls"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     uint8_tASCII.const.p(
         "class_getIvarLayout",
 
-        Class("cls")
+        nullable..Class("cls")
     )
 
     uint8_tASCII.const.p(
         "class_getWeakIvarLayout",
 
-        Class("cls")
+        nullable..Class("cls")
     )
 
     BOOL(
         "class_addMethod",
 
-        Class("cls"),
+        nullable..Class("cls"),
         SEL("name"),
         IMP("imp"),
-        charUTF8.const.p("types")
+        nullable..charUTF8.const.p("types")
     )
 
     IMP(
         "class_replaceMethod",
 
-        Class("cls"),
+        nullable..Class("cls"),
         SEL("name"),
         IMP("imp"),
-        charUTF8.const.p("types")
+        nullable..charUTF8.const.p("types")
     )
 
     BOOL(
         "class_addIvar",
 
-        Class("cls"),
+        nullable..Class("cls"),
         charUTF8.const.p("name"),
         size_t("size"),
         uint8_t("alignment"),
-        charUTF8.const.p("types")
+        nullable..charUTF8.const.p("types")
     )
 
     BOOL(
         "class_addProtocol",
 
-        Class("cls"),
+        nullable..Class("cls"),
         Protocol.p("protocol")
     )
 
     BOOL(
         "class_addProperty",
 
-        Class("cls"),
+        nullable..Class("cls"),
         charUTF8.const.p("name"),
-        objc_property_attribute_t.const.p("attributes"),
+        nullable..objc_property_attribute_t.const.p("attributes"),
         AutoSize("attributes")..unsigned_int("attributeCount")
     )
 
     void(
         "class_replaceProperty",
 
-        Class("cls"),
+        nullable..Class("cls"),
         charUTF8.const.p("name"),
-        objc_property_attribute_t.const.p("attributes"),
+        nullable..objc_property_attribute_t.const.p("attributes"),
         AutoSize("attributes")..unsigned_int("attributeCount")
     )
 
     void(
         "class_setIvarLayout",
 
-        Class("cls"),
-        uint8_tASCII.const.p("layout")
+        nullable..Class("cls"),
+        nullable..uint8_tASCII.const.p("layout")
     )
 
     void(
         "class_setWeakIvarLayout",
 
-        Class("cls"),
-        uint8_tASCII.const.p("layout")
+        nullable..Class("cls"),
+        nullable..uint8_tASCII.const.p("layout")
     )
 
     // Instantiating Classes
@@ -378,7 +400,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     id(
         "class_createInstance",
 
-        Class("cls"),
+        nullable..Class("cls"),
         size_t("extraBytes")
     )
 
@@ -392,7 +414,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     opaque_p(
         "objc_destructInstance",
 
-        id("obj")
+        nullable..id("obj")
     )
 
     // Adding Classes
@@ -419,13 +441,13 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
     // Working with Methods
 
-    SEL(
+    Nonnull..SEL(
         "method_getName",
 
         Method("m")
     )
 
-    IMP(
+    Nonnull..IMP(
         "method_getImplementation",
 
         Method("m")
@@ -443,7 +465,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         Method("m")
     )
 
-    charUTF8.p(
+    Nonnull..charUTF8.p(
         "method_copyReturnType",
 
         Method("m")
@@ -471,11 +493,17 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
         Method("m"),
         unsigned_int("index"),
-        ReturnParam..charUTF8.p("dst"),
+        ReturnParam..nullable..charUTF8.p("dst"),
         AutoSize("dst")..size_t("dst_len")
     )
 
-    IMP(
+    Nonnull..objc_method_description.p(
+        "method_getDescription",
+
+        Method("m")
+    )
+
+    Nonnull..IMP(
         "method_setImplementation",
 
         Method("m"),
@@ -511,7 +539,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
     // Working with Properties
 
-    charUTF8.const.p(
+    Nonnull..charUTF8.const.p(
         "property_getName",
 
         objc_property_t("property")
@@ -527,7 +555,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         "property_copyAttributeList",
 
         objc_property_t("property"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     Code(
@@ -550,24 +578,24 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     Protocol.p.p(
         "objc_copyProtocolList",
 
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     BOOL(
         "protocol_conformsToProtocol",
 
-        Protocol.p("proto"),
-        Protocol.p("other")
+        nullable..Protocol.p("proto"),
+        nullable..Protocol.p("other")
     )
 
     BOOL(
         "protocol_isEqual",
 
-        Protocol.p("proto"),
-        Protocol.p("other")
+        nullable..Protocol.p("proto"),
+        nullable..Protocol.p("other")
     )
 
-    charUTF8.const.p(
+    Nonnull..charUTF8.const.p(
         "protocol_getName",
 
         Protocol.p("p")
@@ -588,7 +616,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         Protocol.p("p"),
         BOOL("isRequiredMethod"),
         BOOL("isInstanceMethod"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     objc_property_t(
@@ -604,14 +632,23 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         "protocol_copyPropertyList",
 
         Protocol.p("proto"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
+    )
+
+    objc_property_t.p(
+        "protocol_copyPropertyList2",
+
+        Protocol.p("proto"),
+        AutoSizeResult..nullable..unsigned_int.p("outCount"),
+        BOOL("isRequiredProperty"),
+        BOOL("isInstanceProperty")
     )
 
     Protocol.p.p(
         "protocol_copyProtocolList",
 
         Protocol.p("proto"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     Protocol.p(
@@ -631,7 +668,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
         Protocol.p("proto"),
         SEL("name"),
-        charUTF8.const.p("types"),
+        nullable..charUTF8.const.p("types"),
         BOOL("isRequiredMethod"),
         BOOL("isInstanceMethod")
     )
@@ -648,7 +685,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
         Protocol.p("proto"),
         charUTF8.const.p("name"),
-        objc_property_attribute_t.const.p("attributes"),
+        nullable..objc_property_attribute_t.const.p("attributes"),
         AutoSize("attributes")..unsigned_int("attributeCount"),
         BOOL("isRequiredProperty"),
         BOOL("isInstanceProperty")
@@ -656,23 +693,23 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
     // Working with Libraries
 
-    charUTF8.const.p.p(
+    Nonnull..charUTF8.const.p.p(
         "objc_copyImageNames",
 
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     charUTF8.const.p(
         "class_getImageName",
 
-        Class("cls")
+        nullable..Class("cls")
     )
 
     charUTF8.const.p.p(
         "objc_copyClassNamesForImage",
 
         charUTF8.const.p("image"),
-        AutoSizeResult..unsigned_int.p("outCount")
+        AutoSizeResult..nullable..unsigned_int.p("outCount")
     )
 
     // Working with Selectors
@@ -713,10 +750,17 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     void(
         "objc_setEnumerationMutationHandler",
 
-        EnumerationMutationHandler("handler")
+        nullable..EnumerationMutationHandler("handler")
     )
 
-    IMP(
+    void(
+        "objc_setForwardHandler",
+
+        opaque_p("fwd"),
+        opaque_p("fwd_stret")
+    )
+
+    Nonnull..IMP(
         "imp_implementationWithBlock",
 
         id("block")
@@ -737,14 +781,14 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     id(
         "objc_loadWeak",
 
-        Check(1)..nullable..id.p("location")
+        Check(1)..id.p("location")
     )
 
     id(
         "objc_storeWeak",
 
         Check(1)..id.p("location"),
-        id("obj")
+        nullable..id("obj")
     )
 
     // Associative References
@@ -753,8 +797,8 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         "OBJC_ASSOCIATION_ASSIGN".."0",
         "OBJC_ASSOCIATION_RETAIN_NONATOMIC".."1",
         "OBJC_ASSOCIATION_COPY_NONATOMIC".."3",
-        "OBJC_ASSOCIATION_RETAIN".."1401",
-        "OBJC_ASSOCIATION_COPY".."1403"
+        "OBJC_ASSOCIATION_RETAIN".."01401",
+        "OBJC_ASSOCIATION_COPY".."01403"
     )
 
     void(
@@ -762,7 +806,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
 
         id("object"),
         opaque_const_p("key"),
-        id("value"),
+        nullable..id("value"),
         objc_AssociationPolicy("policy")
     )
 
@@ -777,5 +821,34 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         "objc_removeAssociatedObjects",
 
         id("object")
+    )
+
+    // Hooks for Swift
+
+    void(
+        "objc_setHook_getImageName",
+
+        objc_hook_getImageName("newValue"),
+        Check(1)..objc_hook_getImageName.p("outOldValue")
+    )
+
+    void(
+        "objc_setHook_getClass",
+
+        objc_hook_getClass("newValue"),
+        Check(1)..objc_hook_getClass.p("outOldValue")
+    )
+
+    void(
+        "objc_addLoadImageFunc",
+
+        objc_func_loadImage("func")
+    )
+
+    void(
+        "objc_setHook_lazyClassNamer",
+
+        objc_hook_lazyClassNamer("newValue"),
+        Check(1)..objc_hook_lazyClassNamer.p("oldOutValue")
     )
 }
