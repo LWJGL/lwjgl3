@@ -17,6 +17,7 @@ val bgfx_access_t = "bgfx_access_t".enumType
 val bgfx_attrib_t = "bgfx_attrib_t".enumType
 val bgfx_attrib_type_t = "bgfx_attrib_type_t".enumType
 val bgfx_backbuffer_ratio_t = "bgfx_backbuffer_ratio_t".enumType
+val bgfx_buffer_handle_type_t = "bgfx_buffer_handle_type_t".enumType
 val bgfx_native_window_handle_type_t = "bgfx_native_window_handle_type_t".enumType
 val bgfx_occlusion_query_result_t = "bgfx_occlusion_query_result_t".enumType
 val bgfx_renderer_type_t = "bgfx_renderer_type_t".enumType

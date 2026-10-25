@@ -793,6 +793,16 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         "NATIVE_WINDOW_HANDLE_TYPE_COUNT".enum
     )
 
+    EnumConstant(
+        "BUFFER_HANDLE_TYPE_DYNAMIC_INDEX_BUFFER".enum,
+        "BUFFER_HANDLE_TYPE_DYNAMIC_VERTEX_BUFFER".enum,
+        "BUFFER_HANDLE_TYPE_INDEX_BUFFER".enum,
+        "BUFFER_HANDLE_TYPE_INDIRECT_BUFFER".enum,
+        "BUFFER_HANDLE_TYPE_VERTEX_BUFFER".enum,
+
+        "BUFFER_HANDLE_TYPE_COUNT".enum
+    )
+
     void(
         "texture_region_init",
 
