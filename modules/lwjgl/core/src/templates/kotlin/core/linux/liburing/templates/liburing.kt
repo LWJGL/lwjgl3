@@ -119,8 +119,8 @@ ENABLE_WARNINGS()""")
         "wait_cqes",
 
         io_uring.p("ring"),
-        io_uring_cqe.p.p("cqe_ptr"),
-        AutoSize("cqe_ptr")..unsigned("wait_nr"),
+        Check(1)..io_uring_cqe.p.p("cqe_ptr"),
+        unsigned("wait_nr"),
         nullable..__kernel_timespec.p("ts"),
         nullable..sigset_t.p("sigmask")
     )
@@ -129,8 +129,8 @@ ENABLE_WARNINGS()""")
         "wait_cqes_min_timeout",
 
         io_uring.p("ring"),
-        io_uring_cqe.p.p("cqe_ptr"),
-        AutoSize("cqe_ptr")..unsigned("wait_nr"),
+        Check(1)..io_uring_cqe.p.p("cqe_ptr"),
+        unsigned("wait_nr"),
         nullable..__kernel_timespec.p("ts"),
         unsigned_int("min_ts_usec"),
         nullable..sigset_t.p("sigmask")
@@ -161,8 +161,8 @@ ENABLE_WARNINGS()""")
         "submit_and_wait_timeout",
 
         io_uring.p("ring"),
-        io_uring_cqe.p.p("cqe_ptr"),
-        AutoSize("cqe_ptr")..unsigned("wait_nr"),
+        Check(1)..io_uring_cqe.p.p("cqe_ptr"),
+        unsigned("wait_nr"),
         nullable..__kernel_timespec.p("ts"),
         nullable..sigset_t.p("sigmask")
     )
@@ -171,8 +171,8 @@ ENABLE_WARNINGS()""")
         "submit_and_wait_min_timeout",
 
         io_uring.p("ring"),
-        io_uring_cqe.p.p("cqe_ptr"),
-        AutoSize("cqe_ptr")..unsigned("wait_nr"),
+        Check(1)..io_uring_cqe.p.p("cqe_ptr"),
+        unsigned("wait_nr"),
         nullable..__kernel_timespec.p("ts"),
         unsigned("min_wait"),
         nullable..sigset_t.p("sigmask")
@@ -182,8 +182,8 @@ ENABLE_WARNINGS()""")
         "submit_and_wait_reg",
 
         io_uring.p("ring"),
-        io_uring_cqe.p.p("cqe_ptr"),
-        AutoSize("cqe_ptr")..unsigned("wait_nr"),
+        Check(1)..io_uring_cqe.p.p("cqe_ptr"),
+        unsigned("wait_nr"),
         int("reg_index")
     )
 
@@ -442,6 +442,12 @@ ENABLE_WARNINGS()""")
     )
 
     int(
+        "register_sync_msg",
+
+        io_uring_sqe.p("sqe"),
+    )
+
+    int(
         "register_file_alloc_range",
 
         io_uring.p("ring"),
@@ -548,7 +554,7 @@ ENABLE_WARNINGS()""")
 
         unsigned_int("fd"),
         unsigned_int("opcode"),
-        nullable..opaque_p("arg"),
+        nullable..opaque_const_p("arg"),
         unsigned_int("nr_args")
     )
 
@@ -692,7 +698,7 @@ ENABLE_WARNINGS()""")
         int("fd"),
         iovec.const.p("iovecs"),
         AutoSize("iovecs")..unsigned_int("nr_vecs"),
-        int("offset")
+        __u64("offset")
     )
 
     void(
@@ -702,7 +708,7 @@ ENABLE_WARNINGS()""")
         int("fd"),
         iovec.const.p("iovecs"),
         AutoSize("iovecs")..unsigned_int("nr_vecs"),
-        int("offset"),
+        __u64("offset"),
         int("flags")
     )
 
@@ -932,7 +938,7 @@ ENABLE_WARNINGS()""")
         "prep_cancel",
 
         io_uring_sqe.p("sqe"),
-        nullable..opaque_p("user_data"),
+        nullable..opaque_const_p("user_data"),
         int("flags") // TODO:
     )
 
@@ -984,7 +990,7 @@ ENABLE_WARNINGS()""")
         io_uring_sqe.p("sqe"),
         int("fd"),
         epoll_event.p("events"),
-        AutoSize("events")..unsigned_int("maxevents"),
+        AutoSize("events")..int("maxevents"),
         unsigned("flags")
     )
 
@@ -1014,7 +1020,7 @@ ENABLE_WARNINGS()""")
         int("dfd"),
         charUTF8.const.p("path"),
         int("flags"), // TODO:
-        int("mode") // TODO:
+        mode_t("mode")
     )
 
     void(
@@ -1024,7 +1030,7 @@ ENABLE_WARNINGS()""")
         int("dfd"),
         charUTF8.const.p("path"),
         int("flags"), // TODO:
-        int("mode"), // TODO:
+        mode_t("mode"),
         unsigned_int("file_index")
     )
 
@@ -1066,7 +1072,7 @@ ENABLE_WARNINGS()""")
 
         io_uring_sqe.p("sqe"),
         int("fd"),
-        void.p("buf"),
+        nullable..void.p("buf"), // NULL with buffer selection
         AutoSize("buf")..unsigned_int("nbytes"),
         __u64("offset")
     )
@@ -1226,7 +1232,7 @@ ENABLE_WARNINGS()""")
 
         io_uring_sqe.p("sqe"),
         int("sockfd"),
-        void.p("buf"),
+        nullable..void.p("buf"), // NULL with buffer selection
         AutoSize("buf")..size_t("len"),
         int("flags")
     )
@@ -1236,7 +1242,7 @@ ENABLE_WARNINGS()""")
 
         io_uring_sqe.p("sqe"),
         int("sockfd"),
-        void.p("buf"),
+        nullable..void.p("buf"), // NULL with buffer selection
         AutoSize("buf")..size_t("len"),
         int("flags")
     )
@@ -1393,7 +1399,7 @@ ENABLE_WARNINGS()""")
         io_uring_sqe.p("sqe"),
         int("dfd"),
         charUTF8.const.p("path"),
-        int("mode") // TODO:
+        mode_t("mode")
     )
 
     void(
@@ -1401,7 +1407,7 @@ ENABLE_WARNINGS()""")
 
         io_uring_sqe.p("sqe"),
         charUTF8.const.p("path"),
-        int("mode") // TODO:
+        mode_t("mode")
     )
 
     void(
@@ -1631,8 +1637,8 @@ ENABLE_WARNINGS()""")
         "prep_futex_waitv",
 
         io_uring_sqe.p("sqe"),
-        "struct futex_waitv".handle.const.p("futex"),
-        AutoSize("futex")..unsigned_int("nr_futex"),
+        Unsafe.."struct futex_waitv".void.const.p("futex"),
+        unsigned_int("nr_futex"),
         unsigned_int("flags")
     )
 
@@ -1743,8 +1749,8 @@ ENABLE_WARNINGS()""")
         "wait_cqe_nr",
 
         io_uring.p("ring"),
-        io_uring_cqe.p.p("cqe_ptr"),
-        AutoSize("cqe_ptr")..unsigned_int("wait_nr")
+        Check(1)..io_uring_cqe.p.p("cqe_ptr"),
+        unsigned_int("wait_nr")
     )
 
     int(

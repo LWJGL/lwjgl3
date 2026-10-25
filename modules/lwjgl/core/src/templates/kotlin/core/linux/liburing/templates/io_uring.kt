@@ -418,9 +418,9 @@ ENABLE_WARNINGS()""")
         "register",
 
         CaptureCallState.errno.param,
-        int("fd"),
+        unsigned_int("fd"),
         unsigned("opcode"),
-        nullable..opaque_p("arg"),
+        nullable..opaque_const_p("arg"),
         unsigned("nr_args")
     )
 
@@ -428,19 +428,19 @@ ENABLE_WARNINGS()""")
         "enter2",
 
         CaptureCallState.errno.param,
-        int("fd"),
+        unsigned_int("fd"),
         unsigned("to_submit"),
         unsigned("min_complete"),
         unsigned("flags"),
-        nullable..sigset_t.p("sig"),
-        int("sz")
+        nullable..opaque_p("arg"),
+        size_t("sz")
     )
 
     NativeName("__sys_io_uring_enter")..int(
         "enter",
 
         CaptureCallState.errno.param,
-        int("fd"),
+        unsigned_int("fd"),
         unsigned("to_submit"),
         unsigned("min_complete"),
         unsigned("flags"),
