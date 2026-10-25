@@ -11,6 +11,15 @@ import vulkan.*
 val ktxvulkan = "KTXVulkan".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING_DELEGATE) {
     javaImport("org.lwjgl.vulkan.*")
 
+    ktx_error_code_e(
+        "VulkanTexture_Destruct_WithSuballocator",
+
+        ktxVulkanTexture.p("This"),
+        VkDevice("device"),
+        nullable..VkAllocationCallbacks.const.p("pAllocator"),
+        nullable..ktxVulkanTexture_subAllocatorCallbacks.p("subAllocatorCallbacks")
+    )
+
     void(
         "VulkanTexture_Destruct",
 
@@ -86,7 +95,7 @@ val ktxvulkan = "KTXVulkan".nativeClass(Module.KTX, prefix = "KTX", binding = KT
         VkImageTiling("tiling"),
         VkImageUsageFlags("usageFlags"),
         VkImageLayout("finalLayout"),
-        ktxVulkanTexture_subAllocatorCallbacks.p("subAllocatorCallbacks")
+        nullable..ktxVulkanTexture_subAllocatorCallbacks.p("subAllocatorCallbacks")
     )
 
     ktx_error_code_e(
@@ -117,7 +126,7 @@ val ktxvulkan = "KTXVulkan".nativeClass(Module.KTX, prefix = "KTX", binding = KT
         VkImageTiling("tiling"),
         VkImageUsageFlags("usageFlags"),
         VkImageLayout("finalLayout"),
-        ktxVulkanTexture_subAllocatorCallbacks.p("subAllocatorCallbacks")
+        nullable..ktxVulkanTexture_subAllocatorCallbacks.p("subAllocatorCallbacks")
     )
 
     ktx_error_code_e(
@@ -148,7 +157,7 @@ val ktxvulkan = "KTXVulkan".nativeClass(Module.KTX, prefix = "KTX", binding = KT
         VkImageTiling("tiling"),
         VkImageUsageFlags("usageFlags"),
         VkImageLayout("finalLayout"),
-        ktxVulkanTexture_subAllocatorCallbacks.p("subAllocatorCallbacks")
+        nullable..ktxVulkanTexture_subAllocatorCallbacks.p("subAllocatorCallbacks")
     )
 
     ktx_error_code_e(
