@@ -524,7 +524,7 @@ val nk_command_text = struct(Binding.NUKLEAR, "NkCommandText", nativeName = "str
 }*/
 
 val nk_command_custom_callback = Module.NUKLEAR.callback {
-    void.p(
+    void(
         "NkCommandCustomCallback",
 
         opaque_p("canvas"),
@@ -654,7 +654,7 @@ val nk_style_text = struct(Module.NUKLEAR, "NkStyleText", nativeName = "struct n
 }
 
 val nk_draw_begin = Module.NUKLEAR.callback {
-    float(
+    void(
         "NkDrawBeginCallback",
 
         Input..nk_command_buffer.p("buffer"),
@@ -666,7 +666,7 @@ val nk_draw_begin = Module.NUKLEAR.callback {
 }
 
 val nk_draw_end = Module.NUKLEAR.callback {
-    float(
+    void(
         "NkDrawEndCallback",
 
         Input..nk_command_buffer.p("buffer"),
@@ -1405,7 +1405,7 @@ val nk_value_getter = Module.NUKLEAR.callback {
 }
 
 val nk_item_getter = Module.NUKLEAR.callback {
-    float(
+    void(
         "NkItemGetter",
 
         opaque_p("userdata"),

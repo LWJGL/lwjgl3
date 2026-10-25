@@ -716,7 +716,7 @@ ENABLE_WARNINGS()""")
             ctx,
             charUTF8.const.p("name"),
             nk_collapse_states("c"),
-            nk_bool("cond")
+            intb("cond")
         )
 
         void(
@@ -733,7 +733,7 @@ ENABLE_WARNINGS()""")
             ctx,
             charUTF8.const.p("name"),
             nk_show_states("s"),
-            nk_bool("cond")
+            intb("cond")
         )
 
         void(
@@ -3268,14 +3268,14 @@ ENABLE_WARNINGS()""")
             Check(1)..charUTF8.p.p("endptr")
         )*/
 
-        nk_bool(
+        intb(
             "strfilter",
 
             charUTF8.const.p("str"),
             charUTF8.const.p("regexp")
         )
 
-        nk_bool(
+        intb(
             "strmatch_fuzzy_string",
 
             charUTF8.const.p("str"),
