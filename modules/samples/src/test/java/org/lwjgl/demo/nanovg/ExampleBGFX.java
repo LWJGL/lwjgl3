@@ -191,7 +191,7 @@ public final class ExampleBGFX extends Demo {
         }
         bgfx_set_view_mode(0, BGFX_VIEW_MODE_SEQUENTIAL);
 
-        long vg = nvgCreate(!DEMO_MSAA, 0, NULL);
+        long vg = nvgCreate(!DEMO_MSAA, 0);
         if (vg == NULL) {
             throw new RuntimeException("Could not init nanovg.");
         }

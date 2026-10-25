@@ -24,7 +24,7 @@ val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG
 
         int32_tb("_edgeaa"),
         MapToInt..ViewId("_viewId"),
-        nullable..AllocatorI("_allocator")
+        Expression("NULL", skipNormal = true)..nullable..AllocatorI("_allocator")
     )
 
     void(
@@ -74,7 +74,7 @@ val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG
         Input..NVGLUframebufferBGFX.p("_framebuffer")
     )
 
-    void(
+    int(
         "CreateBgfxTexture",
 
         NVGcontext.p("_ctx"),
