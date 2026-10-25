@@ -123,7 +123,7 @@ ENABLE_WARNINGS()""")
         "attach_HC_dictionary",
 
         LZ4_streamHC_t.p("working_stream"),
-        nullable..LZ4_streamHC_t.p.const("dictionary_stream")
+        nullable..LZ4_streamHC_t.const.p("dictionary_stream")
     )
 
     LZ4_streamHC_t.p(
@@ -151,7 +151,7 @@ ENABLE_WARNINGS()""")
         "compress_HC_extStateHC_fastReset",
 
         Unsafe..void.p("state"),
-        char.p.const("src"),
+        char.const.p("src"),
         char.p("dst"),
         AutoSize("src")..int("srcSize"),
         AutoSize("dst")..int("dstCapacity"),

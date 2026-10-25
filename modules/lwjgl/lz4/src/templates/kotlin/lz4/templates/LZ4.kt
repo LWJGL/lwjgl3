@@ -47,7 +47,7 @@ ENABLE_WARNINGS()""")
     IntConstant("STREAM_MINSIZE".."(1 << LZ4_MEMORY_USAGE) + 32")
     IntConstant("STREAMDECODE_MINSIZE".."32")
 
-    IntConstant("DISTANCE_MAX".."64")
+    IntConstant("DISTANCE_MAX".."65535")
 
     int(
         "compress_default",
@@ -67,7 +67,7 @@ ENABLE_WARNINGS()""")
         AutoSize("dst")..int("dstCapacity")
     )
 
-    macro(expression = "LZ4_MAX_INPUT_SIZE < isize ? 0 : isize + isize / 255 + 16")..int(
+    macro(expression = "Integer.compareUnsigned(LZ4_MAX_INPUT_SIZE, isize) < 0 ? 0 : isize + isize / 255 + 16")..int(
         "COMPRESSBOUND",
 
         int("isize")
@@ -195,7 +195,7 @@ ENABLE_WARNINGS()""")
         "setStreamDecode",
 
         LZ4_streamDecode_t.p("LZ4_streamDecode"),
-        char.const.p("dictionary"),
+        nullable..char.const.p("dictionary"),
         AutoSize("dictionary")..int("dictSize")
     )
 

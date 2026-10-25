@@ -61,7 +61,7 @@ val LZ4F_AllocFunction = Module.LZ4.callback {
     void.p(
         "LZ4FAllocFunction",
 
-        opaque_p("opaqueState"),
+        nullable..opaque_p("opaqueState"),
         size_t("size"),
 
         nativeType = "LZ4F_AllocFunction"
@@ -72,7 +72,7 @@ val LZ4F_CallocFunction = Module.LZ4.callback {
     void.p(
         "LZ4FCallocFunction",
 
-        opaque_p("opaqueState"),
+        nullable..opaque_p("opaqueState"),
         size_t("size"),
 
         nativeType = "LZ4F_CallocFunction"
@@ -80,10 +80,10 @@ val LZ4F_CallocFunction = Module.LZ4.callback {
 }
 
 val LZ4F_FreeFunction = Module.LZ4.callback {
-    void.p(
+    void(
         "LZ4FFreeFunction",
 
-        opaque_p("opaqueState"),
+        nullable..opaque_p("opaqueState"),
         void.p("address"),
 
         nativeType = "LZ4F_FreeFunction"
@@ -91,10 +91,10 @@ val LZ4F_FreeFunction = Module.LZ4.callback {
 }
 
 val LZ4F_CustomMem = struct(Module.LZ4, "LZ4FCustomMem", nativeName = "LZ4F_CustomMem") {
-    LZ4F_AllocFunction("customAlloc")
+    nullable..LZ4F_AllocFunction("customAlloc")
     nullable..LZ4F_CallocFunction("customCalloc")
-    LZ4F_FreeFunction("customFree")
-    opaque_p("opaqueState");
+    nullable..LZ4F_FreeFunction("customFree")
+    nullable..opaque_p("opaqueState");
 }
 
 // lz4frame_static.h

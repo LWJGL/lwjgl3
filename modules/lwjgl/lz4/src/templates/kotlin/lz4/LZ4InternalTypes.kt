@@ -12,7 +12,7 @@ val LZ4_stream_t_internal = struct(Module.LZ4, "LZ4StreamInternal", nativeName =
 
     LZ4_u32("hashTable")["LZ4_HASH_SIZE_U32"]
     LZ4_byte.const.p("dictionary")
-    _LZ4_stream_t_internal.p.const("dictCtx")
+    _LZ4_stream_t_internal.const.p("dictCtx")
     LZ4_u32("currentOffset")
     LZ4_u32("tableType")
     LZ4_u32("dictSize")
@@ -28,7 +28,7 @@ val LZ4_streamDecode_t_internal = struct(Module.LZ4, "LZ4StreamDecodeInternal", 
 val LZ4_stream_u = union(Module.LZ4, "LZ4Stream", nativeName = "LZ4_stream_t", mutable = false) {
     javaImport("static org.lwjgl.util.lz4.LZ4.LZ4_STREAM_MINSIZE")
 
-    void.p("table")["LZ4_STREAM_MINSIZE"]
+    char("minStateSize")["LZ4_STREAM_MINSIZE"]
     LZ4_stream_t_internal("internal_donotuse")
 }
 
@@ -54,7 +54,7 @@ val LZ4HC_CCtx_internal = struct(Module.LZ4, "LZ4HCCCtxInternal", nativeName = "
     short("compressionLevel")
     LZ4_i8("favorDecSpeed")
     LZ4_i8("dirty")
-    _LZ4HC_CCtx_internal.p.const("dictCtx")
+    _LZ4HC_CCtx_internal.const.p("dictCtx")
 }
 
 val LZ4_streamHC_u = union(Module.LZ4, "LZ4StreamHC", nativeName = "LZ4_streamHC_t", mutable = false) {
