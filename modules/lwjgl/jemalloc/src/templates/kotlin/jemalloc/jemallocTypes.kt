@@ -65,7 +65,7 @@ val extent_dalloc_t = Module.JEMALLOC.callback {
 }
 
 val extent_destroy_t = Module.JEMALLOC.callback {
-    bool(
+    void(
         "ExtentDestroy",
 
         _extent_hooks_t.p("extent_hooks"),

@@ -202,10 +202,10 @@ val jemalloc = "JEmalloc".nativeClass(Module.JEMALLOC, prefixMethod = "je_", bin
         flags
     )
 
-    void.p(
+    size_t(
         "nallocx",
 
-        AutoSizeResult..size_t("size"),
+        size_t("size"),
         flags
     )
 
