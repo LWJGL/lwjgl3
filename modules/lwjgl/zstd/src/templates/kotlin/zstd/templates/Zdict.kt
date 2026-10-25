@@ -47,6 +47,13 @@ ENABLE_WARNINGS()""")
         AutoSize("dictBuffer")..size_t("dictSize")
     )
 
+    size_t(
+        "getDictHeaderSize",
+
+        void.const.p("dictBuffer"),
+        AutoSize("dictBuffer")..size_t("dictSize")
+    )
+
     unsigned_intb(
         "isError",
 

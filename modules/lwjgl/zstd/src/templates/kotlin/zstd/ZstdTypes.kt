@@ -127,7 +127,7 @@ val ZSTD_FrameHeader = struct(Module.ZSTD, "ZSTDFrameHeader", nativeName = "ZSTD
 }
 
 val ZSTD_sequenceProducer_F = Module.ZSTD.callback {
-    void.p(
+    size_t(
         "ZSTDSequenceProducer",
 
         nullable..opaque_p("sequenceProducerState"),

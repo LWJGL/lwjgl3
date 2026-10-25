@@ -18,6 +18,8 @@ val ZDICT_cover_params_t = struct(Module.ZSTD, "ZDICTCoverParams", nativeName = 
     unsigned("steps")
     unsigned("nbThreads")
     double("splitPoint")
+    unsigned("shrinkDict")
+    unsigned("shrinkDictMaxRegression")
     ZDICT_params_t("zParams")
 }
 
@@ -29,5 +31,7 @@ val ZDICT_fastCover_params_t = struct(Module.ZSTD, "ZDICTFastCoverParams", nativ
     unsigned("nbThreads")
     double("splitPoint")
     unsigned("accel")
+    unsigned("shrinkDict")
+    unsigned("shrinkDictMaxRegression")
     ZDICT_params_t("zParams")
 }

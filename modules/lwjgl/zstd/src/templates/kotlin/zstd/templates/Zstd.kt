@@ -63,7 +63,7 @@ ENABLE_WARNINGS()""")
         "c_minMatch".enum,
         "c_targetLength".enum,
         "c_strategy".enum,
-        "c_targetCBlockSize".enum,
+        "c_targetCBlockSize".enum("130"),
         "c_enableLongDistanceMatching".enum("160"),
         "c_ldmHashLog".enum,
         "c_ldmMinMatch".enum,
