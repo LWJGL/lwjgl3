@@ -97,7 +97,7 @@ val YGCloneNodeFunc = Module.YOGA.callback {
 
         YGNodeConstRef("oldNode"),
         YGNodeConstRef("owner"),
-        int("childIndex"),
+        size_t("childIndex"),
 
         nativeType = "YGCloneNodeFunc"
     )
