@@ -7,11 +7,7 @@ package mimalloc.templates
 import org.lwjgl.generator.*
 import mimalloc.*
 
-val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMethod = "mi_", binding = simpleBinding(
-    Module.MIMALLOC,
-    libraryExpression = """Configuration.MIMALLOC_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("mimalloc"))""",
-    bundledWithLWJGL = true
-)) {
+val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMethod = "mi_", binding = MIMALLOC_BINDING) {
     ints(
         "MI_MALLOC_VERSION".."30501"
     ).noPrefix()
@@ -104,25 +100,24 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         MultiTypeAll..Unsafe..nullable..void.p("p")
     )
 
-    /*
-    char.p(
+    /*MustBeDisposed..charUTF8.p(
         "strdup",
 
-        NullTerminated..nullable..char.const.p("s")
+        nullable..charUTF8.const.p("s")
     )
 
-    char.p(
+    MustBeDisposed..charUTF8.p(
         "strndup",
 
-        nullable..char.const.p("s"),
+        nullable..charUTF8.const.p("s"),
         AutoSize("s")..size_t("n")
     )
 
-    char.p(
+    MustBeDisposed..charUTF8.p(
         "realpath",
 
-        NullTerminated..char.const.p("fname"),
-        nullable..char.p("resolved_name")
+        charUTF8.const.p("fname"),
+        Unsafe..nullable..charUTF8.p("resolved_name")
     )*/
 
     void.p(
@@ -398,13 +393,12 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         Check(1)..nullable..size_t.p("block_size")
     )
 
-    // TODO: not implemented yet?
-    /*void.p(
+    void.p(
         "uzalloc_small",
 
         AutoSizeResult..size_t("size"),
         Check(1)..nullable..size_t.p("block_size")
-    )*/
+    )
 
     mi_heap_t.p(
         "heap_new",
@@ -506,6 +500,29 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         mi_heap_t.p("heap"),
         AutoSizeResult..size_t("size")
     )
+
+    /*MustBeDisposed..charUTF8.p(
+        "heap_strdup",
+
+        mi_heap_t.p("heap"),
+        nullable..charUTF8.const.p("s")
+    )
+
+    MustBeDisposed..charUTF8.p(
+        "heap_strndup",
+
+        mi_heap_t.p("heap"),
+        nullable..charUTF8.const.p("s"),
+        AutoSize("s")..size_t("n")
+    )
+
+    MustBeDisposed..charUTF8.p(
+        "heap_realpath",
+
+        mi_heap_t.p("heap"),
+        charUTF8.const.p("fname"),
+        Unsafe..nullable..charUTF8.p("resolved_name")
+    )*/
 
     void.p(
         "heap_realloc",
@@ -921,12 +938,11 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         mi_heap_t.p("heap")
     )
 
-    // TODO: not implemented yet?
-    /*mi_theap_t.p(
+    mi_theap_t.p(
         "theap_set_default",
 
         mi_theap_t.p("theap")
-    )*/
+    )
 
     mi_theap_t.p(
         "theap_get_default",
@@ -1113,6 +1129,57 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         mi_option_t("option"),
         long("value")
     )
+
+    // Header-only helpers and compatibility functions excluded by MI_OVERRIDE=OFF.
+
+    customMethod("""
+    public static @NativeType("void *") long nmi_malloc_csize(@NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.malloc_small(size) : $.malloc(size);
+    }
+
+    public static @Nullable @NativeType("void *") ByteBuffer mi_malloc_csize(@NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_malloc_small(size) : mi_malloc(size);
+    }
+
+    public static @NativeType("void *") long nmi_zalloc_csize(@NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.zalloc_small(size) : $.zalloc(size);
+    }
+
+    public static @Nullable @NativeType("void *") ByteBuffer mi_zalloc_csize(@NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_zalloc_small(size) : mi_zalloc(size);
+    }
+
+    public static @NativeType("void *") long nmi_theap_malloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_malloc_small(theap, size) : $.theap_malloc(theap, size);
+    }
+
+    public static @Nullable @NativeType("void *") ByteBuffer mi_theap_malloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_theap_malloc_small(theap, size) : mi_theap_malloc(theap, size);
+    }
+
+    public static @NativeType("void *") long nmi_theap_zalloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_zalloc_small(theap, size) : $.theap_zalloc(theap, size);
+    }
+
+    public static @Nullable @NativeType("void *") ByteBuffer mi_theap_zalloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_theap_zalloc_small(theap, size) : mi_theap_zalloc(theap, size);
+    }
+
+    public static void mi_free_csize(@NativeType("void *") long p, @NativeType("size_t") long size) {
+        if (Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0) {
+            $.free_small(p);
+        } else {
+            $.free(p);
+        }
+    }
+
+    public static void mi_free_csize_nonnull(@NativeType("void *") long p, @NativeType("size_t") long size) {
+        if (Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0) {
+            $.free_small_nonnull(p);
+        } else {
+            $.free(p);
+        }
+    }""")
 
     // for MemoryAllocator::aligned_alloc compatibility.
     private..void.p(
