@@ -193,7 +193,7 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     void(
         "free_small_nonnull",
 
-        MultiTypeAll..Unsafe..nullable..void.p("p")
+        MultiTypeAll..Unsafe..void.p("p")
     )
 
     void.p(
