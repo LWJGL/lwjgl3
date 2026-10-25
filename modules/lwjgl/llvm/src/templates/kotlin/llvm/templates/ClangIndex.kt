@@ -22,7 +22,7 @@ val ClangIndex = "ClangIndex".nativeClass(
     ).noPrefix()
 
     StringConstant(
-        "CINDEX_VERSION_STRING".."0.62"
+        "CINDEX_VERSION_STRING".."0.64"
     ).noPrefix()
 
     EnumConstant(
@@ -1035,7 +1035,8 @@ val ClangIndex = "ClangIndex".nativeClass(
         "BinaryOperator_AndAssign".enum,
         "BinaryOperator_XorAssign".enum,
         "BinaryOperator_OrAssign".enum,
-        "BinaryOperator_Comma".enum
+        "BinaryOperator_Comma".enum,
+        "BinaryOperator_Last".enum("CXBinaryOperator_Comma")
     )
 
     EnumConstant(

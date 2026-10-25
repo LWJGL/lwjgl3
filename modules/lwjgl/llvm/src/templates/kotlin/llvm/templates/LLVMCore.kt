@@ -1591,6 +1591,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             "ConstantStruct",
             "ConstantTokenNone",
             "ConstantVector",
+            "ConstantPtrAuth",
             "GlobalValue",
             "GlobalAlias",
             "GlobalObject",
@@ -2266,7 +2267,7 @@ val LLVMCore = "LLVMCore".nativeClass(
         )
 
         IgnoreMissing..LLVMValueRef(
-            "ConstInBoundsGEPWithNoWrapFlags",
+            "ConstGEPWithNoWrapFlags",
 
             LLVMTypeRef("Ty"),
             LLVMValueRef("ConstantVal"),
