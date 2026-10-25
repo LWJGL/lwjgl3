@@ -68,7 +68,7 @@ val MDB_rel_func = Module.LMDB.callback {
 }
 
 val MDB_enc_func = Module.LMDB.callback {
-    void(
+    int(
         "MDBEncFunc",
 
         MDB_val.const.p("src"),

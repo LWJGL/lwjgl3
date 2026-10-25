@@ -237,7 +237,7 @@ ENABLE_WARNINGS()""")
     void(
         "env_close",
 
-        env_open["env"]
+        nullable..env_open["env"]
     )
 
     int(
@@ -315,7 +315,7 @@ ENABLE_WARNINGS()""")
         "env_set_userctx",
 
         env_open["env"],
-        opaque_p("ctx")
+        nullable..opaque_p("ctx")
     )
 
     opaque_p(
@@ -399,13 +399,13 @@ ENABLE_WARNINGS()""")
     void(
         "txn_abort",
 
-        txn_env["txn"]
+        nullable..txn_env["txn"]
     )
 
     void(
         "txn_reset",
 
-        txn_env["txn"]
+        nullable..txn_env["txn"]
     )
 
     int(
@@ -483,7 +483,7 @@ ENABLE_WARNINGS()""")
 
         txn_env["txn"],
         stat["dbi"],
-        opaque_p("ctx")
+        nullable..opaque_p("ctx")
     )
 
     int(
@@ -525,7 +525,7 @@ ENABLE_WARNINGS()""")
     val cursor_close = void(
         "cursor_close",
 
-        MDB_cursor.p("cursor")
+        nullable..MDB_cursor.p("cursor")
     )
 
     int(
@@ -608,13 +608,13 @@ ENABLE_WARNINGS()""")
 
         env_open["env"],
         MDB_msg_func("func"),
-        opaque_p("ctx")
+        nullable..opaque_p("ctx")
     )
 
     int(
         "reader_check",
 
         env_open["env"],
-        Check(1)..int.p("dead")
+        Check(1)..nullable..int.p("dead")
     )
 }
