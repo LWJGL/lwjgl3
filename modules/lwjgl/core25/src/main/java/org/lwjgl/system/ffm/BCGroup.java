@@ -1448,17 +1448,20 @@ final class BCGroup {
             @Override GroupLayout layout(MemoryLayout... members) { return MemoryLayout.structLayout(members); }
             @Override ClassDesc layoutDesc() { return CD_StructLayout; }
             @Override ClassDesc binderDesc() { return CD_StructBinder; }
+            @Override long paddingSize(long sizeof, long sizeOfAligned) { return sizeOfAligned - sizeof; }
         },
 
         UNION {
             @Override GroupLayout layout(MemoryLayout... members) { return MemoryLayout.unionLayout(members); }
             @Override ClassDesc layoutDesc() { return CD_UnionLayout; }
             @Override ClassDesc binderDesc() { return CD_UnionBinder; }
+            @Override long paddingSize(long sizeof, long sizeOfAligned) { return sizeOfAligned; }
         };
 
         abstract GroupLayout layout(MemoryLayout... members);
         abstract ClassDesc layoutDesc();
         abstract ClassDesc binderDesc();
+        abstract long paddingSize(long sizeof, long sizeOfAligned);
 
     }
 

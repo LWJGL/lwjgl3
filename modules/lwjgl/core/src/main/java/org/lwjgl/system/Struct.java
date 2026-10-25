@@ -235,6 +235,9 @@ public abstract class Struct<SELF extends Struct<SELF>> extends Pointer.Default 
             }
         }
 
+        // tail padding
+        size = align(size, alignment);
+
         return new Layout(size, alignment, alignas != 0, union.toArray(new Member[0]));
     }
 

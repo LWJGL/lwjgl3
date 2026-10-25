@@ -617,7 +617,8 @@ public final class FFM {
             if (automaticPadding) {
                 var sizeofAligned = align(sizeof, byteAlignment);
                 if (sizeofAligned != sizeof) {
-                    padding(sizeofAligned - sizeof);
+                    padding(kind().paddingSize(sizeof, sizeofAligned));
+                    sizeof = sizeofAligned;
                 }
             }
 

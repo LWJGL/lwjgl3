@@ -170,6 +170,69 @@ public class StructTest {
         };
     }
 
+    @SuppressWarnings("rawtypes")
+    public void testUnionLayout() {
+        //noinspection ResultOfObjectAllocationIgnored
+        new Struct(-1L, null) {
+            {
+                Layout layout = __union(
+                    __array(4, 17),
+                    __member(8)
+                );
+                assertEquals(layout.getSize(), 72);
+                assertEquals(layout.getAlignment(), 8);
+                assertEquals(layout.offsetof(0), 0);
+                assertEquals(layout.offsetof(1), 0);
+
+                Layout nested = __struct(__member(4), layout, __member(4));
+                assertEquals(nested.getSize(), 88);
+                assertEquals(nested.getAlignment(), 8);
+                assertEquals(nested.offsetof(1), 8);
+                assertEquals(nested.offsetof(2), 8);
+                assertEquals(nested.offsetof(3), 8);
+                assertEquals(nested.offsetof(4), 80);
+
+                Layout array = __struct(__array(layout.getSize(), layout.getAlignment(), 2), __member(4));
+                assertEquals(array.getSize(), 152);
+                assertEquals(array.offsetof(1), 144);
+
+                layout = __union(
+                    DEFAULT_PACK_ALIGNMENT, 32,
+                    __array(4, 17),
+                    __member(8)
+                );
+                assertEquals(layout.getSize(), 96);
+                assertEquals(layout.getAlignment(), 32);
+
+                nested = __struct(1, DEFAULT_ALIGN_AS, __member(4), layout, __member(4));
+                assertEquals(nested.getSize(), 160);
+                assertEquals(nested.getAlignment(), 32);
+                assertEquals(nested.offsetof(1), 32);
+                assertEquals(nested.offsetof(4), 128);
+
+                layout = __union(4, DEFAULT_ALIGN_AS, __array(4, 17), __member(8));
+                assertEquals(layout.getSize(), 68);
+                assertEquals(layout.getAlignment(), 4);
+
+                layout = __union(1, DEFAULT_ALIGN_AS, __array(4, 17), __member(8));
+                assertEquals(layout.getSize(), 68);
+                assertEquals(layout.getAlignment(), 1);
+
+                layout = __union(1, DEFAULT_ALIGN_AS, __array(4, 17), __member(8, 16, true));
+                assertEquals(layout.getSize(), 80);
+                assertEquals(layout.getAlignment(), 16);
+            }
+
+            @Override public int sizeof() {
+                return 0;
+            }
+
+            @Override protected Struct create(long address, @Nullable ByteBuffer container) {
+                throw new UnsupportedOperationException();
+            }
+        };
+    }
+
     public void testAllocation() {
         JNINativeMethod.create();
         JNINativeMethod.malloc().free();
