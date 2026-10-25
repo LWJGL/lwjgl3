@@ -86,8 +86,6 @@ val rpmalloc_global_statistics_t = struct(Module.RPMALLOC, "rpmalloc_global_stat
 val rpmalloc_thread_statistics_t = struct(Module.RPMALLOC, "rpmalloc_thread_statistics_t", mutable = false) {
     size_t("sizecache")
 	size_t("spancache")
-	size_t("thread_to_global")
-	size_t("global_to_thread")
 	struct {
 		size_t("current")
 		size_t("map_calls")
