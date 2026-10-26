@@ -80,18 +80,6 @@ ${primitives
 
 // -----------""")
 
-    arrayOf(
-        "malloc" to "void * (*) (size_t)",
-        "calloc" to "void * (*) (size_t, size_t)",
-        "realloc" to "void * (*) (void *, size_t)",
-        "free" to "void (*) (void *)"
-    ).forEach { (name, signature) ->
-        macro..Address..signature.handle(
-            name,
-            void()
-        )
-    }
-
     Code(
         nativeCall = "${t}return (jlong)(uintptr_t)&__aligned_alloc;"
     )..macro..Address.."void * (*) (size_t, size_t)".handle(

@@ -12,6 +12,12 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     nativeSubPath = "macos",
     binding = simpleBinding(Module.CORE_MACOS, "objc")
 ) {
+    javaImport(
+        "java.lang.foreign.Linker",
+        "java.lang.invoke.MethodHandles",
+        "org.lwjgl.system.ffm.FFMPointer",
+        "static org.lwjgl.system.ffm.FFM.*"
+    )
     nativeImport("<objc/objc-runtime.h>")
 
     LongConstant(
@@ -472,7 +478,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     )
 
     Code(
-        javaFinally = statement("            if ($RESULT != NULL) org.lwjgl.system.libc.LibCStdlib.nfree($RESULT);")
+        javaFinally = statement("            if ($RESULT != NULL) LibSystem.$.free($RESULT);")
     )..charUTF8.p(
         "method_copyArgumentType",
 
@@ -559,7 +565,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     )
 
     Code(
-        javaFinally = statement("            if ($RESULT != NULL) org.lwjgl.system.libc.LibCStdlib.nfree($RESULT);")
+        javaFinally = statement("            if ($RESULT != NULL) LibSystem.$.free($RESULT);")
     )..charUTF8.p(
         "property_copyAttributeValue",
 
@@ -851,4 +857,17 @@ val objc_runtime = "ObjCRuntime".nativeClass(
         objc_hook_lazyClassNamer("newValue"),
         Check(1)..objc_hook_lazyClassNamer.p("oldOutValue")
     )
+
+    customMethod("""
+    /** Frees the strings that the Objective-C runtime allocates with {@code malloc}. */
+    private interface LibSystem {
+        LibSystem $ = ffmGenerate(
+            LibSystem.class,
+            ffmConfigBuilder(MethodHandles.lookup())
+                .withSymbolLookup(Linker.nativeLinker().defaultLookup())
+                .build()
+        );
+
+        void free(@FFMPointer long ptr);
+    }""")
 }

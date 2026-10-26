@@ -19,11 +19,6 @@ enum class Module(
         "org.lwjgl.system.jni",
         "Contains bindings to the Java Native Interface (JNI)."
     ),
-    CORE_LIBC(
-        "core.libc",
-        "org.lwjgl.system.libc",
-        "Contains bindings to standard C library APIs."
-    ),
     CORE_LIBFFI(
         "core.libffi",
         "org.lwjgl.system.libffi",

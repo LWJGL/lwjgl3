@@ -5,7 +5,9 @@
 package org.lwjgl.system;
 
 import org.jspecify.annotations.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
 import java.util.concurrent.*;
@@ -14,7 +16,7 @@ import java.util.concurrent.atomic.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.StackWalkUtil.*;
-import static org.lwjgl.system.libc.LibCStdlib.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.system.libffi.LibFFI.*;
 
 /** Provides {@link MemoryAllocator} implementations for {@link MemoryUtil} to use. */
@@ -67,22 +69,55 @@ final class MemoryManage {
         return new StdlibAllocator();
     }
 
-    /** stdlib memory allocator. */
-    private static class StdlibAllocator implements MemoryAllocator {
+    /**
+     * The memory allocator of the C standard library.
+     *
+     * <p>{@code malloc}, {@code calloc}, {@code realloc}, and {@code free} are resolved with {@link Linker#defaultLookup}: libc on Linux and FreeBSD,
+     * libSystem on macOS and the Universal CRT on Windows. {@code aligned_alloc} and {@code aligned_free} are implemented by the core library (see
+     * {@code MemoryAccessJNI}).</p>
+     */
+    private static final class StdlibAllocator implements MemoryAllocator {
 
-        @Override public long getMalloc()                              { return MemoryAccessJNI.malloc; }
-        @Override public long getCalloc()                              { return MemoryAccessJNI.calloc; }
-        @Override public long getRealloc()                             { return MemoryAccessJNI.realloc; }
-        @Override public long getFree()                                { return MemoryAccessJNI.free; }
+        private static final SymbolLookup LOOKUP = name -> switch (name) {
+            case "aligned_alloc" -> Optional.of(MemorySegment.ofAddress(MemoryAccessJNI.aligned_alloc));
+            case "aligned_free" -> Optional.of(MemorySegment.ofAddress(MemoryAccessJNI.aligned_free));
+            default -> Linker.nativeLinker().defaultLookup().find(name);
+        };
+
+        interface LibC {
+            LibC $ = ffmGenerate(LibC.class, CoreNative.LazyInit.BINDER_CONFIG.withSymbolLookup(LOOKUP));
+
+            @FFMPointer long malloc(long size);
+            @FFMPointer long calloc(long num, long size);
+            @FFMPointer long realloc(@FFMNullable @FFMPointer long ptr, long size);
+            void free(@FFMNullable @FFMPointer long ptr);
+            @FFMPointer long aligned_alloc(long alignment, long size);
+            void aligned_free(@FFMNullable @FFMPointer long ptr);
+        }
+
+        private static final long
+            MALLOC  = address("malloc"),
+            CALLOC  = address("calloc"),
+            REALLOC = address("realloc"),
+            FREE    = address("free");
+
+        private static long address(String name) {
+            return LOOKUP.findOrThrow(name).address();
+        }
+
+        @Override public long getMalloc()                              { return MALLOC; }
+        @Override public long getCalloc()                              { return CALLOC; }
+        @Override public long getRealloc()                             { return REALLOC; }
+        @Override public long getFree()                                { return FREE; }
         @Override public long getAlignedAlloc()                        { return MemoryAccessJNI.aligned_alloc; }
         @Override public long getAlignedFree()                         { return MemoryAccessJNI.aligned_free; }
 
-        @Override public long malloc(long size)                        { return nmalloc(size); }
-        @Override public long calloc(long num, long size)              { return ncalloc(num, size); }
-        @Override public long realloc(long ptr, long size)             { return nrealloc(ptr, size); }
-        @Override public void free(long ptr)                           { nfree(ptr); }
-        @Override public long aligned_alloc(long alignment, long size) { return naligned_alloc(alignment, size); }
-        @Override public void aligned_free(long ptr)                   { naligned_free(ptr); }
+        @Override public long malloc(long size)                        { return LibC.$.malloc(size); }
+        @Override public long calloc(long num, long size)              { return LibC.$.calloc(num, size); }
+        @Override public long realloc(long ptr, long size)             { return LibC.$.realloc(ptr, size); }
+        @Override public void free(long ptr)                           { LibC.$.free(ptr); }
+        @Override public long aligned_alloc(long alignment, long size) { return LibC.$.aligned_alloc(alignment, size); }
+        @Override public void aligned_free(long ptr)                   { LibC.$.aligned_free(ptr); }
 
     }
 

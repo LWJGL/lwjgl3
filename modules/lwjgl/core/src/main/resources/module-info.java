@@ -11,7 +11,6 @@ module org.lwjgl {
     exports org.lwjgl.system.ffm.mapping;
     exports org.lwjgl.system.freebsd;
     exports org.lwjgl.system.jni;
-    exports org.lwjgl.system.libc;
     exports org.lwjgl.system.libffi;
     exports org.lwjgl.system.linux;
     exports org.lwjgl.system.linux.liburing;
