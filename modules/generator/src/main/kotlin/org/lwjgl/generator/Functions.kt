@@ -924,11 +924,11 @@ class Func(
 
         val hasStack = hideAutoSizeResultParam
         if (hasStack) {
-            println("$t${t}MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();")
+            println("$t${t}var stack = stackGet(); var stackPointer = stack.getPointer();")
 
             val autoSizeParam = getParam { it.has<AutoSizeResultParam>() }
             val autoSizeType = (autoSizeParam.nativeType.mapping as PointerMapping).mallocType
-            println("$t$t${autoSizeType}Buffer ${autoSizeParam.name} = stack.calloc$autoSizeType(1);")
+            println("$t${t}var ${autoSizeParam.name} = stack.calloc$autoSizeType(1);")
         }
 
         val hasFinally = hasStack || code.hasStatements(code.javaFinally, false)
@@ -1052,10 +1052,7 @@ class Func(
 
         if (hasFinally) {
             if (code.javaFinally.any { (statement, _) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
-                val returnsObject = returns.nativeType is WrappedPointerType
-                val returnType = if (returnsObject) returns.nativeType.className else returns.nativeMethodType(nullable = true)
-
-                println("$t${t}$returnType $RESULT = ${if (returnsObject) "null" else "NULL"};") // TODO: support more types if necessary
+                println("$t${t}var $RESULT = ${if (returns.nativeType is WrappedPointerType) "null" else "NULL"};") // TODO: support more types if necessary
             }
             println("$t${t}try {")
         }
@@ -1096,7 +1093,7 @@ class Func(
         if (!(returns.isVoid || returns.isStructValue)) {
             if (returnLater || returns.nativeType.isPointerData) {
                 if (!hasFinally || code.javaFinally.none { (statement, _) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
-                    print("$returnType ")
+                    print("var ")
                 }
                 print("$RESULT = ")
                 if (returnsObject)
@@ -1653,7 +1650,7 @@ class Func(
         val hasStack = (hideAutoSizeResultParam || stackTransforms.any()) && !macro
 
         if (hasStack)
-            println("$t${t}MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();")
+            println("$t${t}var stack = stackGet(); var stackPointer = stack.getPointer();")
 
         val hasFinally = hasStack || code.hasStatements(code.javaFinally, true)
 
@@ -1664,7 +1661,7 @@ class Func(
         if (hideAutoSizeResultParam) {
             val autoSizeParam = getParam { it.has<AutoSizeResultParam>() }
             val autoSizeType = (autoSizeParam.nativeType.mapping as PointerMapping).mallocType
-            println("$t$t$t${autoSizeType}Buffer ${autoSizeParam.name} = stack.calloc$autoSizeType(1);")
+            println("$t$t${t}var ${autoSizeParam.name} = stack.calloc$autoSizeType(1);")
         }
 
         for ((qtype, transform) in stackTransforms) {

@@ -174,7 +174,7 @@ internal class CharSequenceTransform(
             if (nullTerminated)
                 "$t$t$t"
             else
-                "$t$t${t}int ${qtype.name}EncodedLength = "
+                "$t$t${t}var ${qtype.name}EncodedLength = "
         )
         writer.print("stack.n")
         writer.print((qtype.nativeType as CharSequenceType).charMapping.charset)
@@ -183,9 +183,9 @@ internal class CharSequenceTransform(
         }
         writer.println("(${qtype.name}, $nullTerminated);")
         if (qtype.has<Nullable>()) {
-            writer.println("$t$t${t}long ${qtype.name}Encoded = ${qtype.name} == null ? NULL : stack.getPointerAddress();")
+            writer.println("$t$t${t}var ${qtype.name}Encoded = ${qtype.name} == null ? NULL : stack.getPointerAddress();")
         } else {
-            writer.println("$t$t${t}long ${qtype.name}Encoded = stack.getPointerAddress();")
+            writer.println("$t$t${t}var ${qtype.name}Encoded = stack.getPointerAddress();")
         }
     }
 }
@@ -217,7 +217,7 @@ internal class PrimitiveValueReturnTransform(
         "$t${t}return $paramName.get(0);" // Replace with value from the stack
 
     override fun setupStack(func: Func, qtype: ReturnValue, writer: PrintWriter) = bufferType.mapping.let {
-        writer.println("$t$t$t${it.box}Buffer $paramName = stack.calloc${it.mallocType}(1);")
+        writer.println("$t$t${t}var $paramName = stack.calloc${it.mallocType}(1);")
     }
 
     override val forceNullable: Boolean
@@ -241,7 +241,7 @@ internal class SingleValueTransform(
 ) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
     override fun transformDeclaration(param: Parameter, original: String) = "$paramType $newName" // Replace with element type + new name
     override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stack buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.println("$t$t$t${qtype.javaMethodType} ${qtype.name} = stack.${elementType}s($newName);")
+    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.println("$t$t${t}var ${qtype.name} = stack.${elementType}s($newName);")
 }
 
 internal class SingleValueStructTransform(
@@ -263,7 +263,7 @@ internal class VectorValueTransform(
 
     override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stack buffer
     override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) {
-        writer.print("$t$t$t${paramType.box}Buffer ${qtype.name} = stack.${elementType}s(${newName}0")
+        writer.print("$t$t${t}var ${qtype.name} = stack.${elementType}s(${newName}0")
         for (i in 1 until size)
             writer.print(", $newName$i")
         writer.println(");")
@@ -273,7 +273,7 @@ internal class VectorValueTransform(
 // TODO: remove old_buffer in LWJGL 4
 internal class MapPointerTransform(val expression: String, val useOldBuffer: Boolean) : FunctionTransform<ReturnValue> {
     override fun transformDeclaration(param: ReturnValue, original: String) = if (param.nativeType.dereference is StructType) "$original.Buffer" else original
-    override fun transformCall(param: ReturnValue, original: String) = """int $MAP_LENGTH = $expression;
+    override fun transformCall(param: ReturnValue, original: String) = """var $MAP_LENGTH = $expression;
         return ${getMapPointerExpression(param, MAP_LENGTH, useOldBuffer)};"""
 }
 
@@ -290,7 +290,7 @@ private fun getMapPointerExpression(param: ReturnValue, lengthExpression: String
 internal val BufferLengthTransform: FunctionTransform<Parameter> = object : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
     override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
     override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stack buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.println("$t$t${t}IntBuffer ${qtype.name} = stack.ints(0);")
+    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.println("$t$t${t}var ${qtype.name} = stack.ints(0);")
 }
 
 internal class StringAutoSizeTransform(private val autoSizeParam: Parameter) : FunctionTransform<Parameter>, CodeFunctionTransform<Parameter>, SkipCheckFunctionTransform {
@@ -299,7 +299,7 @@ internal class StringAutoSizeTransform(private val autoSizeParam: Parameter) : F
     override fun generate(qtype: Parameter, code: Code): Code {
         val len = "${if (4 < (autoSizeParam.nativeType.mapping as PrimitiveMapping).bytes) "(int)" else ""}${autoSizeParam.name}"
         return code.append(
-            javaBeforeNative = statement("$t${t}ByteBuffer ${qtype.name} = memAlloc($len);", ApplyTo.ALTERNATIVE),
+            javaBeforeNative = statement("$t${t}var ${qtype.name} = memAlloc($len);", ApplyTo.ALTERNATIVE),
             javaFinally = statement("$t$t${t}memFree(${qtype.name});")
         )
     }
@@ -310,7 +310,7 @@ internal class StringAutoSizeStackTransform(private val autoSizeParam: Parameter
     override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with address of allocated buffer
     override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) {
         val len = "${if (4 < (autoSizeParam.nativeType.mapping as PrimitiveMapping).bytes) "(int)" else ""}${autoSizeParam.name}"
-        writer.println("$t$t${t}ByteBuffer ${qtype.name} = stack.malloc($len${if ((qtype.nativeType as CharSequenceType).charMapping == CharMapping.UTF16) " << 1" else ""});")
+        writer.println("$t$t${t}var ${qtype.name} = stack.malloc($len${if ((qtype.nativeType as CharSequenceType).charMapping == CharMapping.UTF16) " << 1" else ""});")
     }
 }
 
@@ -318,7 +318,7 @@ internal val BufferReplaceReturnTransform: FunctionTransform<Parameter> = object
     override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
     override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stuck buffer
     override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) {
-        writer.println("$t$t${t}PointerBuffer ${qtype.name} = stack.pointers(NULL);")
+        writer.println("$t$t${t}var ${qtype.name} = stack.pointers(NULL);")
     }
 }
 
@@ -407,7 +407,7 @@ internal open class PointerArrayTransform(private val paramType: String) : Funct
             return
 
         println((if (paramType.isNotEmpty()) param.name else pointerArray.singleName).let {
-            "$t$t${t}long ${param.name}$POINTER_POSTFIX = org.lwjgl.system.APIUtil.apiArray(stack,${if (pointerArray.elementType is CharSequenceType) " MemoryUtil::mem${pointerArray.elementType.charMapping.charset}," else ""} $it);"
+            "$t$t${t}var ${param.name}$POINTER_POSTFIX = org.lwjgl.system.APIUtil.apiArray(stack,${if (pointerArray.elementType is CharSequenceType) " MemoryUtil::mem${pointerArray.elementType.charMapping.charset}," else ""} $it);"
         })
     }
 
@@ -449,7 +449,7 @@ internal class PointerArrayLengthsTransform(
 
         val lengthType = (param.nativeType.mapping as PointerMapping).box[0].lowercaseChar()
         println((if (multi) arrayParam.name else pointerArray.singleName).let {
-            "$t$t${t}long ${arrayParam.name}$POINTER_POSTFIX = org.lwjgl.system.APIUtil.apiArray$lengthType(stack,${if (pointerArray.elementType is CharSequenceType) " MemoryUtil::mem${pointerArray.elementType.charMapping.charset}," else ""} $it);"
+            "$t$t${t}var ${arrayParam.name}$POINTER_POSTFIX = org.lwjgl.system.APIUtil.apiArray$lengthType(stack,${if (pointerArray.elementType is CharSequenceType) " MemoryUtil::mem${pointerArray.elementType.charMapping.charset}," else ""} $it);"
         })
     }
 }

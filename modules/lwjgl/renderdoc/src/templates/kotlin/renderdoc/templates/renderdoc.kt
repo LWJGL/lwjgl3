@@ -162,62 +162,44 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
      * @throws IllegalStateException if the RenderDoc debugger is not attached to the process.
      */
     public static void create() {
-        String libraryName = Configuration.RENDERDOC_LIBRARY_NAME.get(System.mapLibraryName("renderdoc"));
+        var libraryName = Configuration.RENDERDOC_LIBRARY_NAME.get(System.mapLibraryName("renderdoc"));
 
-        long module = NULL;
-        switch (Platform.get()) {
-            case FREEBSD:
-                module = org.lwjgl.system.freebsd.DynamicLinkLoader.dlopen(
-                    libraryName,
-                    org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOW |
-                    org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOLOAD
-                );
-                break;
-            case LINUX:
-                module = org.lwjgl.system.linux.DynamicLinkLoader.dlopen(
-                    libraryName,
-                    org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOW |
-                    org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOLOAD
-                );
-                break;
-            case MACOSX:
-                module = org.lwjgl.system.macosx.DynamicLinkLoader.dlopen(
-                    libraryName,
-                    org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOW |
-                    org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOLOAD
-                );
-                break;
-            case WINDOWS:
-                module = org.lwjgl.system.windows.WinBase.GetModuleHandle(null, libraryName);
-                break;
-        }
+        var module = switch (Platform.get()) {
+            case FREEBSD -> org.lwjgl.system.freebsd.DynamicLinkLoader.dlopen(
+                libraryName,
+                org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOW |
+                org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOLOAD
+            );
+            case LINUX -> org.lwjgl.system.linux.DynamicLinkLoader.dlopen(
+                libraryName,
+                org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOW |
+                org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOLOAD
+            );
+            case MACOSX -> org.lwjgl.system.macosx.DynamicLinkLoader.dlopen(
+                libraryName,
+                org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOW |
+                org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOLOAD
+            );
+            case WINDOWS -> org.lwjgl.system.windows.WinBase.GetModuleHandle(null, libraryName);
+        };
 
         if (module == NULL) {
             throw new IllegalStateException("Failed to load " + libraryName + ". Please make sure that RenderDoc is attached to the process.");
         }
 
-        long GetAPI = NULL;
-        switch (Platform.get()) {
-            case FREEBSD:
-                GetAPI = org.lwjgl.system.freebsd.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
-                break;
-            case LINUX:
-                GetAPI = org.lwjgl.system.linux.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
-                break;
-            case MACOSX:
-                GetAPI = org.lwjgl.system.macosx.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
-                break;
-            case WINDOWS:
-                GetAPI = org.lwjgl.system.windows.WinBase.GetProcAddress(null, module, "RENDERDOC_GetAPI");
-                break;
-        }
+        var GetAPI = switch (Platform.get()) {
+            case FREEBSD -> org.lwjgl.system.freebsd.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
+            case LINUX   -> org.lwjgl.system.linux.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
+            case MACOSX  -> org.lwjgl.system.macosx.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
+            case WINDOWS -> org.lwjgl.system.windows.WinBase.GetProcAddress(null, module, "RENDERDOC_GetAPI");
+        };
 
         if (GetAPI == NULL) {
             throw new IllegalStateException("Failed to retrieve the RENDERDOC_GetAPI function from " + libraryName + ".");
         }
 
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            PointerBuffer pp = stack.callocPointer(1);
+        try (var stack = MemoryStack.stackPush()) {
+            var pp = stack.callocPointer(1);
 
             if (!RENDERDOC_GetAPI(eRENDERDOC_API_Version_1_7_0, pp, GetAPI)) {
                 throw new IllegalStateException("The RENDERDOC_GetAPI function failed.");

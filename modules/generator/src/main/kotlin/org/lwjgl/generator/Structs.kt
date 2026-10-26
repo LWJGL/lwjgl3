@@ -459,7 +459,7 @@ class Struct(
 
         val validations = ArrayList<String>()
 
-        fun MutableList<String>.addPointer(m: StructMember) = this.add("$t${t}long ${m.name} = memGetAddress($STRUCT + $className.${m.offsetField});")
+        fun MutableList<String>.addPointer(m: StructMember) = this.add("$t${t}var ${m.name} = memGetAddress($STRUCT + $className.${m.offsetField});")
         fun MutableList<String>.addCount(m: StructMember) {
             val validation = "$t$t${m.nativeType.javaMethodType} ${m.name} = n${m.name}($STRUCT);"
             if (!this.isEmpty()) {
@@ -477,8 +477,8 @@ class Struct(
             return if (m.nativeType.hasStructValidation) {
                 if (m is StructMemberArray) {
                     """${
-                    if (hasPointer) "" else "${indent}long ${m.name} = $STRUCT + $className.${m.offsetField};\n"
-                    }${indent}for (int i = 0; i < ${getReferenceMember<AutoSizeMember>(m.name)?.name ?: m.size}; i++) {${
+                    if (hasPointer) "" else "${indent}var ${m.name} = $STRUCT + $className.${m.offsetField};\n"
+                    }${indent}for (var i = 0; i < ${getReferenceMember<AutoSizeMember>(m.name)?.name ?: m.size}; i++) {${
                     if (m.nativeType is PointerType<*>) {
                         if (m.validSize == m.size)
                             "\n$indent   check(memGetAddress(${m.name}));"
@@ -495,7 +495,7 @@ $indent   ${m.name} += POINTER_SIZE;
 $indent}"""
                 } else {
                     "${if (hasPointer) "" else
-                        "${indent}long ${m.name} = memGetAddress($STRUCT + $className.${m.offsetField});\n" +
+                        "${indent}var ${m.name} = memGetAddress($STRUCT + $className.${m.offsetField});\n" +
                         "${indent}check(${m.name});\n"
                     }$indent${getReferenceMember<AutoSizeMember>(m.name).let { 
                         if (it == null) 
@@ -979,8 +979,8 @@ $indentation}"""
                     }
                     print(
                         """
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer offsets = stack.mallocInt(${memberCount + 1});
+        try (var stack = stackPush()) {
+            var offsets = stack.mallocInt(${memberCount + 1});
             SIZEOF = offsets(memAddress(offsets));
 
 """
@@ -994,7 +994,7 @@ $indentation}"""
                 } else {
                     print(
                         """
-        Layout layout = """
+        var layout = """
                     )
                     generateLayout(this@Struct)
                     print(
@@ -1024,8 +1024,8 @@ $indentation}"""
                     """
         ${module.library!!.expression(module)}
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer offsets = stack.mallocInt(1);
+        try (var stack = stackPush()) {
+            var offsets = stack.mallocInt(1);
             SIZEOF = offsets(memAddress(offsets));
             ALIGNOF = offsets.get(0);
         }
@@ -1127,7 +1127,7 @@ $indentation}"""
 
     /** Returns a new {@code $className} instance allocated with {@link BufferUtils}. */
     public static $className create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new $className(memAddress(container), container);
     }
 """)
@@ -1190,7 +1190,7 @@ $indentation}"""
      * @param $BUFFER_CAPACITY_PARAM the buffer capacity
      */
     public static $className.Buffer create(int $BUFFER_CAPACITY_PARAM) {
-        ByteBuffer container = __create($BUFFER_CAPACITY_PARAM, SIZEOF);
+        var container = __create($BUFFER_CAPACITY_PARAM, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, $BUFFER_CAPACITY_PARAM, $BUFFER_CAPACITY_PARAM);
     }
 """)
