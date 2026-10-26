@@ -157,13 +157,6 @@
 
         <!-- CORE -->
         <build module="core" flags="/W4 /WX /wd4710 /wd4711">
-            <compileargs>
-                <arg value="/I${src.main}\libffi"/>
-                <arg value="/I${src.main}\libffi\aarch64" if:set="build.arch.arm64"/>
-                <arg value="/I${src.main}\libffi\x86" if:set="build.arch.x64"/>
-                <!-- for libffi/x86/ffitarget.h -->
-                <arg value="/DX86_WIN64" if:set="build.arch.x64"/>
-            </compileargs>
             <source>
                 <fileset dir=".">
                     <include name="${src.main}/*.c"/>
@@ -173,16 +166,6 @@
                     <include name="${module.lwjgl}/jawt/src/generated/c/*.c" if:true="${binding.jawt}"/>
                 </fileset>
             </source>
-            <beforeLink>
-                <parallel threadsPerProcessor="2" failonany="true" unless:set="lib-dependencies-uptodate">
-                    <update-dependency module="core" artifact="core/libffi.lib"/>
-                </parallel>
-            </beforeLink>
-            <link>
-                <fileset dir="${lib.native}/org/lwjgl">
-                    <include name="libffi.lib"/>
-                </fileset>
-            </link>
         </build>
 
         <!-- LLVM -->

@@ -5,10 +5,8 @@
 package org.lwjgl.system;
 
 import org.jspecify.annotations.*;
-import org.lwjgl.*;
 import org.lwjgl.system.ffm.*;
 import org.lwjgl.system.freebsd.*;
-import org.lwjgl.system.libffi.*;
 import org.lwjgl.system.linux.*;
 import org.lwjgl.system.macosx.*;
 import org.lwjgl.system.windows.*;
@@ -27,7 +25,6 @@ import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.ffm.FFM.*;
-import static org.lwjgl.system.libffi.LibFFI.*;
 
 /**
  * Utility class useful to API bindings. [INTERNAL USE ONLY]
@@ -513,123 +510,6 @@ public final class APIUtil {
         for (var i = length; --i >= 0; ) {
             nmemFree(memGetAddress(pointers + Integer.toUnsignedLong(i) * POINTER_SIZE));
         }
-    }
-
-    // ----------------------------------------
-
-    // These FFITypes will never be deallocated, use the allocator directly to ignore them when detecting memory leaks.
-
-    public static FFIType apiCreateStruct(FFIType... members) {
-        MemoryAllocator allocator = MemoryUtil.getAllocator();
-
-        PointerBuffer elementBuffer = PointerBuffer.create(
-            allocator.malloc((members.length + 1) * POINTER_SIZE),
-            members.length + 1
-        );
-        for (int i = 0; i < members.length; i++) {
-            elementBuffer.put(i, members[i]);
-        }
-        elementBuffer.put(members.length, NULL);
-
-        return FFIType.create(allocator.calloc(1, FFIType.SIZEOF))
-            .type(FFI_TYPE_STRUCT)
-            .elements(elementBuffer);
-    }
-
-    private static FFIType prep(FFIType type) {
-        try (MemoryStack stack = stackPush()) {
-            FFICIF cif = FFICIF.calloc(stack);
-            if (ffi_prep_cif(cif, FFI_DEFAULT_ABI, type, null) != FFI_OK) {
-                throw new IllegalStateException("Failed to prepare LibFFI type.");
-            }
-        }
-        return type;
-    }
-
-    public static FFIType apiCreateUnion(FFIType... members) {
-        MemoryAllocator allocator = MemoryUtil.getAllocator();
-
-        // ffi_prep_cif is used to make libffi initialize size/alignment of each member
-        FFIType maxType      = prep(members[0]);
-        short   maxAlignment = members[0].alignment();
-        for (int i = 1; i < members.length; i++) {
-            FFIType type = prep(members[i]);
-            if (maxType.size() < type.size()) {
-                maxType = type;
-            }
-            if (maxAlignment < type.alignment()) {
-                maxAlignment = type.alignment();
-            }
-        }
-
-        return FFIType.create(allocator.malloc(FFIType.SIZEOF))
-            .size(maxType.size())
-            .alignment(maxAlignment)
-            .type(FFI_TYPE_STRUCT)
-            .elements(PointerBuffer.create(allocator.malloc(2 * POINTER_SIZE), 2)
-                .put(0, maxType)
-                .put(1, NULL));
-    }
-
-    public static FFIType apiCreateArray(FFIType type, int length) {
-        MemoryAllocator allocator = MemoryUtil.getAllocator();
-
-        PointerBuffer elementBuffer = PointerBuffer.create(
-            allocator.malloc((length + 1) * POINTER_SIZE),
-            length + 1
-        );
-        for (int i = 0; i < length; i++) {
-            elementBuffer.put(i, type);
-        }
-        elementBuffer.put(length, NULL);
-
-        return FFIType.create(allocator.calloc(1, FFIType.SIZEOF))
-            .type(FFI_TYPE_STRUCT)
-            .elements(elementBuffer);
-    }
-
-    /** Allocates and prepares a libffi CIF using the default ABI. */
-    public static FFICIF apiCreateCIF(FFIType rtype, FFIType... atypes) { return apiCreateCIF(FFI_DEFAULT_ABI, rtype, atypes); }
-    /** Allocates and prepares a libffi CIF. */
-    public static FFICIF apiCreateCIF(int abi, FFIType rtype, FFIType... atypes) {
-        // These CIFs will never be deallocated, use the allocator directly to ignore them when detecting memory leaks.
-        MemoryAllocator allocator = MemoryUtil.getAllocator();
-
-        PointerBuffer pArgTypes = PointerBuffer.create(allocator.malloc(atypes.length * POINTER_SIZE), atypes.length);
-        for (int i = 0; i < atypes.length; i++) {
-            pArgTypes.put(i, atypes[i]);
-        }
-
-        FFICIF cif = FFICIF.create(allocator.malloc(FFICIF.SIZEOF));
-
-        int errcode = ffi_prep_cif(cif, abi, rtype, pArgTypes);
-        if (errcode != FFI_OK) {
-            throw new IllegalStateException("Failed to prepare libffi CIF: " + errcode);
-        }
-
-        return cif;
-    }
-
-    /** Allocates and prepares a libffi var CIF using the default ABI. */
-    public static FFICIF apiCreateCIFVar(int nfixedargs, FFIType rtype, FFIType... atypes) { return apiCreateCIFVar(FFI_DEFAULT_ABI, nfixedargs, rtype, atypes); }
-    /** Allocates and prepares a libffi var CIF. */
-    public static FFICIF apiCreateCIFVar(int abi, int nfixedargs, FFIType rtype, FFIType... atypes) {
-        // These CIFs will never be deallocated, use the allocator directly to ignore them when detecting memory leaks.
-        MemoryAllocator allocator = MemoryUtil.getAllocator();
-
-        PointerBuffer pArgTypes = PointerBuffer.create(allocator.malloc(atypes.length * POINTER_SIZE), atypes.length);
-        for (int i = 0; i < atypes.length; i++) {
-            pArgTypes.put(i, atypes[i]);
-        }
-
-        FFICIF cif = FFICIF.create(allocator.malloc(FFICIF.SIZEOF));
-
-        int errcode = ffi_prep_cif_var(cif, abi, nfixedargs, rtype, pArgTypes);
-        if (errcode != FFI_OK) {
-            throw new IllegalStateException("Failed to prepare libffi var CIF: " + errcode);
-        }
-
-        return cif;
     }
 
 }
