@@ -405,8 +405,8 @@ val ktxVulkanFunctions = struct(Module.KTX, "ktxVulkanFunctions") {
      * @param device   a Vulkan device
      */
     public ktxVulkanFunctions set(VkInstance instance, VkDevice device) {
-        VKCapabilitiesInstance ic = instance.getCapabilities();
-        VKCapabilitiesDevice   dc = device.getCapabilities();
+        var ic = instance.capabilities();
+        var dc = device.capabilities();
         this
             .vkGetInstanceProcAddr(VK.getFunctionProvider().getFunctionAddress("vkGetInstanceProcAddr"))
             .vkGetDeviceProcAddr(dc.vkGetDeviceProcAddr.address())

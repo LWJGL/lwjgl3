@@ -17,18 +17,19 @@ import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.vulkan.VK10.*;
 
 /** Wraps a Vulkan device dispatchable handle. */
-public class VkDevice extends DispatchableHandleDevice {
+public record VkDevice(
+    long address,
+    VkPhysicalDevice physicalDevice,
+    VKCapabilitiesDevice capabilities
+) implements DispatchableHandleDevice {
 
     public static final Binding BINDING = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
 
     @FFMFunctionAddress
     @FFMPrefix("vk")
     public interface Binding {
-
         @FFMPointer long GetDeviceProcAddr(MemorySegment functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long name);
     }
-
-    private final VkPhysicalDevice physicalDevice;
 
     /**
      * Creates a {@code VkDevice} instance for the specified native handle.
@@ -36,12 +37,12 @@ public class VkDevice extends DispatchableHandleDevice {
      * <p>The Vulkan version supported by the {@code VkDevice} will be determined by querying the {@link VkPhysicalDeviceProperties} of the specified physical
      * device.</p>
      *
-     * @param handle         the native {@code VkDevice} handle
+     * @param address        the native {@code VkDevice} handle
      * @param physicalDevice the physical device used to create the {@code VkDevice}
      * @param ci             the {@link VkDeviceCreateInfo} structure used to create the {@code VkDevice}
      */
-    public VkDevice(long handle, VkPhysicalDevice physicalDevice, VkDeviceCreateInfo ci) {
-        this(handle, physicalDevice, ci, 0);
+    public VkDevice(long address, VkPhysicalDevice physicalDevice, VkDeviceCreateInfo ci) {
+        this(address, physicalDevice, ci, 0);
     }
 
     /**
@@ -50,22 +51,12 @@ public class VkDevice extends DispatchableHandleDevice {
      * <p>If {@code apiVersion} is 0, the Vulkan version supported by the {@code VkDevice} will be determined by querying the
      * {@link VkPhysicalDeviceProperties} of the specified physical device. Otherwise, the specified {@code apiVersion} will be used.</p>
      *
-     * @param handle         the native {@code VkDevice} handle
+     * @param address        the native {@code VkDevice} handle
      * @param physicalDevice the physical device used to create the {@code VkDevice}
      * @param ci             the {@link VkDeviceCreateInfo} structure used to create the {@code VkDevice}
      * @param apiVersion     if not 0, overrides the API version supported by the device.
      */
-    public VkDevice(long handle, VkPhysicalDevice physicalDevice, VkDeviceCreateInfo ci, int apiVersion) {
-        super(handle, getDeviceCapabilities(handle, physicalDevice, ci, apiVersion));
-        this.physicalDevice = physicalDevice;
-    }
-
-    /** Returns the physical device used to create this {@code VkDevice}. */
-    public VkPhysicalDevice getPhysicalDevice() {
-        return physicalDevice;
-    }
-
-    private static VKCapabilitiesDevice getDeviceCapabilities(long handle, VkPhysicalDevice physicalDevice, VkDeviceCreateInfo ci, int apiVersion) {
+    public VkDevice(long address, VkPhysicalDevice physicalDevice, VkDeviceCreateInfo ci, int apiVersion) {
         long GetDeviceProcAddr;
         try (var stack = stackPush()) {
             if (apiVersion == 0) {
@@ -73,25 +64,27 @@ public class VkDevice extends DispatchableHandleDevice {
                 vkGetPhysicalDeviceProperties(physicalDevice, props);
                 apiVersion = min(
                     props.apiVersion(),
-                    physicalDevice.getInstance().getCapabilities().apiVersion
+                    physicalDevice.instance().capabilities().apiVersion
                 ) & 0xFFFFF_000; // mask the patch version
             }
 
-            GetDeviceProcAddr = vkGetInstanceProcAddr(physicalDevice.getInstance(), "vkGetDeviceProcAddr");
+            GetDeviceProcAddr = vkGetInstanceProcAddr(physicalDevice.instance(), "vkGetDeviceProcAddr");
         }
 
-        return new VKCapabilitiesDevice(functionName -> {
-            var address = BINDING.GetDeviceProcAddr(MemorySegment.ofAddress(GetDeviceProcAddr), handle, memAddress(functionName));
-            if (address == NULL && Checks.DEBUG_FUNCTIONS) {
+        var capabilities = new VKCapabilitiesDevice(functionName -> {
+            var function = BINDING.GetDeviceProcAddr(MemorySegment.ofAddress(GetDeviceProcAddr), address, memAddress(functionName));
+            if (function == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("VK device", functionName);
             }
-            return address;
-        }, physicalDevice.getCapabilities(), apiVersion, VK.getEnabledExtensionSet(apiVersion, ci.ppEnabledExtensionNames()));
+            return function;
+        }, physicalDevice.capabilities(), apiVersion, VK.getEnabledExtensionSet(apiVersion, ci.ppEnabledExtensionNames()));
+
+        this(address, physicalDevice, capabilities);
     }
 
     @Override
-    public VKCapabilitiesInstance getCapabilitiesInstance() {
-        return getPhysicalDevice().getCapabilities();
+    public VKCapabilitiesInstance capabilitiesInstance() {
+        return physicalDevice.capabilities();
     }
 
 }

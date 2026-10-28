@@ -16,7 +16,10 @@ import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.ffm.FFM.*;
 
 /** Wraps an {@code XrInstance} handle. */
-public class XrInstance extends DispatchableHandle {
+public record XrInstance(
+    long address,
+    XRCapabilities capabilities
+) implements DispatchableHandle {
 
     public static final Binding BINDING = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
 
@@ -30,25 +33,21 @@ public class XrInstance extends DispatchableHandle {
     /**
      * Creates an {@code XrInstance} instance for the specified native handle.
      *
-     * @param handle the native {@code XrInstance} handle
-     * @param ci     the {@link XrInstanceCreateInfo} structured used to create the handle.
+     * @param address the native {@code XrInstance} handle
+     * @param ci      the {@link XrInstanceCreateInfo} structured used to create the handle.
      */
-    public XrInstance(long handle, XrInstanceCreateInfo ci) {
-        super(handle, getInstanceCapabilities(handle, ci));
-    }
-
-    private static XRCapabilities getInstanceCapabilities(long handle, XrInstanceCreateInfo ci) {
+    public XrInstance(long address, XrInstanceCreateInfo ci) {
         var appInfo = ci.applicationInfo();
 
         var apiVersion = appInfo.apiVersion() != 0
             ? appInfo.apiVersion()
             : XR_MAKE_VERSION(1, 0, 0);
 
-        return new XRCapabilities(functionName -> {
+        var capabilities = new XRCapabilities(functionName -> {
             try (var stack = stackPush()) {
                 var pp = stack.mallocPointer(1);
 
-                var result = BINDING.GetInstanceProcAddr(XR.getGlobalCommands().xrGetInstanceProcAddr, handle, memAddress(functionName), pp.address());
+                var result = BINDING.GetInstanceProcAddr(XR.getGlobalCommands().xrGetInstanceProcAddr, address, memAddress(functionName), pp.address());
                 if (result != XR_SUCCESS && Checks.DEBUG_FUNCTIONS) {
                     apiLogMissing("XR", functionName);
                 }
@@ -56,6 +55,8 @@ public class XrInstance extends DispatchableHandle {
                 return pp.get(0);
             }
         }, apiVersion, XR.getEnabledExtensionSet(apiVersion, ci.enabledExtensionNames()));
+
+        this(address, capabilities);
     }
 
 }

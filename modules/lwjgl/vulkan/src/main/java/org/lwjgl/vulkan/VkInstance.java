@@ -17,45 +17,43 @@ import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.vulkan.VK10.*;
 
 /** Wraps a Vulkan instance handle. */
-public class VkInstance extends DispatchableHandleInstance {
+public record VkInstance(
+    long address,
+    VKCapabilitiesInstance capabilities
+) implements DispatchableHandleInstance {
 
     public static final Binding BINDING = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
 
     @FFMFunctionAddress
     @FFMPrefix("vk")
     public interface Binding {
-
         @FFMPointer long GetInstanceProcAddr(MemorySegment functionAddress, @FFMNullable @FFMPointer long instance, @FFMNullable @FFMPointer long name);
-
         int EnumeratePhysicalDevices(MemorySegment functionAddress, @FFMNullable @FFMPointer long instance, @FFMNullable @FFMPointer long count, @FFMNullable @FFMPointer long devices);
-
         int EnumerateDeviceExtensionProperties(MemorySegment functionAddress, @FFMNullable @FFMPointer long physicalDevice, @FFMNullable @FFMPointer long layerName, @FFMNullable @FFMPointer long count, @FFMNullable @FFMPointer long properties);
     }
 
     /**
      * Creates a {@code VkInstance} instance for the specified native handle.
      *
-     * @param handle the native {@code VkInstance} handle
-     * @param ci     the {@link VkInstanceCreateInfo} structured used to create the {@code VkInstance}.
+     * @param address the native {@code VkInstance} handle
+     * @param ci      the {@link VkInstanceCreateInfo} structured used to create the {@code VkInstance}.
      */
-    public VkInstance(long handle, VkInstanceCreateInfo ci) {
-        super(handle, getInstanceCapabilities(handle, ci));
-    }
-
-    private static VKCapabilitiesInstance getInstanceCapabilities(long handle, VkInstanceCreateInfo ci) {
+    public VkInstance(long address, VkInstanceCreateInfo ci) {
         var appInfo = ci.pApplicationInfo();
 
         var apiVersion = appInfo != null && appInfo.apiVersion() != 0
             ? appInfo.apiVersion()
             : VK_API_VERSION_1_0;
 
-        return new VKCapabilitiesInstance(functionName -> {
-            var address = BINDING.GetInstanceProcAddr(VK.getGlobalCommands().vkGetInstanceProcAddr, handle, memAddress(functionName));
-            if (address == NULL && Checks.DEBUG_FUNCTIONS) {
+        var capabilities = new VKCapabilitiesInstance(functionName -> {
+            var function = BINDING.GetInstanceProcAddr(VK.getGlobalCommands().vkGetInstanceProcAddr, address, memAddress(functionName));
+            if (function == NULL && Checks.DEBUG_FUNCTIONS) {
                 apiLogMissing("VK instance", functionName);
             }
-            return address;
-        }, apiVersion, VK.getEnabledExtensionSet(apiVersion, ci.ppEnabledExtensionNames()), getAvailableDeviceExtensions(handle));
+            return function;
+        }, apiVersion, VK.getEnabledExtensionSet(apiVersion, ci.ppEnabledExtensionNames()), getAvailableDeviceExtensions(address));
+
+        this(address, capabilities);
     }
 
     // Will be used to identify logical device extensions that extend physical device functionality.

@@ -14,26 +14,21 @@ private fun generateDispatchableHandle(handle: PointerType<*>, parent: PointerTy
         override fun PrintWriter.generateJava() {
             val parentVar = parent.name[2].lowercase() + parent.name.substring(3)
             generateJavaPreamble()
-            println("Wraps an {@code ${handle.name}} handle.".toJavaDoc(indentation = ""))
             println(
-"""public class ${handle.name} extends DispatchableHandle {
+"""/**
+ * Wraps an {@code ${handle.name}} handle.
+ *
+ * @param address ${" ".repeat(max(0, parentVar.length - "address".length))}the native {@code ${handle.name}} handle
+ * @param $parentVar${" ".repeat(max(0, "address".length - parentVar.length))} the {@code ${parent.name}} from which {@code address} was created
+ */
+public record ${handle.name}(
+    long address,
+    ${parent.name} $parentVar
+) implements DispatchableHandle {
 
-    private final ${parent.name} $parentVar;
-
-    /**
-     * Creates an {@code ${handle.name}} using the specified native handle and {@code ${parent.name}}.
-     *
-     * @param handle ${" ".repeat(max(0, parentVar.length - "handle".length))}the native {@code ${handle.name}} handle
-     * @param $parentVar the {@code ${parent.name}} from which {@code handle} was created
-     */
-    public ${handle.name}(long handle, ${parent.name} $parentVar) {
-        super(handle, $parentVar.getCapabilities());
-        this.$parentVar = $parentVar;
-    }
-
-    /** Returns the {@code ${parent.name}} from which this handle was created. */
-    public ${parent.name} get${parent.name.substring(2)}() {
-        return $parentVar;
+    @Override
+    public XRCapabilities capabilities() {
+        return $parentVar.capabilities();
     }
 
 }""")

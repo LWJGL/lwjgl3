@@ -6,19 +6,8 @@ package org.lwjgl.vulkan;
 
 import org.lwjgl.system.*;
 
-/** Base class for Vulkan dispatchable handles. */
-abstract class DispatchableHandleInstance extends Pointer.Default {
-
-    private final VKCapabilitiesInstance capabilities;
-
-    DispatchableHandleInstance(long handle, VKCapabilitiesInstance capabilities) {
-        super(handle);
-        this.capabilities = capabilities;
-    }
-
+/** Base interface for Vulkan instance dispatchable handles. */
+sealed interface DispatchableHandleInstance extends Pointer permits VkInstance, VkPhysicalDevice {
     /** Returns the {@link VKCapabilitiesInstance} instance associated with this dispatchable handle. */
-    public VKCapabilitiesInstance getCapabilities() {
-        return capabilities;
-    }
-
+    VKCapabilitiesInstance capabilities();
 }

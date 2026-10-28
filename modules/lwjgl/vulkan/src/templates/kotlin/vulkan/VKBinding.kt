@@ -91,9 +91,9 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
         else
             "${function.getParams { it.nativeType is WrappedPointerType }.first().name}${
                 if (function.isInstanceFunction && !function.parameters[0].nativeType.let { it === VkInstance || it === VkPhysicalDevice })
-                    ".getCapabilitiesInstance()"
+                    ".capabilitiesInstance()"
                 else
-                    ".getCapabilities()"
+                    ".capabilities()"
             }.${function.name};"
         )
     }

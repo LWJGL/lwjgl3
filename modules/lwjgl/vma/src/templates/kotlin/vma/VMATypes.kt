@@ -100,8 +100,8 @@ val VmaVulkanFunctions = struct(Module.VMA, "VmaVulkanFunctions", skipBuffer = t
      * @param device   a Vulkan device
      */
     public VmaVulkanFunctions set(VkInstance instance, VkDevice device) {
-        VKCapabilitiesInstance ic = instance.getCapabilities();
-        VKCapabilitiesDevice   dc = device.getCapabilities();
+        var ic = instance.capabilities();
+        var dc = device.capabilities();
         this
             .vkGetInstanceProcAddr(NULL)
             .vkGetDeviceProcAddr(NULL)

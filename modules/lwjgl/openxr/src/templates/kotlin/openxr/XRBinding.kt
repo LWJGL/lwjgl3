@@ -73,7 +73,7 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
         writer.println(if (function.has<Capabilities>())
             "${function.get<Capabilities>().expression}.${function.name};"
         else
-            "${function.getParams { it.nativeType is WrappedPointerType }.first().name}.getCapabilities().${function.name};"
+            "${function.getParams { it.nativeType is WrappedPointerType }.first().name}.capabilities().${function.name};"
         )
     }
 
