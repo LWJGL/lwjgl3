@@ -6,9 +6,7 @@ package core.linux.templates
 
 import org.lwjgl.generator.*
 
-val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "linux") {
-    nativeImport("<dlfcn.h>")
-
+val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "linux", binding = lookupBinding(Module.CORE_LINUX, "dlfcn()")) {
     ints(
         "RTLD_LAZY"..0x00001,
         "RTLD_NOW"..0x00002,
@@ -47,4 +45,13 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "
 
         opaque_p("handle")
     )
+
+    customMethod("""
+    /** glibc defines these functions in libc since 2.34, and in libdl.so.2 before that. */
+    private static SymbolLookup dlfcn() {
+        var libc = SymbolLookup.libraryLookup("libc.so.6", Arena.global());
+        return libc.find("dlopen").isPresent()
+            ? libc
+            : SymbolLookup.libraryLookup("libdl.so.2", Arena.global());
+    }""")
 }

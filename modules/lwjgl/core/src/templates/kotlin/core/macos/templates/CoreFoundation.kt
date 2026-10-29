@@ -9,13 +9,20 @@ import core.macos.*
 
 val ALLOCATOR = nullable..Parameter(CFAllocatorRef, "allocator")
 
-val CoreFoundation = "CoreFoundation".nativeClass(Module.CORE_MACOS, nativeSubPath = "macos") {
-    nativeImport("<CoreFoundation/CoreFoundation.h>")
-
+// The framework is opened by the path of its binary, because loading a .framework bundle requires CoreFoundation.
+val CoreFoundation = "CoreFoundation".nativeClass(
+    Module.CORE_MACOS,
+    nativeSubPath = "macos",
+    binding = lookupBinding(
+        Module.CORE_MACOS,
+        "SymbolLookup.libraryLookup(\"/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation\", Arena.global())"
+    )
+) {
     // -----------------------------------------------
     // CFBase.h
 
-    macro..CFAllocatorRef(
+    // A variable exported by the framework, not a C constant expression
+    macro(runtime = true)..CFAllocatorRef(
         "kCFAllocatorNull",
         void()
     )

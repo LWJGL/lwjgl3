@@ -240,6 +240,7 @@ val JNINativeInterface = "JNINativeInterface".nativeClass(Module.CORE_JNI, prefi
         jobject("obj")
     )
 
+    // Kept as JNI glue: this is the JNI call-overhead probe used by JNIOverheadTest.
     Code(nativeCall = "")..void(
         "noop",
         void()

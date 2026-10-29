@@ -27,6 +27,8 @@ public class FreeBSDLibrary extends SharedLibrary.Default {
     private static long loadLibrary(String name) {
         long handle;
         try (var stack = stackPush()) {
+            // Link dlerror before dlopen, because linking may call dlsym, which clears the error. This also clears any earlier error.
+            dlerror();
             handle = dlopen(stack.UTF8(name), RTLD_LAZY | RTLD_LOCAL);
         }
         if (handle == NULL) {

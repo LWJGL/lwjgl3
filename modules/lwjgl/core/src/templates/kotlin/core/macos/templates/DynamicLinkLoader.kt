@@ -6,9 +6,12 @@ package core.macos.templates
 
 import org.lwjgl.generator.*
 
-val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_MACOS, nativeSubPath = "macos") {
-    nativeImport("<dlfcn.h>")
-
+// libSystem re-exports these functions from libdyld.
+val dlfcn = "DynamicLinkLoader".nativeClass(
+    Module.CORE_MACOS,
+    nativeSubPath = "macos",
+    binding = lookupBinding(Module.CORE_MACOS, "SymbolLookup.libraryLookup(\"/usr/lib/libSystem.B.dylib\", Arena.global())")
+) {
     ints(
         "RTLD_LAZY"..0x1,
         "RTLD_NOW"..0x2,
@@ -37,7 +40,7 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_MACOS, nativeSubPath = "
         int("mode")
     )
 
-    charUTF8.const.p(
+    charUTF8.p(
         "dlerror",
         void()
     )

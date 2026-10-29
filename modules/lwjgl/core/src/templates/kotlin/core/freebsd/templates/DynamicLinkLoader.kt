@@ -6,7 +6,9 @@ package core.freebsd.templates
 
 import org.lwjgl.generator.*
 
-val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_FREEBSD, nativeSubPath = "freebsd") {
+// libc only has weak stubs of these functions, which the runtime linker overrides. A symbol lookup through a library handle finds the stubs, so this
+// binding uses adapters, whose addresses the runtime linker resolves to its own functions.
+val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_FREEBSD, nativeSubPath = "freebsd", binding = NativeBinding(Module.CORE_FREEBSD)) {
     nativeImport("<dlfcn.h>")
 
     ints(
