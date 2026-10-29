@@ -38,7 +38,7 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "
     opaque_p(
         "dlsym",
 
-        opaque_p("handle"),
+        nullable..opaque_p("handle"), // RTLD_DEFAULT is NULL
         charASCII.const.p("name")
     )
 
