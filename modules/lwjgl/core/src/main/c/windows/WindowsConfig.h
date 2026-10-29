@@ -9,10 +9,10 @@
     #define DISABLE_WARNINGS() \
         _Pragma("GCC diagnostic push") \
         _Pragma("GCC diagnostic ignored \"-Wall\"") \
-        _Pragma("GCC diagnostic ignored \"-Wextra\"")
-        _Pragma("GCC diagnostic ignored \"-Wunused-value\"")
-        _Pragma("GCC diagnostic ignored \"-Wunused-function\"")
-        _Pragma("GCC diagnostic ignored \"-Wdeprecated-declarations\"")
+        _Pragma("GCC diagnostic ignored \"-Wextra\"") \
+        _Pragma("GCC diagnostic ignored \"-Wunused-value\"") \
+        _Pragma("GCC diagnostic ignored \"-Wunused-function\"") \
+        _Pragma("GCC diagnostic ignored \"-Wdeprecated-declarations\"") \
         _Pragma("GCC diagnostic ignored \"-Wignored-attributes\"")
 
     #define ENABLE_WARNINGS() \
