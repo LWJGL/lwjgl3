@@ -532,7 +532,7 @@ public final class Library {
         if (!platforms.isEmpty()) {
             DEBUG_STREAM.print(
                 "[LWJGL] Platform/architecture mismatch detected for module: " + module +
-                "\n\tJVM platform:" +
+                "\n\tJVM platform:\n" +
                 "\t\t" + Platform.get().getName() + " " + System.getProperty("os.arch") + " " + System.getProperty("java.version") + "\n" +
                 "\t\t" + System.getProperty("java.vm.name") + " v" + System.getProperty("java.vm.version") + " by " + System.getProperty("java.vm.vendor") + "\n" +
                 "\tPlatform" + (platforms.size() == 1 ? "" : "s") + " available on classpath:\n\t\t" + String.join("\n\t\t", platforms) + "\n"
