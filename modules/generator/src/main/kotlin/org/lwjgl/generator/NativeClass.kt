@@ -172,6 +172,22 @@ abstract class SimpleBinding(
     }
 }
 
+/**
+ * Binds functions through function pointers exported by the core library, which the bindings read with FFMAddress. A pointer usually holds the address of
+ * the function itself, as selected by the headers, inline functions and CRT of the core library. Macros and symbol addresses go through an adapter
+ * function instead. Constant macros, including symbol addresses, are exported as constant data.
+ */
+class NativeBinding(module: Module) : SimpleBinding(
+    module,
+    "CoreNative.LOOKUP",
+    ffmConfigExpression = "CoreNative.LIBRARY_CONFIG",
+    exportSymbols = true
+) {
+    override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
+        writer.generateBindingInterface(nativeClass)
+    }
+}
+
 /** Creates a simple APIBinding that stores the shared library and function pointers inside the binding class. The shared library is never unloaded. */
 fun simpleBinding(
     module: Module,
@@ -200,6 +216,32 @@ fun simpleBinding(
     public static SharedLibrary getLibrary() {
         return $libraryReference;
     }""")
+        }
+    }
+}
+
+/**
+ * Creates a simple APIBinding that resolves functions with a JDK symbol lookup, instead of LWJGL's library loaders. The loaders use these bindings, so
+ * their initialization must not depend on the loaders or on the core library. Wrapper methods that encode strings still use the MemoryStack.
+ *
+ * @param lookupExpression a Java expression that returns the `SymbolLookup` of the library
+ */
+fun lookupBinding(
+    module: Module,
+    lookupExpression: String
+) = object : SimpleBinding(module, "LOOKUP", ffmConfigExpression = "LIBRARY_CONFIG") {
+    override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
+        with(writer) {
+            val config = if (module.binderConfigOwner != null) {
+                "${nativeClass.binderConfigExpression}.withSymbolLookup(LOOKUP)"
+            } else {
+                "ffmConfigBuilder(MethodHandles.lookup()).withSymbolLookup(LOOKUP).build()"
+            }
+            println("""
+    private static final SymbolLookup LOOKUP = $lookupExpression;
+
+    static final FFMConfig LIBRARY_CONFIG = $config;""")
+            generateBindingInterface(nativeClass)
         }
     }
 }
@@ -506,24 +548,35 @@ class NativeClass internal constructor(
         print("\n}")
     }
 
-    override val skipNative get() = functions.none { it.hasCustomJNI && !it.has<Reuse>() }
+    override val skipNative get() = functions.none { (it.hasCustomJNI || it.hasNativeShim) && !it.has<Reuse>() }
 
     override fun PrintWriter.generateNative() {
         print(HEADER)
         preamble.printNative(this)
 
-        if (binding != null) {
+        if (binding != null && binding !is NativeBinding) {
             // Generate typedefs for casting the function pointers
             println()
-            functions.asSequence().filter { it.hasCustomJNI && !it.has<Reuse>() }.forEach {
-                it.generateFunctionDefinition(this)
-            }
+            functions
+                .filter { it.hasCustomJNI && !it.has<Reuse>() }
+                .forEach {
+                    it.generateFunctionDefinition(this)
+                }
+        }
+
+        val nativeFunctions = genFunctions.filter { (it.hasCustomJNI || it.hasNativeShim) && !it.has<Reuse>() }
+
+        nativeFunctions.forEach {
+            it.generateNativeAdapter(this)
         }
 
         println("\nEXTERN_C_ENTER")
-
-        genFunctions.asSequence().filter { it.hasCustomJNI && !it.has<Reuse>() }.forEach {
+        if (binding is NativeBinding) {
+            // Unlike JNI functions, native exports are not preceded by a blank line
             println()
+        }
+
+        nativeFunctions.forEach {
             it.generateFunction(this)
         }
 

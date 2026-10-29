@@ -84,6 +84,8 @@ fun main(args: Array<String>) {
             if (errors.get() != 0)
                 throw RuntimeException("Generation failed")
 
+            generateNativeSymbols()
+
             // Generate utility classes. These are auto-registered during the process above.
 
             CountDownLatch(3).let { latch ->
@@ -177,6 +179,8 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
             return customClass
         }
     }
+
+    private val exportClasses = ConcurrentHashMap<Module, Collection<NativeClass>>()
 
     private val GENERATOR_LAST_MODIFIED = sequenceOf(
         Paths.get("modules/generator/src/main/kotlin").lastModified(),
@@ -292,19 +296,10 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
             }
         }
 
-        val symbols = sortedSetOf<String>()
-
-        // Generate the template code
+        // Core packages share one physical library. Collect all packages before emitting its export lists.
+        exportClasses[module] = classes
         classes.forEach { nativeClass ->
             generate(nativeClass, max(moduleLastModified, GENERATOR_LAST_MODIFIED))
-            registerNativeSymbols(nativeClass, symbols)
-        }
-
-        if (symbols.isNotEmpty() && nativeBuild != null) {
-            classes.mapNotNull { it.binding as? SimpleBinding }.filter { it.exportSymbols }.forEach { binding ->
-                binding.extraSymbols[nativeBuild.arch]?.let(symbols::addAll)
-            }
-            generateNativeSymbols(nativeBuild, module, symbols)
         }
     }
 
@@ -377,29 +372,40 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
         generate(Paths.get("$moduleRoot/${target.module.path}/src/generated/c/$targetFile"))
     }
 
-    private fun registerNativeSymbols(nativeClass: NativeClass, symbols: TreeSet<String>) {
+    internal fun generateNativeSymbols() {
         val build = nativeBuild ?: return
-        val binding = nativeClass.binding
-        if (binding !is SimpleBinding || !binding.exportSymbols || !build.compiles(nativeClass)) {
-            return
-        }
+        exportClasses.values.flatten().groupBy { it.module.path }.forEach { (path, classes) ->
+            val bindings = classes.mapNotNull { it.binding as? SimpleBinding }.filter { it.exportSymbols }
+            if (bindings.isEmpty()) return@forEach
 
-        if (binding.setupAllocator) {
-            symbols.add("lwjgl_setup_malloc")
+            val symbols = TreeSet<String>()
+            // Native adapters are exported as function pointers or constant data.
+            val data = HashSet<String>()
+            classes.forEach { nativeClass ->
+                val binding = nativeClass.binding as? SimpleBinding ?: return@forEach
+                if (!binding.exportSymbols || !build.compiles(nativeClass)) return@forEach
+                if (binding.setupAllocator) symbols.add("lwjgl_setup_malloc")
+                nativeClass.functions
+                    .filter { it.exportIf(build) }
+                    .filter { (it.hasFFM && !it.hasFFMFunctionAddress) || (it.has<Macro>() && it.has<Address>()) }
+                    .forEach {
+                        symbols.add(it.nativeSymbol)
+                        if (it.hasNativeShim) data.add(it.nativeSymbol)
+                    }
+            }
+            bindings.forEach { binding ->
+                binding.extraSymbols[build.arch]?.let(symbols::addAll)
+            }
+            generateNativeSymbols(build, build.output.resolve(path), symbols, data, path == "core")
         }
-
-        nativeClass.functions
-            .filter { it.exportIf(build) }
-            .filter { (it.hasFFM && !it.hasFFMFunctionAddress) || (it.has<Macro>() && it.has<Address>()) }
-            .forEach { symbols.add(it.nativeName) }
     }
 
-    private fun generateNativeSymbols(build: NativeBuild, module: Module, symbols: SortedSet<String>) {
-        val output = build.output.resolve(module.path)
+    private fun generateNativeSymbols(build: NativeBuild, output: Path, symbols: SortedSet<String>, data: Set<String>, retainJNI: Boolean) {
         when (build.platform) {
             "freebsd", "linux" -> generateOutput(symbols, output.resolve("version.script")) { writer ->
                 writer.print(HEADER)
                 writer.println("{\n${t}global:")
+                if (retainJNI) writer.println("$t${t}*org_lwjgl_*;\n$t${t}JNI_On*;")
                 forEach { writer.println("$t$t$it;") }
                 writer.println("${t}local: *;\n};")
             }
@@ -407,6 +413,7 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
                 writer.println("""# Copyright LWJGL. All rights reserved.
 # License terms: https://www.lwjgl.org/license
 # MACHINE GENERATED FILE, DO NOT EDIT""")
+                if (retainJNI) writer.println("*org_lwjgl_*\n_JNI_On*")
                 forEach { writer.println("_$it") }
             }
             "windows" -> generateOutput(symbols, output.resolve("exports.def")) { writer ->
@@ -414,7 +421,7 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
 ; License terms: https://www.lwjgl.org/license
 ; MACHINE GENERATED FILE, DO NOT EDIT""")
                 writer.println("EXPORTS")
-                forEach { writer.println("    $it") }
+                forEach { writer.println("    $it${if (it in data) " DATA" else ""}") }
             }
         }
     }

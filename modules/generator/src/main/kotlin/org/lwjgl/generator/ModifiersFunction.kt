@@ -85,7 +85,7 @@ object UnboundVariadic : FunctionModifier {
         require(!func.has<Variadic>()) {
             "Unbound variadic functions cannot declare variadic arguments: ${func.name}"
         }
-        require(func.hasFFM && !func.hasFFMFunctionAddress) {
+        require(func.hasFFM && !func.hasNativeShim && !func.hasFFMFunctionAddress) {
             "Unbound variadic functions require a direct FFM binding to a library symbol: ${func.name}"
         }
     }
@@ -232,10 +232,16 @@ enum class CaptureCallState(val param: Parameter, val code: Code) {
 
 fun statement(code: String, applyTo: ApplyTo = ApplyTo.BOTH): List<Code.Statement> = arrayListOf(Code.Statement(code, applyTo))
 
-/** Marks a function without arguments as a macro. */
-class Macro internal constructor(val function: Boolean, val constant: Boolean, val expression: String? = null) : FunctionModifier {
+/**
+ * Marks a function without arguments as a macro.
+ *
+ * Constant macros are evaluated once. Native bindings export them as constant data, which requires a C constant expression, unless they are evaluated
+ * at [runtime] (e.g. `stdin`).
+ */
+class Macro internal constructor(val function: Boolean, val constant: Boolean, val expression: String? = null, val runtime: Boolean = false) : FunctionModifier {
     companion object {
         internal val CONSTANT = Macro(function = false, constant = true)
+        internal val RUNTIME = Macro(function = false, constant = true, runtime = true)
         internal val VARIABLE = Macro(function = false, constant = false)
         internal val FUNCTION = Macro(function = true, constant = false)
     }
@@ -250,7 +256,11 @@ class Macro internal constructor(val function: Boolean, val constant: Boolean, v
 }
 
 val macro = Macro.CONSTANT
-fun macro(variable: Boolean = false) = if (variable) Macro.VARIABLE else Macro.FUNCTION
+fun macro(variable: Boolean = false, runtime: Boolean = false) = when {
+    variable -> Macro.VARIABLE
+    runtime  -> Macro.RUNTIME
+    else     -> Macro.FUNCTION
+}
 fun macro(expression: String) = Macro(function = true, constant = false, expression = expression)
 
 class AccessModifier(val access: Access) : FunctionModifier {

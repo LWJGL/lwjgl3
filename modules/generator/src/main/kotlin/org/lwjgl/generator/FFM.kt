@@ -14,7 +14,9 @@ internal val GeneratorTarget.binderConfigExpression: String
     }
 
 /** Entry points that do not need JNI glue and can be bound directly. */
-internal val Func.hasFFM get() = !hasCustomJNI && !has<Macro>() && !has<Address>() && !has<Reuse>()
+internal val Func.hasFFM get() = hasNativeShim || hasLibraryConstant || (!hasCustomJNI && !has<Macro>() && !has<Address>() && !has<Reuse>())
+
+internal val NativeClass.nativeShimPrefix get() = "lwjgl_${className}_"
 
 internal val Func.hasFFMFunctionAddress get() = hasExplicitFunctionAddress || nativeClass.binding !is SimpleBinding
 
@@ -80,7 +82,7 @@ internal fun PrintWriter.generateFFMBinding(nativeClass: NativeClass, libraryExp
     val hasMethods = hasDefaultMethods || namedBindings.isNotEmpty()
 
     val addresses = if (libraryExpression == null) emptyList() else nativeClass.functions
-        .filter { !it.hasExplicitFunctionAddress && !it.has<Macro>() && (it.hasCustomJNI || it.has<Address>()) }
+        .filter { !it.hasNativeShim && !it.hasExplicitFunctionAddress && !it.has<Macro>() && (it.hasCustomJNI || it.has<Address>()) }
         .toList()
 
     val config = nativeClass.binding?.ffmConfigExpression
@@ -99,7 +101,8 @@ internal fun PrintWriter.generateFFMBinding(nativeClass: NativeClass, libraryExp
     if (hasDefaultMethods || addresses.isNotEmpty()) {
         generateFFMBindingInterface(
             nativeClass, "Binding", "$", null, functions, config ?: "LIBRARY_CONFIG",
-            addresses, libraryExpression
+            addresses, libraryExpression,
+            prefix = if (nativeClass.binding is NativeBinding) nativeClass.nativeShimPrefix else nativeClass.ffmPrefix
         )
     }
 
@@ -152,7 +155,9 @@ private fun PrintWriter.generateFFMBindingInterface(
         }
         if (prefix.isNotEmpty() && function.functionAddress == "\"${function.ffmName}\"") println("$t$t@FFMNoPrefix")
         else if (!function.hasFFMFunctionAddress && function.functionAddress != "\"$prefix${function.ffmName}\"") println("$t$t@FFMName(${function.functionAddress})")
-        print("$t$t${function.returns.ffmAnnotations()}${function.returns.nativeType.ffmType(nativeClass.packageName)} ${function.ffmName}(")
+        // Native bindings export constants as data and functions as function pointers.
+        val nativeAnnotation = if (function.hasNativeConstant || function.hasLibraryConstant) "@FFMConstant " else if (function.hasNativeShim) "@FFMAddress " else ""
+        print("$t$t$nativeAnnotation${function.returns.ffmAnnotations()}${function.returns.nativeType.ffmType(nativeClass.packageName)} ${function.ffmName}(")
         val parameters = ArrayList<String>()
         if (function.hasFFMFunctionAddress) parameters.add("MemorySegment $FUNCTION_ADDRESS")
         if (function.returns.isStructValue) parameters.add("SegmentAllocator __allocator")

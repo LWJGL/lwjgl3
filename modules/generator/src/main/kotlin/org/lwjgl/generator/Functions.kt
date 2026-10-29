@@ -119,7 +119,15 @@ class Func(
         return this
     }
 
-    val functionAddress get() = if (has<NativeName>()) get<NativeName>().name else "\"${this.name}\""
+    val functionAddress get() = if (hasNativeShim) "\"$nativeSymbol\"" else if (has<NativeName>()) get<NativeName>().name else "\"${this.name}\""
+
+    internal val hasNativeShim get() = nativeClass.binding is NativeBinding && !has<Reuse>() && !has<Macro> { expression != null }
+    /** Native bindings export constant macros as constant data, which their FFM bindings read with FFMConstant. */
+    internal val hasNativeConstant get() = hasNativeShim && has<Macro> { constant && !runtime }
+    /** Other simple bindings read runtime constants from the data that the library exports, also with FFMConstant. */
+    internal val hasLibraryConstant
+        get() = nativeClass.binding is SimpleBinding && nativeClass.binding !is NativeBinding && has<Macro> { constant && runtime } && !has<Address>()
+    internal val nativeSymbol get() = if (hasNativeShim) "${nativeClass.nativeShimPrefix}$ffmName" else nativeName
 
     val nativeName get() = if (has<NativeName> { !nativeName.contains(' ') }) get<NativeName>().nativeName else this.name
 
@@ -148,7 +156,7 @@ class Func(
     }
 
     private val hasFunctionAddressParam: Boolean by lazy(LazyThreadSafetyMode.NONE) {
-        nativeClass.binding != null && (nativeClass.binding.apiCapabilities !== APICapabilities.JNI_CAPABILITIES)
+        nativeClass.binding != null && nativeClass.binding !is NativeBinding && (nativeClass.binding.apiCapabilities !== APICapabilities.JNI_CAPABILITIES)
     }
 
     internal val hasExplicitFunctionAddress
@@ -161,7 +169,7 @@ class Func(
         get() = (has<Code> { nativeBeforeCall != null || nativeCall != null || nativeAfterCall != null }) || this.parameters.contains(JNI_ENV)
 
     internal val hasCustomJNI: Boolean by lazy(LazyThreadSafetyMode.NONE) {
-        (
+        !hasNativeShim && (
         !hasFunctionAddressParam ||
         hasNativeCode ||
         (nativeClass.module.library != null && nativeClass.binding !is SimpleBinding && (returns.isStructValue || hasParam { it.nativeType is StructType }))
@@ -182,6 +190,9 @@ class Func(
     private val hasUnsafeMethod: Boolean by lazy(LazyThreadSafetyMode.NONE) {
         if (has<Reuse>()) {
             get<Reuse>().source.functions.first { it.name == name }.hasUnsafeMethod
+        } else if (hasNativeShim) {
+            // Preserve the raw entry points of the former JNI methods, which were native-only unless the signature was special.
+            !has<Address>() && (returns.isSpecial || hasParam { it.isSpecial } || modifiers.any { (_, value) -> value.isSpecial })
         } else {
             hasFunctionAddressParam
             && !(hasExplicitFunctionAddress && hasNativeCode)
@@ -661,6 +672,11 @@ class Func(
 
         val constantMacro = has<Macro> { constant }
 
+        if (constantMacro && (hasNativeShim || hasLibraryConstant)) {
+            writer.generateNativeConstant()
+            return
+        }
+
         if (hasCustomJNI && !(hasReuse && nativeOnly))
             writer.generateNativeMethod(constantMacro, nativeOnly, hasReuse)
 
@@ -681,6 +697,21 @@ class Func(
                 if (returns.nativeType !is StructType) "" else "${returns.nativeType.javaMethodType}.create()"
             });")
         }
+    }
+
+    /**
+     * Native bindings initialize constants from their FFM binding, which reads the exported data or calls the adapter of a runtime macro. Other simple
+     * bindings read the data exported by the library.
+     */
+    private fun PrintWriter.generateNativeConstant() {
+        val type = returns.nativeType
+        require(!has(private) && !has<Code>() && (type.mapping === PrimitiveMapping.INT || (type.mapping === PointerMapping.OPAQUE_POINTER && type !is WrappedPointerType))) {
+            "Native constants must be non-private int or opaque pointer values without custom code: $name"
+        }
+
+        println()
+        printDocumentation()
+        println("$t${accessModifier}static final ${type.javaMethodType} $name = ${ffmBinding?.instanceName ?: "$"}.$ffmName();")
     }
 
     // --[ JAVA METHODS ]--
@@ -923,7 +954,7 @@ class Func(
 
         println(") {")
 
-        if (constantMacro && has<Address>() && nativeClass.binding is SimpleBinding) {
+        if (constantMacro && has<Address>() && nativeClass.binding is SimpleBinding && !hasNativeShim) {
             val library = nativeClass.binding.libraryExpression
             val address = "$library.getFunctionAddress(\"$nativeName\")"
             if (returns.isStructValue) {
@@ -988,7 +1019,7 @@ class Func(
         // Call the native method
         generateCodeBeforeNative(code, false, hasFinally)
 
-        if (hasCustomJNI || !has<Address>()) {
+        if (hasCustomJNI || hasNativeShim || !has<Address>()) {
             generateNativeMethodCall(
                 code,
                 code.hasStatements(code.javaAfterNative, false),
@@ -1845,13 +1876,29 @@ class Func(
     }
 
     internal fun generateFunction(writer: PrintWriter) {
-        writer.generateFunctionImpl()
+        if (hasNativeShim)
+            writer.generateNativeShimImpl()
+        else {
+            writer.println()
+            writer.generateFunctionImpl()
+        }
     }
 
-    private fun PrintWriter.generateFunctionImpl() {
-        if (ifDirective != null) {
-            println("#if${ifDirective}")
+    /** Native adapters have internal linkage and are generated before the extern "C" block that declares the native exports. */
+    internal fun generateNativeAdapter(writer: PrintWriter) {
+        if (hasNativeAdapter) {
+            writer.println()
+            writer.generateNativeAdapterImpl()
         }
+    }
+
+    private inline fun PrintWriter.withGuard(body: PrintWriter.() -> Unit) {
+        if (ifDirective != null) println("#if$ifDirective")
+        body()
+        if (ifDirective != null) println("#endif")
+    }
+
+    private fun PrintWriter.generateFunctionImpl() = withGuard {
         val params = ArrayList<String>(4 + parameters.size)
         params.add("JNIEnv *$JNIENV, jclass clazz")
         getNativeParams(withExplicitFunctionAddress = false).map {
@@ -1974,9 +2021,84 @@ class Func(
         }
 
         println("}")
-        if (ifDirective != null) {
-            println("#endif")
+    }
+
+    /**
+     * Native adapters are function pointers with the signature of the function they wrap, exported by the generated export lists. The pointer is the
+     * address of the function itself, which the C compiler checks against that signature. FFM reads the pointer (FFMAddress) and calls the function
+     * directly. Macros and symbol addresses go through an adapter function instead. Constant macros, including symbol addresses, are exported as constant
+     * data.
+     */
+    private fun PrintWriter.generateNativeShimImpl() = withGuard {
+        require(!returns.isStructValue && !hasParam { it.nativeType is StructType } && !parameters.contains(JNI_ENV)) {
+            "Native adapters cannot pass structs by value or access JNIEnv: $name"
         }
+        println(if (hasNativeConstant)
+            "$nativeShimType const $nativeSymbol = ${if (has<Address>()) "(uintptr_t)&" else ""}$nativeName;"
+        else
+            "$nativeShimType (* const $nativeSymbol)($nativeShimSignature) = &${if (hasNativeAdapter) nativeAdapterName else nativeName};"
+        )
+    }
+
+    private val hasNativeAdapter
+        get() = hasNativeShim && !hasNativeConstant && (has<Macro>() || has<Address>() || hasNativeCode)
+
+    private val nativeAdapterName get() = "${ffmName}_adapter"
+
+    private val nativeShimParams get() = getNativeParams(withExplicitFunctionAddress = false, withCaptureCallState = false).toList()
+
+    // ISO C allows converting function addresses to integers, but not to void *.
+    private val nativeShimType get() = if (has<Address>()) "uintptr_t" else returns.nativeType.name
+
+    private val nativeShimSignature
+        get() = nativeShimParams.let { params ->
+            params.take(if (has<Variadic>()) get<Variadic>().firstVariadicArg else params.size)
+                .map { "${it.nativeType.name} ${it.name}" }
+                .let { if (has<Variadic>()) it + "..." else it }
+                .ifEmpty { listOf("void") }
+                .joinToString(", ")
+        }
+
+    private fun PrintWriter.generateNativeAdapterImpl() = withGuard {
+        require(!has<Variadic>()) {
+            "Variadic native adapters must point to the function itself: $name"
+        }
+        val params = nativeShimParams
+        val returnType = nativeShimType
+        println("static $returnType $nativeAdapterName($nativeShimSignature) {")
+
+        val code = if (has<Code>()) get<Code>() else Code.NO_CODE
+        if (code.nativeAfterCall != null && !returns.isVoid)
+            println("$t$returnType $RESULT;")
+
+        code.nativeBeforeCall.let { if (it != null) println(it) }
+
+        code.nativeCall.let { call ->
+            if (call != null)
+                println(call)
+            else {
+                print(t)
+                if (!returns.isVoid) {
+                    print(if (code.nativeAfterCall != null) "$RESULT = " else "return ")
+                    if (has<Address>())
+                        print("(uintptr_t)&")
+                }
+                print(nativeName)
+                if (!has<Macro> { !function })
+                    print(params.joinToString(", ", "(", ")") { it.name })
+                println(';')
+            }
+        }
+
+        code.nativeAfterCall.let {
+            if (it == null) return@let
+
+            println(it)
+            if (!returns.isVoid)
+                println("${t}return $RESULT;")
+        }
+
+        println("}")
     }
 
     private fun JNI_NAME(): String {
