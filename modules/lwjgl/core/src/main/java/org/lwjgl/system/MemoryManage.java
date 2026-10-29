@@ -72,13 +72,13 @@ final class MemoryManage {
      *
      * <p>{@code malloc}, {@code calloc}, {@code realloc}, and {@code free} are resolved with {@link Linker#defaultLookup}: libc on Linux and FreeBSD,
      * libSystem on macOS and the Universal CRT on Windows. {@code aligned_alloc} and {@code aligned_free} are implemented by the core library (see
-     * {@code MemoryAccessJNI}).</p>
+     * {@code MemoryAccess}).</p>
      */
     private static final class StdlibAllocator implements MemoryAllocator {
 
         private static final SymbolLookup LOOKUP = name -> switch (name) {
-            case "aligned_alloc" -> Optional.of(MemorySegment.ofAddress(MemoryAccessJNI.aligned_alloc));
-            case "aligned_free" -> Optional.of(MemorySegment.ofAddress(MemoryAccessJNI.aligned_free));
+            case "aligned_alloc" -> Optional.of(MemorySegment.ofAddress(MemoryAccess.aligned_alloc));
+            case "aligned_free" -> Optional.of(MemorySegment.ofAddress(MemoryAccess.aligned_free));
             default -> Linker.nativeLinker().defaultLookup().find(name);
         };
 
@@ -107,8 +107,8 @@ final class MemoryManage {
         @Override public long getCalloc()                              { return CALLOC; }
         @Override public long getRealloc()                             { return REALLOC; }
         @Override public long getFree()                                { return FREE; }
-        @Override public long getAlignedAlloc()                        { return MemoryAccessJNI.aligned_alloc; }
-        @Override public long getAlignedFree()                         { return MemoryAccessJNI.aligned_free; }
+        @Override public long getAlignedAlloc()                        { return MemoryAccess.aligned_alloc; }
+        @Override public long getAlignedFree()                         { return MemoryAccess.aligned_free; }
 
         @Override public long malloc(long size)                        { return LibC.$.malloc(size); }
         @Override public long calloc(long num, long size)              { return LibC.$.calloc(num, size); }

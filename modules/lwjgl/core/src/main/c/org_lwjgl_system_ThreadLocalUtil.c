@@ -3,6 +3,7 @@
  * License terms: https://www.lwjgl.org/license
  */
 #include "common_tools.h"
+#include "core_native.h"
 #include <string.h>
 
 static void JNICALL functionMissingAbort(void) {
@@ -31,10 +32,8 @@ JNIEXPORT jlong JNICALL Java_org_lwjgl_system_ThreadLocalUtil_getThreadJNIEnv(JN
     return (jlong)(uintptr_t)env;
 }
 
-// getFunctionMissingAbort()J
-JNIEXPORT jlong JNICALL Java_org_lwjgl_system_ThreadLocalUtil_getFunctionMissingAbort(JNIEnv *env, jclass clazz) {
-    UNUSED_PARAMS(env, clazz)
-    return (jlong)(uintptr_t)functionMissingAbort;
+uintptr_t lwjgl_get_function_missing_abort(void) {
+    return (uintptr_t)functionMissingAbort;
 }
 
 extern EnvData* tlsCreateEnvDataWithCopy(JNIEnv* env);

@@ -3,6 +3,7 @@
  * License terms: https://www.lwjgl.org/license
  */
 #include "common_tools.h"
+#include "core_native.h"
 
 #if defined(LWJGL_WINDOWS)
     #include "WindowsLWJGL.h"
@@ -114,15 +115,11 @@ static int64_t queryCacheLineSize(void) {
 
 EXTERN_C_ENTER
 
-// ngetPageSize()I
-JNIEXPORT jint JNICALL Java_org_lwjgl_system_MemoryUtil_ngetPageSize(JNIEnv *env, jclass clazz) {
-    UNUSED_PARAMS(env, clazz)
+int32_t lwjgl_get_page_size(void) {
     return (int)queryPageSize();
 }
 
-// ngetCacheLineSize()I
-JNIEXPORT jint JNICALL Java_org_lwjgl_system_MemoryUtil_ngetCacheLineSize(JNIEnv *env, jclass clazz) {
-    UNUSED_PARAMS(env, clazz)
+int32_t lwjgl_get_cache_line_size(void) {
     return (int)queryCacheLineSize();
 }
 

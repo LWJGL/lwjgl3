@@ -80,9 +80,8 @@ public final class MemoryUtil {
         apiLogMore(BACKEND.getClass().getCanonicalName());
     }
 
-    static native int ngetPageSize();
     static int getPageSize() {
-        int pageSize = ngetPageSize();
+        var pageSize = MemoryAccess.getPageSize();
         if (pageSize <= 0 || (pageSize & (pageSize - 1)) != 0) {
             apiLog("Failed to query system page size: " + pageSize);
             return Platform.get() == Platform.MACOSX && Platform.getArchitecture() == Platform.Architecture.ARM64 ? 16384 : 4096;
@@ -90,9 +89,8 @@ public final class MemoryUtil {
         return pageSize;
     }
 
-    static native int ngetCacheLineSize();
     static int getCacheLineSize() {
-        int cacheLineSize = ngetCacheLineSize();
+        var cacheLineSize = MemoryAccess.getCacheLineSize();
         if (cacheLineSize <= 0 || 4096 < cacheLineSize || (cacheLineSize & (cacheLineSize - 1)) != 0) {
             apiLog("Failed to query CPU cache line size: " + cacheLineSize);
             return Platform.get() == Platform.MACOSX && Platform.getArchitecture() == Platform.Architecture.ARM64 ? 128 : 64;
