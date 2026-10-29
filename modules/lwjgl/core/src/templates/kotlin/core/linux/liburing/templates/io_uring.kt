@@ -8,7 +8,7 @@ import org.lwjgl.generator.*
 import core.linux.*
 import core.linux.liburing.*
 
-val LibIOURing = "LibIOURing".nativeClass(Module.CORE_LINUX_LIBURING, nativeSubPath = "linux", prefixConstant = "IORING_", prefixMethod = "io_uring_") {
+val LibIOURing = "LibIOURing".nativeClass(Module.CORE_LINUX_LIBURING, nativeSubPath = "linux", prefixConstant = "IORING_", prefixMethod = "io_uring_", binding = NativeBinding(Module.CORE_LINUX_LIBURING)) {
     nativeDirective(
         """DISABLE_WARNINGS()
 #ifdef LWJGL_LINUX
