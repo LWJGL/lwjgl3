@@ -10,6 +10,8 @@ import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
 
+import static org.lwjgl.system.ffm.BCUtil.*;
+
 /**
  * Creates binding instances that share one hidden implementation class and its downcall adapters.
  *
@@ -22,10 +24,12 @@ public final class BindingFactory<T> {
 
     private final MethodHandle constructor;
     private final @Nullable String[] symbols;
+    private final boolean[] indirect;
 
-    BindingFactory(MethodHandle constructor, @Nullable String[] symbols) {
+    BindingFactory(MethodHandle constructor, @Nullable String[] symbols, boolean[] indirect) {
         this.constructor = constructor.asType(MethodType.methodType(Object.class, MemorySegment[].class));
         this.symbols = symbols;
+        this.indirect = indirect;
     }
 
     /**
@@ -33,7 +37,8 @@ public final class BindingFactory<T> {
      *
      * <p>Resolution happens before the instance is returned. The lookup is not retained. Missing symbols cause creation to fail; a lookup may instead
      * return {@link MemorySegment#NULL} for an unavailable function, in which case invoking it fails in the FFM downcall. Methods annotated with
-     * {@link FFMFunctionAddress} do not perform symbol lookup.</p>
+     * {@link FFMAddress} read the function address from the resolved symbol. Methods annotated with {@link FFMFunctionAddress} do not perform symbol
+     * lookup.</p>
      *
      * @param symbolLookup the lookup used instead of the factory configuration's symbol lookup
      *
@@ -48,8 +53,7 @@ public final class BindingFactory<T> {
         for (var m = 0; m < symbols.length; m++) {
             var symbol = symbols[m];
             if (symbol != null) {
-                addresses[m] = symbolLookup.find(symbol)
-                    .orElseThrow(() -> new IllegalStateException("Failed to resolve native function: " + symbol));
+                addresses[m] = findSymbol(symbolLookup, symbol, indirect[m], "function");
             }
         }
         try {

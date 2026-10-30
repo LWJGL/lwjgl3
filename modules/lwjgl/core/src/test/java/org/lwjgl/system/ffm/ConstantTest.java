@@ -158,6 +158,24 @@ public class ConstantTest {
         }
     }
 
+    @FFMPrefix("test_")
+    public interface Indirect {
+        @FFMConstant @FFMAddress int value();
+        @FFMConstant @FFMAddress String string();
+    }
+
+    public void testIndirect() {
+        try (var arena = Arena.ofConfined()) {
+            var symbols = Map.of(
+                "test_value", arena.allocateFrom(ADDRESS, arena.allocateFrom(JAVA_INT, 7)),
+                "test_string", arena.allocateFrom(ADDRESS, arena.allocateFrom(ADDRESS, arena.allocateFrom("text", ISO_8859_1)))
+            );
+            var indirect = ffmGenerate(Indirect.class, ffmConfigBuilder(lookup()).withSymbolLookup(name -> Optional.ofNullable(symbols.get(name))).build());
+            assertEquals(indirect.value(), 7);
+            assertEquals(indirect.string(), "text");
+        }
+    }
+
     @FunctionalInterface
     public interface Callback {
         UpcallBinder<Callback> $ = ffmUpcall(Callback.class);
@@ -167,6 +185,7 @@ public class ConstantTest {
     public interface Missing {
         @FFMConstant int missing();
         @FFMConstant int unavailable();
+        @FFMConstant @FFMAddress int empty();
         @FFMConstant Callback callback();
     }
 
@@ -180,11 +199,13 @@ public class ConstantTest {
             var symbols = Map.of(
                 // A lookup may return NULL for unavailable symbols.
                 "unavailable", MemorySegment.NULL,
+                "empty", arena.allocateFrom(ADDRESS, MemorySegment.NULL),
                 "callback", arena.allocateFrom(ADDRESS, MemorySegment.NULL)
             );
             var missing = ffmGenerate(Missing.class, ffmConfigBuilder(lookup()).withSymbolLookup(name -> Optional.ofNullable(symbols.get(name))).build());
             assertBootstrapFails(missing::missing);
             assertBootstrapFails(missing::unavailable);
+            assertBootstrapFails(missing::empty);
             assertBootstrapFails(missing::callback);
         }
     }

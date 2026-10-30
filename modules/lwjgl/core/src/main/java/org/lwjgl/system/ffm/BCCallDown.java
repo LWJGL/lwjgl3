@@ -63,6 +63,9 @@ final class BCCallDown extends BCCall {
             if (parameters.length == 0 || parameters[0].getType() != MemorySegment.class) {
                 throw new IllegalStateException("Missing FFMFunctionAddress parameter");
             }
+            if (method.isAnnotationPresent(FFMAddress.class)) {
+                throw new IllegalStateException("FFMAddress cannot be combined with FFMFunctionAddress");
+            }
             if (DEBUG && Arrays.stream(parameters[0].getAnnotations()).anyMatch(it -> "org.lwjgl.system.ffm".equals(it.annotationType().getPackage().getName()))) {
                 throw new IllegalStateException("FFMFunctionAddress parameters cannot have FFM annotations");
             }
@@ -372,7 +375,11 @@ final class BCCallDown extends BCCall {
         // No wrapper needed
         return hasFunctionAddress
             ? ffm
-            : ffm.bindTo(Objects.requireNonNull(config.symbolLookup).find(nativeName).orElseThrow());
+            : ffm.bindTo(findFunction());
+    }
+
+    private MemorySegment findFunction() {
+        return findSymbol(config.symbolLookup, Objects.requireNonNull(nativeName), method.isAnnotationPresent(FFMAddress.class), "function");
     }
 
     private MethodHandle bootstrapWrapper() {
@@ -771,13 +778,7 @@ final class BCCallDown extends BCCall {
         list.add(ffm);
 
         if (!hasFunctionAddress) {
-            var lookup = config.symbolLookup;
-            if (lookup == null) {
-                throw new IllegalStateException("The registered FFMConfig does not define a SymbolLookup");
-            }
-            list.add(lookup
-                .find(nativeName)
-                .orElseThrow(() -> new IllegalStateException("Failed to resolve native function: " + nativeName)));
+            list.add(findFunction());
         }
 
         if (hasFeature(FF_TRACING)) {

@@ -10,8 +10,9 @@ import java.lang.foreign.*;
 /**
  * Binds a method without parameters to the value of a native constant, instead of a native function.
  *
- * <p>The symbol lookup resolves the native name of the method to the address of the constant's data. The first invocation reads the value and stores it
- * in the binding implementation, and later invocations return the stored value without accessing native memory.</p>
+ * <p>The symbol lookup resolves the native name of the method to the address of the constant's data, or to a pointer to the data if the method is also
+ * annotated with {@link FFMAddress}. The first invocation reads the value and stores it in the binding implementation, and later invocations return the
+ * stored value without accessing native memory.</p>
  *
  * <p>The data is read like a downcall return value of the same type:</p>
  * <ul>

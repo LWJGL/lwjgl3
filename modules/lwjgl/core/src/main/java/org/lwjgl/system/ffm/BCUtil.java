@@ -4,6 +4,8 @@
  */
 package org.lwjgl.system.ffm;
 
+import org.jspecify.annotations.*;
+
 import java.lang.classfile.*;
 import java.lang.constant.*;
 import java.lang.foreign.*;
@@ -113,6 +115,16 @@ final class BCUtil {
     /** Reads the address stored at the specified pointer. */
     static MemorySegment readAddress(MemorySegment pointer) {
         return pointer.reinterpret(ValueLayout.ADDRESS.byteSize()).get(ValueLayout.ADDRESS, 0);
+    }
+
+    /** Resolves a native symbol, reading the address stored at it if {@code indirect} is true (see {@link FFMAddress}). */
+    static MemorySegment findSymbol(@Nullable SymbolLookup lookup, String nativeName, boolean indirect, String kind) {
+        if (lookup == null) {
+            throw new IllegalStateException("The registered FFMConfig does not define a SymbolLookup");
+        }
+        var symbol = lookup.find(nativeName)
+            .orElseThrow(() -> new IllegalStateException("Failed to resolve native " + kind + ": " + nativeName));
+        return indirect && symbol.address() != 0L ? readAddress(symbol) : symbol;
     }
 
     private static void checkFFMNullableOnPrimitive(AnnotatedElement element, Class<?> type) {

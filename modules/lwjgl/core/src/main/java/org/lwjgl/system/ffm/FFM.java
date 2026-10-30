@@ -235,15 +235,11 @@ public final class FFM {
             apiLog("BOOTSTRAPPING CONSTANT#" + methodIndex + ": " + name);
         }
 
-        var symbolLookup = config.symbolLookup;
-        if (symbolLookup == null) {
-            throw new IllegalStateException("The registered FFMConfig does not define a SymbolLookup");
-        }
-
         var nativeName = getNativeName(method);
-        var data       = symbolLookup.find(nativeName)
-            .filter(it -> it.address() != 0L)
-            .orElseThrow(() -> new IllegalStateException("Failed to resolve native constant: " + nativeName));
+        var data       = findSymbol(config.symbolLookup, nativeName, method.isAnnotationPresent(FFMAddress.class), "constant");
+        if (data.address() == 0L) {
+            throw new IllegalStateException("Failed to resolve native constant: " + nativeName);
+        }
 
         // Read the value like a downcall return value: strings and structs are pointers, unless a struct is annotated with FFMByValue.
         if (type == String.class) {
@@ -1226,18 +1222,20 @@ public final class FFM {
     public static <T> BindingFactory<T> ffmGenerateFactory(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) {
         var previous = BINDING_CONFIGS.put(bindingInterface, config);
         try {
-            var methods = bindingInterface.getMethods();
-            var symbols = new String[methods.length];
+            var methods  = bindingInterface.getMethods();
+            var symbols  = new String[methods.length];
+            var indirect = new boolean[methods.length];
             for (var m = 0; m < methods.length; m++) {
                 var method = methods[m];
                 if (!method.isDefault() && !Modifier.isStatic(method.getModifiers()) && !hasFunctionAddress(method)) {
                     symbols[m] = getNativeName(method);
+                    indirect[m] = method.isAnnotationPresent(FFMAddress.class);
                 }
             }
             var implementation = generateClass(bindingInterface, config, lookup, methods, true);
             return new BindingFactory<>(implementation.findConstructor(
                 implementation.lookupClass(), MethodType.methodType(void.class, MemorySegment[].class)
-            ), symbols);
+            ), symbols, indirect);
         } catch (RuntimeException | Error e) {
             throw e;
         } catch (Throwable t) {
