@@ -144,6 +144,7 @@ final class BCDescriptors {
 
     static final DirectMethodHandleDesc
         DMHD_FFM_bootstrapDowncall                       = ofConstantBootstrap(CD_FFM, "bootstrapDowncall", CD_MethodHandle, CD_int),
+        DMHD_FFM_bootstrapConstant                       = ofConstantBootstrap(CD_FFM, "bootstrapConstant", CD_Object, CD_int),
         DMHD_UpcallContainerFactory_bootstrap            = ofMethod(
             DirectMethodHandleDesc.Kind.STATIC,
             UpcallContainerFactory.class.describeConstable().orElseThrow(),

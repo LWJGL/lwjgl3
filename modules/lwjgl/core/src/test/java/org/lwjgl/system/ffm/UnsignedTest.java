@@ -11,6 +11,7 @@ import org.testng.annotations.*;
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.util.*;
+import java.util.Optional;
 
 import static java.lang.foreign.MemoryLayout.*;
 import static java.lang.foreign.ValueLayout.*;
@@ -312,6 +313,10 @@ public class UnsignedTest {
         }
     }
 
+    public interface Constants {
+        @FFMConstant @FFMCLong @FFMUnsigned long ulong();
+    }
+
     private static void output(MemorySegment out) {
         unsigned_long.set(out.reinterpret(unsigned_long.layout().byteSize()), 0L, 0xFFFF_FFFFL);
     }
@@ -322,6 +327,9 @@ public class UnsignedTest {
             var storage = arena.allocate(layout);
             output(storage);
             assertEquals(MemoryUtil.memGetCULong(storage.address()), 0xFFFF_FFFFL);
+
+            var config = ffmConfigBuilder(lookup()).withSymbolLookup(_ -> Optional.of(storage)).build();
+            assertEquals(ffmGenerate(Constants.class, config).ulong(), 0xFFFF_FFFFL);
 
             var calls = ffmGenerate(Calls.class, lookup());
 

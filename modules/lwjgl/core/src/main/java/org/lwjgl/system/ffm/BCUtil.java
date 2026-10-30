@@ -8,6 +8,7 @@ import java.lang.classfile.*;
 import java.lang.constant.*;
 import java.lang.foreign.*;
 import java.lang.reflect.*;
+import java.nio.charset.*;
 import java.util.function.*;
 import java.util.regex.*;
 
@@ -107,6 +108,11 @@ final class BCUtil {
 
     static boolean hasFunctionAddress(Method method) {
         return method.isAnnotationPresent(FFMFunctionAddress.class) || method.getDeclaringClass().isAnnotationPresent(FFMFunctionAddress.class);
+    }
+
+    /** Reads the address stored at the specified pointer. */
+    static MemorySegment readAddress(MemorySegment pointer) {
+        return pointer.reinterpret(ValueLayout.ADDRESS.byteSize()).get(ValueLayout.ADDRESS, 0);
     }
 
     private static void checkFFMNullableOnPrimitive(AnnotatedElement element, Class<?> type) {
@@ -242,6 +248,14 @@ final class BCUtil {
 
     static <T> DynamicConstantDesc<T> condyCDataAt(ClassDesc constantType, int index) {
         return DynamicConstantDesc.ofNamed(BSM_CLASS_DATA_AT, DEFAULT_NAME, constantType, (Integer)index);
+    }
+
+    static Charset getCharset(FFMCharset.Type type) {
+        try {
+            return (Charset)StandardCharsets.class.getField(type.charset).get(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     static FFMCharset.Type getCharsetType(Method method)       { return getCharsetType(method.getAnnotatedReturnType(), method); }

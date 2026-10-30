@@ -164,6 +164,20 @@ public final class FFM {
 
                 var methodTypeDesc = getMethodTypeDesc(method);
 
+                if (method.isAnnotationPresent(FFMConstant.class)) {
+                    if (factory) {
+                        throw new IllegalStateException("Binding factories do not support FFMConstant methods: " + method);
+                    }
+                    checkConstant(method);
+
+                    // The JVM stores the value of the Condy after the first invocation.
+                    var constant = DynamicConstantDesc.ofNamed(DMHD_FFM_bootstrapConstant, method.getName(), methodTypeDesc.returnType(), (Integer)m);
+                    classBuilder.withMethod(method.getName(), methodTypeDesc, ACC_PUBLIC, mb -> mb.withCode(cb -> cb
+                        .ldc(constant)
+                        .return_(TypeKind.from(methodTypeDesc.returnType()))));
+                    continue;
+                }
+
                 var addressField = factory && !hasFunctionAddress(method)
                     ? "address$" + m
                     : null;
@@ -209,6 +223,66 @@ public final class FFM {
         }
         return new BCCallDown(config, method, lookup, factory)
             .bootstrap();
+    }
+
+    /** The Condy bootstrap method for constants, called the first time the LDC bytecode is executed. [INTERNAL API] */
+    @SuppressWarnings("unused")
+    public static @Nullable Object bootstrapConstant(MethodHandles.Lookup lookup, String name, Class<?> type, int methodIndex) throws IllegalAccessException {
+        var config = classDataAt(lookup, DEFAULT_NAME, FFMConfig.class, 0);
+        var method = classDataAt(lookup, DEFAULT_NAME, Method[].class, 1)[methodIndex];
+
+        if (config.debugGenerator) {
+            apiLog("BOOTSTRAPPING CONSTANT#" + methodIndex + ": " + name);
+        }
+
+        var symbolLookup = config.symbolLookup;
+        if (symbolLookup == null) {
+            throw new IllegalStateException("The registered FFMConfig does not define a SymbolLookup");
+        }
+
+        var nativeName = getNativeName(method);
+        var data       = symbolLookup.find(nativeName)
+            .filter(it -> it.address() != 0L)
+            .orElseThrow(() -> new IllegalStateException("Failed to resolve native constant: " + nativeName));
+
+        // Read the value like a downcall return value: strings and structs are pointers, unless a struct is annotated with FFMByValue.
+        if (type == String.class) {
+            var string = readAddress(data);
+            return string.address() == 0L ? null : string.reinterpret(Long.MAX_VALUE).getString(0, getCharset(getCharsetType(method)));
+        }
+        if (type.isInterface() && type != MemorySegment.class) {
+            if (!(lookupBinder(config, type).binder() instanceof GroupBinder<?, ?> binder)) {
+                throw new IllegalStateException("Upcall constants must be raw pointer values: " + method);
+            }
+            var layout = binder.layout();
+            if (method.isAnnotationPresent(FFMByValue.class)) {
+                return binder.get(Arena.ofAuto().allocate(layout).copyFrom(data.reinterpret(layout.byteSize())));
+            }
+            var struct = readAddress(data);
+            return struct.address() == 0L ? null : binder.get(struct.reinterpret(layout.byteSize()));
+        }
+
+        var layout = BCCall.valueLayout(method, type);
+        var value  = layout.varHandle().get(data.reinterpret(layout.byteSize()), 0L);
+        if (type == long.class && value instanceof Integer i) {
+            return method.isAnnotationPresent(FFMUnsigned.class) ? Integer.toUnsignedLong(i) : i.longValue();
+        }
+        if (type == boolean.class && value instanceof Number n) {
+            return n.intValue() != 0; // FFMBooleanInt
+        }
+        return value;
+    }
+
+    private static void checkConstant(Method method) {
+        if (method.getParameterCount() != 0 || hasFunctionAddress(method)) {
+            throw new IllegalStateException("FFMConstant methods cannot have parameters: " + method);
+        }
+        var type = method.getReturnType();
+        // Struct and union types are interfaces, their binders are resolved by the bootstrap method.
+        if (type == void.class || type == char.class || !(type.isPrimitive() || type == String.class || type.isInterface())) {
+            throw new IllegalStateException("Unsupported FFMConstant type: " + method);
+        }
+        UnsignedABI.isUnsigned(method, type);
     }
 
     static Field findBinderField(Class<?> targetType) {
