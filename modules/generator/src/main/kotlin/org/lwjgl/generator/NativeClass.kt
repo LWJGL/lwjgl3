@@ -459,17 +459,15 @@ class NativeClass internal constructor(
             println(if (module.library == null)
                 "\n${t}static { Library.initialize(); }"
             else
-                module.library.expression(module)
+                module.library.expression
                     .let { library ->
                         if (library.contains('\n'))
                             """
     static {
         ${library.trim()}
     }"""
-                        else if (library.endsWith(");"))
-                            "\n${t}static { $library }"
                         else
-                            "\n${t}static { Library.loadSystem(System::load, System::loadLibrary, $className.class, \"${module.java}\", Platform.mapLibraryNameBundled(\"$library\")); }"
+                            "\n${t}static { $library }"
                     })
         }
         if (binding is SimpleBinding) {

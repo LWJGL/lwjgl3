@@ -973,11 +973,6 @@ $indentation}"""
                 // Member offset initialization
 
                 if (nativeLayout) {
-                    if (module.library != null) {
-                        print(
-                        """
-        ${module.library.expression(module)}""")
-                    }
                     print(
                         """
         try (var stack = stackPush()) {
@@ -1023,8 +1018,6 @@ $indentation}"""
                     )
                 println(
                     """
-        ${module.library!!.expression(module)}
-
         try (var stack = stackPush()) {
             var offsets = stack.mallocInt(1);
             SIZEOF = offsets(memAddress(offsets));
