@@ -965,7 +965,7 @@
             <arg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
             <arg line="--add-exports jdk.javadoc/com.sun.tools.doclets=ALL-UNNAMED"/>
         </javadoc>
-        <get-quiet name="favicon" url="https://www.lwjgl.org/favicon.ico" dest="${bin.javadoc}"/>
+        <get-quiet taskname="favicon" src="https://www.lwjgl.org/favicon.ico" dest="${bin.javadoc}"/>
     </target>
 
     <target name="upload-native" description="Uploads native build artifacts to build.lwjgl.org" depends="compile-native,-check-AWS-credentials">
@@ -1335,7 +1335,7 @@
                 <arg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
                 <arg line="--add-exports jdk.javadoc/com.sun.tools.doclets=ALL-UNNAMED"/>
             </javadoc>
-            <get-quiet name="favicon" url="https://www.lwjgl.org/favicon.ico" dest="${release}/${module}/javadoc" unless:set="javadoc.skip"/>
+            <get-quiet taskname="favicon" src="https://www.lwjgl.org/favicon.ico" dest="${release}/${module}/javadoc" unless:set="javadoc.skip"/>
 
             <zip destfile="${release}/${module}/${module}-javadoc.jar" basedir="${release}/${module}/javadoc" includes="**" level="9" unless:set="javadoc.skip"/>
             <delete dir="${release}/${module}/javadoc" unless:set="javadoc.skip"/>
