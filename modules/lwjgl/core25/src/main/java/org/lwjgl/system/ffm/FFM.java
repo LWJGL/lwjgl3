@@ -859,7 +859,12 @@ public final class FFM {
 
         /** Enables function pointer retrieval using a {@link FunctionProvider}. */
         public FFMConfigBuilder withFunctionProvider(FunctionProvider provider) {
-            return this.withSymbolLookup(name -> Optional.of(MemorySegment.ofAddress(provider.getFunctionAddress(name))));
+            return this.withSymbolLookup(name -> {
+                var address = provider.getFunctionAddress(name);
+                return address == MemoryUtil.NULL
+                    ? Optional.empty()
+                    : Optional.of(MemorySegment.ofAddress(address));
+            });
         }
 
         /**
