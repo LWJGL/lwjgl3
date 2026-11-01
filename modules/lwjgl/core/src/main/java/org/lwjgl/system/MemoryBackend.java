@@ -7,6 +7,7 @@ package org.lwjgl.system;
 import java.nio.*;
 import java.util.*;
 
+import static java.lang.Character.*;
 import static java.nio.charset.StandardCharsets.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -278,7 +279,37 @@ public interface MemoryBackend {
 
     ByteBuffer allocateUTF8(String text, boolean nullTerminated, MemoryAllocator allocator);
 
-    void putStringUTF8(CharSequence text, boolean nullTerminated, long target);
+    /** Returns the number of bytes written, including the null-terminator. */
+    default int putStringUTF8(CharSequence text, boolean nullTerminated, long target) {
+        int p = 0, i = 0, len = text.length();
+
+        while (i < len) {
+            char c = text.charAt(i++);
+            if (c < 0x80) {
+                putByte(target + p++, (byte)c);
+            } else if (c < 0x800) {
+                putByte(target + p++, (byte)(0xC0 | c >> 6));
+                putByte(target + p++, (byte)(0x80 | c & 0x3F));
+            } else if (!isSurrogate(c)) {
+                putByte(target + p++, (byte)(0xE0 | c >> 12));
+                putByte(target + p++, (byte)(0x80 | c >> 6 & 0x3F));
+                putByte(target + p++, (byte)(0x80 | c & 0x3F));
+            } else if (isHighSurrogate(c) && i < len && isLowSurrogate(text.charAt(i))) {
+                // out of line to keep this method below FreqInlineSize.
+                putSupplementaryUTF8(this, target + p, c, text.charAt(i++));
+                p += 4;
+            } else {
+                // unpaired surrogate, same replacement as String::getBytes
+                putByte(target + p++, (byte)'?');
+            }
+        }
+
+        if (nullTerminated) {
+            putByte(target + p++, (byte)0);
+        }
+
+        return p;
+    }
     // also used by runtime generated bindings (org.lwjgl.system.ffm)
     int putStringUTF8(String text, boolean nullTerminated, long target, int maxLength);
 

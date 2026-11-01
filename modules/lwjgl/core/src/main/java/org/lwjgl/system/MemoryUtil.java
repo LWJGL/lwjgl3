@@ -39,6 +39,9 @@ import static org.lwjgl.system.Pointer.*;
  * the JDK {@link CharsetEncoder}/{@link CharsetDecoder} classes should be used instead. Methods in bindings that accept/return
  * {@code CharSequence}/{@code String} also support {@code ByteBuffer}, so custom codecs can be used if necessary.</p>
  *
+ * <p>The UTF-8 encoder replaces unpaired surrogates with {@code '?'}, same as {@link String#getBytes(Charset)}, for both {@code String} and
+ * {@code CharSequence} input.</p>
+ *
  * <p>This API is meant to be used with static import.</p>
  *
  * @see Configuration#MEMORY_ALLOCATOR
@@ -2774,22 +2777,6 @@ public final class MemoryUtil {
         -------------------------------------
         ------------------------------------- */
 
-    private static int write8(long target, int offset, int value) {
-        BACKEND.putByte(target + Integer.toUnsignedLong(offset), (byte)value);
-        return offset + 1;
-    }
-    private static int write8Safe(long target, int offset, int maxLength, int value) {
-        if (offset == maxLength) {
-            throw new BufferOverflowException();
-        }
-        BACKEND.putByte(target + Integer.toUnsignedLong(offset), (byte)value);
-        return offset + 1;
-    }
-    private static int write16(long target, int offset, char value) {
-        BACKEND.putChar(target + Integer.toUnsignedLong(offset), value);
-        return offset + 2;
-    }
-
     /**
      * Returns a ByteBuffer containing the specified text ASCII encoded and null-terminated.
      *
@@ -2910,6 +2897,8 @@ public final class MemoryUtil {
     /**
      * Returns a ByteBuffer containing the specified text UTF-8 encoded and null-terminated.
      *
+     * <p>Unpaired surrogates are encoded as {@code '?'}, same as {@link String#getBytes(Charset)}.</p>
+     *
      * @param text the text to encode
      *
      * @return the encoded text. The returned buffer must be deallocated manually with {@link #memFree}.
@@ -2927,6 +2916,8 @@ public final class MemoryUtil {
 
     /**
      * Returns a ByteBuffer containing the specified text UTF-8 encoded and optionally null-terminated.
+     *
+     * <p>Unpaired surrogates are encoded as {@code '?'}, same as {@link String#getBytes(Charset)}.</p>
      *
      * @param text           the text to encode
      * @param nullTerminated if true, the text will be terminated with a '\0'.
@@ -2959,6 +2950,8 @@ public final class MemoryUtil {
      * Encodes and optionally null-terminates the specified text using UTF-8 encoding. The encoded text is stored in the specified {@link ByteBuffer}, at the
      * current buffer position. The current buffer position is not modified by this operation.
      *
+     * <p>Unpaired surrogates are encoded as {@code '?'}, same as {@link String#getBytes(Charset)}.</p>
+     *
      * @param text           the text to encode
      * @param nullTerminated if true, the text will be terminated with a '\0'.
      * @param target         the buffer in which to store the encoded text
@@ -2970,18 +2963,14 @@ public final class MemoryUtil {
     public static int memUTF8(CharSequence text, boolean nullTerminated, ByteBuffer target) {
         return text instanceof String
             ? BACKEND.putStringUTF8((String)text, nullTerminated, memAddress(target), target.remaining())
-            : putStringUTF8(text, nullTerminated, target);
-    }
-    private static int putStringUTF8(CharSequence text, boolean nullTerminated, ByteBuffer target) {
-        if (target.remaining() < memLengthASCII(text, nullTerminated)) {
-            throw new BufferOverflowException();
-        }
-        return encodeUTF8Safe(text, nullTerminated, memAddress(target), target.remaining());
+            : putStringUTF8(text, nullTerminated, memAddress(target), target.remaining());
     }
 
     /**
      * Encodes and optionally null-terminates the specified text using UTF-8 encoding. The encoded text is stored in the specified {@link ByteBuffer}, at the
      * specified {@code position} offset. The current buffer position is not modified by this operation.
+     *
+     * <p>Unpaired surrogates are encoded as {@code '?'}, same as {@link String#getBytes(Charset)}.</p>
      *
      * @param text           the text to encode
      * @param nullTerminated if true, the text will be terminated with a '\0'.
@@ -2995,61 +2984,29 @@ public final class MemoryUtil {
     public static int memUTF8(CharSequence text, boolean nullTerminated, ByteBuffer target, int offset) {
         return text instanceof String
             ? BACKEND.putStringUTF8((String)text, nullTerminated, memAddress(target, offset), target.capacity() - offset)
-            : putStringUTF8(text, nullTerminated, target, offset);
+            : putStringUTF8(text, nullTerminated, memAddress(target, offset), target.capacity() - offset);
     }
-    private static int putStringUTF8(CharSequence text, boolean nullTerminated, ByteBuffer target, int offset) {
-        if (target.capacity() - offset < memLengthASCII(text, nullTerminated)) {
+    private static int putStringUTF8(CharSequence text, boolean nullTerminated, long target, int maxLength) {
+        // UTF-8 needs at most 3 bytes per char, compute the exact length only if the worst case does not fit
+        if (maxLength < 3L * text.length() + (nullTerminated ? 1 : 0) && maxLength < memLengthUTF8(text, nullTerminated)) {
             throw new BufferOverflowException();
         }
-        return encodeUTF8Safe(text, nullTerminated, memAddress(target, offset), target.capacity() - offset);
+        return BACKEND.putStringUTF8(text, nullTerminated, target);
     }
+    static void putSupplementaryUTF8(MemoryBackend backend, long target, char high, char low) {
+        int cp = toCodePoint(high, low);
 
-    static int encodeUTF8Safe(CharSequence text, boolean nullTerminated, long target, int maxLength) {
-        int p = 0, i = 0, length = text.length();
-
-        // ASCII fast path
-        while (i < length) {
-            char c = text.charAt(i);
-            if (0x80 <= c) {
-                break;
-            }
-            p = write8(target, p, c); // have already checked that text.length() <= maxLength
-            i++;
-        }
-
-        // Slow path
-        while (i < length) {
-            char c = text.charAt(i++);
-            if (c < 0x80) {
-                p = write8Safe(target, p, maxLength, c);
-            } else {
-                int cp = c;
-                if (c < 0x800) {
-                    p = write8Safe(target, p, maxLength, 0xC0 | cp >> 6);
-                } else {
-                    if (!isHighSurrogate(c)) {
-                        p = write8Safe(target, p, maxLength, 0xE0 | cp >> 12);
-                    } else {
-                        cp = toCodePoint(c, text.charAt(i++));
-
-                        p = write8Safe(target, p, maxLength, 0xF0 | cp >> 18);
-                        p = write8Safe(target, p, maxLength, 0x80 | cp >> 12 & 0x3F);
-                    }
-                    p = write8Safe(target, p, maxLength, 0x80 | cp >> 6 & 0x3F);
-                }
-                p = write8Safe(target, p, maxLength, 0x80 | cp & 0x3F);
-            }
-        }
-
-        if (nullTerminated) {
-            p = write8Safe(target, p, maxLength, 0);
-        }
-
-        return p;
+        backend.putByte(target, (byte)(0xF0 | cp >> 18));
+        backend.putByte(target + 1, (byte)(0x80 | cp >> 12 & 0x3F));
+        backend.putByte(target + 2, (byte)(0x80 | cp >> 6 & 0x3F));
+        backend.putByte(target + 3, (byte)(0x80 | cp & 0x3F));
     }
 
     /**
      * Returns the number of bytes required to encode the specified text in the UTF-8 encoding.
+     *
+     * <p>The result is the exact number of bytes written by the UTF-8 encoding methods. Each unpaired surrogate counts as one byte, for the {@code '?'} that
+     * replaces it.</p>
      *
      * @param value          the text to encode
      * @param nullTerminated if true, add the number of bytes required for null-termination
@@ -3062,6 +3019,8 @@ public final class MemoryUtil {
         int len   = value.length();
         int bytes = len + (nullTerminated ? 1 : 0); // start with 1:1
 
+        // a surrogate pair is counted at its low surrogate, so that each char is read once
+        char prev = 0;
         for (int i = 0; i < len; i++) {
             char c = value.charAt(i);
 
@@ -3069,21 +3028,23 @@ public final class MemoryUtil {
                 // 1 input char -> 1 output byte
             } else {
                 if (c < 0x800) {
-                    // c <= 127: 0 (1 input char -> 1 output byte)
-                    // c >= 128: 1 (1 input char -> 2 output bytes)
-                    bytes += (0x7F - c) >>> 31;
-                } else {
-                    // non-high-surrogate: 1 input char  -> 3 output bytes
-                    //     surrogate-pair: 2 input chars -> 4 output bytes
+                    // 1 input char -> 2 output bytes
+                    bytes++;
+                } else if (!isSurrogate(c)) {
+                    // 1 input char -> 3 output bytes
                     bytes += 2;
-                    if (isHighSurrogate(c)) {
-                        i++;
-                    }
+                } else if (isLowSurrogate(c) && isHighSurrogate(prev)) {
+                    // surrogate pair: 2 input chars -> 4 output bytes
+                    bytes += 2;
+                } else {
+                    // high or unpaired surrogate: 1 input char -> 1 output byte ('?')
+                    // (a low surrogate that follows adds the other 2 bytes of the pair)
                 }
                 if (bytes < 0) {
                     throw new BufferOverflowException();
                 }
             }
+            prev = c;
         }
 
         if (bytes < 0) {

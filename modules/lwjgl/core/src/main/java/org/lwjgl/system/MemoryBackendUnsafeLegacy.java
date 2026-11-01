@@ -12,7 +12,6 @@ import java.nio.*;
 import java.util.*;
 import java.util.function.*;
 
-import static java.lang.Character.*;
 import static java.nio.charset.StandardCharsets.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
@@ -819,36 +818,6 @@ class MemoryBackendUnsafeLegacy implements MemoryBackend {
             UNSAFE.putByte(null, target + bytes.length, (byte)0);
         }
         return length;
-    }
-    @Override public final void putStringUTF8(CharSequence text, boolean nullTerminated, long target) {
-        int p = 0, i = 0, len = text.length();
-
-        while (i < len) {
-            char c = text.charAt(i++);
-            if (c < 0x80) {
-                UNSAFE.putByte(null, target + p++, (byte)c);
-            } else {
-                int cp = c;
-                if (c < 0x800) {
-                    UNSAFE.putByte(null, target + p++, (byte)(0xC0 | cp >> 6));
-                } else {
-                    if (!isHighSurrogate(c)) {
-                        UNSAFE.putByte(null, target + p++, (byte)(0xE0 | cp >> 12));
-                    } else {
-                        cp = toCodePoint(c, text.charAt(i++));
-
-                        UNSAFE.putByte(null, target + p++, (byte)(0xF0 | cp >> 18));
-                        UNSAFE.putByte(null, target + p++, (byte)(0x80 | cp >> 12 & 0x3F));
-                    }
-                    UNSAFE.putByte(null, target + p++, (byte)(0x80 | cp >> 6 & 0x3F));
-                }
-                UNSAFE.putByte(null, target + p++, (byte)(0x80 | cp & 0x3F));
-            }
-        }
-
-        if (nullTerminated) {
-            UNSAFE.putByte(null, target + p, (byte)0);
-        }
     }
 
     /*default void putStringUTF16(String text, boolean nullTerminated, long target) {

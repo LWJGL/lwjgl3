@@ -7,7 +7,9 @@ package org.lwjgl.system;
 import org.testng.annotations.*;
 
 import java.nio.*;
+import java.util.*;
 
+import static java.nio.charset.StandardCharsets.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.testng.Assert.*;
 
@@ -158,6 +160,31 @@ public class StringCodecTest {
         assertEquals(memLengthUTF16(new StringBuilder(utf16Text()), true), (utf16Text().length() + 1) * Character.BYTES);
     }
 
+    public void testUnpairedSurrogates() {
+        assertUTF8MatchesJDK("\uDE00");             // lone low surrogate
+        assertUTF8MatchesJDK("a\uD83D");            // high surrogate at the end
+        assertUTF8MatchesJDK("\uD83DA");            // high surrogate + 1-byte char
+        assertUTF8MatchesJDK("\uD83D\u00E9");       // high surrogate + 2-byte char
+        assertUTF8MatchesJDK("\uD83D\u20AC");       // high surrogate + 3-byte char
+        assertUTF8MatchesJDK("\uD800\uD83D\uDE00"); // high surrogate + surrogate pair
+        assertUTF8MatchesJDK("\uDE00\uD83D");       // reversed surrogate pair
+        assertUTF8MatchesJDK("\uDBFF\uFFFF");       // high surrogate + U+FFFF
+    }
+
+    public void testRandomSurrogates() {
+        // 1, 2 and 3-byte chars, the surrogate range bounds and the chars just outside it
+        char[] chars  = new char[] {'a', '\u00E9', '\u20AC', '\uD7FF', '\uD800', '\uDBFF', '\uDC00', '\uDFFF', '\uE000'};
+        Random random = new Random(0x5EED);
+        StringBuilder text   = new StringBuilder(8);
+        for (int i = 0; i < 1000; i++) {
+            text.setLength(0);
+            for (int j = random.nextInt(9); 0 < j; j--) {
+                text.append(chars[random.nextInt(chars.length)]);
+            }
+            assertUTF8MatchesJDK(text.toString());
+        }
+    }
+
     @FunctionalInterface
     private interface TextWriter {
         int apply(CharSequence text, boolean nullTerminated, ByteBuffer target);
@@ -263,6 +290,58 @@ public class StringCodecTest {
         try {
             ByteBuffer finalTarget = target;
             expectThrows(BufferOverflowException.class, () -> writerOffset.apply(text, nullTerminated, finalTarget, 1));
+        } finally {
+            memFree(target);
+        }
+    }
+
+    /** Asserts that the UTF-8 encoding methods produce the same bytes as {@link String#getBytes}, for {@code String} and {@code CharSequence} input. */
+    private static void assertUTF8MatchesJDK(String text) {
+        byte[] expected   = text.getBytes(UTF_8);
+        byte[] expectedNT = Arrays.copyOf(expected, expected.length + 1);
+        try {
+            for (CharSequence sequence : new CharSequence[] {text, new StringBuilder(text)}) {
+                assertUTF8(sequence, false, expected);
+                assertUTF8(sequence, true, expectedNT);
+            }
+        } catch (AssertionError | RuntimeException e) {
+            throw new AssertionError("UTF-8 encoding mismatch for " + text.chars().mapToObj(c -> String.format("U+%04X", c)).collect(java.util.stream.Collectors.toList()), e);
+        }
+    }
+
+    private static void assertUTF8(CharSequence text, boolean nullTerminated, byte[] expected) {
+        assertEquals(memLengthUTF8(text, nullTerminated), expected.length);
+        assertAllocated(memUTF8(text, nullTerminated), expected);
+        assertTargetEncoding(text, nullTerminated, expected, 1, MemoryUtil::memUTF8, MemoryUtil::memUTF8);
+        assertRoomyTargetEncoding(text, nullTerminated, expected);
+        if (expected.length != 0) {
+            assertOverflow(text, nullTerminated, expected.length, MemoryUtil::memUTF8, MemoryUtil::memUTF8);
+        }
+        try (MemoryStack stack = MemoryStack.stackPush()) {
+            assertBytes(stack.UTF8(text, nullTerminated), expected);
+            assertEquals(stack.nUTF8(text, nullTerminated), expected.length);
+        }
+    }
+
+    /** With room for the UTF-8 worst case, 3 bytes per char, the target encoding methods skip computing the encoded length. */
+    private static void assertRoomyTargetEncoding(CharSequence text, boolean nullTerminated, byte[] expected) {
+        int room   = 3 * text.length() + (nullTerminated ? 1 : 0);
+        ByteBuffer target = memAlloc(1 + room + 1);
+        try {
+            memSet(target, 0x55);
+            target.position(1).limit(1 + room);
+            assertEquals(memUTF8(text, nullTerminated, target), expected.length);
+            assertEquals(target.position(), 1);
+            target.clear();
+            assertSentinel(target, 0, 1);
+            assertBytes(target, 1, expected);
+            assertSentinel(target, 1 + expected.length, target.capacity());
+
+            memSet(target, 0x55);
+            assertEquals(memUTF8(text, nullTerminated, target, 1), expected.length);
+            assertSentinel(target, 0, 1);
+            assertBytes(target, 1, expected);
+            assertSentinel(target, 1 + expected.length, target.capacity());
         } finally {
             memFree(target);
         }

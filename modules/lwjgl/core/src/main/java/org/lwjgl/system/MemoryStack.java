@@ -821,6 +821,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      *
      * <p>The buffer will have {@code alignment} equal to {@link Pointer#POINTER_SIZE POINTER_SIZE}.</p>
      *
+     * <p>Unpaired surrogates are encoded as {@code '?'}, same as {@link String#getBytes(java.nio.charset.Charset)}.</p>
+     *
      * @param text the text to encode
      */
     public ByteBuffer UTF8(CharSequence text) {
@@ -831,6 +833,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      * Encodes the specified text on the stack using UTF8 encoding and returns a {@code ByteBuffer} that points to the encoded text.
      *
      * <p>The buffer will have {@code alignment} equal to {@link Pointer#POINTER_SIZE POINTER_SIZE}.</p>
+     *
+     * <p>Unpaired surrogates are encoded as {@code '?'}, same as {@link String#getBytes(java.nio.charset.Charset)}.</p>
      *
      * @param text           the text to encode
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
@@ -852,6 +856,8 @@ public class MemoryStack extends Pointer.Default implements AutoCloseable {
      *
      * <p>Use {@link #getPointerAddress} immediately after this method to get the encoded text address, which will have {@code alignment} equal to
      * {@link Pointer#POINTER_SIZE POINTER_SIZE}.</p>
+     *
+     * <p>Unpaired surrogates are encoded as {@code '?'}, same as {@link String#getBytes(java.nio.charset.Charset)}.</p>
      *
      * @param text           the text to encode
      * @param nullTerminated if true, a null-terminator is included at the end of the encoded text
