@@ -130,23 +130,18 @@ private enum class AccessMode(val indent: String) {
 class Struct(
     module: Module,
     className: String,
-    nativeSubPath: String = "",
     /** The native struct name. May be different than className. */
     val nativeName: String,
     internal val union: Boolean,
-    /** when true, a declaration is missing, we need to output one. */
-    private val virtual: Boolean,
     /** when false, setters methods will not be generated. */
     private val mutable: Boolean,
     /** if specified, this struct aliases it. */
     internal val alias: Struct?,
     /** if specified, this struct is a subtype of it. */
     internal val parentStruct: Struct?,
-    /** when true, the struct layout will be built using native code. */
-    internal val nativeLayout: Boolean,
     /** when true, a nested StructBuffer subclass will be generated as well. */
     private val generateBuffer: Boolean
-) : GeneratorTargetNative(module, className, nativeSubPath) {
+) : GeneratorTarget(module, className) {
 
     companion object {
         private val bufferMethodMap = mapOf(
@@ -186,25 +181,20 @@ class Struct(
     internal fun init(setup: (Struct.() -> Unit)? = null): StructType {
         if (setup != null) {
             this.setup()
-        }
-        if (setup != null || nativeLayout) {
             Generator.register(this)
         }
         return nativeType
     }
 
-    internal fun copy(className: String, nativeName: String = className, virtual: Boolean = this.virtual): Struct {
+    internal fun copy(className: String, nativeName: String = className): Struct {
         val copy = Struct(
             module,
             className,
-            nativeSubPath,
             nativeName,
             union,
-            virtual,
             mutable,
             alias,
             parentStruct,
-            nativeLayout,
             generateBuffer
         )
 
@@ -345,8 +335,7 @@ class Struct(
             (this.nativeType as StructType)
                 .definition.copy(
                     className = this.name,
-                    nativeName = ANONYMOUS,
-                    virtual = true
+                    nativeName = ANONYMOUS
                 )
                 .nativeType
         } else
@@ -380,11 +369,10 @@ class Struct(
         mutable: Boolean = this.mutable,
         alias: StructType? = null,
         parentStruct: StructType? = null,
-        nativeLayout: Boolean = false,
         skipBuffer: Boolean = false,
         setup: Struct.() -> Unit
     ): StructMember {
-        val struct = Struct(module, ANONYMOUS, nativeSubPath, ANONYMOUS, false, true, mutable, alias?.definition, parentStruct?.definition, nativeLayout, !skipBuffer)
+        val struct = Struct(module, ANONYMOUS, ANONYMOUS, false, mutable, alias?.definition, parentStruct?.definition, !skipBuffer)
         struct.setup()
         return StructType(struct).invoke(ANONYMOUS)
     }
@@ -394,11 +382,10 @@ class Struct(
         mutable: Boolean = this.mutable,
         alias: StructType? = null,
         parentStruct: StructType? = null,
-        nativeLayout: Boolean = false,
         skipBuffer: Boolean = false,
         setup: Struct.() -> Unit
     ): StructMember {
-        val struct = Struct(module, ANONYMOUS, nativeSubPath, ANONYMOUS, true, true, mutable, alias?.definition, parentStruct?.definition, nativeLayout, !skipBuffer)
+        val struct = Struct(module, ANONYMOUS, ANONYMOUS, true, mutable, alias?.definition, parentStruct?.definition, !skipBuffer)
         struct.setup()
         return StructType(struct).invoke(ANONYMOUS)
     }
@@ -791,8 +778,8 @@ $indentation}"""
     }
 
     internal fun generateFFMLayout(writer: PrintWriter, indent: String): Unit = with(writer) {
-        require(!nativeLayout && members.none { it.bits != -1 }) {
-            "Cannot model the native layout of $packageName.$className for a by-value FFM call"
+        require(members.none { it.bits != -1 }) {
+            "Cannot model the bit-fields of $packageName.$className for a by-value FFM call"
         }
         require(pack == null || members.none { it.nativeType is StructType }) {
             "Packed nested groups require explicit member alignment and padding in the FFM layout of $packageName.$className"
@@ -834,14 +821,10 @@ $indentation}"""
         val mallocable = mutableMembers().any() || usageOutput || (usageInput && !usageResultPointer)
         validate(mallocable)
 
-        val nativeLayout = !skipNative
-        if (nativeLayout) {
-            if (module !== Module.CORE && !module.key.startsWith("core.")) {
-                checkNotNull(module.library) {
-                    "${t}Missing module library for native layout of struct: ${module.packageKotlin}.$className"
-                }
-            }
-        } else if (preamble.hasNativeDirectives) {
+        check(alias != null || members.isNotEmpty()) {
+            "Cannot model the layout of struct without members: ${module.packageKotlin}.$className"
+        }
+        if (preamble.hasNativeDirectives) {
             kotlin.io.println("${t}Unnecessary native directives in struct: ${module.packageKotlin}.$className")
         }
 
@@ -886,7 +869,7 @@ $indentation}"""
             if (Module.CHECKS && hasChecks())
                 println("import static org.lwjgl.system.Checks.*;")
             println("import static org.lwjgl.system.MemoryUtil.*;")
-            if (nativeLayout || mallocable)
+            if (mallocable)
                 println("import static org.lwjgl.system.MemoryStack.*;")
             if (hasFFM)
                 println("import static org.lwjgl.system.ffm.FFM.*;")
@@ -914,124 +897,75 @@ $indentation}"""
             )
 
             val visibleMembersExceptBitfields = visibleMembers.filter { it.bits == -1 }
-            if (members.isNotEmpty() && (!nativeLayout || visibleMembersExceptBitfields.any())) {
-                val memberCount = getMemberCount(members)
-
-                // Member offset fields
-
-                if (visibleMembersExceptBitfields.any()) {
-                    print(
-                        """
+            if (visibleMembersExceptBitfields.any()) {
+                print(
+                    """
     /** The struct member offsets. */
     public static final int
 """
-                    )
-                    generateOffsetFields(visibleMembersExceptBitfields)
-                    println(";")
-                }
+                )
+                generateOffsetFields(visibleMembersExceptBitfields)
+                println(";")
+            }
 
+            print(
+                """
+    static {"""
+            )
+
+            // --------------------------------------------------
+            // When a function-pointer or nested-struct member is always set to NULL, its corresponding class may never be initialized.
+            // This creates an interesting way for EA to fail:
+            //   * The member setter always sees null as input -> class not initialized
+            //   * The member setter is never inlined because of "unloaded signature classes" (HotSpot: callee_method->has_unloaded_classes_in_signature())
+            //   * Because the member setter is not inlined, the struct instance escapes by-definition.
+            //   * The struct instance cannot be scalar replaced.
+            //
+            // Example: VkCommandBufferBeginInfo::pInheritanceInfo
+            // Workaround: eagerly initialize member classes when the struct class is initialized.
+            val classInitSet = HashSet<NativeType>()
+            for (member in visibleMembers) {
+                if (classInitSet.contains(member.nativeType)) {
+                    continue
+                }
+                if (member.nativeType is StructType && member.nativeType.name != ANONYMOUS) {
+                    print("\n$t$t${member.nativeType.javaMethodType}.createSafe(NULL);")
+                    classInitSet.add(member.nativeType)
+                } else if (member.nativeType is FunctionType) {
+                    print("\n$t${t}java.util.Objects.requireNonNull(${member.nativeType.javaMethodType}.$);")
+                    classInitSet.add(member.nativeType)
+                }
+            }
+            if (classInitSet.isNotEmpty()) {
+                println()
+            }
+            // --------------------------------------------------
+
+            if (static != null)
                 print(
                     """
-    static {"""
-                )
-
-                // --------------------------------------------------
-                // When a function-pointer or nested-struct member is always set to NULL, its corresponding class may never be initialized.
-                // This creates an interesting way for EA to fail:
-                //   * The member setter always sees null as input -> class not initialized
-                //   * The member setter is never inlined because of "unloaded signature classes" (HotSpot: callee_method->has_unloaded_classes_in_signature())
-                //   * Because the member setter is not inlined, the struct instance escapes by-definition.
-                //   * The struct instance cannot be scalar replaced.
-                //
-                // Example: VkCommandBufferBeginInfo::pInheritanceInfo
-                // Workaround: eagerly initialize member classes when the struct class is initialized.
-                val classInitSet = HashSet<NativeType>()
-                for (member in visibleMembers) {
-                    if (classInitSet.contains(member.nativeType)) {
-                        continue
-                    }
-                    if (member.nativeType is StructType && member.nativeType.name != ANONYMOUS) {
-                        print("\n$t$t${member.nativeType.javaMethodType}.createSafe(NULL);")
-                        classInitSet.add(member.nativeType)
-                    } else if (member.nativeType is FunctionType) {
-                        print("\n$t${t}java.util.Objects.requireNonNull(${member.nativeType.javaMethodType}.$);")
-                        classInitSet.add(member.nativeType)
-                    }
-                }
-                if (classInitSet.isNotEmpty()) {
-                    println()
-                }
-                // --------------------------------------------------
-
-                if (static != null)
-                    print(
-                        """
         $static
 """
-                    )
+                )
 
-                // Member offset initialization
+            // Member offset initialization
 
-                if (nativeLayout) {
-                    print(
-                        """
-        try (var stack = stackPush()) {
-            var offsets = stack.mallocInt(${memberCount + 1});
-            SIZEOF = offsets(memAddress(offsets));
-
-"""
-                    )
-                    generateOffsetInit(true, members, indentation = "$t$t$t")
-                    println(
-                        """
-            ALIGNOF = offsets.get($memberCount);
-        }"""
-                    )
-                } else {
-                    print(
-                        """
+            print(
+                """
         var layout = """
-                    )
-                    generateLayout(this@Struct)
-                    print(
-                        """;
+            )
+            generateLayout(this@Struct)
+            print(
+                """;
 
         SIZEOF = layout.getSize();
         ALIGNOF = layout.getAlignment();
 
 """
-                    )
-                    generateOffsetInit(false, members)
-                }
+            )
+            generateOffsetInit(members)
 
-                println("$t}")
-            } else if (nativeLayout) {
-                print(
-                    """
-    static {"""
-                )
-                if (static != null)
-                    print(
-                        """
-        $static
-"""
-                    )
-                println(
-                    """
-        try (var stack = stackPush()) {
-            var offsets = stack.mallocInt(1);
-            SIZEOF = offsets(memAddress(offsets));
-            ALIGNOF = offsets.get(0);
-        }
-    }"""
-                )
-            }
-
-            if (nativeLayout)
-                println(
-                    """
-    private static native int offsets(long buffer);"""
-                )
+            println("$t}")
         }
 
         printCustomMethods(customMethods, static = true)
@@ -1427,15 +1361,7 @@ ${validations.joinToString("\n")}
         }
     }
 
-    private fun getMemberCount(members: List<StructMember>): Int {
-        var count = members.count { it.bits == -1 }
-        for (member in members.asSequence().filter { it.isNestedStructDefinition })
-            count += getMemberCount((member.nativeType as StructType).definition.members) // recursion
-        return count
-    }
-
     private fun PrintWriter.generateOffsetInit(
-        nativeLayout: Boolean,
         members: List<StructMember>,
         indentation: String = "$t$t",
         parentField: String = "",
@@ -1444,16 +1370,16 @@ ${validations.joinToString("\n")}
         var index = offset
         members.forEach {
             if (it.name === ANONYMOUS && it.isNestedStruct) {
-                index = generateOffsetInit(nativeLayout, (it.nativeType as StructType).definition.members, indentation, parentField, index + 1) // recursion
+                index = generateOffsetInit((it.nativeType as StructType).definition.members, indentation, parentField, index + 1) // recursion
             } else if (it is StructMemberPadding) {
                 index++
             } else if (it.bits == -1) {
                 val field = it.offsetField(parentField)
-                println("$indentation$field = ${if (nativeLayout) "offsets.get" else "layout.offsetof"}(${index++});")
+                println("$indentation$field = layout.offsetof(${index++});")
 
                 // Output nested fields
                 if (it.isNestedStructDefinition)
-                    index = generateOffsetInit(nativeLayout, (it.nativeType as StructType).definition.members, "$indentation$t", field, index) // recursion
+                    index = generateOffsetInit((it.nativeType as StructType).definition.members, "$indentation$t", field, index) // recursion
             }
         }
         return index
@@ -1740,7 +1666,7 @@ ${validations.joinToString("\n")}
                         if (it.setter != null) {
                             println("${t}${access}static void n$setter(long $STRUCT, $javaType value) { ${it.setter}; }")
                         } else if (it.bits != -1) {
-                            println("${t}${access}static native void n$setter(long $STRUCT, $javaType value);")
+                            it.error("Custom bit-fields require a setter")
                         } else {
                             print("${t}${access}static void n$setter(long $STRUCT, $javaType value) { ${getBufferMethod("Put", it, javaType)}$STRUCT + $field, ")
                             print(
@@ -2100,7 +2026,7 @@ ${validations.joinToString("\n")}
                     } else if (it.getter != null) {
                         println("${t}${access}static ${it.nativeType.nativeMethodTypeData} n$getter(long $STRUCT) { return ${it.getter}; }")
                     } else if (it.bits != -1) {
-                        println("${t}${access}static native ${it.nativeType.nativeMethodTypeData} n$getter(long $STRUCT);")
+                        it.error("Custom bit-fields require a getter")
                     } else {
                         val javaType = it.nativeType.nativeMethodTypeData
 
@@ -2357,125 +2283,6 @@ ${validations.joinToString("\n")}
         bufferMethodMap[javaType] ?: throw UnsupportedOperationException("Unsupported struct member java type: $className.${member.name} ($javaType)")
         }("
 
-    override val skipNative get() = !nativeLayout && members.isNotEmpty() && members.none { it.bits != -1 && it.getter == null }
-
-    override fun PrintWriter.generateNative() {
-        print(HEADER)
-
-        nativeImport("<stddef.h>")
-        nativeDirective(
-            """#ifdef LWJGL_WINDOWS
-    #define alignof __alignof
-#else
-    #include <stdalign.h>
-#endif""")
-
-        preamble.printNative(this)
-
-        println("""
-EXTERN_C_ENTER
-
-JNIEXPORT jint JNICALL Java_${nativeFileNameJNI}_offsets(JNIEnv *$JNIENV, jclass clazz, jlong bufferAddress) {
-    jint *buffer = (jint *)(uintptr_t)bufferAddress;
-
-    UNUSED_PARAMS($JNIENV, clazz)
-""")
-
-        if (virtual) {
-            // NOTE: Assumes a plain struct definition (no nested structs, no unions)
-            println("${t}typedef struct $nativeName {")
-            for (m in members) {
-                print("$t$t${m.nativeType.name}")
-                println(" ${m.name};")
-            }
-            println("$t} $nativeName;\n")
-        }
-
-        var index = 0
-        if (members.isNotEmpty()) {
-            index = generateNativeMembers(members)
-            if (index != 0) {
-                println()
-            }
-        }
-        print(
-            """    buffer[$index] = alignof($nativeName);
-
-    return sizeof($nativeName);
-}""")
-        generateNativeGetters(members)
-        generateNativeSetters(mutableMembers())
-        println("""
-
-EXTERN_C_EXIT""")
-    }
-
-    private fun PrintWriter.generateNativeMembers(members: List<StructMember>, offset: Int = 0, prefix: String = ""): Int {
-        var index = offset
-        members.forEach {
-            if (it.name === ANONYMOUS && it.isNestedStruct) {
-                index = generateNativeMembers((it.nativeType as StructType).definition.members, index + 1, prefix) // recursion
-            } else if (it is StructMemberPadding) {
-                index++
-            } else if (it.bits == -1) {
-                println("${t}buffer[$index] = (jint)offsetof($nativeName, $prefix${if (it.has<NativeName>()) it.get<NativeName>().nativeName else it.name});")
-                index++
-
-                if (it.isNestedStruct) {
-                    // Output nested structs
-                    val structType = it.nativeType as StructType
-                    if (structType.name === ANONYMOUS)
-                        index = generateNativeMembers(structType.definition.members, index, prefix = "$prefix${it.name}.") // recursion
-                }
-            }
-        }
-        return index
-    }
-
-    private fun PrintWriter.generateNativeGetters(members: List<StructMember>, prefix: String = "") {
-        members.forEach {
-            if (it.name === ANONYMOUS && it.isNestedStruct) {
-                generateNativeGetters((it.nativeType as StructType).definition.members, prefix) // recursion
-            } else if (it.isNestedStruct) {
-                // Output nested structs
-                val structType = it.nativeType as StructType
-                if (structType.name === ANONYMOUS)
-                    generateNativeGetters(structType.definition.members, "$prefix${it.name}.") // recursion
-            } else if (it.bits != -1 && it.getter == null) {
-                val signature = "${nativeFileNameJNI}_n${"${prefix.replace('.', '_')}${it.name}".asJNIName}__J"
-                print("""
-
-JNIEXPORT ${it.nativeType.jniFunctionType} JNICALL Java_$signature(JNIEnv *$JNIENV, jclass clazz, jlong bufferAddress) {
-    UNUSED_PARAMS($JNIENV, clazz)
-    $nativeName *buffer = ($nativeName *)(uintptr_t)bufferAddress;
-    return (${it.nativeType.jniFunctionType})buffer->$prefix${it.name};
-}""")
-            }
-        }
-    }
-
-    private fun PrintWriter.generateNativeSetters(members: Sequence<StructMember>, prefix: String = "") {
-        members.forEach {
-            if (it.name === ANONYMOUS && it.isNestedStruct) {
-                generateNativeSetters((it.nativeType as StructType).definition.mutableMembers(), prefix) // recursion
-            } else if (it.isNestedStruct) {
-                // Output nested structs
-                val structType = it.nativeType as StructType
-                if (structType.name === ANONYMOUS)
-                    generateNativeSetters(structType.definition.mutableMembers(), "$prefix${it.name}.") // recursion
-            } else if (it.bits != -1 && it.setter == null) {
-                val signature = "${nativeFileNameJNI}_n${"${prefix.replace('.', '_')}${it.name}".asJNIName}__J${it.nativeType.jniSignatureStrict}"
-                print("""
-
-JNIEXPORT void JNICALL Java_$signature(JNIEnv *$JNIENV, jclass clazz, jlong bufferAddress, ${it.nativeType.jniFunctionType} value) {
-    UNUSED_PARAMS($JNIENV, clazz)
-    $nativeName *buffer = ($nativeName *)(uintptr_t)bufferAddress;
-    buffer->$prefix${it.name} = (${it.nativeType.name})value;
-}""")
-            }
-        }
-    }
-
     fun AutoSize(reference: String, vararg dependent: String, optional: Boolean = false, atLeastOne: Boolean = false) =
         AutoSizeMember(reference, *dependent, optional = optional, atLeastOne = atLeastOne)
 
@@ -2503,35 +2310,29 @@ JNIEXPORT void JNICALL Java_$signature(JNIEnv *$JNIENV, jclass clazz, jlong buff
 fun struct(
     module: Module,
     className: String,
-    nativeSubPath: String = "",
     nativeName: String = className,
-    virtual: Boolean = false,
     mutable: Boolean = true,
     alias: StructType? = null,
     parentStruct: StructType? = null,
-    nativeLayout: Boolean = false,
     skipBuffer: Boolean = false,
     setup: (Struct.() -> Unit)? = null
 ): StructType =
     Struct(
-        module, className, nativeSubPath, nativeName, false,
-        virtual, mutable, alias?.definition, parentStruct?.definition, nativeLayout, !skipBuffer
+        module, className, nativeName, false,
+        mutable, alias?.definition, parentStruct?.definition, !skipBuffer
     ).init(setup)
 
 fun union(
     module: Module,
     className: String,
-    nativeSubPath: String = "",
     nativeName: String = className,
-    virtual: Boolean = false,
     mutable: Boolean = true,
     alias: StructType? = null,
     parentStruct: StructType? = null,
-    nativeLayout: Boolean = false,
     skipBuffer: Boolean = false,
     setup: (Struct.() -> Unit)? = null
 ): StructType =
     Struct(
-        module, className, nativeSubPath, nativeName, true,
-        virtual, mutable, alias?.definition, parentStruct?.definition, nativeLayout, !skipBuffer
+        module, className, nativeName, true,
+        mutable, alias?.definition, parentStruct?.definition, !skipBuffer
     ).init(setup)

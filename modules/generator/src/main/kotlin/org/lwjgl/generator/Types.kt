@@ -502,19 +502,6 @@ internal val NativeType.nativeMethodTypeData
 internal val NativeType.javaMethodType
     get() = (this as BaseType).javaMethodType // weird because overridden by subtypes, but internal visibility is required
 
-internal val NativeType.jniSignatureStrict
-    get() = when (mapping.nativeMethodType) {
-        Boolean::class.java -> "Z"
-        Byte::class.java    -> "B"
-        Char::class.java    -> "C"
-        Double::class.java  -> "D"
-        Float::class.java   -> "F"
-        Int::class.java     -> "I"
-        Long::class.java    -> "J"
-        Short::class.java   -> "S"
-        Void.TYPE           -> "V"
-        else                -> "L${this.mapping.nativeMethodType.name};"
-    }
 internal fun NativeType.annotation(type: String) = if (type == name)
     null
 else

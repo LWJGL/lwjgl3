@@ -12,7 +12,7 @@ val HPBUFFERARB = "HPBUFFERARB".handle
 // WGL_NV_gpu_affinity
 val HGPUNV = "HGPUNV".handle
 
-val GPU_DEVICE = struct(Module.OPENGL, "GPU_DEVICE", nativeSubPath = "wgl", mutable = false) {
+val GPU_DEVICE = struct(Module.OPENGL, "GPU_DEVICE", mutable = false) {
     javaImport("org.lwjgl.system.windows.*")
 
     DWORD("cb")

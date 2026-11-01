@@ -20,7 +20,7 @@ val GLXContextID = typedef(XID, "GLXContextID")
 val GLXPbuffer = "GLXPbuffer".handle
 
 fun configGLX() {
-    struct(Module.OPENGL, "GLXStereoNotifyEventEXT", nativeSubPath = "glx", mutable = false) {
+    struct(Module.OPENGL, "GLXStereoNotifyEventEXT", mutable = false) {
         int("type")
         unsigned_long("serial")
         Bool("send_event")
