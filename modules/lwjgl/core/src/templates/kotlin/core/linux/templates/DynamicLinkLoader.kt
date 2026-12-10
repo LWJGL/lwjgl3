@@ -21,6 +21,10 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "
         "RTLD_NODELETE"..0x01000
     )
 
+    ints(
+        "RTLD_DI_LINKMAP".."2"
+    )
+
     opaque_p(
         "dlopen",
 
@@ -44,6 +48,14 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_LINUX, nativeSubPath = "
         "dlclose",
 
         opaque_p("handle")
+    )
+
+    int(
+        "dlinfo",
+
+        opaque_p("handle"),
+        int("request"),
+        opaque_p("info")
     )
 
     customMethod("""

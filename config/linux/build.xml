@@ -180,9 +180,6 @@
                     <include name="${module.lwjgl}/jawt/src/generated/c/*.c" if:true="${binding.jawt}"/>
                 </fileset>
             </source>
-            <link>
-                <arg value="-ldl"/>
-            </link>
         </build>
 
         <!-- LMDB -->

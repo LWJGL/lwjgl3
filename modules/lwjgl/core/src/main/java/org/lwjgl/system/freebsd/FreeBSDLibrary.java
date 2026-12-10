@@ -39,7 +39,21 @@ public class FreeBSDLibrary extends SharedLibrary.Default {
 
     @Override
     public @Nullable String getPath() {
-        return SharedLibraryUtil.getLibraryPath(address());
+        var handle = address();
+        if (handle != NULL) {
+            try (var stack = stackPush()) {
+                var map = stack.mallocPointer(1);
+                if (dlinfo(handle, RTLD_DI_LINKMAP, memAddress(map)) != 0) {
+                    return null;
+                }
+                // The name of the library follows its base address in struct link_map. The main program has an empty name.
+                var path = memUTF8Safe(memGetAddress(map.get(0) + POINTER_SIZE));
+                if (path != null && !path.isEmpty()) {
+                    return path;
+                }
+            }
+        }
+        return ProcessHandle.current().info().command().orElse(null);
     }
 
     @Override

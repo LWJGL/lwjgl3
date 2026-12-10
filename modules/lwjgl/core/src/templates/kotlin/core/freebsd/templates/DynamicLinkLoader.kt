@@ -23,6 +23,10 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_FREEBSD, nativeSubPath =
         "RTLD_DEEPBIND"..0x04000
     )
 
+    ints(
+        "RTLD_DI_LINKMAP".."2"
+    )
+
     opaque_p(
         "dlopen",
 
@@ -46,5 +50,13 @@ val dlfcn = "DynamicLinkLoader".nativeClass(Module.CORE_FREEBSD, nativeSubPath =
         "dlclose",
 
         opaque_p("handle")
+    )
+
+    int(
+        "dlinfo",
+
+        opaque_p("handle"),
+        int("request"),
+        opaque_p("info")
     )
 }
