@@ -8,7 +8,6 @@ import org.lwjgl.system.*;
 import org.lwjgl.system.macosx.*;
 
 import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.macosx.LibC.*;
 import static org.lwjgl.system.macosx.ObjCRuntime.*;
 
 /**
@@ -53,7 +52,7 @@ final class EventLoop {
     }
 
     private static boolean isJavaStartedOnFirstThread() {
-        return "1".equals(System.getenv().get("JAVA_STARTED_ON_FIRST_THREAD_" + getpid()));
+        return "1".equals(System.getenv().get("JAVA_STARTED_ON_FIRST_THREAD_" + ProcessHandle.current().pid()));
     }
 
 }
