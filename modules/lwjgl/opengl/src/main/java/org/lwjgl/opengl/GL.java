@@ -7,8 +7,11 @@ package org.lwjgl.opengl;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 import org.lwjgl.system.windows.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 import java.util.*;
 import java.util.function.*;
@@ -23,9 +26,7 @@ import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.linux.X11.*;
-import static org.lwjgl.system.windows.GDI32.*;
-import static org.lwjgl.system.windows.User32.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.system.windows.WindowsUtil.*;
 
 /**
@@ -312,11 +313,11 @@ public final class GL {
     }
 
     private static GLXCapabilities initCapabilitiesGLX(boolean client) {
-        var display = nXOpenDisplay(NULL);
+        var display = Xlib.$.XOpenDisplay(NULL);
         try {
-            return createCapabilitiesGLX(display, client ? -1 : XDefaultScreen(display));
+            return createCapabilitiesGLX(display, client ? -1 : Xlib.$.XDefaultScreen(display));
         } finally {
-            XCloseDisplay(display);
+            Xlib.$.XCloseDisplay(display);
         }
     }
 
@@ -526,28 +527,27 @@ public final class GL {
         var hwnd      = NULL;
         var hglrc     = NULL;
         try (var stack = stackPush()) {
-            var pi = stack.mallocInt(1);
+            // The Win32 bindings capture GetLastError in this state and the WGL bindings write it to pi.
+            var state = stack.calloc(Linker.Option.captureStateLayout());
 
-            var wc = WNDCLASSEX.calloc(stack)
-                .cbSize(WNDCLASSEX.SIZEOF)
-                .style(CS_HREDRAW | CS_VREDRAW)
+            var pi = memIntBuffer(state.address() + CAPTURE_STATE_OFFSET_GetLastError, 1);
+
+            var wc = WNDCLASSEX.$.allocate(stack)
+                .cbSize((int)WNDCLASSEX.$.layout().byteSize())
+                .style(Win32.CS_HREDRAW | Win32.CS_VREDRAW)
+                .lpfnWndProc(Win32.USER32.getFunctionAddress("DefWindowProcW"))
                 .hInstance(WindowsLibrary.HINSTANCE)
-                .lpszClassName(stack.UTF16("WGL"));
+                .lpszClassName(memAddress(stack.UTF16("WGL")));
 
-            memPutAddress(
-                wc.address() + WNDCLASSEX.LPFNWNDPROC,
-                User32.Functions.DefWindowProc
-            );
-
-            classAtom = RegisterClassEx(pi, wc);
+            classAtom = User32.$.RegisterClassEx(state, wc);
             if (classAtom == 0) {
                 windowsThrowException("Failed to register WGL window class", pi);
             }
 
-            hwnd = nCreateWindowEx(
-                memAddress(pi),
+            hwnd = User32.$.CreateWindowEx(
+                state,
                 0, classAtom & 0xFFFF, NULL,
-                WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN | WS_CLIPSIBLINGS,
+                Win32.WS_OVERLAPPEDWINDOW | Win32.WS_CLIPCHILDREN | Win32.WS_CLIPSIBLINGS,
                 0, 0, 1, 1,
                 NULL, NULL, NULL, NULL
             );
@@ -555,23 +555,25 @@ public final class GL {
                 windowsThrowException("Failed to create WGL window", pi);
             }
 
-            hdc = check(GetDC(hwnd));
+            hdc = check(User32.$.GetDC(hwnd));
 
-            var pfd = PIXELFORMATDESCRIPTOR.calloc(stack)
-                .nSize((short)PIXELFORMATDESCRIPTOR.SIZEOF)
+            var pfdSize = (int)PIXELFORMATDESCRIPTOR.$.layout().byteSize();
+
+            var pfd = PIXELFORMATDESCRIPTOR.$.allocate(stack)
+                .nSize((short)pfdSize)
                 .nVersion((short)1)
-                .dwFlags(PFD_SUPPORT_OPENGL); // we don't care about anything else
+                .dwFlags(Win32.PFD_SUPPORT_OPENGL); // we don't care about anything else
 
-            var pixelFormat = ChoosePixelFormat(pi, hdc, pfd);
+            var pixelFormat = GDI32.$.ChoosePixelFormat(state, hdc, pfd);
             if (pixelFormat == 0) {
                 windowsThrowException("Failed to choose an OpenGL-compatible pixel format", pi);
             }
 
-            if (DescribePixelFormat(pi, hdc, pixelFormat, pfd) == 0) {
+            if (GDI32.$.DescribePixelFormat(state, hdc, pixelFormat, pfdSize, pfd) == 0) {
                 windowsThrowException("Failed to obtain pixel format information", pi);
             }
 
-            if (!SetPixelFormat(pi, hdc, pixelFormat, pfd)) {
+            if (!GDI32.$.SetPixelFormat(state, hdc, pixelFormat, pfd)) {
                 windowsThrowException("Failed to set the pixel format", pi);
             }
 
@@ -588,11 +590,11 @@ public final class GL {
             }
 
             if (hwnd != NULL) {
-                DestroyWindow(null, hwnd);
+                User32.$.DestroyWindow(hwnd);
             }
 
             if (classAtom != 0) {
-                nUnregisterClass(NULL, classAtom & 0xFFFF, WindowsLibrary.HINSTANCE);
+                User32.$.UnregisterClass(classAtom & 0xFFFF, WindowsLibrary.HINSTANCE);
             }
         }
     }
@@ -656,7 +658,7 @@ public final class GL {
      * @param display the X connection handle ({@code DISPLAY})
      */
     public static GLXCapabilities createCapabilitiesGLX(long display) {
-        return createCapabilitiesGLX(display, XDefaultScreen(display));
+        return createCapabilitiesGLX(display, Xlib.$.XDefaultScreen(display));
     }
 
     /**
@@ -730,4 +732,162 @@ public final class GL {
         return new GLXCapabilities(functionProvider, supportedExtensions);
     }
 
+    /** The Win32 libraries and constants that {@link #createCapabilitiesWGLDummy} uses to create a window with an OpenGL pixel format. */
+    private static final class Win32 {
+        static final SharedLibrary USER32 = Library.loadNative(GL.class, "org.lwjgl.opengl", "user32");
+        static final SharedLibrary GDI32  = Library.loadNative(GL.class, "org.lwjgl.opengl", "gdi32");
+
+        static final int
+            CS_VREDRAW          = 0x0001,
+            CS_HREDRAW          = 0x0002,
+            WS_OVERLAPPEDWINDOW = 0x00CF0000,
+            WS_CLIPCHILDREN     = 0x02000000,
+            WS_CLIPSIBLINGS     = 0x04000000,
+            PFD_SUPPORT_OPENGL  = 0x00000020;
+    }
+
+    @FFMDefinition("""
+    typedef struct tagWNDCLASSEXW {
+        UINT      cbSize;
+        UINT      style;
+        WNDPROC   lpfnWndProc;
+        int       cbClsExtra;
+        int       cbWndExtra;
+        HINSTANCE hInstance;
+        HICON     hIcon;
+        HCURSOR   hCursor;
+        HBRUSH    hbrBackground;
+        LPCWSTR   lpszMenuName;
+        LPCWSTR   lpszClassName;
+        HICON     hIconSm;
+    } WNDCLASSEXW;""")
+    private interface WNDCLASSEX {
+        StructBinder<WNDCLASSEX> $ = ffmStruct(WNDCLASSEX.class, MethodHandles.lookup())
+            .m("cbSize", unsigned_int)
+            .m("style", unsigned_int)
+            .m("lpfnWndProc", opaque.p())
+            .m("cbClsExtra", cint)
+            .m("cbWndExtra", cint)
+            .m("hInstance", opaque.p())
+            .m("hIcon", opaque.p())
+            .m("hCursor", opaque.p())
+            .m("hbrBackground", opaque.p())
+            .m("lpszMenuName", opaque.p())
+            .m("lpszClassName", opaque.p())
+            .m("hIconSm", opaque.p())
+            .build();
+
+        WNDCLASSEX cbSize(int cbSize);
+        WNDCLASSEX style(int style);
+        WNDCLASSEX lpfnWndProc(@FFMPointer long lpfnWndProc);
+        WNDCLASSEX hInstance(@FFMPointer long hInstance);
+        WNDCLASSEX lpszClassName(@FFMPointer long lpszClassName);
+    }
+
+    @FFMDefinition("""
+    typedef struct tagPIXELFORMATDESCRIPTOR {
+        WORD  nSize;
+        WORD  nVersion;
+        DWORD dwFlags;
+        BYTE  iPixelType;
+        BYTE  cColorBits;
+        BYTE  cRedBits;
+        BYTE  cRedShift;
+        BYTE  cGreenBits;
+        BYTE  cGreenShift;
+        BYTE  cBlueBits;
+        BYTE  cBlueShift;
+        BYTE  cAlphaBits;
+        BYTE  cAlphaShift;
+        BYTE  cAccumBits;
+        BYTE  cAccumRedBits;
+        BYTE  cAccumGreenBits;
+        BYTE  cAccumBlueBits;
+        BYTE  cAccumAlphaBits;
+        BYTE  cDepthBits;
+        BYTE  cStencilBits;
+        BYTE  cAuxBuffers;
+        BYTE  iLayerType;
+        BYTE  bReserved;
+        DWORD dwLayerMask;
+        DWORD dwVisibleMask;
+        DWORD dwDamageMask;
+    } PIXELFORMATDESCRIPTOR;""")
+    private interface PIXELFORMATDESCRIPTOR {
+        StructBinder<PIXELFORMATDESCRIPTOR> $ = ffmStruct(PIXELFORMATDESCRIPTOR.class, MethodHandles.lookup())
+            .m("nSize", uint16_t)
+            .m("nVersion", uint16_t)
+            .m("dwFlags", uint32_t)
+            .m("iPixelType", uint8_t)
+            .m("cColorBits", uint8_t)
+            .m("cRedBits", uint8_t)
+            .m("cRedShift", uint8_t)
+            .m("cGreenBits", uint8_t)
+            .m("cGreenShift", uint8_t)
+            .m("cBlueBits", uint8_t)
+            .m("cBlueShift", uint8_t)
+            .m("cAlphaBits", uint8_t)
+            .m("cAlphaShift", uint8_t)
+            .m("cAccumBits", uint8_t)
+            .m("cAccumRedBits", uint8_t)
+            .m("cAccumGreenBits", uint8_t)
+            .m("cAccumBlueBits", uint8_t)
+            .m("cAccumAlphaBits", uint8_t)
+            .m("cDepthBits", uint8_t)
+            .m("cStencilBits", uint8_t)
+            .m("cAuxBuffers", uint8_t)
+            .m("iLayerType", uint8_t)
+            .m("bReserved", uint8_t)
+            .m("dwLayerMask", uint32_t)
+            .m("dwVisibleMask", uint32_t)
+            .m("dwDamageMask", uint32_t)
+            .build();
+
+        PIXELFORMATDESCRIPTOR nSize(short nSize);
+        PIXELFORMATDESCRIPTOR nVersion(short nVersion);
+        PIXELFORMATDESCRIPTOR dwFlags(int dwFlags);
+    }
+
+    private interface User32 {
+        User32 $ = ffmGenerate(User32.class, ffmConfigBuilder(MethodHandles.lookup()).withFunctionProvider(Win32.USER32).build());
+
+        @FFMName("RegisterClassExW") short RegisterClassEx(@FFMCaptureCallState("GetLastError") MemorySegment lastError, WNDCLASSEX lpwcx);
+        @FFMName("UnregisterClassW") @FFMBooleanInt boolean UnregisterClass(@FFMPointer long lpClassName, @FFMNullable @FFMPointer long hInstance);
+        @FFMName("CreateWindowExW") @FFMPointer long CreateWindowEx(
+            @FFMCaptureCallState("GetLastError") MemorySegment lastError,
+            int dwExStyle,
+            @FFMPointer long lpClassName,
+            @FFMNullable @FFMPointer long lpWindowName,
+            int dwStyle,
+            int X,
+            int Y,
+            int nWidth,
+            int nHeight,
+            @FFMNullable @FFMPointer long hWndParent,
+            @FFMNullable @FFMPointer long hMenu,
+            @FFMNullable @FFMPointer long hInstance,
+            @FFMNullable @FFMPointer long lpParam
+        );
+        @FFMBooleanInt boolean DestroyWindow(@FFMPointer long hWnd);
+        @FFMPointer long GetDC(@FFMNullable @FFMPointer long hWnd);
+    }
+
+    private interface GDI32 {
+        GDI32 $ = ffmGenerate(GDI32.class, ffmConfigBuilder(MethodHandles.lookup()).withFunctionProvider(Win32.GDI32).build());
+
+        int ChoosePixelFormat(@FFMCaptureCallState("GetLastError") MemorySegment lastError, @FFMPointer long hdc, PIXELFORMATDESCRIPTOR ppfd);
+        int DescribePixelFormat(@FFMCaptureCallState("GetLastError") MemorySegment lastError, @FFMPointer long hdc, int iPixelFormat, @FFMUnsigned int nBytes, PIXELFORMATDESCRIPTOR ppfd);
+        @FFMBooleanInt boolean SetPixelFormat(@FFMCaptureCallState("GetLastError") MemorySegment lastError, @FFMPointer long hdc, int format, PIXELFORMATDESCRIPTOR ppfd);
+    }
+
+    /** The Xlib functions that the GLX capabilities need. */
+    private interface Xlib {
+        SharedLibrary X11 = Library.loadNative(GL.class, "org.lwjgl.opengl", null, "libX11.so.6", "libX11.so");
+
+        Xlib $ = ffmGenerate(Xlib.class, ffmConfigBuilder(MethodHandles.lookup()).withFunctionProvider(X11).build());
+
+        @FFMPointer long XOpenDisplay(@FFMNullable @FFMPointer long display_name);
+        int XCloseDisplay(@FFMPointer long display);
+        int XDefaultScreen(@FFMPointer long display);
+    }
 }
