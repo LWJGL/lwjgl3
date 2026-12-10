@@ -29,19 +29,6 @@ val sigset_t = "sigset_t".opaque
 
 val idtype_t = "idtype_t".enumType
 
-val flock = struct(Module.CORE_LINUX, "Flock", nativeName = "flock64") {
-    short("l_type")
-    short("l_whence")
-    off_t("l_start")
-    off_t("l_len")
-    pid_t("l_pid")
-}
-
-val f_owner_ex = struct(Module.CORE_LINUX, "FOwnerEx", nativeName = "f_owner_ex") {
-    int("type")
-    pid_t("pid")
-}
-
 // fcntl.h
 
 val open_how = struct(Module.CORE_LINUX, "OpenHow", nativeName = "struct open_how") {

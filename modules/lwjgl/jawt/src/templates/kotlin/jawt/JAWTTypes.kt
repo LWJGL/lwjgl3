@@ -58,8 +58,6 @@ fun config() {
     }
 
     struct(Module.JAWT, "JAWTWin32DrawingSurfaceInfo", nativeName = "JAWT_Win32DrawingSurfaceInfo", mutable = false) {
-        javaImport("org.lwjgl.system.windows.User32")
-
         union {
             HWND("hwnd")
             HBITMAP("hbitmap")

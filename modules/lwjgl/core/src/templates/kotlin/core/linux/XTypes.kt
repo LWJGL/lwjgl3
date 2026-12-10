@@ -49,24 +49,6 @@ val XVisualInfo = struct(Module.CORE_LINUX, "XVisualInfo") {
     int("bits_per_rgb")
 }
 
-val XSetWindowAttributes = struct(Module.CORE_LINUX, "XSetWindowAttributes") {
-    Pixmap("background_pixmap")
-    unsigned_long("background_pixel")
-    Pixmap("border_pixmap")
-    unsigned_long("border_pixel")
-    int("bit_gravity")
-    int("win_gravity")
-    int("backing_store")
-    unsigned_long("backing_planes")
-    unsigned_long("backing_pixel")
-    Bool("save_under")
-    long("event_mask")
-    long("do_not_propagate_mask")
-    Bool("override_redirect")
-    Colormap("colormap")
-    Cursor("cursor")
-}
-
 // --------------- Xrandr.h ---------------
 
 val RROutput = typedef(XID, "RROutput")

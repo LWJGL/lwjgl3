@@ -17,13 +17,6 @@ val WinBase = "WinBase".nativeClass(Module.CORE_WINDOWS, nativeSubPath = "window
         "TRUE".."1"
     )
 
-    HLOCAL(
-        "LocalFree",
-
-        CaptureCallState.GetLastError.param,
-        HLOCAL("hMem")
-    )
-
     DWORD(
         "GetLastError",
         void()

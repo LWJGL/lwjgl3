@@ -33,6 +33,9 @@ val XKeyEvent = struct(Module.CORE_LINUX, "XKeyEvent") {
 }
 
 val XEvent = union(Module.CORE_LINUX, "XEvent", mutable = false) {
+	// Allocatable, for the event functions of Xlib
+	setUsageInput()
+
 	int("type")
 
 	XAnyEvent("xany")
@@ -383,10 +386,4 @@ val XEvent = union(Module.CORE_LINUX, "XEvent", mutable = false) {
 	}("xcookie")
 
 	long.padding(24)
-}
-
-val XTimeCoord = struct(Module.CORE_LINUX, "XTimeCoord", mutable = false) {
-    Time("time")
-    short("x")
-	short("y")
 }
