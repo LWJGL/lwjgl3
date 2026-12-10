@@ -286,7 +286,7 @@ final class BCGroup {
                                     type = builder.kind().binderDesc();
                                 } else {
                                     var binderField = FFM.lookupBinder(config, returnType);
-                                    name = binderField.name();
+                                    name = binderField.field.getName();
                                     type = groupDesc(binderField);
                                 }
 
@@ -483,7 +483,7 @@ final class BCGroup {
                                     type = builder.kind().binderDesc();
                                 } else {
                                     var binderField = FFM.lookupBinder(config, parameterType);
-                                    name = binderField.name();
+                                    name = binderField.field.getName();
                                     type = groupDesc(binderField);
                                 }
 

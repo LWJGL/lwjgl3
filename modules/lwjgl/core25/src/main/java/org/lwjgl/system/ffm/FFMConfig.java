@@ -17,16 +17,48 @@ import java.util.function.*;
 /**
  * Binding configuration, used to customize the generation of binding implementations.
  *
- * <p>It also acts as a registry for {@link Binder} instances.</p>
+ * <p>It also acts as a registry for {@link Binder} instances. An opaque pointer accessor can register a binder field before its declaring class
+ * is initialized. Requesting the binder from this registry initializes the class if necessary.</p>
  */
 public final class FFMConfig {
 
     final MethodHandles.Lookup lookup;
 
-    record BinderField(
-        String name,
-        Binder<?> binder
-    ) { }
+    static final class BinderField {
+        final Field field;
+
+        private final MethodHandle getter;
+
+        private volatile @Nullable Binder<?> value;
+
+        BinderField(Field field, MethodHandle getter) {
+            this.field = field;
+            this.getter = getter;
+        }
+
+        Binder<?> binder() {
+            var binder = value;
+            if (binder == null) {
+                // The VM initializes the declaring class once. Never hold a registry lock while running its initializer.
+                try {
+                    binder = (Binder<?>)getter.invoke();
+                } catch (Error | RuntimeException e) {
+                    throw e;
+                } catch (Throwable t) {
+                    throw new RuntimeException(t);
+                }
+                if (binder == null) {
+                    var message = "Missing binder field value for " + field.getDeclaringClass().getName() + "." + field.getName();
+                    if (GroupBinder.class.isAssignableFrom(field.getType())) {
+                        message += ". For mutually recursive groups, use opaque.p() to break the initialization cycle.";
+                    }
+                    throw new IllegalStateException(message);
+                }
+                value = binder;
+            }
+            return binder;
+        }
+    }
 
     final ConcurrentHashMap<Class<?>, BinderField> binders = new ConcurrentHashMap<>();
 
@@ -86,14 +118,28 @@ public final class FFMConfig {
     }
 
     /**
-     * Returns true if a {@link Binder} has been registered for the specified type.
+     * Checks whether a binder field has been registered for the specified type. This method does not initialize the class that declares the field.
+     *
+     * <p>Building a binder does not by itself register its field. A field can be registered before its declaring class is initialized and
+     * remains registered if initialization fails.</p>
      *
      * @param type an upcall, struct or union interface
      *
-     * @return {@code true} if such a {@code Binder} has been registered
+     * @return {@code true} if the binder field is registered
      */
     public boolean hasBinder(Class<?> type) {
         return binders.containsKey(type);
+    }
+
+    private <T> Binder<T> requireBinder(Class<T> type) {
+        var field = binders.get(type);
+        if (field == null) {
+            throw new NullPointerException("No binder registered for " + type.getName());
+        }
+
+        @SuppressWarnings("unchecked")
+        var binder = (Binder<T>)field.binder();
+        return binder;
     }
 
     /**
@@ -105,9 +151,8 @@ public final class FFMConfig {
      *
      * @throws NullPointerException if no {@code StructBinder} is registered for the specified type
      */
-    @SuppressWarnings("unchecked")
     public <T> StructBinder<T> getStructBinder(Class<T> type) {
-        return (StructBinder<T>)Objects.requireNonNull(binders.get(type)).binder;
+        return (StructBinder<T>)requireBinder(type);
     }
 
     /**
@@ -119,9 +164,8 @@ public final class FFMConfig {
      *
      * @throws NullPointerException if no {@code UnionBinder} is registered for the specified type
      */
-    @SuppressWarnings("unchecked")
     public <T> UnionBinder<T> getUnionBinder(Class<T> type) {
-        return (UnionBinder<T>)Objects.requireNonNull(binders.get(type)).binder;
+        return (UnionBinder<T>)requireBinder(type);
     }
 
     /**
@@ -133,9 +177,8 @@ public final class FFMConfig {
      *
      * @throws NullPointerException if no {@code UpcallBinder} is registered for the specified type
      */
-    @SuppressWarnings("unchecked")
     public <T> UpcallBinder<T> getUpcallBinder(Class<T> type) {
-        return (UpcallBinder<T>)Objects.requireNonNull(binders.get(type)).binder;
+        return (UpcallBinder<T>)requireBinder(type);
     }
 
     /**

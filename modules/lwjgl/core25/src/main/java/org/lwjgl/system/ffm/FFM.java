@@ -217,23 +217,24 @@ public final class FFM {
         return field;
     }
 
+    /** Registers the binder field without initializing its declaring class. Call {@link FFMConfig.BinderField#binder()} to read it. */
     static FFMConfig.BinderField lookupBinder(FFMConfig config, Class<?> targetType) {
         return config.binders.computeIfAbsent(targetType, it -> {
             var field = findBinderField(it);
 
-            Binder<?> binder;
-
+            // Check access without reading the field. Its declaring class may refer back to the binder being generated.
+            MethodHandle getter;
             try {
-                binder = (Binder<?>)field.get(null);
+                getter = config.lookup.unreflectGetter(field);
             } catch (IllegalAccessException e) {
-                throw new RuntimeException(e);
+                try {
+                    getter = lookup().unreflectGetter(field);
+                } catch (IllegalAccessException suppressed) {
+                    e.addSuppressed(suppressed);
+                    throw new RuntimeException(e);
+                }
             }
-
-            if (binder == null) {
-                throw new IllegalStateException("Missing binder field value for " + it);
-            }
-
-            return new FFMConfig.BinderField(field.getName(), binder);
+            return new FFMConfig.BinderField(field, getter);
         });
     }
 
