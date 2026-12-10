@@ -7,10 +7,13 @@ package org.lwjgl.demo.system.jawt;
 import org.lwjgl.demo.opengl.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 import org.lwjgl.system.jawt.*;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.util.*;
 
 import static org.lwjgl.glfw.GLFW.*;
@@ -18,8 +21,8 @@ import static org.lwjgl.glfw.GLFWNativeWin32.*;
 import static org.lwjgl.opengl.GLX13.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.system.jawt.JAWTFunctions.*;
-import static org.lwjgl.system.linux.X11.*;
 
 /**
  * A Canvas component that uses OpenGL for rendering.
@@ -28,6 +31,18 @@ import static org.lwjgl.system.linux.X11.*;
  */
 @SuppressWarnings("serial")
 public class LWJGLCanvas extends Canvas {
+
+    /** Frees the arrays that GLX returns. */
+    interface Xlib {
+        Xlib $ = ffmGenerate(
+            Xlib.class,
+            ffmConfigBuilder(MethodHandles.lookup())
+                .withSymbolLookup(SymbolLookup.libraryLookup("libX11.so.6", Arena.global()))
+                .build()
+        );
+
+        int XFree(@FFMPointer long data);
+    }
 
     private final JAWT awt;
 
@@ -267,10 +282,10 @@ public class LWJGLCanvas extends Canvas {
                     break;
                 }
             } finally {
-                nXFree(vi.address());
+                Xlib.$.XFree(vi.address());
             }
         }
-        XFree(configs);
+        Xlib.$.XFree(memAddress(configs));
 
         if (config == NULL) {
             throw new IllegalStateException("Failed to find a compatible GLXFBConfig");

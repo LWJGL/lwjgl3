@@ -4,28 +4,23 @@
  */
 package org.lwjgl.demo.system.libc;
 
+import org.lwjgl.system.*;
 import org.lwjgl.system.ffm.*;
 
 import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.nio.charset.*;
-import java.util.*;
 
 import static org.lwjgl.system.ffm.FFM.*;
-import static org.lwjgl.system.libc.LibCStdio.*;
 import static org.testng.Assert.*;
 
 public final class StdioDemo {
 
+    private static final SymbolLookup LIBC = Linker.nativeLinker().defaultLookup();
+
     static {
         ffmConfig(StdioDemo.class, ffmConfigBuilder(MethodHandles.lookup())
-            .withSymbolLookup(name -> Optional.of(MemorySegment.ofAddress(switch (name) {
-                case "fscanf" -> fscanf;
-                case "sscanf" -> sscanf;
-                case "fprintf" -> fprintf;
-                case "snprintf" -> snprintf;
-                default -> throw new UnsupportedOperationException("Unknown symbol: " + name);
-            })))
+            .withSymbolLookup(LIBC)
             .build());
     }
 
@@ -43,16 +38,40 @@ public final class StdioDemo {
         // Tests @FFMFirstVariadicArg implementation with additional virtual parameters
         @FFMFunctionAddress
         int snprintf(MemorySegment address, SegmentAllocator allocator, MemorySegment buffer, long size, String format, @FFMFirstVariadicArg int x, int y, double z, String text);
+
+        int fflush(@FFMNullable @FFMPointer long stream);
+
+        // Windows: returns the standard streams of the Universal CRT
+        @FFMPointer long __acrt_iob_func(int index);
     }
 
     private static final MyStdio stdio = ffmGenerate(MyStdio.class);
+
+    private static final long stdin  = stdStream(0, "stdin", "__stdinp");
+    private static final long stdout = stdStream(1, "stdout", "__stdoutp");
+
+    /** Returns the {@code FILE *} of a standard stream. */
+    private static long stdStream(int index, String glibcName, String bsdName) {
+        return switch (Platform.get()) {
+            case WINDOWS -> stdio.__acrt_iob_func(index);
+            case LINUX -> readPointer(glibcName);
+            case FREEBSD, MACOSX -> readPointer(bsdName);
+        };
+    }
+
+    private static long readPointer(String symbol) {
+        return LIBC.findOrThrow(symbol)
+            .reinterpret(ValueLayout.ADDRESS.byteSize())
+            .get(ValueLayout.ADDRESS, 0L)
+            .address();
+    }
 
     private StdioDemo() {
     }
 
     static void main() {
         check(stdio.fprintf(stdout, "Please input a word: "));
-        check(fflush(stdout));
+        check(stdio.fflush(stdout));
 
         try (var arena = Arena.ofConfined()) {
             var input  = arena.allocate(8);
@@ -69,7 +88,7 @@ public final class StdioDemo {
             assertEquals(number.get(ValueLayout.JAVA_INT, 0L), 42);
 
             check(stdio.fprintf(stdout, "Hello %d|%d|%g world and your word: %0s!\n", 42, 7, 3.14, word));
-            check(fflush(stdout));
+            check(stdio.fflush(stdout));
 
             {
                 var expected = "Hello " + 42 + "|" + 7 + "|" + 3.14 + " world and your word: " + word + "!\n";
@@ -84,7 +103,7 @@ public final class StdioDemo {
                 output.fill((byte)0);
 
                 check(stdio.snprintf(
-                    MemorySegment.ofAddress(snprintf), arena,
+                    LIBC.findOrThrow("snprintf"), arena,
                     output, output.byteSize(),
                     "Hello %d|%d|%g world and your word: %0s!\n",
                     42, 7, 3.14, word

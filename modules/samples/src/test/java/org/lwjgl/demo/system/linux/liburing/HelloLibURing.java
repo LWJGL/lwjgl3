@@ -15,9 +15,6 @@ import static java.lang.Math.*;
 import static org.lwjgl.demo.system.linux.liburing.BenchBase.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.libc.LibCString.*;
-import static org.lwjgl.system.linux.FCNTL.*;
-import static org.lwjgl.system.linux.UNISTD.*;
 import static org.lwjgl.system.linux.liburing.LibIOURing.*;
 import static org.lwjgl.system.linux.liburing.LibURing.*;
 

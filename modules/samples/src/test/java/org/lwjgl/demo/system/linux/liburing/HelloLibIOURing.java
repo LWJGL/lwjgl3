@@ -17,10 +17,6 @@ import static java.lang.Math.*;
 import static org.lwjgl.demo.system.linux.liburing.BenchBase.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.libc.LibCString.*;
-import static org.lwjgl.system.linux.FCNTL.*;
-import static org.lwjgl.system.linux.MMAN.*;
-import static org.lwjgl.system.linux.UNISTD.*;
 import static org.lwjgl.system.linux.liburing.LibIOURing.*;
 
 /**
@@ -198,19 +194,19 @@ public final class HelloLibIOURing {
                     } else {
                         completionRingAddress = mmap(errno, 0, completionRingSize, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_POPULATE, ringFD, IORING_OFF_CQ_RING);
                         if (completionRingAddress == MAP_FAILED) {
-                            nmunmap(NULL, submissionRingAddress, submissionRingSize);
+                            munmap(null, submissionRingAddress, submissionRingSize);
                             throw new IllegalStateException("Failed to memory map completion ring buffer: " + strerror(errno.get(0)));
                         }
                     }
                 } catch (Exception e) {
                     if (submissionRingEntriesAddress != NULL) {
-                        nmunmap(NULL, submissionRingEntriesAddress, submissionRingEntriesSize);
+                        munmap(null, submissionRingEntriesAddress, submissionRingEntriesSize);
                     }
                     if (completionRingAddress != NULL && completionRingAddress != submissionRingAddress) {
-                        nmunmap(NULL, completionRingAddress, completionRingSize);
+                        munmap(null, completionRingAddress, completionRingSize);
                     }
                     if (submissionRingAddress != NULL) {
-                        nmunmap(NULL, submissionRingAddress, submissionRingSize);
+                        munmap(null, submissionRingAddress, submissionRingSize);
                     }
                     throw e;
                 }
@@ -262,7 +258,7 @@ public final class HelloLibIOURing {
         public void close() {
             try (var stack = stackPush()) {
                 var errno = stack.mallocInt(1);
-                if (UNISTD.close(errno, ringFD) != 0) {
+                if (BenchBase.close(errno, ringFD) != 0) {
                     System.err.println("Failed to close io_ring fd: " + strerror(errno.get(0)));
                 }
             }

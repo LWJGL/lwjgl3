@@ -10,7 +10,6 @@ import java.nio.*;
 import java.util.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.libc.LibCString.*;
 import static org.testng.Assert.*;
 
 @State(Scope.Benchmark)
@@ -66,7 +65,7 @@ public class StrlenTest {
     public long libc() {
         var sum = 0L;
         for (var buffer : buffers) {
-            sum += strlen(buffer);
+            sum += LibC.$.strlen(memAddress(buffer));
         }
         return sum;
     }

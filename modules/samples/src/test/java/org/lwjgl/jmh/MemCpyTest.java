@@ -8,7 +8,6 @@ import org.openjdk.jmh.annotations.*;
 import sun.misc.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.libc.LibCString.*;
 
 @SuppressWarnings("removal")
 @State(Scope.Benchmark)
@@ -50,7 +49,7 @@ public class MemCpyTest {
 
     @Benchmark
     public void offheap_libc() {
-        nmemcpy(t, f, length);
+        LibC.$.memcpy(t, f, length);
     }
 
     @Benchmark

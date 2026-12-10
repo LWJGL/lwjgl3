@@ -9,7 +9,6 @@ import org.lwjgl.openal.*;
 import org.lwjgl.opengl.*;
 import org.lwjgl.stb.*;
 import org.lwjgl.system.*;
-import org.lwjgl.system.windows.*;
 
 import java.io.*;
 import java.nio.*;
@@ -30,7 +29,6 @@ import static org.lwjgl.stb.STBEasyFont.*;
 import static org.lwjgl.stb.STBVorbis.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.windows.User32.*;
 
 /** stb_vorbis demo */
 public final class Vorbis implements AutoCloseable {
@@ -79,25 +77,6 @@ public final class Vorbis implements AutoCloseable {
 
     private Vorbis(String filePath) {
         track = new VorbisTrack(filePath, sampleIndex);
-
-        if (Platform.get() == Platform.WINDOWS) {
-            // DPI changes work perfectly on Java 9, which is PER_MONITOR_AWARE.
-
-            // Java 8 is only SYSTEM_AWARE. The call below will work and
-            // dpi-aware functions will return the correct values for each
-            // monitor, but the OpenGL framebuffer will be scaled automatically
-            // by the system on monitors that do not match the system DPI. This
-            // causes rendering problems.
-            //
-            // Workaround: Build a custom executable and launch the JVM using JNI
-            // after calling SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE)
-
-            if (User32.Functions.SetThreadDpiAwarenessContext != NULL) {
-                SetThreadDpiAwarenessContext(IsValidDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2)
-                    ? DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2
-                    : DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE);
-            }
-        }
 
         GLFWErrorCallback.createPrint().set();
         if (!glfwInit()) {

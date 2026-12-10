@@ -14,13 +14,12 @@ import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.glfw.GLFWNativeEGL.*;
 import static org.lwjgl.glfw.GLFWNativeGLX.*;
 import static org.lwjgl.glfw.GLFWNativeWGL.*;
-import static org.lwjgl.glfw.GLFWNativeWin32.*;
 import static org.lwjgl.glfw.GLFWNativeX11.*;
 import static org.lwjgl.opengl.GLX.*;
 import static org.lwjgl.opengl.GLX13.*;
+import static org.lwjgl.opengl.WGL.*;
 import static org.lwjgl.openxr.XR10.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.windows.User32.*;
 
 /**
  * A helper class with some static methods to help applications with OpenXR related tasks that are cumbersome in some way.
@@ -197,7 +196,7 @@ final class XRHelper {
                 return sessionCreateInfo.next(
                     XrGraphicsBindingOpenGLWin32KHR.malloc(stack)
                         .type$Default()
-                        .hDC(GetDC(glfwGetWin32Window(window)))
+                        .hDC(wglGetCurrentDC())
                         .hGLRC(glfwGetWGLContext(window))
                 );
             }

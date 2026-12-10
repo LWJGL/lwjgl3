@@ -5,19 +5,109 @@
 package org.lwjgl.demo.system.linux.liburing;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import java.io.*;
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 import java.nio.channels.*;
 import java.nio.file.*;
 import java.util.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.libc.LibCString.*;
-import static org.lwjgl.system.linux.FCNTL.*;
-import static org.lwjgl.system.linux.UNISTD.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 final class BenchBase {
+    /** The POSIX functions that the samples use. LWJGL does not bind them, so they are loaded from libc with FFM. */
+    interface LibC {
+        LibC $ = ffmGenerate(
+            LibC.class,
+            ffmConfigBuilder(MethodHandles.lookup())
+                .withSymbolLookup(Linker.nativeLinker().defaultLookup())
+                .build()
+        );
+
+        @FFMFirstVariadicArg(2)
+        int open(@FFMCaptureCallState("errno") MemorySegment errno, @FFMPointer long pathname, int flags, int mode);
+        long read(@FFMCaptureCallState("errno") MemorySegment errno, int fd, @FFMPointer long buf, long count);
+        int close(@FFMCaptureCallState("errno") MemorySegment errno, int fd);
+        @FFMPointer long mmap(@FFMCaptureCallState("errno") MemorySegment errno, @FFMNullable @FFMPointer long addr, long length, int prot, int flags, int fd, long offset);
+        int munmap(@FFMCaptureCallState("errno") MemorySegment errno, @FFMPointer long addr, long length);
+        @FFMPointer long strerror(int errnum);
+    }
+
+    static final int O_RDONLY = 0;
+
+    static final int
+        PROT_READ  = 0x1,
+        PROT_WRITE = 0x2;
+
+    static final int
+        MAP_SHARED   = 0x01,
+        MAP_POPULATE = 0x08000;
+
+    static final long MAP_FAILED = -1L;
+
+    private static final long ERRNO = Linker.Option.captureStateLayout().byteOffset(MemoryLayout.PathElement.groupElement("errno"));
+
+    // The wrappers below store errno in the specified buffer, if not null.
+
+    private static void errno(IntBuffer errno, MemorySegment state) {
+        if (errno != null) {
+            errno.put(errno.position(), state.get(ValueLayout.JAVA_INT, ERRNO));
+        }
+    }
+
+    static int open(IntBuffer errno, String pathname, int flags, int mode) {
+        try (var stack = MemoryStack.stackPush()) {
+            var state  = stack.calloc(Linker.Option.captureStateLayout());
+            var result = LibC.$.open(state, memAddress(stack.UTF8(pathname)), flags, mode);
+            errno(errno, state);
+            return result;
+        }
+    }
+
+    static long read(IntBuffer errno, int fd, ByteBuffer buf) {
+        try (var stack = MemoryStack.stackPush()) {
+            var state  = stack.calloc(Linker.Option.captureStateLayout());
+            var result = LibC.$.read(state, fd, memAddress(buf), buf.remaining());
+            errno(errno, state);
+            return result;
+        }
+    }
+
+    static int close(IntBuffer errno, int fd) {
+        try (var stack = MemoryStack.stackPush()) {
+            var state  = stack.calloc(Linker.Option.captureStateLayout());
+            var result = LibC.$.close(state, fd);
+            errno(errno, state);
+            return result;
+        }
+    }
+
+    static long mmap(IntBuffer errno, long addr, long length, int prot, int flags, int fd, long offset) {
+        try (var stack = MemoryStack.stackPush()) {
+            var state  = stack.calloc(Linker.Option.captureStateLayout());
+            var result = LibC.$.mmap(state, addr, length, prot, flags, fd, offset);
+            errno(errno, state);
+            return result;
+        }
+    }
+
+    static String strerror(int errnum) {
+        return memUTF8(LibC.$.strerror(errnum));
+    }
+
+    static int munmap(IntBuffer errno, long addr, long length) {
+        try (var stack = MemoryStack.stackPush()) {
+            var state  = stack.calloc(Linker.Option.captureStateLayout());
+            var result = LibC.$.munmap(state, addr, length);
+            errno(errno, state);
+            return result;
+        }
+    }
+
     static final int WARMUP_ITERS = 100;
     static final int BENCH_ITERS  = 1000;
 

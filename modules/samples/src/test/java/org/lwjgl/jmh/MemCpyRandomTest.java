@@ -11,7 +11,6 @@ import sun.misc.*;
 import java.util.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.libc.LibCString.*;
 
 @SuppressWarnings("removal")
 @State(Scope.Benchmark)
@@ -102,7 +101,7 @@ public class MemCpyRandomTest {
     public void offheap_libc() {
         for (var i = 0; i < ARRAY_COUNT; i++) {
             var o = offsets[i];
-            nmemcpy(bufferTRG.get(i) + o, bufferSRC.get(i) + o, arraySRC[i].length - o);
+            LibC.$.memcpy(bufferTRG.get(i) + o, bufferSRC.get(i) + o, arraySRC[i].length - o);
         }
     }
 

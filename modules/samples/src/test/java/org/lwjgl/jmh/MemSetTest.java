@@ -11,7 +11,6 @@ import sun.misc.*;
 import java.util.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.libc.LibCString.*;
 
 @SuppressWarnings("removal")
 @State(Scope.Benchmark)
@@ -87,7 +86,7 @@ public class MemSetTest {
     public void offheap_libc() {
         for (var i = 0; i < buffers.capacity(); i++) {
             var offset = offsets[i];
-            nmemset(buffers.get(i) + offset, value, arrays[i].length - offset);
+            LibC.$.memset(buffers.get(i) + offset, value, arrays[i].length - offset);
         }
     }
 
