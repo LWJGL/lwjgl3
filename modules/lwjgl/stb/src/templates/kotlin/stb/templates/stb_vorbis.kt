@@ -10,12 +10,11 @@ import stb.*
 // Prefixed with an underscore to avoid a nameclash with the stb_vorbis type
 val _stb_vorbis = "STBVorbis".nativeClass(Module.STB, prefixMethod = "stb_vorbis_", prefixConstant = "VORBIS_") {
     includeSTBAPI(
-        """#ifdef LWJGL_LINUX
+        """#include "lwjgl_malloc.h"
+#ifdef LWJGL_LINUX
     #include <alloca.h>
 #endif
 #include "stb_vorbis.c"""")
-
-    javaImport("org.lwjgl.system.libc.LibCStdlib")
 
     EnumConstant(
         "_no_error".enum,

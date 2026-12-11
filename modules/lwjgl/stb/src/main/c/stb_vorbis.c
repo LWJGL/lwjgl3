@@ -957,13 +957,13 @@ static void *setup_malloc(vorb *f, int sz)
       f->setup_offset += sz;
       return p;
    }
-   return sz ? malloc(sz) : NULL;
+   return sz ? org_lwjgl_malloc(sz) : NULL;
 }
 
 static void setup_free(vorb *f, void *p)
 {
    if (f->alloc.alloc_buffer) return; // do nothing; setup mem is a stack
-   free(p);
+   org_lwjgl_free(p);
 }
 
 static void *setup_temp_malloc(vorb *f, int sz)
@@ -974,7 +974,7 @@ static void *setup_temp_malloc(vorb *f, int sz)
       f->temp_offset -= sz;
       return (char *) f->alloc.alloc_buffer + f->temp_offset;
    }
-   return malloc(sz);
+   return org_lwjgl_malloc(sz);
 }
 
 static void setup_temp_free(vorb *f, void *p, int sz)
@@ -983,7 +983,7 @@ static void setup_temp_free(vorb *f, void *p, int sz)
       f->temp_offset += (sz+7)&~7;
       return;
    }
-   free(p);
+   org_lwjgl_free(p);
 }
 
 #define CRC32_POLY    0x04c11db7   // from spec
@@ -5355,7 +5355,7 @@ int stb_vorbis_decode_filename(const char *filename, int *channels, int *sample_
       *sample_rate = v->sample_rate;
    offset = data_len = 0;
    total = limit;
-   data = (short *) malloc(total * sizeof(*data));
+   data = (short *) org_lwjgl_malloc(total * sizeof(*data));
    if (data == NULL) {
       stb_vorbis_close(v);
       return -2;
@@ -5368,9 +5368,9 @@ int stb_vorbis_decode_filename(const char *filename, int *channels, int *sample_
       if (offset + limit > total) {
          short *data2;
          total *= 2;
-         data2 = (short *) realloc(data, total * sizeof(*data));
+         data2 = (short *) org_lwjgl_realloc(data, total * sizeof(*data));
          if (data2 == NULL) {
-            free(data);
+            org_lwjgl_free(data);
             stb_vorbis_close(v);
             return -2;
          }
@@ -5395,7 +5395,7 @@ int stb_vorbis_decode_memory(const uint8 *mem, int len, int *channels, int *samp
       *sample_rate = v->sample_rate;
    offset = data_len = 0;
    total = limit;
-   data = (short *) malloc(total * sizeof(*data));
+   data = (short *) org_lwjgl_malloc(total * sizeof(*data));
    if (data == NULL) {
       stb_vorbis_close(v);
       return -2;
@@ -5408,9 +5408,9 @@ int stb_vorbis_decode_memory(const uint8 *mem, int len, int *channels, int *samp
       if (offset + limit > total) {
          short *data2;
          total *= 2;
-         data2 = (short *) realloc(data, total * sizeof(*data));
+         data2 = (short *) org_lwjgl_realloc(data, total * sizeof(*data));
          if (data2 == NULL) {
-            free(data);
+            org_lwjgl_free(data);
             stb_vorbis_close(v);
             return -2;
          }
