@@ -4,6 +4,7 @@
  */
 package org.lwjgl.system.ffm;
 
+import org.testng.*;
 import org.testng.annotations.*;
 
 import java.lang.foreign.*;
@@ -29,6 +30,15 @@ public class StdioTest {
     interface Stdio {
         int sscanf(MemorySegment __functionAddress, String buffer, String format, @FFMFirstVariadicArg @FFMPointer long message, @FFMPointer long answer);
         int snprintf(MemorySegment __functionAddress, @FFMPointer long buffer, long bufferSize, String format, @FFMFirstVariadicArg String message, int answer);
+    }
+
+    /** Variadic arguments that do not use their promoted C types. */
+    @FFMFunctionAddress
+    interface StdioUnpromoted {
+        int snprintf(MemorySegment __functionAddress, @FFMPointer long buffer, long bufferSize, String format, @FFMFirstVariadicArg float value);
+
+        @FFMFirstVariadicArg(3)
+        int snprintfShort(MemorySegment __functionAddress, @FFMPointer long buffer, long bufferSize, String format, short value);
     }
 
     public void testScanf() {
@@ -75,5 +85,25 @@ public class StdioTest {
             assertEquals(chars, expected.length());
             assertEquals(memUTF8(buffer, chars), expected);
         }
+    }
+
+    public void testVariadicPromotions() {
+        var unpromoted = ffmGenerate(StdioUnpromoted.class, MethodHandles.lookup());
+        var snprintf   = LIBC.findOrThrow("snprintf");
+
+        try (var stack = stackPush()) {
+            var buffer = stack.malloc(64);
+
+            assertPromotedTo("double", () -> unpromoted.snprintf(snprintf, memAddress(buffer), buffer.remaining(), "%f", 0.5f));
+            assertPromotedTo("int", () -> unpromoted.snprintfShort(snprintf, memAddress(buffer), buffer.remaining(), "%d", (short)1));
+        }
+    }
+
+    private static void assertPromotedTo(String promoted, Assert.ThrowingRunnable call) {
+        var e = expectThrows(Throwable.class, call);
+        while (!(e instanceof IllegalStateException) && e.getCause() != null) {
+            e = e.getCause();
+        }
+        assertTrue(e instanceof IllegalStateException ise && ise.getMessage().endsWith("declare it as " + promoted + "."), String.valueOf(e));
     }
 }

@@ -79,8 +79,6 @@ final class BCCallDown extends BCCall {
 
         Linker.Option captureCallState = null;
 
-        var firstVariadicArg = getFirstVariadicArgOption();
-
         var hasTracing   = config.traceConsumer != null && (config.tracingFilter == null || config.tracingFilter.test(method));
         var featureFlags = hasTracing ? FF_TRACING.mask : 0;
 
@@ -105,13 +103,6 @@ final class BCCallDown extends BCCall {
                     captureCallState = Linker.Option.captureCallState(ccs.value());
                     continue;
                 }
-            }
-
-            if (parameter.isAnnotationPresent(FFMFirstVariadicArg.class)) {
-                if (firstVariadicArg != null) {
-                    throw new IllegalStateException("Multiple FFMFirstVariadicArg annotations found");
-                }
-                firstVariadicArg = Linker.Option.firstVariadicArg(argLayouts.size());
             }
 
             if (SegmentAllocator.class.isAssignableFrom(parameter.getType())) {
@@ -172,14 +163,21 @@ final class BCCallDown extends BCCall {
 
         this.allocatorClass = allocatorClass;
         this.captureCallState = captureCallState;
-        this.firstVariadicArg = firstVariadicArg;
 
         MemoryLayout resLayout = null;
 
         var type = method.getReturnType();
-        if (type != void.class) {
-            var returnAnnotation = method.getAnnotation(FFMReturn.class);
 
+        var returnAnnotation       = method.getAnnotation(FFMReturn.class);
+        var returnOutputAnnotation = method.getAnnotation(FFMReturn.SizeOut.class);
+        if (returnAnnotation != null && (type == void.class || returnAnnotation.value() < 0)) {
+            throw new IllegalArgumentException("Invalid @FFMReturn on " + method);
+        }
+        if (returnOutputAnnotation != null && (returnAnnotation == null || returnOutputAnnotation.value() == returnAnnotation.value() || returnOutputAnnotation.value() < 0)) {
+            throw new IllegalArgumentException("Invalid @FFMReturn.SizeOut on " + method);
+        }
+
+        if (type != void.class) {
             if (type == String.class || returnAnnotation != null) {
                 featureFlags |= FF_STACK.mask;
             } else if (type == boolean.class) {
@@ -193,18 +191,26 @@ final class BCCallDown extends BCCall {
             }
 
             if (returnAnnotation != null) {
-                var returnOutputAnnotation = method.getAnnotation(FFMReturn.SizeOut.class);
-
-                // TODO: validate Size parameter type
-                if (returnOutputAnnotation == null) {
-                    for (var parameter : parameters) {
-                        if (parameter.isAnnotationPresent(FFMReturn.Size.class)) {
-                            if (resLayout != null) {
-                                throw new IllegalStateException("Multiple @FFMReturn.Size annotations found");
-                            }
-                            resLayout = valueLayout(parameter);
+                for (var parameter : parameters) {
+                    if (parameter.isAnnotationPresent(FFMReturn.Size.class)) {
+                        if (resLayout != null) {
+                            throw new IllegalStateException("Multiple @FFMReturn.Size annotations found");
                         }
+                        var sizeType = parameter.getType();
+                        if (sizeType != byte.class && sizeType != short.class && sizeType != int.class && sizeType != long.class) {
+                            throw new IllegalArgumentException("FFMReturn.Size requires an integer: " + parameter);
+                        }
+                        resLayout = valueLayout(parameter);
                     }
+                }
+                if (resLayout != null && type != MemorySegment.class && type != String.class) {
+                    throw new IllegalArgumentException("FFMReturn.Size requires a MemorySegment or String result: " + method);
+                }
+                if (returnOutputAnnotation != null) {
+                    if (resLayout == null) {
+                        throw new IllegalStateException("FFMReturn.SizeOut requires an FFMReturn.Size parameter");
+                    }
+                    resLayout = null;
                 }
                 injectReturnParameters(argLayouts, returnAnnotation, returnOutputAnnotation);
             } else if (needsBinder(type)) {
@@ -230,6 +236,31 @@ final class BCCallDown extends BCCall {
             }
         }
 
+        // Resolve parameter markers against the final native signature, including injected pointers.
+        var variadic      = method.getAnnotation(FFMFirstVariadicArg.class);
+        var firstVariadic = variadic == null ? -1 : variadic.value();
+
+        for (int i = hasJNI() ? 2 : 0, p = getVirtualParameterCount(); i < argLayouts.size(); i++) {
+            if (returnAnnotation != null && (i == returnAnnotation.value() || returnOutputAnnotation != null && i == returnOutputAnnotation.value())) {
+                continue;
+            }
+
+            var parameter = parameters[p];
+            if (parameter.isAnnotationPresent(FFMFirstVariadicArg.class)) {
+                if (firstVariadic != -1) {
+                    throw new IllegalStateException("Multiple FFMFirstVariadicArg annotations found");
+                }
+                firstVariadic = i;
+            }
+
+            var layout = argLayouts.get(i);
+            if (firstVariadic != -1 && firstVariadic <= i) {
+                checkVariadicArgument(layout, parameter);
+            }
+            p++;
+        }
+
+        this.firstVariadicArg = firstVariadic == -1 ? null : Linker.Option.firstVariadicArg(firstVariadic);
         this.featureFlags = featureFlags;
 
         var argLayoutsArray = argLayouts.toArray(MemoryLayout[]::new);
@@ -241,11 +272,21 @@ final class BCCallDown extends BCCall {
             .downcallHandle(descriptor, createOptions());
     }
 
-    private Linker.@Nullable Option getFirstVariadicArgOption() {
-        var annotation = method.getAnnotation(FFMFirstVariadicArg.class);
-        return annotation != null
-            ? Linker.Option.firstVariadicArg(annotation.value())
-            : null;
+    /** C passes variadic arguments with their default argument promotions, which FFM does not apply. */
+    private void checkVariadicArgument(MemoryLayout layout, Parameter parameter) {
+        if (!(layout instanceof ValueLayout valueLayout)) {
+            return;
+        }
+
+        var carrier = valueLayout.carrier();
+        var promoted = carrier == float.class
+            ? "double"
+            : carrier == boolean.class || carrier == byte.class || carrier == char.class || carrier == short.class ? "int" : null;
+        if (promoted != null) {
+            throw new IllegalStateException(
+                "Variadic argument '" + parameter.getName() + "' of " + method + " is " + carrier + ". C promotes it to " + promoted + ", declare it as " + promoted + "."
+            );
+        }
     }
 
     private boolean hasJNI() {

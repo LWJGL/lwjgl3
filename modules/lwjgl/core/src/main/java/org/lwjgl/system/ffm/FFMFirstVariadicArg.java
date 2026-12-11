@@ -10,9 +10,12 @@ import java.lang.foreign.*;
 /**
  * Marks the start of the variadic arguments for a variadic function.
  *
- * <p>When used on a method, the annotation value must be specified and should indicate the index of the first variadic argument.</p>
+ * <p>When used on a method, the value is the native index of the first variadic argument, including any injected parameters.</p>
  *
- * <p>When used on a parameter, the annotation value is ignored and the parameter index is implicitly used as the starting index of the variadic arguments.</p>
+ * <p>When used on a parameter, the annotation value is ignored and the native index of that parameter is used.</p>
+ *
+ * <p>Declare variadic arguments with C default promotions applied. Use {@code int} for narrow integers, including unsigned bytes and shorts, and
+ * {@code double} for floats.</p>
  *
  * @see Linker.Option#firstVariadicArg
  */
