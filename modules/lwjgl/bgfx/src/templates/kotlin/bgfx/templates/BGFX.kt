@@ -1079,23 +1079,13 @@ val BGFX = "BGFX".nativeClass(Module.BGFX, prefix = "BGFX", prefixMethod = "bgfx
         bool("_small")
     )
 
-    void(
+    UnboundVariadic..void(
         "dbg_text_printf",
 
         MapToInt..uint16_t("_x"),
         MapToInt..uint16_t("_y"),
         MapToInt..uint8_t("_attr"),
         charASCII.const.p("_format")
-    )
-
-    void(
-        "dbg_text_vprintf",
-
-        MapToInt..uint16_t("_x"),
-        MapToInt..uint16_t("_y"),
-        MapToInt..uint8_t("_attr"),
-        charASCII.const.p("_format"),
-        va_list("_argList")
     )
 
     void(

@@ -63,30 +63,21 @@ val SDL_log = "SDLLog".nativeClassSDL("SDL_log") {
         nullable..charUTF8.const.p("prefix")
     )
 
-    void("Log", charUTF8.const.p("fmt"))
-    void("LogTrace", int("category"), charUTF8.const.p("fmt"))
-    void("LogVerbose", int("category"), charUTF8.const.p("fmt"))
-    void("LogDebug", int("category"), charUTF8.const.p("fmt"))
-    void("LogInfo", int("category"), charUTF8.const.p("fmt"))
-    void("LogWarn", int("category"), charUTF8.const.p("fmt"))
-    void("LogError", int("category"), charUTF8.const.p("fmt"))
-    void("LogCritical", int("category"), charUTF8.const.p("fmt"))
+    UnboundVariadic..void("Log", charUTF8.const.p("fmt"))
+    UnboundVariadic..void("LogTrace", int("category"), charUTF8.const.p("fmt"))
+    UnboundVariadic..void("LogVerbose", int("category"), charUTF8.const.p("fmt"))
+    UnboundVariadic..void("LogDebug", int("category"), charUTF8.const.p("fmt"))
+    UnboundVariadic..void("LogInfo", int("category"), charUTF8.const.p("fmt"))
+    UnboundVariadic..void("LogWarn", int("category"), charUTF8.const.p("fmt"))
+    UnboundVariadic..void("LogError", int("category"), charUTF8.const.p("fmt"))
+    UnboundVariadic..void("LogCritical", int("category"), charUTF8.const.p("fmt"))
 
-    void(
+    UnboundVariadic..void(
         "LogMessage",
 
         int("category"),
         SDL_LogPriority("priority"),
         charUTF8.const.p("fmt")
-    )
-
-    void(
-        "LogMessageV",
-
-        int("category"),
-        SDL_LogPriority("priority"),
-        charUTF8.const.p("fmt"),
-        va_list("ap")
     )
 
     "SDL_LogOutputFunction".handle("GetDefaultLogOutputFunction", void())

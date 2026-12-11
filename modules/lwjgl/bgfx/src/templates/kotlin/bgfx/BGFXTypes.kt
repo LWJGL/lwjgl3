@@ -336,7 +336,7 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             charASCII.const.p("_filePath"),
             uint16_t("_line"),
             NullTerminated..charUTF8.const.p("_format"),
-            va_list("_argList")
+            "va_list".handle("_argList")
         ) {}
     }("trace_vargs")
     nullable..Module.BGFX.callback {

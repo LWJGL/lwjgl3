@@ -7,7 +7,9 @@ package org.lwjgl.demo.bgfx;
 import org.lwjgl.bgfx.*;
 import org.lwjgl.glfw.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import java.lang.invoke.*;
 import java.util.*;
 
 import static org.lwjgl.bgfx.BGFX.*;
@@ -15,6 +17,7 @@ import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * bgfx demo: 25-C99
@@ -115,13 +118,13 @@ public final class HelloBGFX {
                 logo,
                 160
             );
-            bgfx_dbg_text_printf(0, 1, 0x1f, "bgfx/examples/25-c99");
-            bgfx_dbg_text_printf(0, 2, 0x3f, "Description: Initialization and debug text with C99 API.");
+            debugText(0, 1, 0x1f, "bgfx/examples/25-c99");
+            debugText(0, 2, 0x3f, "Description: Initialization and debug text with C99 API.");
 
-            bgfx_dbg_text_printf(0, 3, 0x0f, "Color can be changed with ANSI \u001b[9;me\u001b[10;ms\u001b[11;mc\u001b[12;ma\u001b[13;mp\u001b[14;me\u001b[0m code too.");
+            debugText(0, 3, 0x0f, "Color can be changed with ANSI \u001b[9;me\u001b[10;ms\u001b[11;mc\u001b[12;ma\u001b[13;mp\u001b[14;me\u001b[0m code too.");
 
-            bgfx_dbg_text_printf(80, 4, 0x0f, "\u001b[;0m    \u001b[;1m    \u001b[; 2m    \u001b[; 3m    \u001b[; 4m    \u001b[; 5m    \u001b[; 6m    \u001b[; 7m    \u001b[0m");
-            bgfx_dbg_text_printf(80, 5, 0x0f, "\u001b[;8m    \u001b[;9m    \u001b[;10m    \u001b[;11m    \u001b[;12m    \u001b[;13m    \u001b[;14m    \u001b[;15m    \u001b[0m");
+            debugText(80, 4, 0x0f, "\u001b[;0m    \u001b[;1m    \u001b[; 2m    \u001b[; 3m    \u001b[; 4m    \u001b[; 5m    \u001b[; 6m    \u001b[; 7m    \u001b[0m");
+            debugText(80, 5, 0x0f, "\u001b[;8m    \u001b[;9m    \u001b[;10m    \u001b[;11m    \u001b[;12m    \u001b[;13m    \u001b[;14m    \u001b[;15m    \u001b[0m");
 
             // Advance to next frame. Rendering thread will be kicked to
             // process submitted rendering primitives.
@@ -135,6 +138,20 @@ public final class HelloBGFX {
 
         glfwTerminate();
         Objects.requireNonNull(glfwSetErrorCallback(null)).free();
+    }
+
+    /** {@code bgfx_dbg_text_printf} is variadic, so it is bound here, with a single string argument. */
+    interface BGFXVarargs {
+        BGFXVarargs $ = ffmGenerate(
+            BGFXVarargs.class,
+            ffmConfigBuilder(MethodHandles.lookup()).withFunctionProvider(BGFX.getLibrary()).build()
+        );
+
+        void bgfx_dbg_text_printf(@FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned byte _attr, String _format, @FFMFirstVariadicArg String arg);
+    }
+
+    private static void debugText(int x, int y, int attr, String text) {
+        BGFXVarargs.$.bgfx_dbg_text_printf((short)x, (short)y, (byte)attr, "%s", text);
     }
 
 }

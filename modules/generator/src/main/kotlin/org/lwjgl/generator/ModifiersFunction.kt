@@ -72,6 +72,26 @@ class Variadic(val firstVariadicArg: Int) : FunctionModifier {
 }
 
 /**
+ * Marks a variadic function that LWJGL does not bind, because the types of its variadic arguments depend on its other arguments, e.g. on a printf-style
+ * format string. The template declares the fixed parameters only.
+ *
+ * The Java method throws `UnsupportedOperationException` and is annotated with `org.lwjgl.system.UnboundVariadic`, which documents how to bind the function
+ * with a custom FFM interface.
+ */
+object UnboundVariadic : FunctionModifier {
+    override val isSpecial = false
+
+    override fun validate(func: Func) {
+        require(!func.has<Variadic>()) {
+            "Unbound variadic functions cannot declare variadic arguments: ${func.name}"
+        }
+        require(func.hasFFM && !func.hasFFMFunctionAddress) {
+            "Unbound variadic functions require a direct FFM binding to a library symbol: ${func.name}"
+        }
+    }
+}
+
+/**
  * Marks all generated static overloads with `@Deprecated` when a function is retained for compatibility with older native libraries.
  * The FFM interface and symbol lookup are unaffected.
  */

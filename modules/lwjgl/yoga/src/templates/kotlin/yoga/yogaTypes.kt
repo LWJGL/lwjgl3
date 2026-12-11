@@ -85,7 +85,7 @@ val YGLogger = Module.YOGA.callback {
         YGNodeConstRef("node"),
         YGLogLevel("level"),
         charUTF8.const.p("format"),
-        va_list("args"),
+        "va_list".handle("args"),
 
         nativeType = "YGLogger"
     )

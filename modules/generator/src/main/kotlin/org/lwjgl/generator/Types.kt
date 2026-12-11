@@ -485,7 +485,7 @@ internal fun NativeType.annotate(type: String, text: String = type) = annotation
 }
 
 internal val NativeType.castAddressToPointer
-    get() = (this is PointerType<*> && this !== va_list) || this is StructType
+    get() = this is PointerType<*> || this is StructType
 
 internal val NativeType.isPointer
     get() = this is PointerType<*> || this.mapping === PrimitiveMapping.POINTER

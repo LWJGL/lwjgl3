@@ -423,9 +423,6 @@ class Func(
                 if (lengthsParam != null && !lengthsParam.nativeType.isPointerSize)
                     it.error("Lengths reference must be an integer pointer type: PointerArray($lengthsParamName)")
             }
-
-            if (it.nativeType === va_list && i != parameters.lastIndex)
-                it.error("The va_list type can only be used on the last parameter of a function")
         }
     }
 
@@ -614,10 +611,33 @@ class Func(
         println("$t$t}")
     }
 
-    private fun PrintWriter.printDocumentation() {
+    /** Unbound variadic functions keep a Java method that throws. Its UnboundVariadic annotation documents how to bind them. */
+    private fun PrintWriter.generateUnboundVariadicMethod() {
+        println()
+        printDocumentation(variadic = true)
+        println("$t@UnboundVariadic")
+
+        // The signature of the base method, without alternatives
+        val retType = returns.javaMethodType.let {
+            if (returns.nativeType.isReference && returnsNull) it.nullable else it
+        }
+        returns.nativeType.annotation(retType)?.let { println("$t$it") }
+        print("$t${accessModifier}static $retType $name(")
+        printList(getNativeParams(withAutoSizeResultParams = false)) {
+            it.asJavaMethodParam(true)
+        }
+        println(""") {
+        throw new UnsupportedOperationException();
+    }""")
+    }
+
+    private fun PrintWriter.printDocumentation(variadic: Boolean = false) {
         println(parameters.filter { it !== JNI_ENV && !CaptureCallState.matches(it) && !it.has<Virtual>() }.let { params ->
             "{@code ${returns.nativeType.name} $name(${
-                if (params.isEmpty()) "void" else params.joinToString(", ") { "${it.toNativeType(null)} ${it.name}" }
+                when {
+                    params.isEmpty() -> if (variadic) "..." else "void"
+                    else             -> params.joinToString(", ", postfix = if (variadic) ", ..." else "") { "${it.toNativeType(null)} ${it.name}" }
+                }
             })}".toJavaDoc()
         })
         if (has<DeprecatedFunction>()) println("$t@Deprecated")
@@ -625,6 +645,11 @@ class Func(
 
     /** This is where we start generating java code. */
     internal fun generateMethods(writer: PrintWriter) {
+        if (has<UnboundVariadic>()) {
+            writer.generateUnboundVariadicMethod()
+            return
+        }
+
         val hasReuse = has<Reuse>()
         val nativeOnly = isNativeOnly
 
@@ -1899,8 +1924,6 @@ class Func(
                             "*${name}"
                         } else if (it.castAddressToPointer) {
                             name
-                        } else if (it === va_list) {
-                            "VA_LIST_CAST(${name})"
                         } else {
                             val nativeType = param.toNativeType(nativeClass.binding)
                             if (nativeType != it.jniFunctionType && "j$nativeType" != it.jniFunctionType)

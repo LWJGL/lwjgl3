@@ -8,17 +8,10 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_error = "SDLError".nativeClassSDL("SDL_error") {
-    bool(
+    UnboundVariadic..bool(
         "SetError",
 
         charUTF8.const.p("fmt")
-    )
-
-    bool(
-        "SetErrorV",
-
-        charUTF8.const.p("fmt"),
-        va_list("ap")
     )
 
     bool("OutOfMemory", void())

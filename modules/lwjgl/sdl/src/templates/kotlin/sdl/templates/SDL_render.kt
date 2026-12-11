@@ -880,7 +880,7 @@ val SDL_render = "SDLRender".nativeClassSDL("SDL_render") {
         charUTF8.const.p("str")
     )
 
-    bool(
+    UnboundVariadic..bool(
         "RenderDebugTextFormat",
 
         SDL_Renderer.p("renderer"),

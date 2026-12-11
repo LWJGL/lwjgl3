@@ -45,12 +45,6 @@ typedef struct EnvData_ {
 // Cached JNIEnv, using TLS. Will use attachCurrentThreadAsDaemon in foreign threads.
 extern JNIEnv* getEnv(jboolean* async);
 
-#if defined(LWJGL_WINDOWS) || (defined(LWJGL_MACOS) && defined(LWJGL_arm64))
-    #define VA_LIST_CAST(param) (va_list)(uintptr_t)param##Address
-#else
-    #define VA_LIST_CAST(param) *(va_list *)(uintptr_t)param##Address
-#endif
-
 // -----------------------------------------------------
 
 #ifdef __cplusplus

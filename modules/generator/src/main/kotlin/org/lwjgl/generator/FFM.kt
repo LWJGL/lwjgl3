@@ -63,7 +63,7 @@ private fun QualifiedType.ffmAnnotations(): String = buildString {
 /** Each binding caches its downcalls after the first invocation. */
 internal fun PrintWriter.generateFFMBinding(nativeClass: NativeClass, libraryExpression: String? = null) {
     val bindings = nativeClass.functions
-        .filter { it.hasFFM }
+        .filter { it.hasFFM && !it.has<UnboundVariadic>() }
         .groupBy { it.ffmBinding }
 
     val functions = bindings[null] ?: emptyList()

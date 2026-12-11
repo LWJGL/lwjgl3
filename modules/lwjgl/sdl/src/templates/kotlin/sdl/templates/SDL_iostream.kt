@@ -129,19 +129,11 @@ val SDL_iostream = "SDLIOStream".nativeClassSDL("SDL_iostream") {
         AutoSize("ptr")..size_t("size")
     )
 
-    size_t(
+    UnboundVariadic..size_t(
         "IOprintf",
 
         SDL_IOStream.p("context"),
         charUTF8.const.p("fmt")
-    )
-
-    size_t(
-        "IOvprintf",
-
-        SDL_IOStream.p("context"),
-        charUTF8.const.p("fmt"),
-        va_list("ap")
     )
 
     bool(
