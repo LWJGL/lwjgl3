@@ -407,7 +407,7 @@ private fun readFile(file: Path) = Files.newByteChannel(file).use {
 private fun <T> generateOutput(
     target: T,
     file: Path,
-    /** If not null, the file timestamp will be updated if no change occured since last generation. */
+    /** If not null, the file timestamp will be updated if no change occurred since last generation. */
     lmt: Long? = null,
     generate: T.(PrintWriter) -> Unit
 ) {
