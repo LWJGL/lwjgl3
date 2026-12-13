@@ -144,3 +144,7 @@ val __kernel_timespec = struct(Module.CORE_LINUX, "KernelTimespec", nativeName =
     int64_t("tv_sec")
     long_long("tv_nsec")
 }
+
+val __kernel_size_t = IntegerType("__kernel_size_t", PrimitiveMapping.POINTER, unsigned = true)
+val gid_t = typedef(uint32_t, "gid_t")
+val dev_t = typedef(uint64_t, "dev_t")
