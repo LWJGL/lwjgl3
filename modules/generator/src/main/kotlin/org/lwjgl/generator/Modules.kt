@@ -49,6 +49,11 @@ enum class Module(
         "Contains bindings to liburing.", // TODO:
         arrayOverloads = false
     ),
+    CORE_LINUX_DRM(
+        "core.linux.drm",
+        "org.lwjgl.system.linux.drm",
+        "Contains bindings to libdrm, enabling access to Kernel Mode Setting, low level access to graphics primitives and objects such as connectors, devices and buffers and atomic commits.",
+    ),
     CORE_MACOS(
         "core.macos",
         "org.lwjgl.system.macosx",

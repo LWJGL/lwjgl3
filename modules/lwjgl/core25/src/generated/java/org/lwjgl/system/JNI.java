@@ -67,6 +67,7 @@ public final class JNI {
         int invokeI(MemorySegment __functionAddress, int param0, float param1);
         int invokeI(MemorySegment __functionAddress, int param0, int param1);
         int invokeI(MemorySegment __functionAddress, int param0, boolean param1);
+        int invokeI(MemorySegment __functionAddress, int param0, double param1, double param2);
         int invokeI(MemorySegment __functionAddress, int param0, int param1, int param2);
         int invokeI(MemorySegment __functionAddress, int param0, int param1, int param2, int param3);
         int invokeI(MemorySegment __functionAddress, int param0, int param1, int param2, int param3, int param4);
@@ -75,21 +76,33 @@ public final class JNI {
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0);
         int invokeUI(MemorySegment __functionAddress, byte param0);
         int invokeCI(MemorySegment __functionAddress, int param0, short param1);
+        int invokeNI(MemorySegment __functionAddress, int param0, @FFMCLong long param1);
         int invokePI(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, boolean param1);
         int invokeCI(MemorySegment __functionAddress, int param0, short param1, boolean param2);
+        int invokeNI(MemorySegment __functionAddress, int param0, int param1, @FFMCLong long param2);
+        int invokePI(MemorySegment __functionAddress, int param0, int param1, @FFMNullable @FFMPointer long param2);
+        int invokePI(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1, int param2);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, boolean param2);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, boolean param1, boolean param2);
+        int invokePI(MemorySegment __functionAddress, int param0, int param1, int param2, @FFMNullable @FFMPointer long param3);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3);
+        int invokeJI(MemorySegment __functionAddress, int param0, int param1, long param2, int param3, int param4);
+        int invokePI(MemorySegment __functionAddress, int param0, int param1, int param2, int param3, @FFMNullable @FFMPointer long param4);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3, int param4);
+        int invokePI(MemorySegment __functionAddress, int param0, int param1, int param2, int param3, int param4, @FFMNullable @FFMPointer long param5);
         int invokePI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3, int param4, int param5, int param6);
         int invokeCPI(MemorySegment __functionAddress, short param0, @FFMNullable @FFMPointer long param1);
         int invokePCI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, short param1);
         int invokePJI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, long param1);
         int invokePNI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMCLong long param1);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1);
+        int invokeJJI(MemorySegment __functionAddress, int param0, long param1, long param2);
+        int invokeJPI(MemorySegment __functionAddress, int param0, long param1, @FFMNullable @FFMPointer long param2);
+        int invokeJPI(MemorySegment __functionAddress, long param0, int param1, @FFMNullable @FFMPointer long param2);
+        int invokeNPI(MemorySegment __functionAddress, int param0, @FFMCLong long param1, @FFMNullable @FFMPointer long param2);
         int invokePJI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, long param1, int param2);
         int invokePNI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMCLong long param2);
         int invokePNI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMCLong long param1, int param2);
@@ -99,16 +112,20 @@ public final class JNI {
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, boolean param2);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, boolean param1, @FFMNullable @FFMPointer long param2);
+        int invokePPI(MemorySegment __functionAddress, int param0, int param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3);
+        int invokePPI(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, @FFMNullable @FFMPointer long param3);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, int param3);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, boolean param3);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, boolean param2, @FFMNullable @FFMPointer long param3);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, int param3);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, boolean param2, boolean param3);
+        int invokePPI(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3, int param4);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3, @FFMNullable @FFMPointer long param4);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, @FFMNullable @FFMPointer long param3, int param4);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, int param3, int param4);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, boolean param1, boolean param2, boolean param3, @FFMNullable @FFMPointer long param4);
+        int invokeJJI(MemorySegment __functionAddress, int param0, int param1, long param2, int param3, long param4, int param5);
         int invokePPI(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1, int param2, @FFMNullable @FFMPointer long param3, int param4, boolean param5);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3, int param4, @FFMNullable @FFMPointer long param5);
         int invokePPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, int param3, int param4, int param5);
@@ -122,6 +139,7 @@ public final class JNI {
         int invokePPJI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, long param2);
         int invokePPNI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMCLong long param2);
         int invokePPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2);
+        int invokeNPNI(MemorySegment __functionAddress, int param0, @FFMCLong long param1, @FFMNullable @FFMPointer long param2, @FFMCLong long param3);
         int invokePNPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMCLong long param1, int param2, @FFMNullable @FFMPointer long param3);
         int invokePNPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMCLong long param1, @FFMNullable @FFMPointer long param2, int param3);
         int invokePPNI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, @FFMCLong long param3);
@@ -137,6 +155,8 @@ public final class JNI {
         int invokePPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, int param3, @FFMNullable @FFMPointer long param4);
         int invokePPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, @FFMNullable @FFMPointer long param3, int param4);
         int invokePPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3, int param4);
+        int invokeJPJI(MemorySegment __functionAddress, int param0, int param1, int param2, long param3, @FFMNullable @FFMPointer long param4, long param5);
+        int invokePJPI(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1, int param2, long param3, int param4, @FFMNullable @FFMPointer long param5);
         int invokePPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5);
         int invokePPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, int param3, @FFMNullable @FFMPointer long param4, int param5);
         int invokePPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, int param4, int param5);
@@ -150,6 +170,7 @@ public final class JNI {
         int invokePPPNI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, @FFMCLong long param3);
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3);
         int invokePUUUI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, byte param1, byte param2, byte param3);
+        int invokeNNPPI(MemorySegment __functionAddress, int param0, @FFMCLong long param1, @FFMCLong long param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4);
         int invokePNNPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMCLong long param1, int param2, @FFMCLong long param3, @FFMNullable @FFMPointer long param4);
         int invokePPPNI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, @FFMNullable @FFMPointer long param3, @FFMCLong long param4);
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4);
@@ -162,6 +183,7 @@ public final class JNI {
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4, int param5);
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3, int param4, @FFMNullable @FFMPointer long param5);
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, int param4, int param5);
+        int invokePPJPI(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3, long param4, int param5, @FFMNullable @FFMPointer long param6);
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5, @FFMNullable @FFMPointer long param6);
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5, int param6);
         int invokePPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, int param3, @FFMNullable @FFMPointer long param4, int param5, @FFMNullable @FFMPointer long param6, int param7);
@@ -190,11 +212,13 @@ public final class JNI {
         int invokePPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5);
         int invokePPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4, int param5);
         int invokePNPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, @FFMCLong long param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5, @FFMNullable @FFMPointer long param6);
+        int invokePPPPPI(MemorySegment __functionAddress, int param0, int param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5, @FFMNullable @FFMPointer long param6);
         int invokePPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, int param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5, @FFMNullable @FFMPointer long param6);
         int invokePPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, @FFMNullable @FFMPointer long param3, int param4, @FFMNullable @FFMPointer long param5, int param6, @FFMNullable @FFMPointer long param7);
         int invokePPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, int param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4, int param5, int param6, @FFMNullable @FFMPointer long param7);
         int invokePPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3, @FFMNullable @FFMPointer long param4, int param5, int param6, @FFMNullable @FFMPointer long param7);
         int invokePPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, int param3, int param4, int param5, float param6, @FFMNullable @FFMPointer long param7, @FFMNullable @FFMPointer long param8);
+        int invokePNPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMCLong long param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5);
         int invokePPPPNPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, @FFMCLong long param4, @FFMNullable @FFMPointer long param5);
         int invokePPPPPPI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3, @FFMNullable @FFMPointer long param4, @FFMNullable @FFMPointer long param5);
         int invokePPUUUUI(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, byte param2, byte param3, byte param4, byte param5);
@@ -242,6 +266,7 @@ public final class JNI {
         @FFMPointer long invokeP(MemorySegment __functionAddress, int param0, int param1, int param2);
         @FFMPointer long invokeCP(MemorySegment __functionAddress, short param0);
         @FFMPointer long invokeJP(MemorySegment __functionAddress, long param0);
+        @FFMPointer long invokeNP(MemorySegment __functionAddress, @FFMCLong long param0);
         @FFMPointer long invokePP(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0);
         @FFMPointer long invokePP(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1);
         @FFMPointer long invokePP(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, double param1);
@@ -432,6 +457,7 @@ public final class JNI {
         void invokePV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, double param3);
         void invokePV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, float param3);
         void invokePV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3);
+        void invokePV(MemorySegment __functionAddress, int param0, int param1, int param2, int param3, @FFMNullable @FFMPointer long param4);
         void invokePV(MemorySegment __functionAddress, int param0, int param1, @FFMNullable @FFMPointer long param2, int param3, int param4);
         void invokePV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, float param2, float param3, float param4);
         void invokePV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, int param2, int param3, int param4);
@@ -506,6 +532,7 @@ public final class JNI {
         void invokePPPV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2);
         void invokeCCUV(MemorySegment __functionAddress, short param0, short param1, int param2, byte param3);
         void invokeCSSV(MemorySegment __functionAddress, short param0, short param1, short param2, int param3);
+        void invokeJJJV(MemorySegment __functionAddress, int param0, long param1, long param2, long param3);
         void invokePJPV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, long param1, @FFMNullable @FFMPointer long param2, int param3);
         void invokePPJV(MemorySegment __functionAddress, @FFMNullable @FFMPointer long param0, int param1, @FFMNullable @FFMPointer long param2, long param3);
         void invokePPPV(MemorySegment __functionAddress, int param0, @FFMNullable @FFMPointer long param1, @FFMNullable @FFMPointer long param2, @FFMNullable @FFMPointer long param3);
@@ -1400,6 +1427,7 @@ public final class JNI {
     public static int invokeI(int param0, float param1, long __functionAddress) { return jni.invokeI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokeI(int param0, int param1, long __functionAddress) { return jni.invokeI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokeI(int param0, boolean param1, long __functionAddress) { return jni.invokeI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
+    public static int invokeI(int param0, double param1, double param2, long __functionAddress) { return jni.invokeI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokeI(int param0, int param1, int param2, long __functionAddress) { return jni.invokeI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokeI(int param0, int param1, int param2, int param3, long __functionAddress) { return jni.invokeI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokeI(int param0, int param1, int param2, int param3, int param4, long __functionAddress) { return jni.invokeI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
@@ -1408,21 +1436,33 @@ public final class JNI {
     public static int invokePI(long param0, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0); }
     public static int invokeUI(byte param0, long __functionAddress) { return jni.invokeUI(MemorySegment.ofAddress(__functionAddress), param0); }
     public static int invokeCI(int param0, short param1, long __functionAddress) { return jni.invokeCI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
+    public static int invokeNI(int param0, long param1, long __functionAddress) { return jni.invokeNI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokePI(int param0, long param1, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokePI(long param0, int param1, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokePI(long param0, boolean param1, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokeCI(int param0, short param1, boolean param2, long __functionAddress) { return jni.invokeCI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokeNI(int param0, int param1, long param2, long __functionAddress) { return jni.invokeNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokePI(int param0, int param1, long param2, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokePI(int param0, long param1, int param2, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePI(long param0, int param1, int param2, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePI(long param0, int param1, boolean param2, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePI(long param0, boolean param1, boolean param2, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokePI(int param0, int param1, int param2, long param3, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePI(long param0, int param1, int param2, int param3, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
+    public static int invokeJI(int param0, int param1, long param2, int param3, int param4, long __functionAddress) { return jni.invokeJI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
+    public static int invokePI(int param0, int param1, int param2, int param3, long param4, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePI(long param0, int param1, int param2, int param3, int param4, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
+    public static int invokePI(int param0, int param1, int param2, int param3, int param4, long param5, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePI(long param0, int param1, int param2, int param3, int param4, int param5, int param6, long __functionAddress) { return jni.invokePI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6); }
     public static int invokeCPI(short param0, long param1, long __functionAddress) { return jni.invokeCPI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokePCI(long param0, short param1, long __functionAddress) { return jni.invokePCI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokePJI(long param0, long param1, long __functionAddress) { return jni.invokePJI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokePNI(long param0, long param1, long __functionAddress) { return jni.invokePNI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static int invokePPI(long param0, long param1, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1); }
+    public static int invokeJJI(int param0, long param1, long param2, long __functionAddress) { return jni.invokeJJI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokeJPI(int param0, long param1, long param2, long __functionAddress) { return jni.invokeJPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokeJPI(long param0, int param1, long param2, long __functionAddress) { return jni.invokeJPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokeNPI(int param0, long param1, long param2, long __functionAddress) { return jni.invokeNPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePJI(long param0, long param1, int param2, long __functionAddress) { return jni.invokePJI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePNI(long param0, int param1, long param2, long __functionAddress) { return jni.invokePNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePNI(long param0, long param1, int param2, long __functionAddress) { return jni.invokePNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
@@ -1432,16 +1472,20 @@ public final class JNI {
     public static int invokePPI(long param0, long param1, int param2, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePPI(long param0, long param1, boolean param2, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePPI(long param0, boolean param1, long param2, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokePPI(int param0, int param1, long param2, long param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
+    public static int invokePPI(int param0, long param1, long param2, int param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPI(long param0, int param1, int param2, long param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPI(long param0, int param1, long param2, int param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPI(long param0, int param1, long param2, boolean param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPI(long param0, int param1, boolean param2, long param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPI(long param0, long param1, int param2, int param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPI(long param0, long param1, boolean param2, boolean param3, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
+    public static int invokePPI(int param0, long param1, long param2, int param3, int param4, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPI(long param0, int param1, int param2, int param3, long param4, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPI(long param0, int param1, int param2, long param3, int param4, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPI(long param0, int param1, long param2, int param3, int param4, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPI(long param0, boolean param1, boolean param2, boolean param3, long param4, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
+    public static int invokeJJI(int param0, int param1, long param2, int param3, long param4, int param5, long __functionAddress) { return jni.invokeJJI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPI(int param0, long param1, int param2, long param3, int param4, boolean param5, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPI(long param0, int param1, int param2, int param3, int param4, long param5, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPI(long param0, long param1, int param2, int param3, int param4, int param5, long __functionAddress) { return jni.invokePPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
@@ -1455,6 +1499,7 @@ public final class JNI {
     public static int invokePPJI(long param0, long param1, long param2, long __functionAddress) { return jni.invokePPJI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePPNI(long param0, long param1, long param2, long __functionAddress) { return jni.invokePPNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static int invokePPPI(long param0, long param1, long param2, long __functionAddress) { return jni.invokePPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
+    public static int invokeNPNI(int param0, long param1, long param2, long param3, long __functionAddress) { return jni.invokeNPNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePNPI(long param0, long param1, int param2, long param3, long __functionAddress) { return jni.invokePNPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePNPI(long param0, long param1, long param2, int param3, long __functionAddress) { return jni.invokePNPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPNI(long param0, int param1, long param2, long param3, long __functionAddress) { return jni.invokePPNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
@@ -1470,6 +1515,8 @@ public final class JNI {
     public static int invokePPPI(long param0, long param1, int param2, int param3, long param4, long __functionAddress) { return jni.invokePPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPPI(long param0, long param1, int param2, long param3, int param4, long __functionAddress) { return jni.invokePPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPPI(long param0, long param1, long param2, int param3, int param4, long __functionAddress) { return jni.invokePPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
+    public static int invokeJPJI(int param0, int param1, int param2, long param3, long param4, long param5, long __functionAddress) { return jni.invokeJPJI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
+    public static int invokePJPI(int param0, long param1, int param2, long param3, int param4, long param5, long __functionAddress) { return jni.invokePJPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPI(long param0, int param1, int param2, int param3, long param4, long param5, long __functionAddress) { return jni.invokePPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPI(long param0, int param1, long param2, int param3, long param4, int param5, long __functionAddress) { return jni.invokePPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPI(long param0, int param1, long param2, long param3, int param4, int param5, long __functionAddress) { return jni.invokePPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
@@ -1483,6 +1530,7 @@ public final class JNI {
     public static int invokePPPNI(long param0, long param1, long param2, long param3, long __functionAddress) { return jni.invokePPPNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePPPPI(long param0, long param1, long param2, long param3, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static int invokePUUUI(long param0, byte param1, byte param2, byte param3, long __functionAddress) { return jni.invokePUUUI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
+    public static int invokeNNPPI(int param0, long param1, long param2, long param3, long param4, long __functionAddress) { return jni.invokeNNPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePNNPI(long param0, long param1, int param2, long param3, long param4, long __functionAddress) { return jni.invokePNNPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPPNI(long param0, long param1, int param2, long param3, long param4, long __functionAddress) { return jni.invokePPPNI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static int invokePPPPI(long param0, int param1, long param2, long param3, long param4, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
@@ -1495,6 +1543,7 @@ public final class JNI {
     public static int invokePPPPI(long param0, long param1, int param2, long param3, long param4, int param5, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPPI(long param0, long param1, long param2, int param3, int param4, long param5, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPPI(long param0, long param1, long param2, long param3, int param4, int param5, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
+    public static int invokePPJPI(int param0, long param1, long param2, int param3, long param4, int param5, long param6, long __functionAddress) { return jni.invokePPJPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6); }
     public static int invokePPPPI(long param0, int param1, int param2, int param3, long param4, long param5, long param6, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6); }
     public static int invokePPPPI(long param0, int param1, int param2, long param3, long param4, long param5, int param6, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6); }
     public static int invokePPPPI(long param0, int param1, long param2, int param3, long param4, int param5, long param6, int param7, long __functionAddress) { return jni.invokePPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6, param7); }
@@ -1523,11 +1572,13 @@ public final class JNI {
     public static int invokePPPPPI(long param0, long param1, long param2, int param3, long param4, long param5, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPPPI(long param0, long param1, long param2, long param3, long param4, int param5, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePNPPPI(long param0, int param1, int param2, long param3, long param4, long param5, long param6, long __functionAddress) { return jni.invokePNPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6); }
+    public static int invokePPPPPI(int param0, int param1, long param2, long param3, long param4, long param5, long param6, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6); }
     public static int invokePPPPPI(long param0, long param1, int param2, int param3, long param4, long param5, long param6, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6); }
     public static int invokePPPPPI(long param0, long param1, int param2, long param3, int param4, long param5, int param6, long param7, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6, param7); }
     public static int invokePPPPPI(long param0, long param1, int param2, long param3, long param4, int param5, int param6, long param7, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6, param7); }
     public static int invokePPPPPI(long param0, long param1, long param2, int param3, long param4, int param5, int param6, long param7, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6, param7); }
     public static int invokePPPPPI(long param0, long param1, long param2, int param3, int param4, int param5, float param6, long param7, long param8, long __functionAddress) { return jni.invokePPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5, param6, param7, param8); }
+    public static int invokePNPPPPI(long param0, long param1, long param2, long param3, long param4, long param5, long __functionAddress) { return jni.invokePNPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPPNPI(long param0, long param1, long param2, long param3, long param4, long param5, long __functionAddress) { return jni.invokePPPPNPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPPPPPI(long param0, long param1, long param2, long param3, long param4, long param5, long __functionAddress) { return jni.invokePPPPPPI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
     public static int invokePPUUUUI(long param0, long param1, byte param2, byte param3, byte param4, byte param5, long __functionAddress) { return jni.invokePPUUUUI(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4, param5); }
@@ -1575,6 +1626,7 @@ public final class JNI {
     public static long invokeP(int param0, int param1, int param2, long __functionAddress) { return jni.invokeP(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static long invokeCP(short param0, long __functionAddress) { return jni.invokeCP(MemorySegment.ofAddress(__functionAddress), param0); }
     public static long invokeJP(long param0, long __functionAddress) { return jni.invokeJP(MemorySegment.ofAddress(__functionAddress), param0); }
+    public static long invokeNP(long param0, long __functionAddress) { return jni.invokeNP(MemorySegment.ofAddress(__functionAddress), param0); }
     public static long invokePP(long param0, long __functionAddress) { return jni.invokePP(MemorySegment.ofAddress(__functionAddress), param0); }
     public static long invokePP(int param0, long param1, long __functionAddress) { return jni.invokePP(MemorySegment.ofAddress(__functionAddress), param0, param1); }
     public static long invokePP(long param0, double param1, long __functionAddress) { return jni.invokePP(MemorySegment.ofAddress(__functionAddress), param0, param1); }
@@ -1765,6 +1817,7 @@ public final class JNI {
     public static void invokePV(long param0, int param1, int param2, double param3, long __functionAddress) { jni.invokePV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static void invokePV(long param0, int param1, int param2, float param3, long __functionAddress) { jni.invokePV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static void invokePV(long param0, int param1, int param2, int param3, long __functionAddress) { jni.invokePV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
+    public static void invokePV(int param0, int param1, int param2, int param3, long param4, long __functionAddress) { jni.invokePV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static void invokePV(int param0, int param1, long param2, int param3, int param4, long __functionAddress) { jni.invokePV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static void invokePV(long param0, int param1, float param2, float param3, float param4, long __functionAddress) { jni.invokePV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
     public static void invokePV(long param0, int param1, int param2, int param3, int param4, long __functionAddress) { jni.invokePV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3, param4); }
@@ -1839,6 +1892,7 @@ public final class JNI {
     public static void invokePPPV(long param0, long param1, long param2, long __functionAddress) { jni.invokePPPV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2); }
     public static void invokeCCUV(short param0, short param1, int param2, byte param3, long __functionAddress) { jni.invokeCCUV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static void invokeCSSV(short param0, short param1, short param2, int param3, long __functionAddress) { jni.invokeCSSV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
+    public static void invokeJJJV(int param0, long param1, long param2, long param3, long __functionAddress) { jni.invokeJJJV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static void invokePJPV(long param0, long param1, long param2, int param3, long __functionAddress) { jni.invokePJPV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static void invokePPJV(long param0, int param1, long param2, long param3, long __functionAddress) { jni.invokePPJV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
     public static void invokePPPV(int param0, long param1, long param2, long param3, long __functionAddress) { jni.invokePPPV(MemorySegment.ofAddress(__functionAddress), param0, param1, param2, param3); }
@@ -2637,6 +2691,11 @@ public final class JNI {
 
     public static native short invokeUPC(byte param0, short @Nullable [] param1, boolean param2, long __functionAddress);
     public static native short invokeCPCC(short param0, short @Nullable [] param1, short param2, long __functionAddress);
+    public static native int invokePI(int param0, int @Nullable [] param1, long __functionAddress);
+    public static native int invokePI(int param0, int param1, int @Nullable [] param2, long __functionAddress);
+    public static native int invokePI(int param0, int @Nullable [] param1, int param2, long __functionAddress);
+    public static native int invokePI(int param0, int param1, int param2, int @Nullable [] param3, long __functionAddress);
+    public static native int invokePI(int param0, int param1, int param2, int param3, int param4, int @Nullable [] param5, long __functionAddress);
     public static native int invokeCPI(short param0, int @Nullable [] param1, long __functionAddress);
     public static native int invokePCI(float @Nullable [] param0, short param1, long __functionAddress);
     public static native int invokePPI(long param0, double @Nullable [] param1, long __functionAddress);
@@ -2644,16 +2703,29 @@ public final class JNI {
     public static native int invokePPI(long param0, int @Nullable [] param1, long __functionAddress);
     public static native int invokePPI(long param0, long @Nullable [] param1, long __functionAddress);
     public static native int invokePPI(long param0, short @Nullable [] param1, long __functionAddress);
+    public static native int invokeJPI(int param0, long param1, long @Nullable [] param2, long __functionAddress);
+    public static native int invokeNPI(int param0, long param1, int @Nullable [] param2, long __functionAddress);
     public static native int invokePPI(int param0, long param1, int @Nullable [] param2, long __functionAddress);
+    public static native int invokePPI(long param0, int @Nullable [] param1, int param2, long __functionAddress);
+    public static native int invokePPI(int param0, int param1, long @Nullable [] param2, long @Nullable [] param3, long __functionAddress);
+    public static native int invokePPI(int param0, int @Nullable [] param1, long @Nullable [] param2, int param3, long __functionAddress);
+    public static native int invokePPI(int param0, int @Nullable [] param1, long @Nullable [] param2, int param3, int param4, long __functionAddress);
     public static native int invokePPI(int param0, int @Nullable [] param1, int param2, int @Nullable [] param3, int param4, boolean param5, long __functionAddress);
     public static native int invokePPI(int param0, short @Nullable [] param1, int param2, short @Nullable [] param3, int param4, boolean param5, long __functionAddress);
     public static native int invokePPCI(long param0, float @Nullable [] param1, short param2, long __functionAddress);
+    public static native int invokePPPI(long param0, long param1, int @Nullable [] param2, long __functionAddress);
+    public static native int invokeJPJI(int param0, int param1, int param2, long param3, long @Nullable [] param4, long param5, long __functionAddress);
+    public static native int invokePJPI(int param0, int @Nullable [] param1, int param2, long param3, int param4, int @Nullable [] param5, long __functionAddress);
     public static native int invokePPPPI(long param0, long param1, long param2, long @Nullable [] param3, long __functionAddress);
+    public static native int invokeNNPPI(int param0, long param1, long param2, long param3, int @Nullable [] param4, long __functionAddress);
     public static native int invokePPPPI(long param0, long param1, int param2, int param3, float @Nullable [] param4, int @Nullable [] param5, long __functionAddress);
     public static native int invokePPPPI(long param0, long param1, int param2, int param3, int @Nullable [] param4, int @Nullable [] param5, long __functionAddress);
+    public static native int invokePPJPI(int param0, int @Nullable [] param1, long @Nullable [] param2, int param3, long param4, int param5, int @Nullable [] param6, long __functionAddress);
     public static native int invokePPPPPI(long param0, int @Nullable [] param1, int @Nullable [] param2, int @Nullable [] param3, long param4, long __functionAddress);
+    public static native int invokePPPPPI(int param0, int param1, int @Nullable [] param2, int @Nullable [] param3, int @Nullable [] param4, long param5, long param6, long __functionAddress);
     public static native int invokePNNPPPI(long param0, long param1, long param2, int param3, int param4, int @Nullable [] param5, int @Nullable [] param6, long param7, long __functionAddress);
     public static native int invokePPPPPPI(int param0, int param1, int @Nullable [] param2, int @Nullable [] param3, int @Nullable [] param4, int @Nullable [] param5, int @Nullable [] param6, long param7, long __functionAddress);
+    public static native int invokePPPPPPI(int param0, int param1, int @Nullable [] param2, int @Nullable [] param3, int @Nullable [] param4, int @Nullable [] param5, int @Nullable [] param6, int @Nullable [] param7, long __functionAddress);
     public static native int invokePPPPPPPI(long param0, int param1, int param2, int @Nullable [] param3, int @Nullable [] param4, int @Nullable [] param5, int @Nullable [] param6, int @Nullable [] param7, long param8, long __functionAddress);
     public static native int invokePPPPPPPPI(long param0, int param1, int param2, long param3, int @Nullable [] param4, int @Nullable [] param5, float @Nullable [] param6, int @Nullable [] param7, int @Nullable [] param8, int @Nullable [] param9, long __functionAddress);
     public static native long invokePP(double @Nullable [] param0, int param1, long __functionAddress);
@@ -2663,6 +2735,7 @@ public final class JNI {
     public static native long invokePP(short @Nullable [] param0, int param1, long __functionAddress);
     public static native long invokePPP(long param0, int @Nullable [] param1, long __functionAddress);
     public static native byte invokeUPU(byte param0, int @Nullable [] param1, long __functionAddress);
+    public static native void invokePV(int @Nullable [] param0, long __functionAddress);
     public static native void invokePV(int param0, double @Nullable [] param1, long __functionAddress);
     public static native void invokePV(int param0, float @Nullable [] param1, long __functionAddress);
     public static native void invokePV(int param0, int @Nullable [] param1, long __functionAddress);
