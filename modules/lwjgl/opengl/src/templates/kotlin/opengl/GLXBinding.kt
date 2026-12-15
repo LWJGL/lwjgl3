@@ -5,7 +5,7 @@
 package opengl
 
 import org.lwjgl.generator.*
-import java.io.*
+import org.lwjgl.generator.JavaImport.*
 
 private const val CAPABILITIES_CLASS = "GLXCapabilities"
 
@@ -34,11 +34,9 @@ val GLXBinding = Generator.register(object : APIBinding(
         }
     }
 
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}var $FUNCTION_ADDRESS = GL.getCapabilitiesGLXClient().${function.name};")
-    }
+    override fun functionAddress(function: Func) = JavaExpr.Ref("GL").call("getCapabilitiesGLXClient").field(function.name)
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
+    private fun JavaWriter.checkExtensionFunctions(nativeClass: NativeClass) {
         val capName = nativeClass.capName
 
         print("""
@@ -51,17 +49,9 @@ val GLXBinding = Generator.register(object : APIBinding(
         println("$t}")
     }
 
-    init {
-        javaImport(
-            "java.lang.foreign.*",
-            "java.util.*",
-            "static org.lwjgl.system.Checks.*"
-        )
+    override val baseImports = capabilityImports(FOREIGN)
 
-    }
-
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println("public final class $CAPABILITIES_CLASS {")
 
         val functionSet = LinkedHashSet<String>()

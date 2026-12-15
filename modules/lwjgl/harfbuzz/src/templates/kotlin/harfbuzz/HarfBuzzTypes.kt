@@ -5,10 +5,9 @@
 package harfbuzz
 
 import org.lwjgl.generator.*
-import java.io.*
 
 val HARFBUZZ_BINDING = object : SimpleBinding(Module.HARFBUZZ, "HARFBUZZ") {
-    override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
+    override fun generateFunctionSetup(writer: JavaWriter, nativeClass: NativeClass) {
         with(writer) {
             println(
             """
@@ -26,7 +25,7 @@ $t$t$t}
 $t$t}
 $t${t}case String name -> Library.loadNative(HarfBuzz.class, "org.lwjgl.harfbuzz", name, true);
 $t${t}case Object value -> throw new ClassCastException("Unsupported HARFBUZZ_LIBRARY_NAME value: " + value);
-$t};""")
+$t};""", JavaImport.SYSTEM)
             generateBindingInterface(nativeClass)
             println("""
     /** Returns the harfbuzz {@link SharedLibrary}. */

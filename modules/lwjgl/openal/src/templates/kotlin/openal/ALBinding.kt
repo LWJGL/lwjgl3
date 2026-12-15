@@ -5,7 +5,7 @@
 package openal
 
 import org.lwjgl.generator.*
-import java.io.*
+import org.lwjgl.generator.JavaImport.*
 
 private const val CAPABILITIES_CLASS = "ALCapabilities"
 
@@ -36,11 +36,9 @@ private val ALBinding = Generator.register(object : APIBinding(
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "AL10"
 
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}var $FUNCTION_ADDRESS = AL.getICD().${function.name};")
-    }
+    override fun functionAddress(function: Func) = JavaExpr.Ref("AL").call("getICD").field(function.name)
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
+    private fun JavaWriter.checkExtensionFunctions(nativeClass: NativeClass) {
         val capName = nativeClass.capName("AL")
 
         print("""
@@ -53,19 +51,9 @@ private val ALBinding = Generator.register(object : APIBinding(
         println("$t}")
     }
 
-    init {
-        javaImport(
-            "java.lang.foreign.*",
-            "java.util.function.IntFunction",
-            "org.lwjgl.*",
-            "static org.lwjgl.system.Checks.*",
-            "static org.lwjgl.system.MemoryUtil.*"
-        )
+    override val baseImports = capabilityImports(FOREIGN, INT_FUNCTION, LWJGL, MEMORY)
 
-    }
-
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println("""public final class $CAPABILITIES_CLASS {""")
 
         val functionSet = LinkedHashSet<String>()

@@ -4,6 +4,8 @@
  */
 package org.lwjgl.generator
 
+import org.lwjgl.generator.JavaExpr.*
+import org.lwjgl.generator.JavaImport.*
 import java.io.*
 
 private const val STRUCT = "struct"
@@ -117,12 +119,8 @@ private class StructMemberPadding(arrayType: CArrayType<*>, val condition: Strin
     override fun copy(): StructMemberPadding = StructMemberPadding(arrayType, condition)
 }
 
-private enum class MultiSetterMode {
-    NORMAL,
-    ALTER
-}
-
 private enum class AccessMode(val indent: String) {
+    STATIC(t),
     INSTANCE(t),
     FLYWEIGHT("$t$t");
 }
@@ -158,7 +156,12 @@ class Struct(
         )
 
         private const val BUFFER_CAPACITY_PARAM = "capacity"
-        private val BUFFER_CAPACITY = Parameter(int, BUFFER_CAPACITY_PARAM)
+
+        private val STRUCT_PARAM = JavaParameter("long", STRUCT)
+        private val INDEX_PARAM = JavaParameter("int", "index")
+        private val CAPACITY_PARAM = JavaParameter("int", BUFFER_CAPACITY_PARAM)
+        private val VALUE = Ref("value")
+        private val STRUCT_ADDRESS = Call("address", emptyList())
     }
 
     /* Output parameter or function result by value */
@@ -441,119 +444,100 @@ class Struct(
     else
         "$parentMember.$name"
 
-    internal val validations: Sequence<String> by lazy(LazyThreadSafetyMode.NONE) {
-        if (union)
-            return@lazy emptySequence()
+    // Other bindings may need to know whether a validator exists before this struct is emitted.
+    internal val validations: List<JavaStatement> by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        if (union) emptyList() else buildList {
+            val declared = HashSet<String>()
+            val struct = Ref(STRUCT)
+            fun StructMember.offset() = struct.binary("+", Ref("$className.$offsetField"))
+            fun StructMember.pointer() = MEMORY.call("memGetAddress", offset())
+            fun StructMember.count() = Call("n$name", listOf(struct))
+            fun declareCount(member: StructMember) {
+                if (declared.add(member.name)) local(member.name, member.count(), member.nativeType.javaMethodType)
+            }
 
-        val validations = ArrayList<String>()
+            fun JavaBlock.validate(member: StructMember, hasPointer: Boolean = false) {
+                if (!member.nativeType.hasStructValidation) {
+                    exec(CHECKS.call("check", member.pointer()))
+                    return
+                }
 
-        fun MutableList<String>.addPointer(m: StructMember) = this.add("$t${t}var ${m.name} = memGetAddress($STRUCT + $className.${m.offsetField});")
-        fun MutableList<String>.addCount(m: StructMember) {
-            val validation = "$t$t${m.nativeType.javaMethodType} ${m.name} = n${m.name}($STRUCT);"
-            if (!this.isEmpty()) {
-                for (i in indices) {
-                    if (this[i].contains(m.name)) {
-                        this.add(i, validation)
-                        return
+                val pointer = Ref(member.name)
+                val type = Ref(member.nativeType.javaMethodType)
+                val count = getReferenceMember<AutoSizeMember>(member.name)
+                if (count != null) declareCount(count)
+
+                if (!hasPointer) {
+                    if (member is StructMemberArray) {
+                        local(member.name, member.offset())
+                    } else {
+                        local(member.name, member.pointer())
+                        exec(CHECKS.call("check", pointer))
+                    }
+                }
+                when {
+                    member is StructMemberArray -> {
+                        val elements = buildList {
+                            if (member.nativeType is PointerType<*>) {
+                                val address = MEMORY.call("memGetAddress", pointer)
+                                val check = CHECKS.call("check", address)
+                                if (member.validSize == member.size) {
+                                    exec(check)
+                                } else {
+                                    ifThenElse(Ref("i").binary("<", Raw(member.validSize)),
+                                        then = { exec(check) },
+                                        otherwise = { ifThen(address.binary("==", nullPointer)) { add(JavaStatement.Break) } }
+                                    )
+                                }
+                            }
+                            exec(type.call("validate", pointer))
+                            add(JavaStatement.Assign(pointer, POINTER.symbol("POINTER_SIZE"), "+="))
+                        }
+                        add(JavaStatement.ForRange("i", count?.let { Ref(it.name) } ?: Raw(member.size), elements))
+                    }
+                    count != null -> exec(Call("validate", listOf(pointer, Ref(count.name), type.field("SIZEOF"), type.methodRef("validate"))))
+                    else -> exec(type.call("validate", pointer))
+                }
+            }
+
+            for (member in mutableMembers()) {
+                val type = member.nativeType
+                if (member.has<AutoSizeMember>()) {
+                    val autoSize = member.get<AutoSizeMember>()
+                    val refs = autoSize.members(mutableMembers())
+                    if (autoSize.atLeastOne) {
+                        declareCount(member)
+                        val missing = refs.map { it.pointer().binary("==", nullPointer) }.reduce { a, b -> a.binary("&&", b) }
+                        val count = Ref(member.name)
+                        val invalid = if (autoSize.optional) count.binary("!=", zero).binary("&&", missing)
+                            else count.binary("==", zero).binary("||", missing)
+                        val message = "At least one of ${refs.joinToString { it.name }} must not be null"
+                        ifThen(invalid) { add(JavaStatement.Throw("NullPointerException", message)) }
+                    } else if (autoSize.optional) {
+                        val checks = buildList {
+                            for (ref in refs) if (!ref.has(nullable)) validate(ref)
+                        }
+                        if (checks.isNotEmpty()) {
+                            val count = if (member.name in declared) Ref(member.name) else member.count()
+                            add(JavaStatement.If(count.binary("!=", zero), checks))
+                        }
+                    } else if (refs.any { it.nativeType.hasStructValidation }) {
+                        declareCount(member)
+                    }
+                } else if (type is StructType && type.definition.validations.isNotEmpty()) {
+                    if (member is StructMemberArray) validate(member)
+                    else exec(Ref(type.javaMethodType).call("validate", member.offset()))
+                } else if (type is PointerType<*> && getReferenceMember<AutoSizeMember>(member.name)?.get<AutoSizeMember>()?.optional != true) {
+                    if (!member.has(nullable)) {
+                        validate(member)
+                    } else if (type.hasStructValidation) {
+                        local(member.name, member.pointer())
+                        val condition = Ref(member.name).binary("!=", nullPointer)
+                        ifThen(condition) { validate(member, hasPointer = true) }
                     }
                 }
             }
-            this.add(validation)
         }
-
-        fun validate(m: StructMember, indent: String, hasPointer: Boolean = false): String {
-            return if (m.nativeType.hasStructValidation) {
-                if (m is StructMemberArray) {
-                    """${
-                    if (hasPointer) "" else "${indent}var ${m.name} = $STRUCT + $className.${m.offsetField};\n"
-                    }${indent}for (var i = 0; i < ${getReferenceMember<AutoSizeMember>(m.name)?.name ?: m.size}; i++) {${
-                    if (m.nativeType is PointerType<*>) {
-                        if (m.validSize == m.size)
-                            "\n$indent   check(memGetAddress(${m.name}));"
-                        else
-                            """
-$indent   if (i < ${m.validSize}) {
-$indent       check(memGetAddress(${m.name}));
-$indent   } else if (memGetAddress(${m.name}) == NULL) {
-$indent       break;
-$indent   }"""
-                    } else ""}
-$indent   ${m.nativeType.javaMethodType}.validate(${m.name});
-$indent   ${m.name} += POINTER_SIZE;
-$indent}"""
-                } else {
-                    "${if (hasPointer) "" else
-                        "${indent}var ${m.name} = memGetAddress($STRUCT + $className.${m.offsetField});\n" +
-                        "${indent}check(${m.name});\n"
-                    }$indent${getReferenceMember<AutoSizeMember>(m.name).let { 
-                        if (it == null) 
-                            "${m.nativeType.javaMethodType}.validate(${m.name});" 
-                        else
-                            "validate(${m.name}, ${it.name}, ${m.nativeType.javaMethodType}.SIZEOF, ${m.nativeType.javaMethodType}::validate);"}
-                    }"
-                }
-            } else
-                "${indent}check(memGetAddress($STRUCT + $className.${m.offsetField}));"
-        }
-
-        fun validationBlock(condition: String, validations: String): String = "$t${t}if ($condition) {\n$validations\n$t$t}"
-
-        mutableMembers().forEach { m ->
-            if (m.has<AutoSizeMember>()) {
-                m.get<AutoSizeMember>().let { autoSize ->
-                    val refs = autoSize.members(mutableMembers())
-
-                    if (autoSize.atLeastOne) {
-                        // TODO: There will be redundancy here when one of the refs is a validateable struct array. But we don't have a case for it yet.
-                        validations.addCount(m)
-
-                        // if m != 0, make sure one of the auto-sized members is not null
-                        validations.add(
-                            "$t${t}if (${if (autoSize.optional) "\n$t$t$t${m.name} != 0 &&" else "\n$t$t$t${m.name} == 0 || ("}${
-                            refs.joinToString(" &&") { "\n$t$t${t}memGetAddress($STRUCT + $className.${it.offsetField}) == NULL" }
-                            }\n$t$t${if (autoSize.optional) "" else ")"}) {\n$t$t${t}throw new NullPointerException(\"At least one of ${refs.joinToString { it.name }} must not be null\");\n$t$t}"
-                        )
-                    } else if (autoSize.optional) {
-                        val refValidations = refs.filter { !it.has(nullable) }.joinToString("\n") { ref ->
-                            validate(ref, "$t$t$t")
-                        }
-
-                        if (refValidations.isEmpty())
-                            return@let
-
-                        // if m != 0, make sure auto-sized members are not null
-                        validations.add(
-                            validationBlock("${if (refValidations.contains(", ${m.name}")) {
-                                validations.addCount(m)
-                                m.name
-                            } else "n${m.name}($STRUCT)"} != 0", refValidations)
-                        )
-                    } else if (refs.any { it.nativeType.hasStructValidation })
-                        validations.addCount(m)
-                }
-            } else if (m.nativeType is StructType && m.nativeType.definition.validations.any()) {
-                validations.add(
-                    if (m is StructMemberArray)
-                        validate(m, "$t$t")
-                    else
-                        "$t$t${m.nativeType.javaMethodType}.validate($STRUCT + $className.${m.offsetField});"
-                )
-            } else if (m.nativeType is PointerType<*> && getReferenceMember<AutoSizeMember>(m.name)?.get<AutoSizeMember>().let { it == null || !it.optional }) {
-                if (m.nativeType.hasStructValidation) {
-                    validations.add(
-                        if (m.has(nullable)) {
-                            validations.addPointer(m)
-                            validationBlock("${m.name} != NULL", validate(m, "$t$t$t", hasPointer = true))
-                        } else
-                            validate(m, "$t$t")
-                    )
-                } else if (!m.has(nullable)) {
-                    validations.add(validate(m, "$t$t"))
-                }
-            }
-        }
-
-        validations.asSequence()
     }
 
     /** Returns a member that has the specified ReferenceModifier with the specified reference. Returns null if no such parameter exists. */
@@ -561,25 +545,24 @@ $indent}"""
         it.has<T>(reference)
     } // Assumes at most 1 parameter will be found that references the specified parameter
 
-    private fun getAutoSizeExpression(reference: String) = members
-        .filter { it.has<AutoSizeMember>(reference) }
-        .joinToString(" * ") { it.autoSize }
-        .run {
-            if (this.isEmpty())
-                null
-            else
-                this
-        }
-
-    private fun StructMember.getCheckExpression() = if (this.has<Check>())
-        this.get<Check>().expression
-            .replace(MEMBER_NAME_PATTERN) { result ->
-                val expression = result.value
-                // if expression is the name of another member, convert to auto-size expression
-                members.singleOrNull { it.name == expression }?.autoSize ?: expression
+    private fun getAutoSizeExpression(reference: String): JavaExpr? {
+        var size: JavaExpr? = null
+        for (member in members) {
+            if (member.has<AutoSizeMember>(reference)) {
+                val count = member.autoSize
+                size = size?.binary("*", count) ?: count
             }
-    else
-        null
+        }
+        return size
+    }
+
+    /** Check templates may refer to other members by name, e.g. "pitch * h". */
+    private fun StructMember.getCheckExpression(): JavaExpr? {
+        if (!has<Check>()) return null
+        return get<Check>().expression.substitute(MEMBER_NAME_PATTERN) { name ->
+            members.singleOrNull { it.name == name }?.autoSize
+        }
+    }
 
     private fun PrintWriter.printDocumentation() {
         val builder = StringBuilder()
@@ -677,15 +660,7 @@ ${members.asSequence()
 $indentation}"""
     }
 
-    private fun PrintWriter.printSetterJavadoc(member: StructMember, indent: String, message: String) {
-        println("$indent/** ${message.replace("#member", "{@code ${member.name}}")} */")
-    }
-
-    private fun PrintWriter.printGetterJavadoc(indent: String, message: String, memberName: String) {
-        println("$indent/** ${message.replace("#member", "{@code $memberName}")} */")
-    }
-
-    private fun StructMember.error(msg: String) {
+    private fun StructMember.error(msg: String): Nothing {
         throw IllegalArgumentException("$msg [${this@Struct.className}, member: $name]")
     }
 
@@ -807,9 +782,13 @@ $indentation}"""
         }
     }
 
-    override fun PrintWriter.generateJava() = generateJava(false, 1)
-    private fun PrintWriter.generateJava(nested: Boolean, level: Int) {
-        val hasFFM = this@Struct in FFMStruct
+    override val baseImports = listOf(NULLABLE, NIO, MEMORY)
+
+    override fun JavaWriter.generateJava() {
+        generateJava(nested = false)
+    }
+
+    private fun JavaWriter.generateJava(nested: Boolean) {
         if (alias != null) {
             usageInput = usageInput or alias.usageInput
             usageOutput = usageOutput or alias.usageOutput
@@ -828,65 +807,17 @@ $indentation}"""
             kotlin.io.println("${t}Unnecessary native directives in struct: ${module.packageKotlin}.$className")
         }
 
-        if (!nested) {
-            print(HEADER)
-            println("package $packageName;\n")
-
-            println("import org.jspecify.annotations.*;\n")
-
-            if (hasFFM)
-                println("import java.lang.invoke.*;")
-            println("import java.nio.*;\n")
-
-            if (mallocable || members.any { m ->
-                    m.nativeType.let {
-                        (it.mapping === PointerMapping.DATA_POINTER && it is PointerType<*> && (it.elementType !is StructType || m is StructMemberArray)) ||
-                        (m is StructMemberArray && ((m.arrayType.elementType.isPointer && m.arrayType.elementType !is StructType) || m.arrayType.elementType.mapping === PrimitiveMapping.CLONG)) ||
-                        it.mapping === PointerMapping.DATA_CLONG
-                    }
-                })
-                println("import org.lwjgl.*;")
-            println("import org.lwjgl.system.*;")
-            if (hasFFM) {
-                println("import org.lwjgl.system.ffm.*;")
-                println("import org.lwjgl.system.Struct;")
-            }
-            println()
-
-            fun Struct.hasChecks(): Boolean = visibleMembers.any {
-                (it is StructMemberArray && it.nativeType !is CharType) ||
-                (
-                (mutable || it.mutable) &&
-                (
-                it is StructMemberArray ||
-                it.nativeType is CharSequenceType ||
-                (it.nativeType is PointerType<*> && !it.has<Nullable>())
-                )
-                ) ||
-                it.isNestedStructDefinition && (it.nativeType as StructType).definition.hasChecks()
-            }
-
-            if (Module.CHECKS && hasChecks())
-                println("import static org.lwjgl.system.Checks.*;")
-            println("import static org.lwjgl.system.MemoryUtil.*;")
-            if (mallocable)
-                println("import static org.lwjgl.system.MemoryStack.*;")
-            if (hasFFM)
-                println("import static org.lwjgl.system.ffm.FFM.*;")
-        }
-
-        println()
-        preamble.printJava(this)
-
+        if (nested) println()
         printDocumentation()
         if (className != nativeName) {
-            println("@NativeType(\"$nativeNameQualified\")")
+            println("@NativeType(\"$nativeNameQualified\")", SYSTEM)
         }
         print("${access.modifier}${if (nested) "static " else ""}class $className extends ")
         print(alias?.className ?: "Struct<$className>${if (mallocable) " implements NativeResource" else ""}")
         println(" {")
 
         if (alias == null) {
+            imports.add(SYSTEM_STRUCT)
             print("""
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -970,7 +901,7 @@ $indentation}"""
 
         printCustomMethods(customMethods, static = true)
 
-        if (hasFFM)
+        if (this@Struct in FFMStruct)
             FFMStruct.generate(this, this@Struct)
 
         print("""
@@ -1005,20 +936,15 @@ $indentation}"""
         if (members.any()) {
             if (alias == null) {
                 println()
-                generateGetters(AccessMode.INSTANCE, members)
+                generateAccessors(AccessMode.INSTANCE, members, setters = false)
             }
 
             if (hasMutableMembers()) {
                 println()
-                generateSetters(AccessMode.INSTANCE, settableMembers)
+                generateAccessors(AccessMode.INSTANCE, settableMembers, setters = true)
 
-                if (settableMembers.singleOrNull() == null && !containsUnion) {
-                    val javadoc = "Initializes this struct with the specified values."
-                    if (generateAlternativeMultiSetter(settableMembers))
-                        generateMultiSetter(javadoc, settableMembers, Struct::generateAlternativeMultiSetterParameters, Struct::generateAlternativeMultiSetterSetters, MultiSetterMode.ALTER)
-                    else
-                        generateMultiSetter(javadoc, settableMembers, Struct::generateMultiSetterParameters, Struct::generateMultiSetterSetters)
-                }
+                if (settableMembers.singleOrNull() == null && !containsUnion)
+                    generateMultiSetter(settableMembers)
 
                 print("""
     /**
@@ -1042,6 +968,8 @@ $indentation}"""
 
         // Factory constructors
         if (mallocable) {
+            imports.add(LWJGL)
+            imports.add(SYSTEM)
             print("""
     /** Returns a new {@code $className} instance allocated with {@link MemoryUtil#memAlloc memAlloc}. The instance must be explicitly freed. */
     public static $className malloc() {
@@ -1212,23 +1140,21 @@ $indentation}"""
             members = visibleMembers
             if (members.any()) {
                 println()
-                generateStaticGetters(members)
+                generateAccessors(AccessMode.STATIC, members, setters = false)
 
                 if (hasMutableMembers(visibleMembers)) {
                     println()
-                    generateStaticSetters(mutableMembers(visibleMembers))
+                    generateAccessors(AccessMode.STATIC, mutableMembers(visibleMembers), setters = true)
 
-                    if (Module.CHECKS && validations.any()) {
+                    if (Module.CHECKS && validations.isNotEmpty()) {
                         println(
                             """
     /**
      * Validates pointer members that should not be {@code NULL}.
      *
      * @param $STRUCT the struct to validate
-     */
-    public static void validate(long $STRUCT) {
-${validations.joinToString("\n")}
-    }""")
+     */""")
+                        render(JavaMethod("validate", JavaType("void"), listOf(JavaParameter("long", STRUCT)), "public static ", validations))
                     }
                 }
             }
@@ -1304,12 +1230,12 @@ ${validations.joinToString("\n")}
             if (members.any()) {
                 if (alias == null) {
                     println()
-                    generateGetters(AccessMode.FLYWEIGHT, members)
+                    generateAccessors(AccessMode.FLYWEIGHT, members, setters = false)
                 }
 
                 if (hasMutableMembers()) {
                     println()
-                    generateSetters(AccessMode.FLYWEIGHT, settableMembers)
+                    generateAccessors(AccessMode.FLYWEIGHT, settableMembers, setters = true)
                 }
             }
 
@@ -1326,8 +1252,8 @@ ${validations.joinToString("\n")}
             .forEach { member ->
                 (member.nativeType as StructType).definition.apply {
                     val writer = StringWriter(4 * 1024)
-                    PrintWriter(writer).use {
-                        it.generateJava(nested = true, level = level + 1)
+                    JavaWriter(writer, imports).use {
+                        it.generateJava(nested = true)
                     }
                     println(writer.toString().replace(LINE_END_PATTERN, "\n    "))
                 }
@@ -1431,122 +1357,42 @@ ${validations.joinToString("\n")}
         print("\n$indentation)")
     }
 
-    private fun PrintWriter.generateMultiSetter(
-        javaDoc: String,
-        members: Sequence<StructMember>,
-        generateParameters: (Struct, PrintWriter, Sequence<StructMember>, String, MultiSetterMode, Boolean) -> Unit,
-        generateSetters: (Struct, PrintWriter, Sequence<StructMember>, String, MultiSetterMode) -> Unit,
-        mode: MultiSetterMode = MultiSetterMode.NORMAL
-    ) {
-        print("""
-    /** $javaDoc */""")
-        if (alias != null) {
-            print("""
-    @Override""")
-        }
-        print("""
-    public $className set(
-""")
-        generateParameters(this@Struct, this, members, "", mode, false)
-        println("""
-    ) {""")
-        generateSetters(this@Struct, this, members, "", mode)
-        print("""
-        return this;
-    }
-""")
-    }
-
-    private fun generateMultiSetterParameters(writer: PrintWriter, members: Sequence<StructMember>, parentMember: String, mode: MultiSetterMode, more: Boolean) {
-        writer.apply {
-            members.forEachWithMore(more) { it, more ->
-                val method = it.field(parentMember)
-
-                if (it.isNestedStructDefinition) {
-                    generateMultiSetterParameters(writer, it.nestedMembers, method, mode, more) // recursion
-                    return@forEachWithMore
-                }
-
-                if (more)
-                    println(",")
-
-                print("$t$t")
-
-                val param = it.field(parentMember)
-                print("${it.nativeType.javaMethodType} $param")
-            }
-        }
-    }
-
-    private fun generateMultiSetterSetters(writer: PrintWriter, members: Sequence<StructMember>, parentMember: String, mode: MultiSetterMode) {
-        writer.apply {
-            members.forEach {
-                val field = it.field(parentMember)
-
-                if (it.isNestedStructDefinition)
-                    generateMultiSetterSetters(writer, it.nestedMembers, field, mode) // recursion
+    /** Flatten nested members once so the setter calls and parameters always agree. */
+    private fun JavaWriter.generateMultiSetter(members: Sequence<StructMember>) {
+        val fields = ArrayList<Pair<StructMember, String>>()
+        fun collect(members: Sequence<StructMember>, parent: String) {
+            for (member in members) {
+                val name = member.field(parent)
+                if (member.isNestedStructDefinition)
+                    collect(member.nestedMembers, name)
                 else
-                    println("$t$t$field($field);")
+                    fields.add(member to name)
             }
         }
+        collect(members, "")
+
+        val params = fields.map { (member, name) -> JavaParameter(member.setterType(), name) }
+        val body = buildList {
+            for (param in params) exec(JavaExpr.Call(param.name, listOf(param.ref)))
+            add(returnThis)
+        }
+        println("\n$t/** Initializes this struct with the specified values. */")
+        if (alias != null) println("$t@Override")
+        render(JavaMethod("set", JavaType(className), params, "public ", body), multiline = true)
     }
 
-    private fun generateAlternativeMultiSetter(members: Sequence<StructMember>): Boolean =
-        members.any {
-            if (it.isNestedStructDefinition)
-                generateAlternativeMultiSetter(it.nestedMembers) // recursion
-            else
-                it is StructMemberArray || it.nativeType.isPointerData
-        }
-
-    private fun generateAlternativeMultiSetterParameters(writer: PrintWriter, members: Sequence<StructMember>, parentMember: String, mode: MultiSetterMode, more: Boolean) {
-        writer.apply {
-            members.forEachWithMore(more) { it, more ->
-                val method = it.field(parentMember)
-
-                if (it.isNestedStructDefinition) {
-                    generateAlternativeMultiSetterParameters(writer, it.nestedMembers, method, mode, more) // recursion
-                    return@forEachWithMore
-                }
-
-                if (more)
-                    println(",")
-
-                print(
-                    "$t$t${it.nullable(
-                        if (it is StructMemberArray) {
-                            if (it.nativeType is CharType) {
-                                "ByteBuffer"
-                            } else if (it.nativeType is StructType)
-                                "${it.nativeType.javaMethodType}.Buffer"
-                            else
-                                it.primitiveMapping.toPointer.javaMethodName
-                        } else if (it.nativeType is PointerType<*> && it.nativeType.elementType is StructType) {
-                            val structType = it.nativeType.javaMethodType
-                            if (it.isStructBuffer)
-                                "$structType.Buffer"
-                            else
-                                structType
-                        } else
-                            it.nativeType.javaMethodType,
-                        if (it is StructMemberArray) it.arrayType else it.nativeType
-                    )} ${it.field(parentMember)}"
-                )
+    private fun StructMember.setterType(): JavaType {
+        val type = when {
+            this is StructMemberArray -> when (nativeType) {
+                is CharType -> "ByteBuffer"
+                is StructType -> "${nativeType.javaMethodType}.Buffer"
+                else -> primitiveMapping.toPointer.javaMethodName
             }
+            nativeType is PointerType<*> && nativeType.elementType is StructType && isStructBuffer -> "${nativeType.javaMethodType}.Buffer"
+            else -> nativeType.javaMethodType
         }
-    }
-
-    private fun generateAlternativeMultiSetterSetters(writer: PrintWriter, members: Sequence<StructMember>, parentMember: String, mode: MultiSetterMode) {
-        writer.apply {
-            members.forEach {
-                val field = it.field(parentMember)
-
-                if (it.isNestedStructDefinition)
-                    generateAlternativeMultiSetterSetters(writer, it.nestedMembers, field, mode) // recursion
-                else
-                    println("$t$t$field($field);")
-            }
-        }
+        val memberType = if (this is StructMemberArray) arrayType else nativeType
+        return JavaType(type, memberType.isReference && isNullable && memberType !is CArrayType<*> && type != "long")
     }
 
     private fun getFieldOffset(
@@ -1560,728 +1406,488 @@ ${validations.joinToString("\n")}
     else
         throw IllegalStateException()
 
-    private val StructMember.pointerValue get() = if (!Module.CHECKS || has(nullable)) "value" else "check(value)"
     private val StructMember.isNullable
         get() = has(nullable) ||
                 getReferenceMember<AutoSizeMember>(name)?.get<AutoSizeMember>()?.optional == true ||
                 (this is StructMemberArray && this.validSize < this.size)
-    private val StructMember.addressValue get() = if (isNullable) "memAddressSafe(value)" else "value.address()"
-    private val StructMember.memAddressValue get() = if (isNullable) "memAddressSafe(value)" else "memAddress(value)"
-    private val StructMember.autoSize get() = "n$name($STRUCT)"
-        .let {
-            val type = this.nativeType as IntegerType
-            if (!type.unsigned)
-                it
-            else {
-                val mapping = type.mapping
-                when (mapping.bytes) {
-                    1    -> "Byte.toUnsignedInt($it)"
-                    2    -> "Short.toUnsignedInt($it)"
-                    else -> it
-                }
-            }
-        }
-        .let {
-            val factor = if (has<AutoSizeMember>()) get<AutoSizeMember>().factor else null
-            if (factor != null)
-                "(${factor.scale(it)})"
-            else
-                it
-        }
-        .let { if (4 < (nativeType.mapping as PrimitiveMapping).bytes && !it.startsWith('(')) "(int)$it" else it }
 
-    private fun PrintWriter.setRemaining(m: StructMember, offset: Int = 0, prefix: String = " ", suffix: String = "") {
-        // do not do this if the AutoSize parameter auto-sizes multiple members
-        val capacity = members.firstOrNull {
-            it.has<AutoSizeMember> { atLeastOne || (dependent.isEmpty() && reference == m.name) }
+    private val StructMember.autoSize: JavaExpr get() {
+        val type = nativeType as IntegerType
+        val count = Call("n$name", listOf(STRUCT_PARAM.ref))
+        val value = when {
+            type.unsigned && type.mapping.bytes == 1 -> Ref("Byte").call("toUnsignedInt", count)
+            type.unsigned && type.mapping.bytes == 2 -> Ref("Short").call("toUnsignedInt", count)
+            else -> count
         }
-        if (capacity != null) {
-            val autoSize = capacity.get<AutoSizeMember>()
-            val autoSizeExpression = "value.remaining()"
-                .let {
-                    if (autoSize.factor != null)
-                        "(${autoSize.factor.scaleInv(it)})"
-                    else
-                        it
-                }
-                .let { if ((capacity.nativeType.mapping as PrimitiveMapping).bytes < 4) "(${capacity.nativeType.javaMethodType})$it" else it }
-                .let { if (offset != 0) "$it - $offset" else it }
-
-            print(prefix)
-            print(if ((m has nullable || autoSize.optional) && m !is StructMemberArray) {
-                if (autoSize.atLeastOne || (m has nullable && autoSize.optional))
-                    "if (value != null) { n${capacity.name}($STRUCT, $autoSizeExpression); }"
-                else
-                    "n${capacity.name}($STRUCT, value == null ? 0 : $autoSizeExpression);"
-            } else
-                "n${capacity.name}($STRUCT, $autoSizeExpression);"
-            )
-            print(suffix)
+        val factor = if (has<AutoSizeMember>()) get<AutoSizeMember>().factor else null
+        return when {
+            factor != null -> factor.scale(value)
+            type.mapping.bytes > 4 -> value.cast("int")
+            else -> value
         }
     }
 
-    private fun PrintWriter.generateStaticSetters(
+    /** All accessors use the same traversal and naming rules for anonymous structs and unions. */
+    private fun JavaWriter.generateAccessors(
+        mode: AccessMode,
         members: Sequence<StructMember>,
-        parentStruct: Struct? = null,
-        parentMember: String = "",
+        setters: Boolean,
+        parent: Struct? = null,
+        parentName: String = "",
         parentField: String = ""
     ) {
-        members.forEach {
-            val setter = it.field(parentMember)
-            val field = getFieldOffset(it, parentStruct, parentField)
-            val access = if (it.public) "public " else ""
+        for (member in members) {
+            val name = member.field(parentName)
+            val field = if (mode == AccessMode.STATIC) getFieldOffset(member, parent, parentField) else member.fieldName(parentField)
+            if (member.isNestedStructDefinition) {
+                val anonymous = member.name === ANONYMOUS
+                generateAccessors(mode, member.nestedMembers, setters, (member.nativeType as StructType).definition,
+                    if (anonymous) parentName else name, if (anonymous) parentField else field)
+                continue
+            }
 
-            if (it.isNestedStruct) {
-                val nestedStruct = (it.nativeType as StructType).definition
-                val structType = nestedStruct.className
-                if (structType === ANONYMOUS)
-                    generateStaticSetters(
-                        it.nestedMembers, nestedStruct,
-                        if (it.name === ANONYMOUS) parentMember else setter,
-                        if (it.name === ANONYMOUS) parentField else field
-                    )
-                else {
-                    if (it.public)
-                        println("$t/** Unsafe version of {@link #$setter($structType) $setter}. */")
-                    println("${t}${access}static void n$setter(long $STRUCT, $structType value) { memCopy(value.$ADDRESS, $STRUCT + $field, $structType.SIZEOF); }")
-                }
+            val accessor = Accessor(this, mode, member, name, field)
+            if (mode == AccessMode.STATIC) {
+                if (setters) accessor.staticSetter() else accessor.staticGetter()
             } else {
-                // Setter
-
-                if (it !is StructMemberArray && !it.nativeType.isPointerData) {
-                    if (it.nativeType is WrappedPointerType) {
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$setter(${it.nativeType.javaMethodType}) $setter}. */")
-                        println("${t}${access}static void n$setter(long $STRUCT, ${it.nullable(it.nativeType.javaMethodType)} value) { memPutAddress($STRUCT + $field, ${it.addressValue}); }")
-                    } else {
-                        val javaType = it.nativeType.nativeMethodTypeData
-
-                        if (it.public)
-                            println(
-                                if (it.has<AutoSizeMember>())
-                                    "$t/** Sets the specified value to the {@code ${it.name}} field of the specified {@code struct}. */"
-                                else
-                                    "$t/** Unsafe version of {@link #$setter(${if (it.nativeType.mapping.isPseudoBoolean()) "boolean" else javaType}) $setter}. */"
-                            )
-                        if (it.setter != null) {
-                            println("${t}${access}static void n$setter(long $STRUCT, $javaType value) { ${it.setter}; }")
-                        } else if (it.bits != -1) {
-                            it.error("Custom bit-fields require a setter")
-                        } else {
-                            print("${t}${access}static void n$setter(long $STRUCT, $javaType value) { ${getBufferMethod("Put", it, javaType)}$STRUCT + $field, ")
-                            print(
-                                when {
-                                    javaType == "boolean"
-                                         -> "value ? (byte)1 : (byte)0"
-                                    it.nativeType.mapping === PointerMapping.OPAQUE_POINTER
-                                         -> it.pointerValue
-                                    else -> "value"
-                                }
-                            )
-                            println("); }")
-                        }
-                    }
-                }
-
-                // Alternative setters
-
-                if (it is StructMemberArray) {
-                    if (it.nativeType.dereference is StructType) {
-                        val structType = it.nativeType.javaMethodType
-                        if (it.nativeType is PointerType<*>) {
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$setter(PointerBuffer) $setter}. */")
-                            println("${t}${access}static void n$setter(long $STRUCT, PointerBuffer value) {")
-                            if (Module.CHECKS)
-                                println("$t${t}if (CHECKS) { checkGT(value, ${it.size}); }")
-                            println("$t${t}memCopy(memAddress(value), $STRUCT + $field, value.remaining() * POINTER_SIZE);")
-                            setRemaining(it, prefix = "$t$t", suffix = "\n")
-                            println("$t}")
-                            val structTypeIndexed = "$structType${if (getReferenceMember<AutoSizeIndirect>(it.name) == null) "" else ".Buffer"}"
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$setter(int, $structTypeIndexed) $setter}. */")
-                            println("${t}${access}static void n$setter(long $STRUCT, int index, ${it.nullable(structTypeIndexed)} value) {")
-                            println("$t${t}memPutAddress($STRUCT + $field + check(index, ${it.size}) * POINTER_SIZE, ${it.addressValue});")
-                            println("$t}")
-                        } else {
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$setter($structType.Buffer) $setter}. */")
-                            println("${t}${access}static void n$setter(long $STRUCT, $structType.Buffer value) {")
-                            if (Module.CHECKS)
-                                println("$t${t}if (CHECKS) { checkGT(value, ${it.size}); }")
-                            println("$t${t}memCopy(value.$ADDRESS, $STRUCT + $field, value.remaining() * $structType.SIZEOF);")
-                            setRemaining(it, prefix = "$t$t", suffix = "\n")
-                            println("$t}")
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$setter(int, $structType) $setter}. */")
-                            println("${t}${access}static void n$setter(long $STRUCT, int index, $structType value) {")
-                            println("$t${t}memCopy(value.$ADDRESS, $STRUCT + $field + check(index, ${it.size}) * $structType.SIZEOF, $structType.SIZEOF);")
-                            println("$t}")
-                        }
-                    } else if (it.nativeType is CharType) {
-                        val mapping = it.nativeType.mapping as PrimitiveMapping
-                        val byteSize = if (mapping.bytes == 1) it.size else "${it.size} * ${mapping.bytes}"
-                        val nullTerminated = getReferenceMember<AutoSizeMember>(it.name) == null || it.has(NullTerminatedMember)
-
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$setter(ByteBuffer) $setter}. */")
-                        println("${t}${access}static void n$setter(long $STRUCT, ByteBuffer value) {")
-                        if (Module.CHECKS) {
-                            println("$t${t}if (CHECKS) {")
-                            if (nullTerminated) {
-                                println("$t$t${t}checkNT${mapping.bytes}(value);")
-                            }
-                            println("$t$t${t}checkGT(value, $byteSize);")
-                            println("$t$t}")
-                        }
-                        println("$t${t}memCopy(memAddress(value), $STRUCT + $field, value.remaining());")
-                        setRemaining(it, if (nullTerminated) mapping.bytes else 0, prefix = "$t$t", suffix = "\n")
-                        println("$t}")
-                    } else {
-                        val mapping = it.primitiveMapping
-                        val bufferType = mapping.toPointer.javaMethodName
-
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$setter($bufferType) $setter}. */")
-                        println("${t}${access}static void n$setter(long $STRUCT, $bufferType value) {")
-                        if (Module.CHECKS)
-                            println("$t${t}if (CHECKS) { checkGT(value, ${it.size}); }")
-                        println("$t${t}memCopy(memAddress(value), $STRUCT + $field, value.remaining() * ${mapping.bytesExpression});")
-                        setRemaining(it, prefix = "$t$t", suffix = "\n")
-                        println("$t}")
-
-                        val javaType = it.nativeType.nativeMethodTypeData
-
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$setter(int, ${it.nativeType.javaMethodType}) $setter}. */")
-                        println("${t}${access}static void n$setter(long $STRUCT, int index, $javaType value) {")
-                        println("$t$t${getBufferMethod("Put", it, javaType)}$STRUCT + $field + check(index, ${it.size}) * ${mapping.bytesExpression}, ${
-                            when {
-                                javaType == "boolean"
-                                     -> "value ? (byte)1 : (byte)0"
-                                else -> "value"
-                            }
-                        });")
-                        println("$t}")
-                    }
-                } else if (it.nativeType is CharSequenceType) {
-                    val mapping = it.nativeType.charMapping
-                    val nullTerminated = getReferenceMember<AutoSizeMember>(it.name) == null || it.has(NullTerminatedMember)
-
-                    if (it.public)
-                        println("$t/** Unsafe version of {@link #$setter(ByteBuffer) $setter}. */")
-                    println("${t}${access}static void n$setter(long $STRUCT, ${it.nullable("ByteBuffer")} value) {")
-                    if (Module.CHECKS && nullTerminated)
-                        println("$t${t}if (CHECKS) { checkNT${mapping.bytes}${if (it.isNullable) "Safe" else ""}(value); }")
-                    println("$t${t}memPutAddress($STRUCT + $field, ${it.memAddressValue});")
-                    setRemaining(it, prefix = "$t$t", suffix = "\n")
-                    println("$t}")
-                } else if (it.nativeType.isPointerData) {
-                    val paramType = it.nativeType.javaMethodType
-                    if (it.nativeType.dereference is StructType) {
-                        if (it.isStructBuffer) {
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$setter($paramType.Buffer) $setter}. */")
-                            print("${t}${access}static void n$setter(long $STRUCT, ${it.nullable("$paramType.Buffer")} value) { memPutAddress($STRUCT + $field, ${it.addressValue});")
-                            setRemaining(it)
-                            println(" }")
-                        } else {
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$setter($paramType) $setter}. */")
-                            println("${t}${access}static void n$setter(long $STRUCT, ${it.nullable(paramType)} value) { memPutAddress($STRUCT + $field, ${it.addressValue}); }")
-                        }
-                    } else {
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$setter($paramType) $setter}. */")
-                        print("${t}${access}static void n$setter(long $STRUCT, ${it.nullable(paramType)} value) { memPutAddress($STRUCT + $field, ${it.memAddressValue});")
-                        setRemaining(it)
-                        println(" }")
-                    }
-                }
+                if (setters) accessor.setter() else accessor.getter()
             }
         }
     }
 
-    private fun StructMember.annotate(
-        type: String,
-        nativeType: DataType = if (this is StructMemberArray) this.arrayType else this.nativeType
-    ) = nullable(nativeType.annotate(type), nativeType)
-
-    private fun StructMember.nullable(type: String, nativeType: DataType = this.nativeType) =
-        if (nativeType.isReference && isNullable && nativeType !is CArrayType<*> && type != "long") {
-            type.nullable
-        } else {
-            type
-        }
-
-    private fun StructMember.construct(type: String) = if (nativeType.isReference && isNullable) {
-        "$type.createSafe"
-    } else {
-        "$type.create"
-    }
-
-    private fun StructMember.mem(type: String) = if (nativeType.isReference && isNullable && this !is StructMemberArray) {
-        "mem${type}Safe"
-    } else {
-        "mem$type"
-    }
-
-    private fun PrintWriter.generateSetters(
-        accessMode: AccessMode,
-        members: Sequence<StructMember>,
-        parentSetter: String = "",
-        parentMember: String = ""
+    private inner class Accessor(
+        val writer: JavaWriter,
+        val mode: AccessMode,
+        val member: StructMember,
+        val name: String,
+        val field: String
     ) {
-        val n = if (accessMode === AccessMode.INSTANCE) "n" else "$className.n"
-        members.forEach {
-            val setter = it.field(parentSetter)
-            val member = it.fieldName(parentMember)
+        private val type = member.nativeType
+        private val indent get() = mode.indent
+        private val owner get() = if (mode == AccessMode.INSTANCE) className else "$className.Buffer"
+        private val target get() = if (mode == AccessMode.INSTANCE) "n$name" else "$className.n$name"
+        private val arrayType get() = (member as? StructMemberArray)?.arrayType ?: type
+        private val indirect get() = getReferenceMember<AutoSizeIndirect>(member.name)
+        private val structElement get() = type.javaMethodType + if (indirect == null) "" else ".Buffer"
+        private val nullTerminated get() = getReferenceMember<AutoSizeMember>(member.name) == null || member.has(NullTerminatedMember)
 
-            val indent = accessMode.indent
-            val overrides = alias != null /*
-                TODO: forward declarations have no members (see VkPhysicalDeviceBufferDeviceAddressFeaturesEXT)
-                && alias.members.any { parentMember -> parentMember.name == it.name }
-            */
+        private fun nullable(java: String) = type.isReference && member.isNullable && java != "long"
 
-            val returnType = if (accessMode === AccessMode.INSTANCE)
-                className
-            else
-                "$className.Buffer"
+        private fun emit(method: JavaMethod) = writer.render(method, indent, accessor = true)
 
-            if (it.isNestedStruct) {
-                val nestedStruct = (it.nativeType as StructType).definition
-                val structType = nestedStruct.className
-                if (structType === ANONYMOUS)
-                    generateSetters(
-                        accessMode,
-                        it.nestedMembers,
-                        if (it.name === ANONYMOUS) parentSetter else setter,
-                        if (it.name === ANONYMOUS) parentMember else member
-                    )
-                else {
-                    printSetterJavadoc(it, indent, "Copies the specified {@link $structType} to the #member field.")
-                    if (overrides) println("$indent@Override")
-                    println("${indent}public $returnType $setter(${it.annotate(structType)} value) { $n$setter($ADDRESS, value); return this; }")
-                    if (nestedStruct.mutable) {
-                        printSetterJavadoc(it, indent, "Passes the #member field to the specified {@link java.util.function.Consumer Consumer}.")
-                        if (overrides) println("$indent@Override")
-                        println("${indent}public $className${if (accessMode === AccessMode.INSTANCE) "" else ".Buffer"} $setter(java.util.function.Consumer<$structType> consumer) { consumer.accept($setter()); return this; }")
-                    }
-                }
-            } else {
-                // Setter
-
-                if (it !is StructMemberArray && !it.nativeType.isPointerData) {
-                    printSetterJavadoc(it, indent, "Sets the specified value to the #member field.")
-                    if (overrides) println("$indent@Override")
-                    println("${indent}public $returnType $setter(${it.annotate(it.nativeType.javaMethodType)} value) { $n$setter($ADDRESS, ${if (it.nativeType.mapping.isPseudoBoolean()) 
-                        "value ? 1 : 0".let { expr ->
-                            if (it.nativeType.mapping == PrimitiveMapping.BOOLEAN2) "(short)($expr)" else expr
-                        }
-                    else "value"
-                    }); return this; }")
-                }
-
-                // Alternative setters
-
-                if (it is StructMemberArray) {
-                    if (it.nativeType.dereference is StructType) {
-                        val nestedStruct: Struct
-                        val structType = it.nativeType.javaMethodType
-                        val retType = "$structType${if (getReferenceMember<AutoSizeIndirect>(it.name) == null) "" else ".Buffer"}"
-                        if (it.nativeType is PointerType<*>) {
-                            nestedStruct = (it.nativeType.dereference as StructType).definition
-
-                            printSetterJavadoc(it, indent, "Copies the specified {@link PointerBuffer} to the #member field.")
-                            if (overrides) println("$indent@Override")
-                            println("${indent}public $returnType $setter(${it.annotate("PointerBuffer")} value) { $n$setter($ADDRESS, value); return this; }")
-                            printSetterJavadoc(it, indent, "Copies the address of the specified {@link $retType} at the specified index of the #member field.")
-                        } else {
-                            nestedStruct = (it.nativeType as StructType).definition
-
-                            printSetterJavadoc(it, indent, "Copies the specified {@link $structType.Buffer} to the #member field.")
-                            if (overrides) println("$indent@Override")
-                            println("${indent}public $returnType $setter(${it.annotate("$structType.Buffer")} value) { $n$setter($ADDRESS, value); return this; }")
-                            printSetterJavadoc(it, indent, "Copies the specified {@link $structType} at the specified index of the #member field.")
-                        }
-                        if (overrides) println("$indent@Override")
-                        println("${indent}public $returnType $setter(int index, ${it.annotate(retType, it.nativeType)} value) { $n$setter($ADDRESS, index, value); return this; }")
-
-                        if (nestedStruct.mutable) {
-                            if (it.nativeType !is PointerType<*>) {
-                                printSetterJavadoc(it, indent, "Passes the #member field to the specified {@link java.util.function.Consumer Consumer}.")
-                                if (overrides) println("$indent@Override")
-                                println("${indent}public $className${if (accessMode === AccessMode.INSTANCE) "" else ".Buffer"} $setter(java.util.function.Consumer<$structType.Buffer> consumer) { consumer.accept($setter()); return this; }")
-                            }
-                            printSetterJavadoc(it, indent, "Passes the element at {@code index} of the #member field to the specified {@link java.util.function.Consumer Consumer}.")
-                            if (overrides) println("$indent@Override")
-                            println("${indent}public $className${if (accessMode === AccessMode.INSTANCE) "" else ".Buffer"} $setter(int index, java.util.function.Consumer<${if (it.isNullable) retType.nullable else retType}> consumer) { consumer.accept($setter(index)); return this; }")
-                        }
-                    } else if (it.nativeType is CharType) {
-                        printSetterJavadoc(it, indent, "Copies the specified encoded string to the #member field.")
-                        if (overrides) println("$indent@Override")
-                        println("${indent}public $returnType $setter(${it.annotate("ByteBuffer")} value) { $n$setter($ADDRESS, value); return this; }")
-                    } else {
-                        val bufferType = it.primitiveMapping.toPointer.javaMethodName
-                        printSetterJavadoc(it, indent, "Copies the specified {@link $bufferType} to the #member field.")
-                        if (overrides) println("$indent@Override")
-                        println("${indent}public $returnType $setter(${it.annotate(bufferType)} value) { $n$setter($ADDRESS, value); return this; }")
-                        printSetterJavadoc(it, indent, "Sets the specified value at the specified index of the #member field.")
-                        if (overrides) println("$indent@Override")
-                        println("${indent}public $returnType $setter(int index, ${it.annotate(it.nativeType.javaMethodType, it.nativeType)} value) { $n$setter($ADDRESS, index, ${
-                            if (it.nativeType.isPointerData) "memAddressSafe(value)" else "value"
-                        }); return this; }")
-                    }
-                } else if (it.nativeType is CharSequenceType) {
-                    printSetterJavadoc(it, indent, "Sets the address of the specified encoded string to the #member field.")
-                    if (overrides) println("$indent@Override")
-                    println("${indent}public $returnType $setter(${it.annotate("ByteBuffer")} value) { $n$setter($ADDRESS, value); return this; }")
-                } else if (it.nativeType.isPointerData) {
-                    val pointerType = it.nativeType.javaMethodType
-                    if ((it.nativeType as PointerType<*>).elementType is StructType && it.isStructBuffer) {
-                        printSetterJavadoc(it, indent, "Sets the address of the specified {@link $pointerType.Buffer} to the #member field.")
-                        if (overrides) println("$indent@Override")
-                        println("${indent}public $returnType $setter(${it.annotate("$pointerType.Buffer")} value) { $n$setter($ADDRESS, value); return this; }")
-                    } else {
-                        printSetterJavadoc(it, indent, "Sets the address of the specified {@link $pointerType} to the #member field.")
-                        if (overrides) println("$indent@Override")
-                        println("${indent}public $returnType $setter(${it.annotate(pointerType)} value) { $n$setter($ADDRESS, value); return this; }")
-                    }
-                }
-
-                if (it.has<Expression>()) {
-                    val javadoc: String
-                    val expression = it.get<Expression>().value.let { expression ->
-                        if (expression.startsWith("#")) {
-                            if (expression.endsWith(')')) {
-                                throw NotImplementedError()
-                            }
-                            val token = Generator.tokens[module]!![expression.substring(1)]!!
-                            javadoc = processDocumentation("Sets the $expression value to the \\#member field.")
-                            token
-                        } else {
-                            javadoc = "Sets the default value to the #member field."
-                            expression
-                        }
-                    }
-                    printSetterJavadoc(it, indent, javadoc)
-                    if (overrides) println("$indent@Override")
-                    println("${indent}public $returnType $setter\$Default() { return $setter(${expression.replace('#', '.')}); }")
-                }
-
-                if (it.has<PointerSetter>()) {
-                    val pointerSetter = it.get<PointerSetter>()
-                    pointerSetter.types.forEach { type ->
-                        val hasOverrideAnnotation = overrides && alias[member].let { member ->
-                            member.has<PointerSetter>() && member.get<PointerSetter>().types.contains(type)
-                        }
-                        if (pointerSetter.prepend) {
-                            printSetterJavadoc(it, indent, "Prepends the specified {@link $type} value to the {@code $setter} chain.")
-                            if (hasOverrideAnnotation) println("$indent@Override")
-                            println("${indent}public $returnType $setter($type value) { return this.$setter(value.${pointerSetter.targetSetter ?: setter}(this.$setter()).address()); }")
-                        } else {
-                            printSetterJavadoc(it, indent, "Sets the address of the specified {@link $type} value to the #member field.")
-                            if (hasOverrideAnnotation) println("$indent@Override")
-                            println("${indent}public $returnType $setter($type value) { return $setter(value.address()); }")
-                        }
-                    }
-                }
-            }
+        private fun read(
+            java: String,
+            doc: String,
+            param: JavaParameter? = null,
+            native: DataType = type,
+            suffix: String = "",
+            asBoolean: Boolean = false
+        ) {
+            writer.println("$indent/** @return ${doc.replace("#member", "{@code $field}")} */")
+            val args = if (param == null) listOf(STRUCT_ADDRESS) else listOf(STRUCT_ADDRESS, param.ref)
+            val call = Call(target + suffix, args)
+            val value = if (asBoolean) call.binary("!=", zero) else call
+            val result = JavaType(java, nullable(java) && !(member is StructMemberArray && java == "PointerBuffer"), native)
+            emit(JavaMethod(name + suffix, result, listOfNotNull(param), "public ", listOf(JavaStatement.Return(value))))
         }
-    }
 
-    private fun PrintWriter.generateStaticGetters(
-        members: Sequence<StructMember>,
-        parentStruct: Struct? = null,
-        parentGetter: String = "",
-        parentField: String = ""
-    ) {
-        members.forEach {
-            val getter = it.field(parentGetter)
-            val field = getFieldOffset(it, parentStruct, parentField)
-            val access = if (it.public) "public " else ""
-
-            if (it.isNestedStruct) {
-                val nestedStruct = (it.nativeType as StructType).definition
-                val structType = nestedStruct.className
-                if (structType === ANONYMOUS)
-                    generateStaticGetters(
-                        it.nestedMembers, nestedStruct,
-                        if (it.name === ANONYMOUS) parentGetter else getter,
-                        if (it.name === ANONYMOUS) parentField else field
-                    )
-                else {
-                    if (it.public)
-                        println("$t/** Unsafe version of {@link #$getter}. */")
-                    println("${t}${access}static $structType n$getter(long $STRUCT) { return $structType.create($STRUCT + $field); }")
+        fun getter() {
+            val java = type.javaMethodType
+            when {
+                member.isNestedStruct -> read(java, "a {@link $java} view of the #member field.")
+                member is StructMemberArray -> arrayGetters(member)
+                type is CharSequenceType -> {
+                    read("ByteBuffer", "a {@link ByteBuffer} view of the null-terminated string pointed to by the #member field.")
+                    read("String", "the null-terminated string pointed to by the #member field.", suffix = "String")
                 }
-            } else {
-                // Getter
-
-                if (it !is StructMemberArray && !it.nativeType.isPointerData) {
-                    if (it.public)
-                        println("$t/** Unsafe version of {@link #$getter}. */")
-                    if (it.nativeType is FunctionType) {
-                        println("${t}${access}static ${it.nullable(it.nativeType.className)} n$getter(long $STRUCT) { return ${it.construct(it.nativeType.className)}(memGetAddress($STRUCT + $field)); }")
-                    } else if (it.getter != null) {
-                        println("${t}${access}static ${it.nativeType.nativeMethodTypeData} n$getter(long $STRUCT) { return ${it.getter}; }")
-                    } else if (it.bits != -1) {
-                        it.error("Custom bit-fields require a getter")
-                    } else {
-                        val javaType = it.nativeType.nativeMethodTypeData
-
-                        print("${t}${access}static $javaType n$getter(long $STRUCT) { return ${getBufferMethod("Get", it, javaType)}$STRUCT + $field)")
-                        if (it.nativeType.mapping === PrimitiveMapping.BOOLEAN)
-                            print(" != 0")
-                        println("; }")
-                    }
+                type.isPointerData -> {
+                    val struct = type.dereference is StructType
+                    val buffer = struct && member.isStructBuffer
+                    val result = if (buffer) "$java.Buffer" else java
+                    val kind = if (buffer) "struct array" else if (struct) "struct" else "data"
+                    val capacity = (!struct || buffer) && getReferenceMember<AutoSizeMember>(member.name) == null && !member.has<Check>()
+                    read(result, "a {@link $result} view of the $kind pointed to by the #member field.", if (capacity) CAPACITY_PARAM else null)
                 }
-
-                // Alternative getters
-
-                if (it is StructMemberArray) {
-                    if (it.nativeType.dereference is StructType) {
-                        val nestedStruct = it.nativeType.javaMethodType
-                        val capacity = getAutoSizeExpression(it.name) ?: it.size
-                        if (it.nativeType is PointerType<*>) {
-                            val autoSizeIndirect = getReferenceMember<AutoSizeIndirect>(it.name)
-
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$getter}. */")
-                            println("${t}${access}static PointerBuffer n$getter(long $STRUCT) { return ${it.mem("PointerBuffer")}($STRUCT + $field, $capacity); }")
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$getter(int) $getter}. */")
-                            println("${t}${access}static ${it.nullable("$nestedStruct${if (autoSizeIndirect == null) "" else ".Buffer"}")} n$getter(long $STRUCT, int index) {")
-                            println("$t${t}return ${it.construct(nestedStruct)}(memGetAddress($STRUCT + $field + check(index, $capacity) * POINTER_SIZE)${
-                                if (autoSizeIndirect == null) "" else ", n${autoSizeIndirect.name}($STRUCT)"
-                            });")
-                            println("$t}")
-                        } else {
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$getter}. */")
-                            println("${t}${access}static $nestedStruct.Buffer n$getter(long $STRUCT) { return ${it.construct(nestedStruct)}($STRUCT + $field, $capacity); }")
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$getter(int) $getter}. */")
-                            println("${t}${access}static ${it.nullable(nestedStruct)} n$getter(long $STRUCT, int index) {")
-                            println("$t${t}return ${it.construct(nestedStruct)}($STRUCT + $field + check(index, $capacity) * $nestedStruct.SIZEOF);")
-                            println("$t}")
-                        }
-                    } else if (it.nativeType is CharType) {
-                        val mapping = it.nativeType.mapping
-                        val capacity = getAutoSizeExpression(it.name) ?: it.getCheckExpression()
-                        val byteSize = capacity ?: if (mapping.bytes == 1) it.size else "${it.size} * ${mapping.bytes}"
-
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$getter}. */")
-                        println("${t}${access}static ByteBuffer n$getter(long $STRUCT) { return memByteBuffer($STRUCT + $field, $byteSize); }")
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #${getter}String}. */")
-                        println("${t}${access}static String n${getter}String(long $STRUCT) { return mem${mapping.charset}(${if (capacity != null) "n$getter($STRUCT)" else "$STRUCT + $field"}); }")
-                    } else {
-                        val mapping = it.primitiveMapping
-                        val bufferType = mapping.toPointer.javaMethodName
-
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$getter}. */")
-                        println("${t}${access}static $bufferType n$getter(long $STRUCT) { return ${it.mem(bufferType)}($STRUCT + $field, ${getAutoSizeExpression(it.name) ?: it.size}); }")
-
-                        val javaType = it.nativeType.nativeMethodTypeData
-
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$getter(int) $getter}. */")
-                        println("${t}${access}static $javaType n$getter(long $STRUCT, int index) {")
-                        print("$t${t}return ${getBufferMethod("Get", it, javaType)}$STRUCT + $field + check(index, ${it.size}) * ${mapping.bytesExpression})")
-                        if (it.nativeType.mapping === PrimitiveMapping.BOOLEAN)
-                            print(" != 0")
-                        println(";\n$t}")
-                    }
-                } else if (it.nativeType is CharSequenceType) {
-                    val mapping = it.nativeType.charMapping
-                    if (it.public)
-                        println("$t/** Unsafe version of {@link #$getter}. */")
-                    val capacity = getAutoSizeExpression(it.name)
-                    if (capacity == null) {
-                        println("${t}${access}static ${it.nullable("ByteBuffer")} n$getter(long $STRUCT) { return ${it.mem("ByteBufferNT${mapping.bytes}")}(memGetAddress($STRUCT + $field)); }")
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #${getter}String}. */")
-                        println("${t}${access}static ${it.nullable("String")} n${getter}String(long $STRUCT) { return ${it.mem(mapping.charset)}(memGetAddress($STRUCT + $field)); }")
-                    } else {
-                        println("${t}${access}static ${it.nullable("ByteBuffer")} n$getter(long $STRUCT) { return ${it.mem("ByteBuffer")}(memGetAddress($STRUCT + $field), $capacity); }")
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #${getter}String}. */")
-                        println("${t}${access}static ${it.nullable("String")} n${getter}String(long $STRUCT) { return ${it.mem(mapping.charset)}(memGetAddress($STRUCT + $field), $capacity); }")
-                    }
-                } else if (it.nativeType.isPointerData) {
-                    val returnType = it.nativeType.javaMethodType
-                    if (it.nativeType.dereference is StructType) {
-                        if (it.public)
-                            println("$t/** Unsafe version of {@link #$getter}. */")
-                        println(if (it.isStructBuffer) {
-                            val capacity = getAutoSizeExpression(it.name) ?: it.getCheckExpression()
-
-                            if (capacity == null)
-                                "${t}${access}static ${it.nullable("$returnType.Buffer")} n$getter(long $STRUCT, int $BUFFER_CAPACITY_PARAM) { return ${it.construct(returnType)}(memGetAddress($STRUCT + $field), $BUFFER_CAPACITY_PARAM); }"
-                            else
-                                "${t}${access}static ${it.nullable("$returnType.Buffer")} n$getter(long $STRUCT) { return ${it.construct(returnType)}(memGetAddress($STRUCT + $field), $capacity); }"
-                        } else
-                            "${t}${access}static ${it.nullable(returnType)} n$getter(long $STRUCT) { return ${it.construct(returnType)}(memGetAddress($STRUCT + $field)); }"
-                        )
-                    } else {
-                        val capacity = getAutoSizeExpression(it.name) ?: it.getCheckExpression()
-
-                        if (capacity == null) {
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$getter(int) $getter}. */")
-                            println("${t}${access}static ${it.nullable(returnType)} n$getter(long $STRUCT, int $BUFFER_CAPACITY_PARAM) { return ${it.mem(returnType)}(memGetAddress($STRUCT + $field), $BUFFER_CAPACITY_PARAM); }")
-                        } else {
-                            if (it.public)
-                                println("$t/** Unsafe version of {@link #$getter() $getter}. */")
-                            println("${t}${access}static ${it.nullable(returnType)} n$getter(long $STRUCT) { return ${it.mem(returnType)}(memGetAddress($STRUCT + $field), $capacity); }")
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    private fun PrintWriter.generateGetterAnnotations(indent: String, member: StructMember, type: String, nativeType: NativeType = member.nativeType) {
-        nativeType.annotation(type).let {
-            if (it != null)
-                println("$indent$it")
-        }
-    }
-
-    private fun PrintWriter.generateGetters(
-        accessMode: AccessMode,
-        members: Sequence<StructMember>,
-        parentGetter: String = "",
-        parentMember: String = ""
-    ) {
-        val n = if (accessMode === AccessMode.INSTANCE) "n" else "$className.n"
-        members.forEach {
-            val getter = it.field(parentGetter)
-            val member = it.fieldName(parentMember)
-
-            val indent = accessMode.indent
-
-            if (it.isNestedStruct) {
-                val structType = it.nativeType.javaMethodType
-                if (structType === ANONYMOUS)
-                    generateGetters(
-                        accessMode,
-                        it.nestedMembers,
-                        if (it.name === ANONYMOUS) parentGetter else getter,
-                        if (it.name === ANONYMOUS) parentMember else member
-                    )
-                else {
-                    printGetterJavadoc(indent, "@return a {@link $structType} view of the #member field.", member)
-                    generateGetterAnnotations(indent, it, structType)
-                    println("${indent}public ${it.nullable(structType)} $getter() { return $n$getter($ADDRESS); }")
-                }
-            } else {
-                // Getter
-
-                if (it !is StructMemberArray && !it.nativeType.isPointerData) {
-                    val returnType = when (it.nativeType) {
-                        is FunctionType       -> it.nativeType.className
+                else -> {
+                    val result = when (type) {
+                        is FunctionType -> type.className
                         is WrappedPointerType -> "long"
-                        else                  -> it.nativeType.javaMethodType
+                        else -> java
                     }
-                    printGetterJavadoc(indent, "@return the value of the #member field.", member)
-                    generateGetterAnnotations(indent, it, returnType)
-                    println("${indent}public ${it.nullable(returnType)} $getter() { return $n$getter($ADDRESS)${if (it.nativeType.mapping.isPseudoBoolean()) " != 0" else ""}; }")
-                }
-
-                // Alternative getters
-
-                if (it is StructMemberArray) {
-                    if (it.nativeType.dereference is StructType) {
-                        val structType = it.nativeType.javaMethodType
-                        if (it.nativeType is PointerType<*>) {
-                            printGetterJavadoc(indent, "@return a {@link PointerBuffer} view of the #member field.", member)
-                            generateGetterAnnotations(indent, it, "PointerBuffer", it.arrayType)
-                            println("${indent}public PointerBuffer $getter() { return $n$getter($ADDRESS); }")
-
-                            val retType = "$structType${if (getReferenceMember<AutoSizeIndirect>(it.name) == null) "" else ".Buffer"}"
-                            printGetterJavadoc(indent, "@return a {@link $structType} view of the pointer at the specified index of the #member field.", member)
-                            generateGetterAnnotations(indent, it, retType)
-                            println("${indent}public ${it.nullable(retType)} $getter(int index) { return $n$getter($ADDRESS, index); }")
-                        } else {
-                            printGetterJavadoc(indent, "@return a {@link $structType}.Buffer view of the #member field.", member)
-                            generateGetterAnnotations(indent, it, "$structType.Buffer", it.arrayType)
-                            println("${indent}public ${it.nullable("$structType.Buffer")} $getter() { return $n$getter($ADDRESS); }")
-                            printGetterJavadoc(indent, "@return a {@link $structType} view of the struct at the specified index of the #member field.", member)
-                            generateGetterAnnotations(indent, it, structType)
-                            println("${indent}public ${it.nullable(structType)} $getter(int index) { return $n$getter($ADDRESS, index); }")
-                        }
-                    } else if (it.nativeType is CharType) {
-                        printGetterJavadoc(indent, "@return a {@link ByteBuffer} view of the #member field.", member)
-                        generateGetterAnnotations(indent, it, "ByteBuffer", it.arrayType)
-                        println("${indent}public ${it.nullable("ByteBuffer")} $getter() { return $n$getter($ADDRESS); }")
-                        printGetterJavadoc(indent, "@return the null-terminated string stored in the #member field.", member)
-                        generateGetterAnnotations(indent, it, "String", it.arrayType)
-                        println("${indent}public ${it.nullable("String")} ${getter}String() { return $n${getter}String($ADDRESS); }")
-                    } else {
-                        val bufferType = it.primitiveMapping.toPointer.javaMethodName
-                        printGetterJavadoc(indent, "@return a {@link $bufferType} view of the #member field.", member)
-                        generateGetterAnnotations(indent, it, bufferType, it.arrayType)
-                        println("${indent}public ${it.nullable(bufferType)} $getter() { return $n$getter($ADDRESS); }")
-                        printGetterJavadoc(indent, "@return the value at the specified index of the #member field.", member)
-                        generateGetterAnnotations(indent, it, it.nativeType.nativeMethodTypeData)
-                        println("${indent}public ${it.nullable(it.nativeType.nativeMethodTypeData)} $getter(int index) { return $n$getter($ADDRESS, index); }")
-                    }
-                } else if (it.nativeType is CharSequenceType) {
-                    printGetterJavadoc(indent, "@return a {@link ByteBuffer} view of the null-terminated string pointed to by the #member field.", member)
-                    generateGetterAnnotations(indent, it, "ByteBuffer")
-                    println("${indent}public ${it.nullable("ByteBuffer")} $getter() { return $n$getter($ADDRESS); }")
-                    printGetterJavadoc(indent, "@return the null-terminated string pointed to by the #member field.", member)
-                    generateGetterAnnotations(indent, it, "String")
-                    println("${indent}public ${it.nullable("String")} ${getter}String() { return $n${getter}String($ADDRESS); }")
-                } else if (it.nativeType.isPointerData) {
-                    val returnType = it.nativeType.javaMethodType
-                    if (it.nativeType.dereference is StructType) {
-                        if (it.isStructBuffer) {
-                            if (getReferenceMember<AutoSizeMember>(it.name) == null && !it.has<Check>()) {
-                                printGetterJavadoc(indent, "@return a {@link $returnType.Buffer} view of the struct array pointed to by the #member field.", member)
-                                generateGetterAnnotations(indent, it, "$returnType.Buffer")
-                                println("${indent}public ${it.nullable("$returnType.Buffer")} $getter(int $BUFFER_CAPACITY_PARAM) { return $n$getter($ADDRESS, $BUFFER_CAPACITY_PARAM); }")
-                            } else {
-                                printGetterJavadoc(indent, "@return a {@link $returnType.Buffer} view of the struct array pointed to by the #member field.", member)
-                                generateGetterAnnotations(indent, it, "$returnType.Buffer")
-                                println("${indent}public ${it.nullable("$returnType.Buffer")} $getter() { return $n$getter($ADDRESS); }")
-                            }
-                        } else {
-                            printGetterJavadoc(indent, "@return a {@link $returnType} view of the struct pointed to by the #member field.", member)
-                            generateGetterAnnotations(indent, it, returnType)
-                            println("${indent}public ${it.nullable(returnType)} $getter() { return $n$getter($ADDRESS); }")
-                        }
-                    } else {
-                        if (getReferenceMember<AutoSizeMember>(it.name) == null && !it.has<Check>()) {
-                            printGetterJavadoc(indent, "@return a {@link $returnType} view of the data pointed to by the #member field.", member)
-                            generateGetterAnnotations(indent, it, returnType)
-                            println("${indent}public ${it.nullable(returnType)} $getter(int $BUFFER_CAPACITY_PARAM) { return $n$getter($ADDRESS, $BUFFER_CAPACITY_PARAM); }")
-                        } else {
-                            printGetterJavadoc(indent, "@return a {@link $returnType} view of the data pointed to by the #member field.", member)
-                            generateGetterAnnotations(indent, it, returnType)
-                            println("${indent}public ${it.nullable(returnType)} $getter() { return $n$getter($ADDRESS); }")
-                        }
-                    }
+                    read(result, "the value of the #member field.", asBoolean = type.mapping.isPseudoBoolean())
                 }
             }
         }
-    }
 
-    private fun getBufferMethod(type: String, member: StructMember, javaType: String) = if (member.nativeType.isPointer)
-        "mem${type}Address("
-    else if (member.nativeType.mapping === PrimitiveMapping.CLONG) {
-        if (type == "Get" && member.nativeType is IntegerType && member.nativeType.unsigned)
-            "memGetCULong("
-        else
-            "mem${type}CLong("
-    } else
-        "mem$type${
-        bufferMethodMap[javaType] ?: throw UnsupportedOperationException("Unsupported struct member java type: $className.${member.name} ($javaType)")
-        }("
+        private fun arrayGetters(array: StructMemberArray) {
+            val native = array.arrayType
+            if (type.dereference is StructType) {
+                val java = type.javaMethodType
+                if (type is PointerType<*>) {
+                    read("PointerBuffer", "a {@link PointerBuffer} view of the #member field.", native = native)
+                    read(structElement, "a {@link $java} view of the pointer at the specified index of the #member field.", INDEX_PARAM)
+                } else {
+                    read("$java.Buffer", "a {@link $java}.Buffer view of the #member field.", native = native)
+                    read(java, "a {@link $java} view of the struct at the specified index of the #member field.", INDEX_PARAM)
+                }
+            } else if (type is CharType) {
+                read("ByteBuffer", "a {@link ByteBuffer} view of the #member field.", native = native)
+                read("String", "the null-terminated string stored in the #member field.", native = native, suffix = "String")
+            } else {
+                val buffer = array.primitiveMapping.toPointer.javaMethodName
+                read(buffer, "a {@link $buffer} view of the #member field.", native = native)
+                read(type.nativeMethodTypeData, "the value at the specified index of the #member field.", INDEX_PARAM)
+            }
+        }
+
+        private fun write(
+            doc: String,
+            params: List<JavaParameter>,
+            call: JavaExpr,
+            method: String = name,
+            delegate: Boolean = false,
+            overrides: Boolean = alias != null
+        ) {
+            writer.println("$indent/** ${doc.replace("#member", "{@code ${member.name}}")} */")
+            if (overrides) writer.println("$indent@Override")
+            val body = if (delegate) listOf(JavaStatement.Return(call)) else listOf(JavaStatement.Eval(call), returnThis)
+            emit(JavaMethod(method, JavaType(owner), params, "public ", body))
+        }
+
+        private fun set(java: String, doc: String, indexed: Boolean = false, value: JavaExpr = VALUE) {
+            val native = if (indexed) type else arrayType
+            val param = JavaParameter(JavaType(java, native !is CArrayType<*> && nullable(java), native), "value")
+            val params = if (indexed) listOf(INDEX_PARAM, param) else listOf(param)
+            val args = if (indexed) listOf(STRUCT_ADDRESS, INDEX_PARAM.ref, value) else listOf(STRUCT_ADDRESS, value)
+            write(doc, params, Call(target, args))
+        }
+
+        private fun consumer(java: String, indexed: Boolean = false) {
+            val subject = if (indexed) "the element at {@code index} of the" else "the"
+            val param = JavaParameter("java.util.function.Consumer<$java>", "consumer")
+            val params = if (indexed) listOf(INDEX_PARAM, param) else listOf(param)
+            val getter = Call(name, if (indexed) listOf(INDEX_PARAM.ref) else emptyList())
+            write("Passes $subject #member field to the specified {@link java.util.function.Consumer Consumer}.", params, param.ref.call("accept", getter))
+        }
+
+        fun setter() {
+            val java = type.javaMethodType
+            when {
+                member.isNestedStruct -> {
+                    set(java, "Copies the specified {@link $java} to the #member field.")
+                    if ((type as StructType).definition.mutable) consumer(java)
+                    return
+                }
+                member is StructMemberArray -> arraySetters(member)
+                type is CharSequenceType -> set("ByteBuffer", "Sets the address of the specified encoded string to the #member field.")
+                type.isPointerData -> {
+                    val param = if ((type as PointerType<*>).elementType is StructType && member.isStructBuffer) "$java.Buffer" else java
+                    set(param, "Sets the address of the specified {@link $param} to the #member field.")
+                }
+                else -> {
+                    val value = if (type.mapping.isPseudoBoolean()) {
+                        val integer = Conditional(VALUE, one, zero)
+                        if (type.mapping === PrimitiveMapping.BOOLEAN2) integer.cast("short") else integer
+                    } else VALUE
+                    set(java, "Sets the specified value to the #member field.", value = value)
+                }
+            }
+            if (member.has<Expression>()) defaultSetter(member.get())
+            if (member.has<PointerSetter>()) pointerSetters(member.get())
+        }
+
+        private fun arraySetters(array: StructMemberArray) {
+            val struct = type.dereference as? StructType
+            if (struct != null) {
+                val pointer = type is PointerType<*>
+                val buffer = if (pointer) "PointerBuffer" else "${type.javaMethodType}.Buffer"
+                val element = structElement
+                set(buffer, "Copies the specified {@link $buffer} to the #member field.")
+                val what = if (pointer) "the address of the" else "the"
+                set(element, "Copies $what specified {@link $element} at the specified index of the #member field.", indexed = true)
+                if (struct.definition.mutable) {
+                    if (!pointer) consumer(buffer)
+                    consumer(if (member.isNullable) element.nullable() else element, indexed = true)
+                }
+            } else if (type is CharType) {
+                set("ByteBuffer", "Copies the specified encoded string to the #member field.")
+            } else {
+                val buffer = array.primitiveMapping.toPointer.javaMethodName
+                set(buffer, "Copies the specified {@link $buffer} to the #member field.")
+                val value = if (type.isPointerData) MEMORY.call("memAddressSafe", VALUE) else VALUE
+                set(type.javaMethodType, "Sets the specified value at the specified index of the #member field.", indexed = true, value = value)
+            }
+        }
+
+        private fun defaultSetter(default: Expression) {
+            val doc = if (default.token == null) "Sets the default value to the #member field."
+                else processDocumentation("Sets the ${default.token} value to the \\#member field.")
+            write(doc, emptyList(), Call(name, listOf(default.memberValue(module))), "$name\$Default", delegate = true)
+        }
+
+        private fun pointerSetters(pointer: PointerSetter) {
+            for (java in pointer.types) {
+                val overrides = alias != null && alias[field].has<PointerSetter> { java in types }
+                val params = listOf(JavaParameter(java, "value"))
+                if (pointer.prepend) {
+                    val next = VALUE.call(pointer.targetSetter ?: name, thisRef.call(name))
+                    write("Prepends the specified {@link $java} value to the {@code $name} chain.", params,
+                        thisRef.call(name, next.call("address")), delegate = true, overrides = overrides)
+                } else {
+                    write("Sets the address of the specified {@link $java} value to the #member field.", params,
+                        Call(name, listOf(VALUE.call("address"))), delegate = true, overrides = overrides)
+                }
+            }
+        }
+
+        // Static accessors operate on a raw struct address.
+        private val address get() = STRUCT_PARAM.ref.binary("+", Ref(field))
+        private val modifiers get() = if (member.public) "public static " else "static "
+        private val capacity get() = getAutoSizeExpression(member.name)
+        private val create get() = if (type.isReference && member.isNullable) "createSafe" else "create"
+
+        private fun indexedAddress(size: JavaExpr, stride: String) =
+            address.binary("+", CHECKS.call("check", INDEX_PARAM.ref, size).binary("*", Raw(stride)))
+
+        private fun memoryMethod(op: String): String {
+            val java = type.nativeMethodTypeData
+            val suffix = when {
+                type.isPointer -> "Address"
+                type.mapping === PrimitiveMapping.CLONG -> if (op == "Get" && type is IntegerType && type.unsigned) "CULong" else "CLong"
+                else -> bufferMethodMap[java] ?: member.error("Unsupported struct member java type: $java")
+            }
+            return "mem$op$suffix"
+        }
+
+        private fun bufferMethod(java: String) =
+            if (type.isReference && member.isNullable && member !is StructMemberArray) "mem${java}Safe" else "mem$java"
+
+        private fun load(at: JavaExpr): JavaExpr {
+            val value = MEMORY.call(memoryMethod("Get"), at)
+            return if (type.mapping === PrimitiveMapping.BOOLEAN) value.binary("!=", zero) else value
+        }
+
+        private fun loadField(
+            java: String,
+            value: JavaExpr,
+            param: JavaParameter? = null,
+            suffix: String = "",
+            nullable: Boolean = false
+        ) {
+            val getter = name + suffix
+            if (member.public) writer.println("$t/** Unsafe version of {@link #$getter(${param?.type?.name.orEmpty()}) $getter}. */")
+            val params = if (param == null) listOf(STRUCT_PARAM) else listOf(STRUCT_PARAM, param)
+            emit(JavaMethod("n$getter", JavaType(java, nullable), params, modifiers, listOf(JavaStatement.Return(value))))
+        }
+
+        fun staticGetter() {
+            val java = type.javaMethodType
+            when {
+                member.isNestedStruct -> loadField(java, Ref(java).call("create", address))
+                member is StructMemberArray -> staticArrayGetters(member)
+                type is FunctionType -> loadField(type.className, Ref(type.className).call(create, MEMORY.call("memGetAddress", address)),
+                    nullable = nullable(type.className))
+                type is CharSequenceType -> {
+                    val mapping = type.charMapping
+                    val pointer = MEMORY.call("memGetAddress", address)
+                    val length = capacity
+                    val args = if (length == null) listOf(pointer) else listOf(pointer, length)
+                    val buffer = if (length == null) "ByteBufferNT${mapping.bytes}" else "ByteBuffer"
+                    loadField("ByteBuffer", Call(bufferMethod(buffer), args, owner = MEMORY), nullable = nullable("ByteBuffer"))
+                    loadField("String", Call(bufferMethod(mapping.charset), args, owner = MEMORY), suffix = "String", nullable = nullable("String"))
+                }
+                type.isPointerData -> {
+                    val pointer = MEMORY.call("memGetAddress", address)
+                    if (type.dereference is StructType) {
+                        if (member.isStructBuffer) {
+                            val size = capacity ?: member.getCheckExpression()
+                            val result = Ref(java).call(create, pointer, size ?: CAPACITY_PARAM.ref)
+                            loadField("$java.Buffer", result, if (size == null) CAPACITY_PARAM else null, nullable = nullable(java))
+                        } else {
+                            loadField(java, Ref(java).call(create, pointer), nullable = nullable(java))
+                        }
+                    } else {
+                        val size = capacity ?: member.getCheckExpression()
+                        val result = MEMORY.call(bufferMethod(java), pointer, size ?: CAPACITY_PARAM.ref)
+                        loadField(java, result, if (size == null) CAPACITY_PARAM else null, nullable = nullable(java))
+                    }
+                }
+                member.getter != null -> loadField(type.nativeMethodTypeData, Raw(member.getter!!))
+                member.bits != -1 -> member.error("Custom bit-fields require a getter")
+                else -> loadField(type.nativeMethodTypeData, load(address))
+            }
+        }
+
+        private fun staticArrayGetters(array: StructMemberArray) {
+            val length = capacity
+            val size = length ?: Raw(array.size)
+            when {
+                type.dereference is StructType -> {
+                    val java = type.javaMethodType
+                    if (type is PointerType<*>) {
+                        loadField("PointerBuffer", MEMORY.call("memPointerBuffer", address, size))
+                        val pointer = MEMORY.call("memGetAddress", indexedAddress(size, "POINTER_SIZE"))
+                        val count = indirect
+                        val value = if (count == null) Ref(java).call(create, pointer) else
+                            Ref(java).call(create, pointer, Call("n${count.name}", listOf(STRUCT_PARAM.ref)))
+                        loadField(structElement, value, INDEX_PARAM, nullable = nullable(structElement))
+                    } else {
+                        loadField("$java.Buffer", Ref(java).call(create, address, size))
+                        loadField(java, Ref(java).call(create, indexedAddress(size, "$java.SIZEOF")), INDEX_PARAM, nullable = nullable(java))
+                    }
+                }
+                type is CharType -> {
+                    val mapping = type.mapping
+                    val count = length ?: member.getCheckExpression()
+                    val bytes = count ?: if (mapping.bytes == 1) size else size.binary("*", intLiteral(mapping.bytes))
+                    loadField("ByteBuffer", MEMORY.call("memByteBuffer", address, bytes))
+                    val source = if (count == null) address else Call("n$name", listOf(STRUCT_PARAM.ref))
+                    loadField("String", MEMORY.call("mem${mapping.charset}", source), suffix = "String")
+                }
+                else -> {
+                    val mapping = array.primitiveMapping
+                    val buffer = mapping.toPointer.javaMethodName
+                    loadField(buffer, MEMORY.call(bufferMethod(buffer), address, size))
+                    loadField(type.nativeMethodTypeData, load(indexedAddress(Raw(array.size), mapping.bytesExpression)), INDEX_PARAM)
+                }
+            }
+        }
+
+        private fun valueAddress(buffer: Boolean = false) = when {
+            member.isNullable -> MEMORY.call("memAddressSafe", VALUE)
+            buffer -> MEMORY.call("memAddress", VALUE)
+            else -> VALUE.call("address")
+        }
+
+        private fun store(at: JavaExpr): JavaExpr {
+            val value = when {
+                type.nativeMethodTypeData == "boolean" -> Conditional(VALUE, one.cast("byte"), zero.cast("byte"))
+                type.mapping === PointerMapping.OPAQUE_POINTER && member !is StructMemberArray && Module.CHECKS && !member.has(nullable) ->
+                    CHECKS.call("check", VALUE)
+                else -> VALUE
+            }
+            return MEMORY.call(memoryMethod("Put"), at, value)
+        }
+
+        private fun storeField(
+            java: String,
+            value: JavaExpr,
+            indexed: Boolean = false,
+            nullable: Boolean = false,
+            checks: JavaStatement? = null,
+            updateSize: Boolean = false,
+            offset: Int = 0,
+            linkType: String = java
+        ) {
+            if (member.public) {
+                val link = if (indexed) "int, $linkType" else linkType
+                writer.println(if (member.has<AutoSizeMember>() && member !is StructMemberArray && !type.isPointerData)
+                    "$t/** Sets the specified value to the {@code ${member.name}} field of the specified {@code struct}. */"
+                else
+                    "$t/** Unsafe version of {@link #$name($link) $name}. */")
+            }
+            val param = JavaParameter(JavaType(java, nullable), "value")
+            val params = if (indexed) listOf(STRUCT_PARAM, INDEX_PARAM, param) else listOf(STRUCT_PARAM, param)
+            val body = buildList {
+                if (checks != null) add(checks)
+                exec(value)
+                if (updateSize) updateRemaining(this, offset)
+            }
+            emit(JavaMethod("n$name", JavaType("void"), params, modifiers, body))
+        }
+
+        /** Only infer the count when this member determines it unambiguously. */
+        private fun updateRemaining(body: JavaBlock, offset: Int) {
+            val count = members.firstOrNull {
+                it.has<AutoSizeMember> { atLeastOne || (dependent.isEmpty() && reference == member.name) }
+            } ?: return
+            val auto = count.get<AutoSizeMember>()
+            var size: JavaExpr = VALUE.call("remaining")
+            if (auto.factor != null) size = auto.factor.scaleInv(size)
+            if ((count.nativeType.mapping as PrimitiveMapping).bytes < 4) size = size.cast(count.nativeType.javaMethodType)
+            if (offset != 0) size = size.binary("-", intLiteral(offset))
+
+            val nullableValue = (member has nullable || auto.optional) && member !is StructMemberArray
+            val skipNull = nullableValue && (auto.atLeastOne || (member has nullable && auto.optional))
+            if (nullableValue && !skipNull) size = Conditional(VALUE.binary("==", nullRef), zero, size)
+            val call = Call("n${count.name}", listOf(STRUCT_PARAM.ref, size))
+            if (skipNull) body.ifThen(VALUE.binary("!=", nullRef), call)
+            else body.exec(call)
+        }
+
+        fun staticSetter() {
+            val java = type.javaMethodType
+            when {
+                member.isNestedStruct -> storeField(java, MEMORY.call("memCopy", VALUE.call("address"), address, Ref(java).field("SIZEOF")))
+                member is StructMemberArray -> staticArraySetters(member)
+                type is WrappedPointerType -> storeField(java, MEMORY.call("memPutAddress", address, valueAddress()), nullable = nullable(java))
+                type is CharSequenceType -> {
+                    val checks = if (Module.CHECKS && nullTerminated) {
+                        val check = CHECKS.call("checkNT${type.charMapping.bytes}${if (member.isNullable) "Safe" else ""}", VALUE)
+                        checksGuard(listOf(JavaStatement.Eval(check)))
+                    } else null
+                    storeField("ByteBuffer", MEMORY.call("memPutAddress", address, valueAddress(buffer = true)),
+                        nullable = nullable("ByteBuffer"), checks = checks, updateSize = true)
+                }
+                type.isPointerData -> {
+                    val struct = type.dereference is StructType
+                    val buffer = struct && member.isStructBuffer
+                    val param = if (buffer) "$java.Buffer" else java
+                    storeField(param, MEMORY.call("memPutAddress", address, valueAddress(buffer = !struct)),
+                        nullable = nullable(param), updateSize = !struct || buffer)
+                }
+                else -> {
+                    val custom = member.setter
+                    val value = when {
+                        custom != null -> Raw(custom)
+                        member.bits != -1 -> member.error("Custom bit-fields require a setter")
+                        else -> store(address)
+                    }
+                    val raw = type.nativeMethodTypeData
+                    storeField(raw, value, linkType = if (type.mapping.isPseudoBoolean()) "boolean" else raw)
+                }
+            }
+        }
+
+        private fun staticArraySetters(array: StructMemberArray) {
+            val struct = type.dereference is StructType
+            val inlineStruct = struct && type !is PointerType<*>
+            val mapping = if (inlineStruct) null else array.primitiveMapping
+            val char = type as? CharType
+            val bytes = char?.mapping?.bytes ?: 1
+            val size = if (bytes == 1) array.size else "${array.size} * $bytes"
+            val terminated = char != null && nullTerminated
+            val checks = if (Module.CHECKS) {
+                val body = buildList {
+                    if (terminated) exec(CHECKS.call("checkNT$bytes", VALUE))
+                    exec(CHECKS.call("checkGT", VALUE, Raw(size)))
+                }
+                checksGuard(body)
+            } else null
+
+            val java = type.javaMethodType
+            val buffer = when {
+                inlineStruct -> "$java.Buffer"
+                struct -> "PointerBuffer"
+                char != null -> "ByteBuffer"
+                else -> mapping!!.toPointer.javaMethodName
+            }
+            val stride = if (inlineStruct) "$java.SIZEOF" else mapping!!.bytesExpression
+            val source = if (inlineStruct) VALUE.call("address") else MEMORY.call("memAddress", VALUE)
+            val remaining = VALUE.call("remaining")
+            val length = if (char != null) remaining else remaining.binary("*", Raw(stride))
+            storeField(buffer, MEMORY.call("memCopy", source, address, length), checks = checks,
+                updateSize = true, offset = if (terminated) bytes else 0)
+
+            if (char != null) return
+            val at = indexedAddress(Raw(array.size), stride)
+            when {
+                inlineStruct -> storeField(java, MEMORY.call("memCopy", VALUE.call("address"), at, Raw(stride)), indexed = true)
+                struct -> storeField(structElement, MEMORY.call("memPutAddress", at, valueAddress()), indexed = true, nullable = nullable(structElement))
+                else -> storeField(type.nativeMethodTypeData, store(at), indexed = true, linkType = java)
+            }
+        }
+    }
 
     fun AutoSize(reference: String, vararg dependent: String, optional: Boolean = false, atLeastOne: Boolean = false) =
         AutoSizeMember(reference, *dependent, optional = optional, atLeastOne = atLeastOne)

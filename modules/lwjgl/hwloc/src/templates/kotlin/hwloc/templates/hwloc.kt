@@ -506,8 +506,8 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
         "ALLOW_FLAG_CUSTOM".."1<<2"
     )
 
-    val CHECK_UNIX = Code(javaInit = statement("\t\tif (Platform.get() == Platform.WINDOWS) throw new UnsupportedOperationException();"))
-    val CHECK_WINDOWS = Code(javaInit = statement("\t\tif (Platform.get() != Platform.WINDOWS) throw new UnsupportedOperationException();"))
+    val CHECK_UNIX = Code(javaInit = statement("if (Platform.get() == Platform.WINDOWS) throw new UnsupportedOperationException();"))
+    val CHECK_WINDOWS = Code(javaInit = statement("if (Platform.get() != Platform.WINDOWS) throw new UnsupportedOperationException();"))
     fun DataType.platform(
         name: String,
         vararg parameters: Parameter,
@@ -719,8 +719,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     )*/
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_root_obj(@NativeType("hwloc_topology_t") long topology) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_root_obj(@NativeType("hwloc_topology_t") long topology) {
         return hwloc_get_obj_by_depth (topology, 0, 0);
     }""")
 
@@ -741,8 +740,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     )*/
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_obj_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type, @NativeType("unsigned") int idx) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_obj_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type, @NativeType("unsigned") int idx) {
         int depth = hwloc_get_type_depth(topology, type);
         if (depth == HWLOC_TYPE_DEPTH_UNKNOWN) {
             return null;
@@ -762,8 +760,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     )*/
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_obj_by_depth(@NativeType("hwloc_topology_t") long topology, int depth, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_obj_by_depth(@NativeType("hwloc_topology_t") long topology, int depth, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         if (prev == null) {
             return hwloc_get_obj_by_depth(topology, depth, 0);
         }
@@ -782,8 +779,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     )*/
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_obj_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_obj_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         int depth = hwloc_get_type_depth(topology, type);
         if (depth == HWLOC_TYPE_DEPTH_UNKNOWN || depth == HWLOC_TYPE_DEPTH_MULTIPLE) {
             return null;
@@ -835,8 +831,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     )*/
     customMethod("""
     @Nullable
-    @NativeType("char const *")
-    public static String hwloc_obj_get_info_by_name(@NativeType("hwloc_obj_t") hwloc_obj obj, String name) {
+    public static @NativeType("char const *") String hwloc_obj_get_info_by_name(@NativeType("hwloc_obj_t") hwloc_obj obj, String name) {
         return hwloc_get_info_by_name(obj.infos(), name);
     }""")
 
@@ -848,8 +843,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     )*/
     customMethod("""
     @Nullable
-    @NativeType("char const *")
-    public static String hwloc_get_info_by_name(@NativeType("struct hwloc_infos_s") hwloc_infos_s infos, String name) {
+    public static @NativeType("char const *") String hwloc_get_info_by_name(@NativeType("struct hwloc_infos_s") hwloc_infos_s infos, String name) {
         if (infos.count() == 0) {
             return null;
         }
@@ -1290,8 +1284,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_first_largest_obj_inside_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_first_largest_obj_inside_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set) {
         hwloc_obj obj = Objects.requireNonNull(hwloc_get_root_obj(topology));
         if (!hwloc_bitmap_intersects(obj.cpuset(), set)) {
             return null;
@@ -1327,8 +1320,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_obj_inside_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_obj_inside_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         hwloc_obj next = hwloc_get_next_obj_by_depth(topology, depth, prev);
         while (next != null && (hwloc_bitmap_iszero(next.cpuset()) || !hwloc_bitmap_isincluded(next.cpuset(), set))) {
             next = next.next_cousin();
@@ -1338,8 +1330,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_obj_inside_cpuset_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_type_t") int type, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_obj_inside_cpuset_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_type_t") int type, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         int depth = hwloc_get_type_depth(topology, type);
         if (depth == HWLOC_TYPE_DEPTH_UNKNOWN || depth == HWLOC_TYPE_DEPTH_MULTIPLE) {
             return null;
@@ -1349,8 +1340,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_obj_inside_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth, @NativeType("unsigned") int idx) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_obj_inside_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth, @NativeType("unsigned") int idx) {
         hwloc_obj obj = hwloc_get_obj_by_depth(topology, depth, 0);
 
         int count = 0;
@@ -1368,8 +1358,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_obj_inside_cpuset_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_type_t") int type, @NativeType("unsigned") int idx) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_obj_inside_cpuset_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_type_t") int type, @NativeType("unsigned") int idx) {
         int depth = hwloc_get_type_depth(topology, type);
         if (depth == HWLOC_TYPE_DEPTH_UNKNOWN || depth == HWLOC_TYPE_DEPTH_MULTIPLE) {
             return null;
@@ -1378,8 +1367,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     }""")
 
     customMethod("""
-    @NativeType("unsigned")
-    public static int hwloc_get_nbobjs_inside_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth) {
+    public static @NativeType("unsigned") int hwloc_get_nbobjs_inside_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth) {
         hwloc_obj obj = hwloc_get_obj_by_depth(topology, depth, 0);
 
         int count = 0;
@@ -1421,8 +1409,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_child_covering_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_t") hwloc_obj parent) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_child_covering_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_t") hwloc_obj parent) {
         if (hwloc_bitmap_iszero(set)) {
             return null;
         }
@@ -1438,8 +1425,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_obj_covering_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_obj_covering_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set) {
         if (hwloc_bitmap_iszero(set)) {
             return null;
         }
@@ -1458,8 +1444,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_obj_covering_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_obj_covering_cpuset_by_depth(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, int depth, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         hwloc_obj next = hwloc_get_next_obj_by_depth(topology, depth, prev);
         while (next != null && !hwloc_bitmap_intersects(set, next.cpuset())) {
             next = next.next_cousin();
@@ -1469,8 +1454,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_obj_covering_cpuset_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_type_t") int type, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_obj_covering_cpuset_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set, @NativeType("hwloc_obj_type_t") int type, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         int depth = hwloc_get_type_depth(topology, type);
         if (depth == HWLOC_TYPE_DEPTH_UNKNOWN || depth == HWLOC_TYPE_DEPTH_MULTIPLE) {
             return null;
@@ -1480,8 +1464,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_ancestor_obj_by_depth(@NativeType("hwloc_topology_t") long topology, int depth, @NativeType("hwloc_obj_t") hwloc_obj obj) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_ancestor_obj_by_depth(@NativeType("hwloc_topology_t") long topology, int depth, @NativeType("hwloc_obj_t") hwloc_obj obj) {
         hwloc_obj ancestor = obj;
         if (obj.depth() < depth) {
             return null;
@@ -1494,8 +1477,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_ancestor_obj_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type, @NativeType("hwloc_obj_t") hwloc_obj obj) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_ancestor_obj_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type, @NativeType("hwloc_obj_t") hwloc_obj obj) {
         hwloc_obj ancestor = obj.parent();
         while (ancestor != null && ancestor.type() != type) {
             ancestor = ancestor.parent();
@@ -1504,8 +1486,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     }""")
 
     customMethod("""
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_common_ancestor_obj(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj obj1, @NativeType("hwloc_obj_t") hwloc_obj obj2) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_common_ancestor_obj(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj obj1, @NativeType("hwloc_obj_t") hwloc_obj obj2) {
         /* the loop isn't so easy since intermediate ancestors may have
          * different depth, causing us to alternate between using obj1->parent
          * and obj2->parent. Also, even if at some point we find ancestors of
@@ -1527,8 +1508,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     }""")
 
     customMethod("""
-    @NativeType("int")
-    public static boolean hwloc_obj_is_in_subtree(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj obj, @NativeType("hwloc_obj_t") hwloc_obj subtree_root) {
+    public static @NativeType("int") boolean hwloc_obj_is_in_subtree(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj obj, @NativeType("hwloc_obj_t") hwloc_obj subtree_root) {
         long sub_bitmap   = obj.cpuset();
         long super_bitmap = subtree_root.cpuset();
         return sub_bitmap != NULL && super_bitmap != NULL && hwloc_bitmap_isincluded(sub_bitmap, super_bitmap);
@@ -1536,8 +1516,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_child(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj parent, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_child(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj parent, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         hwloc_obj obj;
 
         int state = 0;
@@ -1602,8 +1581,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_cache_covering_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_cache_covering_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_const_cpuset_t") long set) {
         hwloc_obj current = hwloc_get_obj_covering_cpuset(topology, set);
         while (current != null) {
             if (hwloc_obj_type_is_dcache(current.type())) {
@@ -1616,8 +1594,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_shared_cache_covering_obj(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj obj) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_shared_cache_covering_obj(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj obj) {
         if (obj.cpuset() == NULL) {
             return null;
         }
@@ -1641,8 +1618,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_pu_obj_by_os_index(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned") int os_index) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_pu_obj_by_os_index(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned") int os_index) {
         hwloc_obj obj = null;
         while ((obj = hwloc_get_next_obj_by_type(topology, HWLOC_OBJ_PU, obj)) != null) {
             if (obj.os_index() == os_index) {
@@ -1654,8 +1630,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_numanode_obj_by_os_index(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned") int os_index) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_numanode_obj_by_os_index(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned") int os_index) {
         hwloc_obj obj = null;
         while ((obj = hwloc_get_next_obj_by_type(topology, HWLOC_OBJ_NUMANODE, obj)) != null) {
             if (obj.os_index() == os_index) {
@@ -1676,8 +1651,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_obj_below_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type1, @NativeType("unsigned") int idx1, @NativeType("hwloc_obj_type_t") int type2, @NativeType("unsigned") int idx2) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_obj_below_by_type(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_type_t") int type1, @NativeType("unsigned") int idx1, @NativeType("hwloc_obj_type_t") int type2, @NativeType("unsigned") int idx2) {
         hwloc_obj obj = hwloc_get_obj_by_type(topology, type1, idx1);
         if (obj == null) {
             return null;
@@ -1687,8 +1661,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_obj_below_array_by_type(@NativeType("hwloc_topology_t") long topology, int nr, @NativeType("hwloc_obj_type_t *") IntBuffer typev, @NativeType("unsigned *") IntBuffer idxv) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_obj_below_array_by_type(@NativeType("hwloc_topology_t") long topology, int nr, @NativeType("hwloc_obj_type_t *") IntBuffer typev, @NativeType("unsigned *") IntBuffer idxv) {
         hwloc_obj obj = hwloc_get_root_obj(topology);
         for (int i = 0; i < nr; i++) {
             if (obj == null) {
@@ -1839,8 +1812,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_non_io_ancestor_obj(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj ioobj) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_non_io_ancestor_obj(@NativeType("hwloc_topology_t") long topology, @NativeType("hwloc_obj_t") hwloc_obj ioobj) {
         hwloc_obj obj = ioobj;
         while (obj != null && obj.cpuset() == NULL) {
             obj = obj.parent();
@@ -1850,15 +1822,13 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_pcidev(@NativeType("hwloc_topology_t") long topology, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_pcidev(@NativeType("hwloc_topology_t") long topology, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         return hwloc_get_next_obj_by_type(topology, HWLOC_OBJ_PCI_DEVICE, prev);
     }""")
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_pcidev_by_busid(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned") int domain, @NativeType("unsigned") int bus, @NativeType("unsigned") int dev, @NativeType("unsigned") int func) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_pcidev_by_busid(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned") int domain, @NativeType("unsigned") int bus, @NativeType("unsigned") int dev, @NativeType("unsigned") int func) {
         hwloc_obj obj = null;
         while ((obj = hwloc_get_next_pcidev(topology, obj)) != null) {
             hwloc_pcidev_attr_s pcidev = obj.attr().pcidev();
@@ -1876,8 +1846,7 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
     private static final Pattern BUSID_PATTERN = Pattern.compile("^(?:(\\p{XDigit}+):)?(\\p{XDigit}+):(\\p{XDigit}+)\\.(\\p{XDigit}+)$");
 
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_pcidev_by_busidstring(@NativeType("hwloc_topology_t") long topology, @NativeType("char const *") CharSequence busid) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_pcidev_by_busidstring(@NativeType("hwloc_topology_t") long topology, @NativeType("char const *") CharSequence busid) {
         Matcher m = BUSID_PATTERN.matcher(busid);
         if (!m.find()) {
             return null;
@@ -1906,21 +1875,18 @@ val hwloc = "HWLoc".nativeClass(Module.HWLOC, prefix = "HWLOC", prefixMethod = "
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_osdev(@NativeType("hwloc_topology_t") long topology, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_osdev(@NativeType("hwloc_topology_t") long topology, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         return hwloc_get_next_obj_by_type(topology, HWLOC_OBJ_OS_DEVICE, prev);
     }""")
 
     customMethod("""
     @Nullable
-    @NativeType("hwloc_obj_t")
-    public static hwloc_obj hwloc_get_next_bridge(@NativeType("hwloc_topology_t") long topology, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
+    public static @NativeType("hwloc_obj_t") hwloc_obj hwloc_get_next_bridge(@NativeType("hwloc_topology_t") long topology, @Nullable @NativeType("hwloc_obj_t") hwloc_obj prev) {
         return hwloc_get_next_obj_by_type(topology, HWLOC_OBJ_BRIDGE, prev);
     }""")
 
     customMethod("""
-    @NativeType("int")
-    public static boolean hwloc_bridge_covers_pcibus(@NativeType("hwloc_obj_t") hwloc_obj bridge, @NativeType("unsigned") int domain, @NativeType("unsigned") int bus) {
+    public static @NativeType("int") boolean hwloc_bridge_covers_pcibus(@NativeType("hwloc_obj_t") hwloc_obj bridge, @NativeType("unsigned") int domain, @NativeType("unsigned") int bus) {
         if (bridge.type() != HWLOC_OBJ_BRIDGE) {
             return false;
         }

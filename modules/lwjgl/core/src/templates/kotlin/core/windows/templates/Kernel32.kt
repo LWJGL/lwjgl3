@@ -6,14 +6,13 @@ package core.windows.templates
 
 import org.lwjgl.generator.*
 import core.windows.*
-import java.io.PrintWriter
 
 val Kernel32 = "Kernel32".nativeClass(Module.CORE_WINDOWS, nativeSubPath = "windows", binding = object : SimpleBinding(Module.CORE_WINDOWS, "KERNEL32") {
-    override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
+    override fun generateFunctionSetup(writer: JavaWriter, nativeClass: NativeClass) {
         with(writer) {
             println(
                 """
-    private static final SharedLibrary KERNEL32 = new WindowsLibrary("kernel32.dll", WindowsLibrary.GetModuleHandleBootstrap("kernel32"));"""
+    private static final SharedLibrary KERNEL32 = new WindowsLibrary("kernel32.dll", WindowsLibrary.GetModuleHandleBootstrap("kernel32"));""", JavaImport.SYSTEM
             )
             generateBindingInterface(nativeClass)
             println("""

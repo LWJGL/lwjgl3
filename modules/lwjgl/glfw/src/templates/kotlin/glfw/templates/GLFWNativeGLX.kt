@@ -9,11 +9,6 @@ import glfw.*
 import opengl.*
 
 val GLFWNativeGLX = "GLFWNativeGLX".nativeClass(Module.GLFW, nativeSubPath = "linux", prefix = "GLFW", binding = GLFW_BINDING_DELEGATE) {
-    javaImport(
-        "org.jspecify.annotations.*",
-        "static org.lwjgl.system.MemoryUtil.*"
-    )
-
     GLXContext(
         "GetGLXContext",
 
@@ -33,7 +28,7 @@ val GLFWNativeGLX = "GLFWNativeGLX".nativeClass(Module.GLFW, nativeSubPath = "li
         Check(1)..GLXFBConfig.p("config")
     )
 
-    customMethod("""
+    libraryPathOverride("""
     /**
      * Calls {@link #setPath(String)} with the path of the specified {@link SharedLibrary}.
      *

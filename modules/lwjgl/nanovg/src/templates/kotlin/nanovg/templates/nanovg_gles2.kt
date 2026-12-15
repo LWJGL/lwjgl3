@@ -38,8 +38,8 @@ val nanovg_gles2 = "NanoVGGLES2".dependsOn(Module.OPENGLES)?.nativeClass(Module.
     )
 
     Code(
-        javaInit = statement("$t${t}var stack = MemoryStack.stackGet(); var stackPointer = stack.getPointer();", ApplyTo.ALTERNATIVE),
-        javaFinally = statement("$t$t${t}stack.setPointer(stackPointer);", ApplyTo.ALTERNATIVE)
+        javaInit = statement("var stack = MemoryStack.stackGet();\nvar stackPointer = stack.getPointer();", ApplyTo.ALTERNATIVE),
+        javaFinally = statement("stack.setPointer(stackPointer);", ApplyTo.ALTERNATIVE)
     )..NativeName("nvgCreateGLES2")..NVGcontext.p(
         "nvgCreate",
 

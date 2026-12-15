@@ -714,7 +714,6 @@ val VkDisplayPresentInfoKHR = struct(Module.VULKAN, "VkDisplayPresentInfoKHR") {
 }
 
 val VkXlibSurfaceCreateInfoKHR = struct(Module.VULKAN, "VkXlibSurfaceCreateInfoKHR") {
-    javaImport("org.lwjgl.system.linux.*")
     Expression("#STRUCTURE_TYPE_XLIB_SURFACE_CREATE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkXlibSurfaceCreateFlagsKHR("flags")
@@ -731,7 +730,6 @@ val VkXcbSurfaceCreateInfoKHR = struct(Module.VULKAN, "VkXcbSurfaceCreateInfoKHR
 }
 
 val VkWaylandSurfaceCreateInfoKHR = struct(Module.VULKAN, "VkWaylandSurfaceCreateInfoKHR") {
-    javaImport("org.lwjgl.system.linux.*")
     Expression("#STRUCTURE_TYPE_WAYLAND_SURFACE_CREATE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkWaylandSurfaceCreateFlagsKHR("flags")
@@ -747,7 +745,6 @@ val VkAndroidSurfaceCreateInfoKHR = struct(Module.VULKAN, "VkAndroidSurfaceCreat
 }
 
 val VkWin32SurfaceCreateInfoKHR = struct(Module.VULKAN, "VkWin32SurfaceCreateInfoKHR") {
-    javaImport("org.lwjgl.system.windows.*")
     Expression("#STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkWin32SurfaceCreateFlagsKHR("flags")
@@ -1097,7 +1094,6 @@ val VkImageViewAddressPropertiesNVX = struct(Module.VULKAN, "VkImageViewAddressP
 }
 
 val VkVideoEncodeH264CapabilitiesKHR = struct(Module.VULKAN, "VkVideoEncodeH264CapabilitiesKHR", mutable = false) {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     VkVideoEncodeH264CapabilityFlagsKHR("flags")
@@ -1136,7 +1132,6 @@ val VkVideoEncodeH264QualityLevelPropertiesKHR = struct(Module.VULKAN, "VkVideoE
 }
 
 val VkVideoEncodeH264SessionCreateInfoKHR = struct(Module.VULKAN, "VkVideoEncodeH264SessionCreateInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkBool32("useMaxLevelIdc")
@@ -1203,7 +1198,6 @@ val VkVideoEncodeH264DpbSlotInfoKHR = struct(Module.VULKAN, "VkVideoEncodeH264Dp
 }
 
 val VkVideoEncodeH264ProfileInfoKHR = struct(Module.VULKAN, "VkVideoEncodeH264ProfileInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     StdVideoH264ProfileIdc("stdProfileIdc")
@@ -1246,7 +1240,6 @@ val VkVideoEncodeH264GopRemainingFrameInfoKHR = struct(Module.VULKAN, "VkVideoEn
 }
 
 val VkVideoEncodeH265CapabilitiesKHR = struct(Module.VULKAN, "VkVideoEncodeH265CapabilitiesKHR", mutable = false) {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     VkVideoEncodeH265CapabilityFlagsKHR("flags")
@@ -1268,7 +1261,6 @@ val VkVideoEncodeH265CapabilitiesKHR = struct(Module.VULKAN, "VkVideoEncodeH265C
 }
 
 val VkVideoEncodeH265SessionCreateInfoKHR = struct(Module.VULKAN, "VkVideoEncodeH265SessionCreateInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkBool32("useMaxLevelIdc")
@@ -1359,7 +1351,6 @@ val VkVideoEncodeH265DpbSlotInfoKHR = struct(Module.VULKAN, "VkVideoEncodeH265Dp
 }
 
 val VkVideoEncodeH265ProfileInfoKHR = struct(Module.VULKAN, "VkVideoEncodeH265ProfileInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     StdVideoH265ProfileIdc("stdProfileIdc")
@@ -1402,7 +1393,6 @@ val VkVideoEncodeH265GopRemainingFrameInfoKHR = struct(Module.VULKAN, "VkVideoEn
 }
 
 val VkVideoDecodeH264ProfileInfoKHR = struct(Module.VULKAN, "VkVideoDecodeH264ProfileInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     StdVideoH264ProfileIdc("stdProfileIdc")
@@ -1410,7 +1400,6 @@ val VkVideoDecodeH264ProfileInfoKHR = struct(Module.VULKAN, "VkVideoDecodeH264Pr
 }
 
 val VkVideoDecodeH264CapabilitiesKHR = struct(Module.VULKAN, "VkVideoDecodeH264CapabilitiesKHR", mutable = false) {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     StdVideoH264LevelIdc("maxLevelIdc")
@@ -1581,7 +1570,6 @@ val VkExportMemoryAllocateInfoNV = struct(Module.VULKAN, "VkExportMemoryAllocate
 }
 
 val VkImportMemoryWin32HandleInfoNV = struct(Module.VULKAN, "VkImportMemoryWin32HandleInfoNV") {
-    javaImport("org.lwjgl.system.windows.*")
     Expression("#STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkExternalMemoryHandleTypeFlagsNV("handleType")
@@ -1775,7 +1763,6 @@ val VkPipelineRobustnessCreateInfoEXT = struct(Module.VULKAN, "VkPipelineRobustn
 }
 
 val VkPhysicalDeviceGroupPropertiesKHR = struct(Module.VULKAN, "VkPhysicalDeviceGroupPropertiesKHR", mutable = false, alias = VkPhysicalDeviceGroupProperties) {
-    javaImport("static org.lwjgl.vulkan.VK11.*")
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     AutoSize("physicalDevices")..uint32_t("physicalDeviceCount")
@@ -1823,8 +1810,6 @@ val VkExternalBufferPropertiesKHR = struct(Module.VULKAN, "VkExternalBufferPrope
 }
 
 val VkPhysicalDeviceIDPropertiesKHR = struct(Module.VULKAN, "VkPhysicalDeviceIDPropertiesKHR", mutable = false, alias = VkPhysicalDeviceIDProperties) {
-    javaImport("static org.lwjgl.vulkan.VK10.*")
-    javaImport("static org.lwjgl.vulkan.VK11.*")
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_ID_PROPERTIES")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     uint8_t("deviceUUID")["VK_UUID_SIZE"]
@@ -1853,7 +1838,6 @@ val VkExportMemoryAllocateInfoKHR = struct(Module.VULKAN, "VkExportMemoryAllocat
 }
 
 val VkImportMemoryWin32HandleInfoKHR = struct(Module.VULKAN, "VkImportMemoryWin32HandleInfoKHR") {
-    javaImport("org.lwjgl.system.windows.*")
     Expression("#STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkExternalMemoryHandleTypeFlagBits("handleType")
@@ -1936,7 +1920,6 @@ val VkExportSemaphoreCreateInfoKHR = struct(Module.VULKAN, "VkExportSemaphoreCre
 }
 
 val VkImportSemaphoreWin32HandleInfoKHR = struct(Module.VULKAN, "VkImportSemaphoreWin32HandleInfoKHR") {
-    javaImport("org.lwjgl.system.windows.*")
     Expression("#STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkSemaphore("semaphore")
@@ -2394,7 +2377,6 @@ val VkExportFenceCreateInfoKHR = struct(Module.VULKAN, "VkExportFenceCreateInfoK
 }
 
 val VkImportFenceWin32HandleInfoKHR = struct(Module.VULKAN, "VkImportFenceWin32HandleInfoKHR") {
-    javaImport("org.lwjgl.system.windows.*")
     Expression("#STRUCTURE_TYPE_IMPORT_FENCE_WIN32_HANDLE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkFence("fence")
@@ -4205,14 +4187,12 @@ val VkPhysicalDeviceShaderCorePropertiesAMD = struct(Module.VULKAN, "VkPhysicalD
 }
 
 val VkVideoDecodeH265ProfileInfoKHR = struct(Module.VULKAN, "VkVideoDecodeH265ProfileInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     StdVideoH265ProfileIdc("stdProfileIdc")
 }
 
 val VkVideoDecodeH265CapabilitiesKHR = struct(Module.VULKAN, "VkVideoDecodeH265CapabilitiesKHR", mutable = false) {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     StdVideoH265LevelIdc("maxLevelIdc")
@@ -4268,7 +4248,6 @@ val VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR = struct(Module.VULKAN, "VkPh
 }
 
 val VkQueueFamilyGlobalPriorityPropertiesKHR = struct(Module.VULKAN, "VkQueueFamilyGlobalPriorityPropertiesKHR", mutable = false, alias = VkQueueFamilyGlobalPriorityProperties) {
-    javaImport("static org.lwjgl.vulkan.VK14.*")
     Expression("#STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     AutoSize("priorities")..uint32_t("priorityCount")
@@ -4327,7 +4306,6 @@ val VkConformanceVersionKHR = struct(Module.VULKAN, "VkConformanceVersionKHR", a
 }
 
 val VkPhysicalDeviceDriverPropertiesKHR = struct(Module.VULKAN, "VkPhysicalDeviceDriverPropertiesKHR", mutable = false, alias = VkPhysicalDeviceDriverProperties) {
-    javaImport("static org.lwjgl.vulkan.VK12.*")
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     VkDriverId("driverID")
@@ -4975,7 +4953,6 @@ val VkBufferDeviceAddressCreateInfoEXT = struct(Module.VULKAN, "VkBufferDeviceAd
 }
 
 val VkPhysicalDeviceToolPropertiesEXT = struct(Module.VULKAN, "VkPhysicalDeviceToolPropertiesEXT", mutable = false, alias = VkPhysicalDeviceToolProperties) {
-    javaImport("static org.lwjgl.vulkan.VK10.*")
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_TOOL_PROPERTIES")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     charUTF8("name")["VK_MAX_EXTENSION_NAME_SIZE"]
@@ -5107,7 +5084,6 @@ val VkSurfaceCapabilitiesFullScreenExclusiveEXT = struct(Module.VULKAN, "VkSurfa
 }
 
 val VkSurfaceFullScreenExclusiveWin32InfoEXT = struct(Module.VULKAN, "VkSurfaceFullScreenExclusiveWin32InfoEXT") {
-    javaImport("org.lwjgl.system.windows.*")
     Expression("#STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     HMONITOR("hmonitor")
@@ -5276,7 +5252,6 @@ val VkPhysicalDeviceHostImageCopyFeaturesEXT = struct(Module.VULKAN, "VkPhysical
 }
 
 val VkPhysicalDeviceHostImageCopyPropertiesEXT = struct(Module.VULKAN, "VkPhysicalDeviceHostImageCopyPropertiesEXT", alias = VkPhysicalDeviceHostImageCopyProperties) {
-    javaImport("static org.lwjgl.vulkan.VK10.*")
     Expression("#STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES")..VkStructureType("sType")
     nullable..opaque_p("pNext")
     AutoSize("pCopySrcLayouts", optional = true)..uint32_t("copySrcLayoutCount")
@@ -7021,7 +6996,6 @@ val VkDeviceFaultAddressInfoEXT = struct(Module.VULKAN, "VkDeviceFaultAddressInf
 }
 
 val VkDeviceFaultVendorInfoEXT = struct(Module.VULKAN, "VkDeviceFaultVendorInfoEXT", mutable = false, alias = VkDeviceFaultVendorInfoKHR) {
-    javaImport("static org.lwjgl.vulkan.VK10.*")
     charUTF8("description")["VK_MAX_DESCRIPTION_SIZE"]
     uint64_t("vendorFaultCode")
     uint64_t("vendorFaultData")
@@ -7029,7 +7003,6 @@ val VkDeviceFaultVendorInfoEXT = struct(Module.VULKAN, "VkDeviceFaultVendorInfoE
 
 val _VkDeviceFaultVendorBinaryHeaderVersionOneKHR = struct(Module.VULKAN, "VkDeviceFaultVendorBinaryHeaderVersionOneKHR")
 val VkDeviceFaultVendorBinaryHeaderVersionOneEXT = struct(Module.VULKAN, "VkDeviceFaultVendorBinaryHeaderVersionOneEXT", alias = _VkDeviceFaultVendorBinaryHeaderVersionOneKHR) {
-    javaImport("static org.lwjgl.vulkan.VK10.*")
     uint32_t("headerSize")
     VkDeviceFaultVendorBinaryHeaderVersionKHR("headerVersion")
     uint32_t("vendorID")
@@ -7338,7 +7311,6 @@ val VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT = struct(Module.VULKAN, "VkPh
 }
 
 val VkQueueFamilyGlobalPriorityPropertiesEXT = struct(Module.VULKAN, "VkQueueFamilyGlobalPriorityPropertiesEXT", mutable = false, alias = VkQueueFamilyGlobalPriorityProperties) {
-    javaImport("static org.lwjgl.vulkan.VK14.*")
     Expression("#STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     AutoSize("priorities")..uint32_t("priorityCount")
@@ -9230,7 +9202,6 @@ val VkPhysicalDeviceComputeShaderDerivativesPropertiesKHR = struct(Module.VULKAN
 }
 
 val VkVideoDecodeAV1ProfileInfoKHR = struct(Module.VULKAN, "VkVideoDecodeAV1ProfileInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     StdVideoAV1Profile("stdProfile")
@@ -9238,7 +9209,6 @@ val VkVideoDecodeAV1ProfileInfoKHR = struct(Module.VULKAN, "VkVideoDecodeAV1Prof
 }
 
 val VkVideoDecodeAV1CapabilitiesKHR = struct(Module.VULKAN, "VkVideoDecodeAV1CapabilitiesKHR", mutable = false) {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     StdVideoAV1Level("maxLevel")
@@ -9278,7 +9248,6 @@ val VkPhysicalDeviceVideoEncodeAV1FeaturesKHR = struct(Module.VULKAN, "VkPhysica
 }
 
 val VkVideoEncodeAV1CapabilitiesKHR = struct(Module.VULKAN, "VkVideoEncodeAV1CapabilitiesKHR", mutable = false) {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     VkVideoEncodeAV1CapabilityFlagsKHR("flags")
@@ -9334,7 +9303,6 @@ val VkVideoEncodeAV1QualityLevelPropertiesKHR = struct(Module.VULKAN, "VkVideoEn
 }
 
 val VkVideoEncodeAV1SessionCreateInfoKHR = struct(Module.VULKAN, "VkVideoEncodeAV1SessionCreateInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     VkBool32("useMaxLevel")
@@ -9373,7 +9341,6 @@ val VkVideoEncodeAV1DpbSlotInfoKHR = struct(Module.VULKAN, "VkVideoEncodeAV1DpbS
 }
 
 val VkVideoEncodeAV1ProfileInfoKHR = struct(Module.VULKAN, "VkVideoEncodeAV1ProfileInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     StdVideoAV1Profile("stdProfile")
@@ -9422,14 +9389,12 @@ val VkPhysicalDeviceVideoDecodeVP9FeaturesKHR = struct(Module.VULKAN, "VkPhysica
 }
 
 val VkVideoDecodeVP9ProfileInfoKHR = struct(Module.VULKAN, "VkVideoDecodeVP9ProfileInfoKHR") {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR")..VkStructureType("sType")
     nullable..opaque_const_p("pNext")
     StdVideoVP9Profile("stdProfile")
 }
 
 val VkVideoDecodeVP9CapabilitiesKHR = struct(Module.VULKAN, "VkVideoDecodeVP9CapabilitiesKHR", mutable = false) {
-    javaImport("org.lwjgl.vulkan.video.*")
     Expression("#STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR")..VkStructureType("sType").mutable()
     nullable..opaque_p("pNext").mutable()
     StdVideoVP9Level("maxLevel")

@@ -37,21 +37,10 @@ internal class Preamble {
         private val EMPTY_DIRECTIVES = ArrayList<NativeDefine>(0)
     }
 
-    private var javaImports: MutableList<String> = EMPTY_IMPORTS
-
     private var nativeImports: MutableList<String> = EMPTY_IMPORTS
     private var nativeDirectives: MutableList<NativeDefine> = EMPTY_DIRECTIVES
 
     internal val hasNativeDirectives get() = nativeImports.isNotEmpty() || nativeDirectives.isNotEmpty()
-
-    fun javaImport(vararg classes: String) {
-        if (javaImports === EMPTY_IMPORTS)
-            javaImports = ArrayList(classes.size)
-
-        classes.forEach {
-            javaImports.add(it)
-        }
-    }
 
     fun nativeImport(vararg files: String) {
         if (nativeImports === EMPTY_IMPORTS)
@@ -70,24 +59,6 @@ internal class Preamble {
             nativeDirectives = ArrayList()
 
         nativeDirectives.add(NativeDefine(expression, beforeIncludes))
-    }
-
-    fun printJava(writer: PrintWriter) {
-        if (javaImports.isEmpty())
-            return
-
-        fun List<String>.print() = this.forEach { writer.println("import $it;") }
-
-        val static = javaImports.filter { it.startsWith("static ") }
-        if (static.isNotEmpty() && static.size < javaImports.size) {
-            // Separate plain from static imports
-            javaImports.filter { !it.startsWith("static ") }.print()
-            writer.println()
-            static.print()
-        } else
-            javaImports.print()
-
-        writer.println()
     }
 
     internal fun printNative(writer: PrintWriter) {
@@ -141,23 +112,18 @@ abstract class GeneratorTarget(
         ).let { (JAVA, NATIVE) -> """($JAVA)?(?<!&)([@\\]?#{1,2})($NATIVE+(?:\((?:(?:, )?$JAVA)*\))?)""".toRegex() }
     }
 
-    internal open fun getSourceFileName(): String? {
-        // Nasty hack to retrieve the source file that defines this template, without having to specify it explictly.
-        // This enables incremental builds to work even with arbitrary file names or when multiple templates are bundled
-        // in the same file (e.g. ExtensionFlags).
-        try {
-            throw RuntimeException()
-        } catch (t: Throwable) {
-            return t.stackTrace.asSequence()
-                .filter { !it.className.startsWith("org.lwjgl.generator.") }
-                .mapNotNull { it.fileName }
-                .firstOrNull { it.endsWith(".kt") && !(this is NativeClass && it.endsWith("Binding.kt")) }
-        }
+    // Capture the defining file at registration time, even when several targets share a template.
+    private val sourceFile = getSourceFileName()
+    internal open fun getSourceFileName(): String? = Throwable().stackTrace.asSequence()
+        .filter { !it.className.startsWith("org.lwjgl.generator.") }
+        .mapNotNull { it.fileName }
+        .firstOrNull { it.endsWith(".kt") }
+
+    internal open fun sourceLastModified(modulePath: String): Long? = sourceFile?.let {
+        getLastModified("$modulePath/src/templates/kotlin/${module.packageKotlin.replace('.', '/')}", it)
     }
 
-    internal var lmt: Long = 0L
-    internal val sourceFile = getSourceFileName()
-    internal open fun getLastModified(root: String, fileName: String): Long {
+    internal fun getLastModified(root: String, fileName: String): Long {
         val path = Paths.get(root, fileName)
         if (Files.isRegularFile(path)) {
             return path.lastModified
@@ -185,9 +151,10 @@ abstract class GeneratorTarget(
         }
 
     internal val preamble = Preamble()
+    private var javaImports: Set<String> = emptySet()
 
     fun <T : GeneratorTarget> T.javaImport(vararg classes: String): T {
-        preamble.javaImport(*classes)
+        this.javaImports += classes
         return this
     }
 
@@ -198,14 +165,26 @@ abstract class GeneratorTarget(
 
     infix fun Int.x(other: Int) = this * other
 
-    protected fun PrintWriter.generateJavaPreamble() {
-        print(HEADER)
-        println("package $packageName;\n")
+    protected open val baseImports: List<JavaImport> get() = emptyList()
 
-        preamble.printJava(this)
+    /** Render the body first so the imports reflect exactly what was emitted. */
+    internal fun PrintWriter.generateJavaFile(body: CharArrayWriter) {
+        body.reset()
+        val writer = JavaWriter(body)
+        writer.imports.addAll(baseImports)
+        writer.use { it.generateJava() }
+
+        print(HEADER)
+        printPackage()
+        printImports(packageName, writer.imports, javaImports)
+        body.writeTo(this)
     }
 
-    abstract fun PrintWriter.generateJava()
+    protected open fun PrintWriter.printPackage() {
+        println("package $packageName;\n")
+    }
+
+    protected abstract fun JavaWriter.generateJava()
 
     open fun processDocumentation(documentation: String, forcePackage: Boolean = false): String {
         return processDocumentation(documentation, "", "", forcePackage)
@@ -357,8 +336,9 @@ fun packageInfo(
     documentation: String
 ) {
     Generator.register(object : GeneratorTarget(module, "package-info") {
-        override fun PrintWriter.generateJava() {
-            print(HEADER)
+        override fun JavaWriter.generateJava() = Unit
+
+        override fun PrintWriter.printPackage() {
             println()
             println(processDocumentation(documentation, forcePackage = true).toJavaDoc(indentation = ""))
             println("""@org.jspecify.annotations.NullMarked

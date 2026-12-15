@@ -539,7 +539,7 @@ val Shaderc = "Shaderc".nativeClass(Module.SHADERC, prefix = "shaderc_", prefixM
         shaderc_compilation_result_t.const("result")
     )
 
-    MapPointer("shaderc_result_get_length(result)")..char.const.p(
+    MapPointer("(int)shaderc_result_get_length(result)")..char.const.p(
         "result_get_bytes",
 
         shaderc_compilation_result_t.const("result")

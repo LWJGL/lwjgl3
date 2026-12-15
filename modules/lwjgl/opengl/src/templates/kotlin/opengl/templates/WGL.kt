@@ -9,8 +9,6 @@ import opengl.*
 import core.windows.*
 
 val WGL = "WGL".nativeClass(Module.OPENGL, prefix = "WGL", binding = GLBinding.delegate("GL.getFunctionProvider()", "GL.LIBRARY_CONFIG")) {
-    javaImport("org.lwjgl.system.windows.*")
-
     ints(
         "FONT_LINES".."0",
         "FONT_POLYGONS".."1"

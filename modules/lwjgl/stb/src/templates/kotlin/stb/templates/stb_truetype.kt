@@ -59,7 +59,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         int("height"),
         int("stride_in_bytes"),
         int("padding"),
-        Expression("NULL")..nullable..opaque_p("alloc_context")
+        Expression(nullPointer)..nullable..opaque_p("alloc_context")
     )
 
     void(
@@ -367,7 +367,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         "FreeBitmap",
 
         Unsafe..unsigned_char.p("bitmap"),
-        Expression("NULL")..nullable..opaque_p("userdata")
+        Expression(nullPointer)..nullable..opaque_p("userdata")
     )
 
     unsigned_char.p(
@@ -590,7 +590,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         int("x_off"),
         int("y_off"),
         intb("invert"),
-        Expression("NULL")..nullable..opaque_p("alloc_context")
+        Expression(nullPointer)..nullable..opaque_p("alloc_context")
     )
 
     // Signed Distance Function (or Field) rendering
@@ -599,7 +599,7 @@ val stb_truetype = "STBTruetype".nativeClass(Module.STB, prefix = "STBTT", prefi
         "FreeSDF",
 
         Unsafe..unsigned_char.p("bitmap"),
-        Expression("NULL")..nullable..opaque_p("userdata")
+        Expression(nullPointer)..nullable..opaque_p("userdata")
     )
 
     unsigned_char.p(

@@ -9,11 +9,6 @@ import org.lwjgl.generator.*
 import glfw.*
 
 val GLFWNativeEGL = "GLFWNativeEGL".nativeClass(Module.GLFW, nativeSubPath = "egl", prefix = "GLFW", binding = GLFW_BINDING_DELEGATE) {
-    javaImport(
-        "org.jspecify.annotations.*",
-        "static org.lwjgl.system.MemoryUtil.*"
-    )
-
     EGLDisplay(
         "GetEGLDisplay",
         void()
@@ -38,7 +33,7 @@ val GLFWNativeEGL = "GLFWNativeEGL".nativeClass(Module.GLFW, nativeSubPath = "eg
         Check(1)..EGLConfig.p("config")
     )
 
-    customMethod("""
+    libraryPathOverride("""
     /**
      * Calls {@link #setEGLPath(String)} with the path of the specified {@link SharedLibrary}.
      * 

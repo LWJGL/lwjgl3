@@ -5,7 +5,7 @@
 package egl
 
 import org.lwjgl.generator.*
-import java.io.*
+import org.lwjgl.generator.JavaImport.*
 
 val NativeClass.capName: String
     get() = if (templateName.startsWith(prefixTemplate)) templateName else "${prefixTemplate}_$templateName"
@@ -20,31 +20,11 @@ private val EGLBinding = Generator.register(object : APIBinding(
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "CL10"
 
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}var $FUNCTION_ADDRESS = EGL.getCapabilities().${function.name};")
-    }
+    override fun functionAddress(function: Func) = JavaExpr.Ref("EGL").call("getCapabilities").field(function.name)
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
-        val capName = nativeClass.capName
+    override val baseImports = capabilityImports(FOREIGN, API_UTIL, MEMORY)
 
-        println("\n${t}private boolean check_${nativeClass.templateName}(Set<String> ext) {")
-        print("$t${t}return ext.contains(\"$capName\") && checkExtension(\"$capName\", checkFunctions(")
-        nativeClass.printPointers(this, filter = ::isRequiredFunction)
-        println("));")
-        println("$t}")
-    }
-
-    init {
-        javaImport(
-            "java.lang.foreign.*",
-            "static org.lwjgl.system.APIUtil.*",
-            "static org.lwjgl.system.Checks.*",
-            "static org.lwjgl.system.MemoryUtil.*"
-        )
-    }
-
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println("public class $CAPABILITIES_CLASS {\n")
 
         val classes = super.getClasses("EGL")
@@ -101,7 +81,7 @@ private val EGLBinding = Generator.register(object : APIBinding(
                 continue
             }
 
-            checkExtensionFunctions(extension)
+            printExtensionCheck(extension, extension.capName)
         }
 
         println("\n}")

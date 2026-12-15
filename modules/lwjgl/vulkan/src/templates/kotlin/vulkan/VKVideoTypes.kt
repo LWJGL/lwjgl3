@@ -819,7 +819,6 @@ val StdVideoEncodeH265SliceSegmentHeaderFlags = struct(Module.VULKAN, "StdVideoE
 
 val StdVideoEncodeH265SliceSegmentHeader = struct(Module.VULKAN, "StdVideoEncodeH265SliceSegmentHeader") {
     subpackage = "video"
-    javaImport("static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*")
 
     StdVideoEncodeH265SliceSegmentHeaderFlags("flags")
     StdVideoH265SliceType("slice_type")
@@ -1461,7 +1460,6 @@ val StdVideoDecodeVP9PictureInfoFlags = struct(Module.VULKAN, "StdVideoDecodeVP9
 
 val StdVideoDecodeVP9PictureInfo = struct(Module.VULKAN, "StdVideoDecodeVP9PictureInfo") {
     subpackage = "video"
-    javaImport("static org.lwjgl.vulkan.video.STDVulkanVideoCodecVP9.*")
 
     StdVideoDecodeVP9PictureInfoFlags("flags")
     StdVideoVP9Profile("profile")

@@ -16,6 +16,25 @@ val STB_BINDING = simpleBinding(
 
 val STB_BINDING_DELEGATE = STB_BINDING.delegate("STB.getLibrary()", "STB.LIBRARY_CONFIG")
 
+private fun CallbackFunction.generateGetData() {
+    javaImport("java.nio.*")
+    additionalCode = """
+    /**
+     * Converts the specified {@link $className} arguments to a ByteBuffer.
+     *
+     * <p>This method may only be used inside a $className invocation.</p>
+     *
+     * @param data the $className {@code data} argument
+     * @param size the $className {@code size} argument
+     *
+     * @return the data as a ByteBuffer
+     */
+    public static ByteBuffer getData(long data, int size) {
+        return memByteBuffer(data, size);
+    }
+    """
+}
+
 // stb_image.h
 
 val stbi_uc = typedef(unsigned_char, "stbi_uc")
@@ -30,22 +49,7 @@ val stbi_io_callbacks = struct(Module.STB, "STBIIOCallbacks", nativeName = "stbi
             char.p("data"),
             AutoSize("data")..int("size")
         ) {
-            javaImport("java.nio.*")
-            additionalCode = """
-    /**
-     * Converts the specified {@link STBIReadCallback} arguments to a ByteBuffer.
-     *
-     * <p>This method may only be used inside a STBIReadCallback invocation.</p>
-     *
-     * @param data the STBIReadCallback {@code data} argument
-     * @param size the STBIReadCallback {@code size} argument
-     *
-     * @return the data as a ByteBuffer
-     */
-    public static ByteBuffer getData(long data, int size) {
-        return memByteBuffer(data, size);
-    }
-    """
+            generateGetData()
         }
     }("read")
     Module.STB.callback {
@@ -180,22 +184,7 @@ val stbi_write_func = Module.STB.callback {
 
         nativeType = "stbi_write_func *"
     ) {
-        javaImport("java.nio.*")
-        additionalCode = """
-    /**
-     * Converts the specified {@link STBIWriteCallback} arguments to a ByteBuffer.
-     *
-     * <p>This method may only be used inside a STBIWriteCallback invocation.</p>
-     *
-     * @param data the STBIWriteCallback {@code data} argument
-     * @param size the STBIWriteCallback {@code size} argument
-     *
-     * @return the data as a ByteBuffer
-     */
-    public static ByteBuffer getData(long data, int size) {
-        return memByteBuffer(data, size);
-    }
-    """
+        generateGetData()
     }
 }
 val stbi_zlib_compress = Module.STB.callback {

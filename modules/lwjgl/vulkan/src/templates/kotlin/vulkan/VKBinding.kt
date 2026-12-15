@@ -5,8 +5,8 @@
 package vulkan
 
 import org.lwjgl.generator.*
+import org.lwjgl.generator.JavaImport.*
 import vulkan.VKFunctionType.*
-import java.io.*
 
 private val NativeClass.capName: String
     get() = if (templateName.startsWith(prefix)) {
@@ -56,26 +56,6 @@ private fun getFunctionDependencyExpression(func: Func) = func.get<DependsOn>()
             expression
     }
 
-private fun PrintWriter.printCheckFunctions(
-    nativeClass: NativeClass,
-    commands: Map<String, Int>,
-    dependencies: LinkedHashMap<String, Int>,
-    filter: (Func) -> Boolean
-) {
-    print("checkFunctions(provider, caps, new int[] {")
-    nativeClass.printPointers(this, { func ->
-        val index = commands[func.name]
-        if (func.has<DependsOn>()) {
-            "flag${dependencies[getFunctionDependencyExpression(func)]} + $index"
-        } else{
-            index.toString()
-        }
-    }, filter)
-    print("},")
-    nativeClass.printPointers(this, { "\"${it.name}\"" }, filter)
-    print(")")
-}
-
 val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
     Module.VULKAN,
     CAPS_INSTANCE,
@@ -84,21 +64,18 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "VK10"
 
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.print("$t${t}var $FUNCTION_ADDRESS = ")
-        writer.println(if (function.has<Capabilities>())
-            "${function.get<Capabilities>().expression}.${function.name};"
-        else
-            "${function.getParams { it.nativeType is WrappedPointerType }.first().name}${
-                if (function.isInstanceFunction && !function.parameters[0].nativeType.let { it === VkInstance || it === VkPhysicalDevice })
-                    ".capabilitiesInstance()"
-                else
-                    ".capabilities()"
-            }.${function.name};"
-        )
+    override fun functionAddress(function: Func): JavaExpr {
+        val caps = if (function.has<Capabilities>()) {
+            JavaExpr.Raw(function.get<Capabilities>().expression)
+        } else {
+            val handle = function.getParams { it.nativeType is WrappedPointerType }.first()
+            val instance = function.isInstanceFunction && !function.parameters[0].nativeType.let { it === VkInstance || it === VkPhysicalDevice }
+            JavaExpr.Ref(handle.name).call(if (instance) "capabilitiesInstance" else "capabilities")
+        }
+        return caps.field(function.name)
     }
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass, commands: Map<String, Int>) {
+    private fun JavaWriter.checkExtensionFunctions(nativeClass: NativeClass, commands: Map<String, Int>) {
         val capName = nativeClass.capName
 
         print("""
@@ -124,21 +101,14 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
         }
 
         print("\n\n$t${t}var _ = ")
-        printCheckFunctions(nativeClass, commands, dependencies) { it.isInstanceFunction }
-        println(" || reportMissing(\"VK\", \"$capName\");")
+        printFunctionCheck(nativeClass, "VK", capName, commands, dependencies, ::getFunctionDependencyExpression) { it.isInstanceFunction }
+        println(';')
         println("$t}")
     }
 
-    init {
-        javaImport(
-            "java.lang.foreign.*",
-            "java.util.*",
-            "static org.lwjgl.system.Checks.*"
-        )
-    }
+    override val baseImports = capabilityImports(FOREIGN)
 
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println(
             """
             Reports the enabled capabilities and function pointers of a Vulkan {@code VkInstance}.
@@ -226,7 +196,7 @@ val VK_BINDING_INSTANCE = Generator.register(object : APIBinding(
 
 val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKAN, CAPS_DEVICE) {
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass, commands: Map<String, Int>) {
+    private fun JavaWriter.checkExtensionFunctions(nativeClass: NativeClass, commands: Map<String, Int>) {
         val capName = nativeClass.capName
 
         val isDeviceExtension = nativeClass.isDeviceExtension
@@ -264,23 +234,14 @@ val VK_BINDING_DEVICE = Generator.register(object : GeneratorTarget(Module.VULKA
         }
 
         print("\n\n$t${t}var _ = ")
-        printCheckFunctions(nativeClass, commands, dependencies) { it.isDeviceFunction }
-        println(" || reportMissing(\"VK\", \"$capName\");")
+        printFunctionCheck(nativeClass, "VK", capName, commands, dependencies, ::getFunctionDependencyExpression) { it.isDeviceFunction }
+        println(';')
         println("$t}")
     }
 
-    init {
-        javaImport(
-            "java.lang.foreign.*",
-            "java.util.*",
-            "org.lwjgl.system.*",
+    override val baseImports = capabilityImports(FOREIGN)
 
-            "static org.lwjgl.system.Checks.*"
-        )
-    }
-
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println(
             """
             Reports the enabled capabilities and function pointers of a Vulkan {@code VkDevice}.

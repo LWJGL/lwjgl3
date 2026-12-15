@@ -59,7 +59,7 @@ val GLFWVulkan = "GLFWVulkan".dependsOn(Module.VULKAN)?.nativeClass(Module.GLFW,
         Check(1)..VkSurfaceKHR.p("surface")
     )
 
-    customMethod("""
+    libraryPathOverride("""
     /**
      * Calls {@link #setPath(String)} with the path of the specified {@link SharedLibrary}.
      * 

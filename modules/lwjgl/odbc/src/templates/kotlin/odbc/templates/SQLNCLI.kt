@@ -8,8 +8,6 @@ import org.lwjgl.generator.*
 import odbc.*
 
 val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = "SQL") {
-    javaImport("static org.lwjgl.system.MemoryUtil.*")
-
     shorts(
         "MAX_SQLSERVERNAME".."128"
     )
@@ -142,7 +140,7 @@ val sqlncli = "SQLNCLI".nativeClass(Module.ODBC, prefix = "SQL", prefixMethod = 
     )
 
     longs(
-        "UD_NOTSET".."NULL"
+        "UD_NOTSET"..nullPointer
     )
 
     shorts(

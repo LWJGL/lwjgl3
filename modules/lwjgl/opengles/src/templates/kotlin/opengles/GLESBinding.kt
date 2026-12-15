@@ -5,8 +5,8 @@
 package opengles
 
 import org.lwjgl.generator.*
+import org.lwjgl.generator.JavaImport.*
 import org.lwjgl.generator.Generator.Companion.register
-import java.io.*
 
 val NativeClass.capName: String
     get() = if (templateName.startsWith(prefixTemplate)) templateName else "${prefixTemplate}_$templateName"
@@ -42,7 +42,7 @@ private val GLESBinding = register(object : APIBinding(
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "GLES20"
 
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
+    override fun functionAddress(function: Func): JavaExpr {
         throw UnsupportedOperationException("OpenGL ES functions are not called with an explicit function address: ${function.name}")
     }
 
@@ -57,7 +57,7 @@ private val GLESBinding = register(object : APIBinding(
                 expression
         }
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
+    private fun JavaWriter.checkExtensionFunctions(nativeClass: NativeClass) {
         val capName = nativeClass.capName
 
         print("""
@@ -93,18 +93,9 @@ private val GLESBinding = register(object : APIBinding(
         println("$t}")
     }
 
-    init {
-        javaImport(
-            "org.lwjgl.*",
-            "java.util.function.IntFunction",
-            "static org.lwjgl.system.APIUtil.*",
-            "static org.lwjgl.system.Checks.*"
-        )
+    override val baseImports = capabilityImports(INT_FUNCTION, LWJGL)
 
-    }
-
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println("""public final class $CAPABILITIES_CLASS {
 
     static final int ADDRESS_BUFFER_SIZE = ${functions.size};""")

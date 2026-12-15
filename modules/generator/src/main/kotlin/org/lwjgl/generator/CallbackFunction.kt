@@ -4,6 +4,7 @@
  */
 package org.lwjgl.generator
 
+import org.lwjgl.generator.JavaImport.*
 import java.io.*
 
 class CallbackFunction internal constructor(
@@ -48,23 +49,9 @@ class CallbackFunction internal constructor(
         println("Callback function: {@link #invoke ${if (nativeTypeName === ANONYMOUS) "(* anonymous)" else nativeTypeName}}".toJavaDoc(indentation = ""))
     }
 
-    override fun PrintWriter.generateJava() {
-        print(HEADER)
-        println("package $packageName;\n")
+    override val baseImports = listOf(NULLABLE, SYSTEM, FFM, MEMORY, FFM_METHODS)
 
-        print("""import org.jspecify.annotations.*;
-
-import org.lwjgl.system.*;
-import org.lwjgl.system.ffm.*;
-
-import java.lang.invoke.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.ffm.FFM.*;
-
-""")
-        preamble.printJava(this)
-
+    override fun JavaWriter.generateJava() {
         generateDocumentation()
         print("""@FunctionalInterface
 @NativeType("$nativeType")
@@ -85,11 +72,27 @@ ${access.modifier}interface $className extends Callback {
     static $className create($className instance) { return $.container(instance, instance.address()); }
 
     /** {@code ${getSignature(nativeTypeName)}} */
-    ${if (returns is StructType) "void" else "${if (returns.mapping.isPseudoBoolean()) "" else returns.ffmAnnotation(outgoing = true)}${returns.annotate(returns.nativeMethodType)}"} invoke(${signature.asSequence()
-            .map { "${it.nativeType.ffmAnnotation(outgoing = false)}${it.nativeType.annotate(if (it.nativeType.mapping.isPseudoBoolean()) "boolean" else if (it.nativeType is StructType) it.nativeType.definition.className else it.nativeType.nativeMethodType)} ${it.name}" }
-            .let { if (returns is StructType) it + "@FFMUpcallReturn ${returns.annotate(returns.javaMethodType)} $RESULT" else it }
-            .joinToString(", ")});
 """)
+        val result = if (returns is StructType) JavaType("void") else JavaType(
+            returns.nativeMethodType,
+            nativeType = returns,
+            ffmAnnotations = if (returns.mapping.isPseudoBoolean()) "" else returns.ffmAnnotation(outgoing = true)
+        )
+        val params = buildList {
+            for (param in signature) {
+                val type = param.nativeType
+                val name = when {
+                    type.mapping.isPseudoBoolean() -> "boolean"
+                    type is StructType -> type.definition.className
+                    else -> type.nativeMethodType
+                }
+                add(JavaParameter(JavaType(name, nativeType = type, ffmAnnotations = type.ffmAnnotation(outgoing = false)), param.name))
+            }
+            if (returns is StructType)
+                add(JavaParameter(JavaType(returns.javaMethodType, nativeType = returns, ffmAnnotations = "@FFMUpcallReturn "), RESULT))
+        }
+        render(JavaMethod("invoke", result, params))
+
         if (additionalCode.isNotEmpty()) {
             print("\n$t")
             print(additionalCode.trim())

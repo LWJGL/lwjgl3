@@ -9,11 +9,6 @@ import glfw.*
 import opengl.*
 
 val GLFWNativeOSMesa = "GLFWNativeOSMesa".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDING_DELEGATE) {
-    javaImport(
-        "org.jspecify.annotations.*",
-        "static org.lwjgl.system.MemoryUtil.*"
-    )
-
     intb(
         "GetOSMesaColorBuffer",
 
@@ -40,7 +35,7 @@ val GLFWNativeOSMesa = "GLFWNativeOSMesa".nativeClass(Module.GLFW, prefix = "GLF
         GLFWwindow.p("window")
     )
 
-    customMethod("""
+    libraryPathOverride("""
     /**
      * Calls {@link #setPath(String)} with the path of the specified {@link SharedLibrary}.
      * 

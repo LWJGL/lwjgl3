@@ -4,346 +4,293 @@
  */
 package org.lwjgl.generator
 
-import java.io.*
+import org.lwjgl.generator.JavaExpr.*
+import org.lwjgl.generator.JavaImport.*
 
-interface Transform
+/** Transforms are selected in template order. Each overload is lowered before this selection changes. */
+internal class Transforms {
+    val parameters = LinkedHashMap<Parameter, ParameterTransform>()
+    var result: ReturnTransform? = null
 
-interface FunctionTransform<in T : QualifiedType> : Transform {
-    fun transformDeclaration(param: T, original: String): String?
-    fun transformCall(param: T, original: String): String
+    operator fun get(param: Parameter) = parameters[param]
+    operator fun set(param: Parameter, transform: ParameterTransform) { parameters[param] = transform }
+    fun remove(param: Parameter) = parameters.remove(param)
+
+    /** Changes made for one family of overloads must not affect its siblings. */
+    fun copy() = Transforms().also {
+        it.parameters.putAll(parameters)
+        it.result = result
+    }
+}
+
+internal interface ParameterTransform {
+    val skipChecks: Boolean get() = false
+    val nullableParameter: Boolean get() = true
+    val mapping: PointerMapping? get() = null
+    fun elementCount(param: Parameter): JavaExpr = param.remaining()
+    fun checkName(param: Parameter): String = param.checkName
+
+    /** A native argument can disappear, change type/name or expand to several Java parameters. */
+    fun declare(param: Parameter): List<JavaParameter> = emptyList()
+    fun argument(param: Parameter): JavaExpr
+    fun setup(param: Parameter, code: CallSetup) {}
+}
+
+internal interface ReturnTransform {
     val forceNullable: Boolean get() = false
+    fun type(original: String): String
+    fun parameters(): List<JavaParameter> = emptyList()
+    fun emit(body: JavaBlock, length: JavaExpr?)
 }
 
-/** A function transform that must generate additional code. */
-interface CodeFunctionTransform<in T : QualifiedType> : Transform {
-    fun generate(qtype: T, code: Code): Code
+/** Statements in execution order around a native call. Empty lists share their backing storage. */
+internal class CallSetup {
+    val before = ArrayList<JavaStatement>(0)
+    val stack = ArrayList<JavaStatement>(0)
+    val after = ArrayList<JavaStatement>(0)
+    val cleanup = ArrayList<JavaStatement>(0)
 }
 
-/** A function transform that makes use of the stack. */
-interface StackFunctionTransform<in T : QualifiedType> : Transform {
-    fun setupStack(func: Func, qtype: T, writer: PrintWriter)
-}
+internal val Parameter.checkName get() = if (has<Nullable>()) "checkSafe" else "check"
+internal fun Parameter.memAddress(safe: Boolean = has(nullable)) = MEMORY.call(if (safe) "memAddressSafe" else "memAddress", ref)
+internal fun Parameter.remaining() = if (has(nullable)) CHECKS.call("remainingSafe", ref) else ref.call("remaining")
 
-/** Marker interface to indicate that pointer and buffer checks should be skipped. */
-interface SkipCheckFunctionTransform
-
-/** Marker interface to indicate that the native call result should be stored and returned later. */
-interface ReturnLaterTransform
-
-internal open class AutoSizeTransform(
-    val bufferParam: Parameter,
-    val relaxedCast: Boolean,
-    val applyFactor: Boolean = true
-) : FunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String): String {
-        var expression = if (bufferParam has nullable)
-            "remainingSafe(${bufferParam.name})"
-        else
-            "${bufferParam.name}.remaining()"
-
+internal class AutoSizeTransform(
+    private val bufferParam: Parameter,
+    private val relaxedCast: Boolean,
+    private val bufferMapping: PointerMapping = PointerMapping.DATA_BYTE,
+    private val applyFactor: Boolean = true
+) : ParameterTransform {
+    override fun argument(param: Parameter): JavaExpr {
         val type = param.nativeType
+        val factor = if (applyFactor) param.get<AutoSize>().factor else null
+        val shift = bufferMapping.isMultiByte
+        val wide = type.isPointer || type.mapping === PrimitiveMapping.LONG
+        var size: JavaExpr = bufferParam.remaining()
+        if (wide && (shift || factor != null))
+            size = Ref("Integer").call("toUnsignedLong", size)
 
-        var relaxedCast = relaxedCast
-
-        val factor = param.get<AutoSize>().factor
-        if (applyFactor && factor != null) {
-            if (type.isPointer || type.mapping === PrimitiveMapping.LONG) {
-                expression = "Integer.toUnsignedLong($expression)"
-                relaxedCast = true
-            }
-            expression = factor.scale(expression)
-        }
-
-        if (type is PointerType<*>)
-            expression = "memAddress${if (bufferParam has nullable) "Safe" else ""}(${bufferParam.name}) + $expression"
-        else if ((type.mapping as PrimitiveMapping).bytes.let { if (relaxedCast) it < 4 else it != 4 })
-            expression = "(${type.javaMethodType})${if (expression.contains(' ')) "($expression)" else expression}"
-
-        return expression
-    }
-}
-
-internal fun AutoSizeTransform(bufferParam: Parameter, relaxedCast: Boolean, byteShift: String) =
-    if (byteShift == "0") AutoSizeTransform(bufferParam, relaxedCast) else AutoSizeBytesTransform(bufferParam, relaxedCast, byteShift)
-
-private class AutoSizeBytesTransform(
-    bufferParam: Parameter,
-    relaxedCast: Boolean,
-    val byteShift: String
-) : AutoSizeTransform(bufferParam, relaxedCast) {
-    override fun transformCall(param: Parameter, original: String): String {
-        val type = param.nativeType
-
-        var expression = if (bufferParam has nullable)
-            "remainingSafe(${bufferParam.name})"
-        else
-            "${bufferParam.name}.remaining()"
-        val isLong = type.isPointer || type.mapping === PrimitiveMapping.LONG
-        if (isLong) {
-            expression = "Integer.toUnsignedLong($expression)"
-        }
-        val factor = param.get<AutoSize>().factor
-        if (factor == null)
-            expression = "$expression << $byteShift"
-        else {
-            try {
-                // optimize to single operation
-                val f = factor.expression.toInt()
-                val b = byteShift.toInt()
-                expression = if (factor.operator == "/") {
-                    "$expression / ${f / (1 shl b)}"
-                } else {
-                    val s = (if (factor.operator == ">>") f else -f) - b
-                    if (s < 0)
-                        "$expression << ${-s}"
-                    else if (0 < s)
-                        "$expression >> $s"
-                    else
-                        expression
-                }
-            } catch(_: NumberFormatException) {
-                // non-numeric expressions
-                expression = if (isLong)
-                    "($expression << $byteShift) ${factor.operator} ${if (factor.expression.contains(' ')) "(${factor.expression})" else factor.expression}"
-                else
-                    "(${type.javaMethodType})(((long)$expression << $byteShift) ${factor.operator} ${if (factor.expression.contains(' ')) "(${factor.expression})" else factor.expression})"
-            }
-        }
-
-        // The expression is already a long if isLong
-        if (!isLong && (type.mapping as PrimitiveMapping).bytes.let { if (relaxedCast) it < 4 else it != 4 })
-            expression = "(${type.javaMethodType})($expression)"
-
-        return expression
-    }
-}
-
-internal open class AutoSizeCharSequenceTransform(private val bufferParam: Parameter) : FunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String): String {
-        var expression = "${bufferParam.name}EncodedLength"
-
-        param.get<AutoSize>().factor.let {
-            if (it != null)
-                expression = it.scale(expression)
-        }
-
-        if (param.nativeType is PointerType<*>)
-            expression = "${bufferParam.name}Encoded + $expression"
-        else if ((param.nativeType.mapping as PrimitiveMapping).bytes < 4)
-            expression = "(${param.nativeType.javaMethodType})($expression)"
-
-        return expression
-    }
-}
-
-internal object RawPointerTransform : FunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String) = "long ${param.name}"
-    override fun transformCall(param: Parameter, original: String) = param.name
-}
-
-internal class AutoTypeParamTransform(private val autoType: String) : FunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = autoType // Replace with hard-coded type
-}
-
-internal class AutoTypeTargetTransform(val autoType: PointerMapping) : FunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String) = "${autoType.javaMethodName} ${param.name}"
-    override fun transformCall(param: Parameter, original: String) = original
-}
-
-internal open class ExpressionTransform(
-    val expression: String,
-    private val keepParam: Boolean = false,
-    private val paramTransform: FunctionTransform<Parameter>? = null
-) : FunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String) =
-        if (keepParam) paramTransform?.transformDeclaration(param, original) ?: original else null
-
-    override fun transformCall(param: Parameter, original: String) = expression
-}
-
-internal class CharSequenceTransform(
-    private val nullTerminated: Boolean
-) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String) = "CharSequence ${param.name}"
-    override fun transformCall(param: Parameter, original: String) = "${param.name}Encoded"
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) {
-        writer.print(
-            if (nullTerminated)
-                "$t$t$t"
-            else
-                "$t$t${t}var ${qtype.name}EncodedLength = "
-        )
-        writer.print("stack.n")
-        writer.print((qtype.nativeType as CharSequenceType).charMapping.charset)
-        if (qtype.has(nullable)) {
-            writer.print("Safe")
-        }
-        writer.println("(${qtype.name}, $nullTerminated);")
-        if (qtype.has<Nullable>()) {
-            writer.println("$t$t${t}var ${qtype.name}Encoded = ${qtype.name} == null ? NULL : stack.getPointerAddress();")
+        if (shift) {
+            size = scaledBytes(size, factor, wide, type.javaMethodType)
+            if (wide) return size
         } else {
-            writer.println("$t$t${t}var ${qtype.name}Encoded = stack.getPointerAddress();")
+            if (factor != null) size = factor.scale(size)
+            if (type is PointerType<*>) {
+                return bufferParam.memAddress().binary("+", size)
+            }
+        }
+
+        val bytes = (type.mapping as PrimitiveMapping).bytes
+        return if (bytes < 4 || bytes > 4 && !relaxedCast && factor == null) size.cast(type.javaMethodType) else size
+    }
+
+    private fun scaledBytes(size: JavaExpr, factor: AutoSizeFactor?, wide: Boolean, type: String): JavaExpr {
+        val byteShift = bufferMapping.javaByteShift
+        if (factor == null) return size.binary("<<", byteShift)
+        val f = factor.expression.toIntOrNull()
+        val b = bufferMapping.byteShift
+        if (f == null || b == null) {
+            val shifted = (if (wide) size else size.cast("long")).binary("<<", byteShift)
+            val scaled = factor.scale(shifted)
+            return if (wide) scaled else scaled.cast(type)
+        }
+
+        // Combine the byte shift and the size factor into a single operation.
+        if (factor.operator == "/") return size.binary("/", intLiteral(f / (1 shl b)))
+        val shift = (if (factor.operator == ">>") f else -f) - b
+        return when {
+            shift < 0 -> size.binary("<<", intLiteral(-shift))
+            shift > 0 -> size.binary(">>", intLiteral(shift))
+            else -> size
         }
     }
 }
 
-internal class StringReturnTransform(private val nullable: Boolean) : FunctionTransform<ReturnValue> {
-    override fun transformDeclaration(param: ReturnValue, original: String) = "String"
-    override fun transformCall(param: ReturnValue, original: String): String {
-        val expression = if (original.startsWith("memByteBufferNT"))
-            original.substring(17, original.length - 1)
-        else
-            original
-        return "mem${(param.nativeType as CharSequenceType).charMapping.charset}${if (nullable) "Safe" else ""}($expression)"
+internal class AutoSizeCharSequenceTransform(private val bufferParam: Parameter) : ParameterTransform {
+    override fun argument(param: Parameter): JavaExpr {
+        val length = Ref("${bufferParam.name}EncodedLength")
+        val size = param.get<AutoSize>().factor?.scale(length) ?: length
+        return when {
+            param.nativeType is PointerType<*> -> Ref("${bufferParam.name}Encoded").binary("+", size)
+            (param.nativeType.mapping as PrimitiveMapping).bytes < 4 -> size.cast(param.javaMethodType)
+            else -> size
+        }
+    }
+}
+
+internal object RawPointerTransform : ParameterTransform {
+    override val skipChecks = true
+    override val nullableParameter = false
+    override fun declare(param: Parameter) = listOf(JavaParameter("long", param.name))
+    override fun argument(param: Parameter) = param.ref
+}
+
+internal class AutoTypeParamTransform(private val autoType: String) : ParameterTransform {
+    override fun argument(param: Parameter) = Ref(autoType)
+}
+
+internal class AutoTypeTargetTransform(override val mapping: PointerMapping) : ParameterTransform {
+    override fun declare(param: Parameter) = listOf(JavaParameter(mapping.javaMethodName, param.name))
+    override fun argument(param: Parameter) = param.memAddress()
+}
+
+internal class ExpressionTransform(
+    private val expression: JavaExpr,
+    private val keptParameter: JavaParameter? = null
+) : ParameterTransform {
+    override val skipChecks = true
+    override fun declare(param: Parameter) = listOfNotNull(keptParameter)
+    override fun argument(param: Parameter) = expression
+}
+
+internal class CharSequenceTransform(private val nullTerminated: Boolean) : ParameterTransform {
+    override fun declare(param: Parameter) = listOf(JavaParameter("CharSequence", param.name))
+    override fun argument(param: Parameter) = Ref("${param.name}Encoded")
+    override fun setup(param: Parameter, code: CallSetup) {
+        val mapping = (param.nativeType as CharSequenceType).charMapping
+        val encode = stackRef.call("n${mapping.charset}${if (param.has(nullable)) "Safe" else ""}", param.ref, booleanLiteral(nullTerminated))
+        if (nullTerminated) code.stack.exec(encode) else code.stack.local("${param.name}EncodedLength", encode)
+        val address = stackRef.call("getPointerAddress")
+        code.stack.local(argument(param).name, if (param.has<Nullable>()) Conditional(param.ref.binary("==", nullRef), nullPointer, address) else address)
+    }
+}
+
+internal class StringReturnTransform(private val mapping: CharMapping, private val nullable: Boolean) : ReturnTransform {
+    override fun type(original: String) = "String"
+    override fun emit(body: JavaBlock, length: JavaExpr?) {
+        val decode = "mem${mapping.charset}${if (nullable) "Safe" else ""}"
+        body.returns(if (length == null) MEMORY.call(decode, resultRef) else MEMORY.call(decode, resultRef, length))
     }
 }
 
 internal class PrimitiveValueReturnTransform(
     private val bufferType: PointerType<*>,
     private val paramName: String
-) : FunctionTransform<ReturnValue>, StackFunctionTransform<ReturnValue> {
-    override fun transformDeclaration(param: ReturnValue, original: String): String = if (forceNullable)
-        bufferType.elementType.javaMethodType
-    else
-        bufferType.mapping.primitive // Replace void with the buffer value type
-    override fun transformCall(param: ReturnValue, original: String) = if (forceNullable)
-        "$t${t}return ${bufferType.elementType.javaMethodType}.createSafe($paramName.get(0));"
-    else if (bufferType.mapping === PointerMapping.DATA_BOOLEAN)
-        "$t${t}return $paramName.get(0) != 0;"
-    else
-        "$t${t}return $paramName.get(0);" // Replace with value from the stack
-
-    override fun setupStack(func: Func, qtype: ReturnValue, writer: PrintWriter) = bufferType.mapping.let {
-        writer.println("$t$t${t}var $paramName = stack.calloc${it.mallocType}(1);")
+) : ReturnTransform {
+    override val forceNullable get() = bufferType.elementType is PointerType<*> && bufferType.elementType.elementType is StructType
+    override fun type(original: String) = if (forceNullable) bufferType.elementType.javaMethodType else bufferType.mapping.primitive
+    override fun emit(body: JavaBlock, length: JavaExpr?) {
+        val value = Ref(paramName).call("get", zero)
+        body.returns(when {
+            forceNullable -> Ref(bufferType.elementType.javaMethodType).call("createSafe", value)
+            bufferType.mapping === PointerMapping.DATA_BOOLEAN -> value.binary("!=", zero)
+            else -> value
+        })
     }
-
-    override val forceNullable: Boolean
-        get() = bufferType.elementType is PointerType<*> && bufferType.elementType.elementType is StructType
 }
 
-internal object PrimitiveValueTransform : FunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stack buffer
+internal abstract class BufferTransform : ParameterTransform {
+    override val skipChecks = true
+    override fun argument(param: Parameter) = param.memAddress(safe = false)
 }
 
-internal object Expression1Transform : FunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = "1" // Replace with 1
+internal object PrimitiveValueTransform : BufferTransform() {
+    override fun setup(param: Parameter, code: CallSetup) {
+        code.stack.local(param.name, stackRef.call("calloc${(param.nativeType.mapping as PointerMapping).mallocType}", one))
+    }
 }
 
 internal class SingleValueTransform(
     private val paramType: String,
     private val elementType: String,
     private val newName: String
-) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String) = "$paramType $newName" // Replace with element type + new name
-    override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stack buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.println("$t$t${t}var ${qtype.name} = stack.${elementType}s($newName);")
+) : BufferTransform() {
+    override val nullableParameter = false
+    override fun elementCount(param: Parameter) = one
+    override fun declare(param: Parameter) = listOf(JavaParameter(paramType, newName))
+    override fun setup(param: Parameter, code: CallSetup) {
+        code.stack.local(param.name, stackRef.call("${elementType}s", Ref(newName)))
+    }
 }
 
-internal class SingleValueStructTransform(
-    private val newName: String
-) : FunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String) = "${param.nativeType.javaMethodType} $newName" // Replace with element type + new name
-    override fun transformCall(param: Parameter, original: String): String = "$newName.address()"
+internal class SingleValueStructTransform(private val newName: String) : ParameterTransform {
+    override val nullableParameter = false
+    override fun declare(param: Parameter) = listOf(JavaParameter(param.javaMethodType, newName))
+    override fun argument(param: Parameter) = Ref(newName).call("address")
 }
 
 internal class VectorValueTransform(
     private val paramType: PointerMapping,
     private val elementType: String,
     private val newName: String,
-    val size: Int
-) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String) = paramType.primitive.let { paramType ->
-        (0 until size).map { "$paramType $newName$it" }.reduce { a, b -> "$a, $b" }
-    } // Replace with vector elements
-
-    override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stack buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) {
-        writer.print("$t$t${t}var ${qtype.name} = stack.${elementType}s(${newName}0")
-        for (i in 1 until size)
-            writer.print(", $newName$i")
-        writer.println(");")
+    private val size: Int
+) : BufferTransform() {
+    override fun declare(param: Parameter) = List(size) { JavaParameter(paramType.primitive, "$newName$it") }
+    override fun setup(param: Parameter, code: CallSetup) {
+        code.stack.local(param.name, Call("${elementType}s", List(size) { Ref("$newName$it") }, stackRef))
     }
 }
 
 // TODO: remove old_buffer in LWJGL 4
-internal class MapPointerTransform(val expression: String, val useOldBuffer: Boolean) : FunctionTransform<ReturnValue> {
-    override fun transformDeclaration(param: ReturnValue, original: String) = if (param.nativeType.dereference is StructType) "$original.Buffer" else original
-    override fun transformCall(param: ReturnValue, original: String) = """var $MAP_LENGTH = $expression;
-        return ${getMapPointerExpression(param, MAP_LENGTH, useOldBuffer)};"""
-}
+internal class MapPointerTransform(
+    private val pointer: NativeType,
+    private val useOldBuffer: Boolean,
+    private val lengthParam: String? = null,
+    private val addParam: Boolean = false
+) : ReturnTransform {
+    override fun type(original: String) = if (pointer.dereference is StructType) "$original.Buffer" else original
+    override fun parameters() = buildList {
+        if (addParam) add(JavaParameter("long", lengthParam!!))
+        if (useOldBuffer) add(JavaParameter(JavaType("ByteBuffer", nullable = true), MAP_OLD))
+    }
 
-internal class MapPointerExplicitTransform(val lengthParam: String, val useOldBuffer: Boolean, val addParam: Boolean = true) : FunctionTransform<ReturnValue> {
-    override fun transformDeclaration(param: ReturnValue, original: String) = if (param.nativeType.dereference is StructType) "$original.Buffer" else original
-    override fun transformCall(param: ReturnValue, original: String) = getMapPointerExpression(param, "(int)$lengthParam", useOldBuffer)
-}
-private fun getMapPointerExpression(param: ReturnValue, lengthExpression: String, useOldBuffer: Boolean) =
-    if (useOldBuffer)
-        "apiGetMappedBuffer($MAP_OLD, $RESULT, $lengthExpression)"
-    else
-        "${param.nativeType.dereference.let { if (it is StructType) "${it.javaMethodType}.create" else "mem${param.nativeType.javaMethodType}" }}Safe($RESULT, $lengthExpression)"
+    override fun emit(body: JavaBlock, length: JavaExpr?) {
+        val size = if (lengthParam == null) {
+            body.local(MAP_LENGTH, requireNotNull(length))
+            Ref(MAP_LENGTH)
+        } else Ref(lengthParam).cast("int")
 
-internal val BufferLengthTransform: FunctionTransform<Parameter> = object : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stack buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.println("$t$t${t}var ${qtype.name} = stack.ints(0);")
-}
-
-internal class StringAutoSizeTransform(private val autoSizeParam: Parameter) : FunctionTransform<Parameter>, CodeFunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with address of allocated buffer
-    override fun generate(qtype: Parameter, code: Code): Code {
-        val len = "${if (4 < (autoSizeParam.nativeType.mapping as PrimitiveMapping).bytes) "(int)" else ""}${autoSizeParam.name}"
-        return code.append(
-            javaBeforeNative = statement("$t${t}var ${qtype.name} = memAlloc($len);", ApplyTo.ALTERNATIVE),
-            javaFinally = statement("$t$t${t}memFree(${qtype.name});")
-        )
+        body.returns(when {
+            useOldBuffer -> API_UTIL.call("apiGetMappedBuffer", Ref(MAP_OLD), resultRef, size)
+            pointer.dereference is StructType -> Ref(pointer.dereference.javaMethodType).call("createSafe", resultRef, size)
+            else -> MEMORY.call("mem${pointer.javaMethodType}Safe", resultRef, size)
+        })
     }
 }
 
-internal class StringAutoSizeStackTransform(private val autoSizeParam: Parameter) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with address of allocated buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) {
-        val len = "${if (4 < (autoSizeParam.nativeType.mapping as PrimitiveMapping).bytes) "(int)" else ""}${autoSizeParam.name}"
-        writer.println("$t$t${t}var ${qtype.name} = stack.malloc($len${if ((qtype.nativeType as CharSequenceType).charMapping == CharMapping.UTF16) " << 1" else ""});")
+internal object BufferLengthTransform : BufferTransform() {
+    override fun setup(param: Parameter, code: CallSetup) {
+        code.stack.local(param.name, stackRef.call("ints", zero))
     }
 }
 
-internal val BufferReplaceReturnTransform: FunctionTransform<Parameter> = object : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = "memAddress(${param.name})" // Replace with stuck buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) {
-        writer.println("$t$t${t}var ${qtype.name} = stack.pointers(NULL);")
+internal val Parameter.bufferLength get() = if ((nativeType.mapping as PrimitiveMapping).bytes > 4) ref.cast("int") else ref
+
+internal class StringAutoSizeTransform(private val size: Parameter, private val heap: Boolean) : BufferTransform() {
+    override fun setup(param: Parameter, code: CallSetup) {
+        val length = size.bufferLength
+        if (heap) {
+            code.before.local(param.name, MEMORY.call("memAlloc", length))
+            code.cleanup.exec(MEMORY.call("memFree", param.ref))
+        } else {
+            val utf16 = (param.nativeType as CharSequenceType).charMapping == CharMapping.UTF16
+            code.stack.local(param.name, stackRef.call("malloc", if (utf16) length.binary("<<", one) else length))
+        }
+    }
+}
+
+internal object BufferReplaceReturnTransform : BufferTransform() {
+    override fun setup(param: Parameter, code: CallSetup) {
+        code.stack.local(param.name, stackRef.call("pointers", nullPointer))
     }
 }
 
 internal class BufferAutoSizeReturnTransform(
     private val outParam: Parameter,
-    private val lengthExpression: String,
-    val encoding: String? = null
-) : FunctionTransform<ReturnValue>, ReturnLaterTransform {
-    override fun transformDeclaration(param: ReturnValue, original: String): String = (outParam.nativeType as PointerType<*>).elementType.let {
-        if (it.dereference is StructType)
-            "${it.javaMethodType}.Buffer"
-        else
-            it.javaMethodType
-    }
+    private val lengthExpression: String
+) : ReturnTransform {
+    private val element = (outParam.nativeType as PointerType<*>).elementType
+    override val forceNullable = true
+    override fun type(original: String) = if (element.dereference is StructType) "${element.javaMethodType}.Buffer" else element.javaMethodType
 
-    override fun transformCall(param: ReturnValue, original: String) = (outParam.nativeType as PointerType<*>).elementType.let {
-        "$t${t}return ${if (it.dereference is StructType)
-            "${it.javaMethodType}.createSafe"
+    override fun emit(body: JavaBlock, length: JavaExpr?) {
+        val address = outParam.ref.call("get", zero)
+        val size = Raw(lengthExpression)
+        body.returns(if (element.dereference is StructType)
+            Ref(element.javaMethodType).call("createSafe", address, size)
         else
-            "mem${it.javaMethodType}Safe"
-        }(${outParam.name}.get(0), $lengthExpression);"
+            MEMORY.call("mem${element.javaMethodType}Safe", address, size))
     }
-
-    override val forceNullable: Boolean
-        get() = true
 }
 
 internal class BufferReturnTransform(
@@ -351,105 +298,93 @@ internal class BufferReturnTransform(
     private val lengthParam: String,
     private val charMapping: CharMapping? = null,
     private val includesNT: Boolean = false
-) : FunctionTransform<ReturnValue>, ReturnLaterTransform {
+) : ReturnTransform {
+    override fun type(original: String) = if (charMapping == null) (outParam.nativeType.mapping as PointerMapping).javaMethodName else "String"
 
-    override fun transformDeclaration(param: ReturnValue, original: String): String? = if (charMapping == null)
-        (outParam.nativeType.mapping as PointerMapping).javaMethodName
-    else
-        "String"
-
-    override fun transformCall(param: ReturnValue, original: String): String {
-        val lengthParamExpression = (if (lengthParam == RESULT) lengthParam else "$lengthParam.get(0)").let {
-            if (includesNT) "$it - ${charMapping!!.bytes}" else it
-        }
-
-        return if (charMapping != null)
-            "$t${t}return mem${charMapping.charset}(${outParam.name}, $lengthParamExpression);"
-        else if (outParam.nativeType.mapping !== PointerMapping.DATA_BYTE)
-            "$t$t${outParam.name}.limit($lengthParamExpression);\n" +
-            "$t${t}return ${outParam.name}.slice();"
-        else
-            "$t${t}return memSlice(${outParam.name}, $lengthParamExpression);"
-    }
-}
-
-internal class BufferReturnNTTransform(
-    private val outParam: Parameter,
-    private val maxLengthParam: String
-) : FunctionTransform<ReturnValue> {
-    override fun transformDeclaration(param: ReturnValue, original: String) = "String"
-    override fun transformCall(param: ReturnValue, original: String): String {
-        val mapping = (outParam.nativeType as CharSequenceType).charMapping
-        return "$t${t}return mem${mapping.charset}(memByteBufferNT${mapping.bytes}(memAddress(${outParam.name}), $maxLengthParam));"
-    }
-}
-
-internal open class PointerArrayTransform(private val paramType: String) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, CodeFunctionTransform<Parameter> {
-    override fun transformDeclaration(param: Parameter, original: String): String? {
-        val pointerArray = param.get<PointerArray>()
-        val name = if (paramType.isEmpty()) pointerArray.singleName else param.name
-        val paramClass = pointerArray.elementType.let {
-            when {
-                it.mapping === PointerMapping.OPAQUE_POINTER -> "long"
-                it is CharSequenceType                       -> "CharSequence"
-                else                                         -> "ByteBuffer"
+    override fun emit(body: JavaBlock, length: JavaExpr?) {
+        val count = if (lengthParam == RESULT) resultRef else Ref(lengthParam).call("get", zero)
+        val size = if (includesNT) count.binary("-", intLiteral(charMapping!!.bytes)) else count
+        val buffer = outParam.ref
+        when {
+            charMapping != null -> body.returns(MEMORY.call("mem${charMapping.charset}", buffer, size))
+            outParam.nativeType.mapping === PointerMapping.DATA_BYTE -> body.returns(MEMORY.call("memSlice", buffer, size))
+            else -> {
+                body.exec(buffer.call("limit", size))
+                body.returns(buffer.call("slice"))
             }
         }
-        return "$paramClass$paramType $name"
-    }
-
-    override fun transformCall(param: Parameter, original: String) = "${param.name}$POINTER_POSTFIX" // Replace with stuck buffer
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.setupStackImpl(qtype)
-
-    private fun PrintWriter.setupStackImpl(param: Parameter) {
-        val pointerArray = param.get<PointerArray>()
-        if (pointerArray.lengthsParam != null)
-            return
-
-        println((if (paramType.isNotEmpty()) param.name else pointerArray.singleName).let {
-            "$t$t${t}var ${param.name}$POINTER_POSTFIX = org.lwjgl.system.APIUtil.apiArray(stack,${if (pointerArray.elementType is CharSequenceType) " MemoryUtil::mem${pointerArray.elementType.charMapping.charset}," else ""} $it);"
-        })
-    }
-
-    override fun generate(qtype: Parameter, code: Code): Code {
-        val pointerArray = qtype.get<PointerArray>()
-        val elementType = pointerArray.elementType
-
-        if (elementType is CharSequenceType) {
-            return code.append(javaAfterNative = statement(
-                "$t${t}org.lwjgl.system.APIUtil.apiArrayFree(${qtype.name}$POINTER_POSTFIX, ${if (paramType.isEmpty()) "1" else "${qtype.name}.length"});",
-                ApplyTo.ALTERNATIVE
-            ))
-        }
-
-        return code
     }
 }
 
-internal object PointerArrayTransformSingle : PointerArrayTransform(""), SkipCheckFunctionTransform
+internal class BufferReturnNTTransform(private val outParam: Parameter, private val maxLength: JavaExpr) : ReturnTransform {
+    override fun type(original: String) = "String"
+    override fun emit(body: JavaBlock, length: JavaExpr?) {
+        val mapping = (outParam.nativeType as CharSequenceType).charMapping
+        val buffer = MEMORY.call("memByteBufferNT${mapping.bytes}", outParam.memAddress(safe = false), maxLength)
+        body.returns(MEMORY.call("mem${mapping.charset}", buffer))
+    }
+}
 
-internal val PointerArrayTransformArray = PointerArrayTransform("[]")
-internal val PointerArrayTransformVararg = PointerArrayTransform("...")
+private fun Parameter.pointerArrayCall(suffix: String, multi: Boolean): JavaExpr {
+    val array = get<PointerArray>()
+    val value = if (multi) ref else Ref(array.singleName)
+    if (array.elementType !is CharSequenceType) return API_UTIL.call("apiArray$suffix", stackRef, value)
+
+    val encoder = SYSTEM.symbol("MemoryUtil").methodRef("mem${array.elementType.charMapping.charset}")
+    return API_UTIL.call("apiArray$suffix", stackRef, encoder, value)
+}
+
+internal enum class PointerArrayTransform(private val suffix: String) : ParameterTransform {
+    SINGLE(""), ARRAY("[]"), VARARG("...");
+
+    private val multi get() = this != SINGLE
+    override val skipChecks get() = !multi
+    override fun checkName(param: Parameter) = "check"
+    override fun elementCount(param: Parameter) = when {
+        !multi -> one
+        param has nullable -> CHECKS.call("lengthSafe", param.ref)
+        else -> param.ref.field("length")
+    }
+
+    override fun declare(param: Parameter): List<JavaParameter> {
+        val array = param.get<PointerArray>()
+        val type = when {
+            array.elementType.mapping === PointerMapping.OPAQUE_POINTER -> "long"
+            array.elementType is CharSequenceType -> "CharSequence"
+            else -> "ByteBuffer"
+        }
+        return listOf(JavaParameter("$type$suffix", if (multi) param.name else array.singleName))
+    }
+
+    override fun argument(param: Parameter) = Ref("${param.name}$POINTER_POSTFIX")
+
+    override fun setup(param: Parameter, code: CallSetup) {
+        val array = param.get<PointerArray>()
+        val address = argument(param)
+        if (array.lengthsParam == null)
+            code.stack.local(address.name, param.pointerArrayCall("", multi))
+        if (array.elementType is CharSequenceType)
+            code.after.exec(API_UTIL.call("apiArrayFree", address, if (multi) param.ref.field("length") else one))
+    }
+}
 
 internal class PointerArrayLengthsTransform(
     private val arrayParam: Parameter,
     private val multi: Boolean
-) : FunctionTransform<Parameter>, StackFunctionTransform<Parameter>, SkipCheckFunctionTransform {
-    override fun transformDeclaration(param: Parameter, original: String): String? = null // Remove the parameter
-    override fun transformCall(param: Parameter, original: String) = // Replace with stack address - length(s) offset
-        if (multi)
-            "${arrayParam.name}$POINTER_POSTFIX - (${arrayParam.name}.length << ${if (param.nativeType.mapping == PointerMapping.DATA_INT) "2" else "POINTER_SHIFT"})"
-        else
-            "${arrayParam.name}$POINTER_POSTFIX - ${if (param.nativeType.mapping == PointerMapping.DATA_INT) "4" else "POINTER_SIZE"}"
+) : ParameterTransform {
+    override val skipChecks = true
+    private val address = Ref("${arrayParam.name}$POINTER_POSTFIX")
 
-    override fun setupStack(func: Func, qtype: Parameter, writer: PrintWriter) = writer.setupStackImpl(qtype)
+    override fun argument(param: Parameter): JavaExpr {
+        val intLengths = param.nativeType.mapping == PointerMapping.DATA_INT
+        val offset = if (multi)
+            arrayParam.ref.field("length").binary("<<", if (intLengths) intLiteral(2) else POINTER.symbol("POINTER_SHIFT"))
+        else if (intLengths) intLiteral(4) else POINTER.symbol("POINTER_SIZE")
+        return address.binary("-", offset)
+    }
 
-    private fun PrintWriter.setupStackImpl(param: Parameter) {
-        val pointerArray = arrayParam.get<PointerArray>()
-
-        val lengthType = (param.nativeType.mapping as PointerMapping).box[0].lowercaseChar()
-        println((if (multi) arrayParam.name else pointerArray.singleName).let {
-            "$t$t${t}var ${arrayParam.name}$POINTER_POSTFIX = org.lwjgl.system.APIUtil.apiArray$lengthType(stack,${if (pointerArray.elementType is CharSequenceType) " MemoryUtil::mem${pointerArray.elementType.charMapping.charset}," else ""} $it);"
-        })
+    override fun setup(param: Parameter, code: CallSetup) {
+        val suffix = (param.nativeType.mapping as PointerMapping).box[0].lowercaseChar().toString()
+        code.stack.local(address.name, arrayParam.pointerArrayCall(suffix, multi))
     }
 }

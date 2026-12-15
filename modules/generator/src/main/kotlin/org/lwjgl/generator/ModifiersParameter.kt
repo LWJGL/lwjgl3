@@ -57,6 +57,7 @@ class AutoSizeFactor(
 ) {
     companion object {
         const val OPERAND = $$"$operand"
+        private val OPERAND_PATTERN = Regex.fromLiteral(OPERAND)
 
         fun div(expression: String) = AutoSizeFactor("/", "*", expression)
         fun mul(expression: String) = AutoSizeFactor("*", "/", expression)
@@ -72,15 +73,13 @@ class AutoSizeFactor(
         }
     }
 
-    fun scale(operand: String) = if (expression === OPERAND)
-        operator.replace(OPERAND, operand)
+    private fun scale(value: JavaExpr, op: String) = if (expression === OPERAND)
+        op.substitute(OPERAND_PATTERN) { value }
     else
-        "$operand $operator ${if (expression.contains(' ')) "($expression)" else expression}"
+        value.binary(op, JavaExpr.Raw(expression))
 
-    fun scaleInv(operand: String) = if (expression === OPERAND)
-        operatorInv.replace(OPERAND, operand)
-    else
-        "$operand $operatorInv ${if (expression.contains(' ')) "($expression)" else expression}"
+    internal fun scale(value: JavaExpr) = scale(value, operator)
+    internal fun scaleInv(value: JavaExpr) = scale(value, operatorInv)
 }
 
 class AutoSize(

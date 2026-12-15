@@ -9,18 +9,13 @@ import glfw.*
 import core.windows.*
 
 val GLFWNativeWGL = "GLFWNativeWGL".nativeClass(Module.GLFW, nativeSubPath = "windows", prefix = "GLFW", binding = GLFW_BINDING_DELEGATE) {
-    javaImport(
-        "org.jspecify.annotations.*",
-        "static org.lwjgl.system.MemoryUtil.*"
-    )
-
     HGLRC(
         "GetWGLContext",
 
         GLFWwindow.p("window")
     )
 
-    customMethod("""
+    libraryPathOverride("""
     /**
      * Calls {@link #setPath(String)} with the path of the specified {@link SharedLibrary}.
      * 

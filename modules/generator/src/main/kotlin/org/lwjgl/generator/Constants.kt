@@ -4,7 +4,6 @@
  */
 package org.lwjgl.generator
 
-import java.io.*
 import kotlin.math.*
 import kotlin.reflect.*
 
@@ -65,6 +64,7 @@ internal class EnumConstantType(
                     "Invalid entry ${index + 1} for enum ${enumType.name}: expected a name or constant, got ${entry.javaClass.simpleName}."
                 )
             }
+            if (c is JavaConstant) return@mapIndexed c
             val expression = (c as? ConstantExpression)?.expression
             val value: Long
             if (expression != null) {
@@ -119,6 +119,8 @@ private fun printEnumValue(mapping: PrimitiveMapping, value: EnumValue): String 
 }
 
 open class Constant<out T : Any>(val name: String, val value: T?)
+internal class JavaConstant(name: String, val expression: JavaExpr) : Constant<Nothing>(name, null)
+
 internal class ConstantExpression(
     name: String,
     val expression: String,
@@ -147,11 +149,11 @@ class ConstantBlock<T : Any>(
     else
         "${nativeClass.className}#${nativeClass.prefixConstant}$name"
 
-    internal fun generate(writer: PrintWriter) {
+    internal fun generate(writer: JavaWriter) {
         writer.generateBlock()
     }
 
-    private fun PrintWriter.generateBlock() {
+    private fun JavaWriter.generateBlock() {
         println()
         print("$t${access.modifier}static final ${constantType.javaType}")
 
@@ -177,19 +179,20 @@ class ConstantBlock<T : Any>(
         println(";")
     }
 
-    private fun PrintWriter.printConstant(constant: Constant<T>, indent: String, alignment: Int) {
+    private fun JavaWriter.printConstant(constant: Constant<T>, indent: String, alignment: Int) {
         print("$indent${getConstantName(constant.name)}")
         repeat(alignment - constant.name.length) {
             print(' ')
         }
 
         print(" = ")
-        if (constant is ConstantExpression) {
-            print(if (constantType !== strings || constant.unwrapped)
-                constant.expression
+        if (constant is JavaConstant)
+            render(constant.expression)
+        else if (constant is ConstantExpression) {
+            if (constantType !== strings || constant.unwrapped)
+                print(constant.expression)
             else
-                constantType.print(constant.expression)
-            )
+                print(constantType.print(constant.expression))
         } else
             print(constantType.print(constant.value!!))
     }

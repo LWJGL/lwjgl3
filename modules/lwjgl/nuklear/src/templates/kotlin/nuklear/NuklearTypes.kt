@@ -1241,8 +1241,6 @@ val nk_panel = struct(Module.NUKLEAR, "NkPanel", nativeName = "struct nk_panel",
 
 private val _nk_window = struct(Module.NUKLEAR, "NkWindow", nativeName = "struct nk_window")
 val nk_popup_state = struct(Module.NUKLEAR, "NkPopupState", nativeName = "struct nk_popup_state", mutable = false) {
-    javaImport("static org.lwjgl.nuklear.Nuklear.*")
-
     _nk_window.p("win")
     nk_panel_type("type")
     nk_popup_buffer("buf")

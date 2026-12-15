@@ -48,7 +48,7 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
     // Simple-complexity API
 
     Code(javaInit = statement(
-        code = "$t${t}int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);",
+        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
@@ -67,7 +67,7 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
     )
 
     Code(javaInit = statement(
-        code = "$t${t}int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);",
+        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
@@ -86,7 +86,7 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
     )
 
     Code(javaInit = statement(
-        code = "$t${t}int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 4);",
+        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 4);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..
@@ -139,7 +139,7 @@ val stb_image_resize = "STBImageResize".nativeClass(Module.STB, prefix = "STBIR"
     };""")
 
     Code(javaInit = statement(
-        code = "$t${t}int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_layout, stbir_type_size[data_type]);",
+        code = "int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_layout, stbir_type_size[data_type]);",
         applyTo = ApplyTo.NORMAL
     ))..
     MapPointer("length")..

@@ -10,7 +10,6 @@ import core.linux.*
 import vulkan.*
 
 val KHR_xlib_surface = "KHRXlibSurface".nativeClassVK("KHR_xlib_surface", type = "instance", postfix = "KHR") {
-    javaImport("org.lwjgl.system.linux.*")
     ints(
         "KHR_XLIB_SURFACE_SPEC_VERSION".."6"
     )

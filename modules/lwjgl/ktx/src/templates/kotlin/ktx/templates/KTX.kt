@@ -255,7 +255,7 @@ val ktx = "KTX".nativeClass(Module.KTX, prefix = "KTX", binding = KTX_BINDING) {
         Check(1)..ktxTexture.p.p("newTex")
     )
 
-    MapPointer("ktxTexture_GetDataSize(This)")..ktx_uint8_t.p(
+    MapPointer("(int)ktxTexture_GetDataSize(This)")..ktx_uint8_t.p(
         "Texture_GetData",
 
         ktxTexture.p("This")

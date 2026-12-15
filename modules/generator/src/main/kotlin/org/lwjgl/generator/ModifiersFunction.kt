@@ -154,13 +154,14 @@ class Code(
     companion object {
         // Used to avoid null checks
         private val NO_STATEMENTS = ArrayList<Statement>(0)
+        private val RESULT_REFERENCE = Regex("""(?<!\p{javaJavaIdentifierPart})$RESULT(?!\p{javaJavaIdentifierPart})""")
         internal val NO_CODE = Code()
     }
 
-    data class Statement(
-        val code: String,
-        val applyTo: ApplyTo = ApplyTo.BOTH
-    )
+    class Statement internal constructor(val code: String, val applyTo: ApplyTo) {
+        /** The finally block must see the native result even when conversion throws. */
+        internal val usesResult get() = RESULT_REFERENCE.containsMatchIn(code)
+    }
 
     override val isSpecial
         get() =
@@ -169,14 +170,8 @@ class Code(
             NO_STATEMENTS !== javaAfterNative ||
             NO_STATEMENTS !== javaFinally
 
-    internal fun hasStatements(statements: List<Statement>, alternative: Boolean) =
-        statements !== NO_STATEMENTS && statements.any { (_, applyTo) -> applyTo.filter(alternative) }
-
     internal fun getStatements(statements: List<Statement>, alternative: Boolean) =
-        if (statements === NO_STATEMENTS) statements else statements.filter { (_, applyTo) -> applyTo.filter(alternative) }
-
-    private fun List<Statement>.append(other: List<Statement>) =
-        if (this === NO_STATEMENTS && other === NO_STATEMENTS) NO_STATEMENTS else this + other
+        if (statements.isEmpty()) statements else statements.filter { it.applyTo.filter(alternative) }
 
     private fun String?.append(other: String?) = when {
         this == null  -> other
@@ -184,26 +179,10 @@ class Code(
         else          -> "$this\n$other"
     }
 
-    internal fun append(
-        javaInit: List<Statement> = NO_STATEMENTS,
-
-        javaBeforeNative: List<Statement> = NO_STATEMENTS,
-        javaAfterNative: List<Statement> = NO_STATEMENTS,
-        javaFinally: List<Statement> = NO_STATEMENTS,
-
-        nativeBeforeCall: String? = null,
-        nativeCall: String? = null,
-        nativeAfterCall: String? = null
-    ) = Code(
-        this.javaInit.append(javaInit),
-
-        this.javaBeforeNative.append(javaBeforeNative),
-        this.javaAfterNative.append(javaAfterNative),
-        this.javaFinally.append(javaFinally),
-
-        this.nativeBeforeCall.append(nativeBeforeCall),
-        this.nativeCall.append(nativeCall),
-        this.nativeAfterCall.append(nativeAfterCall)
+    internal fun appendNative(other: Code) = Code(
+        nativeBeforeCall = nativeBeforeCall.append(other.nativeBeforeCall),
+        nativeCall = nativeCall.append(other.nativeCall),
+        nativeAfterCall = nativeAfterCall.append(other.nativeAfterCall)
     )
 }
 
@@ -230,7 +209,7 @@ enum class CaptureCallState(val param: Parameter, val code: Code) {
     }
 }
 
-fun statement(code: String, applyTo: ApplyTo = ApplyTo.BOTH): List<Code.Statement> = arrayListOf(Code.Statement(code, applyTo))
+fun statement(code: String, applyTo: ApplyTo = ApplyTo.BOTH) = listOf(Code.Statement(code, applyTo))
 
 /**
  * Marks a function without arguments as a macro.
@@ -290,7 +269,7 @@ class Reuse(val source: NativeClass) : FunctionModifier {
 
 /** Marks a return value as a pointer that should be mapped (wrapped in a buffer of some capacity). */
 class MapPointer(
-    /** An expression that defines the buffer capacity. */
+    /** A size parameter name or an int-valued Java expression that defines the buffer capacity. */
     val sizeExpression: String,
     /** If true, overloads with an old_buffer parameter will be generated. */
     val oldBufferOverloads: Boolean = false // TODO: remove in LWJGL 4

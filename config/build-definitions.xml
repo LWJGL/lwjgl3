@@ -142,6 +142,7 @@ This script is included in /build.xml and /config/update-dependencies.xml.
 
     <property name="src.extract" location="modules/extract/src/main" relative="true"/>
     <property name="src.generator" location="modules/generator/src/main" relative="true"/>
+    <property name="src.generator.test" location="modules/generator/src/test" relative="true"/>
 
     <property name="test.resources" location="modules/samples/src/test/resources" relative="true"/>
 
@@ -152,6 +153,7 @@ This script is included in /build.xml and /config/update-dependencies.xml.
     <property name="bin.samples" location="bin/classes/samples" relative="true"/>
     <property name="bin.templates" location="bin/classes/templates" relative="true"/>
     <property name="bin.test" location="bin/classes/test" relative="true"/>
+    <property name="bin.generator.test" location="${bin.test}/generator" relative="true"/>
     <property name="bin.test.html" location="bin/test" relative="true"/>
 
     <property name="release" location="bin/RELEASE" relative="true"/>

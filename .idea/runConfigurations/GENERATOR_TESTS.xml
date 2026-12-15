@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="GENERATOR TESTS" type="JetRunConfigurationType">
+    <option name="MAIN_CLASS_NAME" value="org.lwjgl.generator.JavaCodeTestKt" />
+    <module name="generator" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

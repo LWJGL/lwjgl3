@@ -6,7 +6,6 @@
 package renderdoc
 
 import org.lwjgl.generator.*
-import java.io.*
 
 private const val CAPABILITIES_CLASS = "RDCapabilities"
 
@@ -15,11 +14,10 @@ val RENDERDOC_BINDING = object : APIBinding(
     CAPABILITIES_CLASS,
     APICapabilities.JAVA_CAPABILITIES
 ) {
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.println("$t${t}var $FUNCTION_ADDRESS = MemorySegment.ofAddress(RENDERDOC.${function.simpleName}());")
-    }
+    override fun functionAddress(function: Func) =
+        JavaExpr.Ref("MemorySegment", JavaImport.FOREIGN).call("ofAddress", JavaExpr.Ref("RENDERDOC").call(function.simpleName))
 
-    override fun PrintWriter.generateJava() = throw UnsupportedOperationException("RenderDoc does not use the standard API binding generation.")
+    override fun JavaWriter.generateJava() = throw UnsupportedOperationException("RenderDoc does not use the standard API binding generation.")
 }
 
 val uint32_tb = PrimitiveType("uint32_t", PrimitiveMapping.BOOLEAN4)

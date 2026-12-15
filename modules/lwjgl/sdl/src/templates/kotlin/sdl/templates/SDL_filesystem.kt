@@ -8,8 +8,6 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_filesystem = "SDLFileSystem".nativeClassSDL("SDL_filesystem") {
-    javaImport("static org.lwjgl.sdl.SDLStdinc.*")
-
     SDL_Folder.values(
         "FOLDER_HOME".."0",
         "FOLDER_DESKTOP",

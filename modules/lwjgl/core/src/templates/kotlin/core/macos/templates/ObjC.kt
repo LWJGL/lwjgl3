@@ -470,7 +470,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     )
 
     Code(
-        javaFinally = statement("            if ($RESULT != NULL) LibSystem.$.free($RESULT);")
+        javaFinally = statement("if ($RESULT != NULL) LibSystem.$.free($RESULT);")
     )..charUTF8.p(
         "method_copyArgumentType",
 
@@ -557,7 +557,7 @@ val objc_runtime = "ObjCRuntime".nativeClass(
     )
 
     Code(
-        javaFinally = statement("            if ($RESULT != NULL) LibSystem.$.free($RESULT);")
+        javaFinally = statement("if ($RESULT != NULL) LibSystem.$.free($RESULT);")
     )..charUTF8.p(
         "property_copyAttributeValue",
 

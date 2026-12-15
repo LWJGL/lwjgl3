@@ -5,7 +5,7 @@
 package xxhash
 
 import org.lwjgl.generator.*
-import java.io.*
+import org.lwjgl.generator.JavaImport.*
 
 val XXHASH_BINDING = object : SimpleBinding(
     Module.XXHASH,
@@ -24,7 +24,7 @@ val XXHASH_BINDING = object : SimpleBinding(
         "XXH3_128bits_update_dispatch"
     ))
 
-    override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
+    override fun generateFunctionSetup(writer: JavaWriter, nativeClass: NativeClass) {
         with(writer) {
             println("""
     private static final SharedLibrary XXHASH = new SharedLibrary.Delegate(Library.loadNative(XXHash.class, "org.lwjgl.xxhash", Configuration.XXHASH_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_xxhash")), true)) {
@@ -41,7 +41,7 @@ val XXHASH_BINDING = object : SimpleBinding(
         }
     };
 
-    static { apiSetupAllocator(XXHASH); }""")
+    static { apiSetupAllocator(XXHASH); }""", SYSTEM, NIO, MEMORY, API_UTIL)
             generateBindingInterface(nativeClass)
             println("""
     /** Returns the xxhash {@link SharedLibrary}. */

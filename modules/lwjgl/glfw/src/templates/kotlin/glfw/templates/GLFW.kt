@@ -461,7 +461,7 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
     )
 
     Code(
-        javaInit = statement("$t${t}EventLoop.check();")
+        javaInit = statement("EventLoop.check();")
     )..intb(
         "Init",
         void()

@@ -4,7 +4,7 @@
  */
 package org.lwjgl.generator
 
-import java.io.*
+import org.lwjgl.generator.JavaImport.*
 import java.util.concurrent.*
 
 internal val GeneratorTarget.binderConfigExpression: String
@@ -63,7 +63,7 @@ private fun QualifiedType.ffmAnnotations(): String = buildString {
 }
 
 /** Each binding caches its downcalls after the first invocation. */
-internal fun PrintWriter.generateFFMBinding(nativeClass: NativeClass, libraryExpression: String? = null) {
+internal fun JavaWriter.generateFFMBinding(nativeClass: NativeClass, libraryExpression: String? = null) {
     val bindings = nativeClass.functions
         .filter { it.hasFFM && !it.has<UnboundVariadic>() }
         .groupBy { it.ffmBinding }
@@ -89,14 +89,18 @@ internal fun PrintWriter.generateFFMBinding(nativeClass: NativeClass, libraryExp
     // Library owners keep the configuration even when all their functions are in delegate classes (e.g. SDL).
     if (config == null && (libraryExpression != null || hasMethods)) {
         val binderConfig = nativeClass.module.binderConfigOwner?.let { nativeClass.binderConfigExpression }
+        if (binderConfig == null) imports.add(INVOKE)
         val libraryConfig = if (libraryExpression != null) {
+            imports.add(API_UTIL)
             "apiGetFFMConfig($libraryExpression, ${binderConfig ?: "MethodHandles.lookup()"})"
         } else {
+            if (binderConfig == null) imports.add(FFM_METHODS)
             binderConfig ?: "ffmConfigBuilder(MethodHandles.lookup()).build()"
         }
-        println("\n${t}static final FFMConfig LIBRARY_CONFIG = $libraryConfig;")
+        println("\n${t}static final FFMConfig LIBRARY_CONFIG = $libraryConfig;", FFM)
     }
     if (!hasMethods && addresses.isEmpty()) return
+    if (nativeClass.binding is NativeBinding) imports.add(SYSTEM)
 
     if (hasDefaultMethods || addresses.isNotEmpty()) {
         generateFFMBindingInterface(
@@ -114,7 +118,7 @@ internal fun PrintWriter.generateFFMBinding(nativeClass: NativeClass, libraryExp
     }
 }
 
-private fun PrintWriter.generateFFMBindingInterface(
+private fun JavaWriter.generateFFMBindingInterface(
     nativeClass: NativeClass,
     interfaceName: String,
     instanceName: String,
@@ -131,44 +135,46 @@ private fun PrintWriter.generateFFMBindingInterface(
     val hasFunctionAddress = functions.isNotEmpty() && functions.all { it.hasFFMFunctionAddress } && extends == null
 
     if (hasMethods) {
-        println("\n${t}public static final $interfaceName $instanceName = ffmGenerate($interfaceName.class, $config);")
+        println("\n${t}public static final $interfaceName $instanceName = ffmGenerate($interfaceName.class, $config);", FFM_METHODS)
     }
 
     println()
-    if (hasFunctionAddress) {
-        println("$t@FFMFunctionAddress")
-    }
-    if (prefix.isNotEmpty()) {
-        println("$t@FFMPrefix(\"$prefix\")")
-    }
+    if (hasFunctionAddress) println("$t@FFMFunctionAddress", FFM)
+    if (prefix.isNotEmpty()) println("$t@FFMPrefix(\"$prefix\")", FFM)
     println("${t}public interface $interfaceName${extends?.let { " extends $it" } ?: ""} {")
 
     // Some entry points still need native glue, or expose the address of a native variable.
     addresses.forEach {
-        println("\n$t${t}MemorySegment ${it.simpleName} = apiGetFunctionAddress($libraryExpression, ${it.functionAddress});")
+        println("\n$t${t}MemorySegment ${it.simpleName} = apiGetFunctionAddress($libraryExpression, ${it.functionAddress});", FOREIGN, API_UTIL)
     }
 
     functions.forEach { function ->
-        if (!hasFunctionAddress && function.hasFFMFunctionAddress) println("$t$t@FFMFunctionAddress")
-        if (function.has<Variadic>()) {
-            println("$t$t@FFMFirstVariadicArg(${function.get<Variadic>().firstVariadicArg})")
+        if (!hasFunctionAddress && function.hasFFMFunctionAddress) println("$t$t@FFMFunctionAddress", FFM)
+        if (function.has<Variadic>()) println("$t$t@FFMFirstVariadicArg(${function.get<Variadic>().firstVariadicArg})", FFM)
+        if (prefix.isNotEmpty() && function.functionAddress == "\"${function.ffmName}\"") println("$t$t@FFMNoPrefix", FFM)
+        else if (!function.hasFFMFunctionAddress && function.functionAddress != "\"$prefix${function.ffmName}\"") {
+            println("$t$t@FFMName(${function.functionAddress})", FFM)
         }
-        if (prefix.isNotEmpty() && function.functionAddress == "\"${function.ffmName}\"") println("$t$t@FFMNoPrefix")
-        else if (!function.hasFFMFunctionAddress && function.functionAddress != "\"$prefix${function.ffmName}\"") println("$t$t@FFMName(${function.functionAddress})")
         // Native bindings export constants as data and functions as function pointers.
-        val nativeAnnotation = if (function.hasNativeConstant || function.hasLibraryConstant) "@FFMConstant " else if (function.hasNativeShim) "@FFMAddress " else ""
-        print("$t$t$nativeAnnotation${function.returns.ffmAnnotations()}${function.returns.nativeType.ffmType(nativeClass.packageName)} ${function.ffmName}(")
-        val parameters = ArrayList<String>()
-        if (function.hasFFMFunctionAddress) parameters.add("MemorySegment $FUNCTION_ADDRESS")
-        if (function.returns.isStructValue) parameters.add("SegmentAllocator __allocator")
-        function.getNativeParams(withExplicitFunctionAddress = false).forEach {
-            val callState = function.captureCallState
-            parameters.add(if (it === callState?.param)
-                "@FFMCaptureCallState(\"${callState.name}\") MemorySegment ${it.name}"
-            else
-                "${it.ffmAnnotations()}${it.nativeType.ffmType(nativeClass.packageName)} ${it.name}")
+        val nativeAnnotation = when {
+            function.hasNativeConstant || function.hasLibraryConstant -> "@FFMConstant "
+            function.hasNativeShim -> "@FFMAddress "
+            else -> ""
         }
-        println(parameters.joinToString(", ") + ");")
+        val result = JavaType(function.returns.nativeType.ffmType(nativeClass.packageName), ffmAnnotations = nativeAnnotation + function.returns.ffmAnnotations())
+        val parameters = buildList {
+            if (function.hasFFMFunctionAddress) add(JavaParameter("MemorySegment", FUNCTION_ADDRESS))
+            if (function.returns.isStructValue) add(JavaParameter("SegmentAllocator", "__allocator"))
+            val callState = function.captureCallState
+            for (param in function.getNativeParams(withExplicitFunctionAddress = false)) {
+                val type = if (param === callState?.param)
+                    JavaType("MemorySegment", ffmAnnotations = "@FFMCaptureCallState(\"${callState.name}\") ")
+                else
+                    JavaType(param.nativeType.ffmType(nativeClass.packageName), ffmAnnotations = param.ffmAnnotations())
+                add(JavaParameter(type, param.name))
+            }
+        }
+        render(JavaMethod(function.ffmName, result, parameters), indent = "$t$t")
     }
     println("$t}")
 }
@@ -191,7 +197,9 @@ internal object FFMStruct {
         }
     }
 
-    fun generate(writer: PrintWriter, struct: Struct) = with(writer) {
+    fun generate(writer: JavaWriter, struct: Struct) = with(writer) {
+        imports.add(FFM)
+        imports.add(FFM_METHODS)
         val kind = if (struct.union) "Union" else "Struct"
         println("\n$t/** Native layout model for by-value calls. */")
         println("${t}public interface FFM {}")

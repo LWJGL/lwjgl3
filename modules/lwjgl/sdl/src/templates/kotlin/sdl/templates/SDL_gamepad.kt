@@ -8,8 +8,6 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_gamepad = "SDLGamepad".nativeClassSDL("SDL_gamepad") {
-    javaImport("static org.lwjgl.sdl.SDLStdinc.*")
-
     stringsUnquoted(
         "PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN".."SDLJoystick.SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN",
         "PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN".."SDLJoystick.SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN",

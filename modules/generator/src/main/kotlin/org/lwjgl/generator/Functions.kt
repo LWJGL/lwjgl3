@@ -4,23 +4,14 @@
  */
 package org.lwjgl.generator
 
-import org.lwjgl.generator.GenerationMode.*
+import org.lwjgl.generator.JavaExpr.*
+import org.lwjgl.generator.JavaImport.*
 import java.io.*
 
 /*
-    ****
-    The code below implements the more complex parts of LWJGL's code generation.
-    Please only modify if you fully understand what's going on.
-    ****
-
-    The basic generation is relatively straightforward. It's an almost 1-to-1 mapping
-    of the native function signature to the proper Java -> JNI -> native function code.
-
-    We then try to generate additional Java methods that make the user's life easier. We
-    use the TemplateModifiers on the function signature parameters and return values to figure
-    out what kind of Transforms we should apply. Depending on the modifiers, we may generate
-    one or more additional methods.
-*/
+ * Each overload starts with the native signature, selects parameter and return transformations,
+ * then lowers them to a JavaMethod. Rendering the method completes it before the next overload.
+ */
 
 // Global definitions
 
@@ -34,19 +25,12 @@ internal const val MAP_LENGTH = "length"
 const val FUNCTION_ADDRESS = "__functionAddress"
 
 internal const val JNIENV = "__env"
+private val ORIGINAL = Regex.fromLiteral($$"$original")
 
 /** Special parameter that generates an explicit function address parameter. */
 val EXPLICIT_FUNCTION_ADDRESS = Parameter(opaque_p, FUNCTION_ADDRESS)
 /** Special parameter that will accept the JNI function's JNIEnv* parameter. Hidden in Java code. */
 val JNI_ENV = Parameter("JNIEnv".opaque.p, JNIENV)
-
-private val TRY_FINALLY_RESULT_REFERENCE = """(?<=^|\W)$RESULT(?=\W|$)""".toRegex()
-private val TRY_FINALLY_ALIGN = "^(\\s+)".toRegex(RegexOption.MULTILINE)
-
-enum class GenerationMode {
-    NORMAL,
-    ALTERNATIVE
-}
 
 // --- [ Native class functions ] ---
 
@@ -200,9 +184,17 @@ class Func(
             && !has<Address>()
             && (!has<Macro> { expression != null })
             // Keep a wrapper only when it does work beyond FFM's downcall conversions and checks.
-            && (!hasFFM || hasFFMFunctionAddress || captureCallState != null || returns.isStructValue || hasParam { it.nativeType is StructType } || getUnsafeChecks().isNotEmpty())
+            && (!hasFFM || hasFFMFunctionAddress || captureCallState != null || returns.isStructValue || hasParam { it.nativeType is StructType } ||
+                (Module.CHECKS && getNativeParams().any { it.isInput && it.nativeType.hasStructValidation }))
         }
     }
+
+    private val returnParam get() = parameters.singleOrNull { it has ReturnParam }
+    private val needsStructResult get() = returns.isStructValue && returnParam == null
+    private val structResult get() = returnParam?.ref ?: resultRef
+    private val ffmInstance get() = ffmBinding?.instanceName ?: "$"
+    private val callsRawMethod get() = hasCustomJNI || hasUnsafeMethod
+    private val customCode get() = if (has<Code>()) get<Code>() else Code.NO_CODE
 
     private val ReturnValue.javaMethodType
         get() = this.nativeType.let {
@@ -217,10 +209,7 @@ class Func(
                 it.javaMethodType
         }
 
-    private fun ReturnValue.nativeMethodType(nullable: Boolean): String =
-        if (this.isStructValue) "void" else this.nativeType.nativeMethodTypeData.let {
-            if (nullable && !this.nativeType.mapping.nativeMethodType.isPrimitive) it.nullable else it
-        }
+    private val ReturnValue.rawType get() = if (isStructValue) "void" else nativeType.nativeMethodTypeData
 
     private val ReturnValue.jniFunctionType
         get() = if (this.isStructValue) "void" else this.nativeType.jniFunctionType
@@ -244,59 +233,32 @@ class Func(
         throw IllegalArgumentException("$msg [${nativeClass.className}.${this@Func.simpleName}, parameter: ${this.name}]")
     }
 
-    private fun Parameter.asJavaMethodParam(annotate: Boolean) =
-        (
-            if (nativeType is PointerType<*> && nativeType.elementType is StructType && (has<Check>() || has<Unsafe>() || getReferenceParam<AutoSize>(name) != null))
-                "$javaMethodType.Buffer"
-            else if (has<MapToInt>())
-                "int"
-            else
-                javaMethodType
-        ).let {
-            if (annotate) {
-                nativeType.annotate(it, if (nativeType.isReference && has(nullable)) {
-                    it.nullable
-                } else {
-                    it
-                })
-            } else {
-                it
-            }
-        }.let {
-            "$it $name"
-        }
-
-    private fun Parameter.asNativeMethodParam(nativeOnly: Boolean) =
-        nativeType.nativeMethodType.let {
-            if (nativeOnly) {
-                "${nativeType.annotate(it)} $name"
-            } else {
-                "$it $name"
-            }
-        }
-
-    private fun Parameter.asNativeMethodArgument(mode: GenerationMode) = when {
-        nativeType.dereference is StructType || nativeType is WrappedPointerType
-                                            ->
-            if (has(nullable))
-                "memAddressSafe($name)"
-            else if (nativeType is WrappedPointerType && hasUnsafeMethod && nativeClass.binding!!.apiCapabilities === APICapabilities.PARAM_CAPABILITIES)
-                name
-            else
-                "$name.$ADDRESS"
-        nativeType.isPointerData             ->
-            if (!isAutoSizeResultOut && (has(nullable) || (has(optional) && mode === NORMAL)))
-                "memAddressSafe($name)"
-            else
-                "memAddress($name)"
-        nativeType.mapping.isPseudoBoolean() && (!hasFFM || hasUnsafeMethod) ->
-            if (nativeType.mapping === PrimitiveMapping.BOOLEAN2) "$name ? (short)1 : (short)0" else "$name ? 1 : 0"
-        has<MapToInt>()                      -> when (nativeType.mapping) {
-            PrimitiveMapping.BYTE -> "(byte)$name"
-            else -> "(short)$name"
-        }
-        else                                 -> name
+    private val Parameter.parameterType get() = when {
+        nativeType is PointerType<*> && nativeType.elementType is StructType && (has<Check>() || has<Unsafe>() || getReferenceParam<AutoSize>(name) != null) ->
+            "$javaMethodType.Buffer"
+        has<MapToInt>() -> "int"
+        else -> javaMethodType
     }
+
+    private fun Parameter.nativeArgument(alternative: Boolean): JavaExpr = when {
+        nativeType.dereference is StructType || nativeType is WrappedPointerType -> when {
+            has(nullable) -> memAddress()
+            nativeType is WrappedPointerType && hasUnsafeMethod && nativeClass.binding!!.apiCapabilities === APICapabilities.PARAM_CAPABILITIES -> ref
+            else -> ref.call("address")
+        }
+        nativeType.isPointerData -> {
+            val safe = !isAutoSizeResultOut && (has(nullable) || (has(optional) && !alternative))
+            memAddress(safe)
+        }
+        nativeType.mapping.isPseudoBoolean() && (!hasFFM || hasUnsafeMethod) -> ref.asInteger(nativeType.mapping)
+        has<MapToInt>() -> ref.cast(if (nativeType.mapping === PrimitiveMapping.BYTE) "byte" else "short")
+        else -> ref
+    }
+
+    private fun JavaExpr.asInteger(mapping: TypeMapping) = if (mapping === PrimitiveMapping.BOOLEAN2)
+        Conditional(this, one.cast("short"), zero.cast("short"))
+    else
+        Conditional(this, one, zero)
 
     private val Parameter.isFunctionProvider
         get() = nativeType is WrappedPointerType && nativeClass.binding != null && nativeClass.binding.apiCapabilities === APICapabilities.PARAM_CAPABILITIES && !has(nullable)
@@ -443,212 +405,7 @@ class Func(
         }
     }
 
-    private fun PrintWriter.generateChecks(mode: GenerationMode, transforms: Map<QualifiedType, Transform>? = null) {
-        val checks = ArrayList<String>()
-
-        // FFM downcalls validate the target address; JNI calls still need an explicit check.
-        if (hasFunctionAddressParam && !hasFFM && (has<DependsOn>() || nativeClass.binding?.shouldCheckFunctionAddress(this@Func) == true) && !hasUnsafeMethod)
-            checks.add("check($FUNCTION_ADDRESS);")
-
-        // We convert multi-byte-per-element buffers to ByteBuffer for NORMAL generation.
-        // So we need to scale the length check by the number of bytes per element.
-        fun bufferShift(expression: String, param: String, shift: String, transform: Transform?): String {
-            val nativeType = paramMap[param]!!.nativeType
-            val mapping =
-                if (transform != null && transform is AutoTypeTargetTransform) {
-                    transform.autoType
-                } else
-                    nativeType.mapping as PointerMapping
-
-            if (!mapping.isMultiByte)
-                return expression
-
-            val builder = StringBuilder(expression.length + 8)
-
-            if (expression.indexOf(' ') != -1) {
-                builder
-                    .append('(')
-                    .append(expression)
-                    .append(')')
-            } else
-                builder.append(expression)
-
-            return builder
-                .append(' ')
-                .append(shift)
-                .append(' ')
-                .append(mapping.byteShift)
-                .toString()
-        }
-
-        // First pass
-        getNativeParams().forEach {
-            if (it.nativeType.mapping === PointerMapping.OPAQUE_POINTER) {
-                if (!hasFFM && !it.has(nullable) && !hasUnsafeMethod && it.nativeType !is WrappedPointerType && transforms?.get(it) !is SkipCheckFunctionTransform)
-                    checks.add("check(${it.name});")
-                return@forEach
-            }
-
-            var Safe = if (it.has<Nullable>()) "Safe" else ""
-
-            if (it.nativeType is CharSequenceType && !it.has<Check>() && !it.has<Unsafe>() && !hasAutoSizeFor(it) && transforms?.get(it) == null)
-                checks.add("checkNT${it.nativeType.charMapping.bytes}$Safe(${it.name});")
-
-            if (it.has<Terminated>()) {
-                val postfix = if ((it.nativeType.mapping as PointerMapping).isMultiByte) "" else "1"
-                checks.add("checkNT$postfix$Safe(${it.name}${it.get<Terminated>().let { terminated -> if (terminated === NullTerminated) "" else ", ${terminated.value}" }});")
-            }
-
-            if (it.has<Check>() && (!it.has<AutoSizeResultParam>() || !hideAutoSizeResultParam)) {
-                val check = it.get<Check>()
-                val transform = transforms?.get(it)
-                if (transform !is SkipCheckFunctionTransform) {
-                    checks.add(when {
-                        it.has<MultiType>()         -> "check$Safe(${it.name}, ${bufferShift(check.expression, it.name, ">>", transform)});"
-                        it.nativeType is StructType -> "check$Safe(${it.name}, ${bufferShift(check.expression, it.name, "<<", transform)});"
-                        else                        -> "check$Safe(${it.name}, ${check.expression});"
-                    }.let { code -> if (check.debug) "if (DEBUG) {\n$t$t$t$t$code\n$t$t$t}" else code})
-                }
-            }
-
-            if (it.has<AutoSize>()) {
-                val autoSize = it.get<AutoSize>()
-                if (mode === NORMAL || !it.isInput) {
-                    var expression = it.name
-                    if (!it.isInput) {
-                        expression += ".get($expression.position())"
-                    } else if (autoSize.factor != null)
-                        expression = autoSize.factor.scaleInv(expression)
-
-                    sequenceOf(autoSize.reference, *autoSize.dependent)
-                        .map { reference ->
-                            val bufferParam = paramMap[reference]!!
-                            Safe = if (bufferParam.has<Nullable>()) "Safe" else ""
-                            "check$Safe($reference, $expression);"
-                        }
-                        .let { expressions ->
-                            if (it.has<Nullable>()) {
-                                checks.add("if (${it.name} != null) { ${expressions.joinToString(" ")} }")
-                            } else {
-                                checks.addAll(expressions)
-                            }
-                        }
-                }
-
-                if (mode !== NORMAL) {
-                    val reference = paramMap[autoSize.reference]!!
-                    val referenceTransform = transforms!![reference]
-                    val expression =
-                        if (referenceTransform is SingleValueTransform || referenceTransform === PointerArrayTransformSingle) {
-                            "1"
-                        } else if (referenceTransform is PointerArrayTransform) {
-                            if (reference has nullable)
-                                "lengthSafe(${autoSize.reference})"
-                            else
-                                "${autoSize.reference}.length"
-                        } else {
-                            if (reference has nullable)
-                                "remainingSafe(${autoSize.reference})"
-                            else
-                                "${autoSize.reference}.remaining()"
-                        }
-
-                    autoSize.dependent.forEach { dependency ->
-                        val param = paramMap[dependency]!!
-                        val transform = transforms[param]
-                        if (transform !is SkipCheckFunctionTransform) {
-                            Safe = if (param.has<Nullable>() && transform !is PointerArrayTransform) "Safe" else ""
-                            checks.add(if (transform === PointerArrayTransformArray)
-                                "check$Safe($dependency, $expression);"
-                            else
-                                "check$Safe($dependency, $expression);")
-                        }
-                    }
-                }
-            }
-        }
-
-        // Second pass
-        getNativeParams()
-            .filter { it.isInput && it.nativeType.hasStructValidation && !hasUnsafeMethod }
-            .forEach {
-                // Do this after the AutoSize check
-                checks.add(
-                    sequenceOf(
-                        if (it.has<Check>()) it.get<Check>().expression else null,
-                        getReferenceParam<AutoSize>(it.name).let { autoSize ->
-                            if (autoSize == null)
-                                null
-                            else
-                                transforms?.get(autoSize).let { transform ->
-                                    if (transform == null)
-                                        autoSize.name
-                                    else
-                                        @Suppress("UNCHECKED_CAST") (transform as FunctionTransform<Parameter>).transformCall(autoSize, autoSize.name)
-                                }.let { name ->
-                                    if (autoSize.nativeType.mapping === PrimitiveMapping.INT || name.endsWith(".remaining()"))
-                                        name
-                                    else
-                                        "(int)$name"
-                                }
-                        }
-                    )
-                        .firstOrNull { size -> size != null }
-                        .let { size ->
-                            if (size == null)
-                                "${it.nativeType.javaMethodType}.validate(${it.name}.address());"
-                            else
-                                "Struct.validate(${it.name}.address(), $size, ${it.nativeType.javaMethodType}.SIZEOF, ${it.nativeType.javaMethodType}::validate);"
-                        }
-                        .let { validation ->
-                            if (it.has<Nullable>())
-                                "if (${it.name} != null) { $validation }"
-                            else
-                                validation
-                        }
-                )
-            }
-
-        // Third pass
-        getNativeParams().forEach {
-            // Special checks last
-            nativeClass.binding?.addParameterChecks(checks, mode, it) { transform ->
-                transforms?.get(this) === transform
-            }
-        }
-
-        if (checks.isEmpty())
-            return
-
-        println("$t${t}if (CHECKS) {")
-        checks.forEach {
-            print("$t$t$t")
-            println(it)
-        }
-        println("$t$t}")
-    }
-
-    /** Unbound variadic functions keep a Java method that throws. Its UnboundVariadic annotation documents how to bind them. */
-    private fun PrintWriter.generateUnboundVariadicMethod() {
-        println()
-        printDocumentation(variadic = true)
-        println("$t@UnboundVariadic")
-
-        // The signature of the base method, without alternatives
-        val retType = returns.javaMethodType.let {
-            if (returns.nativeType.isReference && returnsNull) it.nullable else it
-        }
-        returns.nativeType.annotation(retType)?.let { println("$t$it") }
-        print("$t${accessModifier}static $retType $name(")
-        printList(getNativeParams(withAutoSizeResultParams = false)) {
-            it.asJavaMethodParam(true)
-        }
-        println(""") {
-        throw new UnsupportedOperationException();
-    }""")
-    }
-
-    private fun PrintWriter.printDocumentation(variadic: Boolean = false) {
+    private fun JavaWriter.printDocumentation(variadic: Boolean = false) {
         println(parameters.filter { it !== JNI_ENV && !CaptureCallState.matches(it) && !it.has<Virtual>() }.let { params ->
             "{@code ${returns.nativeType.name} $name(${
                 when {
@@ -661,7 +418,7 @@ class Func(
     }
 
     /** This is where we start generating java code. */
-    internal fun generateMethods(writer: PrintWriter) {
+    internal fun generateMethods(writer: JavaWriter) {
         if (has<UnboundVariadic>()) {
             writer.generateUnboundVariadicMethod()
             return
@@ -678,14 +435,14 @@ class Func(
         }
 
         if (hasCustomJNI && !(hasReuse && nativeOnly))
-            writer.generateNativeMethod(constantMacro, nativeOnly, hasReuse)
+            writer.generateRawMethod(constantMacro, nativeOnly, unsafe = false)
 
         if (!nativeOnly || hasReuse) {
             if (hasUnsafeMethod)
-                writer.generateUnsafeMethod(constantMacro, hasReuse)
+                writer.generateRawMethod(constantMacro, nativeOnly = false, unsafe = true)
 
             if ((returns.nativeType !is CharSequenceType || has<Address>() || has<MustBeDisposed>()) && parameters.none { (it.has<AutoSize>() && it.isInput) || it.has<Expression> { skipNormal } })
-                writer.generateJavaMethod(constantMacro, hasReuse)
+                writer.generateJavaMethod(name)
 
             writer.generateAlternativeMethods()
         }
@@ -703,7 +460,7 @@ class Func(
      * Native bindings initialize constants from their FFM binding, which reads the exported data or calls the adapter of a runtime macro. Other simple
      * bindings read the data exported by the library.
      */
-    private fun PrintWriter.generateNativeConstant() {
+    private fun JavaWriter.generateNativeConstant() {
         val type = returns.nativeType
         require(!has(private) && !has<Code>() && (type.mapping === PrimitiveMapping.INT || (type.mapping === PointerMapping.OPAQUE_POINTER && type !is WrappedPointerType))) {
             "Native constants must be non-private int or opaque pointer values without custom code: $name"
@@ -711,1152 +468,607 @@ class Func(
 
         println()
         printDocumentation()
-        println("$t${accessModifier}static final ${type.javaMethodType} $name = ${ffmBinding?.instanceName ?: "$"}.$ffmName();")
+        println("$t${accessModifier}static final ${type.javaMethodType} $name = $ffmInstance.$ffmName();")
     }
 
     // --[ JAVA METHODS ]--
 
     private fun <T> PrintWriter.printList(items: Sequence<T>, itemPrint: (item: T) -> String?) = print(items.mapNotNull(itemPrint).joinToString(", "))
 
-    private fun PrintWriter.generateNativeMethod(constantMacro: Boolean, nativeOnly: Boolean, hasReuse: Boolean) {
+    private fun JavaWriter.generateUnboundVariadicMethod() {
         println()
-
-        if (!constantMacro) {
-            printDocumentation()
-        }
-
-        val retType = returns.nativeMethodType(nullable = returns.nativeType is JObjectType && returnsNull)
-
-        if (nativeOnly) {
-            val retTypeAnnotation = returns.nativeType.annotation(retType)
-            if (retTypeAnnotation != null)
-                println("$t$retTypeAnnotation")
-        }
-
-        print("$t${if (constantMacro) "private " else accessModifier}static${if (hasReuse) "" else " native"} $retType ")
-        if (!nativeOnly) print('n')
-        print(name)
-        print("(")
-
-        val nativeParams = getNativeParams()
-        printList(nativeParams) {
-            it.asNativeMethodParam(nativeOnly)
-        }
-        if (hasFunctionAddressParam && !hasExplicitFunctionAddress) {
-            if (nativeParams.any()) print(", ")
-            print("long $FUNCTION_ADDRESS")
-        }
-        if (returns.isStructValue && !hasParam { it has ReturnParam }) {
-            if (nativeClass.binding != null || nativeParams.any()) print(", ")
-            print("long $RESULT")
-        }
-
-        if (hasReuse) {
-            print(") {\n$t$t")
-            if (retType != "void")
-                print("return ")
-            print("${get<Reuse>().source.className}.n$name(")
-            printList(nativeParams) {
-                it.name
-            }
-            if (hasFunctionAddressParam && !hasExplicitFunctionAddress) {
-                if (nativeParams.any()) print(", ")
-                print(FUNCTION_ADDRESS)
-            }
-            println(");\n$t}")
-        } else {
-            println(");")
-        }
+        printDocumentation(variadic = true)
+        println("$t@UnboundVariadic", SYSTEM)
+        val method = javaSignature(name, null, false)
+        render(method.copy(body = listOf(JavaStatement.Throw("UnsupportedOperationException"))))
     }
 
-    private fun getUnsafeChecks(): List<String> {
-        val checks = ArrayList<String>(4)
-        if (Module.CHECKS) {
-            if (!hasFFM && (has<DependsOn>() || nativeClass.binding!!.shouldCheckFunctionAddress(this)))
-                checks.add("check($FUNCTION_ADDRESS);")
-            getNativeParams().forEach {
-                if (it.nativeType.mapping === PointerMapping.OPAQUE_POINTER && !it.has(nullable) && it.nativeType !is WrappedPointerType) {
-                    if (!hasFFM)
-                        checks.add("check(${it.name});")
-                } else if (it.isInput && it.nativeType.hasStructValidation)
-                    checks.add(
-                        sequenceOf(
-                            if (it.has<Check>()) it.get<Check>().expression else null,
-                            getReferenceParam<AutoSize>(it.name).let { autoSize ->
-                                autoSize?.name?.let { name ->
-                                    if (autoSize.nativeType.mapping === PrimitiveMapping.INT)
-                                        name
-                                    else
-                                        "(int)$name"
-                                }
-                            }
-                        )
-                            .firstOrNull { size -> size != null }
-                            .let { size ->
-                                if (size == null)
-                                    "${it.nativeType.javaMethodType}.validate(${it.name});"
-                                else
-                                    "Struct.validate(${it.name}, $size, ${it.nativeType.javaMethodType}.SIZEOF, ${it.nativeType.javaMethodType}::validate);"
-                            }
-                            .let { validation ->
-                                if (it.has<Nullable>())
-                                    "if (${it.name} != NULL) { $validation }"
-                                else
-                                    validation
-                            }
-                    )
-            }
-        }
-        return checks
-    }
-
-    private fun PrintWriter.generateUnsafeMethod(constantMacro: Boolean, hasReuse: Boolean) {
-        val customJNI = hasCustomJNI
-        println()
-
-        if (!constantMacro) {
-            printDocumentation()
-        }
-
-        print("$t${if (constantMacro) "private " else accessModifier}static ${returns.nativeMethodType(nullable = returns.nativeType is JObjectType && returnsNull)} n$name(")
-        printList(getNativeParams()) {
-            if (it.isFunctionProvider)
-                it.asJavaMethodParam(false)
-            else
-                it.asNativeMethodParam(false)
-        }
-
-        if (returns.isStructValue && !hasParam { it has ReturnParam }) {
-            if (this@Func.hasNativeParams) print(", ")
-            print("long $RESULT")
-        }
-        println(") {")
-
-        if (hasReuse) {
-            print("$t$t")
-            if (returns.nativeMethodType(nullable = false) != "void") {
-                print("return ")
-            }
-            print("${get<Reuse>().source.className}.n$name(")
-            printList(getNativeParams()) {
-                it.name
-            }
-            println(");\n$t}")
-            return
-        }
-
-        val binding = nativeClass.binding!!
-
-        // Get function address
-        if (!hasExplicitFunctionAddress && !constantMacro)
-            binding.generateFunctionAddress(this, this@Func)
-
-        val checks = getUnsafeChecks()
-        if (checks.isNotEmpty()) {
-            println("$t${t}if (CHECKS) {")
-            checks.forEach {
-                print("$t$t$t")
-                println(it)
-            }
-            println("$t$t}")
-        }
-
-        val callState = if (customJNI) null else captureCallState
-        if (callState != null) {
-            println("$t${t}try (var stack = stackPush()) {")
-            println("$t$t${t}var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);")
-        }
-
-        val indent = if (callState == null) "$t$t" else "$t$t$t"
-        val hasReturnStatement = !(returns.isVoid || returns.isStructValue)
-        // Preserve the public raw-address entry point, adapting only the ABI boundary.
-        print(indent)
-        if (hasReturnStatement) print(if (callState == null) "return " else "${returns.nativeMethodType(nullable = false)} $RESULT = ")
-        if (!customJNI) {
-            print("${ffmBinding?.instanceName ?: "$"}.$ffmName(")
-            val arguments = ArrayList<String>()
-            if (hasFFMFunctionAddress) {
-                arguments.add(if (hasExplicitFunctionAddress) "MemorySegment.ofAddress($FUNCTION_ADDRESS)" else FUNCTION_ADDRESS)
-            }
-            if (returns.isStructValue) {
-                val result = getParams { it has ReturnParam }.map { it.name }.singleOrNull() ?: RESULT
-                arguments.add("(__size, _) -> MemorySegment.ofAddress($result).reinterpret(__size)")
-            }
-            getNativeParams(withExplicitFunctionAddress = false).forEach {
-                val argument = if (it.isFunctionProvider) "${it.name}.$ADDRESS" else it.name
-                arguments.add(when {
-                    it === callState?.param -> "__state"
-                    it.nativeType is StructType -> "${it.nativeType.ffmBinder(nativeClass.packageName)}.ofAddress($argument)"
-                    it.nativeType.mapping.isPseudoBoolean() -> "$argument != 0"
-                    else -> argument
-                })
-            }
-            print(arguments.joinToString(", "))
-        } else {
-            print("n$name(")
-            printList(getNativeParams()) {
-                if (it.isFunctionProvider) "${it.name}.$ADDRESS" else it.name
-            }
-            if (!hasExplicitFunctionAddress) {
-                if (hasNativeParams) print(", ")
-                print(FUNCTION_ADDRESS)
-            }
-            if (returns.isStructValue && !hasParam { it has ReturnParam }) {
-                print(", $RESULT")
-            }
-        }
-        print(")")
-        if (!customJNI && returns.nativeType.mapping.isPseudoBoolean()) {
-            print(if (returns.nativeType.mapping === PrimitiveMapping.BOOLEAN2) " ? (short)1 : (short)0" else " ? 1 : 0")
-        }
-        println(";")
-
-        if (callState != null) {
-            println("${indent}if (${callState.param.name} != NULL) {")
-            println("$indent${t}memPutInt(${callState.param.name}, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_${callState.name}));")
-            println("$indent}")
-            if (hasReturnStatement) println("${indent}return $RESULT;")
-            println("$t$t}")
-        }
-
-        println("$t}")
-    }
-
-    private fun PrintWriter.generateJavaMethod(constantMacro: Boolean, hasReuse: Boolean) {
-        println()
-
-        // JavaDoc
-
-        if (!constantMacro) {
-            printDocumentation()
-        }
-
-        // Method signature
-
-        val retType = returns.javaMethodType.let {
-            if (returns.nativeType.isReference && returnsNull) it.nullable else it
-        }
-
-        val retTypeAnnotation = returns.nativeType.annotation(retType)
-        if (retTypeAnnotation != null) {
-            println("$t$retTypeAnnotation")
-        }
-
-        print("$t${if (constantMacro) "private " else accessModifier}static ${if (has<MapPointer>() && returns.nativeType.dereference is StructType) "$retType.Buffer" else retType} $name(")
-        printList(getNativeParams(withAutoSizeResultParams = false)) {
-            it.asJavaMethodParam(true)
-        }
-
-        if (returns.isStructValue && !hasParam { it has ReturnParam }) {
-            if (parameters.isNotEmpty()) print(", ")
-            print("${returns.nativeType.annotate(retType)} $RESULT")
-        }
-
-        println(") {")
-
-        if (constantMacro && has<Address>() && nativeClass.binding is SimpleBinding && !hasNativeShim) {
-            val library = nativeClass.binding.libraryExpression
-            val address = "$library.getFunctionAddress(\"$nativeName\")"
-            if (returns.isStructValue) {
-                println("$t${t}memCopy($address, $RESULT.address(), ${returns.javaMethodType}.SIZEOF);")
-                println("$t${t}return $RESULT;\n$t}")
-                return
-            }
-            val value = if (returns.nativeType.isPointerData) {
-                if (returns.nativeType.dereference is StructType) {
-                    "${returns.javaMethodType}.create($address)"
-                } else {
-                    "mem${(returns.nativeType.mapping as PointerMapping).javaMethodName}($address, 1)"
-                }
-            } else {
-                address
-            }
-            println("$t${t}return $value;\n$t}")
-            return
-        }
-
-        if (hasReuse) {
-            print("$t$t")
-            if (retType != "void") {
-                print("return ")
-            }
-            print("${get<Reuse>().source.className}.$name(")
-            printList(getNativeParams()) {
-                if (it.isAutoSizeResultOut && hideAutoSizeResultParam)
-                    null
-                else
-                    it.name
-            }
-            println(");\n$t}")
-            return
-        }
-
-        val code = if (has<Code>()) get() else Code.NO_CODE
-
-        // Get function address
-
-        if (hasFunctionAddressParam && !hasUnsafeMethod && !hasExplicitFunctionAddress && !has<Macro>())
-            nativeClass.binding!!.generateFunctionAddress(this, this@Func)
-
-        // Generate checks
-        printCode(code.javaInit, false)
-        if (Module.CHECKS && !has<Macro>())
-            generateChecks(NORMAL)
-
-        // Prepare stack parameters
-
-        val hasStack = hideAutoSizeResultParam
-        if (hasStack) {
-            println("$t${t}var stack = stackGet(); var stackPointer = stack.getPointer();")
-
-            val autoSizeParam = getParam { it.has<AutoSizeResultParam>() }
-            val autoSizeType = (autoSizeParam.nativeType.mapping as PointerMapping).mallocType
-            println("$t${t}var ${autoSizeParam.name} = stack.calloc$autoSizeType(1);")
-        }
-
-        val hasFinally = hasStack || code.hasStatements(code.javaFinally, false)
-
-        // Call the native method
-        generateCodeBeforeNative(code, false, hasFinally)
-
-        if (hasCustomJNI || hasNativeShim || !has<Address>()) {
-            generateNativeMethodCall(
-                code,
-                code.hasStatements(code.javaAfterNative, false),
-                hasStack || code.hasStatements(code.javaFinally, false)
-            ) {
-                printList(getNativeParams()) {
-                    it.asNativeMethodArgument(NORMAL)
-                }
-            }
-        }
-
-        generateCodeAfterNative(code, false, hasFinally)
-
-        if (returns.isStructValue) {
-            println("${if (hasFinally) "$t$t$t" else "$t$t"}return ${getParams { it has ReturnParam }.map { it.name }.singleOrNull() ?: RESULT};")
-        } else if (!returns.isVoid) {
-            if (returns.nativeType is PointerType<*> && returns.nativeType.mapping !== PointerMapping.OPAQUE_POINTER) {
-                if (hasFinally)
-                    print(t)
-                print("$t${t}return ")
-
-                val isNullTerminated = returns.nativeType is CharSequenceType
-                print(
-                    if (returns.nativeType.dereference is StructType) {
-                        "${returns.nativeType.javaMethodType}.create"
-                    } else {
-                        "mem${if (isNullTerminated || returns.nativeType.elementType is VoidType)
-                            "ByteBuffer"
-                        else
-                            returns.nativeType.mapping.javaMethodName}"
-                    }
-                )
-                if (isNullTerminated) {
-                    print("NT${returns.nativeType.charMapping.bytes}")
-                }
-                if (returnsNull) {
-                    print("Safe")
-                }
-
-                print("($RESULT")
-                if (has<MapPointer>())
-                    get<MapPointer>().sizeExpression.let { expression ->
-                        val castToInt =
-                            paramMap[expression].run { this != null && nativeType.mapping !== PrimitiveMapping.INT }
-                            ||
-                            expression.indexOf('(').run {
-                                this != -1 && expression.substring(0, this).run {
-                                    nativeClass.functions
-                                        .singleOrNull { it.nativeName == this }?.let { it.returns.nativeType.mapping !== PrimitiveMapping.INT } == true
-                                }
-                            }
-
-                        print(", ${if (castToInt) "(int)" else ""}$expression")
-                    }
-                else {
-                    val hasAutoSizeResult = hasParam { it.has<AutoSizeResultParam>() }
-                    if (!isNullTerminated || hasAutoSizeResult) {
-                        if (hasAutoSizeResult) {
-                            val params = getParams { it.has<AutoSizeResultParam>() }
-                            val single = params.count() == 1
-                            print(", ${params.joinToString(" * ") { getAutoSizeResultExpression(single, it) }}")
-                        } else if (returns.nativeType.dereference !is StructType) {
-                            if (has<Address>()) {
-                                print(", 1")
-                            } else {
-                                throw IllegalStateException("No AutoSizeResult parameter could be found.")
-                            }
-                        }
-                    }
-                }
-                println(");")
-            } else if (code.hasStatements(code.javaAfterNative, false)) {
-                if (hasFinally)
-                    print(t)
-                println("$t${t}return $RESULT;")
-            }
-        }
-
-        generateCodeFinally(code, false, hasStack)
-
-        println("$t}")
-    }
-
-    private fun PrintWriter.printCode(statements: List<Code.Statement>, alternative: Boolean, indent: String = "") {
-        if (statements.isEmpty())
-            return
-
-        statements
-            .filter { (_, applyTo) -> applyTo.filter(alternative) }
-            .forEach { (code, _) ->
-                print(indent)
-                println(code)
-            }
-    }
-
-    private fun getAutoSizeResultExpression(single: Boolean, param: Parameter) =
-        if (param.isInput)
-            param.name.let {
-                val custom = param.get<AutoSizeResultParam>().expression
-                custom?.replace($$"$original", it) ?: it.let { expression -> if (param.nativeType.mapping === PrimitiveMapping.INT) expression else "(int)$expression" }
-            }
+    private fun javaSignature(name: String, transforms: Transforms?, constantMacro: Boolean): JavaMethod {
+        val result = transforms?.result
+        val type = result?.type(returns.javaMethodType) ?: if (has<MapPointer>() && returns.nativeType.dereference is StructType)
+            "${returns.javaMethodType}.Buffer"
         else
-            when {
-                single -> "${param.name}.get(0)"
-                else   -> "${param.name}.get(${param.name}.position())"
-            }.let {
-                val custom = param.get<AutoSizeResultParam>().expression
-                custom?.replace($$"$original", it) ?: it.let { expression -> if (param.nativeType.mapping === PointerMapping.DATA_INT) expression else "(int)$expression" }
-            }
-
-    private fun PrintWriter.generateCodeBeforeNative(code: Code, alternative: Boolean, hasFinally: Boolean) {
-        printCode(code.javaBeforeNative, alternative)
-
-        if (hasFinally) {
-            if (code.javaFinally.any { (statement, _) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
-                println("$t${t}var $RESULT = ${if (returns.nativeType is WrappedPointerType) "null" else "NULL"};") // TODO: support more types if necessary
-            }
-            println("$t${t}try {")
-        }
-    }
-
-    private fun PrintWriter.generateCodeAfterNative(code: Code, alternative: Boolean, hasFinally: Boolean) {
-        printCode(code.javaAfterNative, alternative, if (hasFinally) t else "")
-    }
-
-    private fun PrintWriter.generateCodeFinally(code: Code, alternative: Boolean, hasStack: Boolean) {
-        val finally = code.getStatements(code.javaFinally, alternative)
-        if (hasStack || finally.isNotEmpty()) {
-            println("$t$t} finally {")
-            finally.forEach { (statement, _) ->
-                println(statement)
-            }
-            if (hasStack)
-                println("$t$t${t}stack.setPointer(stackPointer);")
-            println("$t$t}")
-        }
-    }
-
-    private fun PrintWriter.generateNativeMethodCall(
-        code: Code,
-        returnLater: Boolean,
-        hasFinally: Boolean,
-        printParams: PrintWriter.() -> Unit
-    ) {
-        val returnsObject = returns.nativeType is WrappedPointerType
-        val returnType = if (returnsObject || returns.nativeType.mapping.isPseudoBoolean())
             returns.javaMethodType
-        else
-            returns.nativeMethodType(nullable = false)
 
-        if (hasFinally)
-            print(t)
-        print("$t$t")
-        if (!(returns.isVoid || returns.isStructValue)) {
-            if (returnLater || returns.nativeType.isPointerData) {
-                if (!hasFinally || code.javaFinally.none { (statement, _) -> TRY_FINALLY_RESULT_REFERENCE.containsMatchIn(statement) }) {
-                    print("var ")
-                }
-                print("$RESULT = ")
-                if (returnsObject)
-                    print("$returnType.createSafe(")
-            } else {
-                print("return ")
-                if (returnsObject)
-                    print("$returnType.createSafe(")
-            }
-        }
-
-        val macroExpression = if (has<Macro>()) get<Macro>().expression else null
-        if (hasUnsafeMethod) {
-            print("n$name(")
-        } else {
-            if (hasCustomJNI) {
-                if (!isNativeOnly) {
-                    print('n')
-                }
-                print("$name(")
-            } else {
-                print(macroExpression ?: "${ffmBinding?.instanceName ?: "$"}.$ffmName(")
-            }
-        }
-        if (macroExpression == null) {
-            if (!hasCustomJNI && !hasUnsafeMethod && hasFFMFunctionAddress && !has<Macro>()) {
-                print(FUNCTION_ADDRESS)
-                if (hasNativeParams) print(", ")
-            }
-            printParams()
-            if (hasCustomJNI && !hasUnsafeMethod && hasFunctionAddressParam && !hasExplicitFunctionAddress && !has<Macro>()) {
-                if (hasNativeParams) print(", ")
-                print(FUNCTION_ADDRESS)
-            }
-            if (returns.isStructValue && !hasParam { it has ReturnParam }) {
-                if (hasNativeParams) print(", ")
-                print("$RESULT.$ADDRESS")
-            }
-            print(")")
-        }
-
-        if (returnsObject) {
-            if (has<Construct>()) {
-                val construct = get<Construct>()
-                print(", ${construct.firstArg}")
-                for (arg in construct.otherArgs)
-                    print(", $arg")
-            }
-            print(")")
-        }
-        if (returns.nativeType.mapping.isPseudoBoolean() && (!hasFFM || hasUnsafeMethod))
-            print(" != 0")
-        println(";")
-    }
-
-    /** Alternative methods are generated by applying one or more transformations. */
-    private fun PrintWriter.generateAlternativeMethods() {
-        val transforms = LinkedHashMap<QualifiedType, Transform>()
-
-        nativeClass.binding?.generateAlternativeMethods(this, this@Func, transforms)
-
-        // Apply RawPointer transformations.
-        parameters.filter { it.has<RawPointer>() }.let { params ->
-            if (params.isEmpty())
-                return@let
-
-            params.forEach {
-                transforms[it] = RawPointerTransform
-            }
-            generateAlternativeMethod(name, transforms)
-            params.forEach {
-                transforms.remove(it)
-            }
-        }
-
-        if (returns.nativeType is CharSequenceType && !has<Address>() && !has<MustBeDisposed>())
-            transforms[returns] = StringReturnTransform(returnsNull)
-        else if (has<MapPointer>()) {
-            val mapPointer = get<MapPointer>()
-
-            if (mapPointer.oldBufferOverloads) {
-                transforms[returns] = if (paramMap.containsKey(mapPointer.sizeExpression))
-                    MapPointerExplicitTransform(mapPointer.sizeExpression, useOldBuffer = true, addParam = false)
-                else
-                    MapPointerTransform(mapPointer.sizeExpression, useOldBuffer = true)
-            }
-        }
-
-        // Apply basic transformations
-        parameters.forEach {
-            if (it.has<AutoSize>() && it.isInput) {
-                val autoSize = it.get<AutoSize>()
-                val param = paramMap[autoSize.reference]!! // TODO: Check dependent too?
-                // Check if there's also an optional on the referenced parameter. Skip if so.
-                if (!(param has optional))
-                    transforms[it] = AutoSizeTransform(param, hasCustomJNI || hasUnsafeMethod)
-            } else if (it has optional) {
-                transforms[it] = ExpressionTransform("NULL")
-            } else if (it.has<Expression>()) {
-                // We do this here in case another transform applies too.
-                // We overwrite the value with the expression but use the type of the other transform.
-                val expression = it.get<Expression>()
-                transforms[it] = ExpressionTransform(expression.value, expression.keepParam, @Suppress("UNCHECKED_CAST") (transforms[it] as FunctionTransform<Parameter>?))
-            }
-        }
-
-        // Check if we have any basic transformations to apply
-        if (transforms.isNotEmpty())
-            generateAlternativeMethod(name, transforms)
-
-        // Generate more complex alternatives if necessary
-
-        // The size expression may be an existing parameter, in which case we don't need an explicit size alternative.
-        if (has<MapPointer> { !paramMap.containsKey(sizeExpression) }) {
-            transforms[returns] = MapPointerExplicitTransform("length", get<MapPointer>().oldBufferOverloads)
-            generateAlternativeMethod(name, transforms)
-        }
-
-        // Apply any CharSequenceTransforms. These can be combined with any of the other transformations.
-        if (parameters.count {
-            if (!it.isInput || it.nativeType !is CharSequenceType)
-                false
-            else {
-                val hasAutoSize = hasAutoSizeFor(it)
-                it.apply {
-                    if (hasAutoSize)
-                        getParams(hasReference<AutoSize>(this)).forEach { param -> transforms[param] = AutoSizeCharSequenceTransform(this) }
-                }
-                transforms[it] = CharSequenceTransform(!hasAutoSize)
-                true
-            }
-        } != 0)
-            generateAlternativeMethod(name, transforms)
-
-        fun applyReturnValueTransforms(param: Parameter) {
-            // Transform void to the proper type
-            transforms[returns] = PrimitiveValueReturnTransform(param.nativeType as PointerType<*>, param.name)
-
-            // Transform the AutoSize parameter, if there is one
-            getParams(hasReference<AutoSize>(param)).forEach {
-                val factor = it.get<AutoSize>().factor
-                transforms[it] = if (factor == null) Expression1Transform else ExpressionTransform(factor.scale("1"))
-            }
-
-            // Transform the returnValue parameter
-            transforms[param] = PrimitiveValueTransform
-        }
-
-        // Apply any complex transformations.
-        parameters.forEach {
-            if (it.has<Return>() && !hasParam { param -> param.has<PointerArray>() }) {
-                val returnMod = it.get<Return>()
-
-                if (returnMod === ReturnParam && returns.isVoid && it.nativeType !is CharSequenceType) {
-                    if (!hasParam { param -> param.has<SingleValue>() || param.has<PointerArray>() }) {
-                        // Skip, we inject the Return alternative in these transforms
-                        applyReturnValueTransforms(it)
-                        generateAlternativeMethod(stripPostfix(), transforms)
-                    }
-                } else if (it.nativeType is CharSequenceType) {
-                    // Remove any transform from the maxLength parameter
-                    val maxLengthParam = getParam(hasReference<AutoSize>(it))
-                    transforms.remove(maxLengthParam)
-
-                    // Hide length parameter and use the stack
-                    val lengthParam = returnMod.lengthParam
-                    if (lengthParam.isNotEmpty() && lengthParam !== RESULT)
-                        transforms[paramMap[lengthParam]!!] = BufferLengthTransform
-
-                    // Hide target parameter and decode internally
-                    val bufferAutoSizeTransform: FunctionTransform<Parameter> = if (returnMod.heapAllocate)
-                        StringAutoSizeTransform(maxLengthParam)
-                    else
-                        StringAutoSizeStackTransform(maxLengthParam)
-                    transforms[it] = bufferAutoSizeTransform
-
-                    // Transform void to the buffer type
-                    transforms[returns] = if (lengthParam.isNotEmpty())
-                        BufferReturnTransform(it, lengthParam, it.nativeType.charMapping, returnMod.includesNT)
-                    else
-                        BufferReturnNTTransform(
-                            it,
-                            if (4 < (maxLengthParam.nativeType.mapping as PrimitiveMapping).bytes) "(int)${maxLengthParam.name}" else maxLengthParam.name
-                        )
-
-                    generateAlternativeMethod(name, transforms)
-
-                    if (returnMod.maxLengthExpression != null) {
-                        // Transform maxLength parameter and generate an additional alternative
-                        transforms[maxLengthParam] = ExpressionTransform(returnMod.maxLengthExpression)
-                        generateAlternativeMethodDelegate(name, transforms)
-                    }
-                } else if (returnMod.lengthParam.startsWith(RESULT)) {
-                    transforms[returns] = BufferAutoSizeReturnTransform(it, returnMod.lengthParam)
-                    transforms[it] = BufferReplaceReturnTransform
-                    generateAlternativeMethod(name, transforms)
+        val resultType = JavaType(type, returns.nativeType.isReference && returnsNull || result?.forceNullable == true, returns.nativeType)
+        val params = buildList {
+            for (param in getNativeParams(withAutoSizeResultParams = false)) {
+                val transform = transforms?.get(param)
+                val nullable = param.nativeType.isReference && param.has(nullable) && transform?.nullableParameter != false
+                if (transform == null) {
+                    add(JavaParameter(JavaType(param.parameterType, nullable, param.nativeType), param.name))
                 } else {
-                    check(!returns.isVoid)
-                }
-            } else if (it.has<AutoType>()) {
-                // Generate AutoType alternatives
-
-                val autoTypes = it.get<AutoType>()
-                val bufferParam = paramMap[autoTypes.reference]!!
-
-                // Disable AutoSize factor
-                val autoSizeParam = getReferenceParam<AutoSize>(bufferParam.name)
-                if (autoSizeParam != null)
-                    transforms[autoSizeParam] = AutoSizeTransform(bufferParam, hasCustomJNI || hasUnsafeMethod, applyFactor = false)
-
-                for (autoType in autoTypes.types) {
-                    transforms[it] = AutoTypeParamTransform("${autoType.className}.${autoType.name}")
-                    transforms[bufferParam] = AutoTypeTargetTransform(autoType.mapping)
-                    generateAlternativeMethod(name, transforms)
-                }
-
-                transforms.remove(bufferParam)
-                transforms.remove(it)
-            }
-        }
-
-        // Apply any MultiType transformations.
-        parameters.filter { it.has<MultiType>() }.let { params ->
-            if (params.isEmpty())
-                return@let
-
-            check(params.groupBy { it.get<MultiType>().types.contentHashCode() }.size == 1) {
-                "All MultiType modifiers in a function must have the same structure."
-            }
-
-            // Add the AutoSize transformation if we skipped it above
-            getParams { it.has<AutoSize>() }.forEach {
-                val autoSize = it.get<AutoSize>()
-                transforms[it] = AutoSizeTransform(paramMap[autoSize.reference]!!, hasCustomJNI || hasUnsafeMethod)
-            }
-
-            var multiTypes = params.first().get<MultiType>().types.asSequence()
-            if (params.any { it has optional })
-                multiTypes = sequenceOf(PointerMapping.DATA_BYTE) + multiTypes
-
-            for (autoType in multiTypes) {
-                params.forEach {
-                    // Transform the AutoSize parameter, if there is one
-                    getReferenceParam<AutoSize>(it.name).let { autoSizeParam ->
-                        if (autoSizeParam != null)
-                            transforms[autoSizeParam] = AutoSizeTransform(it, hasCustomJNI || hasUnsafeMethod, autoType.byteShift)
-                    }
-
-                    transforms[it] = AutoTypeTargetTransform(autoType)
-                }
-                generateAlternativeMethod(name, transforms)
-            }
-
-            val singleValueParams = params.filter { it.has<SingleValue>() }
-            if (singleValueParams.any()) {
-                // Generate a SingleValue alternative for each type
-                for (autoType in multiTypes) {
-                    val primitiveType = autoType.box.lowercase()
-
-                    // Generate type1, type2, type4 versions
-                    // TODO: Make customizable? New modifier?
-                    for (i in 1..4) {
-                        if (i == 3) {
-                            continue
-                        }
-                        singleValueParams.forEach {
-                            // Transform the AutoSize parameter
-                            val autoSizeParam = getParam(hasReference<AutoSize>(it)) // required
-                            transforms[autoSizeParam] = ExpressionTransform("(1 << ${autoType.byteShift}) * $i")
-
-                            val singleValue = it.get<SingleValue>()
-                            transforms[it] = VectorValueTransform(autoType, primitiveType, singleValue.newName, i)
-                        }
-                        generateAlternativeMethod("$name$i${primitiveType[0]}", transforms)
+                    val declared = transform.declare(param)
+                    declared.forEachIndexed { index, p ->
+                        // A single native vector annotation precedes the expanded component list.
+                        add(if (index == 0) p.copy(type = p.type.copy(nullable = nullable, nativeType = param.nativeType)) else p)
                     }
                 }
-
-                singleValueParams.forEach {
-                    transforms.remove(getParam(hasReference<AutoSize>(it)))
-                }
             }
-
-            params.forEach {
-                getReferenceParam<AutoSize>(it.name).let { param ->
-                    if (param != null)
-                        transforms.remove(param)
-                }
-
-                transforms.remove(it)
-            }
+            if (result != null) addAll(result.parameters())
+            if (needsStructResult) add(JavaParameter(resultType, RESULT))
         }
-
-        // Apply any PointerArray transformations.
-        parameters.filter { it.has<PointerArray>() }.let { params ->
-            if (params.isEmpty())
-                return@let
-
-            fun Parameter.getAutoSizeReference(): Parameter? = getParams {
-                it.has<AutoSize> { reference == this@getAutoSizeReference.name }
-            }.firstOrNull()
-
-            // Array version
-            params.forEach {
-                val pointerArray = it.get<PointerArray>()
-
-                val lengthsParam = paramMap[pointerArray.lengthsParam]
-                if (lengthsParam != null)
-                    transforms[lengthsParam] = PointerArrayLengthsTransform(it, true)
-
-                val countParam = it.getAutoSizeReference()
-                if (countParam != null)
-                    transforms[countParam] = ExpressionTransform("${it.name}.length")
-
-                transforms[it] = if (it === parameters.last { param ->
-                    param !== lengthsParam && param !== countParam // these will be hidden, ignore
-                }) PointerArrayTransformVararg else PointerArrayTransformArray
-            }
-            generateAlternativeMethod(name, transforms)
-
-            // Combine PointerArrayTransformSingle with BufferValueReturnTransform
-            getParams { it has ReturnParam }.forEach(::applyReturnValueTransforms)
-
-            // Single value version
-            params.forEach {
-                val pointerArray = it.get<PointerArray>()
-
-                val lengthsParam = paramMap[pointerArray.lengthsParam]
-                if (lengthsParam != null)
-                    transforms[lengthsParam] = PointerArrayLengthsTransform(it, false)
-
-                val countParam = it.getAutoSizeReference()
-                if (countParam != null)
-                    transforms[countParam] = ExpressionTransform("1")
-
-                transforms[it] = PointerArrayTransformSingle
-            }
-            generateAlternativeMethod(name, transforms)
-
-            // Cleanup
-            params.forEach {
-                val countParam = it.getAutoSizeReference()
-                if (countParam != null)
-                    transforms.remove(countParam)
-                transforms.remove(it)
-            }
-        }
-
-        // Apply any SingleValue transformations.
-        if (parameters.count {
-            if (!it.has<SingleValue>() || it.has<MultiType>()) {
-                false
-            } else {
-                // Compine SingleValueTransform with BufferValueReturnTransform
-                getParams { param -> param has ReturnParam }.forEach(::applyReturnValueTransforms)
-
-                // Transform the AutoSize parameter, if there is one
-                getParams(hasReference<AutoSize>(it)).forEach { param ->
-                    transforms[param] = Expression1Transform
-                }
-
-                val singleValue = it.get<SingleValue>()
-                val pointerType = it.nativeType as PointerType<*>
-                if (pointerType.elementType is StructType) {
-                    transforms[it] = SingleValueStructTransform(singleValue.newName)
-                } else {
-                    transforms[it] = SingleValueTransform(
-                        when (pointerType.elementType) {
-                            is CharSequenceType   -> "CharSequence"
-                            is WrappedPointerType -> pointerType.elementType.className
-                            is PointerType<*>     -> "long"
-                            else                  -> pointerType.elementType.javaMethodType
-                        },
-                        pointerType.mapping.box.lowercase(),
-                        singleValue.newName
-                    )
-                }
-
-                true
-            }
-        } != 0)
-            generateAlternativeMethod(stripPostfix(), transforms)
+        return JavaMethod(name, resultType, params, "${if (constantMacro) "private " else accessModifier}static ")
     }
 
-    private fun <T : QualifiedType> T.transformDeclarationOrElse(transforms: Map<QualifiedType, Transform>, original: String, annotate: Boolean, nullable: Boolean): String? {
-        val transform = transforms[this]
-        return (
-            if (transform == null)
-                original
-            else
-                @Suppress("UNCHECKED_CAST")
-                (transform as FunctionTransform<T>).transformDeclaration(this, original)
-               ).let {
-            if (!annotate || it == null)
-                it
-            else {
-                val space = it.lastIndexOf(' ')
-                val type = it.substring(startIndex = 0, endIndex = space)
-                "${nativeType.annotate(type, if (nullable) type.nullable else type)} ${it.substring(space + 1)}"
-            }
-        }
-    }
-
-    private fun <T : QualifiedType> T.transformCallOrElse(transforms: Map<QualifiedType, Transform>, original: String): String {
-        val transform = transforms[this]
-        if (transform == null || this is Parameter && this.has(UseVariable))
-            return original
-        else
-            @Suppress("UNCHECKED_CAST")
-            return (transform as FunctionTransform<T>).transformCall(this, original)
-    }
-
-    private fun PrintWriter.generateAlternativeMethodSignature(
-        name: String,
-        transforms: Map<QualifiedType, Transform>,
-        constantMacro: Boolean
-    ): String {
-        // JavaDoc
-
-        if (!constantMacro) {
-            printDocumentation()
-        }
-
-        // Method signature
-
-        val retType = returns.transformDeclarationOrElse(transforms, returns.javaMethodType, false, nullable = false)!!.let {
-            if ((returns.nativeType.isReference && returnsNull) || (transforms[returns].let { returnTransform -> returnTransform is FunctionTransform<*> && returnTransform.forceNullable }))
-                it.nullable
-            else
-                it
-        }
-
-        val retTypeAnnotation = returns.nativeType.annotation(retType)
-        if (retTypeAnnotation != null) {
-            println("$t$retTypeAnnotation")
-        }
-
-        print("$t${if (constantMacro) "private " else accessModifier}static $retType $name(")
-        printList(getNativeParams(withAutoSizeResultParams = false)) { param ->
-            val isNullable = param.nativeType.isReference && param.has(nullable)
-                && transforms[param] !is SingleValueTransform
-                && transforms[param] !is SingleValueStructTransform
-                && transforms[param] !is RawPointerTransform
-
-            param.transformDeclarationOrElse(transforms, param.asJavaMethodParam(false), true, isNullable)
-        }
-        // Update Reuse delegation if the code below changes
-        when (val returnTransform = transforms[returns]) {
-            is MapPointerTransform         -> {
-                if (returnTransform.useOldBuffer) {
-                    if (parameters.isNotEmpty()) print(", ")
-                    print("@Nullable ByteBuffer $MAP_OLD")
-                }
-            }
-            is MapPointerExplicitTransform -> {
-                var hasParams = parameters.isNotEmpty()
-                if (returnTransform.addParam) {
-                    if (hasParams) print(", ") else hasParams = true
-                    print("long ${returnTransform.lengthParam}")
-                }
-                if (returnTransform.useOldBuffer) {
-                    if (hasParams) print(", ")
-                    print("@Nullable ByteBuffer $MAP_OLD")
-                }
-            }
-        }
-        if (returns.isStructValue) {
-            if (parameters.isNotEmpty()) print(", ")
-            print("${returns.nativeType.annotate(retType)} $RESULT")
-        }
-        println(") {")
-
-        return retType
-    }
-
-    private fun PrintWriter.generateAlternativeMethod(name: String, transforms: Map<QualifiedType, Transform>) {
+    private fun JavaWriter.generateJavaMethod(name: String, transforms: Transforms? = null): JavaMethod {
+        val constantMacro = has<Macro> { constant }
         println()
+        if (!constantMacro) printDocumentation()
 
-        val macro = has<Macro>()
-        val retType = generateAlternativeMethodSignature(name, transforms, macro && get<Macro>().constant)
-
-        if (has<Reuse>()) {
-            print("$t$t")
-            if (retType != "void") {
-                print("return ")
-            }
-            print("${get<Reuse>().source.className}.$name(")
-            printList(getNativeParams(withAutoSizeResultParams = false)) {
-                it.transformDeclarationOrElse(transforms, it.name, annotate = false, nullable = false).let { name ->
-                    name?.substring(name.lastIndexOf(' ') + 1)
-                }
-            }
-            when (val returnTransform = transforms[returns]) {
-                is MapPointerTransform         -> {
-                    if (returnTransform.useOldBuffer) {
-                        if (parameters.isNotEmpty()) print(", ")
-                        print(MAP_OLD)
-                    }
-                }
-                is MapPointerExplicitTransform -> {
-                    var hasParams = parameters.isNotEmpty()
-                    if (returnTransform.addParam) {
-                        if (hasParams) print(", ") else hasParams = true
-                        print(returnTransform.lengthParam)
-                    }
-                    if (returnTransform.useOldBuffer) {
-                        if (hasParams) print(", ")
-                        print(MAP_OLD)
-                    }
-                }
-            }
-            if (returns.isStructValue) {
-                if (parameters.isNotEmpty()) print(", ")
-                print(RESULT)
-            }
-            println(");\n$t}")
-            return
+        val method = javaSignature(name, transforms, constantMacro)
+        val overload = when {
+            has<Reuse>() -> method.delegate("${get<Reuse>().source.className}.$name")
+            constantMacro && has<Address>() && nativeClass.binding is SimpleBinding && !hasNativeShim ->
+                method.copy(body = constantAddress(nativeClass.binding.libraryExpression))
+            else -> method.copy(body = wrapperBody(transforms))
         }
+        render(overload)
+        return overload
+    }
 
-        // Append CodeFunctionTransform statements to Code
-
-        val code = transforms
-            .asSequence()
-            .filter { (_, value) -> value is CodeFunctionTransform<*> }
-            .fold(if (has<Code>()) get() else Code.NO_CODE) { code, (qtype, transform) ->
-                @Suppress("UNCHECKED_CAST")
-                (transform as CodeFunctionTransform<QualifiedType>).generate(qtype, code)
+    private fun constantAddress(library: String) = buildList {
+        val address = Raw(library).call("getFunctionAddress", stringLiteral(nativeName))
+        val type = Ref(returns.javaMethodType)
+        when {
+            returns.isStructValue -> {
+                exec(MEMORY.call("memCopy", address, resultRef.call("address"), type.field("SIZEOF")))
+                returns(resultRef)
             }
+            !returns.nativeType.isPointerData -> returns(address)
+            returns.nativeType.dereference is StructType -> returns(type.call("create", address))
+            else -> returns(MEMORY.call("mem${(returns.nativeType.mapping as PointerMapping).javaMethodName}", address, one))
+        }
+    }
 
-        // Get function address
+    private fun JavaBlock.addFunctionAddress() {
+        val address = nativeClass.binding!!.functionAddress(this@Func) ?: return
+        local(if (has<Address>()) RESULT else FUNCTION_ADDRESS, address)
+    }
 
-        if (hasFunctionAddressParam && !hasUnsafeMethod && !has<Macro>())
-            nativeClass.binding!!.generateFunctionAddress(this, this@Func)
+    private fun wrapperBody(transforms: Transforms?): List<JavaStatement> = buildList {
+        val alternative = transforms != null
+        val macro = has<Macro>()
+        val code = customCode
 
-        // Generate checks
+        if (hasFunctionAddressParam && !hasUnsafeMethod && (alternative || !hasExplicitFunctionAddress) && !macro)
+            addFunctionAddress()
 
-        transforms
-            .asSequence()
-            .filter { (key) -> key.let { qt -> qt is Parameter && qt.has<UseVariable>() } }
-            .forEach { (key, value) ->
-                val param = key as Parameter
-                @Suppress("UNCHECKED_CAST")
-                val transform = value as FunctionTransform<Parameter>
-                println("$t$t${param.asJavaMethodParam(false)} = ${transform.transformCall(param, param.name)};")
-            }
+        transforms?.parameters?.forEach { (param, transform) ->
+            if (param.has<UseVariable>()) local(param.name, transform.argument(param), param.parameterType)
+        }
+        code.getStatements(code.javaInit, alternative).forEach { add(JavaStatement.Verbatim(it.code)) }
+        if (Module.CHECKS && !macro) addChecks(transforms)
 
-        printCode(code.javaInit, true)
-        if (Module.CHECKS && !macro)
-            generateChecks(ALTERNATIVE, transforms)
-
-        // Prepare stack parameters
-
-        val stackTransforms = if (macro) emptySequence() else transforms.asSequence().filter { (_, value) -> value is StackFunctionTransform<*> }
-        val hideAutoSizeResultParam = this@Func.hideAutoSizeResultParam
-        val hasStack = (hideAutoSizeResultParam || stackTransforms.any()) && !macro
-
-        if (hasStack)
-            println("$t${t}var stack = stackGet(); var stackPointer = stack.getPointer();")
-
-        val hasFinally = hasStack || code.hasStatements(code.javaFinally, true)
-
-        // Call the native method
-
-        generateCodeBeforeNative(code, true, hasFinally)
+        val setup = CallSetup()
+        code.getStatements(code.javaBeforeNative, alternative).forEach { setup.before.add(JavaStatement.Verbatim(it.code)) }
+        val cleanup = code.getStatements(code.javaFinally, alternative)
+        cleanup.forEach { setup.cleanup.add(JavaStatement.Verbatim(it.code)) }
 
         if (hideAutoSizeResultParam) {
-            val autoSizeParam = getParam { it.has<AutoSizeResultParam>() }
-            val autoSizeType = (autoSizeParam.nativeType.mapping as PointerMapping).mallocType
-            println("$t$t${t}var ${autoSizeParam.name} = stack.calloc$autoSizeType(1);")
+            val param = getParam { it.has<AutoSizeResultParam>() }
+            val buffer = stackRef.call("calloc${(param.nativeType.mapping as PointerMapping).mallocType}", one)
+            (if (alternative) setup.stack else setup.before).local(param.name, buffer)
+        }
+        if (!macro) transforms?.parameters?.forEach { (param, transform) -> transform.setup(param, setup) }
+
+        if (hideAutoSizeResultParam || setup.stack.isNotEmpty()) {
+            local("stack", STACK.call("stackGet"))
+            local("stackPointer", stackRef.call("getPointer"))
+            setup.cleanup.exec(stackRef.call("setPointer", Ref("stackPointer")))
+        }
+        addAll(setup.before)
+        val scopedResult = cleanup.any { it.usesResult }
+        if (scopedResult) {
+            if (returns.nativeType is WrappedPointerType) local(RESULT, nullRef, returns.javaMethodType)
+            else local(RESULT, nullPointer)
         }
 
-        for ((qtype, transform) in stackTransforms) {
-            @Suppress("UNCHECKED_CAST")
-            when (qtype) {
-                is Parameter   -> (transform as StackFunctionTransform<Parameter>).setupStack(this@Func, qtype, this)
-                is ReturnValue -> (transform as StackFunctionTransform<ReturnValue>).setupStack(this@Func, qtype, this)
-            }
-        }
-
-        val returnLater = code.hasStatements(code.javaAfterNative, true) || transforms[returns] is ReturnLaterTransform
-        generateNativeMethodCall(code, returnLater, hasFinally) {
-            printList(getNativeParams()) {
-                it.transformCallOrElse(transforms, it.asNativeMethodArgument(ALTERNATIVE))
-            }
-        }
-
-        generateCodeAfterNative(code, true, hasFinally)
-
-        // Return
-
-        if (returns.isVoid || returns.isStructValue) {
-            // TODO: struct value + custom transform?
-            val result = returns.transformCallOrElse(transforms, "")
-            if (result.isNotEmpty()) {
-                println(if (hasFinally) result.replace(TRY_FINALLY_ALIGN, "$t$1") else result)
-            } else if (returns.isStructValue)
-                println("${if (hasFinally) "$t$t$t" else "$t$t"}return $RESULT;")
-        } else {
-            if (returns.nativeType is PointerType<*> && returns.nativeType.mapping !== PointerMapping.OPAQUE_POINTER) {
-                if (hasFinally)
-                    print(t)
-                print("$t$t")
-
-                val builder = StringBuilder()
-
-                val isNullTerminated = returns.nativeType is CharSequenceType
-                builder.append(
-                    if (returns.nativeType.dereference is StructType) {
-                        "${returns.nativeType.javaMethodType}.create"
-                    } else {
-                        "mem${if (isNullTerminated || returns.nativeType.elementType is VoidType)
-                            "ByteBuffer"
-                        else
-                            returns.nativeType.mapping.javaMethodName}"
-                    }
-                )
-                if (isNullTerminated) {
-                    builder.append("NT${returns.nativeType.charMapping.bytes}")
-                } else if (returnsNull) {
-                    builder.append("Safe")
+        val body = buildList {
+            addAll(setup.stack)
+            val after = code.getStatements(code.javaAfterNative, alternative)
+            val transform = transforms?.result
+            val deferred = after.isNotEmpty() || setup.after.isNotEmpty() || transform != null || scopedResult
+            if (alternative || hasCustomJNI || hasNativeShim || !has<Address>()) {
+                val call = nativeCall(transforms)
+                when {
+                    returns.isVoid || returns.isStructValue -> exec(call)
+                    scopedResult -> add(JavaStatement.Assign(resultRef, call))
+                    deferred || returns.nativeType.isPointerData -> local(RESULT, call)
+                    else -> returns(call)
                 }
+            }
 
-                builder.append("($RESULT")
-                if (has<MapPointer>())
-                    builder.append(", ${get<MapPointer>().sizeExpression}")
-                else {
-                    val hasAutoSizeResult = hasParam { it.has<AutoSizeResultParam>() }
-                    if (!isNullTerminated || hasAutoSizeResult) {
-                        if (hasAutoSizeResult) {
-                            val params = getParams { it.has<AutoSizeResultParam>() }
-                            val single = params.count() == 1
-                            builder.append(", ${params.joinToString(" * ") { getAutoSizeResultExpression(single, it) }}")
-                        } else {
-                            check(returns.nativeType.dereference is StructType) {
-                                "No AutoSizeResult parameter could be found."
-                            }
-                        }
-                    }
-                }
-                builder.append(")")
-
-                val returnExpression = returns.transformCallOrElse(transforms, builder.toString())
-                if (returnExpression.indexOf('\n') == -1)
-                    println("return $returnExpression;")
-                else // Multiple statements, assumes the transformation includes the return statement.
-                    println(returnExpression)
-            } else if (returnLater) {
-                if (hasFinally)
-                    print(t)
-                println(returns.transformCallOrElse(transforms, "$t${t}return $RESULT;"))
+            after.forEach { add(JavaStatement.Verbatim(it.code)) }
+            addAll(setup.after)
+            when {
+                transform != null -> transform.emit(this, if (returns.nativeType.isPointerData) resultLength(alternative) else null)
+                returns.isStructValue -> returns(structResult)
+                returns.nativeType.isPointerData -> returns(pointerResult(resultLength(alternative), alternative))
+                deferred && !returns.isVoid -> returns(resultRef)
             }
         }
-
-        generateCodeFinally(code, true, hasStack)
-
-        println("$t}")
+        if (setup.cleanup.isEmpty()) addAll(body) else add(JavaStatement.Try(body, setup.cleanup))
     }
 
-    private fun PrintWriter.generateAlternativeMethodDelegate(name: String, transforms: Map<QualifiedType, Transform>) {
-        println()
-
-        generateAlternativeMethodSignature(name, transforms, has<Macro> { constant })
-
-        // Call the native method
-        print("$t$t")
-        if (!((returns.isVoid && transforms[returns] == null) || returns.isStructValue))
-            print("return ")
-        print("$name(")
-        printList(getNativeParams().filter {
-            @Suppress("UNCHECKED_CAST")
-            val t = transforms[it] as FunctionTransform<Parameter>?
-            t == null || t is ExpressionTransform || t.transformDeclaration(it, it.asJavaMethodParam(false)) != null
-        }) {
-            val t = transforms[it]
-            if (t is ExpressionTransform)
-                t.transformCall(it, it.asNativeMethodArgument(ALTERNATIVE))
-            else
-                it.name
+    private fun nativeCall(transforms: Transforms?): JavaExpr {
+        val macro = if (has<Macro>()) get<Macro>().expression else null
+        val call = if (macro != null) Raw(macro) else {
+            val args = buildList {
+                if (!callsRawMethod && hasFFMFunctionAddress && !has<Macro>()) add(Ref(FUNCTION_ADDRESS))
+                for (param in getNativeParams()) {
+                    val transform = transforms?.get(param)
+                    add(if (transform == null || param.has<UseVariable>()) param.nativeArgument(transforms != null) else transform.argument(param))
+                }
+                if (hasCustomJNI && !hasUnsafeMethod && hasFunctionAddressParam && !hasExplicitFunctionAddress && !has<Macro>()) add(Ref(FUNCTION_ADDRESS))
+                if (needsStructResult) add(resultRef.call("address"))
+            }
+            when {
+                hasUnsafeMethod || hasCustomJNI && !isNativeOnly -> Call("n$name", args)
+                hasCustomJNI -> Call(name, args)
+                else -> Call(ffmName, args, Ref(ffmInstance))
+            }
         }
-        println(");")
-        println("$t}")
+        return when {
+            returns.nativeType is WrappedPointerType -> Call("createSafe", buildList {
+                add(call)
+                if (has<Construct>()) {
+                    val construct = get<Construct>()
+                    add(Raw(construct.firstArg))
+                    construct.otherArgs.forEach { add(Raw(it)) }
+                }
+            }, Ref(returns.javaMethodType))
+            returns.nativeType.mapping.isPseudoBoolean() && (!hasFFM || hasUnsafeMethod) -> call.binary("!=", zero)
+            else -> call
+        }
+    }
+
+    private fun resultLength(alternative: Boolean): JavaExpr? {
+        if (has<MapPointer>()) {
+            val size = get<MapPointer>().sizeExpression
+            val param = paramMap[size]
+            return if (!alternative && param != null && param.nativeType.mapping !== PrimitiveMapping.INT) param.ref.cast("int") else Raw(size)
+        }
+        val sizes = getParams { it.has<AutoSizeResultParam>() }.toList()
+        if (sizes.isEmpty()) return null
+        return sizes.map { param ->
+            val value = when {
+                param.isInput -> param.ref
+                sizes.size == 1 -> param.ref.call("get", zero)
+                else -> param.ref.call("get", param.ref.call("position"))
+            }
+            val custom = param.get<AutoSizeResultParam>().expression
+            when {
+                custom != null -> custom.substitute(ORIGINAL) { value }
+                param.nativeType.mapping === (if (param.isInput) PrimitiveMapping.INT else PointerMapping.DATA_INT) -> value
+                else -> value.cast("int")
+            }
+        }.reduce { left, right -> left.binary("*", right) }
+    }
+
+    private fun pointerResult(length: JavaExpr?, alternative: Boolean): JavaExpr {
+        val type = returns.nativeType as PointerType<*>
+        val struct = type.dereference is StructType
+        val string = type is CharSequenceType
+        val suffix = if (returnsNull && !(alternative && string)) "Safe" else ""
+        val args = buildList {
+            add(resultRef)
+            if (length != null) add(length)
+            else if (!string && !struct) {
+                check(has<Address>()) { "No AutoSizeResult parameter could be found." }
+                add(one)
+            }
+        }
+        if (struct) return Call("create$suffix", args, Ref(type.javaMethodType))
+        val buffer = when {
+            type is CharSequenceType -> "ByteBufferNT${type.charMapping.bytes}"
+            type.elementType is VoidType -> "ByteBuffer"
+            else -> type.mapping.javaMethodName
+        }
+        return Call("mem$buffer$suffix", args, owner = MEMORY)
+    }
+
+    private fun JavaBlock.addChecks(transforms: Transforms?, unsafe: Boolean = false) {
+        val checks = ArrayList<JavaStatement>()
+        if ((unsafe || hasFunctionAddressParam && !hasUnsafeMethod) && !hasFFM &&
+            (has<DependsOn>() || nativeClass.binding?.shouldCheckFunctionAddress(this@Func) == true))
+            checks.exec(CHECKS.call("check", Ref(FUNCTION_ADDRESS)))
+
+        for (param in getNativeParams()) {
+            val transform = transforms?.get(param)
+            if (param.nativeType.mapping === PointerMapping.OPAQUE_POINTER) {
+                if (!hasFFM && (unsafe || !hasUnsafeMethod) && !param.has(nullable) && param.nativeType !is WrappedPointerType && transform?.skipChecks != true)
+                    checks.exec(CHECKS.call("check", param.ref))
+            } else if (!unsafe) {
+                checks.parameterChecks(param, transforms)
+            }
+            if (unsafe && param.isInput && param.nativeType.hasStructValidation)
+                checks.validateStruct(param, null, unsafe = true)
+        }
+
+        // Validate structures after their buffer sizes are checked.
+        if (!unsafe && !hasUnsafeMethod) {
+            for (param in getNativeParams()) {
+                if (param.isInput && param.nativeType.hasStructValidation) checks.validateStruct(param, transforms, unsafe = false)
+            }
+        }
+        if (checks.isNotEmpty()) add(checksGuard(checks))
+    }
+
+    private fun JavaBlock.parameterChecks(param: Parameter, transforms: Transforms?) {
+        val transform = transforms?.get(param)
+        val safe = if (param.has<Nullable>()) "Safe" else ""
+        if (param.nativeType is CharSequenceType && !param.has<Check>() && !param.has<Unsafe>() && !hasAutoSizeFor(param) && transform == null)
+            exec(CHECKS.call("checkNT${param.nativeType.charMapping.bytes}$safe", param.ref))
+
+        if (param.has<Terminated>()) {
+            val postfix = if ((param.nativeType.mapping as PointerMapping).isMultiByte) "" else "1"
+            val check = "checkNT$postfix$safe"
+            val end = param.get<Terminated>()
+            exec(if (end === NullTerminated) CHECKS.call(check, param.ref) else CHECKS.call(check, param.ref, Raw(end.value)))
+        }
+
+        if (param.has<Check>() && (!param.has<AutoSizeResultParam>() || !hideAutoSizeResultParam) && transform?.skipChecks != true) {
+            val check = param.get<Check>()
+            val shift = when {
+                param.has<MultiType>() -> ">>"
+                param.nativeType is StructType -> "<<"
+                else -> null
+            }
+            val mapping = transform?.mapping ?: param.nativeType.mapping
+            val length = Raw(check.expression)
+            val size = if (shift != null && mapping is PointerMapping && mapping.isMultiByte) length.binary(shift, mapping.javaByteShift) else length
+            val validation = CHECKS.call(param.checkName, param.ref, size)
+            if (check.debug) ifThen(CHECKS.symbol("DEBUG"), validation) else exec(validation)
+        }
+
+        if (!param.has<AutoSize>()) return
+        val auto = param.get<AutoSize>()
+        val reference = getParam(auto.reference)
+        if (transforms == null || !param.isInput) {
+            val size = if (param.isInput) auto.factor?.scaleInv(param.ref) ?: param.ref else param.ref.call("get", param.ref.call("position"))
+            val validations = buildList {
+                exec(CHECKS.call(reference.checkName, reference.ref, size))
+                for (name in auto.dependent) exec(CHECKS.call(getParam(name).checkName, Ref(name), size))
+            }
+            if (param.has<Nullable>()) add(JavaStatement.If(param.ref.binary("!=", nullRef), validations))
+            else addAll(validations)
+        }
+        if (transforms != null && auto.dependent.isNotEmpty()) {
+            val size = transforms[reference]?.elementCount(reference) ?: reference.remaining()
+            for (name in auto.dependent) {
+                val dependent = getParam(name)
+                val other = transforms[dependent]
+                if (other?.skipChecks != true) exec(CHECKS.call(other?.checkName(dependent) ?: dependent.checkName, dependent.ref, size))
+            }
+        }
+    }
+
+    private fun JavaBlock.validateStruct(param: Parameter, transforms: Transforms?, unsafe: Boolean) {
+        val size = if (param.has<Check>()) Raw(param.get<Check>().expression) else getReferenceParam<AutoSize>(param.name)?.let {
+            val value = transforms?.get(it)?.argument(it) ?: it.ref
+            if (it.nativeType.mapping === PrimitiveMapping.INT) value else value.cast("int")
+        }
+        val type = Ref(param.javaMethodType)
+        val address = if (unsafe) param.ref else param.ref.call("address")
+        val validate = if (size == null)
+            type.call("validate", address)
+        else
+            SYSTEM_STRUCT.symbol("Struct").call("validate", address, size, type.field("SIZEOF"), type.methodRef("validate"))
+
+        if (param.has<Nullable>()) {
+            val condition = param.ref.binary("!=", if (unsafe) nullPointer else nullRef)
+            ifThen(condition, validate)
+        } else exec(validate)
+    }
+
+    /** JNI entry points and the unsafe wrappers have the same raw signature except for function providers. */
+    private fun JavaWriter.generateRawMethod(constantMacro: Boolean, nativeOnly: Boolean, unsafe: Boolean) {
+        println()
+        if (!constantMacro) printDocumentation()
+
+        val reuse = has<Reuse>()
+        val type = JavaType(
+            returns.rawType,
+            returns.nativeType is JObjectType && returnsNull && !returns.nativeType.mapping.nativeMethodType.isPrimitive,
+            if (nativeOnly) returns.nativeType else null
+        )
+        val params = buildList {
+            for (param in getNativeParams()) {
+                val paramType = if (unsafe && param.isFunctionProvider) param.parameterType else param.nativeType.nativeMethodType
+                add(JavaParameter(JavaType(paramType, nativeType = if (nativeOnly) param.nativeType else null), param.name))
+            }
+            if (!unsafe && hasFunctionAddressParam && !hasExplicitFunctionAddress) add(JavaParameter("long", FUNCTION_ADDRESS))
+            if (needsStructResult) add(JavaParameter("long", RESULT))
+        }
+        val modifiers = (if (constantMacro) "private " else accessModifier) + if (unsafe || reuse) "static " else "static native "
+        val method = JavaMethod(if (nativeOnly) name else "n$name", type, params, modifiers)
+        render(when {
+            reuse -> method.delegate("${get<Reuse>().source.className}.n$name")
+            unsafe -> method.copy(body = unsafeBody())
+            else -> method
+        })
+    }
+
+    private fun unsafeBody(): List<JavaStatement> = buildList {
+        if (!hasExplicitFunctionAddress && !has<Macro> { constant }) addFunctionAddress()
+        if (Module.CHECKS) addChecks(null, unsafe = true)
+
+        val state = if (hasCustomJNI) null else captureCallState
+        val segment = FOREIGN.symbol("MemorySegment")
+
+        // Adapt raw addresses and pseudo-booleans only at the ABI boundary.
+        val args = buildList {
+            if (!hasCustomJNI) {
+                if (hasFFMFunctionAddress) {
+                    val address = Ref(FUNCTION_ADDRESS)
+                    add(if (hasExplicitFunctionAddress) segment.call("ofAddress", address) else address)
+                }
+                if (returns.isStructValue) {
+                    add(Lambda(listOf("__size", "_"), segment.call("ofAddress", structResult).call("reinterpret", Ref("__size"))))
+                }
+            }
+            for (p in getNativeParams(withExplicitFunctionAddress = hasCustomJNI)) {
+                val value = if (p.isFunctionProvider) p.ref.call("address") else p.ref
+                add(when {
+                    hasCustomJNI -> value
+                    p === state?.param -> Ref("__state")
+                    p.nativeType is StructType -> Ref(p.nativeType.ffmBinder(nativeClass.packageName)).call("ofAddress", value)
+                    p.nativeType.mapping.isPseudoBoolean() -> value.binary("!=", zero)
+                    else -> value
+                })
+            }
+            if (hasCustomJNI) {
+                if (!hasExplicitFunctionAddress) add(Ref(FUNCTION_ADDRESS))
+                if (needsStructResult) add(resultRef)
+            }
+        }
+        val call = if (hasCustomJNI) Call("n$name", args) else Call(ffmName, args, Ref(ffmInstance))
+        val value = if (!hasCustomJNI && returns.nativeType.mapping.isPseudoBoolean()) call.asInteger(returns.nativeType.mapping) else call
+        val hasResult = !(returns.isVoid || returns.isStructValue)
+        if (state == null) {
+            emitCall(value, hasResult)
+        } else {
+            val body = buildList {
+                val size = API_UTIL.symbol("CAPTURE_STATE_LAYOUT_SIZE")
+                val address = stackRef.call("nmalloc", API_UTIL.symbol("CAPTURE_STATE_LAYOUT_ALIGNMENT"), size)
+                local("__state", segment.call("ofAddress", address).call("reinterpret", size))
+                if (hasResult) local(RESULT, value, returns.rawType) else exec(value)
+                val offset = Ref("__state").call("address").binary("+", API_UTIL.symbol("CAPTURE_STATE_OFFSET_${state.name}"))
+                val store = MEMORY.call("memPutInt", state.param.ref, MEMORY.call("memGetInt", offset))
+                ifThen(state.param.ref.binary("!=", nullPointer), store)
+                if (hasResult) returns(resultRef)
+            }
+            add(JavaStatement.Try(body, emptyList(), JavaStatement.Local(JavaType("var"), "stack", STACK.call("stackPush"))))
+        }
+    }
+
+    private fun JavaWriter.generateAlternativeMethods() {
+        if (parameters.any { it.has<RawPointer>() }) {
+            val raw = Transforms()
+            for (param in parameters) if (param.has<RawPointer>()) raw[param] = RawPointerTransform
+            generateJavaMethod(name, raw)
+        }
+
+        val base = basicTransforms()
+        if (base.result != null || base.parameters.isNotEmpty())
+            generateJavaMethod(name, base)
+
+        if (has<MapPointer> { !paramMap.containsKey(sizeExpression) }) {
+            base.result = MapPointerTransform(returns.nativeType, get<MapPointer>().oldBufferOverloads, "length", addParam = true)
+            generateJavaMethod(name, base)
+        }
+
+        // String arguments are shared by the remaining overloads.
+        if (base.encodeStrings()) generateJavaMethod(name, base)
+
+        val arrays = parameters.filter { it.has<PointerArray>() }
+        for (param in parameters) {
+            if (param.has<Return>() && arrays.isEmpty())
+                generateReturnOverload(param, base)
+            else if (param.has<AutoType>())
+                generateAutoTypes(param, base.copy())
+        }
+
+        val multi = parameters.filter { it.has<MultiType>() }
+        if (multi.isNotEmpty()) generateMultiTypes(multi, base.copy())
+        if (arrays.isNotEmpty()) generatePointerArrays(arrays, base.copy())
+
+        val singles = parameters.filter { it.has<SingleValue>() && !it.has<MultiType>() }
+        if (singles.isNotEmpty()) generateSingleValues(singles, base)
+    }
+
+    private fun basicTransforms(): Transforms {
+        val transforms = Transforms()
+        if (returns.nativeType is CharSequenceType && !has<Address>() && !has<MustBeDisposed>())
+            transforms.result = StringReturnTransform(returns.nativeType.charMapping, returnsNull)
+        else if (has<MapPointer> { oldBufferOverloads })
+            transforms.result = MapPointerTransform(returns.nativeType, true, get<MapPointer>().sizeExpression.takeIf(paramMap::containsKey))
+
+        for (param in parameters) {
+            if (param.has<AutoSize>() && param.isInput) {
+                val buffer = getParam(param.get<AutoSize>().reference)
+                if (!(buffer has optional))
+                    transforms[param] = AutoSizeTransform(buffer, callsRawMethod)
+            } else if (param has optional) {
+                transforms[param] = ExpressionTransform(nullPointer)
+            } else if (param.has<Expression>()) {
+                val expression = param.get<Expression>()
+                val kept = if (expression.keepParam) JavaParameter(param.parameterType, param.name) else null
+                transforms[param] = ExpressionTransform(expression.value, kept)
+            }
+        }
+        return transforms
+    }
+
+    private fun Transforms.encodeStrings(): Boolean {
+        var changed = false
+        for (param in this@Func.parameters) {
+            if (!param.isInput || param.nativeType !is CharSequenceType) continue
+            val hasSize = hasAutoSizeFor(param)
+            if (hasSize) getParams(hasReference<AutoSize>(param)).forEach { this[it] = AutoSizeCharSequenceTransform(param) }
+            this[param] = CharSequenceTransform(!hasSize)
+            changed = true
+        }
+        return changed
+    }
+
+    private fun Transforms.returnValue(param: Parameter) {
+        result = PrimitiveValueReturnTransform(param.nativeType as PointerType<*>, param.name)
+        getParams(hasReference<AutoSize>(param)).forEach {
+            val factor = it.get<AutoSize>().factor
+            this[it] = ExpressionTransform(factor?.scale(one) ?: one)
+        }
+        this[param] = PrimitiveValueTransform
+    }
+
+    private fun JavaWriter.generateReturnOverload(param: Parameter, transforms: Transforms) {
+        val returnMod = param.get<Return>()
+        val length = returnMod.lengthParam
+        when {
+            param.nativeType is CharSequenceType -> {
+                // Expose the capacity, allocate the output buffer and decode it inside the wrapper.
+                val capacity = getParam(hasReference<AutoSize>(param))
+                transforms.remove(capacity)
+                if (length.isNotEmpty() && length != RESULT) transforms[getParam(length)] = BufferLengthTransform
+                transforms[param] = StringAutoSizeTransform(capacity, returnMod.heapAllocate)
+                transforms.result = if (length.isNotEmpty())
+                    BufferReturnTransform(param, length, param.nativeType.charMapping, returnMod.includesNT)
+                else
+                    BufferReturnNTTransform(param, capacity.bufferLength)
+
+                val method = generateJavaMethod(name, transforms)
+                if (returnMod.maxLengthExpression != null) {
+                    println()
+                    printDocumentation()
+                    render(method.withDefault(capacity.name, Raw(returnMod.maxLengthExpression)))
+                }
+            }
+            returnMod === ReturnParam && returns.isVoid -> {
+                // Single-value overloads handle the return parameter together with their inputs.
+                if (parameters.none { it.has<SingleValue>() }) {
+                    transforms.returnValue(param)
+                    generateJavaMethod(stripPostfix(), transforms)
+                }
+            }
+            length.startsWith(RESULT) -> {
+                transforms.result = BufferAutoSizeReturnTransform(param, length)
+                transforms[param] = BufferReplaceReturnTransform
+                generateJavaMethod(name, transforms)
+            }
+            else -> check(!returns.isVoid)
+        }
+    }
+
+    private fun JavaWriter.generateAutoTypes(param: Parameter, transforms: Transforms) {
+        val auto = param.get<AutoType>()
+        val buffer = getParam(auto.reference)
+        getReferenceParam<AutoSize>(buffer.name)?.let {
+            transforms[it] = AutoSizeTransform(buffer, callsRawMethod, applyFactor = false)
+        }
+        for (type in auto.types) {
+            transforms[param] = AutoTypeParamTransform("${type.className}.${type.name}")
+            transforms[buffer] = AutoTypeTargetTransform(type.mapping)
+            generateJavaMethod(name, transforms)
+        }
+    }
+
+    private fun JavaWriter.generateMultiTypes(params: List<Parameter>, transforms: Transforms) {
+        val types = params.first().get<MultiType>().types
+        check(params.all { it.get<MultiType>().types.contentEquals(types) }) {
+            "All MultiType modifiers in a function must have the same structure."
+        }
+
+        // Optional buffers, previously omitted, also get an overload with an explicit byte buffer.
+        getParams { it.has<AutoSize>() }.forEach {
+            transforms[it] = AutoSizeTransform(getParam(it.get<AutoSize>().reference), callsRawMethod)
+        }
+        val mappings = if (params.any { it has optional }) sequenceOf(PointerMapping.DATA_BYTE) + types.asSequence() else types.asSequence()
+        for (mapping in mappings) {
+            for (param in params) {
+                getReferenceParam<AutoSize>(param.name)?.let {
+                    transforms[it] = AutoSizeTransform(param, callsRawMethod, mapping)
+                }
+                transforms[param] = AutoTypeTargetTransform(mapping)
+            }
+            generateJavaMethod(name, transforms)
+        }
+
+        val vectors = params.filter { it.has<SingleValue>() }
+        if (vectors.isEmpty()) return
+        for (mapping in mappings) {
+            val primitive = mapping.box.lowercase()
+            for (size in intArrayOf(1, 2, 4)) {
+                val bytes = one.binary("<<", mapping.javaByteShift).binary("*", intLiteral(size))
+                for (param in vectors) {
+                    transforms[getParam(hasReference<AutoSize>(param))] = ExpressionTransform(bytes)
+                    transforms[param] = VectorValueTransform(mapping, primitive, param.get<SingleValue>().newName, size)
+                }
+                generateJavaMethod("$name$size${primitive[0]}", transforms)
+            }
+        }
+    }
+
+    private fun JavaWriter.generatePointerArrays(params: List<Parameter>, transforms: Transforms) {
+        for (multi in booleanArrayOf(true, false)) {
+            if (!multi) returnParam?.let { transforms.returnValue(it) }
+            for (param in params) {
+                val lengths = paramMap[param.get<PointerArray>().lengthsParam]
+                val count = parameters.firstOrNull { it.has<AutoSize> { reference == param.name } }
+                if (lengths != null) transforms[lengths] = PointerArrayLengthsTransform(param, multi)
+                if (count != null) transforms[count] = ExpressionTransform(if (multi) param.ref.field("length") else one)
+
+                transforms[param] = when {
+                    !multi -> PointerArrayTransform.SINGLE
+                    // Hidden length and count arguments do not prevent a varargs declaration.
+                    param === parameters.last { it !== lengths && it !== count } -> PointerArrayTransform.VARARG
+                    else -> PointerArrayTransform.ARRAY
+                }
+            }
+            generateJavaMethod(name, transforms)
+        }
+    }
+
+    private fun JavaWriter.generateSingleValues(params: List<Parameter>, transforms: Transforms) {
+        returnParam?.let { transforms.returnValue(it) }
+        for (param in params) {
+            getParams(hasReference<AutoSize>(param)).forEach { transforms[it] = ExpressionTransform(one) }
+            val value = param.get<SingleValue>().newName
+            val pointer = param.nativeType as PointerType<*>
+            val element = pointer.elementType
+            transforms[param] = if (element is StructType) {
+                SingleValueStructTransform(value)
+            } else {
+                val type = when (element) {
+                    is CharSequenceType -> "CharSequence"
+                    is WrappedPointerType -> element.className
+                    is PointerType<*> -> "long"
+                    else -> element.javaMethodType
+                }
+                SingleValueTransform(type, pointer.mapping.box.lowercase(), value)
+            }
+        }
+        generateJavaMethod(stripPostfix(), transforms)
     }
 
     // --[ JNI FUNCTIONS ]--
@@ -1906,7 +1118,7 @@ class Func(
         }.toCollection(params)
         if (hasFunctionAddressParam)
             params.add("jlong $FUNCTION_ADDRESS")
-        if (returns.isStructValue && !hasParam { it has ReturnParam })
+        if (needsStructResult)
             params.add("jlong $RESULT")
 
         // Function signature
@@ -1947,13 +1159,7 @@ class Func(
 
         // Custom code
 
-        val code = (if (has<Code>()) get<Code>() else Code.NO_CODE).let { code ->
-            captureCallState?.code?.append(
-                nativeBeforeCall = code.nativeBeforeCall,
-                nativeCall = code.nativeCall,
-                nativeAfterCall = code.nativeAfterCall
-            ) ?: code
-        }
+        val code = captureCallState?.code?.appendNative(customCode) ?: customCode
         if (code.nativeAfterCall != null && !returns.isVoid && !returns.isStructValue)
             println("$t${returns.jniFunctionType} $RESULT;")
 
@@ -1971,13 +1177,8 @@ class Func(
             else {
                 print(t)
                 if (returns.isStructValue) {
-                    getParams { it has ReturnParam }.map { it.name }.singleOrNull().let {
-                        print(if (it != null)
-                            "*$it = "
-                        else
-                            "*((${returns.nativeType.name}*)(uintptr_t)$RESULT) = "
-                        )
-                    }
+                    val param = returnParam
+                    print(if (param != null) "*${param.name} = " else "*((${returns.nativeType.name}*)(uintptr_t)$RESULT) = ")
                 } else if (!returns.isVoid) {
                     print(if (code.nativeAfterCall != null) "$RESULT = " else "return ")
                     if (returns.jniFunctionType != returns.toNativeType(nativeClass.binding))
@@ -2067,7 +1268,7 @@ class Func(
         val returnType = nativeShimType
         println("static $returnType $nativeAdapterName($nativeShimSignature) {")
 
-        val code = if (has<Code>()) get<Code>() else Code.NO_CODE
+        val code = customCode
         if (code.nativeAfterCall != null && !returns.isVoid)
             println("$t$returnType $RESULT;")
 

@@ -43,15 +43,27 @@ class Nullable internal constructor(val optional: Boolean) : MemberParamModifier
     }
 }
 
-/** Marks a parameter to be replaced with an expression. */
-class Expression(
-    /** The expression to use instead of the parameter name. */
-    val value: String,
+/** Replaces a parameter with an expression or provides a default value for a struct member. */
+class Expression private constructor(
+    val value: JavaExpr,
+    private val text: String?,
     /** If true, the parameter will not be removed from the method signature. */
-    val keepParam: Boolean = false,
+    val keepParam: Boolean,
     /** If true, the normal method overload (without the applied Expression) will not be generated. */
-    val skipNormal: Boolean = false
+    val skipNormal: Boolean
 ) : MemberParamModifier {
+    constructor(value: JavaExpr, keepParam: Boolean = false, skipNormal: Boolean = false) : this(value, null, keepParam, skipNormal)
+    constructor(value: String, keepParam: Boolean = false, skipNormal: Boolean = false) : this(JavaExpr.Raw(value), value, keepParam, skipNormal)
+
+    internal val token = text?.takeIf { it.startsWith('#') }
+
+    // Member links resolve after the module's constants have been registered.
+    internal fun memberValue(module: Module): JavaExpr = when {
+        token != null -> JavaExpr.Ref(Generator.tokens.getValue(module).getValue(token.substring(1)).replace('#', '.'))
+        text != null && '#' in text -> JavaExpr.Raw(text.replace('#', '.'))
+        else -> value
+    }
+
     override val isSpecial = true
 }
 

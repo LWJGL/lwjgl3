@@ -391,7 +391,6 @@ val XrCompositionLayerDepthInfoKHR = struct(Module.OPENXR, "XrCompositionLayerDe
 }
 
 val XrVulkanSwapchainFormatListCreateInfoKHR = struct(Module.OPENXR, "XrVulkanSwapchainFormatListCreateInfoKHR") {
-    javaImport("org.lwjgl.vulkan.*")
     Expression("#TYPE_VULKAN_SWAPCHAIN_FORMAT_LIST_CREATE_INFO_KHR")..XrStructureType("type")
     nullable..opaque_const_p("next")
     AutoSize("viewFormats", optional = true)..uint32_t("viewFormatCount")
@@ -469,7 +468,6 @@ val XrDebugUtilsMessengerCreateInfoEXT = struct(Module.OPENXR, "XrDebugUtilsMess
 }
 
 val XrGraphicsBindingOpenGLWin32KHR = struct(Module.OPENXR, "XrGraphicsBindingOpenGLWin32KHR") {
-    javaImport("org.lwjgl.system.windows.*")
     Expression("#TYPE_GRAPHICS_BINDING_OPENGL_WIN32_KHR")..XrStructureType("type")
     nullable..opaque_const_p("next")
     HDC("hDC")
@@ -477,8 +475,6 @@ val XrGraphicsBindingOpenGLWin32KHR = struct(Module.OPENXR, "XrGraphicsBindingOp
 }
 
 val XrGraphicsBindingOpenGLXlibKHR = struct(Module.OPENXR, "XrGraphicsBindingOpenGLXlibKHR") {
-    javaImport("org.lwjgl.system.linux.*")
-    javaImport("org.lwjgl.opengl.*")
     Expression("#TYPE_GRAPHICS_BINDING_OPENGL_XLIB_KHR")..XrStructureType("type")
     nullable..opaque_const_p("next")
     Display.p("xDisplay")
@@ -530,7 +526,6 @@ val XrGraphicsBindingVulkanKHR = struct(Module.OPENXR, "XrGraphicsBindingVulkanK
 }
 
 val XrSwapchainImageVulkanKHR = struct(Module.OPENXR, "XrSwapchainImageVulkanKHR", mutable = false, parentStruct = XrSwapchainImageBaseHeader) {
-    javaImport("org.lwjgl.vulkan.*")
     Expression("#TYPE_SWAPCHAIN_IMAGE_VULKAN_KHR")..XrStructureType("type").mutable()
     PointerSetter(
         "XrSwapchainImageFoveationVulkanFB",
@@ -638,7 +633,6 @@ val XrViewConfigurationDepthRangeEXT = struct(Module.OPENXR, "XrViewConfiguratio
 }
 
 val XrGraphicsBindingEGLMNDX = struct(Module.OPENXR, "XrGraphicsBindingEGLMNDX") {
-    javaImport("org.lwjgl.egl.*")
     Expression("#TYPE_GRAPHICS_BINDING_EGL_MNDX")..XrStructureType("type")
     nullable..opaque_const_p("next")
     PFN_xrEglGetProcAddressMNDX("getProcAddress")
@@ -1042,7 +1036,6 @@ val XrVulkanGraphicsDeviceGetInfoKHR = struct(Module.OPENXR, "XrVulkanGraphicsDe
 }
 
 val XrSwapchainImageVulkan2KHR = struct(Module.OPENXR, "XrSwapchainImageVulkan2KHR", mutable = false, alias = XrSwapchainImageVulkanKHR, parentStruct = XrSwapchainImageBaseHeader) {
-    javaImport("org.lwjgl.vulkan.*")
     Expression("#TYPE_SWAPCHAIN_IMAGE_VULKAN_KHR")..XrStructureType("type").mutable()
     nullable..opaque_p("next").mutable()
     VkImage("image")
@@ -1428,7 +1421,6 @@ val XrSpaceComponentStatusFB = struct(Module.OPENXR, "XrSpaceComponentStatusFB",
 }
 
 val XrUuidEXT = struct(Module.OPENXR, "XrUuidEXT", alias = XrUuid) {
-    javaImport("static org.lwjgl.openxr.XR11.*")
     uint8_t("data")["XR_UUID_SIZE"]
 }
 
@@ -2165,7 +2157,6 @@ val XrEventDataSpaceEraseCompleteFB = struct(Module.OPENXR, "XrEventDataSpaceEra
 }
 
 val XrSwapchainImageFoveationVulkanFB = struct(Module.OPENXR, "XrSwapchainImageFoveationVulkanFB", mutable = false) {
-    javaImport("org.lwjgl.vulkan.*")
     Expression("#TYPE_SWAPCHAIN_IMAGE_FOVEATION_VULKAN_FB")..XrStructureType("type").mutable()
     nullable..opaque_p("next").mutable()
     VkImage("image")
@@ -2174,7 +2165,6 @@ val XrSwapchainImageFoveationVulkanFB = struct(Module.OPENXR, "XrSwapchainImageF
 }
 
 val XrSwapchainStateSamplerOpenGLESFB = struct(Module.OPENXR, "XrSwapchainStateSamplerOpenGLESFB", parentStruct = XrSwapchainStateBaseHeaderFB) {
-    javaImport("org.lwjgl.egl.*")
     Expression("#TYPE_SWAPCHAIN_STATE_SAMPLER_OPENGL_ES_FB")..XrStructureType("type")
     nullable..opaque_p("next")
     EGLenum("minFilter")
@@ -2190,7 +2180,6 @@ val XrSwapchainStateSamplerOpenGLESFB = struct(Module.OPENXR, "XrSwapchainStateS
 }
 
 val XrSwapchainStateSamplerVulkanFB = struct(Module.OPENXR, "XrSwapchainStateSamplerVulkanFB", parentStruct = XrSwapchainStateBaseHeaderFB) {
-    javaImport("org.lwjgl.vulkan.*")
     Expression("#TYPE_SWAPCHAIN_STATE_SAMPLER_VULKAN_FB")..XrStructureType("type")
     nullable..opaque_p("next")
     VkFilter("minFilter")
@@ -2625,7 +2614,6 @@ val XrExternalCameraOCULUS = struct(Module.OPENXR, "XrExternalCameraOCULUS", mut
 }
 
 val XrVulkanSwapchainCreateInfoMETA = struct(Module.OPENXR, "XrVulkanSwapchainCreateInfoMETA") {
-    javaImport("org.lwjgl.vulkan.*")
     Expression("#TYPE_VULKAN_SWAPCHAIN_CREATE_INFO_META")..XrStructureType("type")
     nullable..opaque_const_p("next")
     VkImageCreateFlags("additionalCreateFlags")

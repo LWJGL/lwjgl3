@@ -101,19 +101,9 @@ fun main(args: Array<String>) {
                     }
                 }
 
-                fun <T : GeneratorTarget> generateRegistered(typeName: String, targets: Iterable<T>) {
-                    targets.forEach {
-                        try {
-                            generateSimple(it) { target -> target.generateJava() }
-                        } catch (e: Exception) {
-                            throw RuntimeException("Uncaught exception while generating $typeName: ${it.packageName}.${it.className}", e)
-                        }
-                    }
-                }
-
-                submit { generateRegistered("struct", Generator.structs) }
-                submit { generateRegistered("callback", Generator.callbacks) }
-                submit { generateRegistered("custom class", Generator.customClasses) }
+                submit { generateTargets("struct", Generator.structs) }
+                submit { generateTargets("callback", Generator.callbacks) }
+                submit { generateTargets("custom class", Generator.customClasses) }
 
                 latch.await()
             }
@@ -223,8 +213,7 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
         val packageKotlin = module.packageKotlin
         val pathKotlin = "$moduleRoot/${module.path}/src/templates/kotlin/${packageKotlin.replace('.', '/')}"
 
-        val moduleLastModified = Paths.get(pathKotlin).lastModified(maxDepth = 1)
-        moduleLastModifiedMap[module] = moduleLastModified
+        moduleLastModifiedMap[module] = Paths.get(pathKotlin).lastModified(maxDepth = 1)
 
         if (!module.enabled)
             return
@@ -260,7 +249,7 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
 
             if (nativeClass.hasBody) {
                 classes.add(nativeClass)
-                nativeClass.lmt = max(nativeClass.lmt, nativeClass.getLastModified(pathKotlinTemplates, template.declaringClass.simpleName.replace(KT, ".kt")))
+                nativeClass.registerTemplate(pathKotlinTemplates, template.declaringClass.simpleName.replace(KT, ".kt"))
             }
         }
 
@@ -298,78 +287,37 @@ class Generator(private val moduleRoot: String, private val nativeBuild: NativeB
 
         // Core packages share one physical library. Collect all packages before emitting its export lists.
         exportClasses[module] = classes
-        classes.forEach { nativeClass ->
-            generate(nativeClass, max(moduleLastModified, GENERATOR_LAST_MODIFIED))
-        }
+        generateTargets("native class", classes)
     }
 
-    private fun generate(nativeClass: NativeClass, moduleLastModified: Long) {
-        val outputJava = Paths
-            .get("$moduleRoot/${nativeClass.module.path}/src/generated/java/${nativeClass.packageName.replace('.', '/')}/${nativeClass.className}.java")
-
-        val lmt = max(nativeClass.lmt, moduleLastModified)
-        if (lmt < outputJava.lastModified) {
-            //println("SKIPPED: ${nativeClass.packageName}.${nativeClass.className}")
-            return
-        }
-
-        //println("GENERATING: ${nativeClass.packageName}.${nativeClass.className}")
-
-        generateOutput(nativeClass, outputJava, lmt) {
-            it.generateJava()
-        }
-
-        if (!nativeClass.skipNative) {
-            generateNative(nativeClass) {
-                generateOutput(nativeClass, it) { out ->
-                    out.generateNative()
-                }
-            }
-        } else
-            nativeClass.nativeDirectivesWarning()
+    private fun GeneratorTarget.lastModified(modulePath: String): Long? {
+        val sourceModified = sourceLastModified(modulePath) ?: return null
+        return maxOf(sourceModified, moduleLastModifiedMap.getValue(module), GENERATOR_LAST_MODIFIED)
     }
 
-    internal fun generateSimple(
-        target: GeneratorTarget,
-        forceSkipNative: Boolean = false,
-        version: String = "",
-        generate: (GeneratorTarget.(PrintWriter) -> Unit)
-    ) {
-        val modulePath = "$moduleRoot/${target.module.path}$version"
-        val packageKotlin = target.module.packageKotlin
-        val pathKotlin = "$modulePath/src/templates/kotlin/${packageKotlin.replace('.', '/')}"
+    internal fun generateTargets(typeName: String, targets: Iterable<GeneratorTarget>) {
+        // Each batch runs sequentially, so its files can share the growing character buffer.
+        val body = CharArrayWriter(4 * 1024)
+        for (target in targets) {
+            try {
+                val modulePath = "$moduleRoot/${target.module.path}"
+                val outputJava = Paths.get("$modulePath/src/generated/java/${target.packageName.replace('.', '/')}/${target.className}.java")
+                val lmt = target.lastModified(modulePath)
+                if (lmt != null && lmt < outputJava.lastModified) continue
 
-        val outputJava = Paths.get("$modulePath/src/generated/java/${target.packageName.replace('.', '/')}/${target.className}.java")
+                generateOutput(target, outputJava, lmt) { it.generateJavaFile(body) }
 
-        val lmt = if (target.sourceFile == null) null else max(
-            target.getLastModified(pathKotlin, target.sourceFile),
-            max(moduleLastModifiedMap[target.module]!!, GENERATOR_LAST_MODIFIED)
-        )
-
-        if (lmt != null && lmt < outputJava.lastModified) {
-            //println("SKIPPED: ${target.packageName}.${target.className}")
-            return
-        }
-
-        //println("GENERATING: ${target.packageName}.${target.className}")
-
-        generateOutput(target, outputJava, lmt) {
-            generate(it)
-        }
-
-        if (target is GeneratorTargetNative && !target.skipNative && !forceSkipNative) {
-            generateNative(target) {
-                generateOutput(target, it) { out ->
-                    out.generateNative()
+                if (target is GeneratorTargetNative && !target.skipNative) {
+                    val subPath = target.nativeSubPath.let { if (it.isEmpty()) "" else "$it/" }
+                    val file = "$subPath${target.nativeFileName}.${if (target.cpp) "cpp" else "c"}"
+                    generateOutput(target, Paths.get("$modulePath/src/generated/c/$file")) { it.generateNative() }
+                } else if (target is NativeClass) {
+                    target.nativeDirectivesWarning()
                 }
+            } catch (e: Exception) {
+                throw RuntimeException("Uncaught exception while generating $typeName: ${target.packageName}.${target.className}", e)
             }
         }
-    }
-
-    private fun generateNative(target: GeneratorTargetNative, generate: (Path) -> Unit) {
-        val targetFile =
-            "${target.nativeSubPath.let { if (it.isEmpty()) "" else "$it/" }}${target.nativeFileName}.${if (target.cpp) "cpp" else "c"}"
-        generate(Paths.get("$moduleRoot/${target.module.path}/src/generated/c/$targetFile"))
     }
 
     internal fun generateNativeSymbols() {

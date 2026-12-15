@@ -10,7 +10,6 @@ import core.linux.*
 import vulkan.*
 
 val EXT_acquire_xlib_display = "EXTAcquireXlibDisplay".nativeClassVK("EXT_acquire_xlib_display", type = "instance", postfix = "EXT") {
-    javaImport("org.lwjgl.system.linux.*")
     ints(
         "EXT_ACQUIRE_XLIB_DISPLAY_SPEC_VERSION".."1"
     )

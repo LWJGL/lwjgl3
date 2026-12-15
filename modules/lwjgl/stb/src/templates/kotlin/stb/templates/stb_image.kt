@@ -22,7 +22,7 @@ val stb_image = "STBImage".nativeClass(Module.STB, prefix = "STBI_", binding = S
         charUTF8.const.p("filename"),
         Check(1)..AutoSizeResult..int.p("x"),
         Check(1)..AutoSizeResult..int.p("y"),
-        Check(1)..AutoSizeResult("(desired_channels != 0 ? desired_channels : \$original)")..int.p("channels_in_file"),
+        Check(1)..AutoSizeResult("desired_channels != 0 ? desired_channels : \$original")..int.p("channels_in_file"),
         int("desired_channels")
     )
 

@@ -5,6 +5,7 @@
 package opengl
 
 import org.lwjgl.generator.*
+import org.lwjgl.generator.JavaImport.*
 import java.io.*
 
 val NativeClass.capName: String
@@ -65,7 +66,7 @@ val GLBinding = Generator.register(object : APIBinding(
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "GL11" || function has DeprecatedGL
 
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
+    override fun functionAddress(function: Func): JavaExpr {
         throw UnsupportedOperationException("OpenGL functions are not called with an explicit function address: ${function.name}")
     }
 
@@ -86,7 +87,7 @@ val GLBinding = Generator.register(object : APIBinding(
             }
         }
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass) {
+    private fun JavaWriter.checkExtensionFunctions(nativeClass: NativeClass) {
         if (nativeClass.isCore) {
             return
         }
@@ -145,20 +146,9 @@ val GLBinding = Generator.register(object : APIBinding(
         println("""${t}private static boolean $extension(Set<String> ext) { return ext.contains("OpenGL$core") || ext.contains("GL_$extension"); }""")
     }
 
-    init {
-        javaImport(
-            "java.lang.foreign.*",
-            "java.util.function.IntFunction",
-            "org.lwjgl.*",
-            "static org.lwjgl.system.APIUtil.*",
-            "static org.lwjgl.system.Checks.*",
-            "static org.lwjgl.system.MemoryUtil.*"
-        )
+    override val baseImports = capabilityImports(FOREIGN, INT_FUNCTION, LWJGL, MEMORY)
 
-    }
-
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println("""public final class $CAPABILITIES_CLASS {
 
     static final int ADDRESS_BUFFER_SIZE = ${functions.size};""")

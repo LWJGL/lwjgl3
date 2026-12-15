@@ -59,8 +59,6 @@ val EXRBox2i = struct(Module.TINYEXR, "EXRBox2i") {
 }
 
 val EXRHeader = struct(Module.TINYEXR, "EXRHeader") {
-    javaImport("static org.lwjgl.util.tinyexr.TinyEXR.*")
-
     float("pixel_aspect_ratio")
     int("line_order")
     EXRBox2i("data_window")

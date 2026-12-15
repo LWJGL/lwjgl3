@@ -6,14 +6,13 @@ package nanovg.templates
 
 import org.lwjgl.generator.*
 import nanovg.*
-import java.io.*
 
 val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG, prefix = "NVG", binding = object : SimpleBinding(Module.NANOVG, "BGFX.getLibrary()", "BGFX.LIBRARY_CONFIG") {
-    override fun generateFunctionSetup(writer:PrintWriter, nativeClass: NativeClass) {
+    override fun generateFunctionSetup(writer: JavaWriter, nativeClass: NativeClass) {
         writer.generateBindingInterface(nativeClass)
     }
 }) {
-    javaImport("static org.lwjgl.nanovg.NanoVG.*")
+    javaImport("static org.lwjgl.nanovg.NanoVG.*", "static org.lwjgl.system.APIUtil.*")
 
     NVGimageFlagsGL.values(
         "IMAGE_NODELETE".."1<<16"
@@ -24,7 +23,7 @@ val nanovg_bgfx = "NanoVGBGFX".dependsOn(Module.BGFX)?.nativeClass(Module.NANOVG
 
         int32_tb("_edgeaa"),
         MapToInt..ViewId("_viewId"),
-        Expression("NULL", skipNormal = true)..nullable..AllocatorI("_allocator")
+        Expression(nullPointer, skipNormal = true)..nullable..AllocatorI("_allocator")
     )
 
     void(

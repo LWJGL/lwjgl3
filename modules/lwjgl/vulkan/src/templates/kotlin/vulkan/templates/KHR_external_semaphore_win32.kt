@@ -10,7 +10,6 @@ import core.windows.*
 import vulkan.*
 
 val KHR_external_semaphore_win32 = "KHRExternalSemaphoreWin32".nativeClassVK("KHR_external_semaphore_win32", type = "device", postfix = "KHR") {
-    javaImport("org.lwjgl.system.windows.*")
     ints(
         "KHR_EXTERNAL_SEMAPHORE_WIN32_SPEC_VERSION".."1"
     )

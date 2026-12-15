@@ -8,8 +8,6 @@ import org.lwjgl.generator.*
 import sdl.*
 
 val SDL_clipboard = "SDLClipboard".nativeClassSDL("SDL_clipboard") {
-    javaImport("static org.lwjgl.sdl.SDLStdinc.*")
-
     bool(
         "SetClipboardText",
 

@@ -66,10 +66,7 @@ val VmaDeviceMemoryCallbacks = struct(Module.VMA, "VmaDeviceMemoryCallbacks") {
 }
 
 val VmaVulkanFunctions = struct(Module.VMA, "VmaVulkanFunctions", skipBuffer = true) {
-    javaImport(
-        "java.lang.foreign.*",
-        "org.lwjgl.vulkan.*"
-    )
+    javaImport("java.lang.foreign.*", "org.lwjgl.vulkan.*")
 
     nullable.."PFN_vkGetInstanceProcAddr".handle("vkGetInstanceProcAddr")
     nullable.."PFN_vkGetDeviceProcAddr".handle("vkGetDeviceProcAddr")
@@ -253,8 +250,6 @@ val PFN_vmaCheckDefragmentationBreakFunction = Module.VMA.callback {
 }
 
 val VmaDefragmentationInfo = struct(Module.VMA, "VmaDefragmentationInfo") {
-    javaImport("org.lwjgl.vulkan.*")
-
     VmaDefragmentationFlags("flags")
     nullable..VmaPool("pool")
     VkDeviceSize("maxBytesPerPass")

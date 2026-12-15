@@ -79,6 +79,7 @@
 
     <target name="clean-kotlin" description="Deletes Kotlin binary files produced by this script">
         <delete dir="${bin.generator}"/>
+        <delete dir="${bin.generator.test}"/>
         <delete dir="${bin.templates}"/>
     </target>
 
@@ -148,6 +149,33 @@
 
             taskname="javac: Generator Tools"
         />
+
+        <local name="generator-test-uptodate"/>
+        <uptodate targetfile="${bin.generator.test}/touch.txt" property="generator-test-uptodate">
+            <srcfiles dir="${src.generator.test}/kotlin" includes="**"/>
+            <srcfiles dir="${bin.generator}" includes="touch.txt"/>
+        </uptodate>
+
+        <echo message="Compiling Kotlin generator tests..." level="info" taskname="Generator tests" unless:set="generator-test-uptodate"/>
+        <mkdir dir="${bin.generator.test}"/>
+        <kotlinc taskname="Generator tests" unless:set="generator-test-uptodate">
+            <arg line="-module-name generator-test"/>
+            <arg line="-d ${bin.generator.test}"/>
+            <arg line="-classpath ${bin.generator}"/>
+            <arg value="-Xfriend-paths=${basedir}/${bin.generator}"/>
+            <arg value="${src.generator.test}/kotlin"/>
+        </kotlinc>
+        <touch file="${bin.generator.test}/touch.txt" unless:set="generator-test-uptodate"/>
+    </target>
+
+    <target name="test-generator" description="Runs the Java code generator tests" depends="-compile-generator">
+        <java classname="org.lwjgl.generator.JavaCodeTestKt" fork="true" failonerror="true">
+            <classpath>
+                <pathelement path="${bin.generator.test}"/>
+                <pathelement path="${bin.generator}"/>
+                <pathelement path="${kotlinc}/lib/kotlin-stdlib.jar"/>
+            </classpath>
+        </java>
     </target>
 
     <target name="compile-templates" description="Compiles the Templates module" depends="-compile-generator">
@@ -834,7 +862,7 @@
         </sequential>
     </macrodef>
 
-    <target name="tests" description="Runs the LWJGL test suite" depends="compile-tests, compile-native">
+    <target name="tests" description="Runs the LWJGL test suite" depends="test-generator, compile-tests, compile-native">
         <testng haltonfailure="true" outputDir="${bin.test.html}" taskname="Tests">
             <classpath>
                 <pathelement path="${module.classpath}"/>

@@ -2,12 +2,12 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../bin/classes/generator" />
-    <output-test url="file://$MODULE_DIR$/../../bin/classes/generator" />
+    <output-test url="file://$MODULE_DIR$/../../bin/classes/test/generator" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../modules/generator">
       <sourceFolder url="file://$MODULE_DIR$/../../modules/generator/src/main/kotlin" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../modules/generator/src/main/java" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/../../modules/generator/src/main/resources" type="java-resource" />
+      <sourceFolder url="file://$MODULE_DIR$/../../modules/generator/src/test/kotlin" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

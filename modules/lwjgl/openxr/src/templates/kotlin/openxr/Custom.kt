@@ -6,14 +6,12 @@ package openxr
 
 import org.lwjgl.generator.*
 import openxr.templates.*
-import java.io.*
 import kotlin.math.*
 
 private fun generateDispatchableHandle(handle: PointerType<*>, parent: PointerType<*>) {
     Generator.register(object : GeneratorTarget(Module.OPENXR, handle.name) {
-        override fun PrintWriter.generateJava() {
+        override fun JavaWriter.generateJava() {
             val parentVar = parent.name[2].lowercase() + parent.name.substring(3)
-            generateJavaPreamble()
             println(
 """/**
  * Wraps an {@code ${handle.name}} handle.

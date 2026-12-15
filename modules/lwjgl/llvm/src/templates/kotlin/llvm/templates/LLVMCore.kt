@@ -5459,7 +5459,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("BufferName")
         )
 
-        MapPointer("LLVMGetBufferSize(MemBuf)")..char.const.p(
+        MapPointer("(int)LLVMGetBufferSize(MemBuf)")..char.const.p(
             "GetBufferStart",
 
             LLVMMemoryBufferRef("MemBuf")

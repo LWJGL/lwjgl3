@@ -13,6 +13,16 @@ val GLFW_BINDING = simpleBinding(
 )
 val GLFW_BINDING_DELEGATE = GLFW_BINDING.delegate("GLFW.getLibrary()", "GLFW.LIBRARY_CONFIG")
 
+fun NativeClass.libraryPathOverride(methods: String) {
+    javaImport(
+        "org.jspecify.annotations.*",
+        "org.lwjgl.system.*",
+        "static org.lwjgl.system.APIUtil.*",
+        "static org.lwjgl.system.MemoryUtil.*"
+    )
+    customMethod(methods)
+}
+
 val GLFWmonitor = "GLFWmonitor".opaque
 val GLFWwindow = "GLFWwindow".opaque
 

@@ -4,6 +4,7 @@
  */
 package org.lwjgl.generator
 
+import org.lwjgl.generator.JavaImport.*
 import org.lwjgl.*
 import java.nio.*
 import kotlin.reflect.*
@@ -421,16 +422,17 @@ class CharMapping(
 
 open class PointerMapping private constructor(
     javaMethodType: KClass<*>,
-    val byteShift: String
+    internal val javaByteShift: JavaExpr,
+    internal val byteShift: Int? = null
 ) : TypeMapping("jlong", Long::class, javaMethodType) {
 
-    private constructor(javaMethodType: KClass<*>, byteShift: Int) : this(javaMethodType, byteShift.toString())
+    private constructor(javaMethodType: KClass<*>, byteShift: Int) : this(javaMethodType, intLiteral(byteShift), byteShift)
 
     companion object {
-        internal val OPAQUE_POINTER = PointerMapping(Long::class, "POINTER_SHIFT")
+        internal val OPAQUE_POINTER = PointerMapping(Long::class, POINTER.symbol("POINTER_SHIFT"))
 
-        val DATA_POINTER = PointerMapping(PointerBuffer::class, "POINTER_SHIFT")
-        val DATA_CLONG = PointerMapping(CLongBuffer::class, "CLONG_SHIFT")
+        val DATA_POINTER = PointerMapping(PointerBuffer::class, POINTER.symbol("POINTER_SHIFT"))
+        val DATA_CLONG = PointerMapping(CLongBuffer::class, POINTER.symbol("CLONG_SHIFT"))
 
         val DATA_BOOLEAN = PointerMapping(ByteBuffer::class, 0)
         val DATA_BYTE = PointerMapping(ByteBuffer::class, 0)
@@ -441,7 +443,7 @@ open class PointerMapping private constructor(
         val DATA_DOUBLE = PointerMapping(DoubleBuffer::class, 3)
     }
 
-    internal val isMultiByte get() = this !== OPAQUE_POINTER && byteShift != "0"
+    internal val isMultiByte get() = this !== OPAQUE_POINTER && byteShift != 0
 
     internal val box = super.javaMethodName.substringBefore("Buffer")
     internal val primitive get() = when (this) {
@@ -466,24 +468,6 @@ private val String.const get() =
     else
         "$this const"
 
-internal val String.nullable: String get() {
-    val input = this
-    return buildString {
-        if (input.contains("[]")) {
-            append(input.substringBefore("[]"))
-            append(" @Nullable []")
-            append(substringAfter("[]", missingDelimiterValue = ""))
-        } else {
-            if (input.contains('.')) {
-                append(input.substringBeforeLast('.'))
-                append(".")
-            }
-            append("@Nullable ")
-            append(input.substringAfterLast('.'))
-        }
-    }
-}
-
 /** The JNI function argument type. */
 internal val NativeType.jniFunctionType
     get() = mapping.jniFunctionType
@@ -501,18 +485,6 @@ internal val NativeType.nativeMethodTypeData
 /** The Java method argument type. */
 internal val NativeType.javaMethodType
     get() = (this as BaseType).javaMethodType // weird because overridden by subtypes, but internal visibility is required
-
-internal fun NativeType.annotation(type: String) = if (type == name)
-    null
-else
-    "@NativeType(\"$name${if (this !is CArrayType<*>) "" else this.def
-    }\")"
-internal fun NativeType.annotate(type: String, text: String = type) = annotation(type).let {
-    if (it == null)
-        text
-    else
-        "$it $text"
-}
 
 internal val NativeType.castAddressToPointer
     get() = this is PointerType<*> || this is StructType

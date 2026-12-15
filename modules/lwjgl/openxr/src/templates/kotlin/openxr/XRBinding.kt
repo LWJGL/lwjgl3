@@ -5,8 +5,8 @@
 package openxr
 
 import org.lwjgl.generator.*
+import org.lwjgl.generator.JavaImport.*
 import openxr.XRFunctionType.*
-import java.io.*
 
 private val NativeClass.capName: String
     get() = if (templateName.startsWith(prefix)) {
@@ -44,40 +44,21 @@ private fun getFunctionDependencyExpression(func: Func) = func.get<DependsOn>()
             expression
     }
 
-private fun PrintWriter.printCheckFunctions(
-    nativeClass: NativeClass,
-    commands: Map<String, Int>,
-    dependencies: LinkedHashMap<String, Int>,
-    filter: (Func) -> Boolean
-) {
-    print("checkFunctions(provider, caps, new int[] {")
-    nativeClass.printPointers(this, { func ->
-        val index = commands[func.name]
-        if (func.has<DependsOn>()) {
-            "flag${dependencies[getFunctionDependencyExpression(func)]} + $index"
-        } else{
-            index.toString()
-        }
-    }, filter)
-    print("},")
-    nativeClass.printPointers(this, { "\"${it.name}\"" }, filter)
-    print(")")
-}
-
 val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, "XRCapabilities", APICapabilities.PARAM_CAPABILITIES, ffmConfigExpression = "XR.LIBRARY_CONFIG") {
 
     override fun shouldCheckFunctionAddress(function: Func): Boolean = function.nativeClass.templateName != "XR10"
 
-    override fun generateFunctionAddress(writer: PrintWriter, function: Func) {
-        writer.print("$t${t}var $FUNCTION_ADDRESS = ")
-        writer.println(if (function.has<Capabilities>())
-            "${function.get<Capabilities>().expression}.${function.name};"
-        else
-            "${function.getParams { it.nativeType is WrappedPointerType }.first().name}.capabilities().${function.name};"
-        )
+    override fun functionAddress(function: Func): JavaExpr {
+        val caps = if (function.has<Capabilities>()) {
+            JavaExpr.Raw(function.get<Capabilities>().expression)
+        } else {
+            val handle = function.getParams { it.nativeType is WrappedPointerType }.first()
+            JavaExpr.Ref(handle.name).call("capabilities")
+        }
+        return caps.field(function.name)
     }
 
-    private fun PrintWriter.checkExtensionFunctions(nativeClass: NativeClass, commands: Map<String, Int>) {
+    private fun JavaWriter.checkExtensionFunctions(nativeClass: NativeClass, commands: Map<String, Int>) {
         val capName = nativeClass.capName
 
         print("""
@@ -103,22 +84,14 @@ val XR_BINDING_INSTANCE = Generator.register(object : APIBinding(Module.OPENXR, 
         }
 
         print("\n\n$t${t}return ")
-        printCheckFunctions(nativeClass, commands, dependencies) { it.isInstanceFunction }
-        println(" || reportMissing(\"XR\", \"$capName\");")
+        printFunctionCheck(nativeClass, "XR", capName, commands, dependencies, ::getFunctionDependencyExpression) { it.isInstanceFunction }
+        println(';')
         println("$t}")
     }
 
-    init {
-        javaImport(
-            "java.lang.foreign.*",
-            "java.util.*",
-            "static org.lwjgl.system.Checks.*"
-        )
+    override val baseImports = capabilityImports(FOREIGN)
 
-    }
-
-    override fun PrintWriter.generateJava() {
-        generateJavaPreamble()
+    override fun JavaWriter.generateJava() {
         println("@SuppressWarnings(\"SimplifiableIfStatement\")")
         println("public class XRCapabilities {")
 

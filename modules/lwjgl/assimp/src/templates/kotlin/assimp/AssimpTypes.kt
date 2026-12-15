@@ -5,12 +5,11 @@
 package assimp
 
 import org.lwjgl.generator.*
-import java.io.*
 
 val ASSIMP_BINDING = object : SimpleBinding(Module.ASSIMP, "ASSIMP") {
-    override fun generateFunctionSetup(writer: PrintWriter, nativeClass: NativeClass) {
+    override fun generateFunctionSetup(writer: JavaWriter, nativeClass: NativeClass) {
         with(writer) {
-            println("\n${t}private static final SharedLibrary DRACO = Library.loadNative(Assimp.class, \"${module.java}\", Configuration.ASSIMP_DRACO_LIBRARY_NAME.get(Platform.mapLibraryNameBundled(\"draco\")), true);")
+            println("\n${t}private static final SharedLibrary DRACO = Library.loadNative(Assimp.class, \"${module.java}\", Configuration.ASSIMP_DRACO_LIBRARY_NAME.get(Platform.mapLibraryNameBundled(\"draco\")), true);", JavaImport.SYSTEM)
             println("${t}private static final SharedLibrary ASSIMP = Library.loadNative(Assimp.class, \"${module.java}\", Configuration.ASSIMP_LIBRARY_NAME.get(Platform.mapLibraryNameBundled(\"assimp\")), true);")
             generateBindingInterface(nativeClass)
             println("""
@@ -105,16 +104,14 @@ val aiTexture = struct(Module.ASSIMP, "AITexture", nativeName = "struct aiTextur
 
     customMethod("""
     /** Returns a {@code char *} view of the array pointed to by the {@code pcData} field. */
-    @NativeType("char *")
-    public ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }
+    public @NativeType("char *") ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }
 
-    /** Unsafe version of {@link #pcDataCompressed}. */
+    /** Unsafe version of {@link #pcDataCompressed() pcDataCompressed}. */
     public static ByteBuffer npcDataCompressed(long struct) { return memByteBuffer(memGetAddress(struct + AITexture.PCDATA), nmWidth(struct)); }""")
 
     customMethodBuffer("""
         $t/** Returns a {@code char *} view of the array pointed to by the {@code pcData} field. */
-        @NativeType("char *")
-        public ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }""")
+        public @NativeType("char *") ByteBuffer pcDataCompressed() { return npcDataCompressed(address()); }""")
 }
 
 val aiColor4D = struct(Module.ASSIMP, "AIColor4D", nativeName = "struct aiColor4D") {

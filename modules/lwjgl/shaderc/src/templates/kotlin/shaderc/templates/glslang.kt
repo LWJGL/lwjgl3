@@ -409,7 +409,7 @@ val glslang = "GLSLang".nativeClass(Module.SHADERC, prefix = "GLSLANG", prefixMe
         Check("glslang_program_SPIRV_get_size(program)", debug = true)..unsigned_int.p("out")
     )
 
-    MapPointer("glslang_program_SPIRV_get_size(program)")..unsigned_int.p(
+    MapPointer("(int)glslang_program_SPIRV_get_size(program)")..unsigned_int.p(
         "program_SPIRV_get_ptr",
 
         glslang_program_t.p("program")
