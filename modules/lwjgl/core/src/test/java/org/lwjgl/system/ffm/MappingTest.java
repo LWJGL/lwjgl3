@@ -5,6 +5,7 @@
 package org.lwjgl.system.ffm;
 
 import org.jspecify.annotations.*;
+import org.lwjgl.system.*;
 import org.lwjgl.system.ffm.mapping.*;
 import org.testng.annotations.*;
 
@@ -30,7 +31,12 @@ public class MappingTest {
 
         assertTrue(ptrdiff_t.signed());
         assertTrue(intptr_t.signed());
-        assertTrue(cchar.signed());
+
+        var layouts = Linker.nativeLinker().canonicalLayouts();
+        assertEquals(cchar.signed(), UnsignedABI.CANONICAL
+            ? layouts.get("char").equals(layouts.get("int8_t"))
+            : Platform.get() != Platform.LINUX || Platform.getArchitecture() == Platform.Architecture.X64);
+
         assertTrue(cint.signed());
         assertTrue(clong.signed());
         assertTrue(long_long.signed());

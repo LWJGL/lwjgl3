@@ -77,6 +77,53 @@ The annotations play the same role as the modifiers in the offline Kotlin genera
 
 One of the most important annotations is the nullable annotation, which signals whether a parameter or return value may be a `NULL` pointer. However, LWJGL does not define a custom nullable annotation. Instead, a preferred third-party annotation, such as `org.jspecify.annotations.Nullable`, should be configured if necessary. LWJGL will also try to detect popular nullable annotations, if available in the classpath at runtime. See `Configuration.FFM_DEFAULT_NULLABLE_ANNOTATION` for more details.
 
+### Unsigned integers
+
+Use `@FFMUnsigned` on an integer parameter or return value in a custom binding to describe an unsigned C type. For example, declare a `uint8_t` parameter as `@FFMUnsigned byte value`. Java keeps the original bits. The sizes of fields, arrays and buffers stay the same.
+
+**JDK 28 and later** use unsigned layouts from `Linker.nativeLinker().canonicalLayouts()` when available, with one exception for [Linux and FreeBSD x64](#clang-compatibility-on-linux-and-freebsd-x64). LWJGL passes the original native widths to the linker, which handles extension for both downcalls and callbacks. LWJGL still zero-extends values when Java needs a wider type, such as a 32-bit Windows `unsigned long` returned as a Java `long`.
+
+**JDK 25 to 27 without unsigned layouts** use the following fallback for fixed arguments passed from Java to C and results returned by Java callbacks. The widths refer to the unsigned C types.
+
+| Platform | Downcall arguments zero-extended by LWJGL | Callback results zero-extended by LWJGL |
+| --- | --- | --- |
+| Linux x64 (GCC), Linux ARM64 | None | None |
+| Linux PPC64LE | 8, 16 and 32 bits | 8, 16 and 32 bits |
+| Linux RISC-V 64 | 8 and 16 bits | 8 and 16 bits |
+| FreeBSD x64 | 8 and 16 bits | None |
+| macOS x64 | 8 and 16 bits | None |
+| macOS ARM64 | 8 and 16 bits in registers only | 8 and 16 bits |
+| Windows and other targets | None | None |
+
+On macOS ARM64, fixed arguments passed on the stack retain their original widths. On every platform, apply C's default promotions to variadic arguments yourself. For example, pass a variadic `uint8_t` as an `int` using `Byte.toUnsignedInt(value)`.
+
+#### Clang compatibility on Linux and FreeBSD x64
+
+The x86-64 System V ABI leaves the bits above an argument's declared width unspecified. GCC handles this in the callee. Clang through version 23 can assume that the caller already extended a narrow argument to 32 bits. If FFM sign-extends a Java `byte` containing `0x80`, a function expecting `uint8_t` can read `0xFFFFFF80` instead of 128. Unsigned shorts have the same issue starting at `0x8000`.
+
+**The compatibility setting applies on every supported JDK.** When enabled, LWJGL uses canonical unsigned layouts on JDK 28 and later so the linker zero-extends these arguments. On JDKs without unsigned layouts, LWJGL performs the fallback promotions above. When disabled, LWJGL uses `JAVA_BYTE` and `JAVA_SHORT` on all JDKs to avoid redundant caller-side zero-extension.
+
+Clang 24 adds [`-msmall-int-abi-compat`](https://clang.llvm.org/docs/ReleaseNotes.html#abi-changes-in-this-version). Its default supports both GCC and older Clang code. For an LWJGL downcall, the native library is the callee.
+
+| Native compiler or mode | Extends arguments as a caller | Assumes extension as a callee | LWJGL compatibility setting |
+| --- | --- | --- | --- |
+| Clang through 23 or `-msmall-int-abi-compat=clang-23` | Yes | Yes | `true` |
+| Clang 24+ with `-msmall-int-abi-compat=both` (default) | Yes | No | Either |
+| Clang 24+ with `-msmall-int-abi-compat=platform` | No | No | Either |
+| GCC | No guarantee | No | Either |
+
+**Enable compatibility if any library needs it.** This makes LWJGL zero-extend unsigned 8-bit and 16-bit arguments for every FFM downcall on that platform. It is safe for GCC and newer Clang libraries too. Upgrading the installed compiler leaves existing binaries unchanged. LWJGL neither detects the compiler nor switches behavior per library.
+
+The default is `false` on Linux x64, where LWJGL builds its binaries with GCC, and `true` on FreeBSD x64 for compatibility with older Clang builds. Disable compatibility only if all libraries accept unspecified upper bits.
+
+To override the default, set `-Dorg.lwjgl.system.ffm.clangSmallIntABICompat=true` at launch or call `Configuration.FFM_CLANG_SMALLINT_ABI_COMPAT.set(true)` before using any other LWJGL class. Use `false` to disable compatibility. The setting leaves callback results and all other platforms unchanged, including macOS x64.
+
+### By-value aggregates on Windows ARM64
+
+MSVC and Clang disagree on how to pass and return homogeneous floating-point aggregates (HFAs) that contain anonymous struct or union members. For example, MSVC passes NanoVG's four-float `NVGcolor` in two integer registers. Clang uses four floating-point registers.
+
+LWJGL defaults to MSVC's convention on Windows ARM64. For libraries that follow the AAPCS64 HFA rules, set `-Dorg.lwjgl.system.ffm.msvcHFAABICompat=false` at launch or call `Configuration.FFM_MSVC_HFA_ABI_COMPAT.set(false)` before using any other LWJGL class. This setting applies to all FFM downcalls and upcalls, including custom bindings. It leaves the in-memory layout unchanged.
+
 ### Binders
 
 Upcalls and structs/unions require the definition of a binder instance for each type. The binder provides utility methods for allocating & managing the corresponding type.

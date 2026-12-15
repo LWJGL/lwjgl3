@@ -18,6 +18,11 @@
             <package name="org.lwjgl.util.meshoptimizer"/>
         </packages>
     </test>
+    <test name="nanovg">
+        <packages>
+            <package name="org.lwjgl.nanovg"/>
+        </packages>
+    </test>
     <test name="opencl">
         <packages>
             <package name="org.lwjgl.opencl"/>

@@ -2981,6 +2981,9 @@ public final class MemoryUtil {
     public static long memGetCLong(long ptr)                         { return BACKEND.getCLong(ptr); }
     public static long memGetCLongUnaligned(long ptr)                { return BACKEND.getCLongUnaligned(ptr); }
 
+    public static long memGetCULong(long ptr)                        { return BACKEND.getCULong(ptr); }
+    public static long memGetCULongUnaligned(long ptr)               { return BACKEND.getCULongUnaligned(ptr); }
+
     public static long memGetAddress(long ptr)                       { return BACKEND.getAddress(ptr); }
     public static long memGetAddressUnaligned(long ptr)              { return BACKEND.getAddressUnaligned(ptr); }
 

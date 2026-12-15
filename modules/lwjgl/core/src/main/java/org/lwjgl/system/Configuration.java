@@ -451,6 +451,22 @@ public class Configuration<T> {
     public static final Configuration<Boolean> FFM_CLANG_SMALLINT_ABI_COMPAT = new Configuration<>("org.lwjgl.system.ffm.clangSmallIntABICompat", StateInit.BOOLEAN);
 
     /**
+     * Enables compatibility with MSVC's calling convention for homogeneous floating-point aggregates (HFAs) on Windows ARM64.
+     * Defaults to {@code true}. Other platforms ignore this option.
+     *
+     * <p>MSVC passes and returns aggregates containing anonymous struct or union members as ordinary aggregates, even when they otherwise
+     * qualify as HFAs. Set this to {@code false} before using LWJGL for libraries that follow the AAPCS64 HFA rules, such as those built
+     * with Clang. The setting applies to all LWJGL FFM downcalls and upcalls.</p>
+     *
+     * <p style="font-family: monospace">
+     * Property: <b>org.lwjgl.system.ffm.msvcHFAABICompat</b>
+     * <br>&nbsp; &nbsp;Usage: Static</p>
+     *
+     * @see org.lwjgl.system.ffm.FFMByValue
+     */
+    public static final Configuration<Boolean> FFM_MSVC_HFA_ABI_COMPAT = new Configuration<>("org.lwjgl.system.ffm.msvcHFAABICompat", StateInit.BOOLEAN);
+
+    /**
      * Can be set to override the default {@code Arena} type used to allocate upcalls.
      *
      * <p>Supported values:</p>

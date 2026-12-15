@@ -126,6 +126,9 @@ public class MemoryUtilTest {
                 if (i <= 8) {
                     assertEquals(memGetLongUnaligned(mem + i), buffer.getLong(i));
                 }
+                if (i <= 16 - Pointer.CLONG_SIZE) {
+                    assertEquals(memGetCULongUnaligned(mem + i), Pointer.CLONG_SIZE == 4 ? Integer.toUnsignedLong(buffer.getInt(i)) : buffer.getLong(i));
+                }
             }
         }
         nmemFree(mem);

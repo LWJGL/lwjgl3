@@ -2354,9 +2354,12 @@ ${validations.joinToString("\n")}
 
     private fun getBufferMethod(type: String, member: StructMember, javaType: String) = if (member.nativeType.isPointer)
         "mem${type}Address("
-    else if (member.nativeType.mapping === PrimitiveMapping.CLONG)
-        "mem${type}CLong("
-    else
+    else if (member.nativeType.mapping === PrimitiveMapping.CLONG) {
+        if (type == "Get" && member.nativeType is IntegerType && member.nativeType.unsigned)
+            "memGetCULong("
+        else
+            "mem${type}CLong("
+    } else
         "mem$type${
         bufferMethodMap[javaType] ?: throw UnsupportedOperationException("Unsupported struct member java type: $className.${member.name} ($javaType)")
         }("

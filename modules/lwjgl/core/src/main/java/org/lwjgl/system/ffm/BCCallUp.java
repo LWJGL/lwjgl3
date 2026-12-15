@@ -33,6 +33,8 @@ final class BCCallUp extends BCCall {
     private final Method      method;
     private final Parameter[] parameters;
 
+    private final boolean promoteResult;
+
     private final int featureFlags;
 
     private final LinkedHashMap<Class<?>, Integer> binders;
@@ -73,10 +75,13 @@ final class BCCallUp extends BCCall {
         var featureFlags = hasTracing ? FF_TRACING.mask : 0;
 
         var argLayouts = new ArrayList<MemoryLayout>(parameters.length);
+
         MemoryLayout resLayout = null;
         for (var i = 0; i < parameters.length; i++) {
             var parameter = parameters[i];
             var type      = parameter.getType();
+
+            UnsignedABI.isUnsigned(parameter, type);
             if (parameter.isAnnotationPresent(FFMUpcallReturn.class)) {
                 if (i != parameters.length - 1 || method.getReturnType() != void.class || !org.lwjgl.system.Struct.class.isAssignableFrom(type)) {
                     throw new IllegalStateException("FFMUpcallReturn requires the final struct parameter of a void callback: " + method);
@@ -85,6 +90,7 @@ final class BCCallUp extends BCCall {
                 resLayout = layoutFromStruct(type);
                 continue;
             }
+
             if (isPointerType(parameter, type)) {
                 if (type == long.class) {
                     if (parameter.isAnnotationPresent(FFMCLong.class)) {
@@ -96,8 +102,6 @@ final class BCCallUp extends BCCall {
                 continue;
             } else if (CLONG32 && type == long.class && parameter.isAnnotationPresent(FFMCLong.class)) {
                 featureFlags |= FF_TYPE_CONVERSION.mask;
-                argLayouts.add(ValueLayout.JAVA_INT);
-                continue;
             } else if (type == String.class) {
                 featureFlags |= FF_TYPE_CONVERSION.mask;
             } else if (type == boolean.class) {
@@ -111,7 +115,7 @@ final class BCCallUp extends BCCall {
                 binders.putIfAbsent(type, binders.size());
                 featureFlags |= FF_BINDER.mask;
                 argLayouts.add(parameter.isAnnotationPresent(FFMByValue.class)
-                    ? group.layout()
+                    ? byValueLayout(group.layout())
                     : ValueLayout.ADDRESS.withTargetLayout(group.layout()));
                 continue;
             } else if (org.lwjgl.system.Struct.class.isAssignableFrom(type)) {
@@ -143,7 +147,7 @@ final class BCCallUp extends BCCall {
                 resLayout = ValueLayout.ADDRESS;
             } else if (type == long.class && CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
                 featureFlags |= FF_TYPE_CONVERSION.mask;
-                resLayout = ValueLayout.JAVA_INT;
+                resLayout = valueLayout(method, type);
             } else if (needsBinder(type)) {
                 var groupLayout = switch (config.binders.get(type).binder()) {
                     case GroupBinder<?, ?> groupBinder -> groupBinder.layout();
@@ -155,7 +159,7 @@ final class BCCallUp extends BCCall {
 
                 if (method.isAnnotationPresent(FFMByValue.class)) {
                     featureFlags |= FF_BY_VALUE.mask;
-                    resLayout = groupLayout;
+                    resLayout = byValueLayout(groupLayout);
                 } else {
                     resLayout = ValueLayout.ADDRESS.withTargetLayout(groupLayout);
                 }
@@ -164,23 +168,36 @@ final class BCCallUp extends BCCall {
             }
         }
 
+        //noinspection DataFlowIssue
+        var resLayoutPromoted = UnsignedABI.isUnsigned(method, type)
+            ? UnsignedABI.CURRENT.promote((ValueLayout)resLayout, true)
+            : resLayout;
+
+        promoteResult = resLayoutPromoted != resLayout;
+        if (promoteResult) {
+            featureFlags |= FF_TYPE_CONVERSION.mask;
+        }
+
         this.featureFlags = featureFlags;
 
         var argLayoutsArray = argLayouts.toArray(MemoryLayout[]::new);
-        this.descriptor = resLayout == null
+        this.descriptor = resLayoutPromoted == null
             ? FunctionDescriptor.ofVoid(argLayoutsArray)
-            : FunctionDescriptor.of(resLayout, argLayoutsArray);
+            : FunctionDescriptor.of(resLayoutPromoted, argLayoutsArray);
     }
 
     private static GroupLayout layoutFromStruct(Class<?> type) {
         try {
             var layout = ((GroupBinder<?, ?>)type.getField("$").get(null)).layout();
-            var size = type.getField("SIZEOF").getInt(null);
+
+            var size      = type.getField("SIZEOF").getInt(null);
             var alignment = type.getField("ALIGNOF").getInt(null);
+
             if (layout.byteSize() != size || layout.byteAlignment() != alignment) {
                 throw new IllegalStateException("FFM binder layout does not match " + type.getName());
             }
-            return layout;
+
+            return byValueLayout(layout);
         } catch (ReflectiveOperationException | ClassCastException e) {
             throw new IllegalStateException("Missing FFM binder for " + type.getName(), e);
         }
@@ -358,9 +375,8 @@ final class BCCallUp extends BCCall {
                                     .aload(slot)
                                     .invokeinterface(CD_MemorySegment, "address", MTD_long);
                             } else if (CLONG32 && parameter.isAnnotationPresent(FFMCLong.class)) {
-                                cb
-                                    .iload(slot)
-                                    .i2l();
+                                cb.iload(slot);
+                                widenCLong(cb, parameter);
                             } else {
                                 cb.lload(slot);
                             }
@@ -398,7 +414,9 @@ final class BCCallUp extends BCCall {
                         var type = method.getReturnType();
                         if (type != void.class) {
                             // Return result if non-void, transform if necessary
-                            if (type == long.class) {
+                            if (promoteResult) {
+                                zeroExtend(cb, type);
+                            } else if (type == long.class) {
                                 if (method.isAnnotationPresent(FFMPointer.class)) {
                                     cb.invokestatic(CD_MemorySegment, "ofAddress", MTD_MemorySegment_long, true);
                                 } else if (CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {

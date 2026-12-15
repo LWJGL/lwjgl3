@@ -236,26 +236,6 @@ final class BCUtil {
         return cb;
     }
 
-    static <T extends CodeBuilder> T buildCharsetShift(T cb, FFMCharset.Type type, TypeKind kind) {
-        var byteSize = (int)type.layout.byteSize();
-        if (byteSize == 1) {
-            return cb;
-        }
-
-        switch (byteSize) {
-            case 2 -> cb.iconst_1();
-            case 4 -> cb.iconst_2();
-            default -> throw new AssertionError();
-        }
-
-        if (kind != TypeKind.LONG) {
-            cb.ishl();
-        } else {
-            cb.lshl();
-        }
-        return cb;
-    }
-
     static <T> DynamicConstantDesc<T> condyCData(ClassDesc constantType) {
         return DynamicConstantDesc.ofNamed(BSM_CLASS_DATA, DEFAULT_NAME, constantType);
     }

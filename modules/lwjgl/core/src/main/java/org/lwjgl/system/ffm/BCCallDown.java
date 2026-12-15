@@ -29,6 +29,8 @@ final class BCCallDown extends BCCall {
     private final Method      method;
     private final Parameter[] parameters;
 
+    private final boolean @Nullable [] promoted;
+
     private final MethodHandles.Lookup lookup;
 
     private final boolean hasFunctionAddress;
@@ -45,7 +47,7 @@ final class BCCallDown extends BCCall {
     private final Linker.@Nullable Option captureCallState;
     private final Linker.@Nullable Option firstVariadicArg;
 
-    private final FunctionDescriptor descriptor;
+    final FunctionDescriptor descriptor;
 
     private final MethodHandle ffm;
 
@@ -140,7 +142,7 @@ final class BCCallDown extends BCCall {
             } else if (needsBinder(type)) {
                 var argLayout = switch (config.binders.get(type).binder()) {
                     case GroupBinder<?, ?> groupBinder -> parameter.isAnnotationPresent(FFMByValue.class)
-                        ? groupBinder.layout()
+                        ? byValueLayout(groupBinder.layout())
                         : ValueLayout.ADDRESS.withTargetLayout(groupBinder.layout());
                     case UpcallBinder<?> _ -> {
                         if (allocatorClass == null) {
@@ -167,6 +169,8 @@ final class BCCallDown extends BCCall {
         MemoryLayout resLayout = null;
 
         var type = method.getReturnType();
+
+        UnsignedABI.isUnsigned(method, type);
 
         var returnAnnotation       = method.getAnnotation(FFMReturn.class);
         var returnOutputAnnotation = method.getAnnotation(FFMReturn.SizeOut.class);
@@ -226,7 +230,7 @@ final class BCCallDown extends BCCall {
                     if (allocatorClass == null) {
                         throw new IllegalStateException("A SegmentAllocator/Arena parameter is required for return value");
                     }
-                    resLayout = groupLayout;
+                    resLayout = byValueLayout(groupLayout);
                     featureFlags |= FF_BY_VALUE.mask;
                 } else {
                     resLayout = ValueLayout.ADDRESS.withTargetLayout(groupLayout);
@@ -236,10 +240,11 @@ final class BCCallDown extends BCCall {
             }
         }
 
-        // Resolve parameter markers against the final native signature, including injected pointers.
+        // Resolve parameter markers and caller extension against the final native signature, including injected pointers.
         var variadic      = method.getAnnotation(FFMFirstVariadicArg.class);
         var firstVariadic = variadic == null ? -1 : variadic.value();
 
+        boolean[] promoted = null;
         for (int i = hasJNI() ? 2 : 0, p = getVirtualParameterCount(); i < argLayouts.size(); i++) {
             if (returnAnnotation != null && (i == returnAnnotation.value() || returnOutputAnnotation != null && i == returnOutputAnnotation.value())) {
                 continue;
@@ -257,9 +262,22 @@ final class BCCallDown extends BCCall {
             if (firstVariadic != -1 && firstVariadic <= i) {
                 checkVariadicArgument(layout, parameter);
             }
+
+            if (UnsignedABI.isUnsigned(parameter, parameter.getType())) {
+                var argument = UnsignedABI.CURRENT.argumentLayout(argLayouts, i);
+                argLayouts.set(i, argument);
+                if (argument.carrier() != ((ValueLayout)layout).carrier()) {
+                    if (promoted == null) {
+                        promoted = new boolean[parameters.length];
+                        featureFlags |= FF_TYPE_CONVERSION.mask;
+                    }
+                    promoted[p] = true;
+                }
+            }
             p++;
         }
 
+        this.promoted = promoted;
         this.firstVariadicArg = firstVariadic == -1 ? null : Linker.Option.firstVariadicArg(firstVariadic);
         this.featureFlags = featureFlags;
 
@@ -472,22 +490,24 @@ final class BCCallDown extends BCCall {
                                 .getstatic(CD_MemorySegment, "NULL", CD_MemorySegment);
                         }
 
+                        // The linker consumes these before the first C argument.
+                        if (hasFeature(FF_BY_VALUE)) {
+                            bcb.aload(getParameterSlot(bcb, 0));
+                        }
+                        if (captureCallState != null) {
+                            bcb.aload(getParameterSlot(bcb, virtualParameterCount - 1));
+                        }
+
                         // Pass arguments, transform if necessary
-                        for (var p = 0; p < methodTypeDesc.parameterCount(); p++) {
+                        var nativeIndex = 0;
+                        for (var p = virtualParameterCount; p < methodTypeDesc.parameterCount(); p++) {
                             var parameter = parameters[p];
                             var type      = parameter.getType();
 
                             var slot = getParameterSlot(bcb, p);
 
-                            if (SegmentAllocator.class.isAssignableFrom(type)) {
-                                if (hasFeature(FF_BY_VALUE)) {
-                                    bcb.aload(slot);
-                                }
-                                continue;
-                            }
-
                             if (returnTransform != null) {
-                                returnTransform.loadParameters(bcb, virtualParameterCount, p);
+                                nativeIndex = returnTransform.loadOutputs(bcb, nativeIndex) + 1;
                             }
 
                             if (type == String.class) {
@@ -509,6 +529,8 @@ final class BCCallDown extends BCCall {
                                         b0 -> b0.getstatic(CD_MemorySegment, "NULL", CD_MemorySegment),
                                         b1 -> b1.aload(slot)
                                     );
+                            } else if (promoted != null && promoted[p]) {
+                                zeroExtend(bcb.iload(slot), type);
                             } else if (type == long.class) {
                                 bcb.lload(slot);
                                 if (CLONG32 && parameter.isAnnotationPresent(FFMCLong.class)) {
@@ -547,7 +569,7 @@ final class BCCallDown extends BCCall {
                             }
                         }
                         if (returnTransform != null) {
-                            returnTransform.loadParametersTail(bcb, virtualParameterCount, methodTypeDesc.parameterCount());
+                            returnTransform.loadOutputs(bcb, nativeIndex);
                         }
 
                         // Invoke the FFM method handle
@@ -560,7 +582,7 @@ final class BCCallDown extends BCCall {
                         if (type != void.class) {
                             // Return result if non-void, transform if necessary
                             if (returnTransform != null) {
-                                returnTransform.buildResult(bcb, methodTypeDesc, method);
+                                returnTransform.buildResult(bcb, method);
                             } else if (type == String.class) {
                                 // Native function returns null-terminated string
                                 buildGetString(bcb, getCharsetType(method));
@@ -571,7 +593,7 @@ final class BCCallDown extends BCCall {
                                 }
                             } else if (type == long.class) {
                                 if (CLONG32 && method.isAnnotationPresent(FFMCLong.class)) {
-                                    bcb.i2l();
+                                    widenCLong(bcb, method);
                                 }
                             } else if (needsBinder(type)) {
                                 bcb

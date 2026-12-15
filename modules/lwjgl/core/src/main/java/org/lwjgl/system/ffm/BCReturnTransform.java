@@ -14,7 +14,7 @@ import static org.lwjgl.system.ffm.BCUtil.*;
 
 record BCReturnTransform(
     int bufferIndex, int bufferSlot,
-    int sizeIndex, SizeCarrier sizeCarrier,
+    SizeCarrier sizeCarrier, boolean unsigned,
     int sizeOutputIndex, int sizeOutputSlot
 ) {
 
@@ -39,24 +39,27 @@ record BCReturnTransform(
             }
         }
 
-        var sizeCarrier = sizeInputIndex == -1
-            ? SizeCarrier.get(method.getReturnType())
-            : SizeCarrier.get(parameters[sizeInputIndex].getType());
+        // Output storage and returned lengths use the C width, independent of the argument carrier.
+        var sizeType = sizeInputIndex == -1
+            ? method.getReturnType()
+            : parameters[sizeInputIndex].getType();
+        var sizeElement = sizeInputIndex == -1
+            ? method
+            : parameters[sizeInputIndex];
+        var sizeCarrier = SizeCarrier.get(BCCall.valueLayout(sizeElement, sizeType).carrier());
+
+        var unsigned = UnsignedABI.isUnsigned(sizeElement, sizeType);
 
         var returnOutputAnnotation = method.getAnnotation(FFMReturn.SizeOut.class);
 
         var sizeOutputIndex = returnOutputAnnotation == null ? -1 : returnOutputAnnotation.value();
-        var sizeOutputSlot  = -1;
-
-        if (returnOutputAnnotation != null && sizeOutputIndex < bufferIndex) {
-            sizeOutputSlot = allocateOutputSlot(cb, sizeCarrier, allocatorSlot);
-        }
+        var sizeOutputSlot  = sizeOutputIndex == -1 ? -1 : allocateOutputSlot(cb, sizeCarrier, allocatorSlot);
 
         var bufferSlot = cb.allocateLocal(TypeKind.REFERENCE);
 
         if (sizeInputIndex == -1) {
             cb.aload(allocatorSlot);
-            SizeCarrier.get(method.getReturnType())
+            sizeCarrier
                 .allocateSingle(cb)
                 .astore(bufferSlot);
         } else {
@@ -66,24 +69,18 @@ record BCReturnTransform(
             cb
                 .aload(allocatorSlot)
                 .loadLocal(kind, slot);
-            if (method.getReturnType() == String.class) {
-                buildCharsetShift(cb, getCharsetType(method), kind);
+            if (kind == TypeKind.LONG && sizeCarrier == SizeCarrier.INT) {
+                cb.l2i(); // C long on Windows
             }
-            if (kind != TypeKind.LONG) {
-                cb.i2l();
-            }
+            buildByteSize(cb, method, sizeCarrier, unsigned);
             cb
                 .invokeinterface(CD_SegmentAllocator, "allocate", BCDescriptors.MTD_MemorySegment_long)
                 .astore(bufferSlot);
         }
 
-        if (returnOutputAnnotation != null && bufferIndex < sizeOutputIndex) {
-            sizeOutputSlot = allocateOutputSlot(cb, sizeCarrier, allocatorSlot);
-        }
-
         return new BCReturnTransform(
             bufferIndex, bufferSlot,
-            sizeInputIndex, sizeCarrier,
+            sizeCarrier, unsigned,
             sizeOutputIndex, sizeOutputSlot
         );
     }
@@ -97,34 +94,41 @@ record BCReturnTransform(
         return slot;
     }
 
-    void loadParameters(CodeBuilder bcb, int virtualParameterCount, int p) {
-        if (p == virtualParameterCount + bufferIndex) {
-            bcb.aload(bufferSlot);
+    private static void buildByteSize(CodeBuilder cb, Method method, SizeCarrier carrier, boolean unsigned) {
+        if (unsigned && carrier != SizeCarrier.LONG) {
+            BCCall.zeroExtend(cb, carrier.layout.carrier());
         }
-        if (sizeOutputIndex() != -1 && p == virtualParameterCount + sizeOutputIndex) {
-            bcb.aload(sizeOutputSlot);
+        if (carrier != SizeCarrier.LONG && !(unsigned && carrier == SizeCarrier.INT)) {
+            cb.i2l();
         }
-    }
-
-    void loadParametersTail(CodeBuilder bcb, int virtualParameterCount, int parameterCount) {
-        if (sizeOutputSlot != -1 && parameterCount <= virtualParameterCount + sizeOutputIndex && sizeOutputSlot < bufferSlot) {
-            bcb.aload(sizeOutputSlot);
-        }
-        if (parameterCount <= virtualParameterCount + bufferIndex) {
-            bcb.aload(bufferSlot);
-        }
-        if (sizeOutputSlot != -1 && parameterCount <= virtualParameterCount + sizeOutputIndex && bufferSlot < sizeOutputSlot) {
-            bcb.aload(sizeOutputSlot);
+        if (method.getReturnType() == String.class) {
+            var width = getCharsetType(method).layout.byteSize();
+            if (width != 1L) {
+                cb
+                    .loadConstant(width)
+                    .lmul();
+            }
         }
     }
 
-    void buildResult(CodeBuilder bcb, MethodTypeDesc methodTypeDesc, Method method) {
+    int loadOutputs(CodeBuilder cb, int index) {
+        while (index == bufferIndex || index == sizeOutputIndex) {
+            cb.aload(index == bufferIndex ? bufferSlot : sizeOutputSlot);
+            index++;
+        }
+        return index;
+    }
+
+    void buildResult(CodeBuilder bcb, Method method) {
         if (method.getReturnType().isPrimitive()) {
             bcb
                 .aload(bufferSlot)
                 .getstatic(CD_ValueLayout, sizeCarrier.name, sizeCarrier.type)
                 .lconst_0()
                 .invokeinterface(CD_MemorySegment, "get", sizeCarrier.getter);
+            if (method.getReturnType() == long.class && sizeCarrier == SizeCarrier.INT) {
+                BCCall.widenCLong(bcb, method);
+            }
         } else {
             // var _length = HANDLE.invokeExact(...);
             // ..or..
@@ -132,10 +136,9 @@ record BCReturnTransform(
 
             // return _buffer.asSlice(0L, (long)_length);
             // ..or..
-            // var _array = _buffer.asSlice(0L, (long)(_length << (charset_shift))).toArray(ValueLayout.JAVA_BYTE);
+            // var _array = _buffer.asSlice(0L, _lengthInBytes).toArray(ValueLayout.JAVA_BYTE);
             // _result = new String(_array, StandardCharsets.<charset>);
-            var sizeKind = TypeKind.from(methodTypeDesc.parameterType(sizeIndex));
-            var sizeSlot = bcb.allocateLocal(sizeKind);
+            var sizeSlot = bcb.allocateLocal(TypeKind.LONG);
 
             if (sizeOutputSlot != -1) {
                 bcb
@@ -144,23 +147,15 @@ record BCReturnTransform(
                     .lconst_0()
                     .invokeinterface(CD_MemorySegment, "get", sizeCarrier.getter);
             }
+            buildByteSize(bcb, method, sizeCarrier, unsigned);
             bcb
-                .storeLocal(sizeKind, sizeSlot)
+                .lstore(sizeSlot)
                 .aload(bufferSlot)
                 .lconst_0()
-                .loadLocal(sizeKind, sizeSlot);
+                .lload(sizeSlot)
+                .invokeinterface(CD_MemorySegment, "asSlice", MTD_MemorySegment_long_long);
 
-            var charsetType = method.getReturnType() == String.class ? getCharsetType(method) : null;
-            if (charsetType != null) {
-                buildCharsetShift(bcb, charsetType, sizeKind);
-            }
-
-            if (sizeKind != TypeKind.LONG) {
-                bcb.i2l();
-            }
-            bcb.invokeinterface(CD_MemorySegment, "asSlice", MTD_MemorySegment_long_long);
-
-            if (charsetType != null) {
+            if (method.getReturnType() == String.class) {
                 var arraySlot = bcb.allocateLocal(TypeKind.REFERENCE);
                 bcb
                     .getstatic(CD_ValueLayout, "JAVA_BYTE", CD_ValueLayout$OfByte)
@@ -169,7 +164,7 @@ record BCReturnTransform(
                     .new_(CD_String)
                     .dup()
                     .aload(arraySlot);
-                buildCharsetInstance(bcb, charsetType)
+                buildCharsetInstance(bcb, getCharsetType(method))
                     .invokespecial(CD_String, INIT_NAME, MTD_void_byteArray_Charset);
             }
         }

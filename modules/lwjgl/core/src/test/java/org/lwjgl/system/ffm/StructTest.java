@@ -23,6 +23,7 @@ import static java.lang.foreign.MemoryLayout.PathElement.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.Platform.Architecture.*;
 import static org.lwjgl.system.ffm.FFM.*;
 import static org.testng.Assert.*;
 
@@ -3239,6 +3240,87 @@ public class StructTest {
                 "S[pointerNT=0x" + Long.toHexString(helloNT.address()) + ", pointer=0x" + Long.toHexString(helloNT.address()) + ", pointerLength=" + hello.byteSize() + ", arrayNT=κόσμε!, array=κόσμε!, arrayLength=" + world.byteSize() + "]"
             );
         }
+    }
+
+    public void testByValueUnionLayout() {
+        var color = ffmStruct()
+            .union(u -> u
+                .m("rgba", float32.array(4))
+                .struct(s -> s.m("r", float32).m("g", float32).m("b", float32).m("a", float32)))
+            .build().layout();
+
+        var floats = MemoryLayout.structLayout(MemoryLayout.sequenceLayout(4, ValueLayout.JAVA_FLOAT));
+        var ints   = MemoryLayout.structLayout(MemoryLayout.sequenceLayout(4, ValueLayout.JAVA_INT));
+        assertEquals(BCCall.byValueLayout(color, ARM64, false, false), floats);
+        assertEquals(BCCall.byValueLayout(color, ARM64, false, true), ints);
+        assertEquals(BCCall.byValueLayout(color, ARM64, true, true), ints);
+        assertSame(BCCall.byValueLayout(color, X64, false, true), color);
+        assertEquals(BCCall.byValueLayout(color, PPC64LE, false, false), floats);
+        assertSame(BCCall.byValueLayout(color, X64, false, false), color);
+        assertSame(BCCall.byValueLayout(color, RISCV64, false, false), color);
+        assertEquals(color.byteOffset(groupElement(0), groupElement(1), groupElement("a")), 12L);
+
+        var pair  = MemoryLayout.structLayout(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_FLOAT);
+        var pairs = MemoryLayout.structLayout(MemoryLayout.sequenceLayout(2, pair));
+        assertEquals(BCCall.byValueLayout(pairs, ARM64, false, true), floats);
+        for (var arch : List.of(ARM64, PPC64LE)) {
+            assertEquals(BCCall.byValueLayout(pairs, arch, false, false), floats);
+            assertSame(BCCall.byValueLayout(pairs, arch, true, false), pairs);
+            assertSame(BCCall.byValueLayout(color, arch, true, false), color);
+        }
+
+        var doubles = MemoryLayout.structLayout(MemoryLayout.sequenceLayout(8, ValueLayout.JAVA_DOUBLE));
+        var alias   = MemoryLayout.unionLayout(doubles, doubles);
+        assertSame(BCCall.byValueLayout(alias, ARM64, false, false), alias);
+        assertEquals(BCCall.byValueLayout(alias, PPC64LE, false, false), doubles);
+
+        var mixed  = MemoryLayout.unionLayout(ValueLayout.JAVA_FLOAT, ValueLayout.JAVA_INT);
+        var padded = MemoryLayout.unionLayout(ValueLayout.JAVA_DOUBLE, MemoryLayout.paddingLayout(8));
+        for (var layout : List.of(mixed, padded, floats)) {
+            assertSame(BCCall.byValueLayout(layout, ARM64, false, false), layout);
+            assertSame(BCCall.byValueLayout(layout, PPC64LE, false, false), layout);
+        }
+    }
+
+    public void testMSVCArm64ByValue() {
+        var xy        = ffmStruct().m("x", float32).m("y", float32).build();
+        var named     = ffmUnion().m("values", float32.array(2)).m("xy", xy).build();
+        var anonymous = ffmUnion().m("values", float32.array(2)).anonymous(xy).build();
+
+        var floats = MemoryLayout.structLayout(MemoryLayout.sequenceLayout(2, ValueLayout.JAVA_FLOAT));
+        var ints   = MemoryLayout.structLayout(MemoryLayout.sequenceLayout(2, ValueLayout.JAVA_INT));
+
+        // Neither a top-level group nor an array element is an anonymous member.
+        assertEquals(BCCall.byValueLayout(named.layout(), ARM64, false, true), floats);
+        assertEquals(BCCall.byValueLayout(anonymous.layout(), ARM64, false, false), floats);
+        assertEquals(BCCall.byValueLayout(anonymous.layout(), ARM64, false, true), ints);
+        assertEquals(BCCall.byValueLayout(ffmStruct().anonymous(named).build().layout(), ARM64, false, true), ints);
+        assertEquals(BCCall.byValueLayout(ffmStruct().anonymous(xy).build().layout(), ARM64, false, true), ints);
+        assertEquals(
+            BCCall.byValueLayout(ffmStruct().m("pairs", anonymous.array(2)).build().layout(), ARM64, false, true),
+            MemoryLayout.structLayout(MemoryLayout.sequenceLayout(4, ValueLayout.JAVA_INT))
+        );
+
+        var doubles = ffmStruct().struct(s -> s.m("xyz", float64.array(3))).build().layout();
+        assertEquals(BCCall.byValueLayout(doubles, ARM64, false, true), MemoryLayout.structLayout(MemoryLayout.sequenceLayout(3, ValueLayout.JAVA_LONG)));
+
+        interface Vec {
+            StructBinder<Vec> $ = ffmStruct(Vec.class).struct(s -> s.m("x", float32).m("y", float32)).build();
+        }
+        interface Down {
+            @FFMByValue Vec apply(SegmentAllocator allocator, @FFMByValue Vec v);
+        }
+        @FunctionalInterface interface Up {
+            @FFMByValue Vec apply(@FFMByValue Vec v);
+        }
+
+        var lookup   = MethodHandles.lookup();
+        var config   = ffmConfigBuilder(lookup).build();
+        var msvc     = Platform.get() == Platform.WINDOWS && Platform.getArchitecture() == ARM64 && Configuration.FFM_MSVC_HFA_ABI_COMPAT.get(true);
+        var layout   = msvc ? ints : Vec.$.layout();
+        var expected = FunctionDescriptor.of(layout, layout);
+        assertEquals(new BCCallDown(config, Down.class.getDeclaredMethods()[0], lookup, true).descriptor, expected);
+        assertEquals(new BCCallUp(config, lookup, Up.class).descriptor, expected);
     }
 
     private static final Mapping.Byte Uint8 = uint8_t.typedef("Uint8");

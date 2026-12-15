@@ -125,6 +125,9 @@ class MemoryBackendUnsafe implements MemoryBackend {
     @Override public long getCLong(long ptr)                               { return UNSAFE.getLong(null, ptr); }
     @Override public long getCLongUnaligned(long ptr)                      { return UNSAFE.getLongUnaligned(null, ptr); }
 
+    @Override public long getCULong(long ptr)                              { return UNSAFE.getLong(null, ptr); }
+    @Override public long getCULongUnaligned(long ptr)                     { return UNSAFE.getLongUnaligned(null, ptr); }
+
     @Override public final long getAddress(long ptr)                       { return UNSAFE.getLong(null, ptr); }
     @Override public final long getAddressUnaligned(long ptr)              { return UNSAFE.getLongUnaligned(null, ptr); }
 
@@ -927,6 +930,9 @@ class MemoryBackendUnsafe implements MemoryBackend {
     static final class CL32 extends MemoryBackendUnsafe {
         @Override public long getCLong(long ptr)                      { return UNSAFE.getInt(null, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return UNSAFE.getIntUnaligned(null, ptr); }
+
+        @Override public long getCULong(long ptr)                     { return UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL; }
+        @Override public long getCULongUnaligned(long ptr)            { return UNSAFE.getIntUnaligned(null, ptr) & 0xFFFF_FFFFL; }
 
         @Override public void putCLong(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
         @Override public void putCLongUnaligned(long ptr, long value) { UNSAFE.putIntUnaligned(null, ptr, (int)value); }

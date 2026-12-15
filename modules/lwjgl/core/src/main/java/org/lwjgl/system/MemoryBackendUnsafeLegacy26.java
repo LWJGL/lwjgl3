@@ -43,6 +43,9 @@ class MemoryBackendUnsafeLegacy26 extends MemoryBackendUnsafeLegacy {
         @Override public long getCLong(long ptr)                      { return UNSAFE.getInt(null, ptr); }
         @Override public long getCLongUnaligned(long ptr)             { return getIntUnaligned(ptr); }
 
+        @Override public long getCULong(long ptr)                     { return UNSAFE.getInt(null, ptr) & 0xFFFF_FFFFL; }
+        @Override public long getCULongUnaligned(long ptr)            { return Integer.toUnsignedLong(getIntUnaligned(ptr)); }
+
         @Override public void putCLong(long ptr, long value)          { UNSAFE.putInt(null, ptr, (int)value); }
         @Override public void putCLongUnaligned(long ptr, long value) { putIntUnaligned(ptr, (int)value); }
     }

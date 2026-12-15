@@ -99,6 +99,9 @@ public interface MemoryBackend {
     long getCLong(long ptr);
     long getCLongUnaligned(long ptr);
 
+    long getCULong(long ptr);
+    long getCULongUnaligned(long ptr);
+
     long getAddress(long ptr);
     long getAddressUnaligned(long ptr);
 

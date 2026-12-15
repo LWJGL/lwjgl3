@@ -63,7 +63,7 @@ final class IntegerMappings {
     }
     record IntU(ValueLayout.OfInt layout, Pointer p) implements Mapping.Int {
         @Override public boolean signed()         { return false; }
-        @Override public long toLong(int value)   { return Integer.toUnsignedLong(value); }
+        @Override public long toLong(int value)   { return value & 0xFFFF_FFFFL; }
         @Override public int fromLong(long value) { return (int)(value & 0xFFFF_FFFFL); }
     }
 
@@ -141,11 +141,11 @@ final class IntegerMappings {
         @Override public CLong typedef(String name)                                { return CLong32.create(layout.withName(name), false); }
         @Override public CLong cconst()                                            { return CLong32.create(layout.withName(Mappings.nameConst(layout)), false); }
 
-        @Override public long get(MemorySegment segment, long offset)              { return Integer.toUnsignedLong(segment.get(ValueLayout.JAVA_INT_UNALIGNED, offset)); }
-        @Override public long getAtIndex(MemorySegment segment, long index)        { return Integer.toUnsignedLong(segment.getAtIndex(ValueLayout.JAVA_INT_UNALIGNED, index)); }
+        @Override public long get(MemorySegment segment, long offset)              { return segment.get(ValueLayout.JAVA_INT_UNALIGNED, offset) & 0xFFFF_FFFFL; }
+        @Override public long getAtIndex(MemorySegment segment, long index)        { return segment.getAtIndex(ValueLayout.JAVA_INT_UNALIGNED, index) & 0xFFFF_FFFFL; }
 
-        @Override public long getAligned(MemorySegment segment, long offset)       { return Integer.toUnsignedLong(segment.get(ValueLayout.JAVA_INT, offset)); }
-        @Override public long getAtIndexAligned(MemorySegment segment, long index) { return Integer.toUnsignedLong(segment.getAtIndex(ValueLayout.JAVA_INT, index)); }
+        @Override public long getAligned(MemorySegment segment, long offset)       { return segment.get(ValueLayout.JAVA_INT, offset) & 0xFFFF_FFFFL; }
+        @Override public long getAtIndexAligned(MemorySegment segment, long index) { return segment.getAtIndex(ValueLayout.JAVA_INT, index) & 0xFFFF_FFFFL; }
 
         @Override public CLong set(MemorySegment segment, long offset, long value) {
             segment.set(ValueLayout.JAVA_INT_UNALIGNED, offset, (int)(value & 0xFFFF_FFFFL));

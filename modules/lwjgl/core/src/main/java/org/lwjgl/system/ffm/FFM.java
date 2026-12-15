@@ -35,6 +35,7 @@ import static org.lwjgl.system.ffm.BCUtil.*;
  * <ul>
  *     <li>{@link Configuration#FFM_DEFAULT_NULLABLE_ANNOTATION}</li>
  *     <li>{@link Configuration#FFM_CLANG_SMALLINT_ABI_COMPAT}</li>
+ *     <li>{@link Configuration#FFM_MSVC_HFA_ABI_COMPAT}</li>
  *     <li>{@link Configuration#FFM_UPCALL_ARENA}</li>
  *     <li>{@link Configuration#FFM_UPCALL_EXCEPTION_CATCH}</li>
  *     <li>{@link Configuration#FFM_UPCALL_EXCEPTION_HANDLER}</li>
@@ -326,7 +327,7 @@ public final class FFM {
     public static final Mapping.Boolean bool = jboolean.typedef("bool");
 
     /** The C {@code char} type mapping. */
-    public static final Mapping.Byte cchar = int8_t.typedef("char");
+    public static final Mapping.Byte cchar = (UnsignedABI.unsignedChar() ? uint8_t : int8_t).typedef("char");
 
     /** The C {@code short} type mapping. */
     public static final Mapping.Short cshort = int16_t.typedef("short");
