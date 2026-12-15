@@ -218,8 +218,6 @@ abstract sealed class BCCall
         FF_BY_VALUE,
         /** Needs a type conversion (nullable MemorySegment, string, i2b/b2i) */
         FF_TYPE_CONVERSION,
-        /** Need to pass 2 leading NULL arguments */
-        FF_JNI,
 
         /** Sentinel */
         FF_LAST;

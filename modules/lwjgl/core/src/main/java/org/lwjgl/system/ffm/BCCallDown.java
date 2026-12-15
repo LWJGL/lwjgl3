@@ -86,12 +86,6 @@ final class BCCallDown extends BCCall {
 
         var argLayouts = new ArrayList<MemoryLayout>(parameters.length);
 
-        if (hasJNI()) {
-            argLayouts.add(ValueLayout.ADDRESS);
-            argLayouts.add(ValueLayout.ADDRESS);
-            featureFlags |= FF_JNI.mask;
-        }
-
         for (var i = 0; i < parameters.length; i++) {
             var parameter = parameters[i];
 
@@ -245,7 +239,7 @@ final class BCCallDown extends BCCall {
         var firstVariadic = variadic == null ? -1 : variadic.value();
 
         boolean[] promoted = null;
-        for (int i = hasJNI() ? 2 : 0, p = getVirtualParameterCount(); i < argLayouts.size(); i++) {
+        for (int i = 0, p = getVirtualParameterCount(); i < argLayouts.size(); i++) {
             if (returnAnnotation != null && (i == returnAnnotation.value() || returnOutputAnnotation != null && i == returnOutputAnnotation.value())) {
                 continue;
             }
@@ -305,12 +299,6 @@ final class BCCallDown extends BCCall {
                 "Variadic argument '" + parameter.getName() + "' of " + method + " is " + carrier + ". C promotes it to " + promoted + ", declare it as " + promoted + "."
             );
         }
-    }
-
-    private boolean hasJNI() {
-        return
-            method.getAnnotation(FFMJNI.class) != null ||
-            method.getDeclaringClass().getAnnotation(FFMJNI.class) != null;
     }
 
     private static void injectReturnParameters(ArrayList<MemoryLayout> argLayouts, FFMReturn returnAnnotation, FFMReturn.@Nullable SizeOut returnSizeOutAnnotation) {
@@ -482,12 +470,6 @@ final class BCCallDown extends BCCall {
                         } else {
                             // Pass the function address manually, to avoid bindTo's additional lambda form.
                             bcb.ldc(condyCDataAt(CD_MemorySegment, 1));
-                        }
-
-                        if (hasJNI()) {
-                            bcb
-                                .getstatic(CD_MemorySegment, "NULL", CD_MemorySegment)
-                                .getstatic(CD_MemorySegment, "NULL", CD_MemorySegment);
                         }
 
                         // The linker consumes these before the first C argument.
