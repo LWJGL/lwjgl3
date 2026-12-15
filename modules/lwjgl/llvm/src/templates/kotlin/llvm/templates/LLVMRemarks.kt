@@ -141,7 +141,7 @@ val LLVMRemarks = "LLVMRemarks".nativeClass(
         AutoSize("Buf")..uint64_t("Size")
     )
 
-    IgnoreMissing..LLVMRemarkParserRef(
+    LLVMRemarkParserRef(
         "RemarkParserCreateBitstream",
 
         void.const.p("Buf"),
@@ -173,7 +173,7 @@ val LLVMRemarks = "LLVMRemarks".nativeClass(
     )
 
     // build bug?
-    IgnoreMissing..uint32_t(
+    uint32_t(
         "RemarkVersion",
 
         void()

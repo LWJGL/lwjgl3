@@ -358,7 +358,7 @@ val LLVMCore = "LLVMCore".nativeClass(
     )
 
     split {
-        IgnoreMissing..void(
+        DeprecatedFunction..void(
             "InitializeCore",
 
             LLVMPassRegistryRef("R")
@@ -372,7 +372,7 @@ val LLVMCore = "LLVMCore".nativeClass(
 
         /*===-- Version query -----------------------------------------------------===*/
 
-        IgnoreMissing..void(
+        void(
             "GetVersion",
 
             Check(1)..nullable..unsigned.p("Major"),
@@ -432,20 +432,20 @@ val LLVMCore = "LLVMCore".nativeClass(
             nullable..opaque_p("OpaqueHandle")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "ContextShouldDiscardValueNames",
 
             LLVMContextRef("C")
         )
 
-        IgnoreMissing..void(
+        void(
             "ContextSetDiscardValueNames",
 
             LLVMContextRef("C"),
             LLVMBool("Discard")
         )
 
-        IgnoreMissing..void(
+        DeprecatedFunction..void(
             "ContextSetOpaquePointers",
 
             LLVMContextRef("C"),
@@ -478,7 +478,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Name")..unsigned_int("SLen")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetSyncScopeID",
 
             LLVMContextRef("C"),
@@ -526,7 +526,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMAttributeRef("A")
         )
 
-        IgnoreMissing..LLVMAttributeRef(
+        LLVMAttributeRef(
             "CreateTypeAttribute",
 
             LLVMContextRef("C"),
@@ -534,13 +534,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("type_ref")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "GetTypeAttributeValue",
 
             LLVMAttributeRef("A")
         )
 
-        IgnoreMissing..LLVMAttributeRef(
+        LLVMAttributeRef(
             "CreateConstantRangeAttribute",
 
             LLVMContextRef("C"),
@@ -586,13 +586,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMAttributeRef("A")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "IsTypeAttribute",
 
             LLVMAttributeRef("A")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "GetTypeByName2",
 
             LLVMContextRef("C"),
@@ -639,14 +639,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Ident")..size_t("Len")
         )
 
-        IgnoreMissing..Nonnull..charUTF8.const.p(
+        Nonnull..charUTF8.const.p(
             "GetSourceFileName",
 
             LLVMModuleRef("M"),
             AutoSizeResult..size_t.p("Len")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetSourceFileName",
 
             LLVMModuleRef("M"),
@@ -686,27 +686,27 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Triple")
         )
 
-        IgnoreMissing..LLVMModuleFlagEntry.p(
+        LLVMModuleFlagEntry.p(
             "CopyModuleFlagsMetadata",
 
             LLVMModuleRef("M"),
             Check(1)..size_t.p("Len")
         )
 
-        IgnoreMissing..void(
+        void(
             "DisposeModuleFlagsMetadata",
 
             LLVMModuleFlagEntry.p("Entries")
         )
 
-        IgnoreMissing..LLVMModuleFlagBehavior(
+        LLVMModuleFlagBehavior(
             "ModuleFlagEntriesGetFlagBehavior",
 
             LLVMModuleFlagEntry.p("Entries"),
             unsigned_int("Index")
         )
 
-        IgnoreMissing..Nonnull..charUTF8.const.p(
+        Nonnull..charUTF8.const.p(
             "ModuleFlagEntriesGetKey",
 
             LLVMModuleFlagEntry.p("Entries"),
@@ -714,14 +714,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSizeResult..size_t.p("Len")
         )
 
-        IgnoreMissing..LLVMMetadataRef(
+        LLVMMetadataRef(
             "ModuleFlagEntriesGetMetadata",
 
             LLVMModuleFlagEntry.p("Entries"),
             unsigned_int("Index")
         )
 
-        IgnoreMissing..LLVMMetadataRef(
+        LLVMMetadataRef(
             "GetModuleFlag",
 
             LLVMModuleRef("M"),
@@ -729,7 +729,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Key")..size_t("KeyLen")
         )
 
-        IgnoreMissing..void(
+        void(
             "AddModuleFlag",
 
             LLVMModuleRef("M"),
@@ -759,14 +759,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMModuleRef("M")
         )
 
-        IgnoreMissing..Nonnull..charUTF8.const.p(
+        Nonnull..charUTF8.const.p(
             "GetModuleInlineAsm",
 
             LLVMModuleRef("M"),
             AutoSizeResult..size_t.p("Len")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetModuleInlineAsm2",
 
             LLVMModuleRef("M"),
@@ -774,7 +774,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Asm")..size_t("Len")
         )
 
-        IgnoreMissing..void(
+        void(
             "AppendModuleInlineAsm",
 
             LLVMModuleRef("M"),
@@ -782,7 +782,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Asm")..size_t("Len")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetInlineAsm",
 
             LLVMTypeRef("Ty"),
@@ -796,45 +796,45 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("CanThrow")
         )
 
-        IgnoreMissing..charUTF8.const.p(
+        charUTF8.const.p(
             "GetInlineAsmAsmString",
 
             LLVMValueRef("InlineAsmVal"),
             AutoSizeResult..size_t.p("Len")
         )
 
-        IgnoreMissing..charUTF8.const.p(
+        charUTF8.const.p(
             "GetInlineAsmConstraintString",
 
             LLVMValueRef("InlineAsmVal"),
             AutoSizeResult..size_t.p("Len")
         )
 
-        IgnoreMissing..LLVMInlineAsmDialect(
+        LLVMInlineAsmDialect(
             "GetInlineAsmDialect",
 
             LLVMValueRef("InlineAsmVal")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "GetInlineAsmFunctionType",
 
             LLVMValueRef("InlineAsmVal")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "GetInlineAsmHasSideEffects",
 
             LLVMValueRef("InlineAsmVal")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "GetInlineAsmNeedsAlignedStack",
 
             LLVMValueRef("InlineAsmVal")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "GetInlineAsmCanUnwind",
 
             LLVMValueRef("InlineAsmVal")
@@ -853,31 +853,31 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMNamedMDNodeRef(
+        LLVMNamedMDNodeRef(
             "GetFirstNamedMetadata",
 
             LLVMModuleRef("M")
         )
 
-        IgnoreMissing..LLVMNamedMDNodeRef(
+        LLVMNamedMDNodeRef(
             "GetLastNamedMetadata",
 
             LLVMModuleRef("M")
         )
 
-        IgnoreMissing..LLVMNamedMDNodeRef(
+        LLVMNamedMDNodeRef(
             "GetNextNamedMetadata",
 
             LLVMNamedMDNodeRef("NamedMDNode")
         )
 
-        IgnoreMissing..LLVMNamedMDNodeRef(
+        LLVMNamedMDNodeRef(
             "GetPreviousNamedMetadata",
 
             LLVMNamedMDNodeRef("NamedMDNode")
         )
 
-        IgnoreMissing..LLVMNamedMDNodeRef(
+        LLVMNamedMDNodeRef(
             "GetNamedMetadata",
 
             LLVMModuleRef("M"),
@@ -885,7 +885,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Name")..size_t("NameLen")
         )
 
-        IgnoreMissing..LLVMNamedMDNodeRef(
+        LLVMNamedMDNodeRef(
             "GetOrInsertNamedMetadata",
 
             LLVMModuleRef("M"),
@@ -893,7 +893,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Name")..size_t("NameLen")
         )
 
-        IgnoreMissing..Nonnull..charUTF8.const.p(
+        Nonnull..charUTF8.const.p(
             "GetNamedMetadataName",
 
             LLVMNamedMDNodeRef("NamedMD"),
@@ -925,27 +925,27 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Val")
         )
 
-        IgnoreMissing..charUTF8.const.p(
+        charUTF8.const.p(
             "GetDebugLocDirectory",
 
             LLVMValueRef("Val"),
             AutoSizeResult..unsigned_int.p("Length")
         )
 
-        IgnoreMissing..charUTF8.const.p(
+        charUTF8.const.p(
             "GetDebugLocFilename",
 
             LLVMValueRef("Val"),
             AutoSizeResult..unsigned_int.p("Length")
         )
 
-        IgnoreMissing..unsigned_int(
+        unsigned_int(
             "GetDebugLocLine",
 
             LLVMValueRef("Val")
         )
 
-        IgnoreMissing..unsigned_int(
+        unsigned_int(
             "GetDebugLocColumn",
 
             LLVMValueRef("Val")
@@ -959,7 +959,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("FunctionTy")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetOrInsertFunction",
 
             LLVMModuleRef("M"),
@@ -975,7 +975,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetNamedFunctionWithLength",
 
             LLVMModuleRef("M"),
@@ -1007,7 +1007,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Fn")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetModuleInlineAsm",
 
             LLVMModuleRef("M"),
@@ -1032,7 +1032,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("Ty")
         )
 
-        IgnoreMissing..void(
+        void(
             "DumpType",
 
             LLVMTypeRef("Val")
@@ -1112,7 +1112,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMContextRef("C")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "BFloatTypeInContext",
 
             LLVMContextRef("C")
@@ -1149,7 +1149,7 @@ val LLVMCore = "LLVMCore".nativeClass(
         )
 
         LLVMTypeRef("HalfType", void())
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "BFloatType",
 
             void()
@@ -1269,7 +1269,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("StructTy")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "IsLiteralStruct",
 
             LLVMTypeRef("StructTy")
@@ -1327,13 +1327,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             unsigned_int("AddressSpace")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "PointerTypeIsOpaque",
 
             LLVMTypeRef("Ty")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "PointerTypeInContext",
 
             LLVMContextRef("C"),
@@ -1353,7 +1353,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             unsigned_int("ElementCount")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "ScalableVectorType",
 
             LLVMTypeRef("ElementType"),
@@ -1366,25 +1366,25 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("VectorTy")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetConstantPtrAuthPointer",
 
             LLVMValueRef("PtrAuth")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetConstantPtrAuthKey",
 
             LLVMValueRef("PtrAuth")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetConstantPtrAuthDiscriminator",
 
             LLVMValueRef("PtrAuth")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetConstantPtrAuthAddrDiscriminator",
 
             LLVMValueRef("PtrAuth")
@@ -1402,25 +1402,25 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMContextRef("C")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        DeprecatedFunction..LLVMTypeRef(
             "X86MMXTypeInContext",
 
             LLVMContextRef("C")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "X86AMXTypeInContext",
 
             LLVMContextRef("C")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "TokenTypeInContext",
 
             LLVMContextRef("C")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "MetadataTypeInContext",
 
             LLVMContextRef("C")
@@ -1432,14 +1432,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             void()
         )
         LLVMTypeRef("LabelType", void())
-        IgnoreMissing..LLVMTypeRef("X86MMXType", void())
-        IgnoreMissing..LLVMTypeRef(
+        DeprecatedFunction..LLVMTypeRef("X86MMXType", void())
+        LLVMTypeRef(
             "X86AMXType",
 
             void()
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "TargetExtTypeInContext",
 
             LLVMContextRef("C"),
@@ -1450,32 +1450,32 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("IntParams")..unsigned("IntParamCount")
         )
 
-        IgnoreMissing..charUTF8.const.p(
+        charUTF8.const.p(
             "GetTargetExtTypeName",
 
             LLVMTypeRef("TargetExtTy")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetTargetExtTypeNumTypeParams",
 
             LLVMTypeRef("TargetExtTy")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "GetTargetExtTypeTypeParam",
 
             LLVMTypeRef("TargetExtTy"),
             unsigned("Idx")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetTargetExtTypeNumIntParams",
 
             LLVMTypeRef("TargetExtTy")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetTargetExtTypeIntParam",
 
             LLVMTypeRef("TargetExtTy"),
@@ -1494,14 +1494,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Val")
         )
 
-        IgnoreMissing..Nonnull..charUTF8.const.p(
+        Nonnull..charUTF8.const.p(
             "GetValueName2",
 
             LLVMValueRef("Val"),
             AutoSizeResult..size_t.p("Length")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetValueName2",
 
             LLVMValueRef("Val"),
@@ -1521,13 +1521,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Val")
         )
 
-        IgnoreMissing..LLVMContextRef(
+        LLVMContextRef(
             "GetValueContext",
 
             LLVMValueRef("Val")
         )
 
-        IgnoreMissing..charUTF8.p(
+        charUTF8.p(
             "PrintDbgRecordToString",
 
             LLVMDbgRecordRef("Record")
@@ -1552,26 +1552,12 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Val")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "IsPoison",
 
             LLVMValueRef("Val")
         )
 
-        val postLLVM5 = setOf(
-            "GlobalIFunc",
-            "PoisonValue",
-            "UnaryOperator",
-            "DbgVariableIntrinsic",
-            "DbgLabelInst",
-            "CatchSwitchInst",
-            "CallBrInst",
-            "FreezeInst",
-            "AtomicCmpXchgInst",
-            "AtomicRMWInst",
-            "FenceInst",
-            "ValueAsMetadata",
-        )
         arrayOf(
             "Argument",
             "BasicBlock",
@@ -1671,11 +1657,7 @@ val LLVMCore = "LLVMCore".nativeClass(
                 "IsA$it",
 
                 LLVMValueRef("Val")
-            ).let { func ->
-                if (postLLVM5.contains(it)) {
-                    IgnoreMissing..func
-                }
-            }
+            )
         }
 
         Nonnull..charUTF8.const.p(
@@ -1761,7 +1743,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("Ty")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetPoison",
 
             LLVMTypeRef("Ty")
@@ -1834,7 +1816,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Text")..unsigned_int("SLen")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "ConstFPFromBits",
 
             LLVMTypeRef("Ty"),
@@ -1869,7 +1851,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("DontNullTerminate")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "ConstStringInContext2",
 
             LLVMContextRef("C"),
@@ -1899,7 +1881,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSizeResult..size_t.p("Length")
         )
 
-        IgnoreMissing..Nonnull..char.const.p(
+        Nonnull..char.const.p(
             "GetRawDataValues",
 
             LLVMValueRef("c"),
@@ -1940,7 +1922,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ConstantVals")..uint64_t("Length")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "ConstDataArray",
 
             LLVMTypeRef("ElementTy"),
@@ -1956,7 +1938,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ConstantVals")..unsigned_int("Count")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetAggregateElement",
 
             LLVMValueRef("C"),
@@ -1977,7 +1959,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ScalarConstantVals")..unsigned_int("Size")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "ConstantPtrAuth",
 
             LLVMValueRef("Ptr"),
@@ -2022,7 +2004,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("ConstantVal")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFNeg",
 
             LLVMValueRef("ConstantVal")
@@ -2055,7 +2037,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFAdd",
 
             LLVMValueRef("LHSConstant"),
@@ -2083,105 +2065,105 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFSub",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstMul",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstNSWMul",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstNUWMul",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFMul",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstUDiv",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstExactUDiv",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstSDiv",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstExactSDiv",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFDiv",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstURem",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstSRem",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFRem",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstAnd",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstOr",
 
             LLVMValueRef("LHSConstant"),
@@ -2195,7 +2177,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstICmp",
 
             LLVMIntPredicate("Predicate"),
@@ -2203,7 +2185,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFCmp",
 
             LLVMRealPredicate("Predicate"),
@@ -2211,28 +2193,28 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstShl",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstLShr",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstAShr",
 
             LLVMValueRef("LHSConstant"),
             LLVMValueRef("RHSConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstGEP",
 
             LLVMValueRef("ConstantVal"),
@@ -2240,7 +2222,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ConstantIndices")..unsigned_int("NumIndices")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "ConstGEP2",
 
             LLVMTypeRef("Ty"),
@@ -2249,7 +2231,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ConstantIndices")..unsigned_int("NumIndices")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstInBoundsGEP",
 
             LLVMValueRef("ConstantVal"),
@@ -2257,7 +2239,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ConstantIndices")..unsigned_int("NumIndices")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "ConstInBoundsGEP2",
 
             LLVMTypeRef("Ty"),
@@ -2266,7 +2248,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ConstantIndices")..unsigned_int("NumIndices")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "ConstGEPWithNoWrapFlags",
 
             LLVMTypeRef("Ty"),
@@ -2283,56 +2265,56 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstSExt",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstZExt",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFPTrunc",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFPExt",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstUIToFP",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstSIToFP",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFPToUI",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFPToSI",
 
             LLVMValueRef("ConstantVal"),
@@ -2367,14 +2349,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstZExtOrBitCast",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstSExtOrBitCast",
 
             LLVMValueRef("ConstantVal"),
@@ -2395,7 +2377,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstIntCast",
 
             LLVMValueRef("ConstantVal"),
@@ -2403,14 +2385,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("isSigned")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstFPCast",
 
             LLVMValueRef("ConstantVal"),
             LLVMTypeRef("ToType")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstSelect",
 
             LLVMValueRef("ConstantCondition"),
@@ -2441,7 +2423,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("MaskConstant")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstExtractValue",
 
             LLVMValueRef("AggConstant"),
@@ -2449,7 +2431,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("IdxList")..unsigned_int("NumIdx")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "ConstInsertValue",
 
             LLVMValueRef("AggConstant"),
@@ -2460,20 +2442,20 @@ val LLVMCore = "LLVMCore".nativeClass(
     }
 
     split {
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BlockAddress",
 
             LLVMValueRef("F"),
             LLVMBasicBlockRef("BB")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetBlockAddressFunction",
 
             LLVMValueRef("BlockAddr")
         )
 
-        IgnoreMissing..LLVMBasicBlockRef(
+        LLVMBasicBlockRef(
             "GetBlockAddressBasicBlock",
 
             LLVMValueRef("BlockAddr")
@@ -2553,20 +2535,20 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMDLLStorageClass("Class")
         )
 
-        IgnoreMissing..LLVMUnnamedAddr(
+        LLVMUnnamedAddr(
             "GetUnnamedAddress",
 
             LLVMValueRef("Global")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetUnnamedAddress",
 
             LLVMValueRef("Global"),
             LLVMUnnamedAddr("UnnamedAddr")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "GlobalGetValueType",
 
             LLVMValueRef("Global")
@@ -2598,7 +2580,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             unsigned_int("Bytes")
         )
 
-        IgnoreMissing..void(
+        void(
             "GlobalSetMetadata",
 
             LLVMValueRef("Global"),
@@ -2606,7 +2588,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMMetadataRef("MD")
         )
 
-        IgnoreMissing..void(
+        void(
             "GlobalAddMetadata",
 
             LLVMValueRef("Global"),
@@ -2614,47 +2596,47 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMMetadataRef("MD")
         )
 
-        IgnoreMissing..void(
+        void(
             "GlobalEraseMetadata",
 
             LLVMValueRef("Global"),
             unsigned_int("Kind")
         )
 
-        IgnoreMissing..void(
+        void(
             "GlobalClearMetadata",
 
             LLVMValueRef("Global")
         )
 
-        IgnoreMissing..void(
+        void(
             "GlobalAddDebugInfo",
 
             LLVMValueRef("Global"),
             LLVMMetadataRef("GVE")
         )
 
-        IgnoreMissing..LLVMValueMetadataEntry.p(
+        LLVMValueMetadataEntry.p(
             "GlobalCopyAllMetadata",
 
             LLVMValueRef("Value"),
             Check(1)..size_t.p("NumEntries")
         )
 
-        IgnoreMissing..void(
+        void(
             "DisposeValueMetadataEntries",
 
             LLVMValueMetadataEntry.p("Entries")
         )
 
-        IgnoreMissing..unsigned_int(
+        unsigned_int(
             "ValueMetadataEntriesGetKind",
 
             LLVMValueMetadataEntry.p("Entries"),
             unsigned_int("Index")
         )
 
-        IgnoreMissing..LLVMMetadataRef(
+        LLVMMetadataRef(
             "ValueMetadataEntriesGetMetadata",
 
             LLVMValueMetadataEntry.p("Entries"),
@@ -2685,7 +2667,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetNamedGlobalWithLength",
 
             LLVMModuleRef("M"),
@@ -2788,7 +2770,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("IsExtInit")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "AddAlias",
 
             LLVMModuleRef("M"),
@@ -2797,7 +2779,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "AddAlias2",
 
             LLVMModuleRef("M"),
@@ -2807,7 +2789,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetNamedGlobalAlias",
 
             LLVMModuleRef("M"),
@@ -2815,37 +2797,37 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Name")..size_t("NameLen")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetFirstGlobalAlias",
 
             LLVMModuleRef("M")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetLastGlobalAlias",
 
             LLVMModuleRef("M")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetNextGlobalAlias",
 
             LLVMValueRef("GA")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetPreviousGlobalAlias",
 
             LLVMValueRef("GA")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "AliasGetAliasee",
 
             LLVMValueRef("Alias")
         )
 
-        IgnoreMissing..void(
+        void(
             "AliasSetAliasee",
 
             LLVMValueRef("Alias"),
@@ -2877,7 +2859,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("PersonalityFn")
         )
 
-        IgnoreMissing..unsigned_int(
+        unsigned_int(
             "LookupIntrinsicID",
 
             charUTF8.const.p("Name"),
@@ -2890,7 +2872,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Fn")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetIntrinsicDeclaration",
 
             LLVMModuleRef("Mod"),
@@ -2899,7 +2881,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ParamTypes")..size_t("ParamCount")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "IntrinsicGetType",
 
             LLVMContextRef("Ctx"),
@@ -2908,14 +2890,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("ParamTypes")..size_t("ParamCount")
         )
 
-        IgnoreMissing..charUTF8.const.p(
+        charUTF8.const.p(
             "IntrinsicGetName",
 
             unsigned("ID"),
             AutoSizeResult..Check(1)..size_t.p("NameLength")
         )
 
-        IgnoreMissing..charUTF8.p(
+        charUTF8.p(
             "IntrinsicCopyOverloadedName",
 
             unsigned("ID"),
@@ -2924,7 +2906,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSizeResult..Check(1)..size_t.p("NameLength")
         )
 
-        IgnoreMissing..charUTF8.p(
+        charUTF8.p(
             "IntrinsicCopyOverloadedName2",
 
             LLVMModuleRef("Mod"),
@@ -2934,7 +2916,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSizeResult..Check(1)..size_t.p("NameLength")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "IntrinsicIsOverloaded",
 
             unsigned("ID")
@@ -2966,38 +2948,38 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetPrefixData",
 
             LLVMValueRef("Fn")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "HasPrefixData",
 
             LLVMValueRef("Fn")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetPrefixData",
 
             LLVMValueRef("Fn"),
             LLVMValueRef("prefixData")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetPrologueData",
 
             LLVMValueRef("Fn")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "HasPrologueData",
 
             LLVMValueRef("Fn")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetPrologueData",
 
             LLVMValueRef("Fn"),
@@ -3130,7 +3112,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             unsigned_int("Align")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "AddGlobalIFunc",
 
             LLVMModuleRef("M"),
@@ -3141,7 +3123,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Resolver")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetNamedGlobalIFunc",
 
             LLVMModuleRef("M"),
@@ -3149,56 +3131,56 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Name")..size_t("NameLen")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetFirstGlobalIFunc",
 
             LLVMModuleRef("M")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetLastGlobalIFunc",
 
             LLVMModuleRef("M")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetNextGlobalIFunc",
 
             LLVMValueRef("IFunc")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetPreviousGlobalIFunc",
 
             LLVMValueRef("IFunc")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetGlobalIFuncResolver",
 
             LLVMValueRef("IFunc")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetGlobalIFuncResolver",
 
             LLVMValueRef("IFunc"),
             LLVMValueRef("Resolver")
         )
 
-        IgnoreMissing..void(
+        void(
             "EraseGlobalIFunc",
 
             LLVMValueRef("IFunc")
         )
 
-        IgnoreMissing..void(
+        void(
             "RemoveGlobalIFunc",
 
             LLVMValueRef("IFunc")
         )
 
-        IgnoreMissing..LLVMMetadataRef(
+        LLVMMetadataRef(
             "MDStringInContext2",
 
             LLVMContextRef("C"),
@@ -3206,7 +3188,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Str")..size_t("SLen")
         )
 
-        IgnoreMissing..LLVMMetadataRef(
+        LLVMMetadataRef(
             "MDNodeInContext2",
 
             LLVMContextRef("C"),
@@ -3244,7 +3226,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Vals")..unsigned_int("Count")
         )
 
-        IgnoreMissing..LLVMOperandBundleRef(
+        LLVMOperandBundleRef(
             "CreateOperandBundle",
 
             charUTF8.const.p("Tag"),
@@ -3253,26 +3235,26 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("Args")..unsigned("NumArgs")
         )
 
-        IgnoreMissing..void(
+        void(
             "DisposeOperandBundle",
 
             LLVMOperandBundleRef("Bundle")
         )
 
-        IgnoreMissing..charUTF8.const.p(
+        charUTF8.const.p(
             "GetOperandBundleTag",
 
             LLVMOperandBundleRef("Bundle"),
             AutoSizeResult..size_t.p("Len")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetNumOperandBundleArgs",
 
             LLVMOperandBundleRef("Bundle")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetOperandBundleArgAtIndex",
 
             LLVMOperandBundleRef("Bundle"),
@@ -3403,21 +3385,21 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Fn")
         )
 
-        IgnoreMissing..void(
+        void(
             "InsertExistingBasicBlockAfterInsertBlock",
 
             LLVMBuilderRef("Builder"),
             LLVMBasicBlockRef("BB")
         )
 
-        IgnoreMissing..void(
+        void(
             "AppendExistingBasicBlock",
 
             LLVMValueRef("Fn"),
             LLVMBasicBlockRef("BB")
         )
 
-        IgnoreMissing..LLVMBasicBlockRef(
+        LLVMBasicBlockRef(
             "CreateBasicBlockInContext",
 
             LLVMContextRef("C"),
@@ -3513,7 +3495,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Node")
         )
 
-        IgnoreMissing..LLVMValueMetadataEntry.p(
+        LLVMValueMetadataEntry.p(
             "InstructionGetAllMetadataOtherThanDebugLoc",
 
             LLVMValueRef("Instr"),
@@ -3550,7 +3532,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..void(
+        void(
             "DeleteInstruction",
 
             LLVMValueRef("Inst")
@@ -3568,13 +3550,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "GetICmpSameSign",
 
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetICmpSameSign",
 
             LLVMValueRef("Inst"),
@@ -3599,17 +3581,17 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..LLVMDbgRecordRef("GetFirstDbgRecord", LLVMValueRef("Inst"))
-        IgnoreMissing..LLVMDbgRecordRef("GetLastDbgRecord",  LLVMValueRef("Inst"))
+        LLVMDbgRecordRef("GetFirstDbgRecord", LLVMValueRef("Inst"))
+        LLVMDbgRecordRef("GetLastDbgRecord",  LLVMValueRef("Inst"))
 
-        IgnoreMissing..LLVMDbgRecordRef("GetNextDbgRecord",     LLVMDbgRecordRef("DbgRecord"))
-        IgnoreMissing..LLVMDbgRecordRef("GetPreviousDbgRecord", LLVMDbgRecordRef("DbgRecord"))
+        LLVMDbgRecordRef("GetNextDbgRecord",     LLVMDbgRecordRef("DbgRecord"))
+        LLVMDbgRecordRef("GetPreviousDbgRecord", LLVMDbgRecordRef("DbgRecord"))
 
-        IgnoreMissing..LLVMMetadataRef("DbgRecordGetDebugLoc", LLVMDbgRecordRef("Rec"))
-        IgnoreMissing..LLVMDbgRecordKind("DbgRecordGetKind", LLVMDbgRecordRef("Rec"))
-        IgnoreMissing..LLVMValueRef("DbgVariableRecordGetValue", LLVMDbgRecordRef("Rec"), unsigned("OpIdx"))
-        IgnoreMissing..LLVMMetadataRef("DbgVariableRecordGetVariable", LLVMDbgRecordRef("Rec"))
-        IgnoreMissing..LLVMMetadataRef("DbgVariableRecordGetExpression", LLVMDbgRecordRef("Rec"))
+        LLVMMetadataRef("DbgRecordGetDebugLoc", LLVMDbgRecordRef("Rec"))
+        LLVMDbgRecordKind("DbgRecordGetKind", LLVMDbgRecordRef("Rec"))
+        LLVMValueRef("DbgVariableRecordGetValue", LLVMDbgRecordRef("Rec"), unsigned("OpIdx"))
+        LLVMMetadataRef("DbgVariableRecordGetVariable", LLVMDbgRecordRef("Rec"))
+        LLVMMetadataRef("DbgVariableRecordGetExpression", LLVMDbgRecordRef("Rec"))
 
         unsigned_int(
             "GetNumArgOperands",
@@ -3697,7 +3679,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             AutoSize("K")..unsigned_int("KLen")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "GetCalledFunctionType",
 
             LLVMValueRef("C")
@@ -3709,13 +3691,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Instr")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetNumOperandBundles",
 
             LLVMValueRef("C")
         )
 
-        IgnoreMissing..LLVMOperandBundleRef(
+        LLVMOperandBundleRef(
             "GetOperandBundleAtIndex",
 
             LLVMValueRef("C"),
@@ -3735,13 +3717,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("IsTailCall")
         )
 
-        IgnoreMissing..LLVMTailCallKind(
+        LLVMTailCallKind(
             "GetTailCallKind",
 
             LLVMValueRef("CallInst")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetTailCallKind",
 
             LLVMValueRef("CallInst"),
@@ -3774,19 +3756,19 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBasicBlockRef("B")
         )
 
-        IgnoreMissing..LLVMBasicBlockRef(
+        LLVMBasicBlockRef(
             "GetCallBrDefaultDest",
 
             LLVMValueRef("CallBr")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetCallBrNumIndirectDests",
 
             LLVMValueRef("CallBr")
         )
 
-        IgnoreMissing..LLVMBasicBlockRef(
+        LLVMBasicBlockRef(
             "GetCallBrIndirectDest",
 
             LLVMValueRef("CallBr"),
@@ -3839,14 +3821,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("SwitchInstr")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetSwitchCaseValue",
 
             LLVMValueRef("SwitchInstr"),
             unsigned("i")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetSwitchCaseValue",
 
             LLVMValueRef("SwitchInstr"),
@@ -3873,19 +3855,19 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("InBounds")
         )
 
-        IgnoreMissing..LLVMTypeRef(
+        LLVMTypeRef(
             "GetGEPSourceElementType",
 
             LLVMValueRef("GEP")
         )
 
-        IgnoreMissing..LLVMGEPNoWrapFlags(
+        LLVMGEPNoWrapFlags(
             "GEPGetNoWrapFlags",
 
             LLVMValueRef("GEP")
         )
 
-        IgnoreMissing..void(
+        void(
             "GEPSetNoWrapFlags",
 
             LLVMValueRef("GEP"),
@@ -3949,7 +3931,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             nullable..LLVMValueRef("Instr")
         )
 
-        IgnoreMissing..void(
+        void(
             "PositionBuilderBeforeDbgRecords",
 
             LLVMBuilderRef("Builder"),
@@ -3964,7 +3946,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Instr")
         )
 
-        IgnoreMissing..void(
+        void(
             "PositionBuilderBeforeInstrAndDbgRecords",
 
             LLVMBuilderRef("Builder"),
@@ -4011,47 +3993,47 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBuilderRef("Builder")
         )
 
-        IgnoreMissing..LLVMMetadataRef(
+        LLVMMetadataRef(
             "GetCurrentDebugLocation2",
 
             LLVMBuilderRef("Builder")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetCurrentDebugLocation2",
 
             LLVMBuilderRef("Builder"),
             nullable..LLVMMetadataRef("Loc")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetInstDebugLocation",
 
             LLVMBuilderRef("Builder"),
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..void(
+        void(
             "AddMetadataToInst",
 
             LLVMBuilderRef("Builder"),
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..LLVMMetadataRef(
+        LLVMMetadataRef(
             "BuilderGetDefaultFPMathTag",
 
             LLVMBuilderRef("Builder")
         )
 
-        IgnoreMissing..void(
+        void(
             "BuilderSetDefaultFPMathTag",
 
             LLVMBuilderRef("Builder"),
             nullable..LLVMMetadataRef("FPMathTag")
         )
 
-        IgnoreMissing..LLVMContextRef(
+        LLVMContextRef(
             "GetBuilderContext",
 
             LLVMBuilderRef("Builder")
@@ -4124,7 +4106,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             unsigned_int("NumDests")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCallBr",
 
             LLVMBuilderRef("B"),
@@ -4140,7 +4122,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "BuildInvoke",
 
             LLVMBuilderRef("Builder"),
@@ -4152,7 +4134,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildInvoke2",
 
             LLVMBuilderRef("Builder"),
@@ -4165,7 +4147,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildInvokeWithOperandBundles",
 
             LLVMBuilderRef("Builder"),
@@ -4203,7 +4185,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCleanupRet",
 
             LLVMBuilderRef("B"),
@@ -4211,7 +4193,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBasicBlockRef("BB")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCatchRet",
 
             LLVMBuilderRef("B"),
@@ -4219,7 +4201,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBasicBlockRef("BB")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCatchPad",
 
             LLVMBuilderRef("B"),
@@ -4229,7 +4211,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCleanupPad",
 
             LLVMBuilderRef("B"),
@@ -4239,7 +4221,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCatchSwitch",
 
             LLVMBuilderRef("B"),
@@ -4297,20 +4279,20 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("Val")
         )
 
-        IgnoreMissing..void(
+        void(
             "AddHandler",
 
             LLVMValueRef("CatchSwitch"),
             LLVMBasicBlockRef("Dest")
         )
 
-        IgnoreMissing..unsigned_int(
+        unsigned_int(
             "GetNumHandlers",
 
             LLVMValueRef("CatchSwitch")
         )
 
-        IgnoreMissing..void(
+        void(
             "GetHandlers",
 
             LLVMValueRef("CatchSwitch"),
@@ -4319,14 +4301,14 @@ val LLVMCore = "LLVMCore".nativeClass(
             )..LLVMBasicBlockRef.p("Handlers")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetArgOperand",
 
             LLVMValueRef("Funclet"),
             unsigned_int("i")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetArgOperand",
 
             LLVMValueRef("Funclet"),
@@ -4334,13 +4316,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("value")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "GetParentCatchSwitch",
 
             LLVMValueRef("CatchPad")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetParentCatchSwitch",
 
             LLVMValueRef("CatchPad"),
@@ -4630,42 +4612,42 @@ val LLVMCore = "LLVMCore".nativeClass(
         LLVMBool("GetExact", LLVMValueRef("DivOrShrInst"))
         void("SetExact", LLVMValueRef("DivOrShrInst"), LLVMBool("IsExact"))
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "GetNNeg",
 
             LLVMValueRef("NonNegInst")
         )
-        IgnoreMissing..void(
+        void(
             "SetNNeg",
 
             LLVMValueRef("NonNegInst"),
             LLVMBool("IsNonNeg")
         )
 
-        IgnoreMissing..LLVMFastMathFlags(
+        LLVMFastMathFlags(
             "GetFastMathFlags",
 
             LLVMValueRef("FPMathInst")
         )
-        IgnoreMissing..void(
+        void(
             "SetFastMathFlags",
 
             LLVMValueRef("FPMathInst"),
             LLVMFastMathFlags("FMF")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "CanValueUseFastMathFlags",
 
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "GetIsDisjoint",
 
             LLVMValueRef("Inst")
         )
-        IgnoreMissing..void(
+        void(
             "SetIsDisjoint",
 
             LLVMValueRef("Inst"),
@@ -4697,7 +4679,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildMemSet",
 
             LLVMBuilderRef("B"),
@@ -4707,7 +4689,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             unsigned("Align")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildMemCpy",
 
             LLVMBuilderRef("B"),
@@ -4718,7 +4700,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Size")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildMemMove",
 
             LLVMBuilderRef("B"),
@@ -4753,7 +4735,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("PointerVal")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "BuildLoad",
 
             LLVMBuilderRef("Builder"),
@@ -4761,7 +4743,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildLoad2",
 
             LLVMBuilderRef("Builder"),
@@ -4778,7 +4760,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("Ptr")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "BuildGEP",
 
             LLVMBuilderRef("B"),
@@ -4788,7 +4770,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "BuildInBoundsGEP",
 
             LLVMBuilderRef("B"),
@@ -4798,7 +4780,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "BuildStructGEP",
 
             LLVMBuilderRef("B"),
@@ -4807,7 +4789,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildGEP2",
 
             LLVMBuilderRef("B"),
@@ -4818,7 +4800,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildInBoundsGEP2",
 
             LLVMBuilderRef("B"),
@@ -4829,7 +4811,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildGEPWithNoWrapFlags",
 
             LLVMBuilderRef("B"),
@@ -4841,7 +4823,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMGEPNoWrapFlags("NoWrapFlags")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildStructGEP2",
 
             LLVMBuilderRef("B"),
@@ -4880,13 +4862,13 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("IsVolatile")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "GetWeak",
 
             LLVMValueRef("CmpXchgInst")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetWeak",
 
             LLVMValueRef("CmpXchgInst"),
@@ -4899,20 +4881,20 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMValueRef("MemoryAccessInst")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetOrdering",
 
             LLVMValueRef("MemoryAccessInst"),
             LLVMAtomicOrdering("Ordering")
         )
 
-        IgnoreMissing..LLVMAtomicRMWBinOp(
+        LLVMAtomicRMWBinOp(
             "GetAtomicRMWBinOp",
 
             LLVMValueRef("AtomicRMWInst")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetAtomicRMWBinOp",
 
             LLVMValueRef("AtomicRMWInst"),
@@ -5082,7 +5064,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildIntCast2",
 
             LLVMBuilderRef("Builder"),
@@ -5101,7 +5083,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMOpcode(
+        LLVMOpcode(
             "GetCastOpcode",
 
             LLVMValueRef("Src"),
@@ -5148,7 +5130,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "BuildCall",
 
             LLVMBuilderRef("Builder"),
@@ -5158,7 +5140,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCall2",
 
             LLVMBuilderRef("Builder"),
@@ -5169,7 +5151,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildCallWithOperandBundles",
 
             LLVMBuilderRef("Builder"),
@@ -5249,7 +5231,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildFreeze",
 
             LLVMBuilderRef("Builder"),
@@ -5273,7 +5255,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        DeprecatedFunction..LLVMValueRef(
             "BuildPtrDiff",
 
             LLVMBuilderRef("Builder"),
@@ -5282,7 +5264,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildPtrDiff2",
 
             LLVMBuilderRef("Builder"),
@@ -5301,7 +5283,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             charUTF8.const.p("Name")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildFenceSyncScope",
 
             LLVMBuilderRef("B"),
@@ -5321,7 +5303,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("singleThread")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildAtomicRMWSyncScope",
 
             LLVMBuilderRef("B"),
@@ -5344,7 +5326,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("SingleThread")
         )
 
-        IgnoreMissing..LLVMValueRef(
+        LLVMValueRef(
             "BuildAtomicCmpXchgSyncScope",
 
             LLVMBuilderRef("B"),
@@ -5356,19 +5338,19 @@ val LLVMCore = "LLVMCore".nativeClass(
             unsigned("SSID")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetNumMaskElements",
 
             LLVMValueRef("ShuffleVectorInst")
         )
 
-        IgnoreMissing..int(
+        int(
             "GetUndefMaskElem",
 
             void()
         )
 
-        IgnoreMissing..int(
+        int(
             "GetMaskValue",
 
             LLVMValueRef("ShuffleVectorInst"),
@@ -5388,19 +5370,19 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMBool("SingleThread")
         )
 
-        IgnoreMissing..LLVMBool(
+        LLVMBool(
             "IsAtomic",
 
             LLVMValueRef("Inst")
         )
 
-        IgnoreMissing..unsigned(
+        unsigned(
             "GetAtomicSyncScopeID",
 
             LLVMValueRef("AtomicInst")
         )
 
-        IgnoreMissing..void(
+        void(
             "SetAtomicSyncScopeID",
 
             LLVMValueRef("AtomicInst"),
@@ -5495,7 +5477,7 @@ val LLVMCore = "LLVMCore".nativeClass(
             LLVMMemoryBufferRef("MemBuf")
         )
 
-        IgnoreMissing..LLVMPassRegistryRef(
+        DeprecatedFunction..LLVMPassRegistryRef(
             "GetGlobalPassRegistry",
 
             void()

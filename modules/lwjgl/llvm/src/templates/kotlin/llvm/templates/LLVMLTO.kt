@@ -204,13 +204,13 @@ typedef struct {
         unsigned_int("index")
     )
 
-    IgnoreMissing..unsigned_int(
+    unsigned_int(
         "module_get_num_asm_undef_symbols",
 
         lto_module_t("mod")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "module_get_asm_undef_symbol_name",
 
         lto_module_t("mod"),
@@ -223,7 +223,7 @@ typedef struct {
         lto_module_t("mod")
     )
 
-    IgnoreMissing..lto_bool_t(
+    lto_bool_t(
         "module_get_macho_cputype",
 
         lto_module_t("mod"),
@@ -231,7 +231,7 @@ typedef struct {
         Check(1)..unsigned_int.p("out_cpusubtype")
     )
 
-    IgnoreMissing..lto_bool_t(
+    lto_bool_t(
         "module_has_ctor_dtor",
 
         lto_module_t("mod")
@@ -360,7 +360,7 @@ typedef struct {
         void()
     )
 
-    IgnoreMissing..void(
+    void(
         "set_debug_options",
 
         charUTF8.const.p.const.p("options"),
@@ -374,7 +374,7 @@ typedef struct {
         charUTF8.const.p("options")
     )
 
-    IgnoreMissing..void(
+    void(
         "codegen_debug_options_array",
 
         lto_code_gen_t("cg"),
@@ -402,7 +402,7 @@ typedef struct {
         lto_bool_t("ShouldEmbedUselists")
     )
 
-    IgnoreMissing..lto_input_t(
+    lto_input_t(
         "input_create",
 
         void.const.p("buffer"),
@@ -410,19 +410,19 @@ typedef struct {
         charUTF8.const.p("path")
     )
 
-    IgnoreMissing..void(
+    void(
         "input_dispose",
 
         lto_input_t("input")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "input_get_num_dependent_libraries",
 
         lto_input_t("input")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "input_get_dependent_library",
 
         lto_input_t("input"),
@@ -430,7 +430,7 @@ typedef struct {
         AutoSizeResult..Check(1)..size_t.p("size")
     )
 
-    IgnoreMissing..charUTF8.const.p.const.p(
+    charUTF8.const.p.const.p(
         "runtime_lib_symbols_list",
 
         AutoSizeResult..Check(1)..size_t.p("size")
@@ -630,7 +630,7 @@ typedef struct {
         noPrefix = true
     )
 
-    IgnoreMissing..void(
+    void(
         "thinlto_codegen_set_cache_size_bytes",
 
         thinlto_code_gen_t("cg"),
@@ -639,7 +639,7 @@ typedef struct {
         noPrefix = true
     )
 
-    IgnoreMissing..void(
+    void(
         "thinlto_codegen_set_cache_size_megabytes",
 
         thinlto_code_gen_t("cg"),
@@ -648,7 +648,7 @@ typedef struct {
         noPrefix = true
     )
 
-    IgnoreMissing..void(
+    void(
         "thinlto_codegen_set_cache_size_files",
 
         thinlto_code_gen_t("cg"),

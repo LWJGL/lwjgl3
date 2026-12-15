@@ -107,61 +107,61 @@ val LLVMTargetMachine = "LLVMTargetMachine".nativeClass(
         LLVMTargetRef("T")
     )
 
-    IgnoreMissing..LLVMTargetMachineOptionsRef(
+    LLVMTargetMachineOptionsRef(
         "CreateTargetMachineOptions",
 
         void()
     )
 
-    IgnoreMissing..void(
+    void(
         "DisposeTargetMachineOptions",
 
         LLVMTargetMachineOptionsRef("Options")
     )
 
-    IgnoreMissing..void(
+    void(
         "TargetMachineOptionsSetCPU",
 
         LLVMTargetMachineOptionsRef("Options"),
         charUTF8.const.p("CPU")
     )
 
-    IgnoreMissing..void(
+    void(
         "TargetMachineOptionsSetFeatures",
 
         LLVMTargetMachineOptionsRef("Options"),
         charUTF8.const.p("Features")
     )
 
-    IgnoreMissing..void(
+    void(
         "TargetMachineOptionsSetABI",
 
         LLVMTargetMachineOptionsRef("Options"),
         charUTF8.const.p("ABI")
     )
 
-    IgnoreMissing..void(
+    void(
         "TargetMachineOptionsSetCodeGenOptLevel",
 
         LLVMTargetMachineOptionsRef("Options"),
         LLVMCodeGenOptLevel("Level")
     )
 
-    IgnoreMissing..void(
+    void(
         "TargetMachineOptionsSetRelocMode",
 
         LLVMTargetMachineOptionsRef("Options"),
         LLVMRelocMode("Reloc")
     )
 
-    IgnoreMissing..void(
+    void(
         "TargetMachineOptionsSetCodeModel",
 
         LLVMTargetMachineOptionsRef("Options"),
         LLVMCodeModel("CodeModel")
     )
 
-    IgnoreMissing..LLVMTargetMachineRef(
+    LLVMTargetMachineRef(
         "CreateTargetMachineWithOptions",
 
         LLVMTargetRef("T"),
@@ -224,28 +224,28 @@ val LLVMTargetMachine = "LLVMTargetMachine".nativeClass(
         LLVMBool("VerboseAsm")
     )
 
-    IgnoreMissing..void(
+    void(
         "SetTargetMachineFastISel",
 
         LLVMTargetMachineRef("T"),
         LLVMBool("Enable")
     )
 
-    IgnoreMissing..void(
+    void(
         "SetTargetMachineGlobalISel",
 
         LLVMTargetMachineRef("T"),
         LLVMBool("Enable")
     )
 
-    IgnoreMissing..void(
+    void(
         "SetTargetMachineGlobalISelAbort",
 
         LLVMTargetMachineRef("T"),
         LLVMGlobalISelAbortMode("Mode")
     )
 
-    IgnoreMissing..void(
+    void(
         "SetTargetMachineMachineOutliner",
 
         LLVMTargetMachineRef("T"),
@@ -278,19 +278,19 @@ val LLVMTargetMachine = "LLVMTargetMachine".nativeClass(
         void()
     )
 
-    IgnoreMissing..charUTF8.p(
+    charUTF8.p(
         "NormalizeTargetTriple",
 
         charUTF8.const.p("triple")
     )
 
-    IgnoreMissing..charUTF8.p(
+    charUTF8.p(
         "GetHostCPUName",
 
         void()
     )
 
-    IgnoreMissing..charUTF8.p(
+    charUTF8.p(
         "GetHostCPUFeatures",
 
         void()

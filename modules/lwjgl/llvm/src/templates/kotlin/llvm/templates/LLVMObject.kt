@@ -33,7 +33,7 @@ val LLVMObject = "LLVMObject".nativeClass(
         "BinaryTypeDXcontainer".enum
     )
 
-    IgnoreMissing..LLVMBinaryRef(
+    LLVMBinaryRef(
         "CreateBinary",
 
         LLVMMemoryBufferRef("MemBuf"),
@@ -41,25 +41,25 @@ val LLVMObject = "LLVMObject".nativeClass(
         Check(1)..charUTF8.p.p("ErrorMessage")
     )
 
-    IgnoreMissing..void(
+    void(
         "DisposeBinary",
 
         LLVMBinaryRef("BR")
     )
 
-    IgnoreMissing..LLVMMemoryBufferRef(
+    LLVMMemoryBufferRef(
         "BinaryCopyMemoryBuffer",
 
         LLVMBinaryRef("BR")
     )
 
-    IgnoreMissing..LLVMBinaryType(
+    LLVMBinaryType(
         "BinaryGetType",
 
         LLVMBinaryRef("BR")
     )
 
-    IgnoreMissing..LLVMBinaryRef(
+    LLVMBinaryRef(
         "MachOUniversalBinaryCopyObjectForArch",
 
         LLVMBinaryRef("BR"),
@@ -68,162 +68,162 @@ val LLVMObject = "LLVMObject".nativeClass(
         Check(1)..charUTF8.p.p("ErrorMessage")
     )
 
-    IgnoreMissing..LLVMSectionIteratorRef(
+    LLVMSectionIteratorRef(
         "ObjectFileCopySectionIterator",
 
         LLVMBinaryRef("BR")
     )
 
-    IgnoreMissing..LLVMBool(
+    LLVMBool(
         "ObjectFileIsSectionIteratorAtEnd",
 
         LLVMBinaryRef("BR"),
         LLVMSectionIteratorRef("SI")
     )
 
-    IgnoreMissing..LLVMSymbolIteratorRef(
+    LLVMSymbolIteratorRef(
         "ObjectFileCopySymbolIterator",
 
         LLVMBinaryRef("BR")
     )
 
-    IgnoreMissing..LLVMBool(
+    LLVMBool(
         "ObjectFileIsSymbolIteratorAtEnd",
 
         LLVMBinaryRef("BR"),
         LLVMSymbolIteratorRef("SI")
     )
 
-    IgnoreMissing..void(
+    void(
         "DisposeSectionIterator",
 
         LLVMSectionIteratorRef("SI")
     )
 
-    IgnoreMissing..void(
+    void(
         "MoveToNextSection",
 
         LLVMSectionIteratorRef("SI")
     )
 
-    IgnoreMissing..void(
+    void(
         "MoveToContainingSection",
 
         LLVMSectionIteratorRef("Sect"),
         LLVMSymbolIteratorRef("Sym")
     )
 
-    IgnoreMissing..void(
+    void(
         "DisposeSymbolIterator",
 
         LLVMSymbolIteratorRef("SI")
     )
 
-    IgnoreMissing..void(
+    void(
         "MoveToNextSymbol",
 
         LLVMSymbolIteratorRef("SI")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetSectionName",
 
         LLVMSectionIteratorRef("SI")
     )
 
-    IgnoreMissing..uint64_t(
+    uint64_t(
         "GetSectionSize",
 
         LLVMSectionIteratorRef("SI")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetSectionContents",
 
         LLVMSectionIteratorRef("SI")
     )
 
-    IgnoreMissing..uint64_t(
+    uint64_t(
         "GetSectionAddress",
 
         LLVMSectionIteratorRef("SI")
     )
 
-    IgnoreMissing..LLVMBool(
+    LLVMBool(
         "GetSectionContainsSymbol",
 
         LLVMSectionIteratorRef("SI"),
         LLVMSymbolIteratorRef("Sym")
     )
 
-    IgnoreMissing..LLVMRelocationIteratorRef(
+    LLVMRelocationIteratorRef(
         "GetRelocations",
 
         LLVMSectionIteratorRef("Section")
     )
 
-    IgnoreMissing..void(
+    void(
         "DisposeRelocationIterator",
 
         LLVMRelocationIteratorRef("RI")
     )
 
-    IgnoreMissing..LLVMBool(
+    LLVMBool(
         "IsRelocationIteratorAtEnd",
 
         LLVMSectionIteratorRef("Section"),
         LLVMRelocationIteratorRef("RI")
     )
 
-    IgnoreMissing..void(
+    void(
         "MoveToNextRelocation",
 
         LLVMRelocationIteratorRef("RI")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetSymbolName",
 
         LLVMSymbolIteratorRef("SI")
     )
 
-    IgnoreMissing..uint64_t(
+    uint64_t(
         "GetSymbolAddress",
 
         LLVMSymbolIteratorRef("SI")
     )
 
-    IgnoreMissing..uint64_t(
+    uint64_t(
         "GetSymbolSize",
 
         LLVMSymbolIteratorRef("SI")
     )
 
-    IgnoreMissing..uint64_t(
+    uint64_t(
         "GetRelocationOffset",
 
         LLVMRelocationIteratorRef("RI")
     )
 
-    IgnoreMissing..LLVMSymbolIteratorRef(
+    LLVMSymbolIteratorRef(
         "GetRelocationSymbol",
 
         LLVMRelocationIteratorRef("RI")
     )
 
-    IgnoreMissing..uint64_t(
+    uint64_t(
         "GetRelocationType",
 
         LLVMRelocationIteratorRef("RI")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetRelocationTypeName",
 
         LLVMRelocationIteratorRef("RI")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "GetRelocationValueString",
 
         LLVMRelocationIteratorRef("RI")

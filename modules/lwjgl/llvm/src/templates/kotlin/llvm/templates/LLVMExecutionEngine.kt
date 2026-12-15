@@ -236,7 +236,7 @@ val LLVMExecutionEngine = "LLVMExecutionEngine".nativeClass(
         charUTF8.const.p("Name")
     )
 
-    IgnoreMissing..LLVMBool(
+    LLVMBool(
         "ExecutionEngineGetErrMsg",
 
         LLVMExecutionEngineRef("EE"),
@@ -259,8 +259,8 @@ val LLVMExecutionEngine = "LLVMExecutionEngine".nativeClass(
         LLVMMCJITMemoryManagerRef("MM")
     )
 
-    IgnoreMissing..LLVMJITEventListenerRef("CreateGDBRegistrationListener", void())
-    IgnoreMissing..LLVMJITEventListenerRef("CreateIntelJITEventListener", void())
-    IgnoreMissing..LLVMJITEventListenerRef("CreateOProfileJITEventListener", void())
-    IgnoreMissing..LLVMJITEventListenerRef("CreatePerfJITEventListener", void())
+    LLVMJITEventListenerRef("CreateGDBRegistrationListener", void())
+    LLVMJITEventListenerRef("CreateIntelJITEventListener", void())
+    LLVMJITEventListenerRef("CreateOProfileJITEventListener", void())
+    LLVMJITEventListenerRef("CreatePerfJITEventListener", void())
 }

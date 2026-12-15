@@ -27,7 +27,7 @@ val LLVMError = "LLVMError".nativeClass(
         LLVMErrorRef("Err")
     )
 
-    IgnoreMissing..void(
+    void(
         "CantFail",
 
         LLVMErrorRef("Err")
@@ -51,7 +51,7 @@ val LLVMError = "LLVMError".nativeClass(
         void()
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "CreateStringError",
 
         charUTF8.const.p("ErrMsg")

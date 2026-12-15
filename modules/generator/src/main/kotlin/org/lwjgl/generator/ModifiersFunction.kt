@@ -72,11 +72,26 @@ class Variadic(val firstVariadicArg: Int) : FunctionModifier {
 }
 
 /**
+ * Marks all generated static overloads with `@Deprecated` when a function is retained for compatibility with older native libraries.
+ * The FFM interface and symbol lookup are unaffected.
+ */
+object DeprecatedFunction : FunctionModifier {
+    override val isSpecial = false
+}
+
+/**
  * Resolves the function when building capabilities, but allows the extension to be supported if the function is missing.
  * Simple bindings resolve symbols lazily and do not need this modifier.
  */
 object IgnoreMissing : FunctionModifier {
     override val isSpecial = false
+
+    override fun validate(func: Func) {
+        val capabilities = func.nativeClass.binding?.apiCapabilities
+        require(capabilities == APICapabilities.JNI_CAPABILITIES || capabilities == APICapabilities.JAVA_CAPABILITIES) {
+            "IgnoreMissing requires a capability-based binding: ${func.name}"
+        }
+    }
 }
 
 /** Defines an expression that should be passed to the getInstance() method. */

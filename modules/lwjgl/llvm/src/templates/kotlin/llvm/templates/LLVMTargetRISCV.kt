@@ -16,7 +16,6 @@ val LLVMTargetRISCV = "LLVMTargetRISCV".nativeClass(
     void("InitializeRISCVTargetInfo",   void())
     void("InitializeRISCVTarget",       void())
     void("InitializeRISCVTargetMC",     void())
-    IgnoreMissing..
     void("InitializeRISCVTargetMCA",    void())
     void("InitializeRISCVAsmPrinter",   void())
     void("InitializeRISCVAsmParser",    void())

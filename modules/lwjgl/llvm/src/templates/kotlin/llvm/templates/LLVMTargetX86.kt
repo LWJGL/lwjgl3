@@ -16,7 +16,6 @@ val LLVMTargetX86 = "LLVMTargetX86".nativeClass(
     void("InitializeX86TargetInfo",   void())
     void("InitializeX86Target",       void())
     void("InitializeX86TargetMC",     void())
-    IgnoreMissing..
     void("InitializeX86TargetMCA",    void())
     void("InitializeX86AsmPrinter",   void())
     void("InitializeX86AsmParser",    void())

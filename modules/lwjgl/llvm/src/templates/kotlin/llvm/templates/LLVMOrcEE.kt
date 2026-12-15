@@ -13,7 +13,7 @@ val LLVMOrcEE = "LLVMOrcEE".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcCreateObjectLinkingLayerWithInProcessMemoryManager",
 
         Check(1)..LLVMOrcObjectLayerRef.p("Result"),
@@ -26,14 +26,14 @@ val LLVMOrcEE = "LLVMOrcEE".nativeClass(
         LLVMOrcExecutionSessionRef("ES")
     )
 
-    IgnoreMissing..LLVMOrcObjectLayerRef(
+    LLVMOrcObjectLayerRef(
         "OrcCreateRTDyldObjectLinkingLayerWithSectionMemoryManagerReserveAlloc",
 
         LLVMOrcExecutionSessionRef("ES"),
         LLVMBool("ReserveAlloc")
     )
 
-    IgnoreMissing..LLVMOrcObjectLayerRef(
+    LLVMOrcObjectLayerRef(
         "OrcCreateRTDyldObjectLinkingLayerWithMCJITMemoryManagerLikeCallbacks",
 
         LLVMOrcExecutionSessionRef("ES"),

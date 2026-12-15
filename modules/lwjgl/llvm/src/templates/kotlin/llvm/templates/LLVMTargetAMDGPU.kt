@@ -16,7 +16,6 @@ val LLVMTargetAMDGPU = "LLVMTargetAMDGPU".nativeClass(
     void("InitializeAMDGPUTargetInfo",   void())
     void("InitializeAMDGPUTarget",       void())
     void("InitializeAMDGPUTargetMC",     void())
-    IgnoreMissing..
     void("InitializeAMDGPUTargetMCA",    void())
     void("InitializeAMDGPUAsmPrinter",   void())
     void("InitializeAMDGPUAsmParser",    void())

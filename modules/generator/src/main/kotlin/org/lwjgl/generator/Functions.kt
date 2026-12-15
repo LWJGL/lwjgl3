@@ -620,6 +620,7 @@ class Func(
                 if (params.isEmpty()) "void" else params.joinToString(", ") { "${it.toNativeType(null)} ${it.name}" }
             })}".toJavaDoc()
         })
+        if (has<DeprecatedFunction>()) println("$t@Deprecated")
     }
 
     /** This is where we start generating java code. */

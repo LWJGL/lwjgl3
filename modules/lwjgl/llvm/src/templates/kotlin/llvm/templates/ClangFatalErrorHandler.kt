@@ -13,6 +13,6 @@ val ClangFatalErrorHandler = "ClangFatalErrorHandler".nativeClass(
     prefixMethod = "clang_",
     binding = CLANG_BINDING_DELEGATE
 ) {
-    IgnoreMissing..void("install_aborting_llvm_fatal_error_handler", void())
-    IgnoreMissing..void("uninstall_llvm_fatal_error_handler", void())
+    void("install_aborting_llvm_fatal_error_handler", void())
+    void("uninstall_llvm_fatal_error_handler", void())
 }

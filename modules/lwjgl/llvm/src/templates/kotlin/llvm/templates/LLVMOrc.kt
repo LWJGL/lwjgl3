@@ -69,7 +69,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMOrcSymbolStringPoolEntryRef("S")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcExecutionSessionLookup",
 
         LLVMOrcExecutionSessionRef("ES"),
@@ -125,7 +125,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMOrcMaterializationUnitRef("MU")
     )
 
-    IgnoreMissing..LLVMOrcMaterializationUnitRef(
+    LLVMOrcMaterializationUnitRef(
         "OrcCreateCustomMaterializationUnit",
 
         charUTF8.const.p("Name"),
@@ -145,7 +145,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         AutoSize("Syms")..size_t("NumPairs")
     )
 
-    IgnoreMissing..LLVMOrcMaterializationUnitRef(
+    LLVMOrcMaterializationUnitRef(
         "OrcLazyReexports",
 
         LLVMOrcLazyCallThroughManagerRef("LCTM"),
@@ -155,57 +155,57 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         AutoSize("CallableAliases")..size_t("NumPairs")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcDisposeMaterializationResponsibility",
 
         LLVMOrcMaterializationResponsibilityRef("MR")
     )
 
-    IgnoreMissing..LLVMOrcJITDylibRef(
+    LLVMOrcJITDylibRef(
         "OrcMaterializationResponsibilityGetTargetDylib",
 
         LLVMOrcMaterializationResponsibilityRef("MR")
     )
 
-    IgnoreMissing..LLVMOrcExecutionSessionRef(
+    LLVMOrcExecutionSessionRef(
         "OrcMaterializationResponsibilityGetExecutionSession",
 
         LLVMOrcMaterializationResponsibilityRef("MR")
     )
 
-    IgnoreMissing..LLVMOrcCSymbolFlagsMapPairs(
+    LLVMOrcCSymbolFlagsMapPairs(
         "OrcMaterializationResponsibilityGetSymbols",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
         AutoSizeResult..Check(1)..size_t.p("NumPairs")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcDisposeCSymbolFlagsMap",
 
         LLVMOrcCSymbolFlagsMapPairs("Pairs")
     )
 
-    IgnoreMissing..LLVMOrcSymbolStringPoolEntryRef(
+    LLVMOrcSymbolStringPoolEntryRef(
         "OrcMaterializationResponsibilityGetInitializerSymbol",
 
         LLVMOrcMaterializationResponsibilityRef("MR")
     )
 
-    IgnoreMissing..LLVMOrcSymbolStringPoolEntryRef.p(
+    LLVMOrcSymbolStringPoolEntryRef.p(
         "OrcMaterializationResponsibilityGetRequestedSymbols",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
         AutoSizeResult..Check(1)..size_t.p("NumSymbols")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcDisposeSymbols",
 
         Unsafe..LLVMOrcSymbolStringPoolEntryRef.p("Symbols")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcMaterializationResponsibilityNotifyResolved",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
@@ -213,7 +213,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         AutoSize("Symbols")..size_t("NumPairs")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcMaterializationResponsibilityNotifyEmitted",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
@@ -221,7 +221,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         AutoSize("SymbolDepGroups")..size_t("NumSymbolDepGroups")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcMaterializationResponsibilityDefineMaterializing",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
@@ -229,20 +229,20 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         AutoSize("Pairs")..size_t("NumPairs")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcMaterializationResponsibilityFailMaterialization",
 
         LLVMOrcMaterializationResponsibilityRef("MR")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcMaterializationResponsibilityReplace",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
         LLVMOrcMaterializationUnitRef("MU")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcMaterializationResponsibilityDelegate",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
@@ -251,7 +251,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         Check(1)..LLVMOrcMaterializationResponsibilityRef.p("Result")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "OrcMaterializationResponsibilityAddDependencies",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
@@ -260,7 +260,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         AutoSize("Dependencies")..size_t("NumPairs")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "OrcMaterializationResponsibilityAddDependenciesForAll",
 
         LLVMOrcMaterializationResponsibilityRef("MR"),
@@ -330,7 +330,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         nullable..LLVMOrcDisposeCAPIDefinitionGeneratorFunction("Dispose")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcLookupStateContinueLookup",
 
         LLVMOrcLookupStateRef("S"),
@@ -346,7 +346,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         nullable..opaque_p("FilterCtx")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcCreateDynamicLibrarySearchGeneratorForPath",
 
         Check(1)..LLVMOrcDefinitionGeneratorRef.p("Result"),
@@ -356,7 +356,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         nullable..opaque_p("FilterCtx")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcCreateStaticLibrarySearchGeneratorForPath",
 
         Check(1)..LLVMOrcDefinitionGeneratorRef.p("Result"),
@@ -395,7 +395,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMOrcThreadSafeModuleRef("TSM")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcThreadSafeModuleWithModuleDo",
 
         LLVMOrcThreadSafeModuleRef("TSM"),
@@ -421,20 +421,20 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMOrcJITTargetMachineBuilderRef("JTMB")
     )
 
-    IgnoreMissing..charUTF8.p(
+    charUTF8.p(
         "OrcJITTargetMachineBuilderGetTargetTriple",
 
         LLVMOrcJITTargetMachineBuilderRef("JTMB")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcJITTargetMachineBuilderSetTargetTriple",
 
         LLVMOrcJITTargetMachineBuilderRef("JTMB"),
         charUTF8.const.p("TargetTriple")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcObjectLayerAddObjectFile",
 
         LLVMOrcObjectLayerRef("ObjLayer"),
@@ -442,7 +442,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMMemoryBufferRef("ObjBuffer")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcObjectLayerAddObjectFileWithRT",
 
         LLVMOrcObjectLayerRef("ObjLayer"),
@@ -450,7 +450,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMMemoryBufferRef("ObjBuffer")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcObjectLayerEmit",
 
         LLVMOrcObjectLayerRef("ObjLayer"),
@@ -464,7 +464,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMOrcObjectLayerRef("ObjLayer")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcIRTransformLayerEmit",
 
         LLVMOrcIRTransformLayerRef("IRTransformLayer"),
@@ -472,7 +472,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         LLVMOrcThreadSafeModuleRef("TSM")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcIRTransformLayerSetTransform",
 
         LLVMOrcIRTransformLayerRef("IRTransformLayer"),
@@ -480,7 +480,7 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         opaque_p("Ctx")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcObjectTransformLayerSetTransform",
 
         LLVMOrcObjectTransformLayerRef("ObjTransformLayer"),
@@ -488,19 +488,19 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         opaque_p("Ctx")
     )
 
-    IgnoreMissing..LLVMOrcIndirectStubsManagerRef(
+    LLVMOrcIndirectStubsManagerRef(
         "OrcCreateLocalIndirectStubsManager",
 
         charUTF8.const.p("TargetTriple")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcDisposeIndirectStubsManager",
 
         LLVMOrcIndirectStubsManagerRef("ISM")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcCreateLocalLazyCallThroughManager",
 
         charUTF8.const.p("TargetTriple"),
@@ -509,26 +509,26 @@ val LLVMOrc = "LLVMOrc".nativeClass(
         Check(1)..LLVMOrcLazyCallThroughManagerRef.p("LCTM")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcDisposeLazyCallThroughManager",
 
         LLVMOrcLazyCallThroughManagerRef("LCTM")
     )
 
-    IgnoreMissing..LLVMOrcDumpObjectsRef(
+    LLVMOrcDumpObjectsRef(
         "OrcCreateDumpObjects",
 
         charUTF8.const.p("DumpDir"),
         charUTF8.const.p("IdentifierOverride")
     )
 
-    IgnoreMissing..void(
+    void(
         "OrcDisposeDumpObjects",
 
         LLVMOrcDumpObjectsRef("DumpObjects")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "OrcDumpObjects_CallOperator",
 
         LLVMOrcDumpObjectsRef("DumpObjects"),

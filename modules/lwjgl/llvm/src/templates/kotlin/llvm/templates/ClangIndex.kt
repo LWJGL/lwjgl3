@@ -1088,7 +1088,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXIndex("index")
     )
 
-    IgnoreMissing..CXIndex(
+    CXIndex(
         "createIndexWithOptions",
 
         CXIndexOptions.const.p("options")
@@ -1107,7 +1107,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXIndex("index")
     )
 
-    IgnoreMissing..void(
+    void(
         "CXIndex_setInvocationEmissionPathOption",
 
         CXIndex("index"),
@@ -1147,7 +1147,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         charUTF8.const.p("file_name")
     )
 
-    IgnoreMissing..char.const.p(
+    char.const.p(
         "getFileContents",
 
         CXTranslationUnit("tu"),
@@ -1162,7 +1162,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         nullable..CXFile("file2")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "File_tryGetRealPathName",
 
         CXFile("file")
@@ -1177,7 +1177,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXSourceLocation("loc2")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "isBeforeInTranslationUnit",
 
         CXSourceLocation("loc1"),
@@ -1652,7 +1652,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursorKind("kind")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "isInvalidDeclaration",
 
         CXCursor("cursor")
@@ -1748,19 +1748,19 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXPlatformAvailability.p("availability")
     )
 
-    IgnoreMissing..CXCursor(
+    CXCursor(
         "Cursor_getVarDeclInitializer",
 
         CXCursor("cursor")
     )
 
-    IgnoreMissing..int(
+    int(
         "Cursor_hasVarDeclGlobalStorage",
 
         CXCursor("cursor")
     )
 
-    IgnoreMissing..int(
+    int(
         "Cursor_hasVarDeclExternalStorage",
 
         CXCursor("cursor")
@@ -1772,7 +1772,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("cursor")
     )
 
-    IgnoreMissing..CXTLSKind(
+    CXTLSKind(
         "getCursorTLSKind",
 
         CXCursor("cursor")
@@ -2019,13 +2019,13 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXType("T")
     )
 
-    IgnoreMissing..CXType(
+    CXType(
         "getUnqualifiedType",
 
         CXType("CT")
     )
 
-    IgnoreMissing..CXType(
+    CXType(
         "getNonReferenceType",
 
         CXType("CT")
@@ -2086,32 +2086,32 @@ val ClangIndex = "ClangIndex".nativeClass(
         unsigned("i")
     )
 
-    IgnoreMissing..CXType(
+    CXType(
         "Type_getObjCObjectBaseType",
 
         CXType("T")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "Type_getNumObjCProtocolRefs",
 
         CXType("T")
     )
 
-    IgnoreMissing..CXCursor(
+    CXCursor(
         "Type_getObjCProtocolDecl",
 
         CXType("T"),
         unsigned("i")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "Type_getNumObjCTypeArgs",
 
         CXType("T")
     )
 
-    IgnoreMissing..CXType(
+    CXType(
         "Type_getObjCTypeArg",
 
         CXType("T"),
@@ -2178,7 +2178,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXType("T")
     )
 
-    IgnoreMissing..CXTypeNullabilityKind(
+    CXTypeNullabilityKind(
         "Type_getNullability",
 
         CXType("T")
@@ -2209,13 +2209,13 @@ val ClangIndex = "ClangIndex".nativeClass(
         charUTF8.const.p("S")
     )
 
-    IgnoreMissing..CXType(
+    CXType(
         "Type_getModifiedType",
 
         CXType("T")
     )
 
-    IgnoreMissing..CXType(
+    CXType(
         "Type_getValueType",
 
         CXType("CT")
@@ -2233,13 +2233,13 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("C")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "Cursor_isAnonymousRecordDecl",
 
         CXCursor("C")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "Cursor_isInlineNamespace",
 
         CXCursor("C")
@@ -2270,7 +2270,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("cursor")
     )
 
-    IgnoreMissing..long_long(
+    long_long(
         "getOffsetOfBase",
 
         CXCursor("Parent"),
@@ -2283,13 +2283,13 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("cursor")
     )
 
-    IgnoreMissing..CX_BinaryOperatorKind(
+    CX_BinaryOperatorKind(
         "Cursor_getBinaryOpcode",
 
         CXCursor("cursor")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "Cursor_getBinaryOpcodeStr",
 
         CX_BinaryOperatorKind("Op")
@@ -2389,14 +2389,14 @@ val ClangIndex = "ClangIndex".nativeClass(
         unsigned("options")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "PrintingPolicy_getProperty",
 
         CXPrintingPolicy("Policy"),
         CXPrintingPolicyProperty("Property")
     )
 
-    IgnoreMissing..void(
+    void(
         "PrintingPolicy_setProperty",
 
         CXPrintingPolicy("Policy"),
@@ -2404,33 +2404,33 @@ val ClangIndex = "ClangIndex".nativeClass(
         unsigned("Value")
     )
 
-    IgnoreMissing..CXPrintingPolicy(
+    CXPrintingPolicy(
         "getCursorPrintingPolicy",
 
         CXCursor("cursor")
     )
 
-    IgnoreMissing..void(
+    void(
         "PrintingPolicy_dispose",
 
         CXPrintingPolicy("Policy")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getCursorPrettyPrinted",
 
         CXCursor("Cursor"),
         CXPrintingPolicy("Policy")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getTypePrettyPrinted",
 
         CXType("CT"),
         CXPrintingPolicy("cxPolicy")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getFullyQualifiedName",
 
         CXType("CT"),
@@ -2493,13 +2493,13 @@ val ClangIndex = "ClangIndex".nativeClass(
         unsigned("reserved")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "Cursor_getObjCPropertyGetterName",
 
         CXCursor("C")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "Cursor_getObjCPropertySetterName",
 
         CXCursor("C")
@@ -2562,37 +2562,37 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("cursor")
     )
 
-    IgnoreMissing..CXStringSet.p(
+    CXStringSet.p(
         "Cursor_getObjCManglings",
 
         CXCursor("cursor")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "Cursor_getGCCAssemblyTemplate",
 
         CXCursor("Cursor")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "Cursor_isGCCAssemblyHasGoto",
 
         CXCursor("Cursor")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "Cursor_getGCCAssemblyNumOutputs",
 
         CXCursor("Cursor")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "Cursor_getGCCAssemblyNumInputs",
 
         CXCursor("Cursor")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "Cursor_getGCCAssemblyInput",
 
         CXCursor("Cursor"),
@@ -2601,7 +2601,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         nullable..CXCursor.p("Expr")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "Cursor_getGCCAssemblyOutput",
 
         CXCursor("Cursor"),
@@ -2610,20 +2610,20 @@ val ClangIndex = "ClangIndex".nativeClass(
         nullable..CXCursor.p("Expr")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "Cursor_getGCCAssemblyNumClobbers",
 
         CXCursor("Cursor")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "Cursor_getGCCAssemblyClobber",
 
         CXCursor("Cursor"),
         unsigned("Index")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "Cursor_isGCCAssemblyVolatile",
 
         CXCursor("Cursor")
@@ -2723,7 +2723,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("C")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "CXXMethod_isDeleted",
 
         CXCursor("C")
@@ -2747,25 +2747,25 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("C")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "CXXMethod_isCopyAssignmentOperator",
 
         CXCursor("C")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "CXXMethod_isMoveAssignmentOperator",
 
         CXCursor("C")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "CXXMethod_isExplicit",
 
         CXCursor("C")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "CXXRecord_isAbstract",
 
         CXCursor("C")
@@ -2803,7 +2803,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         unsigned("PieceIndex")
     )
 
-    IgnoreMissing..CXToken.p(
+    CXToken.p(
         "getToken",
 
         CXTranslationUnit("TU"),
@@ -2962,14 +2962,14 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXCursor("cursor")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "getCompletionNumFixIts",
 
         CXCodeCompleteResults.p("results"),
         unsigned("completion_index")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getCompletionFixIt",
 
         CXCodeCompleteResults.p("results"),
@@ -3116,26 +3116,26 @@ val ClangIndex = "ClangIndex".nativeClass(
         CXEvalResult("E")
     )
 
-    IgnoreMissing..CXRemapping(
+    CXRemapping(
         "getRemappings",
 
         charUTF8.const.p("path")
     )
 
-    IgnoreMissing..CXRemapping(
+    CXRemapping(
         "getRemappingsFromFileList",
 
         charUTF8.const.p.p("filePaths"),
         AutoSize("filePaths")..unsigned("numFiles")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "remap_getNumFiles",
 
         CXRemapping("Remapping")
     )
 
-    IgnoreMissing..void(
+    void(
         "remap_getFilenames",
 
         CXRemapping("Remapping"),
@@ -3144,7 +3144,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         nullable..CXString.p("transformed")
     )
 
-    IgnoreMissing..void(
+    void(
         "remap_dispose",
 
         CXRemapping("Remapping")
@@ -3322,7 +3322,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         nullable..CXClientData("client_data")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "visitCXXBaseClasses",
 
         CXType("T"),
@@ -3330,7 +3330,7 @@ val ClangIndex = "ClangIndex".nativeClass(
         nullable..CXClientData("client_data")
     )
 
-    IgnoreMissing..unsignedb(
+    unsignedb(
         "visitCXXMethods",
 
         CXType("T"),
@@ -3338,25 +3338,25 @@ val ClangIndex = "ClangIndex".nativeClass(
         nullable..CXClientData("client_data")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getBinaryOperatorKindSpelling",
 
         CXBinaryOperatorKind("kind")
     )
 
-    IgnoreMissing..CXBinaryOperatorKind(
+    CXBinaryOperatorKind(
         "getCursorBinaryOperatorKind",
 
         CXCursor("cursor")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getUnaryOperatorKindSpelling",
 
         CXUnaryOperatorKind("kind")
     )
 
-    IgnoreMissing..CXUnaryOperatorKind(
+    CXUnaryOperatorKind(
         "getCursorUnaryOperatorKind",
 
         CXCursor("cursor")

@@ -255,27 +255,27 @@ val ClangDocumentation = "ClangDocumentation".nativeClass(
         CXComment("Comment")
     )
 
-    IgnoreMissing..CXErrorCode(
+    CXErrorCode(
         "createAPISet",
 
         CXTranslationUnit("tu"),
         Check(1)..CXAPISet.p("out_api")
     )
 
-    IgnoreMissing..void(
+    void(
         "disposeAPISet",
 
         CXAPISet("api")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getSymbolGraphForUSR",
 
         charUTF8.const.p("usr"),
         CXAPISet("api")
     )
 
-    IgnoreMissing..CXString(
+    CXString(
         "getSymbolGraphForCursor",
 
         CXCursor("cursor")

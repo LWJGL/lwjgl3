@@ -14,13 +14,13 @@ val ClangRewrite = "ClangRewrite".nativeClass(
     binding = CLANG_BINDING_DELEGATE
 ) {
     nativeImport("clang-c/Rewrite.h")
-    IgnoreMissing..CXRewriter(
+    CXRewriter(
         "create",
 
         CXTranslationUnit("TU")
     )
 
-    IgnoreMissing..void(
+    void(
         "insertTextBefore",
 
         CXRewriter("Rew"),
@@ -28,7 +28,7 @@ val ClangRewrite = "ClangRewrite".nativeClass(
         charUTF8.const.p("Insert")
     )
 
-    IgnoreMissing..void(
+    void(
         "replaceText",
 
         CXRewriter("Rew"),
@@ -36,26 +36,26 @@ val ClangRewrite = "ClangRewrite".nativeClass(
         charUTF8.const.p("Replacement")
     )
 
-    IgnoreMissing..void(
+    void(
         "removeText",
 
         CXRewriter("Rew"),
         CXSourceRange("ToBeRemoved")
     )
 
-    IgnoreMissing..intb(
+    intb(
         "overwriteChangedFiles",
 
         CXRewriter("Rew")
     )
 
-    IgnoreMissing..void(
+    void(
         "writeMainFileToStdOut",
 
         CXRewriter("Rew")
     )
 
-    IgnoreMissing..void(
+    void(
         "dispose",
 
         CXRewriter("Rew")

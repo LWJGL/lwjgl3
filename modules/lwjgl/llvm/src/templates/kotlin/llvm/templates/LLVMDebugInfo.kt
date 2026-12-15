@@ -219,7 +219,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMDIBuilderRef("Builder")
     )
 
-    IgnoreMissing..void(
+    void(
         "DIBuilderFinalizeSubprogram",
 
         LLVMDIBuilderRef("Builder"),
@@ -260,7 +260,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         AutoSize("Directory")..size_t("DirectoryLen")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateFileWithChecksum",
 
         LLVMDIBuilderRef("Builder"),
@@ -414,33 +414,33 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMMetadataRef("Location")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DILocationGetInlinedAt",
 
         LLVMMetadataRef("Location")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIScopeGetFile",
 
         LLVMMetadataRef("Scope")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "DIFileGetDirectory",
 
         LLVMMetadataRef("File"),
         AutoSizeResult..Check(1)..unsigned.p("Len")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "DIFileGetFilename",
 
         LLVMMetadataRef("File"),
         AutoSizeResult..Check(1)..unsigned.p("Len")
     )
 
-    IgnoreMissing..charUTF8.const.p(
+    charUTF8.const.p(
         "DIFileGetSource",
 
         LLVMMetadataRef("File"),
@@ -465,7 +465,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMDIFlags("Flags")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateMacro",
 
         LLVMDIBuilderRef("Builder"),
@@ -478,7 +478,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         AutoSize("Value")..size_t("ValueLen")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateTempMacroFile",
 
         LLVMDIBuilderRef("Builder"),
@@ -487,7 +487,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMMetadataRef("File")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateEnumerator",
 
         LLVMDIBuilderRef("Builder"),
@@ -497,7 +497,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMBool("IsUnsigned")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateEnumeratorOfArbitraryPrecision",
 
         LLVMDIBuilderRef("Builder"),
@@ -554,7 +554,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         AutoSize("Subscripts")..unsigned_int("NumSubscripts")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateSetType",
 
         LLVMDIBuilderRef("Builder"),
@@ -568,7 +568,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMMetadataRef("BaseTy")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateSubrangeType",
 
         LLVMDIBuilderRef("Builder"),
@@ -587,7 +587,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMMetadataRef("Bias")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateDynamicArrayType",
 
         LLVMDIBuilderRef("Builder"),
@@ -608,7 +608,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMMetadataRef("BitStride")
     )
 
-    IgnoreMissing..void(
+    void(
         "ReplaceArrays",
 
         LLVMDIBuilderRef("Builder"),
@@ -974,37 +974,37 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         uint32_t("AlignInBits")
     )
 
-    IgnoreMissing..uint16_t(
+    uint16_t(
         "GetDINodeTag",
 
         LLVMMetadataRef("MD")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIGlobalVariableExpressionGetVariable",
 
         LLVMMetadataRef("GVE")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIGlobalVariableExpressionGetExpression",
 
         LLVMMetadataRef("GVE")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIVariableGetFile",
 
         LLVMMetadataRef("Var")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIVariableGetScope",
 
         LLVMMetadataRef("Var")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "DIVariableGetLine",
 
         LLVMMetadataRef("Var")
@@ -1048,7 +1048,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         uint32_t("AlignInBits")
     )
 
-    IgnoreMissing..LLVMValueRef(
+    DeprecatedFunction..LLVMValueRef(
         "DIBuilderInsertDeclareBefore",
 
         LLVMDIBuilderRef("Builder"),
@@ -1059,7 +1059,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMValueRef("Instr")
     )
 
-    IgnoreMissing..LLVMValueRef(
+    DeprecatedFunction..LLVMValueRef(
         "DIBuilderInsertDeclareAtEnd",
 
         LLVMDIBuilderRef("Builder"),
@@ -1070,7 +1070,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMBasicBlockRef("Block")
     )
 
-    IgnoreMissing..LLVMValueRef(
+    DeprecatedFunction..LLVMValueRef(
         "DIBuilderInsertDbgValueBefore",
 
         LLVMDIBuilderRef("Builder"),
@@ -1081,7 +1081,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMValueRef("Instr")
     )
 
-    IgnoreMissing..LLVMValueRef(
+    DeprecatedFunction..LLVMValueRef(
         "DIBuilderInsertDbgValueAtEnd",
 
         LLVMDIBuilderRef("Builder"),
@@ -1092,7 +1092,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMBasicBlockRef("Block")
     )
 
-    IgnoreMissing..LLVMDbgRecordRef(
+    LLVMDbgRecordRef(
         "DIBuilderInsertDeclareRecordBefore",
 
         LLVMDIBuilderRef("Builder"),
@@ -1103,7 +1103,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMValueRef("Instr")
     )
 
-    IgnoreMissing..LLVMDbgRecordRef(
+    LLVMDbgRecordRef(
         "DIBuilderInsertDeclareRecordAtEnd",
 
         LLVMDIBuilderRef("Builder"),
@@ -1114,7 +1114,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMBasicBlockRef("Block")
     )
 
-    IgnoreMissing..LLVMDbgRecordRef(
+    LLVMDbgRecordRef(
         "DIBuilderInsertDbgValueRecordBefore",
 
         LLVMDIBuilderRef("Builder"),
@@ -1125,7 +1125,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMValueRef("Instr")
     )
 
-    IgnoreMissing..LLVMDbgRecordRef(
+    LLVMDbgRecordRef(
         "DIBuilderInsertDbgValueRecordAtEnd",
 
         LLVMDIBuilderRef("Builder"),
@@ -1179,33 +1179,33 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMMetadataRef("SP")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "DISubprogramGetLine",
 
         LLVMMetadataRef("Subprogram")
     )
 
-    IgnoreMissing..void(
+    void(
         "DISubprogramReplaceType",
 
         LLVMMetadataRef("Subprogram"),
         LLVMMetadataRef("SubroutineType")
     )
 
-    IgnoreMissing..unsigned(
+    unsigned(
         "InstructionGetDebugLoc",
 
         LLVMValueRef("Inst")
     )
 
-    IgnoreMissing..void(
+    void(
         "InstructionSetDebugLoc",
 
         LLVMValueRef("Inst"),
         nullable..LLVMMetadataRef("Loc")
     )
 
-    IgnoreMissing..LLVMMetadataRef(
+    LLVMMetadataRef(
         "DIBuilderCreateLabel",
 
         LLVMDIBuilderRef("Builder"),
@@ -1217,7 +1217,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMBool("AlwaysPreserve")
     )
 
-    IgnoreMissing..LLVMDbgRecordRef(
+    LLVMDbgRecordRef(
         "DIBuilderInsertLabelBefore",
 
         LLVMDIBuilderRef("Builder"),
@@ -1226,7 +1226,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMValueRef("InsertBefore")
     )
 
-    IgnoreMissing..LLVMDbgRecordRef(
+    LLVMDbgRecordRef(
         "DIBuilderInsertLabelAtEnd",
 
         LLVMDIBuilderRef("Builder"),
@@ -1235,7 +1235,7 @@ val LLVMDebugInfo = "LLVMDebugInfo".nativeClass(
         LLVMBasicBlockRef("InsertAtEnd")
     )
 
-    IgnoreMissing..LLVMMetadataKind(
+    LLVMMetadataKind(
         "GetMetadataKind",
 
         LLVMMetadataRef("Metadata")

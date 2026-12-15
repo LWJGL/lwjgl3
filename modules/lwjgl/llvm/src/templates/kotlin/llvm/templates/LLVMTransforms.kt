@@ -13,140 +13,140 @@ val LLVMTransforms = "LLVMTransforms".nativeClass(
     prefixMethod = "LLVM",
     binding = LLVM_BINDING_DELEGATE
 ) {
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddAggressiveInstCombinerPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddCoroEarlyPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddCoroSplitPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddCoroElidePass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddCoroCleanupPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderAddCoroutinePassesToExtensionPoints",
 
         LLVMPassManagerBuilderRef("PMB")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddInstructionCombiningPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddInstructionSimplifyPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddArgumentPromotionPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddConstantMergePass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddMergeFunctionsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddCalledValuePropagationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddDeadArgEliminationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddFunctionAttrsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddFunctionInliningPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddAlwaysInlinerPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddGlobalDCEPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddGlobalOptimizerPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddIPConstantPropagationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddPruneEHPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddIPSCCPPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddInternalizePass",
 
         LLVMPassManagerRef("PM"),
         unsigned_int("AllButMain")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddInternalizePassWithMustPreservePredicate",
 
         LLVMPassManagerRef("PM"),
@@ -154,19 +154,19 @@ val LLVMTransforms = "LLVMTransforms".nativeClass(
         LLVMMustPreserve("MustPreserve")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddStripDeadPrototypesPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddStripSymbolsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "RunPasses",
 
         LLVMModuleRef("M"),
@@ -175,7 +175,7 @@ val LLVMTransforms = "LLVMTransforms".nativeClass(
         LLVMPassBuilderOptionsRef("Options")
     )
 
-    IgnoreMissing..LLVMErrorRef(
+    LLVMErrorRef(
         "RunPassesOnFunction",
 
         LLVMValueRef("F"),
@@ -184,178 +184,178 @@ val LLVMTransforms = "LLVMTransforms".nativeClass(
         LLVMPassBuilderOptionsRef("Options")
     )
 
-    IgnoreMissing..LLVMPassBuilderOptionsRef(
+    LLVMPassBuilderOptionsRef(
         "CreatePassBuilderOptions",
 
         void()
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetVerifyEach",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("VerifyEach")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetDebugLogging",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("DebugLogging")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetAAPipeline",
 
         LLVMPassBuilderOptionsRef("Options"),
         charUTF8.const.p("AAPipeline")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetLoopInterleaving",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("LoopInterleaving")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetLoopVectorization",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("LoopVectorization")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetSLPVectorization",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("SLPVectorization")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetLoopUnrolling",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("LoopUnrolling")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetForgetAllSCEVInLoopUnroll",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("ForgetAllSCEVInLoopUnroll")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetLicmMssaOptCap",
 
         LLVMPassBuilderOptionsRef("Options"),
         unsigned("LicmMssaOptCap"),
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetLicmMssaNoAccForPromotionCap",
 
         LLVMPassBuilderOptionsRef("Options"),
         unsigned("LicmMssaNoAccForPromotionCap")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetCallGraphProfile",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("CallGraphProfile")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetMergeFunctions",
 
         LLVMPassBuilderOptionsRef("Options"),
         LLVMBool("MergeFunctions")
     )
 
-    IgnoreMissing..void(
+    void(
         "PassBuilderOptionsSetInlinerThreshold",
 
         LLVMPassBuilderOptionsRef("Options"),
         int("Threshold")
     )
 
-    IgnoreMissing..void(
+    void(
         "DisposePassBuilderOptions",
 
         LLVMPassBuilderOptionsRef("Options")
     )
 
-    IgnoreMissing..LLVMPassManagerBuilderRef(
+    DeprecatedFunction..LLVMPassManagerBuilderRef(
         "PassManagerBuilderCreate",
 
         void()
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderDispose",
 
         LLVMPassManagerBuilderRef("PMB")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderSetOptLevel",
 
         LLVMPassManagerBuilderRef("PMB"),
         unsigned_int("OptLevel")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderSetSizeLevel",
 
         LLVMPassManagerBuilderRef("PMB"),
         unsigned_int("SizeLevel")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderSetDisableUnitAtATime",
 
         LLVMPassManagerBuilderRef("PMB"),
         LLVMBool("Value")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderSetDisableUnrollLoops",
 
         LLVMPassManagerBuilderRef("PMB"),
         LLVMBool("Value")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderSetDisableSimplifyLibCalls",
 
         LLVMPassManagerBuilderRef("PMB"),
         LLVMBool("Value")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderUseInlinerWithThreshold",
 
         LLVMPassManagerBuilderRef("PMB"),
         unsigned_int("Threshold")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderPopulateFunctionPassManager",
 
         LLVMPassManagerBuilderRef("PMB"),
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderPopulateModulePassManager",
 
         LLVMPassManagerBuilderRef("PMB"),
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "PassManagerBuilderPopulateLTOPassManager",
 
         LLVMPassManagerBuilderRef("PMB"),
@@ -364,284 +364,284 @@ val LLVMTransforms = "LLVMTransforms".nativeClass(
         LLVMBool("RunInliner")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddAggressiveDCEPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddDCEPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddBitTrackingDCEPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddAlignmentFromAssumptionsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddCFGSimplificationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddDeadStoreEliminationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddScalarizerPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddMergedLoadStoreMotionPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddGVNPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddNewGVNPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddIndVarSimplifyPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddJumpThreadingPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLICMPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopDeletionPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopIdiomPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopRotatePass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopRerollPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopUnrollPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopUnrollAndJamPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopUnswitchPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLowerAtomicPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddMemCpyOptPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddPartiallyInlineLibCallsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddReassociatePass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddSCCPPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddScalarReplAggregatesPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddScalarReplAggregatesPassSSA",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddScalarReplAggregatesPassWithThreshold",
 
         LLVMPassManagerRef("PM"),
         int("Threshold")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddSimplifyLibCallsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddTailCallEliminationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddConstantPropagationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddDemoteMemoryToRegisterPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddVerifierPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddCorrelatedValuePropagationPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddEarlyCSEPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddEarlyCSEMemSSAPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLowerExpectIntrinsicPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLowerConstantIntrinsicsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddTypeBasedAliasAnalysisPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddScopedNoAliasAAPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddBasicAliasAnalysisPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddUnifyFunctionExitNodesPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLowerSwitchPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddPromoteMemoryToRegisterPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddAddDiscriminatorsPass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddLoopVectorizePass",
 
         LLVMPassManagerRef("PM")
     )
 
-    IgnoreMissing..void(
+    DeprecatedFunction..void(
         "AddSLPVectorizePass",
 
         LLVMPassManagerRef("PM")

@@ -22,7 +22,7 @@ val LLVMIRReader = "LLVMIRReader".nativeClass(
         Check(1)..charUTF8.p.p("OutMessage")
     )
 
-    IgnoreMissing..LLVMBool(
+    LLVMBool(
         "ParseIRInContext2",
 
         LLVMContextRef("ContextRef"),
