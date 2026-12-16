@@ -882,6 +882,7 @@ ${module.test.args}
         <attribute name="output" default="${bin.test.html}"/>
         <attribute name="args" default=""/>
         <sequential>
+            <property name="testng.parallel" value="none"/> <!-- override with: ant tests -Dtestng.parallel=[tests, methods, classes, instances, none] -->
             <local name="testng.result"/>
             <java module="org.testng" classname="org.testng.TestNG" fork="true" resultproperty="testng.result" taskname="Tests">
                 <classpath path="${lib}/java/jquery.jar:${lib}/native"/>
@@ -899,6 +900,7 @@ ${module.test.args}
 
                 <arg line="-d"/>
                 <arg file="@{output}"/>
+                <arg line="-parallel ${testng.parallel}"/>
                 <arg file="${config}/tests.xml"/>
                 <arg file="${config}/tests_${platform}.xml" unless:set="platform.freebsd"/>
             </java>
