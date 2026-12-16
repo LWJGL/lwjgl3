@@ -1,0 +1,26 @@
+name: Build LWJGL on macOS
+description: Build with Apple Clang and verify the Mach-O architecture and minimum macOS version of every bundled library.
+inputs:
+  kotlin-artifact:
+    description: Artifact ID from the compile-templates job.
+    required: true
+  arch:
+    description: Native runner architecture (x64 or arm64).
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: $/.github/actions/setup
+    - uses: $/.github/actions/compile-java
+      with:
+        kotlin-artifact: ${{ inputs.kotlin-artifact }}
+    - name: Build native libraries
+      shell: bash
+      run: |
+        clang --version
+        ant -emacs -verbose -logfile bin/native.log compile-native || { tail -n 200 bin/native.log; exit 1; }
+    - name: Check Clang flags and macOS deployment targets
+      shell: bash
+      env:
+        TARGET_ARCH: ${{ inputs.arch }}
+      run: ant -emacs "-Dcheck.arch=$TARGET_ARCH" check-native

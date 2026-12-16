@@ -28,6 +28,18 @@ public class MemoryUtilTest {
         assertTrue(core.isNativeAccessEnabled());
     }
 
+    public void testMemoryBackend() {
+        var expected = System.getProperty("org.lwjgl.test.memoryBackend");
+        if (expected != null) {
+            var version = switch (Platform.getJavaVersion()) {
+                case 25 -> "";
+                case 26 -> "26";
+                default -> "27";
+            };
+            assertEquals(memBackend().getClass().getName(), "org.lwjgl.system.MemoryBackend" + expected + version + getMemoryBackendSuffix());
+        }
+    }
+
     public void testZeroAllocation() {
         if (!CHECKS) {
             throw new SkipException("This test may not run with checks disabled.");

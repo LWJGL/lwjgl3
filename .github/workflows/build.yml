@@ -1,5 +1,4 @@
-# Builds LWJGL and runs tests.
-# No artifacts are uploaded, see LWJGL-CI/lwjgl3 for that.
+# Build and test LWJGL. Release artifacts are produced by LWJGL-CI/lwjgl3.
 name: LWJGL Build
 
 on:
@@ -20,524 +19,215 @@ env:
   LWJGL_BUILD_TYPE: nightly
 
 jobs:
-  cache-kotlinc:
-    name: Compile templates and cache kotlinc output
+  # Kotlin compilation is platform independent. Generate Java bindings on each
+  # runner using the generator and templates compiled for this exact revision.
+  compile-templates:
+    name: Compile templates
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      artifact-id: ${{ steps.kotlin.outputs.artifact-id }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 3
-          persist-credentials: false
-      - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version: '25'
-          check-latest: true
+      - uses: $/.github/actions/setup
+      - name: Test native compatibility checks
+        run: ant -emacs test-check-native
       - name: Compile templates
-        run: |
-          git clone https://github.com/LWJGL-CI/OculusSDK.git ../OculusSDK
-          ant -emacs compile-templates
-      - name: Cache kotlinc output
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        run: ant -emacs compile-templates
+      - name: Upload generator and templates
+        id: kotlin
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          name: kotlin-classes-${{ github.run_attempt }}
           path: |
             bin/classes/generator
+            bin/classes/test/generator
             bin/classes/templates
-          key: cache-kotlinc-${{ github.sha }}
-          enableCrossOsArchive: true
+          if-no-files-found: error
+          retention-days: 30
+      - uses: $/.github/actions/diagnostics
+        if: failure()
+        with:
+          target: compile-templates
 
-  linux:
-    name: Linux
-    needs: cache-kotlinc
+  linux-x64:
+    name: Linux x64
+    needs: compile-templates
     runs-on: ubuntu-latest
-    container:
-      image: almalinux:8@sha256:4a87d2615a770506e204c27d6248ac97f4df67f4e41e2e9c47c81f0ed0be98cb
-    strategy:
-      fail-fast: false
-      matrix:
-        ARCH: [x64]
-        include:
-          - ARCH: x64
-    defaults:
-      run:
-        shell: bash
+    timeout-minutes: 20
+    # Keep glibc at 2.28 while using a current compiler.
+    container: almalinux:8@sha256:4a87d2615a770506e204c27d6248ac97f4df67f4e41e2e9c47c81f0ed0be98cb
     steps:
-      - name: Install git
-        run: dnf -y install git
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 3
-          persist-credentials: false
-      - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version: |
-            27-ea
-            25
-          check-latest: true
-      - name: Install build dependencies # make is necessary for -flto=auto
-        run: |
-          dnf -y install epel-release wget
+      - name: Install dependencies and activate GCC 15
+        shell: bash
+        run: | # zizmor: ignore[github-env] Forward the installed GCC toolset's library path before checkout.
+          dnf -y install git epel-release dnf-plugins-core
           dnf config-manager --set-enabled powertools
-          dnf -y update
-          dnf -y install gcc-toolset-15-gcc gcc-toolset-15-gcc-c++ ant awscli curl zstd make
-      - name: Install LWJGL dependencies
-        run: |
-          dnf -y install \
-            libX11-devel \
-            libXt-devel \
-            gtk3-devel \
-            dbus-devel
-      - name: Restore kotlinc output
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+          dnf -y install gcc-toolset-15-gcc gcc-toolset-15-gcc-c++ ant curl zstd make \
+            libX11-devel libXt-devel gtk3-devel dbus-devel glibc-devel zlib-devel libstdc++-static
+          source /opt/rh/gcc-toolset-15/enable
+          test "$(gcc -dumpversion)" = 15
+          echo /opt/rh/gcc-toolset-15/root/usr/bin >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> "$GITHUB_ENV"
+          gcc --version
+      - uses: $/.github/actions/build-linux
         with:
-          path: |
-            bin/classes/generator
-            bin/classes/templates
-          key: cache-kotlinc-${{ github.sha }}
-          enableCrossOsArchive: true
-          fail-on-cache-miss: true
-      - name: Generate bindings
-        run: ant -emacs clean-generated generate
-      - name: Build Java
-        run: ant -emacs compile
-      - name: Build native
-        run: |
-          source /opt/rh/gcc-toolset-15/enable || true
-          ant -emacs compile-native -Dgcc.version.print=true
-      - name: Run tests
-        run: |
-          ant -emacs tests
-          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-      - name: Print test results
-        run: cat bin/test/testng-results.xml
+          arch: x64
+          kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/test
+        with:
+          include-jdk26: 'true'
+      - uses: $/.github/actions/graalvm
+      - uses: $/.github/actions/diagnostics
         if: failure()
-      - name: Run tests (JDK 27)
-        run: |
-          source /opt/rh/gcc-toolset-15/enable || true
-          export JAVA_HOME=$JAVA_HOME_27_X64
-          ant -emacs tests -Dcore.java27=true
-          ant -emacs tests -Dcore.java27=true -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Dcore.java27=true -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-      - name: Print test results
-        run: cat bin/test/testng-results.xml
-        if: failure()
-      - name: Run demo with OpenJDK
-        run: ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
-      - name: Build GraalVM Native Image
-        run: |
-          source /opt/rh/gcc-toolset-15/enable || true
-          mkdir jdk-graalvm
-          curl -L https://download.oracle.com/graalvm/25/latest/graalvm-jdk-25_linux-x64_bin.tar.gz | tar xz -C jdk-graalvm --strip-components 1
-          jdk-graalvm/bin/native-image -cp \
-          bin/classes/lwjgl/core:\
-          bin/classes/lwjgl/lz4:\
-          bin/classes/samples:\
-          modules/samples/src/test/resources:\
-          bin/libs/java/joml.jar:\
-          bin/libs/native:\
-          config/native-image \
-          org.lwjgl.demo.util.lz4.HelloLZ4 --verbose --no-fallback \
-          --add-exports java.base/jdk.internal.misc=ALL-UNNAMED \
-          --enable-native-access=ALL-UNNAMED
-      - name: Run demo with GraalVM JIT
-        run: JAVA_HOME=jdk-graalvm ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
-      - name: Run demo with GraalVM Native Image
-        run: ./org.lwjgl.demo.util.lz4.hellolz4
+        with:
+          target: linux-x64
 
-  linux-cross:
-    name: Linux Cross
-    needs: cache-kotlinc
-    runs-on: ${{matrix.RUNNER}}
-    strategy:
-      fail-fast: false
-      matrix:
-        ARCH: [arm64, ppc64le, riscv64]
-        include:
-          - ARCH: arm64
-            RUNNER: ubuntu-22.04
-            CROSS_ARCH: arm64
-            TRIPLET: aarch64-linux-gnu
-            GCC: 12
-          - ARCH: ppc64le
-            RUNNER: ubuntu-22.04
-            CROSS_ARCH: ppc64el
-            TRIPLET: powerpc64le-linux-gnu
-            GCC: 12
-          - ARCH: riscv64
-            RUNNER: ubuntu-24.04
-            CROSS_ARCH: riscv64
-            TRIPLET: riscv64-linux-gnu
-            GCC: 14
+  linux-arm64:
+    name: Linux ARM64
+    needs: compile-templates
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
     env:
-      LWJGL_BUILD_ARCH: ${{matrix.ARCH}}
-    defaults:
-      run:
-        shell: bash
+      ANT_ARGS: -Dgcc.version=14
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 3
-          persist-credentials: false
-      - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version: '25'
-          check-latest: true
-      - name: Install dependencies # make is necessary for -flto=auto
+      - name: Install dependencies and GCC 14
         run: |
-          git config --global --add safe.directory $(pwd)
-          sudo apt-mark hold python3
-          sudo apt-get -yq update
-          sudo apt-get -yq install ant curl zstd make \
-            gcc-${{matrix.GCC}}-${{matrix.TRIPLET}} \
-            g++-${{matrix.GCC}}-${{matrix.TRIPLET}} \
-            libc6-dev-${{matrix.CROSS_ARCH}}-cross
-      - name: Prepare cross-compilation for ${{matrix.CROSS_ARCH}}
-        if: matrix.RUNNER == 'ubuntu-22.04'
-        run: |
-          sudo grep 'deb ' /etc/apt/sources.list | sudo tee /etc/apt/sources.list.d/ports.list
-          sudo sed -i 's/^deb /deb [arch=amd64] /' /etc/apt/sources.list
-          sudo sed -i 's#^deb [^ ]\+#deb [arch=${{matrix.CROSS_ARCH}}] https://ports.ubuntu.com/ubuntu-ports/#' /etc/apt/sources.list.d/ports.list
-          sudo dpkg --add-architecture ${{matrix.CROSS_ARCH}}
           sudo apt-get update
-      - name: Prepare cross-compilation for ${{matrix.CROSS_ARCH}}
-        if: matrix.RUNNER == 'ubuntu-24.04'
-        run: |
-          native="$(dpkg --print-architecture)"
-          . /etc/os-release
-          suite="${VERSION_CODENAME}"
-          keyring="/usr/share/keyrings/ubuntu-archive-keyring.gpg"
-          components="main restricted universe multiverse"
-
-          sudo tee /etc/apt/sources.list.d/ubuntu.sources >/dev/null <<EOF
-          Types: deb
-          URIs: http://archive.ubuntu.com/ubuntu/
-          Suites: ${suite} ${suite}-updates ${suite}-backports
-          Components: ${components}
-          Architectures: ${native}
-          Signed-By: ${keyring}
-
-          Types: deb
-          URIs: http://security.ubuntu.com/ubuntu/
-          Suites: ${suite}-security
-          Components: ${components}
-          Architectures: ${native}
-          Signed-By: ${keyring}
-          EOF
-
-          sudo tee /etc/apt/sources.list.d/ci-ubuntu-ports.sources >/dev/null <<EOF
-          Types: deb
-          URIs: https://ports.ubuntu.com/ubuntu-ports/
-          Suites: ${suite} ${suite}-updates ${suite}-backports ${suite}-security
-          Components: ${components}
-          Architectures: ${{matrix.CROSS_ARCH}}
-          Signed-By: ${keyring}
-          EOF
-
-          sudo dpkg --add-architecture ${{matrix.CROSS_ARCH}}
-          sudo apt-get update
-      - name: Install cross-compilation dependencies
-        run: |
-          DEBIAN_FRONTEND=noninteractive sudo apt-get -yq install \
-            libgtk-3-dev:${{matrix.CROSS_ARCH}} \
-            libatk-bridge2.0-dev:${{matrix.CROSS_ARCH}} \
-            libgdk-pixbuf2.0-dev:${{matrix.CROSS_ARCH}} \
-            libglu-dev:${{matrix.CROSS_ARCH}} \
-            libgl1:${{matrix.CROSS_ARCH}} \
-            libglx-mesa0:${{matrix.CROSS_ARCH}} \
-            libx11-dev:${{matrix.CROSS_ARCH}} \
-            libxt-dev:${{matrix.CROSS_ARCH}} \
-            libdbus-1-dev:${{matrix.CROSS_ARCH}}
-      - name: Restore kotlinc output
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+          sudo apt-get -yq install ant gcc-14 g++-14 make libgtk-3-dev libglu-dev libgl1 libx11-dev libxt-dev libdbus-1-dev
+          gcc-14 --version
+      - uses: $/.github/actions/build-linux
         with:
-          path: |
-            bin/classes/generator
-            bin/classes/templates
-          key: cache-kotlinc-${{ github.sha }}
-          enableCrossOsArchive: true
-          fail-on-cache-miss: true
-      - name: Generate bindings
-        run: ant -emacs clean-generated generate
-      - name: Build Java
-        run: ant -emacs compile
-      - name: Build native
-        run: ant -emacs compile-native -Dgcc.version=${{matrix.GCC}} -Dgcc.version.print=true -Dgcc.libpath.opengl=/usr/lib/${{matrix.TRIPLET}}/mesa
+          arch: arm64
+          kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/test
+      - uses: $/.github/actions/diagnostics
+        if: failure()
+        with:
+          target: linux-arm64
 
-  freebsd-cross:
-    name: FreeBSD Cross
-    needs: cache-kotlinc
-    runs-on: ubuntu-latest
+  # Cross builds check the compiler arguments and ELF files without running target code.
+  linux-cross:
+    name: Linux ${{ matrix.arch }} (cross)
+    needs: compile-templates
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      matrix:
+        include:
+          - arch: ppc64le
+            deb_arch: ppc64el
+            triplet: powerpc64le-linux-gnu
+          - arch: riscv64
+            deb_arch: riscv64
+            triplet: riscv64-linux-gnu
+    env:
+      LWJGL_BUILD_ARCH: ${{ matrix.arch }}
+      ANT_ARGS: -Dgcc.version=14 -Dgcc.libpath.opengl=/usr/lib/${{ matrix.triplet }}/mesa
+      DEB_ARCH: ${{ matrix.deb_arch }}
+      TRIPLET: ${{ matrix.triplet }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 3
-          persist-credentials: false
-      - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version: '25'
-          check-latest: true
-      - name: Restore kotlinc output
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            bin/classes/generator
-            bin/classes/templates
-          key: cache-kotlinc-${{ github.sha }}
-          enableCrossOsArchive: true
-          fail-on-cache-miss: true
-      - name: Generate bindings
-        run: ant -emacs clean-generated generate
-      - name: Build Java
-        run: ant -emacs compile
-      - name: Start VM
-        uses: cross-platform-actions/action@faa0c6197e94aacf1c5956460152c8380d3560a5 # v1.5.0
-        with:
-          operating_system: freebsd
-          architecture: x86-64
-          version: '14.4'
-          memory: 8G
-          environment_variables: ANT_OPTS LWJGL_BUILD_TYPE
-      - name: Install build dependencies
-        shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
-        run: sudo pkg install -y openjdk8 apache-ant git
-      - name: Install LWJGL dependencies
-        shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
-        run: sudo pkg install -y gtk3 dbus
-      - name: Build native
-        shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
-        run: ant -emacs compile-native -Dclang.version.print=true
-      - name: Run tests
-        shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
+      - name: Configure Ubuntu ports
         run: |
-          ant -emacs tests
-          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-      - name: Print test results
-        run: cat bin/test/testng-results.xml
+          sudo sed -i '/^Architectures:/d; /^Types:/a Architectures: amd64' /etc/apt/sources.list.d/ubuntu.sources
+          sudo tee /etc/apt/sources.list.d/ci-ubuntu-ports.sources >/dev/null <<EOF
+          Types: deb
+          URIs: https://ports.ubuntu.com/ubuntu-ports/
+          Suites: noble noble-updates noble-backports noble-security
+          Components: main restricted universe multiverse
+          Architectures: $DEB_ARCH
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          EOF
+          sudo dpkg --add-architecture "$DEB_ARCH"
+          sudo apt-get update
+      - name: Install cross-compilation dependencies
+        run: |
+          # Target GLib requires matching dev-bin tools (also providing dev-bin-linux)
+          # and either target Python or a host emulator. Keep both tools on the host.
+          sudo apt-get -yq --no-install-recommends install ant curl zstd make \
+            libglib2.0-dev-bin:amd64 qemu-user:amd64 libglib2.0-dev:$DEB_ARCH \
+            gcc-14-$TRIPLET g++-14-$TRIPLET libc6-dev-$DEB_ARCH-cross \
+            libgtk-3-dev:$DEB_ARCH libatk-bridge2.0-dev:$DEB_ARCH libgdk-pixbuf2.0-dev:$DEB_ARCH \
+            libglu-dev:$DEB_ARCH libgl1:$DEB_ARCH libglx-mesa0:$DEB_ARCH \
+            libx11-dev:$DEB_ARCH libxt-dev:$DEB_ARCH libdbus-1-dev:$DEB_ARCH
+          "$TRIPLET-gcc-14" --version
+      - uses: $/.github/actions/build-linux
+        with:
+          arch: ${{ matrix.arch }}
+          kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/diagnostics
         if: failure()
-      - name: Run demo with OpenJDK
-        shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
-        run: ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
+        with:
+          target: linux-${{ matrix.arch }}
+
+  freebsd:
+    name: FreeBSD x64
+    needs: compile-templates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: $/.github/actions/build-freebsd
+        with:
+          version: '14.4'
+          kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/diagnostics
+        if: failure()
+        with:
+          target: freebsd-x64
 
   macos:
-    name: macOS
-    needs: cache-kotlinc
-    runs-on: ${{matrix.RUNNER}}
+    name: macOS ${{ matrix.arch }}
+    needs: compile-templates
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        ARCH: [x64, arm64]
         include:
-          - ARCH: x64
-            RUNNER: macos-26-intel
-            JDK: x64
-            JAVA_HOME_ARCH: X64
-          - ARCH: arm64
-            RUNNER: macos-26
-            JDK: aarch64
-            JAVA_HOME_ARCH: ARM64
-    env:
-      LWJGL_BUILD_ARCH: ${{matrix.ARCH}}
+          - arch: x64
+            runner: macos-26-intel
+          - arch: arm64
+            runner: macos-26
+    runs-on: ${{ matrix.runner }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: $/.github/actions/build-macos
         with:
-          fetch-depth: 3
-          persist-credentials: false
-      - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version: |
-            27-ea
-            25
-          check-latest: true
-      - name: Restore kotlinc output
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            bin/classes/generator
-            bin/classes/templates
-          key: cache-kotlinc-${{ github.sha }}
-          enableCrossOsArchive: true
-          fail-on-cache-miss: true
-      - name: Generate bindings
-        run: ant -emacs clean-generated generate
-      - name: Build Java
-        run: ant -emacs compile
-      - name: Build native
-        run: ant -emacs compile-native -Dclang.version.print=true
-      - name: Run tests
-        run: |
-          ant -emacs tests
-          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-      - name: Print test results
-        run: cat bin/test/testng-results.xml
+          arch: ${{ matrix.arch }}
+          kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/test
+      # GraalVM 25.6 is only available for Apple Silicon on macOS.
+      - uses: $/.github/actions/graalvm
+        if: matrix.arch == 'arm64'
+      - uses: $/.github/actions/diagnostics
         if: failure()
-      - name: Run tests (JDK27)
-        run: |
-          export JAVA_HOME=$JAVA_HOME_27_${{ matrix.JAVA_HOME_ARCH }}
-          ant -emacs tests -Dcore.java27=true
-          ant -emacs tests -Dcore.java27=true -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Dcore.java27=true -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-      - name: Print test results
-        run: cat bin/test/testng-results.xml
-        if: failure()
-      - name: Run demo with OpenJDK
-        run: ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
-      - name: Build GraalVM Native Image
-        run: |
-          mkdir jdk-graalvm
-          curl -L https://download.oracle.com/graalvm/25/latest/graalvm-jdk-25_macos-${{matrix.JDK}}_bin.tar.gz | tar xz -C jdk-graalvm --strip-components 2
-          jdk-graalvm/Home/bin/native-image -cp \
-          bin/classes/lwjgl/core:\
-          bin/classes/lwjgl/lz4:\
-          bin/classes/samples:\
-          modules/samples/src/test/resources:\
-          bin/libs/java/joml.jar:\
-          bin/libs/native:\
-          config/native-image \
-          org.lwjgl.demo.util.lz4.HelloLZ4 --verbose --no-fallback \
-          --add-exports java.base/jdk.internal.misc=ALL-UNNAMED \
-          --enable-native-access=ALL-UNNAMED
-      - name: Run demo with GraalVM JIT
-        run: JAVA_HOME=jdk-graalvm/Home ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
-      - name: Run demo with GraalVM Native Image
-        run: ./org.lwjgl.demo.util.lz4.hellolz4
+        with:
+          target: macos-${{ matrix.arch }}
 
   windows:
-    name: Windows
-    needs: cache-kotlinc
-    runs-on: windows-2022
+    name: Windows ${{ matrix.arch }}
+    needs: compile-templates
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        ARCH: [x64, arm64]
         include:
-          - ARCH: x64
-            MSVC_ARCH: amd64
-            #VCTOOLS: x86.x64
-          - ARCH: arm64
-            MSVC_ARCH: amd64_arm64
-            #MSVC_ARCH: arm64
-            #VCTOOLS: ARM64
-    env:
-      LWJGL_BUILD_ARCH: ${{matrix.ARCH}}
-    defaults:
-      run:
-        shell: cmd # zizmor: ignore[misfeature] Windows build/test steps are written in CMD syntax; pwsh/bash would break them.
+          - arch: x64
+            runner: windows-2025
+          - arch: arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: $/.github/actions/build-windows
         with:
-          fetch-depth: 3
-          persist-credentials: false
-      - name: Configure MSVC
-        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+          arch: ${{ matrix.arch }}
+          kotlin-artifact: ${{ needs.compile-templates.outputs.artifact-id }}
+      - uses: $/.github/actions/test
         with:
-          arch: ${{ matrix.MSVC_ARCH }}
-      - name: Clone Oculus SDK
-        run: git clone https://github.com/LWJGL-CI/OculusSDK.git ../OculusSDK
-        if: contains(matrix.ARCH, 'arm') != true
-      - name: Setup Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version: |
-            27-ea
-            25
-          check-latest: true
-#      - name: Install Visual Studio 2026 Build Tools
-#        shell: pwsh
-#        run: |
-#          choco install visualstudio2026buildtools --package-parameters "`
-#            --add Microsoft.VisualStudio.Workload.VCTools `
-#            --add Microsoft.VisualStudio.Component.VC.Tools.${{matrix.VCTOOLS}} `
-#            --includeRecommended `
-#            --quiet" `
-#            -y `
-#            --ignore-package-exit-codes=3010
-      - name: Restore kotlinc output
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            bin/classes/generator
-            bin/classes/templates
-          key: cache-kotlinc-${{ github.sha }}
-          enableCrossOsArchive: true
-          fail-on-cache-miss: true
-      - name: Generate bindings
-        run: ant -emacs clean-generated generate
-      - name: Build Java
-        run: ant -emacs compile
-      - name: Build native # TODO: remove old LLVM workaround, see https://github.com/actions/runner-images/issues/10001
-        #call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\Common7\Tools\VsDevCmd.bat" -host_arch=amd64 -arch=${{matrix.MSVC_ARCH}}
-        run: |
-          set PATH=%PATH:C:\Program Files\LLVM\bin;=%
-          ant -emacs compile-native -Dcl.version.print=true
-      - name: Run tests
-        run: |
-          ant -emacs tests
-          ant -emacs tests -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-        if: contains(matrix.ARCH, 'arm') != true
-      - name: Print test results
-        run: type bin\test\testng-results.xml
+          include-jdk26: ${{ matrix.arch == 'x64' }}
+          # Temurin publishes JDK 28 EA for both Windows architectures.
+          jdk28-distribution: temurin
+      - uses: $/.github/actions/graalvm
+        if: matrix.arch == 'x64'
+      - uses: $/.github/actions/diagnostics
         if: failure()
-      - name: Run tests (JDK27)
-        run: |
-          set JAVA_HOME=%JAVA_HOME_27_X64%
-          ant -emacs tests -Dcore.java27=true
-          ant -emacs tests -Dcore.java27=true -Djvmargs="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"
-          ant -emacs tests -Dcore.java27=true -Djvmargs="-Dorg.lwjgl.system.memoryBackend=ffm"
-        if: matrix.ARCH == 'x64'
-      - name: Print test results
-        run: type bin\test\testng-results.xml
-        if: failure()
-      - name: Run demo with OpenJDK
-        run: ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
-        if: matrix.ARCH == 'x64'
-      - name: Download GraalVM
-        run: |
-          Invoke-WebRequest https://download.oracle.com/graalvm/25/latest/graalvm-jdk-25_windows-x64_bin.zip -OutFile jdk-graalvm.zip
-          Expand-Archive -Path jdk-graalvm.zip -DestinationPath .\
-          Get-ChildItem graalvm-jdk-25* | Rename-Item -newname jdk-graalvm
-        shell: pwsh
-        if: matrix.ARCH == 'x64'
-      - name: Build GraalVM Native Image
-        run: |
-          jdk-graalvm\bin\native-image -cp ^
-          bin/classes/lwjgl/core;^
-          bin/classes/lwjgl/lz4;^
-          bin/classes/samples;^
-          modules/samples/src/test/resources;^
-          bin/libs/java/joml.jar;^
-          bin/libs/native;^
-          config/native-image ^
-          org.lwjgl.demo.util.lz4.HelloLZ4 --verbose --no-fallback ^
-          --add-exports java.base/jdk.internal.misc=ALL-UNNAMED ^
-          --enable-native-access=ALL-UNNAMED
-        if: matrix.ARCH == 'x64'
-      - name: Run demo with GraalVM JIT
-        run: |
-          set JAVA_HOME=jdk-graalvm
-          ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
-        if: matrix.ARCH == 'x64'
-      - name: Run demo with GraalVM Native Image
-        run: org.lwjgl.demo.util.lz4.hellolz4.exe
-        if: matrix.ARCH == 'x64'
+        with:
+          target: windows-${{ matrix.arch }}

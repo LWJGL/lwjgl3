@@ -1,0 +1,50 @@
+name: Build and test LWJGL on FreeBSD
+description: Compile Java on the Ubuntu host and build, verify and test the x64 native libraries in a FreeBSD VM.
+inputs:
+  kotlin-artifact:
+    description: Artifact ID from the compile-templates job.
+    required: true
+  version:
+    description: FreeBSD release to run in the VM.
+    required: true
+runs:
+  using: composite
+  steps:
+    # Generate the Java classes on the host before copying the workspace into the VM.
+    - uses: $/.github/actions/setup
+    - uses: $/.github/actions/compile-java
+      with:
+        kotlin-artifact: ${{ inputs.kotlin-artifact }}
+    - name: Start FreeBSD VM
+      uses: cross-platform-actions/action@30cde56b87a128507bebea9531205087890ee360 # v1.8.0
+      with:
+        operating_system: freebsd
+        architecture: x86-64
+        version: ${{ inputs.version }}
+        memory: 8G
+        environment_variables: ANT_OPTS LWJGL_BUILD_TYPE
+
+    # Keep the guest work in one shell so JAVA_HOME and PATH apply to every
+    # Ant invocation without forwarding the host's JDK into the VM.
+    - name: Build and test with OpenJDK 25 in FreeBSD
+      id: guest
+      shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
+      run: |
+        set -e
+        sudo pkg install -y openjdk25 apache-ant git gtk3 dbus
+        export JAVA_HOME=/usr/local/openjdk25
+        export PATH="$JAVA_HOME/bin:$PATH"
+        java -version
+        clang --version
+
+        ant -emacs -verbose -logfile bin/native.log compile-native || { tail -n 200 bin/native.log; exit 1; }
+        ant -emacs -Dcheck.arch=x64 check-native
+
+        ant -emacs tests-ci
+        ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4
+
+    # cpa.sh exits before its normal sync when the guest command fails.
+    - name: Recover FreeBSD logs and reports on the host
+      if: failure() && steps.guest.outcome == 'failure'
+      shell: bash
+      run: cpa.sh --sync-files vm-to-runner

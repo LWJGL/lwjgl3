@@ -566,6 +566,24 @@
         <antcall target="compile-native-platform"/>
     </target>
 
+    <target name="check-native" description="Checks native compiler flags and bundled library compatibility">
+        <property name="check.arch" value="${build.arch}"/>
+        <fail message="Expected ${check.arch} native build, got ${build.arch}">
+            <condition><not><equals arg1="${check.arch}" arg2="${build.arch}"/></not></condition>
+        </fail>
+
+        <property name="native.log" location="bin/native.log"/>
+        <taskdef name="checkNative" classname="org.lwjgl.CheckNative" classpath="${bin.ant}"/>
+        <checkNative/>
+    </target>
+
+    <target name="test-check-native" description="Runs the native compatibility checker tests">
+        <mkdir dir="bin/classes/test/ant"/>
+        <javac srcdir="modules/ant/src/test/java" destdir="bin/classes/test/ant" includeantruntime="false"
+               classpath="${bin.ant}:${ant.core.lib}" encoding="UTF-8" release="25"/>
+        <java classname="org.lwjgl.CheckNativeTest" classpath="bin/classes/test/ant:${bin.ant}:${ant.core.lib}" fork="true" failonerror="true"/>
+    </target>
+
     <target name="-compile-extract">
         <local name="extract-uptodate"/>
         <uptodate targetfile="${bin.extract}/touch.txt" property="extract-uptodate">
@@ -631,6 +649,11 @@
                         </lwjgl.javac>
                     </sequential>
                 </forEachModule>
+
+                <pathconvert property="tests.focused.classes" pathsep="," dirsep="." if:true="${tests.focused}">
+                    <fileset dir="${bin.test}/core" includes="org/lwjgl/system/Memory*Test.class,org/lwjgl/system/ffm/*Test.class"/>
+                    <mapper type="regexp" from="^.*[/\\]core[/\\](.*)\.class$" to="\1"/>
+                </pathconvert>
             </sequential>
 
             <sequential>
@@ -905,8 +928,9 @@ ${module.test.args}
                 <arg line="-d"/>
                 <arg file="@{output}"/>
                 <arg line="-parallel ${testng.parallel}"/>
-                <arg file="${config}/tests.xml"/>
-                <arg file="${config}/tests_${platform}.xml" unless:set="platform.freebsd"/>
+                <arg file="${config}/tests.xml" unless:true="${tests.focused}"/>
+                <arg file="${config}/tests_${platform}.xml" unless:true="${tests.focused}" unless:set="platform.freebsd"/>
+                <arg line="-testclass ${tests.focused.classes}" if:true="${tests.focused}"/>
             </java>
             <!-- TestNG returns 2 for skips (e.g. OpenCL unavailable). Fail on errors or an empty suite. -->
             <condition property="tests.failed">
@@ -918,6 +942,15 @@ ${module.test.args}
     <target name="tests" description="Runs the LWJGL test suite" depends="test-generator, prepare-tests">
         <run-tests args="--add-exports java.base/jdk.internal.misc=org.lwjgl"/>
         <fail if="tests.failed" message="Tests failed. See ${bin.test.html}."/>
+    </target>
+
+    <target name="tests-ci" description="Runs tests in a separate JVM for each memory backend" depends="test-generator, prepare-tests">
+        <fail if="jdk27" unless="core.java27" message="Run ant tests-ci with -Dcore.java27=true on JDK 27 or later."/>
+        <property name="tests.output" location="${bin.test.html}/jdk${ant.java.version}"/>
+        <run-tests output="${tests.output}/legacy" args="-Dorg.lwjgl.test.memoryBackend=UnsafeLegacy -Dorg.lwjgl.system.memoryBackend=legacy"/>
+        <run-tests output="${tests.output}/unsafe" args="-Dorg.lwjgl.test.memoryBackend=Unsafe -Dorg.lwjgl.system.memoryBackend=unsafe --add-exports java.base/jdk.internal.misc=org.lwjgl"/>
+        <run-tests output="${tests.output}/ffm" args="-Dorg.lwjgl.test.memoryBackend=FFM -Dorg.lwjgl.system.memoryBackend=ffm"/>
+        <fail if="tests.failed" message="Tests failed. See ${tests.output}."/>
     </target>
 
     <target name="demo" description="Runs an LWJGL demo" depends="compile-tests, compile-native, -update-assets">

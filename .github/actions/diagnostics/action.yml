@@ -1,0 +1,28 @@
+name: Collect build diagnostics
+description: Summarize failed TestNG runs and preserve build logs, test reports and JVM crash logs.
+inputs:
+  target:
+    description: Build name, including the platform and architecture for native jobs.
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Upload diagnostics
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: diagnostics-${{ inputs.target }}-${{ github.run_attempt }}
+        path: |
+          bin/test/**
+          !bin/test/graalvm/**
+          bin/native.log
+          **/hs_err*.log
+        if-no-files-found: ignore
+        retention-days: 7
+    - name: Summarize failed TestNG runs
+      shell: bash
+      run: |
+        for report in bin/test/jdk*/*/testng-results.xml; do
+          if test -f "$report" && grep -q 'status="FAIL"' "$report"; then
+            grep -H -m 1 '<testng-results ' "$report" || echo "$report"
+          fi
+        done

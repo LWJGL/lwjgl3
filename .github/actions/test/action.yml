@@ -1,0 +1,53 @@
+name: Test LWJGL
+description: Run the native build on JDKs 25, 27 and 28, with optional JDK 26 coverage of the memory and FFM APIs.
+inputs:
+  include-jdk26:
+    description: Run the focused JDK 26 suite on Linux and Windows x64.
+    default: 'false'
+  jdk28-distribution:
+    description: JDK 28 provider for this platform.
+    default: zulu
+runs:
+  using: composite
+  steps:
+    # The platform build leaves JDK 25 on PATH. Each tests-ci invocation
+    # starts separate JVMs for the legacy Unsafe, internal Unsafe and FFM backends.
+    - name: Run tests (JDK 25)
+      shell: bash
+      run: ant -emacs tests-ci
+    - name: Run HelloLZ4 (JDK 25)
+      shell: bash
+      run: ant demo '-Dclass=org.lwjgl.demo.util.lz4.HelloLZ4'
+
+    - name: Set up JDK 26
+      if: inputs.include-jdk26 == 'true'
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: zulu
+        java-version: '26'
+        check-latest: true
+    - name: Run memory and FFM tests (JDK 26)
+      if: inputs.include-jdk26 == 'true'
+      shell: bash
+      run: ant -emacs tests-ci '-Dtests.focused=true'
+
+    # JDK 27 and later must compile and test the JDK 27 core implementations.
+    - name: Set up JDK 27
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: zulu
+        java-version: '27'
+        check-latest: true
+    - name: Run tests (JDK 27)
+      shell: bash
+      run: ant -emacs tests-ci '-Dcore.java27=true'
+
+    - name: Set up JDK 28
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: ${{ inputs.jdk28-distribution }}
+        java-version: '28-ea'
+        check-latest: true
+    - name: Run tests (JDK 28)
+      shell: bash
+      run: ant -emacs tests-ci '-Dcore.java27=true'

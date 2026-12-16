@@ -1,0 +1,34 @@
+name: Build LWJGL on Windows
+description: Build with Visual Studio 2026 and verify the architecture of every bundled DLL.
+inputs:
+  kotlin-artifact:
+    description: Artifact ID from the compile-templates job.
+    required: true
+  arch:
+    description: Native runner architecture (x64 or arm64).
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Configure Visual Studio 2026
+      uses: TheMrMilchmann/setup-msvc-dev@b01428496a7be6ea8716337c299ffccc9fadc0c8 # v4.1.1
+      with:
+        vs-path: 'C:\Program Files\Microsoft Visual Studio\18\Enterprise'
+        arch: ${{ inputs.arch }}
+    - uses: $/.github/actions/setup
+    - uses: $/.github/actions/compile-java
+      with:
+        kotlin-artifact: ${{ inputs.kotlin-artifact }}
+    - name: Build native libraries
+      shell: pwsh
+      run: |
+        ant -emacs -verbose -logfile bin/native.log compile-native
+        if ($LASTEXITCODE) {
+          Get-Content bin/native.log -Tail 200
+          exit 1
+        }
+    - name: Check MSVC flags and PE architecture
+      shell: pwsh
+      env:
+        TARGET_ARCH: ${{ inputs.arch }}
+      run: ant -emacs "-Dcheck.arch=$env:TARGET_ARCH" check-native

@@ -2,10 +2,11 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../bin/classes/ant" />
-    <output-test url="file://$MODULE_DIR$/../../bin/classes/ant" />
+    <output-test url="file://$MODULE_DIR$/../../bin/classes/test/ant" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../modules/ant">
       <sourceFolder url="file://$MODULE_DIR$/../../modules/ant/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../modules/ant/src/test/java" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

@@ -1,0 +1,58 @@
+name: Test GraalVM Native Image
+description: Test LWJGL on the GraalVM JVM and in native executables.
+runs:
+  using: composite
+  steps:
+    - name: Set up GraalVM Community Edition 25.6
+      uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37 # v1.6.11
+      with:
+        distribution: graalvm-community
+        version: '25.6.5.1'
+        check-for-updates: false
+
+    - name: Test the modular Native Image bindings on the JVM
+      shell: bash
+      run: ant -emacs -f modules/lwjgl/graalvm/build.xml tests
+
+    - name: Test the JVM bindings and build the native executables
+      shell: bash
+      run: |
+        dir=bin/test/graalvm
+        mkdir -p "$dir"
+        classpath=bin/classes/lwjgl/graalvm:bin/classes/test/graalvm:bin/classes/lwjgl/core:bin/classes/lwjgl/lz4:bin/classes/samples
+        classpath+=:modules/samples/src/test/resources:bin/libs/native
+        builder=native-image
+        if [[ "$RUNNER_OS" == Windows ]]; then
+          classpath=${classpath//:/;}
+          builder=native-image.cmd
+        fi
+        options=(
+          -cp "$classpath"
+          --add-exports java.base/jdk.internal.misc=ALL-UNNAMED
+          --enable-native-access=ALL-UNNAMED
+        )
+
+        main=org.lwjgl.demo.util.lz4.HelloLZ4
+        java "${options[@]}" "$main"
+        "$builder" "${options[@]}" --exact-reachability-metadata -o "$dir/hellolz4" "$main"
+
+        test_main=org.lwjgl.system.ffm.BindingTest
+        binders="$test_main\$Number,$test_main\$Pair"
+        binders+=",$test_main\$Increment,$test_main\$ReadPair,$test_main\$ReadValue,$test_main\$ReturnMemory"
+        "$builder" "${options[@]}" --exact-reachability-metadata -o "$dir/bindings" \
+          -Dorg.lwjgl.util.NoChecks=true \
+          -Dorg.lwjgl.system.ffm.nullable=none \
+          -Dorg.lwjgl.system.ffm.clangSmallIntABICompat=true \
+          -Dorg.lwjgl.system.ffm.msvcHFAABICompat=false \
+          "--features=$test_main\$Direct" \
+          "-J-Dlwjgl.binders=$binders" "$test_main"
+
+    - name: Run the native executables
+      shell: bash
+      run: |
+        # Fail even when a missing registration would be caught by a fallback.
+        ./bin/test/graalvm/hellolz4 -XX:MissingRegistrationReportingMode=Exit
+        for backend in unsafe legacy ffm; do
+          ./bin/test/graalvm/bindings -XX:MissingRegistrationReportingMode=Exit \
+            "-Dorg.lwjgl.system.memoryBackend=$backend" --check-image-defaults
+        done

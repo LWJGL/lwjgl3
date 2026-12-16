@@ -1,0 +1,25 @@
+name: Build LWJGL on Linux
+description: Build Java and native libraries with the GCC toolchain installed by the job and verify the target ELF files.
+inputs:
+  kotlin-artifact:
+    description: Artifact ID from the compile-templates job.
+    required: true
+  arch:
+    description: Target architecture (x64, arm64, ppc64le or riscv64). Only cross builds set LWJGL_BUILD_ARCH.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: $/.github/actions/setup
+    - uses: $/.github/actions/compile-java
+      with:
+        kotlin-artifact: ${{ inputs.kotlin-artifact }}
+    - name: Build native libraries
+      shell: bash
+      run: |
+        ant -emacs -verbose -logfile bin/native.log compile-native || { tail -n 200 bin/native.log; exit 1; }
+    - name: Check GCC flags and ELF compatibility
+      shell: bash
+      env:
+        TARGET_ARCH: ${{ inputs.arch }}
+      run: ant -emacs "-Dcheck.arch=$TARGET_ARCH" check-native
