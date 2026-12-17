@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "opus.dll" },
+    { "glob": "libopus.so" },
+    { "glob": "libopus.dylib" }
+  ]
+}

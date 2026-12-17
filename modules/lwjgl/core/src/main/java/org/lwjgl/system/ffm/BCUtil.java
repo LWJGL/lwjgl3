@@ -9,6 +9,7 @@ import org.jspecify.annotations.*;
 import java.lang.classfile.*;
 import java.lang.constant.*;
 import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.lang.reflect.*;
 import java.nio.charset.*;
 import java.util.function.*;
@@ -29,6 +30,19 @@ final class BCUtil {
     private BCUtil() { }
 
     static final Object EMPTY_SLOT = new Object();
+
+    // The generated class may be in a package that is neither exported nor opened to LWJGL.
+    // Invoke its default constructor with the lookup that defined it.
+    @SuppressWarnings("unchecked")
+    static <T> T newInstance(MethodHandles.Lookup lookup) {
+        try {
+            return (T)lookup.findConstructor(lookup.lookupClass(), MethodType.methodType(void.class)).invoke();
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable e) {
+            throw new AssertionError(e);
+        }
+    }
 
     static ClassBuilder startHiddenClass(ClassBuilder classBuilder, boolean defaultConstructor) {
         var builder = classBuilder
@@ -259,7 +273,9 @@ final class BCUtil {
     }
 
     static <T> DynamicConstantDesc<T> condyCDataAt(ClassDesc constantType, int index) {
-        return DynamicConstantDesc.ofNamed(BSM_CLASS_DATA_AT, DEFAULT_NAME, constantType, (Integer)index);
+        var bootstrap = Prelinked.BINDINGS == null ? BSM_CLASS_DATA_AT
+            : ofConstantBootstrap(Prelinked.class.describeConstable().orElseThrow(), "data", CD_Object, CD_int);
+        return DynamicConstantDesc.ofNamed(bootstrap, DEFAULT_NAME, constantType, index);
     }
 
     static Charset getCharset(FFMCharset.Type type) {

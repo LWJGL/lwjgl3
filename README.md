@@ -42,6 +42,8 @@ configuration options.
 
 As of version `3.5.0`, LWJGL no longer supports 32-bit architectures.
 
+To build a standalone executable with LWJGL 3.5, see the [GraalVM Native Image guide](doc/GRAALVM.md).
+
 As of version `3.4.0` and JDK 25, LWJGL supports the FFM API and is fully functional when running with `--sun-misc-unsafe-memory-access=deny`. See the [FFM documentation](https://github.com/LWJGL/lwjgl3/blob/master/doc/FFM.md) for details.
 
 As of version `3.1.0`, LWJGL is distributed as a set of modules. Only the

@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "shaderc.dll" },
+    { "glob": "libshaderc.so" },
+    { "glob": "libshaderc.dylib" }
+  ]
+}

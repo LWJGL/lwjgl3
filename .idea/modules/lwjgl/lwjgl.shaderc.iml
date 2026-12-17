@@ -8,6 +8,7 @@
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc/src/generated/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc/src/test/java" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc/src/main/resources/META-INF" type="java-resource" relativeOutputPath="META-INF" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

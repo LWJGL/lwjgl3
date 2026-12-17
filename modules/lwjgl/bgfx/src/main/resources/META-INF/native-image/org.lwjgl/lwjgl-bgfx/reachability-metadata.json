@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "bgfx.dll" },
+    { "glob": "libbgfx.so" },
+    { "glob": "libbgfx.dylib" }
+  ]
+}

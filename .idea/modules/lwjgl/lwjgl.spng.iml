@@ -7,6 +7,7 @@
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/spng">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/spng/src/generated/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/spng/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/spng/src/main/resources/META-INF" type="java-resource" relativeOutputPath="META-INF" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

@@ -22,23 +22,23 @@ import static java.lang.constant.ConstantDescs.*;
 import static java.lang.invoke.MethodType.*;
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.ffm.BCCall.FeatureFlag.*;
 import static org.lwjgl.system.ffm.BCDescriptors.*;
 import static org.lwjgl.system.ffm.BCUtil.*;
 
 final class BCGroup {
 
-    private static final int CDATA_LAYOUT  = 0;
-    private static final int CDATA_BACKEND = 1;
+    private static final MethodTypeDesc MTD_MemoryBackend = MethodTypeDesc.of(CD_MemoryBackend);
 
-    private static final int CDATA_ADDRESS     = 2;
-    private static final int CDATA_CONSTRUCTOR = 3;
-    private static final int CDATA_MAPPING     = 4;
+    private static final int CDATA_LAYOUT = 0;
 
-    private static final int CDATA_IMPL_EQUALS   = 2;
-    private static final int CDATA_IMPL_HASHCODE = 3;
-    private static final int CDATA_IMPL_TOSTRING = 4;
+    private static final int CDATA_ADDRESS     = 1;
+    private static final int CDATA_CONSTRUCTOR = 2;
+    private static final int CDATA_MAPPING     = 3;
+
+    private static final int CDATA_IMPL_EQUALS   = 1;
+    private static final int CDATA_IMPL_HASHCODE = 2;
+    private static final int CDATA_IMPL_TOSTRING = 3;
 
     private BCGroup() {
     }
@@ -118,7 +118,7 @@ final class BCGroup {
 
         /** Pushes the memory backend and member address, ready for a load or store. */
         CodeBuilder buildAccess(CodeBuilder cb, ClassDesc thisClass) {
-            cb.ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND));
+            cb.invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend);
             return buildAddress(cb, thisClass);
         }
 
@@ -504,7 +504,7 @@ final class BCGroup {
                                 var charset = getCharsetType(method);
 
                                 cb
-                                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                                     .aload(param0);
                                 if (autoSize != null) {
                                     cb.iconst_0();
@@ -746,7 +746,6 @@ final class BCGroup {
         try {
             return lookup.defineHiddenClassWithClassData(bytecode, List.of(
                 group.layout(),
-                memBackend(),
                 builder.equals != null ? builder.equals : EMPTY_SLOT,
                 builder.hashCode != null ? builder.hashCode : EMPTY_SLOT,
                 builder.toString != null ? builder.toString : EMPTY_SLOT
@@ -941,7 +940,7 @@ final class BCGroup {
         };
 
         cb
-            .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+            .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
             .dup_x2()
             .pop();
 
@@ -981,7 +980,6 @@ final class BCGroup {
         return cb;
     }
 
-    @SuppressWarnings("unchecked")
     static <T, L extends GroupLayout, M extends GroupBinder<L, T>> M bootstrap(FFM.GroupBinderBuilder<T, L, M, ?> builder, GroupMapping<L> group) {
         var groupInterface = builder.groupInterface;
 
@@ -1000,7 +998,7 @@ final class BCGroup {
             //printDebug(method, parameters, descriptor);
         }
 
-        var implementationLookup = bootstrapImplementation(config, lookup, group, builder);
+        var implementationLookup = Prelinked.generated(bootstrapImplementation(config, lookup, group, builder));
 
         var layout = group.layout();
 
@@ -1112,15 +1110,12 @@ final class BCGroup {
             var wrapperLookup = lookup.defineHiddenClassWithClassData(bytecode,
                 List.of(
                     layout,
-                    memBackend(),
                     implementationAddress,
                     implementationConstructor,
                     group
                 ), true);
 
-            return ((Class<M>)wrapperLookup.lookupClass())
-                .getDeclaredConstructor()
-                .newInstance();
+            return newInstance(Prelinked.generated(wrapperLookup));
         } catch (Error | RuntimeException e) {
             printModel(of().parse(bytecode));
             throw e;
@@ -1169,7 +1164,7 @@ final class BCGroup {
             var dstSlot = cb.allocateLocal(TypeKind.LONG);
             cb
                 .lstore(dstSlot)
-                .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND));
+                .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend);
             codeSrc.apply(cb)
                 .lload(dstSlot)
                 .loadConstant(byteSize)
@@ -1199,11 +1194,11 @@ final class BCGroup {
                     .loadConstant(byteSize & ~7L)
                     .lcmp()
                     .ifge(loopEnd)
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(dstSlot)
                     .lload(offsetSlot)
                     .ladd()
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(srcSlot)
                     .lload(offsetSlot)
                     .ladd()
@@ -1217,9 +1212,9 @@ final class BCGroup {
                     .labelBinding(loopEnd);
             } else if (8L <= byteSize) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(dstSlot)
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(srcSlot)
                     .invokeinterface(CD_MemoryBackend, "getLongUnaligned", MTD_long_long)
                     .invokeinterface(CD_MemoryBackend, "putLongUnaligned", MTD_void_long_long);
@@ -1228,11 +1223,11 @@ final class BCGroup {
             var offset = byteSize & ~7L;
             if (offset < (byteSize & ~3L)) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(dstSlot)
                     .loadConstant(offset)
                     .ladd()
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(srcSlot)
                     .loadConstant(offset)
                     .ladd()
@@ -1243,11 +1238,11 @@ final class BCGroup {
 
             if (offset < (byteSize & ~1L)) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(dstSlot)
                     .loadConstant(offset)
                     .ladd()
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(srcSlot)
                     .loadConstant(offset)
                     .ladd()
@@ -1258,11 +1253,11 @@ final class BCGroup {
 
             if (offset < byteSize) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(dstSlot)
                     .loadConstant(offset)
                     .ladd()
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(srcSlot)
                     .loadConstant(offset)
                     .ladd()
@@ -1289,7 +1284,7 @@ final class BCGroup {
         // On JDK 26+ the custom loop gets unrolled+vectorized
         if (1024L < byteSize || (Platform.getJavaVersion() == 25 && (byteSize <= NATIVE_THRESHOLD_FILL || 64L < byteSize))) {
             cb
-                .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                 .lload(addressSlot)
                 .iconst_0()
                 .loadConstant(byteSize)
@@ -1311,7 +1306,7 @@ final class BCGroup {
                     .loadConstant(byteSize & ~7L)
                     .lcmp()
                     .ifge(loopEnd)
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(addressSlot)
                     .lload(offsetSlot)
                     .ladd()
@@ -1325,7 +1320,7 @@ final class BCGroup {
                     .labelBinding(loopEnd);
             } else if (8L <= byteSize) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(addressSlot)
                     .lconst_0()
                     .invokeinterface(CD_MemoryBackend, "putLongUnaligned", MTD_void_long_long);
@@ -1334,7 +1329,7 @@ final class BCGroup {
             var offset = byteSize & ~7L;
             if (offset < (byteSize & ~3L)) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(addressSlot)
                     .loadConstant(offset)
                     .ladd()
@@ -1345,7 +1340,7 @@ final class BCGroup {
 
             if (offset < (byteSize & ~1L)) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(addressSlot)
                     .loadConstant(offset)
                     .ladd()
@@ -1356,7 +1351,7 @@ final class BCGroup {
 
             if (offset < byteSize) {
                 cb
-                    .ldc(condyCDataAt(CD_MemoryBackend, CDATA_BACKEND))
+                    .invokestatic(CD_MemoryUtil, "memBackend", MTD_MemoryBackend)
                     .lload(addressSlot)
                     .loadConstant(offset)
                     .ladd()

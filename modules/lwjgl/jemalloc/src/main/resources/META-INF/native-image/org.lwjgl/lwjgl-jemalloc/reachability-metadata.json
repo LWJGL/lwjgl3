@@ -1,0 +1,10 @@
+{
+  "reflection": [
+    { "type": "org.lwjgl.system.jemalloc.JEmalloc$Allocator", "methods": [{ "name": "<init>", "parameterTypes": [] }] }
+  ],
+  "resources": [
+    { "glob": "jemalloc.dll" },
+    { "glob": "libjemalloc.so" },
+    { "glob": "libjemalloc.dylib" }
+  ]
+}

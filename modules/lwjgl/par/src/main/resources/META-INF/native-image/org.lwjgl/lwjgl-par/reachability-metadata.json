@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_par.dll" },
+    { "glob": "liblwjgl_par.so" },
+    { "glob": "liblwjgl_par.dylib" }
+  ]
+}

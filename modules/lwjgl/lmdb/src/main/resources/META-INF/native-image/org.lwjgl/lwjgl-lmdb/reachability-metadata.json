@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_lmdb.dll" },
+    { "glob": "liblwjgl_lmdb.so" },
+    { "glob": "liblwjgl_lmdb.dylib" }
+  ]
+}

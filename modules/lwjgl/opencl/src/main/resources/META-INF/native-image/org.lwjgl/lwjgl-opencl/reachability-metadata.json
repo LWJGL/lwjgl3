@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "OpenCL.dll" },
+    { "glob": "libOpenCL.so.1" },
+    { "glob": "libOpenCL.so" }
+  ]
+}

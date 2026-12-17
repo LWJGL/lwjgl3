@@ -1,0 +1,16 @@
+{
+  "resources": [
+    { "glob": "harfbuzz.dll" },
+    { "glob": "libharfbuzz.so" },
+    { "glob": "libharfbuzz.dylib" },
+    { "glob": "harfbuzz-gpu.dll" },
+    { "glob": "libharfbuzz-gpu.so" },
+    { "glob": "libharfbuzz-gpu.dylib" },
+    { "glob": "harfbuzz-raster.dll" },
+    { "glob": "libharfbuzz-raster.so" },
+    { "glob": "libharfbuzz-raster.dylib" },
+    { "glob": "harfbuzz-vector.dll" },
+    { "glob": "libharfbuzz-vector.so" },
+    { "glob": "libharfbuzz-vector.dylib" }
+  ]
+}

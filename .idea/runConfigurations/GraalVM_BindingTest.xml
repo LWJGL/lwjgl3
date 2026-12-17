@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="GraalVM BindingTest" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="org.lwjgl.system.ffm.BindingTest" />
+    <module name="lwjgl.graalvm" />
+    <option name="VM_PARAMETERS" value="--add-modules org.graalvm.nativeimage --add-exports java.base/jdk.internal.misc=ALL-UNNAMED --enable-native-access=ALL-UNNAMED" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

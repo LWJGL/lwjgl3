@@ -1,0 +1,10 @@
+{
+  "reflection": [
+    { "type": "org.lwjgl.system.mimalloc.mimalloc$Allocator", "methods": [{ "name": "<init>", "parameterTypes": [] }] }
+  ],
+  "resources": [
+    { "glob": "mimalloc.dll" },
+    { "glob": "libmimalloc.so" },
+    { "glob": "libmimalloc.dylib" }
+  ]
+}

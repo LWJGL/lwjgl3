@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_vma.dll" },
+    { "glob": "liblwjgl_vma.so" },
+    { "glob": "liblwjgl_vma.dylib" }
+  ]
+}

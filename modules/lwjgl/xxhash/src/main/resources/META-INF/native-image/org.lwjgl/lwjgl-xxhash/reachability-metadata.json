@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_xxhash.dll" },
+    { "glob": "liblwjgl_xxhash.so" },
+    { "glob": "liblwjgl_xxhash.dylib" }
+  ]
+}

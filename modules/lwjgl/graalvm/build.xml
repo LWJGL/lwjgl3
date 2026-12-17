@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="lwjgl-graalvm" basedir="../../.." default="compile">
+    <property name="graalvm.home" location="${java.home}"/>
+    <property name="src" value="modules/lwjgl/graalvm/src"/>
+    <property name="bin.lwjgl" value="bin/classes/lwjgl"/>
+    <property name="bin.test" value="bin/classes/test"/>
+    <property name="out" value="${bin.lwjgl}/graalvm"/>
+    <property name="core" location="${bin.lwjgl}/core"/>
+
+    <target name="compile" description="Compile the Native Image feature for LWJGL core">
+        <mkdir dir="${out}"/>
+        <javac srcdir="${src}/main/java" destdir="${out}" modulepath="${core}:bin/libs/java/jspecify.jar" source="25" target="25" includeantruntime="false" encoding="UTF-8" debug="true"
+               fork="true" executable="${graalvm.home}/bin/javac">
+            <compilerarg line="--patch-module org.lwjgl=${src}/main/java"/>
+            <compilerarg line="--add-modules org.graalvm.nativeimage"/>
+            <compilerarg line="--add-reads org.lwjgl=org.graalvm.nativeimage"/>
+        </javac>
+        <sync todir="${out}/META-INF/native-image">
+            <fileset dir="${src}/main/resources/META-INF/native-image"/>
+        </sync>
+    </target>
+
+    <!-- Keep the sample launcher dependencies out of the published artifacts. -->
+    <target name="prepare-samples" depends="compile">
+        <property name="samples" location="bin/graalvm-samples"/>
+        <mkdir dir="${samples}"/>
+        <copy todir="${samples}" overwrite="true">
+            <fileset dir="config/cli" includes="classpath*.args"/>
+            <filterchain>
+                <replacestring from="bin/classes/samples:" to="bin/classes/samples:${out}:${src}/test/resources:"/>
+                <replacestring from="bin/classes/samples;" to="bin/classes/samples;${out};${src}/test/resources;"/>
+            </filterchain>
+        </copy>
+    </target>
+
+    <target name="compile-tests" depends="compile">
+        <property name="tests" location="${bin.test}/graalvm"/>
+        <copy todir="${tests}">
+            <fileset dir="${src}/test/resources"/>
+        </copy>
+        <javac srcdir="${src}/test/java" destdir="${tests}" includeantruntime="false" encoding="UTF-8" debug="true">
+            <modulepath path="${core}:${bin.lwjgl}/lz4:bin/libs/java/jspecify.jar"/>
+            <compilerarg line="--patch-module org.lwjgl=${src}/test/java${path.separator}${out}"/>
+            <compilerarg line="--add-modules org.graalvm.nativeimage,org.lwjgl.lz4"/>
+            <compilerarg line="--add-reads org.lwjgl=org.graalvm.nativeimage,org.lwjgl.lz4"/>
+        </javac>
+    </target>
+
+    <target name="tests" depends="compile-tests">
+        <java module="org.lwjgl" classname="org.lwjgl.system.ffm.BindingTest" fork="true" failonerror="true">
+            <modulepath path="${core}:${bin.lwjgl}/lz4"/>
+            <classpath path="bin/libs/native"/>
+            <jvmarg value="--patch-module=org.lwjgl=${tests}${path.separator}${out}"/>
+            <jvmarg line="--add-modules org.graalvm.nativeimage,org.lwjgl.lz4"/>
+            <jvmarg line="--add-reads org.lwjgl=org.graalvm.nativeimage,org.lwjgl.lz4"/>
+            <jvmarg line="--add-exports java.base/jdk.internal.misc=org.lwjgl"/>
+            <jvmarg value="--enable-native-access=org.lwjgl,org.lwjgl.lz4"/>
+        </java>
+    </target>
+</project>

@@ -56,6 +56,9 @@ import static org.lwjgl.system.ffm.BCUtil.*;
  *     <li>{@link #ffmUnion}</li>
  * </ul>
  *
+ * <p>GraalVM Native Image discovers class literals passed to {@link #ffmGenerate} and {@link #ffmGenerateFactory} at build time.
+ * For interfaces selected dynamically, see {@link FFMPrelink}.</p>
+ *
  * <p>Use {@link #ffmStruct()} and {@link #ffmUnion()} to define group mappings without generating classes. Call {@code build()} for an anonymous
  * mapping or {@code build(name)} for a named type.</p>
  *
@@ -117,20 +120,23 @@ public final class FFM {
         return config;
     }
 
-    @SuppressWarnings("unchecked")
-    private static <T> T generate(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) throws Exception {
-        return ((Class<T>)generateClass(bindingInterface, config, lookup, bindingInterface.getMethods(), false).lookupClass())
-            .getDeclaredConstructor()
-            .newInstance();
+    private static <T> T generate(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) throws IllegalAccessException {
+        if (Prelinked.BINDINGS != null) {
+            return Prelinked.create(bindingInterface, config);
+        }
+        return newInstance(generateClass(bindingInterface, config, lookup, bindingInterface.getMethods(), false));
     }
 
-    private static MethodHandles.Lookup generateClass(Class<?> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup, Method[] methods, boolean factory) throws IllegalAccessException {
+    static MethodHandles.Lookup generateClass(Class<?> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup, Method[] methods, boolean factory) throws IllegalAccessException {
+        boolean prelink = Prelinked.BINDINGS != null;
         var thisClass = ClassDesc.of(lookup.lookupClass().getPackageName(), bindingInterface.getSimpleName() + "Impl");
         var bytecode = ClassFile.of().build(thisClass, classBuilder -> {
-            startHiddenClass(classBuilder, !factory)
+            startHiddenClass(classBuilder, !factory && !prelink)
                 .withInterfaceSymbols(bindingInterface.describeConstable().orElseThrow());
 
-            if (factory) {
+            if (prelink) {
+                Prelinked.generateConstructor(classBuilder, thisClass);
+            } else if (factory) {
                 // Copy targets into trusted final fields; the input array is not retained.
                 var methodTypeDesc = MethodTypeDesc.of(CD_void, CD_MemorySegment.arrayType());
                 classBuilder.withMethod(INIT_NAME, methodTypeDesc, ACC_PUBLIC, mb -> mb.withCode(cb -> {
@@ -169,6 +175,10 @@ public final class FFM {
                         throw new IllegalStateException("Binding factories do not support FFMConstant methods: " + method);
                     }
                     checkConstant(method);
+                    if (prelink) {
+                        Prelinked.generateConstant(classBuilder, thisClass, method, m);
+                        continue;
+                    }
 
                     // The JVM stores the value of the Condy after the first invocation.
                     var constant = DynamicConstantDesc.ofNamed(DMHD_FFM_bootstrapConstant, method.getName(), methodTypeDesc.returnType(), (Integer)m);
@@ -178,19 +188,16 @@ public final class FFM {
                     continue;
                 }
 
-                var addressField = factory && !hasFunctionAddress(method)
-                    ? "address$" + m
-                    : null;
-
-                var condy = DynamicConstantDesc.<MethodHandle>ofNamed(DMHD_FFM_bootstrapDowncall, method.getName(), CD_MethodHandle, (Integer)m);
+                int index = m;
+                boolean loadAddress = (factory || prelink) && !hasFunctionAddress(method);
                 classBuilder.withMethod(method.getName(), methodTypeDesc, ACC_PUBLIC, mb -> mb.withCode(cb -> {
-                    // Do the Condy lookup
-                    cb.ldc(condy);
-
-                    if (addressField != null) {
-                        cb
-                            .aload(cb.receiverSlot())
-                            .getfield(thisClass, addressField, CD_MemorySegment);
+                    if (prelink) {
+                        Prelinked.loadTarget(cb, thisClass, bindingInterface, method, index, loadAddress);
+                    } else {
+                        cb.ldc(DynamicConstantDesc.ofNamed(DMHD_FFM_bootstrapDowncall, method.getName(), CD_MethodHandle, index));
+                        if (loadAddress) {
+                            cb.aload(cb.receiverSlot()).getfield(thisClass, "address$" + index, CD_MemorySegment);
+                        }
                     }
                     // Pass arguments unmodified
                     for (var p = 0; p < methodTypeDesc.parameterCount(); p++) {
@@ -198,7 +205,7 @@ public final class FFM {
                     }
                     cb
                         // Invoke the generated method handle
-                        .invokevirtual(CD_MethodHandle, "invokeExact", addressField != null
+                        .invokevirtual(CD_MethodHandle, "invokeExact", loadAddress
                             ? methodTypeDesc.insertParameterTypes(0, CD_MemorySegment)
                             : methodTypeDesc)
                         // Return result if non-void, also unmodified
@@ -207,6 +214,10 @@ public final class FFM {
             }
         });
 
+        if (prelink) {
+            // Prelinked.link uses the image builder's package configuration for every reachable method.
+            return lookup.defineHiddenClassWithClassData(bytecode, config, false);
+        }
         // Initialize default-method interfaces while the binding configuration is registered, before a factory escapes.
         return lookup.defineHiddenClassWithClassData(bytecode, List.of(config, methods, factory), factory);
     }
@@ -235,16 +246,32 @@ public final class FFM {
             apiLog("BOOTSTRAPPING CONSTANT#" + methodIndex + ": " + name);
         }
 
-        var nativeName = getNativeName(method);
-        var data       = findSymbol(config.symbolLookup, nativeName, method.isAnnotationPresent(FFMAddress.class), "constant");
+        return readConstant(config.symbolLookup, getNativeName(method), method.isAnnotationPresent(FFMAddress.class), constantReader(config, method));
+    }
+
+    static @Nullable Object readConstant(@Nullable SymbolLookup symbolLookup, String nativeName, boolean indirect, ConstantReader reader) {
+        var data = findSymbol(symbolLookup, nativeName, indirect, "constant");
         if (data.address() == 0L) {
             throw new IllegalStateException("Failed to resolve native constant: " + nativeName);
         }
 
-        // Read the value like a downcall return value: strings and structs are pointers, unless a struct is annotated with FFMByValue.
+        return reader.read(data);
+    }
+
+    @FunctionalInterface
+    interface ConstantReader {
+        @Nullable Object read(MemorySegment data);
+    }
+
+    // Resolve annotations and binder fields while reflection is available. Only the reader runs in the executable.
+    static ConstantReader constantReader(FFMConfig config, Method method) {
+        var type = method.getReturnType();
         if (type == String.class) {
-            var string = readAddress(data);
-            return string.address() == 0L ? null : string.reinterpret(Long.MAX_VALUE).getString(0, getCharset(getCharsetType(method)));
+            var charset = getCharset(getCharsetType(method));
+            return data -> {
+                var string = readAddress(data);
+                return string.address() == 0L ? null : string.reinterpret(Long.MAX_VALUE).getString(0, charset);
+            };
         }
         if (type.isInterface() && type != MemorySegment.class) {
             if (!(lookupBinder(config, type).binder() instanceof GroupBinder<?, ?> binder)) {
@@ -252,21 +279,26 @@ public final class FFM {
             }
             var layout = binder.layout();
             if (method.isAnnotationPresent(FFMByValue.class)) {
-                return binder.get(Arena.ofAuto().allocate(layout).copyFrom(data.reinterpret(layout.byteSize())));
+                return data -> binder.get(Arena.ofAuto().allocate(layout).copyFrom(data.reinterpret(layout.byteSize())));
             }
-            var struct = readAddress(data);
-            return struct.address() == 0L ? null : binder.get(struct.reinterpret(layout.byteSize()));
+            return data -> {
+                var struct = readAddress(data);
+                return struct.address() == 0L ? null : binder.get(struct.reinterpret(layout.byteSize()));
+            };
         }
 
         var layout = BCCall.valueLayout(method, type);
-        var value  = layout.varHandle().get(data.reinterpret(layout.byteSize()), 0L);
-        if (type == long.class && value instanceof Integer i) {
-            return method.isAnnotationPresent(FFMUnsigned.class) ? Integer.toUnsignedLong(i) : i.longValue();
-        }
-        if (type == boolean.class && value instanceof Number n) {
-            return n.intValue() != 0; // FFMBooleanInt
-        }
-        return value;
+        var unsigned = method.isAnnotationPresent(FFMUnsigned.class);
+        return data -> {
+            var value = layout.varHandle().get(data.reinterpret(layout.byteSize()), 0L);
+            if (type == long.class && value instanceof Integer i) {
+                return unsigned ? Integer.toUnsignedLong(i) : i.longValue();
+            }
+            if (type == boolean.class && value instanceof Number n) {
+                return n.intValue() != 0; // FFMBooleanInt
+            }
+            return value;
+        };
     }
 
     private static void checkConstant(Method method) {
@@ -274,7 +306,7 @@ public final class FFM {
             throw new IllegalStateException("FFMConstant methods cannot have parameters: " + method);
         }
         var type = method.getReturnType();
-        // Struct and union types are interfaces, their binders are resolved by the bootstrap method.
+        // Struct and union types are interfaces, their binders are resolved when preparing the constant reader.
         if (type == void.class || type == char.class || !(type.isPrimitive() || type == String.class || type.isInterface())) {
             throw new IllegalStateException("Unsupported FFMConstant type: " + method);
         }
@@ -623,6 +655,7 @@ public final class FFM {
          * @return the {@code GroupBinder} implementation
          */
         public M build() {
+            Prelinked.checkGeneration(groupInterface);
             return BCGroup.bootstrap(this, group(getNativeName(groupInterface)));
         }
 
@@ -1020,6 +1053,7 @@ public final class FFM {
     }
 
     private static <T> UpcallBinder<T> upcall(Class<T> upcallInterface, FFMConfig config, MethodHandles.Lookup lookup) {
+        Prelinked.checkGeneration(upcallInterface);
         if (config.debugGenerator) {
             apiLog("BOOTSTRAPPING UPCALL " + upcallInterface);
         }
@@ -1220,6 +1254,9 @@ public final class FFM {
      * @see ##lookups Configurations and lookups
      */
     public static <T> BindingFactory<T> ffmGenerateFactory(Class<T> bindingInterface, FFMConfig config, MethodHandles.Lookup lookup) {
+        if (Prelinked.BINDINGS != null) {
+            return Prelinked.factory(bindingInterface, config);
+        }
         var previous = BINDING_CONFIGS.put(bindingInterface, config);
         try {
             var methods  = bindingInterface.getMethods();

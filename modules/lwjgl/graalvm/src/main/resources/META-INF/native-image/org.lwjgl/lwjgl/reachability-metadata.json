@@ -1,0 +1,62 @@
+{
+  "reflection": [
+    { "type": "org.lwjgl.system.mimalloc.mimalloc$Allocator" },
+    { "type": "org.lwjgl.system.rpmalloc.RPmalloc$Allocator" },
+    { "type": "org.lwjgl.system.jemalloc.JEmalloc$Allocator" },
+
+    { "type": "java.nio.Buffer", "allDeclaredFields": true },
+    { "type": "java.nio.ByteBuffer", "allDeclaredFields": true },
+    { "type": "java.nio.MappedByteBuffer", "allDeclaredFields": true },
+    { "type": "java.nio.DirectByteBuffer", "allDeclaredFields": true, "unsafeAllocated": true },
+    { "type": "java.nio.DirectCharBufferU", "allDeclaredFields": true, "unsafeAllocated": true },
+    { "type": "java.nio.DirectDoubleBufferU", "allDeclaredFields": true, "unsafeAllocated": true },
+    { "type": "java.nio.DirectFloatBufferU", "allDeclaredFields": true, "unsafeAllocated": true },
+    { "type": "java.nio.DirectIntBufferU", "allDeclaredFields": true, "unsafeAllocated": true },
+    { "type": "java.nio.DirectLongBufferU", "allDeclaredFields": true, "unsafeAllocated": true },
+    { "type": "java.nio.DirectShortBufferU", "allDeclaredFields": true, "unsafeAllocated": true },
+    { "type": "sun.misc.Unsafe", "allDeclaredFields": true },
+
+    { "type": "org.lwjgl.system.MemoryBackendUnsafe", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafe$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafe26", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafe26$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafe27", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafe27$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+
+    { "type": "org.lwjgl.system.MemoryBackendUnsafeLegacy", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafeLegacy$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafeLegacy26", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafeLegacy26$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafeLegacy27", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendUnsafeLegacy27$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+
+    { "type": "org.lwjgl.system.MemoryBackendFFM", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendFFM$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendFFM26", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendFFM26$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendFFM27", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+    { "type": "org.lwjgl.system.MemoryBackendFFM27$CL32", "methods": [{ "name": "<init>", "parameterTypes": [] }] },
+
+    {
+      "type": "java.lang.Thread",
+      "jniAccessible": true,
+      "methods": [
+        { "name": "currentThread", "parameterTypes": [] },
+        { "name": "toString", "parameterTypes": [] }
+      ]
+    }
+  ],
+  "resources": [
+    { "glob": "META-INF/MANIFEST.MF" },
+    { "glob": "META-INF/*/*/org/lwjgl/**/*.sha1" },
+    { "glob": "freebsd/*/org/lwjgl/**/*.so" },
+    { "glob": "linux/*/org/lwjgl/**/*.so" },
+    { "glob": "macos/*/org/lwjgl/**/*.dylib" },
+    { "glob": "windows/*/org/lwjgl/**/*.dll" },
+
+    { "glob": "lwjgl.dll" },
+    { "glob": "liblwjgl.so" },
+    { "glob": "liblwjgl.dylib" },
+    { "glob": "libobjc.dylib" }
+  ]
+}

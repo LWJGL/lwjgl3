@@ -1,0 +1,8 @@
+{
+  "resources": [
+    { "glob": "glfw.dll" },
+    { "glob": "libglfw.so" },
+    { "glob": "libglfw.dylib" },
+    { "glob": "libglfw_async.dylib" }
+  ]
+}

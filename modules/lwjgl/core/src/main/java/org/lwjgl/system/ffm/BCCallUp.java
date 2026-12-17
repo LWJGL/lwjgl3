@@ -203,7 +203,6 @@ final class BCCallUp extends BCCall {
         }
     }
 
-    @SuppressWarnings("unchecked")
     <T> UpcallBinder<T> bootstrap() {
         if (config.debugGenerator) {
             printDebug(method, parameters, descriptor);
@@ -443,9 +442,7 @@ final class BCCallUp extends BCCall {
         // Store the target handle as class data in the hidden class.
         try {
             var wrapperLookup = lookup.defineHiddenClassWithClassData(bytecode, classData, true);
-            return ((Class<UpcallBinder<T>>)wrapperLookup.lookupClass())
-                .getDeclaredConstructor()
-                .newInstance();
+            return newInstance(Prelinked.generated(wrapperLookup));
         } catch (Error | RuntimeException e) {
             printModel(ClassFile.of().parse(bytecode));
             throw e;

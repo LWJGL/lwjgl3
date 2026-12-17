@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/graalvm" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/graalvm" />
+    <exclude-output />
+    <content url="file://$MODULE_DIR$/../../../modules/lwjgl/graalvm">
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/graalvm/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/graalvm/src/main/resources" type="java-resource" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/graalvm/src/test/java" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/graalvm/src/test/resources" type="java-test-resource" />
+    </content>
+    <orderEntry type="jdk" jdkName="graalvm-25" jdkType="JavaSDK" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="library" name="JSpecify" level="project" />
+    <orderEntry type="module-library" scope="RUNTIME">
+      <library>
+        <CLASSES>
+          <root url="file://$MODULE_DIR$/../../../bin/libs/native" />
+        </CLASSES>
+        <JAVADOC />
+        <SOURCES />
+      </library>
+    </orderEntry>
+    <orderEntry type="module" module-name="lwjgl.core" />
+    <orderEntry type="module" module-name="lwjgl.lz4" scope="TEST" />
+  </component>
+</module>

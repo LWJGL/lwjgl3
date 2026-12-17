@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_meshoptimizer.dll" },
+    { "glob": "liblwjgl_meshoptimizer.so" },
+    { "glob": "liblwjgl_meshoptimizer.dylib" }
+  ]
+}

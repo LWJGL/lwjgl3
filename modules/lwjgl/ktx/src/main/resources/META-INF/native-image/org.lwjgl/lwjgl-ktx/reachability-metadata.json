@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "ktx.dll" },
+    { "glob": "libktx.so" },
+    { "glob": "libktx.dylib" }
+  ]
+}

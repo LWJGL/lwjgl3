@@ -24,6 +24,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="lwjgl.core" options="--source 25 --target 25 --add-exports java.base/jdk.internal.misc=org.lwjgl" />
       <module name="lwjgl.core27" options="--source 27 --target 27 --add-exports java.base/jdk.internal.misc=ALL-UNNAMED" />
+      <module name="lwjgl.graalvm" options="--add-modules org.graalvm.nativeimage" />
     </option>
   </component>
 </project>

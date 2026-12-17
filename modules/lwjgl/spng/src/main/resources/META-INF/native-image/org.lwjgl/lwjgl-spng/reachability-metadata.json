@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_spng.dll" },
+    { "glob": "liblwjgl_spng.so" },
+    { "glob": "liblwjgl_spng.dylib" }
+  ]
+}

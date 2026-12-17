@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_stb.dll" },
+    { "glob": "liblwjgl_stb.so" },
+    { "glob": "liblwjgl_stb.dylib" }
+  ]
+}

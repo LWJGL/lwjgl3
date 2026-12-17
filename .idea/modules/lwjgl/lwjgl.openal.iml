@@ -7,6 +7,7 @@
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/openal">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/openal/src/generated/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/openal/src/main/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/openal/src/main/resources/META-INF" type="java-resource" relativeOutputPath="META-INF" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

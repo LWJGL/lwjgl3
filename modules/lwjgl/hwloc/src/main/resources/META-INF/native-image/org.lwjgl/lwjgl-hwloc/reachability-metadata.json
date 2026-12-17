@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "hwloc.dll" },
+    { "glob": "libhwloc.so" },
+    { "glob": "libhwloc.dylib" }
+  ]
+}

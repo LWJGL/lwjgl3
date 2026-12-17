@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_msdfgen.dll" },
+    { "glob": "liblwjgl_msdfgen.so" },
+    { "glob": "liblwjgl_msdfgen.dylib" }
+  ]
+}

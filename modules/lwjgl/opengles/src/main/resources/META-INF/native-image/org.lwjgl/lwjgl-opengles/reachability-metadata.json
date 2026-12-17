@@ -1,0 +1,25 @@
+{
+  "resources": [
+    { "glob": "lwjgl_opengles.dll" },
+    { "glob": "liblwjgl_opengles.so" },
+    { "glob": "liblwjgl_opengles.dylib" },
+    { "glob": "libGLESv2.dll" },
+    { "glob": "GLESv2.dll" },
+    { "glob": "libGLESv2.so.2" },
+    { "glob": "libGLESv2.dylib" },
+    { "glob": "libEGL.dll" },
+    { "glob": "EGL.dll" },
+    { "glob": "libEGL.so.1" },
+    { "glob": "libEGL.dylib" },
+    { "glob": "opengl32.dll" },
+    { "glob": "libGLX.so.0" },
+    { "glob": "libGL.so.1" },
+    { "glob": "libGL.so" },
+    { "glob": "libOSMesa.dll" },
+    { "glob": "OSMesa.dll" },
+    { "glob": "libOSMesa.so.8" },
+    { "glob": "libOSMesa.so.6" },
+    { "glob": "libOSMesa.so" },
+    { "glob": "libOSMesa.8.dylib" }
+  ]
+}

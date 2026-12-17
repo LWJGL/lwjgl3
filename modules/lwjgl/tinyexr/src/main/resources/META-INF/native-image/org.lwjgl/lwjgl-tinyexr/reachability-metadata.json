@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_tinyexr.dll" },
+    { "glob": "liblwjgl_tinyexr.so" },
+    { "glob": "liblwjgl_tinyexr.dylib" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "spirv-cross.dll" },
+    { "glob": "libspirv-cross.so" },
+    { "glob": "libspirv-cross.dylib" }
+  ]
+}

@@ -425,6 +425,10 @@
         <sequential>
             <delete dir="${bin.lwjgl}/@{binding}/org" if:set="module.@{binding}.rebuild"/>
             <mkdir dir="${bin.lwjgl}/@{binding}"/>
+            <!-- Loose class paths and release JARs use the same binding-specific metadata. -->
+            <copy todir="${bin.lwjgl}/@{binding}" if:true="${binding.@{binding}}">
+                <fileset dir="${module.lwjgl}/@{binding}/src/main/resources" includes="META-INF/native-image/**" erroronmissingdir="false"/>
+            </copy>
             <lwjgl.javac destdir="${bin.lwjgl}/@{binding}" taskname="javac: @{binding}" if:true="${binding.@{binding}}">
                 <modulepath>
                     <pathelement path="${bin.lwjgl}/core"/>
@@ -1165,7 +1169,7 @@ ${module.test.args}
             <lwjgl-jar destfile="${release}/${module}/${module}-natives-@{platform}.jar" platform="@{path}" title="@{title}" unless:set="platform.skip">
                 <fileset dir="${release}/${module}" includes="META-INF/@{path}/${module.path}/*.@{type}*"/>
                 <fileset dir="${release}/${module}/native" includes="@{path}/${module.path}/*.@{type}*"/>
-                <fileset dir="${release}/${module}/native/@{path}" includes="module-info.class"/>
+                <fileset dir="${release}/${module}/native/@{path}" includes="module-info.class,META-INF/native-image/**"/>
                 <content/>
             </lwjgl-jar>
         </sequential>
@@ -1293,6 +1297,7 @@ ${module.test.args}
         <attribute name="name"/>
         <attribute name="title"/>
         <attribute name="native-library" default=""/>
+        <element name="classes" optional="true"/>
         <element name="sources" optional="true"/>
         <element name="natives" optional="true"/>
         <element name="freebsd" optional="true"/>
@@ -1336,7 +1341,10 @@ ${module.test.args}
             <lwjgl-jar destfile="${release}/${module}/${module}.jar" title="@{title}">
                 <fileset dir="${release}/${module}" includes="META-INF/**/*.sha1" unless:set="java-only.binding.@{name}"/>
                 <fileset dir="${release}/${module}" includes="module-info.class"/>
-                <fileset dir="${bin.lwjgl}/@{name}" excludes="module-info.*,META-INF/versions/11/**"/>
+                <fileset dir="${bin.lwjgl}/@{name}" excludes="module-info.*,META-INF/versions/11/**">
+                    <exclude name="META-INF/native-image/**" unless:true="${build.graalvm}"/>
+                </fileset>
+                <classes/>
             </lwjgl-jar>
             <quiet>
                 <delete dir="${release}/${module}/native" unless:set="java-only.binding.@{name}"/>
@@ -1413,6 +1421,24 @@ ${module.test.args}
             </condition>
         </fail>
 
+        <!-- Numbered CI builds require Native Image support. Local builds use it when available. -->
+        <condition property="graalvm.home" value="${java.home}">
+            <available file="${java.home}/jmods/org.graalvm.nativeimage.jmod"/>
+        </condition>
+        <condition property="graalvm.home" value="${env.JAVA25_HOME}" if:set="env.JAVA25_HOME">
+            <available file="${env.JAVA25_HOME}/jmods/org.graalvm.nativeimage.jmod"/>
+        </condition>
+        <condition property="build.graalvm" else="false">
+            <or>
+                <isset property="build.revision"/>
+                <isset property="graalvm.home"/>
+            </or>
+        </condition>
+        <fail if:true="${build.graalvm}" message="Native Image support requires GraalVM 25. Set JAVA25_HOME, pass -Dgraalvm.home=... or disable it with -Dbuild.graalvm=false.">
+            <condition><not><available file="${graalvm.home}/jmods/org.graalvm.nativeimage.jmod"/></not></condition>
+        </fail>
+        <echo message="Package GraalVM Native Image support: ${build.graalvm}"/>
+
         <local name="input"/>
         <input
             message="It is recommended to build LWJGL releases on JDK 27 or higher. Continue with current JDK?"
@@ -1470,8 +1496,18 @@ ${module.test.args}
         <echo file="${release}/build.txt" unless:set="build.revision">LWJGL ${build.version}</echo>
 
         <!-- CORE -->
+        <!-- Compile the hosted feature with GraalVM and ship it in core's org.lwjgl.system.ffm package. -->
+        <ant antfile="${module.lwjgl}/graalvm/build.xml" target="compile" inheritAll="false" if:true="${build.graalvm}">
+            <property name="graalvm.home" value="${graalvm.home}"/>
+            <property name="bin.lwjgl" value="${bin.lwjgl}"/>
+        </ant>
+
         <release-module name="core" native-library="lwjgl" title="Core">
+            <classes>
+                <fileset dir="${bin.lwjgl}/graalvm" if:true="${build.graalvm}"/>
+            </classes>
             <sources>
+                <fileset dir="${module.lwjgl}/graalvm/src/main/java" includes="**/*.java" if:true="${build.graalvm}"/>
                 <zipfileset dir="${module.lwjgl}/core27/src/main/java" prefix="META-INF/versions/27" if:set="jdk27"/>
             </sources>
         </release-module>

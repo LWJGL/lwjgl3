@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "OpenAL.dll" },
+    { "glob": "libopenal.so" },
+    { "glob": "libopenal.dylib" }
+  ]
+}

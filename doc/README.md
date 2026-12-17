@@ -10,6 +10,7 @@ The LWJGL core.
 * `modules/lwjgl/core/src/generated/java`
 * `modules/lwjgl/core/src/test/java`
 * `modules/lwjgl/core27/src/main/java` (multi-release - JDK 27+)
+* [`modules/lwjgl/graalvm`](../modules/lwjgl/graalvm) (Native Image support bundled with core)
 
 The generator must run before compilation. Core uses JSpecify at compile time and TestNG for tests.
 
@@ -17,6 +18,7 @@ The generator must run before compilation. Core uses JSpecify at compile time an
 A module per LWJGL binding.
 * `modules/lwjgl/<binding>/src/main/c` (optional)
 * `modules/lwjgl/<binding>/src/main/java`
+* `modules/lwjgl/<binding>/src/main/resources` (optional Native Image metadata)
 * `modules/lwjgl/<binding>/src/templates/kotlin`
 * `modules/lwjgl/<binding>/src/generated/c` (optional)
 * `modules/lwjgl/<binding>/src/generated/java`
@@ -75,6 +77,10 @@ LWJGL uses Ant for the build process, which goes like so:
 * `ant tests` (runs the test suite)
 * `ant demo -Dclass=<classpath to demo>` (runs the demo specified by the *class* property)
 * `ant release` (packages the distribution in `bin/RELEASE`)
+
+Local releases include [Native Image support](../modules/lwjgl/graalvm/README.md#build-lwjgl-itself) when Ant detects GraalVM.
+Builds with `-Dbuild.revision=...` require it by default. Use `ant release -Dbuild.graalvm=false` to package with a standard JDK only,
+or `-Dbuild.graalvm=true` to require GraalVM for a local build.
 
 ## Java modules
 

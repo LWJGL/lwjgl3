@@ -1,0 +1,10 @@
+{
+  "resources": [
+    { "glob": "odbc32.dll" },
+    { "glob": "libodbc32.so" },
+    { "glob": "libodbc32.dylib" },
+    { "glob": "odbc.dll" },
+    { "glob": "libodbc.so" },
+    { "glob": "libodbc.dylib" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "freetype.dll" },
+    { "glob": "libfreetype.so" },
+    { "glob": "libfreetype.dylib" }
+  ]
+}

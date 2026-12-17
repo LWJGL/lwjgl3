@@ -1,0 +1,14 @@
+{
+  "resources": [
+    { "glob": "**/*.cl" },
+    { "glob": "**/*.frag" },
+    { "glob": "**/*.jpg" },
+    { "glob": "**/*.mhr" },
+    { "glob": "**/*.obj" },
+    { "glob": "**/*.ogg" },
+    { "glob": "**/*.png" },
+    { "glob": "**/*.spv" },
+    { "glob": "**/*.ttf" },
+    { "glob": "**/*.vert" }
+  ]
+}

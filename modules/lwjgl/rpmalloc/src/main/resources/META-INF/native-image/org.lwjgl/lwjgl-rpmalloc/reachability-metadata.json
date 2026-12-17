@@ -1,0 +1,10 @@
+{
+  "reflection": [
+    { "type": "org.lwjgl.system.rpmalloc.RPmalloc$Allocator", "methods": [{ "name": "<init>", "parameterTypes": [] }] }
+  ],
+  "resources": [
+    { "glob": "lwjgl_rpmalloc.dll" },
+    { "glob": "liblwjgl_rpmalloc.so" },
+    { "glob": "liblwjgl_rpmalloc.dylib" }
+  ]
+}

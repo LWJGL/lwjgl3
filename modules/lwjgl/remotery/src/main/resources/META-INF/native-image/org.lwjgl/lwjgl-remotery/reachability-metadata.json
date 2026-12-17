@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_remotery.dll" },
+    { "glob": "liblwjgl_remotery.so" },
+    { "glob": "liblwjgl_remotery.dylib" }
+  ]
+}

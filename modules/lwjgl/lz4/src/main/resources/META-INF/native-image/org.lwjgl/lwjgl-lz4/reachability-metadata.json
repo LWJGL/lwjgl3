@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_lz4.dll" },
+    { "glob": "liblwjgl_lz4.so" },
+    { "glob": "liblwjgl_lz4.dylib" }
+  ]
+}

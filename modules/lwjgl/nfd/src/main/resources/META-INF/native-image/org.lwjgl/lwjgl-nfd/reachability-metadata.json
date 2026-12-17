@@ -1,0 +1,8 @@
+{
+  "resources": [
+    { "glob": "lwjgl_nfd.dll" },
+    { "glob": "liblwjgl_nfd.so" },
+    { "glob": "liblwjgl_nfd.dylib" },
+    { "glob": "liblwjgl_nfd_portal.so" }
+  ]
+}

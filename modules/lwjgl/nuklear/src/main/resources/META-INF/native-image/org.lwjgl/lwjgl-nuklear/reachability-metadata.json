@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_nuklear.dll" },
+    { "glob": "liblwjgl_nuklear.so" },
+    { "glob": "liblwjgl_nuklear.dylib" }
+  ]
+}

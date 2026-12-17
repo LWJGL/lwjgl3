@@ -1,0 +1,8 @@
+{
+  "resources": [
+    { "glob": "libEGL.dll" },
+    { "glob": "EGL.dll" },
+    { "glob": "libEGL.so.1" },
+    { "glob": "libEGL.dylib" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_yoga.dll" },
+    { "glob": "liblwjgl_yoga.so" },
+    { "glob": "liblwjgl_yoga.dylib" }
+  ]
+}

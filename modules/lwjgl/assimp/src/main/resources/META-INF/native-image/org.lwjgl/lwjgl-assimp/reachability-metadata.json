@@ -1,0 +1,10 @@
+{
+  "resources": [
+    { "glob": "draco.dll" },
+    { "glob": "libdraco.so" },
+    { "glob": "libdraco.dylib" },
+    { "glob": "assimp.dll" },
+    { "glob": "libassimp.so" },
+    { "glob": "libassimp.dylib" }
+  ]
+}

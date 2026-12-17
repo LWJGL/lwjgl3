@@ -1,0 +1,19 @@
+{
+  "resources": [
+    { "glob": "fmod.dll" },
+    { "glob": "libfmod.so" },
+    { "glob": "libfmod.dylib" },
+    { "glob": "fmodL.dll" },
+    { "glob": "libfmodL.so" },
+    { "glob": "libfmodL.dylib" },
+    { "glob": "fmodstudio.dll" },
+    { "glob": "libfmodstudio.so" },
+    { "glob": "libfmodstudio.dylib" },
+    { "glob": "fmodstudioL.dll" },
+    { "glob": "libfmodstudioL.so" },
+    { "glob": "libfmodstudioL.dylib" },
+    { "glob": "fsbank.dll" },
+    { "glob": "libfsbank.so" },
+    { "glob": "libfsbank.dylib" }
+  ]
+}

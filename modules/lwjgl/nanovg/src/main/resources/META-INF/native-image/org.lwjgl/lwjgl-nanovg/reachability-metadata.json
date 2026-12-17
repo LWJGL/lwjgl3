@@ -1,0 +1,25 @@
+{
+  "reflection": [
+    {
+      "condition": { "typeReached": "org.lwjgl.nanovg.NanoVGGLConfig" },
+      "type": "org.lwjgl.opengl.GL",
+      "methods": [
+        { "name": "getCapabilities", "parameterTypes": [] },
+        { "name": "getFunctionProvider", "parameterTypes": [] }
+      ]
+    },
+    {
+      "condition": { "typeReached": "org.lwjgl.nanovg.NanoVGGLConfig" },
+      "type": "org.lwjgl.opengles.GLES",
+      "methods": [
+        { "name": "getCapabilities", "parameterTypes": [] },
+        { "name": "getFunctionProvider", "parameterTypes": [] }
+      ]
+    }
+  ],
+  "resources": [
+    { "glob": "lwjgl_nanovg.dll" },
+    { "glob": "liblwjgl_nanovg.so" },
+    { "glob": "liblwjgl_nanovg.dylib" }
+  ]
+}

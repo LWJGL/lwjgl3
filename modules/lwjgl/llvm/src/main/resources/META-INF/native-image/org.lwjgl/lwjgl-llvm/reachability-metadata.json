@@ -1,0 +1,19 @@
+{
+  "resources": [
+    { "glob": "clang.dll" },
+    { "glob": "libclang.so" },
+    { "glob": "libclang.dylib" },
+    { "glob": "libclang.dll" },
+    { "glob": "liblibclang.so" },
+    { "glob": "liblibclang.dylib" },
+    { "glob": "LLVM.dll" },
+    { "glob": "libLLVM.so" },
+    { "glob": "libLLVM.dylib" },
+    { "glob": "LLVM-C.dll" },
+    { "glob": "libLLVM-C.so" },
+    { "glob": "libLLVM-C.dylib" },
+    { "glob": "LTO.dll" },
+    { "glob": "libLTO.so" },
+    { "glob": "libLTO.dylib" }
+  ]
+}

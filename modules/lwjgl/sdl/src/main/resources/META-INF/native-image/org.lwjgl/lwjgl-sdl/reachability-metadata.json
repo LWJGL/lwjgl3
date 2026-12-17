@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "SDL3.dll" },
+    { "glob": "libSDL3.so" },
+    { "glob": "libSDL3.dylib" }
+  ]
+}

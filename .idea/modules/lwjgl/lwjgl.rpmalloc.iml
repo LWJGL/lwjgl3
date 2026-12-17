@@ -8,6 +8,7 @@
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/rpmalloc/src/generated/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/rpmalloc/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/rpmalloc/src/test/java" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/rpmalloc/src/main/resources/META-INF" type="java-resource" relativeOutputPath="META-INF" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

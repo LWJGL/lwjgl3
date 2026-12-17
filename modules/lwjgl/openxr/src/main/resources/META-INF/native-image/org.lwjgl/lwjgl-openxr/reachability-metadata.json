@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "openxr-loader.dll" },
+    { "glob": "libopenxr_loader.so" },
+    { "glob": "libopenxr_loader.dylib" }
+  ]
+}

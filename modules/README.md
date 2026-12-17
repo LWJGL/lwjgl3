@@ -12,7 +12,7 @@ LWJGL, there is no runtime dependency to it.
 ### lwjgl
 
 The LWJGL core and bindings. Includes the generator templates and
-generated code.
+generated code. Core also ships [GraalVM Native Image support](lwjgl/graalvm).
 
 ### samples
 

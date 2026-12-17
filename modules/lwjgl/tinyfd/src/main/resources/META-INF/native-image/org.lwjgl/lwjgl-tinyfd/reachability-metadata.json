@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "lwjgl_tinyfd.dll" },
+    { "glob": "liblwjgl_tinyfd.so" },
+    { "glob": "liblwjgl_tinyfd.dylib" }
+  ]
+}

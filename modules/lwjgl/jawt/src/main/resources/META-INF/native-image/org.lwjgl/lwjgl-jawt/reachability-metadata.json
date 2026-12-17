@@ -1,0 +1,7 @@
+{
+  "resources": [
+    { "glob": "jawt.dll" },
+    { "glob": "libjawt.so" },
+    { "glob": "libjawt.dylib" }
+  ]
+}
