@@ -2,7 +2,7 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/egl" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/egl" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/egl">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/egl/src/generated/java" isTestSource="false" />

@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <module type="JAVA_MODULE" version="4">
-  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_26">
+  <component name="NewModuleRootManager" LANGUAGE_LEVEL="JDK_27">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/core/META-INF/versions/27" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/core27" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/core27">
-      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/core27/src/generated/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/core27/src/main/java" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/core27/src/test/java" isTestSource="true" />
     </content>
     <orderEntry type="jdk" jdkName="27" jdkType="JavaSDK" />
     <orderEntry type="sourceFolder" forTests="false" />

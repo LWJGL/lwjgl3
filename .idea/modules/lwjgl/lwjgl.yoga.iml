@@ -2,10 +2,11 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/yoga" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/yoga" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/yoga">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/yoga/src/generated/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/yoga/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/yoga/src/test/java" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />

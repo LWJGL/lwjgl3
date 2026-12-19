@@ -21,6 +21,13 @@ import static org.testng.Assert.*;
 @Test
 public class MemoryUtilTest {
 
+    public void testModule() {
+        var core = MemoryUtil.class.getModule();
+        assertEquals(core.getName(), "org.lwjgl");
+        assertSame(getClass().getModule(), core);
+        assertTrue(core.isNativeAccessEnabled());
+    }
+
     public void testZeroAllocation() {
         if (!CHECKS) {
             throw new SkipException("This test may not run with checks disabled.");

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
-    <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/sdl3" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/sdl" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/sdl" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/sdl">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/sdl/src/generated/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/sdl/src/main/java" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

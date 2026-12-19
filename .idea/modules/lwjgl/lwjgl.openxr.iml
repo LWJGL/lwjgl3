@@ -2,7 +2,7 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/openxr" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/openxr" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/openxr">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/openxr/src/generated/java" isTestSource="false" />

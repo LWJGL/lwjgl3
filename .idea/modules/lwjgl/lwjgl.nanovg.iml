@@ -2,7 +2,7 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/nanovg" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/nanovg" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/nanovg">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/nanovg/src/generated/java" isTestSource="false" />
@@ -12,7 +12,10 @@
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="lwjgl.core" />
+    <orderEntry type="module" module-name="lwjgl.bgfx" />
+    <orderEntry type="module" module-name="lwjgl.opengl" />
+    <orderEntry type="module" module-name="lwjgl.opengles" />
     <orderEntry type="library" scope="PROVIDED" name="JSpecify" level="project" />
-    <orderEntry type="library" name="TestNG" level="project" />
+    <orderEntry type="library" scope="TEST" name="TestNG" level="project" />
   </component>
 </module>

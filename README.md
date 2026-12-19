@@ -61,10 +61,11 @@ consists of the following files:
 * lwjgl-&lt;module&gt;-javadoc.jar
 * lwjgl-&lt;module&gt;-natives-&lt;platform&gt;.jar (for some bindings)
 
-To compile and run an LWJGL application, the base and natives JAR files of
-the core module and each binding used should be added to the classpath. LWJGL
-extracts the natives to a temporary folder and loads them automatically, so
-no further configuration is necessary. If more customization is required
+Add the Java and native JARs for the core module and each binding you use
+to the class path or module path. See [Java modules](doc/README.md#java-modules)
+for how to enable native access and resolve the native modules. LWJGL
+extracts the natives to a temporary folder and loads them automatically.
+If more customization is required
 (e.g. when creating a platform-specific installer) the natives may be
 extracted manually and loaded via `java.library.path`. See the [Configuration](https://github.com/LWJGL/lwjgl3/blob/master/modules/lwjgl/core/src/main/java/org/lwjgl/system/Configuration.java)
 class for more options.

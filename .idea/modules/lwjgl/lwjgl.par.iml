@@ -2,10 +2,11 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/par" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/par" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/par">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/par/src/generated/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/par/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/par/src/test/java" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />

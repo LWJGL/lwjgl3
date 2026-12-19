@@ -1,4 +1,5 @@
 # Usage: java @config/cli/classpath.args <other arguments>
+--add-exports=java.base/jdk.internal.misc=ALL-UNNAMED
 -cp "bin/classes/lwjgl/core:\
 bin/classes/lwjgl/assimp:\
 bin/classes/lwjgl/bgfx:\
@@ -33,6 +34,7 @@ bin/classes/lwjgl/renderdoc:\
 bin/classes/lwjgl/rpmalloc:\
 bin/classes/lwjgl/sdl:\
 bin/classes/lwjgl/shaderc:\
+bin/classes/lwjgl/spng:\
 bin/classes/lwjgl/spvc:\
 bin/classes/lwjgl/stb:\
 bin/classes/lwjgl/tinyexr:\
@@ -42,7 +44,16 @@ bin/classes/lwjgl/vulkan:\
 bin/classes/lwjgl/xxhash:\
 bin/classes/lwjgl/yoga:\
 bin/classes/lwjgl/zstd:\
-bin/classes/test:\
+bin/classes/test/core:\
+bin/classes/test/meshoptimizer:\
+bin/classes/test/nanovg:\
+bin/classes/test/opencl:\
+bin/classes/test/opus:\
+bin/classes/test/par:\
+bin/classes/test/rpmalloc:\
+bin/classes/test/shaderc:\
+bin/classes/test/vulkan:\
+bin/classes/test/yoga:\
 bin/classes/samples:\
 ../lwjgl3-demos/target/classes:\
 modules/samples/src/test/resources:\
@@ -52,9 +63,8 @@ bin/libs/java/jcommander.jar:\
 bin/libs/java/jquery.jar:\
 bin/libs/java/slf4j-api.jar:\
 bin/libs/java/slf4j-jdk14.jar:\
-bin/libs/java/joml.jar:\
+bin/libs/java/joml2-records.jar:\
 bin/libs/java/jmh-core.jar:\
 bin/libs/java/commons-math3.jar:\
 bin/libs/java/jopt-simple.jar:\
-bin/libs/native:\
-config/native-image"
+bin/libs/native"

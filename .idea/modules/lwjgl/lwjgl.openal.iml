@@ -2,7 +2,7 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/openal" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/openal" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/openal">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/openal/src/generated/java" isTestSource="false" />

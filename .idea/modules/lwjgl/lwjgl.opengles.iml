@@ -2,7 +2,7 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/opengles" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/opengles" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/opengles">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/opengles/src/generated/java" isTestSource="false" />

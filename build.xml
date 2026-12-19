@@ -22,8 +22,6 @@
         <mkdir-symlink dir="bin"/>
 
         <ant antfile="update-dependencies.xml" target="check-dependencies" inheritAll="false"/>
-
-        <taskdef resource="testngtasks" classpath="${lib}/java/testng.jar;${lib}/java/slf4j-api.jar;${lib}/java/slf4j-jdk14.jar"/>
     </target>
 
     <target name="init-wiki" description="Initializes the lwjgl3-wiki git repository in /wiki. [Optional]">
@@ -86,7 +84,9 @@
     <target name="clean-java" description="Deletes Java binary files produced by this script">
         <delete dir="${bin.lwjgl}"/>
         <delete dir="${bin.samples}"/>
-        <delete dir="${bin.test}"/>
+        <delete includeemptydirs="true">
+            <fileset dir="${bin.test}" excludes="generator/**" erroronmissingdir="false"/>
+        </delete>
     </target>
 
     <target name="clean-native" description="Deletes native binary files produced by this script">
@@ -423,38 +423,32 @@
         <attribute name="binding"/>
         <element name="body" implicit="yes" optional="yes"/>
         <sequential>
-            <!-- cleanup in case there was an earlier "release" failure -->
-            <delete dir="${module.lwjgl}/@{binding}/src/generated/java/META-INF" quiet="true"/>
-
-            <local name="hasMain"/>
-            <available file="${module.lwjgl}/@{binding}/src/main/java" type="dir" property="hasMain"/>
-
+            <delete dir="${bin.lwjgl}/@{binding}/org" if:set="module.@{binding}.rebuild"/>
             <mkdir dir="${bin.lwjgl}/@{binding}"/>
             <lwjgl.javac destdir="${bin.lwjgl}/@{binding}" taskname="javac: @{binding}" if:true="${binding.@{binding}}">
-                <classpath>
+                <modulepath>
                     <pathelement path="${bin.lwjgl}/core"/>
                     <pathelement path="${lib}/java/jspecify.jar"/>
-                </classpath>
-
+                </modulepath>
                 <src>
-                    <pathelement path="${module.lwjgl}/@{binding}/src/main/java" if:set="hasMain"/>
+                    <pathelement path="${module.lwjgl}/@{binding}/src/main/java"/>
                     <pathelement path="${module.lwjgl}/@{binding}/src/generated/java"/>
                 </src>
-                <include name="**"/>
 
+                <exclude name="module-info.java" if:set="module.@{binding}.filtered"/>
+                <compilerarg file="${module.@{binding}.descriptor}" if:set="module.@{binding}.filtered"/>
                 <body/>
             </lwjgl.javac>
         </sequential>
     </macrodef>
 
     <target name="compile" description="Compiles the Java source code" depends="generate">
+        <moduleSources/>
         <mkdir dir="${bin.lwjgl}/core"/>
 
-        <!-- cleanup in case there was an earlier "release" failure -->
-        <delete dir="${module.lwjgl}/core/src/generated/java/META-INF" quiet="true"/>
-
         <lwjgl.javac.internal destdir="${bin.lwjgl}/core" taskname="javac: core">
-            <classpath><pathelement path="${lib}/java/jspecify.jar"/></classpath>
+            <compilerarg line="--add-exports java.base/jdk.internal.misc=org.lwjgl"/>
+            <modulepath path="${lib}/java/jspecify.jar"/>
             <src>
                 <pathelement path="${module.lwjgl}/core/src/main/java/"/>
                 <pathelement path="${module.lwjgl}/core/src/generated/java/"/>
@@ -462,22 +456,19 @@
             <include name="**"/>
         </lwjgl.javac.internal>
 
-        <sequential if:set="jdk27">
-            <mkdir dir="${bin.lwjgl}/core/META-INF/versions/27"/>
-            <lwjgl.javac27.internal destdir="${bin.lwjgl}/core/META-INF/versions/27" taskname="javac: Core - Java 27">
-                <classpath>
-                    <pathelement path="${bin.lwjgl}/core"/>
-                    <pathelement path="${lib}/java/jspecify.jar"/>
-                </classpath>
-                <src>
-                    <pathelement path="${module.lwjgl}/core27/src/main/java"/>
-                    <!--<pathelement path="${module.lwjgl}/core27/src/generated/java/"/>-->
-                </src>
-                <include name="**"/>
-            </lwjgl.javac27.internal>
-        </sequential>
-
         <parallel threadsPerProcessor="1">
+            <sequential if:set="jdk27">
+                <mkdir dir="${bin.lwjgl}/core/META-INF/versions/27"/>
+                <lwjgl.javac27.internal destdir="${bin.lwjgl}/core/META-INF/versions/27" taskname="javac: Core - Java 27">
+                    <modulepath path="${bin.lwjgl}/core:${lib}/java/jspecify.jar"/>
+                    <compilerarg line="--patch-module org.lwjgl=${module.lwjgl}/core27/src/main/java"/>
+                    <src>
+                        <pathelement path="${module.lwjgl}/core27/src/main/java"/>
+                    </src>
+                    <include name="**"/>
+                </lwjgl.javac27.internal>
+            </sequential>
+
             <compileBinding binding="assimp"/>
             <compileBinding binding="bgfx"/>
             <compileBinding binding="egl"/>
@@ -493,12 +484,12 @@
             <compileBinding binding="meshoptimizer"/>
             <compileBinding binding="mimalloc"/>
             <compileBinding binding="msdfgen"/>
-            <compileBinding binding="nanovg"/>
             <compileBinding binding="nfd"/>
             <compileBinding binding="nuklear"/>
             <compileBinding binding="odbc"/>
             <compileBinding binding="openal"/>
             <compileBinding binding="opencl"/>
+            <compileBinding binding="opengl"/>
             <compileBinding binding="opengles"/>
             <compileBinding binding="opus"/>
             <compileBinding binding="par"/>
@@ -518,45 +509,52 @@
         </parallel>
 
         <parallel threadsPerProcessor="1">
-            <compileBinding binding="opengl">
-                <classpath><pathelement path="${bin.lwjgl}/opencl"/></classpath>
+            <compileBinding binding="nanovg">
+                <modulepath>
+                    <pathelement path="${bin.lwjgl}/bgfx" if:true="${binding.bgfx}"/>
+                    <pathelement path="${bin.lwjgl}/opengl" if:true="${binding.opengl}"/>
+                    <pathelement path="${bin.lwjgl}/opengles" if:true="${binding.opengles}"/>
+                </modulepath>
             </compileBinding>
             <compileBinding binding="vma">
-                <classpath><pathelement path="${bin.lwjgl}/vulkan"/></classpath>
+                <modulepath path="${bin.lwjgl}/vulkan"/>
             </compileBinding>
             <compileBinding binding="sdl">
-                <classpath><pathelement path="${bin.lwjgl}/vulkan"/></classpath>
+                <modulepath path="${bin.lwjgl}/vulkan" if:true="${binding.vulkan}"/>
                 <exclude name="org/lwjgl/sdl/SDL_vulkan.java" unless:true="${binding.vulkan}"/>
             </compileBinding>
+            <compileBinding binding="glfw">
+                <modulepath path="${bin.lwjgl}/vulkan" if:true="${binding.vulkan}"/>
+                <exclude name="org/lwjgl/glfw/GLFWNativeEGL.java" unless:true="${binding.egl}"/>
+                <exclude name="org/lwjgl/glfw/GLFWNativeGLX.java" unless:true="${binding.opengl}"/>
+                <exclude name="org/lwjgl/glfw/GLFWNativeNSGL.java" unless:true="${binding.opengl}"/>
+                <exclude name="org/lwjgl/glfw/GLFWNativeWGL.java" unless:true="${binding.opengl}"/>
+                <exclude name="org/lwjgl/glfw/GLFWVulkan.java" unless:true="${binding.vulkan}"/>
+            </compileBinding>
+
+            <compileBinding binding="ktx">
+                <modulepath path="${bin.lwjgl}/vulkan" if:true="${binding.vulkan}"/>
+            </compileBinding>
+
+            <compileBinding binding="openxr">
+                <modulepath>
+                    <pathelement path="${bin.lwjgl}/egl" if:true="${binding.egl}"/>
+                    <pathelement path="${bin.lwjgl}/opengl" if:true="${binding.opengl}"/>
+                    <pathelement path="${bin.lwjgl}/vulkan" if:true="${binding.vulkan}"/>
+                </modulepath>
+            </compileBinding>
         </parallel>
+    </target>
 
-        <compileBinding binding="glfw">
-            <classpath>
-                <pathelement path="${bin.lwjgl}/egl"/>
-                <pathelement path="${bin.lwjgl}/opengl"/>
-                <pathelement path="${bin.lwjgl}/opengles"/>
-                <pathelement path="${bin.lwjgl}/vulkan"/>
-            </classpath>
-            <exclude name="org/lwjgl/glfw/GLFWNativeEGL.java" unless:true="${binding.egl}"/>
-            <exclude name="org/lwjgl/glfw/GLFWNativeGLX.java" unless:true="${binding.opengl}"/>
-            <exclude name="org/lwjgl/glfw/GLFWNativeNSGL.java" unless:true="${binding.opengl}"/>
-            <exclude name="org/lwjgl/glfw/GLFWNativeWGL.java" unless:true="${binding.opengl}"/>
-            <exclude name="org/lwjgl/glfw/GLFWVulkan.java" unless:true="${binding.vulkan}"/>
-        </compileBinding>
-
-        <compileBinding binding="ktx">
-            <classpath>
-                <pathelement path="${bin.lwjgl}/vulkan"/>
-            </classpath>
-        </compileBinding>
-
-        <compileBinding binding="openxr">
-            <classpath>
-                <pathelement path="${bin.lwjgl}/egl"/>
-                <pathelement path="${bin.lwjgl}/opengl"/>
-                <pathelement path="${bin.lwjgl}/vulkan"/>
-            </classpath>
-        </compileBinding>
+    <target name="check-exports" description="Checks the public API of each enabled module with javac -Xlint:exports">
+        <!-- Force a full compile without invalidating the normal incremental build. -->
+        <local name="audit.dir"/>
+        <tempfile property="audit.dir" destdir="bin" prefix="exports-"/>
+        <antcall target="compile" inheritall="false">
+            <param name="bin.lwjgl" value="${audit.dir}"/>
+            <param name="javac.lint" value="-Xlint:exports -XDrawDiagnostics -Xmaxwarns 0"/>
+        </antcall>
+        <delete dir="${audit.dir}"/>
     </target>
 
     <target name="compile-native" description="Compiles the native source code" depends="init, compile">
@@ -606,314 +604,337 @@
     </target>
 
     <target name="compile-tests" description="Compiles the LWJGL test suite" depends="compile">
-        <mkdir dir="${bin.test}"/>
-        <forEachModule baseOnly="true">
-            <local name="hasTests"/>
-            <available property="hasTests" file="${module.lwjgl}/${module}/src/test/java" type="dir"/>
+        <parallel>
+            <sequential>
+                <forEachModule baseOnly="true">
+                    <local name="test.src"/>
+                    <property name="test.src" value="${module.lwjgl}/${module}/src/test/java"/>
+                    <local name="hasTests"/>
+                    <available property="hasTests" file="${test.src}" type="dir"/>
 
-            <lwjgl.javac
-                destdir="${bin.test}"
-                srcdir="${module.lwjgl}/${module}/src/test/java"
-                includes="**"
-                taskname="javac: ${module} tests"
-                if:set="hasTests"
-            >
-                <classpath>
-                    <pathelement path="${bin.lwjgl}/core"/>
-                    <pathelement path="${bin.lwjgl}/${module}"/>
-                    <pathelement path="${lib}/java/jspecify.jar"/>
-                    <pathelement path="${lib}/java/testng.jar"/>
-                </classpath>
-            </lwjgl.javac>
-        </forEachModule>
+                    <sequential if:set="hasTests">
+                        <local name="test.module"/>
+                        <condition property="test.module" value="org.lwjgl" else="org.lwjgl.${module}">
+                            <equals arg1="${module}" arg2="core"/>
+                        </condition>
+                        <mkdir dir="${bin.test}/${module}"/>
+                        <lwjgl.javac destdir="${bin.test}/${module}" srcdir="${test.src}" taskname="javac: ${module} tests">
+                            <modulepath path="${modulepath}:${lib}/java/testng.jar"/>
+                            <compilerarg value="-Xlint:-missing-explicit-ctor"/>
+                            <compilerarg line="--patch-module ${test.module}=${test.src}"/>
+                            <compilerarg line="--add-modules org.testng,jdk.unsupported"/>
+                            <compilerarg line="--add-reads ${test.module}=org.testng"/>
+                        </lwjgl.javac>
+                    </sequential>
+                </forEachModule>
+            </sequential>
 
-        <local name="test.bgfx"/>
-        <condition property="test.bgfx">
-            <and>
-                <istrue value="${binding.bgfx}"/>
-                <istrue value="${binding.glfw}"/>
-            </and>
-        </condition>
+            <sequential>
+                <local name="test.bgfx"/>
+                <condition property="test.bgfx">
+                    <and>
+                        <istrue value="${binding.bgfx}"/>
+                        <istrue value="${binding.glfw}"/>
+                    </and>
+                </condition>
 
-        <local name="test.egl"/>
-        <condition property="test.egl">
-            <and>
-                <istrue value="${binding.egl}"/>
-                <istrue value="${binding.glfw}"/>
-                <istrue value="${binding.opengles}"/>
-            </and>
-        </condition>
+                <local name="test.egl"/>
+                <condition property="test.egl">
+                    <and>
+                        <istrue value="${binding.egl}"/>
+                        <istrue value="${binding.glfw}"/>
+                        <istrue value="${binding.opengles}"/>
+                    </and>
+                </condition>
 
-        <local name="test.glfw"/>
-        <condition property="test.glfw">
-            <and>
-                <istrue value="${binding.glfw}"/>
-                <istrue value="${binding.opengl}"/>
-            </and>
-        </condition>
+                <local name="test.glfw"/>
+                <condition property="test.glfw">
+                    <and>
+                        <istrue value="${binding.glfw}"/>
+                        <istrue value="${binding.opengl}"/>
+                    </and>
+                </condition>
 
-        <local name="test.jawt"/>
-        <condition property="test.jawt">
-            <and>
-                <istrue value="${binding.jawt}"/>
-                <istrue value="${binding.opengl}"/>
-            </and>
-        </condition>
+                <local name="test.jawt"/>
+                <condition property="test.jawt">
+                    <and>
+                        <istrue value="${binding.jawt}"/>
+                        <istrue value="${binding.opengl}"/>
+                    </and>
+                </condition>
 
-        <local name="test.msdfgen"/>
-        <condition property="test.msdfgen">
-            <and>
-                <istrue value="${binding.freetype}"/>
-                <istrue value="${binding.msdfgen}"/>
-                <istrue value="${binding.stb}"/>
-            </and>
-        </condition>
+                <local name="test.msdfgen"/>
+                <condition property="test.msdfgen">
+                    <and>
+                        <istrue value="${binding.freetype}"/>
+                        <istrue value="${binding.msdfgen}"/>
+                        <istrue value="${binding.stb}"/>
+                    </and>
+                </condition>
 
-        <local name="test.nanovg"/>
-        <condition property="test.nanovg">
-            <and>
-                <istrue value="${test.glfw}"/>
-                <istrue value="${binding.nanovg}"/>
-            </and>
-        </condition>
+                <local name="test.nanovg"/>
+                <condition property="test.nanovg">
+                    <and>
+                        <istrue value="${test.glfw}"/>
+                        <istrue value="${binding.nanovg}"/>
+                    </and>
+                </condition>
 
-        <local name="test.nuklear"/>
-        <condition property="test.nuklear">
-            <and>
-                <istrue value="${test.glfw}"/>
-                <istrue value="${binding.nuklear}"/>
-            </and>
-        </condition>
+                <local name="test.nuklear"/>
+                <condition property="test.nuklear">
+                    <and>
+                        <istrue value="${test.glfw}"/>
+                        <istrue value="${binding.nuklear}"/>
+                    </and>
+                </condition>
 
-        <local name="test.nfd"/>
-        <condition property="test.nfd">
-            <and>
-                <istrue value="${test.glfw}"/>
-                <istrue value="${binding.nfd}"/>
-            </and>
-        </condition>
+                <local name="test.nfd"/>
+                <condition property="test.nfd">
+                    <and>
+                        <istrue value="${test.glfw}"/>
+                        <istrue value="${binding.nfd}"/>
+                    </and>
+                </condition>
 
-        <local name="test.openal"/>
-        <condition property="test.openal">
-            <and>
-                <istrue value="${binding.openal}"/>
-                <istrue value="${binding.stb}"/>
-            </and>
-        </condition>
+                <local name="test.openal"/>
+                <condition property="test.openal">
+                    <and>
+                        <istrue value="${binding.openal}"/>
+                        <istrue value="${binding.stb}"/>
+                    </and>
+                </condition>
 
-        <local name="test.opencl"/>
-        <condition property="test.opencl">
-            <and>
-                <istrue value="${binding.glfw}"/>
-                <istrue value="${binding.opencl}"/>
-            </and>
-        </condition>
+                <local name="test.opencl"/>
+                <condition property="test.opencl">
+                    <and>
+                        <istrue value="${binding.glfw}"/>
+                        <istrue value="${binding.opencl}"/>
+                    </and>
+                </condition>
 
-        <local name="test.openxr"/>
-        <condition property="test.openxr">
-            <and>
-                <istrue value="${binding.glfw}"/>
-                <istrue value="${binding.opengl}"/>
-                <istrue value="${binding.vulkan}"/>
-            </and>
-        </condition>
+                <local name="test.openxr"/>
+                <condition property="test.openxr">
+                    <and>
+                        <istrue value="${binding.openxr}"/>
+                        <istrue value="${binding.glfw}"/>
+                        <istrue value="${binding.opengl}"/>
+                        <istrue value="${binding.vulkan}"/>
+                    </and>
+                </condition>
 
-        <local name="test.par"/>
-        <condition property="test.par">
-            <and>
-                <istrue value="${binding.glfw}"/>
-                <istrue value="${binding.nfd}"/>
-                <istrue value="${binding.par}"/>
-                <istrue value="${binding.stb}"/>
-            </and>
-        </condition>
+                <local name="test.par"/>
+                <condition property="test.par">
+                    <and>
+                        <istrue value="${binding.glfw}"/>
+                        <istrue value="${binding.nfd}"/>
+                        <istrue value="${binding.par}"/>
+                        <istrue value="${binding.stb}"/>
+                    </and>
+                </condition>
 
-        <local name="test.stb"/>
-        <condition property="test.stb">
-            <and>
-                <istrue value="${binding.stb}"/>
-                <istrue value="${binding.glfw}"/>
-            </and>
-        </condition>
+                <local name="test.stb"/>
+                <condition property="test.stb">
+                    <and>
+                        <istrue value="${binding.stb}"/>
+                        <istrue value="${binding.glfw}"/>
+                    </and>
+                </condition>
 
-        <local name="test.tinyexr"/>
-        <condition property="test.tinyexr">
-            <and>
-                <istrue value="${test.glfw}"/>
-                <istrue value="${binding.tinyexr}"/>
-                <istrue value="${binding.tinyfd}"/>
-            </and>
-        </condition>
+                <local name="test.tinyexr"/>
+                <condition property="test.tinyexr">
+                    <and>
+                        <istrue value="${test.glfw}"/>
+                        <istrue value="${binding.tinyexr}"/>
+                        <istrue value="${binding.tinyfd}"/>
+                    </and>
+                </condition>
 
-        <local name="test.tinyfd"/>
-        <condition property="test.tinyfd">
-            <and>
-                <istrue value="${test.glfw}"/>
-                <istrue value="${binding.tinyfd}"/>
-            </and>
-        </condition>
+                <local name="test.tinyfd"/>
+                <condition property="test.tinyfd">
+                    <and>
+                        <istrue value="${test.glfw}"/>
+                        <istrue value="${binding.tinyfd}"/>
+                    </and>
+                </condition>
 
-        <local name="test.meshoptimizer"/>
-        <condition property="test.meshoptimizer">
-            <and>
-                <istrue value="${binding.assimp}"/>
-                <istrue value="${binding.meshoptimizer}"/>
-                <istrue value="${binding.nfd}"/>
-                <istrue value="${binding.opengl}"/>
-                <istrue value="${binding.par}"/>
-                <istrue value="${binding.stb}"/>
-            </and>
-        </condition>
+                <local name="test.meshoptimizer"/>
+                <condition property="test.meshoptimizer">
+                    <and>
+                        <istrue value="${binding.assimp}"/>
+                        <istrue value="${binding.meshoptimizer}"/>
+                        <istrue value="${binding.nfd}"/>
+                        <istrue value="${binding.opengl}"/>
+                        <istrue value="${binding.par}"/>
+                        <istrue value="${binding.stb}"/>
+                    </and>
+                </condition>
 
-        <local name="test.vulkan"/>
-        <condition property="test.vulkan">
-            <and>
-                <istrue value="${binding.glfw}"/>
-                <istrue value="${binding.vulkan}"/>
-            </and>
-        </condition>
+                <local name="test.vulkan"/>
+                <condition property="test.vulkan">
+                    <and>
+                        <istrue value="${binding.glfw}"/>
+                        <istrue value="${binding.vulkan}"/>
+                    </and>
+                </condition>
 
-        <local name="test.yoga"/>
-        <condition property="test.yoga">
-            <and>
-                <istrue value="${test.glfw}"/>
-                <istrue value="${binding.stb}"/>
-                <istrue value="${binding.yoga}"/>
-            </and>
-        </condition>
+                <local name="test.yoga"/>
+                <condition property="test.yoga">
+                    <and>
+                        <istrue value="${test.glfw}"/>
+                        <istrue value="${binding.stb}"/>
+                        <istrue value="${binding.yoga}"/>
+                    </and>
+                </condition>
 
-        <mkdir dir="${bin.samples}"/>
-        <do-compile-tests>
-            <src path="modules/samples/src/test/java"/>
-        </do-compile-tests>
+                <moduleSources samples="true"/>
+                <delete dir="${bin.samples}/org" if:set="module.samples.rebuild"/>
+                <mkdir dir="${bin.samples}"/>
+                <lwjgl.javac.internal srcdir="modules/samples/src/test/java" destdir="${bin.samples}" taskname="javac: Samples">
+                    <!-- JOML2 requires static jdk.incubator.vector. The JMH processor leaves LWJGL and JSpecify annotations unclaimed. -->
+                    <compilerarg value="-Xlint:-incubating,-processing"/>
+                    <modulepath>
+                        <pathelement path="${modulepath}"/>
+                        <pathelement path="${lib}/java/jmh-core.jar"/>
+                        <pathelement path="${lib}/java/joml2-records.jar"/>
+                        <pathelement path="${lib}/java/testng.jar"/>
+                    </modulepath>
+                    <compilerarg value="--processor-path"/>
+                    <compilerarg path="${lib}/java/jmh-core.jar:${lib}/java/jmh-generator-annprocess.jar"/>
+                    <include name="module-info.java" unless:set="module.samples.filtered"/>
+                    <compilerarg file="${module.samples.descriptor}" if:set="module.samples.filtered"/>
+
+                    <!-- Demos -->
+                    <include name="org/lwjgl/demo/assimp/**" if:true="${binding.assimp}"/>
+                    <include name="org/lwjgl/demo/bgfx/**" if:set="test.bgfx"/>
+                    <include name="org/lwjgl/demo/egl/**" if:set="test.egl"/>
+                    <include name="org/lwjgl/demo/fmod/**" if:true="${binding.fmod}"/>
+                    <include name="org/lwjgl/demo/glfw/**" if:set="test.glfw"/>
+                    <include name="org/lwjgl/demo/llvm/**" if:true="${binding.llvm}"/>
+                    <include name="org/lwjgl/demo/nanovg/**" if:set="test.nanovg"/>
+                    <exclude name="org/lwjgl/demo/nanovg/ExampleBGFX.java" unless:true="${binding.bgfx}"/>
+                    <include name="org/lwjgl/demo/nuklear/**" if:set="test.nuklear"/>
+
+                    <include name="org/lwjgl/demo/openal/**" if:true="${binding.openal}"/>
+                    <exclude name="org/lwjgl/demo/openal/ALCDemo.java" unless:set="test.openal"/>
+                    <exclude name="org/lwjgl/demo/openal/EFXTest.java" unless:set="test.openal"/>
+                    <exclude name="org/lwjgl/demo/openal/HRTFDemo.java" unless:set="test.openal"/>
+
+                    <include name="org/lwjgl/demo/opencl/**" if:set="test.opencl"/>
+                    <include name="org/lwjgl/demo/opencl/CLDemo.java" if:true="${binding.opencl}"/>
+
+                    <include name="org/lwjgl/demo/opengl/**" if:true="${binding.opengl}"/>
+
+                    <include name="org/lwjgl/demo/openxr/**" if:set="test.openxr"/>
+                    <include name="org/lwjgl/demo/sdl/**" if:true="${binding.sdl}"/>
+                    <include name="org/lwjgl/demo/stb/**" if:set="test.stb"/>
+
+                    <include name="org/lwjgl/demo/system/jawt/**" if:set="test.jawt"/>
+                    <include name="org/lwjgl/demo/system/libc/**"/>
+                    <include name="org/lwjgl/demo/system/linux/**"/>
+                    <include name="org/lwjgl/demo/system/windows/**"/>
+
+                    <include name="org/lwjgl/demo/util/*.java"/>
+                    <include name="org/lwjgl/demo/util/freetype/**" if:true="${binding.freetype}"/>
+                    <include name="org/lwjgl/demo/util/harfbuzz/**" if:true="${binding.harfbuzz}"/>
+                    <include name="org/lwjgl/demo/util/hwloc/**" if:true="${binding.hwloc}"/>
+                    <include name="org/lwjgl/demo/util/ktx/**" if:true="${binding.ktx}"/>
+                    <include name="org/lwjgl/demo/util/lmdb/**" if:true="${binding.lmdb}"/>
+                    <include name="org/lwjgl/demo/util/lz4/**" if:true="${binding.lz4}"/>
+                    <include name="org/lwjgl/demo/util/meshoptimizer/**" if:true="${binding.meshoptimizer}"/>
+                    <exclude name="org/lwjgl/demo/util/meshoptimizer/MeshOptimizerDemo.java" unless:set="test.meshoptimizer"/>
+                    <include name="org/lwjgl/demo/util/msdfgen/**" if:set="test.msdfgen"/>
+                    <include name="org/lwjgl/demo/util/nfd/**" if:set="test.nfd"/>
+                    <include name="org/lwjgl/demo/util/par/**" if:set="test.par"/>
+                    <include name="org/lwjgl/demo/util/remotery/**" if:true="${binding.remotery}"/>
+                    <include name="org/lwjgl/demo/util/renderdoc/**" if:true="${binding.renderdoc}"/>
+                    <include name="org/lwjgl/demo/util/spng/**" if:true="${binding.spng}"/>
+                    <include name="org/lwjgl/demo/util/tinyexr/**" if:set="test.tinyexr"/>
+                    <include name="org/lwjgl/demo/util/tinyfd/**" if:set="test.tinyfd"/>
+                    <include name="org/lwjgl/demo/util/xxhash/**" if:true="${binding.xxhash}"/>
+                    <include name="org/lwjgl/demo/util/yoga/**" if:set="test.yoga"/>
+                    <include name="org/lwjgl/demo/util/zstd/**" if:true="${binding.zstd}"/>
+
+                    <include name="org/lwjgl/demo/vulkan/**" if:set="test.vulkan"/>
+
+                    <!-- Benchmarks -->
+                    <include name="org/lwjgl/jmh/**"/>
+                    <exclude name="org/lwjgl/jmh/Hashing*" unless:true="${binding.xxhash}"/>
+                </lwjgl.javac.internal>
+            </sequential>
+        </parallel>
     </target>
 
-    <macrodef name="do-compile-tests">
-        <element name="body" implicit="yes"/>
+    <target name="prepare-tests" depends="compile-tests, compile-native">
+        <!-- Keep the IDE TestNG launch and all Ant backends on the same module graph. -->
+        <pathconvert property="test.modulepath" dirsep="/">
+            <path path="${modulepath}"/>
+            <fileset dir="${lib}/java" includes="testng.jar,jcommander.jar,slf4j-api.jar,slf4j-jdk14.jar"/>
+            <map from="${basedir}${file.separator}" to=""/>
+        </pathconvert>
+        <echo file="${bin.test}/modules.args" encoding="UTF-8">--module-path "${test.modulepath}"
+--add-modules ALL-MODULE-PATH,jdk.unsupported
+--enable-native-access=${module.names}
+${module.test.args}
+</echo>
+    </target>
+
+    <macrodef name="run-tests">
+        <attribute name="output" default="${bin.test.html}"/>
+        <attribute name="args" default=""/>
         <sequential>
-            <lwjgl.javac sourcepath="" destdir="${bin.samples}" debug="yes" encoding="UTF-8" taskname="javac: Samples">
-                <body/>
+            <local name="testng.result"/>
+            <java module="org.testng" classname="org.testng.TestNG" fork="true" resultproperty="testng.result" taskname="Tests">
+                <classpath path="${lib}/java/jquery.jar:${lib}/native"/>
+                <jvmarg value="@${bin.test}/modules.args"/>
+                <jvmarg value="-Xcheck:jni"/>
+                <jvmarg value="-server"/>
+                <jvmarg value="-ea"/>
+                <jvmarg line="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"/>
+                <jvmarg value="-Dorg.lwjgl.util.Debug=true"/>
+                <jvmarg value="-Dorg.lwjgl.util.DebugAllocator=true"/>
+                <jvmarg value="-XstartOnFirstThread" if:set="platform.macos"/>
+                <jvmarg value="-Xss256k" if:set="build.arch.x64"/> <!-- for StackTest::testSOE -->
+                <jvmarg line="${jvmargs}" if:set="jvmargs"/>
+                <jvmarg line="@{args}"/>
 
-                <classpath>
-                    <pathelement path="${module.classpath}"/>
-                    <pathelement path="${bin.test}"/>
-                    <pathelement path="${lib}/java/jmh-core.jar"/>
-                    <pathelement path="${lib}/java/jmh-generator-annprocess.jar"/>
-                    <pathelement path="${lib}/java/joml2-records.jar"/>
-                    <pathelement path="${lib}/java/testng.jar"/>
-                </classpath>
-
-                <!-- Demos -->
-                <include name="org/lwjgl/demo/assimp/**" if:true="${binding.assimp}"/>
-	            <include name="org/lwjgl/demo/bgfx/**" if:set="test.bgfx"/>
-	            <include name="org/lwjgl/demo/egl/**" if:set="test.egl"/>
-	            <include name="org/lwjgl/demo/fmod/**" if:true="${binding.fmod}"/>
-	            <include name="org/lwjgl/demo/glfw/**" if:set="test.glfw"/>
-	            <include name="org/lwjgl/demo/llvm/**" if:true="${binding.llvm}"/>
-	            <include name="org/lwjgl/demo/nanovg/**" if:set="test.nanovg"/>
-	            <include name="org/lwjgl/demo/nuklear/**" if:set="test.nuklear"/>
-
-	            <include name="org/lwjgl/demo/openal/**" if:true="${binding.openal}"/>
-	            <exclude name="org/lwjgl/demo/openal/ALCDemo.java" unless:set="test.openal"/>
-	            <exclude name="org/lwjgl/demo/openal/EFXTest.java" unless:set="test.openal"/>
-	            <exclude name="org/lwjgl/demo/openal/HRTFDemo.java" unless:set="test.openal"/>
-
-	            <include name="org/lwjgl/demo/opencl/**" if:set="test.opencl"/>
-	            <include name="org/lwjgl/demo/opencl/CLDemo.java" if:true="${binding.opencl}"/>
-
-	            <include name="org/lwjgl/demo/opengl/**" if:true="${binding.opengl}"/>
-
-	            <include name="org/lwjgl/demo/openxr/**" if:set="test.openxr"/>
-	            <include name="org/lwjgl/demo/sdl/**" if:true="${binding.sdl}"/>
-	            <include name="org/lwjgl/demo/stb/**" if:set="test.stb"/>
-
-	            <include name="org/lwjgl/demo/system/jawt/**" if:set="test.jawt"/>
-                <include name="org/lwjgl/demo/system/libc/**"/>
-                <include name="org/lwjgl/demo/system/linux/**"/>
-                <include name="org/lwjgl/demo/system/windows/**"/>
-
-	            <include name="org/lwjgl/demo/util/*.java"/>
-	            <include name="org/lwjgl/demo/util/freetype/**" if:true="${binding.freetype}"/>
-	            <include name="org/lwjgl/demo/util/harfbuzz/**" if:true="${binding.harfbuzz}"/>
-	            <include name="org/lwjgl/demo/util/hwloc/**" if:true="${binding.hwloc}"/>
-	            <include name="org/lwjgl/demo/util/ktx/**" if:true="${binding.ktx}"/>
-	            <include name="org/lwjgl/demo/util/lmdb/**" if:true="${binding.lmdb}"/>
-	            <include name="org/lwjgl/demo/util/lz4/**" if:true="${binding.lz4}"/>
-	            <include name="org/lwjgl/demo/util/meshoptimizer/**" if:true="${binding.meshoptimizer}"/>
-	            <exclude name="org/lwjgl/demo/util/meshoptimizer/MeshOptimizerDemo.java" unless:set="test.meshoptimizer"/>
-	            <include name="org/lwjgl/demo/util/msdfgen/**" if:set="test.msdfgen"/>
-	            <include name="org/lwjgl/demo/util/nfd/**" if:set="test.nfd"/>
-	            <include name="org/lwjgl/demo/util/par/**" if:set="test.par"/>
-	            <include name="org/lwjgl/demo/util/remotery/**" if:true="${binding.remotery}"/>
-	            <include name="org/lwjgl/demo/util/renderdoc/**" if:true="${binding.renderdoc}"/>
-	            <include name="org/lwjgl/demo/util/spng/**" if:true="${binding.spng}"/>
-	            <include name="org/lwjgl/demo/util/tinyexr/**" if:set="test.tinyexr"/>
-	            <include name="org/lwjgl/demo/util/tinyfd/**" if:set="test.tinyfd"/>
-	            <include name="org/lwjgl/demo/util/xxhash/**" if:true="${binding.xxhash}"/>
-	            <include name="org/lwjgl/demo/util/yoga/**" if:set="test.yoga"/>
-	            <include name="org/lwjgl/demo/util/zstd/**" if:true="${binding.zstd}"/>
-
-	            <include name="org/lwjgl/demo/vulkan/**" if:set="test.vulkan"/>
-
-	            <!-- Benchmarks -->
-	            <include name="org/lwjgl/jmh/**"/>
-	            <exclude name="org/lwjgl/jmh/Hashing*" unless:true="${binding.xxhash}"/>
-            </lwjgl.javac>
+                <arg line="-d"/>
+                <arg file="@{output}"/>
+                <arg file="${config}/tests.xml"/>
+                <arg file="${config}/tests_${platform}.xml" unless:set="platform.freebsd"/>
+            </java>
+            <!-- TestNG returns 2 for skips (e.g. OpenCL unavailable). Fail on errors or an empty suite. -->
+            <condition property="tests.failed">
+                <not><matches string="${testng.result}" pattern="^[02]$"/></not>
+            </condition>
         </sequential>
     </macrodef>
 
-    <target name="tests" description="Runs the LWJGL test suite" depends="test-generator, compile-tests, compile-native">
-        <testng haltonfailure="true" outputDir="${bin.test.html}" taskname="Tests">
-            <classpath>
-                <pathelement path="${module.classpath}"/>
-                <pathelement path="${bin.test}"/>
-                <pathelement path="${lib}/java/jcommander.jar"/>
-                <pathelement path="${lib}/java/jquery.jar"/>
-                <pathelement path="${lib}/java/slf4j-api.jar"/>
-                <pathelement path="${lib}/java/slf4j-jdk14.jar"/>
-                <pathelement path="${lib}/native"/>
-            </classpath>
-
-            <jvmarg value="-Xcheck:jni"/>
-            <jvmarg value="-server"/>
-            <jvmarg value="-ea"/>
-            <jvmarg line="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"/>
-            <jvmarg value="-Dorg.lwjgl.util.Debug=true"/>
-            <jvmarg value="-Dorg.lwjgl.util.DebugAllocator=true"/>
-            <jvmarg value="--enable-native-access=ALL-UNNAMED"/>
-            <jvmarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
-            <jvmarg value="-XstartOnFirstThread" if:set="platform.macos"/>
-            <jvmarg value="-Xss256k" if:set="build.arch.x64"/> <!-- for StackTest::testSOE -->
-            <jvmarg line="${jvmargs}" if:set="jvmargs"/>
-
-            <xmlfileset dir="${config}">
-                <include name="tests.xml"/>
-                <include name="tests_${platform}.xml"/>
-            </xmlfileset>
-        </testng>
+    <target name="tests" description="Runs the LWJGL test suite" depends="test-generator, prepare-tests">
+        <run-tests args="--add-exports java.base/jdk.internal.misc=org.lwjgl"/>
+        <fail if="tests.failed" message="Tests failed. See ${bin.test.html}."/>
     </target>
 
     <target name="demo" description="Runs an LWJGL demo" depends="compile-tests, compile-native, -update-assets">
         <fail message="Please use -Dclass=&lt;class&gt; to specify the demo main class to run." unless="class"/>
 
-        <java classname="${class}" fork="true" failonerror="true" taskname="Demo">
-            <classpath>
-                <pathelement path="${module.classpath}"/>
-                <pathelement path="${bin.test}"/>
+        <java module="org.lwjgl.samples" classname="${class}" fork="true" failonerror="true" taskname="Demo">
+            <modulepath>
+                <pathelement path="${modulepath}"/>
                 <pathelement path="${bin.samples}"/>
-                <pathelement path="${test.resources}"/>
                 <pathelement path="${lib}/java/testng.jar"/>
                 <pathelement path="${lib}/java/joml2-records.jar"/>
                 <pathelement path="${lib}/java/jmh-core.jar"/>
                 <pathelement path="${lib}/java/commons-math3.jar"/>
                 <pathelement path="${lib}/java/jopt-simple.jar"/>
-                <pathelement path="${lib}/native"/>
-            </classpath>
+            </modulepath>
+            <classpath path="${test.resources}:${lib}/native"/>
+            <jvmarg line="${module.core.patch}"/>
 
             <jvmarg value="-server"/>
             <jvmarg line="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"/>
-            <jvmarg line="--enable-native-access=ALL-UNNAMED"/>
-            <jvmarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
+            <jvmarg line="--enable-native-access=${module.names},org.lwjgl.samples"/>
+            <jvmarg line="--add-exports java.base/jdk.internal.misc=org.lwjgl"/>
+            <jvmarg line="--add-exports java.base/jdk.internal.misc=org.joml2"/>
             <jvmarg value="-XstartOnFirstThread" if:set="platform.macos"/>
             <!--<jvmarg value="-Xcheck:jni"/>-->
 
@@ -937,11 +958,8 @@
             <isset property="build.version"/>
         </condition>
 
-        <java classname="org.lwjgl.Version" fork="true" failonerror="true" outputproperty="build.version" errorproperty="build.version.plain" unless:set="build.version">
-            <classpath>
-                <pathelement path="${bin.lwjgl}/core"/>
-                <pathelement path="${lib}/native"/>
-            </classpath>
+        <java module="org.lwjgl" classname="org.lwjgl.Version" fork="true" failonerror="true" outputproperty="build.version" errorproperty="build.version.plain" unless:set="build.version">
+            <modulepath path="${bin.lwjgl}/core"/>
             <jvmarg line="-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8"/>
         </java>
     </target>
@@ -966,13 +984,8 @@
     <target name="javadoc" description="Generates the LWJGL JavaDoc" depends="-compile-generator,-build-version">
         <delete dir="${bin.javadoc}"/>
 
-        <path id="javadoc.sources">
-            <pathelement path="${module.javadocsourcepath}"/>
-        </path>
-
         <javadoc
             destdir="${bin.javadoc}"
-            sourcepathref="javadoc.sources"
             source="25"
             windowtitle="LWJGL ${build.version}"
             encoding="UTF-8"
@@ -989,9 +1002,9 @@
             <doctitle><![CDATA[<h1>Lightweight Java Game Library</h1>]]></doctitle>
             <bottom><![CDATA[<i>Copyright LWJGL. All Rights Reserved. <a href="https://www.lwjgl.org/license">License terms</a>.</i>]]></bottom>
 
-            <classpath>
-                <pathelement path="${lib}/java/jspecify.jar"/>
-            </classpath>
+            <!-- Keep the published package URLs stable across the move to modular source roots. -->
+            <fileset dir="." includes="${module.javadocfiles}"/>
+            <classpath path="${lib}/java/jspecify.jar"/>
 
             <arg value="-XDignore.symbol.file"/> <!-- Suppresses internal API (e.g. Unsafe) usage warnings -->
 
@@ -1107,6 +1120,14 @@
             <local name="platform-attrib"/>
             <condition property="platform-attrib" value="true" else="false"><not><length string="@{platform}" length="0"/></not></condition>
 
+            <local name="multi-release"/>
+            <condition property="multi-release">
+                <and>
+                    <equals arg1="${module}" arg2="lwjgl"/>
+                    <isfalse value="${platform-attrib}"/>
+                    <available file="${bin.lwjgl}/core/META-INF/versions/27" type="dir"/>
+                </and>
+            </condition>
             <jar destfile="@{destfile}" level="9" index="true" indexmetainf="true" whenmanifestonly="skip">
                 <manifest>
                     <attribute name="Specification-Title" value="Lightweight Java Game Library - @{title}"/>
@@ -1116,7 +1137,7 @@
                     <attribute name="Implementation-Version" value="${revision}"/>
                     <attribute name="Implementation-Vendor" value="lwjgl.org"/>
                     <attribute name="LWJGL-Platform" value="@{platform}" if:true="${platform-attrib}"/>
-                    <attribute name="Multi-Release" value="true"/>
+                    <attribute name="Multi-Release" value="true" if:set="multi-release"/>
                 </manifest>
                 <content/>
             </jar>
@@ -1138,10 +1159,11 @@
                 </resourcecount>
             </condition>
 
+            <moduleInfo binding="@{name}" artifact="${module}" platform="@{path}" unless:set="platform.skip"/>
             <lwjgl-jar destfile="${release}/${module}/${module}-natives-@{platform}.jar" platform="@{path}" title="@{title}" unless:set="platform.skip">
                 <fileset dir="${release}/${module}" includes="META-INF/@{path}/${module.path}/*.@{type}*"/>
                 <fileset dir="${release}/${module}/native" includes="@{path}/${module.path}/*.@{type}*"/>
-                <fileset dir="${release}/${module}/native/@{path}" includes="META-INF/versions/11/module-info.class"/>
+                <fileset dir="${release}/${module}/native/@{path}" includes="module-info.class"/>
                 <content/>
             </lwjgl-jar>
         </sequential>
@@ -1231,19 +1253,6 @@
                     </fileset>
                 </checksum>
 
-                <!-- Generate module-info classes -->
-                <java
-                    classpath="bin/classes/generator"
-                    classname="org.lwjgl.generator.util.ModuleInfoGen"
-                    fork="true"
-                    failonerror="true"
-                    taskname="module-info-gen :: native :: ${module}"
-                >
-                    <jvmarg value="-Dmodule.name.source=${module.name}"/>
-                    <jvmarg value="-Dmodule.name.release=${module}"/>
-                    <jvmarg value="-Dmodule.version=${module.version}"/>
-                </java>
-
                 <!-- Create native jar files -->
                 <parallel threadsPerProcessor="1" failonany="true">
                     <natives-jar name="@{name}" title="@{title}" platform="freebsd" path="freebsd/x64" type="so">
@@ -1282,6 +1291,7 @@
         <attribute name="name"/>
         <attribute name="title"/>
         <attribute name="native-library" default=""/>
+        <element name="sources" optional="true"/>
         <element name="natives" optional="true"/>
         <element name="freebsd" optional="true"/>
         <element name="linux" optional="true"/>
@@ -1293,9 +1303,6 @@
         <element name="windows" optional="true"/>
         <element name="windows-arm64" optional="true"/>
         <sequential>
-            <local name="module.name"/>
-            <property name="module.name" value="@{name}"/>
-
             <local name="module"/>
             <condition property="module" value="lwjgl" else="lwjgl-@{name}">
                 <equals arg1="@{name}" arg2="core"/>
@@ -1323,19 +1330,16 @@
             </release-natives>
 
             <!-- Bundle classes -->
+            <moduleInfo binding="@{name}" artifact="${module}"/>
             <lwjgl-jar destfile="${release}/${module}/${module}.jar" title="@{title}">
                 <fileset dir="${release}/${module}" includes="META-INF/**/*.sha1" unless:set="java-only.binding.@{name}"/>
-                <fileset dir="${bin.lwjgl}/@{name}" includes="**"/>
+                <fileset dir="${release}/${module}" includes="module-info.class"/>
+                <fileset dir="${bin.lwjgl}/@{name}" excludes="module-info.*,META-INF/versions/11/**"/>
             </lwjgl-jar>
             <quiet>
                 <delete dir="${release}/${module}/native" unless:set="java-only.binding.@{name}"/>
                 <delete dir="${release}/${module}/META-INF" unless:set="java-only.binding.@{name}"/>
             </quiet>
-
-            <local name="hasMain"/>
-            <available file="${module.lwjgl}/@{name}/src/main/java" type="dir" property="hasMain"/>
-            <local name="hasMain.javadoc"/>
-            <available file="${module.lwjgl}/@{name}/src/main/java/org/lwjgl" type="dir" property="hasMain.javadoc"/>
 
             <!-- Bundle javadoc -->
             <!-- This is slow, use -Djavadoc.skip=true for fast local builds -->
@@ -1361,8 +1365,8 @@
                     <pathelement path="${module.classpath}"/>
                 </classpath>
 
-                <fileset dir="${module.lwjgl}/@{name}/src/main/java/org/lwjgl" includes="**" if:set="hasMain.javadoc"/>
-                <fileset dir="${module.lwjgl}/@{name}/src/generated/java" includes="**" excludes="**/module-info.java"/>
+                <fileset dir="${module.lwjgl}/@{name}/src/main/java" includes="org/**/*.java"/>
+                <fileset dir="${module.lwjgl}/@{name}/src/generated/java" includes="**"/>
 
                 <arg value="-XDignore.symbol.file"/> <!-- Suppresses internal API (e.g. Unsafe) usage warnings -->
 
@@ -1380,19 +1384,15 @@
             <delete dir="${release}/${module}/javadoc" unless:set="javadoc.skip"/>
 
             <!-- Bundle source -->
-            <quiet>
-                <copy
-                    file ="${module.lwjgl}/@{name}/src/main/resources/module-info.java"
-                    todir="${module.lwjgl}/@{name}/src/generated/java/META-INF/versions/11"
-                    quiet="true"
-                />
-            </quiet>
             <jar destfile="${release}/${module}/${module}-sources.jar" level="9">
-                <fileset dir="${module.lwjgl}/@{name}/src/main/java" includes="**" if:set="hasMain"/>
+                <fileset dir="${module.lwjgl}/@{name}/src/main/java" excludes="module-info.java"/>
                 <fileset dir="${module.lwjgl}/@{name}/src/generated/java" includes="**"/>
+                <fileset dir="${release}/${module}" includes="module-info.java"/>
+                <sources/>
             </jar>
             <quiet>
-                <delete dir="${module.lwjgl}/@{name}/src/generated/java/META-INF" quiet="true"/>
+                <delete file="${release}/${module}/module-info.java"/>
+                <delete file="${release}/${module}/module-info.class"/>
             </quiet>
 
             <!-- Copy license -->
@@ -1467,34 +1467,12 @@
         <echo file="${release}/build.txt" if:set="build.revision">LWJGL ${build.version} ${revision}</echo>
         <echo file="${release}/build.txt" unless:set="build.revision">LWJGL ${build.version}</echo>
 
-        <!-- Generate module-info classes -->
-        <java
-            classpath="bin/classes/generator"
-            classname="org.lwjgl.generator.util.ModuleInfoGen"
-            fork="true"
-            failonerror="true"
-            taskname="module-info-gen :: java"
-        >
-            <jvmarg value="-Dmodule.name.list=${module.list}"/>
-            <jvmarg value="-Dmodule.version=${module.version}"/>
-        </java>
-
         <!-- CORE -->
-        <sequential>
-            <quiet>
-                <copy todir="${module.lwjgl}/core/src/generated/java/META-INF/versions/27" if:set="jdk27">
-                    <fileset dir="${module.lwjgl}/core27/src/main/java" includes="**"/>
-                </copy>
-                <copy todir="${bin.lwjgl}/core/META-INF/native-image/org.lwjgl/lwjgl">
-                    <fileset dir="config/native-image/META-INF/native-image" includes="**" excludes="resource-config.json"/>
-                </copy>
-            </quiet>
-
-            <release-module name="core" native-library="lwjgl" title="Core"/>
-
-            <delete dir="${module.lwjgl}/core/src/generated/java/META-INF" quiet="true"/>
-            <delete dir="${bin.lwjgl}/core/META-INF/native-image" quiet="true"/>
-        </sequential>
+        <release-module name="core" native-library="lwjgl" title="Core">
+            <sources>
+                <zipfileset dir="${module.lwjgl}/core27/src/main/java" prefix="META-INF/versions/27" if:set="jdk27"/>
+            </sources>
+        </release-module>
 
         <parallel threadcount="4" failonany="true">
 

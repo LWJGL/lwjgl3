@@ -7,7 +7,7 @@
     <option name="METHOD_NAME" value="" />
     <option name="GROUP_NAME" value="" />
     <option name="TEST_OBJECT" value="SUITE" />
-    <option name="VM_PARAMETERS" value="-Xcheck:jni -ea -Dorg.lwjgl.util.Debug=true -Dorg.lwjgl.util.DebugAllocator=true" />
+    <option name="VM_PARAMETERS" value="@bin/classes/test/modules.args --add-exports java.base/jdk.internal.misc=org.lwjgl -Xcheck:jni -ea -Xss256k -Dorg.lwjgl.util.Debug=true -Dorg.lwjgl.util.DebugAllocator=true" />
     <option name="PARAMETERS" value="" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
     <option name="OUTPUT_DIRECTORY" value="" />
@@ -16,7 +16,7 @@
     <listeners />
     <method v="2">
       <option name="Make" enabled="true" />
-      <option name="AntTarget" enabled="true" antfile="file://$PROJECT_DIR$/build.xml" target="compile-native" />
+      <option name="AntTarget" enabled="true" antfile="file://$PROJECT_DIR$/build.xml" target="prepare-tests" />
     </method>
   </configuration>
 </component>

@@ -13,10 +13,10 @@
     <property name="kotlinc-version" value="2.4.0"/>
 
     <property name="jspecify" value="1.0.1"/>
-    <property name="testng" value="7.5"/>
-        <property name="jcommander" value="1.78"/>
-        <property name="jquery" value="3.5.1"/>
-        <property name="slf4j" value="1.7.36"/>
+    <property name="testng" value="7.12.0"/>
+        <property name="jcommander" value="1.83"/>
+        <property name="jquery" value="3.7.1"/>
+        <property name="slf4j" value="2.0.16"/>
     <property name="joml2" value="1.0.0-SNAPSHOT"/>
     <property name="jmh-core" value="1.37"/>
         <property name="jmh-generator-annprocess" value="1.37"/>
@@ -47,7 +47,7 @@
             <!-- Other -->
             <update-mvn name="JSpecify" group="org/jspecify" artifact="jspecify" version="${jspecify}"/>
             <update-mvn name="TestNG" group="org/testng" artifact="testng" version="${testng}"/>
-            <update-mvn name="JCommander" group="com/beust" artifact="jcommander" version="${jcommander}" sources="false"/>
+            <update-mvn name="JCommander" group="org/jcommander" artifact="jcommander" version="${jcommander}" sources="false"/>
             <update-mvn name="WebJars - jquery" group="org/webjars" artifact="jquery" version="${jquery}" sources="false"/>
             <update-mvn name="SLF4J API" group="org/slf4j" artifact="slf4j-api" version="${slf4j}" sources="false"/>
             <update-mvn name="SLF4J JDK14" group="org/slf4j" artifact="slf4j-jdk14" version="${slf4j}" sources="false"/>

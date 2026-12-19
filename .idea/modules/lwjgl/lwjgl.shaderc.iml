@@ -2,10 +2,11 @@
 <module type="JAVA_MODULE" version="4">
   <component name="NewModuleRootManager">
     <output url="file://$MODULE_DIR$/../../../bin/classes/lwjgl/shaderc" />
-    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test" />
+    <output-test url="file://$MODULE_DIR$/../../../bin/classes/test/shaderc" />
     <exclude-output />
     <content url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc">
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc/src/generated/java" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc/src/main/java" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/../../../modules/lwjgl/shaderc/src/test/java" isTestSource="true" />
     </content>
     <orderEntry type="inheritedJdk" />

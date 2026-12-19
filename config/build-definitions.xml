@@ -44,6 +44,8 @@ This script is included in /build.xml and /config/update-dependencies.xml.
     <!-- Define custom Ant tasks -->
     <taskdef name="logLevel" classname="org.lwjgl.SetLogLevel" classpath="${bin.ant}"/>
     <taskdef name="bindingConfig" classname="org.lwjgl.BindingConfig" classpath="${bin.ant}"/>
+    <taskdef name="moduleInfo" classname="org.lwjgl.ModuleInfo" classpath="${bin.ant}"/>
+    <taskdef name="moduleSources" classname="org.lwjgl.ModuleSources" classpath="${bin.ant}"/>
     <taskdef name="mavenSnapshotVersion" classname="org.lwjgl.MavenSnapshotVersion" classpath="${bin.ant}"/>
 
     <property environment="env"/>
@@ -211,35 +213,29 @@ This script is included in /build.xml and /config/update-dependencies.xml.
         </java>
     </presetdef>
 
+    <!-- JSpecify annotations and optional bindings occur in public APIs. See the check-exports target. -->
+    <property name="javac.lint" value="-Xlint:all,-restricted,-exports"/>
+
     <presetdef name="lwjgl.javac.internal">
         <javac sourcepath="" debug="yes" source="25" target="25" encoding="UTF-8" includeantruntime="false">
             <compilerarg line='--system "${env.JAVA25_HOME}"' if:set="env.JAVA25_HOME"/>
-            <compilerarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
             <compilerarg line="-proc:full"/>
-            <compilerarg line="-Xlint:all,-restricted"/>
+            <compilerarg line="${javac.lint}"/>
             <compilerarg value="-XDignore.symbol.file"/> <!-- Suppresses internal API (e.g. Unsafe) usage warnings -->
         </javac>
     </presetdef>
 
     <presetdef name="lwjgl.javac">
-        <javac sourcepath="" debug="yes" source="25" target="25" encoding="UTF-8" includeantruntime="false">
+        <javac sourcepath="" debug="yes" release="25" encoding="UTF-8" includeantruntime="false">
             <compilerarg line="-proc:full"/>
-            <compilerarg line="-Xlint:all,-restricted"/>
+            <compilerarg line="${javac.lint}"/>
             <compilerarg value="-XDignore.symbol.file"/> <!-- Suppresses internal API (e.g. Unsafe) usage warnings -->
         </javac>
     </presetdef>
 
     <presetdef name="lwjgl.javac27.internal">
         <javac sourcepath="" debug="yes" source="27" target="27" encoding="UTF-8" includeantruntime="false">
-            <compilerarg line="--add-exports java.base/jdk.internal.misc=ALL-UNNAMED"/>
-            <compilerarg line="-proc:full"/>
-            <compilerarg value="-Xlint:all,-restricted"/>
-            <compilerarg value="-XDignore.symbol.file"/>
-        </javac>
-    </presetdef>
-
-    <presetdef name="lwjgl.javac27">
-        <javac sourcepath="" debug="yes" release="27" encoding="UTF-8" includeantruntime="false">
+            <compilerarg line="--add-exports java.base/jdk.internal.misc=org.lwjgl"/>
             <compilerarg line="-proc:full"/>
             <compilerarg value="-Xlint:all,-restricted"/>
             <compilerarg value="-XDignore.symbol.file"/>

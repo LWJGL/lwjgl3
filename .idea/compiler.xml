@@ -2,6 +2,7 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <option name="BUILD_PROCESS_HEAP_SIZE" value="2048" />
+    <option name="USE_RELEASE_OPTION" value="false" />
     <addNotNullAssertions enabled="false" />
     <excludeFromCompile>
       <file url="file://$PROJECT_DIR$" />
@@ -18,9 +19,10 @@
     </wildcardResourcePatterns>
   </component>
   <component name="JavacSettings">
+    <option name="PREFER_TARGET_JDK_COMPILER" value="false" />
     <option name="ADDITIONAL_OPTIONS_STRING" value="-Xlint:unchecked" />
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="lwjgl.core" options="--source 25 --target 25 --add-exports java.base/jdk.internal.misc=ALL-UNNAMED" />
+      <module name="lwjgl.core" options="--source 25 --target 25 --add-exports java.base/jdk.internal.misc=org.lwjgl" />
       <module name="lwjgl.core27" options="--source 27 --target 27 --add-exports java.base/jdk.internal.misc=ALL-UNNAMED" />
     </option>
   </component>

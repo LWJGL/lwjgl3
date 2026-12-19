@@ -5,7 +5,6 @@ LWJGL is organized in modules, described below:
 The LWJGL core.
 * `modules/lwjgl/core/src/main/c`
 * `modules/lwjgl/core/src/main/java`
-* `modules/lwjgl/core/src/main/resources` (module-info)
 * `modules/lwjgl/core/src/templates/kotlin` (native binding templates)
 * `modules/lwjgl/core/src/generated/c`
 * `modules/lwjgl/core/src/generated/java`
@@ -17,8 +16,7 @@ The generator must run before compilation. Core uses JSpecify at compile time an
 ### Bindings
 A module per LWJGL binding.
 * `modules/lwjgl/<binding>/src/main/c` (optional)
-* `modules/lwjgl/<binding>/src/main/java` (optional)
-* `modules/lwjgl/<binding>/src/main/resources` (module-info)
+* `modules/lwjgl/<binding>/src/main/java`
 * `modules/lwjgl/<binding>/src/templates/kotlin`
 * `modules/lwjgl/<binding>/src/generated/c` (optional)
 * `modules/lwjgl/<binding>/src/generated/java`
@@ -76,6 +74,42 @@ LWJGL uses Ant for the build process, which goes like so:
 * `ant compile-native` (compiles the native code for the target platform)
 * `ant tests` (runs the test suite)
 * `ant demo -Dclass=<classpath to demo>` (runs the demo specified by the *class* property)
+* `ant release` (packages the distribution in `bin/RELEASE`)
+
+## Java modules
+
+Ant and IntelliJ compile each binding with its own `module-info.java`. The core module is `org.lwjgl` and bindings use `org.lwjgl.<binding>`.
+For partial builds, Ant omits disabled optional dependencies from copies of the affected descriptors under `bin`.
+Use `ant clean-java` once when switching from the old shared test output.
+
+`ant tests` patches the test classes into the modules they exercise. This preserves package-private access.
+The IntelliJ **TESTS** configuration runs `ant prepare-tests` before launching TestNG. Both launchers use `bin/classes/test/modules.args`.
+The separate `org.lwjgl.samples` module compiles against the public API. Run a demo with `ant demo -Dclass=org.lwjgl.demo.util.lz4.HelloLZ4`.
+
+The Java and native JARs work on the class path and the module path. For class path applications, use `--enable-native-access=ALL-UNNAMED`.
+On the module path, enable native access for the modules using native code, for example `--enable-native-access=org.lwjgl,org.lwjgl.lz4`.
+When using native classifier JARs, you can resolve the native modules at launch with `--add-modules org.lwjgl.natives,org.lwjgl.lz4.natives`.
+Alternatively, require the native modules directly in your application's `module-info.java`. Each native module transitively requires its corresponding Java module, so these two directives also give your application access to `org.lwjgl` and `org.lwjgl.lz4`.
+
+```java
+requires org.lwjgl.natives;
+requires org.lwjgl.lz4.natives;
+```
+
+### Checking module exports
+
+`ant check-exports` recompiles all enabled modules in a temporary directory with `-Xlint:exports`.
+This catches public methods that expose inaccessible types, even when the normal build is up to date.
+The audit uses javac diagnostic keys and removes the warning limit. The following commands save its output and filter it with ripgrep.
+
+```sh
+ant -emacs -logfile bin/exports.log check-exports
+rg 'compiler\.warn\.leaks\.' bin/exports.log | rg -v 'compiler\.warn\.leaks\.not\.accessible\.not\.required\.transitive: .*, org\.(jspecify|lwjgl\.vulkan)\s*$'
+```
+
+Check that Ant succeeded first. If ripgrep prints nothing and exits with code 1, no unexpected export warnings remain.
+The filter skips only missing `requires transitive` warnings for JSpecify annotations and optional Vulkan integrations.
+Making either dependency transitive would force applications to include it at compile time. The full diagnostics remain in `bin/exports.log`.
 
 # GENERATOR
 LWJGL uses the **Generator** to automatically generate native code bindings. The Generator uses template files as input. Both the Generator itself and the template files are written in Kotlin, which is a new JVM-based language, more info [here](https://kotlinlang.org/). The Generator defines a handy DSL that the templates use to define the native code structure.
@@ -159,6 +193,8 @@ In the `lwjgl3` repository:
     * `compile`: add `compileBinding` tag for the binding
     * `compile-tests`: add demo packages (if applicable)
     * `release`: add `release-module` tag for the binding
+- `modules/samples/src/test/java/module-info.java`
+    * Add a dependency on the new module.
 - `config/build-bindings.xml`
     * Add `binding.<name>` property so that the binding can be conditionally enabled.
     * Update the `forEachBinding` macro definition to include the binding.
