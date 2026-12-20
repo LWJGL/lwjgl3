@@ -160,8 +160,8 @@ public class GLXGears {
     private void drawGear(Gear gear, Double3x4 view, Double3x4 model) {
         var modelView = view.mul(model);
 
-        glUniformMatrix3fv(u_NORMAL, false, modelView.normal().storeCM(mat3f));
-        glUniformMatrix4fv(u_MVP, false, projection.mul(modelView).storeCM(mat4f));
+        glUniformMatrix3fv(u_NORMAL, false, modelView.normal().store(mat3f));
+        glUniformMatrix4fv(u_MVP, false, projection.mul(modelView).store(mat4f));
 
         glUniform4fv(u_COLOR, gear.color());
 

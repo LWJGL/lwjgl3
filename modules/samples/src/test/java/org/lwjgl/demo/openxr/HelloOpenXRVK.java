@@ -1978,7 +1978,7 @@ public class HelloOpenXRVK {
                             var pushIndexInvertColor = 4 * 4 * 4;
 
                             var pushConstants = stack.calloc(pushIndexInvertColor + 4);
-                            cameraMatrix.storeCM(pushConstants);
+                            cameraMatrix.store(pushConstants);
 
                             var stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
                             vkCmdBeginRenderPass(swapchain.commandBuffer, biRenderPass, VK_SUBPASS_CONTENTS_INLINE);
@@ -2005,7 +2005,7 @@ public class HelloOpenXRVK {
                                 ), "GetActionStateBoolean");
 
                                 pushConstants.putInt(pushIndexInvertColor, actionState.currentState() ? 1 : 0);
-                                cameraMatrix.mul(leftHandMatrix).storeCM(pushConstants);
+                                cameraMatrix.mul(leftHandMatrix).store(pushConstants);
                                 vkCmdPushConstants(swapchain.commandBuffer, vkPipelineLayout, stageFlags, 0, pushConstants);
                                 vkCmdDrawIndexed(swapchain.commandBuffer, 6 * 6, 1, 0, BigModel.NUM_VERTICES, 0);
                             }
@@ -2024,7 +2024,7 @@ public class HelloOpenXRVK {
                                 ), "GetActionStateBoolean");
 
                                 pushConstants.putInt(pushIndexInvertColor, actionState.currentState() ? 1 : 0);
-                                cameraMatrix.mul(rightHandMatrix).storeCM(pushConstants);
+                                cameraMatrix.mul(rightHandMatrix).store(pushConstants);
                                 vkCmdPushConstants(swapchain.commandBuffer, vkPipelineLayout, VK_SHADER_STAGE_VERTEX_BIT, 0, pushConstants);
                                 vkCmdDrawIndexed(swapchain.commandBuffer, 6 * 6, 1, 0, BigModel.NUM_VERTICES, 0);
                             }

@@ -550,12 +550,12 @@ public final class MeshOptimizerDemo {
             glUniformMatrix4fv(uniformModelViewProjectionMatrix, false,
                 projectionMatrix
                     .mul(modelViewMatrix)
-                    .storeCM(uniform));
+                    .store(uniform));
 
             glUniformMatrix3fv(uniformNormalMatrix, false,
                 modelViewMatrix
                     .normal()
-                    .storeCM(uniform));
+                    .store(uniform));
         }
         glUniform1i(uniformCubeSize, cubeSize);
 
@@ -623,7 +623,7 @@ public final class MeshOptimizerDemo {
         glUseProgram(programHUD);
 
         try (var frame = stackPush()) {
-            glUniformMatrix4fv(uniformModelViewProjectionMatrixHUD, false, modelViewProjectionMatrixHUD.storeCM(frame.mallocFloat(4 * 4)));
+            glUniformMatrix4fv(uniformModelViewProjectionMatrixHUD, false, modelViewProjectionMatrixHUD.store(frame.mallocFloat(4 * 4)));
         }
 
         glBindBuffer(GL_ARRAY_BUFFER, vboHUD);

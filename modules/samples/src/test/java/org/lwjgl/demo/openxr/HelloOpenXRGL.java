@@ -811,16 +811,16 @@ public class HelloOpenXRGL {
         {   // Rotating plane
             var modelMatrix = Float4x4.makeTranslation(0, 0, -3).rotateX((float)-glfwGetTime());
             glUseProgram(colorShader);
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "projection"), false, projectionMatrix.storeCM(mvpMatrix));
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "view"), false, viewMatrix.storeCM(mvpMatrix));
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelMatrix.storeCM(mvpMatrix));
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "projection"), false, projectionMatrix.store(mvpMatrix));
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "view"), false, viewMatrix.store(mvpMatrix));
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelMatrix.store(mvpMatrix));
             glBindVertexArray(quadVAO);
             glDrawArrays(GL_TRIANGLES, 0, 6);
         }
 
         {   // World-space cube
             var modelMatrix = Float4x4.makeScaling(10);
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelMatrix.storeCM(mvpMatrix));
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelMatrix.store(mvpMatrix));
             glBindVertexArray(cubeVAO);
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, cubeIndexBuffer);
             glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0);
