@@ -163,6 +163,14 @@ double QuadraticSegment::length() const {
     double abLen = sqrt(abab);
     double brLen = sqrt(brbr);
     double crs = crossProduct(ab, br);
+    if (!crs) {
+        if (!brbr)
+            return 2*abLen;
+        double abProj = abbr/brLen;
+        if (abProj < 0 && abProj+brLen > 0)
+            return (abProj*abProj+(abProj+brLen)*(abProj+brLen))/brLen;
+        return fabs(abProj+abProj+brLen);
+    }
     double h = sqrt(abab+abbr+abbr+brbr);
     return (
         brLen*((abbr+brbr)*h-abbr*abLen)+

@@ -9,6 +9,7 @@ import org.lwjgl.util.freetype.*;
 import org.lwjgl.util.msdfgen.*;
 
 import java.io.*;
+import java.lang.ref.*;
 import java.nio.*;
 import java.util.*;
 
@@ -79,16 +80,20 @@ public final class HelloMSDFGen {
 
             //msdf_bitmap_free(output);
             msdf_bitmap_free(bitmap);
+            msdf_shape_free(shape);
 
             stbi_flip_vertically_on_write(true);
             stbi_write_png("msdfgen.png", output.width(), output.height(), channelCount, pixels, 0);
 
             memFree(pixels);
 
-            MSDFGenExt.$.ft_font_destroy(font);
+            msdf_ft_font_destroy(font);
+            Reference.reachabilityFence(fontData);
             msdf_ft_deinit(ft);
 
-            Objects.requireNonNull(msdf_ft_get_load_callback()).free();
+            var callback = Objects.requireNonNull(msdf_ft_get_load_callback());
+            check(msdf_ft_set_load_callback(null));
+            callback.free();
         }
     }
 

@@ -6,12 +6,11 @@
 
 namespace msdfgen {
 
-void scanlineSDF(Scanline &line, const BitmapConstSection<float, 1> &sdf, const Projection &projection, double y, YAxisOrientation yAxisOrientation) {
+void scanlineSDF(Scanline &line, BitmapConstSection<float, 1> sdf, const Projection &projection, double y, YAxisOrientation yAxisOrientation) {
     if (!(sdf.width > 0 && sdf.height > 0))
         return line.setIntersections(std::vector<Scanline::Intersection>());
+    sdf.reorient(yAxisOrientation);
     double pixelY = clamp(projection.projectY(y)-.5, double(sdf.height-1));
-    if (yAxisOrientation == Y_DOWNWARD)
-        pixelY = sdf.height-1-pixelY;
     int b = (int) floor(pixelY);
     int t = b+1;
     double bt = pixelY-b;
@@ -32,9 +31,10 @@ void scanlineSDF(Scanline &line, const BitmapConstSection<float, 1> &sdf, const 
         rv = mix(*sdf(r, b), *sdf(r, t), bt);
         if (lv != rv) {
             double lr = double(.5f-lv)/double(rv-lv);
-            if (lr >= 0 && lr <= 1) {
+            if (lr >= 0 && lr <= 1 && (rv > lv) == !inside) {
                 Scanline::Intersection intersection = { projection.unprojectX(l+lr+.5), sign(rv-lv) };
                 intersections.push_back(intersection);
+                inside = !inside;
             }
         }
     }
@@ -46,12 +46,11 @@ void scanlineSDF(Scanline &line, const BitmapConstSection<float, 1> &sdf, const 
 }
 
 template <int N>
-void scanlineMSDF(Scanline &line, const BitmapConstSection<float, N> &sdf, const Projection &projection, double y, YAxisOrientation yAxisOrientation) {
+void scanlineMSDF(Scanline &line, BitmapConstSection<float, N> sdf, const Projection &projection, double y, YAxisOrientation yAxisOrientation) {
     if (!(sdf.width > 0 && sdf.height > 0))
         return line.setIntersections(std::vector<Scanline::Intersection>());
+    sdf.reorient(yAxisOrientation);
     double pixelY = clamp(projection.projectY(y)-.5, double(sdf.height-1));
-    if (yAxisOrientation == Y_DOWNWARD)
-        pixelY = sdf.height-1-pixelY;
     int b = (int) floor(pixelY);
     int t = b+1;
     double bt = pixelY-b;

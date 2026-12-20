@@ -40,9 +40,9 @@ static void multiDistanceSignCorrection(BitmapSection<float, N> sdf, const Shape
     float doubleSdfZeroValue = sdfZeroValue+sdfZeroValue;
     Scanline scanline;
     bool ambiguous = false;
-    std::vector<char> matchMap;
+    std::vector<signed char> matchMap;
     matchMap.resize(w*h);
-    char *match = &matchMap[0];
+    signed char *match = &matchMap[0];
     for (int y = 0; y < h; ++y) {
         shape.scanline(scanline, projection.unprojectY(y+.5));
         for (int x = 0; x < w; ++x) {

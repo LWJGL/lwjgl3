@@ -36,17 +36,17 @@ MSDF_DEFINE_HANDLE_TYPE(msdf_ft_font);
 typedef void* (*msdf_ft_load_callback)(const char* functionName);
 
 /**
- * Overrides the default load callback function used for resolving FreeTypee function at runtime.
- * @param callback A pointer to the function to call for resolving FreeType functions at runtime.
+ * Sets the FreeType loader before initialization or after all fonts and libraries have been released.
+ * @param callback The function to resolve FreeType symbols, or NULL to restore the default loader.
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_set_load_callback(msdf_ft_load_callback callback);
+MSDFGEN_EXT_PUBLIC int msdf_ft_set_load_callback(msdf_ft_load_callback callback);
 
 /**
  * Retrieves the current FreeType load callback.
- * @returns A pointer to the current FreeType load callback function.
+ * @returns The custom load callback, or NULL if the default loader is in use.
  */
-MSDF_API msdf_ft_load_callback msdf_ft_get_load_callback();
+MSDFGEN_EXT_PUBLIC msdf_ft_load_callback msdf_ft_get_load_callback();
 
 #endif
 
@@ -55,7 +55,7 @@ MSDF_API msdf_ft_load_callback msdf_ft_get_load_callback();
  * @param handle A pointer to a handle to be populated with a new FreeType context.
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_init(msdf_ft_handle* handle);
+MSDFGEN_EXT_PUBLIC int msdf_ft_init(msdf_ft_handle* handle);
 
 /**
  * Loads a TrueType font from the given file(path) and populates
@@ -65,7 +65,7 @@ MSDF_API int msdf_ft_init(msdf_ft_handle* handle);
  * @param font A pointer to a font handle to be populated with the address of the newly loaded font.
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_load_font(msdf_ft_handle handle, const char* filename, msdf_ft_font_handle* font);
+MSDFGEN_EXT_PUBLIC int msdf_ft_load_font(msdf_ft_handle handle, const char* filename, msdf_ft_font_handle* font);
 
 /**
  * Adopts the given FreeType FT_Face pointer as a font handle.
@@ -73,7 +73,7 @@ MSDF_API int msdf_ft_load_font(msdf_ft_handle handle, const char* filename, msdf
  * @param font A pointer to an address to be populated with the newly allocated font handle.
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_adopt_font(void* face, msdf_ft_font_handle* font);
+MSDFGEN_EXT_PUBLIC int msdf_ft_adopt_font(void* face, msdf_ft_font_handle* font);
 
 /**
  * Loads a TrueType font from the given buffer and populates
@@ -84,7 +84,7 @@ MSDF_API int msdf_ft_adopt_font(void* face, msdf_ft_font_handle* font);
  * @param font A pointer to a font handle to be populated with the address of the newly loaded font.
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_load_font_data(msdf_ft_handle handle, const void* data, size_t size, msdf_ft_font_handle* font);
+MSDFGEN_EXT_PUBLIC int msdf_ft_load_font_data(msdf_ft_handle handle, const void* data, size_t size, msdf_ft_font_handle* font);
 
 /**
  * Loads a single glyph from the given font and converts it into a vector shape
@@ -97,7 +97,7 @@ MSDF_API int msdf_ft_load_font_data(msdf_ft_handle handle, const void* data, siz
  *  This shape must later be freed using msdf_shape_free!
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_font_load_glyph(msdf_ft_font_handle font, unsigned cp, int coordinateScaling, double *advance, msdf_shape_handle* shape);
+MSDFGEN_EXT_PUBLIC int msdf_ft_font_load_glyph(msdf_ft_font_handle font, unsigned cp, int coordinateScaling, double *advance, msdf_shape_handle* shape);
 
 /**
  * Loads a single glyph from the given font and converts it into a vector shape
@@ -110,7 +110,7 @@ MSDF_API int msdf_ft_font_load_glyph(msdf_ft_font_handle font, unsigned cp, int 
  *  This shape must later be freed using msdf_shape_free!
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_font_load_glyph_by_index(msdf_ft_font_handle font, unsigned index, int coordinateScaling, double *advance, msdf_shape_handle* shape);
+MSDFGEN_EXT_PUBLIC int msdf_ft_font_load_glyph_by_index(msdf_ft_font_handle font, unsigned index, int coordinateScaling, double *advance, msdf_shape_handle* shape);
 
 /**
  * Retrieves the glyph index of the given unicode codepoint.
@@ -119,7 +119,7 @@ MSDF_API int msdf_ft_font_load_glyph_by_index(msdf_ft_font_handle font, unsigned
  * @param index A pointer to the glyph index to be retrieved.
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_font_get_glyph_index(msdf_ft_font_handle font, unsigned cp, unsigned* index);
+MSDFGEN_EXT_PUBLIC int msdf_ft_font_get_glyph_index(msdf_ft_font_handle font, unsigned cp, unsigned* index);
 
 /**
  * Retrieves the kerning between the two given glyphs.
@@ -129,7 +129,7 @@ MSDF_API int msdf_ft_font_get_glyph_index(msdf_ft_font_handle font, unsigned cp,
  * @param kerning A pointer to the kerning value to be retrieved.
  * @returns @code MSDF_SUCCESS@endcode on success, otherwise one of the constants prefixed with @code MSDF_ERR_@endcode.
  */
-MSDF_API int msdf_ft_font_get_kerning_by_index(msdf_ft_font_handle font, unsigned index1, unsigned index2, double* kerning);
+MSDFGEN_EXT_PUBLIC int msdf_ft_font_get_kerning_by_index(msdf_ft_font_handle font, unsigned index1, unsigned index2, double* kerning);
 
 /**
  * Retrieves the kerning between the two given codepoints.
@@ -138,19 +138,29 @@ MSDF_API int msdf_ft_font_get_kerning_by_index(msdf_ft_font_handle font, unsigne
  * @param cp2 The right codepoint.
  * @param kerning A pointer to the kerning value to be retrieved.
  */
-MSDF_API int msdf_ft_font_get_kerning(msdf_ft_font_handle font, unsigned cp1, unsigned cp2, double* kerning);
+MSDFGEN_EXT_PUBLIC int msdf_ft_font_get_kerning(msdf_ft_font_handle font, unsigned cp1, unsigned cp2, double* kerning);
+
+#ifndef MSDFGEN_DISABLE_VARIABLE_FONTS
+
+/** Sets a variable font axis by name (e.g. "Weight"). Use the FreeType library that owns the font. */
+MSDFGEN_EXT_PUBLIC int msdf_ft_font_set_variation_axis(msdf_ft_handle handle, msdf_ft_font_handle font, const char* name, double coordinate);
+
+/** Sets a variable font axis by its null-terminated four-character tag (e.g. "wght"). */
+MSDFGEN_EXT_PUBLIC int msdf_ft_font_set_variation_axis_by_tag(msdf_ft_handle handle, msdf_ft_font_handle font, const char* tag, double coordinate);
+
+#endif
 
 /**
  * Frees the underlying instance of the given FreeType font.
  * @param handle The handle to the font to free.
  */
-MSDF_API void msdf_ft_font_destroy(msdf_ft_font_handle handle);
+MSDFGEN_EXT_PUBLIC void msdf_ft_font_destroy(msdf_ft_font_handle handle);
 
 /**
  * Frees the underlying FreeType instance of the given context.
  * @param handle The handle to the FreeType context to free.
  */
-MSDF_API void msdf_ft_deinit(msdf_ft_handle handle);
+MSDFGEN_EXT_PUBLIC void msdf_ft_deinit(msdf_ft_handle handle);
 
 #ifdef __cplusplus
 }

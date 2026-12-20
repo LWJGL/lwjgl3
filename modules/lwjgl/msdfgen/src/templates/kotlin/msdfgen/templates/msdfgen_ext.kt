@@ -20,7 +20,7 @@ val msdfGenExt = "MSDFGenExt".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefi
     int(
         "ft_set_load_callback",
 
-        msdf_ft_load_callback("callback")
+        nullable..msdf_ft_load_callback("callback")
     )
 
     msdf_ft_load_callback(
@@ -102,6 +102,24 @@ val msdfGenExt = "MSDFGenExt".nativeClass(Module.MSDFGEN, prefix = "MSDF", prefi
         unsigned("index1"),
         unsigned("index2"),
         Check(1)..double.p("kerning")
+    )
+
+    int(
+        "ft_font_set_variation_axis",
+
+        msdf_ft_handle("handle"),
+        msdf_ft_font_handle("font"),
+        charUTF8.const.p("name"),
+        double("coordinate")
+    )
+
+    int(
+        "ft_font_set_variation_axis_by_tag",
+
+        msdf_ft_handle("handle"),
+        msdf_ft_font_handle("font"),
+        charASCII.const.p("tag"),
+        double("coordinate")
     )
 
     void(

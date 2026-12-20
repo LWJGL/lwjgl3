@@ -24,7 +24,7 @@ public class MSDFGenExt {
 
     @FFMPrefix("msdf_")
     public interface Binding {
-        int ft_set_load_callback(@FFMPointer long callback);
+        int ft_set_load_callback(@FFMNullable @FFMPointer long callback);
         @FFMPointer long ft_get_load_callback();
         int ft_init(@FFMPointer long handle);
         int ft_load_font(@FFMPointer long handle, @FFMPointer long fileName, @FFMPointer long font);
@@ -35,6 +35,8 @@ public class MSDFGenExt {
         int ft_font_get_glyph_index(@FFMPointer long font, @FFMUnsigned int cp, @FFMPointer long index);
         int ft_font_get_kerning(@FFMPointer long font, @FFMUnsigned int cp1, @FFMUnsigned int cp2, @FFMPointer long kerning);
         int ft_font_get_kerning_by_index(@FFMPointer long font, @FFMUnsigned int index1, @FFMUnsigned int index2, @FFMPointer long kerning);
+        int ft_font_set_variation_axis(@FFMPointer long handle, @FFMPointer long font, @FFMPointer long name, double coordinate);
+        int ft_font_set_variation_axis_by_tag(@FFMPointer long handle, @FFMPointer long font, @FFMPointer long tag, double coordinate);
         void ft_font_destroy(@FFMPointer long font);
         void ft_deinit(@FFMPointer long handle);
     }
@@ -51,8 +53,8 @@ public class MSDFGenExt {
     // --- [ msdf_ft_set_load_callback ] ---
 
     /** {@code int msdf_ft_set_load_callback(void * (*) (char const *) callback)} */
-    public static int msdf_ft_set_load_callback(@NativeType("void * (*) (char const *)") MSDFGenFTLoadCallback callback) {
-        return $.ft_set_load_callback(callback.address());
+    public static int msdf_ft_set_load_callback(@Nullable @NativeType("void * (*) (char const *)") MSDFGenFTLoadCallback callback) {
+        return $.ft_set_load_callback(memAddressSafe(callback));
     }
 
     // --- [ msdf_ft_get_load_callback ] ---
@@ -169,6 +171,52 @@ public class MSDFGenExt {
             check(kerning, 1);
         }
         return $.ft_font_get_kerning_by_index(font, index1, index2, memAddress(kerning));
+    }
+
+    // --- [ msdf_ft_font_set_variation_axis ] ---
+
+    /** {@code int msdf_ft_font_set_variation_axis(msdf_ft_handle handle, msdf_ft_font_handle font, char const * name, double coordinate)} */
+    public static int msdf_ft_font_set_variation_axis(@NativeType("msdf_ft_handle") long handle, @NativeType("msdf_ft_font_handle") long font, @NativeType("char const *") ByteBuffer name, double coordinate) {
+        if (CHECKS) {
+            checkNT1(name);
+        }
+        return $.ft_font_set_variation_axis(handle, font, memAddress(name), coordinate);
+    }
+
+    /** {@code int msdf_ft_font_set_variation_axis(msdf_ft_handle handle, msdf_ft_font_handle font, char const * name, double coordinate)} */
+    public static int msdf_ft_font_set_variation_axis(@NativeType("msdf_ft_handle") long handle, @NativeType("msdf_ft_font_handle") long font, @NativeType("char const *") CharSequence name, double coordinate) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(name, true);
+            var nameEncoded = stack.getPointerAddress();
+            return $.ft_font_set_variation_axis(handle, font, nameEncoded, coordinate);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ msdf_ft_font_set_variation_axis_by_tag ] ---
+
+    /** {@code int msdf_ft_font_set_variation_axis_by_tag(msdf_ft_handle handle, msdf_ft_font_handle font, char const * tag, double coordinate)} */
+    public static int msdf_ft_font_set_variation_axis_by_tag(@NativeType("msdf_ft_handle") long handle, @NativeType("msdf_ft_font_handle") long font, @NativeType("char const *") ByteBuffer tag, double coordinate) {
+        if (CHECKS) {
+            checkNT1(tag);
+        }
+        return $.ft_font_set_variation_axis_by_tag(handle, font, memAddress(tag), coordinate);
+    }
+
+    /** {@code int msdf_ft_font_set_variation_axis_by_tag(msdf_ft_handle handle, msdf_ft_font_handle font, char const * tag, double coordinate)} */
+    public static int msdf_ft_font_set_variation_axis_by_tag(@NativeType("msdf_ft_handle") long handle, @NativeType("msdf_ft_font_handle") long font, @NativeType("char const *") CharSequence tag, double coordinate) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nASCII(tag, true);
+            var tagEncoded = stack.getPointerAddress();
+            return $.ft_font_set_variation_axis_by_tag(handle, font, tagEncoded, coordinate);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
     }
 
     // --- [ msdf_ft_font_destroy ] ---

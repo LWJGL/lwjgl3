@@ -23,7 +23,7 @@ int readCharS(const char **input) {
         c = *(*input)++;
     } while (c == ' ' || c == '\t' || c == '\r' || c == '\n');
     if (!c) {
-        --c;
+        --*input;
         return EOF;
     }
     return c;
@@ -63,7 +63,7 @@ bool matchStringS(const char **input, const char *str) {
 }
 
 static bool writeCoord(FILE *output, Point2 coord) {
-    fprintf(output, "%.12g, %.12g", coord.x, coord.y);
+    fprintf(output, "%.17g, %.17g", coord.x, coord.y);
     return true;
 }
 
@@ -191,7 +191,10 @@ bool readShapeDescription(FILE *input, Shape &output, bool *colorsSpecified) {
     Point2 p;
     int result = readCoordF(input, p);
     if (result == 2) {
-        return readContour<FILE, readCharF, readCoordF>(input, output.addContour(), &p, EOF, locColorsSpec);
+        bool success = readContour<FILE, readCharF, readCoordF>(input, output.addContour(), &p, EOF, locColorsSpec);
+        if (colorsSpecified)
+            *colorsSpecified = locColorsSpec;
+        return success;
     } else if (result == 1)
         return false;
     else {
@@ -233,7 +236,10 @@ bool readShapeDescription(const char *input, Shape &output, bool *colorsSpecifie
     Point2 p;
     int result = readCoordS(&input, p);
     if (result == 2) {
-        return readContour<const char *, readCharS, readCoordS>(&input, output.addContour(), &p, EOF, locColorsSpec);
+        bool success = readContour<const char *, readCharS, readCoordS>(&input, output.addContour(), &p, EOF, locColorsSpec);
+        if (colorsSpecified)
+            *colorsSpecified = locColorsSpec;
+        return success;
     } else if (result == 1)
         return false;
     else {

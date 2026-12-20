@@ -11,6 +11,7 @@
 #include "freetype-loader.h"
 
 #include <cstring>
+#include <cmath>
 #include <vector>
 
 #define FT_FACE_FLAG_MULTIPLE_MASTERS (1L << 8)
@@ -239,7 +240,7 @@ namespace {
 }
 
 #define F16DOT16_TO_DOUBLE(x) (1/65536.*double(x))
-#define DOUBLE_TO_F16DOT16(x) FT_Fixed(65536.*x)
+#define DOUBLE_TO_F16DOT16(x) FT_Fixed(floor(65536.*(x)+.5))
 
 class FreetypeHandle {
     friend FreetypeHandle *initializeFreetype();
@@ -247,6 +248,7 @@ class FreetypeHandle {
     friend FontHandle *loadFont(FreetypeHandle *library, const char *filename);
     friend FontHandle *loadFontData(FreetypeHandle *library, const byte *data, int length);
 #ifndef MSDFGEN_DISABLE_VARIABLE_FONTS
+    friend bool setFontVariationAxis(FreetypeHandle *library, FontHandle *font, FontVariationAxis::Tag tag, double coordinate);
     friend bool setFontVariationAxis(FreetypeHandle *library, FontHandle *font, const char *name, double coordinate);
     friend bool listFontVariationAxes(std::vector<FontVariationAxis> &axes, FreetypeHandle *library, FontHandle *font);
 #endif
@@ -270,6 +272,7 @@ class FontHandle {
     friend bool getKerning(double &output, FontHandle *font, GlyphIndex glyphIndex0, GlyphIndex glyphIndex1, FontCoordinateScaling coordinateScaling);
     friend bool getKerning(double &output, FontHandle *font, unicode_t unicode0, unicode_t unicode1, FontCoordinateScaling coordinateScaling);
 #ifndef MSDFGEN_DISABLE_VARIABLE_FONTS
+    friend bool setFontVariationAxis(FreetypeHandle *library, FontHandle *font, FontVariationAxis::Tag tag, double coordinate);
     friend bool setFontVariationAxis(FreetypeHandle *library, FontHandle *font, const char *name, double coordinate);
     friend bool listFontVariationAxes(std::vector<FontVariationAxis> &axes, FreetypeHandle *library, FontHandle *font);
 #endif
@@ -350,7 +353,7 @@ namespace {
     using FT_New_Memory_Face_Ptr = FT_Error (*)(FT_Library library, const FT_Byte* base, FT_Long size, FT_Long faceIndex, FT_Face* face);
     using FT_Done_Face_Ptr = FT_Error (*)(FT_Face face);
     using FT_Load_Char_Ptr = FT_Error (*)(FT_Face face, FT_ULong charCode, FT_Int32 loadFlags);
-    using FT_Get_Char_Index_Ptr = FT_Error (*)(FT_Face face, FT_ULong charCode);
+    using FT_Get_Char_Index_Ptr = FT_UInt (*)(FT_Face face, FT_ULong charCode);
     using FT_Load_Glyph_Ptr = FT_Error (*)(FT_Face face, FT_UInt glyphIndex, FT_Int32 loadFlags);
     using FT_Get_Kerning_Ptr = FT_Error (*)(FT_Face face, FT_UInt left, FT_UInt right, FT_UInt kernMode, FT_Vector* kerning);
     using FT_Get_MM_Var_Ptr = FT_Error (*)(FT_Face face, FT_MM_Var** master);
@@ -376,15 +379,16 @@ namespace {
         FT_Done_MM_Var_Ptr FT_Done_MM_Var;
     };
 
-    FreetypeLoadCallback g_loadCallback = &loadFreetypeFunction;
+    FreetypeLoadCallback g_loadCallback = nullptr;
     FreetypeFunctions g_freetype {};
 
-#define MSDFGEN_LOAD_FT_FUNCTION(n) g_freetype.n = reinterpret_cast<n##_Ptr>(g_loadCallback(#n))
+#define MSDFGEN_LOAD_FT_FUNCTION(n) g_freetype.n = reinterpret_cast<n##_Ptr>(load(#n))
 
     void ensureFunctionsLoaded() {
         if(g_freetype.loaded) {
             return; // Skip loading functions if we already did that at some point
         }
+        auto load = g_loadCallback ? g_loadCallback : &loadFreetypeFunction;
         MSDFGEN_LOAD_FT_FUNCTION(FT_Init_FreeType);
         MSDFGEN_LOAD_FT_FUNCTION(FT_Done_FreeType);
         MSDFGEN_LOAD_FT_FUNCTION(FT_Outline_Decompose);
@@ -407,6 +411,7 @@ namespace {
 
 void setFreetypeLoadCallback(const FreetypeLoadCallback callback) {
     g_loadCallback = callback;
+    g_freetype.loaded = false;
 }
 
 FreetypeLoadCallback getFreetypeLoadCallback() {
@@ -419,6 +424,22 @@ GlyphIndex::GlyphIndex(unsigned index) : index(index) { }
 
 unsigned GlyphIndex::getIndex() const {
     return index;
+}
+
+FontVariationAxis::Tag::Tag() : characters() { }
+
+FontVariationAxis::Tag::Tag(unsigned long freetypeTagValue) {
+    characters[0] = (char) (freetypeTagValue>>24);
+    characters[1] = (char) (freetypeTagValue>>16);
+    characters[2] = (char) (freetypeTagValue>>8);
+    characters[3] = (char) freetypeTagValue;
+}
+
+FontVariationAxis::Tag::Tag(const char *stringValue) : characters() {
+    if (stringValue) {
+        for (int i = 0; i < 4 && stringValue[i]; ++i)
+            characters[i] = stringValue[i];
+    }
 }
 
 FreetypeHandle *initializeFreetype() {
@@ -457,7 +478,7 @@ FontHandle *adoptFreetypeFont(FT_Face ftFace) {
 FT_Error readFreetypeOutline(Shape &output, FT_Outline *outline, double scale) {
     ensureFunctionsLoaded();
     output.contours.clear();
-    output.inverseYAxis = false;
+    output.setYAxisOrientation(Y_UPWARD);
     FtContext context = { };
     context.scale = scale;
     context.shape = &output;
@@ -589,6 +610,32 @@ bool getKerning(double &output, FontHandle *font, unicode_t unicode0, unicode_t 
 
 #ifndef MSDFGEN_DISABLE_VARIABLE_FONTS
 
+bool setFontVariationAxis(FreetypeHandle *library, FontHandle *font, FontVariationAxis::Tag tag, double coordinate) {
+    ensureFunctionsLoaded();
+    bool success = false;
+    if (font->face->face_flags&FT_FACE_FLAG_MULTIPLE_MASTERS) {
+        FT_MM_Var *master = NULL;
+        if (g_freetype.FT_Get_MM_Var(font->face, &master))
+            return false;
+        if (master && master->num_axis) {
+            std::vector<FT_Fixed> coords(master->num_axis);
+            if (!g_freetype.FT_Get_Var_Design_Coordinates(font->face, FT_UInt(coords.size()), &coords[0])) {
+                for (FT_UInt i = 0; i < master->num_axis; ++i) {
+                    if (!memcmp(FontVariationAxis::Tag(master->axis[i].tag).characters, tag.characters, sizeof(tag.characters))) {
+                        coords[i] = DOUBLE_TO_F16DOT16(coordinate);
+                        success = true;
+                        break;
+                    }
+                }
+                if (success && g_freetype.FT_Set_Var_Design_Coordinates(font->face, FT_UInt(coords.size()), &coords[0]))
+                    success = false;
+            }
+        }
+        g_freetype.FT_Done_MM_Var(library->library, master);
+    }
+    return success;
+}
+
 bool setFontVariationAxis(FreetypeHandle *library, FontHandle *font, const char *name, double coordinate) {
     ensureFunctionsLoaded();
     bool success = false;
@@ -606,9 +653,9 @@ bool setFontVariationAxis(FreetypeHandle *library, FontHandle *font, const char 
                         break;
                     }
                 }
+                if (success && g_freetype.FT_Set_Var_Design_Coordinates(font->face, FT_UInt(coords.size()), &coords[0]))
+                    success = false;
             }
-            if (g_freetype.FT_Set_Var_Design_Coordinates(font->face, FT_UInt(coords.size()), &coords[0]))
-                success = false;
         }
         g_freetype.FT_Done_MM_Var(library->library, master);
     }
@@ -624,6 +671,7 @@ bool listFontVariationAxes(std::vector<FontVariationAxis> &axes, FreetypeHandle 
         axes.resize(master->num_axis);
         for (FT_UInt i = 0; i < master->num_axis; ++i) {
             FontVariationAxis &axis = axes[i];
+            axis.tag = FontVariationAxis::Tag(master->axis[i].tag);
             axis.name = master->axis[i].name;
             axis.minValue = F16DOT16_TO_DOUBLE(master->axis[i].minimum);
             axis.maxValue = F16DOT16_TO_DOUBLE(master->axis[i].maximum);

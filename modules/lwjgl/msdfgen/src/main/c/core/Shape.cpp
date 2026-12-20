@@ -9,6 +9,16 @@
 
 namespace msdfgen {
 
+struct ContourScanlineIntersection {
+    double x;
+    int direction;
+    int contourIndex;
+
+    inline static int compare(const void *a, const void *b) {
+        return sign(reinterpret_cast<const ContourScanlineIntersection *>(a)->x-reinterpret_cast<const ContourScanlineIntersection *>(b)->x);
+    }
+};
+
 Shape::Shape() : inverseYAxis(false) { }
 
 void Shape::addContour(const Contour &contour) {
@@ -142,19 +152,9 @@ int Shape::edgeCount() const {
 }
 
 void Shape::orientContours() {
-    struct Intersection {
-        double x;
-        int direction;
-        int contourIndex;
-
-        static int compare(const void *a, const void *b) {
-            return sign(reinterpret_cast<const Intersection *>(a)->x-reinterpret_cast<const Intersection *>(b)->x);
-        }
-    };
-
     const double ratio = .5*(sqrt(5)-1); // an irrational number to minimize chance of intersecting a corner or other point of interest
     std::vector<int> orientations(contours.size());
-    std::vector<Intersection> intersections;
+    std::vector<ContourScanlineIntersection> intersections;
     for (int i = 0; i < (int) contours.size(); ++i) {
         if (!orientations[i] && !contours[i].edges.empty()) {
             // Find an Y that crosses the contour
@@ -172,13 +172,13 @@ void Shape::orientContours() {
                 for (std::vector<EdgeHolder>::const_iterator edge = contours[j].edges.begin(); edge != contours[j].edges.end(); ++edge) {
                     int n = (*edge)->scanlineIntersections(x, dy, y);
                     for (int k = 0; k < n; ++k) {
-                        Intersection intersection = { x[k], dy[k], j };
+                        ContourScanlineIntersection intersection = { x[k], dy[k], j };
                         intersections.push_back(intersection);
                     }
                 }
             }
             if (!intersections.empty()) {
-                qsort(&intersections[0], intersections.size(), sizeof(Intersection), &Intersection::compare);
+                qsort(&intersections[0], intersections.size(), sizeof(ContourScanlineIntersection), &ContourScanlineIntersection::compare);
                 // Disqualify multiple intersections
                 for (int j = 1; j < (int) intersections.size(); ++j)
                     if (intersections[j].x == intersections[j-1].x)
