@@ -1059,6 +1059,13 @@ val GLFW = "GLFW".nativeClass(Module.GLFW, prefix = "GLFW", binding = GLFW_BINDI
         GLFWwindow.p("window")
     )
 
+    void(
+        "SetTextInputFocus",
+
+        GLFWwindow.p("window"),
+        intb("focused")
+    )
+
     unsigned_int.p(
         "GetPreeditCandidate",
 

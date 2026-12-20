@@ -123,6 +123,7 @@ public class GLFW {
         void GetPreeditCursorRectangle(@FFMPointer long window, @FFMNullable @FFMPointer long x, @FFMNullable @FFMPointer long y, @FFMNullable @FFMPointer long w, @FFMNullable @FFMPointer long h);
         void SetPreeditCursorRectangle(@FFMPointer long window, int x, int y, int w, int h);
         void ResetPreeditText(@FFMPointer long window);
+        void SetTextInputFocus(@FFMPointer long window, @FFMBooleanInt boolean focused);
         @FFMPointer long GetPreeditCandidate(@FFMPointer long window, int index, @FFMPointer long textCount);
         @FFMPointer long SetKeyCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
         @FFMPointer long SetCharCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
@@ -1360,6 +1361,13 @@ public class GLFW {
     /** {@code void glfwResetPreeditText(GLFWwindow * window)} */
     public static void glfwResetPreeditText(@NativeType("GLFWwindow *") long window) {
         $.ResetPreeditText(window);
+    }
+
+    // --- [ glfwSetTextInputFocus ] ---
+
+    /** {@code void glfwSetTextInputFocus(GLFWwindow * window, int focused)} */
+    public static void glfwSetTextInputFocus(@NativeType("GLFWwindow *") long window, @NativeType("int") boolean focused) {
+        $.SetTextInputFocus(window, focused);
     }
 
     // --- [ glfwGetPreeditCandidate ] ---
