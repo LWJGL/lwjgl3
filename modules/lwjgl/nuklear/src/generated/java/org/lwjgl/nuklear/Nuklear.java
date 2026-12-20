@@ -129,6 +129,18 @@ public class Nuklear {
         void label_colored_wrap(@FFMPointer long ctx, @FFMPointer long str, @FFMByValue NkColor.FFM color);
         void image(@FFMPointer long ctx, @FFMByValue NkImage.FFM img);
         void image_color(@FFMPointer long ctx, @FFMByValue NkImage.FFM img, @FFMByValue NkColor.FFM color);
+        boolean link_text(@FFMPointer long ctx, @FFMPointer long title, int len, @FFMUnsigned int align);
+        boolean link_label(@FFMPointer long ctx, @FFMPointer long title, @FFMUnsigned int align);
+        boolean link_text_styled(@FFMPointer long ctx, @FFMPointer long style, @FFMPointer long title, int len, @FFMUnsigned int align);
+        boolean link_label_styled(@FFMPointer long ctx, @FFMPointer long style, @FFMPointer long title, @FFMUnsigned int align);
+        boolean link_text_underline(@FFMPointer long ctx, @FFMPointer long title, int len, @FFMUnsigned int align, @FFMUnsigned int underline);
+        boolean link_label_underline(@FFMPointer long ctx, @FFMPointer long title, @FFMUnsigned int align, @FFMUnsigned int underline);
+        boolean link_text_hover_underline(@FFMPointer long ctx, @FFMPointer long title, int len, @FFMUnsigned int align);
+        boolean link_label_hover_underline(@FFMPointer long ctx, @FFMPointer long title, @FFMUnsigned int align);
+        boolean link_text_no_underline(@FFMPointer long ctx, @FFMPointer long title, int len, @FFMUnsigned int align);
+        boolean link_label_no_underline(@FFMPointer long ctx, @FFMPointer long title, @FFMUnsigned int align);
+        boolean link_text_colored(@FFMPointer long ctx, @FFMPointer long title, int len, @FFMUnsigned int align, @FFMByValue NkColor.FFM color);
+        boolean link_label_colored(@FFMPointer long ctx, @FFMPointer long title, @FFMUnsigned int align, @FFMByValue NkColor.FFM color);
         void button_set_behavior(@FFMPointer long ctx, @FFMUnsigned int behavior);
         boolean button_push_behavior(@FFMPointer long ctx, @FFMUnsigned int behavior);
         boolean button_pop_behavior(@FFMPointer long ctx);
@@ -251,6 +263,9 @@ public class Nuklear {
         void contextual_end(@FFMPointer long ctx);
         void tooltip(@FFMPointer long ctx, @FFMPointer long text);
         void tooltip_offset(@FFMPointer long ctx, @FFMPointer long text, @FFMUnsigned int position, @FFMByValue NkVec2.FFM offset);
+        void do_tooltip(@FFMPointer long ctx, @FFMPointer long text, @FFMByValue NkRect.FFM bounds);
+        void do_tooltip_delay(@FFMPointer long ctx, @FFMPointer long text, @FFMByValue NkRect.FFM bounds, @FFMPointer long timer);
+        void do_tooltip_delay_clicked(@FFMPointer long ctx, @FFMPointer long text, @FFMByValue NkRect.FFM bounds, @FFMPointer long timer, @FFMPointer long clicked);
         boolean tooltip_begin(@FFMPointer long ctx, float width);
         boolean tooltip_begin_offset(@FFMPointer long ctx, float width, @FFMUnsigned int position, @FFMByValue NkVec2.FFM offset);
         void tooltip_end(@FFMPointer long ctx);
@@ -315,7 +330,6 @@ public class Nuklear {
         void widget_disable_begin(@FFMPointer long ctx);
         void widget_disable_end(@FFMPointer long ctx);
         int widget(@FFMPointer long bounds, @FFMPointer long ctx);
-        int widget_fitting(@FFMPointer long bounds, @FFMPointer long ctx, @FFMByValue NkVec2.FFM item_padding);
         @FFMByValue NkColor.FFM rgb(SegmentAllocator __allocator, int r, int g, int b);
         @FFMByValue NkColor.FFM rgb_iv(SegmentAllocator __allocator, @FFMPointer long rgb);
         @FFMByValue NkColor.FFM rgb_bv(SegmentAllocator __allocator, @FFMPointer long rgb);
@@ -498,6 +512,10 @@ public class Nuklear {
         boolean input_any_mouse_click_in_rect(@FFMPointer long i, @FFMByValue NkRect.FFM rect);
         boolean input_is_mouse_prev_hovering_rect(@FFMPointer long i, @FFMByValue NkRect.FFM rect);
         boolean input_is_mouse_hovering_rect(@FFMPointer long i, @FFMByValue NkRect.FFM rect);
+        boolean input_is_mouse_hovering_still_rect(@FFMPointer long i, @FFMByValue NkRect.FFM rect);
+        boolean input_is_mouse_hovering_delay_rect(@FFMPointer long ctx, @FFMByValue NkRect.FFM rect, @FFMPointer long timer, float delay);
+        boolean input_is_mouse_hovering_still_delay_rect(@FFMPointer long ctx, @FFMByValue NkRect.FFM rect, @FFMPointer long timer, float delay);
+        boolean input_is_mouse_hovering_still_delay_clicked_rect(@FFMPointer long ctx, @FFMByValue NkRect.FFM rect, @FFMPointer long timer, float delay, @FFMPointer long clicked);
         boolean input_is_mouse_moved(@FFMPointer long i);
         boolean input_mouse_clicked(@FFMPointer long i, @FFMUnsigned int id, @FFMByValue NkRect.FFM rect);
         boolean input_is_mouse_down(@FFMPointer long i, @FFMUnsigned int id);
@@ -605,6 +623,11 @@ public class Nuklear {
         NK_BUTTON_REPEATER = 1;
 
     public static final int
+        NK_LINK_UNDERLINE_NONE   = 0,
+        NK_LINK_UNDERLINE_HOVER  = 1,
+        NK_LINK_UNDERLINE_ALWAYS = 2;
+
+    public static final int
         NK_FIXED      = nk_false,
         NK_MODIFIABLE = nk_true;
 
@@ -685,7 +708,12 @@ public class Nuklear {
         NK_SYMBOL_TRIANGLE_DOWN_OUTLINE  = 14,
         NK_SYMBOL_TRIANGLE_LEFT_OUTLINE  = 15,
         NK_SYMBOL_TRIANGLE_RIGHT_OUTLINE = 16,
-        NK_SYMBOL_MAX                    = 17;
+        NK_SYMBOL_CHEVRON_UP             = 17,
+        NK_SYMBOL_CHEVRON_RIGHT          = 18,
+        NK_SYMBOL_CHEVRON_DOWN           = 19,
+        NK_SYMBOL_CHEVRON_LEFT           = 20,
+        NK_SYMBOL_HAMBURGER              = 21,
+        NK_SYMBOL_MAX                    = 22;
 
     public static final int
         NK_KEY_NONE              = 0,
@@ -718,7 +746,20 @@ public class Nuklear {
         NK_KEY_SCROLL_END        = 27,
         NK_KEY_SCROLL_DOWN       = 28,
         NK_KEY_SCROLL_UP         = 29,
-        NK_KEY_MAX               = 30;
+        NK_KEY_ALT               = 30,
+        NK_KEY_F1                = 31,
+        NK_KEY_F2                = 32,
+        NK_KEY_F3                = 33,
+        NK_KEY_F4                = 34,
+        NK_KEY_F5                = 35,
+        NK_KEY_F6                = 36,
+        NK_KEY_F7                = 37,
+        NK_KEY_F8                = 38,
+        NK_KEY_F9                = 39,
+        NK_KEY_F10               = 40,
+        NK_KEY_F11               = 41,
+        NK_KEY_F12               = 42,
+        NK_KEY_MAX               = 43;
 
     public static final int
         NK_BUTTON_LEFT   = 0,
@@ -2432,6 +2473,274 @@ public class Nuklear {
     /** {@code void nk_image_color(struct nk_context * ctx, struct nk_image img, struct nk_color color)} */
     public static void nk_image_color(@NativeType("struct nk_context *") NkContext ctx, @NativeType("struct nk_image") NkImage img, @NativeType("struct nk_color") NkColor color) {
         nnk_image_color(ctx.address(), img.address(), color.address());
+    }
+
+    // --- [ nk_link_text ] ---
+
+    /** {@code nk_bool nk_link_text(struct nk_context * ctx, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        return $.link_text(ctx.address(), memAddress(title), title.remaining(), align);
+    }
+
+    /** {@code nk_bool nk_link_text(struct nk_context * ctx, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            var titleEncodedLength = stack.nUTF8(title, false);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_text(ctx.address(), titleEncoded, titleEncodedLength, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_label ] ---
+
+    /** {@code nk_bool nk_link_label(struct nk_context * ctx, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        if (CHECKS) {
+            checkNT1(title);
+        }
+        return $.link_label(ctx.address(), memAddress(title), align);
+    }
+
+    /** {@code nk_bool nk_link_label(struct nk_context * ctx, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(title, true);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_label(ctx.address(), titleEncoded, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_text_styled ] ---
+
+    /** {@code nk_bool nk_link_text_styled(struct nk_context * ctx, struct nk_style_link const * style, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_styled(@NativeType("struct nk_context *") NkContext ctx, @NativeType("struct nk_style_link const *") NkStyleLink style, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        return $.link_text_styled(ctx.address(), style.address(), memAddress(title), title.remaining(), align);
+    }
+
+    /** {@code nk_bool nk_link_text_styled(struct nk_context * ctx, struct nk_style_link const * style, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_styled(@NativeType("struct nk_context *") NkContext ctx, @NativeType("struct nk_style_link const *") NkStyleLink style, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            var titleEncodedLength = stack.nUTF8(title, false);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_text_styled(ctx.address(), style.address(), titleEncoded, titleEncodedLength, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_label_styled ] ---
+
+    /** {@code nk_bool nk_link_label_styled(struct nk_context * ctx, struct nk_style_link const * style, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_styled(@NativeType("struct nk_context *") NkContext ctx, @NativeType("struct nk_style_link const *") NkStyleLink style, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        if (CHECKS) {
+            checkNT1(title);
+        }
+        return $.link_label_styled(ctx.address(), style.address(), memAddress(title), align);
+    }
+
+    /** {@code nk_bool nk_link_label_styled(struct nk_context * ctx, struct nk_style_link const * style, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_styled(@NativeType("struct nk_context *") NkContext ctx, @NativeType("struct nk_style_link const *") NkStyleLink style, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(title, true);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_label_styled(ctx.address(), style.address(), titleEncoded, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_text_underline ] ---
+
+    /** {@code nk_bool nk_link_text_underline(struct nk_context * ctx, char const * title, int len, nk_flags align, enum nk_link_underline underline)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align, @NativeType("enum nk_link_underline") int underline) {
+        return $.link_text_underline(ctx.address(), memAddress(title), title.remaining(), align, underline);
+    }
+
+    /** {@code nk_bool nk_link_text_underline(struct nk_context * ctx, char const * title, int len, nk_flags align, enum nk_link_underline underline)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align, @NativeType("enum nk_link_underline") int underline) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            var titleEncodedLength = stack.nUTF8(title, false);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_text_underline(ctx.address(), titleEncoded, titleEncodedLength, align, underline);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_label_underline ] ---
+
+    /** {@code nk_bool nk_link_label_underline(struct nk_context * ctx, char const * title, nk_flags align, enum nk_link_underline underline)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align, @NativeType("enum nk_link_underline") int underline) {
+        if (CHECKS) {
+            checkNT1(title);
+        }
+        return $.link_label_underline(ctx.address(), memAddress(title), align, underline);
+    }
+
+    /** {@code nk_bool nk_link_label_underline(struct nk_context * ctx, char const * title, nk_flags align, enum nk_link_underline underline)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align, @NativeType("enum nk_link_underline") int underline) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(title, true);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_label_underline(ctx.address(), titleEncoded, align, underline);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_text_hover_underline ] ---
+
+    /** {@code nk_bool nk_link_text_hover_underline(struct nk_context * ctx, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_hover_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        return $.link_text_hover_underline(ctx.address(), memAddress(title), title.remaining(), align);
+    }
+
+    /** {@code nk_bool nk_link_text_hover_underline(struct nk_context * ctx, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_hover_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            var titleEncodedLength = stack.nUTF8(title, false);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_text_hover_underline(ctx.address(), titleEncoded, titleEncodedLength, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_label_hover_underline ] ---
+
+    /** {@code nk_bool nk_link_label_hover_underline(struct nk_context * ctx, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_hover_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        if (CHECKS) {
+            checkNT1(title);
+        }
+        return $.link_label_hover_underline(ctx.address(), memAddress(title), align);
+    }
+
+    /** {@code nk_bool nk_link_label_hover_underline(struct nk_context * ctx, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_hover_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(title, true);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_label_hover_underline(ctx.address(), titleEncoded, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_text_no_underline ] ---
+
+    /** {@code nk_bool nk_link_text_no_underline(struct nk_context * ctx, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_no_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        return $.link_text_no_underline(ctx.address(), memAddress(title), title.remaining(), align);
+    }
+
+    /** {@code nk_bool nk_link_text_no_underline(struct nk_context * ctx, char const * title, int len, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_no_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            var titleEncodedLength = stack.nUTF8(title, false);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_text_no_underline(ctx.address(), titleEncoded, titleEncodedLength, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_label_no_underline ] ---
+
+    /** {@code nk_bool nk_link_label_no_underline(struct nk_context * ctx, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_no_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align) {
+        if (CHECKS) {
+            checkNT1(title);
+        }
+        return $.link_label_no_underline(ctx.address(), memAddress(title), align);
+    }
+
+    /** {@code nk_bool nk_link_label_no_underline(struct nk_context * ctx, char const * title, nk_flags align)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_no_underline(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(title, true);
+            var titleEncoded = stack.getPointerAddress();
+            return $.link_label_no_underline(ctx.address(), titleEncoded, align);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_text_colored ] ---
+
+    /** {@code nk_bool nk_link_text_colored(struct nk_context * ctx, char const * title, int len, nk_flags align, struct nk_color color)} */
+    public static boolean nnk_link_text_colored(long ctx, long title, int len, int align, long color) {
+        return $.link_text_colored(ctx, title, len, align, NkColor.$.ofAddress(color));
+    }
+
+    /** {@code nk_bool nk_link_text_colored(struct nk_context * ctx, char const * title, int len, nk_flags align, struct nk_color color)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_colored(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align, @NativeType("struct nk_color") NkColor color) {
+        return nnk_link_text_colored(ctx.address(), memAddress(title), title.remaining(), align, color.address());
+    }
+
+    /** {@code nk_bool nk_link_text_colored(struct nk_context * ctx, char const * title, int len, nk_flags align, struct nk_color color)} */
+    public static @NativeType("nk_bool") boolean nk_link_text_colored(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align, @NativeType("struct nk_color") NkColor color) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            var titleEncodedLength = stack.nUTF8(title, false);
+            var titleEncoded = stack.getPointerAddress();
+            return nnk_link_text_colored(ctx.address(), titleEncoded, titleEncodedLength, align, color.address());
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_link_label_colored ] ---
+
+    /** {@code nk_bool nk_link_label_colored(struct nk_context * ctx, char const * title, nk_flags align, struct nk_color color)} */
+    public static boolean nnk_link_label_colored(long ctx, long title, int align, long color) {
+        return $.link_label_colored(ctx, title, align, NkColor.$.ofAddress(color));
+    }
+
+    /** {@code nk_bool nk_link_label_colored(struct nk_context * ctx, char const * title, nk_flags align, struct nk_color color)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_colored(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer title, @NativeType("nk_flags") int align, @NativeType("struct nk_color") NkColor color) {
+        if (CHECKS) {
+            checkNT1(title);
+        }
+        return nnk_link_label_colored(ctx.address(), memAddress(title), align, color.address());
+    }
+
+    /** {@code nk_bool nk_link_label_colored(struct nk_context * ctx, char const * title, nk_flags align, struct nk_color color)} */
+    public static @NativeType("nk_bool") boolean nk_link_label_colored(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence title, @NativeType("nk_flags") int align, @NativeType("struct nk_color") NkColor color) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(title, true);
+            var titleEncoded = stack.getPointerAddress();
+            return nnk_link_label_colored(ctx.address(), titleEncoded, align, color.address());
+        } finally {
+            stack.setPointer(stackPointer);
+        }
     }
 
     // --- [ nk_button_set_behavior ] ---
@@ -4743,6 +5052,100 @@ public class Nuklear {
         }
     }
 
+    // --- [ nk_do_tooltip ] ---
+
+    /** {@code void nk_do_tooltip(struct nk_context * ctx, char const * text, struct nk_rect bounds)} */
+    public static void nnk_do_tooltip(long ctx, long text, long bounds) {
+        $.do_tooltip(ctx, text, NkRect.$.ofAddress(bounds));
+    }
+
+    /** {@code void nk_do_tooltip(struct nk_context * ctx, char const * text, struct nk_rect bounds)} */
+    public static void nk_do_tooltip(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer text, @NativeType("struct nk_rect") NkRect bounds) {
+        if (CHECKS) {
+            checkNT1(text);
+        }
+        nnk_do_tooltip(ctx.address(), memAddress(text), bounds.address());
+    }
+
+    /** {@code void nk_do_tooltip(struct nk_context * ctx, char const * text, struct nk_rect bounds)} */
+    public static void nk_do_tooltip(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence text, @NativeType("struct nk_rect") NkRect bounds) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(text, true);
+            var textEncoded = stack.getPointerAddress();
+            nnk_do_tooltip(ctx.address(), textEncoded, bounds.address());
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_do_tooltip_delay ] ---
+
+    /** {@code void nk_do_tooltip_delay(struct nk_context * ctx, char const * text, struct nk_rect bounds, float * timer)} */
+    public static void nnk_do_tooltip_delay(long ctx, long text, long bounds, long timer) {
+        $.do_tooltip_delay(ctx, text, NkRect.$.ofAddress(bounds), timer);
+    }
+
+    /** {@code void nk_do_tooltip_delay(struct nk_context * ctx, char const * text, struct nk_rect bounds, float * timer)} */
+    public static void nk_do_tooltip_delay(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer text, @NativeType("struct nk_rect") NkRect bounds, @NativeType("float *") FloatBuffer timer) {
+        if (CHECKS) {
+            checkNT1(text);
+            check(timer, 1);
+        }
+        nnk_do_tooltip_delay(ctx.address(), memAddress(text), bounds.address(), memAddress(timer));
+    }
+
+    /** {@code void nk_do_tooltip_delay(struct nk_context * ctx, char const * text, struct nk_rect bounds, float * timer)} */
+    public static void nk_do_tooltip_delay(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence text, @NativeType("struct nk_rect") NkRect bounds, @NativeType("float *") FloatBuffer timer) {
+        if (CHECKS) {
+            check(timer, 1);
+        }
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(text, true);
+            var textEncoded = stack.getPointerAddress();
+            nnk_do_tooltip_delay(ctx.address(), textEncoded, bounds.address(), memAddress(timer));
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ nk_do_tooltip_delay_clicked ] ---
+
+    /** {@code void nk_do_tooltip_delay_clicked(struct nk_context * ctx, char const * text, struct nk_rect bounds, float * timer, nk_bool * clicked)} */
+    public static void nnk_do_tooltip_delay_clicked(long ctx, long text, long bounds, long timer, long clicked) {
+        $.do_tooltip_delay_clicked(ctx, text, NkRect.$.ofAddress(bounds), timer, clicked);
+    }
+
+    /** {@code void nk_do_tooltip_delay_clicked(struct nk_context * ctx, char const * text, struct nk_rect bounds, float * timer, nk_bool * clicked)} */
+    public static void nk_do_tooltip_delay_clicked(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") ByteBuffer text, @NativeType("struct nk_rect") NkRect bounds, @NativeType("float *") FloatBuffer timer, @NativeType("nk_bool *") ByteBuffer clicked) {
+        if (CHECKS) {
+            checkNT1(text);
+            check(timer, 1);
+            check(clicked, 1);
+        }
+        nnk_do_tooltip_delay_clicked(ctx.address(), memAddress(text), bounds.address(), memAddress(timer), memAddress(clicked));
+    }
+
+    /** {@code void nk_do_tooltip_delay_clicked(struct nk_context * ctx, char const * text, struct nk_rect bounds, float * timer, nk_bool * clicked)} */
+    public static void nk_do_tooltip_delay_clicked(@NativeType("struct nk_context *") NkContext ctx, @NativeType("char const *") CharSequence text, @NativeType("struct nk_rect") NkRect bounds, @NativeType("float *") FloatBuffer timer, @NativeType("nk_bool *") ByteBuffer clicked) {
+        if (CHECKS) {
+            check(timer, 1);
+            check(clicked, 1);
+        }
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(text, true);
+            var textEncoded = stack.getPointerAddress();
+            nnk_do_tooltip_delay_clicked(ctx.address(), textEncoded, bounds.address(), memAddress(timer), memAddress(clicked));
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
     // --- [ nk_tooltip_begin ] ---
 
     /** {@code nk_bool nk_tooltip_begin(struct nk_context * ctx, float width)} */
@@ -5512,18 +5915,6 @@ public class Nuklear {
     /** {@code enum nk_widget_layout_states nk_widget(struct nk_rect * bounds, struct nk_context const * ctx)} */
     public static @NativeType("enum nk_widget_layout_states") int nk_widget(@NativeType("struct nk_rect *") NkRect bounds, @NativeType("struct nk_context const *") NkContext ctx) {
         return $.widget(bounds.address(), ctx.address());
-    }
-
-    // --- [ nk_widget_fitting ] ---
-
-    /** {@code enum nk_widget_layout_states nk_widget_fitting(struct nk_rect * bounds, struct nk_context * ctx, struct nk_vec2 item_padding)} */
-    public static int nnk_widget_fitting(long bounds, long ctx, long item_padding) {
-        return $.widget_fitting(bounds, ctx, NkVec2.$.ofAddress(item_padding));
-    }
-
-    /** {@code enum nk_widget_layout_states nk_widget_fitting(struct nk_rect * bounds, struct nk_context * ctx, struct nk_vec2 item_padding)} */
-    public static @NativeType("enum nk_widget_layout_states") int nk_widget_fitting(@NativeType("struct nk_rect *") NkRect bounds, @NativeType("struct nk_context *") NkContext ctx, @NativeType("struct nk_vec2") NkVec2 item_padding) {
-        return nnk_widget_fitting(bounds.address(), ctx.address(), item_padding.address());
     }
 
     // --- [ nk_rgb ] ---
@@ -7805,6 +8196,64 @@ public class Nuklear {
     /** {@code nk_bool nk_input_is_mouse_hovering_rect(struct nk_input const * i, struct nk_rect rect)} */
     public static @NativeType("nk_bool") boolean nk_input_is_mouse_hovering_rect(@NativeType("struct nk_input const *") NkInput i, @NativeType("struct nk_rect") NkRect rect) {
         return nnk_input_is_mouse_hovering_rect(i.address(), rect.address());
+    }
+
+    // --- [ nk_input_is_mouse_hovering_still_rect ] ---
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_still_rect(struct nk_input const * i, struct nk_rect rect)} */
+    public static boolean nnk_input_is_mouse_hovering_still_rect(long i, long rect) {
+        return $.input_is_mouse_hovering_still_rect(i, NkRect.$.ofAddress(rect));
+    }
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_still_rect(struct nk_input const * i, struct nk_rect rect)} */
+    public static @NativeType("nk_bool") boolean nk_input_is_mouse_hovering_still_rect(@NativeType("struct nk_input const *") NkInput i, @NativeType("struct nk_rect") NkRect rect) {
+        return nnk_input_is_mouse_hovering_still_rect(i.address(), rect.address());
+    }
+
+    // --- [ nk_input_is_mouse_hovering_delay_rect ] ---
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_delay_rect(struct nk_context const * ctx, struct nk_rect rect, float * timer, float delay)} */
+    public static boolean nnk_input_is_mouse_hovering_delay_rect(long ctx, long rect, long timer, float delay) {
+        return $.input_is_mouse_hovering_delay_rect(ctx, NkRect.$.ofAddress(rect), timer, delay);
+    }
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_delay_rect(struct nk_context const * ctx, struct nk_rect rect, float * timer, float delay)} */
+    public static @NativeType("nk_bool") boolean nk_input_is_mouse_hovering_delay_rect(@NativeType("struct nk_context const *") NkContext ctx, @NativeType("struct nk_rect") NkRect rect, @NativeType("float *") FloatBuffer timer, float delay) {
+        if (CHECKS) {
+            check(timer, 1);
+        }
+        return nnk_input_is_mouse_hovering_delay_rect(ctx.address(), rect.address(), memAddress(timer), delay);
+    }
+
+    // --- [ nk_input_is_mouse_hovering_still_delay_rect ] ---
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_still_delay_rect(struct nk_context const * ctx, struct nk_rect rect, float * timer, float delay)} */
+    public static boolean nnk_input_is_mouse_hovering_still_delay_rect(long ctx, long rect, long timer, float delay) {
+        return $.input_is_mouse_hovering_still_delay_rect(ctx, NkRect.$.ofAddress(rect), timer, delay);
+    }
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_still_delay_rect(struct nk_context const * ctx, struct nk_rect rect, float * timer, float delay)} */
+    public static @NativeType("nk_bool") boolean nk_input_is_mouse_hovering_still_delay_rect(@NativeType("struct nk_context const *") NkContext ctx, @NativeType("struct nk_rect") NkRect rect, @NativeType("float *") FloatBuffer timer, float delay) {
+        if (CHECKS) {
+            check(timer, 1);
+        }
+        return nnk_input_is_mouse_hovering_still_delay_rect(ctx.address(), rect.address(), memAddress(timer), delay);
+    }
+
+    // --- [ nk_input_is_mouse_hovering_still_delay_clicked_rect ] ---
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_still_delay_clicked_rect(struct nk_context const * ctx, struct nk_rect rect, float * timer, float delay, nk_bool * clicked)} */
+    public static boolean nnk_input_is_mouse_hovering_still_delay_clicked_rect(long ctx, long rect, long timer, float delay, long clicked) {
+        return $.input_is_mouse_hovering_still_delay_clicked_rect(ctx, NkRect.$.ofAddress(rect), timer, delay, clicked);
+    }
+
+    /** {@code nk_bool nk_input_is_mouse_hovering_still_delay_clicked_rect(struct nk_context const * ctx, struct nk_rect rect, float * timer, float delay, nk_bool * clicked)} */
+    public static @NativeType("nk_bool") boolean nk_input_is_mouse_hovering_still_delay_clicked_rect(@NativeType("struct nk_context const *") NkContext ctx, @NativeType("struct nk_rect") NkRect rect, @NativeType("float *") FloatBuffer timer, float delay, @NativeType("nk_bool *") ByteBuffer clicked) {
+        if (CHECKS) {
+            check(timer, 1);
+            check(clicked, 1);
+        }
+        return nnk_input_is_mouse_hovering_still_delay_clicked_rect(ctx.address(), rect.address(), memAddress(timer), delay, memAddress(clicked));
     }
 
     // --- [ nk_input_is_mouse_moved ] ---

@@ -179,6 +179,21 @@ public class NkContext extends Struct<NkContext> implements NativeResource {
     /** @return the value of the {@code delta_time_seconds} field. */
     public float delta_time_seconds() { return ndelta_time_seconds(address()); }
 
+    /** Sets the specified value to the {@code delta_time_seconds} field. */
+    public NkContext delta_time_seconds(float value) { ndelta_time_seconds(address(), value); return this; }
+
+    /**
+     * Copies the specified struct data to this struct.
+     *
+     * @param src the source struct
+     *
+     * @return this struct
+     */
+    public NkContext set(NkContext src) {
+        memCopy(src.address(), address(), SIZEOF);
+        return this;
+    }
+
     // -----------------------------------
 
     /** Returns a new {@code NkContext} instance allocated with {@link MemoryUtil#memAlloc memAlloc}. The instance must be explicitly freed. */
@@ -257,5 +272,8 @@ public class NkContext extends Struct<NkContext> implements NativeResource {
     static long nfreelist(long struct) { return memGetAddress(struct + NkContext.FREELIST); }
     static int ncount(long struct) { return memGetInt(struct + NkContext.COUNT); }
     static int nseq(long struct) { return memGetInt(struct + NkContext.SEQ); }
+
+    /** Unsafe version of {@link #delta_time_seconds(float) delta_time_seconds}. */
+    public static void ndelta_time_seconds(long struct, float value) { memPutFloat(struct + NkContext.DELTA_TIME_SECONDS, value); }
 
 }

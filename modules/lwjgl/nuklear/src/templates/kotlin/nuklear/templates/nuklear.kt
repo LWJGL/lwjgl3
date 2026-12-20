@@ -54,6 +54,12 @@ val nuklear = "Nuklear".nativeClass(Module.NUKLEAR, prefix = "NK", prefixMethod 
         "BUTTON_REPEATER"
     )
 
+    nk_link_underline.values(
+        "LINK_UNDERLINE_NONE",
+        "LINK_UNDERLINE_HOVER",
+        "LINK_UNDERLINE_ALWAYS"
+    )
+
     "enum nk_modify".enum(
         "FIXED".."nk_false",
         "MODIFIABLE".."nk_true"
@@ -150,6 +156,11 @@ val nuklear = "Nuklear".nativeClass(Module.NUKLEAR, prefix = "NK", prefixMethod 
         "SYMBOL_TRIANGLE_DOWN_OUTLINE",
         "SYMBOL_TRIANGLE_LEFT_OUTLINE",
         "SYMBOL_TRIANGLE_RIGHT_OUTLINE",
+        "SYMBOL_CHEVRON_UP",
+        "SYMBOL_CHEVRON_RIGHT",
+        "SYMBOL_CHEVRON_DOWN",
+        "SYMBOL_CHEVRON_LEFT",
+        "SYMBOL_HAMBURGER",
         "SYMBOL_MAX"
     )
 
@@ -184,6 +195,19 @@ val nuklear = "Nuklear".nativeClass(Module.NUKLEAR, prefix = "NK", prefixMethod 
         "KEY_SCROLL_END",
         "KEY_SCROLL_DOWN",
         "KEY_SCROLL_UP",
+        "KEY_ALT",
+        "KEY_F1",
+        "KEY_F2",
+        "KEY_F3",
+        "KEY_F4",
+        "KEY_F5",
+        "KEY_F6",
+        "KEY_F7",
+        "KEY_F8",
+        "KEY_F9",
+        "KEY_F10",
+        "KEY_F11",
+        "KEY_F12",
 
         "KEY_MAX"
     )
@@ -1095,6 +1119,114 @@ val nuklear = "Nuklear".nativeClass(Module.NUKLEAR, prefix = "NK", prefixMethod 
 
             ctx,
             nk_image("img"),
+            nk_color("color")
+        )
+
+        nk_bool(
+            "link_text",
+
+            ctx,
+            charUTF8.const.p("title"),
+            AutoSize("title")..int("len"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_label",
+
+            ctx,
+            charUTF8.const.p("title"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_text_styled",
+
+            ctx,
+            nk_style_link.const.p("style"),
+            charUTF8.const.p("title"),
+            AutoSize("title")..int("len"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_label_styled",
+
+            ctx,
+            nk_style_link.const.p("style"),
+            charUTF8.const.p("title"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_text_underline",
+
+            ctx,
+            charUTF8.const.p("title"),
+            AutoSize("title")..int("len"),
+            nk_flags("align"),
+            nk_link_underline("underline")
+        )
+
+        nk_bool(
+            "link_label_underline",
+
+            ctx,
+            charUTF8.const.p("title"),
+            nk_flags("align"),
+            nk_link_underline("underline")
+        )
+
+        nk_bool(
+            "link_text_hover_underline",
+
+            ctx,
+            charUTF8.const.p("title"),
+            AutoSize("title")..int("len"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_label_hover_underline",
+
+            ctx,
+            charUTF8.const.p("title"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_text_no_underline",
+
+            ctx,
+            charUTF8.const.p("title"),
+            AutoSize("title")..int("len"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_label_no_underline",
+
+            ctx,
+            charUTF8.const.p("title"),
+            nk_flags("align")
+        )
+
+        nk_bool(
+            "link_text_colored",
+
+            ctx,
+            charUTF8.const.p("title"),
+            AutoSize("title")..int("len"),
+            nk_flags("align"),
+            nk_color("color")
+        )
+
+        nk_bool(
+            "link_label_colored",
+
+            ctx,
+            charUTF8.const.p("title"),
+            nk_flags("align"),
             nk_color("color")
         )
 
@@ -2204,6 +2336,33 @@ val nuklear = "Nuklear".nativeClass(Module.NUKLEAR, prefix = "NK", prefixMethod 
             nk_vec2("offset")
         )
 
+        void(
+            "do_tooltip",
+
+            ctx,
+            charUTF8.const.p("text"),
+            nk_rect("bounds")
+        )
+
+        void(
+            "do_tooltip_delay",
+
+            ctx,
+            charUTF8.const.p("text"),
+            nk_rect("bounds"),
+            Check(1)..float.p("timer")
+        )
+
+        void(
+            "do_tooltip_delay_clicked",
+
+            ctx,
+            charUTF8.const.p("text"),
+            nk_rect("bounds"),
+            Check(1)..float.p("timer"),
+            Check(1)..nk_bool.p("clicked")
+        )
+
         nk_bool(
             "tooltip_begin",
 
@@ -2591,14 +2750,6 @@ val nuklear = "Nuklear".nativeClass(Module.NUKLEAR, prefix = "NK", prefixMethod 
 
             nk_rect.p("bounds"),
             cctx
-        )
-
-        nk_widget_layout_states(
-            "widget_fitting",
-
-            nk_rect.p("bounds"),
-            ctx,
-            nk_vec2("item_padding")
         )
 
         nk_color(
@@ -4020,6 +4171,41 @@ val nuklear = "Nuklear".nativeClass(Module.NUKLEAR, prefix = "NK", prefixMethod 
 
             nk_input.const.p("i"),
             nk_rect("rect")
+        )
+
+        nk_bool(
+            "input_is_mouse_hovering_still_rect",
+
+            nk_input.const.p("i"),
+            nk_rect("rect")
+        )
+
+        nk_bool(
+            "input_is_mouse_hovering_delay_rect",
+
+            cctx,
+            nk_rect("rect"),
+            Check(1)..float.p("timer"),
+            float("delay")
+        )
+
+        nk_bool(
+            "input_is_mouse_hovering_still_delay_rect",
+
+            cctx,
+            nk_rect("rect"),
+            Check(1)..float.p("timer"),
+            float("delay")
+        )
+
+        nk_bool(
+            "input_is_mouse_hovering_still_delay_clicked_rect",
+
+            cctx,
+            nk_rect("rect"),
+            Check(1)..float.p("timer"),
+            float("delay"),
+            Check(1)..nk_bool.p("clicked")
         )
 
         nk_bool(

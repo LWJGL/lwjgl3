@@ -49,6 +49,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     {@link NkVec2 struct nk_vec2} tooltip_padding;
  *     enum nk_tooltip_pos tooltip_origin;
  *     {@link NkVec2 struct nk_vec2} tooltip_offset;
+ *     float tooltip_delay;
  * }</code></pre>
  */
 @NativeType("struct nk_style_window")
@@ -93,7 +94,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         MENU_PADDING,
         TOOLTIP_PADDING,
         TOOLTIP_ORIGIN,
-        TOOLTIP_OFFSET;
+        TOOLTIP_OFFSET,
+        TOOLTIP_DELAY;
 
     static {
         NkStyleWindowHeader.createSafe(NULL);
@@ -133,7 +135,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
             __member(4),
-            __member(NkVec2.SIZEOF, NkVec2.ALIGNOF)
+            __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
+            __member(4)
         );
 
         SIZEOF = layout.getSize();
@@ -171,6 +174,7 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         TOOLTIP_PADDING = layout.offsetof(29);
         TOOLTIP_ORIGIN = layout.offsetof(30);
         TOOLTIP_OFFSET = layout.offsetof(31);
+        TOOLTIP_DELAY = layout.offsetof(32);
     }
 
     protected NkStyleWindow(long address, @Nullable ByteBuffer container) {
@@ -260,6 +264,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
     public @NativeType("enum nk_tooltip_pos") int tooltip_origin() { return ntooltip_origin(address()); }
     /** @return a {@link NkVec2} view of the {@code tooltip_offset} field. */
     public @NativeType("struct nk_vec2") NkVec2 tooltip_offset() { return ntooltip_offset(address()); }
+    /** @return the value of the {@code tooltip_delay} field. */
+    public float tooltip_delay() { return ntooltip_delay(address()); }
 
     /** Copies the specified {@link NkStyleWindowHeader} to the {@code header} field. */
     public NkStyleWindow header(@NativeType("struct nk_style_window_header") NkStyleWindowHeader value) { nheader(address(), value); return this; }
@@ -369,6 +375,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
     public NkStyleWindow tooltip_offset(@NativeType("struct nk_vec2") NkVec2 value) { ntooltip_offset(address(), value); return this; }
     /** Passes the {@code tooltip_offset} field to the specified {@link java.util.function.Consumer Consumer}. */
     public NkStyleWindow tooltip_offset(java.util.function.Consumer<NkVec2> consumer) { consumer.accept(tooltip_offset()); return this; }
+    /** Sets the specified value to the {@code tooltip_delay} field. */
+    public NkStyleWindow tooltip_delay(float value) { ntooltip_delay(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public NkStyleWindow set(
@@ -403,7 +411,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         NkVec2 menu_padding,
         NkVec2 tooltip_padding,
         int tooltip_origin,
-        NkVec2 tooltip_offset
+        NkVec2 tooltip_offset,
+        float tooltip_delay
     ) {
         header(header);
         fixed_background(fixed_background);
@@ -437,6 +446,7 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         tooltip_padding(tooltip_padding);
         tooltip_origin(tooltip_origin);
         tooltip_offset(tooltip_offset);
+        tooltip_delay(tooltip_delay);
         return this;
     }
 
@@ -627,6 +637,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
     public static int ntooltip_origin(long struct) { return memGetInt(struct + NkStyleWindow.TOOLTIP_ORIGIN); }
     /** Unsafe version of {@link #tooltip_offset() tooltip_offset}. */
     public static NkVec2 ntooltip_offset(long struct) { return NkVec2.create(struct + NkStyleWindow.TOOLTIP_OFFSET); }
+    /** Unsafe version of {@link #tooltip_delay() tooltip_delay}. */
+    public static float ntooltip_delay(long struct) { return memGetFloat(struct + NkStyleWindow.TOOLTIP_DELAY); }
 
     /** Unsafe version of {@link #header(NkStyleWindowHeader) header}. */
     public static void nheader(long struct, NkStyleWindowHeader value) { memCopy(value.address(), struct + NkStyleWindow.HEADER, NkStyleWindowHeader.SIZEOF); }
@@ -692,6 +704,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
     public static void ntooltip_origin(long struct, int value) { memPutInt(struct + NkStyleWindow.TOOLTIP_ORIGIN, value); }
     /** Unsafe version of {@link #tooltip_offset(NkVec2) tooltip_offset}. */
     public static void ntooltip_offset(long struct, NkVec2 value) { memCopy(value.address(), struct + NkStyleWindow.TOOLTIP_OFFSET, NkVec2.SIZEOF); }
+    /** Unsafe version of {@link #tooltip_delay(float) tooltip_delay}. */
+    public static void ntooltip_delay(long struct, float value) { memPutFloat(struct + NkStyleWindow.TOOLTIP_DELAY, value); }
 
     // -----------------------------------
 
@@ -800,6 +814,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         public @NativeType("enum nk_tooltip_pos") int tooltip_origin() { return NkStyleWindow.ntooltip_origin(address()); }
         /** @return a {@link NkVec2} view of the {@code tooltip_offset} field. */
         public @NativeType("struct nk_vec2") NkVec2 tooltip_offset() { return NkStyleWindow.ntooltip_offset(address()); }
+        /** @return the value of the {@code tooltip_delay} field. */
+        public float tooltip_delay() { return NkStyleWindow.ntooltip_delay(address()); }
 
         /** Copies the specified {@link NkStyleWindowHeader} to the {@code header} field. */
         public NkStyleWindow.Buffer header(@NativeType("struct nk_style_window_header") NkStyleWindowHeader value) { NkStyleWindow.nheader(address(), value); return this; }
@@ -909,6 +925,8 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         public NkStyleWindow.Buffer tooltip_offset(@NativeType("struct nk_vec2") NkVec2 value) { NkStyleWindow.ntooltip_offset(address(), value); return this; }
         /** Passes the {@code tooltip_offset} field to the specified {@link java.util.function.Consumer Consumer}. */
         public NkStyleWindow.Buffer tooltip_offset(java.util.function.Consumer<NkVec2> consumer) { consumer.accept(tooltip_offset()); return this; }
+        /** Sets the specified value to the {@code tooltip_delay} field. */
+        public NkStyleWindow.Buffer tooltip_delay(float value) { NkStyleWindow.ntooltip_delay(address(), value); return this; }
 
     }
 

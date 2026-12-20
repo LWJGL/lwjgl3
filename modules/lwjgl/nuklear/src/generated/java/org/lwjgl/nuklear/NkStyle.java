@@ -25,6 +25,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     {@link NkCursor struct nk_cursor} * cursor_last;
  *     int cursor_visible;
  *     {@link NkStyleText struct nk_style_text} text;
+ *     {@link NkStyleLink struct nk_style_link} link;
  *     {@link NkStyleButton struct nk_style_button} button;
  *     {@link NkStyleButton struct nk_style_button} contextual_button;
  *     {@link NkStyleButton struct nk_style_button} menu_button;
@@ -61,6 +62,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         CURSOR_LAST,
         CURSOR_VISIBLE,
         TEXT,
+        LINK,
         BUTTON,
         CONTEXTUAL_BUTTON,
         MENU_BUTTON,
@@ -81,6 +83,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
 
     static {
         NkStyleText.createSafe(NULL);
+        NkStyleLink.createSafe(NULL);
         NkStyleButton.createSafe(NULL);
         NkStyleToggle.createSafe(NULL);
         NkStyleSelectable.createSafe(NULL);
@@ -102,6 +105,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
             __member(POINTER_SIZE),
             __member(4),
             __member(NkStyleText.SIZEOF, NkStyleText.ALIGNOF),
+            __member(NkStyleLink.SIZEOF, NkStyleLink.ALIGNOF),
             __member(NkStyleButton.SIZEOF, NkStyleButton.ALIGNOF),
             __member(NkStyleButton.SIZEOF, NkStyleButton.ALIGNOF),
             __member(NkStyleButton.SIZEOF, NkStyleButton.ALIGNOF),
@@ -130,23 +134,24 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         CURSOR_LAST = layout.offsetof(3);
         CURSOR_VISIBLE = layout.offsetof(4);
         TEXT = layout.offsetof(5);
-        BUTTON = layout.offsetof(6);
-        CONTEXTUAL_BUTTON = layout.offsetof(7);
-        MENU_BUTTON = layout.offsetof(8);
-        OPTION = layout.offsetof(9);
-        CHECKBOX = layout.offsetof(10);
-        SELECTABLE = layout.offsetof(11);
-        SLIDER = layout.offsetof(12);
-        KNOB = layout.offsetof(13);
-        PROGRESS = layout.offsetof(14);
-        PROPERTY = layout.offsetof(15);
-        EDIT = layout.offsetof(16);
-        CHART = layout.offsetof(17);
-        SCROLLH = layout.offsetof(18);
-        SCROLLV = layout.offsetof(19);
-        TAB = layout.offsetof(20);
-        COMBO = layout.offsetof(21);
-        WINDOW = layout.offsetof(22);
+        LINK = layout.offsetof(6);
+        BUTTON = layout.offsetof(7);
+        CONTEXTUAL_BUTTON = layout.offsetof(8);
+        MENU_BUTTON = layout.offsetof(9);
+        OPTION = layout.offsetof(10);
+        CHECKBOX = layout.offsetof(11);
+        SELECTABLE = layout.offsetof(12);
+        SLIDER = layout.offsetof(13);
+        KNOB = layout.offsetof(14);
+        PROGRESS = layout.offsetof(15);
+        PROPERTY = layout.offsetof(16);
+        EDIT = layout.offsetof(17);
+        CHART = layout.offsetof(18);
+        SCROLLH = layout.offsetof(19);
+        SCROLLV = layout.offsetof(20);
+        TAB = layout.offsetof(21);
+        COMBO = layout.offsetof(22);
+        WINDOW = layout.offsetof(23);
     }
 
     protected NkStyle(long address, @Nullable ByteBuffer container) {
@@ -186,6 +191,8 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
     public @NativeType("int") boolean cursor_visible() { return ncursor_visible(address()) != 0; }
     /** @return a {@link NkStyleText} view of the {@code text} field. */
     public @NativeType("struct nk_style_text") NkStyleText text() { return ntext(address()); }
+    /** @return a {@link NkStyleLink} view of the {@code link} field. */
+    public @NativeType("struct nk_style_link") NkStyleLink link() { return nlink(address()); }
     /** @return a {@link NkStyleButton} view of the {@code button} field. */
     public @NativeType("struct nk_style_button") NkStyleButton button() { return nbutton(address()); }
     /** @return a {@link NkStyleButton} view of the {@code contextual_button} field. */
@@ -239,6 +246,10 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
     public NkStyle text(@NativeType("struct nk_style_text") NkStyleText value) { ntext(address(), value); return this; }
     /** Passes the {@code text} field to the specified {@link java.util.function.Consumer Consumer}. */
     public NkStyle text(java.util.function.Consumer<NkStyleText> consumer) { consumer.accept(text()); return this; }
+    /** Copies the specified {@link NkStyleLink} to the {@code link} field. */
+    public NkStyle link(@NativeType("struct nk_style_link") NkStyleLink value) { nlink(address(), value); return this; }
+    /** Passes the {@code link} field to the specified {@link java.util.function.Consumer Consumer}. */
+    public NkStyle link(java.util.function.Consumer<NkStyleLink> consumer) { consumer.accept(link()); return this; }
     /** Copies the specified {@link NkStyleButton} to the {@code button} field. */
     public NkStyle button(@NativeType("struct nk_style_button") NkStyleButton value) { nbutton(address(), value); return this; }
     /** Passes the {@code button} field to the specified {@link java.util.function.Consumer Consumer}. */
@@ -316,6 +327,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         @Nullable NkCursor cursor_last,
         boolean cursor_visible,
         NkStyleText text,
+        NkStyleLink link,
         NkStyleButton button,
         NkStyleButton contextual_button,
         NkStyleButton menu_button,
@@ -340,6 +352,7 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         cursor_last(cursor_last);
         cursor_visible(cursor_visible);
         text(text);
+        link(link);
         button(button);
         contextual_button(contextual_button);
         menu_button(menu_button);
@@ -497,6 +510,8 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
     public static int ncursor_visible(long struct) { return memGetInt(struct + NkStyle.CURSOR_VISIBLE); }
     /** Unsafe version of {@link #text() text}. */
     public static NkStyleText ntext(long struct) { return NkStyleText.create(struct + NkStyle.TEXT); }
+    /** Unsafe version of {@link #link() link}. */
+    public static NkStyleLink nlink(long struct) { return NkStyleLink.create(struct + NkStyle.LINK); }
     /** Unsafe version of {@link #button() button}. */
     public static NkStyleButton nbutton(long struct) { return NkStyleButton.create(struct + NkStyle.BUTTON); }
     /** Unsafe version of {@link #contextual_button() contextual_button}. */
@@ -551,6 +566,8 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
     public static void ncursor_visible(long struct, int value) { memPutInt(struct + NkStyle.CURSOR_VISIBLE, value); }
     /** Unsafe version of {@link #text(NkStyleText) text}. */
     public static void ntext(long struct, NkStyleText value) { memCopy(value.address(), struct + NkStyle.TEXT, NkStyleText.SIZEOF); }
+    /** Unsafe version of {@link #link(NkStyleLink) link}. */
+    public static void nlink(long struct, NkStyleLink value) { memCopy(value.address(), struct + NkStyle.LINK, NkStyleLink.SIZEOF); }
     /** Unsafe version of {@link #button(NkStyleButton) button}. */
     public static void nbutton(long struct, NkStyleButton value) { memCopy(value.address(), struct + NkStyle.BUTTON, NkStyleButton.SIZEOF); }
     /** Unsafe version of {@link #contextual_button(NkStyleButton) contextual_button}. */
@@ -643,6 +660,8 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         public @NativeType("int") boolean cursor_visible() { return NkStyle.ncursor_visible(address()) != 0; }
         /** @return a {@link NkStyleText} view of the {@code text} field. */
         public @NativeType("struct nk_style_text") NkStyleText text() { return NkStyle.ntext(address()); }
+        /** @return a {@link NkStyleLink} view of the {@code link} field. */
+        public @NativeType("struct nk_style_link") NkStyleLink link() { return NkStyle.nlink(address()); }
         /** @return a {@link NkStyleButton} view of the {@code button} field. */
         public @NativeType("struct nk_style_button") NkStyleButton button() { return NkStyle.nbutton(address()); }
         /** @return a {@link NkStyleButton} view of the {@code contextual_button} field. */
@@ -696,6 +715,10 @@ public class NkStyle extends Struct<NkStyle> implements NativeResource {
         public NkStyle.Buffer text(@NativeType("struct nk_style_text") NkStyleText value) { NkStyle.ntext(address(), value); return this; }
         /** Passes the {@code text} field to the specified {@link java.util.function.Consumer Consumer}. */
         public NkStyle.Buffer text(java.util.function.Consumer<NkStyleText> consumer) { consumer.accept(text()); return this; }
+        /** Copies the specified {@link NkStyleLink} to the {@code link} field. */
+        public NkStyle.Buffer link(@NativeType("struct nk_style_link") NkStyleLink value) { NkStyle.nlink(address(), value); return this; }
+        /** Passes the {@code link} field to the specified {@link java.util.function.Consumer Consumer}. */
+        public NkStyle.Buffer link(java.util.function.Consumer<NkStyleLink> consumer) { consumer.accept(link()); return this; }
         /** Copies the specified {@link NkStyleButton} to the {@code button} field. */
         public NkStyle.Buffer button(@NativeType("struct nk_style_button") NkStyleButton value) { NkStyle.nbutton(address(), value); return this; }
         /** Passes the {@code button} field to the specified {@link java.util.function.Consumer Consumer}. */

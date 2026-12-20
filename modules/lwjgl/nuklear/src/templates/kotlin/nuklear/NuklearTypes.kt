@@ -54,6 +54,7 @@ val nk_font_coord_type = "enum nk_font_coord_type".enum
 val nk_heading = "enum nk_heading".enum
 val nk_keys = "enum nk_keys".enum
 val nk_layout_format = "enum nk_layout_format".enum
+val nk_link_underline = "enum nk_link_underline".enum
 val nk_panel_row_layout_type = "enum nk_panel_row_layout_type".enum
 val nk_panel_type = "enum nk_panel_type".enum
 val nk_popup_type = "enum nk_popup_type".enum
@@ -660,6 +661,18 @@ val nk_style_text = struct(Module.NUKLEAR, "NkStyleText", nativeName = "struct n
     float("disabled_factor")
 }
 
+val nk_style_link = struct(Module.NUKLEAR, "NkStyleLink", nativeName = "struct nk_style_link") {
+    nk_color("text_normal")
+    nk_color("text_hover")
+    nk_color("text_active")
+    nk_link_underline("underline")
+    float("underline_thickness")
+    nk_vec2("padding")
+    nk_vec2("touch_padding")
+    float("color_factor")
+    float("disabled_factor")
+}
+
 val nk_draw_begin = Module.NUKLEAR.callback {
     void(
         "NkDrawBeginCallback",
@@ -1125,6 +1138,7 @@ val nk_style_window = struct(Module.NUKLEAR, "NkStyleWindow", nativeName = "stru
 
     nk_tooltip_pos("tooltip_origin")
     nk_vec2("tooltip_offset")
+    float("tooltip_delay")
 }
 
 val nk_style = struct(Module.NUKLEAR, "NkStyle", nativeName = "struct nk_style") {
@@ -1137,6 +1151,7 @@ val nk_style = struct(Module.NUKLEAR, "NkStyle", nativeName = "struct nk_style")
     intb("cursor_visible")
 
     nk_style_text("text")
+    nk_style_link("link")
     nk_style_button("button")
     nk_style_button("contextual_button")
     nk_style_button("menu_button")
@@ -1363,7 +1378,7 @@ val nk_context = struct(Module.NUKLEAR, "NkContext", nativeName = "struct nk_con
     nk_flags("last_widget_state")
     nk_button_behavior("button_behavior")
     nk_configuration_stacks("stacks")
-    float("delta_time_seconds")
+    float("delta_time_seconds").mutable()
 
 /* private:
     should only be accessed if you
