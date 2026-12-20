@@ -12,7 +12,7 @@ val lmdb = "LMDB".nativeClass(Module.LMDB, prefix = "MDB", prefixMethod = "mdb_"
     ints(
         "VERSION_MAJOR".."1",
         "VERSION_MINOR".."0",
-        "VERSION_PATCH".."1"
+        "VERSION_PATCH".."2"
     )
 
     ints("VERSION_FULL".."(MDB_VERSION_MAJOR << 24) | (MDB_VERSION_MINOR << 16) | MDB_VERSION_PATCH")

@@ -106,7 +106,7 @@ public class LMDB {
     public static final int
         MDB_VERSION_MAJOR = 1,
         MDB_VERSION_MINOR = 0,
-        MDB_VERSION_PATCH = 1;
+        MDB_VERSION_PATCH = 2;
 
     public static final int MDB_VERSION_FULL = (MDB_VERSION_MAJOR << 24) | (MDB_VERSION_MINOR << 16) | MDB_VERSION_PATCH;
 
