@@ -12,13 +12,16 @@
  * 
  * <h3>Using GLFW on macOS</h3>
  * 
- * <p>On macOS the JVM must be started with the {@code -XstartOnFirstThread} argument for GLFW to work. This is necessary because most GLFW functions must be
- * called on the main thread and the Cocoa API requires that thread to be the first thread in the process. GLFW windows and the GLFW event loop are
- * incompatible with other window toolkits (such as AWT/Swing or JavaFX).</p>
+ * <p>With the default GLFW library, start the JVM with {@code -XstartOnFirstThread} and run the GLFW event loop on that thread. Cocoa requires the first
+ * thread of the process for its user interface.</p>
  * 
- * <p>Applications that cannot function with the above limitation may set {@link org.lwjgl.system.Configuration#GLFW_LIBRARY_NAME GLFW_LIBRARY_NAME} to the
- * value {@code "glfw_async"}. This will instruct LWJGL to load an alternative GLFW build that dispatches Cocoa calls to the main thread in blocking mode.
- * The other window toolkit must be initialized (e.g. with AWT's {@code Toolkit.getDefaultToolkit()}) before {@link org.lwjgl.glfw.GLFW#glfwInit Init} is called.</p>
+ * <p>To use GLFW alongside a toolkit that runs the Cocoa event loop, such as AWT/Swing, start the JVM without {@code -XstartOnFirstThread}. Set
+ * {@link org.lwjgl.system.Configuration#GLFW_LIBRARY_NAME GLFW_LIBRARY_NAME} to {@code "glfw_async"} before loading GLFW. Initialize the toolkit
+ * (for AWT, call {@code Toolkit.getDefaultToolkit()}) before calling {@link org.lwjgl.glfw.GLFW#glfwInit Init}. Keep the toolkit's event loop running until {@link org.lwjgl.glfw.GLFW#glfwTerminate Terminate} returns, as
+ * GLFW waits for Cocoa operations to complete on the main thread. Use one application thread (typically the JVM main thread) for initialization,
+ * window management, event processing and termination. Window and input callbacks run on that thread during {@link org.lwjgl.glfw.GLFW#glfwPollEvents PollEvents}, {@link org.lwjgl.glfw.GLFW#glfwWaitEvents WaitEvents} or
+ * {@link org.lwjgl.glfw.GLFW#glfwWaitEventsTimeout WaitEventsTimeout}. Other threads can wake it with {@link org.lwjgl.glfw.GLFW#glfwPostEmptyEvent PostEmptyEvent}. With AWT/Swing, keep this thread separate from the AWT event dispatch
+ * thread (EDT). Never block the EDT waiting for the GLFW thread. AppKit may be waiting for the EDT while GLFW waits for AppKit, causing a deadlock.</p>
  * 
  * <h3>Resources</h3>
  * 

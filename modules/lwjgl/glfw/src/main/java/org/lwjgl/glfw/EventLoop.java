@@ -15,14 +15,10 @@ import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.system.macosx.ObjCRuntime.*;
 
 /**
- * Contains checks for the event loop issues on OS X.
+ * Checks the first-thread requirement of the default GLFW library on macOS.
  *
- * <p>GLFW can only be used on the main thread and only if that thread is the first thread in the process. This requires running the JVM with
- * {@code -XstartOnFirstThread}, which means that other window toolkits (AWT/Swing, JavaFX, etc.) cannot be used at the same time.</p>
- *
- * <p>Another window toolkit <em>can</em> be used if GLFW windows are never shown (created with {@link GLFW#GLFW_VISIBLE GLFW_VISIBLE} equal to
- * {@link GLFW#GLFW_FALSE GLFW_FALSE}) and only used as contexts for offscreen rendering. This is possible if the window toolkit has initialized and created
- * the shared application (NSApp) before GLFW is initialized.</p>
+ * <p>The {@code glfw_async} build supports a separate GLFW event thread when another toolkit runs the Cocoa event loop. See the package documentation
+ * for initialization and threading requirements.</p>
  */
 final class EventLoop {
 
@@ -43,7 +39,6 @@ final class EventLoop {
 
     static void check() {
         if (Platform.get() == Platform.MACOSX && !isMainThread()) {
-            // The only way to avoid a crash is if the shared application (NSApp) has been created by something else
             throw new IllegalStateException(
                 isJavaStartedOnFirstThread()
                     ? "GLFW may only be used on the main thread. This check may be disabled with Configuration.GLFW_CHECK_THREAD0."
