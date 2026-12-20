@@ -28,8 +28,8 @@ import static org.lwjgl.util.lz4.LZ4HC.*;
  *     LZ4_u32 nextToUpdate;
  *     short compressionLevel;
  *     LZ4_i8 favorDecSpeed;
- *     LZ4_i8 dirty;
  *     {@link LZ4HCCCtxInternal LZ4HC_CCtx_internal} const * dictCtx;
+ *     LZ4_i8 hasWorkspace;
  * }</code></pre>
  */
 @NativeType("struct LZ4HC_CCtx_internal")
@@ -53,8 +53,8 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
         NEXTTOUPDATE,
         COMPRESSIONLEVEL,
         FAVORDECSPEED,
-        DIRTY,
-        DICTCTX;
+        DICTCTX,
+        HASWORKSPACE;
 
     static {
         var layout = __struct(
@@ -68,8 +68,8 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
             __member(4),
             __member(2),
             __member(1),
-            __member(1),
-            __member(POINTER_SIZE)
+            __member(POINTER_SIZE),
+            __member(1)
         );
 
         SIZEOF = layout.getSize();
@@ -85,8 +85,8 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
         NEXTTOUPDATE = layout.offsetof(7);
         COMPRESSIONLEVEL = layout.offsetof(8);
         FAVORDECSPEED = layout.offsetof(9);
-        DIRTY = layout.offsetof(10);
-        DICTCTX = layout.offsetof(11);
+        DICTCTX = layout.offsetof(10);
+        HASWORKSPACE = layout.offsetof(11);
     }
 
     protected LZ4HCCCtxInternal(long address, @Nullable ByteBuffer container) {
@@ -136,10 +136,10 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
     public short compressionLevel() { return ncompressionLevel(address()); }
     /** @return the value of the {@code favorDecSpeed} field. */
     public @NativeType("LZ4_i8") byte favorDecSpeed() { return nfavorDecSpeed(address()); }
-    /** @return the value of the {@code dirty} field. */
-    public @NativeType("LZ4_i8") byte dirty() { return ndirty(address()); }
     /** @return a {@link LZ4HCCCtxInternal} view of the struct pointed to by the {@code dictCtx} field. */
     public @NativeType("LZ4HC_CCtx_internal const *") LZ4HCCCtxInternal dictCtx() { return ndictCtx(address()); }
+    /** @return the value of the {@code hasWorkspace} field. */
+    public @NativeType("LZ4_i8") byte hasWorkspace() { return nhasWorkspace(address()); }
 
     // -----------------------------------
 
@@ -194,10 +194,10 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
     public static short ncompressionLevel(long struct) { return memGetShort(struct + LZ4HCCCtxInternal.COMPRESSIONLEVEL); }
     /** Unsafe version of {@link #favorDecSpeed() favorDecSpeed}. */
     public static byte nfavorDecSpeed(long struct) { return memGetByte(struct + LZ4HCCCtxInternal.FAVORDECSPEED); }
-    /** Unsafe version of {@link #dirty() dirty}. */
-    public static byte ndirty(long struct) { return memGetByte(struct + LZ4HCCCtxInternal.DIRTY); }
     /** Unsafe version of {@link #dictCtx() dictCtx}. */
     public static LZ4HCCCtxInternal ndictCtx(long struct) { return LZ4HCCCtxInternal.create(memGetAddress(struct + LZ4HCCCtxInternal.DICTCTX)); }
+    /** Unsafe version of {@link #hasWorkspace() hasWorkspace}. */
+    public static byte nhasWorkspace(long struct) { return memGetByte(struct + LZ4HCCCtxInternal.HASWORKSPACE); }
 
     // -----------------------------------
 
@@ -266,10 +266,10 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
         public short compressionLevel() { return LZ4HCCCtxInternal.ncompressionLevel(address()); }
         /** @return the value of the {@code favorDecSpeed} field. */
         public @NativeType("LZ4_i8") byte favorDecSpeed() { return LZ4HCCCtxInternal.nfavorDecSpeed(address()); }
-        /** @return the value of the {@code dirty} field. */
-        public @NativeType("LZ4_i8") byte dirty() { return LZ4HCCCtxInternal.ndirty(address()); }
         /** @return a {@link LZ4HCCCtxInternal} view of the struct pointed to by the {@code dictCtx} field. */
         public @NativeType("LZ4HC_CCtx_internal const *") LZ4HCCCtxInternal dictCtx() { return LZ4HCCCtxInternal.ndictCtx(address()); }
+        /** @return the value of the {@code hasWorkspace} field. */
+        public @NativeType("LZ4_i8") byte hasWorkspace() { return LZ4HCCCtxInternal.nhasWorkspace(address()); }
 
     }
 

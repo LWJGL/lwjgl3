@@ -10,8 +10,8 @@ import lz4.*
 val LZ4 = "LZ4".nativeClass(Module.LZ4, prefix = "LZ4", prefixMethod = "LZ4_", binding = LZ4_BINDING) {
     ints(
         "VERSION_MAJOR".."1",
-        "VERSION_MINOR".."10",
-        "VERSION_RELEASE".."0"
+        "VERSION_MINOR".."11",
+        "VERSION_RELEASE".."1"
     )
 
     ints("VERSION_NUMBER".."(LZ4_VERSION_MAJOR *100*100 + LZ4_VERSION_MINOR *100 + LZ4_VERSION_RELEASE)")
@@ -42,6 +42,11 @@ val LZ4 = "LZ4".nativeClass(Module.LZ4, prefix = "LZ4", prefixMethod = "LZ4_", b
     ints("STREAMDECODE_MINSIZE".."32")
 
     ints("DISTANCE_MAX".."65535")
+
+    ints(
+        "ACCELERATION_DEFAULT".."1",
+        "ACCELERATION_MAX".."65537"
+    )
 
     int(
         "compress_default",
@@ -203,7 +208,7 @@ val LZ4 = "LZ4".nativeClass(Module.LZ4, prefix = "LZ4", prefixMethod = "LZ4_", b
         """
     /** For static allocation; {@code maxBlockSize} presumed valid. */
     public static int LZ4_DECODER_RING_BUFFER_SIZE(int maxBlockSize) {
-        return 65536 + 14 + maxBlockSize;
+        return 65536 + 64 + maxBlockSize;
     }""")
 
     int(

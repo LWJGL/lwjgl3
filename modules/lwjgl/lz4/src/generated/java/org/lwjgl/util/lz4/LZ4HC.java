@@ -58,6 +58,8 @@ public class LZ4HC {
 
     public static final int LZ4_STREAMHC_MINSIZE = 262200;
 
+    public static final int LZ4_STREAMHC_EXTSIZE = (LZ4_STREAMHC_MINSIZE + 65584);
+
     protected LZ4HC() {
         throw new UnsupportedOperationException();
     }

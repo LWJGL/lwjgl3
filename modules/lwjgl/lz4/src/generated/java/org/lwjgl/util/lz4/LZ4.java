@@ -71,8 +71,8 @@ public class LZ4 {
 
     public static final int
         LZ4_VERSION_MAJOR   = 1,
-        LZ4_VERSION_MINOR   = 10,
-        LZ4_VERSION_RELEASE = 0;
+        LZ4_VERSION_MINOR   = 11,
+        LZ4_VERSION_RELEASE = 1;
 
     public static final int LZ4_VERSION_NUMBER = (LZ4_VERSION_MAJOR *100*100 + LZ4_VERSION_MINOR *100 + LZ4_VERSION_RELEASE);
 
@@ -98,6 +98,10 @@ public class LZ4 {
     public static final int LZ4_STREAMDECODE_MINSIZE = 32;
 
     public static final int LZ4_DISTANCE_MAX = 65535;
+
+    public static final int
+        LZ4_ACCELERATION_DEFAULT = 1,
+        LZ4_ACCELERATION_MAX     = 65537;
 
     protected LZ4() {
         throw new UnsupportedOperationException();
@@ -345,7 +349,7 @@ public class LZ4 {
 
     /** For static allocation; {@code maxBlockSize} presumed valid. */
     public static int LZ4_DECODER_RING_BUFFER_SIZE(int maxBlockSize) {
-        return 65536 + 14 + maxBlockSize;
+        return 65536 + 64 + maxBlockSize;
     }
 
 }

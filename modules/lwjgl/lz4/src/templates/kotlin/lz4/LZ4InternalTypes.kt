@@ -53,8 +53,8 @@ val LZ4HC_CCtx_internal = struct(Module.LZ4, "LZ4HCCCtxInternal", nativeName = "
     LZ4_u32("nextToUpdate")
     short("compressionLevel")
     LZ4_i8("favorDecSpeed")
-    LZ4_i8("dirty")
     _LZ4HC_CCtx_internal.const.p("dictCtx")
+    LZ4_i8("hasWorkspace")
 }
 
 val LZ4_streamHC_u = union(Module.LZ4, "LZ4StreamHC", nativeName = "LZ4_streamHC_t", mutable = false) {

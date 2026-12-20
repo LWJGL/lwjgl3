@@ -161,6 +161,7 @@
         <build module="lz4" if:true="${binding.lz4}">
             <source>
                 <arg value="-DLZ4_USER_MEMORY_FUNCTIONS"/>
+                <arg value="-DLZ4F_MULTITHREAD=1"/>
                 <arg value="-I${module.lwjgl.rel}/xxhash/src/main/c"/>
                 <fileset dir="." includes="${module.lwjgl}/xxhash/src/main/c/xxhash.c"/>
             </source>

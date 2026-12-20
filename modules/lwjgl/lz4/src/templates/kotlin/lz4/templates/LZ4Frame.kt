@@ -17,6 +17,7 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
     ints("BLOCK_HEADER_SIZE".."4")
     ints("BLOCK_CHECKSUM_SIZE".."4")
     ints("CONTENT_CHECKSUM_SIZE".."4")
+    ints("ENDMARK_SIZE".."4")
 
     LZ4F_blockSizeID_t.values(
         "default",
@@ -44,6 +45,12 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
     LZ4F_frameType_t.values(
         "frame",
         "skippableFrame"
+    )
+
+    LZ4F_stableSrc_t.values(
+        "srcUnstable",
+        "srcStable",
+        "srcStableUntilFlush"
     )
 
     unsignedb(
@@ -182,7 +189,7 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         AutoSize("dstBuffer")..Check(1)..size_t.p("dstSizePtr"),
         void.const.p("srcBuffer"),
         AutoSize("srcBuffer")..Check(1)..size_t.p("srcSizePtr"),
-        LZ4F_decompressOptions_t.const.p("dOptPtr")
+        nullable..LZ4F_decompressOptions_t.const.p("dOptPtr")
     )
 
     void(
@@ -205,7 +212,7 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         "ERROR_reservedFlag_set",
         "ERROR_allocation_failed",
         "ERROR_srcSize_tooLarge",
-        "ERROR_dstMaxSize_tooSmall",
+        "ERROR_dstCapacity_tooSmall",
         "ERROR_frameHeader_incomplete",
         "ERROR_frameType_unknown",
         "ERROR_frameSize_wrong",
@@ -220,6 +227,8 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         "ERROR_io_read",
         "ERROR_maxCode"
     )
+
+    ints("ERROR_dstMaxSize_tooSmall".."LZ4F_ERROR_dstCapacity_tooSmall")
 
     LZ4F_errorCodes(
         "getErrorCode",
@@ -248,7 +257,7 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         AutoSize("srcBuffer")..Check(1)..size_t.p("srcSizePtr"),
         void.const.p("dict"),
         AutoSize("dict")..size_t("dictSize"),
-        LZ4F_decompressOptions_t.const.p("decompressOptionsPtr")
+        nullable..LZ4F_decompressOptions_t.const.p("decompressOptionsPtr")
     )
 
     LZ4F_CDict.p(
@@ -273,7 +282,7 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         void.const.p("src"),
         AutoSize("src")..size_t("srcSize"),
         nullable..LZ4F_CDict.const.p("cdict"),
-        LZ4F_preferences_t.const.p("preferencesPtr")
+        nullable..LZ4F_preferences_t.const.p("preferencesPtr")
     )
 
     size_t(
@@ -283,7 +292,7 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         void.p("dstBuffer"),
         AutoSize("dstBuffer")..size_t("dstCapacity"),
         LZ4F_CDict.const.p("cdict"),
-        LZ4F_preferences_t.const.p("prefsPtr")
+        nullable..LZ4F_preferences_t.const.p("prefsPtr")
     )
 
     size_t(
@@ -292,7 +301,9 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         LZ4F_blockSizeID_t("blockSizeID")
     )
 
-    size_t(
+    unsigned("getMaxNbWorkers", void())
+
+    DeprecatedFunction..size_t(
         "uncompressedUpdate",
 
         LZ4F_cctx.p("cctx"),
@@ -301,6 +312,16 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         void.const.p("srcBuffer"),
         AutoSize("srcBuffer")..size_t("srcSize"),
         nullable..LZ4F_compressOptions_t.const.p("cOptPtr")
+    )
+
+    size_t(
+        "resumeFrame",
+
+        LZ4F_dctx.p("dctx"),
+        LZ4F_frameInfo_t.const.p("frameInfo"),
+        unsigned_long_long("decodedPos"),
+        nullable..void.const.p("dict"),
+        AutoSize("dict")..size_t("dictSize")
     )
 
     customMethod("""
@@ -329,4 +350,7 @@ val LZ4Frame = "LZ4Frame".nativeClass(Module.LZ4, prefix = "LZ4F", prefixMethod 
         void.const.p("dictBuffer"),
         AutoSize("dictBuffer")..size_t("dictSize")
     )
+
+    size_t("cctx_size", nullable..LZ4F_cctx.const.p("cctx"))
+    size_t("dctx_size", nullable..LZ4F_dctx.const.p("dctx"))
 }

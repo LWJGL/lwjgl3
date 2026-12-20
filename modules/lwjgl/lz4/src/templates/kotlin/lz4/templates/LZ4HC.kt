@@ -24,6 +24,7 @@ val LZ4HC = "LZ4HC".nativeClass(Module.LZ4, prefix = "LZ4HC", prefixMethod = "LZ
     ints("HASH_MASK".."(LZ4HC_HASHTABLESIZE - 1)")
 
     ints("LZ4_STREAMHC_MINSIZE".."262200").noPrefix()
+    ints("LZ4_STREAMHC_EXTSIZE".."(LZ4_STREAMHC_MINSIZE + 65584)").noPrefix()
 
     int(
         "compress_HC",

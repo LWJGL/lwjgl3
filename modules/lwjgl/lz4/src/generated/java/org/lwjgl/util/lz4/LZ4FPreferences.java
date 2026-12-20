@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 /**
@@ -22,7 +21,9 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     int compressionLevel;
  *     unsigned autoFlush;
  *     unsigned favorDecSpeed;
- *     unsigned reserved[3];
+ *     unsigned nbWorkers;
+ *     unsigned reserved1;
+ *     unsigned reserved0;
  * }</code></pre>
  */
 @NativeType("struct LZ4F_preferences_t")
@@ -40,7 +41,9 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
         COMPRESSIONLEVEL,
         AUTOFLUSH,
         FAVORDECSPEED,
-        RESERVED;
+        NBWORKERS,
+        RESERVED1,
+        RESERVED0;
 
     static {
         LZ4FFrameInfo.createSafe(NULL);
@@ -50,7 +53,9 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
             __member(4),
             __member(4),
             __member(4),
-            __array(4, 3)
+            __member(4),
+            __member(4),
+            __member(4)
         );
 
         SIZEOF = layout.getSize();
@@ -60,7 +65,9 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
         COMPRESSIONLEVEL = layout.offsetof(1);
         AUTOFLUSH = layout.offsetof(2);
         FAVORDECSPEED = layout.offsetof(3);
-        RESERVED = layout.offsetof(4);
+        NBWORKERS = layout.offsetof(4);
+        RESERVED1 = layout.offsetof(5);
+        RESERVED0 = layout.offsetof(6);
     }
 
     protected LZ4FPreferences(long address, @Nullable ByteBuffer container) {
@@ -94,10 +101,12 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
     public @NativeType("unsigned") boolean autoFlush() { return nautoFlush(address()) != 0; }
     /** @return the value of the {@code favorDecSpeed} field. */
     public @NativeType("unsigned") boolean favorDecSpeed() { return nfavorDecSpeed(address()) != 0; }
-    /** @return a {@link IntBuffer} view of the {@code reserved} field. */
-    public @NativeType("unsigned[3]") IntBuffer reserved() { return nreserved(address()); }
-    /** @return the value at the specified index of the {@code reserved} field. */
-    public @NativeType("unsigned") int reserved(int index) { return nreserved(address(), index); }
+    /** @return the value of the {@code nbWorkers} field. */
+    public @NativeType("unsigned") int nbWorkers() { return nnbWorkers(address()); }
+    /** @return the value of the {@code reserved1} field. */
+    public @NativeType("unsigned") int reserved1() { return nreserved1(address()); }
+    /** @return the value of the {@code reserved0} field. */
+    public @NativeType("unsigned") int reserved0() { return nreserved0(address()); }
 
     /** Copies the specified {@link LZ4FFrameInfo} to the {@code frameInfo} field. */
     public LZ4FPreferences frameInfo(@NativeType("LZ4F_frameInfo_t") LZ4FFrameInfo value) { nframeInfo(address(), value); return this; }
@@ -109,10 +118,12 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
     public LZ4FPreferences autoFlush(@NativeType("unsigned") boolean value) { nautoFlush(address(), value ? 1 : 0); return this; }
     /** Sets the specified value to the {@code favorDecSpeed} field. */
     public LZ4FPreferences favorDecSpeed(@NativeType("unsigned") boolean value) { nfavorDecSpeed(address(), value ? 1 : 0); return this; }
-    /** Copies the specified {@link IntBuffer} to the {@code reserved} field. */
-    public LZ4FPreferences reserved(@NativeType("unsigned[3]") IntBuffer value) { nreserved(address(), value); return this; }
-    /** Sets the specified value at the specified index of the {@code reserved} field. */
-    public LZ4FPreferences reserved(int index, @NativeType("unsigned") int value) { nreserved(address(), index, value); return this; }
+    /** Sets the specified value to the {@code nbWorkers} field. */
+    public LZ4FPreferences nbWorkers(@NativeType("unsigned") int value) { nnbWorkers(address(), value); return this; }
+    /** Sets the specified value to the {@code reserved1} field. */
+    public LZ4FPreferences reserved1(@NativeType("unsigned") int value) { nreserved1(address(), value); return this; }
+    /** Sets the specified value to the {@code reserved0} field. */
+    public LZ4FPreferences reserved0(@NativeType("unsigned") int value) { nreserved0(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public LZ4FPreferences set(
@@ -120,13 +131,17 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
         int compressionLevel,
         boolean autoFlush,
         boolean favorDecSpeed,
-        IntBuffer reserved
+        int nbWorkers,
+        int reserved1,
+        int reserved0
     ) {
         frameInfo(frameInfo);
         compressionLevel(compressionLevel);
         autoFlush(autoFlush);
         favorDecSpeed(favorDecSpeed);
-        reserved(reserved);
+        nbWorkers(nbWorkers);
+        reserved1(reserved1);
+        reserved0(reserved0);
         return this;
     }
 
@@ -261,10 +276,12 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
     public static int nautoFlush(long struct) { return memGetInt(struct + LZ4FPreferences.AUTOFLUSH); }
     /** Unsafe version of {@link #favorDecSpeed() favorDecSpeed}. */
     public static int nfavorDecSpeed(long struct) { return memGetInt(struct + LZ4FPreferences.FAVORDECSPEED); }
-    /** Unsafe version of {@link #reserved() reserved}. */
-    public static IntBuffer nreserved(long struct) { return memIntBuffer(struct + LZ4FPreferences.RESERVED, 3); }
-    /** Unsafe version of {@link #reserved(int) reserved}. */
-    public static int nreserved(long struct, int index) { return memGetInt(struct + LZ4FPreferences.RESERVED + check(index, 3) * 4); }
+    /** Unsafe version of {@link #nbWorkers() nbWorkers}. */
+    public static int nnbWorkers(long struct) { return memGetInt(struct + LZ4FPreferences.NBWORKERS); }
+    /** Unsafe version of {@link #reserved1() reserved1}. */
+    public static int nreserved1(long struct) { return memGetInt(struct + LZ4FPreferences.RESERVED1); }
+    /** Unsafe version of {@link #reserved0() reserved0}. */
+    public static int nreserved0(long struct) { return memGetInt(struct + LZ4FPreferences.RESERVED0); }
 
     /** Unsafe version of {@link #frameInfo(LZ4FFrameInfo) frameInfo}. */
     public static void nframeInfo(long struct, LZ4FFrameInfo value) { memCopy(value.address(), struct + LZ4FPreferences.FRAMEINFO, LZ4FFrameInfo.SIZEOF); }
@@ -274,15 +291,12 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
     public static void nautoFlush(long struct, int value) { memPutInt(struct + LZ4FPreferences.AUTOFLUSH, value); }
     /** Unsafe version of {@link #favorDecSpeed(boolean) favorDecSpeed}. */
     public static void nfavorDecSpeed(long struct, int value) { memPutInt(struct + LZ4FPreferences.FAVORDECSPEED, value); }
-    /** Unsafe version of {@link #reserved(IntBuffer) reserved}. */
-    public static void nreserved(long struct, IntBuffer value) {
-        if (CHECKS) {
-            checkGT(value, 3);
-        }
-        memCopy(memAddress(value), struct + LZ4FPreferences.RESERVED, value.remaining() * 4);
-    }
-    /** Unsafe version of {@link #reserved(int, int) reserved}. */
-    public static void nreserved(long struct, int index, int value) { memPutInt(struct + LZ4FPreferences.RESERVED + check(index, 3) * 4, value); }
+    /** Unsafe version of {@link #nbWorkers(int) nbWorkers}. */
+    public static void nnbWorkers(long struct, int value) { memPutInt(struct + LZ4FPreferences.NBWORKERS, value); }
+    /** Unsafe version of {@link #reserved1(int) reserved1}. */
+    public static void nreserved1(long struct, int value) { memPutInt(struct + LZ4FPreferences.RESERVED1, value); }
+    /** Unsafe version of {@link #reserved0(int) reserved0}. */
+    public static void nreserved0(long struct, int value) { memPutInt(struct + LZ4FPreferences.RESERVED0, value); }
 
     // -----------------------------------
 
@@ -335,10 +349,12 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
         public @NativeType("unsigned") boolean autoFlush() { return LZ4FPreferences.nautoFlush(address()) != 0; }
         /** @return the value of the {@code favorDecSpeed} field. */
         public @NativeType("unsigned") boolean favorDecSpeed() { return LZ4FPreferences.nfavorDecSpeed(address()) != 0; }
-        /** @return a {@link IntBuffer} view of the {@code reserved} field. */
-        public @NativeType("unsigned[3]") IntBuffer reserved() { return LZ4FPreferences.nreserved(address()); }
-        /** @return the value at the specified index of the {@code reserved} field. */
-        public @NativeType("unsigned") int reserved(int index) { return LZ4FPreferences.nreserved(address(), index); }
+        /** @return the value of the {@code nbWorkers} field. */
+        public @NativeType("unsigned") int nbWorkers() { return LZ4FPreferences.nnbWorkers(address()); }
+        /** @return the value of the {@code reserved1} field. */
+        public @NativeType("unsigned") int reserved1() { return LZ4FPreferences.nreserved1(address()); }
+        /** @return the value of the {@code reserved0} field. */
+        public @NativeType("unsigned") int reserved0() { return LZ4FPreferences.nreserved0(address()); }
 
         /** Copies the specified {@link LZ4FFrameInfo} to the {@code frameInfo} field. */
         public LZ4FPreferences.Buffer frameInfo(@NativeType("LZ4F_frameInfo_t") LZ4FFrameInfo value) { LZ4FPreferences.nframeInfo(address(), value); return this; }
@@ -350,10 +366,12 @@ public class LZ4FPreferences extends Struct<LZ4FPreferences> implements NativeRe
         public LZ4FPreferences.Buffer autoFlush(@NativeType("unsigned") boolean value) { LZ4FPreferences.nautoFlush(address(), value ? 1 : 0); return this; }
         /** Sets the specified value to the {@code favorDecSpeed} field. */
         public LZ4FPreferences.Buffer favorDecSpeed(@NativeType("unsigned") boolean value) { LZ4FPreferences.nfavorDecSpeed(address(), value ? 1 : 0); return this; }
-        /** Copies the specified {@link IntBuffer} to the {@code reserved} field. */
-        public LZ4FPreferences.Buffer reserved(@NativeType("unsigned[3]") IntBuffer value) { LZ4FPreferences.nreserved(address(), value); return this; }
-        /** Sets the specified value at the specified index of the {@code reserved} field. */
-        public LZ4FPreferences.Buffer reserved(int index, @NativeType("unsigned") int value) { LZ4FPreferences.nreserved(address(), index, value); return this; }
+        /** Sets the specified value to the {@code nbWorkers} field. */
+        public LZ4FPreferences.Buffer nbWorkers(@NativeType("unsigned") int value) { LZ4FPreferences.nnbWorkers(address(), value); return this; }
+        /** Sets the specified value to the {@code reserved1} field. */
+        public LZ4FPreferences.Buffer reserved1(@NativeType("unsigned") int value) { LZ4FPreferences.nreserved1(address(), value); return this; }
+        /** Sets the specified value to the {@code reserved0} field. */
+        public LZ4FPreferences.Buffer reserved0(@NativeType("unsigned") int value) { LZ4FPreferences.nreserved0(address(), value); return this; }
 
     }
 

@@ -33,6 +33,7 @@ val LZ4F_blockMode_t = "LZ4F_blockMode_t".enum
 val LZ4F_contentChecksum_t = "LZ4F_contentChecksum_t".enum
 val LZ4F_frameType_t = "LZ4F_frameType_t".enum
 val LZ4F_blockChecksum_t = "LZ4F_blockChecksum_t".enum
+val LZ4F_stableSrc_t = "LZ4F_stableSrc_t".enum
 
 val LZ4F_cctx = "LZ4F_cctx".opaque
 val LZ4F_dctx = "LZ4F_dctx".opaque
@@ -52,12 +53,16 @@ val LZ4F_preferences_t = struct(Module.LZ4, "LZ4FPreferences", nativeName = "LZ4
     int("compressionLevel")
     unsignedb("autoFlush")
     unsignedb("favorDecSpeed")
-    unsigned("reserved")[3]
+    unsigned("nbWorkers")
+    unsigned("reserved1")
+    unsigned("reserved0")
 }
 
 val LZ4F_compressOptions_t = struct(Module.LZ4, "LZ4FCompressOptions", nativeName = "LZ4F_compressOptions_t") {
     unsigned("stableSrc")
-    unsigned("reserved")[3]
+    unsignedb("uncompressed")
+    unsigned("reserved1")
+    unsigned("reserved0")
 }
 
 val LZ4F_decompressOptions_t = struct(Module.LZ4, "LZ4FDecompressOptions", nativeName = "LZ4F_decompressOptions_t") {
