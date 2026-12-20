@@ -687,6 +687,17 @@ val hb_ot = "OpenType".nativeClass(Module.HARFBUZZ, prefix = "HB_OT", prefixMeth
         Check(1)..nullable..hb_position_t.p("coord")
     )
 
+    unsigned_int(
+        "layout_get_extender_glyphs",
+
+        hb_face_t.p("face"),
+        hb_script_t("script"),
+        nullable..hb_language_t("language"),
+        unsigned_int("start_offset"),
+        AutoSize("glyphs")..Check(1)..nullable..unsigned_int.p("glyphs_count"),
+        nullable..hb_codepoint_t.p("glyphs")
+    )
+
     // hb-ot-math.h
 
     ints(

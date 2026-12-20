@@ -92,6 +92,7 @@ public class OpenType {
         @FFMBooleanInt boolean layout_get_baseline2(@FFMPointer long font, @FFMUnsigned int baseline_tag, @FFMUnsigned int direction, @FFMUnsigned int script, @FFMPointer long language, @FFMNullable @FFMPointer long coord);
         void layout_get_baseline_with_fallback(@FFMPointer long font, @FFMUnsigned int baseline_tag, @FFMUnsigned int direction, @FFMUnsigned int script_tag, @FFMUnsigned int language_tag, @FFMNullable @FFMPointer long coord);
         void layout_get_baseline_with_fallback2(@FFMPointer long font, @FFMUnsigned int baseline_tag, @FFMUnsigned int direction, @FFMUnsigned int script, @FFMPointer long language, @FFMNullable @FFMPointer long coord);
+        int layout_get_extender_glyphs(@FFMPointer long face, @FFMUnsigned int script, @FFMNullable @FFMPointer long language, @FFMUnsigned int start_offset, @FFMNullable @FFMPointer long glyphs_count, @FFMNullable @FFMPointer long glyphs);
         @FFMBooleanInt boolean math_has_data(@FFMPointer long face);
         int math_get_constant(@FFMPointer long font, @FFMUnsigned int constant);
         int math_get_glyph_italics_correction(@FFMPointer long font, @FFMUnsigned int glyph);
@@ -965,6 +966,19 @@ public class OpenType {
             checkSafe(coord, 1);
         }
         $.layout_get_baseline_with_fallback2(font, baseline_tag, direction, script, language, memAddressSafe(coord));
+    }
+
+    // --- [ hb_ot_layout_get_extender_glyphs ] ---
+
+    /** {@code unsigned int hb_ot_layout_get_extender_glyphs(hb_face_t * face, hb_script_t script, hb_language_t language, unsigned int start_offset, unsigned int * glyphs_count, hb_codepoint_t * glyphs)} */
+    public static @NativeType("unsigned int") int hb_ot_layout_get_extender_glyphs(@NativeType("hb_face_t *") long face, @NativeType("hb_script_t") int script, @NativeType("hb_language_t") long language, @NativeType("unsigned int") int start_offset, @Nullable @NativeType("unsigned int *") IntBuffer glyphs_count, @Nullable @NativeType("hb_codepoint_t *") IntBuffer glyphs) {
+        if (CHECKS) {
+            checkSafe(glyphs_count, 1);
+            if (glyphs_count != null) {
+                checkSafe(glyphs, glyphs_count.get(glyphs_count.position()));
+            }
+        }
+        return $.layout_get_extender_glyphs(face, script, language, start_offset, memAddressSafe(glyphs_count), memAddressSafe(glyphs));
     }
 
     // --- [ hb_ot_math_has_data ] ---

@@ -332,6 +332,43 @@ val hb_draw_close_path_func_t = Module.HARFBUZZ.callback {
     )
 }
 
+val hb_draw_set_budget_func_t = Module.HARFBUZZ.callback {
+    hb_bool_t(
+        "hb_draw_set_budget_func_t",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        nullable..opaque_p("draw_data"),
+        int64_t("budget"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "hb_draw_set_budget_func_t"
+    )
+}
+
+val hb_draw_get_budget_func_t = Module.HARFBUZZ.callback {
+    int64_t(
+        "hb_draw_get_budget_func_t",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        nullable..opaque_p("draw_data"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "hb_draw_get_budget_func_t"
+    )
+}
+
+val hb_draw_get_budget_remaining_func_t = Module.HARFBUZZ.callback {
+    int64_t.p(
+        "hb_draw_get_budget_remaining_func_t",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        nullable..opaque_p("draw_data"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "hb_draw_get_budget_remaining_func_t"
+    )
+}
+
 val hb_font_extents_t = struct(Module.HARFBUZZ, "hb_font_extents_t") {
     hb_position_t("ascender")
     hb_position_t("descender")
@@ -614,6 +651,43 @@ val hb_font_paint_glyph_or_fail_func_t = Module.HARFBUZZ.callback {
         nullable..opaque_p("user_data"),
 
         nativeType = "hb_font_paint_glyph_or_fail_func_t"
+    )
+}
+
+val hb_paint_set_budget_func_t = Module.HARFBUZZ.callback {
+    hb_bool_t(
+        "hb_paint_set_budget_func_t",
+
+        hb_paint_funcs_t.p("funcs"),
+        nullable..opaque_p("paint_data"),
+        int64_t("budget"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "hb_paint_set_budget_func_t"
+    )
+}
+
+val hb_paint_get_budget_func_t = Module.HARFBUZZ.callback {
+    int64_t(
+        "hb_paint_get_budget_func_t",
+
+        hb_paint_funcs_t.p("funcs"),
+        nullable..opaque_p("paint_data"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "hb_paint_get_budget_func_t"
+    )
+}
+
+val hb_paint_get_budget_remaining_func_t = Module.HARFBUZZ.callback {
+    int64_t.p(
+        "hb_paint_get_budget_remaining_func_t",
+
+        hb_paint_funcs_t.p("funcs"),
+        nullable..opaque_p("paint_data"),
+        nullable..opaque_p("user_data"),
+
+        nativeType = "hb_paint_get_budget_remaining_func_t"
     )
 }
 

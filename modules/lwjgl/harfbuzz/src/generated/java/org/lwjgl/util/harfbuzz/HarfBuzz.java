@@ -149,6 +149,8 @@ public class HarfBuzz {
         int buffer_serialize(@FFMPointer long buffer, @FFMUnsigned int start, @FFMUnsigned int end, @FFMPointer long buf, @FFMUnsigned int buf_size, @FFMNullable @FFMPointer long buf_consumed, @FFMNullable @FFMPointer long font, @FFMUnsigned int format, @FFMUnsigned int flags);
         @FFMBooleanInt boolean buffer_deserialize_glyphs(@FFMPointer long buffer, @FFMPointer long buf, int buf_len, @FFMNullable @FFMPointer long end_ptr, @FFMNullable @FFMPointer long font, @FFMUnsigned int format);
         @FFMBooleanInt boolean buffer_deserialize_unicode(@FFMPointer long buffer, @FFMPointer long buf, int buf_len, @FFMNullable @FFMPointer long end_ptr, @FFMUnsigned int format);
+        @FFMBooleanInt boolean buffer_deserialize_glyphs2(@FFMPointer long buffer, @FFMPointer long buf, int buf_len, @FFMNullable @FFMPointer long buf_consumed, @FFMNullable @FFMPointer long font, @FFMUnsigned int format);
+        @FFMBooleanInt boolean buffer_deserialize_unicode2(@FFMPointer long buffer, @FFMPointer long buf, int buf_len, @FFMNullable @FFMPointer long buf_consumed, @FFMUnsigned int format);
         int buffer_diff(@FFMPointer long buffer, @FFMPointer long reference, @FFMUnsigned int dottedcircle_glyph, @FFMUnsigned int position_fuzz);
         void buffer_set_message_func(@FFMPointer long buffer, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
         void buffer_changed(@FFMPointer long buffer);
@@ -157,6 +159,9 @@ public class HarfBuzz {
         void draw_funcs_set_quadratic_to_func(@FFMPointer long dfuncs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
         void draw_funcs_set_cubic_to_func(@FFMPointer long dfuncs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
         void draw_funcs_set_close_path_func(@FFMPointer long dfuncs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
+        void draw_funcs_set_set_budget_func(@FFMPointer long dfuncs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
+        void draw_funcs_set_get_budget_func(@FFMPointer long dfuncs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
+        void draw_funcs_set_get_budget_remaining_func(@FFMPointer long dfuncs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
         @FFMPointer long draw_funcs_create();
         @FFMPointer long draw_funcs_get_empty();
         @FFMPointer long draw_funcs_reference(@FFMPointer long dfuncs);
@@ -165,6 +170,9 @@ public class HarfBuzz {
         @FFMPointer long draw_funcs_get_user_data(@FFMPointer long dfuncs, @FFMPointer long key);
         void draw_funcs_make_immutable(@FFMPointer long dfuncs);
         @FFMBooleanInt boolean draw_funcs_is_immutable(@FFMPointer long dfuncs);
+        @FFMBooleanInt boolean draw_set_budget(@FFMPointer long dfuncs, @FFMNullable @FFMPointer long draw_data, long budget);
+        long draw_get_budget(@FFMPointer long dfuncs, @FFMNullable @FFMPointer long draw_data);
+        long draw_get_budget_remaining(@FFMPointer long dfuncs, @FFMNullable @FFMPointer long draw_data);
         void draw_move_to(@FFMPointer long dfuncs, @FFMPointer long draw_data, @FFMPointer long st, float to_x, float to_y);
         void draw_line_to(@FFMPointer long dfuncs, @FFMPointer long draw_data, @FFMPointer long st, float to_x, float to_y);
         void draw_quadratic_to(@FFMPointer long dfuncs, @FFMPointer long draw_data, @FFMPointer long st, float control_x, float control_y, float to_x, float to_y);
@@ -270,6 +278,7 @@ public class HarfBuzz {
         void font_glyph_to_string(@FFMPointer long font, @FFMUnsigned int glyph, @FFMPointer long s, @FFMUnsigned int size);
         @FFMBooleanInt boolean font_glyph_from_string(@FFMPointer long font, @FFMPointer long s, int len, @FFMPointer long glyph);
         @FFMPointer long font_create(@FFMPointer long face);
+        @FFMPointer long font_create_without_funcs_or_fail(@FFMNullable @FFMPointer long face);
         @FFMPointer long font_create_sub_font(@FFMPointer long parent);
         @FFMPointer long font_get_empty();
         @FFMPointer long font_reference(@FFMPointer long font);
@@ -343,6 +352,9 @@ public class HarfBuzz {
         @FFMBooleanInt boolean map_next(@FFMPointer long map, @FFMPointer long idx, @FFMPointer long key, @FFMPointer long value);
         void map_keys(@FFMPointer long map, @FFMPointer long keys);
         void map_values(@FFMPointer long map, @FFMPointer long values);
+        void paint_funcs_set_set_budget_func(@FFMPointer long funcs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
+        void paint_funcs_set_get_budget_func(@FFMPointer long funcs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
+        void paint_funcs_set_get_budget_remaining_func(@FFMPointer long funcs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
         @FFMPointer long paint_funcs_create();
         @FFMPointer long paint_funcs_get_empty();
         @FFMPointer long paint_funcs_reference(@FFMPointer long funcs);
@@ -351,6 +363,9 @@ public class HarfBuzz {
         @FFMPointer long paint_funcs_get_user_data(@FFMPointer long funcs, @FFMPointer long key);
         void paint_funcs_make_immutable(@FFMPointer long funcs);
         @FFMBooleanInt boolean paint_funcs_is_immutable(@FFMPointer long funcs);
+        @FFMBooleanInt boolean paint_set_budget(@FFMPointer long funcs, @FFMNullable @FFMPointer long paint_data, long budget);
+        long paint_get_budget(@FFMPointer long funcs, @FFMNullable @FFMPointer long paint_data);
+        long paint_get_budget_remaining(@FFMPointer long funcs, @FFMNullable @FFMPointer long paint_data);
         int color_line_get_color_stops(@FFMPointer long color_line, @FFMUnsigned int start, @FFMPointer long count, @FFMPointer long color_stops);
         int color_line_get_extend(@FFMPointer long color_line);
         void paint_funcs_set_push_transform_func(@FFMPointer long funcs, @FFMPointer long func, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long destroy);
@@ -476,6 +491,10 @@ public class HarfBuzz {
     public static SharedLibrary getLibrary() {
         return HARFBUZZ;
     }
+
+    public static final long
+        HB_BUDGET_DEFAULT   = Long.MIN_VALUE,
+        HB_BUDGET_UNLIMITED = Long.MAX_VALUE;
 
     public static final int HB_CODEPOINT_INVALID = -1;
 
@@ -673,6 +692,9 @@ public class HarfBuzz {
         HB_SCRIPT_SIDETIC                = HB_TAG ('S','i','d','t'),
         HB_SCRIPT_TAI_YO                 = HB_TAG ('T','a','y','o'),
         HB_SCRIPT_TOLONG_SIKI            = HB_TAG ('T','o','l','s'),
+        HB_SCRIPT_JURCHEN                = HB_TAG ('J','u','r','c'),
+        HB_SCRIPT_PROTO_CUNEIFORM        = HB_TAG ('P','c','u','n'),
+        HB_SCRIPT_SEAL                   = HB_TAG ('S','e','a','l'),
         HB_SCRIPT_INVALID                = HB_TAG_NONE;
 
     public static final int HB_LANGUAGE_INVALID = 0;
@@ -892,13 +914,13 @@ public class HarfBuzz {
         HB_UNICODE_COMBINING_CLASS_IOTA_SUBSCRIPT       = 240,
         HB_UNICODE_COMBINING_CLASS_INVALID              = 255;
 
-    public static final int HB_VERSION_MAJOR = 14;
+    public static final int HB_VERSION_MAJOR = 15;
 
-    public static final int HB_VERSION_MINOR = 4;
+    public static final int HB_VERSION_MINOR = 2;
 
     public static final int HB_VERSION_MICRO = 0;
 
-    public static final String HB_VERSION_STRING = "14.4.0";
+    public static final String HB_VERSION_STRING = "15.2.0";
 
     protected HarfBuzz() {
         throw new UnsupportedOperationException();
@@ -1820,6 +1842,26 @@ public class HarfBuzz {
         return $.buffer_deserialize_unicode(buffer, memAddress(buf), buf.remaining(), memAddressSafe(end_ptr), format);
     }
 
+    // --- [ hb_buffer_deserialize_glyphs2 ] ---
+
+    /** {@code hb_bool_t hb_buffer_deserialize_glyphs2(hb_buffer_t * buffer, char const * buf, int buf_len, unsigned int * buf_consumed, hb_font_t * font, hb_buffer_serialize_format_t format)} */
+    public static @NativeType("hb_bool_t") boolean hb_buffer_deserialize_glyphs2(@NativeType("hb_buffer_t *") long buffer, @NativeType("char const *") ByteBuffer buf, @Nullable @NativeType("unsigned int *") IntBuffer buf_consumed, @NativeType("hb_font_t *") long font, @NativeType("hb_buffer_serialize_format_t") int format) {
+        if (CHECKS) {
+            checkSafe(buf_consumed, 1);
+        }
+        return $.buffer_deserialize_glyphs2(buffer, memAddress(buf), buf.remaining(), memAddressSafe(buf_consumed), font, format);
+    }
+
+    // --- [ hb_buffer_deserialize_unicode2 ] ---
+
+    /** {@code hb_bool_t hb_buffer_deserialize_unicode2(hb_buffer_t * buffer, char const * buf, int buf_len, unsigned int * buf_consumed, hb_buffer_serialize_format_t format)} */
+    public static @NativeType("hb_bool_t") boolean hb_buffer_deserialize_unicode2(@NativeType("hb_buffer_t *") long buffer, @NativeType("char const *") ByteBuffer buf, @Nullable @NativeType("unsigned int *") IntBuffer buf_consumed, @NativeType("hb_buffer_serialize_format_t") int format) {
+        if (CHECKS) {
+            checkSafe(buf_consumed, 1);
+        }
+        return $.buffer_deserialize_unicode2(buffer, memAddress(buf), buf.remaining(), memAddressSafe(buf_consumed), format);
+    }
+
     // --- [ hb_buffer_diff ] ---
 
     /** {@code hb_buffer_diff_flags_t hb_buffer_diff(hb_buffer_t * buffer, hb_buffer_t * reference, hb_codepoint_t dottedcircle_glyph, unsigned int position_fuzz)} */
@@ -1876,6 +1918,27 @@ public class HarfBuzz {
         $.draw_funcs_set_close_path_func(dfuncs, func.address(), user_data, memAddressSafe(destroy));
     }
 
+    // --- [ hb_draw_funcs_set_set_budget_func ] ---
+
+    /** {@code void hb_draw_funcs_set_set_budget_func(hb_draw_funcs_t * dfuncs, hb_draw_set_budget_func_t func, void * user_data, hb_destroy_func_t destroy)} */
+    public static void hb_draw_funcs_set_set_budget_func(@NativeType("hb_draw_funcs_t *") long dfuncs, hb_draw_set_budget_func_t func, @NativeType("void *") long user_data, @Nullable hb_destroy_func_t destroy) {
+        $.draw_funcs_set_set_budget_func(dfuncs, func.address(), user_data, memAddressSafe(destroy));
+    }
+
+    // --- [ hb_draw_funcs_set_get_budget_func ] ---
+
+    /** {@code void hb_draw_funcs_set_get_budget_func(hb_draw_funcs_t * dfuncs, hb_draw_get_budget_func_t func, void * user_data, hb_destroy_func_t destroy)} */
+    public static void hb_draw_funcs_set_get_budget_func(@NativeType("hb_draw_funcs_t *") long dfuncs, hb_draw_get_budget_func_t func, @NativeType("void *") long user_data, @Nullable hb_destroy_func_t destroy) {
+        $.draw_funcs_set_get_budget_func(dfuncs, func.address(), user_data, memAddressSafe(destroy));
+    }
+
+    // --- [ hb_draw_funcs_set_get_budget_remaining_func ] ---
+
+    /** {@code void hb_draw_funcs_set_get_budget_remaining_func(hb_draw_funcs_t * dfuncs, hb_draw_get_budget_remaining_func_t func, void * user_data, hb_destroy_func_t destroy)} */
+    public static void hb_draw_funcs_set_get_budget_remaining_func(@NativeType("hb_draw_funcs_t *") long dfuncs, hb_draw_get_budget_remaining_func_t func, @NativeType("void *") long user_data, @Nullable hb_destroy_func_t destroy) {
+        $.draw_funcs_set_get_budget_remaining_func(dfuncs, func.address(), user_data, memAddressSafe(destroy));
+    }
+
     // --- [ hb_draw_funcs_create ] ---
 
     /** {@code hb_draw_funcs_t * hb_draw_funcs_create(void)} */
@@ -1930,6 +1993,27 @@ public class HarfBuzz {
     /** {@code hb_bool_t hb_draw_funcs_is_immutable(hb_draw_funcs_t * dfuncs)} */
     public static @NativeType("hb_bool_t") boolean hb_draw_funcs_is_immutable(@NativeType("hb_draw_funcs_t *") long dfuncs) {
         return $.draw_funcs_is_immutable(dfuncs);
+    }
+
+    // --- [ hb_draw_set_budget ] ---
+
+    /** {@code hb_bool_t hb_draw_set_budget(hb_draw_funcs_t * dfuncs, void * draw_data, int64_t budget)} */
+    public static @NativeType("hb_bool_t") boolean hb_draw_set_budget(@NativeType("hb_draw_funcs_t *") long dfuncs, @NativeType("void *") long draw_data, @NativeType("int64_t") long budget) {
+        return $.draw_set_budget(dfuncs, draw_data, budget);
+    }
+
+    // --- [ hb_draw_get_budget ] ---
+
+    /** {@code int64_t hb_draw_get_budget(hb_draw_funcs_t * dfuncs, void * draw_data)} */
+    public static @NativeType("int64_t") long hb_draw_get_budget(@NativeType("hb_draw_funcs_t *") long dfuncs, @NativeType("void *") long draw_data) {
+        return $.draw_get_budget(dfuncs, draw_data);
+    }
+
+    // --- [ hb_draw_get_budget_remaining ] ---
+
+    /** {@code int64_t hb_draw_get_budget_remaining(hb_draw_funcs_t * dfuncs, void * draw_data)} */
+    public static @NativeType("int64_t") long hb_draw_get_budget_remaining(@NativeType("hb_draw_funcs_t *") long dfuncs, @NativeType("void *") long draw_data) {
+        return $.draw_get_budget_remaining(dfuncs, draw_data);
     }
 
     // --- [ hb_draw_move_to ] ---
@@ -2841,6 +2925,13 @@ public class HarfBuzz {
         return $.font_create(face);
     }
 
+    // --- [ hb_font_create_without_funcs_or_fail ] ---
+
+    /** {@code hb_font_t * hb_font_create_without_funcs_or_fail(hb_face_t * face)} */
+    public static @NativeType("hb_font_t *") long hb_font_create_without_funcs_or_fail(@NativeType("hb_face_t *") long face) {
+        return $.font_create_without_funcs_or_fail(face);
+    }
+
     // --- [ hb_font_create_sub_font ] ---
 
     /** {@code hb_font_t * hb_font_create_sub_font(hb_font_t * parent)} */
@@ -2928,6 +3019,7 @@ public class HarfBuzz {
     // --- [ hb_font_set_face ] ---
 
     /** {@code void hb_font_set_face(hb_font_t * font, hb_face_t * face)} */
+    @Deprecated
     public static void hb_font_set_face(@NativeType("hb_font_t *") long font, @NativeType("hb_face_t *") long face) {
         $.font_set_face(font, face);
     }
@@ -3425,6 +3517,27 @@ public class HarfBuzz {
         $.map_values(map, values);
     }
 
+    // --- [ hb_paint_funcs_set_set_budget_func ] ---
+
+    /** {@code void hb_paint_funcs_set_set_budget_func(hb_paint_funcs_t * funcs, hb_paint_set_budget_func_t func, void * user_data, hb_destroy_func_t destroy)} */
+    public static void hb_paint_funcs_set_set_budget_func(@NativeType("hb_paint_funcs_t *") long funcs, hb_paint_set_budget_func_t func, @NativeType("void *") long user_data, @Nullable hb_destroy_func_t destroy) {
+        $.paint_funcs_set_set_budget_func(funcs, func.address(), user_data, memAddressSafe(destroy));
+    }
+
+    // --- [ hb_paint_funcs_set_get_budget_func ] ---
+
+    /** {@code void hb_paint_funcs_set_get_budget_func(hb_paint_funcs_t * funcs, hb_paint_get_budget_func_t func, void * user_data, hb_destroy_func_t destroy)} */
+    public static void hb_paint_funcs_set_get_budget_func(@NativeType("hb_paint_funcs_t *") long funcs, hb_paint_get_budget_func_t func, @NativeType("void *") long user_data, @Nullable hb_destroy_func_t destroy) {
+        $.paint_funcs_set_get_budget_func(funcs, func.address(), user_data, memAddressSafe(destroy));
+    }
+
+    // --- [ hb_paint_funcs_set_get_budget_remaining_func ] ---
+
+    /** {@code void hb_paint_funcs_set_get_budget_remaining_func(hb_paint_funcs_t * funcs, hb_paint_get_budget_remaining_func_t func, void * user_data, hb_destroy_func_t destroy)} */
+    public static void hb_paint_funcs_set_get_budget_remaining_func(@NativeType("hb_paint_funcs_t *") long funcs, hb_paint_get_budget_remaining_func_t func, @NativeType("void *") long user_data, @Nullable hb_destroy_func_t destroy) {
+        $.paint_funcs_set_get_budget_remaining_func(funcs, func.address(), user_data, memAddressSafe(destroy));
+    }
+
     // --- [ hb_paint_funcs_create ] ---
 
     /** {@code hb_paint_funcs_t * hb_paint_funcs_create(void)} */
@@ -3479,6 +3592,27 @@ public class HarfBuzz {
     /** {@code hb_bool_t hb_paint_funcs_is_immutable(hb_paint_funcs_t * funcs)} */
     public static @NativeType("hb_bool_t") boolean hb_paint_funcs_is_immutable(@NativeType("hb_paint_funcs_t *") long funcs) {
         return $.paint_funcs_is_immutable(funcs);
+    }
+
+    // --- [ hb_paint_set_budget ] ---
+
+    /** {@code hb_bool_t hb_paint_set_budget(hb_paint_funcs_t * funcs, void * paint_data, int64_t budget)} */
+    public static @NativeType("hb_bool_t") boolean hb_paint_set_budget(@NativeType("hb_paint_funcs_t *") long funcs, @NativeType("void *") long paint_data, @NativeType("int64_t") long budget) {
+        return $.paint_set_budget(funcs, paint_data, budget);
+    }
+
+    // --- [ hb_paint_get_budget ] ---
+
+    /** {@code int64_t hb_paint_get_budget(hb_paint_funcs_t * funcs, void * paint_data)} */
+    public static @NativeType("int64_t") long hb_paint_get_budget(@NativeType("hb_paint_funcs_t *") long funcs, @NativeType("void *") long paint_data) {
+        return $.paint_get_budget(funcs, paint_data);
+    }
+
+    // --- [ hb_paint_get_budget_remaining ] ---
+
+    /** {@code int64_t hb_paint_get_budget_remaining(hb_paint_funcs_t * funcs, void * paint_data)} */
+    public static @NativeType("int64_t") long hb_paint_get_budget_remaining(@NativeType("hb_paint_funcs_t *") long funcs, @NativeType("void *") long paint_data) {
+        return $.paint_get_budget_remaining(funcs, paint_data);
     }
 
     // --- [ hb_color_line_get_color_stops ] ---

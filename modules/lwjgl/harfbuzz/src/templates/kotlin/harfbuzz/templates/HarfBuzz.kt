@@ -10,6 +10,11 @@ import harfbuzz.*
 val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "hb_", binding = HARFBUZZ_BINDING) {
     // hb-common.h
 
+    longs(
+        "BUDGET_DEFAULT".."Long.MIN_VALUE",
+        "BUDGET_UNLIMITED".."Long.MAX_VALUE"
+    )
+
     ints(
         "CODEPOINT_INVALID".."-1"
     )
@@ -238,6 +243,10 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         "SCRIPT_SIDETIC".."HB_TAG ('S','i','d','t')",
         "SCRIPT_TAI_YO".."HB_TAG ('T','a','y','o')",
         "SCRIPT_TOLONG_SIKI".."HB_TAG ('T','o','l','s')",
+
+        "SCRIPT_JURCHEN".."HB_TAG ('J','u','r','c')",
+        "SCRIPT_PROTO_CUNEIFORM".."HB_TAG ('P','c','u','n')",
+        "SCRIPT_SEAL".."HB_TAG ('S','e','a','l')",
 
         "SCRIPT_INVALID".."HB_TAG_NONE"
     )
@@ -1120,6 +1129,27 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         hb_buffer_serialize_format_t("format")
     )
 
+    hb_bool_t(
+        "buffer_deserialize_glyphs2",
+
+        hb_buffer_t.p("buffer"),
+        char.const.p("buf"),
+        AutoSize("buf")..int("buf_len"),
+        Check(1)..nullable..unsigned_int.p("buf_consumed"),
+        nullable..hb_font_t.p("font"),
+        hb_buffer_serialize_format_t("format")
+    )
+
+    hb_bool_t(
+        "buffer_deserialize_unicode2",
+
+        hb_buffer_t.p("buffer"),
+        char.const.p("buf"),
+        AutoSize("buf")..int("buf_len"),
+        Check(1)..nullable..unsigned_int.p("buf_consumed"),
+        hb_buffer_serialize_format_t("format")
+    )
+
     hb_buffer_diff_flags_t(
         "buffer_diff",
 
@@ -1200,6 +1230,33 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         nullable..hb_destroy_func_t("destroy")
     )
 
+    void(
+        "draw_funcs_set_set_budget_func",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        hb_draw_set_budget_func_t("func"),
+        nullable..opaque_p("user_data"),
+        nullable..hb_destroy_func_t("destroy")
+    )
+
+    void(
+        "draw_funcs_set_get_budget_func",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        hb_draw_get_budget_func_t("func"),
+        nullable..opaque_p("user_data"),
+        nullable..hb_destroy_func_t("destroy")
+    )
+
+    void(
+        "draw_funcs_set_get_budget_remaining_func",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        hb_draw_get_budget_remaining_func_t("func"),
+        nullable..opaque_p("user_data"),
+        nullable..hb_destroy_func_t("destroy")
+    )
+
     hb_draw_funcs_t.p(
         "draw_funcs_create",
 
@@ -1252,6 +1309,28 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         "draw_funcs_is_immutable",
 
         hb_draw_funcs_t.p("dfuncs")
+    )
+
+    hb_bool_t(
+        "draw_set_budget",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        nullable..opaque_p("draw_data"),
+        int64_t("budget")
+    )
+
+    int64_t(
+        "draw_get_budget",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        nullable..opaque_p("draw_data")
+    )
+
+    int64_t(
+        "draw_get_budget_remaining",
+
+        hb_draw_funcs_t.p("dfuncs"),
+        nullable..opaque_p("draw_data")
     )
 
     void(
@@ -2169,6 +2248,12 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
     )
 
     hb_font_t.p(
+        "font_create_without_funcs_or_fail",
+
+        nullable..hb_face_t.p("face")
+    )
+
+    hb_font_t.p(
         "font_create_sub_font",
 
         hb_font_t.p("parent")
@@ -2246,7 +2331,7 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         hb_font_t.p("font")
     )
 
-    void(
+    DeprecatedFunction..void(
         "font_set_face",
 
         hb_font_t.p("font"),
@@ -2687,6 +2772,33 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-paint.h
 
+    void(
+        "paint_funcs_set_set_budget_func",
+
+        hb_paint_funcs_t.p("funcs"),
+        hb_paint_set_budget_func_t("func"),
+        nullable..opaque_p("user_data"),
+        nullable..hb_destroy_func_t("destroy")
+    )
+
+    void(
+        "paint_funcs_set_get_budget_func",
+
+        hb_paint_funcs_t.p("funcs"),
+        hb_paint_get_budget_func_t("func"),
+        nullable..opaque_p("user_data"),
+        nullable..hb_destroy_func_t("destroy")
+    )
+
+    void(
+        "paint_funcs_set_get_budget_remaining_func",
+
+        hb_paint_funcs_t.p("funcs"),
+        hb_paint_get_budget_remaining_func_t("func"),
+        nullable..opaque_p("user_data"),
+        nullable..hb_destroy_func_t("destroy")
+    )
+
     hb_paint_funcs_t.p(
         "paint_funcs_create",
 
@@ -2739,6 +2851,28 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
         "paint_funcs_is_immutable",
 
         hb_paint_funcs_t.p("funcs")
+    )
+
+    hb_bool_t(
+        "paint_set_budget",
+
+        hb_paint_funcs_t.p("funcs"),
+        nullable..opaque_p("paint_data"),
+        int64_t("budget")
+    )
+
+    int64_t(
+        "paint_get_budget",
+
+        hb_paint_funcs_t.p("funcs"),
+        nullable..opaque_p("paint_data")
+    )
+
+    int64_t(
+        "paint_get_budget_remaining",
+
+        hb_paint_funcs_t.p("funcs"),
+        nullable..opaque_p("paint_data")
     )
 
     ints(
@@ -3864,11 +3998,11 @@ val hb = "HarfBuzz".nativeClass(Module.HARFBUZZ, prefix = "HB", prefixMethod = "
 
     // hb-version.h
 
-    ints("VERSION_MAJOR".."14")
-    ints("VERSION_MINOR".."4")
+    ints("VERSION_MAJOR".."15")
+    ints("VERSION_MINOR".."2")
     ints("VERSION_MICRO".."0")
 
-    strings("VERSION_STRING".."14.4.0")
+    strings("VERSION_STRING".."15.2.0")
 
     customMethod("""
     public static boolean HB_VERSION_ATLEAST(int major, int minor, int micro) {
