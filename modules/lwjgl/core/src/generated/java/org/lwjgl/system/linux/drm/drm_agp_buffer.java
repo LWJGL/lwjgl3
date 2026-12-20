@@ -1,0 +1,327 @@
+/*
+ * Copyright LWJGL. All rights reserved.
+ * License terms: https://www.lwjgl.org/license
+ * MACHINE GENERATED FILE, DO NOT EDIT
+ */
+package org.lwjgl.system.linux.drm;
+
+import org.jspecify.annotations.*;
+
+import java.nio.*;
+
+import org.lwjgl.*;
+import org.lwjgl.system.*;
+
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.MemoryStack.*;
+
+/**
+ * <pre>{@code
+ * struct drm_agp_buffer {
+ *     unsigned long size;
+ *     unsigned long handle;
+ *     unsigned long type;
+ *     unsigned long physical;
+ * }}</pre>
+ */
+@NativeType("struct drm_agp_buffer")
+public class drm_agp_buffer extends Struct<drm_agp_buffer> implements NativeResource {
+
+    /** The struct size in bytes. */
+    public static final int SIZEOF;
+
+    /** The struct alignment in bytes. */
+    public static final int ALIGNOF;
+
+    /** The struct member offsets. */
+    public static final int
+        SIZE,
+        HANDLE,
+        TYPE,
+        PHYSICAL;
+
+    static {
+        Layout layout = __struct(
+            __member(CLONG_SIZE),
+            __member(CLONG_SIZE),
+            __member(CLONG_SIZE),
+            __member(CLONG_SIZE)
+        );
+
+        SIZEOF = layout.getSize();
+        ALIGNOF = layout.getAlignment();
+
+        SIZE = layout.offsetof(0);
+        HANDLE = layout.offsetof(1);
+        TYPE = layout.offsetof(2);
+        PHYSICAL = layout.offsetof(3);
+    }
+
+    protected drm_agp_buffer(long address, @Nullable ByteBuffer container) {
+        super(address, container);
+    }
+
+    @Override
+    protected drm_agp_buffer create(long address, @Nullable ByteBuffer container) {
+        return new drm_agp_buffer(address, container);
+    }
+
+    /**
+     * Creates a {@code drm_agp_buffer} instance at the current position of the specified {@link ByteBuffer} container. Changes to the buffer's content will be
+     * visible to the struct instance and vice versa.
+     *
+     * <p>The created instance holds a strong reference to the container object.</p>
+     */
+    public drm_agp_buffer(ByteBuffer container) {
+        super(memAddress(container), __checkContainer(container, SIZEOF));
+    }
+
+    @Override
+    public int sizeof() { return SIZEOF; }
+
+    /** @return the value of the {@code size} field. */
+    @NativeType("unsigned long")
+    public long size() { return nsize(address()); }
+    /** @return the value of the {@code handle} field. */
+    @NativeType("unsigned long")
+    public long handle() { return nhandle(address()); }
+    /** @return the value of the {@code type} field. */
+    @NativeType("unsigned long")
+    public long type() { return ntype(address()); }
+    /** @return the value of the {@code physical} field. */
+    @NativeType("unsigned long")
+    public long physical() { return nphysical(address()); }
+
+    /** Sets the specified value to the {@code size} field. */
+    public drm_agp_buffer size(@NativeType("unsigned long") long value) { nsize(address(), value); return this; }
+    /** Sets the specified value to the {@code handle} field. */
+    public drm_agp_buffer handle(@NativeType("unsigned long") long value) { nhandle(address(), value); return this; }
+    /** Sets the specified value to the {@code type} field. */
+    public drm_agp_buffer type(@NativeType("unsigned long") long value) { ntype(address(), value); return this; }
+    /** Sets the specified value to the {@code physical} field. */
+    public drm_agp_buffer physical(@NativeType("unsigned long") long value) { nphysical(address(), value); return this; }
+
+    /** Initializes this struct with the specified values. */
+    public drm_agp_buffer set(
+        long size,
+        long handle,
+        long type,
+        long physical
+    ) {
+        size(size);
+        handle(handle);
+        type(type);
+        physical(physical);
+
+        return this;
+    }
+
+    /**
+     * Copies the specified struct data to this struct.
+     *
+     * @param src the source struct
+     *
+     * @return this struct
+     */
+    public drm_agp_buffer set(drm_agp_buffer src) {
+        memCopy(src.address(), address(), SIZEOF);
+        return this;
+    }
+
+    // -----------------------------------
+
+    /** Returns a new {@code drm_agp_buffer} instance allocated with {@link MemoryUtil#memAlloc memAlloc}. The instance must be explicitly freed. */
+    public static drm_agp_buffer malloc() {
+        return new drm_agp_buffer(nmemAllocChecked(SIZEOF), null);
+    }
+
+    /** Returns a new {@code drm_agp_buffer} instance allocated with {@link MemoryUtil#memCalloc memCalloc}. The instance must be explicitly freed. */
+    public static drm_agp_buffer calloc() {
+        return new drm_agp_buffer(nmemCallocChecked(1, SIZEOF), null);
+    }
+
+    /** Returns a new {@code drm_agp_buffer} instance allocated with {@link BufferUtils}. */
+    public static drm_agp_buffer create() {
+        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        return new drm_agp_buffer(memAddress(container), container);
+    }
+
+    /** Returns a new {@code drm_agp_buffer} instance for the specified memory address. */
+    public static drm_agp_buffer create(long address) {
+        return new drm_agp_buffer(address, null);
+    }
+
+    /** Like {@link #create(long) create}, but returns {@code null} if {@code address} is {@code NULL}. */
+    public static @Nullable drm_agp_buffer createSafe(long address) {
+        return address == NULL ? null : new drm_agp_buffer(address, null);
+    }
+
+    /**
+     * Returns a new {@link drm_agp_buffer.Buffer} instance allocated with {@link MemoryUtil#memAlloc memAlloc}. The instance must be explicitly freed.
+     *
+     * @param capacity the buffer capacity
+     */
+    public static drm_agp_buffer.Buffer malloc(int capacity) {
+        return new Buffer(nmemAllocChecked(__checkMalloc(capacity, SIZEOF)), capacity);
+    }
+
+    /**
+     * Returns a new {@link drm_agp_buffer.Buffer} instance allocated with {@link MemoryUtil#memCalloc memCalloc}. The instance must be explicitly freed.
+     *
+     * @param capacity the buffer capacity
+     */
+    public static drm_agp_buffer.Buffer calloc(int capacity) {
+        return new Buffer(nmemCallocChecked(capacity, SIZEOF), capacity);
+    }
+
+    /**
+     * Returns a new {@link drm_agp_buffer.Buffer} instance allocated with {@link BufferUtils}.
+     *
+     * @param capacity the buffer capacity
+     */
+    public static drm_agp_buffer.Buffer create(int capacity) {
+        ByteBuffer container = __create(capacity, SIZEOF);
+        return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
+    }
+
+    /**
+     * Create a {@link drm_agp_buffer.Buffer} instance at the specified memory.
+     *
+     * @param address  the memory address
+     * @param capacity the buffer capacity
+     */
+    public static drm_agp_buffer.Buffer create(long address, int capacity) {
+        return new Buffer(address, capacity);
+    }
+
+    /** Like {@link #create(long, int) create}, but returns {@code null} if {@code address} is {@code NULL}. */
+    public static drm_agp_buffer.@Nullable Buffer createSafe(long address, int capacity) {
+        return address == NULL ? null : new Buffer(address, capacity);
+    }
+
+    /**
+     * Returns a new {@code drm_agp_buffer} instance allocated on the specified {@link MemoryStack}.
+     *
+     * @param stack the stack from which to allocate
+     */
+    public static drm_agp_buffer malloc(MemoryStack stack) {
+        return new drm_agp_buffer(stack.nmalloc(ALIGNOF, SIZEOF), null);
+    }
+
+    /**
+     * Returns a new {@code drm_agp_buffer} instance allocated on the specified {@link MemoryStack} and initializes all its bits to zero.
+     *
+     * @param stack the stack from which to allocate
+     */
+    public static drm_agp_buffer calloc(MemoryStack stack) {
+        return new drm_agp_buffer(stack.ncalloc(ALIGNOF, 1, SIZEOF), null);
+    }
+
+    /**
+     * Returns a new {@link drm_agp_buffer.Buffer} instance allocated on the specified {@link MemoryStack}.
+     *
+     * @param stack    the stack from which to allocate
+     * @param capacity the buffer capacity
+     */
+    public static drm_agp_buffer.Buffer malloc(int capacity, MemoryStack stack) {
+        return new Buffer(stack.nmalloc(ALIGNOF, capacity * SIZEOF), capacity);
+    }
+
+    /**
+     * Returns a new {@link drm_agp_buffer.Buffer} instance allocated on the specified {@link MemoryStack} and initializes all its bits to zero.
+     *
+     * @param stack    the stack from which to allocate
+     * @param capacity the buffer capacity
+     */
+    public static drm_agp_buffer.Buffer calloc(int capacity, MemoryStack stack) {
+        return new Buffer(stack.ncalloc(ALIGNOF, capacity, SIZEOF), capacity);
+    }
+
+    // -----------------------------------
+
+    /** Unsafe version of {@link #size}. */
+    public static long nsize(long struct) { return memGetCLong(struct + drm_agp_buffer.SIZE); }
+    /** Unsafe version of {@link #handle}. */
+    public static long nhandle(long struct) { return memGetCLong(struct + drm_agp_buffer.HANDLE); }
+    /** Unsafe version of {@link #type}. */
+    public static long ntype(long struct) { return memGetCLong(struct + drm_agp_buffer.TYPE); }
+    /** Unsafe version of {@link #physical}. */
+    public static long nphysical(long struct) { return memGetCLong(struct + drm_agp_buffer.PHYSICAL); }
+
+    /** Unsafe version of {@link #size(long) size}. */
+    public static void nsize(long struct, long value) { memPutCLong(struct + drm_agp_buffer.SIZE, value); }
+    /** Unsafe version of {@link #handle(long) handle}. */
+    public static void nhandle(long struct, long value) { memPutCLong(struct + drm_agp_buffer.HANDLE, value); }
+    /** Unsafe version of {@link #type(long) type}. */
+    public static void ntype(long struct, long value) { memPutCLong(struct + drm_agp_buffer.TYPE, value); }
+    /** Unsafe version of {@link #physical(long) physical}. */
+    public static void nphysical(long struct, long value) { memPutCLong(struct + drm_agp_buffer.PHYSICAL, value); }
+
+    // -----------------------------------
+
+    /** An array of {@link drm_agp_buffer} structs. */
+    public static class Buffer extends StructBuffer<drm_agp_buffer, Buffer> implements NativeResource {
+
+        private static final drm_agp_buffer ELEMENT_FACTORY = drm_agp_buffer.create(-1L);
+
+        /**
+         * Creates a new {@code drm_agp_buffer.Buffer} instance backed by the specified container.
+         *
+         * <p>Changes to the container's content will be visible to the struct buffer instance and vice versa. The two buffers' position, limit, and mark values
+         * will be independent. The new buffer's position will be zero, its capacity and its limit will be the number of bytes remaining in this buffer divided
+         * by {@link drm_agp_buffer#SIZEOF}, and its mark will be undefined.</p>
+         *
+         * <p>The created buffer instance holds a strong reference to the container object.</p>
+         */
+        public Buffer(ByteBuffer container) {
+            super(container, container.remaining() / SIZEOF);
+        }
+
+        public Buffer(long address, int cap) {
+            super(address, null, -1, 0, cap, cap);
+        }
+
+        Buffer(long address, @Nullable ByteBuffer container, int mark, int pos, int lim, int cap) {
+            super(address, container, mark, pos, lim, cap);
+        }
+
+        @Override
+        protected Buffer self() {
+            return this;
+        }
+
+        @Override
+        protected Buffer create(long address, @Nullable ByteBuffer container, int mark, int position, int limit, int capacity) {
+            return new Buffer(address, container, mark, position, limit, capacity);
+        }
+
+        @Override
+        protected drm_agp_buffer getElementFactory() {
+            return ELEMENT_FACTORY;
+        }
+
+        /** @return the value of the {@code size} field. */
+        @NativeType("unsigned long")
+        public long size() { return drm_agp_buffer.nsize(address()); }
+        /** @return the value of the {@code handle} field. */
+        @NativeType("unsigned long")
+        public long handle() { return drm_agp_buffer.nhandle(address()); }
+        /** @return the value of the {@code type} field. */
+        @NativeType("unsigned long")
+        public long type() { return drm_agp_buffer.ntype(address()); }
+        /** @return the value of the {@code physical} field. */
+        @NativeType("unsigned long")
+        public long physical() { return drm_agp_buffer.nphysical(address()); }
+
+        /** Sets the specified value to the {@code size} field. */
+        public drm_agp_buffer.Buffer size(@NativeType("unsigned long") long value) { drm_agp_buffer.nsize(address(), value); return this; }
+        /** Sets the specified value to the {@code handle} field. */
+        public drm_agp_buffer.Buffer handle(@NativeType("unsigned long") long value) { drm_agp_buffer.nhandle(address(), value); return this; }
+        /** Sets the specified value to the {@code type} field. */
+        public drm_agp_buffer.Buffer type(@NativeType("unsigned long") long value) { drm_agp_buffer.ntype(address(), value); return this; }
+        /** Sets the specified value to the {@code physical} field. */
+        public drm_agp_buffer.Buffer physical(@NativeType("unsigned long") long value) { drm_agp_buffer.nphysical(address(), value); return this; }
+
+    }
+
+}

@@ -532,6 +532,9 @@ public class Configuration<T> {
         throw new IllegalStateException();
     }
 
+    /** Similar to {@link #LIBRARY_NAME} for the libdrm library (<b>org.lwjgl.drm.libname</b>). */
+    public static final Configuration<String> DRM_LIBRARY_NAME = new Configuration<>("org.lwjgl.drm.libname", StateInit.STRING);
+
     /** Similar to {@link #OPENGL_EXTENSION_FILTER} for the EGL library (<b>org.lwjgl.egl.extensionFilter</b>). */
     public static final Configuration<Object> EGL_EXTENSION_FILTER = new Configuration<>("org.lwjgl.egl.extensionFilter", StateInit.STRING);
 
