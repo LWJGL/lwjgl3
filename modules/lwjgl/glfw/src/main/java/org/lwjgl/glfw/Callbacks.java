@@ -11,6 +11,12 @@ import static org.lwjgl.system.MemoryUtil.*;
 /** Utility class for GLFW callbacks. */
 public final class Callbacks {
 
+    // These extensions may be absent when loading a system GLFW library.
+    private static final boolean
+        HAS_PREEDIT           = GLFW.getLibrary().getFunctionAddress("glfwSetPreeditCallback") != NULL,
+        HAS_IME_STATUS        = GLFW.getLibrary().getFunctionAddress("glfwSetIMEStatusCallback") != NULL,
+        HAS_PREEDIT_CANDIDATE = GLFW.getLibrary().getFunctionAddress("glfwSetPreeditCandidateCallback") != NULL;
+
     private Callbacks() {}
 
     /**
@@ -38,6 +44,9 @@ public final class Callbacks {
             GLFW.$.SetKeyCallback(window, NULL),
             GLFW.$.SetCharCallback(window, NULL),
             GLFW.$.SetCharModsCallback(window, NULL),
+            HAS_PREEDIT ? GLFW.$.SetPreeditCallback(window, NULL) : NULL,
+            HAS_IME_STATUS ? GLFW.$.SetIMEStatusCallback(window, NULL) : NULL,
+            HAS_PREEDIT_CANDIDATE ? GLFW.$.SetPreeditCandidateCallback(window, NULL) : NULL,
             GLFW.$.SetMouseButtonCallback(window, NULL),
             GLFW.$.SetCursorPosCallback(window, NULL),
             GLFW.$.SetCursorEnterCallback(window, NULL),
