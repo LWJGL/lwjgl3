@@ -6,6 +6,7 @@ package nfd.templates
 
 import org.lwjgl.generator.*
 import nfd.*
+import core.linux.*
 
 val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD", prefixMethod = "NFD_", binding = NFD_BINDING) {
 
@@ -20,7 +21,10 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
         "WINDOW_HANDLE_TYPE_WINDOWS",
         "WINDOW_HANDLE_TYPE_COCOA",
         "WINDOW_HANDLE_TYPE_X11",
+        "WINDOW_HANDLE_TYPE_WAYLAND",
     )
+
+    ints("INTERFACE_VERSION".."2")
 
     NativeName("NFD_FreePathU8")..void(
         "FreePath",
@@ -40,6 +44,12 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
         void()
     )
 
+    nfdresult_t(
+        "SetWaylandDisplay",
+
+        nullable..wl_display.p("display")
+    ).ifDirective(null) { it.platform == "linux" || it.platform == "freebsd" }
+
     NativeName("NFD_OpenDialogU8")..nfdresult_t(
         "OpenDialog",
 
@@ -52,7 +62,7 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
     NativeName("NFD_OpenDialogU8_With_Impl")..nfdresult_t(
         "OpenDialog_With",
 
-        Expression("1", skipNormal = true)..size_t("version"),
+        Expression("NFD_INTERFACE_VERSION", skipNormal = true)..size_t("version"),
         Check(1)..nfdchar_t.p.p("outPath"),
         nfdopendialogu8args_t.const.p("args")
     )
@@ -69,7 +79,7 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
     NativeName("NFD_OpenDialogMultipleU8_With_Impl")..nfdresult_t(
         "OpenDialogMultiple_With",
 
-        Expression("1", skipNormal = true)..size_t("version"),
+        Expression("NFD_INTERFACE_VERSION", skipNormal = true)..size_t("version"),
         Check(1)..nfdpathset_t.const.p.p("outPath"),
         nfdopendialogu8args_t.const.p("args")
     )
@@ -87,7 +97,7 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
     NativeName("NFD_SaveDialogU8_With_Impl")..nfdresult_t(
         "SaveDialog_With",
 
-        Expression("1", skipNormal = true)..size_t("version"),
+        Expression("NFD_INTERFACE_VERSION", skipNormal = true)..size_t("version"),
         Check(1)..nfdchar_t.p.p("outPath"),
         nfdsavedialogu8args_t.const.p("args")
     )
@@ -102,7 +112,7 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
     NativeName("NFD_PickFolderU8_With_Impl")..nfdresult_t(
         "PickFolder_With",
 
-        Expression("1", skipNormal = true)..size_t("version"),
+        Expression("NFD_INTERFACE_VERSION", skipNormal = true)..size_t("version"),
         Check(1)..nfdchar_t.p.p("outPath"),
         nfdpickfolderu8args_t.const.p("args")
     )
@@ -117,7 +127,7 @@ val nativefiledialog = "NativeFileDialog".nativeClass(Module.NFD, prefix = "NFD"
     NativeName("NFD_PickFolderMultipleU8_With_Impl")..nfdresult_t(
         "PickFolderMultiple_With",
 
-        Expression("1", skipNormal = true)..size_t("version"),
+        Expression("NFD_INTERFACE_VERSION", skipNormal = true)..size_t("version"),
         Check(1)..nfdpathset_t.const.p.p("outPaths"),
         nfdpickfolderu8args_t.const.p("args")
     )

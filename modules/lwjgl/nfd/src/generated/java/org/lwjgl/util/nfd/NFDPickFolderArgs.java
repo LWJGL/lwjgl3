@@ -20,6 +20,9 @@ import static org.lwjgl.system.MemoryUtil.*;
  * struct nfdpickfolderu8args_t {
  *     nfdchar_t const * defaultPath;
  *     {@link NFDWindowHandle nfdwindowhandle_t} parentWindow;
+ *     nfdchar_t const * title;
+ *     nfdchar_t const * acceptLabel;
+ *     nfdchar_t const * cancelLabel;
  * }</code></pre>
  */
 @NativeType("struct nfdpickfolderu8args_t")
@@ -34,14 +37,20 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
     /** The struct member offsets. */
     public static final int
         DEFAULTPATH,
-        PARENTWINDOW;
+        PARENTWINDOW,
+        TITLE,
+        ACCEPTLABEL,
+        CANCELLABEL;
 
     static {
         NFDWindowHandle.createSafe(NULL);
 
         var layout = __struct(
             __member(POINTER_SIZE),
-            __member(NFDWindowHandle.SIZEOF, NFDWindowHandle.ALIGNOF)
+            __member(NFDWindowHandle.SIZEOF, NFDWindowHandle.ALIGNOF),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE)
         );
 
         SIZEOF = layout.getSize();
@@ -49,6 +58,9 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
 
         DEFAULTPATH = layout.offsetof(0);
         PARENTWINDOW = layout.offsetof(1);
+        TITLE = layout.offsetof(2);
+        ACCEPTLABEL = layout.offsetof(3);
+        CANCELLABEL = layout.offsetof(4);
     }
 
     protected NFDPickFolderArgs(long address, @Nullable ByteBuffer container) {
@@ -80,6 +92,18 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
     public @Nullable @NativeType("nfdchar_t const *") String defaultPathString() { return ndefaultPathString(address()); }
     /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
     public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return nparentWindow(address()); }
+    /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code title} field. */
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer title() { return ntitle(address()); }
+    /** @return the null-terminated string pointed to by the {@code title} field. */
+    public @Nullable @NativeType("nfdchar_t const *") String titleString() { return ntitleString(address()); }
+    /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code acceptLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer acceptLabel() { return nacceptLabel(address()); }
+    /** @return the null-terminated string pointed to by the {@code acceptLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") String acceptLabelString() { return nacceptLabelString(address()); }
+    /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code cancelLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer cancelLabel() { return ncancelLabel(address()); }
+    /** @return the null-terminated string pointed to by the {@code cancelLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") String cancelLabelString() { return ncancelLabelString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code defaultPath} field. */
     public NFDPickFolderArgs defaultPath(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { ndefaultPath(address(), value); return this; }
@@ -87,14 +111,26 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
     public NFDPickFolderArgs parentWindow(@NativeType("nfdwindowhandle_t") NFDWindowHandle value) { nparentWindow(address(), value); return this; }
     /** Passes the {@code parentWindow} field to the specified {@link java.util.function.Consumer Consumer}. */
     public NFDPickFolderArgs parentWindow(java.util.function.Consumer<NFDWindowHandle> consumer) { consumer.accept(parentWindow()); return this; }
+    /** Sets the address of the specified encoded string to the {@code title} field. */
+    public NFDPickFolderArgs title(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { ntitle(address(), value); return this; }
+    /** Sets the address of the specified encoded string to the {@code acceptLabel} field. */
+    public NFDPickFolderArgs acceptLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { nacceptLabel(address(), value); return this; }
+    /** Sets the address of the specified encoded string to the {@code cancelLabel} field. */
+    public NFDPickFolderArgs cancelLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { ncancelLabel(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public NFDPickFolderArgs set(
         @Nullable ByteBuffer defaultPath,
-        NFDWindowHandle parentWindow
+        NFDWindowHandle parentWindow,
+        @Nullable ByteBuffer title,
+        @Nullable ByteBuffer acceptLabel,
+        @Nullable ByteBuffer cancelLabel
     ) {
         defaultPath(defaultPath);
         parentWindow(parentWindow);
+        title(title);
+        acceptLabel(acceptLabel);
+        cancelLabel(cancelLabel);
         return this;
     }
 
@@ -227,6 +263,18 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
     public static @Nullable String ndefaultPathString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDPickFolderArgs.DEFAULTPATH)); }
     /** Unsafe version of {@link #parentWindow() parentWindow}. */
     public static NFDWindowHandle nparentWindow(long struct) { return NFDWindowHandle.create(struct + NFDPickFolderArgs.PARENTWINDOW); }
+    /** Unsafe version of {@link #title() title}. */
+    public static @Nullable ByteBuffer ntitle(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDPickFolderArgs.TITLE)); }
+    /** Unsafe version of {@link #titleString() titleString}. */
+    public static @Nullable String ntitleString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDPickFolderArgs.TITLE)); }
+    /** Unsafe version of {@link #acceptLabel() acceptLabel}. */
+    public static @Nullable ByteBuffer nacceptLabel(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDPickFolderArgs.ACCEPTLABEL)); }
+    /** Unsafe version of {@link #acceptLabelString() acceptLabelString}. */
+    public static @Nullable String nacceptLabelString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDPickFolderArgs.ACCEPTLABEL)); }
+    /** Unsafe version of {@link #cancelLabel() cancelLabel}. */
+    public static @Nullable ByteBuffer ncancelLabel(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDPickFolderArgs.CANCELLABEL)); }
+    /** Unsafe version of {@link #cancelLabelString() cancelLabelString}. */
+    public static @Nullable String ncancelLabelString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDPickFolderArgs.CANCELLABEL)); }
 
     /** Unsafe version of {@link #defaultPath(ByteBuffer) defaultPath}. */
     public static void ndefaultPath(long struct, @Nullable ByteBuffer value) {
@@ -237,6 +285,27 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
     }
     /** Unsafe version of {@link #parentWindow(NFDWindowHandle) parentWindow}. */
     public static void nparentWindow(long struct, NFDWindowHandle value) { memCopy(value.address(), struct + NFDPickFolderArgs.PARENTWINDOW, NFDWindowHandle.SIZEOF); }
+    /** Unsafe version of {@link #title(ByteBuffer) title}. */
+    public static void ntitle(long struct, @Nullable ByteBuffer value) {
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
+        memPutAddress(struct + NFDPickFolderArgs.TITLE, memAddressSafe(value));
+    }
+    /** Unsafe version of {@link #acceptLabel(ByteBuffer) acceptLabel}. */
+    public static void nacceptLabel(long struct, @Nullable ByteBuffer value) {
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
+        memPutAddress(struct + NFDPickFolderArgs.ACCEPTLABEL, memAddressSafe(value));
+    }
+    /** Unsafe version of {@link #cancelLabel(ByteBuffer) cancelLabel}. */
+    public static void ncancelLabel(long struct, @Nullable ByteBuffer value) {
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
+        memPutAddress(struct + NFDPickFolderArgs.CANCELLABEL, memAddressSafe(value));
+    }
 
     // -----------------------------------
 
@@ -287,6 +356,18 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
         public @Nullable @NativeType("nfdchar_t const *") String defaultPathString() { return NFDPickFolderArgs.ndefaultPathString(address()); }
         /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
         public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return NFDPickFolderArgs.nparentWindow(address()); }
+        /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code title} field. */
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer title() { return NFDPickFolderArgs.ntitle(address()); }
+        /** @return the null-terminated string pointed to by the {@code title} field. */
+        public @Nullable @NativeType("nfdchar_t const *") String titleString() { return NFDPickFolderArgs.ntitleString(address()); }
+        /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code acceptLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer acceptLabel() { return NFDPickFolderArgs.nacceptLabel(address()); }
+        /** @return the null-terminated string pointed to by the {@code acceptLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") String acceptLabelString() { return NFDPickFolderArgs.nacceptLabelString(address()); }
+        /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code cancelLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer cancelLabel() { return NFDPickFolderArgs.ncancelLabel(address()); }
+        /** @return the null-terminated string pointed to by the {@code cancelLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") String cancelLabelString() { return NFDPickFolderArgs.ncancelLabelString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code defaultPath} field. */
         public NFDPickFolderArgs.Buffer defaultPath(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDPickFolderArgs.ndefaultPath(address(), value); return this; }
@@ -294,6 +375,12 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
         public NFDPickFolderArgs.Buffer parentWindow(@NativeType("nfdwindowhandle_t") NFDWindowHandle value) { NFDPickFolderArgs.nparentWindow(address(), value); return this; }
         /** Passes the {@code parentWindow} field to the specified {@link java.util.function.Consumer Consumer}. */
         public NFDPickFolderArgs.Buffer parentWindow(java.util.function.Consumer<NFDWindowHandle> consumer) { consumer.accept(parentWindow()); return this; }
+        /** Sets the address of the specified encoded string to the {@code title} field. */
+        public NFDPickFolderArgs.Buffer title(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDPickFolderArgs.ntitle(address(), value); return this; }
+        /** Sets the address of the specified encoded string to the {@code acceptLabel} field. */
+        public NFDPickFolderArgs.Buffer acceptLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDPickFolderArgs.nacceptLabel(address(), value); return this; }
+        /** Sets the address of the specified encoded string to the {@code cancelLabel} field. */
+        public NFDPickFolderArgs.Buffer cancelLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDPickFolderArgs.ncancelLabel(address(), value); return this; }
 
     }
 

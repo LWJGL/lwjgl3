@@ -39,11 +39,18 @@ val nfdwindowhandle_t = struct(Module.NFD, "NFDWindowHandle", nativeName = "nfdw
     nullable..opaque_p("handle")
 }
 
+private fun Struct.dialogOptions() {
+    nfdwindowhandle_t("parentWindow")
+    nullable..nfdchar_t.const.p("title")
+    nullable..nfdchar_t.const.p("acceptLabel")
+    nullable..nfdchar_t.const.p("cancelLabel")
+}
+
 val nfdopendialogu8args_t = struct(Module.NFD, "NFDOpenDialogArgs", nativeName = "nfdopendialogu8args_t") {
     nfdfilteritem_t.const.p("filterList")
     AutoSize("filterList", optional = true)..nfdfiltersize_t("filterCount")
     nullable..nfdchar_t.const.p("defaultPath")
-    nfdwindowhandle_t("parentWindow")
+    dialogOptions()
 }
 
 val nfdsavedialogu8args_t = struct(Module.NFD, "NFDSaveDialogArgs", nativeName = "nfdsavedialogu8args_t") {
@@ -51,10 +58,10 @@ val nfdsavedialogu8args_t = struct(Module.NFD, "NFDSaveDialogArgs", nativeName =
     AutoSize("filterList", optional = true)..nfdfiltersize_t("filterCount")
     nullable..nfdchar_t.const.p("defaultPath")
     nullable..nfdchar_t.const.p("defaultName")
-    nfdwindowhandle_t("parentWindow")
+    dialogOptions()
 }
 
 val nfdpickfolderu8args_t = struct(Module.NFD, "NFDPickFolderArgs", nativeName = "nfdpickfolderu8args_t") {
     nullable..nfdchar_t.const.p("defaultPath")
-    nfdwindowhandle_t("parentWindow")
+    dialogOptions()
 }

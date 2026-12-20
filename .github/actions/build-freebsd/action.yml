@@ -31,7 +31,7 @@ runs:
       shell: cpa.sh {0} # zizmor: ignore[misfeature] cpa.sh runs the step inside the FreeBSD VM
       run: |
         set -e
-        sudo pkg install -y openjdk25 apache-ant git gtk3 dbus
+        sudo pkg install -y openjdk25 apache-ant git gtk3 dbus wayland
         export JAVA_HOME=/usr/local/openjdk25
         export PATH="$JAVA_HOME/bin:$PATH"
         java -version

@@ -23,6 +23,9 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     nfdchar_t const * defaultPath;
  *     nfdchar_t const * defaultName;
  *     {@link NFDWindowHandle nfdwindowhandle_t} parentWindow;
+ *     nfdchar_t const * title;
+ *     nfdchar_t const * acceptLabel;
+ *     nfdchar_t const * cancelLabel;
  * }</code></pre>
  */
 @NativeType("struct nfdsavedialogu8args_t")
@@ -40,7 +43,10 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
         FILTERCOUNT,
         DEFAULTPATH,
         DEFAULTNAME,
-        PARENTWINDOW;
+        PARENTWINDOW,
+        TITLE,
+        ACCEPTLABEL,
+        CANCELLABEL;
 
     static {
         NFDWindowHandle.createSafe(NULL);
@@ -50,7 +56,10 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
-            __member(NFDWindowHandle.SIZEOF, NFDWindowHandle.ALIGNOF)
+            __member(NFDWindowHandle.SIZEOF, NFDWindowHandle.ALIGNOF),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE)
         );
 
         SIZEOF = layout.getSize();
@@ -61,6 +70,9 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
         DEFAULTPATH = layout.offsetof(2);
         DEFAULTNAME = layout.offsetof(3);
         PARENTWINDOW = layout.offsetof(4);
+        TITLE = layout.offsetof(5);
+        ACCEPTLABEL = layout.offsetof(6);
+        CANCELLABEL = layout.offsetof(7);
     }
 
     protected NFDSaveDialogArgs(long address, @Nullable ByteBuffer container) {
@@ -100,6 +112,18 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
     public @Nullable @NativeType("nfdchar_t const *") String defaultNameString() { return ndefaultNameString(address()); }
     /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
     public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return nparentWindow(address()); }
+    /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code title} field. */
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer title() { return ntitle(address()); }
+    /** @return the null-terminated string pointed to by the {@code title} field. */
+    public @Nullable @NativeType("nfdchar_t const *") String titleString() { return ntitleString(address()); }
+    /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code acceptLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer acceptLabel() { return nacceptLabel(address()); }
+    /** @return the null-terminated string pointed to by the {@code acceptLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") String acceptLabelString() { return nacceptLabelString(address()); }
+    /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code cancelLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer cancelLabel() { return ncancelLabel(address()); }
+    /** @return the null-terminated string pointed to by the {@code cancelLabel} field. */
+    public @Nullable @NativeType("nfdchar_t const *") String cancelLabelString() { return ncancelLabelString(address()); }
 
     /** Sets the address of the specified {@link NFDFilterItem.Buffer} to the {@code filterList} field. */
     public NFDSaveDialogArgs filterList(@NativeType("nfdfilteritem_t const *") NFDFilterItem.@Nullable Buffer value) { nfilterList(address(), value); return this; }
@@ -111,18 +135,30 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
     public NFDSaveDialogArgs parentWindow(@NativeType("nfdwindowhandle_t") NFDWindowHandle value) { nparentWindow(address(), value); return this; }
     /** Passes the {@code parentWindow} field to the specified {@link java.util.function.Consumer Consumer}. */
     public NFDSaveDialogArgs parentWindow(java.util.function.Consumer<NFDWindowHandle> consumer) { consumer.accept(parentWindow()); return this; }
+    /** Sets the address of the specified encoded string to the {@code title} field. */
+    public NFDSaveDialogArgs title(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { ntitle(address(), value); return this; }
+    /** Sets the address of the specified encoded string to the {@code acceptLabel} field. */
+    public NFDSaveDialogArgs acceptLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { nacceptLabel(address(), value); return this; }
+    /** Sets the address of the specified encoded string to the {@code cancelLabel} field. */
+    public NFDSaveDialogArgs cancelLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { ncancelLabel(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public NFDSaveDialogArgs set(
         NFDFilterItem.@Nullable Buffer filterList,
         @Nullable ByteBuffer defaultPath,
         @Nullable ByteBuffer defaultName,
-        NFDWindowHandle parentWindow
+        NFDWindowHandle parentWindow,
+        @Nullable ByteBuffer title,
+        @Nullable ByteBuffer acceptLabel,
+        @Nullable ByteBuffer cancelLabel
     ) {
         filterList(filterList);
         defaultPath(defaultPath);
         defaultName(defaultName);
         parentWindow(parentWindow);
+        title(title);
+        acceptLabel(acceptLabel);
+        cancelLabel(cancelLabel);
         return this;
     }
 
@@ -263,6 +299,18 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
     public static @Nullable String ndefaultNameString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDSaveDialogArgs.DEFAULTNAME)); }
     /** Unsafe version of {@link #parentWindow() parentWindow}. */
     public static NFDWindowHandle nparentWindow(long struct) { return NFDWindowHandle.create(struct + NFDSaveDialogArgs.PARENTWINDOW); }
+    /** Unsafe version of {@link #title() title}. */
+    public static @Nullable ByteBuffer ntitle(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDSaveDialogArgs.TITLE)); }
+    /** Unsafe version of {@link #titleString() titleString}. */
+    public static @Nullable String ntitleString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDSaveDialogArgs.TITLE)); }
+    /** Unsafe version of {@link #acceptLabel() acceptLabel}. */
+    public static @Nullable ByteBuffer nacceptLabel(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDSaveDialogArgs.ACCEPTLABEL)); }
+    /** Unsafe version of {@link #acceptLabelString() acceptLabelString}. */
+    public static @Nullable String nacceptLabelString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDSaveDialogArgs.ACCEPTLABEL)); }
+    /** Unsafe version of {@link #cancelLabel() cancelLabel}. */
+    public static @Nullable ByteBuffer ncancelLabel(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDSaveDialogArgs.CANCELLABEL)); }
+    /** Unsafe version of {@link #cancelLabelString() cancelLabelString}. */
+    public static @Nullable String ncancelLabelString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDSaveDialogArgs.CANCELLABEL)); }
 
     /** Unsafe version of {@link #filterList(NFDFilterItem.Buffer) filterList}. */
     public static void nfilterList(long struct, NFDFilterItem.@Nullable Buffer value) {
@@ -287,6 +335,27 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
     }
     /** Unsafe version of {@link #parentWindow(NFDWindowHandle) parentWindow}. */
     public static void nparentWindow(long struct, NFDWindowHandle value) { memCopy(value.address(), struct + NFDSaveDialogArgs.PARENTWINDOW, NFDWindowHandle.SIZEOF); }
+    /** Unsafe version of {@link #title(ByteBuffer) title}. */
+    public static void ntitle(long struct, @Nullable ByteBuffer value) {
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
+        memPutAddress(struct + NFDSaveDialogArgs.TITLE, memAddressSafe(value));
+    }
+    /** Unsafe version of {@link #acceptLabel(ByteBuffer) acceptLabel}. */
+    public static void nacceptLabel(long struct, @Nullable ByteBuffer value) {
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
+        memPutAddress(struct + NFDSaveDialogArgs.ACCEPTLABEL, memAddressSafe(value));
+    }
+    /** Unsafe version of {@link #cancelLabel(ByteBuffer) cancelLabel}. */
+    public static void ncancelLabel(long struct, @Nullable ByteBuffer value) {
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
+        memPutAddress(struct + NFDSaveDialogArgs.CANCELLABEL, memAddressSafe(value));
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -359,6 +428,18 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
         public @Nullable @NativeType("nfdchar_t const *") String defaultNameString() { return NFDSaveDialogArgs.ndefaultNameString(address()); }
         /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
         public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return NFDSaveDialogArgs.nparentWindow(address()); }
+        /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code title} field. */
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer title() { return NFDSaveDialogArgs.ntitle(address()); }
+        /** @return the null-terminated string pointed to by the {@code title} field. */
+        public @Nullable @NativeType("nfdchar_t const *") String titleString() { return NFDSaveDialogArgs.ntitleString(address()); }
+        /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code acceptLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer acceptLabel() { return NFDSaveDialogArgs.nacceptLabel(address()); }
+        /** @return the null-terminated string pointed to by the {@code acceptLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") String acceptLabelString() { return NFDSaveDialogArgs.nacceptLabelString(address()); }
+        /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code cancelLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer cancelLabel() { return NFDSaveDialogArgs.ncancelLabel(address()); }
+        /** @return the null-terminated string pointed to by the {@code cancelLabel} field. */
+        public @Nullable @NativeType("nfdchar_t const *") String cancelLabelString() { return NFDSaveDialogArgs.ncancelLabelString(address()); }
 
         /** Sets the address of the specified {@link NFDFilterItem.Buffer} to the {@code filterList} field. */
         public NFDSaveDialogArgs.Buffer filterList(@NativeType("nfdfilteritem_t const *") NFDFilterItem.@Nullable Buffer value) { NFDSaveDialogArgs.nfilterList(address(), value); return this; }
@@ -370,6 +451,12 @@ public class NFDSaveDialogArgs extends Struct<NFDSaveDialogArgs> implements Nati
         public NFDSaveDialogArgs.Buffer parentWindow(@NativeType("nfdwindowhandle_t") NFDWindowHandle value) { NFDSaveDialogArgs.nparentWindow(address(), value); return this; }
         /** Passes the {@code parentWindow} field to the specified {@link java.util.function.Consumer Consumer}. */
         public NFDSaveDialogArgs.Buffer parentWindow(java.util.function.Consumer<NFDWindowHandle> consumer) { consumer.accept(parentWindow()); return this; }
+        /** Sets the address of the specified encoded string to the {@code title} field. */
+        public NFDSaveDialogArgs.Buffer title(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDSaveDialogArgs.ntitle(address(), value); return this; }
+        /** Sets the address of the specified encoded string to the {@code acceptLabel} field. */
+        public NFDSaveDialogArgs.Buffer acceptLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDSaveDialogArgs.nacceptLabel(address(), value); return this; }
+        /** Sets the address of the specified encoded string to the {@code cancelLabel} field. */
+        public NFDSaveDialogArgs.Buffer cancelLabel(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDSaveDialogArgs.ncancelLabel(address(), value); return this; }
 
     }
 

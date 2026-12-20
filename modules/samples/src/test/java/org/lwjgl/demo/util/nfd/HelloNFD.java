@@ -15,6 +15,7 @@ import java.util.*;
 import static org.lwjgl.glfw.Callbacks.*;
 import static org.lwjgl.glfw.GLFW.*;
 import static org.lwjgl.glfw.GLFWNativeCocoa.*;
+import static org.lwjgl.glfw.GLFWNativeWayland.*;
 import static org.lwjgl.glfw.GLFWNativeWin32.*;
 import static org.lwjgl.glfw.GLFWNativeX11.*;
 import static org.lwjgl.opengl.GL11C.*;
@@ -49,16 +50,20 @@ public final class HelloNFD {
         }
 
         int handleType;
-        var handleWindow = switch (Platform.get()) {
-            case FREEBSD, LINUX -> {
+        var handleWindow = switch (glfwGetPlatform()) {
+            case GLFW_PLATFORM_X11 -> {
                 handleType = NFD_WINDOW_HANDLE_TYPE_X11;
                 yield glfwGetX11Window(window);
             }
-            case MACOSX -> {
+            case GLFW_PLATFORM_WAYLAND -> {
+                handleType = NFD_WINDOW_HANDLE_TYPE_WAYLAND;
+                yield glfwGetWaylandWindow(window);
+            }
+            case GLFW_PLATFORM_COCOA -> {
                 handleType = NFD_WINDOW_HANDLE_TYPE_COCOA;
                 yield glfwGetCocoaWindow(window);
             }
-            case WINDOWS -> {
+            case GLFW_PLATFORM_WIN32 -> {
                 handleType = NFD_WINDOW_HANDLE_TYPE_WINDOWS;
                 yield glfwGetWin32Window(window);
             }
@@ -98,13 +103,15 @@ public final class HelloNFD {
             }
         });
 
-        // Center window
-        var vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
-        glfwSetWindowPos(
-            window,
-            (vidmode.width() - 300) / 2,
-            (vidmode.height() - 300) / 2
-        );
+        if (handleType != NFD_WINDOW_HANDLE_TYPE_WAYLAND) {
+            // Center window
+            var vidmode = Objects.requireNonNull(glfwGetVideoMode(glfwGetPrimaryMonitor()));
+            glfwSetWindowPos(
+                window,
+                (vidmode.width() - 300) / 2,
+                (vidmode.height() - 300) / 2
+            );
+        }
 
         glfwMakeContextCurrent(window);
         GL.createCapabilities();
@@ -117,16 +124,23 @@ public final class HelloNFD {
         System.out.println("Press " + modDescr + "+Shift+Alt+O to launch the multi folder select dialog.");
         System.out.println("Press " + modDescr + "+S to launch the file save dialog.");
 
-        NFD_Init();
-
-        while (!glfwWindowShouldClose(window)) {
-            glfwPollEvents();
-
-            glClear(GL_COLOR_BUFFER_BIT);
-            glfwSwapBuffers(window);
+        if (NFD_Init() != NFD_OKAY) {
+            throw new IllegalStateException(NFD_GetError());
         }
+        try {
+            if (handleType == NFD_WINDOW_HANDLE_TYPE_WAYLAND && NFD_SetWaylandDisplay(glfwGetWaylandDisplay()) != NFD_OKAY) {
+                throw new IllegalStateException(NFD_GetError());
+            }
 
-        NFD_Quit();
+            while (!glfwWindowShouldClose(window)) {
+                glfwPollEvents();
+
+                glClear(GL_COLOR_BUFFER_BIT);
+                glfwSwapBuffers(window);
+            }
+        } finally {
+            NFD_Quit();
+        }
 
         GL.setCapabilities(null);
 
@@ -139,7 +153,7 @@ public final class HelloNFD {
 
     private static void openSingle(int handleType, long handleWindow) {
         try (var stack = stackPush()) {
-            var filters = NFDFilterItem.malloc(2);
+            var filters = NFDFilterItem.malloc(2, stack);
             filters.get(0)
                 .name(stack.UTF8("Images"))
                 .spec(stack.UTF8("png,jpg"));
@@ -151,6 +165,9 @@ public final class HelloNFD {
             checkResult(
                 NFD_OpenDialog_With(pp, NFDOpenDialogArgs.calloc(stack)
                     .filterList(filters)
+                    .title(stack.UTF8("Import an image or document"))
+                    .acceptLabel(stack.UTF8("Import"))
+                    .cancelLabel(stack.UTF8("Skip"))
                     .parentWindow(it -> it
                         .type(handleType)
                         .handle(handleWindow))),
@@ -161,7 +178,7 @@ public final class HelloNFD {
 
     private static void openMulti(int handleType, long handleWindow) {
         try (var stack = stackPush()) {
-            var filters = NFDFilterItem.malloc(2);
+            var filters = NFDFilterItem.malloc(2, stack);
             filters.get(0)
                 .name(stack.UTF8("Images"))
                 .spec(stack.UTF8("png,jpg"));
@@ -247,7 +264,7 @@ public final class HelloNFD {
 
     private static void save(int handleType, long handleWindow) {
         try (var stack = stackPush()) {
-            var filters = NFDFilterItem.malloc(2);
+            var filters = NFDFilterItem.malloc(2, stack);
             filters.get(0)
                 .name(stack.UTF8("Documents"))
                 .spec(stack.UTF8("doc,pdf,txt"));

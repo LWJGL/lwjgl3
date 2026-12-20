@@ -37,6 +37,7 @@ public class NativeFileDialog {
         void FreePath(@FFMNullable @FFMPointer long filePath);
         int Init();
         void Quit();
+        int SetWaylandDisplay(@FFMNullable @FFMPointer long display);
         @FFMName("NFD_OpenDialogU8")
         int OpenDialog(@FFMPointer long outPath, @FFMNullable @FFMPointer long filterList, @FFMUnsigned int filterCount, @FFMNullable @FFMPointer long defaultPath);
         @FFMName("NFD_OpenDialogU8_With_Impl")
@@ -85,7 +86,10 @@ public class NativeFileDialog {
         NFD_WINDOW_HANDLE_TYPE_UNSET   = 0,
         NFD_WINDOW_HANDLE_TYPE_WINDOWS = 1,
         NFD_WINDOW_HANDLE_TYPE_COCOA   = 2,
-        NFD_WINDOW_HANDLE_TYPE_X11     = 3;
+        NFD_WINDOW_HANDLE_TYPE_X11     = 3,
+        NFD_WINDOW_HANDLE_TYPE_WAYLAND = 4;
+
+    public static final int NFD_INTERFACE_VERSION = 2;
 
     protected NativeFileDialog() {
         throw new UnsupportedOperationException();
@@ -118,6 +122,13 @@ public class NativeFileDialog {
     /** {@code void NFD_Quit(void)} */
     public static void NFD_Quit() {
         $.Quit();
+    }
+
+    // --- [ NFD_SetWaylandDisplay ] ---
+
+    /** {@code nfdresult_t NFD_SetWaylandDisplay(struct wl_display * display)} */
+    public static @NativeType("nfdresult_t") int NFD_SetWaylandDisplay(@NativeType("struct wl_display *") long display) {
+        return $.SetWaylandDisplay(display);
     }
 
     // --- [ NFD_OpenDialog ] ---
@@ -172,7 +183,7 @@ public class NativeFileDialog {
         if (CHECKS) {
             check(outPath, 1);
         }
-        return nNFD_OpenDialog_With(1, memAddress(outPath), args.address());
+        return nNFD_OpenDialog_With(NFD_INTERFACE_VERSION, memAddress(outPath), args.address());
     }
 
     // --- [ NFD_OpenDialogMultiple ] ---
@@ -227,7 +238,7 @@ public class NativeFileDialog {
         if (CHECKS) {
             check(outPath, 1);
         }
-        return nNFD_OpenDialogMultiple_With(1, memAddress(outPath), args.address());
+        return nNFD_OpenDialogMultiple_With(NFD_INTERFACE_VERSION, memAddress(outPath), args.address());
     }
 
     // --- [ NFD_SaveDialog ] ---
@@ -285,7 +296,7 @@ public class NativeFileDialog {
         if (CHECKS) {
             check(outPath, 1);
         }
-        return nNFD_SaveDialog_With(1, memAddress(outPath), args.address());
+        return nNFD_SaveDialog_With(NFD_INTERFACE_VERSION, memAddress(outPath), args.address());
     }
 
     // --- [ NFD_PickFolder ] ---
@@ -322,7 +333,7 @@ public class NativeFileDialog {
         if (CHECKS) {
             check(outPath, 1);
         }
-        return $.PickFolder_With(1, memAddress(outPath), args.address());
+        return $.PickFolder_With(NFD_INTERFACE_VERSION, memAddress(outPath), args.address());
     }
 
     // --- [ NFD_PickFolderMultiple ] ---
@@ -359,7 +370,7 @@ public class NativeFileDialog {
         if (CHECKS) {
             check(outPaths, 1);
         }
-        return $.PickFolderMultiple_With(1, memAddress(outPaths), args.address());
+        return $.PickFolderMultiple_With(NFD_INTERFACE_VERSION, memAddress(outPaths), args.address());
     }
 
     // --- [ NFD_GetError ] ---

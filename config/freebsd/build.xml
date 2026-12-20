@@ -198,7 +198,14 @@
 
         <!-- NativeFileDialog -->
         <build module="nfd" simple="false" lang="c++" if:true="${binding.nfd}">
+            <beforeCompile>
+                <compile>
+                    <arg value="-I/usr/local/include"/>
+                    <fileset dir="." includes="${src.main}/xdg-foreign-unstable-v1.c"/>
+                </compile>
+            </beforeCompile>
             <source>
+                <arg line="-DNFD_X11 -DNFD_WAYLAND"/>
                 <arg value="-I/usr/local/include"/>
                 <arg value="-I/usr/local/include/gtk-3.0"/>
                 <arg value="-I/usr/local/include/glib-2.0"/>
@@ -217,10 +224,19 @@
                 <arg value="-lgobject-2.0"/>
                 <arg value="-lgtk-3"/>
                 <arg value="-lgdk-3"/>
+                <arg value="-lwayland-client"/>
             </link>
         </build>
         <build module="nfd" simple="false" suffix="_portal" lang="c++" if:true="${binding.nfd}">
+            <beforeCompile>
+                <compile>
+                    <arg value="-I/usr/local/include"/>
+                    <fileset dir="." includes="${src.main}/xdg-foreign-unstable-v1.c"/>
+                </compile>
+            </beforeCompile>
             <source>
+                <arg line="-DNFD_PORTAL -DNFD_X11 -DNFD_WAYLAND"/>
+                <arg value="-I/usr/local/include"/>
                 <arg line="-I/usr/local/include/dbus-1.0 -I/usr/local/lib/dbus-1.0/include"/>
                 <arg value="-I${src.main.rel}/include"/>
                 <fileset dir="." includes="${src.main}/nfd_portal.cpp"/>
@@ -228,6 +244,7 @@
             <link>
                 <arg value="-L/usr/local/lib"/>
                 <arg value="-ldbus-1"/>
+                <arg value="-lwayland-client"/>
             </link>
         </build>
 
