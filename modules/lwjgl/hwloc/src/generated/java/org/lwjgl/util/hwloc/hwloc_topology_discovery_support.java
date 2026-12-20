@@ -22,6 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     unsigned char disallowed_pu;
  *     unsigned char disallowed_numa;
  *     unsigned char cpukind_efficiency;
+ *     unsigned char pu_hw_id;
  * }}</pre>
  */
 @NativeType("struct hwloc_topology_discovery_support")
@@ -40,10 +41,12 @@ public class hwloc_topology_discovery_support extends Struct<hwloc_topology_disc
         NUMA_MEMORY,
         DISALLOWED_PU,
         DISALLOWED_NUMA,
-        CPUKIND_EFFICIENCY;
+        CPUKIND_EFFICIENCY,
+        PU_HW_ID;
 
     static {
         var layout = __struct(
+            __member(1),
             __member(1),
             __member(1),
             __member(1),
@@ -61,6 +64,7 @@ public class hwloc_topology_discovery_support extends Struct<hwloc_topology_disc
         DISALLOWED_PU = layout.offsetof(3);
         DISALLOWED_NUMA = layout.offsetof(4);
         CPUKIND_EFFICIENCY = layout.offsetof(5);
+        PU_HW_ID = layout.offsetof(6);
     }
 
     protected hwloc_topology_discovery_support(long address, @Nullable ByteBuffer container) {
@@ -98,6 +102,8 @@ public class hwloc_topology_discovery_support extends Struct<hwloc_topology_disc
     public @NativeType("unsigned char") boolean disallowed_numa() { return ndisallowed_numa(address()); }
     /** @return the value of the {@code cpukind_efficiency} field. */
     public @NativeType("unsigned char") boolean cpukind_efficiency() { return ncpukind_efficiency(address()); }
+    /** @return the value of the {@code pu_hw_id} field. */
+    public @NativeType("unsigned char") boolean pu_hw_id() { return npu_hw_id(address()); }
 
     // -----------------------------------
 
@@ -140,6 +146,8 @@ public class hwloc_topology_discovery_support extends Struct<hwloc_topology_disc
     public static boolean ndisallowed_numa(long struct) { return memGetByte(struct + hwloc_topology_discovery_support.DISALLOWED_NUMA) != 0; }
     /** Unsafe version of {@link #cpukind_efficiency() cpukind_efficiency}. */
     public static boolean ncpukind_efficiency(long struct) { return memGetByte(struct + hwloc_topology_discovery_support.CPUKIND_EFFICIENCY) != 0; }
+    /** Unsafe version of {@link #pu_hw_id() pu_hw_id}. */
+    public static boolean npu_hw_id(long struct) { return memGetByte(struct + hwloc_topology_discovery_support.PU_HW_ID) != 0; }
 
     // -----------------------------------
 
@@ -196,6 +204,8 @@ public class hwloc_topology_discovery_support extends Struct<hwloc_topology_disc
         public @NativeType("unsigned char") boolean disallowed_numa() { return hwloc_topology_discovery_support.ndisallowed_numa(address()); }
         /** @return the value of the {@code cpukind_efficiency} field. */
         public @NativeType("unsigned char") boolean cpukind_efficiency() { return hwloc_topology_discovery_support.ncpukind_efficiency(address()); }
+        /** @return the value of the {@code pu_hw_id} field. */
+        public @NativeType("unsigned char") boolean pu_hw_id() { return hwloc_topology_discovery_support.npu_hw_id(address()); }
 
     }
 

@@ -69,6 +69,9 @@ val hwloc_pcidev_attr_s = struct(Module.HWLOC, "hwloc_pcidev_attr_s", mutable = 
 }
 
 val hwloc_obj_attr_u = union(Module.HWLOC, "hwloc_obj_attr_u", nativeName = "struct hwloc_obj_attr_u", mutable = false) {
+    struct(Module.HWLOC, "hwloc_pu_attr_s", mutable = false) {
+        hwloc_uint64_t("hw_id")
+    }("pu")
     struct(Module.HWLOC, "hwloc_core_attr_s", mutable = false) {
         int("cpukind")
     }("core")
@@ -155,6 +158,7 @@ val hwloc_topology_discovery_support = struct(Module.HWLOC, "hwloc_topology_disc
     unsigned_charb("disallowed_pu")
     unsigned_charb("disallowed_numa")
     unsigned_charb("cpukind_efficiency")
+    unsigned_charb("pu_hw_id")
 }
 
 val hwloc_topology_cpubind_support = struct(Module.HWLOC, "hwloc_topology_cpubind_support", nativeName = "struct hwloc_topology_cpubind_support", mutable = false) {

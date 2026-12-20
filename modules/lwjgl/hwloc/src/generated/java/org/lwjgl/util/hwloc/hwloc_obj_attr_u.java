@@ -17,6 +17,7 @@ import static org.lwjgl.system.MemoryUtil.*;
 /**
  * <pre><code>
  * union struct hwloc_obj_attr_u {
+ *     {@link hwloc_pu_attr_s hwloc_pu_attr_s} pu;
  *     {@link hwloc_core_attr_s hwloc_core_attr_s} core;
  *     {@link hwloc_numanode_attr_s hwloc_numanode_attr_s} numanode;
  *     {@link hwloc_cache_attr_s hwloc_cache_attr_s} cache;
@@ -37,6 +38,7 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
 
     /** The struct member offsets. */
     public static final int
+        PU,
         CORE,
         NUMANODE,
         CACHE,
@@ -46,6 +48,7 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
         OSDEV;
 
     static {
+        hwloc_pu_attr_s.createSafe(NULL);
         hwloc_core_attr_s.createSafe(NULL);
         hwloc_numanode_attr_s.createSafe(NULL);
         hwloc_cache_attr_s.createSafe(NULL);
@@ -55,6 +58,7 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
         hwloc_osdev_attr_s.createSafe(NULL);
 
         var layout = __union(
+            __member(hwloc_pu_attr_s.SIZEOF, hwloc_pu_attr_s.ALIGNOF),
             __member(hwloc_core_attr_s.SIZEOF, hwloc_core_attr_s.ALIGNOF),
             __member(hwloc_numanode_attr_s.SIZEOF, hwloc_numanode_attr_s.ALIGNOF),
             __member(hwloc_cache_attr_s.SIZEOF, hwloc_cache_attr_s.ALIGNOF),
@@ -67,13 +71,14 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
         SIZEOF = layout.getSize();
         ALIGNOF = layout.getAlignment();
 
-        CORE = layout.offsetof(0);
-        NUMANODE = layout.offsetof(1);
-        CACHE = layout.offsetof(2);
-        GROUP = layout.offsetof(3);
-        PCIDEV = layout.offsetof(4);
-        BRIDGE = layout.offsetof(5);
-        OSDEV = layout.offsetof(6);
+        PU = layout.offsetof(0);
+        CORE = layout.offsetof(1);
+        NUMANODE = layout.offsetof(2);
+        CACHE = layout.offsetof(3);
+        GROUP = layout.offsetof(4);
+        PCIDEV = layout.offsetof(5);
+        BRIDGE = layout.offsetof(6);
+        OSDEV = layout.offsetof(7);
     }
 
     protected hwloc_obj_attr_u(long address, @Nullable ByteBuffer container) {
@@ -99,6 +104,8 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
     @Override
     public int sizeof() { return SIZEOF; }
 
+    /** @return a {@link hwloc_pu_attr_s} view of the {@code pu} field. */
+    public hwloc_pu_attr_s pu() { return npu(address()); }
     /** @return a {@link hwloc_core_attr_s} view of the {@code core} field. */
     public hwloc_core_attr_s core() { return ncore(address()); }
     /** @return a {@link hwloc_numanode_attr_s} view of the {@code numanode} field. */
@@ -225,6 +232,8 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
 
     // -----------------------------------
 
+    /** Unsafe version of {@link #pu() pu}. */
+    public static hwloc_pu_attr_s npu(long struct) { return hwloc_pu_attr_s.create(struct + hwloc_obj_attr_u.PU); }
     /** Unsafe version of {@link #core() core}. */
     public static hwloc_core_attr_s ncore(long struct) { return hwloc_core_attr_s.create(struct + hwloc_obj_attr_u.CORE); }
     /** Unsafe version of {@link #numanode() numanode}. */
@@ -283,6 +292,8 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
             return ELEMENT_FACTORY;
         }
 
+        /** @return a {@link hwloc_pu_attr_s} view of the {@code pu} field. */
+        public hwloc_pu_attr_s pu() { return hwloc_obj_attr_u.npu(address()); }
         /** @return a {@link hwloc_core_attr_s} view of the {@code core} field. */
         public hwloc_core_attr_s core() { return hwloc_obj_attr_u.ncore(address()); }
         /** @return a {@link hwloc_numanode_attr_s} view of the {@code numanode} field. */

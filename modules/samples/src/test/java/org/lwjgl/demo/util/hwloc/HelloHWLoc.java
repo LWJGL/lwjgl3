@@ -51,6 +51,7 @@ public final class HelloHWLoc {
         System.out.println("support.discovery.disallowed_pu: " + support.discovery().disallowed_pu());
         System.out.println("support.discovery.disallowed_numa: " + support.discovery().disallowed_numa());
         System.out.println("support.discovery.cpukind_efficiency: " + support.discovery().cpukind_efficiency());
+        System.out.println("support.discovery.pu_hw_id: " + support.discovery().pu_hw_id());
         System.out.println();
         System.out.println("support.cpubind.set_thisproc_cpubind." + support.cpubind().set_thisproc_cpubind());
         System.out.println("support.cpubind.get_thisproc_cpubind." + support.cpubind().get_thisproc_cpubind());
