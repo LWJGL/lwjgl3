@@ -115,6 +115,8 @@ public class MeshOptimizer {
         long opacityMapEntrySize(int level, int states);
         long opacityMapCompact(@FFMPointer long data, long data_size, @FFMPointer long levels, @FFMPointer long offsets, long omm_count, @FFMPointer long omm_indices, long triangle_count, int states);
         void generateTangents(@FFMPointer long result, @FFMNullable @FFMPointer long indices, long index_count, @FFMPointer long vertex_positions, long vertex_count, long vertex_positions_stride, @FFMPointer long vertex_normals, long vertex_normals_stride, @FFMPointer long vertex_uvs, long vertex_uvs_stride, @FFMUnsigned int options);
+        void generateNormals(@FFMPointer long result, @FFMNullable @FFMPointer long indices, long index_count, @FFMPointer long vertex_positions, long vertex_count, long vertex_positions_stride, float crease_angle, float smoothing);
+        long remesh(@FFMNullable @FFMPointer long destination, long max_triangle_count, @FFMPointer long indices, long index_count, @FFMPointer long vertex_positions, long vertex_count, long vertex_positions_stride, int resolution, @FFMUnsigned int options);
         int quantizeUnorm_ref(float v, int N);
         int quantizeSnorm_ref(float v, int N);
         @FFMName("meshopt_quantizeHalf")
@@ -132,7 +134,7 @@ public class MeshOptimizer {
         return MESHOPTIMIZER;
     }
 
-    public static final int MESHOPTIMIZER_VERSION = 1020;
+    public static final int MESHOPTIMIZER_VERSION = 1030;
 
     public static final int
         meshopt_EncodeExpSeparate        = 0,
@@ -147,7 +149,9 @@ public class MeshOptimizer {
         meshopt_SimplifyPrune           = 1 << 3,
         meshopt_SimplifyRegularize      = 1 << 4,
         meshopt_SimplifyPermissive      = 1 << 5,
-        meshopt_SimplifyRegularizeLight = 1 << 6;
+        meshopt_SimplifyRegularizeLight = 1 << 6,
+        meshopt_SimplifyPreserveFolds   = 1 << 7,
+        meshopt_SimplifyErrorClamped    = 1 << 8;
 
     public static final int
         meshopt_SimplifyVertex_Lock     = 1 << 0,
@@ -157,6 +161,10 @@ public class MeshOptimizer {
     public static final int
         meshopt_TangentCompatible   = 1 << 0,
         meshopt_TangentZeroFallback = 1 << 1;
+
+    public static final int
+        meshopt_RemeshShell = 1 << 0,
+        meshopt_RemeshSolve = 1 << 1;
 
     protected MeshOptimizer() {
         throw new UnsupportedOperationException();
@@ -1082,6 +1090,28 @@ public class MeshOptimizer {
             check(vertex_uvs, vertex_count * (vertex_uvs_stride >>> 2));
         }
         $.generateTangents(memAddress(result), memAddressSafe(indices), index_count, memAddress(vertex_positions), vertex_count, vertex_positions_stride, memAddress(vertex_normals), vertex_normals_stride, memAddress(vertex_uvs), vertex_uvs_stride, options);
+    }
+
+    // --- [ meshopt_generateNormals ] ---
+
+    /** {@code void meshopt_generateNormals(float * result, unsigned int const * indices, size_t index_count, float const * vertex_positions, size_t vertex_count, size_t vertex_positions_stride, float crease_angle, float smoothing)} */
+    public static void meshopt_generateNormals(@NativeType("float *") FloatBuffer result, @Nullable @NativeType("unsigned int const *") IntBuffer indices, @NativeType("float const *") FloatBuffer vertex_positions, @NativeType("size_t") long vertex_count, @NativeType("size_t") long vertex_positions_stride, float crease_angle, float smoothing) {
+        long index_count = indices == null ? vertex_count : Integer.toUnsignedLong(remainingSafe(indices));
+        if (CHECKS) {
+            check(result, index_count * 3);
+            check(vertex_positions, vertex_count * (vertex_positions_stride >>> 2));
+        }
+        $.generateNormals(memAddress(result), memAddressSafe(indices), index_count, memAddress(vertex_positions), vertex_count, vertex_positions_stride, crease_angle, smoothing);
+    }
+
+    // --- [ meshopt_remesh ] ---
+
+    /** {@code size_t meshopt_remesh(float * destination, size_t max_triangle_count, unsigned int const * indices, size_t index_count, float const * vertex_positions, size_t vertex_count, size_t vertex_positions_stride, int resolution, unsigned int options)} */
+    public static @NativeType("size_t") long meshopt_remesh(@Nullable @NativeType("float *") FloatBuffer destination, @NativeType("unsigned int const *") IntBuffer indices, @NativeType("float const *") FloatBuffer vertex_positions, @NativeType("size_t") long vertex_count, @NativeType("size_t") long vertex_positions_stride, int resolution, @NativeType("unsigned int") int options) {
+        if (CHECKS) {
+            check(vertex_positions, vertex_count * (vertex_positions_stride >>> 2));
+        }
+        return $.remesh(memAddressSafe(destination), Integer.toUnsignedLong(remainingSafe(destination)) / 9, memAddress(indices), (long)indices.remaining(), memAddress(vertex_positions), vertex_count, vertex_positions_stride, resolution, options);
     }
 
     // --- [ meshopt_quantizeUnorm_ref ] ---

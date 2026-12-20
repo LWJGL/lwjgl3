@@ -117,6 +117,51 @@ public class MeshOptimizerTest {
         }
     }
 
+    public void testGenerateNormals() {
+        try (var stack = stackPush()) {
+            var positions = stack.floats(0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+            var indices = stack.ints(0, 1, 2, 2, 1, 0);
+            var normals = stack.callocFloat(18);
+
+            assertThrows(IllegalArgumentException.class, () ->
+                meshopt_generateNormals(normals.duplicate().limit(8), null, positions, 3, 3 * Float.BYTES, 0.0f, 0.0f));
+            assertThrows(IllegalArgumentException.class, () ->
+                meshopt_generateNormals(normals.duplicate().limit(17), indices, positions, 3, 3 * Float.BYTES, 0.0f, 0.0f));
+
+            meshopt_generateNormals(normals.duplicate().limit(9), null, positions, 3, 3 * Float.BYTES, 0.0f, 0.0f);
+            for (var i = 0; i < 3; i++) {
+                assertEquals(normals.get(i * 3 + 2), 1.0f, 1e-6f);
+            }
+
+            meshopt_generateNormals(normals, indices, positions, 3, 3 * Float.BYTES, 0.0f, 0.0f);
+            for (var i = 0; i < 6; i++) {
+                assertEquals(normals.get(i * 3 + 2), i < 3 ? 1.0f : -1.0f, 1e-6f);
+            }
+        }
+    }
+
+    public void testRemesh() {
+        try (var stack = stackPush()) {
+            var positions = stack.floats(0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+            var indices = stack.ints(0, 1, 2);
+            var options = meshopt_RemeshShell | meshopt_RemeshSolve;
+            var capacity = meshopt_remesh(null, indices, positions, 3, 3 * Float.BYTES, 8, options);
+            assertTrue(capacity > 1);
+
+            var triangles = stack.mallocFloat((int)capacity * 9);
+            triangles.put(8, Float.NaN).put(9, Float.NaN);
+
+            // Only one complete triangle fits.
+            var bound = meshopt_remesh(triangles.duplicate().limit(17), indices, positions, 3, 3 * Float.BYTES, 8, options);
+            assertTrue(Float.isFinite(triangles.get(8)));
+            assertTrue(Float.isNaN(triangles.get(9)));
+
+            var count = meshopt_remesh(triangles, indices, positions, 3, 3 * Float.BYTES, 8, options);
+            assertTrue(count > 1 && count <= capacity && count <= bound);
+            assertTrue(Float.isFinite(triangles.get(9)));
+        }
+    }
+
     public void testUnorm() {
         var rand = ThreadLocalRandom.current();
 

@@ -10,7 +10,11 @@ import org.lwjgl.generator.*
 val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "meshopt", prefixMethod = "meshopt_", binding = MESHOPTIMIZER_BINDING) {
     javaImport("static java.lang.Float.*")
 
-    ints("MESHOPTIMIZER_VERSION".."1020").noPrefix()
+    ints("MESHOPTIMIZER_VERSION".."1030").noPrefix()
+
+    val indexCount = AutoSizeFactor.custom {
+        "indices == null ? vertex_count : $it" to it
+    }
 
     size_t(
         "generateVertexRemap",
@@ -28,9 +32,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
 
         Check("vertex_count")..unsigned_int.p("destination"),
         nullable..unsigned_int.const.p("indices"),
-        AutoSize("indices", factor = AutoSizeFactor.custom {
-            "indices == null ? vertex_count : $it" to it
-        })..size_t("index_count"),
+        AutoSize("indices", factor = indexCount)..size_t("index_count"),
         size_t("vertex_count"),
         meshopt_Stream.const.p("streams"),
         AutoSize("streams")..size_t("stream_count")
@@ -41,9 +43,7 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
 
         Check("vertex_count")..unsigned_int.p("destination"),
         nullable..unsigned_int.const.p("indices"),
-        AutoSize("indices", factor = AutoSizeFactor.custom {
-            "indices == null ? vertex_count : $it" to it
-        })..size_t("index_count"),
+        AutoSize("indices", factor = indexCount)..size_t("index_count"),
         Check("vertex_count * (vertex_positions_stride >>> 2)")..float.const.p("vertex_positions"),
         size_t("vertex_count"),
         size_t("vertex_positions_stride"),
@@ -462,7 +462,9 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         "SimplifyPrune".."1 << 3",
         "SimplifyRegularize".."1 << 4",
         "SimplifyPermissive".."1 << 5",
-        "SimplifyRegularizeLight".."1 << 6"
+        "SimplifyRegularizeLight".."1 << 6",
+        "SimplifyPreserveFolds".."1 << 7",
+        "SimplifyErrorClamped".."1 << 8"
     )
 
     enum.values(
@@ -872,22 +874,6 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         int("states")
     )
 
-    /**
-     * Experimental: Tangent space generator
-     * Computes per-corner tangent vectors; for each corner, computes normalized tangent vector (xyz) and orientation (w, +/-1).
-     * Bitangent can be reconstructed via cross(normal, tangent.xyz) * tangent.w.
-     * To apply tangents to the mesh, either deindex and reindex it with the tangent stream, or copy tangents to existing vertex data while duplicating
-     * vertices with different tangent vectors (e.g. on UV mirror seams).
-     * Input can be indexed or unindexed (indices=NULL); this does not affect the resulting tangents, but indexed inputs are ~30% faster to process.
-     *
-     * result must contain enough space for the output tangent data (index_count*4 elements)
-     * indices can be NULL if the input is unindexed
-     * vertex_positions should have float3 position in the first 12 bytes of each vertex
-     * vertex_normals should have unit float3 normal in the first 12 bytes of each vertex
-     * vertex_uvs should have float2 texture coordinate in the first 8 bytes of each vertex
-     */
-    //void generateTangents(float* result, const unsigned int* indices, size_t index_count, const float* vertex_positions, size_t vertex_count, size_t vertex_positions_stride, const float* vertex_normals, size_t vertex_normals_stride, const float* vertex_uvs, size_t vertex_uvs_stride, unsigned int options);
-
     ints(
         "TangentCompatible".."1 << 0",
         "TangentZeroFallback".."1 << 1"
@@ -906,6 +892,38 @@ val meshoptimizer = "MeshOptimizer".nativeClass(Module.MESHOPTIMIZER, prefix = "
         size_t("vertex_normals_stride"),
         Check("vertex_count * (vertex_uvs_stride >>> 2)")..float.const.p("vertex_uvs"),
         size_t("vertex_uvs_stride"),
+        unsigned_int("options")
+    )
+
+    void(
+        "generateNormals",
+
+        Check("index_count * 3")..float.p("result"),
+        nullable..unsigned_int.const.p("indices"),
+        UseVariable..AutoSize("indices", factor = indexCount)..size_t("index_count"),
+        Check("vertex_count * (vertex_positions_stride >>> 2)")..float.const.p("vertex_positions"),
+        size_t("vertex_count"),
+        size_t("vertex_positions_stride"),
+        float("crease_angle"),
+        float("smoothing")
+    )
+
+    ints(
+        "RemeshShell".."1 << 0",
+        "RemeshSolve".."1 << 1"
+    )
+
+    size_t(
+        "remesh",
+
+        nullable..float.p("destination"),
+        AutoSizeDiv("9", "destination")..size_t("max_triangle_count"),
+        unsigned_int.const.p("indices"),
+        AutoSize("indices")..size_t("index_count"),
+        Check("vertex_count * (vertex_positions_stride >>> 2)")..float.const.p("vertex_positions"),
+        size_t("vertex_count"),
+        size_t("vertex_positions_stride"),
+        int("resolution"),
         unsigned_int("options")
     )
 
