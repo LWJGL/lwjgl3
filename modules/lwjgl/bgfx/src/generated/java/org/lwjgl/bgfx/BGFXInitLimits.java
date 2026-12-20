@@ -20,10 +20,13 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     uint16_t maxEncoders;
  *     uint32_t numDrawCalls;
  *     uint32_t numDrawCallPeakFrames;
+ *     uint32_t minViews;
  *     uint32_t minResourceCbSize;
- *     uint32_t maxTransientVbSize;
- *     uint32_t maxTransientIbSize;
+ *     uint32_t minTransientVbSize;
+ *     uint32_t minTransientIbSize;
  *     uint32_t minUniformBufferSize;
+ *     uint32_t minUniformCacheSize;
+ *     uint32_t numTransientKeepFrames;
  * }}</pre>
  */
 @NativeType("struct bgfx_init_limits_t")
@@ -40,14 +43,20 @@ public class BGFXInitLimits extends Struct<BGFXInitLimits> implements NativeReso
         MAXENCODERS,
         NUMDRAWCALLS,
         NUMDRAWCALLPEAKFRAMES,
+        MINVIEWS,
         MINRESOURCECBSIZE,
-        MAXTRANSIENTVBSIZE,
-        MAXTRANSIENTIBSIZE,
-        MINUNIFORMBUFFERSIZE;
+        MINTRANSIENTVBSIZE,
+        MINTRANSIENTIBSIZE,
+        MINUNIFORMBUFFERSIZE,
+        MINUNIFORMCACHESIZE,
+        NUMTRANSIENTKEEPFRAMES;
 
     static {
         var layout = __struct(
             __member(2),
+            __member(4),
+            __member(4),
+            __member(4),
             __member(4),
             __member(4),
             __member(4),
@@ -62,10 +71,13 @@ public class BGFXInitLimits extends Struct<BGFXInitLimits> implements NativeReso
         MAXENCODERS = layout.offsetof(0);
         NUMDRAWCALLS = layout.offsetof(1);
         NUMDRAWCALLPEAKFRAMES = layout.offsetof(2);
-        MINRESOURCECBSIZE = layout.offsetof(3);
-        MAXTRANSIENTVBSIZE = layout.offsetof(4);
-        MAXTRANSIENTIBSIZE = layout.offsetof(5);
-        MINUNIFORMBUFFERSIZE = layout.offsetof(6);
+        MINVIEWS = layout.offsetof(3);
+        MINRESOURCECBSIZE = layout.offsetof(4);
+        MINTRANSIENTVBSIZE = layout.offsetof(5);
+        MINTRANSIENTIBSIZE = layout.offsetof(6);
+        MINUNIFORMBUFFERSIZE = layout.offsetof(7);
+        MINUNIFORMCACHESIZE = layout.offsetof(8);
+        NUMTRANSIENTKEEPFRAMES = layout.offsetof(9);
     }
 
     protected BGFXInitLimits(long address, @Nullable ByteBuffer container) {
@@ -97,14 +109,20 @@ public class BGFXInitLimits extends Struct<BGFXInitLimits> implements NativeReso
     public @NativeType("uint32_t") int numDrawCalls() { return nnumDrawCalls(address()); }
     /** @return the value of the {@code numDrawCallPeakFrames} field. */
     public @NativeType("uint32_t") int numDrawCallPeakFrames() { return nnumDrawCallPeakFrames(address()); }
+    /** @return the value of the {@code minViews} field. */
+    public @NativeType("uint32_t") int minViews() { return nminViews(address()); }
     /** @return the value of the {@code minResourceCbSize} field. */
     public @NativeType("uint32_t") int minResourceCbSize() { return nminResourceCbSize(address()); }
-    /** @return the value of the {@code maxTransientVbSize} field. */
-    public @NativeType("uint32_t") int maxTransientVbSize() { return nmaxTransientVbSize(address()); }
-    /** @return the value of the {@code maxTransientIbSize} field. */
-    public @NativeType("uint32_t") int maxTransientIbSize() { return nmaxTransientIbSize(address()); }
+    /** @return the value of the {@code minTransientVbSize} field. */
+    public @NativeType("uint32_t") int minTransientVbSize() { return nminTransientVbSize(address()); }
+    /** @return the value of the {@code minTransientIbSize} field. */
+    public @NativeType("uint32_t") int minTransientIbSize() { return nminTransientIbSize(address()); }
     /** @return the value of the {@code minUniformBufferSize} field. */
     public @NativeType("uint32_t") int minUniformBufferSize() { return nminUniformBufferSize(address()); }
+    /** @return the value of the {@code minUniformCacheSize} field. */
+    public @NativeType("uint32_t") int minUniformCacheSize() { return nminUniformCacheSize(address()); }
+    /** @return the value of the {@code numTransientKeepFrames} field. */
+    public @NativeType("uint32_t") int numTransientKeepFrames() { return nnumTransientKeepFrames(address()); }
 
     /** Sets the specified value to the {@code maxEncoders} field. */
     public BGFXInitLimits maxEncoders(@NativeType("uint16_t") short value) { nmaxEncoders(address(), value); return this; }
@@ -112,32 +130,44 @@ public class BGFXInitLimits extends Struct<BGFXInitLimits> implements NativeReso
     public BGFXInitLimits numDrawCalls(@NativeType("uint32_t") int value) { nnumDrawCalls(address(), value); return this; }
     /** Sets the specified value to the {@code numDrawCallPeakFrames} field. */
     public BGFXInitLimits numDrawCallPeakFrames(@NativeType("uint32_t") int value) { nnumDrawCallPeakFrames(address(), value); return this; }
+    /** Sets the specified value to the {@code minViews} field. */
+    public BGFXInitLimits minViews(@NativeType("uint32_t") int value) { nminViews(address(), value); return this; }
     /** Sets the specified value to the {@code minResourceCbSize} field. */
     public BGFXInitLimits minResourceCbSize(@NativeType("uint32_t") int value) { nminResourceCbSize(address(), value); return this; }
-    /** Sets the specified value to the {@code maxTransientVbSize} field. */
-    public BGFXInitLimits maxTransientVbSize(@NativeType("uint32_t") int value) { nmaxTransientVbSize(address(), value); return this; }
-    /** Sets the specified value to the {@code maxTransientIbSize} field. */
-    public BGFXInitLimits maxTransientIbSize(@NativeType("uint32_t") int value) { nmaxTransientIbSize(address(), value); return this; }
+    /** Sets the specified value to the {@code minTransientVbSize} field. */
+    public BGFXInitLimits minTransientVbSize(@NativeType("uint32_t") int value) { nminTransientVbSize(address(), value); return this; }
+    /** Sets the specified value to the {@code minTransientIbSize} field. */
+    public BGFXInitLimits minTransientIbSize(@NativeType("uint32_t") int value) { nminTransientIbSize(address(), value); return this; }
     /** Sets the specified value to the {@code minUniformBufferSize} field. */
     public BGFXInitLimits minUniformBufferSize(@NativeType("uint32_t") int value) { nminUniformBufferSize(address(), value); return this; }
+    /** Sets the specified value to the {@code minUniformCacheSize} field. */
+    public BGFXInitLimits minUniformCacheSize(@NativeType("uint32_t") int value) { nminUniformCacheSize(address(), value); return this; }
+    /** Sets the specified value to the {@code numTransientKeepFrames} field. */
+    public BGFXInitLimits numTransientKeepFrames(@NativeType("uint32_t") int value) { nnumTransientKeepFrames(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public BGFXInitLimits set(
         short maxEncoders,
         int numDrawCalls,
         int numDrawCallPeakFrames,
+        int minViews,
         int minResourceCbSize,
-        int maxTransientVbSize,
-        int maxTransientIbSize,
-        int minUniformBufferSize
+        int minTransientVbSize,
+        int minTransientIbSize,
+        int minUniformBufferSize,
+        int minUniformCacheSize,
+        int numTransientKeepFrames
     ) {
         maxEncoders(maxEncoders);
         numDrawCalls(numDrawCalls);
         numDrawCallPeakFrames(numDrawCallPeakFrames);
+        minViews(minViews);
         minResourceCbSize(minResourceCbSize);
-        maxTransientVbSize(maxTransientVbSize);
-        maxTransientIbSize(maxTransientIbSize);
+        minTransientVbSize(minTransientVbSize);
+        minTransientIbSize(minTransientIbSize);
         minUniformBufferSize(minUniformBufferSize);
+        minUniformCacheSize(minUniformCacheSize);
+        numTransientKeepFrames(numTransientKeepFrames);
         return this;
     }
 
@@ -207,14 +237,20 @@ public class BGFXInitLimits extends Struct<BGFXInitLimits> implements NativeReso
     public static int nnumDrawCalls(long struct) { return memGetInt(struct + BGFXInitLimits.NUMDRAWCALLS); }
     /** Unsafe version of {@link #numDrawCallPeakFrames() numDrawCallPeakFrames}. */
     public static int nnumDrawCallPeakFrames(long struct) { return memGetInt(struct + BGFXInitLimits.NUMDRAWCALLPEAKFRAMES); }
+    /** Unsafe version of {@link #minViews() minViews}. */
+    public static int nminViews(long struct) { return memGetInt(struct + BGFXInitLimits.MINVIEWS); }
     /** Unsafe version of {@link #minResourceCbSize() minResourceCbSize}. */
     public static int nminResourceCbSize(long struct) { return memGetInt(struct + BGFXInitLimits.MINRESOURCECBSIZE); }
-    /** Unsafe version of {@link #maxTransientVbSize() maxTransientVbSize}. */
-    public static int nmaxTransientVbSize(long struct) { return memGetInt(struct + BGFXInitLimits.MAXTRANSIENTVBSIZE); }
-    /** Unsafe version of {@link #maxTransientIbSize() maxTransientIbSize}. */
-    public static int nmaxTransientIbSize(long struct) { return memGetInt(struct + BGFXInitLimits.MAXTRANSIENTIBSIZE); }
+    /** Unsafe version of {@link #minTransientVbSize() minTransientVbSize}. */
+    public static int nminTransientVbSize(long struct) { return memGetInt(struct + BGFXInitLimits.MINTRANSIENTVBSIZE); }
+    /** Unsafe version of {@link #minTransientIbSize() minTransientIbSize}. */
+    public static int nminTransientIbSize(long struct) { return memGetInt(struct + BGFXInitLimits.MINTRANSIENTIBSIZE); }
     /** Unsafe version of {@link #minUniformBufferSize() minUniformBufferSize}. */
     public static int nminUniformBufferSize(long struct) { return memGetInt(struct + BGFXInitLimits.MINUNIFORMBUFFERSIZE); }
+    /** Unsafe version of {@link #minUniformCacheSize() minUniformCacheSize}. */
+    public static int nminUniformCacheSize(long struct) { return memGetInt(struct + BGFXInitLimits.MINUNIFORMCACHESIZE); }
+    /** Unsafe version of {@link #numTransientKeepFrames() numTransientKeepFrames}. */
+    public static int nnumTransientKeepFrames(long struct) { return memGetInt(struct + BGFXInitLimits.NUMTRANSIENTKEEPFRAMES); }
 
     /** Unsafe version of {@link #maxEncoders(short) maxEncoders}. */
     public static void nmaxEncoders(long struct, short value) { memPutShort(struct + BGFXInitLimits.MAXENCODERS, value); }
@@ -222,13 +258,19 @@ public class BGFXInitLimits extends Struct<BGFXInitLimits> implements NativeReso
     public static void nnumDrawCalls(long struct, int value) { memPutInt(struct + BGFXInitLimits.NUMDRAWCALLS, value); }
     /** Unsafe version of {@link #numDrawCallPeakFrames(int) numDrawCallPeakFrames}. */
     public static void nnumDrawCallPeakFrames(long struct, int value) { memPutInt(struct + BGFXInitLimits.NUMDRAWCALLPEAKFRAMES, value); }
+    /** Unsafe version of {@link #minViews(int) minViews}. */
+    public static void nminViews(long struct, int value) { memPutInt(struct + BGFXInitLimits.MINVIEWS, value); }
     /** Unsafe version of {@link #minResourceCbSize(int) minResourceCbSize}. */
     public static void nminResourceCbSize(long struct, int value) { memPutInt(struct + BGFXInitLimits.MINRESOURCECBSIZE, value); }
-    /** Unsafe version of {@link #maxTransientVbSize(int) maxTransientVbSize}. */
-    public static void nmaxTransientVbSize(long struct, int value) { memPutInt(struct + BGFXInitLimits.MAXTRANSIENTVBSIZE, value); }
-    /** Unsafe version of {@link #maxTransientIbSize(int) maxTransientIbSize}. */
-    public static void nmaxTransientIbSize(long struct, int value) { memPutInt(struct + BGFXInitLimits.MAXTRANSIENTIBSIZE, value); }
+    /** Unsafe version of {@link #minTransientVbSize(int) minTransientVbSize}. */
+    public static void nminTransientVbSize(long struct, int value) { memPutInt(struct + BGFXInitLimits.MINTRANSIENTVBSIZE, value); }
+    /** Unsafe version of {@link #minTransientIbSize(int) minTransientIbSize}. */
+    public static void nminTransientIbSize(long struct, int value) { memPutInt(struct + BGFXInitLimits.MINTRANSIENTIBSIZE, value); }
     /** Unsafe version of {@link #minUniformBufferSize(int) minUniformBufferSize}. */
     public static void nminUniformBufferSize(long struct, int value) { memPutInt(struct + BGFXInitLimits.MINUNIFORMBUFFERSIZE, value); }
+    /** Unsafe version of {@link #minUniformCacheSize(int) minUniformCacheSize}. */
+    public static void nminUniformCacheSize(long struct, int value) { memPutInt(struct + BGFXInitLimits.MINUNIFORMCACHESIZE, value); }
+    /** Unsafe version of {@link #numTransientKeepFrames(int) numTransientKeepFrames}. */
+    public static void nnumTransientKeepFrames(long struct, int value) { memPutInt(struct + BGFXInitLimits.NUMTRANSIENTKEEPFRAMES, value); }
 
 }

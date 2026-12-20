@@ -16,8 +16,9 @@ import static org.lwjgl.system.MemoryUtil.*;
 /**
  * <pre><code>
  * struct bgfx_internal_data_t {
- *     {@link BGFXCaps bgfx_caps_t} * caps;
+ *     {@link BGFXCaps bgfx_caps_t} const * caps;
  *     void * context;
+ *     void * queue;
  * }</code></pre>
  */
 @NativeType("struct bgfx_internal_data_t")
@@ -32,10 +33,12 @@ public class BGFXInternalData extends Struct<BGFXInternalData> {
     /** The struct member offsets. */
     public static final int
         CAPS,
-        CONTEXT;
+        CONTEXT,
+        QUEUE;
 
     static {
         var layout = __struct(
+            __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -45,6 +48,7 @@ public class BGFXInternalData extends Struct<BGFXInternalData> {
 
         CAPS = layout.offsetof(0);
         CONTEXT = layout.offsetof(1);
+        QUEUE = layout.offsetof(2);
     }
 
     protected BGFXInternalData(long address, @Nullable ByteBuffer container) {
@@ -71,9 +75,11 @@ public class BGFXInternalData extends Struct<BGFXInternalData> {
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link BGFXCaps} view of the struct pointed to by the {@code caps} field. */
-    public @NativeType("bgfx_caps_t *") BGFXCaps caps() { return ncaps(address()); }
+    public @NativeType("bgfx_caps_t const *") BGFXCaps caps() { return ncaps(address()); }
     /** @return the value of the {@code context} field. */
     public @NativeType("void *") long context() { return ncontext(address()); }
+    /** @return the value of the {@code queue} field. */
+    public @NativeType("void *") long queue() { return nqueue(address()); }
 
     // -----------------------------------
 
@@ -93,5 +99,7 @@ public class BGFXInternalData extends Struct<BGFXInternalData> {
     public static BGFXCaps ncaps(long struct) { return BGFXCaps.create(memGetAddress(struct + BGFXInternalData.CAPS)); }
     /** Unsafe version of {@link #context() context}. */
     public static long ncontext(long struct) { return memGetAddress(struct + BGFXInternalData.CONTEXT); }
+    /** Unsafe version of {@link #queue() queue}. */
+    public static long nqueue(long struct) { return memGetAddress(struct + BGFXInternalData.QUEUE); }
 
 }

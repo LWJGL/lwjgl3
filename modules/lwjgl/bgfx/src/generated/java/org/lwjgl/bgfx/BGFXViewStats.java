@@ -18,11 +18,13 @@ import static org.lwjgl.system.MemoryUtil.*;
  * struct bgfx_view_stats_t {
  *     char name[256];
  *     bgfx_view_id_t view;
+ *     bgfx_view_stats_type_t type;
  *     int64_t cpuTimeBegin;
  *     int64_t cpuTimeEnd;
  *     int64_t gpuTimeBegin;
  *     int64_t gpuTimeEnd;
  *     uint32_t gpuFrameNum;
+ *     uint32_t numCalls;
  * }}</pre>
  */
 @NativeType("struct bgfx_view_stats_t")
@@ -38,20 +40,24 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
     public static final int
         NAME,
         VIEW,
+        TYPE,
         CPUTIMEBEGIN,
         CPUTIMEEND,
         GPUTIMEBEGIN,
         GPUTIMEEND,
-        GPUFRAMENUM;
+        GPUFRAMENUM,
+        NUMCALLS;
 
     static {
         var layout = __struct(
             __array(1, 256),
             __member(2),
+            __member(4),
             __member(8),
             __member(8),
             __member(8),
             __member(8),
+            __member(4),
             __member(4)
         );
 
@@ -60,11 +66,13 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
 
         NAME = layout.offsetof(0);
         VIEW = layout.offsetof(1);
-        CPUTIMEBEGIN = layout.offsetof(2);
-        CPUTIMEEND = layout.offsetof(3);
-        GPUTIMEBEGIN = layout.offsetof(4);
-        GPUTIMEEND = layout.offsetof(5);
-        GPUFRAMENUM = layout.offsetof(6);
+        TYPE = layout.offsetof(2);
+        CPUTIMEBEGIN = layout.offsetof(3);
+        CPUTIMEEND = layout.offsetof(4);
+        GPUTIMEBEGIN = layout.offsetof(5);
+        GPUTIMEEND = layout.offsetof(6);
+        GPUFRAMENUM = layout.offsetof(7);
+        NUMCALLS = layout.offsetof(8);
     }
 
     protected BGFXViewStats(long address, @Nullable ByteBuffer container) {
@@ -96,6 +104,8 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
     public @NativeType("char[256]") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code view} field. */
     public @NativeType("bgfx_view_id_t") short view() { return nview(address()); }
+    /** @return the value of the {@code type} field. */
+    public @NativeType("bgfx_view_stats_type_t") int type() { return ntype(address()); }
     /** @return the value of the {@code cpuTimeBegin} field. */
     public @NativeType("int64_t") long cpuTimeBegin() { return ncpuTimeBegin(address()); }
     /** @return the value of the {@code cpuTimeEnd} field. */
@@ -106,6 +116,8 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
     public @NativeType("int64_t") long gpuTimeEnd() { return ngpuTimeEnd(address()); }
     /** @return the value of the {@code gpuFrameNum} field. */
     public @NativeType("uint32_t") int gpuFrameNum() { return ngpuFrameNum(address()); }
+    /** @return the value of the {@code numCalls} field. */
+    public @NativeType("uint32_t") int numCalls() { return nnumCalls(address()); }
 
     // -----------------------------------
 
@@ -142,6 +154,8 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
     public static String nnameString(long struct) { return memASCII(struct + BGFXViewStats.NAME); }
     /** Unsafe version of {@link #view() view}. */
     public static short nview(long struct) { return memGetShort(struct + BGFXViewStats.VIEW); }
+    /** Unsafe version of {@link #type() type}. */
+    public static int ntype(long struct) { return memGetInt(struct + BGFXViewStats.TYPE); }
     /** Unsafe version of {@link #cpuTimeBegin() cpuTimeBegin}. */
     public static long ncpuTimeBegin(long struct) { return memGetLong(struct + BGFXViewStats.CPUTIMEBEGIN); }
     /** Unsafe version of {@link #cpuTimeEnd() cpuTimeEnd}. */
@@ -152,6 +166,8 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
     public static long ngpuTimeEnd(long struct) { return memGetLong(struct + BGFXViewStats.GPUTIMEEND); }
     /** Unsafe version of {@link #gpuFrameNum() gpuFrameNum}. */
     public static int ngpuFrameNum(long struct) { return memGetInt(struct + BGFXViewStats.GPUFRAMENUM); }
+    /** Unsafe version of {@link #numCalls() numCalls}. */
+    public static int nnumCalls(long struct) { return memGetInt(struct + BGFXViewStats.NUMCALLS); }
 
     // -----------------------------------
 
@@ -202,6 +218,8 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
         public @NativeType("char[256]") String nameString() { return BGFXViewStats.nnameString(address()); }
         /** @return the value of the {@code view} field. */
         public @NativeType("bgfx_view_id_t") short view() { return BGFXViewStats.nview(address()); }
+        /** @return the value of the {@code type} field. */
+        public @NativeType("bgfx_view_stats_type_t") int type() { return BGFXViewStats.ntype(address()); }
         /** @return the value of the {@code cpuTimeBegin} field. */
         public @NativeType("int64_t") long cpuTimeBegin() { return BGFXViewStats.ncpuTimeBegin(address()); }
         /** @return the value of the {@code cpuTimeEnd} field. */
@@ -212,6 +230,8 @@ public class BGFXViewStats extends Struct<BGFXViewStats> {
         public @NativeType("int64_t") long gpuTimeEnd() { return BGFXViewStats.ngpuTimeEnd(address()); }
         /** @return the value of the {@code gpuFrameNum} field. */
         public @NativeType("uint32_t") int gpuFrameNum() { return BGFXViewStats.ngpuFrameNum(address()); }
+        /** @return the value of the {@code numCalls} field. */
+        public @NativeType("uint32_t") int numCalls() { return BGFXViewStats.nnumCalls(address()); }
 
     }
 

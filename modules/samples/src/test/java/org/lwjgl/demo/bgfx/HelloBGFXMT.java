@@ -137,26 +137,26 @@ public final class HelloBGFXMT implements AutoCloseable {
                 bgfx_init_ctor(init);
                 init
                     //.type(BGFX_RENDERER_TYPE_OPENGL)
-                    .resolution(it -> it
+                    .swapChain(it -> it
                         .width(width)
-                        .height(height)
-                        .reset(BGFX_RESET_VSYNC));
+                        .height(height))
+                    .reset(BGFX_RESET_VSYNC);
 
                 switch (Platform.get()) {
                     case FREEBSD, LINUX -> {
                         if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
-                            init.platformData()
+                            init.swapChain()
                                 .ndt(GLFWNativeWayland.glfwGetWaylandDisplay())
-                                .nwh(GLFWNativeWayland.glfwGetWaylandWindow(window))
-                                .type(BGFX_NATIVE_WINDOW_HANDLE_TYPE_WAYLAND);
+                                .nwh(GLFWNativeWayland.glfwGetWaylandWindow(window));
+                            init.platformData().type(BGFX_NATIVE_WINDOW_HANDLE_TYPE_WAYLAND);
                         } else {
-                            init.platformData()
+                            init.swapChain()
                                 .ndt(GLFWNativeX11.glfwGetX11Display())
                                 .nwh(GLFWNativeX11.glfwGetX11Window(window));
                         }
                     }
-                    case MACOSX -> init.platformData().nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
-                    case WINDOWS -> init.platformData().nwh(GLFWNativeWin32.glfwGetWin32Window(window));
+                    case MACOSX -> init.swapChain().nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
+                    case WINDOWS -> init.swapChain().nwh(GLFWNativeWin32.glfwGetWin32Window(window));
                 }
 
                 if (!bgfx_init(init)) {
@@ -167,7 +167,7 @@ public final class HelloBGFXMT implements AutoCloseable {
             System.out.println("bgfx renderer: " + bgfx_get_renderer_name(bgfx_get_renderer_type()));
 
             // Enable debug text.
-            bgfx_set_debug(BGFX_DEBUG_TEXT);
+            bgfx_set_debug(BGFX_DEBUG_TEXT, BGFX_INVALID_HANDLE, 1);
 
             bgfx_set_view_clear(0, BGFX_CLEAR_COLOR | BGFX_CLEAR_DEPTH, 0x303030ff, 1.0f, 0);
 
@@ -181,7 +181,7 @@ public final class HelloBGFXMT implements AutoCloseable {
 
         void render(int framebufferW, int framebufferH) {
             // Set view 0 default viewport.
-            bgfx_set_view_rect(0, 0, 0, framebufferW, framebufferH);
+            bgfx_set_view_rect(0, 0, 0, framebufferW, framebufferH, 0.0f, 1.0f);
 
             // This dummy draw call is here to make sure that view 0 is cleared
             // if no other draw calls are submitted to view 0.

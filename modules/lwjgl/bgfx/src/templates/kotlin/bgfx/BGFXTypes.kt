@@ -18,6 +18,7 @@ val bgfx_attrib_t = "bgfx_attrib_t".enum
 val bgfx_attrib_type_t = "bgfx_attrib_type_t".enum
 val bgfx_backbuffer_ratio_t = "bgfx_backbuffer_ratio_t".enum
 val bgfx_buffer_handle_type_t = "bgfx_buffer_handle_type_t".enum
+val bgfx_color_space_t = "bgfx_color_space_t".enum
 val bgfx_native_window_handle_type_t = "bgfx_native_window_handle_type_t".enum
 val bgfx_occlusion_query_result_t = "bgfx_occlusion_query_result_t".enum
 val bgfx_renderer_type_t = "bgfx_renderer_type_t".enum
@@ -29,6 +30,7 @@ val bgfx_uniform_freq_t = "bgfx_uniform_freq_t".enum
 val bgfx_uniform_type_t = "bgfx_uniform_type_t".enum
 val bgfx_video_codec_t = "bgfx_video_codec_t".enum
 val bgfx_view_mode_t = "bgfx_view_mode_t".enum
+val bgfx_view_stats_type_t = "bgfx_view_stats_type_t".enum
 
 val bgfx_view_id_t = typedef(uint16_t, "bgfx_view_id_t")
 
@@ -81,11 +83,13 @@ val bgfx_transform_t = struct(Module.BGFX, "BGFXTransform", nativeName = "bgfx_t
 val bgfx_view_stats_t = struct(Module.BGFX, "BGFXViewStats", nativeName = "bgfx_view_stats_t", mutable = false) {
     charASCII("name")[256]
     bgfx_view_id_t("view")
+    bgfx_view_stats_type_t("type")
     int64_t("cpuTimeBegin")
     int64_t("cpuTimeEnd")
     int64_t("gpuTimeBegin")
     int64_t("gpuTimeEnd")
     uint32_t("gpuFrameNum")
+    uint32_t("numCalls")
 }
 
 val bgfx_encoder_stats_t = struct(Module.BGFX, "BGFXEncoderStats", nativeName = "bgfx_encoder_stats_t", mutable = false) {
@@ -94,7 +98,7 @@ val bgfx_encoder_stats_t = struct(Module.BGFX, "BGFXEncoderStats", nativeName = 
 }
 
 val bgfx_stats_t = struct(Module.BGFX, "BGFXStats", nativeName = "bgfx_stats_t", mutable = false) {
-    javaImport("static org.lwjgl.bgfx.BGFX.BGFX_TOPOLOGY_COUNT")
+    javaImport("static org.lwjgl.bgfx.BGFX.*")
 
     int64_t("cpuTimeFrame")
     int64_t("cpuTimeBegin")
@@ -107,6 +111,14 @@ val bgfx_stats_t = struct(Module.BGFX, "BGFXStats", nativeName = "bgfx_stats_t",
 
     int64_t("waitRender")
     int64_t("waitSubmit")
+
+    int64_t("latencySleep")
+    int64_t("latencyTotal")
+    int64_t("latencySimulation")
+    int64_t("latencyRenderSubmit")
+    int64_t("latencyPresent")
+    int64_t("latencyQueue")
+    int64_t("latencyGpu")
 
     uint32_t("numDraw")
     uint32_t("numCompute")
@@ -128,26 +140,28 @@ val bgfx_stats_t = struct(Module.BGFX, "BGFXStats", nativeName = "bgfx_stats_t",
     uint16_t("numVertexBuffers")
     uint16_t("numVertexLayouts")
 
-    int64_t("textureMemoryUsed")
-    int64_t("rtMemoryUsed")
     int32_t("transientVbUsed")
     int32_t("transientIbUsed")
 
     uint32_t("numPrims")["BGFX_TOPOLOGY_COUNT"]
-
-    int64_t("gpuMemoryMax")
-    int64_t("gpuMemoryUsed")
 
     uint16_t("width")
     uint16_t("height")
     uint16_t("textWidth")
     uint16_t("textHeight")
 
-    AutoSize("viewStats")..uint16_t("numViews")
-    bgfx_view_stats_t.p("viewStats")
+    AutoSize("viewStats")..uint16_t("numViewStats")
+    nullable..bgfx_view_stats_t.p("viewStats")
 
-    AutoSize("encoderStats")..uint16_t("numEncoders")
+    AutoSize("encoderStats")..uint8_t("numEncoders")
     bgfx_encoder_stats_t.p("encoderStats")
+
+    int64_t("transientTextureMemoryUsed")
+    int64_t("transientTextureMemoryAliased")
+    int64_t("gpuMemoryMax")
+    int64_t("gpuMemoryUsed")
+    int64_t("gpuMemoryUsedByType")["BGFX_MEMORY_TYPE_COUNT"]
+    int64_t("gpuMemoryReusable")
 }
 
 val bgfx_vertex_layout_t = struct(Module.BGFX, "BGFXVertexLayout", nativeName = "bgfx_vertex_layout_t") {
@@ -251,7 +265,7 @@ val bgfx_attachment_t = struct(Module.BGFX, "BGFXAttachment", nativeName = "bgfx
     uint16_t("mip")
     uint16_t("layer")
     uint16_t("numLayers")
-    uint8_t("resolve")
+    uint8_t("flags")
 }
 
 val bgfx_caps_gpu_t = struct(Module.BGFX, "BGFXCapsGPU", nativeName = "bgfx_caps_gpu_t", mutable = false) {
@@ -284,9 +298,10 @@ val bgfx_caps_limits_t = struct(Module.BGFX, "BGFXCapsLimits", nativeName = "bgf
     uint32_t("maxOcclusionQueries")
     uint32_t("maxEncoders")
     uint32_t("minResourceCbSize")
-    uint32_t("maxTransientVbSize")
-    uint32_t("maxTransientIbSize")
+    uint32_t("minTransientVbSize")
+    uint32_t("minTransientIbSize")
     uint32_t("minUniformBufferSize")
+    uint32_t("minUniformCacheSize")
     uint32_t("blitRowPitchAlign")
     uint32_t("blitOffsetAlign")
 }
@@ -307,6 +322,7 @@ val bgfx_caps_t = struct(Module.BGFX, "BGFXCaps", nativeName = "bgfx_caps_t", mu
     bgfx_caps_gpu_t("gpu")[4]
     bgfx_caps_limits_t("limits")
 
+    bool("colorSpace")["BGFX_COLOR_SPACE_COUNT"]
     uint32_t("formats")["BGFX_TEXTURE_FORMAT_COUNT"]
     uint32_t("codecs")["BGFX_VIDEO_CODEC_COUNT"]
 }
@@ -317,7 +333,7 @@ val bgfx_fatal_t = "bgfx_fatal_t".enum
 
 private val _bgfx_callback_interface_t = struct(Module.BGFX, "BGFXCallbackInterface", nativeName = "bgfx_callback_interface_t")
 val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = "bgfx_callback_vtbl_t", skipBuffer = true) {
-    nullable..Module.BGFX.callback {
+    Module.BGFX.callback {
         void(
             "BGFXFatalCallback",
 
@@ -328,7 +344,7 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             charASCII.const.p("_str")
         ) {}
     }("fatal")
-    nullable..Module.BGFX.callback {
+    Module.BGFX.callback {
         void(
             "BGFXTraceVarArgsCallback",
 
@@ -368,7 +384,7 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             _bgfx_callback_interface_t.p("_this")
         ) {}
     }("profiler_end")
-    Module.BGFX.callback {
+    nullable..Module.BGFX.callback {
         uint32_t(
             "BGFXCacheReadSizeCallback",
 
@@ -376,7 +392,7 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             uint64_t("_id")
         ) {}
     }("cache_read_size")
-    Module.BGFX.callback {
+    nullable..Module.BGFX.callback {
         bool(
             "BGFXCacheReadCallback",
 
@@ -386,7 +402,7 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             AutoSize("_data")..uint32_t("_size")
         ) {}
     }("cache_read")
-    Module.BGFX.callback {
+    nullable..Module.BGFX.callback {
         void(
             "BGFXCacheWriteCallback",
 
@@ -411,7 +427,7 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             bool("_yflip")
         ) {}
     }("screen_shot")
-    Module.BGFX.callback {
+    nullable..Module.BGFX.callback {
         void(
             "BGFXCaptureBeginCallback",
 
@@ -423,14 +439,14 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             bool("_yflip")
         ) {}
     }("capture_begin")
-    Module.BGFX.callback {
+    nullable..Module.BGFX.callback {
         void(
             "BGFXCaptureEndCallback",
 
             _bgfx_callback_interface_t.p("_this")
         ) {}
     }("capture_end")
-    Module.BGFX.callback {
+    nullable..Module.BGFX.callback {
         void(
             "BGFXCaptureFrameCallback",
 
@@ -439,6 +455,17 @@ val bgfx_callback_vtbl_t = struct(Module.BGFX, "BGFXCallbackVtbl", nativeName = 
             AutoSize("_data")..uint32_t("_size")
         ) {}
     }("capture_frame")
+    nullable..Module.BGFX.callback {
+        void(
+            "BGFXParallelForCallback",
+
+            _bgfx_callback_interface_t.p("_this"),
+            uint32_t("_num"),
+            uint32_t("_grain"),
+            "bgfx_job_fn_t".handle("_fn"),
+            nullable..opaque_p("_userData")
+        ) {}
+    }("parallel_for")
 }
 
 val bgfx_callback_interface_t = struct(Module.BGFX, "BGFXCallbackInterface", nativeName = "bgfx_callback_interface_t", skipBuffer = true) {
@@ -467,49 +494,54 @@ val bgfx_allocator_interface_t = struct(Module.BGFX, "BGFXAllocatorInterface", n
     bgfx_allocator_vtbl_t.const.p("vtbl")
 }
 
-val bgfx_resolution_t = struct(Module.BGFX, "BGFXResolution", nativeName = "bgfx_resolution_t", skipBuffer = true) {
-    bgfx_texture_format_t("formatColor")
-    bgfx_texture_format_t("formatDepthStencil")
+val bgfx_swap_chain_t = struct(Module.BGFX, "BGFXSwapChain", nativeName = "bgfx_swap_chain_t", skipBuffer = true) {
+    nullable..opaque_p("nwh")
+    nullable..opaque_p("ndt")
     uint32_t("width")
     uint32_t("height")
-    uint32_t("reset")
+    uint32_t("flags")
+    bgfx_texture_format_t("formatColor")
+    bgfx_color_space_t("colorSpace")
+    bgfx_texture_format_t("formatDepthStencil")
+    bgfx_texture_handle_t("depth")
     uint8_t("numBackBuffers")
     uint8_t("maxFrameLatency")
-    uint8_t("debugTextScale")
 }
 
-val bgfx_init_limits_t = struct(Module.BGFX, "BGFXInitLimits", nativeName = "bgfx_init_limits_t", skipBuffer = true)  {
+val bgfx_init_limits_t = struct(Module.BGFX, "BGFXInitLimits", nativeName = "bgfx_init_limits_t", skipBuffer = true) {
     uint16_t("maxEncoders")
     uint32_t("numDrawCalls")
     uint32_t("numDrawCallPeakFrames")
+    uint32_t("minViews")
     uint32_t("minResourceCbSize")
-    uint32_t("maxTransientVbSize")
-    uint32_t("maxTransientIbSize")
+    uint32_t("minTransientVbSize")
+    uint32_t("minTransientIbSize")
     uint32_t("minUniformBufferSize")
+    uint32_t("minUniformCacheSize")
+    uint32_t("numTransientKeepFrames")
 }
 
 val bgfx_platform_data_t = struct(Module.BGFX, "BGFXPlatformData", nativeName = "bgfx_platform_data_t", skipBuffer = true) {
-    nullable..opaque_p("ndt")
-    nullable..opaque_p("nwh")
     nullable..opaque_p("context")
     nullable..opaque_p("queue")
-    nullable..opaque_p("backBuffer")
-    nullable..opaque_p("backBufferDS")
     bgfx_native_window_handle_type_t("type")
 }
 
 val bgfx_init_t = struct(Module.BGFX, "BGFXInit", nativeName = "bgfx_init_t", skipBuffer = true) {
     bgfx_renderer_type_t("type")
+    bgfx_renderer_type_t("backendType")
     uint16_t("vendorId")
     uint16_t("deviceId")
     uint64_t("capabilities")
     bool("debug")
+    uint32_t("diagnostics")
     bool("profile")
     bool("fallback")
     bool("videoDecode")
 
     bgfx_platform_data_t("platformData")
-    bgfx_resolution_t("resolution")
+    bgfx_swap_chain_t("swapChain")
+    uint32_t("reset")
     bgfx_init_limits_t("limits")
 
     nullable..bgfx_callback_interface_t.p("callback")
@@ -521,6 +553,7 @@ val bgfx_init_t = struct(Module.BGFX, "BGFXInit", nativeName = "bgfx_init_t", sk
 val bgfx_render_frame_t = "bgfx_render_frame_t".enum
 
 val bgfx_internal_data_t = struct(Module.BGFX, "BGFXInternalData", nativeName = "bgfx_internal_data_t", mutable = false, skipBuffer = true) {
-    bgfx_caps_t.p("caps")
+    bgfx_caps_t.const.p("caps")
     opaque_p("context")
+    opaque_p("queue")
 }

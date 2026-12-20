@@ -7,6 +7,7 @@ package org.lwjgl.bgfx;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.lang.invoke.*;
 import java.nio.*;
 
@@ -34,10 +35,12 @@ public class BGFX {
 
     @FFMPrefix("bgfx_")
     public interface Binding {
+        @FFMFunctionAddress
+        void job_fn(MemorySegment __functionAddress, @FFMUnsigned int _begin, @FFMUnsigned int _end, @FFMNullable @FFMPointer long _userData);
         void texture_region_init(@FFMPointer long _this, @FFMUnsigned short _handle, @FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _width, @FFMUnsigned short _height);
         void buffer_region_init_texture(@FFMPointer long _this, @FFMPointer long _texture);
         void buffer_region_init_buffer(@FFMPointer long _this, @FFMByValue BGFXBufferHandle.FFM _handle, @FFMUnsigned int _offset, @FFMUnsigned int _size);
-        void attachment_init(@FFMPointer long _this, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned short _layer, @FFMUnsigned short _numLayers, @FFMUnsigned short _mip, @FFMUnsigned byte _resolve);
+        void attachment_init(@FFMPointer long _this, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned short _layer, @FFMUnsigned short _numLayers, @FFMUnsigned short _mip, @FFMUnsigned byte _flags);
         @FFMPointer long vertex_layout_begin(@FFMPointer long _this, @FFMUnsigned int _renderer);
         @FFMPointer long vertex_layout_add(@FFMPointer long _this, @FFMUnsigned int _attrib, @FFMUnsigned byte _num, @FFMUnsigned int _type, boolean _normalized, boolean _asInt);
         void vertex_layout_decode(@FFMPointer long _this, @FFMUnsigned int _attrib, @FFMPointer long _num, @FFMPointer long _type, @FFMPointer long _normalized, @FFMPointer long _asInt);
@@ -57,7 +60,7 @@ public class BGFX {
         void init_ctor(@FFMPointer long _init);
         boolean init(@FFMPointer long _init);
         void shutdown();
-        void reset(@FFMUnsigned int _width, @FFMUnsigned int _height, @FFMUnsigned int _flags, @FFMUnsigned int _format);
+        void reset(@FFMUnsigned int _flags, @FFMNullable @FFMPointer long _swapChain);
         int frame(@FFMUnsigned byte _flags);
         int get_renderer_type();
         @FFMPointer long get_caps();
@@ -66,7 +69,7 @@ public class BGFX {
         @FFMPointer long copy(@FFMPointer long _data, @FFMUnsigned int _size);
         @FFMPointer long make_ref(@FFMPointer long _data, @FFMUnsigned int _size);
         @FFMPointer long make_ref_release(@FFMPointer long _data, @FFMUnsigned int _size, @FFMPointer long _releaseFn, @FFMNullable @FFMPointer long _userData);
-        void set_debug(@FFMUnsigned int _debug);
+        void set_debug(@FFMUnsigned int _debug, @FFMUnsigned short _handle, @FFMUnsigned byte _scale);
         void dbg_text_clear(@FFMUnsigned byte _attr, boolean _small);
         void dbg_text_image(@FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _width, @FFMUnsigned short _height, @FFMPointer long _data, @FFMUnsigned short _pitch);
         short create_index_buffer(@FFMPointer long _mem, @FFMUnsigned short _flags);
@@ -111,6 +114,9 @@ public class BGFX {
         short create_texture_2d_scaled(@FFMUnsigned int _ratio, boolean _hasMips, @FFMUnsigned short _numLayers, @FFMUnsigned int _format, long _flags);
         short create_texture_3d(@FFMUnsigned short _width, @FFMUnsigned short _height, @FFMUnsigned short _depth, boolean _hasMips, @FFMUnsigned int _format, long _flags, @FFMNullable @FFMPointer long _mem, long _external);
         short create_texture_cube(@FFMUnsigned short _size, boolean _hasMips, @FFMUnsigned short _numLayers, @FFMUnsigned int _format, long _flags, @FFMNullable @FFMPointer long _mem, long _external);
+        short alloc_transient_texture_2d(@FFMUnsigned short _width, @FFMUnsigned short _height, boolean _hasMips, @FFMUnsigned short _numLayers, @FFMUnsigned int _format, long _flags);
+        short alloc_transient_texture_3d(@FFMUnsigned short _width, @FFMUnsigned short _height, @FFMUnsigned short _depth, boolean _hasMips, @FFMUnsigned int _format, long _flags);
+        short alloc_transient_texture_cube(@FFMUnsigned short _size, boolean _hasMips, @FFMUnsigned short _numLayers, @FFMUnsigned int _format, long _flags);
         void update_texture_2d(@FFMUnsigned short _handle, @FFMUnsigned short _layer, @FFMUnsigned byte _mip, @FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _width, @FFMUnsigned short _height, @FFMPointer long _mem, @FFMUnsigned short _pitch);
         void update_texture_3d(@FFMUnsigned short _handle, @FFMUnsigned byte _mip, @FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _z, @FFMUnsigned short _width, @FFMUnsigned short _height, @FFMUnsigned short _depth, @FFMPointer long _mem);
         void update_texture_cube(@FFMUnsigned short _handle, @FFMUnsigned short _layer, @FFMUnsigned byte _side, @FFMUnsigned byte _mip, @FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _width, @FFMUnsigned short _height, @FFMPointer long _mem, @FFMUnsigned short _pitch);
@@ -123,7 +129,10 @@ public class BGFX {
         short create_frame_buffer_scaled(@FFMUnsigned int _ratio, @FFMUnsigned int _format, long _textureFlags);
         short create_frame_buffer_from_handles(@FFMUnsigned byte _num, @FFMPointer long _handles, boolean _destroyTextures);
         short create_frame_buffer_from_attachment(@FFMUnsigned byte _num, @FFMPointer long _attachment, boolean _destroyTextures);
-        short create_frame_buffer_from_nwh(@FFMPointer long _nwh, @FFMUnsigned short _width, @FFMUnsigned short _height, @FFMUnsigned int _format, @FFMUnsigned int _depthFormat);
+        short alloc_transient_frame_buffer_from_handles(@FFMUnsigned byte _num, @FFMPointer long _handles);
+        short alloc_transient_frame_buffer_from_attachment(@FFMUnsigned byte _num, @FFMPointer long _attachment);
+        short create_frame_buffer_from_swap_chain(@FFMPointer long _desc);
+        void update_swap_chain(@FFMUnsigned short _handle, @FFMPointer long _desc);
         void set_frame_buffer_name(@FFMUnsigned short _handle, @FFMPointer long _name, int _len);
         short get_texture(@FFMUnsigned short _handle, @FFMUnsigned byte _attachment);
         void destroy_frame_buffer(@FFMUnsigned short _handle);
@@ -138,9 +147,11 @@ public class BGFX {
         void set_palette_color_rgba32f(@FFMUnsigned byte _index, float _r, float _g, float _b, float _a);
         void set_palette_color_rgba8(@FFMUnsigned byte _index, @FFMUnsigned int _rgba);
         void set_view_name(@FFMUnsigned short _id, @FFMPointer long _name, int _len);
-        void set_view_rect(@FFMUnsigned short _id, short _x, short _y, @FFMUnsigned short _width, @FFMUnsigned short _height);
+        void set_view_rect(@FFMUnsigned short _id, short _x, short _y, @FFMUnsigned short _width, @FFMUnsigned short _height, float _minDepth, float _maxDepth);
         void set_view_rect_ratio(@FFMUnsigned short _id, short _x, short _y, @FFMUnsigned int _ratio);
         void set_view_scissor(@FFMUnsigned short _id, @FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _width, @FFMUnsigned short _height);
+        void set_view_depth_bias(@FFMUnsigned short _id, int _constant, float _slopeScale, float _clamp);
+        void set_view_sample_mask(@FFMUnsigned short _id, @FFMUnsigned int _mask);
         void set_view_clear(@FFMUnsigned short _id, @FFMUnsigned short _flags, @FFMUnsigned int _rgba, float _depth, @FFMUnsigned byte _stencil);
         void set_view_clear_mrt(@FFMUnsigned short _id, @FFMUnsigned short _flags, float _depth, @FFMUnsigned byte _stencil, @FFMUnsigned byte _0, @FFMUnsigned byte _1, @FFMUnsigned byte _2, @FFMUnsigned byte _3, @FFMUnsigned byte _4, @FFMUnsigned byte _5, @FFMUnsigned byte _6, @FFMUnsigned byte _7);
         void set_view_mode(@FFMUnsigned short _id, @FFMUnsigned int _mode);
@@ -155,12 +166,16 @@ public class BGFX {
         void encoder_set_state(@FFMPointer long _this, long _state, @FFMUnsigned int _rgba);
         void encoder_set_condition(@FFMPointer long _this, @FFMUnsigned short _handle, boolean _visible);
         void encoder_set_stencil(@FFMPointer long _this, @FFMUnsigned int _fstencil, @FFMUnsigned int _bstencil);
+        void encoder_set_sample_mask(@FFMPointer long _this, @FFMUnsigned int _mask);
         short encoder_set_scissor(@FFMPointer long _this, @FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _width, @FFMUnsigned short _height);
         void encoder_set_scissor_cached(@FFMPointer long _this, @FFMUnsigned short _cache);
+        short encoder_set_depth_control(@FFMPointer long _this, int _constant, float _slopeScale, float _clamp, boolean _depthClamp);
+        void encoder_set_depth_control_cached(@FFMPointer long _this, @FFMUnsigned short _cache);
         int encoder_set_transform(@FFMPointer long _this, @FFMPointer long _mtx, @FFMUnsigned short _num);
         void encoder_set_transform_cached(@FFMPointer long _this, @FFMUnsigned int _cache, @FFMUnsigned short _num);
         int encoder_alloc_transform(@FFMPointer long _this, @FFMPointer long _transform, @FFMUnsigned short _num);
         void encoder_set_uniform(@FFMPointer long _this, @FFMUnsigned short _handle, @FFMPointer long _value, @FFMUnsigned short _num);
+        void encoder_set_uniform_ref(@FFMPointer long _this, @FFMUnsigned short _handle, @FFMPointer long _value, @FFMUnsigned short _num);
         void set_view_uniform(@FFMUnsigned short _id, @FFMUnsigned short _handle, @FFMPointer long _value, @FFMUnsigned short _num);
         void set_frame_uniform(@FFMUnsigned short _handle, @FFMPointer long _value, @FFMUnsigned short _num);
         void encoder_set_index_buffer(@FFMPointer long _this, @FFMUnsigned short _handle, @FFMUnsigned int _firstIndex, @FFMUnsigned int _numIndices);
@@ -178,16 +193,16 @@ public class BGFX {
         void encoder_set_instance_data_from_dynamic_vertex_buffer(@FFMPointer long _this, @FFMUnsigned short _handle, @FFMUnsigned int _start, @FFMUnsigned int _num);
         void encoder_set_instance_count(@FFMPointer long _this, @FFMUnsigned int _numInstances);
         void encoder_set_texture(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _sampler, @FFMUnsigned short _handle, @FFMUnsigned int _flags);
-        void encoder_set_texture_view(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _sampler, @FFMUnsigned short _handle, @FFMUnsigned short _firstLayer, @FFMUnsigned short _numLayers, @FFMUnsigned byte _firstMip, @FFMUnsigned byte _numMips, @FFMUnsigned int _flags);
+        void encoder_set_texture_view(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _sampler, @FFMUnsigned short _handle, @FFMUnsigned short _firstLayer, @FFMUnsigned short _numLayers, @FFMUnsigned byte _firstMip, @FFMUnsigned byte _numMips, @FFMUnsigned int _flags, @FFMUnsigned byte _lodMin, @FFMUnsigned byte _lodMax);
         void encoder_touch(@FFMPointer long _this, @FFMUnsigned short _id);
         void encoder_submit(@FFMPointer long _this, @FFMUnsigned short _id, @FFMUnsigned short _handle, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
         void encoder_submit_occlusion_query(@FFMPointer long _this, @FFMUnsigned short _id, @FFMUnsigned short _program, @FFMUnsigned short _occlusionQuery, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
         void encoder_submit_indirect(@FFMPointer long _this, @FFMUnsigned short _id, @FFMUnsigned short _handle, @FFMUnsigned short _indirectHandle, @FFMUnsigned int _start, @FFMUnsigned int _num, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
         void encoder_submit_indirect_count(@FFMPointer long _this, @FFMUnsigned short _id, @FFMUnsigned short _program, @FFMUnsigned short _indirectHandle, @FFMUnsigned int _start, @FFMUnsigned short _numHandle, @FFMUnsigned int _numIndex, @FFMUnsigned int _numMax, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
-        void encoder_set_compute_index_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
-        void encoder_set_compute_vertex_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
-        void encoder_set_compute_dynamic_index_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
-        void encoder_set_compute_dynamic_vertex_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
+        void encoder_set_compute_index_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
+        void encoder_set_compute_vertex_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
+        void encoder_set_compute_dynamic_index_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
+        void encoder_set_compute_dynamic_vertex_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
         void encoder_set_compute_indirect_buffer(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
         void encoder_set_image(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned byte _mip, @FFMUnsigned int _access, @FFMUnsigned int _format);
         void encoder_set_image_view(@FFMPointer long _this, @FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned short _firstLayer, @FFMUnsigned short _numLayers, @FFMUnsigned byte _mip, @FFMUnsigned int _access, @FFMUnsigned int _format);
@@ -203,12 +218,16 @@ public class BGFX {
         void set_state(long _state, @FFMUnsigned int _rgba);
         void set_condition(@FFMUnsigned short _handle, boolean _visible);
         void set_stencil(@FFMUnsigned int _fstencil, @FFMUnsigned int _bstencil);
+        void set_sample_mask(@FFMUnsigned int _mask);
         short set_scissor(@FFMUnsigned short _x, @FFMUnsigned short _y, @FFMUnsigned short _width, @FFMUnsigned short _height);
         void set_scissor_cached(@FFMUnsigned short _cache);
+        short set_depth_control(int _constant, float _slopeScale, float _clamp, boolean _depthClamp);
+        void set_depth_control_cached(@FFMUnsigned short _cache);
         int set_transform(@FFMPointer long _mtx, @FFMUnsigned short _num);
         void set_transform_cached(@FFMUnsigned int _cache, @FFMUnsigned short _num);
         int alloc_transform(@FFMPointer long _transform, @FFMUnsigned short _num);
         void set_uniform(@FFMUnsigned short _handle, @FFMPointer long _value, @FFMUnsigned short _num);
+        void set_uniform_ref(@FFMUnsigned short _handle, @FFMPointer long _value, @FFMUnsigned short _num);
         void set_index_buffer(@FFMUnsigned short _handle, @FFMUnsigned int _firstIndex, @FFMUnsigned int _numIndices);
         void set_dynamic_index_buffer(@FFMUnsigned short _handle, @FFMUnsigned int _firstIndex, @FFMUnsigned int _numIndices);
         void set_transient_index_buffer(@FFMPointer long _tib, @FFMUnsigned int _firstIndex, @FFMUnsigned int _numIndices);
@@ -224,16 +243,16 @@ public class BGFX {
         void set_instance_data_from_dynamic_vertex_buffer(@FFMUnsigned short _handle, @FFMUnsigned int _start, @FFMUnsigned int _num);
         void set_instance_count(@FFMUnsigned int _numInstances);
         void set_texture(@FFMUnsigned byte _stage, @FFMUnsigned short _sampler, @FFMUnsigned short _handle, @FFMUnsigned int _flags);
-        void set_texture_view(@FFMUnsigned byte _stage, @FFMUnsigned short _sampler, @FFMUnsigned short _handle, @FFMUnsigned short _firstLayer, @FFMUnsigned short _numLayers, @FFMUnsigned byte _firstMip, @FFMUnsigned byte _numMips, @FFMUnsigned int _flags);
+        void set_texture_view(@FFMUnsigned byte _stage, @FFMUnsigned short _sampler, @FFMUnsigned short _handle, @FFMUnsigned short _firstLayer, @FFMUnsigned short _numLayers, @FFMUnsigned byte _firstMip, @FFMUnsigned byte _numMips, @FFMUnsigned int _flags, @FFMUnsigned byte _lodMin, @FFMUnsigned byte _lodMax);
         void touch(@FFMUnsigned short _id);
         void submit(@FFMUnsigned short _id, @FFMUnsigned short _program, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
         void submit_occlusion_query(@FFMUnsigned short _id, @FFMUnsigned short _program, @FFMUnsigned short _occlusionQuery, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
         void submit_indirect(@FFMUnsigned short _id, @FFMUnsigned short _program, @FFMUnsigned short _indirectHandle, @FFMUnsigned int _start, @FFMUnsigned int _num, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
         void submit_indirect_count(@FFMUnsigned short _id, @FFMUnsigned short _program, @FFMUnsigned short _indirectHandle, @FFMUnsigned int _start, @FFMUnsigned short _numHandle, @FFMUnsigned int _numIndex, @FFMUnsigned int _numMax, @FFMUnsigned int _depth, @FFMUnsigned byte _flags);
-        void set_compute_index_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
-        void set_compute_vertex_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
-        void set_compute_dynamic_index_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
-        void set_compute_dynamic_vertex_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
+        void set_compute_index_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
+        void set_compute_vertex_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
+        void set_compute_dynamic_index_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
+        void set_compute_dynamic_vertex_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access, @FFMUnsigned int _offset, @FFMUnsigned int _size);
         void set_compute_indirect_buffer(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned int _access);
         void set_image(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned byte _mip, @FFMUnsigned int _access, @FFMUnsigned int _format);
         void set_image_view(@FFMUnsigned byte _stage, @FFMUnsigned short _handle, @FFMUnsigned short _firstLayer, @FFMUnsigned short _numLayers, @FFMUnsigned byte _mip, @FFMUnsigned int _access, @FFMUnsigned int _format);
@@ -251,7 +270,7 @@ public class BGFX {
         return BGFX;
     }
 
-    public static final int BGFX_API_VERSION = 157;
+    public static final int BGFX_API_VERSION = 178;
 
     public static final short BGFX_INVALID_HANDLE = (short)0xFFFF;
 
@@ -432,6 +451,14 @@ public class BGFX {
         BGFX_DEBUG_PROFILER  = 0x10;
 
     public static final int
+        BGFX_DIAGNOSTIC_NONE            = 0x0,
+        BGFX_DIAGNOSTIC_VERBOSE         = 0x1,
+        BGFX_DIAGNOSTIC_GPU_VALIDATION  = 0x2,
+        BGFX_DIAGNOSTIC_SYNC_VALIDATION = 0x4,
+        BGFX_DIAGNOSTIC_SERIALIZE       = 0x8,
+        BGFX_DIAGNOSTIC_DRAW_VALIDATION = 0x10;
+
+    public static final int
         BGFX_BUFFER_NONE               = 0x0,
         BGFX_BUFFER_COMPUTE_READ       = 0x100,
         BGFX_BUFFER_COMPUTE_WRITE      = 0x200,
@@ -456,13 +483,19 @@ public class BGFX {
         BGFX_TEXTURE_SRGB            = 0x200000000000L,
         BGFX_TEXTURE_BLIT_DST        = 0x400000000000L,
         BGFX_TEXTURE_READ_BACK       = 0x800000000000L,
-        BGFX_TEXTURE_EXTERNAL_SHARED = 0x1000000000000L;
+        BGFX_TEXTURE_RT_TRANSIENT    = 0x10000000000L,
+        BGFX_TEXTURE_EXTERNAL_SHARED = 0x1000000000000L,
+        BGFX_TEXTURE_SRGB_MUTABLE    = 0x40000000000000L;
 
-    public static final int BGFX_TEXTURE_RT_MSAA_SHIFT = 36;
+    public static final int
+        BGFX_TEXTURE_RT_MSAA_SHIFT   = 36,
+        BGFX_TEXTURE_RT_SHIFT        = 36,
+        BGFX_TEXTURE_MIP_COUNT_SHIFT = 49;
 
     public static final long
-        BGFX_TEXTURE_RT_MSAA_MASK = 0x7000000000L,
-        BGFX_TEXTURE_RT_MASK      = 0xF000000000L;
+        BGFX_TEXTURE_RT_MSAA_MASK   = 0x7000000000L,
+        BGFX_TEXTURE_RT_MASK        = 0xF000000000L,
+        BGFX_TEXTURE_MIP_COUNT_MASK = 0x3E000000000000L;
 
     public static final int
         BGFX_SAMPLER_NONE             = 0x0,
@@ -492,7 +525,8 @@ public class BGFX {
         BGFX_SAMPLER_COMPARE_NOTEQUAL = 0x60000,
         BGFX_SAMPLER_COMPARE_NEVER    = 0x70000,
         BGFX_SAMPLER_COMPARE_ALWAYS   = 0x80000,
-        BGFX_SAMPLER_SAMPLE_STENCIL   = 0x100000;
+        BGFX_SAMPLER_SAMPLE_STENCIL   = 0x100000,
+        BGFX_SAMPLER_SRGB             = 0x200000;
 
     public static final int
         BGFX_SAMPLER_U_SHIFT            = 0,
@@ -537,12 +571,15 @@ public class BGFX {
         BGFX_RESET_VSYNC                  = 0x80,
         BGFX_RESET_MAXANISOTROPY          = 0x100,
         BGFX_RESET_CAPTURE                = 0x200,
+        BGFX_RESET_LOW_LATENCY_ON         = 0x400,
+        BGFX_RESET_LOW_LATENCY_BOOST      = 0x800,
+        BGFX_RESET_LOW_LATENCY_SHIFT      = 10,
+        BGFX_RESET_LOW_LATENCY_MASK       = 0xC00,
         BGFX_RESET_FLUSH_AFTER_RENDER     = 0x2000,
         BGFX_RESET_FLIP_AFTER_RENDER      = 0x4000,
         BGFX_RESET_SRGB_BACKBUFFER        = 0x8000,
         BGFX_RESET_HDR10                  = 0x10000,
         BGFX_RESET_HIDPI                  = 0x20000,
-        BGFX_RESET_DEPTH_CLAMP            = 0x40000,
         BGFX_RESET_SUSPEND                = 0x80000,
         BGFX_RESET_TRANSPARENT_BACKBUFFER = 0x100000;
 
@@ -550,64 +587,78 @@ public class BGFX {
         BGFX_RESET_RESERVED_SHIFT = 31,
         BGFX_RESET_RESERVED_MASK  = 0x80000000;
 
+    public static final int
+        BGFX_SWAP_CHAIN_NONE                   = 0x0,
+        BGFX_SWAP_CHAIN_FULLSCREEN             = 0x1,
+        BGFX_SWAP_CHAIN_FULLSCREEN_SHIFT       = 0,
+        BGFX_SWAP_CHAIN_FULLSCREEN_MASK        = 0x1,
+        BGFX_SWAP_CHAIN_MSAA_X2                = 0x10,
+        BGFX_SWAP_CHAIN_MSAA_X4                = 0x20,
+        BGFX_SWAP_CHAIN_MSAA_X8                = 0x30,
+        BGFX_SWAP_CHAIN_MSAA_X16               = 0x40,
+        BGFX_SWAP_CHAIN_MSAA_SHIFT             = 4,
+        BGFX_SWAP_CHAIN_MSAA_MASK              = 0x70,
+        BGFX_SWAP_CHAIN_SRGB_BACKBUFFER        = 0x8000,
+        BGFX_SWAP_CHAIN_HDR10                  = 0x10000,
+        BGFX_SWAP_CHAIN_HIDPI                  = 0x20000,
+        BGFX_SWAP_CHAIN_TRANSPARENT_BACKBUFFER = 0x100000;
+
     public static final long
-        BGFX_CAPS_ALPHA_TO_COVERAGE        = 0x1L,
-        BGFX_CAPS_BLEND_INDEPENDENT        = 0x2L,
-        BGFX_CAPS_COMPUTE                  = 0x4L,
-        BGFX_CAPS_CONSERVATIVE_RASTER      = 0x8L,
-        BGFX_CAPS_DRAW_INDIRECT            = 0x10L,
-        BGFX_CAPS_DRAW_INDIRECT_COUNT      = 0x20L,
-        BGFX_CAPS_FRAGMENT_DEPTH           = 0x40L,
-        BGFX_CAPS_FRAGMENT_ORDERING        = 0x80L,
-        BGFX_CAPS_GRAPHICS_DEBUGGER        = 0x100L,
-        BGFX_CAPS_HDR10                    = 0x200L,
-        BGFX_CAPS_HIDPI                    = 0x400L,
-        BGFX_CAPS_IMAGE_RW                 = 0x800L,
-        BGFX_CAPS_INDEX32                  = 0x1000L,
-        BGFX_CAPS_INSTANCING               = 0x2000L,
-        BGFX_CAPS_OCCLUSION_QUERY          = 0x4000L,
-        BGFX_CAPS_PRIMITIVE_ID             = 0x8000L,
-        BGFX_CAPS_RENDERER_MULTITHREADED   = 0x10000L,
-        BGFX_CAPS_SWAP_CHAIN               = 0x20000L,
-        BGFX_CAPS_TEXTURE_BLIT             = 0x40000L,
-        BGFX_CAPS_TEXTURE_COMPARE_LEQUAL   = 0x80000L,
-        BGFX_CAPS_TEXTURE_COMPARE_RESERVED = 0x100000L,
-        BGFX_CAPS_TEXTURE_CUBE_ARRAY       = 0x200000L,
-        BGFX_CAPS_TEXTURE_DIRECT_ACCESS    = 0x400000L,
-        BGFX_CAPS_TEXTURE_EXTERNAL         = 0x800000L,
-        BGFX_CAPS_TEXTURE_EXTERNAL_SHARED  = 0x1000000L,
-        BGFX_CAPS_TEXTURE_READ_BACK        = 0x2000000L,
-        BGFX_CAPS_TEXTURE_2D_ARRAY         = 0x4000000L,
-        BGFX_CAPS_TEXTURE_3D               = 0x8000000L,
-        BGFX_CAPS_TRANSPARENT_BACKBUFFER   = 0x10000000L,
-        BGFX_CAPS_VARIABLE_RATE_SHADING    = 0x20000000L,
-        BGFX_CAPS_VERTEX_ATTRIB_HALF       = 0x40000000L,
-        BGFX_CAPS_VERTEX_ATTRIB_UINT10     = 0x80000000L,
-        BGFX_CAPS_VERTEX_ID                = 0x100000000L,
-        BGFX_CAPS_VIDEO_DECODE             = 0x200000000L,
-        BGFX_CAPS_VIEWPORT_LAYER_ARRAY     = 0x400000000L,
-        BGFX_CAPS_TEXTURE_COMPARE_ALL      = BGFX_CAPS_TEXTURE_COMPARE_RESERVED | BGFX_CAPS_TEXTURE_COMPARE_LEQUAL;
+        BGFX_CAPS_BLEND_INDEPENDENT       = 0x1L,
+        BGFX_CAPS_COMPUTE                 = 0x2L,
+        BGFX_CAPS_CONSERVATIVE_RASTER     = 0x4L,
+        BGFX_CAPS_DRAW_INDIRECT           = 0x8L,
+        BGFX_CAPS_DRAW_INDIRECT_COUNT     = 0x10L,
+        BGFX_CAPS_FRAGMENT_ORDERING       = 0x20L,
+        BGFX_CAPS_GRAPHICS_DEBUGGER       = 0x40L,
+        BGFX_CAPS_HDR10                   = 0x80L,
+        BGFX_CAPS_IMAGE_RW                = 0x100L,
+        BGFX_CAPS_INDEX32                 = 0x200L,
+        BGFX_CAPS_LOW_LATENCY             = 0x400L,
+        BGFX_CAPS_PRIMITIVE_ID            = 0x800L,
+        BGFX_CAPS_RENDERER_MULTITHREADED  = 0x1000L,
+        BGFX_CAPS_SHADER_F16              = 0x2000L,
+        BGFX_CAPS_SWAP_CHAIN              = 0x4000L,
+        BGFX_CAPS_TEXTURE_ALIASING        = 0x8000L,
+        BGFX_CAPS_TEXTURE_CUBE_ARRAY      = 0x10000L,
+        BGFX_CAPS_TEXTURE_DIRECT_ACCESS   = 0x20000L,
+        BGFX_CAPS_TEXTURE_EXTERNAL        = 0x40000L,
+        BGFX_CAPS_TEXTURE_EXTERNAL_SHARED = 0x80000L,
+        BGFX_CAPS_TRANSPARENT_BACKBUFFER  = 0x100000L,
+        BGFX_CAPS_VARIABLE_RATE_SHADING   = 0x200000L,
+        BGFX_CAPS_VERTEX_ATTRIB_UINT10    = 0x400000L,
+        BGFX_CAPS_VIDEO_DECODE            = 0x800000L,
+        BGFX_CAPS_VIEWPORT_LAYER_ARRAY    = 0x1000000L;
 
     public static final int
-        BGFX_CAPS_FORMAT_TEXTURE_NONE             = 0x0,
-        BGFX_CAPS_FORMAT_TEXTURE_2D               = 0x1,
-        BGFX_CAPS_FORMAT_TEXTURE_2D_SRGB          = 0x2,
-        BGFX_CAPS_FORMAT_TEXTURE_2D_EMULATED      = 0x4,
-        BGFX_CAPS_FORMAT_TEXTURE_3D               = 0x8,
-        BGFX_CAPS_FORMAT_TEXTURE_3D_SRGB          = 0x10,
-        BGFX_CAPS_FORMAT_TEXTURE_3D_EMULATED      = 0x20,
-        BGFX_CAPS_FORMAT_TEXTURE_CUBE             = 0x40,
-        BGFX_CAPS_FORMAT_TEXTURE_CUBE_SRGB        = 0x80,
-        BGFX_CAPS_FORMAT_TEXTURE_CUBE_EMULATED    = 0x100,
-        BGFX_CAPS_FORMAT_TEXTURE_VERTEX           = 0x200,
-        BGFX_CAPS_FORMAT_TEXTURE_IMAGE_READ       = 0x400,
-        BGFX_CAPS_FORMAT_TEXTURE_IMAGE_WRITE      = 0x800,
-        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER      = 0x1000,
-        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA = 0x2000,
-        BGFX_CAPS_FORMAT_TEXTURE_MSAA             = 0x4000,
-        BGFX_CAPS_FORMAT_TEXTURE_MIP_AUTOGEN      = 0x8000,
-        BGFX_CAPS_FORMAT_TEXTURE_BACKBUFFER       = 0x10000,
-        BGFX_CAPS_FORMAT_TEXTURE_VIDEO_DECODE_DST = 0x20000;
+        BGFX_CAPS_FORMAT_TEXTURE_NONE                 = 0x0,
+        BGFX_CAPS_FORMAT_TEXTURE_2D                   = 0x1,
+        BGFX_CAPS_FORMAT_TEXTURE_2D_SRGB              = 0x2,
+        BGFX_CAPS_FORMAT_TEXTURE_2D_EMULATED          = 0x4,
+        BGFX_CAPS_FORMAT_TEXTURE_3D                   = 0x8,
+        BGFX_CAPS_FORMAT_TEXTURE_3D_SRGB              = 0x10,
+        BGFX_CAPS_FORMAT_TEXTURE_3D_EMULATED          = 0x20,
+        BGFX_CAPS_FORMAT_TEXTURE_CUBE                 = 0x40,
+        BGFX_CAPS_FORMAT_TEXTURE_CUBE_SRGB            = 0x80,
+        BGFX_CAPS_FORMAT_TEXTURE_CUBE_EMULATED        = 0x100,
+        BGFX_CAPS_FORMAT_TEXTURE_VERTEX               = 0x200,
+        BGFX_CAPS_FORMAT_TEXTURE_IMAGE_READ           = 0x400,
+        BGFX_CAPS_FORMAT_TEXTURE_IMAGE_WRITE          = 0x800,
+        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER          = 0x1000,
+        BGFX_CAPS_FORMAT_TEXTURE_MSAA                 = 0x2000,
+        BGFX_CAPS_FORMAT_TEXTURE_MIP_AUTOGEN          = 0x4000,
+        BGFX_CAPS_FORMAT_TEXTURE_BACKBUFFER           = 0x8000,
+        BGFX_CAPS_FORMAT_TEXTURE_VIDEO_DECODE_DST     = 0x10000,
+        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X2  = 0x20000,
+        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X4  = 0x40000,
+        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X8  = 0x80000,
+        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X16 = 0x100000,
+        BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA     = (0
+        | BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X2
+        | BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X4
+        | BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X8
+        | BGFX_CAPS_FORMAT_TEXTURE_FRAMEBUFFER_MSAA_X16)
+        ;
 
     public static final int
         BGFX_CAPS_VIDEO_CODEC_NONE       = 0x0,
@@ -630,18 +681,24 @@ public class BGFX {
         BGFX_VIDEO_DECODE_FRAME_LOOP    = 0x8;
 
     public static final byte
-        BGFX_RESOLVE_NONE          = 0x0,
-        BGFX_RESOLVE_AUTO_GEN_MIPS = 0x1;
+        BGFX_ATTACHMENT_NONE              = 0x0,
+        BGFX_ATTACHMENT_AUTO_GEN_MIPS     = 0x1,
+        BGFX_ATTACHMENT_READ_ONLY_DEPTH   = 0x2,
+        BGFX_ATTACHMENT_READ_ONLY_STENCIL = 0x4,
+        BGFX_ATTACHMENT_SRGB              = 0x8;
 
     public static final short
         BGFX_PCI_ID_NONE                = 0x0,
         BGFX_PCI_ID_SOFTWARE_RASTERIZER = 0x1,
         BGFX_PCI_ID_AMD                 = 0x1002,
         BGFX_PCI_ID_APPLE               = 0x106B,
+        BGFX_PCI_ID_ARM                 = 0x13B5,
+        BGFX_PCI_ID_GOOGLE              = 0x1AE0,
+        BGFX_PCI_ID_IMAGINATION         = 0x1010,
         BGFX_PCI_ID_INTEL               = (short)0x8086,
-        BGFX_PCI_ID_NVIDIA              = 0x10DE,
         BGFX_PCI_ID_MICROSOFT           = 0x1414,
-        BGFX_PCI_ID_ARM                 = 0x13B5;
+        BGFX_PCI_ID_NVIDIA              = 0x10DE,
+        BGFX_PCI_ID_QUALCOMM            = 0x5143;
 
     public static final byte
         BGFX_CUBE_MAP_POSITIVE_X = 0x0,
@@ -849,6 +906,14 @@ public class BGFX {
         BGFX_UNIFORM_FREQ_COUNT = 3;
 
     public static final int
+        BGFX_COLOR_SPACE_SRGB      = 0,
+        BGFX_COLOR_SPACE_DISPLAYP3 = 1,
+        BGFX_COLOR_SPACE_SCRGB     = 2,
+        BGFX_COLOR_SPACE_BT2100PQ  = 3,
+        BGFX_COLOR_SPACE_BT2100HLG = 4,
+        BGFX_COLOR_SPACE_COUNT     = 5;
+
+    public static final int
         BGFX_BACKBUFFER_RATIO_EQUAL     = 0,
         BGFX_BACKBUFFER_RATIO_HALF      = 1,
         BGFX_BACKBUFFER_RATIO_QUARTER   = 2,
@@ -867,7 +932,8 @@ public class BGFX {
         BGFX_VIDEO_CODEC_H264  = 0,
         BGFX_VIDEO_CODEC_H265  = 1,
         BGFX_VIDEO_CODEC_AV1   = 2,
-        BGFX_VIDEO_CODEC_COUNT = 3;
+        BGFX_VIDEO_CODEC_VP9   = 3,
+        BGFX_VIDEO_CODEC_COUNT = 4;
 
     public static final int
         BGFX_TOPOLOGY_TRI_LIST   = 0,
@@ -908,6 +974,22 @@ public class BGFX {
         BGFX_VIEW_MODE_COUNT            = 4;
 
     public static final int
+        BGFX_VIEW_STATS_TYPE_BLIT    = 0,
+        BGFX_VIEW_STATS_TYPE_COMPUTE = 1,
+        BGFX_VIEW_STATS_TYPE_DRAW    = 2,
+        BGFX_VIEW_STATS_TYPE_COUNT   = 3;
+
+    public static final int
+        BGFX_MEMORY_TYPE_TEXTURE       = 0,
+        BGFX_MEMORY_TYPE_RENDERTARGET  = 1,
+        BGFX_MEMORY_TYPE_BUFFER        = 2,
+        BGFX_MEMORY_TYPE_UNIFORMBUFFER = 3,
+        BGFX_MEMORY_TYPE_STAGING       = 4,
+        BGFX_MEMORY_TYPE_SWAPCHAIN     = 5,
+        BGFX_MEMORY_TYPE_INTERNAL      = 6,
+        BGFX_MEMORY_TYPE_COUNT         = 7;
+
+    public static final int
         BGFX_SHADING_RATE_RATE_1X_1 = 0,
         BGFX_SHADING_RATE_RATE_1X_2 = 1,
         BGFX_SHADING_RATE_RATE_2X_1 = 2,
@@ -944,6 +1026,18 @@ public class BGFX {
         throw new UnsupportedOperationException();
     }
 
+    // --- [ bgfx_job_fn ] ---
+
+    /** {@code void bgfx_job_fn(uint32_t _begin, uint32_t _end, void * _userData, void * __functionAddress)} */
+    public static void nbgfx_job_fn(int _begin, int _end, long _userData, long __functionAddress) {
+        $.job_fn(MemorySegment.ofAddress(__functionAddress), _begin, _end, _userData);
+    }
+
+    /** {@code void bgfx_job_fn(uint32_t _begin, uint32_t _end, void * _userData, void * __functionAddress)} */
+    public static void bgfx_job_fn(@NativeType("uint32_t") int _begin, @NativeType("uint32_t") int _end, @NativeType("void *") long _userData, @NativeType("void *") long __functionAddress) {
+        nbgfx_job_fn(_begin, _end, _userData, __functionAddress);
+    }
+
     // --- [ bgfx_texture_region_init ] ---
 
     /** {@code void bgfx_texture_region_init(bgfx_texture_region_t * _this, bgfx_texture_handle_t _handle, uint16_t _x, uint16_t _y, uint16_t _width, uint16_t _height)} */
@@ -972,9 +1066,9 @@ public class BGFX {
 
     // --- [ bgfx_attachment_init ] ---
 
-    /** {@code void bgfx_attachment_init(bgfx_attachment_t * _this, bgfx_texture_handle_t _handle, bgfx_access_t _access, uint16_t _layer, uint16_t _numLayers, uint16_t _mip, uint8_t _resolve)} */
-    public static void bgfx_attachment_init(@NativeType("bgfx_attachment_t *") BGFXAttachment _this, @NativeType("bgfx_texture_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint16_t") int _layer, @NativeType("uint16_t") int _numLayers, @NativeType("uint16_t") int _mip, @NativeType("uint8_t") int _resolve) {
-        $.attachment_init(_this.address(), _handle, _access, (short)_layer, (short)_numLayers, (short)_mip, (byte)_resolve);
+    /** {@code void bgfx_attachment_init(bgfx_attachment_t * _this, bgfx_texture_handle_t _handle, bgfx_access_t _access, uint16_t _layer, uint16_t _numLayers, uint16_t _mip, uint8_t _flags)} */
+    public static void bgfx_attachment_init(@NativeType("bgfx_attachment_t *") BGFXAttachment _this, @NativeType("bgfx_texture_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint16_t") int _layer, @NativeType("uint16_t") int _numLayers, @NativeType("uint16_t") int _mip, @NativeType("uint8_t") int _flags) {
+        $.attachment_init(_this.address(), _handle, _access, (short)_layer, (short)_numLayers, (short)_mip, (byte)_flags);
     }
 
     // --- [ bgfx_vertex_layout_begin ] ---
@@ -1168,9 +1262,9 @@ public class BGFX {
 
     // --- [ bgfx_reset ] ---
 
-    /** {@code void bgfx_reset(uint32_t _width, uint32_t _height, uint32_t _flags, bgfx_texture_format_t _format)} */
-    public static void bgfx_reset(@NativeType("uint32_t") int _width, @NativeType("uint32_t") int _height, @NativeType("uint32_t") int _flags, @NativeType("bgfx_texture_format_t") int _format) {
-        $.reset(_width, _height, _flags, _format);
+    /** {@code void bgfx_reset(uint32_t _flags, bgfx_swap_chain_t const * _swapChain)} */
+    public static void bgfx_reset(@NativeType("uint32_t") int _flags, @Nullable @NativeType("bgfx_swap_chain_t const *") BGFXSwapChain _swapChain) {
+        $.reset(_flags, memAddressSafe(_swapChain));
     }
 
     // --- [ bgfx_frame ] ---
@@ -1345,9 +1439,9 @@ public class BGFX {
 
     // --- [ bgfx_set_debug ] ---
 
-    /** {@code void bgfx_set_debug(uint32_t _debug)} */
-    public static void bgfx_set_debug(@NativeType("uint32_t") int _debug) {
-        $.set_debug(_debug);
+    /** {@code void bgfx_set_debug(uint32_t _debug, bgfx_frame_buffer_handle_t _handle, uint8_t _scale)} */
+    public static void bgfx_set_debug(@NativeType("uint32_t") int _debug, @NativeType("bgfx_frame_buffer_handle_t") short _handle, @NativeType("uint8_t") int _scale) {
+        $.set_debug(_debug, _handle, (byte)_scale);
     }
 
     // --- [ bgfx_dbg_text_clear ] ---
@@ -1832,6 +1926,27 @@ public class BGFX {
         return nbgfx_create_texture_cube((short)_size, _hasMips, (short)_numLayers, _format, _flags, memAddressSafe(_mem), _external);
     }
 
+    // --- [ bgfx_alloc_transient_texture_2d ] ---
+
+    /** {@code bgfx_texture_handle_t bgfx_alloc_transient_texture_2d(uint16_t _width, uint16_t _height, bool _hasMips, uint16_t _numLayers, bgfx_texture_format_t _format, uint64_t _flags)} */
+    public static @NativeType("bgfx_texture_handle_t") short bgfx_alloc_transient_texture_2d(@NativeType("uint16_t") int _width, @NativeType("uint16_t") int _height, @NativeType("bool") boolean _hasMips, @NativeType("uint16_t") int _numLayers, @NativeType("bgfx_texture_format_t") int _format, @NativeType("uint64_t") long _flags) {
+        return $.alloc_transient_texture_2d((short)_width, (short)_height, _hasMips, (short)_numLayers, _format, _flags);
+    }
+
+    // --- [ bgfx_alloc_transient_texture_3d ] ---
+
+    /** {@code bgfx_texture_handle_t bgfx_alloc_transient_texture_3d(uint16_t _width, uint16_t _height, uint16_t _depth, bool _hasMips, bgfx_texture_format_t _format, uint64_t _flags)} */
+    public static @NativeType("bgfx_texture_handle_t") short bgfx_alloc_transient_texture_3d(@NativeType("uint16_t") int _width, @NativeType("uint16_t") int _height, @NativeType("uint16_t") int _depth, @NativeType("bool") boolean _hasMips, @NativeType("bgfx_texture_format_t") int _format, @NativeType("uint64_t") long _flags) {
+        return $.alloc_transient_texture_3d((short)_width, (short)_height, (short)_depth, _hasMips, _format, _flags);
+    }
+
+    // --- [ bgfx_alloc_transient_texture_cube ] ---
+
+    /** {@code bgfx_texture_handle_t bgfx_alloc_transient_texture_cube(uint16_t _size, bool _hasMips, uint16_t _numLayers, bgfx_texture_format_t _format, uint64_t _flags)} */
+    public static @NativeType("bgfx_texture_handle_t") short bgfx_alloc_transient_texture_cube(@NativeType("uint16_t") int _size, @NativeType("bool") boolean _hasMips, @NativeType("uint16_t") int _numLayers, @NativeType("bgfx_texture_format_t") int _format, @NativeType("uint64_t") long _flags) {
+        return $.alloc_transient_texture_cube((short)_size, _hasMips, (short)_numLayers, _format, _flags);
+    }
+
     // --- [ bgfx_update_texture_2d ] ---
 
     /** {@code void bgfx_update_texture_2d(bgfx_texture_handle_t _handle, uint16_t _layer, uint8_t _mip, uint16_t _x, uint16_t _y, uint16_t _width, uint16_t _height, bgfx_memory_t const * _mem, uint16_t _pitch)} */
@@ -1968,11 +2083,32 @@ public class BGFX {
         return $.create_frame_buffer_from_attachment((byte)_attachment.remaining(), _attachment.address(), _destroyTextures);
     }
 
-    // --- [ bgfx_create_frame_buffer_from_nwh ] ---
+    // --- [ bgfx_alloc_transient_frame_buffer_from_handles ] ---
 
-    /** {@code bgfx_frame_buffer_handle_t bgfx_create_frame_buffer_from_nwh(void * _nwh, uint16_t _width, uint16_t _height, bgfx_texture_format_t _format, bgfx_texture_format_t _depthFormat)} */
-    public static @NativeType("bgfx_frame_buffer_handle_t") short bgfx_create_frame_buffer_from_nwh(@NativeType("void *") long _nwh, @NativeType("uint16_t") int _width, @NativeType("uint16_t") int _height, @NativeType("bgfx_texture_format_t") int _format, @NativeType("bgfx_texture_format_t") int _depthFormat) {
-        return $.create_frame_buffer_from_nwh(_nwh, (short)_width, (short)_height, _format, _depthFormat);
+    /** {@code bgfx_frame_buffer_handle_t bgfx_alloc_transient_frame_buffer_from_handles(uint8_t _num, bgfx_texture_handle_t const * _handles)} */
+    public static @NativeType("bgfx_frame_buffer_handle_t") short bgfx_alloc_transient_frame_buffer_from_handles(@NativeType("bgfx_texture_handle_t const *") ShortBuffer _handles) {
+        return $.alloc_transient_frame_buffer_from_handles((byte)_handles.remaining(), memAddress(_handles));
+    }
+
+    // --- [ bgfx_alloc_transient_frame_buffer_from_attachment ] ---
+
+    /** {@code bgfx_frame_buffer_handle_t bgfx_alloc_transient_frame_buffer_from_attachment(uint8_t _num, bgfx_attachment_t const * _attachment)} */
+    public static @NativeType("bgfx_frame_buffer_handle_t") short bgfx_alloc_transient_frame_buffer_from_attachment(@NativeType("bgfx_attachment_t const *") BGFXAttachment.Buffer _attachment) {
+        return $.alloc_transient_frame_buffer_from_attachment((byte)_attachment.remaining(), _attachment.address());
+    }
+
+    // --- [ bgfx_create_frame_buffer_from_swap_chain ] ---
+
+    /** {@code bgfx_frame_buffer_handle_t bgfx_create_frame_buffer_from_swap_chain(bgfx_swap_chain_t const * _desc)} */
+    public static @NativeType("bgfx_frame_buffer_handle_t") short bgfx_create_frame_buffer_from_swap_chain(@NativeType("bgfx_swap_chain_t const *") BGFXSwapChain _desc) {
+        return $.create_frame_buffer_from_swap_chain(_desc.address());
+    }
+
+    // --- [ bgfx_update_swap_chain ] ---
+
+    /** {@code void bgfx_update_swap_chain(bgfx_frame_buffer_handle_t _handle, bgfx_swap_chain_t const * _desc)} */
+    public static void bgfx_update_swap_chain(@NativeType("bgfx_frame_buffer_handle_t") short _handle, @NativeType("bgfx_swap_chain_t const *") BGFXSwapChain _desc) {
+        $.update_swap_chain(_handle, _desc.address());
     }
 
     // --- [ bgfx_set_frame_buffer_name ] ---
@@ -2139,9 +2275,9 @@ public class BGFX {
 
     // --- [ bgfx_set_view_rect ] ---
 
-    /** {@code void bgfx_set_view_rect(bgfx_view_id_t _id, int16_t _x, int16_t _y, uint16_t _width, uint16_t _height)} */
-    public static void bgfx_set_view_rect(@NativeType("bgfx_view_id_t") int _id, @NativeType("int16_t") int _x, @NativeType("int16_t") int _y, @NativeType("uint16_t") int _width, @NativeType("uint16_t") int _height) {
-        $.set_view_rect((short)_id, (short)_x, (short)_y, (short)_width, (short)_height);
+    /** {@code void bgfx_set_view_rect(bgfx_view_id_t _id, int16_t _x, int16_t _y, uint16_t _width, uint16_t _height, float _minDepth, float _maxDepth)} */
+    public static void bgfx_set_view_rect(@NativeType("bgfx_view_id_t") int _id, @NativeType("int16_t") int _x, @NativeType("int16_t") int _y, @NativeType("uint16_t") int _width, @NativeType("uint16_t") int _height, float _minDepth, float _maxDepth) {
+        $.set_view_rect((short)_id, (short)_x, (short)_y, (short)_width, (short)_height, _minDepth, _maxDepth);
     }
 
     // --- [ bgfx_set_view_rect_ratio ] ---
@@ -2156,6 +2292,20 @@ public class BGFX {
     /** {@code void bgfx_set_view_scissor(bgfx_view_id_t _id, uint16_t _x, uint16_t _y, uint16_t _width, uint16_t _height)} */
     public static void bgfx_set_view_scissor(@NativeType("bgfx_view_id_t") int _id, @NativeType("uint16_t") int _x, @NativeType("uint16_t") int _y, @NativeType("uint16_t") int _width, @NativeType("uint16_t") int _height) {
         $.set_view_scissor((short)_id, (short)_x, (short)_y, (short)_width, (short)_height);
+    }
+
+    // --- [ bgfx_set_view_depth_bias ] ---
+
+    /** {@code void bgfx_set_view_depth_bias(bgfx_view_id_t _id, int32_t _constant, float _slopeScale, float _clamp)} */
+    public static void bgfx_set_view_depth_bias(@NativeType("bgfx_view_id_t") int _id, @NativeType("int32_t") int _constant, float _slopeScale, float _clamp) {
+        $.set_view_depth_bias((short)_id, _constant, _slopeScale, _clamp);
+    }
+
+    // --- [ bgfx_set_view_sample_mask ] ---
+
+    /** {@code void bgfx_set_view_sample_mask(bgfx_view_id_t _id, uint32_t _mask)} */
+    public static void bgfx_set_view_sample_mask(@NativeType("bgfx_view_id_t") int _id, @NativeType("uint32_t") int _mask) {
+        $.set_view_sample_mask((short)_id, _mask);
     }
 
     // --- [ bgfx_set_view_clear ] ---
@@ -2285,6 +2435,13 @@ public class BGFX {
         $.encoder_set_stencil(_this, _fstencil, _bstencil);
     }
 
+    // --- [ bgfx_encoder_set_sample_mask ] ---
+
+    /** {@code void bgfx_encoder_set_sample_mask(bgfx_encoder_t * _this, uint32_t _mask)} */
+    public static void bgfx_encoder_set_sample_mask(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint32_t") int _mask) {
+        $.encoder_set_sample_mask(_this, _mask);
+    }
+
     // --- [ bgfx_encoder_set_scissor ] ---
 
     /** {@code uint16_t bgfx_encoder_set_scissor(bgfx_encoder_t * _this, uint16_t _x, uint16_t _y, uint16_t _width, uint16_t _height)} */
@@ -2297,6 +2454,20 @@ public class BGFX {
     /** {@code void bgfx_encoder_set_scissor_cached(bgfx_encoder_t * _this, uint16_t _cache)} */
     public static void bgfx_encoder_set_scissor_cached(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint16_t") int _cache) {
         $.encoder_set_scissor_cached(_this, (short)_cache);
+    }
+
+    // --- [ bgfx_encoder_set_depth_control ] ---
+
+    /** {@code uint16_t bgfx_encoder_set_depth_control(bgfx_encoder_t * _this, int32_t _constant, float _slopeScale, float _clamp, bool _depthClamp)} */
+    public static @NativeType("uint16_t") short bgfx_encoder_set_depth_control(@NativeType("bgfx_encoder_t *") long _this, @NativeType("int32_t") int _constant, float _slopeScale, float _clamp, @NativeType("bool") boolean _depthClamp) {
+        return $.encoder_set_depth_control(_this, _constant, _slopeScale, _clamp, _depthClamp);
+    }
+
+    // --- [ bgfx_encoder_set_depth_control_cached ] ---
+
+    /** {@code void bgfx_encoder_set_depth_control_cached(bgfx_encoder_t * _this, uint16_t _cache)} */
+    public static void bgfx_encoder_set_depth_control_cached(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint16_t") int _cache) {
+        $.encoder_set_depth_control_cached(_this, (short)_cache);
     }
 
     // --- [ bgfx_encoder_set_transform ] ---
@@ -2355,6 +2526,38 @@ public class BGFX {
     /** {@code void bgfx_encoder_set_uniform(bgfx_encoder_t * _this, bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
     public static void bgfx_encoder_set_uniform(@NativeType("bgfx_encoder_t *") long _this, @NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") DoubleBuffer _value, @NativeType("uint16_t") int _num) {
         $.encoder_set_uniform(_this, _handle, memAddress(_value), (short)_num);
+    }
+
+    // --- [ bgfx_encoder_set_uniform_ref ] ---
+
+    /** {@code void bgfx_encoder_set_uniform_ref(bgfx_encoder_t * _this, bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_encoder_set_uniform_ref(@NativeType("bgfx_encoder_t *") long _this, @NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") ByteBuffer _value, @NativeType("uint16_t") int _num) {
+        $.encoder_set_uniform_ref(_this, _handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_encoder_set_uniform_ref(bgfx_encoder_t * _this, bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_encoder_set_uniform_ref(@NativeType("bgfx_encoder_t *") long _this, @NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") ShortBuffer _value, @NativeType("uint16_t") int _num) {
+        $.encoder_set_uniform_ref(_this, _handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_encoder_set_uniform_ref(bgfx_encoder_t * _this, bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_encoder_set_uniform_ref(@NativeType("bgfx_encoder_t *") long _this, @NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") IntBuffer _value, @NativeType("uint16_t") int _num) {
+        $.encoder_set_uniform_ref(_this, _handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_encoder_set_uniform_ref(bgfx_encoder_t * _this, bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_encoder_set_uniform_ref(@NativeType("bgfx_encoder_t *") long _this, @NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") LongBuffer _value, @NativeType("uint16_t") int _num) {
+        $.encoder_set_uniform_ref(_this, _handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_encoder_set_uniform_ref(bgfx_encoder_t * _this, bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_encoder_set_uniform_ref(@NativeType("bgfx_encoder_t *") long _this, @NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") FloatBuffer _value, @NativeType("uint16_t") int _num) {
+        $.encoder_set_uniform_ref(_this, _handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_encoder_set_uniform_ref(bgfx_encoder_t * _this, bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_encoder_set_uniform_ref(@NativeType("bgfx_encoder_t *") long _this, @NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") DoubleBuffer _value, @NativeType("uint16_t") int _num) {
+        $.encoder_set_uniform_ref(_this, _handle, memAddress(_value), (short)_num);
     }
 
     // --- [ bgfx_set_view_uniform ] ---
@@ -2560,9 +2763,9 @@ public class BGFX {
 
     // --- [ bgfx_encoder_set_texture_view ] ---
 
-    /** {@code void bgfx_encoder_set_texture_view(bgfx_encoder_t * _this, uint8_t _stage, bgfx_uniform_handle_t _sampler, bgfx_texture_handle_t _handle, uint16_t _firstLayer, uint16_t _numLayers, uint8_t _firstMip, uint8_t _numMips, uint32_t _flags)} */
-    public static void bgfx_encoder_set_texture_view(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_uniform_handle_t") short _sampler, @NativeType("bgfx_texture_handle_t") short _handle, @NativeType("uint16_t") int _firstLayer, @NativeType("uint16_t") int _numLayers, @NativeType("uint8_t") int _firstMip, @NativeType("uint8_t") int _numMips, @NativeType("uint32_t") int _flags) {
-        $.encoder_set_texture_view(_this, (byte)_stage, _sampler, _handle, (short)_firstLayer, (short)_numLayers, (byte)_firstMip, (byte)_numMips, _flags);
+    /** {@code void bgfx_encoder_set_texture_view(bgfx_encoder_t * _this, uint8_t _stage, bgfx_uniform_handle_t _sampler, bgfx_texture_handle_t _handle, uint16_t _firstLayer, uint16_t _numLayers, uint8_t _firstMip, uint8_t _numMips, uint32_t _flags, uint8_t _lodMin, uint8_t _lodMax)} */
+    public static void bgfx_encoder_set_texture_view(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_uniform_handle_t") short _sampler, @NativeType("bgfx_texture_handle_t") short _handle, @NativeType("uint16_t") int _firstLayer, @NativeType("uint16_t") int _numLayers, @NativeType("uint8_t") int _firstMip, @NativeType("uint8_t") int _numMips, @NativeType("uint32_t") int _flags, @NativeType("uint8_t") int _lodMin, @NativeType("uint8_t") int _lodMax) {
+        $.encoder_set_texture_view(_this, (byte)_stage, _sampler, _handle, (short)_firstLayer, (short)_numLayers, (byte)_firstMip, (byte)_numMips, _flags, (byte)_lodMin, (byte)_lodMax);
     }
 
     // --- [ bgfx_encoder_touch ] ---
@@ -2602,30 +2805,30 @@ public class BGFX {
 
     // --- [ bgfx_encoder_set_compute_index_buffer ] ---
 
-    /** {@code void bgfx_encoder_set_compute_index_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_index_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_encoder_set_compute_index_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.encoder_set_compute_index_buffer(_this, (byte)_stage, _handle, _access);
+    /** {@code void bgfx_encoder_set_compute_index_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_index_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_encoder_set_compute_index_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.encoder_set_compute_index_buffer(_this, (byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_encoder_set_compute_vertex_buffer ] ---
 
-    /** {@code void bgfx_encoder_set_compute_vertex_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_vertex_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_encoder_set_compute_vertex_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.encoder_set_compute_vertex_buffer(_this, (byte)_stage, _handle, _access);
+    /** {@code void bgfx_encoder_set_compute_vertex_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_vertex_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_encoder_set_compute_vertex_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.encoder_set_compute_vertex_buffer(_this, (byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_encoder_set_compute_dynamic_index_buffer ] ---
 
-    /** {@code void bgfx_encoder_set_compute_dynamic_index_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_dynamic_index_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_encoder_set_compute_dynamic_index_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.encoder_set_compute_dynamic_index_buffer(_this, (byte)_stage, _handle, _access);
+    /** {@code void bgfx_encoder_set_compute_dynamic_index_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_dynamic_index_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_encoder_set_compute_dynamic_index_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.encoder_set_compute_dynamic_index_buffer(_this, (byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_encoder_set_compute_dynamic_vertex_buffer ] ---
 
-    /** {@code void bgfx_encoder_set_compute_dynamic_vertex_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_dynamic_vertex_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_encoder_set_compute_dynamic_vertex_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.encoder_set_compute_dynamic_vertex_buffer(_this, (byte)_stage, _handle, _access);
+    /** {@code void bgfx_encoder_set_compute_dynamic_vertex_buffer(bgfx_encoder_t * _this, uint8_t _stage, bgfx_dynamic_vertex_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_encoder_set_compute_dynamic_vertex_buffer(@NativeType("bgfx_encoder_t *") long _this, @NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.encoder_set_compute_dynamic_vertex_buffer(_this, (byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_encoder_set_compute_indirect_buffer ] ---
@@ -2762,6 +2965,13 @@ public class BGFX {
         $.set_stencil(_fstencil, _bstencil);
     }
 
+    // --- [ bgfx_set_sample_mask ] ---
+
+    /** {@code void bgfx_set_sample_mask(uint32_t _mask)} */
+    public static void bgfx_set_sample_mask(@NativeType("uint32_t") int _mask) {
+        $.set_sample_mask(_mask);
+    }
+
     // --- [ bgfx_set_scissor ] ---
 
     /** {@code uint16_t bgfx_set_scissor(uint16_t _x, uint16_t _y, uint16_t _width, uint16_t _height)} */
@@ -2774,6 +2984,20 @@ public class BGFX {
     /** {@code void bgfx_set_scissor_cached(uint16_t _cache)} */
     public static void bgfx_set_scissor_cached(@NativeType("uint16_t") int _cache) {
         $.set_scissor_cached((short)_cache);
+    }
+
+    // --- [ bgfx_set_depth_control ] ---
+
+    /** {@code uint16_t bgfx_set_depth_control(int32_t _constant, float _slopeScale, float _clamp, bool _depthClamp)} */
+    public static @NativeType("uint16_t") short bgfx_set_depth_control(@NativeType("int32_t") int _constant, float _slopeScale, float _clamp, @NativeType("bool") boolean _depthClamp) {
+        return $.set_depth_control(_constant, _slopeScale, _clamp, _depthClamp);
+    }
+
+    // --- [ bgfx_set_depth_control_cached ] ---
+
+    /** {@code void bgfx_set_depth_control_cached(uint16_t _cache)} */
+    public static void bgfx_set_depth_control_cached(@NativeType("uint16_t") int _cache) {
+        $.set_depth_control_cached((short)_cache);
     }
 
     // --- [ bgfx_set_transform ] ---
@@ -2832,6 +3056,38 @@ public class BGFX {
     /** {@code void bgfx_set_uniform(bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
     public static void bgfx_set_uniform(@NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") DoubleBuffer _value, @NativeType("uint16_t") int _num) {
         $.set_uniform(_handle, memAddress(_value), (short)_num);
+    }
+
+    // --- [ bgfx_set_uniform_ref ] ---
+
+    /** {@code void bgfx_set_uniform_ref(bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_set_uniform_ref(@NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") ByteBuffer _value, @NativeType("uint16_t") int _num) {
+        $.set_uniform_ref(_handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_set_uniform_ref(bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_set_uniform_ref(@NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") ShortBuffer _value, @NativeType("uint16_t") int _num) {
+        $.set_uniform_ref(_handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_set_uniform_ref(bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_set_uniform_ref(@NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") IntBuffer _value, @NativeType("uint16_t") int _num) {
+        $.set_uniform_ref(_handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_set_uniform_ref(bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_set_uniform_ref(@NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") LongBuffer _value, @NativeType("uint16_t") int _num) {
+        $.set_uniform_ref(_handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_set_uniform_ref(bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_set_uniform_ref(@NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") FloatBuffer _value, @NativeType("uint16_t") int _num) {
+        $.set_uniform_ref(_handle, memAddress(_value), (short)_num);
+    }
+
+    /** {@code void bgfx_set_uniform_ref(bgfx_uniform_handle_t _handle, void const * _value, uint16_t _num)} */
+    public static void bgfx_set_uniform_ref(@NativeType("bgfx_uniform_handle_t") short _handle, @NativeType("void const *") DoubleBuffer _value, @NativeType("uint16_t") int _num) {
+        $.set_uniform_ref(_handle, memAddress(_value), (short)_num);
     }
 
     // --- [ bgfx_set_index_buffer ] ---
@@ -2973,9 +3229,9 @@ public class BGFX {
 
     // --- [ bgfx_set_texture_view ] ---
 
-    /** {@code void bgfx_set_texture_view(uint8_t _stage, bgfx_uniform_handle_t _sampler, bgfx_texture_handle_t _handle, uint16_t _firstLayer, uint16_t _numLayers, uint8_t _firstMip, uint8_t _numMips, uint32_t _flags)} */
-    public static void bgfx_set_texture_view(@NativeType("uint8_t") int _stage, @NativeType("bgfx_uniform_handle_t") short _sampler, @NativeType("bgfx_texture_handle_t") short _handle, @NativeType("uint16_t") int _firstLayer, @NativeType("uint16_t") int _numLayers, @NativeType("uint8_t") int _firstMip, @NativeType("uint8_t") int _numMips, @NativeType("uint32_t") int _flags) {
-        $.set_texture_view((byte)_stage, _sampler, _handle, (short)_firstLayer, (short)_numLayers, (byte)_firstMip, (byte)_numMips, _flags);
+    /** {@code void bgfx_set_texture_view(uint8_t _stage, bgfx_uniform_handle_t _sampler, bgfx_texture_handle_t _handle, uint16_t _firstLayer, uint16_t _numLayers, uint8_t _firstMip, uint8_t _numMips, uint32_t _flags, uint8_t _lodMin, uint8_t _lodMax)} */
+    public static void bgfx_set_texture_view(@NativeType("uint8_t") int _stage, @NativeType("bgfx_uniform_handle_t") short _sampler, @NativeType("bgfx_texture_handle_t") short _handle, @NativeType("uint16_t") int _firstLayer, @NativeType("uint16_t") int _numLayers, @NativeType("uint8_t") int _firstMip, @NativeType("uint8_t") int _numMips, @NativeType("uint32_t") int _flags, @NativeType("uint8_t") int _lodMin, @NativeType("uint8_t") int _lodMax) {
+        $.set_texture_view((byte)_stage, _sampler, _handle, (short)_firstLayer, (short)_numLayers, (byte)_firstMip, (byte)_numMips, _flags, (byte)_lodMin, (byte)_lodMax);
     }
 
     // --- [ bgfx_touch ] ---
@@ -3015,30 +3271,30 @@ public class BGFX {
 
     // --- [ bgfx_set_compute_index_buffer ] ---
 
-    /** {@code void bgfx_set_compute_index_buffer(uint8_t _stage, bgfx_index_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_set_compute_index_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.set_compute_index_buffer((byte)_stage, _handle, _access);
+    /** {@code void bgfx_set_compute_index_buffer(uint8_t _stage, bgfx_index_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_set_compute_index_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.set_compute_index_buffer((byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_set_compute_vertex_buffer ] ---
 
-    /** {@code void bgfx_set_compute_vertex_buffer(uint8_t _stage, bgfx_vertex_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_set_compute_vertex_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.set_compute_vertex_buffer((byte)_stage, _handle, _access);
+    /** {@code void bgfx_set_compute_vertex_buffer(uint8_t _stage, bgfx_vertex_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_set_compute_vertex_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.set_compute_vertex_buffer((byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_set_compute_dynamic_index_buffer ] ---
 
-    /** {@code void bgfx_set_compute_dynamic_index_buffer(uint8_t _stage, bgfx_dynamic_index_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_set_compute_dynamic_index_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.set_compute_dynamic_index_buffer((byte)_stage, _handle, _access);
+    /** {@code void bgfx_set_compute_dynamic_index_buffer(uint8_t _stage, bgfx_dynamic_index_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_set_compute_dynamic_index_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_index_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.set_compute_dynamic_index_buffer((byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_set_compute_dynamic_vertex_buffer ] ---
 
-    /** {@code void bgfx_set_compute_dynamic_vertex_buffer(uint8_t _stage, bgfx_dynamic_vertex_buffer_handle_t _handle, bgfx_access_t _access)} */
-    public static void bgfx_set_compute_dynamic_vertex_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access) {
-        $.set_compute_dynamic_vertex_buffer((byte)_stage, _handle, _access);
+    /** {@code void bgfx_set_compute_dynamic_vertex_buffer(uint8_t _stage, bgfx_dynamic_vertex_buffer_handle_t _handle, bgfx_access_t _access, uint32_t _offset, uint32_t _size)} */
+    public static void bgfx_set_compute_dynamic_vertex_buffer(@NativeType("uint8_t") int _stage, @NativeType("bgfx_dynamic_vertex_buffer_handle_t") short _handle, @NativeType("bgfx_access_t") int _access, @NativeType("uint32_t") int _offset, @NativeType("uint32_t") int _size) {
+        $.set_compute_dynamic_vertex_buffer((byte)_stage, _handle, _access, _offset, _size);
     }
 
     // --- [ bgfx_set_compute_indirect_buffer ] ---
@@ -3221,6 +3477,13 @@ public class BGFX {
     /** {@code uint32_t BGFX_STENCIL_FUNC_RMASK(uint32_t _mask)} */
     public static @NativeType("uint32_t") int BGFX_STENCIL_FUNC_RMASK(@NativeType("uint32_t") int _mask) {
         return (_mask << BGFX_STENCIL_FUNC_RMASK_SHIFT) & BGFX_STENCIL_FUNC_RMASK_MASK;
+    }
+
+    // --- [ BGFX_TEXTURE_MIP_COUNT ] ---
+
+    /** {@code uint64_t BGFX_TEXTURE_MIP_COUNT(uint32_t _count)} */
+    public static @NativeType("uint64_t") long BGFX_TEXTURE_MIP_COUNT(@NativeType("uint32_t") int _count) {
+        return ((long)_count << BGFX_TEXTURE_MIP_COUNT_SHIFT) & BGFX_TEXTURE_MIP_COUNT_MASK;
     }
 
     // --- [ BGFX_SAMPLER_BORDER_COLOR ] ---

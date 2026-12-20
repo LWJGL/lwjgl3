@@ -83,21 +83,15 @@ public final class ExampleBGFX extends Demo {
 
         var DEMO_MSAA = args.length != 0 && "msaa".equalsIgnoreCase(args[0]);
 
-        glfwSetFramebufferSizeCallback(window, (_, w, h) -> {
-            framebufferWidth = w;
-            framebufferHeight = h;
-            bgfx_reset(
-                w, h,
-                DEMO_MSAA ? BGFX_RESET_MSAA_X8 : BGFX_RESET_NONE,
-                BGFX_TEXTURE_FORMAT_UNKNOWN
-            );
-        });
         glfwSetWindowContentScaleCallback(window, (_, xscale, yscale) -> {
             contentScaleX = xscale;
             contentScaleY = yscale;
         });
 
-        try (var stack = stackPush()) {
+        try (var stack = stackPush();
+             var fatal = BGFXFatalCallback.create((_, _, _, _, message) -> System.err.println(memUTF8(message)));
+             var trace = BGFXTraceVarArgsCallback.create((_, _, _, _, _) -> { /* intentionally empty */ });
+             var screenShot = BGFXScreenShotCallback.create(ExampleBGFX::screenShot)) {
             var fw = stack.mallocInt(1);
             var fh = stack.mallocInt(1);
             var sx = stack.mallocFloat(1);
@@ -114,77 +108,60 @@ public final class ExampleBGFX extends Demo {
             var init = BGFXInit.malloc(stack);
             bgfx_init_ctor(init);
             init
-                .callback(BGFXCallbackInterface.calloc()
-                    .vtbl(BGFXCallbackVtbl.calloc()
-                        .fatal((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
-                        .trace_vargs((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
-                        .profiler_begin((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
-                        .profiler_begin_literal((_, _, _, _, _) -> { throw new UnsupportedOperationException(); })
-                        .profiler_end(_ -> { throw new UnsupportedOperationException(); })
-                        .cache_read_size((_, _) -> 0)
-                        .cache_read((_, _, _, _) -> false)
-                        .cache_write((_, _, _, _) -> { /* intentionally empty */ })
-                        .screen_shot((_, _filePath, _width, _height, _pitch, _, _data, _size, _yflip) -> {
-                            var image = memByteBuffer(_data, _size);
-
-                            // convert BGRA to RGBA
-                            for (var y = 0; y < _height; y++) {
-                                var index = y * _pitch;
-                                for (var x = 0; x < _width; x++) {
-                                    var b = image.get(index);
-                                    image.put(index, image.get(index + 2));
-                                    image.put(index + 2, b);
-                                    index += 4;
-                                }
-                            }
-
-                            if (premult) {
-                                unpremultiplyAlpha(image, _width, _height, _pitch);
-                            } else {
-                                setAlpha(image, _width, _height, _pitch, (byte)255);
-                            }
-                            if (!_yflip) {
-                                flipHorizontal(image, _width, _height, _pitch);
-                            }
-
-                            STBImageWrite.$.write_png(_filePath, _width, _height, 4, _data, _pitch);
-                        })
-                        .capture_begin((_, _, _, _, _, _) -> { throw new UnsupportedOperationException(); })
-                        .capture_frame((_, _, _) -> { throw new UnsupportedOperationException(); })
-                        .capture_end(_ -> { throw new UnsupportedOperationException(); })
-                    )
-                )
+                .callback(BGFXCallbackInterface.malloc(stack)
+                    .vtbl(BGFXCallbackVtbl.calloc(stack)
+                        .fatal(fatal)
+                        .trace_vargs(trace)
+                        .screen_shot(screenShot)))
                 //.type(BGFX_RENDERER_TYPE_DIRECT3D12)
-                .resolution(it -> it
+                .swapChain(it -> it
                     .width(framebufferWidth)
                     .height(framebufferHeight)
-                    .reset(DEMO_MSAA ? BGFX_RESET_MSAA_X8 : BGFX_RESET_NONE));
+                    .flags(DEMO_MSAA ? BGFX_SWAP_CHAIN_MSAA_X8 : BGFX_SWAP_CHAIN_NONE));
 
             switch (Platform.get()) {
                 case FREEBSD, LINUX -> {
                     if (glfwGetPlatform() == GLFW_PLATFORM_WAYLAND) {
-                        init.platformData()
+                        init.swapChain()
                             .ndt(GLFWNativeWayland.glfwGetWaylandDisplay())
-                            .nwh(GLFWNativeWayland.glfwGetWaylandWindow(window))
-                            .type(BGFX_NATIVE_WINDOW_HANDLE_TYPE_WAYLAND);
+                            .nwh(GLFWNativeWayland.glfwGetWaylandWindow(window));
+                        init.platformData().type(BGFX_NATIVE_WINDOW_HANDLE_TYPE_WAYLAND);
                     } else {
-                        init.platformData()
+                        init.swapChain()
                             .ndt(GLFWNativeX11.glfwGetX11Display())
                             .nwh(GLFWNativeX11.glfwGetX11Window(window));
                     }
                 }
-                case MACOSX -> init.platformData().nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
-                case WINDOWS -> init.platformData().nwh(GLFWNativeWin32.glfwGetWin32Window(window));
+                case MACOSX -> init.swapChain().nwh(GLFWNativeCocoa.glfwGetCocoaWindow(window));
+                case WINDOWS -> init.swapChain().nwh(GLFWNativeWin32.glfwGetWin32Window(window));
             }
 
             if (!bgfx_init(init)) {
                 throw new RuntimeException("Error initializing bgfx renderer");
             }
-            System.out.println("bgfx renderer: " + bgfx_get_renderer_name(bgfx_get_renderer_type()));
+            try {
+                var swapChain = init.swapChain();
+                glfwSetFramebufferSizeCallback(window, (_, w, h) -> {
+                    framebufferWidth = w;
+                    framebufferHeight = h;
+                    bgfx_reset(BGFX_RESET_NONE, swapChain.width(w).height(h));
+                });
+                System.out.println("bgfx renderer: " + bgfx_get_renderer_name(bgfx_get_renderer_type()));
+                run(window, DEMO_MSAA);
+            } finally {
+                bgfx_shutdown();
+            }
+        } finally {
+            glfwFreeCallbacks(window);
+            glfwTerminate();
+            Objects.requireNonNull(glfwSetErrorCallback(null)).free();
         }
+    }
+
+    private static void run(long window, boolean msaa) {
         bgfx_set_view_mode(0, BGFX_VIEW_MODE_SEQUENTIAL);
 
-        var vg = nvgCreate(!DEMO_MSAA, 0);
+        var vg = nvgCreate(!msaa, 0);
         if (vg == NULL) {
             throw new RuntimeException("Could not init nanovg.");
         }
@@ -239,12 +216,32 @@ public final class ExampleBGFX extends Demo {
         freeDemoData(vg, data);
 
         nvgDelete(vg);
+    }
 
-        bgfx_shutdown();
+    private static void screenShot(long self, long filePath, int width, int height, int pitch, int format, long data, int size, boolean yflip) {
+        var image = memByteBuffer(data, size);
 
-        glfwFreeCallbacks(window);
-        glfwTerminate();
-        Objects.requireNonNull(glfwSetErrorCallback(null)).free();
+        // convert BGRA to RGBA
+        for (var y = 0; y < height; y++) {
+            var index = y * pitch;
+            for (var x = 0; x < width; x++) {
+                var b = image.get(index);
+                image.put(index, image.get(index + 2));
+                image.put(index + 2, b);
+                index += 4;
+            }
+        }
+
+        if (premult) {
+            unpremultiplyAlpha(image, width, height, pitch);
+        } else {
+            setAlpha(image, width, height, pitch, (byte)255);
+        }
+        if (!yflip) {
+            flipHorizontal(image, width, height, pitch);
+        }
+
+        STBImageWrite.$.write_png(filePath, width, height, 4, data, pitch);
     }
 
     private static int RGBA(float r, float g, float b, float a) {

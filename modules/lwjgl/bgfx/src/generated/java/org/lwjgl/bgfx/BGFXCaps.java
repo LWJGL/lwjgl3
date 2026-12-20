@@ -27,6 +27,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     uint8_t numGPUs;
  *     {@link BGFXCapsGPU bgfx_caps_gpu_t} gpu[4];
  *     {@link BGFXCapsLimits bgfx_caps_limits_t} limits;
+ *     bool colorSpace[BGFX_COLOR_SPACE_COUNT];
  *     uint32_t formats[BGFX_TEXTURE_FORMAT_COUNT];
  *     uint32_t codecs[BGFX_VIDEO_CODEC_COUNT];
  * }</code></pre>
@@ -51,6 +52,7 @@ public class BGFXCaps extends Struct<BGFXCaps> {
         NUMGPUS,
         GPU,
         LIMITS,
+        COLORSPACE,
         FORMATS,
         CODECS;
 
@@ -68,6 +70,7 @@ public class BGFXCaps extends Struct<BGFXCaps> {
             __member(1),
             __array(BGFXCapsGPU.SIZEOF, BGFXCapsGPU.ALIGNOF, 4),
             __member(BGFXCapsLimits.SIZEOF, BGFXCapsLimits.ALIGNOF),
+            __array(1, BGFX_COLOR_SPACE_COUNT),
             __array(4, BGFX_TEXTURE_FORMAT_COUNT),
             __array(4, BGFX_VIDEO_CODEC_COUNT)
         );
@@ -84,8 +87,9 @@ public class BGFXCaps extends Struct<BGFXCaps> {
         NUMGPUS = layout.offsetof(6);
         GPU = layout.offsetof(7);
         LIMITS = layout.offsetof(8);
-        FORMATS = layout.offsetof(9);
-        CODECS = layout.offsetof(10);
+        COLORSPACE = layout.offsetof(9);
+        FORMATS = layout.offsetof(10);
+        CODECS = layout.offsetof(11);
     }
 
     protected BGFXCaps(long address, @Nullable ByteBuffer container) {
@@ -131,6 +135,10 @@ public class BGFXCaps extends Struct<BGFXCaps> {
     public @NativeType("bgfx_caps_gpu_t") BGFXCapsGPU gpu(int index) { return ngpu(address(), index); }
     /** @return a {@link BGFXCapsLimits} view of the {@code limits} field. */
     public @NativeType("bgfx_caps_limits_t") BGFXCapsLimits limits() { return nlimits(address()); }
+    /** @return a {@link ByteBuffer} view of the {@code colorSpace} field. */
+    public @NativeType("bool[BGFX_COLOR_SPACE_COUNT]") ByteBuffer colorSpace() { return ncolorSpace(address()); }
+    /** @return the value at the specified index of the {@code colorSpace} field. */
+    public @NativeType("bool") boolean colorSpace(int index) { return ncolorSpace(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code formats} field. */
     public @NativeType("uint32_t[BGFX_TEXTURE_FORMAT_COUNT]") IntBuffer formats() { return nformats(address()); }
     /** @return the value at the specified index of the {@code formats} field. */
@@ -174,6 +182,10 @@ public class BGFXCaps extends Struct<BGFXCaps> {
     public static BGFXCapsGPU ngpu(long struct, int index) { return BGFXCapsGPU.create(struct + BGFXCaps.GPU + check(index, Byte.toUnsignedInt(nnumGPUs(struct))) * BGFXCapsGPU.SIZEOF); }
     /** Unsafe version of {@link #limits() limits}. */
     public static BGFXCapsLimits nlimits(long struct) { return BGFXCapsLimits.create(struct + BGFXCaps.LIMITS); }
+    /** Unsafe version of {@link #colorSpace() colorSpace}. */
+    public static ByteBuffer ncolorSpace(long struct) { return memByteBuffer(struct + BGFXCaps.COLORSPACE, BGFX_COLOR_SPACE_COUNT); }
+    /** Unsafe version of {@link #colorSpace(int) colorSpace}. */
+    public static boolean ncolorSpace(long struct, int index) { return memGetByte(struct + BGFXCaps.COLORSPACE + check(index, BGFX_COLOR_SPACE_COUNT) * 1) != 0; }
     /** Unsafe version of {@link #formats() formats}. */
     public static IntBuffer nformats(long struct) { return memIntBuffer(struct + BGFXCaps.FORMATS, BGFX_TEXTURE_FORMAT_COUNT); }
     /** Unsafe version of {@link #formats(int) formats}. */
