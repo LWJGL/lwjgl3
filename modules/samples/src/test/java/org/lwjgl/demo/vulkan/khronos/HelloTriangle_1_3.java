@@ -1181,7 +1181,7 @@ public class HelloTriangle_1_3 extends Demo {
 
         context.surface = window.create_surface(vk_instance);
         var extent = window.getExtent();
-        context.swapchain_dimensions = new SwapchainDimensions(extent.x, extent.y, context.swapchain_dimensions.format());
+        context.swapchain_dimensions = new SwapchainDimensions(extent.x(), extent.y(), context.swapchain_dimensions.format());
 
         if (context.surface == NULL) {
             throw new RuntimeException("Failed to create window surface.");

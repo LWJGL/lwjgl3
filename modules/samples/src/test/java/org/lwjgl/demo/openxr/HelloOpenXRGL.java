@@ -4,7 +4,7 @@
  */
 package org.lwjgl.demo.openxr;
 
-import org.joml.*;
+import org.joml2.*;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.opengl.*;
@@ -778,10 +778,6 @@ public class HelloOpenXRGL {
         return true;
     }
 
-    private static final Matrix4f modelviewMatrix  = new Matrix4f();
-    private static final Matrix4f projectionMatrix = new Matrix4f();
-    private static final Matrix4f viewMatrix       = new Matrix4f();
-
     private static final FloatBuffer mvpMatrix = BufferUtils.createFloatBuffer(16);
 
     private void OpenGLRenderView(XrCompositionLayerProjectionView layerView, XrSwapchainImageOpenGLKHR swapchainImage, int viewIndex) {
@@ -807,31 +803,24 @@ public class HelloOpenXRGL {
         glCullFace(GL_BACK);
         glEnable(GL_DEPTH_TEST);
 
-        var pose        = layerView.pose();
-        var pos         = pose.position$();
-        var orientation = pose.orientation();
-        XRHelper.applyProjectionToMatrix(projectionMatrix.identity(), layerView.fov(), 0.1f, 100f, false);
-        viewMatrix.translationRotateScaleInvert(
-            pos.x(), pos.y(), pos.z(),
-            orientation.x(), orientation.y(), orientation.z(), orientation.w(),
-            1, 1, 1
-        );
+        var projectionMatrix = XRHelper.projectionMatrix(layerView.fov(), 0.1f, 100f, DepthRange.NEGATIVE_ONE_TO_ONE);
+        var viewMatrix       = XRHelper.viewMatrix(layerView.pose());
 
         glDisable(GL_CULL_FACE); // Disable back-face culling so we can see the inside of the world-space cube and backside of the plane
 
         {   // Rotating plane
-            modelviewMatrix.translation(0, 0, -3).rotate((float)-glfwGetTime(), 1, 0, 0);
+            var modelMatrix = Float4x4.makeTranslation(0, 0, -3).rotateX((float)-glfwGetTime());
             glUseProgram(colorShader);
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "projection"), false, projectionMatrix.get(mvpMatrix));
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "view"), false, viewMatrix.get(mvpMatrix));
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelviewMatrix.get(mvpMatrix));
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "projection"), false, projectionMatrix.storeCM(mvpMatrix));
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "view"), false, viewMatrix.storeCM(mvpMatrix));
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelMatrix.storeCM(mvpMatrix));
             glBindVertexArray(quadVAO);
             glDrawArrays(GL_TRIANGLES, 0, 6);
         }
 
         {   // World-space cube
-            modelviewMatrix.identity().scale(10);
-            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelviewMatrix.get(mvpMatrix));
+            var modelMatrix = Float4x4.makeScaling(10);
+            glUniformMatrix4fv(glGetUniformLocation(colorShader, "model"), false, modelMatrix.storeCM(mvpMatrix));
             glBindVertexArray(cubeVAO);
             glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, cubeIndexBuffer);
             glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, 0);

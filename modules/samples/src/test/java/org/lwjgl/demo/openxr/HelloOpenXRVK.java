@@ -4,7 +4,7 @@
  */
 package org.lwjgl.demo.openxr;
 
-import org.joml.*;
+import org.joml2.*;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.openxr.*;
@@ -18,7 +18,7 @@ import java.util.*;
 import java.util.Random;
 import java.util.function.*;
 
-import static org.joml.Math.*;
+import static org.joml2.Math.*;
 import static org.lwjgl.demo.util.IOUtil.*;
 import static org.lwjgl.openxr.EXTDebugUtils.*;
 import static org.lwjgl.openxr.KHRVulkanEnable.*;
@@ -198,7 +198,7 @@ public class HelloOpenXRVK {
 
     // The default value can be used in edge cases where the position tracking of the driver fails right at the start
     // Let's hope it won't be used a lot
-    private Matrix4f lastCameraMatrix = new Matrix4f().perspective(toRadians(70f), 0.7f, 0.01f, 100f, true);
+    private Float4x4 lastCameraMatrix = Float4x4.makePerspective(toRadians(70f), 0.7f, 0.01f, 100f, DepthRange.ZERO_TO_ONE);
 
     private void start() {
         try {
@@ -1760,10 +1760,10 @@ public class HelloOpenXRVK {
     }
 
     private record HandStates(
-        Vector3f leftPosition,
-        Vector3f rightPosition,
-        Quaternionf leftRotation,
-        Quaternionf rightRotation
+        Float3 leftPosition,
+        Float3 rightPosition,
+        FloatQuat leftRotation,
+        FloatQuat rightRotation
     ) { }
 
     private HandStates getHandStates(MemoryStack stack, long time) {
@@ -1788,29 +1788,29 @@ public class HelloOpenXRVK {
         xrCheck(xrLocateSpace(xrLeftHandSpace, renderSpace, time, leftHandLocation), "LocateSpace");
         xrCheck(xrLocateSpace(xrRightHandSpace, renderSpace, time, rightHandLocation), "LocateSpace");
 
-        Vector3f leftHandPosition  = null;
-        Vector3f rightHandPosition = null;
+        Float3 leftHandPosition  = null;
+        Float3 rightHandPosition = null;
 
         if ((leftHandLocation.locationFlags() & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0) {
             var pos = leftHandLocation.pose().position$();
-            leftHandPosition = new Vector3f(pos.x(), pos.y(), pos.z());
+            leftHandPosition = new Float3(pos.x(), pos.y(), pos.z());
         }
         if ((rightHandLocation.locationFlags() & XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0) {
             var pos = rightHandLocation.pose().position$();
-            rightHandPosition = new Vector3f(pos.x(), pos.y(), pos.z());
+            rightHandPosition = new Float3(pos.x(), pos.y(), pos.z());
         }
 
-        Quaternionf leftHandRotation  = null;
-        Quaternionf rightHandRotation = null;
+        FloatQuat leftHandRotation  = null;
+        FloatQuat rightHandRotation = null;
 
         if ((leftHandLocation.locationFlags() & XR_SPACE_LOCATION_ORIENTATION_VALID_BIT) != 0) {
             var rot = leftHandLocation.pose().orientation();
-            leftHandRotation = new Quaternionf(rot.x(), rot.y(), rot.z(), rot.w());
+            leftHandRotation = new FloatQuat(rot.x(), rot.y(), rot.z(), rot.w());
         }
 
         if ((rightHandLocation.locationFlags() & XR_SPACE_LOCATION_ORIENTATION_VALID_BIT) != 0) {
             var rot = rightHandLocation.pose().orientation();
-            rightHandRotation = new Quaternionf(rot.x(), rot.y(), rot.z(), rot.w());
+            rightHandRotation = new FloatQuat(rot.x(), rot.y(), rot.z(), rot.w());
         }
 
         return new HandStates(leftHandPosition, rightHandPosition, leftHandRotation, rightHandRotation);
@@ -1894,21 +1894,21 @@ public class HelloOpenXRVK {
 
                         var handStates = getHandStates(stack, frameState.predictedDisplayTime());
 
-                        Matrix4f leftHandMatrix = null;
+                        Float4x4 leftHandMatrix = null;
                         if (handStates.leftPosition != null) {
-                            leftHandMatrix = new Matrix4f().translate(handStates.leftPosition);
+                            leftHandMatrix = Float4x4.makeTranslation(handStates.leftPosition);
 
                             if (handStates.leftRotation != null) {
-                                leftHandMatrix.rotate(handStates.leftRotation);
+                                leftHandMatrix = leftHandMatrix.rotateQuat(handStates.leftRotation);
                             }
                         }
 
-                        Matrix4f rightHandMatrix = null;
+                        Float4x4 rightHandMatrix = null;
                         if (handStates.rightPosition != null) {
-                            rightHandMatrix = new Matrix4f().translate(handStates.rightPosition);
+                            rightHandMatrix = Float4x4.makeTranslation(handStates.rightPosition);
 
                             if (handStates.rightRotation != null) {
-                                rightHandMatrix.rotate(handStates.rightRotation);
+                                rightHandMatrix = rightHandMatrix.rotateQuat(handStates.rightRotation);
                             }
                         }
 
@@ -1919,25 +1919,15 @@ public class HelloOpenXRVK {
                             xrCheck(xrAcquireSwapchainImage(swapchain.swapchain, null, pi), "AcquireSwapchainImage");
                             var imageIndex = pi.get(0);
 
-                            Matrix4f cameraMatrix;
+                            Float4x4 cameraMatrix;
                             if (projectionViews != null) {
                                 // If the position tracker is working, we should use it to create the camera matrix
                                 var projectionView = projectionViews.get(swapchainIndex);
 
-                                var projectionMatrix = new Matrix4f().scale(1f, -1f, 1f);
-                                XRHelper.applyProjectionToMatrix(projectionMatrix, projectionView.fov(), 0.01f, 100f, true);
-
-                                var viewMatrix = new Matrix4f();
-
-                                var position    = projectionView.pose().position$();
-                                var orientation = projectionView.pose().orientation();
-
-                                viewMatrix.translationRotateScaleInvert(
-                                    position.x(), position.y(), position.z(),
-                                    orientation.x(), orientation.y(), orientation.z(), orientation.w(),
-                                    1, 1, 1
-                                );
-
+                                var projectionMatrix = Float4x4
+                                    .makeScaling(1f, -1f, 1f)
+                                    .mul(XRHelper.projectionMatrix(projectionView.fov(), 0.01f, 100f, DepthRange.ZERO_TO_ONE));
+                                var viewMatrix = XRHelper.viewMatrix(projectionView.pose());
                                 cameraMatrix = projectionMatrix.mul(viewMatrix);
                             } else {
                                 // When the position tracking is having issues, we will fall back to the previous one
@@ -1988,7 +1978,7 @@ public class HelloOpenXRVK {
                             var pushIndexInvertColor = 4 * 4 * 4;
 
                             var pushConstants = stack.calloc(pushIndexInvertColor + 4);
-                            cameraMatrix.get(pushConstants);
+                            cameraMatrix.storeCM(pushConstants);
 
                             var stageFlags = VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT;
                             vkCmdBeginRenderPass(swapchain.commandBuffer, biRenderPass, VK_SUBPASS_CONTENTS_INLINE);
@@ -2015,7 +2005,7 @@ public class HelloOpenXRVK {
                                 ), "GetActionStateBoolean");
 
                                 pushConstants.putInt(pushIndexInvertColor, actionState.currentState() ? 1 : 0);
-                                cameraMatrix.mul(leftHandMatrix, new Matrix4f()).get(pushConstants);
+                                cameraMatrix.mul(leftHandMatrix).storeCM(pushConstants);
                                 vkCmdPushConstants(swapchain.commandBuffer, vkPipelineLayout, stageFlags, 0, pushConstants);
                                 vkCmdDrawIndexed(swapchain.commandBuffer, 6 * 6, 1, 0, BigModel.NUM_VERTICES, 0);
                             }
@@ -2034,7 +2024,7 @@ public class HelloOpenXRVK {
                                 ), "GetActionStateBoolean");
 
                                 pushConstants.putInt(pushIndexInvertColor, actionState.currentState() ? 1 : 0);
-                                cameraMatrix.mul(rightHandMatrix, new Matrix4f()).get(pushConstants);
+                                cameraMatrix.mul(rightHandMatrix).storeCM(pushConstants);
                                 vkCmdPushConstants(swapchain.commandBuffer, vkPipelineLayout, VK_SHADER_STAGE_VERTEX_BIT, 0, pushConstants);
                                 vkCmdDrawIndexed(swapchain.commandBuffer, 6 * 6, 1, 0, BigModel.NUM_VERTICES, 0);
                             }

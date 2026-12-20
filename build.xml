@@ -760,7 +760,7 @@
                     <pathelement path="${bin.test}"/>
                     <pathelement path="${lib}/java/jmh-core.jar"/>
                     <pathelement path="${lib}/java/jmh-generator-annprocess.jar"/>
-                    <pathelement path="${lib}/java/joml.jar"/>
+                    <pathelement path="${lib}/java/joml2-records.jar"/>
                     <pathelement path="${lib}/java/testng.jar"/>
                 </classpath>
 
@@ -864,7 +864,7 @@
                 <pathelement path="${bin.samples}"/>
                 <pathelement path="${test.resources}"/>
                 <pathelement path="${lib}/java/testng.jar"/>
-                <pathelement path="${lib}/java/joml.jar"/>
+                <pathelement path="${lib}/java/joml2-records.jar"/>
                 <pathelement path="${lib}/java/jmh-core.jar"/>
                 <pathelement path="${lib}/java/commons-math3.jar"/>
                 <pathelement path="${lib}/java/jopt-simple.jar"/>

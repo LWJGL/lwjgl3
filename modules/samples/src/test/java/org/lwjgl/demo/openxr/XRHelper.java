@@ -4,8 +4,8 @@
  */
 package org.lwjgl.demo.openxr;
 
-import org.joml.*;
-import org.joml.Math;
+import org.joml2.*;
+import org.joml2.Math;
 import org.lwjgl.egl.*;
 import org.lwjgl.openxr.*;
 import org.lwjgl.system.*;
@@ -77,27 +77,24 @@ final class XRHelper {
         );
     }
 
-    /**
-     * Applies an off-center asymmetric perspective projection transformation to the given {@link Matrix4f}, such that it represents a projection matrix with
-     * the given <b>fov</b>, <b>nearZ</b> (a.k.a. near plane),
-     * <b>farZ</b> (a.k.a. far plane).
-     *
-     * @param m          The matrix to apply the perspective projection transformation to
-     * @param fov        The desired Field of View for the projection matrix. You should normally use the value of
-     *                   {@link XrCompositionLayerProjectionView#fov}.
-     * @param nearZ      The nearest Z value that the user should see (also known as the near plane)
-     * @param farZ       The furthest Z value that the user should see (also known as far plane)
-     * @param zZeroToOne True if the z-axis of the coordinate system goes from 0 to 1 (Vulkan). False if the z-axis of the coordinate system goes from -1 to 1
-     *                   (OpenGL).
-     *
-     * @return the provided matrix
-     */
-    static Matrix4f applyProjectionToMatrix(Matrix4f m, XrFovf fov, float nearZ, float farZ, boolean zZeroToOne) {
+    static Float4x4 viewMatrix(XrPosef pose) {
+        var position    = pose.position$();
+        var orientation = pose.orientation();
+
+        return new FloatRigid(
+            position.x(), position.y(), position.z(),
+            orientation.x(), orientation.y(), orientation.z(), orientation.w()
+        )
+            .invert()
+            .toMatrix();
+    }
+
+    static Float4x4 projectionMatrix(XrFovf fov, float nearZ, float farZ, DepthRange depthRange) {
         var distToLeftPlane   = Math.tan(fov.angleLeft());
         var distToRightPlane  = Math.tan(fov.angleRight());
         var distToBottomPlane = Math.tan(fov.angleDown());
         var distToTopPlane    = Math.tan(fov.angleUp());
-        return m.frustum(distToLeftPlane * nearZ, distToRightPlane * nearZ, distToBottomPlane * nearZ, distToTopPlane * nearZ, nearZ, farZ, zZeroToOne);
+        return Float4x4.makeFrustum(distToLeftPlane * nearZ, distToRightPlane * nearZ, distToBottomPlane * nearZ, distToTopPlane * nearZ, nearZ, farZ, depthRange);
     }
 
     /**

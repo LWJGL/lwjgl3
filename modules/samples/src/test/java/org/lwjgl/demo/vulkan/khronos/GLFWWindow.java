@@ -4,7 +4,7 @@
  */
 package org.lwjgl.demo.vulkan.khronos;
 
-import org.joml.*;
+import org.joml2.*;
 import org.lwjgl.*;
 import org.lwjgl.glfw.*;
 
@@ -78,14 +78,14 @@ public class GLFWWindow implements Window {
     }
 
     @Override
-    public Vector2i getExtent() {
+    public Int2 getExtent() {
         try (var stack = stackPush()) {
             var pw = stack.mallocInt(1);
             var ph = stack.mallocInt(1);
 
             glfwGetWindowSize(handle, pw, ph);
 
-            return new Vector2i(pw.get(0), ph.get(0));
+            return new Int2(pw.get(0), ph.get(0));
         }
     }
 

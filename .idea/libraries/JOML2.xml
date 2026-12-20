@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="JOML2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/bin/libs/java/joml2-records.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$PROJECT_DIR$/bin/libs/java/joml2-records-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

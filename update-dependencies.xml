@@ -17,7 +17,7 @@
         <property name="jcommander" value="1.78"/>
         <property name="jquery" value="3.5.1"/>
         <property name="slf4j" value="1.7.36"/>
-    <property name="joml" value="1.10.9"/>
+    <property name="joml2" value="1.0.0-SNAPSHOT"/>
     <property name="jmh-core" value="1.37"/>
         <property name="jmh-generator-annprocess" value="1.37"/>
         <property name="jopt-simple" value="5.0.4"/>
@@ -51,7 +51,7 @@
             <update-mvn name="WebJars - jquery" group="org/webjars" artifact="jquery" version="${jquery}" sources="false"/>
             <update-mvn name="SLF4J API" group="org/slf4j" artifact="slf4j-api" version="${slf4j}" sources="false"/>
             <update-mvn name="SLF4J JDK14" group="org/slf4j" artifact="slf4j-jdk14" version="${slf4j}" sources="false"/>
-            <update-mvn name="JOML" group="org/joml" artifact="joml" version="${joml}"/>
+            <update-mvn-snapshot name="JOML2" group="org/joml" artifact="joml2-records" version="${joml2}"/>
             <update-mvn name="JMH Core" group="org/openjdk/jmh" artifact="jmh-core" version="${jmh-core}"/>
             <update-mvn name="JMH Generators: Annotation Processing" group="org/openjdk/jmh" artifact="jmh-generator-annprocess" version="${jmh-generator-annprocess}" sources="false"/>
             <update-mvn name="JOpt Simple" group="net/sf/jopt-simple" artifact="jopt-simple" version="${jopt-simple}" sources="false"/>

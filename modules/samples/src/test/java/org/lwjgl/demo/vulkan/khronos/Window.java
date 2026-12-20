@@ -4,14 +4,14 @@
  */
 package org.lwjgl.demo.vulkan.khronos;
 
-import org.joml.*;
+import org.joml2.*;
 import org.lwjgl.*;
 
 /** Windowing system abstraction for the hello_triangle samples. */
 public interface Window extends AutoCloseable {
     PointerBuffer getRequiredExtensions();
     long create_surface(Demo.Instance instance);
-    Vector2i getExtent();
+    Int2 getExtent();
     void mainLoop(Demo app);
     @Override void close();
 }

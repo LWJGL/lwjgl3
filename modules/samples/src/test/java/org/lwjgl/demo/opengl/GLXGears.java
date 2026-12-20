@@ -4,7 +4,7 @@
  */
 package org.lwjgl.demo.opengl;
 
-import org.joml.*;
+import org.joml2.*;
 import org.lwjgl.*;
 import org.lwjgl.opengl.*;
 
@@ -12,7 +12,7 @@ import java.io.*;
 import java.nio.*;
 import java.util.*;
 
-import static org.joml.Math.*;
+import static org.joml2.Math.*;
 import static org.lwjgl.demo.util.IOUtil.*;
 import static org.lwjgl.opengl.GL30C.*;
 import static org.lwjgl.system.MemoryStack.*;
@@ -37,16 +37,7 @@ public class GLXGears {
 
     // ---------------------
 
-    private final Matrix4d
-        P   = new Matrix4d(),
-        MVP = new Matrix4d();
-    private final Matrix4x3d
-        V  = new Matrix4x3d(),
-        M  = new Matrix4x3d(),
-        MV = new Matrix4x3d();
-
-    private final Matrix3d normal = new Matrix3d();
-    private final Vector3d light  = new Vector3d();
+    private Double4x4 projection;
 
     private final FloatBuffer vec3f = BufferUtils.createFloatBuffer(3);
     private final FloatBuffer mat3f = BufferUtils.createFloatBuffer(3 * 3);
@@ -73,7 +64,7 @@ public class GLXGears {
         glEnable(GL_CULL_FACE);
         glEnable(GL_DEPTH_TEST);
 
-        P.setFrustum(-1.0, 1.0, -1.0, 1.0, 5.0, 100.0);
+        projection = Double4x4.makeFrustum(-1.0, 1.0, -1.0, 1.0, 5.0, 100.0);
 
         try {
             var vs = ioResourceToByteBuffer("demo/gears/gears.vert", 4096);
@@ -124,9 +115,9 @@ public class GLXGears {
 
         glViewport(0, 0, width, height);
         if (h < 1.0f) {
-            P.setFrustum(-1.0 / h, 1.0 / h, -1.0, 1.0, 5.0, 100.0);
+            projection = Double4x4.makeFrustum(-1.0 / h, 1.0 / h, -1.0, 1.0, 5.0, 100.0);
         } else {
-            P.setFrustum(-1.0, 1.0, -h, h, 5.0, 100.0);
+            projection = Double4x4.makeFrustum(-1.0, 1.0, -h, h, 5.0, 100.0);
         }
     }
 
@@ -134,32 +125,27 @@ public class GLXGears {
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         // VIEW
-        V
-            .translation(0.0, 0.0, -distance)
+        var view = Double3x4.makeTranslation(0.0, 0.0, -distance)
             .rotateX(20.0f * PI / 180)
             .rotateY(30.0f * PI / 180);
-        //V.rotateZ(0.0f * PI / 180);
 
         // LIGHT
-        glUniform3fv(u_LIGHT, V.transformDirection(light.set(5.0, 5.0, 10.0)).normalize().get(vec3f));
+        glUniform3fv(u_LIGHT, view.transformDirection(5.0, 5.0, 10.0).normalize().store(vec3f));
 
         // GEAR 1
-        M
-            .translation(-3.0, -2.0, 0.0)
-            .rotateZ(angle * PI / 180);
-        drawGear(gear1);
+        drawGear(gear1, view, Double3x4
+            .makeTranslation(-3.0, -2.0, 0.0)
+            .rotateZ(angle * PI / 180));
 
         // GEAR 2
-        M
-            .translation(3.1, -2.0, 0.0)
-            .rotateZ((-2.0 * angle - 9.0) * PI / 180);
-        drawGear(gear2);
+        drawGear(gear2, view, Double3x4
+            .makeTranslation(3.1, -2.0, 0.0)
+            .rotateZ((-2.0 * angle - 9.0) * PI / 180));
 
         // GEAR 3
-        M
-            .translation(-3.1, 4.2, 0.0)
-            .rotateZ((-2.0 * angle - 25.0) * PI / 180);
-        drawGear(gear3);
+        drawGear(gear3, view, Double3x4
+            .makeTranslation(-3.1, 4.2, 0.0)
+            .rotateZ((-2.0 * angle - 25.0) * PI / 180));
 
         count++;
 
@@ -171,9 +157,12 @@ public class GLXGears {
         }
     }
 
-    private void drawGear(Gear gear) {
-        glUniformMatrix3fv(u_NORMAL, false, V.mul(M, MV).normal(normal).get(mat3f));
-        glUniformMatrix4fv(u_MVP, false, P.mul(MV, MVP).get(mat4f));
+    private void drawGear(Gear gear, Double3x4 view, Double3x4 model) {
+        var modelView = view.mul(model);
+
+        glUniformMatrix3fv(u_NORMAL, false, modelView.normal().storeCM(mat3f));
+        glUniformMatrix4fv(u_MVP, false, projection.mul(modelView).storeCM(mat4f));
+
         glUniform4fv(u_COLOR, gear.color());
 
         gear.bind(positions, normals);
@@ -386,7 +375,7 @@ public class GLXGears {
                 }
 
                 /* Emulate glShadeModel(GL_SMOOTH) for inside radius cylinder */
-                var smoothMap = new HashMap<Vector3f, Vector3f>(teeth * 2);
+                var smoothMap = new HashMap<Float3, Float3>(teeth * 2);
                 // Sum normals around same position
                 for (var i = vertexCount - teeth * 6; i < vertexCount; i++) {
                     float
@@ -394,27 +383,27 @@ public class GLXGears {
                         y = normals.get(i * 3 + 1),
                         z = normals.get(i * 3 + 2);
 
-                    smoothMap.compute(new Vector3f(
+                    smoothMap.compute(new Float3(
                         positions.get(i * 3),
                         positions.get(i * 3 + 1),
                         positions.get(i * 3 + 2)
                     ), (_, normal) -> normal == null
-                        ? new Vector3f(x, y, z)
+                        ? new Float3(x, y, z)
                         : normal.add(x, y, z));
                 }
                 // Normalize
-                smoothMap.values().forEach(Vector3f::normalize);
+                smoothMap.replaceAll((_, normal) -> normal.normalize());
                 // Apply smooth normals
                 for (var i = vertexCount - teeth * 6; i < vertexCount; i++) {
-                    var normal = smoothMap.get(new Vector3f(
+                    var normal = smoothMap.get(new Float3(
                         positions.get(i * 3),
                         positions.get(i * 3 + 1),
                         positions.get(i * 3 + 2)
                     ));
 
-                    normals.put(i * 3, normal.x);
-                    normals.put(i * 3 + 1, normal.y);
-                    normals.put(i * 3 + 2, normal.z);
+                    normals.put(i * 3, normal.x());
+                    normals.put(i * 3 + 1, normal.y());
+                    normals.put(i * 3 + 2, normal.z());
                 }
 
                 return this;

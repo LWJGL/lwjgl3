@@ -4,7 +4,7 @@
  */
 package org.lwjgl.demo.vulkan.khronos;
 
-import org.joml.*;
+import org.joml2.*;
 import org.lwjgl.*;
 import org.lwjgl.sdl.*;
 import org.lwjgl.system.*;
@@ -57,12 +57,12 @@ public class SDLWindow implements Window {
     }
 
     @Override
-    public Vector2i getExtent() {
+    public Int2 getExtent() {
         try (var stack = MemoryStack.stackPush()) {
             var width  = stack.mallocInt(1);
             var height = stack.mallocInt(1);
             SDL_GetWindowSize(handle, width, height);
-            return new Vector2i(width.get(0), height.get(0));
+            return new Int2(width.get(0), height.get(0));
         }
     }
 

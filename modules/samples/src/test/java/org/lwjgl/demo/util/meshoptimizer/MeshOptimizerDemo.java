@@ -4,7 +4,7 @@
  */
 package org.lwjgl.demo.util.meshoptimizer;
 
-import org.joml.*;
+import org.joml2.*;
 import org.jspecify.annotations.*;
 import org.lwjgl.*;
 import org.lwjgl.assimp.*;
@@ -97,11 +97,8 @@ public final class MeshOptimizerDemo {
     private final int uniformNormalMatrix;
     private final int uniformCubeSize;
 
-    private final Matrix4d modelViewMatrix  = new Matrix4d();
-    private final Matrix4d projectionMatrix = new Matrix4d();
-
-    private final Matrix4d modelViewProjectionMatrix = new Matrix4d();
-    private final Matrix3d normalMatrix              = new Matrix3d();
+    private Double3x4 modelViewMatrix;
+    private Double4x4 projectionMatrix;
 
     private int meshKey = 1;
 
@@ -130,7 +127,7 @@ public final class MeshOptimizerDemo {
     private final int programHUD;
     private final int uniformModelViewProjectionMatrixHUD;
 
-    private final Matrix4d modelViewProjectionMatrixHUD = new Matrix4d();
+    private Double4x4 modelViewProjectionMatrixHUD;
 
     private final PerfGraph gpuGraph;
     private final GPUTimer  gpuTimer;
@@ -527,11 +524,9 @@ public final class MeshOptimizerDemo {
         var fH = tan(fovY / 360 * PI) * zNear;
         var fW = fH * aspect;
 
-        projectionMatrix
-            .setFrustum(-fW, fW, -fH, fH, zNear, zFar);
+        projectionMatrix = Double4x4.makeFrustum(-fW, fW, -fH, fH, zNear, zFar);
 
-        modelViewProjectionMatrixHUD
-            .setOrtho(0.0, width, height, 0.0, -1.0, 1.0)
+        modelViewProjectionMatrixHUD = Double4x4.makeOrtho(0.0, width, height, 0.0, -1.0, 1.0)
             .translate(4.0, 4.0, 0.0)
             .scale(2.0, 2.0, 1.0);
     }
@@ -554,13 +549,13 @@ public final class MeshOptimizerDemo {
 
             glUniformMatrix4fv(uniformModelViewProjectionMatrix, false,
                 projectionMatrix
-                    .mulPerspectiveAffine(modelViewMatrix, modelViewProjectionMatrix)
-                    .get(uniform));
+                    .mul(modelViewMatrix)
+                    .storeCM(uniform));
 
             glUniformMatrix3fv(uniformNormalMatrix, false,
                 modelViewMatrix
-                    .normal(normalMatrix)
-                    .get(uniform));
+                    .normal()
+                    .storeCM(uniform));
         }
         glUniform1i(uniformCubeSize, cubeSize);
 
@@ -620,15 +615,15 @@ public final class MeshOptimizerDemo {
     }
 
     private void setDefaultNormal() {
-        var v = modelViewMatrix.normalizedPositiveY(new Vector3d());
-        glVertexAttrib3f(1, (float)v.x, (float)v.y, (float)v.z);
+        var v = modelViewMatrix.normalizedPositiveY();
+        glVertexAttrib3f(1, (float)v.x(), (float)v.y(), (float)v.z());
     }
 
     private void renderHUD() {
         glUseProgram(programHUD);
 
         try (var frame = stackPush()) {
-            glUniformMatrix4fv(uniformModelViewProjectionMatrixHUD, false, modelViewProjectionMatrixHUD.get(frame.mallocFloat(4 * 4)));
+            glUniformMatrix4fv(uniformModelViewProjectionMatrixHUD, false, modelViewProjectionMatrixHUD.storeCM(frame.mallocFloat(4 * 4)));
         }
 
         glBindBuffer(GL_ARRAY_BUFFER, vboHUD);
@@ -669,8 +664,7 @@ public final class MeshOptimizerDemo {
     private void setCubeSize(int size) {
         cubeSize = size;
 
-        modelViewMatrix
-            .translation(0.0, 0.0, -cubeSize * 2)
+        modelViewMatrix = Double3x4.makeTranslation(0.0, 0.0, -cubeSize * 2)
             .rotateX(toRadians(45.0))
             .rotateY(toRadians(45.0));
 
