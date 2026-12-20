@@ -16,7 +16,7 @@ import static org.lwjgl.system.MemoryUtil.*;
 /**
  * <pre>{@code
  * struct FT_Span {
- *     unsigned short x;
+ *     short x;
  *     unsigned short len;
  *     unsigned char coverage;
  * }}</pre>
@@ -74,7 +74,7 @@ public class FT_Span extends Struct<FT_Span> {
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    public @NativeType("unsigned short") short x() { return nx(address()); }
+    public short x() { return nx(address()); }
     /** @return the value of the {@code len} field. */
     public @NativeType("unsigned short") short len() { return nlen(address()); }
     /** @return the value of the {@code coverage} field. */
@@ -160,7 +160,7 @@ public class FT_Span extends Struct<FT_Span> {
         }
 
         /** @return the value of the {@code x} field. */
-        public @NativeType("unsigned short") short x() { return FT_Span.nx(address()); }
+        public short x() { return FT_Span.nx(address()); }
         /** @return the value of the {@code len} field. */
         public @NativeType("unsigned short") short len() { return FT_Span.nlen(address()); }
         /** @return the value of the {@code coverage} field. */

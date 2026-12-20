@@ -564,8 +564,8 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
     )
 
     ints("FREETYPE_MAJOR".."2").noPrefix()
-    ints("FREETYPE_MINOR".."14").noPrefix()
-    ints("FREETYPE_PATCH".."3").noPrefix()
+    ints("FREETYPE_MINOR".."15").noPrefix()
+    ints("FREETYPE_PATCH".."0").noPrefix()
 
     void(
         "Library_Version",
@@ -1399,7 +1399,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
 
     customMethod("""
     public static int FT_CURVE_TAG(int flag) {
-        return flag & 0x03;
+        return (flag & 0x01) != 0 ? 0x01 : (flag & 0x03);
     }""")
 
     ints(
@@ -1786,7 +1786,8 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         "Mod_Err_Winfonts".."0x1500",
         "Mod_Err_GXvalid".."0x1600",
         "Mod_Err_Sdf".."0x1700",
-        "Mod_Err_Max".."FT_Mod_Err_Sdf + 1"
+        "Mod_Err_HVF".."0x1800",
+        "Mod_Err_Max".."FT_Mod_Err_HVF + 1"
     )
 
     // ftotval.h
@@ -3066,6 +3067,7 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         "TTAG_CPAL".."FT_MAKE_TAG( 'C', 'P', 'A', 'L' )",
         "TTAG_cvar".."FT_MAKE_TAG( 'c', 'v', 'a', 'r' )",
         "TTAG_cvt".."FT_MAKE_TAG( 'c', 'v', 't', ' ' )",
+        "TTAG_DMAP".."FT_MAKE_TAG( 'D', 'M', 'A', 'P' )",
         "TTAG_DSIG".."FT_MAKE_TAG( 'D', 'S', 'I', 'G' )",
         "TTAG_EBDT".."FT_MAKE_TAG( 'E', 'B', 'D', 'T' )",
         "TTAG_EBLC".."FT_MAKE_TAG( 'E', 'B', 'L', 'C' )",
@@ -3077,23 +3079,31 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         "TTAG_gasp".."FT_MAKE_TAG( 'g', 'a', 's', 'p' )",
         "TTAG_GDEF".."FT_MAKE_TAG( 'G', 'D', 'E', 'F' )",
         "TTAG_glyf".."FT_MAKE_TAG( 'g', 'l', 'y', 'f' )",
+        "TTAG_GLYF".."FT_MAKE_TAG( 'G', 'L', 'Y', 'F' )",
         "TTAG_GPOS".."FT_MAKE_TAG( 'G', 'P', 'O', 'S' )",
         "TTAG_GSUB".."FT_MAKE_TAG( 'G', 'S', 'U', 'B' )",
         "TTAG_gvar".."FT_MAKE_TAG( 'g', 'v', 'a', 'r' )",
+        "TTAG_GVAR".."FT_MAKE_TAG( 'G', 'V', 'A', 'R' )",
         "TTAG_HVAR".."FT_MAKE_TAG( 'H', 'V', 'A', 'R' )",
         "TTAG_hdmx".."FT_MAKE_TAG( 'h', 'd', 'm', 'x' )",
         "TTAG_head".."FT_MAKE_TAG( 'h', 'e', 'a', 'd' )",
         "TTAG_hhea".."FT_MAKE_TAG( 'h', 'h', 'e', 'a' )",
+        "TTAG_HHEA".."FT_MAKE_TAG( 'H', 'H', 'E', 'A' )",
         "TTAG_hmtx".."FT_MAKE_TAG( 'h', 'm', 't', 'x' )",
+        "TTAG_HMTX".."FT_MAKE_TAG( 'H', 'M', 'T', 'X' )",
+        "TTAG_hvgl".."FT_MAKE_TAG( 'h', 'v', 'g', 'l' )",
+        "TTAG_hvpm".."FT_MAKE_TAG( 'h', 'v', 'p', 'm' )",
         "TTAG_JSTF".."FT_MAKE_TAG( 'J', 'S', 'T', 'F' )",
         "TTAG_just".."FT_MAKE_TAG( 'j', 'u', 's', 't' )",
         "TTAG_kern".."FT_MAKE_TAG( 'k', 'e', 'r', 'n' )",
         "TTAG_lcar".."FT_MAKE_TAG( 'l', 'c', 'a', 'r' )",
         "TTAG_loca".."FT_MAKE_TAG( 'l', 'o', 'c', 'a' )",
+        "TTAG_LOCA".."FT_MAKE_TAG( 'L', 'O', 'C', 'A' )",
         "TTAG_LTSH".."FT_MAKE_TAG( 'L', 'T', 'S', 'H' )",
         "TTAG_LWFN".."FT_MAKE_TAG( 'L', 'W', 'F', 'N' )",
         "TTAG_MATH".."FT_MAKE_TAG( 'M', 'A', 'T', 'H' )",
         "TTAG_maxp".."FT_MAKE_TAG( 'm', 'a', 'x', 'p' )",
+        "TTAG_MAXP".."FT_MAKE_TAG( 'M', 'A', 'X', 'P' )",
         "TTAG_META".."FT_MAKE_TAG( 'M', 'E', 'T', 'A' )",
         "TTAG_MMFX".."FT_MAKE_TAG( 'M', 'M', 'F', 'X' )",
         "TTAG_MMSD".."FT_MAKE_TAG( 'M', 'M', 'S', 'D' )",
@@ -3121,7 +3131,10 @@ val freetype = "FreeType".nativeClass(Module.FREETYPE, prefix = "FT", prefixMeth
         "TTAG_typ1".."FT_MAKE_TAG( 't', 'y', 'p', '1' )",
         "TTAG_VDMX".."FT_MAKE_TAG( 'V', 'D', 'M', 'X' )",
         "TTAG_vhea".."FT_MAKE_TAG( 'v', 'h', 'e', 'a' )",
+        "TTAG_VHEA".."FT_MAKE_TAG( 'V', 'H', 'E', 'A' )",
         "TTAG_vmtx".."FT_MAKE_TAG( 'v', 'm', 't', 'x' )",
+        "TTAG_VMTX".."FT_MAKE_TAG( 'V', 'M', 'T', 'X' )",
+        "TTAG_VARC".."FT_MAKE_TAG( 'V', 'A', 'R', 'C' )",
         "TTAG_VVAR".."FT_MAKE_TAG( 'V', 'V', 'A', 'R' )",
         "TTAG_wOFF".."FT_MAKE_TAG( 'w', 'O', 'F', 'F' )",
         "TTAG_wOF2".."FT_MAKE_TAG( 'w', 'O', 'F', '2' )",

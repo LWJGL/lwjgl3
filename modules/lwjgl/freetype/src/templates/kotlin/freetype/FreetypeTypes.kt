@@ -288,7 +288,7 @@ val FT_Outline_Funcs = struct(Module.FREETYPE, "FT_Outline_Funcs") {
 }
 
 val FT_Span = struct(Module.FREETYPE, "FT_Span", mutable = false) {
-    unsigned_short("x")
+    short("x")
     unsigned_short("len")
     unsigned_char("coverage")
 }
