@@ -14,18 +14,21 @@ val jemalloc = "JEmalloc".nativeClass(Module.JEMALLOC, prefixMethod = "je_", bin
 )) {
     ints(
         "JEMALLOC_VERSION_MAJOR".."5",
-        "JEMALLOC_VERSION_MINOR".."2",
-        "JEMALLOC_VERSION_BUGFIX".."1",
+        "JEMALLOC_VERSION_MINOR".."4",
+        "JEMALLOC_VERSION_BUGFIX".."0",
         "JEMALLOC_VERSION_NREV".."0"
     )
 
     strings(
-        "JEMALLOC_VERSION_GID".."ea6b3e973b477b8061e0076bb257dbd7f3faa756"
+        "JEMALLOC_VERSION_GID".."7a34f18502e7b222724097cdcd499b437d189acc"
     )
 
     strings(
         "JEMALLOC_VERSION".."JEMALLOC_VERSION_MAJOR + \".\" + JEMALLOC_VERSION_MINOR + \".\" + JEMALLOC_VERSION_BUGFIX + \"-\" + JEMALLOC_VERSION_NREV + \"-g\" + JEMALLOC_VERSION_GID"
     )
+
+    // The bundled library is built with --disable-cxx.
+    ints("JEMALLOC_INFALLIBLE_NEW".."0")
 
     ints(
         "MALLOCX_ZERO"..0x40,
@@ -35,6 +38,11 @@ val jemalloc = "JEmalloc".nativeClass(Module.JEMALLOC, prefixMethod = "je_", bin
     ints(
         "MALLCTL_ARENAS_ALL"..4096,
         "MALLCTL_ARENAS_DESTROYED"..4097
+    )
+
+    ints(
+        "EXTENT_ALLOC_FLAG_PINNED"..0x1,
+        "EXTENT_ALLOC_FLAG_MASK"..0xFF
     )
 
     customMethod("""

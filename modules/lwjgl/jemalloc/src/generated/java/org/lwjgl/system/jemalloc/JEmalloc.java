@@ -66,13 +66,15 @@ public class JEmalloc {
 
     public static final int
         JEMALLOC_VERSION_MAJOR  = 5,
-        JEMALLOC_VERSION_MINOR  = 2,
-        JEMALLOC_VERSION_BUGFIX = 1,
+        JEMALLOC_VERSION_MINOR  = 4,
+        JEMALLOC_VERSION_BUGFIX = 0,
         JEMALLOC_VERSION_NREV   = 0;
 
-    public static final String JEMALLOC_VERSION_GID = "ea6b3e973b477b8061e0076bb257dbd7f3faa756";
+    public static final String JEMALLOC_VERSION_GID = "7a34f18502e7b222724097cdcd499b437d189acc";
 
     public static final String JEMALLOC_VERSION = JEMALLOC_VERSION_MAJOR + "." + JEMALLOC_VERSION_MINOR + "." + JEMALLOC_VERSION_BUGFIX + "-" + JEMALLOC_VERSION_NREV + "-g" + JEMALLOC_VERSION_GID;
+
+    public static final int JEMALLOC_INFALLIBLE_NEW = 0;
 
     public static final int
         MALLOCX_ZERO        = 0x40,
@@ -81,6 +83,10 @@ public class JEmalloc {
     public static final int
         MALLCTL_ARENAS_ALL       = 0x1000,
         MALLCTL_ARENAS_DESTROYED = 0x1001;
+
+    public static final int
+        EXTENT_ALLOC_FLAG_PINNED = 0x1,
+        EXTENT_ALLOC_FLAG_MASK   = 0xFF;
 
     static {
         // Force jemalloc to initialize before anyone else uses it.
