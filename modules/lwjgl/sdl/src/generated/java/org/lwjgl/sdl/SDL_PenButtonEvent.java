@@ -27,6 +27,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     float y;
  *     Uint8 button;
  *     bool down;
+ *     SDL_PenDeviceType device_type;
  * }}</pre>
  */
 public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements NativeResource {
@@ -48,7 +49,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
         X,
         Y,
         BUTTON,
-        DOWN;
+        DOWN,
+        DEVICE_TYPE;
 
     static {
         var layout = __struct(
@@ -61,7 +63,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
             __member(4),
             __member(4),
             __member(1),
-            __member(1)
+            __member(1),
+            __member(4)
         );
 
         SIZEOF = layout.getSize();
@@ -77,6 +80,7 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
         Y = layout.offsetof(7);
         BUTTON = layout.offsetof(8);
         DOWN = layout.offsetof(9);
+        DEVICE_TYPE = layout.offsetof(10);
     }
 
     protected SDL_PenButtonEvent(long address, @Nullable ByteBuffer container) {
@@ -120,6 +124,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
     public @NativeType("Uint8") byte button() { return nbutton(address()); }
     /** @return the value of the {@code down} field. */
     public @NativeType("bool") boolean down() { return ndown(address()); }
+    /** @return the value of the {@code device_type} field. */
+    public @NativeType("SDL_PenDeviceType") int device_type() { return ndevice_type(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PenButtonEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -139,6 +145,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
     public SDL_PenButtonEvent button(@NativeType("Uint8") byte value) { nbutton(address(), value); return this; }
     /** Sets the specified value to the {@code down} field. */
     public SDL_PenButtonEvent down(@NativeType("bool") boolean value) { ndown(address(), value); return this; }
+    /** Sets the specified value to the {@code device_type} field. */
+    public SDL_PenButtonEvent device_type(@NativeType("SDL_PenDeviceType") int value) { ndevice_type(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public SDL_PenButtonEvent set(
@@ -150,7 +158,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
         float x,
         float y,
         byte button,
-        boolean down
+        boolean down,
+        int device_type
     ) {
         type(type);
         timestamp(timestamp);
@@ -161,6 +170,7 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
         y(y);
         button(button);
         down(down);
+        device_type(device_type);
         return this;
     }
 
@@ -306,6 +316,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
     public static byte nbutton(long struct) { return memGetByte(struct + SDL_PenButtonEvent.BUTTON); }
     /** Unsafe version of {@link #down() down}. */
     public static boolean ndown(long struct) { return memGetByte(struct + SDL_PenButtonEvent.DOWN) != 0; }
+    /** Unsafe version of {@link #device_type() device_type}. */
+    public static int ndevice_type(long struct) { return memGetInt(struct + SDL_PenButtonEvent.DEVICE_TYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + SDL_PenButtonEvent.TYPE, value); }
@@ -326,6 +338,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
     public static void nbutton(long struct, byte value) { memPutByte(struct + SDL_PenButtonEvent.BUTTON, value); }
     /** Unsafe version of {@link #down(boolean) down}. */
     public static void ndown(long struct, boolean value) { memPutByte(struct + SDL_PenButtonEvent.DOWN, value ? (byte)1 : (byte)0); }
+    /** Unsafe version of {@link #device_type(int) device_type}. */
+    public static void ndevice_type(long struct, int value) { memPutInt(struct + SDL_PenButtonEvent.DEVICE_TYPE, value); }
 
     // -----------------------------------
 
@@ -388,6 +402,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
         public @NativeType("Uint8") byte button() { return SDL_PenButtonEvent.nbutton(address()); }
         /** @return the value of the {@code down} field. */
         public @NativeType("bool") boolean down() { return SDL_PenButtonEvent.ndown(address()); }
+        /** @return the value of the {@code device_type} field. */
+        public @NativeType("SDL_PenDeviceType") int device_type() { return SDL_PenButtonEvent.ndevice_type(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PenButtonEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_PenButtonEvent.ntype(address(), value); return this; }
@@ -407,6 +423,8 @@ public class SDL_PenButtonEvent extends Struct<SDL_PenButtonEvent> implements Na
         public SDL_PenButtonEvent.Buffer button(@NativeType("Uint8") byte value) { SDL_PenButtonEvent.nbutton(address(), value); return this; }
         /** Sets the specified value to the {@code down} field. */
         public SDL_PenButtonEvent.Buffer down(@NativeType("bool") boolean value) { SDL_PenButtonEvent.ndown(address(), value); return this; }
+        /** Sets the specified value to the {@code device_type} field. */
+        public SDL_PenButtonEvent.Buffer device_type(@NativeType("SDL_PenDeviceType") int value) { SDL_PenButtonEvent.ndevice_type(address(), value); return this; }
 
     }
 

@@ -10,7 +10,7 @@ import sdl.*
 val SDL_version = "SDLVersion".nativeClassSDL("SDL_version") {
     ints("MAJOR_VERSION".."3")
     ints("MINOR_VERSION".."4")
-    ints("MICRO_VERSION".."16")
+    ints("MICRO_VERSION".."22")
 
     int("GetVersion", void())
     charASCII.const.p("GetRevision", void())

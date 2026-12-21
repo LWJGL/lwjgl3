@@ -173,6 +173,7 @@ val SDL_keycode = "SDLKeycode".nativeClassSDL("SDL_keycode") {
         "SDLK_CLEARAGAIN"..0x400000a2,
         "SDLK_CRSEL"..0x400000a3,
         "SDLK_EXSEL"..0x400000a4,
+        "SDLK_FRONT"..0x400000a5,
         "SDLK_KP_00"..0x400000b0,
         "SDLK_KP_000"..0x400000b1,
         "SDLK_THOUSANDSSEPARATOR"..0x400000b2,

@@ -224,6 +224,7 @@ public class SDLHints {
         SDL_HINT_PS2_GS_HEIGHT                           = "SDL_PS2_GS_HEIGHT",
         SDL_HINT_PS2_GS_PROGRESSIVE                      = "SDL_PS2_GS_PROGRESSIVE",
         SDL_HINT_PS2_GS_MODE                             = "SDL_PS2_GS_MODE",
+        SDL_HINT_PS2_GS_COLOR_DEPTH                      = "SDL_PS2_GS_COLOR_DEPTH",
         SDL_HINT_RPI_VIDEO_LAYER                         = "SDL_RPI_VIDEO_LAYER",
         SDL_HINT_SCREENSAVER_INHIBIT_ACTIVITY_NAME       = "SDL_SCREENSAVER_INHIBIT_ACTIVITY_NAME",
         SDL_HINT_SHUTDOWN_DBUS_ON_QUIT                   = "SDL_SHUTDOWN_DBUS_ON_QUIT",

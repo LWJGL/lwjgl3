@@ -168,6 +168,7 @@ val SDL_scancode = "SDLScancode".nativeClassSDL("SDL_scancode") {
         "SCANCODE_CLEARAGAIN",
         "SCANCODE_CRSEL",
         "SCANCODE_EXSEL",
+        "SCANCODE_FRONT",
         "SCANCODE_KP_00".."176",
         "SCANCODE_KP_000",
         "SCANCODE_THOUSANDSSEPARATOR",

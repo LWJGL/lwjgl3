@@ -175,6 +175,7 @@ public class SDLKeycode {
         SDLK_CLEARAGAIN           = 0x400000A2,
         SDLK_CRSEL                = 0x400000A3,
         SDLK_EXSEL                = 0x400000A4,
+        SDLK_FRONT                = 0x400000A5,
         SDLK_KP_00                = 0x400000B0,
         SDLK_KP_000               = 0x400000B1,
         SDLK_THOUSANDSSEPARATOR   = 0x400000B2,

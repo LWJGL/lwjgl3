@@ -23,6 +23,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     SDL_WindowID windowID;
  *     SDL_PenID which;
  *     SDL_PenInputFlags pen_state;
+ *     SDL_PenDeviceType device_type;
  * }}</pre>
  */
 public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> implements NativeResource {
@@ -40,13 +41,15 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
         TIMESTAMP,
         WINDOWID,
         WHICH,
-        PEN_STATE;
+        PEN_STATE,
+        DEVICE_TYPE;
 
     static {
         var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
+            __member(4),
             __member(4),
             __member(4),
             __member(4)
@@ -61,6 +64,7 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
         WINDOWID = layout.offsetof(3);
         WHICH = layout.offsetof(4);
         PEN_STATE = layout.offsetof(5);
+        DEVICE_TYPE = layout.offsetof(6);
     }
 
     protected SDL_PenProximityEvent(long address, @Nullable ByteBuffer container) {
@@ -96,6 +100,8 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
     public @NativeType("SDL_PenID") int which() { return nwhich(address()); }
     /** @return the value of the {@code pen_state} field. */
     public @NativeType("SDL_PenInputFlags") int pen_state() { return npen_state(address()); }
+    /** @return the value of the {@code device_type} field. */
+    public @NativeType("SDL_PenDeviceType") int device_type() { return ndevice_type(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PenProximityEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -107,6 +113,8 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
     public SDL_PenProximityEvent which(@NativeType("SDL_PenID") int value) { nwhich(address(), value); return this; }
     /** Sets the specified value to the {@code pen_state} field. */
     public SDL_PenProximityEvent pen_state(@NativeType("SDL_PenInputFlags") int value) { npen_state(address(), value); return this; }
+    /** Sets the specified value to the {@code device_type} field. */
+    public SDL_PenProximityEvent device_type(@NativeType("SDL_PenDeviceType") int value) { ndevice_type(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public SDL_PenProximityEvent set(
@@ -114,13 +122,15 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
         long timestamp,
         int windowID,
         int which,
-        int pen_state
+        int pen_state,
+        int device_type
     ) {
         type(type);
         timestamp(timestamp);
         windowID(windowID);
         which(which);
         pen_state(pen_state);
+        device_type(device_type);
         return this;
     }
 
@@ -258,6 +268,8 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
     public static int nwhich(long struct) { return memGetInt(struct + SDL_PenProximityEvent.WHICH); }
     /** Unsafe version of {@link #pen_state() pen_state}. */
     public static int npen_state(long struct) { return memGetInt(struct + SDL_PenProximityEvent.PEN_STATE); }
+    /** Unsafe version of {@link #device_type() device_type}. */
+    public static int ndevice_type(long struct) { return memGetInt(struct + SDL_PenProximityEvent.DEVICE_TYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + SDL_PenProximityEvent.TYPE, value); }
@@ -270,6 +282,8 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
     public static void nwhich(long struct, int value) { memPutInt(struct + SDL_PenProximityEvent.WHICH, value); }
     /** Unsafe version of {@link #pen_state(int) pen_state}. */
     public static void npen_state(long struct, int value) { memPutInt(struct + SDL_PenProximityEvent.PEN_STATE, value); }
+    /** Unsafe version of {@link #device_type(int) device_type}. */
+    public static void ndevice_type(long struct, int value) { memPutInt(struct + SDL_PenProximityEvent.DEVICE_TYPE, value); }
 
     // -----------------------------------
 
@@ -324,6 +338,8 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
         public @NativeType("SDL_PenID") int which() { return SDL_PenProximityEvent.nwhich(address()); }
         /** @return the value of the {@code pen_state} field. */
         public @NativeType("SDL_PenInputFlags") int pen_state() { return SDL_PenProximityEvent.npen_state(address()); }
+        /** @return the value of the {@code device_type} field. */
+        public @NativeType("SDL_PenDeviceType") int device_type() { return SDL_PenProximityEvent.ndevice_type(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PenProximityEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_PenProximityEvent.ntype(address(), value); return this; }
@@ -335,6 +351,8 @@ public class SDL_PenProximityEvent extends Struct<SDL_PenProximityEvent> impleme
         public SDL_PenProximityEvent.Buffer which(@NativeType("SDL_PenID") int value) { SDL_PenProximityEvent.nwhich(address(), value); return this; }
         /** Sets the specified value to the {@code pen_state} field. */
         public SDL_PenProximityEvent.Buffer pen_state(@NativeType("SDL_PenInputFlags") int value) { SDL_PenProximityEvent.npen_state(address(), value); return this; }
+        /** Sets the specified value to the {@code device_type} field. */
+        public SDL_PenProximityEvent.Buffer device_type(@NativeType("SDL_PenDeviceType") int value) { SDL_PenProximityEvent.ndevice_type(address(), value); return this; }
 
     }
 

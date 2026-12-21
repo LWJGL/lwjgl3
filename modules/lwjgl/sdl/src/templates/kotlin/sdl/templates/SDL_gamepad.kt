@@ -29,6 +29,7 @@ val SDL_gamepad = "SDLGamepad".nativeClassSDL("SDL_gamepad") {
         "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT",
         "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR",
         "GAMEPAD_TYPE_GAMECUBE",
+        "GAMEPAD_TYPE_STEAM",
         "GAMEPAD_TYPE_COUNT"
     )
 

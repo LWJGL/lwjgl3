@@ -25,6 +25,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     SDL_PenInputFlags pen_state;
  *     float x;
  *     float y;
+ *     SDL_PenDeviceType device_type;
  * }}</pre>
  */
 public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements NativeResource {
@@ -44,13 +45,15 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
         WHICH,
         PEN_STATE,
         X,
-        Y;
+        Y,
+        DEVICE_TYPE;
 
     static {
         var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
+            __member(4),
             __member(4),
             __member(4),
             __member(4),
@@ -69,6 +72,7 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
         PEN_STATE = layout.offsetof(5);
         X = layout.offsetof(6);
         Y = layout.offsetof(7);
+        DEVICE_TYPE = layout.offsetof(8);
     }
 
     protected SDL_PenMotionEvent(long address, @Nullable ByteBuffer container) {
@@ -108,6 +112,8 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
     public float x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
     public float y() { return ny(address()); }
+    /** @return the value of the {@code device_type} field. */
+    public @NativeType("SDL_PenDeviceType") int device_type() { return ndevice_type(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PenMotionEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -123,6 +129,8 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
     public SDL_PenMotionEvent x(float value) { nx(address(), value); return this; }
     /** Sets the specified value to the {@code y} field. */
     public SDL_PenMotionEvent y(float value) { ny(address(), value); return this; }
+    /** Sets the specified value to the {@code device_type} field. */
+    public SDL_PenMotionEvent device_type(@NativeType("SDL_PenDeviceType") int value) { ndevice_type(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public SDL_PenMotionEvent set(
@@ -132,7 +140,8 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
         int which,
         int pen_state,
         float x,
-        float y
+        float y,
+        int device_type
     ) {
         type(type);
         timestamp(timestamp);
@@ -141,6 +150,7 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
         pen_state(pen_state);
         x(x);
         y(y);
+        device_type(device_type);
         return this;
     }
 
@@ -282,6 +292,8 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
     public static float nx(long struct) { return memGetFloat(struct + SDL_PenMotionEvent.X); }
     /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_PenMotionEvent.Y); }
+    /** Unsafe version of {@link #device_type() device_type}. */
+    public static int ndevice_type(long struct) { return memGetInt(struct + SDL_PenMotionEvent.DEVICE_TYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + SDL_PenMotionEvent.TYPE, value); }
@@ -298,6 +310,8 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
     public static void nx(long struct, float value) { memPutFloat(struct + SDL_PenMotionEvent.X, value); }
     /** Unsafe version of {@link #y(float) y}. */
     public static void ny(long struct, float value) { memPutFloat(struct + SDL_PenMotionEvent.Y, value); }
+    /** Unsafe version of {@link #device_type(int) device_type}. */
+    public static void ndevice_type(long struct, int value) { memPutInt(struct + SDL_PenMotionEvent.DEVICE_TYPE, value); }
 
     // -----------------------------------
 
@@ -356,6 +370,8 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
         public float x() { return SDL_PenMotionEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
         public float y() { return SDL_PenMotionEvent.ny(address()); }
+        /** @return the value of the {@code device_type} field. */
+        public @NativeType("SDL_PenDeviceType") int device_type() { return SDL_PenMotionEvent.ndevice_type(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PenMotionEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_PenMotionEvent.ntype(address(), value); return this; }
@@ -371,6 +387,8 @@ public class SDL_PenMotionEvent extends Struct<SDL_PenMotionEvent> implements Na
         public SDL_PenMotionEvent.Buffer x(float value) { SDL_PenMotionEvent.nx(address(), value); return this; }
         /** Sets the specified value to the {@code y} field. */
         public SDL_PenMotionEvent.Buffer y(float value) { SDL_PenMotionEvent.ny(address(), value); return this; }
+        /** Sets the specified value to the {@code device_type} field. */
+        public SDL_PenMotionEvent.Buffer device_type(@NativeType("SDL_PenDeviceType") int value) { SDL_PenMotionEvent.ndevice_type(address(), value); return this; }
 
     }
 

@@ -167,6 +167,7 @@ public final class SDLScancode {
         SDL_SCANCODE_CLEARAGAIN           = 162,
         SDL_SCANCODE_CRSEL                = 163,
         SDL_SCANCODE_EXSEL                = 164,
+        SDL_SCANCODE_FRONT                = 165,
         SDL_SCANCODE_KP_00                = 176,
         SDL_SCANCODE_KP_000               = 177,
         SDL_SCANCODE_THOUSANDSSEPARATOR   = 178,

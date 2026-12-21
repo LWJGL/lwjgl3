@@ -1969,6 +1969,7 @@ val SDL_PenProximityEvent = struct(Module.SDL, "SDL_PenProximityEvent") {
     SDL_WindowID("windowID")
     SDL_PenID("which")
     SDL_PenInputFlags("pen_state")
+    SDL_PenDeviceType("device_type")
 }
 
 val SDL_PenMotionEvent = struct(Module.SDL, "SDL_PenMotionEvent") {
@@ -1980,6 +1981,7 @@ val SDL_PenMotionEvent = struct(Module.SDL, "SDL_PenMotionEvent") {
     SDL_PenInputFlags("pen_state")
     float("x")
     float("y")
+    SDL_PenDeviceType("device_type")
 }
 
 val SDL_PenTouchEvent = struct(Module.SDL, "SDL_PenTouchEvent") {
@@ -1993,6 +1995,7 @@ val SDL_PenTouchEvent = struct(Module.SDL, "SDL_PenTouchEvent") {
     float("y")
     bool("eraser")
     bool("down")
+    SDL_PenDeviceType("device_type")
 }
 
 val SDL_PenButtonEvent = struct(Module.SDL, "SDL_PenButtonEvent") {
@@ -2006,6 +2009,7 @@ val SDL_PenButtonEvent = struct(Module.SDL, "SDL_PenButtonEvent") {
     float("y")
     Uint8("button")
     bool("down")
+    SDL_PenDeviceType("device_type")
 }
 
 val SDL_PenAxisEvent = struct(Module.SDL, "SDL_PenAxisEvent") {
@@ -2019,6 +2023,7 @@ val SDL_PenAxisEvent = struct(Module.SDL, "SDL_PenAxisEvent") {
     float("y")
     SDL_PenAxis("axis")
     float("value")
+    SDL_PenDeviceType("device_type")
 }
 
 val SDL_DropEvent = struct(Module.SDL, "SDL_DropEvent") {

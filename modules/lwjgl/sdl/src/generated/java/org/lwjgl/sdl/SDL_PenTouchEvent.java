@@ -27,6 +27,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     float y;
  *     bool eraser;
  *     bool down;
+ *     SDL_PenDeviceType device_type;
  * }}</pre>
  */
 public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements NativeResource {
@@ -48,7 +49,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         X,
         Y,
         ERASER,
-        DOWN;
+        DOWN,
+        DEVICE_TYPE;
 
     static {
         var layout = __struct(
@@ -61,7 +63,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
             __member(4),
             __member(4),
             __member(1),
-            __member(1)
+            __member(1),
+            __member(4)
         );
 
         SIZEOF = layout.getSize();
@@ -77,6 +80,7 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         Y = layout.offsetof(7);
         ERASER = layout.offsetof(8);
         DOWN = layout.offsetof(9);
+        DEVICE_TYPE = layout.offsetof(10);
     }
 
     protected SDL_PenTouchEvent(long address, @Nullable ByteBuffer container) {
@@ -120,6 +124,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
     public @NativeType("bool") boolean eraser() { return neraser(address()); }
     /** @return the value of the {@code down} field. */
     public @NativeType("bool") boolean down() { return ndown(address()); }
+    /** @return the value of the {@code device_type} field. */
+    public @NativeType("SDL_PenDeviceType") int device_type() { return ndevice_type(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PenTouchEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -139,6 +145,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
     public SDL_PenTouchEvent eraser(@NativeType("bool") boolean value) { neraser(address(), value); return this; }
     /** Sets the specified value to the {@code down} field. */
     public SDL_PenTouchEvent down(@NativeType("bool") boolean value) { ndown(address(), value); return this; }
+    /** Sets the specified value to the {@code device_type} field. */
+    public SDL_PenTouchEvent device_type(@NativeType("SDL_PenDeviceType") int value) { ndevice_type(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public SDL_PenTouchEvent set(
@@ -150,7 +158,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         float x,
         float y,
         boolean eraser,
-        boolean down
+        boolean down,
+        int device_type
     ) {
         type(type);
         timestamp(timestamp);
@@ -161,6 +170,7 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         y(y);
         eraser(eraser);
         down(down);
+        device_type(device_type);
         return this;
     }
 
@@ -306,6 +316,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
     public static boolean neraser(long struct) { return memGetByte(struct + SDL_PenTouchEvent.ERASER) != 0; }
     /** Unsafe version of {@link #down() down}. */
     public static boolean ndown(long struct) { return memGetByte(struct + SDL_PenTouchEvent.DOWN) != 0; }
+    /** Unsafe version of {@link #device_type() device_type}. */
+    public static int ndevice_type(long struct) { return memGetInt(struct + SDL_PenTouchEvent.DEVICE_TYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + SDL_PenTouchEvent.TYPE, value); }
@@ -326,6 +338,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
     public static void neraser(long struct, boolean value) { memPutByte(struct + SDL_PenTouchEvent.ERASER, value ? (byte)1 : (byte)0); }
     /** Unsafe version of {@link #down(boolean) down}. */
     public static void ndown(long struct, boolean value) { memPutByte(struct + SDL_PenTouchEvent.DOWN, value ? (byte)1 : (byte)0); }
+    /** Unsafe version of {@link #device_type(int) device_type}. */
+    public static void ndevice_type(long struct, int value) { memPutInt(struct + SDL_PenTouchEvent.DEVICE_TYPE, value); }
 
     // -----------------------------------
 
@@ -388,6 +402,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         public @NativeType("bool") boolean eraser() { return SDL_PenTouchEvent.neraser(address()); }
         /** @return the value of the {@code down} field. */
         public @NativeType("bool") boolean down() { return SDL_PenTouchEvent.ndown(address()); }
+        /** @return the value of the {@code device_type} field. */
+        public @NativeType("SDL_PenDeviceType") int device_type() { return SDL_PenTouchEvent.ndevice_type(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PenTouchEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_PenTouchEvent.ntype(address(), value); return this; }
@@ -407,6 +423,8 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         public SDL_PenTouchEvent.Buffer eraser(@NativeType("bool") boolean value) { SDL_PenTouchEvent.neraser(address(), value); return this; }
         /** Sets the specified value to the {@code down} field. */
         public SDL_PenTouchEvent.Buffer down(@NativeType("bool") boolean value) { SDL_PenTouchEvent.ndown(address(), value); return this; }
+        /** Sets the specified value to the {@code device_type} field. */
+        public SDL_PenTouchEvent.Buffer device_type(@NativeType("SDL_PenDeviceType") int value) { SDL_PenTouchEvent.ndevice_type(address(), value); return this; }
 
     }
 

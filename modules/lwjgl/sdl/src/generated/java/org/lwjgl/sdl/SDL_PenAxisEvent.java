@@ -27,6 +27,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  *     float y;
  *     SDL_PenAxis axis;
  *     float value;
+ *     SDL_PenDeviceType device_type;
  * }}</pre>
  */
 public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements NativeResource {
@@ -48,13 +49,15 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         X,
         Y,
         AXIS,
-        VALUE;
+        VALUE,
+        DEVICE_TYPE;
 
     static {
         var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
+            __member(4),
             __member(4),
             __member(4),
             __member(4),
@@ -77,6 +80,7 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         Y = layout.offsetof(7);
         AXIS = layout.offsetof(8);
         VALUE = layout.offsetof(9);
+        DEVICE_TYPE = layout.offsetof(10);
     }
 
     protected SDL_PenAxisEvent(long address, @Nullable ByteBuffer container) {
@@ -120,6 +124,8 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
     public @NativeType("SDL_PenAxis") int axis() { return naxis(address()); }
     /** @return the value of the {@code value} field. */
     public float value() { return nvalue(address()); }
+    /** @return the value of the {@code device_type} field. */
+    public @NativeType("SDL_PenDeviceType") int device_type() { return ndevice_type(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PenAxisEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -139,6 +145,8 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
     public SDL_PenAxisEvent axis(@NativeType("SDL_PenAxis") int value) { naxis(address(), value); return this; }
     /** Sets the specified value to the {@code value} field. */
     public SDL_PenAxisEvent value(float value) { nvalue(address(), value); return this; }
+    /** Sets the specified value to the {@code device_type} field. */
+    public SDL_PenAxisEvent device_type(@NativeType("SDL_PenDeviceType") int value) { ndevice_type(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public SDL_PenAxisEvent set(
@@ -150,7 +158,8 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         float x,
         float y,
         int axis,
-        float value
+        float value,
+        int device_type
     ) {
         type(type);
         timestamp(timestamp);
@@ -161,6 +170,7 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         y(y);
         axis(axis);
         value(value);
+        device_type(device_type);
         return this;
     }
 
@@ -306,6 +316,8 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
     public static int naxis(long struct) { return memGetInt(struct + SDL_PenAxisEvent.AXIS); }
     /** Unsafe version of {@link #value() value}. */
     public static float nvalue(long struct) { return memGetFloat(struct + SDL_PenAxisEvent.VALUE); }
+    /** Unsafe version of {@link #device_type() device_type}. */
+    public static int ndevice_type(long struct) { return memGetInt(struct + SDL_PenAxisEvent.DEVICE_TYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + SDL_PenAxisEvent.TYPE, value); }
@@ -326,6 +338,8 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
     public static void naxis(long struct, int value) { memPutInt(struct + SDL_PenAxisEvent.AXIS, value); }
     /** Unsafe version of {@link #value(float) value}. */
     public static void nvalue(long struct, float value) { memPutFloat(struct + SDL_PenAxisEvent.VALUE, value); }
+    /** Unsafe version of {@link #device_type(int) device_type}. */
+    public static void ndevice_type(long struct, int value) { memPutInt(struct + SDL_PenAxisEvent.DEVICE_TYPE, value); }
 
     // -----------------------------------
 
@@ -388,6 +402,8 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         public @NativeType("SDL_PenAxis") int axis() { return SDL_PenAxisEvent.naxis(address()); }
         /** @return the value of the {@code value} field. */
         public float value() { return SDL_PenAxisEvent.nvalue(address()); }
+        /** @return the value of the {@code device_type} field. */
+        public @NativeType("SDL_PenDeviceType") int device_type() { return SDL_PenAxisEvent.ndevice_type(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PenAxisEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_PenAxisEvent.ntype(address(), value); return this; }
@@ -407,6 +423,8 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         public SDL_PenAxisEvent.Buffer axis(@NativeType("SDL_PenAxis") int value) { SDL_PenAxisEvent.naxis(address(), value); return this; }
         /** Sets the specified value to the {@code value} field. */
         public SDL_PenAxisEvent.Buffer value(float value) { SDL_PenAxisEvent.nvalue(address(), value); return this; }
+        /** Sets the specified value to the {@code device_type} field. */
+        public SDL_PenAxisEvent.Buffer device_type(@NativeType("SDL_PenDeviceType") int value) { SDL_PenAxisEvent.ndevice_type(address(), value); return this; }
 
     }
 
