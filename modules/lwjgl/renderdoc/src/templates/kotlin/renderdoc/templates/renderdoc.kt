@@ -9,6 +9,11 @@ import org.lwjgl.generator.*
 import renderdoc.*
 
 val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eRENDERDOC_", prefixMethod = "RENDERDOC_", binding = RENDERDOC_BINDING) {
+    longs(
+        "RENDERDOC_ShaderDebugMagicValue_truncated".."0x48656670EAB25520L",
+        "RENDERDOC_APIObjectAnnotationHelper".."0xFBB3B337B664D0ADL"
+    ).noPrefix()
+
     RENDERDOC_Version.values(
         "API_Version_1_0_0".."10000",
         "API_Version_1_0_1".."10001",
@@ -36,6 +41,7 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
         "Option_CaptureCallstacksOnlyActions".."4",
         "Option_DelayForDebugger",
         "Option_VerifyBufferAccess",
+        "Option_VerifyMapWrites".."eRENDERDOC_Option_VerifyBufferAccess",
         "Option_HookIntoChildren",
         "Option_RefAllResources",
         "Option_SaveAllInitials",
@@ -129,7 +135,7 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
         "Overlay_FrameNumber".."0x4",
         "Overlay_CaptureList".."0x8",
         "Overlay_Default".."eRENDERDOC_Overlay_Enabled | eRENDERDOC_Overlay_FrameRate | eRENDERDOC_Overlay_FrameNumber | eRENDERDOC_Overlay_CaptureList",
-        "Overlay_All".."0x7FFFFFFF",
+        "Overlay_All".."0x7FFFFFF",
         "Overlay_None".."0"
     )
 
@@ -384,8 +390,8 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
     uint32_tb(
         "DiscardFrameCapture",
 
-        RENDERDOC_DevicePointer("device"),
-        RENDERDOC_WindowHandle("wndHandle"),
+        nullable..RENDERDOC_DevicePointer("device"),
+        nullable..RENDERDOC_WindowHandle("wndHandle"),
     )
 
     void(
@@ -397,7 +403,7 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
     uint32_t(
         "SetObjectAnnotation",
 
-        RENDERDOC_DevicePointer("device"),
+        nullable..RENDERDOC_DevicePointer("device"),
         opaque_p("object"),
         charUTF8.const.p("key"),
         RENDERDOC_AnnotationType("valueType"),
@@ -408,8 +414,8 @@ val renderdoc = "RenderDoc".nativeClass(Module.RENDERDOC, prefixConstant = "eREN
     uint32_t(
         "SetCommandAnnotation",
 
-        RENDERDOC_DevicePointer("device"),
-        opaque_p("queueOrCommandBuffer"),
+        nullable..RENDERDOC_DevicePointer("device"),
+        nullable..opaque_p("queueOrCommandBuffer"),
         charUTF8.const.p("key"),
         RENDERDOC_AnnotationType("valueType"),
         uint32_t("valueVectorWidth"),

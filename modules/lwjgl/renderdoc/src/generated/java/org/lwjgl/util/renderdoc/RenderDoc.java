@@ -55,11 +55,15 @@ public class RenderDoc {
         void StartFrameCapture(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long wndHandle);
         @FFMBooleanInt boolean IsFrameCapturing(MemorySegment __functionAddress);
         @FFMBooleanInt boolean EndFrameCapture(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long wndHandle);
-        @FFMBooleanInt boolean DiscardFrameCapture(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long wndHandle);
+        @FFMBooleanInt boolean DiscardFrameCapture(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long wndHandle);
         void SetCaptureTitle(MemorySegment __functionAddress, @FFMPointer long title);
-        int SetObjectAnnotation(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long object, @FFMPointer long key, @FFMUnsigned int valueType, @FFMUnsigned int valueVectorWidth, @FFMNullable @FFMPointer long value);
-        int SetCommandAnnotation(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long queueOrCommandBuffer, @FFMPointer long key, @FFMUnsigned int valueType, @FFMUnsigned int valueVectorWidth, @FFMNullable @FFMPointer long value);
+        int SetObjectAnnotation(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMPointer long object, @FFMPointer long key, @FFMUnsigned int valueType, @FFMUnsigned int valueVectorWidth, @FFMNullable @FFMPointer long value);
+        int SetCommandAnnotation(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long queueOrCommandBuffer, @FFMPointer long key, @FFMUnsigned int valueType, @FFMUnsigned int valueVectorWidth, @FFMNullable @FFMPointer long value);
     }
+
+    public static final long
+        RENDERDOC_ShaderDebugMagicValue_truncated = 0x48656670EAB25520L,
+        RENDERDOC_APIObjectAnnotationHelper       = 0xFBB3B337B664D0ADL;
 
     public static final int
         eRENDERDOC_API_Version_1_0_0 = 10000,
@@ -87,6 +91,7 @@ public class RenderDoc {
         eRENDERDOC_Option_CaptureCallstacksOnlyActions     = 4,
         eRENDERDOC_Option_DelayForDebugger                 = 5,
         eRENDERDOC_Option_VerifyBufferAccess               = 6,
+        eRENDERDOC_Option_VerifyMapWrites                  = eRENDERDOC_Option_VerifyBufferAccess,
         eRENDERDOC_Option_HookIntoChildren                 = 7,
         eRENDERDOC_Option_RefAllResources                  = 8,
         eRENDERDOC_Option_SaveAllInitials                  = 9,
@@ -167,7 +172,7 @@ public class RenderDoc {
         eRENDERDOC_Overlay_FrameNumber = 0x4,
         eRENDERDOC_Overlay_CaptureList = 0x8,
         eRENDERDOC_Overlay_Default     = eRENDERDOC_Overlay_Enabled | eRENDERDOC_Overlay_FrameRate | eRENDERDOC_Overlay_FrameNumber | eRENDERDOC_Overlay_CaptureList,
-        eRENDERDOC_Overlay_All         = 0x7FFFFFFF,
+        eRENDERDOC_Overlay_All         = 0x7FFFFFF,
         eRENDERDOC_Overlay_None        = 0;
 
     public static final int
