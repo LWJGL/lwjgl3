@@ -9,7 +9,7 @@ import mimalloc.*
 
 val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMethod = "mi_", binding = MIMALLOC_BINDING) {
     ints(
-        "MI_MALLOC_VERSION".."30501"
+        "MI_MALLOC_VERSION".."30702"
     ).noPrefix()
 
     ints(
@@ -49,7 +49,7 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         "option_deprecated_visit_abandoned",
         "option_guarded_min",
         "option_guarded_max",
-        "option_guarded_precise",
+        "option_deprecated_unsafe_guarded_precise",
         "option_guarded_sample_rate",
         "option_guarded_sample_seed",
         "option_generic_collect",
@@ -62,9 +62,20 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         "option_page_max_reclaim",
         "option_page_cross_thread_max_reclaim",
         "option_allow_thp",
-        "option_minimal_purge_size",
+        "option_arena_purge_min_size",
         "option_arena_max_object_size",
-        "option_arena_is_numa_local"
+        "option_arena_is_numa_local",
+        "option_stats_merge_on_collect",
+        "option_profile_alloc_interval",
+        "option_profile_inuse_interval",
+        "option_profile_time_interval",
+        "option_profile_sample_rate",
+        "option_stats_merge_threshold",
+        "option_arena_purge_immediate_size",
+        "option_mte",
+
+        "option_minimal_purge_size".."mi_option_arena_purge_min_size",
+        "option_guarded_precise".."mi_option_deprecated_unsafe_guarded_precise"
     )
 
     void.p(
@@ -167,12 +178,25 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     size_t(
+        "allocated_size",
+
+        Unsafe..nullable..void.const.p("p")
+    )
+
+    size_t(
         "good_size",
 
         size_t("size")
     )
 
     void(
+        "free_sized",
+
+        MultiTypeAll..nullable..void.p("p"),
+        AutoSize("p")..size_t("size")
+    )
+
+    DeprecatedFunction..void(
         "free_size",
 
         MultiTypeAll..nullable..void.p("p"),
@@ -189,6 +213,27 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         "free_small_nonnull",
 
         MultiTypeAll..Unsafe..void.p("p")
+    )
+
+    void(
+        "free_sized_aligned",
+
+        MultiTypeAll..nullable..void.p("p"),
+        AutoSize("p")..size_t("size"),
+        size_t("alignment")
+    )
+
+    void(
+        "free_aligned",
+
+        MultiTypeAll..Unsafe..nullable..void.p("p"),
+        size_t("alignment")
+    )
+
+    bool(
+        "cfree",
+
+        MultiTypeAll..Unsafe..nullable..void.p("p")
     )
 
     void.p(
@@ -343,7 +388,14 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         "umalloc",
 
         AutoSizeResult..size_t("size"),
-        Check(1)..nullable..size_t.p("block_size")
+        Check(1)..nullable..size_t.p("usable_size")
+    )
+
+    void.p(
+        "uzalloc",
+
+        AutoSizeResult..size_t("size"),
+        Check(1)..nullable..size_t.p("usable_size")
     )
 
     void.p(
@@ -351,7 +403,7 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
 
         AutoSizeResult..size_t("count"),
         AutoSizeResult..size_t("size"),
-        Check(1)..nullable..size_t.p("block_size")
+        Check(1)..nullable..size_t.p("usable_size")
     )
 
     void.p(
@@ -359,15 +411,15 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
 
         Unsafe..nullable..void.p("p"),
         AutoSizeResult..size_t("newsize"),
-        Check(1)..nullable..size_t.p("block_size_pre"),
-        Check(1)..nullable..size_t.p("block_size_post")
+        Check(1)..nullable..size_t.p("usable_size_pre"),
+        Check(1)..nullable..size_t.p("usable_size_post")
     )
 
     void(
         "ufree",
 
         MultiTypeAll..Unsafe..nullable..void.p("p"),
-        Check(1)..nullable..size_t.p("block_size")
+        Check(1)..nullable..size_t.p("usable_size")
     )
 
     void.p(
@@ -375,7 +427,7 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
 
         AutoSizeResult..size_t("size"),
         size_t("alignment"),
-        Check(1)..nullable..size_t.p("block_size")
+        Check(1)..nullable..size_t.p("usable_size")
     )
 
     void.p(
@@ -383,21 +435,31 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
 
         AutoSizeResult..size_t("size"),
         size_t("alignment"),
-        Check(1)..nullable..size_t.p("block_size")
+        Check(1)..nullable..size_t.p("usable_size")
+    )
+
+    void.p(
+        "urealloc_aligned",
+
+        Unsafe..nullable..void.p("p"),
+        AutoSizeResult..size_t("newsize"),
+        size_t("alignment"),
+        Check(1)..nullable..size_t.p("usable_size_pre"),
+        Check(1)..nullable..size_t.p("usable_size_post")
     )
 
     void.p(
         "umalloc_small",
 
         AutoSizeResult..size_t("size"),
-        Check(1)..nullable..size_t.p("block_size")
+        Check(1)..nullable..size_t.p("usable_size")
     )
 
     void.p(
         "uzalloc_small",
 
         AutoSizeResult..size_t("size"),
-        Check(1)..nullable..size_t.p("block_size")
+        Check(1)..nullable..size_t.p("usable_size")
     )
 
     mi_heap_t.p(
@@ -419,10 +481,23 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void(
+        "thread_heap_release",
+
+        mi_heap_t.p("heap")
+    )
+
+    void(
         "heap_set_numa_affinity",
 
         mi_heap_t.p("heap"),
         int("numa_node")
+    )
+
+    void(
+        "heap_set_debug_fill_preserve",
+
+        mi_heap_t.p("heap"),
+        size_t("preserve")
     )
 
     void(
@@ -645,6 +720,14 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "rezalloc_sized",
+
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize")
+    )
+
+    DeprecatedFunction..void.p(
         "rezalloc",
 
         Unsafe..nullable..void.p("p"),
@@ -652,6 +735,15 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "recalloc_sized",
+
+        Check("oldcount * size")..nullable..void.p("p"),
+        size_t("oldcount"),
+        AutoSizeResult..size_t("newcount"),
+        AutoSizeResult..size_t("size")
+    )
+
+    DeprecatedFunction..void.p(
         "recalloc",
 
         Unsafe..nullable..void.p("p"),
@@ -660,6 +752,15 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "rezalloc_aligned_sized",
+
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize"),
+        size_t("alignment")
+    )
+
+    DeprecatedFunction..void.p(
         "rezalloc_aligned",
 
         Unsafe..nullable..void.p("p"),
@@ -668,6 +769,16 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "rezalloc_aligned_at_sized",
+
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize"),
+        size_t("alignment"),
+        size_t("offset")
+    )
+
+    DeprecatedFunction..void.p(
         "rezalloc_aligned_at",
 
         Unsafe..nullable..void.p("p"),
@@ -677,6 +788,16 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "recalloc_aligned_sized",
+
+        Check("oldcount * size")..nullable..void.p("p"),
+        size_t("oldcount"),
+        AutoSizeResult..size_t("newcount"),
+        AutoSizeResult..size_t("size"),
+        size_t("alignment")
+    )
+
+    DeprecatedFunction..void.p(
         "recalloc_aligned",
 
         Unsafe..nullable..void.p("p"),
@@ -686,6 +807,17 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "recalloc_aligned_at_sized",
+
+        Check("oldcount * size")..nullable..void.p("p"),
+        size_t("oldcount"),
+        AutoSizeResult..size_t("newcount"),
+        AutoSizeResult..size_t("size"),
+        size_t("alignment"),
+        size_t("offset")
+    )
+
+    DeprecatedFunction..void.p(
         "recalloc_aligned_at",
 
         Unsafe..nullable..void.p("p"),
@@ -696,6 +828,15 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "heap_rezalloc_sized",
+
+        mi_heap_t.p("heap"),
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize")
+    )
+
+    DeprecatedFunction..void.p(
         "heap_rezalloc",
 
         mi_heap_t.p("heap"),
@@ -704,6 +845,16 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "heap_recalloc_sized",
+
+        mi_heap_t.p("heap"),
+        Check("oldcount * size")..nullable..void.p("p"),
+        size_t("oldcount"),
+        AutoSizeResult..size_t("newcount"),
+        AutoSizeResult..size_t("size")
+    )
+
+    DeprecatedFunction..void.p(
         "heap_recalloc",
 
         mi_heap_t.p("heap"),
@@ -713,6 +864,16 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "heap_rezalloc_aligned_sized",
+
+        mi_heap_t.p("heap"),
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize"),
+        size_t("alignment")
+    )
+
+    DeprecatedFunction..void.p(
         "heap_rezalloc_aligned",
 
         mi_heap_t.p("heap"),
@@ -722,6 +883,17 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "heap_rezalloc_aligned_at_sized",
+
+        mi_heap_t.p("heap"),
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize"),
+        size_t("alignment"),
+        size_t("offset")
+    )
+
+    DeprecatedFunction..void.p(
         "heap_rezalloc_aligned_at",
 
         mi_heap_t.p("heap"),
@@ -732,6 +904,17 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "heap_recalloc_aligned_sized",
+
+        mi_heap_t.p("heap"),
+        Check("oldcount * size")..nullable..void.p("p"),
+        size_t("oldcount"),
+        AutoSizeResult..size_t("newcount"),
+        AutoSizeResult..size_t("size"),
+        size_t("alignment")
+    )
+
+    DeprecatedFunction..void.p(
         "heap_recalloc_aligned",
 
         mi_heap_t.p("heap"),
@@ -742,6 +925,18 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "heap_recalloc_aligned_at_sized",
+
+        mi_heap_t.p("heap"),
+        Check("oldcount * size")..nullable..void.p("p"),
+        size_t("oldcount"),
+        AutoSizeResult..size_t("newcount"),
+        AutoSizeResult..size_t("size"),
+        size_t("alignment"),
+        size_t("offset")
+    )
+
+    DeprecatedFunction..void.p(
         "heap_recalloc_aligned_at",
 
         mi_heap_t.p("heap"),
@@ -819,6 +1014,12 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
 
     void(
         "arenas_print",
+
+        void()
+    )
+
+    void(
+        "arenas_purge",
 
         void()
     )
@@ -933,15 +1134,27 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     mi_theap_t.p(
+        "heap_get_theap",
+
+        mi_heap_t.p("heap")
+    )
+
+    DeprecatedFunction..mi_theap_t.p(
         "heap_theap",
 
         mi_heap_t.p("heap")
     )
 
+    mi_heap_t.p(
+        "theap_get_heap",
+
+        nullable..mi_theap_t.const.p("theap")
+    )
+
     mi_theap_t.p(
         "theap_set_default",
 
-        mi_theap_t.p("theap")
+        nullable..mi_theap_t.p("theap")
     )
 
     mi_theap_t.p(
@@ -1018,6 +1231,34 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     )
 
     void.p(
+        "theap_realloc_aligned",
+
+        mi_theap_t.p("theap"),
+        Unsafe..nullable..void.p("p"),
+        AutoSizeResult..size_t("newsize"),
+        size_t("alignment")
+    )
+
+    void.p(
+        "theap_rezalloc_sized",
+
+        mi_theap_t.p("theap"),
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize")
+    )
+
+    void.p(
+        "theap_rezalloc_aligned_sized",
+
+        mi_theap_t.p("theap"),
+        nullable..void.p("p"),
+        AutoSize("p")..size_t("oldsize"),
+        AutoSizeResult..size_t("newsize"),
+        size_t("alignment")
+    )
+
+    DeprecatedFunction..void.p(
         "theap_rezalloc",
 
         mi_theap_t.p("theap"),
@@ -1062,6 +1303,24 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         mi_heap_t.p("heap"),
         Unsafe..nullable..void.p("p"),
         size_t("perc_threshold")
+    )
+
+    void(
+        "theap_delete",
+
+        mi_theap_t.p("theap")
+    )
+
+    void(
+        "theap_quiescent_abandon",
+
+        mi_theap_t.p("theap")
+    )
+
+    size_t(
+        "thread_id_of",
+
+        Unsafe..nullable..void.const.p("p")
     )
 
     bool(
@@ -1130,39 +1389,89 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
         long("value")
     )
 
-    // Header-only helpers and compatibility functions excluded by MI_OVERRIDE=OFF.
+    void(
+        "free_aligned_sized",
+
+        MultiTypeAll..nullable..void.p("p"),
+        size_t("alignment"),
+        AutoSize("p")..size_t("size")
+    )
+
+    void.p(
+        "wzalloc_small",
+
+        AutoSizeResult("(int)wsize * Pointer.POINTER_SIZE")..size_t("wsize")
+    )
+
+    void.p(
+        "wmalloc_small",
+
+        AutoSizeResult("(int)wsize * Pointer.POINTER_SIZE")..size_t("wsize")
+    )
+
+    void.p(
+        "theap_wmalloc_small",
+
+        mi_theap_t.p("theap"),
+        AutoSizeResult("(int)wsize * Pointer.POINTER_SIZE")..size_t("wsize")
+    )
+
+    void.p(
+        "theap_wzalloc_small",
+
+        mi_theap_t.p("theap"),
+        AutoSizeResult("(int)wsize * Pointer.POINTER_SIZE")..size_t("wsize")
+    )
+
+    void(
+        "free_small_local",
+
+        MultiTypeAll..Unsafe..nullable..void.p("p")
+    )
+
+    void(
+        "free_small_local_nonnull",
+
+        MultiTypeAll..Unsafe..void.p("p")
+    )
+
+    // Header-only helpers.
 
     customMethod("""
+    public static @NativeType("size_t") long mi_wsize_from_size(@NativeType("size_t") long size) {
+        return (size + Pointer.POINTER_SIZE - 1) >>> Pointer.POINTER_SHIFT;
+    }
+
     public static @NativeType("void *") long nmi_malloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.malloc_small(size) : $.malloc(size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.wmalloc_small(mi_wsize_from_size(size)) : $.malloc(size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_malloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_malloc_small(size) : mi_malloc(size);
+        return memByteBufferSafe(nmi_malloc_csize(size), (int)size);
     }
 
     public static @NativeType("void *") long nmi_zalloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.zalloc_small(size) : $.zalloc(size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.wzalloc_small(mi_wsize_from_size(size)) : $.zalloc(size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_zalloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_zalloc_small(size) : mi_zalloc(size);
+        return memByteBufferSafe(nmi_zalloc_csize(size), (int)size);
     }
 
     public static @NativeType("void *") long nmi_theap_malloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_malloc_small(theap, size) : $.theap_malloc(theap, size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_wmalloc_small(theap, mi_wsize_from_size(size)) : $.theap_malloc(theap, size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_theap_malloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_theap_malloc_small(theap, size) : mi_theap_malloc(theap, size);
+        return memByteBufferSafe(nmi_theap_malloc_csize(theap, size), (int)size);
     }
 
     public static @NativeType("void *") long nmi_theap_zalloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_zalloc_small(theap, size) : $.theap_zalloc(theap, size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_wzalloc_small(theap, mi_wsize_from_size(size)) : $.theap_zalloc(theap, size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_theap_zalloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_theap_zalloc_small(theap, size) : mi_theap_zalloc(theap, size);
+        return memByteBufferSafe(nmi_theap_zalloc_csize(theap, size), (int)size);
     }
 
     public static void mi_free_csize(@NativeType("void *") long p, @NativeType("size_t") long size) {
@@ -1176,6 +1485,22 @@ val mimalloc = "mimalloc".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMeth
     public static void mi_free_csize_nonnull(@NativeType("void *") long p, @NativeType("size_t") long size) {
         if (Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0) {
             $.free_small_nonnull(p);
+        } else {
+            $.free(p);
+        }
+    }
+
+    public static void mi_free_csize_aligned(@NativeType("void *") long p, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
+        if (Long.compareUnsigned(alignment, size) <= 0) {
+            mi_free_csize(p, size);
+        } else {
+            $.free(p);
+        }
+    }
+
+    public static void mi_free_csize_aligned_nonnull(@NativeType("void *") long p, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
+        if (Long.compareUnsigned(alignment, size) <= 0) {
+            mi_free_csize_nonnull(p, size);
         } else {
             $.free(p);
         }

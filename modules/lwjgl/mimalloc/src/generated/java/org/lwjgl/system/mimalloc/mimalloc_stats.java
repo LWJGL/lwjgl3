@@ -26,6 +26,7 @@ public class mimalloc_stats {
         @FFMPointer long heap_stats_get_json(@FFMNullable @FFMPointer long heap, long buf_size, @FFMNullable @FFMPointer long buf);
         void heap_stats_print_out(@FFMNullable @FFMPointer long heap, @FFMNullable @FFMPointer long out, @FFMNullable @FFMPointer long arg);
         boolean theap_stats_get(@FFMPointer long theap, @FFMPointer long stats);
+        void theap_stats_merge_to_heap(@FFMPointer long theap);
         boolean subproc_stats_get(@FFMByValue mi_subproc_id_t.FFM subproc_id, @FFMPointer long stats);
         @FFMPointer long subproc_stats_get_json(@FFMByValue mi_subproc_id_t.FFM subproc_id, long buf_size, @FFMNullable @FFMPointer long buf);
         void subproc_stats_print_out(@FFMByValue mi_subproc_id_t.FFM subproc_id, @FFMNullable @FFMPointer long out, @FFMNullable @FFMPointer long arg);
@@ -40,7 +41,7 @@ public class mimalloc_stats {
     }
 
     public static final int
-        MI_STAT_VERSION = 5,
+        MI_STAT_VERSION = 6,
         MI_BIN_HUGE     = 73;
 
     public static final int
@@ -83,6 +84,13 @@ public class mimalloc_stats {
     /** {@code bool mi_theap_stats_get(mi_theap_t * theap, mi_stats_t * stats)} */
     public static @NativeType("bool") boolean mi_theap_stats_get(@NativeType("mi_theap_t *") long theap, @NativeType("mi_stats_t *") mi_stats_t stats) {
         return $.theap_stats_get(theap, stats.address());
+    }
+
+    // --- [ mi_theap_stats_merge_to_heap ] ---
+
+    /** {@code void mi_theap_stats_merge_to_heap(mi_theap_t * theap)} */
+    public static void mi_theap_stats_merge_to_heap(@NativeType("mi_theap_t *") long theap) {
+        $.theap_stats_merge_to_heap(theap);
     }
 
     // --- [ mi_subproc_stats_get ] ---

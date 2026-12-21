@@ -29,16 +29,16 @@ import static org.lwjgl.system.mimalloc.mimalloc_stats.*;
  *     {@link mi_stat_count_t mi_stat_count_t} page_committed;
  *     {@link mi_stat_count_t mi_stat_count_t} pages_abandoned;
  *     {@link mi_stat_count_t mi_stat_count_t} threads;
- *     {@link mi_stat_count_t mi_stat_count_t} malloc_normal;
- *     {@link mi_stat_count_t mi_stat_count_t} malloc_huge;
- *     {@link mi_stat_count_t mi_stat_count_t} malloc_requested;
+ *     {@link mi_stat_count_t mi_stat_count_t} allocated;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} malloc_count;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} free_count;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} freed;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} malloc_requested;
  *     {@link mi_stat_counter_t mi_stat_counter_t} mmap_calls;
  *     {@link mi_stat_counter_t mi_stat_counter_t} commit_calls;
  *     {@link mi_stat_counter_t mi_stat_counter_t} reset_calls;
  *     {@link mi_stat_counter_t mi_stat_counter_t} purge_calls;
  *     {@link mi_stat_counter_t mi_stat_counter_t} arena_count;
- *     {@link mi_stat_counter_t mi_stat_counter_t} malloc_normal_count;
- *     {@link mi_stat_counter_t mi_stat_counter_t} malloc_huge_count;
  *     {@link mi_stat_counter_t mi_stat_counter_t} malloc_guarded_count;
  *     {@link mi_stat_counter_t mi_stat_counter_t} arena_rollback_count;
  *     {@link mi_stat_counter_t mi_stat_counter_t} arena_purges;
@@ -52,11 +52,21 @@ import static org.lwjgl.system.mimalloc.mimalloc_stats.*;
  *     {@link mi_stat_count_t mi_stat_count_t} _segments_reserved;
  *     {@link mi_stat_count_t mi_stat_count_t} heaps;
  *     {@link mi_stat_count_t mi_stat_count_t} theaps;
+ *     {@link mi_stat_count_t mi_stat_count_t} pages_os_abandoned;
+ *     {@link mi_stat_count_t mi_stat_count_t} pages_os_allocated;
  *     {@link mi_stat_counter_t mi_stat_counter_t} pages_reclaim_on_alloc;
  *     {@link mi_stat_counter_t mi_stat_counter_t} pages_reclaim_on_free;
  *     {@link mi_stat_counter_t mi_stat_counter_t} pages_reabandon_full;
  *     {@link mi_stat_counter_t mi_stat_counter_t} pages_unabandon_busy_wait;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} pages_unown_cas_retry;
  *     {@link mi_stat_counter_t mi_stat_counter_t} heaps_delete_wait;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} pages_stat_updates;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} pages_stat_update_count;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} profile_samples;
+ *     {@link mi_stat_count_t mi_stat_count_t} malloc_normal;
+ *     {@link mi_stat_count_t mi_stat_count_t} malloc_huge;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} malloc_normal_count;
+ *     {@link mi_stat_counter_t mi_stat_counter_t} malloc_huge_count;
  *     {@link mi_stat_count_t mi_stat_count_t} _stat_reserved[4];
  *     {@link mi_stat_counter_t mi_stat_counter_t} _stat_counter_reserved[4];
  *     {@link mi_stat_count_t mi_stat_count_t} malloc_bins[MI_BIN_HUGE + 1];
@@ -84,16 +94,16 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         PAGE_COMMITTED,
         PAGES_ABANDONED,
         THREADS,
-        MALLOC_NORMAL,
-        MALLOC_HUGE,
+        ALLOCATED,
+        MALLOC_COUNT,
+        FREE_COUNT,
+        FREED,
         MALLOC_REQUESTED,
         MMAP_CALLS,
         COMMIT_CALLS,
         RESET_CALLS,
         PURGE_CALLS,
         ARENA_COUNT,
-        MALLOC_NORMAL_COUNT,
-        MALLOC_HUGE_COUNT,
         MALLOC_GUARDED_COUNT,
         ARENA_ROLLBACK_COUNT,
         ARENA_PURGES,
@@ -107,11 +117,21 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         _SEGMENTS_RESERVED,
         HEAPS,
         THEAPS,
+        PAGES_OS_ABANDONED,
+        PAGES_OS_ALLOCATED,
         PAGES_RECLAIM_ON_ALLOC,
         PAGES_RECLAIM_ON_FREE,
         PAGES_REABANDON_FULL,
         PAGES_UNABANDON_BUSY_WAIT,
+        PAGES_UNOWN_CAS_RETRY,
         HEAPS_DELETE_WAIT,
+        PAGES_STAT_UPDATES,
+        PAGES_STAT_UPDATE_COUNT,
+        PROFILE_SAMPLES,
+        MALLOC_NORMAL,
+        MALLOC_HUGE,
+        MALLOC_NORMAL_COUNT,
+        MALLOC_HUGE_COUNT,
         _STAT_RESERVED,
         _STAT_COUNTER_RESERVED,
         MALLOC_BINS,
@@ -135,8 +155,6 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
             __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
             __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
             __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
-            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
-            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
@@ -151,15 +169,27 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
-            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
-            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
-            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
             __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
             __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
+            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
+            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
+            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
+            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
+            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
+            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
+            __member(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __member(mi_stat_counter_t.SIZEOF, mi_stat_counter_t.ALIGNOF),
             __array(mi_stat_count_t.SIZEOF, mi_stat_count_t.ALIGNOF, 4),
@@ -182,16 +212,16 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         PAGE_COMMITTED = layout.offsetof(7);
         PAGES_ABANDONED = layout.offsetof(8);
         THREADS = layout.offsetof(9);
-        MALLOC_NORMAL = layout.offsetof(10);
-        MALLOC_HUGE = layout.offsetof(11);
-        MALLOC_REQUESTED = layout.offsetof(12);
-        MMAP_CALLS = layout.offsetof(13);
-        COMMIT_CALLS = layout.offsetof(14);
-        RESET_CALLS = layout.offsetof(15);
-        PURGE_CALLS = layout.offsetof(16);
-        ARENA_COUNT = layout.offsetof(17);
-        MALLOC_NORMAL_COUNT = layout.offsetof(18);
-        MALLOC_HUGE_COUNT = layout.offsetof(19);
+        ALLOCATED = layout.offsetof(10);
+        MALLOC_COUNT = layout.offsetof(11);
+        FREE_COUNT = layout.offsetof(12);
+        FREED = layout.offsetof(13);
+        MALLOC_REQUESTED = layout.offsetof(14);
+        MMAP_CALLS = layout.offsetof(15);
+        COMMIT_CALLS = layout.offsetof(16);
+        RESET_CALLS = layout.offsetof(17);
+        PURGE_CALLS = layout.offsetof(18);
+        ARENA_COUNT = layout.offsetof(19);
         MALLOC_GUARDED_COUNT = layout.offsetof(20);
         ARENA_ROLLBACK_COUNT = layout.offsetof(21);
         ARENA_PURGES = layout.offsetof(22);
@@ -205,16 +235,26 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         _SEGMENTS_RESERVED = layout.offsetof(30);
         HEAPS = layout.offsetof(31);
         THEAPS = layout.offsetof(32);
-        PAGES_RECLAIM_ON_ALLOC = layout.offsetof(33);
-        PAGES_RECLAIM_ON_FREE = layout.offsetof(34);
-        PAGES_REABANDON_FULL = layout.offsetof(35);
-        PAGES_UNABANDON_BUSY_WAIT = layout.offsetof(36);
-        HEAPS_DELETE_WAIT = layout.offsetof(37);
-        _STAT_RESERVED = layout.offsetof(38);
-        _STAT_COUNTER_RESERVED = layout.offsetof(39);
-        MALLOC_BINS = layout.offsetof(40);
-        PAGE_BINS = layout.offsetof(41);
-        CHUNK_BINS = layout.offsetof(42);
+        PAGES_OS_ABANDONED = layout.offsetof(33);
+        PAGES_OS_ALLOCATED = layout.offsetof(34);
+        PAGES_RECLAIM_ON_ALLOC = layout.offsetof(35);
+        PAGES_RECLAIM_ON_FREE = layout.offsetof(36);
+        PAGES_REABANDON_FULL = layout.offsetof(37);
+        PAGES_UNABANDON_BUSY_WAIT = layout.offsetof(38);
+        PAGES_UNOWN_CAS_RETRY = layout.offsetof(39);
+        HEAPS_DELETE_WAIT = layout.offsetof(40);
+        PAGES_STAT_UPDATES = layout.offsetof(41);
+        PAGES_STAT_UPDATE_COUNT = layout.offsetof(42);
+        PROFILE_SAMPLES = layout.offsetof(43);
+        MALLOC_NORMAL = layout.offsetof(44);
+        MALLOC_HUGE = layout.offsetof(45);
+        MALLOC_NORMAL_COUNT = layout.offsetof(46);
+        MALLOC_HUGE_COUNT = layout.offsetof(47);
+        _STAT_RESERVED = layout.offsetof(48);
+        _STAT_COUNTER_RESERVED = layout.offsetof(49);
+        MALLOC_BINS = layout.offsetof(50);
+        PAGE_BINS = layout.offsetof(51);
+        CHUNK_BINS = layout.offsetof(52);
     }
 
     protected mi_stats_t(long address, @Nullable ByteBuffer container) {
@@ -260,12 +300,16 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public mi_stat_count_t pages_abandoned() { return npages_abandoned(address()); }
     /** @return a {@link mi_stat_count_t} view of the {@code threads} field. */
     public mi_stat_count_t threads() { return nthreads(address()); }
-    /** @return a {@link mi_stat_count_t} view of the {@code malloc_normal} field. */
-    public mi_stat_count_t malloc_normal() { return nmalloc_normal(address()); }
-    /** @return a {@link mi_stat_count_t} view of the {@code malloc_huge} field. */
-    public mi_stat_count_t malloc_huge() { return nmalloc_huge(address()); }
-    /** @return a {@link mi_stat_count_t} view of the {@code malloc_requested} field. */
-    public mi_stat_count_t malloc_requested() { return nmalloc_requested(address()); }
+    /** @return a {@link mi_stat_count_t} view of the {@code allocated} field. */
+    public mi_stat_count_t allocated() { return nallocated(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code malloc_count} field. */
+    public mi_stat_counter_t malloc_count() { return nmalloc_count(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code free_count} field. */
+    public mi_stat_counter_t free_count() { return nfree_count(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code freed} field. */
+    public mi_stat_counter_t freed() { return nfreed(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code malloc_requested} field. */
+    public mi_stat_counter_t malloc_requested() { return nmalloc_requested(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code mmap_calls} field. */
     public mi_stat_counter_t mmap_calls() { return nmmap_calls(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code commit_calls} field. */
@@ -276,10 +320,6 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public mi_stat_counter_t purge_calls() { return npurge_calls(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code arena_count} field. */
     public mi_stat_counter_t arena_count() { return narena_count(address()); }
-    /** @return a {@link mi_stat_counter_t} view of the {@code malloc_normal_count} field. */
-    public mi_stat_counter_t malloc_normal_count() { return nmalloc_normal_count(address()); }
-    /** @return a {@link mi_stat_counter_t} view of the {@code malloc_huge_count} field. */
-    public mi_stat_counter_t malloc_huge_count() { return nmalloc_huge_count(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code malloc_guarded_count} field. */
     public mi_stat_counter_t malloc_guarded_count() { return nmalloc_guarded_count(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code arena_rollback_count} field. */
@@ -306,6 +346,10 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public mi_stat_count_t heaps() { return nheaps(address()); }
     /** @return a {@link mi_stat_count_t} view of the {@code theaps} field. */
     public mi_stat_count_t theaps() { return ntheaps(address()); }
+    /** @return a {@link mi_stat_count_t} view of the {@code pages_os_abandoned} field. */
+    public mi_stat_count_t pages_os_abandoned() { return npages_os_abandoned(address()); }
+    /** @return a {@link mi_stat_count_t} view of the {@code pages_os_allocated} field. */
+    public mi_stat_count_t pages_os_allocated() { return npages_os_allocated(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code pages_reclaim_on_alloc} field. */
     public mi_stat_counter_t pages_reclaim_on_alloc() { return npages_reclaim_on_alloc(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code pages_reclaim_on_free} field. */
@@ -314,8 +358,24 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public mi_stat_counter_t pages_reabandon_full() { return npages_reabandon_full(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code pages_unabandon_busy_wait} field. */
     public mi_stat_counter_t pages_unabandon_busy_wait() { return npages_unabandon_busy_wait(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code pages_unown_cas_retry} field. */
+    public mi_stat_counter_t pages_unown_cas_retry() { return npages_unown_cas_retry(address()); }
     /** @return a {@link mi_stat_counter_t} view of the {@code heaps_delete_wait} field. */
     public mi_stat_counter_t heaps_delete_wait() { return nheaps_delete_wait(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code pages_stat_updates} field. */
+    public mi_stat_counter_t pages_stat_updates() { return npages_stat_updates(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code pages_stat_update_count} field. */
+    public mi_stat_counter_t pages_stat_update_count() { return npages_stat_update_count(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code profile_samples} field. */
+    public mi_stat_counter_t profile_samples() { return nprofile_samples(address()); }
+    /** @return a {@link mi_stat_count_t} view of the {@code malloc_normal} field. */
+    public mi_stat_count_t malloc_normal() { return nmalloc_normal(address()); }
+    /** @return a {@link mi_stat_count_t} view of the {@code malloc_huge} field. */
+    public mi_stat_count_t malloc_huge() { return nmalloc_huge(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code malloc_normal_count} field. */
+    public mi_stat_counter_t malloc_normal_count() { return nmalloc_normal_count(address()); }
+    /** @return a {@link mi_stat_counter_t} view of the {@code malloc_huge_count} field. */
+    public mi_stat_counter_t malloc_huge_count() { return nmalloc_huge_count(address()); }
     /** @return a {@link mi_stat_count_t}.Buffer view of the {@code malloc_bins} field. */
     public @NativeType("mi_stat_count_t[MI_BIN_HUGE + 1]") mi_stat_count_t.Buffer malloc_bins() { return nmalloc_bins(address()); }
     /** @return a {@link mi_stat_count_t} view of the struct at the specified index of the {@code malloc_bins} field. */
@@ -487,12 +547,16 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public static mi_stat_count_t npages_abandoned(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.PAGES_ABANDONED); }
     /** Unsafe version of {@link #threads() threads}. */
     public static mi_stat_count_t nthreads(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.THREADS); }
-    /** Unsafe version of {@link #malloc_normal() malloc_normal}. */
-    public static mi_stat_count_t nmalloc_normal(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.MALLOC_NORMAL); }
-    /** Unsafe version of {@link #malloc_huge() malloc_huge}. */
-    public static mi_stat_count_t nmalloc_huge(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.MALLOC_HUGE); }
+    /** Unsafe version of {@link #allocated() allocated}. */
+    public static mi_stat_count_t nallocated(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.ALLOCATED); }
+    /** Unsafe version of {@link #malloc_count() malloc_count}. */
+    public static mi_stat_counter_t nmalloc_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MALLOC_COUNT); }
+    /** Unsafe version of {@link #free_count() free_count}. */
+    public static mi_stat_counter_t nfree_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.FREE_COUNT); }
+    /** Unsafe version of {@link #freed() freed}. */
+    public static mi_stat_counter_t nfreed(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.FREED); }
     /** Unsafe version of {@link #malloc_requested() malloc_requested}. */
-    public static mi_stat_count_t nmalloc_requested(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.MALLOC_REQUESTED); }
+    public static mi_stat_counter_t nmalloc_requested(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MALLOC_REQUESTED); }
     /** Unsafe version of {@link #mmap_calls() mmap_calls}. */
     public static mi_stat_counter_t nmmap_calls(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MMAP_CALLS); }
     /** Unsafe version of {@link #commit_calls() commit_calls}. */
@@ -503,10 +567,6 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public static mi_stat_counter_t npurge_calls(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PURGE_CALLS); }
     /** Unsafe version of {@link #arena_count() arena_count}. */
     public static mi_stat_counter_t narena_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.ARENA_COUNT); }
-    /** Unsafe version of {@link #malloc_normal_count() malloc_normal_count}. */
-    public static mi_stat_counter_t nmalloc_normal_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MALLOC_NORMAL_COUNT); }
-    /** Unsafe version of {@link #malloc_huge_count() malloc_huge_count}. */
-    public static mi_stat_counter_t nmalloc_huge_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MALLOC_HUGE_COUNT); }
     /** Unsafe version of {@link #malloc_guarded_count() malloc_guarded_count}. */
     public static mi_stat_counter_t nmalloc_guarded_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MALLOC_GUARDED_COUNT); }
     /** Unsafe version of {@link #arena_rollback_count() arena_rollback_count}. */
@@ -533,6 +593,10 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public static mi_stat_count_t nheaps(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.HEAPS); }
     /** Unsafe version of {@link #theaps() theaps}. */
     public static mi_stat_count_t ntheaps(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.THEAPS); }
+    /** Unsafe version of {@link #pages_os_abandoned() pages_os_abandoned}. */
+    public static mi_stat_count_t npages_os_abandoned(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.PAGES_OS_ABANDONED); }
+    /** Unsafe version of {@link #pages_os_allocated() pages_os_allocated}. */
+    public static mi_stat_count_t npages_os_allocated(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.PAGES_OS_ALLOCATED); }
     /** Unsafe version of {@link #pages_reclaim_on_alloc() pages_reclaim_on_alloc}. */
     public static mi_stat_counter_t npages_reclaim_on_alloc(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PAGES_RECLAIM_ON_ALLOC); }
     /** Unsafe version of {@link #pages_reclaim_on_free() pages_reclaim_on_free}. */
@@ -541,8 +605,24 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
     public static mi_stat_counter_t npages_reabandon_full(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PAGES_REABANDON_FULL); }
     /** Unsafe version of {@link #pages_unabandon_busy_wait() pages_unabandon_busy_wait}. */
     public static mi_stat_counter_t npages_unabandon_busy_wait(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PAGES_UNABANDON_BUSY_WAIT); }
+    /** Unsafe version of {@link #pages_unown_cas_retry() pages_unown_cas_retry}. */
+    public static mi_stat_counter_t npages_unown_cas_retry(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PAGES_UNOWN_CAS_RETRY); }
     /** Unsafe version of {@link #heaps_delete_wait() heaps_delete_wait}. */
     public static mi_stat_counter_t nheaps_delete_wait(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.HEAPS_DELETE_WAIT); }
+    /** Unsafe version of {@link #pages_stat_updates() pages_stat_updates}. */
+    public static mi_stat_counter_t npages_stat_updates(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PAGES_STAT_UPDATES); }
+    /** Unsafe version of {@link #pages_stat_update_count() pages_stat_update_count}. */
+    public static mi_stat_counter_t npages_stat_update_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PAGES_STAT_UPDATE_COUNT); }
+    /** Unsafe version of {@link #profile_samples() profile_samples}. */
+    public static mi_stat_counter_t nprofile_samples(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.PROFILE_SAMPLES); }
+    /** Unsafe version of {@link #malloc_normal() malloc_normal}. */
+    public static mi_stat_count_t nmalloc_normal(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.MALLOC_NORMAL); }
+    /** Unsafe version of {@link #malloc_huge() malloc_huge}. */
+    public static mi_stat_count_t nmalloc_huge(long struct) { return mi_stat_count_t.create(struct + mi_stats_t.MALLOC_HUGE); }
+    /** Unsafe version of {@link #malloc_normal_count() malloc_normal_count}. */
+    public static mi_stat_counter_t nmalloc_normal_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MALLOC_NORMAL_COUNT); }
+    /** Unsafe version of {@link #malloc_huge_count() malloc_huge_count}. */
+    public static mi_stat_counter_t nmalloc_huge_count(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t.MALLOC_HUGE_COUNT); }
     static mi_stat_count_t.Buffer n_stat_reserved(long struct) { return mi_stat_count_t.create(struct + mi_stats_t._STAT_RESERVED, 4); }
     static mi_stat_count_t n_stat_reserved(long struct, int index) { return mi_stat_count_t.create(struct + mi_stats_t._STAT_RESERVED + check(index, 4) * mi_stat_count_t.SIZEOF); }
     static mi_stat_counter_t.Buffer n_stat_counter_reserved(long struct) { return mi_stat_counter_t.create(struct + mi_stats_t._STAT_COUNTER_RESERVED, 4); }
@@ -628,12 +708,16 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         public mi_stat_count_t pages_abandoned() { return mi_stats_t.npages_abandoned(address()); }
         /** @return a {@link mi_stat_count_t} view of the {@code threads} field. */
         public mi_stat_count_t threads() { return mi_stats_t.nthreads(address()); }
-        /** @return a {@link mi_stat_count_t} view of the {@code malloc_normal} field. */
-        public mi_stat_count_t malloc_normal() { return mi_stats_t.nmalloc_normal(address()); }
-        /** @return a {@link mi_stat_count_t} view of the {@code malloc_huge} field. */
-        public mi_stat_count_t malloc_huge() { return mi_stats_t.nmalloc_huge(address()); }
-        /** @return a {@link mi_stat_count_t} view of the {@code malloc_requested} field. */
-        public mi_stat_count_t malloc_requested() { return mi_stats_t.nmalloc_requested(address()); }
+        /** @return a {@link mi_stat_count_t} view of the {@code allocated} field. */
+        public mi_stat_count_t allocated() { return mi_stats_t.nallocated(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code malloc_count} field. */
+        public mi_stat_counter_t malloc_count() { return mi_stats_t.nmalloc_count(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code free_count} field. */
+        public mi_stat_counter_t free_count() { return mi_stats_t.nfree_count(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code freed} field. */
+        public mi_stat_counter_t freed() { return mi_stats_t.nfreed(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code malloc_requested} field. */
+        public mi_stat_counter_t malloc_requested() { return mi_stats_t.nmalloc_requested(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code mmap_calls} field. */
         public mi_stat_counter_t mmap_calls() { return mi_stats_t.nmmap_calls(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code commit_calls} field. */
@@ -644,10 +728,6 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         public mi_stat_counter_t purge_calls() { return mi_stats_t.npurge_calls(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code arena_count} field. */
         public mi_stat_counter_t arena_count() { return mi_stats_t.narena_count(address()); }
-        /** @return a {@link mi_stat_counter_t} view of the {@code malloc_normal_count} field. */
-        public mi_stat_counter_t malloc_normal_count() { return mi_stats_t.nmalloc_normal_count(address()); }
-        /** @return a {@link mi_stat_counter_t} view of the {@code malloc_huge_count} field. */
-        public mi_stat_counter_t malloc_huge_count() { return mi_stats_t.nmalloc_huge_count(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code malloc_guarded_count} field. */
         public mi_stat_counter_t malloc_guarded_count() { return mi_stats_t.nmalloc_guarded_count(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code arena_rollback_count} field. */
@@ -674,6 +754,10 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         public mi_stat_count_t heaps() { return mi_stats_t.nheaps(address()); }
         /** @return a {@link mi_stat_count_t} view of the {@code theaps} field. */
         public mi_stat_count_t theaps() { return mi_stats_t.ntheaps(address()); }
+        /** @return a {@link mi_stat_count_t} view of the {@code pages_os_abandoned} field. */
+        public mi_stat_count_t pages_os_abandoned() { return mi_stats_t.npages_os_abandoned(address()); }
+        /** @return a {@link mi_stat_count_t} view of the {@code pages_os_allocated} field. */
+        public mi_stat_count_t pages_os_allocated() { return mi_stats_t.npages_os_allocated(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code pages_reclaim_on_alloc} field. */
         public mi_stat_counter_t pages_reclaim_on_alloc() { return mi_stats_t.npages_reclaim_on_alloc(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code pages_reclaim_on_free} field. */
@@ -682,8 +766,24 @@ public class mi_stats_t extends Struct<mi_stats_t> implements NativeResource {
         public mi_stat_counter_t pages_reabandon_full() { return mi_stats_t.npages_reabandon_full(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code pages_unabandon_busy_wait} field. */
         public mi_stat_counter_t pages_unabandon_busy_wait() { return mi_stats_t.npages_unabandon_busy_wait(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code pages_unown_cas_retry} field. */
+        public mi_stat_counter_t pages_unown_cas_retry() { return mi_stats_t.npages_unown_cas_retry(address()); }
         /** @return a {@link mi_stat_counter_t} view of the {@code heaps_delete_wait} field. */
         public mi_stat_counter_t heaps_delete_wait() { return mi_stats_t.nheaps_delete_wait(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code pages_stat_updates} field. */
+        public mi_stat_counter_t pages_stat_updates() { return mi_stats_t.npages_stat_updates(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code pages_stat_update_count} field. */
+        public mi_stat_counter_t pages_stat_update_count() { return mi_stats_t.npages_stat_update_count(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code profile_samples} field. */
+        public mi_stat_counter_t profile_samples() { return mi_stats_t.nprofile_samples(address()); }
+        /** @return a {@link mi_stat_count_t} view of the {@code malloc_normal} field. */
+        public mi_stat_count_t malloc_normal() { return mi_stats_t.nmalloc_normal(address()); }
+        /** @return a {@link mi_stat_count_t} view of the {@code malloc_huge} field. */
+        public mi_stat_count_t malloc_huge() { return mi_stats_t.nmalloc_huge(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code malloc_normal_count} field. */
+        public mi_stat_counter_t malloc_normal_count() { return mi_stats_t.nmalloc_normal_count(address()); }
+        /** @return a {@link mi_stat_counter_t} view of the {@code malloc_huge_count} field. */
+        public mi_stat_counter_t malloc_huge_count() { return mi_stats_t.nmalloc_huge_count(address()); }
         /** @return a {@link mi_stat_count_t}.Buffer view of the {@code malloc_bins} field. */
         public @NativeType("mi_stat_count_t[MI_BIN_HUGE + 1]") mi_stat_count_t.Buffer malloc_bins() { return mi_stats_t.nmalloc_bins(address()); }
         /** @return a {@link mi_stat_count_t} view of the struct at the specified index of the {@code malloc_bins} field. */

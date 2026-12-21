@@ -22,6 +22,11 @@
             <package name="org.lwjgl.util.meshoptimizer"/>
         </packages>
     </test>
+    <test name="mimalloc">
+        <packages>
+            <package name="org.lwjgl.system.mimalloc"/>
+        </packages>
+    </test>
     <test name="nanovg">
         <packages>
             <package name="org.lwjgl.nanovg"/>

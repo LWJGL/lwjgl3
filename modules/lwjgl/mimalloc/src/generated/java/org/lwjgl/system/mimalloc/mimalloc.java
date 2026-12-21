@@ -47,10 +47,15 @@ public class mimalloc {
         @FFMPointer long reallocn(@FFMNullable @FFMPointer long p, long count, long size);
         @FFMPointer long reallocf(@FFMNullable @FFMPointer long p, long newsize);
         long usable_size(@FFMNullable @FFMPointer long p);
+        long allocated_size(@FFMNullable @FFMPointer long p);
         long good_size(long size);
+        void free_sized(@FFMNullable @FFMPointer long p, long size);
         void free_size(@FFMNullable @FFMPointer long p, long size);
         void free_small(@FFMNullable @FFMPointer long p);
         void free_small_nonnull(@FFMPointer long p);
+        void free_sized_aligned(@FFMNullable @FFMPointer long p, long size, long alignment);
+        void free_aligned(@FFMNullable @FFMPointer long p, long alignment);
+        boolean cfree(@FFMNullable @FFMPointer long p);
         @FFMPointer long malloc_aligned(long size, long alignment);
         @FFMPointer long malloc_aligned_at(long size, long alignment, long offset);
         @FFMPointer long zalloc_aligned(long size, long alignment);
@@ -74,18 +79,22 @@ public class mimalloc {
         void thread_init();
         void thread_done();
         void thread_set_in_threadpool();
-        @FFMPointer long umalloc(long size, @FFMNullable @FFMPointer long block_size);
-        @FFMPointer long ucalloc(long count, long size, @FFMNullable @FFMPointer long block_size);
-        @FFMPointer long urealloc(@FFMNullable @FFMPointer long p, long newsize, @FFMNullable @FFMPointer long block_size_pre, @FFMNullable @FFMPointer long block_size_post);
-        void ufree(@FFMNullable @FFMPointer long p, @FFMNullable @FFMPointer long block_size);
-        @FFMPointer long umalloc_aligned(long size, long alignment, @FFMNullable @FFMPointer long block_size);
-        @FFMPointer long uzalloc_aligned(long size, long alignment, @FFMNullable @FFMPointer long block_size);
-        @FFMPointer long umalloc_small(long size, @FFMNullable @FFMPointer long block_size);
-        @FFMPointer long uzalloc_small(long size, @FFMNullable @FFMPointer long block_size);
+        @FFMPointer long umalloc(long size, @FFMNullable @FFMPointer long usable_size);
+        @FFMPointer long uzalloc(long size, @FFMNullable @FFMPointer long usable_size);
+        @FFMPointer long ucalloc(long count, long size, @FFMNullable @FFMPointer long usable_size);
+        @FFMPointer long urealloc(@FFMNullable @FFMPointer long p, long newsize, @FFMNullable @FFMPointer long usable_size_pre, @FFMNullable @FFMPointer long usable_size_post);
+        void ufree(@FFMNullable @FFMPointer long p, @FFMNullable @FFMPointer long usable_size);
+        @FFMPointer long umalloc_aligned(long size, long alignment, @FFMNullable @FFMPointer long usable_size);
+        @FFMPointer long uzalloc_aligned(long size, long alignment, @FFMNullable @FFMPointer long usable_size);
+        @FFMPointer long urealloc_aligned(@FFMNullable @FFMPointer long p, long newsize, long alignment, @FFMNullable @FFMPointer long usable_size_pre, @FFMNullable @FFMPointer long usable_size_post);
+        @FFMPointer long umalloc_small(long size, @FFMNullable @FFMPointer long usable_size);
+        @FFMPointer long uzalloc_small(long size, @FFMNullable @FFMPointer long usable_size);
         @FFMPointer long heap_new();
         void heap_delete(@FFMNullable @FFMPointer long heap);
         void heap_destroy(@FFMNullable @FFMPointer long heap);
+        void thread_heap_release(@FFMPointer long heap);
         void heap_set_numa_affinity(@FFMPointer long heap, int numa_node);
+        void heap_set_debug_fill_preserve(@FFMPointer long heap, long preserve);
         void heap_collect(@FFMPointer long heap, boolean force);
         @FFMPointer long heap_main();
         @FFMPointer long heap_of(@FFMNullable @FFMPointer long p);
@@ -108,17 +117,29 @@ public class mimalloc {
         @FFMPointer long heap_calloc_aligned_at(@FFMPointer long heap, long count, long size, long alignment, long offset);
         @FFMPointer long heap_realloc_aligned(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newsize, long alignment);
         @FFMPointer long heap_realloc_aligned_at(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newsize, long alignment, long offset);
+        @FFMPointer long rezalloc_sized(@FFMNullable @FFMPointer long p, long oldsize, long newsize);
         @FFMPointer long rezalloc(@FFMNullable @FFMPointer long p, long newsize);
+        @FFMPointer long recalloc_sized(@FFMNullable @FFMPointer long p, long oldcount, long newcount, long size);
         @FFMPointer long recalloc(@FFMNullable @FFMPointer long p, long newcount, long size);
+        @FFMPointer long rezalloc_aligned_sized(@FFMNullable @FFMPointer long p, long oldsize, long newsize, long alignment);
         @FFMPointer long rezalloc_aligned(@FFMNullable @FFMPointer long p, long newsize, long alignment);
+        @FFMPointer long rezalloc_aligned_at_sized(@FFMNullable @FFMPointer long p, long oldsize, long newsize, long alignment, long offset);
         @FFMPointer long rezalloc_aligned_at(@FFMNullable @FFMPointer long p, long newsize, long alignment, long offset);
+        @FFMPointer long recalloc_aligned_sized(@FFMNullable @FFMPointer long p, long oldcount, long newcount, long size, long alignment);
         @FFMPointer long recalloc_aligned(@FFMNullable @FFMPointer long p, long newcount, long size, long alignment);
+        @FFMPointer long recalloc_aligned_at_sized(@FFMNullable @FFMPointer long p, long oldcount, long newcount, long size, long alignment, long offset);
         @FFMPointer long recalloc_aligned_at(@FFMNullable @FFMPointer long p, long newcount, long size, long alignment, long offset);
+        @FFMPointer long heap_rezalloc_sized(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long oldsize, long newsize);
         @FFMPointer long heap_rezalloc(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newsize);
+        @FFMPointer long heap_recalloc_sized(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long oldcount, long newcount, long size);
         @FFMPointer long heap_recalloc(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newcount, long size);
+        @FFMPointer long heap_rezalloc_aligned_sized(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long oldsize, long newsize, long alignment);
         @FFMPointer long heap_rezalloc_aligned(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newsize, long alignment);
+        @FFMPointer long heap_rezalloc_aligned_at_sized(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long oldsize, long newsize, long alignment, long offset);
         @FFMPointer long heap_rezalloc_aligned_at(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newsize, long alignment, long offset);
+        @FFMPointer long heap_recalloc_aligned_sized(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long oldcount, long newcount, long size, long alignment);
         @FFMPointer long heap_recalloc_aligned(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newcount, long size, long alignment);
+        @FFMPointer long heap_recalloc_aligned_at_sized(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long oldcount, long newcount, long size, long alignment, long offset);
         @FFMPointer long heap_recalloc_aligned_at(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long newcount, long size, long alignment, long offset);
         boolean heap_visit_blocks(@FFMPointer long heap, boolean visit_blocks, @FFMPointer long visitor, @FFMNullable @FFMPointer long arg);
         boolean heap_visit_abandoned_blocks(@FFMPointer long heap, boolean visit_blocks, @FFMPointer long visitor, @FFMNullable @FFMPointer long arg);
@@ -129,6 +150,7 @@ public class mimalloc {
         boolean manage_os_memory(@FFMPointer long start, long size, boolean is_committed, boolean is_pinned, boolean is_zero, int numa_node);
         void debug_show_arenas();
         void arenas_print();
+        void arenas_purge();
         long arena_min_alignment();
         long arena_min_size();
         long arena_max_object_size();
@@ -144,8 +166,10 @@ public class mimalloc {
         void subproc_destroy(@FFMByValue mi_subproc_id_t.FFM subproc);
         void subproc_add_current_thread(@FFMByValue mi_subproc_id_t.FFM subproc);
         boolean subproc_visit_heaps(@FFMByValue mi_subproc_id_t.FFM subproc, @FFMPointer long visitor, @FFMNullable @FFMPointer long arg);
+        @FFMPointer long heap_get_theap(@FFMPointer long heap);
         @FFMPointer long heap_theap(@FFMPointer long heap);
-        @FFMPointer long theap_set_default(@FFMPointer long theap);
+        @FFMPointer long theap_get_heap(@FFMNullable @FFMPointer long theap);
+        @FFMPointer long theap_set_default(@FFMNullable @FFMPointer long theap);
         @FFMPointer long theap_get_default();
         void theap_collect(@FFMPointer long theap, boolean force);
         @FFMPointer long theap_malloc(@FFMPointer long theap, long size);
@@ -156,11 +180,17 @@ public class mimalloc {
         @FFMPointer long theap_malloc_aligned(@FFMPointer long theap, long size, long alignment);
         @FFMPointer long theap_zalloc_aligned(@FFMPointer long theap, long size, long alignment);
         @FFMPointer long theap_realloc(@FFMPointer long theap, @FFMNullable @FFMPointer long p, long newsize);
+        @FFMPointer long theap_realloc_aligned(@FFMPointer long theap, @FFMNullable @FFMPointer long p, long newsize, long alignment);
+        @FFMPointer long theap_rezalloc_sized(@FFMPointer long theap, @FFMNullable @FFMPointer long p, long oldsize, long newsize);
+        @FFMPointer long theap_rezalloc_aligned_sized(@FFMPointer long theap, @FFMNullable @FFMPointer long p, long oldsize, long newsize, long alignment);
         @FFMPointer long theap_rezalloc(@FFMPointer long theap, @FFMNullable @FFMPointer long p, long newsize);
         void theap_guarded_set_sample_rate(@FFMPointer long theap, long sample_rate, long seed);
         void theap_guarded_set_size_bound(@FFMPointer long theap, long min, long max);
         boolean manage_memory(@FFMPointer long start, long size, boolean is_committed, boolean is_pinned, boolean is_zero, int numa_node, boolean exclusive, @FFMPointer long commit_fun, @FFMNullable @FFMPointer long commit_fun_arg, @FFMNullable @FFMPointer long arena_id);
         boolean unsafe_heap_page_is_under_utilized(@FFMPointer long heap, @FFMNullable @FFMPointer long p, long perc_threshold);
+        void theap_delete(@FFMPointer long theap);
+        void theap_quiescent_abandon(@FFMPointer long theap);
+        long thread_id_of(@FFMNullable @FFMPointer long p);
         boolean option_is_enabled(@FFMUnsigned int option);
         void option_enable(@FFMUnsigned int option);
         void option_disable(@FFMUnsigned int option);
@@ -171,6 +201,13 @@ public class mimalloc {
         long option_get_size(@FFMUnsigned int option);
         void option_set(@FFMUnsigned int option, @FFMCLong long value);
         void option_set_default(@FFMUnsigned int option, @FFMCLong long value);
+        void free_aligned_sized(@FFMNullable @FFMPointer long p, long alignment, long size);
+        @FFMPointer long wzalloc_small(long wsize);
+        @FFMPointer long wmalloc_small(long wsize);
+        @FFMPointer long theap_wmalloc_small(@FFMPointer long theap, long wsize);
+        @FFMPointer long theap_wzalloc_small(@FFMPointer long theap, long wsize);
+        void free_small_local(@FFMNullable @FFMPointer long p);
+        void free_small_local_nonnull(@FFMPointer long p);
         @FFMPointer long aligned_alloc(long alignment, long size);
     }
 
@@ -179,60 +216,70 @@ public class mimalloc {
         return MIMALLOC;
     }
 
-    public static final int MI_MALLOC_VERSION = 30501;
+    public static final int MI_MALLOC_VERSION = 30702;
 
     public static final int
         MI_SMALL_WSIZE_MAX = 128,
         MI_SMALL_SIZE_MAX  = MI_SMALL_WSIZE_MAX * Pointer.POINTER_SIZE;
 
     public static final int
-        mi_option_show_errors                     = 0,
-        mi_option_show_stats                      = 1,
-        mi_option_verbose                         = 2,
-        mi_option_deprecated_eager_commit         = 3,
-        mi_option_arena_eager_commit              = 4,
-        mi_option_purge_decommits                 = 5,
-        mi_option_allow_large_os_pages            = 6,
-        mi_option_reserve_huge_os_pages           = 7,
-        mi_option_reserve_huge_os_pages_at        = 8,
-        mi_option_reserve_os_memory               = 9,
-        mi_option_deprecated_segment_cache        = 10,
-        mi_option_deprecated_page_reset           = 11,
-        mi_option_deprecated_abandoned_page_purge = 12,
-        mi_option_deprecated_segment_reset        = 13,
-        mi_option_deprecated_eager_commit_delay   = 14,
-        mi_option_purge_delay                     = 15,
-        mi_option_use_numa_nodes                  = 16,
-        mi_option_disallow_os_alloc               = 17,
-        mi_option_os_tag                          = 18,
-        mi_option_max_errors                      = 19,
-        mi_option_max_warnings                    = 20,
-        mi_option_deprecated_max_segment_reclaim  = 21,
-        mi_option_destroy_on_exit                 = 22,
-        mi_option_arena_reserve                   = 23,
-        mi_option_arena_purge_mult                = 24,
-        mi_option_deprecated_purge_extend_delay   = 25,
-        mi_option_disallow_arena_alloc            = 26,
-        mi_option_retry_on_oom                    = 27,
-        mi_option_deprecated_visit_abandoned      = 28,
-        mi_option_guarded_min                     = 29,
-        mi_option_guarded_max                     = 30,
-        mi_option_guarded_precise                 = 31,
-        mi_option_guarded_sample_rate             = 32,
-        mi_option_guarded_sample_seed             = 33,
-        mi_option_generic_collect                 = 34,
-        mi_option_page_reclaim_on_free            = 35,
-        mi_option_page_full_retain                = 36,
-        mi_option_page_max_candidates             = 37,
-        mi_option_max_vabits                      = 38,
-        mi_option_pagemap_commit                  = 39,
-        mi_option_page_commit_on_demand           = 40,
-        mi_option_page_max_reclaim                = 41,
-        mi_option_page_cross_thread_max_reclaim   = 42,
-        mi_option_allow_thp                       = 43,
-        mi_option_minimal_purge_size              = 44,
-        mi_option_arena_max_object_size           = 45,
-        mi_option_arena_is_numa_local             = 46;
+        mi_option_show_errors                       = 0,
+        mi_option_show_stats                        = 1,
+        mi_option_verbose                           = 2,
+        mi_option_deprecated_eager_commit           = 3,
+        mi_option_arena_eager_commit                = 4,
+        mi_option_purge_decommits                   = 5,
+        mi_option_allow_large_os_pages              = 6,
+        mi_option_reserve_huge_os_pages             = 7,
+        mi_option_reserve_huge_os_pages_at          = 8,
+        mi_option_reserve_os_memory                 = 9,
+        mi_option_deprecated_segment_cache          = 10,
+        mi_option_deprecated_page_reset             = 11,
+        mi_option_deprecated_abandoned_page_purge   = 12,
+        mi_option_deprecated_segment_reset          = 13,
+        mi_option_deprecated_eager_commit_delay     = 14,
+        mi_option_purge_delay                       = 15,
+        mi_option_use_numa_nodes                    = 16,
+        mi_option_disallow_os_alloc                 = 17,
+        mi_option_os_tag                            = 18,
+        mi_option_max_errors                        = 19,
+        mi_option_max_warnings                      = 20,
+        mi_option_deprecated_max_segment_reclaim    = 21,
+        mi_option_destroy_on_exit                   = 22,
+        mi_option_arena_reserve                     = 23,
+        mi_option_arena_purge_mult                  = 24,
+        mi_option_deprecated_purge_extend_delay     = 25,
+        mi_option_disallow_arena_alloc              = 26,
+        mi_option_retry_on_oom                      = 27,
+        mi_option_deprecated_visit_abandoned        = 28,
+        mi_option_guarded_min                       = 29,
+        mi_option_guarded_max                       = 30,
+        mi_option_deprecated_unsafe_guarded_precise = 31,
+        mi_option_guarded_sample_rate               = 32,
+        mi_option_guarded_sample_seed               = 33,
+        mi_option_generic_collect                   = 34,
+        mi_option_page_reclaim_on_free              = 35,
+        mi_option_page_full_retain                  = 36,
+        mi_option_page_max_candidates               = 37,
+        mi_option_max_vabits                        = 38,
+        mi_option_pagemap_commit                    = 39,
+        mi_option_page_commit_on_demand             = 40,
+        mi_option_page_max_reclaim                  = 41,
+        mi_option_page_cross_thread_max_reclaim     = 42,
+        mi_option_allow_thp                         = 43,
+        mi_option_arena_purge_min_size              = 44,
+        mi_option_arena_max_object_size             = 45,
+        mi_option_arena_is_numa_local               = 46,
+        mi_option_stats_merge_on_collect            = 47,
+        mi_option_profile_alloc_interval            = 48,
+        mi_option_profile_inuse_interval            = 49,
+        mi_option_profile_time_interval             = 50,
+        mi_option_profile_sample_rate               = 51,
+        mi_option_stats_merge_threshold             = 52,
+        mi_option_arena_purge_immediate_size        = 53,
+        mi_option_mte                               = 54,
+        mi_option_minimal_purge_size                = mi_option_arena_purge_min_size,
+        mi_option_guarded_precise                   = mi_option_deprecated_unsafe_guarded_precise;
 
     protected mimalloc() {
         throw new UnsupportedOperationException();
@@ -362,6 +409,13 @@ public class mimalloc {
         return $.usable_size(memAddressSafe(p));
     }
 
+    // --- [ mi_allocated_size ] ---
+
+    /** {@code size_t mi_allocated_size(void const * p)} */
+    public static @NativeType("size_t") long mi_allocated_size(@Nullable @NativeType("void const *") ByteBuffer p) {
+        return $.allocated_size(memAddressSafe(p));
+    }
+
     // --- [ mi_good_size ] ---
 
     /** {@code size_t mi_good_size(size_t size)} */
@@ -369,39 +423,83 @@ public class mimalloc {
         return $.good_size(size);
     }
 
+    // --- [ mi_free_sized ] ---
+
+    /** {@code void mi_free_sized(void * p, size_t size)} */
+    public static void mi_free_sized(@Nullable @NativeType("void *") ByteBuffer p) {
+        $.free_sized(memAddressSafe(p), (long)remainingSafe(p));
+    }
+
+    /** {@code void mi_free_sized(void * p, size_t size)} */
+    public static void mi_free_sized(@Nullable @NativeType("void *") ShortBuffer p) {
+        $.free_sized(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 1);
+    }
+
+    /** {@code void mi_free_sized(void * p, size_t size)} */
+    public static void mi_free_sized(@Nullable @NativeType("void *") IntBuffer p) {
+        $.free_sized(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 2);
+    }
+
+    /** {@code void mi_free_sized(void * p, size_t size)} */
+    public static void mi_free_sized(@Nullable @NativeType("void *") LongBuffer p) {
+        $.free_sized(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 3);
+    }
+
+    /** {@code void mi_free_sized(void * p, size_t size)} */
+    public static void mi_free_sized(@Nullable @NativeType("void *") FloatBuffer p) {
+        $.free_sized(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 2);
+    }
+
+    /** {@code void mi_free_sized(void * p, size_t size)} */
+    public static void mi_free_sized(@Nullable @NativeType("void *") DoubleBuffer p) {
+        $.free_sized(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 3);
+    }
+
+    /** {@code void mi_free_sized(void * p, size_t size)} */
+    public static void mi_free_sized(@Nullable @NativeType("void *") PointerBuffer p) {
+        $.free_sized(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << POINTER_SHIFT);
+    }
+
     // --- [ mi_free_size ] ---
 
     /** {@code void mi_free_size(void * p, size_t size)} */
+    @Deprecated
     public static void mi_free_size(@Nullable @NativeType("void *") ByteBuffer p) {
         $.free_size(memAddressSafe(p), (long)remainingSafe(p));
     }
 
     /** {@code void mi_free_size(void * p, size_t size)} */
+    @Deprecated
     public static void mi_free_size(@Nullable @NativeType("void *") ShortBuffer p) {
         $.free_size(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 1);
     }
 
     /** {@code void mi_free_size(void * p, size_t size)} */
+    @Deprecated
     public static void mi_free_size(@Nullable @NativeType("void *") IntBuffer p) {
         $.free_size(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 2);
     }
 
     /** {@code void mi_free_size(void * p, size_t size)} */
+    @Deprecated
     public static void mi_free_size(@Nullable @NativeType("void *") LongBuffer p) {
         $.free_size(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 3);
     }
 
     /** {@code void mi_free_size(void * p, size_t size)} */
+    @Deprecated
     public static void mi_free_size(@Nullable @NativeType("void *") FloatBuffer p) {
         $.free_size(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 2);
     }
 
     /** {@code void mi_free_size(void * p, size_t size)} */
+    @Deprecated
     public static void mi_free_size(@Nullable @NativeType("void *") DoubleBuffer p) {
         $.free_size(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 3);
     }
 
     /** {@code void mi_free_size(void * p, size_t size)} */
+    @Deprecated
     public static void mi_free_size(@Nullable @NativeType("void *") PointerBuffer p) {
         $.free_size(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << POINTER_SHIFT);
     }
@@ -478,6 +576,117 @@ public class mimalloc {
     /** {@code void mi_free_small_nonnull(void * p)} */
     public static void mi_free_small_nonnull(@NativeType("void *") PointerBuffer p) {
         $.free_small_nonnull(memAddress(p));
+    }
+
+    // --- [ mi_free_sized_aligned ] ---
+
+    /** {@code void mi_free_sized_aligned(void * p, size_t size, size_t alignment)} */
+    public static void mi_free_sized_aligned(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long alignment) {
+        $.free_sized_aligned(memAddressSafe(p), (long)remainingSafe(p), alignment);
+    }
+
+    /** {@code void mi_free_sized_aligned(void * p, size_t size, size_t alignment)} */
+    public static void mi_free_sized_aligned(@Nullable @NativeType("void *") ShortBuffer p, @NativeType("size_t") long alignment) {
+        $.free_sized_aligned(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 1, alignment);
+    }
+
+    /** {@code void mi_free_sized_aligned(void * p, size_t size, size_t alignment)} */
+    public static void mi_free_sized_aligned(@Nullable @NativeType("void *") IntBuffer p, @NativeType("size_t") long alignment) {
+        $.free_sized_aligned(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 2, alignment);
+    }
+
+    /** {@code void mi_free_sized_aligned(void * p, size_t size, size_t alignment)} */
+    public static void mi_free_sized_aligned(@Nullable @NativeType("void *") LongBuffer p, @NativeType("size_t") long alignment) {
+        $.free_sized_aligned(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 3, alignment);
+    }
+
+    /** {@code void mi_free_sized_aligned(void * p, size_t size, size_t alignment)} */
+    public static void mi_free_sized_aligned(@Nullable @NativeType("void *") FloatBuffer p, @NativeType("size_t") long alignment) {
+        $.free_sized_aligned(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 2, alignment);
+    }
+
+    /** {@code void mi_free_sized_aligned(void * p, size_t size, size_t alignment)} */
+    public static void mi_free_sized_aligned(@Nullable @NativeType("void *") DoubleBuffer p, @NativeType("size_t") long alignment) {
+        $.free_sized_aligned(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << 3, alignment);
+    }
+
+    /** {@code void mi_free_sized_aligned(void * p, size_t size, size_t alignment)} */
+    public static void mi_free_sized_aligned(@Nullable @NativeType("void *") PointerBuffer p, @NativeType("size_t") long alignment) {
+        $.free_sized_aligned(memAddressSafe(p), Integer.toUnsignedLong(remainingSafe(p)) << POINTER_SHIFT, alignment);
+    }
+
+    // --- [ mi_free_aligned ] ---
+
+    /** {@code void mi_free_aligned(void * p, size_t alignment)} */
+    public static void mi_free_aligned(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned(memAddressSafe(p), alignment);
+    }
+
+    /** {@code void mi_free_aligned(void * p, size_t alignment)} */
+    public static void mi_free_aligned(@Nullable @NativeType("void *") ShortBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned(memAddressSafe(p), alignment);
+    }
+
+    /** {@code void mi_free_aligned(void * p, size_t alignment)} */
+    public static void mi_free_aligned(@Nullable @NativeType("void *") IntBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned(memAddressSafe(p), alignment);
+    }
+
+    /** {@code void mi_free_aligned(void * p, size_t alignment)} */
+    public static void mi_free_aligned(@Nullable @NativeType("void *") LongBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned(memAddressSafe(p), alignment);
+    }
+
+    /** {@code void mi_free_aligned(void * p, size_t alignment)} */
+    public static void mi_free_aligned(@Nullable @NativeType("void *") FloatBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned(memAddressSafe(p), alignment);
+    }
+
+    /** {@code void mi_free_aligned(void * p, size_t alignment)} */
+    public static void mi_free_aligned(@Nullable @NativeType("void *") DoubleBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned(memAddressSafe(p), alignment);
+    }
+
+    /** {@code void mi_free_aligned(void * p, size_t alignment)} */
+    public static void mi_free_aligned(@Nullable @NativeType("void *") PointerBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned(memAddressSafe(p), alignment);
+    }
+
+    // --- [ mi_cfree ] ---
+
+    /** {@code bool mi_cfree(void * p)} */
+    public static @NativeType("bool") boolean mi_cfree(@Nullable @NativeType("void *") ByteBuffer p) {
+        return $.cfree(memAddressSafe(p));
+    }
+
+    /** {@code bool mi_cfree(void * p)} */
+    public static @NativeType("bool") boolean mi_cfree(@Nullable @NativeType("void *") ShortBuffer p) {
+        return $.cfree(memAddressSafe(p));
+    }
+
+    /** {@code bool mi_cfree(void * p)} */
+    public static @NativeType("bool") boolean mi_cfree(@Nullable @NativeType("void *") IntBuffer p) {
+        return $.cfree(memAddressSafe(p));
+    }
+
+    /** {@code bool mi_cfree(void * p)} */
+    public static @NativeType("bool") boolean mi_cfree(@Nullable @NativeType("void *") LongBuffer p) {
+        return $.cfree(memAddressSafe(p));
+    }
+
+    /** {@code bool mi_cfree(void * p)} */
+    public static @NativeType("bool") boolean mi_cfree(@Nullable @NativeType("void *") FloatBuffer p) {
+        return $.cfree(memAddressSafe(p));
+    }
+
+    /** {@code bool mi_cfree(void * p)} */
+    public static @NativeType("bool") boolean mi_cfree(@Nullable @NativeType("void *") DoubleBuffer p) {
+        return $.cfree(memAddressSafe(p));
+    }
+
+    /** {@code bool mi_cfree(void * p)} */
+    public static @NativeType("bool") boolean mi_cfree(@Nullable @NativeType("void *") PointerBuffer p) {
+        return $.cfree(memAddressSafe(p));
     }
 
     // --- [ mi_malloc_aligned ] ---
@@ -661,137 +870,160 @@ public class mimalloc {
 
     // --- [ mi_umalloc ] ---
 
-    /** {@code void * mi_umalloc(size_t size, size_t * block_size)} */
-    public static @Nullable @NativeType("void *") ByteBuffer mi_umalloc(@NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void * mi_umalloc(size_t size, size_t * usable_size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_umalloc(@NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        var __result = $.umalloc(size, memAddressSafe(block_size));
+        var __result = $.umalloc(size, memAddressSafe(usable_size));
+        return memByteBufferSafe(__result, (int)size);
+    }
+
+    // --- [ mi_uzalloc ] ---
+
+    /** {@code void * mi_uzalloc(size_t size, size_t * usable_size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_uzalloc(@NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
+        if (CHECKS) {
+            checkSafe(usable_size, 1);
+        }
+        var __result = $.uzalloc(size, memAddressSafe(usable_size));
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ mi_ucalloc ] ---
 
-    /** {@code void * mi_ucalloc(size_t count, size_t size, size_t * block_size)} */
-    public static @Nullable @NativeType("void *") ByteBuffer mi_ucalloc(@NativeType("size_t") long count, @NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void * mi_ucalloc(size_t count, size_t size, size_t * usable_size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_ucalloc(@NativeType("size_t") long count, @NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        var __result = $.ucalloc(count, size, memAddressSafe(block_size));
+        var __result = $.ucalloc(count, size, memAddressSafe(usable_size));
         return memByteBufferSafe(__result, (int)count * (int)size);
     }
 
     // --- [ mi_urealloc ] ---
 
-    /** {@code void * mi_urealloc(void * p, size_t newsize, size_t * block_size_pre, size_t * block_size_post)} */
-    public static @Nullable @NativeType("void *") ByteBuffer mi_urealloc(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @Nullable @NativeType("size_t *") PointerBuffer block_size_pre, @Nullable @NativeType("size_t *") PointerBuffer block_size_post) {
+    /** {@code void * mi_urealloc(void * p, size_t newsize, size_t * usable_size_pre, size_t * usable_size_post)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_urealloc(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @Nullable @NativeType("size_t *") PointerBuffer usable_size_pre, @Nullable @NativeType("size_t *") PointerBuffer usable_size_post) {
         if (CHECKS) {
-            checkSafe(block_size_pre, 1);
-            checkSafe(block_size_post, 1);
+            checkSafe(usable_size_pre, 1);
+            checkSafe(usable_size_post, 1);
         }
-        var __result = $.urealloc(memAddressSafe(p), newsize, memAddressSafe(block_size_pre), memAddressSafe(block_size_post));
+        var __result = $.urealloc(memAddressSafe(p), newsize, memAddressSafe(usable_size_pre), memAddressSafe(usable_size_post));
         return memByteBufferSafe(__result, (int)newsize);
     }
 
     // --- [ mi_ufree ] ---
 
-    /** {@code void mi_ufree(void * p, size_t * block_size)} */
-    public static void mi_ufree(@Nullable @NativeType("void *") ByteBuffer p, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void mi_ufree(void * p, size_t * usable_size)} */
+    public static void mi_ufree(@Nullable @NativeType("void *") ByteBuffer p, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        $.ufree(memAddressSafe(p), memAddressSafe(block_size));
+        $.ufree(memAddressSafe(p), memAddressSafe(usable_size));
     }
 
-    /** {@code void mi_ufree(void * p, size_t * block_size)} */
-    public static void mi_ufree(@Nullable @NativeType("void *") ShortBuffer p, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void mi_ufree(void * p, size_t * usable_size)} */
+    public static void mi_ufree(@Nullable @NativeType("void *") ShortBuffer p, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        $.ufree(memAddressSafe(p), memAddressSafe(block_size));
+        $.ufree(memAddressSafe(p), memAddressSafe(usable_size));
     }
 
-    /** {@code void mi_ufree(void * p, size_t * block_size)} */
-    public static void mi_ufree(@Nullable @NativeType("void *") IntBuffer p, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void mi_ufree(void * p, size_t * usable_size)} */
+    public static void mi_ufree(@Nullable @NativeType("void *") IntBuffer p, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        $.ufree(memAddressSafe(p), memAddressSafe(block_size));
+        $.ufree(memAddressSafe(p), memAddressSafe(usable_size));
     }
 
-    /** {@code void mi_ufree(void * p, size_t * block_size)} */
-    public static void mi_ufree(@Nullable @NativeType("void *") LongBuffer p, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void mi_ufree(void * p, size_t * usable_size)} */
+    public static void mi_ufree(@Nullable @NativeType("void *") LongBuffer p, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        $.ufree(memAddressSafe(p), memAddressSafe(block_size));
+        $.ufree(memAddressSafe(p), memAddressSafe(usable_size));
     }
 
-    /** {@code void mi_ufree(void * p, size_t * block_size)} */
-    public static void mi_ufree(@Nullable @NativeType("void *") FloatBuffer p, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void mi_ufree(void * p, size_t * usable_size)} */
+    public static void mi_ufree(@Nullable @NativeType("void *") FloatBuffer p, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        $.ufree(memAddressSafe(p), memAddressSafe(block_size));
+        $.ufree(memAddressSafe(p), memAddressSafe(usable_size));
     }
 
-    /** {@code void mi_ufree(void * p, size_t * block_size)} */
-    public static void mi_ufree(@Nullable @NativeType("void *") DoubleBuffer p, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void mi_ufree(void * p, size_t * usable_size)} */
+    public static void mi_ufree(@Nullable @NativeType("void *") DoubleBuffer p, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        $.ufree(memAddressSafe(p), memAddressSafe(block_size));
+        $.ufree(memAddressSafe(p), memAddressSafe(usable_size));
     }
 
-    /** {@code void mi_ufree(void * p, size_t * block_size)} */
-    public static void mi_ufree(@Nullable @NativeType("void *") PointerBuffer p, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void mi_ufree(void * p, size_t * usable_size)} */
+    public static void mi_ufree(@Nullable @NativeType("void *") PointerBuffer p, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        $.ufree(memAddressSafe(p), memAddressSafe(block_size));
+        $.ufree(memAddressSafe(p), memAddressSafe(usable_size));
     }
 
     // --- [ mi_umalloc_aligned ] ---
 
-    /** {@code void * mi_umalloc_aligned(size_t size, size_t alignment, size_t * block_size)} */
-    public static @Nullable @NativeType("void *") ByteBuffer mi_umalloc_aligned(@NativeType("size_t") long size, @NativeType("size_t") long alignment, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void * mi_umalloc_aligned(size_t size, size_t alignment, size_t * usable_size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_umalloc_aligned(@NativeType("size_t") long size, @NativeType("size_t") long alignment, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        var __result = $.umalloc_aligned(size, alignment, memAddressSafe(block_size));
+        var __result = $.umalloc_aligned(size, alignment, memAddressSafe(usable_size));
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ mi_uzalloc_aligned ] ---
 
-    /** {@code void * mi_uzalloc_aligned(size_t size, size_t alignment, size_t * block_size)} */
-    public static @Nullable @NativeType("void *") ByteBuffer mi_uzalloc_aligned(@NativeType("size_t") long size, @NativeType("size_t") long alignment, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void * mi_uzalloc_aligned(size_t size, size_t alignment, size_t * usable_size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_uzalloc_aligned(@NativeType("size_t") long size, @NativeType("size_t") long alignment, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        var __result = $.uzalloc_aligned(size, alignment, memAddressSafe(block_size));
+        var __result = $.uzalloc_aligned(size, alignment, memAddressSafe(usable_size));
         return memByteBufferSafe(__result, (int)size);
+    }
+
+    // --- [ mi_urealloc_aligned ] ---
+
+    /** {@code void * mi_urealloc_aligned(void * p, size_t newsize, size_t alignment, size_t * usable_size_pre, size_t * usable_size_post)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_urealloc_aligned(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment, @Nullable @NativeType("size_t *") PointerBuffer usable_size_pre, @Nullable @NativeType("size_t *") PointerBuffer usable_size_post) {
+        if (CHECKS) {
+            checkSafe(usable_size_pre, 1);
+            checkSafe(usable_size_post, 1);
+        }
+        var __result = $.urealloc_aligned(memAddressSafe(p), newsize, alignment, memAddressSafe(usable_size_pre), memAddressSafe(usable_size_post));
+        return memByteBufferSafe(__result, (int)newsize);
     }
 
     // --- [ mi_umalloc_small ] ---
 
-    /** {@code void * mi_umalloc_small(size_t size, size_t * block_size)} */
-    public static @Nullable @NativeType("void *") ByteBuffer mi_umalloc_small(@NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void * mi_umalloc_small(size_t size, size_t * usable_size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_umalloc_small(@NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        var __result = $.umalloc_small(size, memAddressSafe(block_size));
+        var __result = $.umalloc_small(size, memAddressSafe(usable_size));
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ mi_uzalloc_small ] ---
 
-    /** {@code void * mi_uzalloc_small(size_t size, size_t * block_size)} */
-    public static @Nullable @NativeType("void *") ByteBuffer mi_uzalloc_small(@NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer block_size) {
+    /** {@code void * mi_uzalloc_small(size_t size, size_t * usable_size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_uzalloc_small(@NativeType("size_t") long size, @Nullable @NativeType("size_t *") PointerBuffer usable_size) {
         if (CHECKS) {
-            checkSafe(block_size, 1);
+            checkSafe(usable_size, 1);
         }
-        var __result = $.uzalloc_small(size, memAddressSafe(block_size));
+        var __result = $.uzalloc_small(size, memAddressSafe(usable_size));
         return memByteBufferSafe(__result, (int)size);
     }
 
@@ -816,11 +1048,25 @@ public class mimalloc {
         $.heap_destroy(heap);
     }
 
+    // --- [ mi_thread_heap_release ] ---
+
+    /** {@code void mi_thread_heap_release(mi_heap_t * heap)} */
+    public static void mi_thread_heap_release(@NativeType("mi_heap_t *") long heap) {
+        $.thread_heap_release(heap);
+    }
+
     // --- [ mi_heap_set_numa_affinity ] ---
 
     /** {@code void mi_heap_set_numa_affinity(mi_heap_t * heap, int numa_node)} */
     public static void mi_heap_set_numa_affinity(@NativeType("mi_heap_t *") long heap, int numa_node) {
         $.heap_set_numa_affinity(heap, numa_node);
+    }
+
+    // --- [ mi_heap_set_debug_fill_preserve ] ---
+
+    /** {@code void mi_heap_set_debug_fill_preserve(mi_heap_t * heap, size_t preserve)} */
+    public static void mi_heap_set_debug_fill_preserve(@NativeType("mi_heap_t *") long heap, @NativeType("size_t") long preserve) {
+        $.heap_set_debug_fill_preserve(heap, preserve);
     }
 
     // --- [ mi_heap_collect ] ---
@@ -994,97 +1240,223 @@ public class mimalloc {
         return memByteBufferSafe(__result, (int)newsize);
     }
 
+    // --- [ mi_rezalloc_sized ] ---
+
+    /** {@code void * mi_rezalloc_sized(void * p, size_t oldsize, size_t newsize)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_rezalloc_sized(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize) {
+        var __result = $.rezalloc_sized(memAddressSafe(p), (long)remainingSafe(p), newsize);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
     // --- [ mi_rezalloc ] ---
 
     /** {@code void * mi_rezalloc(void * p, size_t newsize)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_rezalloc(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize) {
         var __result = $.rezalloc(memAddressSafe(p), newsize);
         return memByteBufferSafe(__result, (int)newsize);
     }
 
+    // --- [ mi_recalloc_sized ] ---
+
+    /** {@code void * mi_recalloc_sized(void * p, size_t oldcount, size_t newcount, size_t size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_recalloc_sized(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long oldcount, @NativeType("size_t") long newcount, @NativeType("size_t") long size) {
+        if (CHECKS) {
+            checkSafe(p, oldcount * size);
+        }
+        var __result = $.recalloc_sized(memAddressSafe(p), oldcount, newcount, size);
+        return memByteBufferSafe(__result, (int)newcount * (int)size);
+    }
+
     // --- [ mi_recalloc ] ---
 
     /** {@code void * mi_recalloc(void * p, size_t newcount, size_t size)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_recalloc(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newcount, @NativeType("size_t") long size) {
         var __result = $.recalloc(memAddressSafe(p), newcount, size);
         return memByteBufferSafe(__result, (int)newcount * (int)size);
     }
 
+    // --- [ mi_rezalloc_aligned_sized ] ---
+
+    /** {@code void * mi_rezalloc_aligned_sized(void * p, size_t oldsize, size_t newsize, size_t alignment)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_rezalloc_aligned_sized(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment) {
+        var __result = $.rezalloc_aligned_sized(memAddressSafe(p), (long)remainingSafe(p), newsize, alignment);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
     // --- [ mi_rezalloc_aligned ] ---
 
     /** {@code void * mi_rezalloc_aligned(void * p, size_t newsize, size_t alignment)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_rezalloc_aligned(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment) {
         var __result = $.rezalloc_aligned(memAddressSafe(p), newsize, alignment);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
+    // --- [ mi_rezalloc_aligned_at_sized ] ---
+
+    /** {@code void * mi_rezalloc_aligned_at_sized(void * p, size_t oldsize, size_t newsize, size_t alignment, size_t offset)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_rezalloc_aligned_at_sized(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
+        var __result = $.rezalloc_aligned_at_sized(memAddressSafe(p), (long)remainingSafe(p), newsize, alignment, offset);
         return memByteBufferSafe(__result, (int)newsize);
     }
 
     // --- [ mi_rezalloc_aligned_at ] ---
 
     /** {@code void * mi_rezalloc_aligned_at(void * p, size_t newsize, size_t alignment, size_t offset)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_rezalloc_aligned_at(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
         var __result = $.rezalloc_aligned_at(memAddressSafe(p), newsize, alignment, offset);
         return memByteBufferSafe(__result, (int)newsize);
     }
 
+    // --- [ mi_recalloc_aligned_sized ] ---
+
+    /** {@code void * mi_recalloc_aligned_sized(void * p, size_t oldcount, size_t newcount, size_t size, size_t alignment)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_recalloc_aligned_sized(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long oldcount, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
+        if (CHECKS) {
+            checkSafe(p, oldcount * size);
+        }
+        var __result = $.recalloc_aligned_sized(memAddressSafe(p), oldcount, newcount, size, alignment);
+        return memByteBufferSafe(__result, (int)newcount * (int)size);
+    }
+
     // --- [ mi_recalloc_aligned ] ---
 
     /** {@code void * mi_recalloc_aligned(void * p, size_t newcount, size_t size, size_t alignment)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_recalloc_aligned(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
         var __result = $.recalloc_aligned(memAddressSafe(p), newcount, size, alignment);
+        return memByteBufferSafe(__result, (int)newcount * (int)size);
+    }
+
+    // --- [ mi_recalloc_aligned_at_sized ] ---
+
+    /** {@code void * mi_recalloc_aligned_at_sized(void * p, size_t oldcount, size_t newcount, size_t size, size_t alignment, size_t offset)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_recalloc_aligned_at_sized(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long oldcount, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
+        if (CHECKS) {
+            checkSafe(p, oldcount * size);
+        }
+        var __result = $.recalloc_aligned_at_sized(memAddressSafe(p), oldcount, newcount, size, alignment, offset);
         return memByteBufferSafe(__result, (int)newcount * (int)size);
     }
 
     // --- [ mi_recalloc_aligned_at ] ---
 
     /** {@code void * mi_recalloc_aligned_at(void * p, size_t newcount, size_t size, size_t alignment, size_t offset)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_recalloc_aligned_at(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
         var __result = $.recalloc_aligned_at(memAddressSafe(p), newcount, size, alignment, offset);
         return memByteBufferSafe(__result, (int)newcount * (int)size);
     }
 
+    // --- [ mi_heap_rezalloc_sized ] ---
+
+    /** {@code void * mi_heap_rezalloc_sized(mi_heap_t * heap, void * p, size_t oldsize, size_t newsize)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_heap_rezalloc_sized(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize) {
+        var __result = $.heap_rezalloc_sized(heap, memAddressSafe(p), (long)remainingSafe(p), newsize);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
     // --- [ mi_heap_rezalloc ] ---
 
     /** {@code void * mi_heap_rezalloc(mi_heap_t * heap, void * p, size_t newsize)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_heap_rezalloc(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize) {
         var __result = $.heap_rezalloc(heap, memAddressSafe(p), newsize);
         return memByteBufferSafe(__result, (int)newsize);
     }
 
+    // --- [ mi_heap_recalloc_sized ] ---
+
+    /** {@code void * mi_heap_recalloc_sized(mi_heap_t * heap, void * p, size_t oldcount, size_t newcount, size_t size)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_heap_recalloc_sized(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long oldcount, @NativeType("size_t") long newcount, @NativeType("size_t") long size) {
+        if (CHECKS) {
+            checkSafe(p, oldcount * size);
+        }
+        var __result = $.heap_recalloc_sized(heap, memAddressSafe(p), oldcount, newcount, size);
+        return memByteBufferSafe(__result, (int)newcount * (int)size);
+    }
+
     // --- [ mi_heap_recalloc ] ---
 
     /** {@code void * mi_heap_recalloc(mi_heap_t * heap, void * p, size_t newcount, size_t size)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_heap_recalloc(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newcount, @NativeType("size_t") long size) {
         var __result = $.heap_recalloc(heap, memAddressSafe(p), newcount, size);
         return memByteBufferSafe(__result, (int)newcount * (int)size);
     }
 
+    // --- [ mi_heap_rezalloc_aligned_sized ] ---
+
+    /** {@code void * mi_heap_rezalloc_aligned_sized(mi_heap_t * heap, void * p, size_t oldsize, size_t newsize, size_t alignment)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_heap_rezalloc_aligned_sized(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment) {
+        var __result = $.heap_rezalloc_aligned_sized(heap, memAddressSafe(p), (long)remainingSafe(p), newsize, alignment);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
     // --- [ mi_heap_rezalloc_aligned ] ---
 
     /** {@code void * mi_heap_rezalloc_aligned(mi_heap_t * heap, void * p, size_t newsize, size_t alignment)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_heap_rezalloc_aligned(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment) {
         var __result = $.heap_rezalloc_aligned(heap, memAddressSafe(p), newsize, alignment);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
+    // --- [ mi_heap_rezalloc_aligned_at_sized ] ---
+
+    /** {@code void * mi_heap_rezalloc_aligned_at_sized(mi_heap_t * heap, void * p, size_t oldsize, size_t newsize, size_t alignment, size_t offset)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_heap_rezalloc_aligned_at_sized(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
+        var __result = $.heap_rezalloc_aligned_at_sized(heap, memAddressSafe(p), (long)remainingSafe(p), newsize, alignment, offset);
         return memByteBufferSafe(__result, (int)newsize);
     }
 
     // --- [ mi_heap_rezalloc_aligned_at ] ---
 
     /** {@code void * mi_heap_rezalloc_aligned_at(mi_heap_t * heap, void * p, size_t newsize, size_t alignment, size_t offset)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_heap_rezalloc_aligned_at(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
         var __result = $.heap_rezalloc_aligned_at(heap, memAddressSafe(p), newsize, alignment, offset);
         return memByteBufferSafe(__result, (int)newsize);
     }
 
+    // --- [ mi_heap_recalloc_aligned_sized ] ---
+
+    /** {@code void * mi_heap_recalloc_aligned_sized(mi_heap_t * heap, void * p, size_t oldcount, size_t newcount, size_t size, size_t alignment)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_heap_recalloc_aligned_sized(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long oldcount, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
+        if (CHECKS) {
+            checkSafe(p, oldcount * size);
+        }
+        var __result = $.heap_recalloc_aligned_sized(heap, memAddressSafe(p), oldcount, newcount, size, alignment);
+        return memByteBufferSafe(__result, (int)newcount * (int)size);
+    }
+
     // --- [ mi_heap_recalloc_aligned ] ---
 
     /** {@code void * mi_heap_recalloc_aligned(mi_heap_t * heap, void * p, size_t newcount, size_t size, size_t alignment)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_heap_recalloc_aligned(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
         var __result = $.heap_recalloc_aligned(heap, memAddressSafe(p), newcount, size, alignment);
+        return memByteBufferSafe(__result, (int)newcount * (int)size);
+    }
+
+    // --- [ mi_heap_recalloc_aligned_at_sized ] ---
+
+    /** {@code void * mi_heap_recalloc_aligned_at_sized(mi_heap_t * heap, void * p, size_t oldcount, size_t newcount, size_t size, size_t alignment, size_t offset)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_heap_recalloc_aligned_at_sized(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long oldcount, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
+        if (CHECKS) {
+            checkSafe(p, oldcount * size);
+        }
+        var __result = $.heap_recalloc_aligned_at_sized(heap, memAddressSafe(p), oldcount, newcount, size, alignment, offset);
         return memByteBufferSafe(__result, (int)newcount * (int)size);
     }
 
     // --- [ mi_heap_recalloc_aligned_at ] ---
 
     /** {@code void * mi_heap_recalloc_aligned_at(mi_heap_t * heap, void * p, size_t newcount, size_t size, size_t alignment, size_t offset)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_heap_recalloc_aligned_at(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newcount, @NativeType("size_t") long size, @NativeType("size_t") long alignment, @NativeType("size_t") long offset) {
         var __result = $.heap_recalloc_aligned_at(heap, memAddressSafe(p), newcount, size, alignment, offset);
         return memByteBufferSafe(__result, (int)newcount * (int)size);
@@ -1151,6 +1523,13 @@ public class mimalloc {
     /** {@code void mi_arenas_print(void)} */
     public static void mi_arenas_print() {
         $.arenas_print();
+    }
+
+    // --- [ mi_arenas_purge ] ---
+
+    /** {@code void mi_arenas_purge(void)} */
+    public static void mi_arenas_purge() {
+        $.arenas_purge();
     }
 
     // --- [ mi_arena_min_alignment ] ---
@@ -1308,11 +1687,26 @@ public class mimalloc {
         return nmi_subproc_visit_heaps(subproc.address(), visitor.address(), arg);
     }
 
+    // --- [ mi_heap_get_theap ] ---
+
+    /** {@code mi_theap_t * mi_heap_get_theap(mi_heap_t * heap)} */
+    public static @NativeType("mi_theap_t *") long mi_heap_get_theap(@NativeType("mi_heap_t *") long heap) {
+        return $.heap_get_theap(heap);
+    }
+
     // --- [ mi_heap_theap ] ---
 
     /** {@code mi_theap_t * mi_heap_theap(mi_heap_t * heap)} */
+    @Deprecated
     public static @NativeType("mi_theap_t *") long mi_heap_theap(@NativeType("mi_heap_t *") long heap) {
         return $.heap_theap(heap);
+    }
+
+    // --- [ mi_theap_get_heap ] ---
+
+    /** {@code mi_heap_t * mi_theap_get_heap(mi_theap_t const * theap)} */
+    public static @NativeType("mi_heap_t *") long mi_theap_get_heap(@NativeType("mi_theap_t const *") long theap) {
+        return $.theap_get_heap(theap);
     }
 
     // --- [ mi_theap_set_default ] ---
@@ -1400,9 +1794,34 @@ public class mimalloc {
         return memByteBufferSafe(__result, (int)newsize);
     }
 
+    // --- [ mi_theap_realloc_aligned ] ---
+
+    /** {@code void * mi_theap_realloc_aligned(mi_theap_t * theap, void * p, size_t newsize, size_t alignment)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_theap_realloc_aligned(@NativeType("mi_theap_t *") long theap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment) {
+        var __result = $.theap_realloc_aligned(theap, memAddressSafe(p), newsize, alignment);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
+    // --- [ mi_theap_rezalloc_sized ] ---
+
+    /** {@code void * mi_theap_rezalloc_sized(mi_theap_t * theap, void * p, size_t oldsize, size_t newsize)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_theap_rezalloc_sized(@NativeType("mi_theap_t *") long theap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize) {
+        var __result = $.theap_rezalloc_sized(theap, memAddressSafe(p), (long)remainingSafe(p), newsize);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
+    // --- [ mi_theap_rezalloc_aligned_sized ] ---
+
+    /** {@code void * mi_theap_rezalloc_aligned_sized(mi_theap_t * theap, void * p, size_t oldsize, size_t newsize, size_t alignment)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_theap_rezalloc_aligned_sized(@NativeType("mi_theap_t *") long theap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize, @NativeType("size_t") long alignment) {
+        var __result = $.theap_rezalloc_aligned_sized(theap, memAddressSafe(p), (long)remainingSafe(p), newsize, alignment);
+        return memByteBufferSafe(__result, (int)newsize);
+    }
+
     // --- [ mi_theap_rezalloc ] ---
 
     /** {@code void * mi_theap_rezalloc(mi_theap_t * theap, void * p, size_t newsize)} */
+    @Deprecated
     public static @Nullable @NativeType("void *") ByteBuffer mi_theap_rezalloc(@NativeType("mi_theap_t *") long theap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long newsize) {
         var __result = $.theap_rezalloc(theap, memAddressSafe(p), newsize);
         return memByteBufferSafe(__result, (int)newsize);
@@ -1437,6 +1856,27 @@ public class mimalloc {
     /** {@code bool mi_unsafe_heap_page_is_under_utilized(mi_heap_t * heap, void * p, size_t perc_threshold)} */
     public static @NativeType("bool") boolean mi_unsafe_heap_page_is_under_utilized(@NativeType("mi_heap_t *") long heap, @Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long perc_threshold) {
         return $.unsafe_heap_page_is_under_utilized(heap, memAddressSafe(p), perc_threshold);
+    }
+
+    // --- [ mi_theap_delete ] ---
+
+    /** {@code void mi_theap_delete(mi_theap_t * theap)} */
+    public static void mi_theap_delete(@NativeType("mi_theap_t *") long theap) {
+        $.theap_delete(theap);
+    }
+
+    // --- [ mi_theap_quiescent_abandon ] ---
+
+    /** {@code void mi_theap_quiescent_abandon(mi_theap_t * theap)} */
+    public static void mi_theap_quiescent_abandon(@NativeType("mi_theap_t *") long theap) {
+        $.theap_quiescent_abandon(theap);
+    }
+
+    // --- [ mi_thread_id_of ] ---
+
+    /** {@code size_t mi_thread_id_of(void const * p)} */
+    public static @NativeType("size_t") long mi_thread_id_of(@Nullable @NativeType("void const *") ByteBuffer p) {
+        return $.thread_id_of(memAddressSafe(p));
     }
 
     // --- [ mi_option_is_enabled ] ---
@@ -1509,6 +1949,149 @@ public class mimalloc {
         $.option_set_default(option, value);
     }
 
+    // --- [ mi_free_aligned_sized ] ---
+
+    /** {@code void mi_free_aligned_sized(void * p, size_t alignment, size_t size)} */
+    public static void mi_free_aligned_sized(@Nullable @NativeType("void *") ByteBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(p), alignment, (long)remainingSafe(p));
+    }
+
+    /** {@code void mi_free_aligned_sized(void * p, size_t alignment, size_t size)} */
+    public static void mi_free_aligned_sized(@Nullable @NativeType("void *") ShortBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(p), alignment, Integer.toUnsignedLong(remainingSafe(p)) << 1);
+    }
+
+    /** {@code void mi_free_aligned_sized(void * p, size_t alignment, size_t size)} */
+    public static void mi_free_aligned_sized(@Nullable @NativeType("void *") IntBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(p), alignment, Integer.toUnsignedLong(remainingSafe(p)) << 2);
+    }
+
+    /** {@code void mi_free_aligned_sized(void * p, size_t alignment, size_t size)} */
+    public static void mi_free_aligned_sized(@Nullable @NativeType("void *") LongBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(p), alignment, Integer.toUnsignedLong(remainingSafe(p)) << 3);
+    }
+
+    /** {@code void mi_free_aligned_sized(void * p, size_t alignment, size_t size)} */
+    public static void mi_free_aligned_sized(@Nullable @NativeType("void *") FloatBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(p), alignment, Integer.toUnsignedLong(remainingSafe(p)) << 2);
+    }
+
+    /** {@code void mi_free_aligned_sized(void * p, size_t alignment, size_t size)} */
+    public static void mi_free_aligned_sized(@Nullable @NativeType("void *") DoubleBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(p), alignment, Integer.toUnsignedLong(remainingSafe(p)) << 3);
+    }
+
+    /** {@code void mi_free_aligned_sized(void * p, size_t alignment, size_t size)} */
+    public static void mi_free_aligned_sized(@Nullable @NativeType("void *") PointerBuffer p, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(p), alignment, Integer.toUnsignedLong(remainingSafe(p)) << POINTER_SHIFT);
+    }
+
+    // --- [ mi_wzalloc_small ] ---
+
+    /** {@code void * mi_wzalloc_small(size_t wsize)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_wzalloc_small(@NativeType("size_t") long wsize) {
+        var __result = $.wzalloc_small(wsize);
+        return memByteBufferSafe(__result, (int)wsize * Pointer.POINTER_SIZE);
+    }
+
+    // --- [ mi_wmalloc_small ] ---
+
+    /** {@code void * mi_wmalloc_small(size_t wsize)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_wmalloc_small(@NativeType("size_t") long wsize) {
+        var __result = $.wmalloc_small(wsize);
+        return memByteBufferSafe(__result, (int)wsize * Pointer.POINTER_SIZE);
+    }
+
+    // --- [ mi_theap_wmalloc_small ] ---
+
+    /** {@code void * mi_theap_wmalloc_small(mi_theap_t * theap, size_t wsize)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_theap_wmalloc_small(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long wsize) {
+        var __result = $.theap_wmalloc_small(theap, wsize);
+        return memByteBufferSafe(__result, (int)wsize * Pointer.POINTER_SIZE);
+    }
+
+    // --- [ mi_theap_wzalloc_small ] ---
+
+    /** {@code void * mi_theap_wzalloc_small(mi_theap_t * theap, size_t wsize)} */
+    public static @Nullable @NativeType("void *") ByteBuffer mi_theap_wzalloc_small(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long wsize) {
+        var __result = $.theap_wzalloc_small(theap, wsize);
+        return memByteBufferSafe(__result, (int)wsize * Pointer.POINTER_SIZE);
+    }
+
+    // --- [ mi_free_small_local ] ---
+
+    /** {@code void mi_free_small_local(void * p)} */
+    public static void mi_free_small_local(@Nullable @NativeType("void *") ByteBuffer p) {
+        $.free_small_local(memAddressSafe(p));
+    }
+
+    /** {@code void mi_free_small_local(void * p)} */
+    public static void mi_free_small_local(@Nullable @NativeType("void *") ShortBuffer p) {
+        $.free_small_local(memAddressSafe(p));
+    }
+
+    /** {@code void mi_free_small_local(void * p)} */
+    public static void mi_free_small_local(@Nullable @NativeType("void *") IntBuffer p) {
+        $.free_small_local(memAddressSafe(p));
+    }
+
+    /** {@code void mi_free_small_local(void * p)} */
+    public static void mi_free_small_local(@Nullable @NativeType("void *") LongBuffer p) {
+        $.free_small_local(memAddressSafe(p));
+    }
+
+    /** {@code void mi_free_small_local(void * p)} */
+    public static void mi_free_small_local(@Nullable @NativeType("void *") FloatBuffer p) {
+        $.free_small_local(memAddressSafe(p));
+    }
+
+    /** {@code void mi_free_small_local(void * p)} */
+    public static void mi_free_small_local(@Nullable @NativeType("void *") DoubleBuffer p) {
+        $.free_small_local(memAddressSafe(p));
+    }
+
+    /** {@code void mi_free_small_local(void * p)} */
+    public static void mi_free_small_local(@Nullable @NativeType("void *") PointerBuffer p) {
+        $.free_small_local(memAddressSafe(p));
+    }
+
+    // --- [ mi_free_small_local_nonnull ] ---
+
+    /** {@code void mi_free_small_local_nonnull(void * p)} */
+    public static void mi_free_small_local_nonnull(@NativeType("void *") ByteBuffer p) {
+        $.free_small_local_nonnull(memAddress(p));
+    }
+
+    /** {@code void mi_free_small_local_nonnull(void * p)} */
+    public static void mi_free_small_local_nonnull(@NativeType("void *") ShortBuffer p) {
+        $.free_small_local_nonnull(memAddress(p));
+    }
+
+    /** {@code void mi_free_small_local_nonnull(void * p)} */
+    public static void mi_free_small_local_nonnull(@NativeType("void *") IntBuffer p) {
+        $.free_small_local_nonnull(memAddress(p));
+    }
+
+    /** {@code void mi_free_small_local_nonnull(void * p)} */
+    public static void mi_free_small_local_nonnull(@NativeType("void *") LongBuffer p) {
+        $.free_small_local_nonnull(memAddress(p));
+    }
+
+    /** {@code void mi_free_small_local_nonnull(void * p)} */
+    public static void mi_free_small_local_nonnull(@NativeType("void *") FloatBuffer p) {
+        $.free_small_local_nonnull(memAddress(p));
+    }
+
+    /** {@code void mi_free_small_local_nonnull(void * p)} */
+    public static void mi_free_small_local_nonnull(@NativeType("void *") DoubleBuffer p) {
+        $.free_small_local_nonnull(memAddress(p));
+    }
+
+    /** {@code void mi_free_small_local_nonnull(void * p)} */
+    public static void mi_free_small_local_nonnull(@NativeType("void *") PointerBuffer p) {
+        $.free_small_local_nonnull(memAddress(p));
+    }
+
     // --- [ mi_aligned_alloc ] ---
 
     /** {@code void * mi_aligned_alloc(size_t alignment, size_t size)} */
@@ -1517,36 +2100,40 @@ public class mimalloc {
         return memByteBufferSafe(__result, (int)size);
     }
 
+    public static @NativeType("size_t") long mi_wsize_from_size(@NativeType("size_t") long size) {
+        return (size + Pointer.POINTER_SIZE - 1) >>> Pointer.POINTER_SHIFT;
+    }
+
     public static @NativeType("void *") long nmi_malloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.malloc_small(size) : $.malloc(size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.wmalloc_small(mi_wsize_from_size(size)) : $.malloc(size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_malloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_malloc_small(size) : mi_malloc(size);
+        return memByteBufferSafe(nmi_malloc_csize(size), (int)size);
     }
 
     public static @NativeType("void *") long nmi_zalloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.zalloc_small(size) : $.zalloc(size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.wzalloc_small(mi_wsize_from_size(size)) : $.zalloc(size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_zalloc_csize(@NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_zalloc_small(size) : mi_zalloc(size);
+        return memByteBufferSafe(nmi_zalloc_csize(size), (int)size);
     }
 
     public static @NativeType("void *") long nmi_theap_malloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_malloc_small(theap, size) : $.theap_malloc(theap, size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_wmalloc_small(theap, mi_wsize_from_size(size)) : $.theap_malloc(theap, size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_theap_malloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_theap_malloc_small(theap, size) : mi_theap_malloc(theap, size);
+        return memByteBufferSafe(nmi_theap_malloc_csize(theap, size), (int)size);
     }
 
     public static @NativeType("void *") long nmi_theap_zalloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_zalloc_small(theap, size) : $.theap_zalloc(theap, size);
+        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? $.theap_wzalloc_small(theap, mi_wsize_from_size(size)) : $.theap_zalloc(theap, size);
     }
 
     public static @Nullable @NativeType("void *") ByteBuffer mi_theap_zalloc_csize(@NativeType("mi_theap_t *") long theap, @NativeType("size_t") long size) {
-        return Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0 ? mi_theap_zalloc_small(theap, size) : mi_theap_zalloc(theap, size);
+        return memByteBufferSafe(nmi_theap_zalloc_csize(theap, size), (int)size);
     }
 
     public static void mi_free_csize(@NativeType("void *") long p, @NativeType("size_t") long size) {
@@ -1560,6 +2147,22 @@ public class mimalloc {
     public static void mi_free_csize_nonnull(@NativeType("void *") long p, @NativeType("size_t") long size) {
         if (Long.compareUnsigned(size, MI_SMALL_SIZE_MAX) <= 0) {
             $.free_small_nonnull(p);
+        } else {
+            $.free(p);
+        }
+    }
+
+    public static void mi_free_csize_aligned(@NativeType("void *") long p, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
+        if (Long.compareUnsigned(alignment, size) <= 0) {
+            mi_free_csize(p, size);
+        } else {
+            $.free(p);
+        }
+    }
+
+    public static void mi_free_csize_aligned_nonnull(@NativeType("void *") long p, @NativeType("size_t") long size, @NativeType("size_t") long alignment) {
+        if (Long.compareUnsigned(alignment, size) <= 0) {
+            mi_free_csize_nonnull(p, size);
         } else {
             $.free(p);
         }

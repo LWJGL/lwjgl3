@@ -7,9 +7,9 @@ package mimalloc.templates
 import org.lwjgl.generator.*
 import mimalloc.*
 
-val mimalloc_stats = "mimalloc_stats".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMethod = "mi_", binding = MIMALOC_BINDING_DELEGATE) {
+val mimalloc_stats = "mimalloc_stats".nativeClass(Module.MIMALLOC, prefix = "mi", prefixMethod = "mi_", binding = MIMALLOC_BINDING_DELEGATE) {
     ints(
-        "MI_STAT_VERSION".."5",
+        "MI_STAT_VERSION".."6",
         "MI_BIN_HUGE".."73",
     ).noPrefix()
 
@@ -51,6 +51,12 @@ val mimalloc_stats = "mimalloc_stats".nativeClass(Module.MIMALLOC, prefix = "mi"
 
         mi_theap_t.p("theap"),
         mi_stats_t.p("stats")
+    )
+
+    void(
+        "theap_stats_merge_to_heap",
+
+        mi_theap_t.p("theap")
     )
 
     bool(
