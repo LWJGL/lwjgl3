@@ -180,6 +180,7 @@ val spv = "SPV".nativeClass(Module.SHADERC, prefix = "SPV", prefixMethod = "spv"
         "EXT_INST_TYPE_TOSA_001000_1",
         "EXT_INST_TYPE_ARM_MOTION_ENGINE_100",
         "EXT_INST_TYPE_ARM_EXPERIMENTAL_ML_OPERATIONS",
+        "EXT_INST_TYPE_NONSEMANTIC_DEBUGPRINTF",
         "EXT_INST_TYPE_NONSEMANTIC_UNKNOWN"
     )
 
@@ -417,6 +418,38 @@ val spv = "SPV".nativeClass(Module.SHADERC, prefix = "SPV", prefixMethod = "spv"
 
         spv_validator_options("options"),
         bool("val")
+    )
+
+    void(
+        "ValidatorOptionsSetBufferDescriptorLayout",
+
+        spv_validator_options("options"),
+        uint32_t("size"),
+        uint32_t("alignment")
+    )
+
+    void(
+        "ValidatorOptionsSetImageDescriptorLayout",
+
+        spv_validator_options("options"),
+        uint32_t("size"),
+        uint32_t("alignment")
+    )
+
+    void(
+        "ValidatorOptionsSetSamplerDescriptorLayout",
+
+        spv_validator_options("options"),
+        uint32_t("size"),
+        uint32_t("alignment")
+    )
+
+    void(
+        "ValidatorOptionsSetTensorDescriptorLayout",
+
+        spv_validator_options("options"),
+        uint32_t("size"),
+        uint32_t("alignment")
     )
 
     spv_optimizer_options(

@@ -286,6 +286,18 @@ val Shaderc = "Shaderc".nativeClass(Module.SHADERC, prefix = "shaderc_", prefixM
     )
 
     void(
+        "compile_options_set_generate_nonsemantic_debug_info",
+
+        shaderc_compile_options_t("options")
+    )
+
+    void(
+        "compile_options_set_generate_nonsemantic_debug_source",
+
+        shaderc_compile_options_t("options")
+    )
+
+    void(
         "compile_options_set_optimization_level",
 
         shaderc_compile_options_t("options"),
@@ -518,37 +530,37 @@ val Shaderc = "Shaderc".nativeClass(Module.SHADERC, prefix = "shaderc_", prefixM
     size_t(
         "result_get_length",
 
-        shaderc_compilation_result_t.const("result")
+        nullable..shaderc_compilation_result_t.const("result")
     )
 
     size_t(
         "result_get_num_warnings",
 
-        shaderc_compilation_result_t.const("result")
+        nullable..shaderc_compilation_result_t.const("result")
     )
 
     size_t(
         "result_get_num_errors",
 
-        shaderc_compilation_result_t.const("result")
+        nullable..shaderc_compilation_result_t.const("result")
     )
 
     shaderc_compilation_status(
         "result_get_compilation_status",
 
-        shaderc_compilation_result_t.const("result")
+        nullable..shaderc_compilation_result_t.const("result")
     )
 
     MapPointer("(int)shaderc_result_get_length(result)")..char.const.p(
         "result_get_bytes",
 
-        shaderc_compilation_result_t.const("result")
+        nullable..shaderc_compilation_result_t.const("result")
     )
 
     charUTF8.const.p(
         "result_get_error_message",
 
-        shaderc_compilation_result_t.const("result")
+        nullable..shaderc_compilation_result_t.const("result")
     )
 
     void(

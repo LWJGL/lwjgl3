@@ -51,6 +51,10 @@ public class SPV {
         void ValidatorOptionsSetAllowOffsetTextureOperand(@FFMPointer long options, boolean val);
         void ValidatorOptionsSetAllowVulkan32BitBitwise(@FFMPointer long options, boolean val);
         void ValidatorOptionsSetFriendlyNames(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetBufferDescriptorLayout(@FFMPointer long options, @FFMUnsigned int size, @FFMUnsigned int alignment);
+        void ValidatorOptionsSetImageDescriptorLayout(@FFMPointer long options, @FFMUnsigned int size, @FFMUnsigned int alignment);
+        void ValidatorOptionsSetSamplerDescriptorLayout(@FFMPointer long options, @FFMUnsigned int size, @FFMUnsigned int alignment);
+        void ValidatorOptionsSetTensorDescriptorLayout(@FFMPointer long options, @FFMUnsigned int size, @FFMUnsigned int alignment);
         @FFMPointer long OptimizerOptionsCreate();
         void OptimizerOptionsDestroy(@FFMPointer long options);
         void OptimizerOptionsSetRunValidator(@FFMPointer long options, boolean val);
@@ -256,7 +260,8 @@ public class SPV {
         SPV_EXT_INST_TYPE_TOSA_001000_1                            = 13,
         SPV_EXT_INST_TYPE_ARM_MOTION_ENGINE_100                    = 14,
         SPV_EXT_INST_TYPE_ARM_EXPERIMENTAL_ML_OPERATIONS           = 15,
-        SPV_EXT_INST_TYPE_NONSEMANTIC_UNKNOWN                      = 16;
+        SPV_EXT_INST_TYPE_NONSEMANTIC_DEBUGPRINTF                  = 16,
+        SPV_EXT_INST_TYPE_NONSEMANTIC_UNKNOWN                      = 17;
 
     public static final int
         SPV_NUMBER_NONE         = 0,
@@ -519,6 +524,34 @@ public class SPV {
     /** {@code void spvValidatorOptionsSetFriendlyNames(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetFriendlyNames(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
         $.ValidatorOptionsSetFriendlyNames(options, val);
+    }
+
+    // --- [ spvValidatorOptionsSetBufferDescriptorLayout ] ---
+
+    /** {@code void spvValidatorOptionsSetBufferDescriptorLayout(spv_validator_options options, uint32_t size, uint32_t alignment)} */
+    public static void spvValidatorOptionsSetBufferDescriptorLayout(@NativeType("spv_validator_options") long options, @NativeType("uint32_t") int size, @NativeType("uint32_t") int alignment) {
+        $.ValidatorOptionsSetBufferDescriptorLayout(options, size, alignment);
+    }
+
+    // --- [ spvValidatorOptionsSetImageDescriptorLayout ] ---
+
+    /** {@code void spvValidatorOptionsSetImageDescriptorLayout(spv_validator_options options, uint32_t size, uint32_t alignment)} */
+    public static void spvValidatorOptionsSetImageDescriptorLayout(@NativeType("spv_validator_options") long options, @NativeType("uint32_t") int size, @NativeType("uint32_t") int alignment) {
+        $.ValidatorOptionsSetImageDescriptorLayout(options, size, alignment);
+    }
+
+    // --- [ spvValidatorOptionsSetSamplerDescriptorLayout ] ---
+
+    /** {@code void spvValidatorOptionsSetSamplerDescriptorLayout(spv_validator_options options, uint32_t size, uint32_t alignment)} */
+    public static void spvValidatorOptionsSetSamplerDescriptorLayout(@NativeType("spv_validator_options") long options, @NativeType("uint32_t") int size, @NativeType("uint32_t") int alignment) {
+        $.ValidatorOptionsSetSamplerDescriptorLayout(options, size, alignment);
+    }
+
+    // --- [ spvValidatorOptionsSetTensorDescriptorLayout ] ---
+
+    /** {@code void spvValidatorOptionsSetTensorDescriptorLayout(spv_validator_options options, uint32_t size, uint32_t alignment)} */
+    public static void spvValidatorOptionsSetTensorDescriptorLayout(@NativeType("spv_validator_options") long options, @NativeType("uint32_t") int size, @NativeType("uint32_t") int alignment) {
+        $.ValidatorOptionsSetTensorDescriptorLayout(options, size, alignment);
     }
 
     // --- [ spvOptimizerOptionsCreate ] ---

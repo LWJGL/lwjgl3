@@ -150,7 +150,7 @@ public class ShadercTest {
         var options = GLSLangSPVOptions.calloc()
             .validate(true)
             .disable_optimizer(disableOptimizer)
-            .optimize_size(!disableOptimizer); // https://github.com/KhronosGroup/glslang/issues/1298
+            .optimize_performance(!disableOptimizer);
 
         glslang_program_SPIRV_generate_with_options(program, GLSLANG_STAGE_FRAGMENT, options);
 

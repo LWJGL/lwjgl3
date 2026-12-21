@@ -35,6 +35,7 @@ public class GLSLang {
         @FFMPointer long shader_create(@FFMPointer long input);
         void shader_delete(@FFMPointer long shader);
         void shader_set_preamble(@FFMPointer long shader, @FFMPointer long s);
+        void shader_set_source_entry_point(@FFMPointer long shader, @FFMPointer long s);
         void shader_set_entry_point(@FFMPointer long shader, @FFMPointer long s);
         void shader_set_invert_y(@FFMPointer long shader, boolean y);
         void shader_shift_binding(@FFMPointer long shader, @FFMUnsigned int res, @FFMUnsigned int base);
@@ -288,6 +289,29 @@ public class GLSLang {
             stack.nUTF8(s, true);
             var sEncoded = stack.getPointerAddress();
             $.shader_set_preamble(shader, sEncoded);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ glslang_shader_set_source_entry_point ] ---
+
+    /** {@code void glslang_shader_set_source_entry_point(glslang_shader_t * shader, char const * s)} */
+    public static void glslang_shader_set_source_entry_point(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") ByteBuffer s) {
+        if (CHECKS) {
+            checkNT1(s);
+        }
+        $.shader_set_source_entry_point(shader, memAddress(s));
+    }
+
+    /** {@code void glslang_shader_set_source_entry_point(glslang_shader_t * shader, char const * s)} */
+    public static void glslang_shader_set_source_entry_point(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") CharSequence s) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(s, true);
+            var sEncoded = stack.getPointerAddress();
+            $.shader_set_source_entry_point(shader, sEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }

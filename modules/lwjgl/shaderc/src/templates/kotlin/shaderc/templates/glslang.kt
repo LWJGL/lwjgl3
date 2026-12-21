@@ -218,6 +218,13 @@ val glslang = "GLSLang".nativeClass(Module.SHADERC, prefix = "GLSLANG", prefixMe
     )
 
     void(
+        "shader_set_source_entry_point",
+
+        glslang_shader_t.p("shader"),
+        charUTF8.const.p("s")
+    )
+
+    void(
         "shader_set_entry_point",
 
         glslang_shader_t.p("shader"),

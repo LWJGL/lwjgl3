@@ -41,6 +41,8 @@ public class Shaderc {
         void compile_options_add_macro_definition(@FFMPointer long options, @FFMPointer long name, long name_length, @FFMNullable @FFMPointer long value, long value_length);
         void compile_options_set_source_language(@FFMPointer long options, @FFMUnsigned int lang);
         void compile_options_set_generate_debug_info(@FFMPointer long options);
+        void compile_options_set_generate_nonsemantic_debug_info(@FFMPointer long options);
+        void compile_options_set_generate_nonsemantic_debug_source(@FFMPointer long options);
         void compile_options_set_optimization_level(@FFMPointer long options, @FFMUnsigned int level);
         void compile_options_set_forced_version_profile(@FFMPointer long options, int version, @FFMUnsigned int profile);
         void compile_options_set_include_callbacks(@FFMPointer long options, @FFMNullable @FFMPointer long resolver, @FFMNullable @FFMPointer long result_releaser, @FFMNullable @FFMPointer long user_data);
@@ -70,12 +72,12 @@ public class Shaderc {
         @FFMPointer long compile_into_preprocessed_text(@FFMPointer long compiler, @FFMPointer long source_text, long source_text_size, @FFMUnsigned int shader_kind, @FFMPointer long input_file_name, @FFMPointer long entry_point_name, @FFMNullable @FFMPointer long additional_options);
         @FFMPointer long assemble_into_spv(@FFMPointer long compiler, @FFMPointer long source_assembly, long source_assembly_size, @FFMNullable @FFMPointer long additional_options);
         void result_release(@FFMPointer long result);
-        long result_get_length(@FFMPointer long result);
-        long result_get_num_warnings(@FFMPointer long result);
-        long result_get_num_errors(@FFMPointer long result);
-        int result_get_compilation_status(@FFMPointer long result);
-        @FFMPointer long result_get_bytes(@FFMPointer long result);
-        @FFMPointer long result_get_error_message(@FFMPointer long result);
+        long result_get_length(@FFMNullable @FFMPointer long result);
+        long result_get_num_warnings(@FFMNullable @FFMPointer long result);
+        long result_get_num_errors(@FFMNullable @FFMPointer long result);
+        int result_get_compilation_status(@FFMNullable @FFMPointer long result);
+        @FFMPointer long result_get_bytes(@FFMNullable @FFMPointer long result);
+        @FFMPointer long result_get_error_message(@FFMNullable @FFMPointer long result);
         void get_spv_version(@FFMPointer long version, @FFMPointer long revision);
         boolean parse_version_profile(@FFMPointer long str, @FFMPointer long version, @FFMPointer long profile);
     }
@@ -371,6 +373,20 @@ public class Shaderc {
     /** {@code void shaderc_compile_options_set_generate_debug_info(shaderc_compile_options_t options)} */
     public static void shaderc_compile_options_set_generate_debug_info(@NativeType("shaderc_compile_options_t") long options) {
         $.compile_options_set_generate_debug_info(options);
+    }
+
+    // --- [ shaderc_compile_options_set_generate_nonsemantic_debug_info ] ---
+
+    /** {@code void shaderc_compile_options_set_generate_nonsemantic_debug_info(shaderc_compile_options_t options)} */
+    public static void shaderc_compile_options_set_generate_nonsemantic_debug_info(@NativeType("shaderc_compile_options_t") long options) {
+        $.compile_options_set_generate_nonsemantic_debug_info(options);
+    }
+
+    // --- [ shaderc_compile_options_set_generate_nonsemantic_debug_source ] ---
+
+    /** {@code void shaderc_compile_options_set_generate_nonsemantic_debug_source(shaderc_compile_options_t options)} */
+    public static void shaderc_compile_options_set_generate_nonsemantic_debug_source(@NativeType("shaderc_compile_options_t") long options) {
+        $.compile_options_set_generate_nonsemantic_debug_source(options);
     }
 
     // --- [ shaderc_compile_options_set_optimization_level ] ---
