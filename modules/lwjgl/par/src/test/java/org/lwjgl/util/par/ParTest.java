@@ -53,6 +53,27 @@ public class ParTest {
         par_shapes_free_mesh(m);
     }
 
+    public void testCloneResize() {
+        var small = Objects.requireNonNull(par_shapes_create_plane(3, 3));
+        var large = Objects.requireNonNull(par_shapes_create_plane(20, 20));
+        var clone = Objects.requireNonNull(par_shapes_clone(small, null));
+        try {
+            for (var source : List.of(large, small)) {
+                par_shapes_clone(source, clone);
+                assertEquals(clone.npoints(), source.npoints());
+                assertEquals(clone.ntriangles(), source.ntriangles());
+                assertEquals(clone.points(3 * clone.npoints()), source.points(3 * source.npoints()));
+                assertEquals(clone.triangles(3 * clone.ntriangles()), source.triangles(3 * source.ntriangles()));
+                assertEquals(clone.normals(3 * clone.npoints()), source.normals(3 * source.npoints()));
+                assertEquals(clone.tcoords(2 * clone.npoints()), source.tcoords(2 * source.npoints()));
+            }
+        } finally {
+            par_shapes_free_mesh(clone);
+            par_shapes_free_mesh(large);
+            par_shapes_free_mesh(small);
+        }
+    }
+
     public void testMerge() {
         var a = Objects.requireNonNull(par_shapes_create_klein_bottle(10, 20));
         var b = Objects.requireNonNull(par_shapes_create_plane(3, 3));
@@ -137,6 +158,9 @@ public class ParTest {
             .put(2, 0.0f);
 
         ParShapesMesh a, b;
+
+        assertNull(par_shapes_create_disk(1.0f, 2, center, normal));
+        par_shapes_free_mesh(Objects.requireNonNull(par_shapes_create_disk(1.0f, 3, center, normal)));
 
         a = Objects.requireNonNull(par_shapes_create_disk(1.0f, slices, center, normal));
 
@@ -257,6 +281,16 @@ public class ParTest {
         memFree(J);
         memFree(I);
         memFree(O);
+    }
+
+    public void testIncompleteLSystem() {
+        var mesh = Objects.requireNonNull(par_shapes_create_lsystem("shape tube\ntz 1\tshape connect\nrx", 5, 1, null, NULL));
+        try {
+            assertEquals(mesh.npoints(), 18);
+            assertEquals(mesh.ntriangles(), 20);
+        } finally {
+            par_shapes_free_mesh(mesh);
+        }
     }
 
     public void testLSystems() {
