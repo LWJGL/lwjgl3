@@ -58,8 +58,9 @@ public class BindingConfig extends Task {
         var output     = LWJGL.getProperty("bin.lwjgl").replace(File.separatorChar, '/');
         var testOutput = LWJGL.getProperty("bin.test").replace(File.separatorChar, '/');
 
-        var names    = new ArrayList<String>(modules.size());
-        var testArgs = new ArrayList<String>();
+        var names         = new ArrayList<String>(modules.size());
+        var testArgs      = new ArrayList<String>();
+        var testClasspath = new StringJoiner(File.pathSeparator);
 
         var classes   = new ArrayList<String>(modules.size() + 1);
         var templates = new ArrayList<String>(modules.size());
@@ -86,6 +87,8 @@ public class BindingConfig extends Task {
             var src = "modules/lwjgl/" + it + "/src";
             if (Files.isDirectory(Path.of(src, "test/java"))) {
                 var patch = testOutput + "/" + it;
+                testClasspath.add(patch);
+
                 if (it.equals("core") && !corePatch.isEmpty()) {
                     patch += File.pathSeparator + corePatch;
                 }
@@ -99,6 +102,9 @@ public class BindingConfig extends Task {
             sources.add(src + "/generated/java/org/**/*.java");
             sources.add(src + "/main/java/org/**/*.java");
         });
+
+        // Limit TestNG package scans to tests. The IDE classpath may also contain classes for a newer JDK.
+        testArgs.add("-Dtestng.test.classpath=" + testClasspath);
 
         // These suites have private TestNG configuration methods.
         if (isTrue("binding.opencl")) {
