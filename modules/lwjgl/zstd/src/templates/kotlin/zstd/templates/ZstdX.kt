@@ -10,17 +10,6 @@ import zstd.*
 val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_", binding = ZSTD_BINDING_DELEGATE) {
     javaImport("static org.lwjgl.util.zstd.Zstd.*")
 
-    ZSTD_dictContentType_e.values(
-        "dct_auto".."0",
-        "dct_rawContent",
-        "dct_fullDict"
-    )
-
-    ZSTD_dictLoadMethod_e.values(
-        "dlm_byCopy".."0",
-        "dlm_byRef"
-    )
-
     ZSTD_format_e.values(
         "f_zstd1".."0",
         "f_zstd1_magicless"
@@ -41,11 +30,6 @@ val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZS
         "dictForceAttach",
         "dictForceCopy",
         "dictForceLoad"
-    )
-
-    ZSTD_FrameType_e.values(
-        "frame".."0",
-        "skippableFrame"
     )
 
     ZSTD_nextInputType_e.values(
@@ -164,14 +148,6 @@ val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZS
     size_t(
         "frameHeaderSize",
 
-        void.const.p("src"),
-        AutoSize("src")..size_t("srcSize")
-    )
-
-    size_t(
-        "getFrameHeader",
-
-        ZSTD_FrameHeader.p("zfhPtr"),
         void.const.p("src"),
         AutoSize("src")..size_t("srcSize")
     )
@@ -521,16 +497,6 @@ val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZS
     )
 
     size_t(
-        "CCtx_loadDictionary_advanced",
-
-        ZSTD_CCtx.p("cctx"),
-        void.const.p("dict"),
-        AutoSize("dict")..size_t("dictSize"),
-        ZSTD_dictLoadMethod_e("dictLoadMethod"),
-        ZSTD_dictContentType_e("dictContentType")
-    )
-
-    size_t(
         "CCtx_refPrefix_advanced",
 
         ZSTD_CCtx.p("cctx"),
@@ -622,29 +588,12 @@ val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZS
         AutoSize("buffer")..size_t("size")
     )
 
-    ZSTD_DDict.p(
-        "createDDict_byReference",
-
-        void.const.p("dictBuffer"),
-        AutoSize("dictBuffer")..size_t("dictSize")
-    )
-
     size_t(
         "DCtx_loadDictionary_byReference",
 
         ZSTD_DCtx.p("dctx"),
         void.const.p("dict"),
         AutoSize("dict")..size_t("dictSize")
-    )
-
-    size_t(
-        "DCtx_loadDictionary_advanced",
-
-        ZSTD_DCtx.p("dctx"),
-        void.const.p("dict"),
-        AutoSize("dict")..size_t("dictSize"),
-        ZSTD_dictLoadMethod_e("dictLoadMethod"),
-        ZSTD_dictContentType_e("dictContentType")
     )
 
     size_t(
@@ -766,4 +715,6 @@ val ZstdX = "ZstdX".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZS
 
         ZSTD_DCtx.p("dctx")
     )
+
+    intb("isDeterministicBuild", void())
 }

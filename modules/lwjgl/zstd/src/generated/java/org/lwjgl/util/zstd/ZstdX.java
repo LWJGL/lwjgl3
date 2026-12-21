@@ -28,7 +28,6 @@ public class ZstdX {
         long findDecompressedSize(@FFMPointer long src, long srcSize);
         long decompressBound(@FFMPointer long src, long srcSize);
         long frameHeaderSize(@FFMPointer long src, long srcSize);
-        long getFrameHeader(@FFMPointer long zfhPtr, @FFMPointer long src, long srcSize);
         long getFrameHeader_advanced(@FFMPointer long zfhPtr, @FFMPointer long src, long srcSize, @FFMUnsigned int format);
         long decompressionMargin(@FFMPointer long src, long srcSize);
         long sequenceBound(long srcSize);
@@ -75,7 +74,6 @@ public class ZstdX {
         long CCtx_setFParams(@FFMPointer long cctx, @FFMByValue ZSTDFrameParameters.FFM fparams);
         long CCtx_setParams(@FFMPointer long cctx, @FFMByValue ZSTDParameters.FFM params);
         long CCtx_loadDictionary_byReference(@FFMPointer long cctx, @FFMPointer long dict, long dictSize);
-        long CCtx_loadDictionary_advanced(@FFMPointer long cctx, @FFMPointer long dict, long dictSize, @FFMUnsigned int dictLoadMethod, @FFMUnsigned int dictContentType);
         long CCtx_refPrefix_advanced(@FFMPointer long cctx, @FFMPointer long prefix, long prefixSize, @FFMUnsigned int dictContentType);
         long CCtx_getParameter(@FFMPointer long cctx, @FFMUnsigned int param, @FFMPointer long value);
         @FFMPointer long createCCtxParams();
@@ -88,9 +86,7 @@ public class ZstdX {
         long CCtx_setParametersUsingCCtxParams(@FFMPointer long cctx, @FFMPointer long params);
         long compressStream2_simpleArgs(@FFMPointer long cctx, @FFMPointer long dst, long dstCapacity, @FFMPointer long dstPos, @FFMPointer long src, long srcSize, @FFMPointer long srcPos, @FFMUnsigned int endOp);
         @FFMBooleanInt boolean isFrame(@FFMPointer long buffer, long size);
-        @FFMPointer long createDDict_byReference(@FFMPointer long dictBuffer, long dictSize);
         long DCtx_loadDictionary_byReference(@FFMPointer long dctx, @FFMPointer long dict, long dictSize);
-        long DCtx_loadDictionary_advanced(@FFMPointer long dctx, @FFMPointer long dict, long dictSize, @FFMUnsigned int dictLoadMethod, @FFMUnsigned int dictContentType);
         long DCtx_refPrefix_advanced(@FFMPointer long dctx, @FFMPointer long prefix, long prefixSize, @FFMUnsigned int dictContentType);
         long DCtx_setMaxWindowSize(@FFMPointer long dctx, long maxWindowSize);
         long DCtx_getParameter(@FFMPointer long dctx, @FFMUnsigned int param, @FFMPointer long value);
@@ -106,16 +102,8 @@ public class ZstdX {
         long nextSrcSizeToDecompress(@FFMPointer long dctx);
         long decompressContinue(@FFMPointer long dctx, @FFMPointer long dst, long dstCapacity, @FFMPointer long src, long srcSize);
         int nextInputType(@FFMPointer long dctx);
+        @FFMBooleanInt boolean isDeterministicBuild();
     }
-
-    public static final int
-        ZSTD_dct_auto       = 0,
-        ZSTD_dct_rawContent = 1,
-        ZSTD_dct_fullDict   = 2;
-
-    public static final int
-        ZSTD_dlm_byCopy = 0,
-        ZSTD_dlm_byRef  = 1;
 
     public static final int
         ZSTD_f_zstd1           = 0,
@@ -134,10 +122,6 @@ public class ZstdX {
         ZSTD_dictForceAttach   = 1,
         ZSTD_dictForceCopy     = 2,
         ZSTD_dictForceLoad     = 3;
-
-    public static final int
-        ZSTD_frame          = 0,
-        ZSTD_skippableFrame = 1;
 
     public static final int
         ZSTDnit_frameHeader    = 0,
@@ -285,13 +269,6 @@ public class ZstdX {
     /** {@code size_t ZSTD_frameHeaderSize(void const * src, size_t srcSize)} */
     public static @NativeType("size_t") long ZSTD_frameHeaderSize(@NativeType("void const *") ByteBuffer src) {
         return $.frameHeaderSize(memAddress(src), (long)src.remaining());
-    }
-
-    // --- [ ZSTD_getFrameHeader ] ---
-
-    /** {@code size_t ZSTD_getFrameHeader(ZSTD_FrameHeader * zfhPtr, void const * src, size_t srcSize)} */
-    public static @NativeType("size_t") long ZSTD_getFrameHeader(@NativeType("ZSTD_FrameHeader *") ZSTDFrameHeader zfhPtr, @NativeType("void const *") ByteBuffer src) {
-        return $.getFrameHeader(zfhPtr.address(), memAddress(src), (long)src.remaining());
     }
 
     // --- [ ZSTD_getFrameHeader_advanced ] ---
@@ -733,13 +710,6 @@ public class ZstdX {
         return $.CCtx_loadDictionary_byReference(cctx, memAddress(dict), (long)dict.remaining());
     }
 
-    // --- [ ZSTD_CCtx_loadDictionary_advanced ] ---
-
-    /** {@code size_t ZSTD_CCtx_loadDictionary_advanced(ZSTD_CCtx * cctx, void const * dict, size_t dictSize, ZSTD_dictLoadMethod_e dictLoadMethod, ZSTD_dictContentType_e dictContentType)} */
-    public static @NativeType("size_t") long ZSTD_CCtx_loadDictionary_advanced(@NativeType("ZSTD_CCtx *") long cctx, @NativeType("void const *") ByteBuffer dict, @NativeType("ZSTD_dictLoadMethod_e") int dictLoadMethod, @NativeType("ZSTD_dictContentType_e") int dictContentType) {
-        return $.CCtx_loadDictionary_advanced(cctx, memAddress(dict), (long)dict.remaining(), dictLoadMethod, dictContentType);
-    }
-
     // --- [ ZSTD_CCtx_refPrefix_advanced ] ---
 
     /** {@code size_t ZSTD_CCtx_refPrefix_advanced(ZSTD_CCtx * cctx, void const * prefix, size_t prefixSize, ZSTD_dictContentType_e dictContentType)} */
@@ -839,25 +809,11 @@ public class ZstdX {
         return $.isFrame(memAddress(buffer), (long)buffer.remaining());
     }
 
-    // --- [ ZSTD_createDDict_byReference ] ---
-
-    /** {@code ZSTD_DDict * ZSTD_createDDict_byReference(void const * dictBuffer, size_t dictSize)} */
-    public static @NativeType("ZSTD_DDict *") long ZSTD_createDDict_byReference(@NativeType("void const *") ByteBuffer dictBuffer) {
-        return $.createDDict_byReference(memAddress(dictBuffer), (long)dictBuffer.remaining());
-    }
-
     // --- [ ZSTD_DCtx_loadDictionary_byReference ] ---
 
     /** {@code size_t ZSTD_DCtx_loadDictionary_byReference(ZSTD_DCtx * dctx, void const * dict, size_t dictSize)} */
     public static @NativeType("size_t") long ZSTD_DCtx_loadDictionary_byReference(@NativeType("ZSTD_DCtx *") long dctx, @NativeType("void const *") ByteBuffer dict) {
         return $.DCtx_loadDictionary_byReference(dctx, memAddress(dict), (long)dict.remaining());
-    }
-
-    // --- [ ZSTD_DCtx_loadDictionary_advanced ] ---
-
-    /** {@code size_t ZSTD_DCtx_loadDictionary_advanced(ZSTD_DCtx * dctx, void const * dict, size_t dictSize, ZSTD_dictLoadMethod_e dictLoadMethod, ZSTD_dictContentType_e dictContentType)} */
-    public static @NativeType("size_t") long ZSTD_DCtx_loadDictionary_advanced(@NativeType("ZSTD_DCtx *") long dctx, @NativeType("void const *") ByteBuffer dict, @NativeType("ZSTD_dictLoadMethod_e") int dictLoadMethod, @NativeType("ZSTD_dictContentType_e") int dictContentType) {
-        return $.DCtx_loadDictionary_advanced(dctx, memAddress(dict), (long)dict.remaining(), dictLoadMethod, dictContentType);
     }
 
     // --- [ ZSTD_DCtx_refPrefix_advanced ] ---
@@ -976,6 +932,13 @@ public class ZstdX {
     /** {@code ZSTD_nextInputType_e ZSTD_nextInputType(ZSTD_DCtx * dctx)} */
     public static @NativeType("ZSTD_nextInputType_e") int ZSTD_nextInputType(@NativeType("ZSTD_DCtx *") long dctx) {
         return $.nextInputType(dctx);
+    }
+
+    // --- [ ZSTD_isDeterministicBuild ] ---
+
+    /** {@code int ZSTD_isDeterministicBuild(void)} */
+    public static @NativeType("int") boolean ZSTD_isDeterministicBuild() {
+        return $.isDeterministicBuild();
     }
 
     public static int ZSTD_FRAMEHEADERSIZE_PREFIX(int format) {

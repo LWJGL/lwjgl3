@@ -10,8 +10,8 @@ import zstd.*
 val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD_", binding = ZSTD_BINDING) {
     ints(
         "VERSION_MAJOR".."1",
-        "VERSION_MINOR".."5",
-        "VERSION_RELEASE".."7"
+        "VERSION_MINOR".."6",
+        "VERSION_RELEASE".."0"
     )
 
     ints("VERSION_NUMBER".."(ZSTD_VERSION_MAJOR *100*100 + ZSTD_VERSION_MINOR *100 + ZSTD_VERSION_RELEASE)")
@@ -34,6 +34,11 @@ val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD
     longs(
         "CONTENTSIZE_UNKNOWN"..("-1L"),
         "CONTENTSIZE_ERROR"..("-2L")
+    )
+
+    ZSTD_FrameType_e.values(
+        "frame".."0",
+        "skippableFrame"
     )
 
     ZSTD_strategy.values(
@@ -113,6 +118,17 @@ val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD
         "e_end"
     )
 
+    ZSTD_dictContentType_e.values(
+        "dct_auto".."0",
+        "dct_rawContent",
+        "dct_fullDict"
+    )
+
+    ZSTD_dictLoadMethod_e.values(
+        "dlm_byCopy".."0",
+        "dlm_byRef"
+    )
+
     /***************************************
     *  Simple API
     ***************************************/
@@ -146,6 +162,14 @@ val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD
     size_t(
         "findFrameCompressedSize",
 
+        void.const.p("src"),
+        AutoSize("src")..size_t("srcSize")
+    )
+
+    size_t(
+        "getFrameHeader",
+
+        ZSTD_FrameHeader.p("zfhPtr"),
         void.const.p("src"),
         AutoSize("src")..size_t("srcSize")
     )
@@ -432,6 +456,13 @@ val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD
         AutoSize("dictBuffer")..size_t("dictSize")
     )
 
+    ZSTD_DDict.p(
+        "createDDict_byReference",
+
+        void.const.p("dictBuffer"),
+        AutoSize("dictBuffer")..size_t("dictSize")
+    )
+
     size_t(
         "freeDDict",
 
@@ -474,12 +505,23 @@ val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD
         void.const.p("src"),
         AutoSize("src")..size_t("srcSize")
     )
-        size_t(
+
+    size_t(
         "CCtx_loadDictionary",
 
         ZSTD_CCtx.p("cctx"),
         nullable..void.const.p("dict"),
         AutoSize("dict")..size_t("dictSize")
+    )
+
+    size_t(
+        "CCtx_loadDictionary_advanced",
+
+        ZSTD_CCtx.p("cctx"),
+        nullable..void.const.p("dict"),
+        AutoSize("dict")..size_t("dictSize"),
+        ZSTD_dictLoadMethod_e("dictLoadMethod"),
+        ZSTD_dictContentType_e("dictContentType")
     )
 
     size_t(
@@ -503,6 +545,16 @@ val Zstd = "Zstd".nativeClass(Module.ZSTD, prefix = "ZSTD", prefixMethod = "ZSTD
         ZSTD_DCtx.p("dctx"),
         nullable..void.const.p("dict"),
         AutoSize("dict")..size_t("dictSize")
+    )
+
+    size_t(
+        "DCtx_loadDictionary_advanced",
+
+        ZSTD_DCtx.p("dctx"),
+        nullable..void.const.p("dict"),
+        AutoSize("dict")..size_t("dictSize"),
+        ZSTD_dictLoadMethod_e("dictLoadMethod"),
+        ZSTD_dictContentType_e("dictContentType")
     )
 
     size_t(
